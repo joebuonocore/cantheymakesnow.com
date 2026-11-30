@@ -647,8 +647,10 @@ class WeatherService
 
     /**
      * Turn a NOAA /forecast response into day cards: a daytime period plus the
-     * night after it (or a lone "Tonight"). Each day: ['name', 'highC', 'lowC',
-     * 'icon', 'short', 'snow' => ['lo','hi'] in inches or null].
+     * night after it (or a lone "Tonight"). Each day: ['name', 'date', 'highC',
+     * 'lowC', 'icon', 'short', 'snow' => ['lo','hi'] in inches or null].
+     * 'date' (local, or null) matches dailySummary(). After midnight the lone
+     * "Overnight" and the day after it share a date, which goes to the day.
      */
     public function parseOutlook(?array $response): array
     {
@@ -666,8 +668,13 @@ class WeatherService
                 continue;
             }
 
+            $date = substr($period['startTime'] ?? '', 0, 10) ?: null;
+            if ($last >= 0 && $days[$last]['date'] === $date) {
+                $days[$last]['date'] = null;
+            }
             $days[] = [
                 'name' => $this->shortDayName($period['name'] ?? ''),
+                'date' => $date,
                 'highC' => !empty($period['isDaytime']) ? $tempC : null,
                 'lowC' => empty($period['isDaytime']) ? $tempC : null,
                 'icon' => $this->iconFromText($period['shortForecast'] ?? '') ?? $this->iconFromUrl($period['icon'] ?? ''),

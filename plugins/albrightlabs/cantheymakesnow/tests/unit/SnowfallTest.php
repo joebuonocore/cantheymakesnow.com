@@ -192,6 +192,28 @@ class SnowfallTest extends TestCase
         $this->assertNull($days[2]['lowC']);
     }
 
+    public function test_outlook_days_are_matched_by_date_before_and_after_midnight()
+    {
+        $period = fn ($name, $day, $start) => ['name' => $name, 'isDaytime' => $day, 'startTime' => $start, 'temperature' => 30, 'temperatureUnit' => 'F'];
+        $dates = fn (array $periods) => array_column($this->service->parseOutlook(['properties' => ['periods' => $periods]]), 'date', 'name');
+        $monday = [
+            $period('Monday', true, '2026-11-30T06:00:00-05:00'),
+            $period('Monday Night', false, '2026-11-30T18:00:00-05:00'),
+            $period('Tuesday', true, '2026-12-01T06:00:00-05:00'),
+        ];
+
+        // Evening: tonight is still today.
+        $this->assertSame(
+            ['Tonight' => '2026-11-29', 'Mon' => '2026-11-30', 'Tue' => '2026-12-01'],
+            $dates([$period('Tonight', false, '2026-11-29T18:00:00-05:00'), ...$monday])
+        );
+        // After midnight: Overnight is part of Monday, whose totals belong on Monday's row.
+        $this->assertSame(
+            ['Overnight' => null, 'Mon' => '2026-11-30', 'Tue' => '2026-12-01'],
+            $dates([$period('Overnight', false, '2026-11-30T00:00:00-05:00'), ...$monday])
+        );
+    }
+
     public function test_observation_includes_text_and_wind_when_present()
     {
         $obs = $this->service->parseObservation(['properties' => [

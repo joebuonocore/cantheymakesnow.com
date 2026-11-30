@@ -24,7 +24,7 @@ class Sitemap
             '/trip-planner' => 'Trip planner',
             '/compare' => 'Compare resorts',
             '/alerts' => 'Email alerts',
-            '/embed' => 'Widget for your site',
+            '/embed' => 'Widget for your website',
         ],
         'About' => [
             '/how-it-works' => 'How it works',
