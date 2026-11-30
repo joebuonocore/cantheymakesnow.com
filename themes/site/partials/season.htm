@@ -11,18 +11,20 @@ description = "A resort's season so far (SeasonHistory::forResort): totals, week
         </dl>
         <div class="season-charts">
             {% set charts = [] %}
-            {% if s.totals.smHours > 0 %}{% set charts = charts|merge([{ key: 'smPct', title: 'Snowmaking hours per week', kind: 'sm' }]) %}{% endif %}
-            {% if s.totals.snowIn > 0 %}{% set charts = charts|merge([{ key: 'snowPct', title: 'New snow per week', kind: 'snow' }]) %}{% endif %}
+            {% if s.totals.smHours > 0 %}{% set charts = charts|merge([{ key: 'smPct', title: 'Snowmaking hours', kind: 'sm' }]) %}{% endif %}
+            {% if s.totals.snowIn > 0 %}{% set charts = charts|merge([{ key: 'snowPct', title: 'New snow', kind: 'snow' }]) %}{% endif %}
             {% for chart in charts %}
                 <figure class="season-chart season-chart--{{ chart.kind }}">
-                    <figcaption>{{ chart.title }}</figcaption>
+                    <figcaption>{{ chart.title }} <span>by week starting</span></figcaption>
                     <div class="season-bars" aria-hidden="true">
+                        {# Once the season is too long for every number, only the best week keeps its own (CSS). #}
+                        {% set best = s.weeks|filter(w => w[chart.key] == max(s.weeks|map(x => x[chart.key])))|first %}
                         {% for w in s.weeks %}
-                            <div class="season-bar">
-                                <span class="season-bar__value">{{ chart.kind == 'sm' ? w.smHours ~ ' h' : (w.snowIn >= 0.1 ? w.snowIn|snow|raw : '') }}</span>
+                            <div class="season-bar{{ w.start == best.start ? ' is-best' }}"><div class="season-bar__inner">
+                                <span class="season-bar__value">{{ chart.kind == 'sm' ? w.smHours ~ ' h' : w.snowIn|snow|raw }}</span>
                                 <span class="season-bar__fill" style="height: {{ max(w[chart.key], w[chart.key] > 0 ? 3 : 0) }}%"></span>
                                 <span class="season-bar__label">{{ w.label }}</span>
-                            </div>
+                            </div></div>
                         {% endfor %}
                     </div>
                 </figure>
@@ -41,7 +43,7 @@ description = "A resort's season so far (SeasonHistory::forResort): totals, week
                 </table>
             </div>
         </details>
-        <p class="snowfall__none">Hours when the base or summit was cold enough to make snow, by NOAA's closest-to-real-time forecast for each hour. Weeks with gaps in the log count fewer hours.</p>
+        <p class="snowfall__none">Hours when the base or summit was cold enough to make snow, by NOAA's closest-to-real-time forecast for each hour. Weeks run Monday to Sunday, so the latest one may not be finished. Weeks with gaps in the log count fewer hours.</p>
     {% else %}
         <p class="snowfall__none">We started logging every resort's hourly forecast on {{ s.since|date('M j, Y') }}. This fills in as the season goes.</p>
     {% endif %}

@@ -18,12 +18,12 @@ description = "Snow forecast: 24/48/72-hour totals and the 72-hour snowfall char
         <p class="snowfall__none">No new snow in the forecast for the next {{ chart.bars|length * 6 }} hours.</p>
     {% else %}
         <figure class="forecast forecast--snow">
+            <figcaption class="forecast__title">Next {{ chart.bars|length * 6 }} hours <span>each bar is 6 hours</span></figcaption>
+            {% partial 'chart-time' part='sky' axis=chart.axis %}
             <div class="forecast__chart" tabindex="0" aria-describedby="snowHelp">
                 <svg viewBox="0 0 {{ chart.width }} {{ chart.height }}" class="forecast__svg" role="img"
                     aria-label="New snow per 6 hours for the next {{ chart.bars|length * 6 }} hours">
-                    {% for night in chart.nights %}
-                        <rect class="forecast__night" x="{{ night.x }}" y="{{ chart.plotTop }}" width="{{ night.width }}" height="{{ chart.plotBottom - chart.plotTop }}"></rect>
-                    {% endfor %}
+                    {% partial 'chart-time' part='grid' axis=chart.axis top=0 bottom=chart.plotBottom %}
                     {% for bar in chart.bars %}
                         {% if bar.path %}<path class="forecast__bar forecast__bar--snow" d="{{ bar.path }}"></path>{% endif %}
                     {% endfor %}
@@ -31,12 +31,6 @@ description = "Snow forecast: 24/48/72-hour totals and the 72-hour snowfall char
                     <text class="forecast__text forecast__text--strong" x="{{ max(14, min(chart.width - 14, chart.peak.x)) }}" y="{{ max(10, chart.peak.y) }}" text-anchor="middle">
                         <tspan class="u-f">{{ chart.peak.in|snowText('f') }}</tspan><tspan class="u-c">{{ chart.peak.in|snowText('c') }}</tspan>
                     </text>
-                    {% for day in chart.days %}
-                        {% if not loop.first %}<line class="forecast__tick" x1="{{ day.x - 2 }}" x2="{{ day.x - 2 }}" y1="{{ chart.plotTop }}" y2="{{ chart.plotBottom + 4 }}"></line>{% endif %}
-                        {# As in the 48-hour chart: skip a label with no room. #}
-                        {% set next = chart.days[loop.index] ?? null %}
-                        {% if (next ? next.x : chart.width) - day.x >= 48 %}<text class="forecast__text" x="{{ day.x }}" y="{{ chart.height - 6 }}">{{ day.label }}</text>{% endif %}
-                    {% endfor %}
                     {% for bar in chart.bars %}
                         <rect class="forecast__hit" x="{{ bar.x }}" y="0" width="{{ bar.slot }}" height="{{ chart.plotBottom + 4 }}"
                             data-index="{{ loop.index0 }}" data-label="{{ bar.label }}" data-in="{{ bar.in|round(2) }}"></rect>
@@ -45,6 +39,7 @@ description = "Snow forecast: 24/48/72-hour totals and the 72-hour snowfall char
                 </svg>
                 <div class="forecast__tooltip" role="status" hidden></div>
             </div>
+            {% partial 'chart-time' part='labels' axis=chart.axis span=chart.bars|length * 6 %}
             <p id="snowHelp" class="visually-hidden">Use the left and right arrow keys to step through 6-hour periods.</p>
 
             <details class="forecast__table">

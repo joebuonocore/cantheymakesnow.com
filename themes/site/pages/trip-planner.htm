@@ -64,6 +64,7 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
                         {% partial 'map' numbered=true fitSlugs=plan.results|slice(0, 5)|map(r => r.slug) inRange=plan.results|map(r => r.slug) center=(plan.area.state is defined ? null : plan.area) fitState=(plan.area.state is defined ? plan.area.state : null) %}
                     </section>
                     <div class="snow-board">
+                    {% partial 'day-key' %}
                     <ol class="snow-board__list trip-results">
                         {% for r in plan.results %}
                             <li class="snow-board__row">
@@ -74,7 +75,7 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
                                         {% for d in r.days %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}</span>{{ d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endfor %}
                                     </ol>
                                 </div>
-                                <span class="snow-board__amount">{{ r.snowIn|snow|raw }}</span>
+                                <span class="snow-board__amount">{{ r.snowIn|snow|raw }} <small>new snow</small></span>
                             </li>
                         {% endfor %}
                     </ol>

@@ -12,6 +12,8 @@ noindex = 1
             <h1 class="page-title">My resorts</h1>
             <p class="prose">The resorts you've saved with <strong>{% partial 'icon' name='star' %}Save</strong>, on one screen. They're kept in this browser only: no sign-up, nothing stored on our side.</p>
 
+            {% partial 'day-key' %}
+
             <section class="my-resorts__group" data-group="saved" hidden>
                 <h2 class="section-title">Saved</h2>
                 <div class="my-resorts__cards"></div>

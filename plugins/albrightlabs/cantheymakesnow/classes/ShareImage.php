@@ -74,8 +74,8 @@ class ShareImage
         $this->fitText($img, 26, self::PAD, 432, $contentWidth, $c['text'], $font, $zone['windows']['text']);
 
         $this->bars($img, $c, $zone['hourly'] ?? [], 470, 590);
-        $chartLabel = count($zones) > 1 ? 'Next 48 hours at the ' . strtolower($zone['label']) . ' · NOAA forecast' : 'Next 48 hours · NOAA forecast';
-        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, $chartLabel);
+        $chartLabel = count($zones) > 1 ? 'Next 48 hours at the ' . strtolower($zone['label']) : 'Next 48 hours';
+        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, $chartLabel . ' · bars below the line can make snow · NOAA forecast');
 
         return $this->png($img);
     }

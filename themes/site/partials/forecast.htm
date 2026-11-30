@@ -6,11 +6,10 @@ description = "48-hour wet-bulb column chart (ForecastChart geometry) with toolt
 <figure class="forecast">
     <figcaption class="forecast__title">Next 48 hours <span>wet-bulb by hour; bars below the line can make snow</span></figcaption>
 
+    {% partial 'chart-time' part='sky' axis=chart.axis %}
     <div class="forecast__chart" tabindex="0" aria-describedby="{{ helpId }}">
         <svg viewBox="0 0 {{ chart.width }} {{ chart.height }}" class="forecast__svg" role="img" aria-label="Hourly wet-bulb forecast for the next 48 hours. {{ windows.text }}">
-            {% for night in chart.nights %}
-                <rect class="forecast__night" x="{{ night.x }}" y="{{ chart.plotTop }}" width="{{ night.width }}" height="{{ chart.plotBottom - chart.plotTop }}"></rect>
-            {% endfor %}
+            {% partial 'chart-time' part='grid' axis=chart.axis top=0 bottom=chart.plotBottom %}
 
             {% for bar in chart.bars %}
                 <path class="forecast__bar" data-tier="{{ bar.tier }}" d="{{ bar.path }}"></path>
@@ -22,13 +21,6 @@ description = "48-hour wet-bulb column chart (ForecastChart geometry) with toolt
             {% set c = chart.coldest %}
             <text class="forecast__text forecast__text--strong" x="{{ max(14, min(chart.width - 14, c.x)) }}" y="{{ c.snow ? min(chart.plotBottom - 2, c.y + 12) : max(10, c.y - 4) }}" text-anchor="middle">{{ c.wetBulbC|tempSvg|raw }}</text>
 
-            {# Labels are up to 48 units wide on phones: skip any that would run into the next or past the edge. #}
-            {% if not chart.days|length or chart.days[0].x >= 48 %}<text class="forecast__text" x="0" y="{{ chart.height - 6 }}">Now</text>{% endif %}
-            {% for day in chart.days %}
-                <line class="forecast__tick" x1="{{ day.x }}" x2="{{ day.x }}" y1="{{ chart.plotTop }}" y2="{{ chart.plotBottom + 4 }}"></line>
-                {% if day.x <= chart.width - 48 %}<text class="forecast__text" x="{{ day.x + 3 }}" y="{{ chart.height - 6 }}">{{ day.label }}</text>{% endif %}
-            {% endfor %}
-
             {% for bar in chart.bars %}
                 <rect class="forecast__hit" x="{{ bar.x }}" y="0" width="{{ bar.slot }}" height="{{ chart.plotBottom + 4 }}"
                     data-index="{{ loop.index0 }}" data-label="{{ bar.label }}" data-c="{{ bar.wetBulbC|round(2) }}" data-tier="{{ bar.tier }}" data-tier-name="{{ tierNames[bar.tier] }}"></rect>
@@ -37,6 +29,7 @@ description = "48-hour wet-bulb column chart (ForecastChart geometry) with toolt
         </svg>
         <div class="forecast__tooltip" role="status" hidden></div>
     </div>
+    {% partial 'chart-time' part='labels' axis=chart.axis span=48 %}
     <p id="{{ helpId }}" class="visually-hidden">Use the left and right arrow keys to step through hours.</p>
 
     <ul class="forecast__legend">

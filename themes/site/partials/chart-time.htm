@@ -1,0 +1,36 @@
+description = "The time scale both charts share (ForecastChart::timeAxis). Pass axis, span (hours shown) and part: 'sky' (sun and moon above the chart), 'grid' (night shading and midnight lines, inside its SVG, behind the bars) or 'labels' (times, then dates, below it). Sky and labels are HTML, so they stay the same size however the chart scales."
+==
+{% if part == 'sky' %}
+    <div class="chart-sky" aria-hidden="true">
+        {% for band in axis.sky %}
+            <span{{ band.night ? ' class="is-night"' }} style="left: {{ band.left }}%; width: {{ band.width }}%"><svg class="wx-icon"><use href="#wx-{{ band.night ? 'moon' : 'sun' }}"></use></svg></span>
+        {% endfor %}
+    </div>
+{% elseif part == 'grid' %}
+    {% for band in axis.sky|filter(b => b.night) %}
+        <rect class="forecast__night" x="{{ band.left }}%" y="{{ top }}" width="{{ band.width }}%" height="{{ bottom - top }}"></rect>
+    {% endfor %}
+    {% for hour in axis.hours %}
+        <line class="forecast__tick" x1="{{ hour.x }}%" x2="{{ hour.x }}%" y1="{{ bottom }}" y2="{{ bottom + 4 }}"></line>
+    {% endfor %}
+    {% for day in axis.days|filter(d => d.left > 0) %}
+        <line class="forecast__midnight" x1="{{ day.left }}%" x2="{{ day.left }}%" y1="{{ top }}" y2="100%"></line>
+    {% endfor %}
+{% else %}
+    <div class="chart-axis" data-span="{{ span }}" aria-hidden="true">
+        <div class="chart-axis__hours">
+            {# "Now" needs the first 50px. 12 AM and 12 PM matter more, so it gives way to them;
+               6 AM and 6 PM give way to it. near-10 and near-14 (% across) only clash on narrower charts. #}
+            {% set first = axis.hours|filter(h => h.major and h.x >= 3)|first %}
+            {% if not first or first.x >= 10 %}<span class="chart-axis__now{{ first and first.x < 20 ? (first.x < 14 ? ' is-near-10' : ' is-near-14') }}">Now</span>{% endif %}
+            {% for hour in axis.hours|filter(h => h.x <= 97 and h.x >= (h.major ? 3 : 10)) %}
+                <span class="{{ hour.major ? 'is-major' : 'is-minor' }}{{ not hour.major and hour.x < 20 ? (hour.x < 14 ? ' is-near-10' : ' is-near-14') }}" style="left: {{ hour.x }}%">{{ hour.label }}</span>
+            {% endfor %}
+        </div>
+        <div class="chart-axis__days">
+            {% for day in axis.days %}
+                <div style="left: {{ day.left }}%; width: {{ day.width }}%"><span><strong>{{ day.label }}</strong>{% if day.date %}<span>, {{ day.date }}</span>{% endif %}</span></div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}

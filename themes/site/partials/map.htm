@@ -9,13 +9,17 @@ description = "Interactive map: resorts and looked-up cities coloured by last kn
         <button type="button" data-map-mode="tiers" aria-pressed="{{ mode == 'tiers' ? 'true' : 'false' }}">Snowmaking</button>
         <button type="button" data-map-mode="snow" aria-pressed="{{ mode == 'snow' ? 'true' : 'false' }}">New snow</button>
     </div>
-    <div class="map-legend" data-legend="tiers" aria-hidden="true"{{ mode == 'snow' ? ' hidden' }}>
-        <span><i class="map-pin" data-tier="great"></i>Snowmaking</span>
+    {# Always open on desktop; behind a Key button on smaller screens (site.js). #}
+    <details class="map-key" open>
+    <summary>Key</summary>
+    <div class="map-legend" data-legend="tiers"{{ mode == 'snow' ? ' hidden' }}>
+        <span><i class="map-pin" data-tier="great"></i>Can make snow</span>
         <span><i class="map-pin" data-tier="too_warm"></i>Too warm</span>
-        <span><i class="map-pin map-pin--resort"></i>Resort</span>
+        <span><i class="map-pin map-pin--resort"></i>Ski resort</span>
+        <span><i class="map-pin map-pin--unknown"></i>Town</span>
         <span><i class="map-pin map-pin--stale" data-tier="great"></i>Not checked in 3h</span>
     </div>
-    <div class="map-legend" data-legend="snow" aria-hidden="true"{{ mode == 'tiers' ? ' hidden' }}>
+    <div class="map-legend" data-legend="snow"{{ mode == 'tiers' ? ' hidden' }}>
         <span class="map-legend__title">New snow, next 48 h</span>
         <span><i class="map-chip" data-snow="1"></i><span class="u-f">Under 3″</span><span class="u-c">Under 8 cm</span></span>
         <span><i class="map-chip" data-snow="2"></i><span class="u-f">3–5″</span><span class="u-c">8–15 cm</span></span>
@@ -23,5 +27,6 @@ description = "Interactive map: resorts and looked-up cities coloured by last kn
         <span><i class="map-chip" data-snow="4"></i><span class="u-f">12″ or more</span><span class="u-c">30 cm or more</span></span>
         <span><i class="map-pin map-pin--resort map-pin--dry"></i>No new snow</span>
     </div>
+    </details>
 </div>
 <p class="map-hint">{{ fitSlugs ? 'Choose a pin to open that resort.' : 'Choose a pin or any spot to check it.' }}</p>

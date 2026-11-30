@@ -557,6 +557,9 @@ html.ios-app { scroll-padding-top: 60px; }
     background: var(--bs-body-color);
     box-shadow: 0 0 0 2px var(--bs-body-bg);
 }
+.gauge__value { position: relative; height: 1.25rem; margin-bottom: 0.45rem; font-size: 0.8rem; font-weight: 600; line-height: 1.25rem; }
+.gauge__value > span { position: absolute; white-space: nowrap; }
+.gauge__line::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 0.35rem; border-left: 1px solid currentColor; }
 .gauge__scale { position: relative; display: flex; justify-content: space-between; margin-top: 0.35rem; font-size: 0.75rem; color: var(--text-muted); }
 .gauge__line { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 
@@ -570,7 +573,29 @@ html.ios-app { scroll-padding-top: 60px; }
 .forecast__night { fill: var(--chart-night); }
 .forecast__bar { fill: var(--tier); }
 .forecast__threshold { stroke: var(--chart-line); stroke-width: 1; }
-.forecast__tick { stroke: var(--chart-grid); stroke-width: 1; }
+.forecast__tick { stroke: var(--chart-line); stroke-width: 1; opacity: 0.6; }
+.forecast__midnight { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+/* The charts' time scale (chart-time partial): sun and moon above, times and dates below. */
+.forecast:has(.chart-axis) { container: chart / inline-size; }
+.chart-sky { position: relative; height: 26px; }
+.chart-sky > .is-night { background: var(--chart-night); border-radius: 4px 4px 0 0; }
+.chart-sky > span { position: absolute; top: 0; display: grid; place-items: start center; height: 100%; padding-top: 4px; overflow: hidden; container: chart-band / inline-size; }
+.chart-sky .wx-icon { width: 16px; height: 16px; color: var(--text-muted); }
+@container chart-band (max-width: 17px) { .chart-sky .wx-icon { display: none; } }
+.chart-axis { font-size: 0.75rem; line-height: 1.2rem; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chart-axis__hours, .chart-axis__days { position: relative; height: 1.2rem; }
+.chart-axis__hours > span:not(.chart-axis__now) { position: absolute; transform: translateX(-50%); }
+.chart-axis__days { height: 1.5rem; margin-bottom: 0.6rem; }
+/* Each day runs from midnight to midnight, continuing the dashed lines above. */
+.chart-axis__days > div { position: absolute; height: 100%; padding-top: 0.15rem; overflow: hidden; text-align: center; container: chart-day / inline-size; }
+.chart-axis__days > div + div { border-left: 1px dashed var(--text-muted); }
+.chart-axis__days strong { color: var(--bs-body-color); font-weight: 600; }
+@container chart-day (max-width: 82px) { .chart-axis__days strong + span { display: none; } }
+@container chart-day (max-width: 38px) { .chart-axis__days > div > span { display: none; } }
+@container chart (max-width: 500px) { .chart-axis .is-near-10 { display: none; } }
+@container chart (max-width: 360px) { .chart-axis .is-near-14 { display: none; } }
+@container chart (max-width: 300px) { .chart-axis .is-minor { display: none; } }
+@container chart (max-width: 470px) { .chart-axis[data-span="72"] .is-minor { display: none; } }
 .forecast__cursor { stroke: var(--chart-line); stroke-width: 1; }
 /* Text scales with the chart (480 units wide), so each size of chart sets its own: about 11 to 13px on screen. */
 .forecast__chart { container-type: inline-size; }
@@ -678,7 +703,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .snowfall__total dd { margin: 0; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .snowfall__total.is-snowy { border-color: var(--tier-great); }
 .snowfall__none { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
-.forecast__bar--snow { fill: var(--tier-great); }
+.forecast__bar--snow { fill: var(--new-snow); }
 
 /* --- Alerts: signup form, manage page, privacy page --- */
 .alerts-form {
@@ -794,13 +819,22 @@ html.ios-app { scroll-padding-top: 60px; }
 .season-chart { margin: 0; padding: 0.75rem 0.85rem 1.6rem; border: 1px solid var(--chart-grid); }
 .season-chart figcaption { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.6rem; font-size: 0.85rem; font-weight: 600; }
 .season-chart figcaption::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 2px; background: var(--tier-great); }
-.season-chart--snow figcaption::before { background: var(--snow-2); }
-.season-bars { display: flex; align-items: flex-end; gap: 4px; height: 120px; border-bottom: 1px solid var(--chart-grid); }
-.season-bar { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+.season-chart--snow figcaption::before { background: var(--new-snow); }
+.season-chart figcaption span { font-weight: 400; color: var(--text-muted); }
+.season-bars { display: flex; align-items: flex-end; gap: clamp(1px, 1%, 4px); height: 120px; padding-inline: 8px; border-bottom: 1px solid var(--chart-grid); }
+.season-bar { flex: 1 1 0; min-width: 0; height: 100%; container: season-bar / inline-size; }
+.season-bar__inner { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
 .season-bar__fill { width: 100%; max-width: 36px; border-radius: 4px 4px 0 0; background: var(--tier-great); }
-.season-chart--snow .season-bar__fill { background: var(--snow-2); }
+.season-chart--snow .season-bar__fill { background: var(--new-snow); }
 .season-bar__value { font-size: 0.7rem; font-variant-numeric: tabular-nums; margin-bottom: 2px; white-space: nowrap; }
 .season-bar__label { position: absolute; top: 100%; margin-top: 3px; font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; }
+/* A bar is added every week: as they narrow, label every 2nd, 4th, then 8th (counting back from the latest). */
+@container season-bar (max-width: 40px) {
+    .season-bar:not(:nth-last-child(2n + 1)) .season-bar__label { display: none; }
+    .season-bar:not(.is-best) .season-bar__value { display: none; }
+}
+@container season-bar (max-width: 18px) { .season-bar:not(:nth-last-child(4n + 1)) .season-bar__label { display: none; } }
+@container season-bar (max-width: 8px) { .season-bar:not(:nth-last-child(8n + 1)) .season-bar__label { display: none; } }
 
 /* --- Info toggletip (ⓘ) --- */
 .info-tip { display: inline-block; position: relative; vertical-align: middle; margin-left: calc(0.3rem - 2px); top: -3px; font-size: 0.85rem; font-weight: 400; line-height: 1.4; }
@@ -846,6 +880,11 @@ html.ios-app { scroll-padding-top: 60px; }
 .trip-form__or { padding-bottom: 0.45rem; color: var(--text-muted); }
 .trip-results__title { margin-top: 1.5rem; }
 .trip-results__days { max-width: 24rem; }
+.day-key { max-width: 70ch; margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
+.day-key strong { color: var(--bs-body-color); }
+.my-resorts:not(:has(.my-resorts__group:not([hidden]))) .day-key { display: none; }
+.snow-board__amount { text-align: right; }
+.snow-board__amount small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--text-muted); }
 
 /* --- Compare --- */
 @media (min-width: 480px) { .compare-picker.compare-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1004,6 +1043,8 @@ html.ios-app { scroll-padding-top: 60px; }
 .map-panel { pointer-events: none; }
 .map-mode { background: var(--surface-raised); pointer-events: auto; }
 .map-mode button { font-size: 0.75rem; padding: 0.2rem 0.55rem; }
+.map-key > summary { display: none; width: max-content; padding: 0.35rem 0.75rem; background: var(--surface-raised); border-radius: var(--radius-sm); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15); font-size: 0.75rem; font-weight: 600; cursor: pointer; pointer-events: auto; }
+.map-key[open] > summary { margin-bottom: 6px; }
 .map-legend {
     display: flex;
     flex-direction: column;
@@ -1036,7 +1077,8 @@ html.ios-app { scroll-padding-top: 60px; }
     z-index: 2;
 }
 @media (max-width: 991.98px) {
-    .map-legend { display: none; }
+    .map-panel { z-index: 3; } /* an open key covers the hint */
+    .map-key > summary { display: block; }
 }
 
 /* --- Saved places and actions --- */
@@ -1201,10 +1243,10 @@ html.ios-app { scroll-padding-top: 60px; }
 .outlook__none { color: var(--text-muted); font-weight: 400; }
 .outlook__meter { position: relative; height: 6px; border-radius: 3px; background: var(--chart-grid); overflow: hidden; }
 .outlook__meter i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--tier-great); }
-.outlook__metric--snow i { background: var(--outlook-snow); }
+.outlook__metric--snow i { background: var(--new-snow); }
 .outlook__meter .is-range { opacity: 0.45; }
-:root { --outlook-snow: #0f8b8d; }
-:root[data-bs-theme="dark"] { --outlook-snow: #4cc3c0; }
+:root { --new-snow: #0f8b8d; }
+:root[data-bs-theme="dark"] { --new-snow: #4cc3c0; }
 @container (max-width: 19rem) { .outlook__metric { column-gap: 0.4rem; } }
 /* With room, the bars sit beside the day. */
 @container (min-width: 34rem) { .outlook__day { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
@@ -1316,6 +1358,7 @@ html.ios-app { scroll-padding-top: 60px; }
     .watch-table :is(th, td) { padding-right: 0.35rem; }
 }
 @media (max-width: 379.98px) {
+    .map-hint { display: none; } /* no room beside the Key button */
     .trip-form__or { flex: 1 0 100%; padding: 0; }
     /* The rows are already in order, so the smallest phones drop the rank to fit the total. */
     .watch-table :is(th, td):first-child:not([scope="row"]) { display: none; }

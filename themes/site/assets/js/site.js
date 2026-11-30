@@ -798,6 +798,13 @@
             return;
         }
 
+        // The key covers too much of a small map to start open.
+        var key = document.querySelector('.map-key');
+        var wide = window.matchMedia('(min-width: 992px)');
+        function syncKey() { key.open = wide.matches; }
+        syncKey();
+        wide.addEventListener('change', syncKey);
+
         var points = readJson('mapData') || [];
         // Compare: the chosen resorts are labelled on the map and framed by it.
         var picked = (el.getAttribute('data-fit-slugs') || '').split(',').filter(Boolean);
