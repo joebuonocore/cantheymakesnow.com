@@ -244,7 +244,10 @@ body.screen-root { display: flex; flex-direction: column; }
     .home__now > .screen__map { grid-column: auto; height: auto; min-height: 340px; }
     .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-.directory__groups { columns: 18rem; column-gap: 1.25rem; }
+/* Columns drop the margin of the card at their end, so the space below is the group's own. */
+.directory__groups { columns: 18rem; column-gap: 1.25rem; margin-bottom: 1.25rem; }
+.directory__groups .directory__state:last-child { margin-bottom: 0; }
+.directory > p { margin: 0; }
 .directory__groups .directory__state { break-inside: avoid; }
 .compare-page .split .section-title:first-child { margin-top: 0; }
 .screen__map {
