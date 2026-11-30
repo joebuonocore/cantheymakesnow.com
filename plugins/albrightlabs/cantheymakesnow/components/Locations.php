@@ -46,7 +46,6 @@ class Locations extends ComponentBase
         $this->page['resorts'] = $this->resorts;
 
         $this->page['mapPoints'] = $this->getMapPoints();
-        $this->page['popularResorts'] = $this->popularResorts();
     }
 
     /**
@@ -64,11 +63,11 @@ class Locations extends ComponentBase
     }
 
     /**
-     * The most-checked resorts, for links on the home page.
+     * The most-checked resorts and whether they can make snow now, for the home page.
      */
-    public function popularResorts(int $limit = 12)
+    public function popularResorts(int $limit = 12): array
     {
-        return Resort::isEnabled()->orderByDesc('lookups')->orderBy('name')->limit($limit)->get();
+        return SnowBoard::popular($limit);
     }
 
     /**

@@ -1,0 +1,31 @@
+description = "Title and introduction for the pages with a search (forecast boards, state pages, Will it snow?, the directory), shown beside the search on desktop. Pass board; state pages expect statePage. Hidden while a result is showing."
+==
+<div class="page-head">
+    {% if board == 'snow' %}
+        <h1 class="page-title">Where's it snowing?</h1>
+        <p>New snow at US ski resorts over the next three days, from NOAA's forecast.</p>
+        {% partial 'board-switch' current='snow' %}
+    {% elseif board == 'snowmaking' %}
+        <h1 class="page-title">Where can they make snow?</h1>
+        <p>US ski resorts ranked by how many of the next 48 hours are cold and dry enough to make snow (wet-bulb below {{ (-2)|temp|raw }}) at the base or the summit, from NOAA's hourly forecast. "Great" hours are below {{ (-4)|temp|raw }}.</p>
+        {% partial 'board-switch' current='snowmaking' %}
+    {% elseif board == 'state' %}
+        <h1 class="page-title">{{ statePage.name }} ski resorts: snow and snowmaking forecast</h1>
+        <p>Live from NOAA's hourly forecast for {{ statePage.count == 1 ? 'the resort' : 'all ' ~ statePage.count ~ ' resorts' }} we track in {{ statePage.name }}, at the base and the summit.</p>
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="{{ 'resorts'|page }}">Ski resorts</a> <span aria-hidden="true">›</span> {{ statePage.name }}
+        </nav>
+    {% elseif board == 'willsnow' %}
+        <h1 class="page-title">Will it snow in your town?</h1>
+        <p>Search for any US town, or use your location. You'll get a straight answer from NOAA's forecast: <strong>YES</strong> when at least a tenth of an inch is forecast in the next 3 days (with how much and when), <strong>MAYBE</strong> when only the 7-day outlook mentions snow, and <strong>NO</strong> otherwise.</p>
+        <p>Try
+            {% for town in ['Denver, CO', 'Salt Lake City, UT', 'Minneapolis, MN', 'Buffalo, NY', 'Boston, MA', 'Seattle, WA'] %}
+                <a href="{{ 'will-it-snow'|page }}?{{ {address: town}|url_encode }}" rel="nofollow">{{ town }}</a>{{ not loop.last ? ' ·' }}
+            {% endfor %}
+        </p>
+        <p>Skiing? See <a href="{{ 'snow-forecast'|page }}">where it's snowing</a> and <a href="{{ 'snowmaking-forecast'|page }}">where they can make snow</a> at US ski resorts.</p>
+    {% elseif board == 'directory' %}
+        <h1 class="page-title">Can they make snow? Ski resorts by state</h1>
+        <p>Each resort has its own page with a live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook, all from NOAA's hourly forecast.</p>
+    {% endif %}
+</div>

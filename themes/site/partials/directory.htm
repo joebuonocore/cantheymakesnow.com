@@ -1,16 +1,14 @@
 description = "Resort directory for /resorts: every resort grouped by state, each state linking to its page. Rendered inside the app shell (board='directory')."
 ==
 {% set groups = Locations.resortsByState() %}
-<section class="directory" aria-labelledby="directoryTitle">
-    <h1 class="directory__title" id="directoryTitle">Can they make snow? Ski resorts by state</h1>
-    <p>Each resort has its own page with a live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook, all from NOAA's hourly forecast.</p>
-
+<section class="directory" aria-label="Ski resorts by state">
     <nav class="directory__states" aria-label="States">
         {% for group in groups %}
             <a href="#{{ group.code|lower }}">{{ group.name }}</a>
         {% endfor %}
     </nav>
 
+    <div class="directory__groups">
     {% for group in groups %}
         <section class="directory__state" id="{{ group.code|lower }}" aria-labelledby="state-{{ group.code|lower }}">
             <h2 class="section-title" id="state-{{ group.code|lower }}"><a href="{{ group.url }}">{{ group.name }}</a></h2>
@@ -24,6 +22,8 @@ description = "Resort directory for /resorts: every resort grouped by state, eac
             </ul>
         </section>
     {% endfor %}
+
+    </div>
 
     <p>Don't see yours? Search any US town or ski area above and we'll check its forecast.</p>
 </section>

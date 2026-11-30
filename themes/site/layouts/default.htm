@@ -3,19 +3,30 @@ description = "Default layout"
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
     <head>
+        {# Addresses can hold a private token or a place: never pass them on as the referrer. #}
+        <meta name="referrer" content="strict-origin" />
+        {# No analytics on the emailed links (/alerts/manage/…): their address is the key to the alerts. #}
+        {% if not this.param.action %}
         <script>
             // Analytics only on the live site, so local copies and test runs don't count as visits.
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            // A page's address without the place that was looked up.
+            function publicUrl(href) {
+                var url = new URL(href, location.href);
+                ['lat', 'lon', 'address', 'near'].forEach(function (key) { url.searchParams.delete(key); });
+                return url.href;
+            }
             if (location.hostname === 'cantheymakesnow.com') {
                 var ga = document.createElement('script');
                 ga.async = true;
                 ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-2QX58NHYF6';
                 document.head.appendChild(ga);
                 gtag('js', new Date());
-                gtag('config', 'G-2QX58NHYF6');
+                gtag('config', 'G-2QX58NHYF6', { page_location: publicUrl(location.href) });
             }
         </script>
+        {% endif %}
         <script>
             (function () {
                 // Follow the OS colour scheme; custom.css uses the same media query.
@@ -50,8 +61,8 @@ description = "Default layout"
         <meta name="description" content="{{ this.page.meta_description }}" />
         <meta name="title" content="{{ this.page.meta_title }}" />
         <meta name="author" content="Joe Buonocore" />
-        <meta name="ctms-maps-key" content="{{ env('GOOGLE_MAPS_BROWSER_KEY') ?: env('GOOGLE_MAPS_API_KEY') }}" />
-        <meta name="ctms-map-id" content="{{ env('GOOGLE_MAPS_MAP_ID') ?: 'DEMO_MAP_ID' }}" />
+        <meta name="ctms-maps-key" content="{{ config('services.google_maps.browser_key') }}" />
+        <meta name="ctms-map-id" content="{{ config('services.google_maps.map_id') }}" />
 
         {#
             Canonical: a resort's own page; pages with route parameters only at their base

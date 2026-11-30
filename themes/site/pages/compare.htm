@@ -13,7 +13,7 @@ meta_description = "Compare up to four US ski resorts side by side: whether they
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page compare-page">
-            <h1 class="wide-page__title">Compare ski resorts</h1>
+            <h1 class="page-title">Compare ski resorts</h1>
             <p class="prose">Pick up to four resorts to see them side by side: whether they can make snow now, the next 48 hours, and the week ahead day by day. The page link updates as you pick, so you can share the comparison.</p>
 
             <form class="compare-picker" id="comparePicker" method="get" action="{{ 'compare'|page }}">
@@ -35,10 +35,12 @@ meta_description = "Compare up to four US ski resorts side by side: whether they
             </form>
 
             {% if picked|length %}
+                <div class="split">
                 <section class="screen__map compare-map" aria-label="Map of the resorts being compared">
                     {% partial 'map' fitSlugs=picked|map(r => r.slug) %}
                 </section>
-
+                <div class="split__col">
+                <section class="snow-board">
                 <h2 class="section-title">Now and the next 48 hours</h2>
                 <div class="state-table__scroll">
                     <table class="state-table compare-table">
@@ -49,13 +51,16 @@ meta_description = "Compare up to four US ski resorts side by side: whether they
                             <tr><th scope="row">Can they make snow now?</th>{% for row in picked %}{% set yes = row.tier in ['ideal', 'great', 'marginal'] %}<td>{% if row.fresh %}<span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span>{% else %}<span class="state-table__stale">Not checked recently</span>{% endif %}</td>{% endfor %}</tr>
                             <tr><th scope="row">New snow, next 24 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[24] is not null ? row.totals[24]|snow|raw : 'n/a' }}</td>{% endfor %}</tr>
                             <tr><th scope="row">New snow, next 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[48] is not null ? row.totals[48]|snow|raw : 'n/a' }}</td>{% endfor %}</tr>
-                            <tr><th scope="row">Snowmaking, next 48 h</th>{% for row in picked %}{% set sm = row.snowmaking %}<td>{% if row.fresh and sm.hours is not null %}{{ sm.hours }} h{% if sm.starts and sm.starts != 'now' %} <span class="compare-table__note">from {{ sm.starts }}</span>{% endif %}{% else %}n/a{% endif %}</td>{% endfor %}</tr>
+                            <tr><th scope="row">Snowmaking, next 48 h</th>{% for row in picked %}{% set sm = row.snowmaking %}<td>{% if row.fresh and sm.hours is not null %}{{ sm.hours }} h{% if sm.starts and sm.starts != 'now' %} <span class="compare-table__note compare-table__from">from {{ sm.starts }}</span>{% endif %}{% else %}n/a{% endif %}</td>{% endfor %}</tr>
                             <tr><th scope="row">Coldest wet-bulb, 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.snowmaking.coldestWetBulbC is not null ? row.snowmaking.coldestWetBulbC|temp|raw : 'n/a' }}</td>{% endfor %}</tr>
                         </tbody>
                     </table>
                 </div>
 
+                </section>
+
                 {% if compare.days|length %}
+                    <section class="snow-board">
                     <h2 class="section-title">Next 7 days</h2>
                     <p class="state-table__note">New snow, then hours cold enough to make snow (base or summit). The best resort each day is highlighted.</p>
                     <div class="state-table__scroll">
@@ -76,9 +81,22 @@ meta_description = "Compare up to four US ski resorts side by side: whether they
                             </tbody>
                         </table>
                     </div>
+                    </section>
                 {% endif %}
+                </div>
+                </div>
             {% else %}
-                <p class="prose">Choose resorts above, or try <a href="{{ 'compare'|page }}?r=stowe-mountain-resort,killington-resort,jay-peak-resort">Stowe vs Killington vs Jay Peak</a> or <a href="{{ 'compare'|page }}?r=vail,breckenridge,keystone,arapahoe-basin">Vail, Breckenridge, Keystone and Arapahoe Basin</a>.</p>
+                <h2 class="section-title">Choose resorts above, or start with one of these</h2>
+                <ul class="tiles">
+                    {% for c in [
+                        { name: 'Stowe vs Killington vs Jay Peak', place: 'Vermont', r: 'stowe-mountain-resort,killington-resort,jay-peak-resort' },
+                        { name: 'Vail, Breckenridge, Keystone and Arapahoe Basin', place: 'Colorado', r: 'vail,breckenridge,keystone,arapahoe-basin' },
+                        { name: 'Alta, Snowbird, Brighton and Solitude', place: 'Utah', r: 'alta,snowbird,brighton,solitude' },
+                        { name: 'Hunter vs Windham vs Belleayre', place: 'New York', r: 'hunter-mountain,windham-mountain,belleayre-mountain' }
+                    ] %}
+                        <li><a href="{{ 'compare'|page }}?r={{ c.r }}"><span class="tiles__name">{{ c.name }} <span class="tiles__place">{{ c.place }}</span></span></a></li>
+                    {% endfor %}
+                </ul>
             {% endif %}
         </div>
     </section>

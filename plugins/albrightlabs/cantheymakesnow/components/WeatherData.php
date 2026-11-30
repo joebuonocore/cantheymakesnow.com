@@ -78,8 +78,13 @@ class WeatherData extends ComponentBase
         $result = $this->runLookup(get('address'), get('lat'), get('lon'), $slug ?: get('resort'));
 
         if ($slug && !$result) {
-            $this->controller->setStatusCode(404);
-            return $this->controller->run('404');
+            if ($this->page['lookupError']['code'] === 'resort_not_found') {
+                $this->controller->setStatusCode(404);
+                return $this->controller->run('404');
+            }
+            // NOAA is down, not the page: a 404 here would drop resorts from search results.
+            $this->controller->setStatusCode(503);
+            $this->controller->setResponseHeader('Retry-After', '600');
         }
     }
 
@@ -144,15 +149,15 @@ class WeatherData extends ComponentBase
             $this->page['shareImage'] = ShareImage::available() ? url('share.png') . '?' . http_build_query($result['query'] + ['mode' => 'snow']) : null;
         }
 
-        $report['resort'] ? $this->recordResortLookup($report['resort'], $result) : $this->recordLookup($result);
+        // An out-of-date or partial forecast (NOAA trouble) mustn't be stored as just checked.
+        if (!$result['degraded']) {
+            $report['resort'] ? $this->recordResortLookup($report['resort'], $result) : $this->recordLookup($result);
+        }
         $this->page['season'] = $report['resort'] && !$this->snowFirst() ? SeasonHistory::forResort($report['resort']) : null;
 
         return $result;
     }
 
-    /**
-     * schema.org data for a resort page: the ski resort and its breadcrumb trail.
-     */
     /**
      * A state's page: its resorts ranked and listed (theme partial
      * state-board), with its own title, description, canonical and
@@ -189,6 +194,9 @@ class WeatherData extends ComponentBase
         ];
     }
 
+    /**
+     * schema.org data for a resort page: the ski resort and its breadcrumb trail.
+     */
     protected function structuredData(array $result): ?array
     {
         if (empty($result['resort'])) {

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AlertRules;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaAlerts;
+use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
@@ -62,34 +63,38 @@ class SendAlerts extends Command
 
         $stats = ['at' => $now->toIso8601String(), 'resorts' => 0, 'subscriptions' => $subscriptions->count(), 'alerts' => 0, 'emails' => 0, 'errors' => 0, 'quiet' => 0];
         $bySubscriber = [];
-        $report = new SnowReport();
+        $report = new SnowReport(null, new NoaaClient(false));
 
         foreach ($subscriptions->groupBy('resort_id') as $resortSubscriptions) {
             $resort = $resortSubscriptions->first()->resort;
             $stats['resorts']++;
 
-            // The full resort lookup, so base and summit are both checked.
-            $lookup = $report->resolve(null, null, null, $resort->slug);
-            if (!$lookup || isset($lookup['error'])) {
-                $this->warn("{$resort->slug}: " . ($lookup['error'] ?? 'no result'));
-                $stats['errors']++;
-                continue;
-            }
-            $result = $lookup['result'];
-            $this->recordConditions($resort, $result, $now, $dryRun);
-
-            $timeZone = $result['timeZone'];
-            if (!$force && $this->rules->isQuietHours($now, $timeZone)) {
-                $stats['quiet']++;
-                continue;
-            }
-
-            foreach ($resortSubscriptions as $subscription) {
-                $hit = $this->evaluate($subscription, $result, $now, $force);
-                if ($hit) {
-                    $bySubscriber[$subscription->subscriber_id][] = $hit + ['subscription' => $subscription, 'resort' => $resort, 'timeZone' => $timeZone];
-                    $stats['alerts']++;
+            try {
+                // The full resort lookup, so base and summit are both checked.
+                $lookup = $report->resolve(null, null, null, $resort->slug);
+                if (!$lookup || isset($lookup['error'])) {
+                    $this->warn("{$resort->slug}: " . ($lookup['error'] ?? 'no result'));
+                    $stats['errors']++;
+                    continue;
                 }
+                $result = $lookup['result'];
+                $this->recordConditions($resort, $result, $now, $dryRun);
+
+                $timeZone = $result['timeZone'];
+                if (!$force && $this->rules->isQuietHours($now, $timeZone)) {
+                    $stats['quiet']++;
+                    continue;
+                }
+
+                foreach ($resortSubscriptions as $subscription) {
+                    $hit = $this->evaluate($subscription, $result, $now, $force);
+                    if ($hit) {
+                        $bySubscriber[$subscription->subscriber_id][] = $hit + ['subscription' => $subscription, 'resort' => $resort, 'timeZone' => $timeZone];
+                        $stats['alerts']++;
+                    }
+                }
+            } catch (\Throwable $e) {
+                $this->logFailure("resort {$resort->slug}", $e, $stats);
             }
         }
 
@@ -100,12 +105,12 @@ class SendAlerts extends Command
 
         foreach ($bySubscriber as $hits) {
             $subscriber = $hits[0]['subscription']->subscriber;
-            $email = $this->compose($subscriber, $hits, $now);
-            $this->line(($dryRun ? '[dry run] ' : '') . "{$subscriber->email}: {$email['subject']}");
-            if ($dryRun) {
-                continue;
-            }
             try {
+                $email = $this->compose($subscriber, $hits, $now);
+                $this->line(($dryRun ? '[dry run] ' : '') . "{$subscriber->email}: {$email['subject']}");
+                if ($dryRun) {
+                    continue;
+                }
                 $this->send($subscriber, $email);
                 $this->record($subscriber, $hits, $now);
                 $stats['emails']++;
@@ -123,6 +128,16 @@ class SendAlerts extends Command
             Log::info($summary);
         }
         return 0;
+    }
+
+    /**
+     * One resort or area failing is logged and skipped, so everyone else still gets theirs.
+     */
+    protected function logFailure(string $what, \Throwable $e, array &$stats): void
+    {
+        $stats['errors']++;
+        $this->error("{$what}: {$e->getMessage()}");
+        Log::error("Alerts: {$what} failed", ['exception' => $e]);
     }
 
     /**
@@ -155,31 +170,35 @@ class SendAlerts extends Command
         ])->all();
 
         foreach ($areas as $sub) {
-            $storms = AreaAlerts::storms((float) $sub->area_lat, (float) $sub->area_lon, (int) $sub->area_radius_mi, $resorts, $now);
-            $powder = $this->rules->powderAlert(
-                $storms,
-                (int) $sub->powder_threshold_in,
-                $force ? null : $sub->last_powder_start,
-                $force ? null : $sub->last_powder_end,
-                $force || $sub->last_powder_in === null ? null : (float) $sub->last_powder_in,
-                $force ? null : $sub->last_powder_sent_at,
-                $now
-            );
-            if (!$powder) {
-                continue;
+            try {
+                $storms = AreaAlerts::storms((float) $sub->area_lat, (float) $sub->area_lon, (int) $sub->area_radius_mi, $resorts, $now);
+                $powder = $this->rules->powderAlert(
+                    $storms,
+                    (int) $sub->powder_threshold_in,
+                    $force ? null : $sub->last_powder_start,
+                    $force ? null : $sub->last_powder_end,
+                    $force || $sub->last_powder_in === null ? null : (float) $sub->last_powder_in,
+                    $force ? null : $sub->last_powder_sent_at,
+                    $now
+                );
+                if (!$powder) {
+                    continue;
+                }
+                $timeZone = $powder['storm']['resort']['timeZone'];
+                if (!$force && $this->rules->isQuietHours($now, $timeZone)) {
+                    $stats['quiet']++;
+                    continue;
+                }
+                $bySubscriber[$sub->subscriber_id][] = [
+                    'powder' => $powder,
+                    'area' => AreaAlerts::qualifying($storms, (int) $sub->powder_threshold_in, $now),
+                    'subscription' => $sub,
+                    'timeZone' => $timeZone,
+                ];
+                $stats['alerts']++;
+            } catch (\Throwable $e) {
+                $this->logFailure("area alert {$sub->id}", $e, $stats);
             }
-            $timeZone = $powder['storm']['resort']['timeZone'];
-            if (!$force && $this->rules->isQuietHours($now, $timeZone)) {
-                $stats['quiet']++;
-                continue;
-            }
-            $bySubscriber[$sub->subscriber_id][] = [
-                'powder' => $powder,
-                'area' => AreaAlerts::qualifying($storms, (int) $sub->powder_threshold_in, $now),
-                'subscription' => $sub,
-                'timeZone' => $timeZone,
-            ];
-            $stats['alerts']++;
         }
     }
 

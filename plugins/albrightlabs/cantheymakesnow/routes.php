@@ -5,6 +5,7 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\IndexNow;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ShareImage;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Throttle;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
@@ -21,7 +22,8 @@ Route::get('share.png', function () {
         abort(404);
     }
 
-    $input = array_filter(request()->only(['address', 'lat', 'lon', 'resort']), 'is_string');
+    // Only what decides the result, so extra parameters can't force new images.
+    $input = SnowReport::canonicalInput(request()->only(['address', 'lat', 'lon', 'resort']));
     // mode=snow draws the "Will it snow?" card for that page's results.
     $snowMode = request('mode') === 'snow' && $input;
     $cacheKey = 'share-png:' . md5(json_encode($input) . ($snowMode ? ':snow' : ''));
@@ -31,6 +33,9 @@ Route::get('share.png', function () {
         if (!$input) {
             $png = (new ShareImage())->renderDefault();
         } else {
+            if (!Throttle::attempt('share')) {
+                abort(429);
+            }
             $report = (new SnowReport())->resolve($input['address'] ?? null, $input['lat'] ?? null, $input['lon'] ?? null, $input['resort'] ?? null);
             if (($report['error'] ?? null) === 'rate_limited') {
                 abort(429);
@@ -55,27 +60,19 @@ Route::get('share.png', function () {
 });
 
 /**
- * Alert confirmation link (signed, from the confirm email). Confirms the
- * subscription and its subscriber, then shows the manage page.
+ * Alert confirmation. The emailed, signed link opens the alerts page, whose
+ * button posts back to the same URL: email scanners open links, but don't
+ * press buttons. The signature stands in for a CSRF token.
  */
-Route::get('alerts/confirm/{subscription}', function ($id) {
-    if (!request()->hasValidSignature(false)) {
-        return redirect('alerts?expired=1');
-    }
-    $subscription = Subscription::with(['subscriber', 'resort'])->find($id);
+Route::post('alerts/confirm/{subscription}', function ($id) {
+    $subscription = request()->hasValidSignature(false) ? Subscription::with(['subscriber', 'resort'])->find($id) : null;
     if (!$subscription) {
         return redirect('alerts?expired=1');
     }
-
-    $subscription->confirmed_at = $subscription->confirmed_at ?: now();
-    $subscription->save();
-    $subscriber = $subscription->subscriber;
-    $subscriber->confirmed_at = $subscriber->confirmed_at ?: now();
-    $subscriber->unsubscribed_at = null;
-    $subscriber->save();
+    $subscription->confirm();
 
     $confirmed = $subscription->resort ? $subscription->resort->slug : 'area-' . $subscription->id;
-    return redirect('alerts/manage/' . $subscriber->token . '?' . http_build_query(['confirmed' => $confirmed]));
+    return redirect('alerts/manage/' . $subscription->subscriber->token . '?' . http_build_query(['confirmed' => $confirmed]));
 })->name('ctms.alerts.confirm');
 
 /**

@@ -7,15 +7,13 @@ meta_description = "We're sorry, but something went wrong and the page cannot be
 ==
 <main class="screen screen--page">
     <section class="screen__content page-width">
-        <div class="result">
-            <div class="hero-answer">
-                <h1 class="hero-answer__question">Something went wrong</h1>
-                <div class="hero-answer__headline" data-answer="no">Oops</div>
-                <p class="hero-answer__inputs">Sorry, the page couldn't be displayed. Please try again in a moment.</p>
-                <div class="hero-answer__actions">
-                    <a href="{{ 'home'|page }}" class="btn btn-primary">Check a location</a>
-                </div>
-            </div>
+        <div class="message-page">
+            <h1 class="page-title">Something went wrong</h1>
+            <p>Sorry, the page couldn't be displayed. Please try again in a moment.</p>
+            <p class="message-page__actions">
+                <a href="{{ 'home'|page }}" class="btn btn-primary">Check a location</a>
+                <a href="{{ 'resorts'|page }}" class="btn btn-outline-secondary">Browse ski resorts</a>
+            </p>
         </div>
     </section>
 

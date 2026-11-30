@@ -12,7 +12,7 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page trip-page">
-            <h1 class="wide-page__title">Ski trip planner</h1>
+            <h1 class="page-title">Ski trip planner</h1>
             <p class="prose">Pick the days you can ski and where you're coming from. We'll rank the resorts in range by new snow, then by hours cold enough to make snow, from NOAA's forecast for the week ahead.</p>
 
             <form class="trip-form" id="tripForm" method="get" action="{{ 'trip-planner'|page }}">
@@ -21,7 +21,7 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
                     <div class="trip-form__row">
                         <label>Near
                             <span class="input-group">
-                                <button type="button" class="btn btn-outline-secondary" data-trip-locate title="Use my location" aria-label="Use my location">📍</button>
+                                <button type="button" class="btn btn-outline-secondary" data-trip-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
                                 <input type="text" name="near" class="form-control" placeholder="Town, state or ski resort" value="{{ q.near }}" maxlength="120">
                             </span>
                         </label>
@@ -59,9 +59,11 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
             {% elseif plan.area %}
                 <h2 class="section-title trip-results__title">Best bets {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }}</h2>
                 {% if plan.results|length %}
+                    <div class="split">
                     <section class="screen__map compare-map trip-map" aria-label="Map of the resorts in range">
                         {% partial 'map' numbered=true fitSlugs=plan.results|slice(0, 5)|map(r => r.slug) inRange=plan.results|map(r => r.slug) center=(plan.area.state is defined ? null : plan.area) fitState=(plan.area.state is defined ? plan.area.state : null) %}
                     </section>
+                    <div class="snow-board">
                     <ol class="snow-board__list trip-results">
                         {% for r in plan.results %}
                             <li class="snow-board__row">
@@ -77,9 +79,18 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
                         {% endfor %}
                     </ol>
                     <p class="snow-board__meta">Ranked by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. From NOAA's forecast, which gets less certain further out.</p>
+                    </div>
+                    </div>
                 {% else %}
                     <p class="prose">No resorts we track are {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }}, or their forecast hasn't updated in the last few hours. Try a wider distance or another state.</p>
                 {% endif %}
+            {% else %}
+                <h2 class="section-title trip-results__title">Or start with a state</h2>
+                <ul class="tiles">
+                    {% for g in plan.states|sort((a, b) => b.resorts|length <=> a.resorts|length)|slice(0, 8) %}
+                        <li><a href="{{ 'trip-planner'|page }}?state={{ g.code }}" rel="nofollow"><span class="tiles__name">{{ g.name }}</span> <span>{{ g.resorts|length }} resorts</span></a></li>
+                    {% endfor %}
+                </ul>
             {% endif %}
         </div>
     </section>

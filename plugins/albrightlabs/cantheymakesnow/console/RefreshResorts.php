@@ -3,6 +3,7 @@
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Models\ResortHour;
@@ -51,22 +52,29 @@ class RefreshResorts extends Command
             return 0;
         }
 
-        $report = new SnowReport();
+        $report = new SnowReport(null, new NoaaClient(false));
         $refreshed = 0;
         $errors = 0;
         foreach ($resorts as $i => $resort) {
             if ($i > 0) {
                 usleep(self::PAUSE_MICROSECONDS);
             }
-            $lookup = $report->resolve(null, null, null, $resort->slug);
-            if (!$lookup || isset($lookup['error'])) {
+            // Oldest first, so without this one bad forecast would block every run at the same resort.
+            try {
+                $lookup = $report->resolve(null, null, null, $resort->slug);
+                if (!$lookup || isset($lookup['error'])) {
+                    $errors++;
+                    $this->warn("{$resort->slug}: " . ($lookup['error'] ?? 'no result'));
+                    continue;
+                }
+                $resort->newQuery()->whereKey($resort->getKey())->update(Resort::conditionsFrom($lookup['result']) + ['last_checked_at' => Carbon::now()]);
+                ResortHour::logFrom($resort->id, $lookup['result']);
+                $refreshed++;
+            } catch (\Throwable $e) {
                 $errors++;
-                $this->warn("{$resort->slug}: " . ($lookup['error'] ?? 'no result'));
-                continue;
+                $this->error("{$resort->slug}: {$e->getMessage()}");
+                Log::error('Resort refresh failed', ['resort' => $resort->slug, 'exception' => $e]);
             }
-            $resort->newQuery()->whereKey($resort->getKey())->update(Resort::conditionsFrom($lookup['result']) + ['last_checked_at' => Carbon::now()]);
-            ResortHour::logFrom($resort->id, $lookup['result']);
-            $refreshed++;
         }
 
         $summary = "Refreshed {$refreshed} resorts, {$errors} errors";

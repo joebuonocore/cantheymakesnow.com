@@ -1,19 +1,26 @@
-description = "The app: search, saved places, result, an optional section below the result, then the footer, beside the map (content, map, footer on phones). The home page (guide=true) opens with the hero heading. Shared by the home, resort, state and forecast pages. Pass guide=true for the home page guide, or board='snow' (new snow list; map opens in snow mode), 'snowmaking' (snowmaking list) or 'state' (a state page; expects statePage), or 'willsnow' (the Will it snow? page intro), or 'directory' (the /resorts list)."
+description = "The app: search, saved places, result, an optional section below the result, and a map card, then the footer. On desktop the map sits beside the lists (.split) and in the home guide; on resort pages and the directory it comes last. The home page (guide=true) opens with the hero heading. Shared by the home, resort, state and forecast pages. Pass guide=true for the home page guide, or board='snow' (new snow list; map opens in snow mode), 'snowmaking' (snowmaking list) or 'state' (a state page; expects statePage), or 'willsnow' (the Will it snow? page), or 'directory' (the /resorts list)."
 ==
 <script type="application/json" id="resortData">{{ resorts|json_encode|raw }}</script>
 {% partial 'wx-icons' %}
 
-<main class="screen">
-    <div class="screen__panel">
-
-        <section class="screen__content">
-            {% if guide %}{% partial 'header' %}{% endif %}
+{% set beside = board in ['snow', 'snowmaking', 'state'] %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="app-page{{ guide ? ' app-page--home' }}">
+            <div class="lookup{{ board ? ' lookup--head' }}">
+            {% if guide %}
+                {% set smBoard = Locations.snowmakingBoard() %}
+                {% partial 'header' smBoard=smBoard %}
+            {% elseif board %}
+                {% partial 'page-head' board=board %}
+            {% endif %}
+            <div class="lookup__search">
 
             <form id="lookupForm" action="{{ board == 'willsnow' ? 'will-it-snow'|page : 'home'|page }}" method="get" class="hero-form" autocomplete="off">
                 <label class="visually-hidden" for="address">City, state or ski resort</label>
                 <div class="search">
                     <div class="input-group">
-                        <button type="button" id="useMyLocation" class="btn btn-outline-secondary" title="Use my current location" aria-label="Use my current location">📍</button>
+                        <button type="button" id="useMyLocation" class="btn btn-outline-secondary" title="Use my current location" aria-label="Use my current location">{% partial 'icon' name='locate' %}</button>
                         <input type="text" name="address" id="address" placeholder="City, state or ski resort" class="form-control" value="{{ query }}"
                             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" spellcheck="false">
                         <button type="submit" id="lookupSubmit" class="btn btn-primary">Check</button>
@@ -36,24 +43,31 @@ description = "The app: search, saved places, result, an optional section below 
             <p id="formNotice" class="hero-alert" role="alert" hidden></p>
 
             <div id="savedPlaces" class="saved" aria-label="Saved and recent places" hidden></div>
+            </div>
+            </div>
 
             <div id="result" class="result" aria-live="polite">
                 {% partial 'result' %}
             </div>
 
-            {% if guide %}{% partial 'home-guide' %}{% endif %}
-            {% if board == 'snow' %}{% partial 'snow-board' %}{% endif %}
-            {% if board == 'snowmaking' %}{% partial 'snowmaking-board' %}{% endif %}
-            {% if board == 'state' %}{% partial 'state-board' %}{% endif %}
-            {% if board == 'willsnow' %}{% partial 'will-it-snow-intro' %}{% endif %}
+            {% if guide %}{% partial 'home-guide' smBoard=smBoard %}{% endif %}
             {% if board == 'directory' %}{% partial 'directory' %}{% endif %}
-        </section>
-
-        {% partial 'footer' %}
-    </div>
-
-    <section class="screen__map">
-        {% partial 'map' mapMode=(board == 'snow' ? 'snow' : 'tiers') fitState=(board == 'state' ? statePage.code : null) %}
+            {% if beside %}
+                <div class="split">
+                    <section class="screen__map compare-map" aria-label="Map">
+                        {% partial 'map' mapMode=(board == 'snow' ? 'snow' : 'tiers') fitState=(board == 'state' ? statePage.code : null) %}
+                    </section>
+                    {% if board == 'snow' %}{% partial 'snow-board' %}{% endif %}
+                    {% if board == 'snowmaking' %}{% partial 'snowmaking-board' %}{% endif %}
+                    {% if board == 'state' %}{% partial 'state-board' %}{% endif %}
+                </div>
+            {% elseif not guide %}
+                <section class="screen__map compare-map" aria-label="Map">
+                    {% partial 'map' mapMode='tiers' %}
+                </section>
+            {% endif %}
+        </div>
     </section>
 
+    {% partial 'footer' %}
 </main>

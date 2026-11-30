@@ -14,6 +14,18 @@ return [
     |
     */
 
+    // Read through config(), never env(), outside this file: env() is empty once config is cached.
+    'google_maps' => [
+        'server_key' => env('GOOGLE_MAPS_SERVER_KEY') ?: env('GOOGLE_MAPS_API_KEY'),
+        'browser_key' => env('GOOGLE_MAPS_BROWSER_KEY') ?: env('GOOGLE_MAPS_API_KEY'),
+        'map_id' => env('GOOGLE_MAPS_MAP_ID') ?: 'DEMO_MAP_ID',
+    ],
+
+    'ctms' => [
+        'client_ip_header' => env('CLIENT_IP_HEADER'),
+        'og_font_path' => env('OG_FONT_PATH'),
+    ],
+
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),

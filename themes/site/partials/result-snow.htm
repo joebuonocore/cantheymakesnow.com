@@ -8,7 +8,9 @@ description = "Will it snow? result (WeatherData mode = snow): YES / MAYBE / NO 
 {% if sa.answer == 'yes' %}{% partial 'snow' %}{% endif %}
 
 <div class="hero-answer" data-share-url="{{ result.shareUrl }}" data-place="{{ result.place }}"
-    data-pin-lat="{{ result.pinLat }}" data-pin-lng="{{ result.pinLon }}" data-tier="{{ answer.tier }}"{% if result.resort %} data-resort="{{ result.resort.name }}"{% endif %}>
+    data-pin-lat="{{ result.pinLat }}" data-pin-lng="{{ result.pinLon }}" data-tier="{{ answer.tier }}"{% if result.resort %} data-resort="{{ result.resort.name }}" data-slug="{{ result.resort.slug }}"{% endif %}>
+    <div class="split split--answer">
+    <div class="split__col">
     <h2 class="hero-answer__question">Will it snow {{ result.resort ? 'at' : 'in' }} {{ result.place }}?</h2>
     <div class="hero-answer__headline" data-answer="{{ sa.answer == 'no' ? 'no' : 'yes' }}">{{ sa.answer|upper }}</div>
     <p class="hero-answer__meta">
@@ -22,16 +24,20 @@ description = "Will it snow? result (WeatherData mode = snow): YES / MAYBE / NO 
     </p>
 
     <div class="hero-answer__actions">
-        <button type="button" class="btn btn-sm btn-outline-secondary" data-action="favorite" aria-pressed="false">☆ Save</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-action="favorite" aria-pressed="false">{% partial 'icon' name='star' %}<span>Save</span></button>
         <button type="button" class="btn btn-sm btn-outline-secondary" data-action="share">Share</button>
         {% if result.resort %}
-            <button type="button" class="btn btn-sm btn-outline-secondary" data-action="alerts" aria-expanded="false" aria-controls="alertsForm">🔔 Get alerts</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-action="alerts" aria-expanded="false" aria-controls="alertsForm">{% partial 'icon' name='bell' %}Get alerts</button>
         {% endif %}
     </div>
     {% if result.resort %}{% partial 'alerts-form' %}{% endif %}
-
+    </div>
     {% if result.snow %}{% partial 'snowfall' snow=result.snow atBase=multi %}{% endif %}
+    </div>
+
+    <div class="split split--outlook">
     {% if result.outlook %}{% partial 'outlook' outlook=result.outlook %}{% endif %}
+    <div class="split__col">
     {% if result.conditions %}{% partial 'conditions' atBase=multi %}{% endif %}
 
     <section class="snowmaking-more" aria-labelledby="snowmakingMoreTitle">
@@ -39,6 +45,8 @@ description = "Will it snow? result (WeatherData mode = snow): YES / MAYBE / NO 
         <p class="hero-answer__window">{{ multi ? zones[answer.zone].windows.text : result.windows.text }}</p>
         <p><a href="{{ result.resort ? result.resort.url : ('home'|page) ~ '?' ~ {address: result.place}|url_encode }}">See the full snowmaking forecast →</a></p>
     </section>
+    </div>
+    </div>
 
     <p class="hero-answer__source">
         Forecast for {{ now.timeLabel }}

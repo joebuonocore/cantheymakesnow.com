@@ -113,6 +113,20 @@ class SnowBoard
             ->all();
     }
 
+    /**
+     * The most-checked resorts, as rows with 'fresh' like stateResorts().
+     */
+    public static function popular(int $limit, ?Carbon $now = null): array
+    {
+        $now = $now ?: Carbon::now('UTC');
+        $cutoff = $now->copy()->subHours(self::FRESH_HOURS)->timestamp;
+        return Resort::isEnabled()->orderByDesc('lookups')->orderBy('name')->limit($limit)->get()
+            ->map(fn (Resort $resort) => self::row(self::attributes($resort), $now) + [
+                'fresh' => $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff,
+            ])
+            ->all();
+    }
+
     protected static function board(?Carbon $now, ?string $state, callable $rank): array
     {
         $now = $now ?: Carbon::now('UTC');

@@ -29,7 +29,7 @@ class ShareImage
 
     public static function fontPath(): ?string
     {
-        $path = env('OG_FONT_PATH') ?: plugins_path('albrightlabs/cantheymakesnow/assets/fonts/share.ttf');
+        $path = config('services.ctms.og_font_path') ?: plugins_path('albrightlabs/cantheymakesnow/assets/fonts/share.ttf');
         return is_file($path) ? $path : null;
     }
 

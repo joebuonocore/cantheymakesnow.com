@@ -1,6 +1,16 @@
-description = "Home page hero: the site's name as the page heading, and the tagline. (The header bar on every page is site-header.)"
+description = "Home page hero: the site's name as the heading, its live answer, and the tagline. Expects smBoard (Locations.snowmakingBoard()). (The header bar on every page is site-header.)"
 ==
+{% set makingNow = smBoard.rows|filter(r => r.tier in ['ideal', 'great', 'marginal'])|length %}
 <div class="hero-brand">
     <h1 class="hero-brand__name">Can they make snow?</h1>
-    <p class="hero-tagline">A live wet-bulb check. Can snowmakers run where you are, and when?</p>
+    {% if smBoard.checked %}
+        <p class="hero-brand__now">
+            {% if makingNow %}
+                <strong>Yes</strong>, right now at {{ makingNow }} of {{ smBoard.checked }} ski resorts.
+            {% else %}
+                <strong>Not right now</strong> at any of {{ smBoard.checked }} ski resorts.
+            {% endif %}
+        </p>
+    {% endif %}
+    <p class="hero-tagline">Snow and snowmaking forecasts for US ski resorts.</p>
 </div>

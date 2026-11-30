@@ -25,7 +25,7 @@ For ski resorts, visitors can sign up for **email alerts**: snowmaking windows (
   - Backend: **Locations** menu, with lookup locations, the curated **Resorts** list (seeded from `updates/seeds/resorts.json`; base-area coordinates are approximate, so correct them here) and **Alert subscribers**
 - `themes/site`: `pages/home.htm`, `pages/alerts.htm`, `pages/privacy.htm`, partials `result`, `gauge`, `forecast`, `conditions`, `snowfall`, `outlook`, `alerts-form`, `alerts-manage`, `map`, and `assets/js/site.js` (no build step)
 
-Run the unit tests with `php vendor/bin/phpunit -c plugins/albrightlabs/cantheymakesnow/phpunit.xml`.
+Run the tests with `php artisan plugin:test AlbrightLabs.CanTheyMakeSnow` (they use an in-memory database and cache, and a fake NOAA).
 
 # Installation Guide
 
@@ -105,6 +105,9 @@ Address lookups are limited to 20 geocodes per visitor per minute and map/coordi
 ```ini
 CLIENT_IP_HEADER=CF-Connecting-IP
 ```
+
+### When NOAA is down
+Pages fall back to the last saved NOAA data for up to 6 hours past its normal life, without recording it as a new check. With nothing saved, resort pages answer 503 (never 404, which would drop them from search results). The scheduled jobs use only current forecasts, and skip a resort that fails.
 
 ### Links, robots and sitemap
 `robots.txt` and `favicon.ico` are static files in the web root (nginx answers those names itself); `sitemap.xml` (home plus every enabled resort) is served by the plugin. Absolute links (share URLs, `og:image`, the sitemap) are built from the request, so in production set `APP_URL=https://cantheymakesnow.com` and `LINK_POLICY=force`.

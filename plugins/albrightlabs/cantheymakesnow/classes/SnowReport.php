@@ -89,8 +89,9 @@ class SnowReport
             if (!Throttle::attempt('lookup')) {
                 return ['error' => 'rate_limited'];
             }
-            // Three decimals (~100m) is plenty for a forecast grid and keeps share URLs tidy.
-            $query = ['lat' => round((float) $lat, 3), 'lon' => round((float) $lon, 3)];
+            // Two decimals (about a mile): the forecast already uses that, and the URL shouldn't pinpoint anyone.
+            [$lat, $lon] = [round((float) $lat, 2), round((float) $lon, 2)];
+            $query = ['lat' => $lat, 'lon' => $lon];
         }
 
         $result = $this->build((float) $lat, (float) $lon, (bool) $resort);
@@ -136,16 +137,38 @@ class SnowReport
             unset($result['zones'][$key]['seriesLong']);
         }
 
+        $result['degraded'] = $this->noaa->degraded;
         $result['query'] = $query;
         $result['shareUrl'] = $resort ? $resort->url : rtrim(url('/'), '/') . '/?' . http_build_query($query);
 
         return ['result' => $result, 'resort' => $resort, 'query' => $query, 'address' => $address];
     }
 
+    /**
+     * The part of a request that decides its result (in resolve()'s order),
+     * tidied so equivalent requests share one cache key.
+     */
+    public static function canonicalInput(array $input): array
+    {
+        $text = fn ($key) => is_string($input[$key] ?? null) ? strtolower(trim(preg_replace('/\s+/', ' ', $input[$key]))) : '';
+
+        if ($text('resort') !== '') {
+            return ['resort' => $text('resort')];
+        }
+        if ($text('address') !== '') {
+            return ['address' => $text('address')];
+        }
+        if (is_numeric($text('lat')) && is_numeric($text('lon'))) {
+            return ['lat' => round((float) $text('lat'), 2), 'lon' => round((float) $text('lon'), 2)];
+        }
+        return [];
+    }
+
     public static function errorMessage(string $code): string
     {
         return self::ERRORS[$code] ?? self::ERRORS['weather_unavailable'];
     }
+
     /**
      * Find an enabled resort whose name (optionally followed by its state) matches exactly.
      */
@@ -421,10 +444,7 @@ class SnowReport
             'tier' => $this->weather->snowmakingTier($observation['wetBulbC'])['tier'],
         ];
     }
-    /**
-     * Search-result title for a resort page: stable, so it doesn't flip
-     * between YES and NO, and says what the page offers.
-     */
+
     /**
      * WeatherService::snowAnswer() plus when its storm falls, in local time.
      */
@@ -464,6 +484,10 @@ class SnowReport
         return "{$result['place']}: no snow in NOAA's 7-day forecast.";
     }
 
+    /**
+     * Search-result title for a resort page: stable, so it doesn't flip
+     * between YES and NO, and says what the page offers.
+     */
     public function pageTitle(array $result): string
     {
         if (empty($result['resort'])) {
@@ -534,7 +558,7 @@ class SnowReport
             return $cached;
         }
 
-        $apiKey = env('GOOGLE_MAPS_SERVER_KEY') ?: env('GOOGLE_MAPS_API_KEY');
+        $apiKey = config('services.google_maps.server_key');
 
         if (!$apiKey) {
             return ['error' => 'not_configured'];

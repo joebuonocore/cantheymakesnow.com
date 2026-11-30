@@ -132,30 +132,14 @@ body {
 }
 
 /* --- Frame: the header bar, then the page filling the rest of the screen ---
- * Every page shares the same side gutter. Pages without a map, the header's
- * contents and the footer sit in one centred column up to --page-max; map
- * pages run the map edge to edge. */
+ * Every page shares the same side gutter. The header's contents, the page and
+ * the footer sit in one centred column up to --page-max. */
 :root { --gutter: clamp(1.5rem, 3vw, 3rem); --page-max: 1440px; --header-h: 56px; }
 html, body.screen-root { height: 100%; margin: 0; overflow: hidden; }
 body.screen-root { display: flex; flex-direction: column; }
 .page-width { width: 100%; max-width: calc(var(--page-max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 
-/* Map pages: the left panel (content, then the footer) scrolls beside the map. */
-.screen {
-    flex: 1 1 auto;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    grid-template-areas: "panel map";
-}
-.screen__panel {
-    grid-area: panel;
-    overflow-y: auto;
-    position: relative; /* keeps visually-hidden text inside the scroller */
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-}
+.screen { flex: 1 1 auto; min-height: 0; }
 .screen__content {
     padding: var(--gutter);
     display: flex;
@@ -163,22 +147,117 @@ body.screen-root { display: flex; flex-direction: column; }
     gap: 1.25rem;
     flex: 1 0 auto;
 }
+/* Search, answer and lists (app partial). The search keeps a usable width; the rest fills the page. */
+.app-page { width: 100%; display: flex; flex-direction: column; gap: 1.25rem; }
+/* The negative margin trims the blank space above the capitals, so every page starts
+   on the same line below the header, whether with a title, a search or a card. */
+.page-title, .hero-brand__name { margin: -0.16em 0 0; }
+.page-title { margin-bottom: 0.6rem; font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.page-title + p, .page-head p { max-width: 70ch; color: var(--text-muted); text-wrap: pretty; }
+/* The title sits beside the search, on the same columns as the page below. Without a
+   title (or once there's a result, which takes its place) the recent places do. */
+.lookup, .lookup__search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem 1.25rem; }
+.lookup__search { align-content: start; }
+.lookup .search :is(.form-control, .btn) { min-height: 3rem; }
+.page-head p { margin: 0 0 0.4rem; }
+.page-head p:last-child { margin-bottom: 0; }
+.app-page:has(#result .hero-answer) :is(.page-head, .hero-brand) { display: none; }
+@media (min-width: 992px) {
+    .lookup--head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+    .app-page:has(#result .hero-answer) .lookup--head { grid-template-columns: minmax(0, 1fr); }
+    .lookup:not(.lookup--head, .app-page--home *) .lookup__search,
+    .app-page:not(.app-page--home):has(#result .hero-answer) .lookup__search { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+    .lookup:not(.lookup--head, .app-page--home *) .saved,
+    .app-page:not(.app-page--home):has(#result .hero-answer) .saved { padding-top: 0.6rem; }
+}
+/* Two columns on desktop: content, then a smaller column. Phones stack them in
+   source order. A map always takes the smaller column and stays in view. */
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; width: 100%; }
+.split__col { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.split--answer > .split__col { gap: 0.9rem; }
+@media (min-width: 992px) {
+    .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .split--answer { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .split--answer > .split__col:first-child { justify-content: center; }
+    /* Cards in a row end together. */
+    .split--answer, .split--outlook, .split--even { align-items: stretch; }
+    .split--outlook > .outlook { order: -1; }
+    .split--outlook > .split__col > * { flex: 1 1 auto; }
+    .split > :only-child { grid-column: 1 / -1; }
+    /* As tall as the list beside it, up to the whole visible height. */
+    .split > .screen__map { order: 1; position: sticky; top: 1rem; height: 100%; min-height: 360px; max-height: calc(100vh - var(--header-h) - 2rem); max-height: calc(100dvh - var(--header-h) - 2rem); margin: 0; }
+}
+
+/* --- Home: the question and its live answer, then three plain sections --- */
+.icon--bell, .icon--star, .icon--check, .icon--flake { margin-right: 0.25em; }
+.saved__chip .icon--star { margin-right: 0.35em; }
+.snowflake .icon { margin: 0; color: #7fb2ea; }
+[aria-pressed="true"] > .icon--star, .saved__chip .icon--star { fill: currentColor; }
+.icon { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.25em; }
+.app-page--home .hero-brand { text-align: center; }
+.app-page--home .lookup { gap: 1.25rem; }
+.app-page--home .lookup__search { width: 100%; max-width: 46rem; margin-inline: auto; }
+.app-page--home .saved { justify-content: center; }
+.app-page--home .lookup .search :is(.form-control, .btn) { min-height: 3.25rem; padding-inline: 1.1rem; font-size: 1.05rem; }
+.app-page--home .hero-howto { text-align: center; }
+.app-page--home .hero-howto[open] .how-it-works-body { left: 50%; transform: translateX(-50%); }
+.home { display: grid; gap: clamp(2rem, 4vw, 3.25rem); margin-top: clamp(0.5rem, 2vh, 1.5rem); }
+.home p { margin: 0; }
+.home h2 { margin: 0; font-size: 1.25rem; font-weight: 700; text-wrap: balance; }
+.home .section-title { margin-bottom: 0.4rem; font-size: 1.05rem; font-weight: 600; }
+.home__now { display: grid; gap: 1.25rem; }
+.list-card { display: flex; flex-direction: column; min-width: 0; padding: 1.1rem 1.25rem 1.2rem; background: var(--surface); border-radius: var(--radius); }
+.home__more { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: auto !important; font-size: 0.9rem; }
+.home__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
+.home__head a { font-size: 0.9rem; }
+.home .home__intro { max-width: 75ch; margin: 0.4rem 0 1rem; color: var(--text-muted); }
+.tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.tiles a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; height: 100%; padding: 0.7rem 0.9rem; background: var(--surface); border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
+.tiles a:focus-visible { outline: 2px solid var(--answer-yes); outline-offset: 2px; }
+.tiles__name { font-weight: 600; line-height: 1.3; }
+.tiles__place { display: block; }
+.tiles__name span, .tiles__name + span:not(.state-table__answer) { color: var(--text-muted); font-size: 0.8rem; font-weight: 400; }
+@media (hover: hover) { .tiles a:hover { background: var(--chart-grid); } }
+.guide-cols { display: grid; gap: 1.75rem 2.5rem; }
+.guide-cols h2 { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 700; }
+.guide-cols p { max-width: 70ch; line-height: 1.6; margin: 0; }
+.guide-cols + .privacy-back { margin-top: 2rem; }
+.page-title + p + .guide-cols { margin-top: 2rem; }
+/* Short pages with one thing to say or do: confirm, unsubscribe, not found, errors */
+.message-page { width: 100%; max-width: 36rem; margin-inline: auto; padding-bottom: 2rem; text-align: center; }
+.message-page p { margin: 0 auto 1rem; }
+.message-page__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.5rem !important; }
+/* 12 resorts: every column count divides evenly, so the last row is always full. */
+@media (min-width: 576px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) {
+    .home__now { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home__now > .screen__map { grid-column: 1 / -1; margin: 0; }
+    .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 992px) {
+    .guide-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .guide-cols--2 { display: block; columns: 2; column-gap: 2.5rem; }
+    .guide-cols--2 > section { break-inside: avoid; padding-bottom: 1.75rem; }
+}
+@media (min-width: 1200px) {
+    .home__now { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); }
+    .home__now > .screen__map { grid-column: auto; height: auto; min-height: 340px; }
+    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.directory__groups { columns: 18rem; column-gap: 1.25rem; }
+.directory__groups .directory__state { break-inside: avoid; }
+.compare-page .split .section-title:first-child { margin-top: 0; }
 .screen__map {
-    grid-area: map;
     position: relative;
-    min-height: 0;
     background: rgba(128, 128, 128, 0.08);
 }
-/* Pages without a map: one scrolling column, footer at the end. */
-.screen--page { display: block; overflow-y: auto; position: relative; }
+/* One scrolling column, footer at the end. */
+.screen--page { display: flex; flex-direction: column; overflow-y: auto; position: relative; }
 .screen--page .screen__content { padding-bottom: 2.5rem; }
 
 /* --- Header bar --- */
 .site-header { flex: 0 0 auto; position: relative; z-index: 1050; background: var(--bs-body-bg); border-bottom: 1px solid var(--chart-grid); }
 .site-header__inner { display: flex; align-items: center; gap: 1.75rem; min-height: var(--header-h); }
-/* The header's contents follow the page's: edge to edge (on the same gutter as
-   the left panel) when the page has a map, the centred column otherwise. */
-body:has(.screen__map) .site-header__inner { max-width: none; }
 .site-header__brand { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 1.05rem; font-weight: 700; color: inherit; text-decoration: none; white-space: nowrap; }
 .site-header__brand svg { width: 28px; height: 28px; flex: 0 0 auto; }
 .site-header__nav { display: flex; align-items: center; gap: 0.15rem; }
@@ -195,6 +274,12 @@ body:has(.screen__map) .site-header__inner { max-width: none; }
 .site-header__menu[aria-expanded="true"] .site-header__menu-bot { transform: rotate(-45deg) translateY(-5px); }
 @media (hover: hover) { .site-header__menu:hover { background: var(--chart-grid); } }
 @media (prefers-reduced-motion: reduce) { .site-header__menu path { transition: none; } }
+/* Small laptops and landscape tablets: all seven links, and the units toggle, fit on one line. */
+@media (min-width: 992px) and (max-width: 1159.98px) {
+    .site-header__inner { gap: 0.75rem; }
+    .site-header__nav { gap: 0; }
+    .site-header__nav a { padding-inline: 0.4rem; font-size: 0.85rem; }
+}
 
 /* Opened from the home screen on an iPhone or iPad (html.ios-app, set in the layout),
    the header stays pinned while the page scrolls. iOS blurs and tints whatever sits
@@ -208,7 +293,7 @@ html.ios-app { scroll-padding-top: 60px; }
 /* The about block spans the full width; the three link columns share the row below it equally. */
 .site-footer__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; padding-block: 1.75rem 1.25rem; }
 .site-footer__about { grid-column: 1 / -1; }
-/* Pages without a map have the room for all four columns in one row on desktop. */
+/* All four columns fit in one row on desktop. */
 @media (min-width: 992px) {
     .screen--page .site-footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .screen--page .site-footer__about { grid-column: auto; }
@@ -265,16 +350,15 @@ html.ios-app { scroll-padding-top: 60px; }
 }
 
 .hero-brand__name {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.2;
-    margin: 0;
-    font-weight: 700;
+    font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    text-wrap: balance;
 }
-.hero-tagline {
-    opacity: 0.75;
-    font-size: 1rem;
-    margin: 0.25rem 0 0;
-}
+.hero-brand__now { margin: 0.6rem 0 0; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.3; text-wrap: balance; }
+.hero-brand__now strong { color: var(--brand); }
+.hero-tagline { margin: 0.4rem 0 0; color: var(--text-muted); }
 .hero-form { margin: 0; }
 .search { position: relative; }
 .hero-alert {
@@ -292,7 +376,7 @@ html.ios-app { scroll-padding-top: 60px; }
     padding: 0.5rem 0 1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 1.25rem;
 }
 .hero-answer__headline {
     font-weight: 900;
@@ -306,14 +390,10 @@ html.ios-app { scroll-padding-top: 60px; }
 .hero-answer__headline[data-answer="yes"] { color: var(--answer-yes); }
 .hero-answer__meta {
     text-align: center;
+    text-wrap: balance;
     margin: 0;
     opacity: 0.85;
     font-size: 1.05rem;
-}
-.hero-answer__prompt {
-    text-align: center;
-    opacity: 0.7;
-    margin: 0;
 }
 .hero-answer__error {
     text-align: center;
@@ -325,29 +405,15 @@ html.ios-app { scroll-padding-top: 60px; }
 .how-it-works-body { display: none; }
 .hero-howto[open] .how-it-works-body { display: block; }
 
-/* Phones and tablets: an ordinary scrolling page (content, then the map,
-   then the footer) instead of the fixed single screen, so the map never
-   covers results and the search suggestions can't be clipped. */
+/* Phones and tablets: an ordinary scrolling page instead of the fixed single
+   screen, so the search suggestions can't be clipped. */
 @media (max-width: 991.98px) {
     :root { --gutter: 1rem; }
     html, body.screen-root { height: auto; overflow: visible; }
     body.screen-root { display: block; }
-    .screen {
-        grid-template-columns: minmax(0, 1fr); /* wide children (the outlook strip) scroll inside, not the page */
-        grid-template-areas:
-            "content"
-            "map"
-            "footer";
-    }
-    /* The panel's children join the page grid: content, then the map, then the footer. */
-    .screen__panel { display: contents; }
-    .screen__content { grid-area: content; gap: 0.9rem; padding: 1.25rem 1rem 1.5rem; }
-    .screen__panel > .site-footer { grid-area: footer; }
+    .screen__content { gap: 0.9rem; padding: 1.25rem 1rem 1.5rem; }
     .screen--page { overflow: visible; }
-    .screen__map { height: 60svh; min-height: 320px; max-height: 560px; border-top: 1px solid var(--chart-grid); }
     .hero-answer__headline { font-size: clamp(3.5rem, 16vw, 5.5rem); }
-    .hero-brand__name { font-size: 1.75rem; }
-    .hero-tagline { font-size: 0.9rem; }
 
     /* Header: name, units and a Menu button; the pages open in a panel below. */
     .site-header__inner { gap: 0.75rem; min-height: 52px; }
@@ -452,11 +518,11 @@ html.ios-app { scroll-padding-top: 60px; }
 
 .hero-answer__inputs,
 .hero-answer__source {
-    text-align: center;
     margin: 0;
     font-size: 0.85rem;
     color: var(--text-muted);
 }
+.hero-answer__inputs { text-align: center; }
 .hero-answer__source abbr { text-decoration: underline dotted; cursor: help; }
 .hero-answer__window {
     margin: 0;
@@ -499,7 +565,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .forecast__tick { stroke: var(--chart-grid); stroke-width: 1; }
 .forecast__cursor { stroke: var(--chart-line); stroke-width: 1; }
 .forecast__text { font-size: 10px; fill: var(--text-muted); }
-.forecast__text--strong { fill: var(--bs-body-color); font-weight: 600; }
+.forecast__text--strong { fill: var(--bs-body-color); font-weight: 600; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
 .forecast__hit { fill: transparent; cursor: crosshair; }
 .forecast__tooltip {
     position: absolute;
@@ -582,7 +648,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .wx-now__main { display: flex; align-items: center; gap: 0.75rem; }
 .wx-now__summary { font-weight: 600; }
 .wx-now__temp { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.wx-now__temp span { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); margin-left: 0.25rem; }
+.wx-now__temp > span:not(.t) { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); margin-left: 0.25rem; }
 .wx-stats { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.6rem 0 0.25rem; font-size: 0.85rem; }
 .wx-stats div { display: flex; gap: 0.35rem; }
 .wx-stats dt { font-weight: 400; color: var(--text-muted); }
@@ -637,9 +703,8 @@ html.ios-app { scroll-padding-top: 60px; }
     font-size: 0.9rem;
 }
 .alerts-form__title { font-weight: 600; margin: 0 0 0.4rem; }
-.alerts-area-form { margin: 0.75rem 0 0; max-width: none; }
+.alerts-area-form { margin: 0; max-width: none; }
 .alerts-area-form .input-group { margin-top: 0.2rem; }
-.alerts-area-form + .snow-board__meta { margin-top: 0.875rem; }
 .alerts-option { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; }
 .alerts-option .form-select { width: auto; display: inline-block; padding-top: 0.15rem; padding-bottom: 0.15rem; }
 .alerts-form__row { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
@@ -651,14 +716,11 @@ html.ios-app { scroll-padding-top: 60px; }
 .alerts-form__fine a { color: inherit; }
 
 .alerts-page { padding: 0; }
-.alerts-page__title { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.75rem; }
-.alerts-page__email { color: var(--text-muted); margin-top: -0.4rem; }
 .alerts-page__notice { padding: 0.5rem 0.75rem; border-left: 3px solid var(--answer-yes); background: var(--chart-night); }
 .alerts-page .section-title { margin-top: 1.25rem; font-size: 1rem; }
-.page-cols__aside > .section-title:first-child { margin-top: 0.35rem; }
+.page-cols__aside > .section-title:first-child { margin-top: -0.18em; }
 .alerts-page__more { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
 .alerts-manage__resort, .alerts-manage__units { border: 1px solid var(--chart-grid); padding: 0.6rem 0.9rem 0.4rem; margin: 0 0 0.75rem; }
-.alerts-manage legend { float: none; width: auto; font-size: 1rem; font-weight: 600; padding: 0 0.3rem; margin: 0; }
 .alerts-manage__remove { padding: 0; color: var(--text-muted); }
 .alerts-page__stop { margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted); }
 
@@ -666,21 +728,21 @@ html.ios-app { scroll-padding-top: 60px; }
 .crumbs { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: -0.5rem; }
 .crumbs a { color: inherit; }
 .hero-answer__question { text-align: center; font-size: 1.15rem; font-weight: 600; margin: 0; }
-.resort-about, .home-guide { width: 100%; padding-top: 1rem; border-top: 1px solid var(--chart-grid); font-size: 0.9rem; }
-.resort-about p, .home-guide p { margin: 0 0 0.75rem; }
-.home-guide .section-title, .resort-about .section-title { margin-top: 1.1rem; }
-.home-guide .section-title:first-child, .resort-about .section-title:first-child { margin-top: 0; }
+.resort-about { width: 100%; padding-top: 1rem; border-top: 1px solid var(--chart-grid); font-size: 0.9rem; }
+.resort-about p { margin: 0 0 0.75rem; }
+.resort-about .section-title { margin-top: 1.1rem; }
+.resort-about .section-title:first-child { margin-top: 0; }
 /* Each top-five list's closing link shouldn't add to the gap the grid already leaves. */
 .top-lists > div > p:last-child { margin-bottom: 0; }
 /* Row gap matters when the two lists stack on a phone. */
 .top-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem 1.5rem; }
-.top-lists + .section-title { margin-top: 1.5rem; }
 .top-lists .section-title { margin-top: 0; }
-.board-switch { margin: 0 0 0.6rem; }
+.board-switch { margin: 0.35rem 0 0; }
 .board-switch a { padding: 0.25rem 0.6rem; font-size: 0.85rem; color: inherit; text-decoration: none; opacity: 0.7; }
 .board-switch a[aria-current="page"] { background: var(--chart-grid); opacity: 1; font-weight: 600; }
-.state-board .crumbs { text-align: left; margin-bottom: 0.3rem; }
-.state-board .top-lists { margin-top: 0.5rem; }
+.page-head .crumbs { text-align: left; margin: 0.35rem 0 0; }
+.state-board .state-table { table-layout: fixed; }
+.state-board .state-table thead th:first-child { width: 46%; }
 .state-table__scroll { overflow-x: auto; margin: 0 0 0.5rem; }
 .state-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .state-table th, .state-table td { padding: 0.4rem 0.5rem 0.4rem 0; border-bottom: 1px solid var(--chart-grid); text-align: left; vertical-align: baseline; }
@@ -688,10 +750,10 @@ html.ios-app { scroll-padding-top: 60px; }
 .state-table tbody th { font-weight: 500; }
 .state-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .state-table__answer { font-weight: 700; }
-.state-table__answer[data-answer="yes"] { color: var(--answer-yes); }
+.state-table__answer[data-answer="yes"] { color: var(--brand); }
 .state-table__answer[data-answer="no"] { color: var(--answer-no); }
 .state-table__stale { color: var(--text-muted); font-style: italic; }
-.embed-builder { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem 1rem; margin: 0 0 1rem; font-size: 0.85rem; }
+.embed-builder { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem 1rem; margin: 0 0 1rem; font-size: 0.85rem; }
 .embed-builder label { display: flex; flex-direction: column; gap: 0.25rem; }
 /* Settings, code and notes on the left with the preview beside them; on phones the preview follows the settings. */
 .embed-layout {
@@ -703,6 +765,7 @@ html.ios-app { scroll-padding-top: 60px; }
     align-items: start;
 }
 .embed-layout__settings { grid-area: settings; }
+@media (min-width: 1200px) { .embed-layout__settings { grid-template-columns: 1fr 1.45fr 1fr; } }
 .embed-layout__preview { grid-area: preview; position: sticky; top: 0; }
 .embed-layout__code { grid-area: code; }
 .embed-layout__notes { grid-area: notes; }
@@ -710,7 +773,7 @@ html.ios-app { scroll-padding-top: 60px; }
     .embed-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "settings" "preview" "code" "notes"; grid-template-rows: none; }
     .embed-layout__preview { position: static; }
 }
-.embed-preview { margin: 0 0 1rem; min-height: 9rem; padding: 1.25rem; background: var(--chart-night); border: 1px solid var(--chart-grid); }
+.embed-preview { display: grid; place-items: center; margin: 0 0 1rem; min-height: 16rem; padding: 1.25rem; background: var(--chart-night); border: 1px solid var(--chart-grid); }
 /* Bootstrap's .form-control loads after this file, so this needs the extra class to win. */
 .embed-page .embed-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; line-height: 1.45; color: var(--text-muted); resize: vertical; }
 .embed-copy { margin: 0.5rem 0 1rem; }
@@ -719,6 +782,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .my-resorts__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
 .my-card { border: 1px solid var(--chart-grid); padding: 0.9rem 1rem; font-size: 0.9rem; min-height: 9rem; }
 .my-card__name { font-size: 1rem; font-weight: 700; margin: 0 0 0.3rem; }
+.my-card__stats span.my-card__when { display: block; font-size: 0.8rem; }
 .my-card__answer, .my-card__stats { margin: 0 0 0.4rem; color: var(--text-muted); }
 .my-card__answer .state-table__answer { font-size: 1.15rem; }
 .my-card__days { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; font-size: 0.72rem; text-align: center; }
@@ -763,10 +827,12 @@ html.ios-app { scroll-padding-top: 60px; }
 .watch-table__rank { color: var(--text-muted); width: 2.5rem; }
 
 /* --- How it works --- */
-.how-layout { display: grid; grid-template-columns: minmax(0, 46rem) minmax(0, 16rem); gap: 1rem 3rem; align-items: start; margin-top: 1rem; }
-.how-toc { order: 2; position: sticky; top: 1.5rem; padding: 0.9rem 1rem; border: 1px solid var(--chart-grid); font-size: 0.85rem; }
-.how-toc ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
-.how-body { order: 1; }
+.how-layout { display: grid; grid-template-columns: 16rem minmax(0, 70ch); gap: 1rem 4rem; align-items: start; margin-top: 1rem; }
+.how-toc { position: sticky; top: 1.5rem; padding: 0.9rem 1rem; border: 1px solid var(--chart-grid); font-size: 0.85rem; }
+.how-toc ol { margin: 0; padding-left: 1.7rem; display: grid; gap: 0.35rem; }
+.how-toc li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.how-body code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--surface); color: inherit; }
+.how-body .how-formula code { padding: 0; background: none; }
 .how-body section { scroll-margin-top: 1rem; }
 .how-body h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.6rem; }
 .how-body section:first-child h2 { margin-top: 0; }
@@ -774,13 +840,13 @@ html.ios-app { scroll-padding-top: 60px; }
 .how-formula { margin: 0 0 1rem; padding: 0.9rem 1rem; background: var(--chart-night); border: 1px solid var(--chart-grid); font-size: 0.85rem; overflow-x: auto; }
 @media (max-width: 991.98px) {
     .how-layout { grid-template-columns: minmax(0, 1fr); }
-    .how-toc { order: 0; position: static; }
+    .how-toc { position: static; }
 }
 
 /* --- Trip planner --- */
 .trip-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0.5rem 2rem; margin: 1rem 0 0.5rem; font-size: 0.85rem; }
 .trip-form fieldset { min-width: 0; }
-.trip-form legend { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
+.trip-form legend { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; }
 .trip-form__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; }
 .trip-form__row label { display: flex; flex-direction: column; gap: 0.25rem; flex: 1 1 8rem; }
 .trip-form__row label:first-child { flex-basis: 14rem; }
@@ -798,6 +864,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .compare-table thead th:first-child, .compare-table tbody th { width: 11rem; }
 .compare-table th[scope="col"] { white-space: normal; }
 .compare-table tbody th { white-space: nowrap; }
+.compare-table__from { display: block; white-space: normal; }
 .compare-table__note { color: var(--text-muted); font-size: 0.8rem; }
 .compare-table td, .compare-table thead th:not(:first-child) { padding-left: 0.65rem; padding-right: 0.65rem; }
 .compare-map { height: 340px; margin: 0 0 0.5rem; border: 1px solid var(--chart-grid); }
@@ -809,51 +876,53 @@ html.ios-app { scroll-padding-top: 60px; }
 .map-start { padding: 0.2rem 0.55rem; background: var(--answer-yes); color: #fff; border: 2px solid #fff; border-radius: 4px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .compare-days td.is-best { background: color-mix(in srgb, var(--answer-yes) 14%, transparent); font-weight: 600; }
 .state-table__note { margin: -0.2rem 0 0.6rem; font-size: 0.8rem; color: var(--text-muted); }
-.top-list { list-style: none; padding: 0; margin: 0 0 0.6rem; counter-reset: rank; }
-.top-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.3rem 0; border-bottom: 1px solid var(--chart-grid); counter-increment: rank; }
-.top-list li > span::before { content: counter(rank) "."; display: inline-block; min-width: 1.4rem; color: var(--text-muted); font-size: 0.8rem; }
+.top-list { list-style: none; padding: 0; margin: 0 0 1rem; counter-reset: rank; }
+.top-list:last-child { margin-bottom: 0; }
+.top-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--chart-grid); counter-increment: rank; }
+.top-list li:last-child, .snow-board__list li.snow-board__row:last-child { border-bottom: 0; }
+.top-list li > span { position: relative; padding-left: 1.6rem; }
+.top-list li > span::before { content: counter(rank) "."; position: absolute; left: 0; line-height: 1.9; color: var(--text-muted); font-size: 0.8rem; }
 .top-list__state { color: var(--text-muted); font-size: 0.8rem; }
-.top-list__detail { display: block; margin-left: 1.4rem; color: var(--text-muted); font-size: 0.8rem; }
-.snow-board__best-title { margin-top: 0.75rem; }
-.snow-board__list-title { margin: 0; }
-.top-list + .snow-board__head, .top-list__empty + .snow-board__head { margin-top: 1.25rem; }
-.snow-board__best-title + .top-list, .top-list__empty { margin-bottom: 0.3rem; }
-.top-list strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.top-list__detail { display: block; color: var(--text-muted); font-size: 0.8rem; }
+.top-list__empty { margin: 0; }
+.top-list strong, .snow-board__amount { font-size: 1.15rem; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .resort-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.3rem 1rem; list-style: none; padding: 0; margin: 0 0 0.75rem; }
 .resort-links span { color: var(--text-muted); font-size: 0.8rem; margin-left: 0.2rem; white-space: nowrap; }
-.directory { width: 100%; padding: 1rem 0 2rem; border-top: 1px solid var(--chart-grid); }
 
 /* --- Snow forecast page --- */
-.snow-board { width: 100%; padding-top: 1rem; border-top: 1px solid var(--chart-grid); font-size: 0.9rem; }
+.snow-board { width: 100%; }
+.snow-board > :last-child { margin-bottom: 0; }
 .snow-board__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.35rem; }
-.snow-board__title { font-size: 1.35rem; font-weight: 700; margin: 0; }
-.snow-board > .snow-board__title { margin-bottom: 0.4rem; }
-.snow-board__intro { margin: 0 0 0.5rem; color: var(--text-muted); }
+.snow-board__intro { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--text-muted); }
+.snow-board__head .section-title { margin: 0; }
 .snow-board__list { list-style: none; padding: 0; margin: 0 0 0.75rem; counter-reset: rank; }
 .snow-board__row {
     display: grid;
     grid-template-columns: 1.6rem minmax(0, 1fr) auto;
     align-items: baseline;
-    gap: 0.6rem;
+    column-gap: 0;
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--chart-grid);
     counter-increment: rank;
 }
 .snow-board__row[hidden] { display: none; }
-.snow-board__row::before { content: counter(rank); color: var(--text-muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; text-align: right; }
-.snow-board__place a { font-weight: 600; }
-.snow-board__state { color: var(--text-muted); font-size: 0.8rem; margin-left: 0.15rem; }
-.snow-board__detail { display: block; color: var(--text-muted); font-size: 0.8rem; margin-top: 0.1rem; }
-.snow-board__amount { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.snow-board__row::before { content: counter(rank) "."; color: var(--text-muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.snow-board__state { color: var(--text-muted); font-size: 0.8rem; }
+.snow-board__detail { display: block; color: var(--text-muted); font-size: 0.8rem; }
 .snow-board__empty, .snow-board__meta { margin: 0 0 0.6rem; color: var(--text-muted); font-size: 0.85rem; }
 .snowfall__more { margin: 0.6rem 0 0; font-size: 0.85rem; }
 .snowmaking-more { width: 100%; padding-top: 0.75rem; border-top: 1px solid var(--chart-grid); font-size: 0.9rem; }
 .snowmaking-more p { margin: 0 0 0.5rem; }
 .snowmaking-more .hero-answer__window { text-align: left; font-weight: 400; }
-.directory__title { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.75rem; }
-.directory__states { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin: 0 0 1.25rem; font-size: 0.85rem; }
-.directory__state { padding-top: 0.75rem; border-top: 1px solid var(--chart-grid); margin-bottom: 0.75rem; scroll-margin-top: 1rem; }
-.directory .resort-links { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.directory__states { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 1.25rem; font-size: 0.85rem; }
+.directory__states a { padding: 0.2rem 0.7rem; background: var(--surface); border-radius: 999px; color: inherit; text-decoration: none; }
+.directory__state { margin-bottom: 1.25rem; padding: 1.1rem 1.25rem; background: var(--surface); border-radius: var(--radius); scroll-margin-top: 1rem; }
+.directory .section-title a { color: inherit; }
+.directory .resort-links { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; margin: 0; }
+.directory .resort-links li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+/* Dense lists of links: the underline waits for the pointer. */
+:is(.directory, .how-toc) a:not(:hover, :focus-visible) { text-decoration: none; }
+@media (hover: hover) { .directory__states a:hover { background: var(--chart-grid); } }
 
 /* --- Search suggestions --- */
 .suggest {
@@ -925,12 +994,13 @@ html.ios-app { scroll-padding-top: 60px; }
 .map-panel {
     position: absolute;
     top: 10px;
+    bottom: 30px; /* clear of Google's logo */
     left: 10px;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    justify-content: space-between; /* legend at the bottom, off the Northwest's resorts */
 }
 .map-panel { pointer-events: none; }
 .map-mode { background: var(--surface-raised); pointer-events: auto; }
@@ -956,8 +1026,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .map-hint {
     position: absolute;
     bottom: 28px;
-    left: 50%;
-    transform: translateX(-50%);
+    right: 64px; /* clear of the legend on one side and Google's button on the other */
     margin: 0;
     padding: 0.25rem 0.6rem;
     background: var(--surface-raised);
@@ -972,7 +1041,7 @@ html.ios-app { scroll-padding-top: 60px; }
 }
 
 /* --- Saved places and actions --- */
-.saved { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: -0.4rem; }
+.saved { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .saved__chip {
     border: 1px solid var(--chart-grid);
     background: transparent;
@@ -996,7 +1065,6 @@ html.ios-app { scroll-padding-top: 60px; }
 .page-cols__aside { position: sticky; top: 0; }
 .prose { max-width: 70ch; }
 .wide-page { width: 100%; }
-.wide-page__title { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.75rem; }
 @media (max-width: 991.98px) {
     .page-cols { grid-template-columns: minmax(0, 1fr); }
     .page-cols__aside { position: static; }
@@ -1047,7 +1115,7 @@ html.ios-app { scroll-padding-top: 60px; }
     --bs-btn-active-color: #fff;
 }
 :root[data-bs-theme="dark"] .btn.btn-primary { --bs-btn-color: #0e1b2c; --bs-btn-hover-color: #0e1b2c; --bs-btn-active-color: #0e1b2c; }
-/* Secondary buttons (📍, Save, Share, alerts, everywhere else): soft filled, no outline. */
+/* Secondary buttons (location, Save, Share, alerts, everywhere else): soft filled, no outline. */
 .btn.btn-outline-secondary, .hero-answer__actions .btn {
     --bs-btn-bg: var(--surface);
     --bs-btn-border-color: var(--surface);
@@ -1061,7 +1129,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .hero-answer__actions .btn { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
 .hero-answer__actions [aria-pressed="true"] { --bs-btn-bg: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); }
 /* Fields are filled like the cards; inside a card they're a step lighter. The doubled
-   class beats Bootstrap (loaded after this file), so fields match the 📍 and other
+   class beats Bootstrap (loaded after this file), so fields match the location button and other
    filled buttons beside them in every browser. */
 .form-control.form-control, .form-select.form-select { background-color: var(--surface); border-color: var(--surface); }
 .form-control.form-control:focus, .form-select.form-select:focus { background-color: var(--bs-body-bg); border-color: var(--brand); }
@@ -1074,15 +1142,19 @@ html.ios-app { scroll-padding-top: 60px; }
 .hero-answer__headline[data-answer="yes"] { color: var(--brand); }
 
 /* Section cards */
-.wx-now, .snowfall, .outlook, .season, .resort-about, .forecast, .alerts-form {
+.wx-now, .snowfall, .outlook, .season, .resort-about, .forecast, .alerts-form, .answer-card {
     background: var(--surface);
     border: 0;
     border-radius: var(--radius);
-    padding: 1rem 1.1rem 1.1rem;
+    padding: 1.1rem 1.25rem 1.2rem;
 }
+/* The gauge, next window and 48-hour chart read as one card. */
+.answer-card .forecast { padding: 0; background: none; border-radius: 0; }
+.answer-card .gauge { max-width: none; }
+.answer-card :is(.hero-answer__inputs, .hero-answer__window) { text-align: left; }
 .forecast { padding-bottom: 0.85rem; }
-.alerts-form { max-width: 520px; }
-.section-title, .forecast__title { font-size: 1rem; }
+.alerts-form:not(.alerts-area-form) { max-width: 520px; }
+.section-title, .forecast__title { font-size: 1.05rem; text-wrap: balance; }
 .season .info-tip { top: -2px; }
 
 /* Tiles inside cards: base/summit, snow totals, season totals and charts */
@@ -1135,9 +1207,20 @@ html.ios-app { scroll-padding-top: 60px; }
 .outlook__low { grid-area: low; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .outlook__high { grid-area: high; font-weight: 600; font-variant-numeric: tabular-nums; }
 .outlook__bar { grid-area: bar; position: relative; height: 6px; border-radius: 3px; background: var(--chart-grid); }
-.outlook__bar span { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+/* 3px past each end, so a day with only a high or a low shows as a dot. */
+.outlook__bar span { position: absolute; top: 0; bottom: 0; margin-inline: -3px; border-radius: 3px; }
 .outlook__detail { grid-area: detail; font-size: 0.8rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0.15rem 0.75rem; }
 .outlook__sm { color: var(--brand); font-weight: 600; }
+/* With room, each day is one line. */
+.outlook { container-type: inline-size; }
+@container (min-width: 40rem) {
+    .outlook__day {
+        grid-template-columns: 5rem 1.75rem 2.6rem minmax(6rem, 1fr) 2.6rem minmax(0, 1.3fr);
+        grid-template-areas: "name icon low bar high detail";
+        padding: 0.7rem 0;
+    }
+    .outlook__detail { padding-left: 0.5rem; }
+}
 .outlook__snow { font-weight: 600; color: var(--brand); }
 /* A chart inside a section card is part of that card, not another card. */
 .snowfall .forecast, .zone-panel .snowfall .forecast { background: none; padding: 0; border-radius: 0; }
@@ -1146,20 +1229,22 @@ html.ios-app { scroll-padding-top: 60px; }
 .wx-now .hero-answer__source { text-align: left; margin-top: 0.6rem; }
 
 /* --- The rest of the site: the same cards, tiles, fields and pop-ups --- */
-.snow-board, .home-guide, .snowmaking-more, .directory, .my-card, .how-toc, .embed-preview,
+.snow-board, .snowmaking-more, .my-card, .how-toc, .embed-preview,
 .alerts-manage__resort, .alerts-manage__units, .alerts-page__notice, .state-table__scroll {
     background: var(--surface);
     border: 0;
     border-radius: var(--radius);
-    padding: 1rem 1.1rem 1.1rem;
+    padding: 1.1rem 1.25rem 1.2rem;
 }
-.directory { padding-bottom: 0.5rem; }
 .alerts-page__notice { padding: 0.75rem 1rem; }
 .state-table__scroll { padding-top: 0.4rem; padding-bottom: 0.4rem; }
 .state-table tbody tr:last-child th, .state-table tbody tr:last-child td { border-bottom: 0; }
-.alerts-manage legend { padding: 0; margin-bottom: 0.3rem; }
+/* Floated, a legend sits inside its card instead of across the top edge. */
+.alerts-manage legend { float: left; width: 100%; padding: 0; margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 600; }
+.alerts-manage legend ~ * { clear: both; }
+.btn.alerts-manage__remove, .btn.my-card__remove { padding: 0; }
 /* Tiles and fields inside a card */
-:is(.snow-board, .home-guide, .snowmaking-more, .directory, .my-card, .how-toc, .alerts-form, .alerts-manage__resort, .alerts-manage__units, .wx-now, .snowfall, .outlook, .season, .resort-about) :is(.form-control.form-control, .form-select.form-select, .alerts-form, .btn.btn-outline-secondary) {
+:is(.snow-board, .snowmaking-more, .my-card, .how-toc, .alerts-form, .alerts-manage__resort, .alerts-manage__units, .wx-now, .snowfall, .outlook, .season, .resort-about) :is(.form-control.form-control, .form-select.form-select, .alerts-form, .btn.btn-outline-secondary) {
     --bs-btn-bg: var(--tile);
     --bs-btn-border-color: var(--tile);
     background-color: var(--tile);
@@ -1174,10 +1259,8 @@ html.ios-app { scroll-padding-top: 60px; }
 .board-switch { display: inline-flex; padding: 2px; border-radius: var(--radius-sm); background: var(--surface); }
 .board-switch a { border-radius: 6px; }
 .board-switch a[aria-current="page"] { background: var(--tile); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
-:is(.snow-board, .home-guide, .directory) .board-switch { background: var(--tile); }
-:is(.snow-board, .home-guide, .directory) .board-switch a[aria-current="page"] { background: var(--surface); }
-:is(.snow-board, .home-guide, .directory) .seg-toggle { background: var(--tile); }
-:is(.snow-board, .home-guide, .directory) .seg-toggle button[aria-pressed="true"] { background: var(--surface); }
+.snow-board .seg-toggle { background: var(--tile); }
+.snow-board .seg-toggle button[aria-pressed="true"] { background: var(--surface); }
 .watch-filter .saved__chip[aria-pressed="true"] { background: var(--brand); color: #fff; }
 /* Pop-ups: suggestions, tooltips, info tips, the How-this-works note, map panels and the phone menu */
 .suggest, .forecast__tooltip, .info-tip__body, .hero-howto[open] .how-it-works-body { border: 0; border-radius: var(--radius-sm); }
@@ -1188,9 +1271,9 @@ html.ios-app { scroll-padding-top: 60px; }
 }
 /* Day strips: filled tiles on the page, a step lighter inside a card. */
 .my-card__days li { background: var(--surface); }
-.my-card .my-card__days li { background: var(--tile); }
+:is(.my-card, .snow-board) .my-card__days li:not(.is-snowy) { background: var(--tile); }
 /* A table inside a card is part of it, not a card of its own. */
-:is(.snow-board, .home-guide, .snowmaking-more, .directory, .resort-about) .state-table__scroll { background: none; padding: 0; border-radius: 0; }
+:is(.snow-board, .snowmaking-more, .directory, .resort-about) .state-table__scroll { background: none; padding: 0; border-radius: 0; }
 
 /* "How this works" note: solid, like the other pop-ups (ⓘ notes, chart tooltips, suggestions). */
 .hero-howto[open] .how-it-works-body {

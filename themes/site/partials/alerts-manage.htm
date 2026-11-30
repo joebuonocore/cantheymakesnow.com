@@ -3,13 +3,13 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
 {% if alertsMessage %}<p class="alerts-page__notice" role="status">{{ alertsMessage }}</p>{% endif %}
 
 {% if subscriber.unsubscribed_at %}
-    <h1 class="alerts-page__title">You're unsubscribed</h1>
+    <h1 class="page-title">You're unsubscribed</h1>
     <p>{{ subscriber.email }} won't get any alerts.</p>
     <form data-request="Alerts::onResubscribe" data-request-data="token: '{{ subscriber.token }}'">
         <button type="submit" class="btn btn-outline-secondary">Turn alerts back on</button>
     </form>
 {% else %}
-    <h1 class="alerts-page__title">Your alerts</h1>
+    <h1 class="page-title">Your alerts</h1>
     <p class="alerts-page__email">{{ subscriber.email }}</p>
 
     {% if subscriptions|length or areaSubscriptions|length %}
@@ -73,7 +73,7 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
             <button type="submit" class="btn btn-primary">Save</button>
         </form>
     {% else %}
-        <p>No alerts yet. Look up a ski resort and tap <strong>🔔 Get alerts</strong>, or <a href="{{ 'alerts'|page }}">get powder alerts for resorts near you</a>.</p>
+        <p>No alerts yet. Look up a ski resort and tap <strong>{% partial 'icon' name='bell' %}Get alerts</strong>, or <a href="{{ 'alerts'|page }}">get powder alerts for resorts near you</a>.</p>
     {% endif %}
 
     <p class="alerts-page__stop">

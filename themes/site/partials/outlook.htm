@@ -29,7 +29,7 @@ description = "7-day outlook from NOAA's day/night forecast: one row per day wit
                 <span class="outlook__high" aria-label="High">{{ m.deg(high) }}</span>
                 <span class="outlook__detail">
                     {{ day.short }}
-                    {% if daily and daily.smHours > 0 %}<span class="outlook__sm">❄︎ {{ daily.smHours }} h snowmaking</span>{% endif %}
+                    {% if daily and daily.smHours > 0 %}<span class="outlook__sm">{% partial 'icon' name='flake' %}{{ daily.smHours }} h snowmaking</span>{% endif %}
                     {% if day.snow and day.snow.hi > 0 %}<span class="outlook__snow" title="New snow">{{ day.snow|snowRange|raw }} new snow</span>{% endif %}
                 </span>
             </li>

@@ -146,6 +146,14 @@
     }
     CTMS.lookup = lookup;
 
+    // Google's script logs every address change with the full old and new address, and
+    // ignores overrides. Once either names a place, switch it off until the next page load.
+    function keepPlaceFromAnalytics(nextUrl) {
+        if (/[?&](lat|lon|address|near)=/.test(window.location.href + ' ' + nextUrl)) {
+            window['ga-disable-G-2QX58NHYF6'] = true;
+        }
+    }
+
     function afterLookup(data, options) {
         var answer = document.querySelector('#result .hero-answer');
         var input = document.getElementById('address');
@@ -157,11 +165,12 @@
             document.title = data.pageTitle;
         }
         if (!options.fromHistory && data.ok && data.shareUrl && data.shareUrl !== window.location.href) {
+            keepPlaceFromAnalytics(data.shareUrl);
             history.pushState({ ctms: true }, '', data.shareUrl);
         }
 
-        // On phones the map sits below the results; bring the answer into view.
-        if (options.fromMap && window.matchMedia('(max-width: 991.98px)').matches) {
+        // The map sits away from the answer; bring the answer into view.
+        if (options.fromMap) {
             var result = document.getElementById('result');
             if (result) {
                 result.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -198,17 +207,19 @@
                     notice('Your browser does not support location lookup. Try entering a city and state instead.');
                     return;
                 }
+                var locIcon = locBtn.innerHTML;
                 locBtn.disabled = true;
                 locBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>';
                 navigator.geolocation.getCurrentPosition(
                     function (position) {
                         locBtn.disabled = false;
-                        locBtn.textContent = '📍';
-                        lookup({ lat: position.coords.latitude, lon: position.coords.longitude });
+                        locBtn.innerHTML = locIcon;
+                        // About a mile: all the forecast uses, and all that leaves the browser.
+                        lookup({ lat: position.coords.latitude.toFixed(2), lon: position.coords.longitude.toFixed(2) });
                     },
                     function () {
                         locBtn.disabled = false;
-                        locBtn.textContent = '📍';
+                        locBtn.innerHTML = locIcon;
                         notice("We couldn't get your location. Try entering a city and state instead.");
                     },
                     { maximumAge: 600000, timeout: 15000 }
@@ -429,7 +440,7 @@
                 var icon = document.createElement('span');
                 icon.className = 'suggest__icon';
                 icon.setAttribute('aria-hidden', 'true');
-                icon.textContent = item.type === 'resort' ? '⛷️' : '📍';
+                icon.innerHTML = '<svg class="icon"><use href="#place-' + (item.type === 'resort' ? 'resort' : 'town') + '"></use></svg>';
                 var main = document.createElement('span');
                 main.className = 'suggest__main';
                 main.textContent = item.label;
@@ -622,7 +633,12 @@
 
     function currentAnswer() {
         var answer = document.querySelector('#result .hero-answer');
-        return answer ? { label: answer.dataset.place, search: searchOf(answer.dataset.shareUrl), url: answer.dataset.shareUrl } : null;
+        if (!answer) {
+            return null;
+        }
+        // A resort is saved by slug on every page, so it's never listed twice.
+        var search = answer.dataset.slug ? '?resort=' + answer.dataset.slug : searchOf(answer.dataset.shareUrl);
+        return { label: answer.dataset.place, search: search, url: answer.dataset.shareUrl };
     }
 
     function initSaved() {
@@ -642,7 +658,10 @@
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'saved__chip';
-            button.textContent = (starred ? '★ ' : '') + place.label;
+            if (starred) {
+                button.innerHTML = '<svg class="icon icon--star" aria-hidden="true"><use href="#icon-star"></use></svg>';
+            }
+            button.appendChild(document.createTextNode(place.label));
             button.addEventListener('click', function () {
                 document.getElementById('address').value = place.label;
                 lookup(paramsFromSearch(place.search));
@@ -685,7 +704,7 @@
             }
             var saved = isFavorite(place.search);
             button.setAttribute('aria-pressed', saved ? 'true' : 'false');
-            button.textContent = saved ? '★ Saved' : '☆ Save';
+            button.querySelector('span').textContent = saved ? 'Saved' : 'Save';
         }
 
         function rememberRecent() {
@@ -1026,10 +1045,10 @@
         }
 
         function build() {
-            var wide = window.matchMedia('(min-width: 992px)').matches;
             map = new libs.maps.Map(el, {
                 center: { lat: 39.5, lng: -98.35 },
-                zoom: wide ? 4 : 3,
+                zoom: 3,
+                isFractionalZoomEnabled: true, // so fitBounds fills the card
                 mapId: meta('ctms-map-id') || 'DEMO_MAP_ID',
                 colorScheme: 'FOLLOW_SYSTEM',
                 clickableIcons: false,
@@ -1039,6 +1058,8 @@
             });
 
             CTMS.map = map;
+            // Frame the lower 48, whatever the card's size; fitPoints() narrows it where it applies.
+            map.fitBounds({ north: 49.5, south: 31, east: -67, west: -124.5 }, 8);
             points.forEach(addPoint);
             fitPoints();
 
@@ -1161,7 +1182,7 @@
     // Delegated, because the result (and its form) is re-rendered by lookups.
 
     function initAlerts() {
-        // Area alerts: 📍 fills in the visitor's location, rounded to about a
+        // Area alerts: the location button fills in the visitor's location, rounded to about a
         // kilometre before it leaves the browser; typing a place clears it.
         document.addEventListener('click', function (event) {
             var locate = event.target.closest && event.target.closest('[data-area-locate]');
@@ -1315,7 +1336,7 @@
     }
 
     // ---- My resorts (/my-resorts) -------------------------------------------------------
-    // Saved (☆) and recent resorts from this browser, each drawn from the
+    // Saved and recent resorts from this browser, each drawn from the
     // widget's data (/embed/{slug}.json): answer now, 48 hours and 7 days.
 
     function initMyResorts() {
@@ -1378,7 +1399,8 @@
                     stats.appendChild(both(d.snow48));
                     stats.appendChild(document.createTextNode(' new snow · '));
                 }
-                stats.appendChild(document.createTextNode((d.snowmakingHours48 === null ? 'n/a' : d.snowmakingHours48 + ' h') + ' snowmaking, next 48 h'));
+                stats.appendChild(document.createTextNode((d.snowmakingHours48 === null ? 'n/a' : d.snowmakingHours48 + ' h') + ' snowmaking'));
+                stats.appendChild(el('span', 'my-card__when', 'in the next 48 hours'));
                 article.appendChild(stats);
 
                 if (d.daily && d.daily.length) {
@@ -1421,7 +1443,7 @@
     }
 
     // ---- Trip planner (/trip-planner) ----------------------------------------------
-    // 📍 fills in the visitor's location (rounded to about a kilometre);
+    // The location button fills in the visitor's location (rounded to about a kilometre);
     // typing a place or picking a state clears it.
 
     function initTripPlanner() {

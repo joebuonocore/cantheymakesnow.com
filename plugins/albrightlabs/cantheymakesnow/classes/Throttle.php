@@ -3,8 +3,8 @@
 use Illuminate\Support\Facades\RateLimiter;
 
 /**
- * Per-visitor rate limits for work that costs money (Google geocoding) or
- * hits NOAA on a cache miss (arbitrary coordinates). Limits are per minute.
+ * Per-visitor rate limits for work that costs money (Google geocoding), hits
+ * NOAA on a cache miss (arbitrary coordinates) or draws a share image. Limits are per minute.
  *
  * Behind a proxy or CDN, set CLIENT_IP_HEADER (e.g. CF-Connecting-IP) so
  * visitors aren't all counted as the proxy's address.
@@ -15,6 +15,7 @@ class Throttle
         'lookup' => 60,
         'geocode' => 20,
         'subscribe' => 5,
+        'share' => 30,
     ];
 
     /**
@@ -27,7 +28,7 @@ class Throttle
 
     public static function clientIp(): string
     {
-        $header = env('CLIENT_IP_HEADER');
+        $header = config('services.ctms.client_ip_header');
         if ($header && ($value = request()->header($header))) {
             return trim(explode(',', $value)[0]);
         }

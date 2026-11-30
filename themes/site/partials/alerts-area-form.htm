@@ -1,7 +1,7 @@
 description = "Area powder alert signup: any resort within a distance of a town, resort or the visitor's location. Submitted by site.js to Alerts::onSubscribeArea. Pass email to prefill it (the manage page)."
 ==
 <form class="alerts-form alerts-area-form" novalidate>
-    <p class="alerts-form__title">🔔 Email me when a resort near me is forecast for</p>
+    <p class="alerts-form__title">{% partial 'icon' name='bell' %}Email me when a resort near me is forecast for</p>
     <div class="alerts-option">
         <select name="powder_threshold_in" class="form-select form-select-sm" aria-label="How much new snow">
             <option value="3">3″ (8 cm)+</option>
@@ -17,7 +17,7 @@ description = "Area powder alert signup: any resort within a distance of a town,
         of
     </div>
     <div class="input-group">
-        <button type="button" class="btn btn-outline-secondary" data-area-locate title="Use my location" aria-label="Use my location">📍</button>
+        <button type="button" class="btn btn-outline-secondary" data-area-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
         <input type="text" name="place" class="form-control" placeholder="Town, state or ski resort" aria-label="Town, state or ski resort" maxlength="120">
     </div>
     <input type="hidden" name="lat"><input type="hidden" name="lon">

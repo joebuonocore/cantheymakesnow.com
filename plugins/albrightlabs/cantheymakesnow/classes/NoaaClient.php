@@ -8,19 +8,38 @@ use Illuminate\Support\Facades\Http;
  *
  * Every method returns ['ok' => bool, 'error' => null|'not_found'|'unavailable', 'data' => ?array].
  * NOAA answers 404 for points outside its coverage, which callers surface
- * as "outside the US" rather than as an outage. Failures are never cached.
+ * as "outside the US" rather than as an outage.
+ *
+ * When NOAA is slow or down, the last answer is used for up to STALE_SECONDS
+ * past its normal life. A failing URL is left alone for RETRY_SECONDS, and
+ * after one timeout the rest of that page's requests are skipped, so an
+ * outage costs one short wait. The scheduled jobs pass $staleOk = false:
+ * they always try NOAA, and store and email only current forecasts.
  */
 class NoaaClient
 {
     const BASE_URL = 'https://api.weather.gov';
     const USER_AGENT = 'cantheymakesnow.com (support@albrightlabs.com)';
     const HTTP_TIMEOUT = 10;
+    /** Wait less when there's an older answer to fall back on. */
+    const HTTP_TIMEOUT_WITH_FALLBACK = 4;
     const HTTP_CONNECT_TIMEOUT = 5;
 
     const CACHE_TTL_POINTS = 86400;
     const CACHE_TTL_GRIDPOINTS = 1800;
     const CACHE_TTL_STATIONS = 86400;
     const CACHE_TTL_OBSERVATION = 600;
+    const STALE_SECONDS = 21600;
+    const RETRY_SECONDS = 60;
+
+    /** @var bool degraded is true once an answer was out of date or skipped. */
+    public bool $degraded = false;
+
+    protected bool $timedOut = false;
+
+    public function __construct(protected bool $staleOk = true)
+    {
+    }
 
     public function points(float $lat, float $lon): array
     {
@@ -70,25 +89,46 @@ class NoaaClient
 
     protected function cached(string $key, int $ttl, string $path): array
     {
-        if ($data = Cache::get($key)) {
-            return ['ok' => true, 'error' => null, 'data' => $data];
+        // "v2": entries hold when they were fetched, unlike the plain data cached before.
+        $key = "v2:{$key}";
+        $saved = Cache::get($key);
+        if ($saved && now()->timestamp - $saved['at'] < $ttl) {
+            return ['ok' => true, 'error' => null, 'data' => $saved['data']];
         }
+        $fallback = $this->staleOk ? $saved : null;
 
-        $result = $this->fetch(self::BASE_URL . $path);
+        $unavailable = ['ok' => false, 'error' => 'unavailable', 'data' => null];
+        $skip = $this->staleOk && ($this->timedOut || Cache::get("{$key}:down"));
+        $result = $skip
+            ? $unavailable
+            : $this->fetch(self::BASE_URL . $path, $fallback ? self::HTTP_TIMEOUT_WITH_FALLBACK : self::HTTP_TIMEOUT);
+
         if ($result['ok']) {
-            Cache::put($key, $result['data'], $ttl);
+            Cache::put($key, ['at' => now()->timestamp, 'data' => $result['data']], $ttl + self::STALE_SECONDS);
+            Cache::forget("{$key}:down");
+            return $result;
+        }
+        if ($result['error'] === 'unavailable') {
+            if (!$skip) {
+                Cache::put("{$key}:down", 1, self::RETRY_SECONDS);
+            }
+            $this->degraded = true;
+            if ($fallback) {
+                return ['ok' => true, 'error' => null, 'data' => $fallback['data']];
+            }
         }
         return $result;
     }
 
-    protected function fetch(string $url): array
+    protected function fetch(string $url, int $timeout): array
     {
         try {
             $response = Http::withHeaders(['User-Agent' => self::USER_AGENT, 'Accept' => 'application/geo+json'])
-                ->connectTimeout(self::HTTP_CONNECT_TIMEOUT)
-                ->timeout(self::HTTP_TIMEOUT)
+                ->connectTimeout(min(self::HTTP_CONNECT_TIMEOUT, $timeout))
+                ->timeout($timeout)
                 ->get($url);
         } catch (\Throwable $e) {
+            $this->timedOut = true;
             return ['ok' => false, 'error' => 'unavailable', 'data' => null];
         }
 

@@ -41,6 +41,14 @@ class Alerts extends ComponentBase
     {
         $action = $this->param('action');
         $this->page['linkExpired'] = (bool) get('expired');
+        if ($action === 'confirm') {
+            // Show the confirm button; pressing it posts to this same signed URL (routes.php).
+            $subscription = request()->hasValidSignature(false) ? Subscription::with(['subscriber', 'resort'])->find($this->param('token')) : null;
+            $this->page['alertsAction'] = $subscription ? 'confirm' : null;
+            $this->page['subscription'] = $subscription;
+            $this->page['linkExpired'] = !$subscription;
+            return;
+        }
         if (!in_array($action, ['manage', 'unsubscribe'], true)) {
             return;
         }

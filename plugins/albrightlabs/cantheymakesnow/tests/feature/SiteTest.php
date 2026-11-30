@@ -1,0 +1,215 @@
+<?php
+
+use Illuminate\Support\Facades\Http;
+use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
+use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
+use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
+use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
+
+/**
+ * Pages, routes and jobs, against an in-memory database and a fake NOAA.
+ */
+class SiteTest extends PluginTestCase
+{
+    protected $useTransactions = true;
+
+    private bool $noaaUp = true;
+    private int $noaaRequests = 0;
+
+    public function createApplication()
+    {
+        $app = parent::createApplication();
+        // These tests migrate and cache fake forecasts: never let them near real data.
+        $config = $app['config'];
+        if ($config['database.default'] !== 'sqlite' || $config['database.connections.sqlite.database'] !== ':memory:' || $config['cache.default'] !== 'array') {
+            throw new RuntimeException('Tests must use the in-memory database and cache. Run them with php artisan plugin:test (after config:clear).');
+        }
+        return $app;
+    }
+
+    public function setUp(): void
+    {
+        parent::setUp();
+        app('router')->getRoutes()->refreshNameLookups(); // the plugin's routes load after Laravel's own refresh
+        config(['services.google_maps.server_key' => null]);
+        Http::preventStrayRequests();
+        Http::fake(fn ($request) => $this->noaa($request->url()));
+    }
+
+    /** Points at longitude -100 get a grid whose data is malformed. */
+    private function noaa(string $url)
+    {
+        $this->noaaRequests++;
+        if (!$this->noaaUp) {
+            return Http::response('', 503);
+        }
+        if (str_contains($url, '/points/')) {
+            return Http::response(['properties' => [
+                'gridId' => 'BTV', 'gridX' => str_contains($url, ',-100') ? 13 : 1, 'gridY' => 1, 'timeZone' => 'America/New_York',
+                'relativeLocation' => ['geometry' => ['coordinates' => [-72.7, 44.5]], 'properties' => ['city' => 'Stowe', 'state' => 'VT']],
+            ]]);
+        }
+        if (preg_match('#/gridpoints/BTV/(\d+),1$#', $url, $m)) {
+            $values = fn ($value) => [['validTime' => now()->subDay()->startOfHour()->toIso8601String() . '/P9D', 'value' => $value]];
+            return Http::response(['properties' => [
+                'updateTime' => now()->toIso8601String(),
+                'elevation' => ['value' => 500],
+                'temperature' => ['uom' => 'wmoUnit:degC', 'values' => $m[1] === '13' ? 'malformed' : $values(-8)],
+                'relativeHumidity' => ['values' => $values(50)],
+            ]]);
+        }
+        return Http::response('', 404);
+    }
+
+    private function resort(string $slug, float $lon = -72.78): Resort
+    {
+        $resort = new Resort();
+        $resort->fill(['name' => ucfirst($slug), 'slug' => $slug, 'state' => 'VT', 'lat' => 44.53, 'lon' => $lon, 'is_enabled' => true]);
+        $resort->save();
+        return $resort;
+    }
+
+    private function subscribe(Subscriber $subscriber, Resort $resort, $confirmedAt = null): Subscription
+    {
+        $subscription = new Subscription();
+        $subscription->subscriber_id = $subscriber->id;
+        $subscription->resort_id = $resort->id;
+        $subscription->snowmaking = true;
+        $subscription->confirmed_at = $confirmedAt;
+        $subscription->save();
+        return $subscription;
+    }
+
+    private function subscriber(array $attributes = []): Subscriber
+    {
+        $subscriber = new Subscriber();
+        $subscriber->email = 'skier@example.test';
+        foreach ($attributes as $key => $value) {
+            $subscriber->$key = $value;
+        }
+        $subscriber->save();
+        return $subscriber;
+    }
+
+    public function testResortPagesSurviveNoaaOutages()
+    {
+        $this->resort('test-peak');
+        $this->get('/resorts/no-such-resort')->assertStatus(404);
+        $this->get('/resorts/test-peak')->assertStatus(200)->assertSee('Can they make snow at Test-peak?');
+
+        // Forecast no longer fresh: the saved one is shown, but not recorded as a new check.
+        $checked = Resort::where('slug', 'test-peak')->value('last_checked_at');
+        $this->noaaUp = false;
+        $this->travel(1)->hours();
+        $this->get('/resorts/test-peak')->assertStatus(200)->assertSee('Can they make snow at Test-peak?');
+        $this->assertEquals($checked, Resort::where('slug', 'test-peak')->value('last_checked_at'));
+
+        // Nothing saved to fall back on: temporary, not "gone".
+        $this->travel(2)->days();
+        $this->get('/resorts/test-peak')->assertStatus(503)->assertHeader('Retry-After', '600');
+    }
+
+    public function testNoaaFallsBackOnceThenWaitsToRetry()
+    {
+        $this->assertTrue((new NoaaClient())->points(44.53, -72.78)['ok']);
+        $this->travel(25)->hours();
+        $this->noaaUp = false;
+        $this->noaaRequests = 0;
+
+        $client = new NoaaClient();
+        $this->assertSame('BTV', $client->points(44.53, -72.78)['data']['properties']['gridId']);
+        $this->assertTrue($client->degraded);
+        $this->assertTrue((new NoaaClient())->points(44.53, -72.78)['ok']);
+        $this->assertSame(1, $this->noaaRequests, 'The second visitor does not wait for NOAA again');
+
+        // Jobs always try, and never use an old forecast.
+        $this->assertSame('unavailable', (new NoaaClient(false))->points(44.53, -72.78)['error']);
+        $this->assertSame(2, $this->noaaRequests);
+
+        $this->noaaUp = true;
+        $this->travel(2)->minutes();
+        $client = new NoaaClient();
+        $this->assertTrue($client->points(44.53, -72.78)['ok']);
+        $this->assertFalse($client->degraded);
+    }
+
+    public function testOneBadForecastDoesNotStopTheRefresh()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $this->resort('a-malformed', -100.0);
+        $this->resort('b-fine');
+
+        $this->assertSame(0, Artisan::call('ctms:refresh-resorts'));
+
+        $this->assertNull(Resort::where('slug', 'a-malformed')->value('last_checked_at'));
+        $this->assertNotNull(Resort::where('slug', 'b-fine')->value('last_checked_at'));
+    }
+
+    public function testOneBadForecastDoesNotStopTheAlerts()
+    {
+        $subscriber = $this->subscriber(['confirmed_at' => now()]);
+        $this->subscribe($subscriber, $this->resort('a-malformed', -100.0), now());
+        $this->subscribe($subscriber, $this->resort('b-fine'), now());
+
+        $this->assertSame(0, Artisan::call('ctms:send-alerts', ['--force' => true]));
+
+        $stats = Cache::get('ctms:alerts:last_run');
+        $this->assertSame([1, 1, 1], [$stats['errors'], $stats['alerts'], $stats['emails']]);
+    }
+
+    public function testConfirmingNeedsAClickAndStartsOnlyThatAlert()
+    {
+        $subscriber = $this->subscriber(['confirmed_at' => now()->subMonth(), 'unsubscribed_at' => now()->subWeek()]);
+        $old = $this->subscribe($subscriber, $this->resort('old-peak'), now()->subMonth());
+        $new = $this->subscribe($subscriber, $this->resort('new-peak'));
+        $link = parse_url($new->confirmUrl(), PHP_URL_PATH) . '?' . parse_url($new->confirmUrl(), PHP_URL_QUERY);
+
+        // Opening the link (as email scanners do) changes nothing.
+        $this->get($link)->assertStatus(200)->assertSee('Confirm alerts')->assertDontSee('googletagmanager');
+        $this->assertSame(0, Subscription::active()->count());
+
+        $this->post('/alerts/confirm/' . $new->id)->assertRedirect('alerts?expired=1');
+        $this->assertSame(0, Subscription::active()->count());
+
+        $this->post($link)->assertRedirect('alerts/manage/' . $subscriber->token . '?confirmed=new-peak');
+        $this->assertSame([$new->id], Subscription::active()->pluck('id')->all());
+        $this->assertNull($old->fresh()->confirmed_at);
+    }
+
+    public function testConfirmingKeepsAnActiveSubscribersOtherAlerts()
+    {
+        $subscriber = $this->subscriber(['confirmed_at' => now()]);
+        $this->subscribe($subscriber, $this->resort('old-peak'), now());
+        $this->subscribe($subscriber, $this->resort('new-peak'))->confirm();
+        $this->assertSame(2, Subscription::active()->count());
+    }
+
+    public function testPrivateLinksSkipAnalytics()
+    {
+        $token = $this->subscriber(['confirmed_at' => now()])->token;
+        $this->get("/alerts/manage/{$token}")->assertStatus(200)
+            ->assertDontSee('googletagmanager')->assertSee('content="strict-origin"', false);
+        $this->get('/alerts')->assertSee('googletagmanager')->assertSee('content="strict-origin"', false);
+    }
+
+    public function testCoordinatesAreRoundedInShareLinks()
+    {
+        $result = (new SnowReport())->resolve(null, '44.53127', '-72.78164')['result'];
+        $this->assertStringEndsWith('/?lat=44.53&lon=-72.78', $result['shareUrl']);
+    }
+
+    public function testShareImagesIgnoreExtraInputAndAreLimited()
+    {
+        $same = ['resort' => 'stowe'];
+        $this->assertSame($same, SnowReport::canonicalInput(['resort' => ' Stowe ', 'address' => 'junk', 'lat' => '1', 'lon' => '2']));
+        $this->assertSame(['address' => 'stowe, vt'], SnowReport::canonicalInput(['address' => "Stowe,   VT\n", 'lat' => '1']));
+        $this->assertSame(['lat' => 44.53, 'lon' => -72.78], SnowReport::canonicalInput(['lat' => '44.5312', 'lon' => '-72.7816']));
+        $this->assertSame([], SnowReport::canonicalInput(['address' => ['array'], 'lat' => 'x']));
+
+        for ($i = 0; $i < 30; $i++) {
+            $this->get("/share.png?resort=unknown-{$i}")->assertStatus(404);
+        }
+        $this->get('/share.png?resort=unknown-30')->assertStatus(429);
+    }
+}

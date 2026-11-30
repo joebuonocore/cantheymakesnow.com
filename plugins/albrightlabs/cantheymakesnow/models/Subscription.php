@@ -1,5 +1,6 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Models;
 
+use Db;
 use Model;
 use Illuminate\Support\Facades\URL;
 
@@ -81,6 +82,25 @@ class Subscription extends Model
     {
         $path = URL::temporarySignedRoute('ctms.alerts.confirm', now()->addDays(self::CONFIRM_LINK_DAYS), ['subscription' => $this->id], false);
         return url($path);
+    }
+
+    /**
+     * Turn this alert on. For someone who had unsubscribed from everything,
+     * only this alert starts: the ones they stopped stay off.
+     */
+    public function confirm(): void
+    {
+        Db::transaction(function () {
+            $subscriber = $this->subscriber;
+            if ($subscriber->unsubscribed_at) {
+                $subscriber->subscriptions()->where('id', '!=', $this->id)->update(['confirmed_at' => null]);
+            }
+            $this->confirmed_at = $this->confirmed_at ?: now();
+            $this->save();
+            $subscriber->confirmed_at = $subscriber->confirmed_at ?: now();
+            $subscriber->unsubscribed_at = null;
+            $subscriber->save();
+        });
     }
 
     public function describe(): string
