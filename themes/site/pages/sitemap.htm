@@ -1,0 +1,46 @@
+url = "/sitemap"
+layout = "default"
+title = "Sitemap"
+description = "Every public page by section: the readable version of sitemap.xml. Both come from the Sitemap class, so they always match."
+meta_title = "Sitemap | Can They Make Snow?"
+meta_description = "Every page on Can They Make Snow? in one place: snow and snowmaking forecasts, tools, and all the US ski resorts we check, by state."
+
+[Locations]
+==
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page directory">
+            <h1 class="page-title">Visual Sitemap</h1>
+            <p>The whole site, organized by section.</p>
+
+            <div class="sitemap-sections">
+                {% for section, pages in Locations.sitemapPages() %}
+                    <section class="directory__state">
+                        <h2 class="section-title">{{ section }}</h2>
+                        <ul class="resort-links">
+                            {% for path, name in pages %}
+                                <li><a href="{{ path|app }}">{{ name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% endfor %}
+            </div>
+
+            <h2 class="sitemap-title"><a href="{{ 'resorts'|page }}">Ski resorts by state</a></h2>
+            <div class="directory__groups">
+                {% for group in Locations.resortsByState() %}
+                    <section class="directory__state">
+                        <h3 class="section-title"><a href="{{ group.url }}">{{ group.name }}</a></h3>
+                        <ul class="resort-links">
+                            {% for r in group.resorts %}
+                                <li><a href="{{ r.url }}">{{ r.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

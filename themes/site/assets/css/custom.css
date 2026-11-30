@@ -248,6 +248,12 @@ body.screen-root { display: flex; flex-direction: column; }
 .directory__groups { columns: 18rem; column-gap: 1.25rem; margin-bottom: 1.25rem; }
 .directory__groups .directory__state:last-child { margin-bottom: 0; }
 .directory > p { margin: 0; }
+/* /sitemap: the sections, then the states in the directory's columns. */
+.sitemap-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.25rem; margin-block: 1.5rem 2rem; }
+.sitemap-sections .directory__state { margin: 0; }
+.sitemap-title { margin: 0 0 0.9rem; font-size: 1.25rem; font-weight: 700; }
+.sitemap-title a { color: inherit; }
+.icon--external { width: 1em; height: 1em; vertical-align: -0.1em; }
 .directory__groups .directory__state { break-inside: avoid; }
 .compare-page .split .section-title:first-child { margin-top: 0; }
 .screen__map {
@@ -942,7 +948,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .directory .resort-links { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; margin: 0; }
 .directory .resort-links li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
 /* Dense lists of links: the underline waits for the pointer. */
-:is(.directory, .how-toc) a:not(:hover, :focus-visible) { text-decoration: none; }
+:is(.directory__state, .directory__states, .sitemap-title, .how-toc) a:not(:hover, :focus-visible) { text-decoration: none; }
 @media (hover: hover) { .directory__states a:hover { background: var(--chart-grid); } }
 
 /* --- Search suggestions --- */

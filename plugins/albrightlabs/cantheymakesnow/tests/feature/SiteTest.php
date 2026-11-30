@@ -193,6 +193,45 @@ class SiteTest extends PluginTestCase
         $this->get('/alerts')->assertSee('googletagmanager')->assertSee('content="strict-origin"', false);
     }
 
+    public function testSitemapListsEveryPublicPageAndMatchesItsPage()
+    {
+        $this->resort('test-peak');
+        $xml = simplexml_load_string($this->get('/sitemap.xml')->assertStatus(200)->getContent());
+        $dates = [];
+        foreach ($xml->url as $url) {
+            $dates[parse_url((string) $url->loc, PHP_URL_PATH) ?: '/'] = (string) $url->lastmod;
+        }
+        $this->assertCount(count($xml->url), $dates, 'No page is listed twice');
+
+        // Every indexable theme page, except those with route parameters (resorts and states are checked below).
+        foreach (glob(themes_path('site/pages/*.htm')) as $file) {
+            $page = file_get_contents($file);
+            preg_match('/^url = "([^"]+)"/m', $page, $m);
+            $path = explode('/:', $m[1])[0];
+            if (!preg_match('/^noindex = 1/m', $page)) {
+                $this->assertArrayHasKey($path, $dates, basename($file) . ' is missing: add it to Sitemap::PAGES');
+            }
+        }
+        $this->assertArrayHasKey('/resorts/vermont', $dates);
+        $this->assertArrayHasKey('/resorts/test-peak', $dates);
+        $this->assertArrayNotHasKey('/my-resorts', $dates);
+
+        // Only pages with a forecast have a date, once it has been checked.
+        $this->assertSame('', $dates['/privacy']);
+        $this->assertSame('', $dates['/resorts/test-peak']);
+        $this->get('/resorts/test-peak')->assertStatus(200);
+        $checked = Resort::where('slug', 'test-peak')->first()->last_checked_at->toAtomString();
+        $xml = $this->get('/sitemap.xml')->getContent();
+        $this->assertStringContainsString("/resorts/test-peak</loc><lastmod>{$checked}</lastmod>", $xml);
+        $this->assertStringContainsString('/privacy</loc></url>', $xml);
+
+        // The page people see links to exactly the same addresses.
+        $main = explode('<footer', explode('<main', $this->get('/sitemap')->assertStatus(200)->getContent())[1])[0];
+        preg_match_all('/href="([^"]+)"/', $main, $m);
+        $linked = array_unique(array_map(fn ($href) => parse_url($href, PHP_URL_PATH) ?: '/', $m[1]));
+        $this->assertEqualsCanonicalizing(array_keys($dates), array_values($linked));
+    }
+
     public function testCoordinatesAreRoundedInShareLinks()
     {
         $result = (new SnowReport())->resolve(null, '44.53127', '-72.78164')['result'];

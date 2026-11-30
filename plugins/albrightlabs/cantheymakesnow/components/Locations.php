@@ -2,6 +2,7 @@
 
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
 use AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner;
 use Carbon\Carbon;
@@ -60,6 +61,15 @@ class Locations extends ComponentBase
             ->sortBy('name')
             ->values()
             ->all();
+    }
+
+    /**
+     * The site's pages by section, for /sitemap (Sitemap::PAGES). State and
+     * resort pages come from resortsByState().
+     */
+    public function sitemapPages(): array
+    {
+        return Sitemap::PAGES;
     }
 
     /**

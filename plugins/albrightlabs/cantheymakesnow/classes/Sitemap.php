@@ -3,33 +3,61 @@
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
 /**
- * The site's public pages, for sitemap.xml and IndexNow.
+ * The site's public pages: the one list behind sitemap.xml, the /sitemap
+ * page and IndexNow. A test fails if an indexable theme page is missing.
  */
 class Sitemap
 {
     /**
-     * Every public page: home, the forecast boards, Will it snow?, the
-     * resort directory, alerts, the widget, privacy, each state with resorts
-     * and each enabled resort.
+     * Every public page except state and resort pages (which come from the
+     * database), by section: path => name.
+     */
+    const PAGES = [
+        'Forecasts' => [
+            '/' => 'Home',
+            '/snow-forecast' => 'Snow forecast',
+            '/snowmaking-forecast' => 'Snowmaking forecast',
+            '/will-it-snow' => 'Will it snow?',
+            '/early-season' => 'Early-season watch',
+        ],
+        'Tools' => [
+            '/trip-planner' => 'Trip planner',
+            '/compare' => 'Compare resorts',
+            '/alerts' => 'Email alerts',
+            '/embed' => 'Widget for your site',
+        ],
+        'About' => [
+            '/how-it-works' => 'How it works',
+            '/privacy' => 'Privacy',
+            '/sitemap' => 'Sitemap',
+        ],
+    ];
+
+    /** Pages (besides state and resort pages) whose content changes with the forecast. */
+    const FORECAST_PATHS = ['/', '/snow-forecast', '/snowmaking-forecast', '/early-season'];
+
+    /**
+     * Every public page: the pages above, the resort directory, each state
+     * with resorts and each enabled resort.
      */
     public static function urls(): array
     {
-        $base = rtrim(url('/'), '/');
-        return array_merge(
-            ["{$base}/", "{$base}/snow-forecast", "{$base}/snowmaking-forecast", "{$base}/will-it-snow", "{$base}/compare", "{$base}/trip-planner", "{$base}/early-season", "{$base}/resorts", "{$base}/alerts", "{$base}/embed", "{$base}/how-it-works", "{$base}/privacy"],
-            self::stateUrls(),
-            self::resortUrls()
-        );
+        $paths = array_merge(...array_map('array_keys', array_values(self::PAGES)));
+        return array_merge(self::absolute([...$paths, '/resorts']), self::stateUrls(), self::resortUrls());
     }
 
     /**
-     * The pages that change with the forecast, for the daily IndexNow ping:
-     * home, the forecast boards, state pages and resort pages.
+     * The pages that change with the forecast, for the daily IndexNow ping
+     * and the sitemap's dates.
      */
     public static function forecastUrls(): array
     {
-        $base = rtrim(url('/'), '/');
-        return array_merge(["{$base}/", "{$base}/snow-forecast", "{$base}/snowmaking-forecast", "{$base}/early-season"], self::stateUrls(), self::resortUrls());
+        return array_merge(self::absolute(self::FORECAST_PATHS), self::stateUrls(), self::resortUrls());
+    }
+
+    protected static function absolute(array $paths): array
+    {
+        return array_map(fn ($path) => rtrim(url('/'), '/') . $path, $paths);
     }
 
     /**
@@ -52,12 +80,30 @@ class Sitemap
             ->all();
     }
 
+    /**
+     * When each forecast page last got new data: [url => Carbon]. Other
+     * pages have no date, rather than a made-up one.
+     */
+    protected static function updated(): array
+    {
+        $shared = self::absolute(self::FORECAST_PATHS);
+        $dates = [];
+        foreach (Resort::isEnabled()->whereNotNull('last_checked_at')->get(['slug', 'state', 'last_checked_at']) as $resort) {
+            foreach ([$resort->url, $resort->state_url, ...$shared] as $url) {
+                $dates[$url] = max($dates[$url] ?? null, $resort->last_checked_at);
+            }
+        }
+        return $dates;
+    }
+
     public static function xml(): string
     {
+        $updated = self::updated();
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
             . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach (self::urls() as $url) {
-            $xml .= '  <url><loc>' . e($url) . '</loc><changefreq>hourly</changefreq></url>' . "\n";
+            $lastmod = isset($updated[$url]) ? '<lastmod>' . $updated[$url]->toAtomString() . '</lastmod>' : '';
+            $xml .= '  <url><loc>' . e($url) . '</loc>' . $lastmod . '</url>' . "\n";
         }
         return $xml . '</urlset>' . "\n";
     }

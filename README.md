@@ -110,7 +110,7 @@ CLIENT_IP_HEADER=CF-Connecting-IP
 Pages fall back to the last saved NOAA data for up to 6 hours past its normal life, without recording it as a new check. With nothing saved, resort pages answer 503 (never 404, which would drop them from search results). The scheduled jobs use only current forecasts, and skip a resort that fails.
 
 ### Links, robots and sitemap
-`robots.txt` and `favicon.ico` are static files in the web root (nginx answers those names itself); `sitemap.xml` (home plus every enabled resort) is served by the plugin. Absolute links (share URLs, `og:image`, the sitemap) are built from the request, so in production set `APP_URL=https://cantheymakesnow.com` and `LINK_POLICY=force`.
+`robots.txt` and `favicon.ico` are static files in the web root (nginx answers those names itself); `sitemap.xml` and the `/sitemap` page list the same pages, from `classes/Sitemap.php`: add new pages to `Sitemap::PAGES` (a test fails if one is missing). Absolute links (share URLs, `og:image`, the sitemap) are built from the request, so in production set `APP_URL=https://cantheymakesnow.com` and `LINK_POLICY=force`.
 
 ### Alerts
 Alerts are checked by `php artisan ctms:send-alerts`, registered with the scheduler to run hourly, so the server needs Laravel's scheduler (`* * * * * php artisan schedule:run`). Each run:
