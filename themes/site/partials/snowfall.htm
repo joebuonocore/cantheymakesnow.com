@@ -33,7 +33,9 @@ description = "Snow forecast: 24/48/72-hour totals and the 72-hour snowfall char
                     </text>
                     {% for day in chart.days %}
                         {% if not loop.first %}<line class="forecast__tick" x1="{{ day.x - 2 }}" x2="{{ day.x - 2 }}" y1="{{ chart.plotTop }}" y2="{{ chart.plotBottom + 4 }}"></line>{% endif %}
-                        <text class="forecast__text" x="{{ day.x }}" y="{{ chart.height - 6 }}">{{ day.label }}</text>
+                        {# As in the 48-hour chart: skip a label with no room. #}
+                        {% set next = chart.days[loop.index] ?? null %}
+                        {% if (next ? next.x : chart.width) - day.x >= 48 %}<text class="forecast__text" x="{{ day.x }}" y="{{ chart.height - 6 }}">{{ day.label }}</text>{% endif %}
                     {% endfor %}
                     {% for bar in chart.bars %}
                         <rect class="forecast__hit" x="{{ bar.x }}" y="0" width="{{ bar.slot }}" height="{{ chart.plotBottom + 4 }}"

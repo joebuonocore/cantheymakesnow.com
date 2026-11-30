@@ -1048,6 +1048,7 @@
             map = new libs.maps.Map(el, {
                 center: { lat: 39.5, lng: -98.35 },
                 zoom: 3,
+                gestureHandling: 'cooperative', // swiping or scrolling over the map moves the page, not the map
                 isFractionalZoomEnabled: true, // so fitBounds fills the card
                 mapId: meta('ctms-map-id') || 'DEMO_MAP_ID',
                 colorScheme: 'FOLLOW_SYSTEM',
@@ -1058,10 +1059,17 @@
             });
 
             CTMS.map = map;
-            // Frame the lower 48, whatever the card's size; fitPoints() narrows it where it applies.
-            map.fitBounds({ north: 49.5, south: 31, east: -67, west: -124.5 }, 8);
+            var answer = document.querySelector('#result .hero-answer');
+            var pin = pendingPin || (answer && answer.dataset.pinLat
+                ? { lat: parseFloat(answer.dataset.pinLat), lng: parseFloat(answer.dataset.pinLng), tier: answer.dataset.tier, resort: answer.dataset.resort || null }
+                : null);
             points.forEach(addPoint);
-            fitPoints();
+            // Without a result, frame the lower 48 whatever the card's size; fitPoints() narrows
+            // it where it applies. (fitBounds finishes late, so it would undo a result's zoom.)
+            if (!pin) {
+                map.fitBounds({ north: 49.5, south: 31, east: -67, west: -124.5 }, 8);
+                fitPoints();
+            }
 
             map.addListener('click', function (event) {
                 if (event.latLng && document.getElementById('lookupForm')) {
@@ -1069,11 +1077,8 @@
                 }
             });
 
-            var answer = document.querySelector('#result .hero-answer');
-            if (pendingPin) {
-                showResult(pendingPin);
-            } else if (answer && answer.dataset.pinLat) {
-                showResult({ lat: parseFloat(answer.dataset.pinLat), lng: parseFloat(answer.dataset.pinLng), tier: answer.dataset.tier, resort: answer.dataset.resort || null });
+            if (pin) {
+                showResult(pin);
             }
         }
 

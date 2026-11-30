@@ -22,10 +22,11 @@ description = "48-hour wet-bulb column chart (ForecastChart geometry) with toolt
             {% set c = chart.coldest %}
             <text class="forecast__text forecast__text--strong" x="{{ max(14, min(chart.width - 14, c.x)) }}" y="{{ c.snow ? min(chart.plotBottom - 2, c.y + 12) : max(10, c.y - 4) }}" text-anchor="middle">{{ c.wetBulbC|tempSvg|raw }}</text>
 
-            <text class="forecast__text" x="0" y="{{ chart.height - 6 }}">Now</text>
+            {# Labels are up to 48 units wide on phones: skip any that would run into the next or past the edge. #}
+            {% if not chart.days|length or chart.days[0].x >= 48 %}<text class="forecast__text" x="0" y="{{ chart.height - 6 }}">Now</text>{% endif %}
             {% for day in chart.days %}
                 <line class="forecast__tick" x1="{{ day.x }}" x2="{{ day.x }}" y1="{{ chart.plotTop }}" y2="{{ chart.plotBottom + 4 }}"></line>
-                <text class="forecast__text" x="{{ day.x + 3 }}" y="{{ chart.height - 6 }}">{{ day.label }}</text>
+                {% if day.x <= chart.width - 48 %}<text class="forecast__text" x="{{ day.x + 3 }}" y="{{ chart.height - 6 }}">{{ day.label }}</text>{% endif %}
             {% endfor %}
 
             {% for bar in chart.bars %}
