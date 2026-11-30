@@ -420,7 +420,7 @@ html.ios-app { scroll-padding-top: 60px; }
     :root { --gutter: 1rem; }
     html, body.screen-root { height: auto; overflow: visible; }
     body.screen-root { display: block; }
-    .screen__content { gap: 0.9rem; padding: 1.25rem 1rem 1.5rem; }
+    .screen__content { gap: 0.9rem; padding: 2rem 1rem 1.5rem; }
     .screen--page { overflow: visible; }
     .hero-answer__headline { font-size: clamp(3.5rem, 16vw, 5.5rem); }
 
