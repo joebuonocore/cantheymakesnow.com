@@ -47,7 +47,7 @@ body {
     position: fixed;
     pointer-events: none;
     top: -10%;
-    z-index: 9999;
+    z-index: -1; /* behind the cards, text and map, so they never cover anything */
     -webkit-user-select: none;
     user-select: none;
     cursor: default;
@@ -179,10 +179,9 @@ body.screen-root { display: flex; flex-direction: column; }
     .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
     .split--answer { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .split--answer > .split__col:first-child { justify-content: center; }
-    /* Cards in a row end together. */
-    .split--answer, .split--outlook, .split--even { align-items: stretch; }
+    /* Cards in a row end together, except beside the much taller outlook. */
+    .split--answer, .split--even { align-items: stretch; }
     .split--outlook > .outlook { order: -1; }
-    .split--outlook > .split__col > * { flex: 1 1 auto; }
     .split > :only-child { grid-column: 1 / -1; }
     /* As tall as the list beside it, up to the whole visible height. */
     .split > .screen__map { order: 1; position: sticky; top: 1rem; height: 100%; min-height: 360px; max-height: calc(100vh - var(--header-h) - 2rem); max-height: calc(100dvh - var(--header-h) - 2rem); margin: 0; }
@@ -680,32 +679,6 @@ html.ios-app { scroll-padding-top: 60px; }
 .snowfall__total.is-snowy { border-color: var(--tier-great); }
 .snowfall__none { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
 .forecast__bar--snow { fill: var(--tier-great); }
-
-.outlook__days {
-    display: flex;
-    gap: 0.5rem;
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0.4rem;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    overscroll-behavior-x: contain;
-}
-.outlook__day {
-    flex: 0 0 6.25rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-    padding: 0.5rem 0.6rem;
-    border: 1px solid var(--chart-grid);
-    scroll-snap-align: start;
-    font-size: 0.8rem;
-}
-.outlook__name { font-weight: 600; }
-.outlook__temps { display: flex; gap: 0.4rem; font-variant-numeric: tabular-nums; }
-.outlook__temps span { color: var(--text-muted); }
-.outlook__short { color: var(--text-muted); line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* --- Alerts: signup form, manage page, privacy page --- */
 .alerts-form {
@@ -1212,55 +1185,29 @@ html.ios-app { scroll-padding-top: 60px; }
 .gauge__band:nth-last-of-type(1) { border-radius: 0 4px 4px 0; }
 .gauge__marker { top: -4px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--bs-body-bg); box-shadow: 0 0 0 3px var(--bs-body-color); }
 
-/* 7-day outlook: one row per day with a low-to-high bar on the week's scale */
-.outlook__days { display: block; overflow: visible; padding: 0; scroll-snap-type: none; }
-.outlook__day {
-    display: grid;
-    grid-template-columns: minmax(4.5rem, 7rem) 1.75rem 2.6rem minmax(3rem, 1fr) 2.6rem;
-    grid-template-areas: "name icon low bar high" "detail detail detail detail detail";
-    align-items: center;
-    column-gap: 0.6rem;
-    row-gap: 0.1rem;
-    padding: 0.55rem 0;
-    border: 0;
-    border-bottom: 1px solid var(--chart-grid);
-    font-size: 0.95rem;
-}
+/* 7-day outlook. Each day: its name, the conditions (laid out like "Right now"), then
+   three bars in fixed columns, so they line up with each other and from day to day. */
+.outlook { container-type: inline-size; }
+.outlook__days { list-style: none; margin: 0; padding: 0; }
+.outlook__day { display: grid; gap: 0.7rem 2rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--chart-grid); }
+.outlook__day:first-child { padding-top: 0.4rem; }
 .outlook__day:last-child { border-bottom: 0; padding-bottom: 0; }
-.outlook__day:first-child { padding-top: 0.2rem; }
-.outlook__name { grid-area: name; font-weight: 600; line-height: 1.2; }
-.outlook__day .wx-icon { grid-area: icon; width: 26px; height: 26px; }
-.outlook__low { grid-area: low; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.outlook__high { grid-area: high; font-weight: 600; font-variant-numeric: tabular-nums; }
-.outlook__bar { grid-area: bar; position: relative; height: 6px; border-radius: 3px; background: var(--chart-grid); }
-/* 3px past each end, so a day with only a high or a low shows as a dot. */
-.outlook__bar span { position: absolute; top: 0; bottom: 0; margin-inline: -3px; border-radius: 3px; }
-.outlook__detail { grid-area: detail; font-size: 0.8rem; color: var(--text-muted); display: grid; gap: 0.2rem; }
-/* Snowmaking and new snow: fixed columns, so the bars line up from day to day. */
-.outlook__metric { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr) 4.25rem; align-items: center; column-gap: 0.6rem; }
+.outlook__name { margin: 0 0 0.3rem; font-size: 1rem; font-weight: 600; line-height: 1.2; }
+.outlook__sky { display: flex; align-items: center; gap: 0.65rem; margin: 0; font-size: 0.9rem; line-height: 1.3; text-wrap: balance; }
+.outlook__sky .wx-icon { flex: none; width: 34px; height: 34px; }
+.outlook__metrics { display: grid; gap: 0.4rem; min-width: 0; font-size: 0.85rem; color: var(--text-muted); }
+.outlook__metric { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) 5.6rem; align-items: center; column-gap: 0.6rem; line-height: 1.3; }
 .outlook__metric strong { color: var(--bs-body-color); text-align: right; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.outlook__none { color: var(--text-muted); font-weight: 400; }
 .outlook__meter { position: relative; height: 6px; border-radius: 3px; background: var(--chart-grid); overflow: hidden; }
 .outlook__meter i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--tier-great); }
 .outlook__metric--snow i { background: var(--outlook-snow); }
 .outlook__meter .is-range { opacity: 0.45; }
 :root { --outlook-snow: #0f8b8d; }
 :root[data-bs-theme="dark"] { --outlook-snow: #4cc3c0; }
-/* With room, each day is one line. */
-.outlook { container-type: inline-size; }
-/* The smallest phones: narrower columns, so everything stays inside the card. */
-@container (max-width: 19rem) {
-    .outlook__day { grid-template-columns: 4.6rem 1.5rem 2rem minmax(2rem, 1fr) 2.2rem; column-gap: 0.4rem; }
-    .outlook__day .wx-icon { width: 24px; height: 24px; }
-    .outlook__metric { column-gap: 0.4rem; }
-}
-@container (min-width: 40rem) {
-    .outlook__day {
-        grid-template-columns: 5rem 1.75rem 2.6rem minmax(6rem, 1fr) 2.6rem minmax(0, 1.3fr);
-        grid-template-areas: "name icon low bar high detail";
-        padding: 0.7rem 0;
-    }
-    .outlook__detail { padding-left: 0.5rem; }
-}
+@container (max-width: 19rem) { .outlook__metric { column-gap: 0.4rem; } }
+/* With room, the bars sit beside the day. */
+@container (min-width: 34rem) { .outlook__day { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 /* A chart inside a section card is part of that card, not another card. */
 .snowfall .forecast, .zone-panel .snowfall .forecast { background: none; padding: 0; border-radius: 0; }
 .snowfall__total.is-snowy { box-shadow: none; }

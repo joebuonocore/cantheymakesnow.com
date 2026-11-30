@@ -1,4 +1,4 @@
-description = "7-day outlook from NOAA's day/night forecast: one row per day with icon, low and high on a shared temperature bar, short text, then snowmaking hours (that date in result.daily, out of 24) and the snow range, each as its own labelled bar. Expects outlook and result."
+description = "7-day outlook from NOAA's day/night forecast. Each day: its name, the conditions (icon and text), then temperature (on the week's scale), snowmaking hours (that date in result.daily, out of 24) and new snow (NOAA's range) as three lined-up bars. Expects outlook and result."
 ==
 {# The bars share one scale: the week's lowest low to its highest high. #}
 {% set lows = outlook|map(d => d.lowC)|filter(v => v is not null) %}
@@ -9,6 +9,7 @@ description = "7-day outlook from NOAA's day/night forecast: one row per day wit
 {# Snow bars share a scale too: the week's most, but at least 6″, so a dusting never looks like a storm. #}
 {% set snowMax = max(outlook|map(d => d.snow ? d.snow.hi : 0)|merge([6])) %}
 {% macro deg(c) %}{% if c is not null %}<span class="t"><span class="u-f">{{ (c * 9 / 5 + 32)|round }}°</span><span class="u-c">{{ c|round }}°</span></span>{% endif %}{% endmacro %}
+{% macro none() %}<span class="outlook__none"><span aria-hidden="true">–</span><span class="visually-hidden">no figure</span></span>{% endmacro %}
 {# Bar colours: blue when it's freezing, grey around the snowmaking line, amber when it's mild. #}
 {% macro tone(c) %}{{ c < -7 ? '#1c5cab' : (c < -2 ? '#3987e5' : (c < 2 ? '#86b6ef' : (c < 8 ? '#a9a8a1' : (c < 15 ? '#d9b45a' : '#e08a3c')))) }}{% endmacro %}
 {% import _self as m %}
@@ -19,34 +20,39 @@ description = "7-day outlook from NOAA's day/night forecast: one row per day wit
             {% set daily = result.daily|filter(d => d.date == day.date)|first %}
             {% set low = day.lowC %}{% set high = day.highC %}
             <li class="outlook__day">
-                <span class="outlook__name">{{ day.name }}</span>
-                <svg class="wx-icon" aria-hidden="true"><use href="#wx-{{ day.highC is null and day.icon in ['sun', 'partly'] ? 'moon' : day.icon }}"></use></svg>
-                <span class="outlook__low" aria-label="Low">{{ m.deg(low) }}</span>
-                <span class="outlook__bar" aria-hidden="true">
-                    {% if span and (low is not null or high is not null) %}
-                        {% set from = low ?? high %}{% set to = high ?? low %}
-                        <span style="left: {{ ((from - lo) / span * 100)|round(1) }}%; right: {{ ((hi - to) / span * 100)|round(1) }}%; background: linear-gradient(90deg, {{ m.tone(from)|trim }}, {{ m.tone(to)|trim }});"></span>
-                    {% endif %}
-                </span>
-                <span class="outlook__high" aria-label="High">{{ m.deg(high) }}</span>
-                <span class="outlook__detail">
-                    <span>{{ day.short }}</span>
-                    {% if daily and daily.smHours > 0 %}
-                        <span class="outlook__metric">
-                            <span>Snowmaking</span>
-                            <span class="outlook__meter" aria-hidden="true"><i style="width: {{ (daily.smHours / 24 * 100)|round(1) }}%"></i></span>
-                            <strong>{{ daily.smHours }} h</strong>
+                <div class="outlook__head">
+                    <h3 class="outlook__name">{{ day.name }}</h3>
+                    <p class="outlook__sky">
+                        <svg class="wx-icon" aria-hidden="true"><use href="#wx-{{ day.highC is null and day.icon in ['sun', 'partly'] ? 'moon' : day.icon }}"></use></svg>
+                        {# Sentence case, like "Right now". #}
+                        <span>{{ day.short|lower|capitalize }}</span>
+                    </p>
+                </div>
+                {# Always the same three lines. A dash means there's no figure, which isn't the same as 0. #}
+                <div class="outlook__metrics">
+                    <div class="outlook__metric">
+                        <span>Temperature</span>
+                        <span class="outlook__meter" aria-hidden="true">
+                            {% if span and (low is not null or high is not null) %}
+                                {% set from = low ?? high %}{% set to = high ?? low %}
+                                {# 6px (a dot) is the shortest bar, and even that stays inside the track. #}
+                                <i style="left: calc((100% - 6px) * {{ ((from - lo) / span)|round(3) }}); width: calc((100% - 6px) * {{ ((to - from) / span)|round(3) }} + 6px); background: linear-gradient(90deg, {{ m.tone(from)|trim }}, {{ m.tone(to)|trim }});"></i>
+                            {% endif %}
                         </span>
-                    {% endif %}
-                    {% if day.snow and day.snow.hi > 0 %}
-                        <span class="outlook__metric outlook__metric--snow">
-                            <span>New snow</span>
-                            {# Solid up to the low end of the range, lighter up to the high end. #}
-                            <span class="outlook__meter" aria-hidden="true"><i class="is-range" style="width: {{ (day.snow.hi / snowMax * 100)|round(1) }}%"></i><i style="width: {{ (day.snow.lo / snowMax * 100)|round(1) }}%"></i></span>
-                            <strong>{{ day.snow|snowRange|raw }}</strong>
-                        </span>
-                    {% endif %}
-                </span>
+                        <strong>{% if low is not null and high is not null %}{{ m.deg(low) }} to {{ m.deg(high) }}{% elseif low is not null %}Low {{ m.deg(low) }}{% elseif high is not null %}High {{ m.deg(high) }}{% else %}{{ m.none() }}{% endif %}</strong>
+                    </div>
+                    <div class="outlook__metric">
+                        <span>Snowmaking</span>
+                        <span class="outlook__meter" aria-hidden="true">{% if daily and daily.smHours > 0 %}<i style="width: max(6px, {{ (daily.smHours / 24 * 100)|round(1) }}%)"></i>{% endif %}</span>
+                        <strong>{% if daily %}{{ daily.smHours }} h{% else %}{{ m.none() }}{% endif %}</strong>
+                    </div>
+                    <div class="outlook__metric outlook__metric--snow">
+                        <span>New snow</span>
+                        {# Solid up to the low end of the range, lighter up to the high end. #}
+                        <span class="outlook__meter" aria-hidden="true">{% if day.snow and day.snow.hi > 0 %}<i class="is-range" style="width: max(6px, {{ (day.snow.hi / snowMax * 100)|round(1) }}%)"></i>{% if day.snow.lo > 0 %}<i style="width: max(6px, {{ (day.snow.lo / snowMax * 100)|round(1) }}%)"></i>{% endif %}{% endif %}</span>
+                        <strong>{% if day.snow and day.snow.hi > 0 %}{{ day.snow|snowRange|raw }}{% else %}{{ m.none() }}{% endif %}</strong>
+                    </div>
+                </div>
             </li>
         {% endfor %}
     </ol>
