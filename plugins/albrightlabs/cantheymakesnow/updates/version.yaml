@@ -41,3 +41,6 @@ v1.6.0:
 v1.7.0:
     - Store a 7-day day-by-day forecast on resorts for compare, trip planner and My resorts
     - add_daily_to_resorts_table.php
+v1.8.0:
+    - Add more ski resorts, mostly smaller ones, from the updated seed list
+    - seed_more_resorts.php

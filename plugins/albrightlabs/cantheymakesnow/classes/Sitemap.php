@@ -26,7 +26,8 @@ class Sitemap
             '/alerts' => 'Email alerts',
             '/embed' => 'Widget for your website',
         ],
-        'About' => [
+        'Guides & about' => [
+            '/snowmaking-guide' => 'Snowmaking guide',
             '/how-it-works' => 'How it works',
             '/privacy' => 'Privacy',
             '/sitemap' => 'Sitemap',

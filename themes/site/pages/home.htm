@@ -3,13 +3,22 @@ layout = "default"
 title = "Home"
 description = "Home page"
 meta_title = "Can They Make Snow? Live Snowmaking Forecasts for US Ski Resorts"
-meta_description = "Can ski resorts make snow right now? Live wet-bulb checks from NOAA's hourly forecast for 119 US ski resorts at the base and summit, plus any town: when the next snowmaking window opens, new snow and powder alerts."
+meta_description = "Can ski resorts make snow right now? Live wet-bulb checks from NOAA's hourly forecast for {resorts} US ski resorts at the base and summit, plus any town: when the next snowmaking window opens, new snow and powder alerts."
 
 [WeatherData]
 
 [Locations]
 
 [Alerts]
+==
+<?php
+// The description counts the resorts we check, so it stays right as resorts are added.
+function onStart()
+{
+    $count = \AlbrightLabs\CanTheyMakeSnow\Models\Resort::isEnabled()->count();
+    $this->page->meta_description = str_replace('{resorts}', $count, $this->page->meta_description);
+}
+?>
 ==
 {% put head %}
 <script type="application/ld+json">{{ {

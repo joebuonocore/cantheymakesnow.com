@@ -1,0 +1,172 @@
+url = "/snowmaking-guide"
+layout = "default"
+title = "Snowmaking guide"
+description = "The snowmaking guide: what temperature resorts need (wet-bulb tiers from WeatherService), a live air temperature × humidity chart (Locations::wetBulbChart), snowmaking above freezing, when resorts start, and why they make snow at night. Keep the thresholds in step with WeatherService::snowmakingTier and the FAQ data below."
+meta_title = "Snowmaking Temperature Guide: When Can Ski Resorts Make Snow? | Can They Make Snow?"
+meta_description = "What temperature do ski resorts need to make snow? A wet-bulb below about 28°F (−2°C). See how humidity changes it, a snowmaking chart, why resorts can make snow above freezing, and when they start each season."
+
+[Locations]
+==
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'Article', 'headline': 'Snowmaking temperature guide: when can ski resorts make snow?', 'url': 'https://cantheymakesnow.com/snowmaking-guide',
+          'author': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' },
+          'publisher': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' } },
+        { '@type': 'FAQPage', 'mainEntity': [
+            { '@type': 'Question', 'name': 'What temperature do ski resorts need to make snow?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'Snow guns can run once the wet-bulb temperature drops below about 28°F (−2°C). Snow quality is good below 25°F (−4°C) and best below 19°F (−7°C). The wet-bulb temperature accounts for humidity, so the air temperature needed depends on how dry the air is.' } },
+            { '@type': 'Question', 'name': 'Can ski resorts make snow above freezing?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes, when the air is dry. At 34°F (1°C) the wet-bulb is cold enough at about 50% humidity or lower, and at 36°F (2°C) at about 40% or lower. In humid air, resorts need the thermometer several degrees below freezing instead.' } },
+            { '@type': 'Question', 'name': 'When do ski resorts start making snow?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'As soon as nights get cold enough: often mid-October at the highest resorts in Colorado, October or November in New England and the Rockies, and November into December in the Midwest, Mid-Atlantic and Southeast. Most resorts aim to open around Thanksgiving and keep making snow through the holidays.' } },
+            { '@type': 'Question', 'name': 'Why do ski resorts make snow at night?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'Nights are colder, so the wet-bulb temperature is lower and the guns make more, better snow. Trails are also empty, and many resorts pay less for electricity overnight.' } }
+        ] },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Snowmaking guide', 'item': 'https://cantheymakesnow.com/snowmaking-guide' }
+        ] }
+    ]
+}|json_encode|raw }}</script>
+{% endput %}
+{% set sections = [
+    ['short', 'The short answer'],
+    ['temperature', 'What temperature resorts need'],
+    ['wet-bulb', 'Why wet-bulb, not the thermometer'],
+    ['chart', 'Snowmaking chart'],
+    ['above-freezing', 'Making snow above freezing'],
+    ['when', 'When resorts start making snow'],
+    ['night', 'Why resorts make snow at night'],
+    ['how-much', 'How much snow they can make'],
+    ['machine-snow', 'Is machine-made snow different?'],
+    ['check', 'Check a resort'],
+] %}
+{% set chart = Locations.wetBulbChart() %}
+{% set summary = Locations.boardSummary() %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page how-page guide-page">
+            <h1 class="page-title">Snowmaking temperature guide: when can ski resorts make snow?</h1>
+
+            <div class="how-layout">
+                <nav class="how-toc" aria-labelledby="guideTocTitle">
+                    <h2 class="section-title" id="guideTocTitle">On this page</h2>
+                    <ol>
+                        {% for s in sections %}<li><a href="#{{ s[0] }}">{{ s[1] }}</a></li>{% endfor %}
+                    </ol>
+                </nav>
+
+                <div class="prose how-body">
+                    <section id="short">
+                        <h2>The short answer</h2>
+                        <p>Ski resorts can make snow once the <strong>wet-bulb temperature</strong> drops below about {{ (-2)|temp|raw }}. The snow is good below {{ (-4)|temp|raw }} and at its best below {{ (-7)|temp|raw }}. Wet-bulb takes humidity into account, so in dry air resorts can make snow with the thermometer a few degrees above freezing, and in damp air they need it well below.</p>
+                        {% if summary %}
+                            <p class="guide-now">{{ summary }} <a href="{{ 'snowmaking-forecast'|page }}">See where they can make snow →</a></p>
+                        {% endif %}
+                    </section>
+
+                    <section id="temperature">
+                        <h2>What temperature do ski resorts need to make snow?</h2>
+                        <p>Snowmaking crews go by the wet-bulb temperature. These are the usual lines, and every forecast on this site uses them:</p>
+                        <ul class="guide-tiers">
+                            <li data-tier="ideal"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Ideal</strong>, below {{ (-7)|temp|raw }} wet-bulb: dry snow, and the guns run at full output.</li>
+                            <li data-tier="great"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Great</strong>, below {{ (-4)|temp|raw }}: good snow at a useful rate.</li>
+                            <li data-tier="marginal"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Marginal</strong>, below {{ (-2)|temp|raw }}: the guns can run, but the snow is wet and output is low.</li>
+                            <li data-tier="too_warm"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Too warm</strong>, {{ (-2)|temp|raw }} or warmer: even below freezing, the droplets won't freeze before they land.</li>
+                        </ul>
+                        <p>The exact starting point varies by a degree or so with the equipment. TechnoAlpin, one of the big snow gun makers, puts it at −2.5 °C (27.5 °F) wet-bulb for its machines.</p>
+                    </section>
+
+                    <section id="wet-bulb">
+                        <h2>Why wet-bulb, not the thermometer</h2>
+                        <p>A snow gun sprays a fine mist of water into the air, usually mixed with compressed air and sometimes seeded with tiny ice nuclei. Each droplet has a few seconds in the air to freeze. Two things cool it: the cold air around it, and evaporation, because as a little of the droplet evaporates it takes heat with it. Dry air lets more water evaporate, so it cools droplets faster than damp air at the same temperature.</p>
+                        <p>The wet-bulb temperature measures both at once. It's the temperature a wet thermometer settles at as water evaporates from it, so it's never above the air temperature, and the drier the air, the further below it falls. That's why a resort can make snow at {{ 0|temp|raw }} on a dry night but not at {{ (-1)|temp|raw }} in fog.</p>
+                    </section>
+
+                    <section id="chart">
+                        <h2>Snowmaking chart: air temperature and humidity</h2>
+                        <p>Find the air temperature on the left and the relative humidity along the top. Each square is the wet-bulb temperature, shaded by what snowmakers can do with it.</p>
+                        <div class="state-table__scroll guide-chart__scroll">
+                            <table class="guide-chart">
+                                <caption class="visually-hidden">Wet-bulb temperature by air temperature and relative humidity, with the snowmaking tier for each</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Air</th>
+                                        {% for rh in chart.humidities %}<th scope="col">{{ rh }}%</th>{% endfor %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in chart.rows %}
+                                        <tr>
+                                            <th scope="row">{{ row.airC|temp|raw }}</th>
+                                            {% for cell in row.cells %}
+                                                <td data-tier="{{ cell.tier }}">{{ cell.wetBulbC|temp|raw }}</td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul class="guide-chart__key">
+                            <li data-tier="ideal"><span class="guide-tiers__key" aria-hidden="true"></span>Ideal</li>
+                            <li data-tier="great"><span class="guide-tiers__key" aria-hidden="true"></span>Great</li>
+                            <li data-tier="marginal"><span class="guide-tiers__key" aria-hidden="true"></span>Marginal</li>
+                            <li data-tier="too_warm"><span class="guide-tiers__key" aria-hidden="true"></span>Too warm</li>
+                            <li data-tier="no_chance"><span class="guide-tiers__key" aria-hidden="true"></span>Wet-bulb above freezing</li>
+                        </ul>
+                        <p class="guide-note">Worked out with the same formula as every forecast here (<a href="{{ 'how-it-works'|page }}#math">Stull, 2011</a>) at sea-level air pressure. Up a mountain the air is thinner, which lowers the wet-bulb a little, so these numbers err on the warm side.</p>
+                    </section>
+
+                    <section id="above-freezing">
+                        <h2>Can resorts make snow above freezing?</h2>
+                        <p>Yes, if the air is dry enough. From the chart: at {{ (1.11)|temp|raw }}, the wet-bulb gets below {{ (-2)|temp|raw }} at about 50% humidity or lower. At {{ (2.22)|temp|raw }} it takes about 40% or lower, and by {{ (3.33)|temp|raw }} only very dry air (around 20%) will do.</p>
+                        <p>In fog or light rain the humidity is near 100%, the wet-bulb is about the same as the air temperature, and resorts need it below {{ (-2)|temp|raw }} on the thermometer itself.</p>
+                    </section>
+
+                    <section id="when">
+                        <h2>When do ski resorts start making snow?</h2>
+                        <p>As soon as the nights get cold enough, which depends mostly on elevation and latitude:</p>
+                        <ul>
+                            <li><strong>High in the Colorado Rockies</strong>, resorts such as Arapahoe Basin, Keystone and Loveland often start in mid-October. In 2025 all three fired up their guns on October 13, and A-Basin opened 13 days later.</li>
+                            <li><strong>New England, the rest of the Rockies and the West</strong> usually start with the first cold nights of late October or November. Killington and Sunday River are often among the first in the East.</li>
+                            <li><strong>The Midwest, Mid-Atlantic and Southeast</strong> start in November and into December. These resorts depend on snowmaking more than any others, since natural snow alone rarely covers their trails.</li>
+                        </ul>
+                        <p>Most resorts aim to open around Thanksgiving and keep making snow through the holidays to open more terrain. Many make more in January and February to rebuild trails after a thaw or rain.</p>
+                        <p>To see which resorts have had the most snowmaking weather this season, and how much more is coming this week, check the <a href="{{ 'early-season'|page }}">early-season snowmaking watch</a>.</p>
+                    </section>
+
+                    <section id="night">
+                        <h2>Why do resorts make snow at night?</h2>
+                        <p>Nights are colder, so the wet-bulb is lower and the guns make more snow, and better snow, with the same water. The coldest hours usually come just before sunrise. Trails are also empty at night, and many resorts pay less for electricity then.</p>
+                    </section>
+
+                    <section id="how-much">
+                        <h2>How much snow can they make?</h2>
+                        <p>It depends on how much water and compressed air a resort can pump, how many guns it has, and above all how cold it is. The colder the wet-bulb, the more water the guns can spray and still have it freeze, so one ideal night can do more than several marginal ones. Strong wind can also blow the snow off the trail.</p>
+                        <p>Whether a resort actually runs its guns on a cold night also depends on things no forecast knows: water supply, staffing, the price of power, and how much terrain is already covered.</p>
+                    </section>
+
+                    <section id="machine-snow">
+                        <h2>Is machine-made snow different?</h2>
+                        <p>Yes. It's made of small, rounded grains of ice instead of the branching crystals of natural snowflakes, so it packs denser and holds up better to traffic and warm spells. The trade-off is that it can feel firmer, and icy after a freeze-thaw.</p>
+                    </section>
+
+                    <section id="check">
+                        <h2>Check a resort</h2>
+                        <p>Every resort page on this site checks NOAA's hourly forecast at the base and the summit and tells you whether they can make snow right now, when the next window opens, and how much new snow is coming.</p>
+                        <ul>
+                            <li><a href="{{ 'snowmaking-forecast'|page }}">Where can they make snow?</a> Every resort ranked by snowmaking hours in the next 48.</li>
+                            <li><a href="{{ 'resorts'|page }}">Ski resorts by state</a>, each with its own page.</li>
+                            <li><a href="{{ 'alerts'|page }}">Email alerts</a> when your resort can make snow or a powder day is coming.</li>
+                            <li><a href="{{ 'how-it-works'|page }}">How it works</a>: the formula, NOAA's data and how the site is built.</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

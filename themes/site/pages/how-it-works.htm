@@ -40,8 +40,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
 
                     <section id="science">
                         <h2>The science of snowmaking</h2>
-                        <p>A snow gun sprays a fine mist of water into the air (often seeded with tiny ice nuclei and mixed with compressed air). For that mist to land as snow, each droplet has to freeze during the few seconds it spends in the air. Two things cool a droplet: cold air, and evaporation. As a little of the droplet evaporates, it takes heat with it, so dry air cools droplets much faster than damp air at the same temperature.</p>
-                        <p>The <strong>wet-bulb temperature</strong> captures both at once. It's the temperature a wet thermometer settles at as water evaporates from it, so it's always at or below the air temperature, and the drier the air, the lower it goes. That's why snowmakers watch the wet-bulb, not the thermometer: at {{ 0|temp|raw }} with low humidity they can often make snow, while at {{ (-1)|temp|raw }} in fog they can't.</p>
+                        <p>Snow guns spray a mist that has to freeze before it lands, and both cold and dry air help it freeze. The <strong>wet-bulb temperature</strong> measures both at once, so that's what snowmakers watch, not the thermometer. The <a href="{{ 'snowmaking-guide'|page }}">snowmaking guide</a> explains it in full, with a chart of air temperature and humidity.</p>
                         <p>We use the thresholds snowmaking crews commonly work to:</p>
                         <ul>
                             <li><strong>Marginal</strong>: wet-bulb below {{ (-2)|temp|raw }}. The guns can run, but the snow is wet and output is low.</li>
@@ -130,7 +129,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                     <section id="code">
                         <h2>How it is built</h2>
                         <ul>
-                            <li><strong>Server</strong>: PHP 8.3 with Laravel 12 and October CMS 4, on a MySQL database, deployed with Laravel Forge. The snowmaking logic lives in a small plugin: a NOAA client, a weather service with the formulas above, a report builder that turns a place into everything on the page, and the rankings, alert rules and scheduled jobs.</li>
+                            <li><strong>Server</strong>: PHP 8.3 with Laravel 12 and October CMS 4, on a MySQL database, on a server run with Laravel Forge and deployed with Laravel Envoyer. The snowmaking logic lives in a small plugin: a NOAA client, a weather service with the formulas above, a report builder that turns a place into everything on the page, and the rankings, alert rules and scheduled jobs.</li>
                             <li><strong>Pages</strong>: rendered on the server, so they load fast and search engines can read them. The charts are SVG drawn on the server, and share images are drawn with PHP's GD library.</li>
                             <li><strong>Browser</strong>: plain JavaScript with no build step, and Bootstrap for the base styles. The embeddable widget draws itself in a Shadow DOM so other sites' styles can't break it.</li>
                             <li><strong>Testing</strong>: the formulas, rankings and alert rules are covered by unit tests, and pages are checked in automated browsers at phone and desktop sizes before every release.</li>

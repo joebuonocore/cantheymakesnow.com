@@ -251,4 +251,28 @@ class SiteTest extends PluginTestCase
         }
         $this->get('/share.png?resort=unknown-30')->assertStatus(429);
     }
+
+    public function testResortAndStatePagesGiveDatedQuotableAnswers()
+    {
+        // North Dakota: a state the seeded resorts don't cover.
+        $resort = $this->resort('test-peak');
+        $resort->state = 'ND';
+        $resort->save();
+        $page = $this->get('/resorts/test-peak')->assertStatus(200)
+            ->assertSee('Test-peak, ND snow report, forecast and conditions: base and summit temperatures', false)
+            ->assertSee('Can Test-peak make snow right now?')
+            ->assertSee('"@type":"FAQPage"', false)
+            ->getContent();
+        $this->assertMatchesRegularExpression('/Yes\. As of \d{1,2}:\d{2} [AP]M E[SD]T on \w{3} \d{1,2}, \d{4}, it&#039;s cold enough to make snow at the base/', $page);
+
+        // The resort page's check makes the state's board current.
+        $this->get('/resorts/north-dakota')->assertStatus(200)
+            ->assertSee('North Dakota ski resort snow report and forecast for Test-peak:', false)
+            ->assertSee('1 of the 1 North Dakota ski resorts with a current NOAA forecast can make snow right now.', false)
+            ->assertSee('No measurable new snow is forecast in the next 48 hours.');
+
+        // Every page's footer links every state with a resort.
+        $footer = explode('<footer', $this->get('/privacy')->getContent())[1];
+        $this->assertStringContainsString('href="' . url('/resorts/north-dakota') . '"', $footer);
+    }
 }

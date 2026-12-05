@@ -521,22 +521,90 @@ class SnowReport
     }
 
     /**
-     * Resort pages lead with the snow report people search for: new snow
-     * and snowmaking over the next 48 hours, then whether they can make
-     * snow right now.
+     * Resort pages lead with what the page offers, in the words people
+     * search for (snow report, forecast, conditions), so the snippet
+     * reads well whatever the weather; Google cuts it at about 155
+     * characters. The next 48 hours follow, for anyone who reads on.
      */
     protected function resortMetaDescription(array $result): string
     {
-        $name = $result['resort']['name'];
+        $r = $result['resort'];
         $snow = $result['snow']['totals'][48] ?? null;
         $hours = $this->weather->snowmakingStats($result['zones'] ?? ['here' => $result])['hours'];
         $parts = [];
         if ($snow !== null) {
-            $parts[] = ($snow >= 0.1 ? Units::snow($snow, 'f') . ' (' . Units::snow($snow, 'c') . ')' : 'No') . ' new snow in the next 48 hours';
+            $parts[] = ($snow >= 0.1 ? Units::snow($snow, 'f') . ' (' . Units::snow($snow, 'c') . ')' : 'no') . ' new snow';
         }
         $parts[] = $hours ? "{$hours} hours of snowmaking weather" : 'too warm to make snow';
-        $now = $result['answer']['snow'] ? 'They can make snow right now' : "They can't make snow right now";
-        return "{$name} snow forecast and report: " . implode(', ', $parts) . ". {$now}. Live NOAA forecast at the base and summit, with the 7-day outlook.";
+        return "{$r['name']}, {$r['state']} snow report, forecast and conditions: base and summit temperatures, snowmaking hours, new snow and a 7-day outlook, live from NOAA. "
+            . 'Next 48 hours: ' . implode(', ', $parts) . '.';
+    }
+
+    /**
+     * Plain-text questions and answers for a resort page, each answer one
+     * self-contained, dated statement, so search engines and AI assistants
+     * can quote it as is. Shown on the page and as FAQPage data. Empty for
+     * a result that isn't a resort.
+     *
+     * @return array<int, array{q: string, a: string}>
+     */
+    public function resortFaq(array $result, ?Carbon $now = null): array
+    {
+        if (empty($result['resort'])) {
+            return [];
+        }
+        $name = $result['resort']['name'];
+        $now = ($now ?? Carbon::now())->copy()->setTimezone($result['timeZone'] ?? 'America/New_York');
+        $asOf = 'As of ' . $now->format('g:i A T') . ' on ' . $now->format('M j, Y');
+        $temp = fn (float $c) => Units::temp($c, 'f') . ' (' . Units::temp($c, 'c') . ')';
+        $snowText = fn (float $in) => Units::snow($in, 'f') . ' (' . Units::snow($in, 'c') . ')';
+        $zones = $result['zones'] ?? ['here' => $result + ['label' => 'Mountain']];
+        $answer = $result['answer'];
+
+        $readings = [];
+        foreach ($zones as $zone) {
+            $readings[] = $temp($zone['now']['wetBulbC']) . ' wet-bulb at the ' . strtolower($zone['label'])
+                . (!empty($zone['elevationFt']) ? ' (' . number_format($zone['elevationFt']) . ' ft)' : '');
+        }
+        $readings = implode(' and ', $readings);
+        $threshold = $temp(WeatherService::SNOWMAKING_THRESHOLD_C);
+        $faq = [[
+            'q' => "Can {$name} make snow right now?",
+            'a' => $answer['snow']
+                ? "Yes. {$asOf}, it's cold enough to make snow " . self::whereText(array_map(fn ($k) => $k === 'here' ? 'base' : $k, $answer['where'])) . ": {$readings}. Snow guns can run below {$threshold} wet-bulb."
+                : "No. {$asOf}, it's too warm to make snow: {$readings}. Snow guns need a wet-bulb temperature below {$threshold}.",
+        ]];
+
+        $stats = $this->weather->snowmakingStats($zones);
+        $window = $zones[$answer['zone']]['windows']['text'] ?? null;
+        $faq[] = [
+            'q' => "When can {$name} make snow next?",
+            'a' => ($stats['hours']
+                ? "NOAA's hourly forecast has {$stats['hours']} hours of snowmaking weather at {$name} in the next 48 hours"
+                    . ($stats['greatHours'] ? ", including {$stats['greatHours']} great hours with a wet-bulb below " . $temp(-4.0) : '') . '. '
+                : "NOAA's hourly forecast has no snowmaking weather at {$name} in the next 48 hours. ")
+                . ($stats['hours'] && $window ? $window . ' ' : '') . "({$asOf}.)",
+        ];
+
+        $totals = $result['snow']['totals'] ?? null;
+        if ($totals) {
+            $storm = $result['snow']['powder'] ?? null;
+            $parts = [];
+            foreach ([24, 48, 72] as $hours) {
+                if (isset($totals[$hours])) {
+                    $parts[] = $snowText((float) $totals[$hours]) . " in {$hours} hours";
+                }
+            }
+            $faq[] = [
+                'q' => "How much new snow is {$name} getting?",
+                'a' => (max(array_map('floatval', $totals)) >= 0.1
+                    ? "NOAA forecasts " . implode(', ', $parts) . " at {$name}'s base."
+                        . ($storm && $storm['totalIn'] >= 1 ? ' The biggest storm brings ' . $snowText((float) $storm['totalIn']) . ", starting {$storm['startLabel']}." : '')
+                    : "NOAA forecasts no measurable new snow at {$name} in the next 72 hours.")
+                    . " ({$asOf}.)",
+            ];
+        }
+        return $faq;
     }
 
     /**

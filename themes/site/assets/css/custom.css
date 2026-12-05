@@ -298,14 +298,15 @@ html.ios-app { scroll-padding-top: 60px; }
 
 /* --- Footer --- */
 .site-footer { border-top: 1px solid var(--chart-grid); font-size: 0.85rem; }
-/* The about block spans the full width; the three link columns share the row below it equally. */
-.site-footer__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; padding-block: 1.75rem 1.25rem; }
-.site-footer__about { grid-column: 1 / -1; }
-/* All four columns fit in one row on desktop. */
+/* The about block spans the full width; the two link columns share the row below it equally. The states run full width under them. */
+.site-footer__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; padding-block: 1.75rem 1.25rem; }
+.site-footer__about, .site-footer__states { grid-column: 1 / -1; }
+/* About and both link columns fit in one row on desktop. */
 @media (min-width: 992px) {
-    .screen--page .site-footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .screen--page .site-footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .screen--page .site-footer__about { grid-column: auto; }
 }
+.site-footer .site-footer__states ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; }
 .site-footer__about p { margin: 0 0 0.4rem; color: var(--text-muted); }
 .site-footer__name { display: flex; align-items: center; gap: 0.45rem; color: inherit !important; font-weight: 700; font-size: 0.95rem; }
 .site-footer__name svg { width: 20px; height: 20px; flex: 0 0 auto; }
@@ -745,6 +746,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .resort-about p { margin: 0 0 0.75rem; }
 .resort-about .section-title { margin-top: 1.1rem; }
 .resort-about .section-title:first-child { margin-top: 0; }
+.resort-faq h3 { margin: 0.9rem 0 0.25rem; font-size: 0.95rem; font-weight: 600; }
 /* Each top-five list's closing link shouldn't add to the gap the grid already leaves. */
 .top-lists > div > p:last-child { margin-bottom: 0; }
 /* Row gap matters when the two lists stack on a phone. */
@@ -863,6 +865,18 @@ html.ios-app { scroll-padding-top: 60px; }
 .how-body h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.6rem; }
 .how-body section:first-child h2 { margin-top: 0; }
 .how-body li { margin-bottom: 0.35rem; }
+/* --- Snowmaking guide: tier key and the air temperature × humidity chart (cells shaded by tier, mixed with the page so text stays readable in both themes) --- */
+.guide-tiers { list-style: none; padding-left: 0; }
+.guide-tiers__key { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.5em; border-radius: 2px; background: var(--tier); vertical-align: -0.05em; }
+.guide-now { padding: 0.75rem 0.9rem; border: 1px solid var(--chart-grid); border-radius: var(--radius-sm); }
+.guide-chart__scroll { margin: 0.75rem 0; }
+.guide-chart { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 0.8rem; font-variant-numeric: tabular-nums; text-align: center; }
+.guide-chart th { padding: 0.35rem 0.4rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+.guide-chart tbody th { text-align: right; }
+.guide-chart td { padding: 0.35rem 0.4rem; border-radius: 3px; background: color-mix(in srgb, var(--tier) 50%, transparent); white-space: nowrap; }
+.guide-chart__key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; list-style: none; padding: 0; font-size: 0.85rem; }
+.guide-chart__key .guide-tiers__key { background: color-mix(in srgb, var(--tier) 50%, transparent); }
+.guide-note { font-size: 0.85rem; color: var(--text-muted); }
 .how-formula { margin: 0 0 1rem; padding: 0.9rem 1rem; background: var(--chart-night); border: 1px solid var(--chart-grid); font-size: 0.85rem; overflow-x: auto; }
 @media (max-width: 991.98px) {
     .how-layout { grid-template-columns: minmax(0, 1fr); }

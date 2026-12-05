@@ -127,6 +127,39 @@ class SnowBoard
             ->all();
     }
 
+    /**
+     * One dated sentence or two summing up the board (a state's, or every
+     * resort's), for the top of the snow forecast and state pages, written
+     * to be quoted as is: how many resorts can make snow right now and
+     * where the most new snow is coming in the next 48 hours.
+     */
+    public static function summary(?string $state = null, ?Carbon $now = null): ?string
+    {
+        $now = $now ?: Carbon::now('UTC');
+        $board = self::board($now, $state, fn ($rows) => $rows);
+        $total = Resort::isEnabled()->when($state, fn ($q) => $q->where('state', $state))->count();
+        // Too few current forecasts (NOAA trouble) to speak for the whole state or country.
+        if (!$board['checked'] || $board['checked'] * 2 < $total) {
+            return null;
+        }
+        $zone = $state ? (Resort::isEnabled()->where('state', $state)->whereNotNull('time_zone')->value('time_zone') ?: 'America/New_York') : 'America/New_York';
+        $local = $now->copy()->setTimezone($zone);
+        $where = $state ? (Resort::STATE_NAMES[$state] ?? $state) . ' ski resorts' : 'US ski resorts';
+        $making = count(array_filter($board['rows'], fn ($row) => in_array($row['tier'], ['ideal', 'great', 'marginal'], true)));
+
+        $text = 'As of ' . $local->format('g:i A T') . ' on ' . $local->format('M j, Y') . ", {$making} of the {$board['checked']} {$where} with a current NOAA forecast can make snow right now";
+        $text .= $board['checked'] < $total ? " ({$total} tracked)." : '.';
+        $snowy = array_slice(array_filter(self::rank($board['rows'], 48), fn ($row) => ($row['totals'][48] ?? 0) >= self::MIN_IN), 0, 3);
+        if ($snowy) {
+            $names = array_map(fn ($row) => $row['name'] . ($state ? '' : ", {$row['state']}") . ' (' . Units::snow($row['totals'][48], 'f') . ')', $snowy);
+            $last = array_pop($names);
+            $text .= ' Most new snow in the next 48 hours: ' . ($names ? implode(', ', $names) . " and {$last}" : $last) . '.';
+        } else {
+            $text .= ' No measurable new snow is forecast in the next 48 hours.';
+        }
+        return $text;
+    }
+
     protected static function board(?Carbon $now, ?string $state, callable $rank): array
     {
         $now = $now ?: Carbon::now('UTC');

@@ -10,6 +10,13 @@
 
     var CTMS = window.CTMS = window.CTMS || {};
 
+    // Google Analytics event (see the layout). Never pass a typed address or coordinates.
+    function track(name, params) {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', name, params || {});
+        }
+    }
+
     var store = {
         get: function (key, fallback) {
             try {
@@ -133,7 +140,11 @@
             data: params,
             update: { result: '#result' },
             successFunc: function (el, context, data) {
-                afterLookup(data || {}, options);
+                data = data || {};
+                if (data.ok && !options.fromHistory) {
+                    track('lookup', { lookup_type: params.resort ? 'resort' : (params.lat ? 'location' : 'place') });
+                }
+                afterLookup(data, options);
             },
             errorFunc: function () {
                 notice("Something went wrong checking that location. Please try again.");
@@ -1289,6 +1300,7 @@
                     data = data || {};
                     show(data.message || 'Check your inbox to confirm.', !!data.ok);
                     if (data.ok) {
+                        track('alert_signup', { alert_type: area ? 'area' : 'resort' });
                         form.elements.email.value = '';
                     }
                 },
@@ -1558,6 +1570,11 @@
         if (!form) {
             return;
         }
+        var compared = /[?&]r=([^&]+)/.exec(window.location.search);
+        var count = compared ? decodeURIComponent(compared[1]).split(',').filter(Boolean).length : 0;
+        if (count >= 2) {
+            track('compare_resorts', { resort_count: count });
+        }
         form.addEventListener('change', function () {
             var slugs = [];
             form.querySelectorAll('select').forEach(function (select) {
@@ -1653,7 +1670,10 @@
 
         form.addEventListener('change', update);
         document.getElementById('embedCopy').addEventListener('click', function () {
-            var done = function () { copied.textContent = 'Copied.'; };
+            var done = function () {
+                copied.textContent = 'Copied.';
+                track('embed_copy');
+            };
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(code.value).then(done, function () { code.select(); });
             } else {

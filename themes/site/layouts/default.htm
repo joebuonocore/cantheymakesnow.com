@@ -14,16 +14,27 @@ description = "Default layout"
             // A page's address without the place that was looked up.
             function publicUrl(href) {
                 var url = new URL(href, location.href);
-                ['lat', 'lon', 'address', 'near'].forEach(function (key) { url.searchParams.delete(key); });
+                ['lat', 'lon', 'address', 'near', 'internal'].forEach(function (key) { url.searchParams.delete(key); });
                 return url.href;
             }
+            // ?internal=on marks this browser as the site owner's (GA4's "Internal traffic" filter drops it), ?internal=off undoes it.
+            var gaConfig = { page_location: publicUrl(location.href) };
+            try {
+                var internal = /[?&]internal=(on|off)\b/.exec(location.search);
+                if (internal) {
+                    internal[1] === 'on' ? localStorage.setItem('ctms.internal', '1') : localStorage.removeItem('ctms.internal');
+                }
+                if (localStorage.getItem('ctms.internal')) {
+                    gaConfig.traffic_type = 'internal';
+                }
+            } catch (e) {}
             if (location.hostname === 'cantheymakesnow.com') {
                 var ga = document.createElement('script');
                 ga.async = true;
                 ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-2QX58NHYF6';
                 document.head.appendChild(ga);
                 gtag('js', new Date());
-                gtag('config', 'G-2QX58NHYF6', { page_location: publicUrl(location.href) });
+                gtag('config', 'G-2QX58NHYF6', gaConfig);
             }
         </script>
         {% endif %}

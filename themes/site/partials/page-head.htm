@@ -4,14 +4,18 @@ description = "Title and introduction for the pages with a search (forecast boar
     {% if board == 'snow' %}
         <h1 class="page-title">Where's it snowing?</h1>
         <p>New snow at US ski resorts over the next three days, from NOAA's forecast.</p>
+        {% set summary = Locations.boardSummary() %}
+        {% if summary %}<p class="page-head__summary">{{ summary }}</p>{% endif %}
         {% partial 'board-switch' current='snow' %}
     {% elseif board == 'snowmaking' %}
         <h1 class="page-title">Where can they make snow?</h1>
-        <p>US ski resorts ranked by how many of the next 48 hours are cold and dry enough to make snow (wet-bulb below {{ (-2)|temp|raw }}) at the base or the summit, from NOAA's hourly forecast. "Great" hours are below {{ (-4)|temp|raw }}.</p>
+        <p>US ski resorts ranked by how many of the next 48 hours are cold and dry enough to make snow (wet-bulb below {{ (-2)|temp|raw }}) at the base or the summit, from NOAA's hourly forecast. "Great" hours are below {{ (-4)|temp|raw }}. <a href="{{ 'snowmaking-guide'|page }}">Why wet-bulb?</a></p>
         {% partial 'board-switch' current='snowmaking' %}
     {% elseif board == 'state' %}
         <h1 class="page-title">{{ statePage.name }} ski resorts: snow and snowmaking forecast</h1>
         <p>Live from NOAA's hourly forecast for {{ statePage.count == 1 ? 'the resort' : 'all ' ~ statePage.count ~ ' resorts' }} we track in {{ statePage.name }}, at the base and the summit.</p>
+        {% set summary = Locations.boardSummary(statePage.code) %}
+        {% if summary %}<p class="page-head__summary">{{ summary }}</p>{% endif %}
         <nav class="crumbs" aria-label="Breadcrumb">
             <a href="{{ 'resorts'|page }}">Ski resorts</a> <span aria-hidden="true">›</span> {{ statePage.name }}
         </nav>
@@ -23,7 +27,7 @@ description = "Title and introduction for the pages with a search (forecast boar
                 <a href="{{ 'will-it-snow'|page }}?{{ {address: town}|url_encode }}" rel="nofollow">{{ town }}</a>{{ not loop.last ? ' ·' }}
             {% endfor %}
         </p>
-        <p>Skiing? See <a href="{{ 'snow-forecast'|page }}">where it's snowing</a> and <a href="{{ 'snowmaking-forecast'|page }}">where they can make snow</a> at US ski resorts.</p>
+        <p>Skiing or snowboarding? See <a href="{{ 'snow-forecast'|page }}">where it's snowing</a> and <a href="{{ 'snowmaking-forecast'|page }}">where they can make snow</a> at US ski resorts.</p>
     {% elseif board == 'directory' %}
         <h1 class="page-title">Can they make snow? Ski resorts by state</h1>
         <p>Each resort has its own page with a live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook, all from NOAA's hourly forecast.</p>

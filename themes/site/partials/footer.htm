@@ -1,4 +1,4 @@
-description = "Site footer on every page: about, forecast pages, popular state pages, tools and info. On map pages it ends the scrolling left panel (after the map on phones)."
+description = "Site footer on every page: about, forecast pages, tools and info, then every state with resorts (so each state page is linked from every page). On map pages it ends the scrolling left panel (after the map on phones)."
 ==
 <footer class="site-footer">
     <div class="site-footer__grid page-width">
@@ -7,7 +7,7 @@ description = "Site footer on every page: about, forecast pages, popular state p
                 <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="22" fill="#1c5cab"/><g stroke="#fff" stroke-width="7.5" stroke-linecap="round" fill="none"><g id="footer-mark-arm"><path d="M50 50V16M50 30.3l-8.7-8.7M50 30.3l8.7-8.7"/></g><use href="#footer-mark-arm" transform="rotate(60 50 50)"/><use href="#footer-mark-arm" transform="rotate(120 50 50)"/><use href="#footer-mark-arm" transform="rotate(180 50 50)"/><use href="#footer-mark-arm" transform="rotate(240 50 50)"/><use href="#footer-mark-arm" transform="rotate(300 50 50)"/></g></svg>
                 Can they make snow?
             </p>
-            <p>Live snowmaking and snow forecasts for US ski resorts and towns, from NOAA.</p>
+            <p>Live snow and snowmaking forecasts from NOAA for skiers and snowboarders, at US ski resorts and any town.</p>
             <p>A free project by <a href="https://albrightlabs.com" target="_blank" rel="noopener">Albright Labs</a>.</p>
         </div>
         <nav aria-labelledby="footerForecasts">
@@ -22,24 +22,25 @@ description = "Site footer on every page: about, forecast pages, popular state p
                 <li><a href="{{ 'trip-planner'|page }}">Trip planner</a></li>
             </ul>
         </nav>
-        <nav aria-labelledby="footerStates">
-            <h2 id="footerStates">Popular states</h2>
-            <ul>
-                {% for slug, name in { 'vermont': 'Vermont', 'colorado': 'Colorado', 'utah': 'Utah', 'new-york': 'New York', 'california': 'California', 'new-hampshire': 'New Hampshire', 'maine': 'Maine', 'washington': 'Washington' } %}
-                    <li><a href="{{ 'resorts'|page }}/{{ slug }}">{{ name }}</a></li>
-                {% endfor %}
-            </ul>
-        </nav>
         <nav aria-labelledby="footerMore">
             <h2 id="footerMore">Tools &amp; info</h2>
             <ul>
                 <li><a href="{{ 'my-resorts'|page }}">My resorts</a></li>
                 <li><a href="{{ 'alerts'|page }}">Email alerts</a></li>
                 <li><a href="{{ 'embed'|page }}">Website widget</a></li>
+                <li><a href="{{ 'snowmaking-guide'|page }}">Snowmaking guide</a></li>
                 <li><a href="{{ 'how-it-works'|page }}">How it works</a></li>
                 <li><a href="{{ 'privacy'|page }}">Privacy</a></li>
                 <li><a href="{{ 'sitemap'|page }}">Sitemap</a></li>
                 <li><a href="https://albrightlabs.com/contact" target="_blank" rel="noopener">Contact {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a></li>
+            </ul>
+        </nav>
+        <nav class="site-footer__states" aria-labelledby="footerStates">
+            <h2 id="footerStates">Ski resorts by state</h2>
+            <ul>
+                {% for state in resortStates() %}
+                    <li><a href="{{ state.url }}">{{ state.name }}</a></li>
+                {% endfor %}
             </ul>
         </nav>
     </div>

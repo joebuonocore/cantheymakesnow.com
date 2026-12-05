@@ -6,7 +6,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
 <div class="split__col">
 <section class="list-card" aria-labelledby="bestTitle">
     {% set best = Locations.bestBoard().rows|slice(0, 5) %}
-    <h2 class="section-title" id="bestTitle">Best snow conditions for skiing right now</h2>
+    <h2 class="section-title" id="bestTitle">Best snow conditions for skiing and snowboarding right now</h2>
     <p class="snow-board__intro">Ranked by new snow due in the next 24 hours, then whether they can make snow right now.</p>
     {% if best|length %}
         <ol class="top-list">

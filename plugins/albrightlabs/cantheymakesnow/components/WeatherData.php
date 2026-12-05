@@ -138,7 +138,8 @@ class WeatherData extends ComponentBase
         $this->page->meta_title = $this->report->pageTitle($result);
         $this->page['ogTitle'] = $this->report->metaTitle($result);
         $this->page->meta_description = $this->report->metaDescription($result);
-        $this->page['jsonLd'] = $this->structuredData($result);
+        $this->page['faq'] = $this->snowFirst() ? [] : $this->report->resortFaq($result);
+        $this->page['jsonLd'] = $this->structuredData($result, $this->page['faq']);
         $this->page['shareImage'] = ShareImage::available() ? url('share.png') . '?' . http_build_query($result['query']) : null;
         if ($this->snowFirst()) {
             $this->page->meta_title = $this->report->snowPageTitle($result);
@@ -177,8 +178,14 @@ class WeatherData extends ComponentBase
         $this->page['statePage'] = ['code' => $code, 'name' => $name, 'url' => $url, 'count' => $count];
         $this->page['canonicalUrl'] = 'https://cantheymakesnow.com/resorts/' . Resort::stateSlug($code);
         $this->page->meta_title = "{$name} Ski Resorts: Snow Report & Snow Forecast | Can They Make Snow?";
-        $this->page->meta_description = "Live forecasts for " . ($count === 1 ? "{$name}'s ski resort" : "all {$count} {$name} ski resorts")
-            . " from NOAA: which can make snow right now, hours of snowmaking in the next 48, and where the most new snow is coming.";
+        // Name the best-known resorts (most looked up), so the snippet matches searches for them.
+        $names = Resort::isEnabled()->where('state', $code)->orderByDesc('lookups')->orderBy('name')->limit(3)->pluck('name')->all();
+        if ($count > 3) {
+            $names[] = ($count - 3) . ' more';
+        }
+        $last = array_pop($names);
+        $listed = $names ? implode(', ', $names) . " and {$last}" : $last;
+        $this->page->meta_description = "{$name} ski resort snow report and forecast for {$listed}: which can make snow right now, snowmaking hours and new snow over the next 48 hours, live from NOAA.";
 
         $home = rtrim(url('/'), '/') . '/';
         $this->page['jsonLd'] = [
@@ -197,7 +204,7 @@ class WeatherData extends ComponentBase
     /**
      * schema.org data for a resort page: the ski resort and its breadcrumb trail.
      */
-    protected function structuredData(array $result): ?array
+    protected function structuredData(array $result, array $faq = []): ?array
     {
         if (empty($result['resort'])) {
             return null;
@@ -224,6 +231,14 @@ class WeatherData extends ComponentBase
                         ['@type' => 'ListItem', 'position' => 4, 'name' => $r['name'], 'item' => $r['url']],
                     ],
                 ],
+                ...($faq ? [[
+                    '@type' => 'FAQPage',
+                    'mainEntity' => array_map(fn ($item) => [
+                        '@type' => 'Question',
+                        'name' => $item['q'],
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
+                    ], $faq),
+                ]] : []),
             ],
         ];
     }

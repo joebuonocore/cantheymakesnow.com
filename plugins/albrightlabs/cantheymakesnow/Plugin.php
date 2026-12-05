@@ -7,6 +7,7 @@ use Cms\Classes\Page;
 use Cms\Classes\Partial;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ShareImage;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
+use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use System\Classes\PluginBase;
 
 /**
@@ -118,6 +119,10 @@ class Plugin extends PluginBase
             'functions' => [
                 // Site-wide card for pages without a lookup result (null if it can't be drawn).
                 'defaultShareImage' => fn () => ShareImage::available() ? url('share.png') : null,
+                // Every state with an enabled resort, by name, for the footer's state links.
+                'resortStates' => fn () => Resort::isEnabled()->distinct()->pluck('state')
+                    ->map(fn ($code) => ['name' => Resort::STATE_NAMES[$code] ?? $code, 'url' => Resort::stateUrl($code)])
+                    ->sortBy('name')->values()->all(),
             ],
             'filters' => [
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''

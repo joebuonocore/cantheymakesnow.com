@@ -4,6 +4,7 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
+use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 use AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner;
 use Carbon\Carbon;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
@@ -170,6 +171,38 @@ class Locations extends ComponentBase
     public function snowmakingBoard(?string $state = null): array
     {
         return SnowBoard::snowmaking(null, $state);
+    }
+
+    /**
+     * The snowmaking guide's chart: wet-bulb and snowmaking tier for air
+     * temperatures from 20°F to 40°F (every 2°F) and humidity from 30% to
+     * 100%, from the same formula as every forecast on the site. (Below
+     * 30% humidity in deep cold, Stull's approximation stops rising
+     * steadily, so the chart starts there.)
+     */
+    public function wetBulbChart(): array
+    {
+        $weather = new WeatherService();
+        $humidities = range(30, 100, 10);
+        $rows = [];
+        foreach (range(20, 40, 2) as $airF) {
+            $airC = ($airF - 32) * 5 / 9;
+            $cells = [];
+            foreach ($humidities as $rh) {
+                $wetBulbC = $weather->calculateWetBulb($airC, $rh);
+                $cells[] = ['rh' => $rh, 'wetBulbC' => $wetBulbC, 'tier' => $weather->snowmakingTier($wetBulbC)['tier']];
+            }
+            $rows[] = ['airC' => $airC, 'cells' => $cells];
+        }
+        return ['humidities' => $humidities, 'rows' => $rows];
+    }
+
+    /**
+     * A dated, quotable summary of a state's board, or every resort's.
+     */
+    public function boardSummary(?string $state = null): ?string
+    {
+        return SnowBoard::summary($state);
     }
 
     /**
