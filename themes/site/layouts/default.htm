@@ -11,6 +11,13 @@ description = "Default layout"
             // Analytics only on the live site, so local copies and test runs don't count as visits.
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            // Visitors in the EU/EEA, the UK and Switzerland get no analytics cookies: Google's consent
+            // mode, denied by default there, so Analytics only sends anonymous, cookieless counts.
+            // Everywhere else is unchanged. (Google decides the region from the visitor's IP address.)
+            gtag('consent', 'default', {
+                analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+                region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH']
+            });
             // A page's address without the place that was looked up.
             function publicUrl(href) {
                 var url = new URL(href, location.href);
