@@ -73,7 +73,7 @@ class SeasonHistory
     public static function forResort(Resort $resort, ?Carbon $now = null): array
     {
         $now = $now ?: Carbon::now('UTC');
-        return Cache::remember("ctms:season:{$resort->id}", self::CACHE_SECONDS, function () use ($resort, $now) {
+        return Cache::remember(self::cacheKey("resort:{$resort->id}"), self::CACHE_SECONDS, function () use ($resort, $now) {
             $rows = DB::table(self::TABLE)
                 ->where('resort_id', $resort->id)
                 ->whereBetween('hour', [self::seasonStart($now), $now])
@@ -129,7 +129,7 @@ class SeasonHistory
     public static function watch(?Carbon $now = null): array
     {
         $now = $now ?: Carbon::now('UTC');
-        return Cache::remember('ctms:season:watch', self::CACHE_SECONDS, function () use ($now) {
+        return Cache::remember(self::cacheKey('watch'), self::CACHE_SECONDS, function () use ($now) {
             $logged = DB::table(self::TABLE)
                 ->selectRaw('resort_id,
                     SUM(CASE WHEN LEAST(base_wet_bulb, COALESCE(summit_wet_bulb, base_wet_bulb)) < ? THEN 1 ELSE 0 END) AS sm_hours,
@@ -173,7 +173,7 @@ class SeasonHistory
     public static function index(?Carbon $now = null): array
     {
         $now = $now ?: Carbon::now('UTC');
-        return Cache::remember('ctms:season:index', self::CACHE_SECONDS, function () use ($now) {
+        return Cache::remember(self::cacheKey('index'), self::CACHE_SECONDS, function () use ($now) {
             $yesterday = $now->copy()->setTimezone('America/New_York')->subDay()->toDateString();
             $days = DB::table(self::DAYS_TABLE)
                 ->selectRaw('date, COUNT(*) AS resorts, SUM(CASE WHEN sm_hours > 0 THEN 1 ELSE 0 END) AS making')
@@ -216,7 +216,7 @@ class SeasonHistory
     public static function leaders(?string $state = null, int $limit = 10, ?Carbon $now = null): array
     {
         $now = $now ?: Carbon::now('UTC');
-        return Cache::remember('ctms:season:leaders:' . ($state ?: 'all') . ":{$limit}", self::CACHE_SECONDS, function () use ($state, $limit, $now) {
+        return Cache::remember(self::cacheKey('leaders:' . ($state ?: 'all') . ":{$limit}"), self::CACHE_SECONDS, function () use ($state, $limit, $now) {
             $resorts = Resort::isEnabled()->when($state, fn ($q) => $q->where('state', $state))
                 ->get(['id', 'name', 'slug', 'state', 'season_stats'])->keyBy('id');
             $row = fn (Resort $r, $value, $detail = null) => ['name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'value' => $value, 'detail' => $detail];
@@ -385,6 +385,23 @@ class SeasonHistory
             'snowIn' => round($total('snow_in'), 1),
             'snowiestDay' => $snowiest,
         ];
+    }
+
+    /**
+     * Season caches are keyed by the last rollup (ctms:rollup bumps
+     * VERSION_KEY), so pages pick up new totals as soon as it finishes
+     * instead of up to an hour later. Old entries simply expire.
+     */
+    const VERSION_KEY = 'ctms:season:version';
+
+    public static function cacheKey(string $name): string
+    {
+        return 'ctms:season:' . Cache::get(self::VERSION_KEY, 0) . ':' . $name;
+    }
+
+    public static function bumpCacheVersion(): void
+    {
+        Cache::forever(self::VERSION_KEY, microtime(true));
     }
 
     protected static function coldest(?float $base, ?float $summit): ?float

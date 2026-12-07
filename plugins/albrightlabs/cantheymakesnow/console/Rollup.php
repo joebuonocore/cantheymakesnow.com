@@ -68,6 +68,9 @@ class Rollup extends Command
             }
         }
 
+        // Pages that cached the season before this run show the new totals straight away.
+        SeasonHistory::bumpCacheVersion();
+
         $summary = "Rolled up {$done} resorts, {$errors} errors";
         $this->info($summary);
         Log::info($summary);
