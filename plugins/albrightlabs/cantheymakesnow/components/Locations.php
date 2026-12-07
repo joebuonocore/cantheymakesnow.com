@@ -4,6 +4,7 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 use AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner;
 use Carbon\Carbon;
@@ -174,6 +175,15 @@ class Locations extends ComponentBase
     public function snowmakingBoard(?string $state = null): array
     {
         return SnowBoard::snowmaking(null, $state);
+    }
+
+    /**
+     * The history of snowmaking timeline (SnowmakingHistory::build()).
+     * $textCites: source ids the page cites before the timeline.
+     */
+    public function snowmakingHistory(array $textCites = []): array
+    {
+        return SnowmakingHistory::build($textCites);
     }
 
     /**

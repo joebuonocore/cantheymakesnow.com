@@ -1,0 +1,983 @@
+# The history of snowmaking, for /snowmaking-history (SnowmakingHistory).
+#
+# events: date is 'YYYY', 'YYYY-MM' or 'YYYY-MM-DD'; precision is day, month,
+# year, season (winter starting that year), decade or circa. Events must be in
+# date order within each era. Every source id must exist below, and every
+# source must be cited by an event or by the page (SnowmakingHistoryTest).
+#
+# Policy: only entries the research rated High or Medium, each backed by a
+# source we could read or a primary record. Weaker claims go in the page's
+# "Disputed claims" section, never here as plain facts.
+
+categories:
+    invention: Inventions & patents
+    resorts: Resorts
+    science: Science
+    technology: Technology
+    olympics: Olympics
+    business: Business & climate
+
+eras:
+    -
+        id: before
+        title: "Before the snow gun"
+        years: "1934–1948"
+        intro: >-
+            Before anyone sprayed water into cold air, "artificial snow" meant ice. Ski clubs
+            and shows shaved or crushed it to cover jumps and indoor hills. In the 1940s,
+            scientists working on aircraft icing and cloud seeding worked out the physics every
+            snow gun now depends on: cold water droplets need a seed to freeze.
+    -
+        id: invention
+        title: "Invention"
+        years: "1949–1959"
+        intro: >-
+            The near-snowless winter of 1949–50 hurt Tey Manufacturing, a ski maker in Milford,
+            Connecticut. Its partners Wayne Pierce, Art Hunt and Dave Richey sprayed water and
+            compressed air into freezing air, and Walt Schoenknecht's Mohawk Mountain became the
+            testing ground. By the end of the decade, one in six eastern ski areas listed
+            snowmaking.
+    -
+        id: scale
+        title: "From insurance to whole mountains"
+        years: "1960–1979"
+        intro: >-
+            Early compressed-air guns were loud, used a lot of power and froze up. Fan guns, tower
+            guns and buried, self-draining pipe changed that. Resorts like Killington went from
+            using snowmaking as insurance to planning on it, and the first systems appeared in
+            Japan, Switzerland and Australia.
+    -
+        id: modern
+        title: "The Olympics, biology and efficiency"
+        years: "1980–1999"
+        intro: >-
+            A snow drought before the 1980 Lake Placid Games, and a poor season across the
+            Northeast, pushed many operators to commit. Bacteria that help water freeze became
+            a snowmaking additive, and European makers built guns for the marginal temperatures
+            of the southern Alps.
+    -
+        id: climate
+        title: "Snow without the cold"
+        years: "2000–2026"
+        intro: >-
+            New machines make snow in warm air with refrigeration, and resorts save last winter's
+            snow under sawdust. Recent Winter Olympics have run almost entirely on machine-made
+            snow. As warming shrinks the cold hours guns need, the question is less whether snow
+            can be made than when, and at what water and energy cost.
+
+events:
+    # ---- Before the snow gun ----
+    -
+        id: toronto-shaved-ice
+        date: '1934'
+        precision: year
+        era: before
+        category: resorts
+        headline: "Toronto Ski Club covers a jump with shaved ice"
+        summary: >-
+            With a big meet and no snow, the club had a University of Toronto rink's ice planer
+            cut 75 tons of shavings. Trucking cost about $80, and jumpers found it 10 to 20%
+            faster than dry snow.
+        place: "Toronto, Canada"
+        sources: [nesm]
+    -
+        id: bear-mountain-ice
+        date: '1934'
+        precision: year
+        era: before
+        category: resorts
+        headline: "Bear Mountain jumpers compete on crushed ice"
+        summary: >-
+            A 1955 magazine credited Bear Mountain's jumpers with holding meets on crushed ice
+            from 1934, so that meets were seldom called off for weather.
+        place: "Bear Mountain, New York"
+        sources: [nesm]
+    -
+        id: boston-garden-ice
+        date: '1937-12'
+        precision: month
+        era: before
+        category: technology
+        headline: "A Boston ski show blows ground ice onto an indoor hill"
+        summary: >-
+            A machine built to ice refrigerated freight cars ground and blew a little over 100 tons
+            of ice onto the Boston Garden's hill, with 10 to 15 tons a day to keep it skiable.
+        place: "Boston, Massachusetts"
+        sources: [nesm]
+    -
+        id: icing-research-snow
+        date: '1940'
+        precision: decade
+        era: before
+        category: science
+        headline: "Aircraft-icing research makes snow by accident"
+        summary: >-
+            Testing de-icing equipment for planes, Canadian labs sprayed water from nozzles to
+            recreate freezing fog and rain, and got "snow". Guinness credits Dr. Ray Ringer of
+            Canada and colleagues with first making snow by machine in the 1940s.
+        place: "Canada"
+        people: "Ray Ringer"
+        sources: [nesm, guinness]
+    -
+        id: schaefer-dry-ice
+        date: '1946'
+        precision: year
+        era: before
+        category: science
+        headline: "Vincent Schaefer freezes a cloud in a freezer"
+        summary: >-
+            Working at General Electric, Schaefer found that dry ice turned supercooled water
+            droplets in a lab freezer into ice crystals: liquid water far below freezing needs
+            something to start it freezing.
+        place: "Schenectady, New York"
+        people: "Vincent Schaefer"
+        sources: [ebsco-seeding]
+    -
+        id: first-cloud-seeding
+        date: '1946-11-13'
+        precision: day
+        era: before
+        category: science
+        headline: "The first cloud-seeding flight makes snow fall"
+        summary: >-
+            Schaefer dropped crushed dry ice from a plane into supercooled clouds east of
+            Schenectady, and snow fell from them.
+        place: "Upstate New York"
+        people: "Vincent Schaefer"
+        sources: [ebsco-seeding, cotton-2022]
+    -
+        id: vonnegut-silver-iodide
+        date: '1946-11-14'
+        precision: day
+        era: before
+        category: science
+        headline: "Bernard Vonnegut finds silver iodide seeds ice"
+        summary: >-
+            The next day, Schaefer's GE colleague showed that silver iodide smoke makes a good
+            ice nucleus. Seeding freezing with a particle is the same principle snow guns rely on.
+        place: "Schenectady, New York"
+        people: "Bernard Vonnegut"
+        sources: [ebsco-seeding]
+
+    # ---- Invention ----
+    -
+        id: tey-prototype-mohawk
+        date: '1949-12'
+        precision: month
+        era: invention
+        category: invention
+        headline: "Tey's secret prototype makes snow at Mohawk"
+        summary: >-
+            A 1980 trade history says Tey brought a snowmaking prototype to Mohawk Mountain in
+            December 1949, "under a shroud of secrecy", and made the first documented machine-made
+            snow for skiing.
+        place: "Cornwall, Connecticut"
+        people: "Tey Manufacturing; Walt Schoenknecht"
+        disputed: "Local histories put Mohawk's first snowmaking a year later, in the winter of 1950–51."
+        sources: [nesm]
+    -
+        id: mohawk-shaved-ice
+        date: '1950-01-18'
+        precision: day
+        era: invention
+        category: resorts
+        headline: "Mohawk chips ice blocks into a ski surface"
+        summary: >-
+            In a snow drought, Walt Schoenknecht spread hundreds of chipped ice blocks on his
+            trails to stay open.
+        place: "Cornwall, Connecticut"
+        people: "Walt Schoenknecht"
+        sources: [nesm, nehistory-mohawk]
+    -
+        id: tey-18-inches
+        date: '1950-03-14'
+        precision: day
+        era: invention
+        category: invention
+        headline: "Tey makes up to 18 inches of snow a night"
+        summary: >-
+            By mid-March, Tey was producing up to 18 inches of snow each night at its plant, and
+            announced its "snow makers" the next day.
+        place: "Milford, Connecticut"
+        people: "Wayne Pierce; Art Hunt; Dave Richey"
+        sources: [nesm, nehistory-mohawk]
+    -
+        id: schoenknecht-clouds
+        date: '1950-10'
+        precision: month
+        era: invention
+        category: business
+        headline: "Schoenknecht announces plans to make his own clouds"
+        summary: >-
+            He planned to make clouds of mist and seed them with crystals so they would snow on
+            Mohawk, working with Tey.
+        place: "Cornwall, Connecticut"
+        people: "Walt Schoenknecht"
+        sources: [nehistory-mohawk, cornwall]
+    -
+        id: larchmont-nozzle
+        date: '1950-12-13'
+        precision: day
+        era: invention
+        category: business
+        headline: "Larchmont sends Tey a frost-irrigation nozzle"
+        summary: >-
+            Larchmont, which made systems to protect crops from frost, answered Tey's request for
+            a sample nozzle and suggested it could be adapted to make snow.
+        place: "Massachusetts and Connecticut"
+        people: "Larchmont Farms; Tey Manufacturing"
+        sources: [nesm]
+    -
+        id: pierce-patent-filed
+        date: '1950-12-14'
+        precision: day
+        era: invention
+        category: invention
+        headline: "Wayne Pierce files the snowmaking patent"
+        summary: >-
+            The application, assigned to Tey, covered making snow by forcing water and compressed
+            air through a nozzle into freezing air as a fine mist.
+        place: "Milford, Connecticut"
+        people: "Wayne M. Pierce Jr."
+        sources: [pat-pierce, nesm]
+    -
+        id: tropeano-discovers-snow
+        date: '1950-12-22'
+        precision: day
+        era: invention
+        category: invention
+        headline: "Larchmont's Phil Tropeano finds snow around a frost nozzle"
+        summary: >-
+            Testing a new nozzle on a bitter-cold morning, Tropeano found the frozen ground around
+            it covered in white. His company had been making frost protection for Florida orange
+            groves.
+        place: "Lexington, Massachusetts"
+        people: "Phil Tropeano"
+        sources: [nesm]
+    -
+        id: first-systems
+        date: '1950'
+        precision: season
+        era: invention
+        category: resorts
+        headline: "Mohawk and Split Rock run the first snowmaking systems"
+        summary: >-
+            Temporary systems using Tey's equipment ran that winter at Mohawk Mountain and at Split
+            Rock Lodge in Pennsylvania's Poconos. Over the New Year weekend, Mohawk added almost
+            three inches of man-made snow to an eight-inch base.
+        place: "Connecticut and Pennsylvania"
+        people: "Tey Manufacturing; Walt Schoenknecht"
+        sources: [nesm, nehistory-mohawk]
+    -
+        id: grossingers
+        date: '1952'
+        precision: year
+        era: invention
+        category: resorts
+        headline: "Grossinger's installs the first major commercial system"
+        summary: >-
+            Tey engineers directed the installation at the Catskills resort. Its management called
+            artificial snow "no longer a luxury, but an absolute necessity for our winter
+            operation."
+        place: "Liberty, New York"
+        sources: [nesm]
+    -
+        id: pierce-patent-granted
+        date: '1954-04-27'
+        precision: day
+        era: invention
+        category: invention
+        headline: "U.S. Patent 2,676,471 is granted"
+        summary: >-
+            "Method for making and distributing snow" was issued to Wayne Pierce and assigned to
+            Tey.
+        people: "Wayne M. Pierce Jr."
+        sources: [pat-pierce]
+    -
+        id: boyne-snowmaking
+        date: '1956-11-15'
+        precision: day
+        era: invention
+        category: resorts
+        headline: "Boyne Mountain announces snowmaking"
+        summary: >-
+            The Michigan resort's system was to cover a slope 2,000 feet long with a 490-foot
+            vertical drop.
+        place: "Boyne Falls, Michigan"
+        sources: [nesm]
+    -
+        id: bousquet-longest-slope
+        date: '1956-11-30'
+        precision: day
+        era: invention
+        category: resorts
+        headline: "Bousquet covers the longest snowmaking slope yet"
+        summary: >-
+            The 1,500-foot Russell Slope was the longest with snowmaking to that date.
+        place: "Pittsfield, Massachusetts"
+        sources: [nesm]
+    -
+        id: hanson-patent-filed
+        date: '1958-02-24'
+        precision: day
+        era: invention
+        category: invention
+        headline: "Alden Hanson files a patent for making snow with a fan"
+        summary: >-
+            His method blew finely divided water with a fan instead of relying on compressed air,
+            which uses much more energy.
+        people: "Alden W. Hanson"
+        sources: [pat-hanson-1961]
+    -
+        id: eastern-directory
+        date: '1958'
+        precision: season
+        era: invention
+        category: resorts
+        headline: "18 of 104 eastern ski areas list snowmaking"
+        summary: >-
+            The Eastern Ski Annual's directory of areas in New England and New York listed
+            snowmaking for the first time.
+        place: "New England and New York"
+        sources: [nesm]
+    -
+        id: larchmont-buys-patent
+        date: '1959'
+        precision: year
+        era: invention
+        category: business
+        headline: "Larchmont buys the Pierce patent"
+        summary: >-
+            Larchmont acquired the snowmaking patent from Emhart, which had bought it from Tey.
+        sources: [nesm]
+
+    # ---- From insurance to whole mountains ----
+    -
+        id: hanson-patent-granted
+        date: '1961-01-17'
+        precision: day
+        era: scale
+        category: invention
+        headline: "Hanson's fan patent is granted"
+        summary: >-
+            U.S. Patent 2,968,164, "Method of generating snow", became the basis of fan
+            snowmaking. A federal appeals court upheld it in 1979.
+        people: "Alden W. Hanson"
+        sources: [pat-hanson-1961, court-hanson]
+    -
+        id: karuizawa
+        date: '1961'
+        precision: year
+        era: scale
+        category: resorts
+        headline: "Karuizawa brings snowmaking to Japan"
+        summary: >-
+            Japanese ski media name Karuizawa, now the Karuizawa Prince Hotel ski resort, as the
+            first outdoor ski area in Japan to use snowmaking machines.
+        place: "Nagano, Japan"
+        sources: [steep]
+    -
+        id: chalet-a-gobet
+        date: '1962-12-12'
+        precision: day
+        era: scale
+        category: resorts
+        headline: "A Swiss paper reports artificial snow at Chalet-à-Gobet"
+        summary: >-
+            The Bern newspaper Der Bund reported that the small ski area above Lausanne had already
+            been using artificial snow for some time.
+        place: "Vaud, Switzerland"
+        sources: [nb-ch]
+    -
+        id: killington-christmas-rain
+        date: '1962-12-25'
+        precision: day
+        era: scale
+        category: business
+        headline: "Christmas rain turns Killington to snowmaking"
+        summary: >-
+            After the staff spent Christmas Day picking rocks off the slopes in the rain, Pres
+            Smith vowed never to be caught like that again.
+        place: "Killington, Vermont"
+        people: "Pres Smith"
+        sources: [nesm]
+    -
+        id: killington-snowshed
+        date: '1963'
+        precision: year
+        era: scale
+        category: resorts
+        headline: "Killington guarantees snow at Snowshed"
+        summary: >-
+            A 3,700-foot system let Killington promise midweek visitors snow for their ski weeks.
+            Its first gravity-fed system "froze pipes galore" and was soon replaced.
+        place: "Killington, Vermont"
+        sources: [nesm]
+    -
+        id: ratnik-freeze-proof
+        date: '1964'
+        precision: year
+        era: scale
+        category: technology
+        headline: "Ratnik installs the first freeze-proof system"
+        summary: >-
+            Self-draining hydrants and buried pipe at Bristol Mountain ended the frozen lines that
+            plagued early systems.
+        place: "Canandaigua, New York"
+        people: "Ron Ratnik"
+        sources: [nesm, nysenate]
+    -
+        id: larchmont-sues-ratnik
+        date: '1966-05'
+        precision: month
+        era: scale
+        category: invention
+        headline: "Larchmont files its first patent suit"
+        summary: >-
+            It sued Ratnik Industries and Bristol Mountain, which had installed an underground
+            Ratnik system the year before. We haven't found the outcome.
+        place: "New York"
+        sources: [nesm]
+    -
+        id: bromley-whole-mountain
+        date: '1966'
+        precision: circa
+        era: scale
+        category: resorts
+        headline: "Fred Pabst covers Bromley with snowmaking"
+        summary: >-
+            He spent nearly $750,000 on what he called the "world's largest snowmaking".
+            "Nobody thought you could cover a whole damn mountain with snowmaking," he said.
+        place: "Peru, Vermont"
+        people: "Fred Pabst"
+        sources: [nesm]
+    -
+        id: perisher-trial
+        date: '1967'
+        precision: year
+        era: scale
+        category: resorts
+        headline: "Perisher trials Australia's first snowmaking"
+        summary: >-
+            Snowmaking was first tried in Australia at Perisher in New South Wales.
+        place: "New South Wales, Australia"
+        sources: [abc-2017]
+    -
+        id: airless-license
+        date: '1968'
+        precision: year
+        era: scale
+        category: technology
+        headline: "Airless snow guns arrive"
+        summary: >-
+            Development of guns that need no compressed air began when SMI licensed Hanson's
+            patent. Linde in Europe and Hedco in the US soon filed patents of their own.
+        people: "SMI; Alden Hanson"
+        sources: [nesm]
+    -
+        id: kissing-bridge-towers
+        date: '1968'
+        precision: year
+        era: scale
+        category: technology
+        headline: "Kissing Bridge puts bigger guns up on booms"
+        summary: >-
+            Snowmaker Art Klein swapped in nozzles twice the size, which made about five times
+            the snow, then mounted the guns on 15-foot booms on the light towers: an early tower
+            gun.
+        place: "Glenwood, New York"
+        people: "Art Klein"
+        sources: [nesm]
+    -
+        id: lamont-patent
+        date: '1971-10-05'
+        precision: day
+        era: scale
+        category: invention
+        headline: "An atomization patent for fan guns is granted"
+        summary: >-
+            U.S. Patent 3,610,527, filed in 1969 by David Ericson, Goesta Wollin and Roger
+            Zaunere, described breaking water into a fine spray. It went on to underpin SMI's fan
+            machines.
+        people: "David Ericson; Goesta Wollin; Roger Zaunere"
+        sources: [pat-lamont]
+    -
+        id: smi-snowstream
+        date: '1974'
+        precision: year
+        era: scale
+        category: business
+        headline: "SMI launches the Snowstream"
+        summary: >-
+            Snow Machines Inc. of Michigan dates its first product, the Snowstream fan gun, to
+            1974.
+        place: "Midland, Michigan"
+        sources: [smi]
+    -
+        id: smith-predicts-dependence
+        date: '1974'
+        precision: year
+        era: scale
+        category: business
+        headline: "Pres Smith predicts resorts will depend on machine snow"
+        summary: >-
+            Better skiers wore slopes down faster, he said, so "ski area operators will depend
+            solely on machine-made snow." Killington expanded snowmaking to 154 acres that year.
+        place: "Killington, Vermont"
+        people: "Pres Smith"
+        sources: [nesm]
+    -
+        id: dupre-patent
+        date: '1974-07-09'
+        precision: day
+        era: scale
+        category: invention
+        headline: "Herman Dupre's first snowmaking patent is granted"
+        summary: >-
+            The Seven Springs owner's "Snow making apparatus and system", filed in 1973, was the
+            first of many patents behind the HKD tower guns.
+        place: "Champion, Pennsylvania"
+        people: "Herman K. Dupre"
+        sources: [pat-dupre-1974, hkd]
+    -
+        id: hanson-second-patent
+        date: '1977-01-25'
+        precision: day
+        era: scale
+        category: invention
+        headline: "Hanson's second fan patent is granted"
+        summary: >-
+            U.S. Patent 4,004,732, "Snow making method", extended his fan claims.
+        people: "Alden W. Hanson"
+        sources: [pat-hanson-1977]
+    -
+        id: savognin
+        date: '1978-12-09'
+        precision: day
+        era: scale
+        category: resorts
+        headline: "Savognin opens Europe's first large snowmaking system"
+        summary: >-
+            Ten snow cannons covered a three-kilometre run, the first major system in Europe and
+            the largest of its time.
+        place: "Graubünden, Switzerland"
+        people: "Leo Jeker"
+        sources: [snm-blog, swissinfo-jeker]
+    -
+        id: hammerle-linde
+        date: '1979'
+        precision: year
+        era: scale
+        category: business
+        headline: "An Austrian firm licenses the Linde snow gun"
+        summary: >-
+            Hämmerle Maschinenbau of Lustenau took a license for Linde's gun, the start of what
+            became Sufag.
+        place: "Lustenau, Austria"
+        sources: [isr]
+    -
+        id: hanson-court
+        date: '1979'
+        precision: year
+        era: scale
+        category: invention
+        headline: "A federal appeals court upholds Hanson's fan patent"
+        summary: >-
+            In Hanson v. Alpine Valley Ski Area, the Sixth Circuit held the key claims valid and
+            infringed.
+        sources: [court-hanson]
+
+    # ---- The Olympics, biology and efficiency ----
+    -
+        id: killington-221-days
+        date: '1979'
+        precision: season
+        era: modern
+        category: resorts
+        headline: "Snowmaking carries Killington through a lean winter"
+        summary: >-
+            With only 138 inches of natural snow, Killington ran a record 221-day season. Only
+            two Vermont areas finished that season in the black, which convinced many operators
+            to invest.
+        place: "Killington, Vermont"
+        sources: [nesm]
+    -
+        id: lake-placid
+        date: '1980-02'
+        precision: month
+        era: modern
+        category: olympics
+        headline: "Lake Placid holds the first Olympics on artificial snow"
+        summary: >-
+            In a severe snow drought, new snowmaking at Whiteface Mountain covered the alpine
+            runs.
+        place: "Lake Placid, New York"
+        sources: [olympics-1980, wapo-1980]
+    -
+        id: snomax
+        date: '1980'
+        precision: decade
+        era: modern
+        category: science
+        headline: "Bacteria that make ice go on sale as Snomax"
+        summary: >-
+            In the 1970s, researchers found that proteins on the bacterium Pseudomonas syringae
+            make water freeze at only a few degrees below zero. A freeze-dried, inactivated
+            version, Snomax, became a snowmaking additive.
+        disputed: "Sources date its launch to 1985 or 1987."
+        sources: [cochet-2000]
+    -
+        id: sargent-erratic-weather
+        date: '1981'
+        precision: year
+        era: modern
+        category: business
+        headline: "Killington plans on erratic winters"
+        summary: >-
+            Joe Sargent announced that the company would assume erratic winter weather was a
+            normal part of operations, not a disappointment.
+        place: "Killington, Vermont"
+        people: "Joe Sargent"
+        sources: [nesm]
+    -
+        id: elektra-bregenz
+        date: '1983'
+        precision: year
+        era: modern
+        category: business
+        headline: "Elektra Bregenz takes over the Austrian snow gun line"
+        summary: >-
+            The appliance maker took over Hämmerle's snowmaking business. Sufag grew from it at
+            the former Elektra Bregenz site in Kennelbach.
+        place: "Vorarlberg, Austria"
+        sources: [isr]
+    -
+        id: thredbo
+        date: '1987'
+        precision: year
+        era: modern
+        category: resorts
+        headline: "Thredbo starts making snow"
+        summary: >-
+            The Australian resort dates its snowmaking to 1987. It began automating the system in
+            2006.
+        place: "New South Wales, Australia"
+        sources: [thredbo]
+    -
+        id: technoalpin
+        date: '1990'
+        precision: year
+        era: modern
+        category: business
+        headline: "TechnoAlpin is founded in South Tyrol"
+        summary: >-
+            Walter Rieder, Georg Eisath and Erich Gummerer started building their own guns
+            because imported fan guns weren't designed for the marginal temperatures south of the
+            Alps.
+        place: "South Tyrol, Italy"
+        people: "Walter Rieder; Georg Eisath; Erich Gummerer"
+        sources: [ropeways-2015, suedtirol-eisath]
+    -
+        id: hkd-tower-gun
+        date: '1990'
+        precision: year
+        era: modern
+        category: technology
+        headline: "HKD brings Dupre's tower guns to market"
+        summary: >-
+            By 1990, Herman Dupre had refined the tower guns he developed at Seven Springs with
+            economy and efficiency in mind, and his son-in-law Charles Santry proposed selling
+            them as HKD Snowmakers.
+        place: "Seven Springs, Pennsylvania"
+        people: "Herman K. Dupre; Charles Santry"
+        sources: [hkd]
+    -
+        id: dupre-adjustable-tower
+        date: '1994-11-01'
+        precision: day
+        era: modern
+        category: invention
+        headline: "Dupre patents an adjustable snowmaking tower"
+        summary: >-
+            U.S. Patent 5,360,163 covered a tower whose height and angle could be adjusted.
+        people: "Herman K. Dupre"
+        sources: [pat-dupre-1994]
+
+    # ---- Snow without the cold ----
+    -
+        id: slf-snow-farming
+        date: '2008'
+        precision: year
+        era: climate
+        category: technology
+        headline: "Davos trials saving snow over the summer"
+        summary: >-
+            The Swiss snow institute's first snow-farming trials stored snow under sawdust.
+            Barely a quarter of it melted.
+        place: "Davos, Switzerland"
+        people: "WSL Institute for Snow and Avalanche Research SLF"
+        sources: [slf-farming]
+    -
+        id: zermatt-all-weather
+        date: '2008'
+        precision: year
+        era: climate
+        category: technology
+        headline: "Zermatt runs an all-weather snowmaker"
+        summary: >-
+            The machine, from Israel's IDE, freezes water in a vacuum, where part of it evaporates
+            and chills the rest, so it works whatever the air temperature.
+        place: "Zermatt, Switzerland"
+        sources: [swissinfo-zermatt, ide]
+    -
+        id: pitztal-summer-snow
+        date: '2009'
+        precision: year
+        era: climate
+        category: technology
+        headline: "Pitztal glacier makes snow in summer"
+        summary: >-
+            A 2.5 million euro IDE unit laid 40 to 50 cm of snow on the glacier before it opened
+            in mid-September.
+        place: "Tyrol, Austria"
+        sources: [taipei-2009]
+    -
+        id: sochi
+        date: '2014-02'
+        precision: month
+        era: climate
+        category: olympics
+        headline: "Sochi's Games run on about 80% artificial snow"
+        summary: >-
+            Snow for the subtropical host city's mountain venues was mostly machine-made.
+        place: "Sochi, Russia"
+        sources: [time-2022]
+    -
+        id: snowfactory
+        date: '2014'
+        precision: year
+        era: climate
+        category: technology
+        headline: "The first refrigerated SnowFactory starts in Winterberg"
+        summary: >-
+            TechnoAlpin's machine makes snow above freezing with refrigeration. By 2022 the company
+            reported 80 in use around the world, "from California to Vietnam".
+        place: "Winterberg, Germany"
+        sources: [technoalpin-snowfactory]
+    -
+        id: snomax-health
+        date: '2015-12'
+        precision: month
+        era: climate
+        category: business
+        headline: "A Swiss report raises questions about Snomax"
+        summary: >-
+            Hydrologist Carmen de Jong questioned the additive's safety. The report said it was
+            banned in Bavaria and Austria; the maker denied any risk.
+        place: "Switzerland"
+        people: "Carmen de Jong"
+        sources: [thelocal-2015]
+    -
+        id: grunewald-snow-farming
+        date: '2018'
+        precision: year
+        era: climate
+        category: science
+        headline: "A study measures how well stored snow survives summer"
+        summary: >-
+            Snow piles under sawdust kept 74% of their volume in Davos and 63% in Martell, Italy,
+            over the summer of 2015.
+        place: "Davos and Martell"
+        people: "Thomas Grünewald; WSL-SLF"
+        sources: [grunewald-2018]
+    -
+        id: pyeongchang
+        date: '2018-02'
+        precision: month
+        era: climate
+        category: olympics
+        headline: "PyeongChang relies on up to 98% machine snow"
+        summary: >-
+            TIME reported the share of artificial snow went as high as 98% at the South Korean
+            Games.
+        place: "Gangwon, South Korea"
+        disputed: "Other estimates put it closer to 90%."
+        sources: [time-2022]
+    -
+        id: beijing
+        date: '2022-02'
+        precision: month
+        era: climate
+        category: olympics
+        headline: "Beijing holds the first Games on 100% artificial snow"
+        summary: >-
+            Almost 300 fan guns and 83 lances from TechnoAlpin made every flake. A 2015 Chinese
+            estimate put the water needed at more than 49 million gallons.
+        place: "Yanqing and Zhangjiakou, China"
+        sources: [time-2022, nb-ch]
+    -
+        id: milano-cortina
+        date: '2026-01'
+        precision: month
+        era: climate
+        category: olympics
+        headline: "Milano Cortina makes 1.6 million cubic metres of snow"
+        summary: >-
+            Before the 2026 Games, organisers said they had made nearly 1.6 million m³ of
+            technical snow for all the venues, less than forecast.
+        place: "Northern Italy"
+        sources: [euronews-2026]
+
+sources:
+    -
+        id: nesm
+        text: "Leich, J. (2001). Chronology of snowmaking. Notes for the 2001 exhibit, New England Ski Museum."
+        url: https://newenglandskimuseum.org/wp-content/uploads/2025/07/snowmaking_timeline.pdf
+    -
+        id: pat-pierce
+        text: "Pierce, W. M. Jr. Method for making and distributing snow. U.S. Patent 2,676,471, filed 14 Dec 1950, granted 27 Apr 1954. Assigned to Tey Manufacturing Corp."
+        url: https://patents.google.com/patent/US2676471A/en
+    -
+        id: pat-hanson-1961
+        text: "Hanson, A. W. Method of generating snow. U.S. Patent 2,968,164, filed 24 Feb 1958, granted 17 Jan 1961."
+        url: https://patents.google.com/patent/US2968164A/en
+    -
+        id: pat-lamont
+        text: "Ericson, D. B., Wollin, G. & Zaunere, R. L. Atomization apparatus and method. U.S. Patent 3,610,527, filed 11 Jun 1969, granted 5 Oct 1971."
+        url: https://patents.google.com/patent/US3610527
+    -
+        id: pat-dupre-1974
+        text: "Dupre, H. K. Snow making apparatus and system. U.S. Patent 3,822,825, filed 8 Aug 1973, granted 9 Jul 1974."
+        url: https://patents.google.com/patent/US3822825
+    -
+        id: pat-hanson-1977
+        text: "Hanson, A. W. Snow making method. U.S. Patent 4,004,732, filed 31 Oct 1975 (from a 1974 application), granted 25 Jan 1977."
+        url: https://patents.google.com/patent/US4004732A/en
+    -
+        id: pat-dupre-1994
+        text: "Dupre, H. K. Adjustable snow making tower. U.S. Patent 5,360,163, filed 21 Oct 1993, granted 1 Nov 1994."
+        url: https://patents.google.com/patent/US5360163
+    -
+        id: court-hanson
+        text: "Hanson v. Alpine Valley Ski Area, Inc., 611 F.2d 156 (6th Cir. 1979)."
+        url: https://law.justia.com/cases/federal/appellate-courts/F2/611/156/276795/
+    -
+        id: guinness
+        text: "Guinness World Records. First artificial snow."
+        url: https://www.guinnessworldrecords.com/world-records/383275-first-artificial-snow
+    -
+        id: ebsco-seeding
+        text: "First cloud seeding heralds weather modification. EBSCO Research Starters."
+        url: https://www.ebsco.com/research-starters/earth-and-atmospheric-sciences/first-cloud-seeding-heralds-weather-modification/
+    -
+        id: cotton-2022
+        text: "Cotton, W. (2022). Cloud seeding might not be as promising as drought-troubled states hope. The Conversation, via Colorado State University."
+        url: https://source.colostate.edu/cloud-seeding-might-not-be-as-promising-as-drought-troubled-states-hope/
+    -
+        id: nehistory-mohawk
+        text: "Mohawk Mountain history. NewEnglandSkiHistory.com."
+        url: https://www.newenglandskihistory.com/Connecticut/mohawk.php
+    -
+        id: cornwall
+        text: "Mohawk Mountain Ski Area. Cornwall Historical Society."
+        url: https://cornwallhistoricalsociety.org/mohawk-mountain-ski-area/
+    -
+        id: steep
+        text: "Road to ski resort mania, part 1 — snow machines and snowmaking machines. STEEP (Japan)."
+        url: https://steep.jp/en/interview/17287/
+    -
+        id: nb-ch
+        text: "In search of the first snow cannons and their impact. Swiss National Library."
+        url: https://www.nb.admin.ch/en/first-snow-cannons
+    -
+        id: snm-blog
+        text: "Abplanalp, A. (2017). Out of the blue sky. Swiss National Museum blog."
+        url: https://blog.nationalmuseum.ch/en/2017/12/out-of-the-blue-sky/
+    -
+        id: swissinfo-jeker
+        text: "Graubünden snow cannon pioneer Leo Jeker has died (2025). swissinfo.ch."
+        url: https://www.swissinfo.ch/eng/climate-adaptation/graub%C3%BCnden-snow-cannon-pioneer-leo-jeker-has-died/90177646
+    -
+        id: abc-2017
+        text: "The future of snow: why machines will have a bigger role to play (2017). ABC News (Australia)."
+        url: https://www.abc.net.au/news/2017-08-05/snowmaking-the-future-in-face-of-climate-change/8752210
+    -
+        id: nysenate
+        text: "Senator Helming recognizes Ratnik Industries' induction (2025). New York State Senate."
+        url: https://www.nysenate.gov/newsroom/press-releases/2025/pamela-helming/senator-helming-recognizes-ratnik-industries-induction
+    -
+        id: smi
+        text: "About us. SMI Snowmakers (manufacturer)."
+        url: https://www.snowmakers.com/about-us
+    -
+        id: hkd
+        text: "About. HKD Snowmakers (manufacturer)."
+        url: https://www.hkdsnowmakers.com/about/
+    -
+        id: isr
+        text: "30 Jahre Schneeerzeugung (2013). Internationale Seilbahn-Rundschau. In German."
+        url: https://isr.at/30-jahre-schneeerzeugung/
+    -
+        id: olympics-1980
+        text: "Relive the glories of past Olympic Winter Games — Lake Placid 1980. Olympics.com."
+        url: https://www.olympics.com/en/news/relive-the-glories-of-past-olympic-winter-games-lake-placid-1980
+    -
+        id: wapo-1980
+        text: "At Lake Placid in 1980, artificial snow saved the Winter Olympics (2022). The Washington Post."
+        url: https://www.washingtonpost.com/weather/2022/02/11/olympics-lake-placid-snowmaking-1980/
+    -
+        id: cochet-2000
+        text: "Cochet, N. & Widehem, P. (2000). Ice crystallization by Pseudomonas syringae. Applied Microbiology and Biotechnology, 54, 153–161."
+        url: https://www.researchgate.net/publication/12352737_Ice_Crystallization_by_Pseudomonas_syringae
+    -
+        id: thredbo
+        text: "The art of snowmaking (2024). Thredbo (resort)."
+        url: https://www.thredbo.com.au/blog/2024/the-art-of-snowmaking-3/
+    -
+        id: ropeways-2015
+        text: "25 years of TechnoAlpin (2015). Ropeways.net."
+        url: https://www.ropeways.net/rn/berichte/bericht.php?kategorie=2&news=4828&klickpass=agh586zyf
+    -
+        id: suedtirol-eisath
+        text: "Georg Eisath. Südtirol.info."
+        url: https://www.suedtirol.info/en/en/information/about-south-tyrol/people/georg-eisath
+    -
+        id: slf-farming
+        text: "Snowfarming — preserving snow over the summer. WSL Institute for Snow and Avalanche Research SLF."
+        url: https://www.slf.ch/en/snow/snow-sports/schnee-und-ressourcenmanagement/snowfarming-preserving-snow-over-the-summer/
+    -
+        id: swissinfo-zermatt
+        text: "Snow machines versus climate change (2015). swissinfo.ch."
+        url: https://swissinfo.ch/eng/life-aging/winter-sport_snow-machines-versus-climate-change/41800502
+    -
+        id: ide
+        text: "All Weather Snowmaker brochure. IDE Technologies (manufacturer)."
+        url: https://ide-tech.com/wp-content/uploads/2022/12/VIM-Brochure-English-Final.pdf
+    -
+        id: taipei-2009
+        text: "Israeli 'snow' blankets Austrian resort (2009). AFP, via the Taipei Times."
+        url: https://www.taipeitimes.com/News/world/archives/2009/11/12/2003458204
+    -
+        id: time-2022
+        text: "de Guzman, C. (2022). What artificial snow at the 2022 Olympics means for the future of Winter Games. TIME."
+        url: https://time.com/6146039/artificial-snow-2022-olympics-beijing/
+    -
+        id: technoalpin-snowfactory
+        text: "TechnoAlpin SnowFactory: developments at a glance (2022). TechnoAlpin (manufacturer)."
+        url: https://www.technoalpin.com/en-us/about-us/news/technoalpin-snowfactory-developments-at-a-glance/
+    -
+        id: technoalpin-faq
+        text: "All questions about artificial snow and snowmaking. TechnoAlpin (manufacturer)."
+        url: https://www.technoalpin.com/en-us/about-us/snowmaking-faqs/
+    -
+        id: thelocal-2015
+        text: "Artificial snow 'could make you sick': report (2015). The Local Switzerland."
+        url: https://www.thelocal.ch/20151214/artificial-snow-could-make-you-sick-report
+    -
+        id: grunewald-2018
+        text: "Grünewald, T., Wolfsperger, F. & Lehning, M. (2018). Snow farming: conserving snow over the summer season. The Cryosphere, 12, 385–400."
+        url: https://doi.org/10.5194/tc-12-385-2018
+    -
+        id: euronews-2026
+        text: "1.6 million cubic metres of fake snow are ready for the Winter Olympics (2026). Euronews."
+        url: https://euronews.com/2026/01/28/16-million-cubic-metres-of-fake-snow-are-ready-for-the-winter-olympics-why-is-this-problem

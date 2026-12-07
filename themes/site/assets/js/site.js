@@ -1561,6 +1561,35 @@
         });
     }
 
+    // ---- History timeline (/snowmaking-history): category filter ----------------------
+
+    function initHistoryFilter() {
+        var chips = document.querySelectorAll('.history-filter [data-category]');
+        if (!chips.length) {
+            return;
+        }
+        var items = document.querySelectorAll('.timeline__item');
+        var status = document.querySelector('[data-history-count]');
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                var category = chip.getAttribute('data-category');
+                chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+                var shown = 0;
+                items.forEach(function (item) {
+                    item.hidden = !!category && item.getAttribute('data-category') !== category;
+                    shown += item.hidden ? 0 : 1;
+                });
+                // An era with nothing left to show hides too.
+                document.querySelectorAll('.history-era').forEach(function (era) {
+                    era.hidden = !era.querySelector('.timeline__item:not([hidden])');
+                });
+                if (status) {
+                    status.textContent = category ? 'Showing ' + shown + ' of ' + items.length + ' events' : 'Showing all ' + items.length + ' events';
+                }
+            });
+        });
+    }
+
     // ---- Compare picker (/compare) ---------------------------------------------------
     // Choosing a resort reloads the page as /compare?r=slug,slug so the
     // comparison can be shared.
@@ -1701,6 +1730,7 @@
         initMyResorts();
         initTripPlanner();
         initSeasonWatch();
+        initHistoryFilter();
         initInfoTips();
         initSnowBoard();
         initEmbedBuilder();

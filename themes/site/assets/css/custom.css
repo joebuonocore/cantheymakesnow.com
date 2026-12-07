@@ -1407,3 +1407,17 @@ html.ios-app { scroll-padding-top: 60px; }
 .how-body .sources { padding-left: 1.7rem; font-size: 0.85rem; }
 .how-body .sources li { overflow-wrap: anywhere; scroll-margin-top: 1rem; }
 .how-body .sources li:target { background: var(--surface); }
+
+/* History timeline (/snowmaking-history). */
+.history-filter { margin: 1.5rem 0 0.5rem; }
+.history-era__years { font-weight: 400; color: var(--text-muted); font-size: 0.85em; margin-left: 0.35em; }
+.timeline { list-style: none; margin: 1rem 0 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--chart-grid); }
+.timeline__item { position: relative; padding: 0 0 1.25rem; scroll-margin-top: 1rem; }
+.timeline__item::before { content: ""; position: absolute; left: calc(-1.25rem - 6px); top: 0.35rem; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px var(--bs-body-bg); }
+.timeline__item:last-child { padding-bottom: 0.25rem; }
+.timeline__date { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.how-body .timeline__title { font-size: 1rem; font-weight: 700; margin: 0.1rem 0 0.25rem; }
+.timeline__item p { margin: 0 0 0.3rem; }
+.timeline__meta { font-size: 0.8rem; color: var(--text-muted); }
+.timeline__disputed { font-size: 0.85rem; padding-left: 0.6rem; border-left: 2px solid var(--chart-grid); }
+.history-era[hidden], .timeline__item[hidden] { display: none; }

@@ -1,0 +1,124 @@
+url = "/snowmaking-history"
+layout = "default"
+title = "History of snowmaking"
+description = "The history of snowmaking timeline: eras and events from data/snowmaking-history.yaml (SnowmakingHistory), each with numbered sources, plus the wet-bulb story and disputed claims. Source ids cited in this page's text are quoted strings (SnowmakingHistoryTest checks them)."
+meta_title = "History of Snowmaking: Who Invented It and How It Spread | Can They Make Snow?"
+meta_description = "A sourced timeline of machine-made snow: shaved-ice jumps in 1934, the Connecticut inventors of 1950, fan and tower guns, the first Olympics on artificial snow, and snow factories that work above freezing."
+
+[Locations]
+==
+{% set h = Locations.snowmakingHistory(['pat-pierce', 'nesm', 'guinness', 'time-2022']) %}
+{% set n = h.num %}
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'Article', 'headline': 'A history of snowmaking', 'url': 'https://cantheymakesnow.com/snowmaking-history',
+          'datePublished': '2026-12-07', 'dateModified': '2026-12-07',
+          'author': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' },
+          'publisher': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' },
+          'citation': h.sources|map(s => s.url) },
+        { '@type': 'FAQPage', 'mainEntity': [
+            { '@type': 'Question', 'name': 'Who invented snowmaking?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'No single person. The best-documented inventor for skiing is Wayne Pierce of Tey Manufacturing in Milford, Connecticut, who filed a patent in December 1950 for spraying water and compressed air into freezing air (U.S. Patent 2,676,471, granted 1954), working with Art Hunt and Dave Richey. Canadian aircraft-icing labs had already made snow by accident in the 1940s, and a Massachusetts frost-protection firm found snow around one of its nozzles eight days after Tey filed.' } },
+            { '@type': 'Question', 'name': 'What was the first ski area to make snow?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'Mohawk Mountain in Cornwall, Connecticut, hosted the first documented trials, in December 1949 by one account, and in the winter of 1950–51 it and Split Rock Lodge in Pennsylvania ran the first two snowmaking systems. Grossinger\'s in New York had the first major commercial installation, in 1952.' } },
+            { '@type': 'Question', 'name': 'When was artificial snow first used at the Olympics?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'Lake Placid 1980 was the first Winter Olympics to use artificial snow, after a severe snow drought. Beijing 2022 was the first to use 100% artificial snow.' } }
+        ] },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'History of snowmaking', 'item': 'https://cantheymakesnow.com/snowmaking-history' }
+        ] }
+    ]
+}|json_encode|raw }}</script>
+{% endput %}
+{# cites([numbers]) -> superscript links to the source list. #}
+{% macro cites(numbers) %}{% for num in numbers %}<sup class="cite"><a href="#src-{{ num }}" aria-label="Source {{ num }}">{{ num }}</a></sup>{% endfor %}{% endmacro %}
+{% import _self as c %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page how-page guide-page">
+            <h1 class="page-title">A history of snowmaking</h1>
+            <p class="guide-note">Updated {{ '2026-12-07'|date('F j, Y') }}. Every event links to its sources, listed <a href="#sources">at the bottom</a>.</p>
+
+            <div class="how-layout">
+                <nav class="how-toc" aria-labelledby="historyTocTitle">
+                    <h2 class="section-title" id="historyTocTitle">On this page</h2>
+                    <ol>
+                        <li><a href="#short">The short version</a></li>
+                        {% for era in h.eras %}<li><a href="#{{ era.id }}">{{ era.title }}</a></li>{% endfor %}
+                        <li><a href="#wet-bulb">From thermometer to wet-bulb</a></li>
+                        <li><a href="#disputed">Disputed claims</a></li>
+                        <li><a href="#sources">Sources</a></li>
+                    </ol>
+                </nav>
+
+                <div class="prose how-body">
+                    <section id="short">
+                        <h2>The short version</h2>
+                        <p>Machine-made snow for skiing was born in Connecticut in the winter of 1949–50, but no one person invented it. The best-documented line runs through Tey Manufacturing, a ski maker in Milford, whose Wayne Pierce filed the patent in December 1950,{{ c.cites([n['pat-pierce']]) }} with Walt Schoenknecht's Mohawk Mountain as the testing ground.{{ c.cites([n['nesm']]) }} Others got there on their own: aircraft-icing labs in Canada in the 1940s,{{ c.cites([n['guinness']]) }} and a Massachusetts frost-protection firm eight days after Tey filed.</p>
+                        <p>Fan guns, tower guns and freeze-proof pipe turned it from a novelty into something whole mountains rely on. By 2022, a Winter Olympics ran entirely on machine-made snow.{{ c.cites([n['time-2022']]) }}</p>
+                    </section>
+
+                    <div class="watch-filter history-filter" role="group" aria-label="Show events">
+                        <button type="button" class="saved__chip" data-category="" aria-pressed="true">All</button>
+                        {% for id, label in h.categories %}<button type="button" class="saved__chip" data-category="{{ id }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+                    </div>
+                    <p class="visually-hidden" role="status" data-history-count></p>
+
+                    {% for era in h.eras %}
+                        <section id="{{ era.id }}" class="history-era">
+                            <h2>{{ era.title }} <span class="history-era__years">{{ era.years }}</span></h2>
+                            <p>{{ era.intro }}</p>
+                            <ol class="timeline">
+                                {% for e in era.events %}
+                                    <li class="timeline__item" id="{{ e.id }}" data-category="{{ e.category }}">
+                                        <time class="timeline__date" datetime="{{ e.datetime }}">{{ e.label }}</time>
+                                        <h3 class="timeline__title">{{ e.headline }}</h3>
+                                        <p>{{ e.summary }}{{ c.cites(e.cites) }}</p>
+                                        {% if e.disputed %}<p class="timeline__disputed"><strong>Disputed:</strong> {{ e.disputed }}</p>{% endif %}
+                                        <p class="timeline__meta">{{ e.categoryLabel }}{% if e.place %} · {{ e.place }}{% endif %}{% if e.people %} · {{ e.people|replace({';': ','}) }}{% endif %}</p>
+                                    </li>
+                                {% endfor %}
+                            </ol>
+                        </section>
+                    {% endfor %}
+
+                    <section id="wet-bulb">
+                        <h2>From thermometer to wet-bulb</h2>
+                        <p>Early snowmakers went by the thermometer. They learned the hard way that a damp night below freezing could make slush, while a dry night near freezing could make good snow. The reason is evaporation: a little of each droplet evaporates and carries heat away, and drier air lets more of it evaporate.</p>
+                        <p>The <strong>wet-bulb temperature</strong> captures that in one number, and it's what snowmakers work to today. TechnoAlpin, for example, starts its guns at a wet-bulb of {{ (-2.5)|temp(1)|raw }}, and says that in very dry air (about 20% humidity) snow can be made with the thermometer at {{ 3|temp|raw }}.{{ c.cites([n['technoalpin-faq']]) }} When the industry switched from air temperature to wet-bulb isn't well documented. Automation made it routine: weather stations at the guns work out the wet-bulb and start, stop and adjust them on their own, as Thredbo began doing in 2006.{{ c.cites([n['thredbo']]) }}</p>
+                        <p>Every forecast on this site uses the same idea. See <a href="{{ 'snowmaking-guide'|page }}">what temperature resorts need</a>, <a href="{{ 'snowmaking-science'|page }}">the science behind it</a>, or <a href="{{ 'snowmaking-forecast'|page }}">where they can make snow right now</a>.</p>
+                    </section>
+
+                    <section id="disputed">
+                        <h2>Disputed claims</h2>
+                        <p>Snowmaking had many beginnings, and the record has gaps. Even the ski museum chronology most of the early dates come from says "it is not possible to determine which machine or practice was 'the first' of its kind."{{ c.cites([n['nesm']]) }}</p>
+                        <ul>
+                            <li><strong>Who invented it?</strong> Tey holds the patent.{{ c.cites([n['pat-pierce']]) }} Larchmont's Phil Tropeano found snow around a frost nozzle eight days after Tey filed,{{ c.cites([n['nesm']]) }} and Canadian icing labs had made snow years earlier.{{ c.cites([n['guinness'], n['snm-blog']]) }} For skiing, Tey is the best documented.</li>
+                            <li><strong>The first ski area.</strong> One 1980 trade history puts a secret Tey test at Mohawk in December 1949; other accounts start with the 1950–51 systems at Mohawk and Split Rock. Grossinger's, in 1952, was the first major commercial installation.{{ c.cites([n['nesm'], n['nehistory-mohawk']]) }}</li>
+                            <li><strong>What happened to Pierce's patent.</strong> Some online histories say it was overturned because of the earlier Canadian work, but we found no court record of that. It passed from Tey to Emhart to Larchmont, which sued a rival in 1966; we haven't found how that case ended.{{ c.cites([n['nesm']]) }}</li>
+                            <li><strong>Europe's first.</strong> Chalet-à-Gobet near Lausanne was using artificial snow by 1962,{{ c.cites([n['nb-ch']]) }} and Savognin built the first large system in 1978.{{ c.cites([n['snm-blog']]) }} Linde brought Fritz Jakob's snow gun to Germany in the 1960s, but sources give 1963, 1964 or 1969.</li>
+                            <li><strong>Snomax.</strong> Its launch is dated to 1985 or 1987, and its safety has been questioned, which the maker disputes.{{ c.cites([n['cochet-2000'], n['thelocal-2015']]) }}</li>
+                            <li><strong>Olympic shares.</strong> PyeongChang 2018 is reported at anywhere from about 90% to 98% machine-made snow.{{ c.cites([n['time-2022']]) }}</li>
+                            <li><strong>Claims with a single weak source</strong>, which we've left off the timeline: an ice shaver built in Hollywood for a 1934 film, Flaine as France's snowmaking pioneer in 1973, Portillo as South America's first in 1994, and the date Tey sold its patent.</li>
+                        </ul>
+                    </section>
+
+                    <section id="sources">
+                        <h2>Sources</h2>
+                        <ol class="sources">
+                            {% for s in h.sources %}
+                                <li id="src-{{ s.n }}">{{ s.text }} <a href="{{ s.url }}" rel="noopener">{{ s.url|replace({'https://': '', 'www.': ''})|split('/')|first }}</a></li>
+                            {% endfor %}
+                        </ol>
+                        <p class="guide-note">Built from our own research, checked against these sources where we could read them. Spotted an error or have a source we missed? Email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>
