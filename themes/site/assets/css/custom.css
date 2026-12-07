@@ -1399,3 +1399,11 @@ html.ios-app { scroll-padding-top: 60px; }
     /* The rows are already in order, so the smallest phones drop the rank to fit the total. */
     .watch-table :is(th, td):first-child:not([scope="row"]) { display: none; }
 }
+
+/* Science page: numbered citations and the source list. */
+.how-body .cite { font-size: 0.7em; line-height: 0; margin-left: 0.1em; }
+.how-body .cite a { text-decoration: none; }
+.how-body .cite + .cite::before { content: ","; }
+.how-body .sources { padding-left: 1.7rem; font-size: 0.85rem; }
+.how-body .sources li { overflow-wrap: anywhere; scroll-margin-top: 1rem; }
+.how-body .sources li:target { background: var(--surface); }

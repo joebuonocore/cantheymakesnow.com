@@ -29,6 +29,7 @@ class Sitemap
         ],
         'Guides & about' => [
             '/snowmaking-guide' => 'Snowmaking guide',
+            '/snowmaking-science' => 'The science of snowmaking',
             '/how-it-works' => 'How it works',
             '/privacy' => 'Privacy',
             '/sitemap' => 'Sitemap',

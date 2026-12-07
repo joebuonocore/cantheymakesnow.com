@@ -40,7 +40,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
 
                     <section id="science">
                         <h2>The science of snowmaking</h2>
-                        <p>Snow guns spray a mist that has to freeze before it lands, and both cold and dry air help it freeze. The <strong>wet-bulb temperature</strong> measures both at once, so that's what snowmakers watch, not the thermometer. The <a href="{{ 'snowmaking-guide'|page }}">snowmaking guide</a> explains it in full, with a chart of air temperature and humidity.</p>
+                        <p>Snow guns spray a mist that has to freeze before it lands, and both cold and dry air help it freeze. The <strong>wet-bulb temperature</strong> measures both at once, so that's what snowmakers watch, not the thermometer. The <a href="{{ 'snowmaking-guide'|page }}">snowmaking guide</a> explains it with a chart of air temperature and humidity, and <a href="{{ 'snowmaking-science'|page }}">the science of snowmaking</a> goes deeper, with sources: droplet freezing, ice nucleation, water, energy and climate.</p>
                         <p>We use the thresholds snowmaking crews commonly work to:</p>
                         <ul>
                             <li><strong>Marginal</strong>: wet-bulb below {{ (-2)|temp|raw }}. The guns can run, but the snow is wet and output is low.</li>
@@ -48,6 +48,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                             <li><strong>Ideal</strong>: below {{ (-7)|temp|raw }}. Dry snow, high output.</li>
                             <li><strong>Too warm</strong>: anything warmer. Between {{ (-2)|temp|raw }} and {{ 0|temp|raw }} it's below freezing but droplets won't freeze in flight.</li>
                         </ul>
+                        <p>Peer-reviewed studies of Alpine snowmaking use the same {{ (-2)|temp|raw }} wet-bulb line for production, with gun output rising until about {{ (-14)|temp|raw }}.</p>
                         <p>"YES" means the wet-bulb is below {{ (-2)|temp|raw }} at the base or the summit right now. A "snowmaking window" is a run of consecutive forecast hours below that line.</p>
                     </section>
 
@@ -58,7 +59,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
    + atan(T + RH) − atan(RH − 1.676331)
    + 0.00391838 · RH^(3/2) · atan(0.023101 · RH)
    − 4.686035</code></pre>
-                        <p>It's accurate to within about 1 °C for humidity between 5% and 99% and temperatures from −20 °C to 50 °C, at sea-level pressure. That covers almost every snowmaking hour, and the result is always shown in your choice of °F or °C.</p>
+                        <p>It's accurate to within about 1 °C for humidity between 5% and 99% and temperatures from −20 °C to 50 °C, at sea-level pressure. That covers almost every snowmaking hour, and the result is always shown in your choice of °F or °C. Thinner air up a mountain lowers the true wet-bulb a little; near freezing the formula usually reads a few tenths of a degree colder than a full pressure-aware calculation at low elevations, and closer to it higher up.</p>
                         <p>Where we need humidity from a dewpoint (for the summit estimate below) we use the Magnus formula: <code>RH = 100 · e^(17.625·Td / (243.04 + Td)) / e^(17.625·T / (243.04 + T))</code>.</p>
                     </section>
 

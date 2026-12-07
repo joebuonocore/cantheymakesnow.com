@@ -1,0 +1,243 @@
+url = "/snowmaking-science"
+layout = "default"
+title = "The science of snowmaking"
+description = "The long, cited explainer behind the snowmaking guide: heat and wet-bulb, ice nucleation, droplet freezing, the guns, machine-made snow, water, energy, environment and climate. Every number has a numbered source at the bottom. Keep the thresholds in step with WeatherService::snowmakingTier."
+meta_title = "The Science of Snowmaking: Wet-Bulb, Ice Nucleation and Machine-Made Snow | Can They Make Snow?"
+meta_description = "How snow guns really work, with sources: why wet-bulb below 28°F (−2°C) is the line, how droplets freeze, how much water and energy it takes, how machine-made snow differs, and what a warming climate means."
+==
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'Article', 'headline': 'The science of snowmaking', 'url': 'https://cantheymakesnow.com/snowmaking-science',
+          'datePublished': '2026-12-07', 'dateModified': '2026-12-07',
+          'author': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' },
+          'publisher': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' },
+          'citation': [
+              'https://doi.org/10.1175/2010JAMC2251.1',
+              'https://doi.org/10.3390/atmos11121330',
+              'https://doi.org/10.1175/JAMC-D-11-0143.1',
+              'https://doi.org/10.3389/feart.2019.00078',
+              'https://doi.org/10.5194/hess-27-4257-2023',
+              'https://doi.org/10.1038/s41558-023-01759-5',
+              'https://doi.org/10.1080/09669582.2019.1684932',
+              'https://doi.org/10.5194/tc-12-385-2018'
+          ] },
+        { '@type': 'FAQPage', 'mainEntity': [
+            { '@type': 'Question', 'name': 'Do snow guns make cold?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'No. They spray water into cold air and the air does the freezing. Freezing a cubic metre of water means getting rid of about 96 kWh of heat, many times the electricity the pumps, compressors and fans use. That is why conventional snow guns only work when the wet-bulb temperature is below about 28°F (−2°C).' } },
+            { '@type': 'Question', 'name': 'Is machine-made snow made with chemicals?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'Usually not. Most machine-made snow is just water and air. Some resorts add a protein made from dead bacteria that helps droplets freeze; a French health-risk assessment rated the risk to skiers and staff as negligible to low.' } },
+            { '@type': 'Question', 'name': 'Does most of the water used for snowmaking evaporate?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'No. Field tests near Davos lost 7 to 35% of the water (21% on average), and only about 10% goes to evaporation and sublimation. The rest is mostly blown off the trail by wind or drains away.' } },
+            { '@type': 'Question', 'name': 'How is machine-made snow different from natural snow?',
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'It is made of small rounded ice grains, about 0.1 to 1 mm across, instead of branching crystals. It lands at roughly 410 to 500 kg per cubic metre, several times denser than fresh natural snow, so it packs hard and lasts longer: trails with machine-made snow melt out about two to three weeks later in spring.' } }
+        ] },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'The science of snowmaking', 'item': 'https://cantheymakesnow.com/snowmaking-science' }
+        ] }
+    ]
+}|json_encode|raw }}</script>
+{% endput %}
+{% set sections = [
+    ['short', 'The short version'],
+    ['heat', "Snow guns don't make cold"],
+    ['wet-bulb', 'Why wet-bulb decides it'],
+    ['thresholds', 'The lines snowmakers use'],
+    ['nucleation', 'Getting water to freeze'],
+    ['droplets', 'A few seconds in the air'],
+    ['guns', 'Lances and fan guns'],
+    ['snow', 'Machine-made snow is different'],
+    ['water', 'Water and energy'],
+    ['environment', 'Effects on the mountain'],
+    ['climate', 'A warming climate'],
+    ['warm', 'Snow without the cold'],
+    ['forecasts', 'What it means for our forecasts'],
+    ['myths', 'Common myths'],
+    ['sources', 'Sources'],
+] %}
+{# Citation link: cite(n) -> superscript [n] linking to the source list. #}
+{% macro cite(n) %}<sup class="cite"><a href="#src-{{ n }}" aria-label="Source {{ n }}">{{ n }}</a></sup>{% endmacro %}
+{% import _self as c %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page how-page guide-page">
+            <h1 class="page-title">The science of snowmaking</h1>
+            <p class="guide-note">Updated {{ '2026-12-07'|date('F j, Y') }}. Every figure links to its source, listed <a href="#sources">at the bottom</a>.</p>
+
+            <div class="how-layout">
+                <nav class="how-toc" aria-labelledby="scienceTocTitle">
+                    <h2 class="section-title" id="scienceTocTitle">On this page</h2>
+                    <ol>
+                        {% for s in sections %}<li><a href="#{{ s[0] }}">{{ s[1] }}</a></li>{% endfor %}
+                    </ol>
+                </nav>
+
+                <div class="prose how-body">
+                    <section id="short">
+                        <h2>The short version</h2>
+                        <p>Snow guns spray water into cold air and let the air freeze it. That only works when the <strong>wet-bulb temperature</strong>, which combines cold and dryness, is below about {{ (-2)|temp|raw }}. Peer-reviewed studies use that as the line for production, with output rising as it gets colder, up to about {{ (-14)|temp|raw }}, where guns run at their full water flow.{{ c.cite(1) }}{{ c.cite(2) }}</p>
+                        <p>The snow that comes out is a different material from snowfall: small, dense, rounded grains that pack hard and last into spring. Making it takes a lot of water and some electricity, and a warming climate leaves fewer hours cold enough to do it.</p>
+                        <p>For a quicker read with a humidity chart, see the <a href="{{ 'snowmaking-guide'|page }}">snowmaking guide</a>.</p>
+                    </section>
+
+                    <section id="heat">
+                        <h2>Snow guns don't make cold</h2>
+                        <p>Freezing water gives off a surprising amount of heat. Turning 1 kg of water at {{ 0|temp|raw }} into ice releases 334 kJ, enough to warm 80 kg of water by 1 °C. Every droplet has to hand that heat to the surrounding air before it lands.</p>
+                        <p>For a cubic metre of water (264 gallons) that goes in at {{ 2|temp|raw }} and comes out as ice at {{ (-2)|temp|raw }}, that's about <strong>96 kWh of heat</strong>. The electricity a resort pays for only pumps, compresses and blows the water: studies put it at roughly 1.5 to 9 kWh per cubic metre of snow.{{ c.cite(15) }} The cold air does the freezing for free, which is why ordinary snow guns can't work in warm weather, however much power they have.</p>
+                    </section>
+
+                    <section id="wet-bulb">
+                        <h2>Why wet-bulb decides it</h2>
+                        <p>Air takes heat from a droplet in two ways. It touches the droplet and warms a little (convection), and a small part of the droplet evaporates. Evaporation is the strong one: evaporating 1 g of water soaks up enough heat to freeze about 7.5 g. How much evaporation can happen depends on how dry the air is.</p>
+                        <p>The wet-bulb temperature measures both at once. It's the temperature a wet thermometer settles at as water evaporates from it, so it's always at or below the air temperature, and the drier the air, the lower it is. Two air masses with the same wet-bulb can take heat from a droplet at almost the same rate, even if one is colder and damper and the other warmer and drier. That's why researchers treat wet-bulb as the one number that tells you how much heat a droplet can lose to the air.{{ c.cite(1) }}</p>
+                        <p>Early work on artificial snow found that evaporation does most of the cooling in milder conditions, and plain contact with cold air matters more as it gets colder.{{ c.cite(10) }}</p>
+                    </section>
+
+                    <section id="thresholds">
+                        <h2>The lines snowmakers use</h2>
+                        <ul>
+                            <li><strong>About {{ (-2)|temp|raw }} wet-bulb</strong>: the upper limit for production in Alpine research.{{ c.cite(1) }}{{ c.cite(2) }} Near it, guns run at low flow and the snow is wet and heavy.</li>
+                            <li><strong>Colder than that</strong>: output rises steadily as the wet-bulb drops, and the snow gets drier.</li>
+                            <li><strong>About {{ (-14)|temp|raw }}</strong>: guns reach their maximum water flow.{{ c.cite(2) }}</li>
+                        </ul>
+                        <p>This site's tiers sit inside that range: marginal below {{ (-2)|temp|raw }}, great below {{ (-4)|temp|raw }} and ideal below {{ (-7)|temp|raw }}. The exact curve between them depends on the gun, and published "marginal" values differ by a degree or two depending on whether a study uses hourly or daily figures.</p>
+                    </section>
+
+                    <section id="nucleation">
+                        <h2>Getting water to freeze</h2>
+                        <p>Clean water doesn't freeze at {{ 0|temp|raw }}. Tiny pure droplets can stay liquid down to about {{ (-38)|temp|raw }}.{{ c.cite(6) }} Snow gun plumes are only a few degrees below freezing, so the droplets need a seed: a particle or an ice crystal that ice can grow on.</p>
+                        <ul>
+                            <li><strong>Impurities</strong> in the water help, but most mineral dust only works well below about {{ (-15)|temp|raw }}.</li>
+                            <li><strong>Nucleator nozzles</strong> blast a little water out with compressed air. The expanding air cools so sharply (in theory, air expanding from 8 bar could reach about {{ (-111)|temp|raw }}) that the tiny droplets freeze into ice crystals and seed the main spray.</li>
+                            <li><strong>Bacterial additives</strong>: proteins on the bacterium <em>Pseudomonas syringae</em> are the best natural ice seeds known, active from about {{ (-2)|temp|raw }}.{{ c.cite(7) }} A freeze-dried, inactivated version is sold for snowmaking. In the lab its effect varies a lot with dose and age: freezing at about {{ (-3.3)|temp(1)|raw }} at high concentration, but more like {{ (-9)|temp|raw }} at lower doses, and between about {{ (-5.5)|temp(1)|raw }} and {{ (-7)|temp|raw }} for aged material.{{ c.cite(8) }}{{ c.cite(9) }} A French assessment rated the health risk to skiers and staff as negligible to low.{{ c.cite(11) }}</li>
+                        </ul>
+                        <p>So near the threshold, it isn't just cold that limits production but whether the droplets can start to freeze at all.</p>
+                    </section>
+
+                    <section id="droplets">
+                        <h2>A few seconds in the air</h2>
+                        <p>Snow gun droplets are about 0.1 to 1 mm across.{{ c.cite(16) }} The time a droplet needs to freeze grows with the square of its size, so a drop twice as big takes about four times as long. A rough calculation using only contact with air {{ 6|temp|raw }} colder than the drop:</p>
+                        <div class="state-table__scroll">
+                            <table class="state-table">
+                                <thead><tr><th scope="col">Droplet</th><th scope="col">Time to freeze (approx.)</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">0.2 mm</th><td>3 seconds</td></tr>
+                                    <tr><th scope="row">0.4 mm</th><td>11 seconds</td></tr>
+                                    <tr><th scope="row">0.7 mm</th><td>28 seconds</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Evaporation shortens these times, but flights last only a few seconds, so many grains land with a frozen shell and a liquid core and finish freezing on the ground. The international snow classification describes machine-made grains as freezing from the outside in.{{ c.cite(12) }} Small drops freeze fast but drift or evaporate; big ones carry more water but may land wet. That's why how finely a gun breaks up the water matters so much.</p>
+                    </section>
+
+                    <section id="guns">
+                        <h2>Lances and fan guns</h2>
+                        <ul>
+                            <li><strong>Lances</strong> are tall poles, often 6 to 12 m high, that mix water with compressed air at the tip. The height gives droplets more time to fall. They usually use less energy per cubic metre of snow.</li>
+                            <li><strong>Fan guns</strong> have a ring of water nozzles, their own nucleators and a big fan. The fan throws snow farther and keeps cold air moving past the droplets. They cost more energy but can be moved and aimed.</li>
+                        </ul>
+                        <p>Either way, most of a resort's snowmaking power goes to pumping water uphill at high pressure. Modern systems switch guns on and off and adjust the flow automatically from measured wet-bulb and wind, so they don't waste water on hours that are too warm.</p>
+                    </section>
+
+                    <section id="snow">
+                        <h2>Machine-made snow is different</h2>
+                        <div class="state-table__scroll">
+                            <table class="state-table">
+                                <thead><tr><th scope="col"></th><th scope="col">Machine-made</th><th scope="col">Fresh natural</th></tr></thead>
+                                <tbody>
+                                    <tr><th scope="row">Grains</th><td>Small, rounded ice grains</td><td>Branching crystals, plates, needles</td></tr>
+                                    <tr><th scope="row">Size</th><td>About 0.1–1 mm</td><td>Millimetres</td></tr>
+                                    <tr><th scope="row">Density when it lands</th><td>410–500 kg/m³ (26–31 lb/ft³)</td><td>Roughly 50–100 kg/m³</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Densities are from field tests near Davos, Switzerland.{{ c.cite(4) }}{{ c.cite(16) }} Small, dense grains touching at many points bond quickly, so the snow packs into a hard, durable surface. Swiss studies found that trails with machine-made snow melt out about two to three weeks later in spring.{{ c.cite(13) }}{{ c.cite(14) }} The flip side is that it can feel firm, and icy after a freeze-thaw.</p>
+                    </section>
+
+                    <section id="water">
+                        <h2>Water and energy</h2>
+                        <p><strong>Water.</strong> At two Swiss resorts, a season's snowmaking used 0.14 to 0.2 m³ of water per square metre of trail, about 5½ to 8 inches of water spread over every snowmade trail. That was about 22% and 36% of what each town used for drinking water.{{ c.cite(15) }}</p>
+                        <p><strong>Losses.</strong> In 12 field tests near Davos, 7 to 35% of the water (21% on average) didn't end up as snow on the trail, and more was lost in warmer weather.{{ c.cite(4) }} Only about 10% goes to evaporation and sublimation.{{ c.cite(5) }} The physics backs that up: even if all the freezing heat left by evaporation, only about 14% of the water could evaporate. The rest of the loss is mostly wind drift and drainage.</p>
+                        <p><strong>From water to snow.</strong> A system pumping 100 litres a second (about 1,585 gallons a minute) moves 360 m³ of water an hour. At 450 kg/m³ and the average 21% loss, that's about 630 m³ (22,000 cubic feet) of snow an hour. Covering an acre a foot deep takes about two hours.</p>
+                        <p><strong>Energy.</strong> Published figures run from about 1.5 to 9 kWh per cubic metre of snow, depending on the system.{{ c.cite(15) }} That's small next to the 96 kWh of heat the air removes from each cubic metre of water.</p>
+                    </section>
+
+                    <section id="environment">
+                        <h2>Effects on the mountain</h2>
+                        <ul>
+                            <li><strong>Plants.</strong> A study of 12 Swiss ski areas found fewer plant species on groomed trails. Artificial snow favoured plants that like moisture and nutrients and cut back early-flowering ones.{{ c.cite(13) }}</li>
+                            <li><strong>Minerals.</strong> Snowmaking water carries the chemistry of its stream, lake or pond onto the slope. Meltwater from artificial snow brought several times the minerals and nutrients of natural snow.{{ c.cite(14) }}</li>
+                            <li><strong>Water timing.</strong> Water is taken mostly in early winter. A model of one French resort found only modest effects on yearly water flows, about 1 to 2%.{{ c.cite(5) }}</li>
+                        </ul>
+                        <p>These effects come from the snow's amount, density, chemistry and timing rather than from it being "artificial", and they vary a lot from place to place.</p>
+                    </section>
+
+                    <section id="climate">
+                        <h2>A warming climate</h2>
+                        <ul>
+                            <li><strong>Fewer cold hours.</strong> Across Austria, the hours cold enough for snowmaking fell by 85 a season (26%) between 1961 and 2020. About 70% of Austria's slopes now have snowmaking.{{ c.cite(2) }}</li>
+                            <li><strong>Eastern Canada and the US Northeast.</strong> A study of 171 ski areas in Ontario, Québec and the Northeast found that even with advanced snowmaking, seasons shrink by 12–13% by mid-century under lower emissions and 15–22% under high emissions.{{ c.cite(18) }}</li>
+                            <li><strong>Europe.</strong> A study of 2,234 resorts in 28 countries found that at 2 °C of global warming, 53% would face very high risk for snow without snowmaking, against 27% with snowmaking on half their slopes. At 4 °C it's 98% against 71%, and snowmaking needs more water and power.{{ c.cite(17) }}</li>
+                        </ul>
+                        <p>The studies agree: snowmaking buys a lot of time through moderate warming, but less and less at low, warm resorts as warming goes further.</p>
+                    </section>
+
+                    <section id="warm">
+                        <h2>Snow without the cold</h2>
+                        <p>A few machines can make snow in any weather, because they bring their own refrigeration. Vacuum ice makers freeze water by evaporating part of it at very low pressure. Others freeze water on a chilled surface and break it into flakes. Manufacturers report roughly 5 to 50 kWh per cubic metre of snow, several times what snow guns use, and at most a few hundred to about 1,700 m³ a day per unit.{{ c.cite(19) }}{{ c.cite(20) }} They suit a race course or an early start, not a whole mountain.</p>
+                        <p>Saving last winter's snow works surprisingly well. Piles covered with 40 cm of sawdust kept 74% (Davos) and 63% (Martell, Italy) of their volume through the summer of 2015, and the thickness of the cover mattered most.{{ c.cite(21) }}</p>
+                    </section>
+
+                    <section id="forecasts">
+                        <h2>What it means for our forecasts</h2>
+                        <p>Every forecast here uses the {{ (-2)|temp|raw }} line above and works out wet-bulb from NOAA's temperature and humidity with Stull's formula.{{ c.cite(3) }} It's accurate to within about 1 °C, and assumes sea-level air pressure. Up a mountain the thinner air lowers the true wet-bulb a little. Near freezing, the formula usually reads a few tenths of a degree colder than a full calculation at low elevations, and closer to it higher up.</p>
+                        <p>Add the usual sensor error, around a few tenths of a degree, and the total can approach 1 °C, about the width of the marginal band. So a "marginal" hour really is marginal, and a resort can be making snow when we say it's just too warm, or the other way around. <a href="{{ 'how-it-works'|page }}">How it works</a> has the formula and the data.</p>
+                    </section>
+
+                    <section id="myths">
+                        <h2>Common myths</h2>
+                        <ul>
+                            <li><strong>"Below freezing, they can make snow."</strong> Not in damp air. Production needs a wet-bulb below about {{ (-2)|temp|raw }}, so foggy air at {{ (-1)|temp|raw }} is no use.{{ c.cite(1) }}</li>
+                            <li><strong>"Snow guns make cold."</strong> The air does the freezing. The electricity moves the water.</li>
+                            <li><strong>"Machine-made snow is chemical."</strong> Most is just water and air. Where an additive is used, it's a bacterial protein assessed as low risk.{{ c.cite(11) }}</li>
+                            <li><strong>"Most of the water evaporates."</strong> About 10% does. Measured losses average 21%, mostly from wind and drainage.{{ c.cite(4) }}{{ c.cite(5) }}</li>
+                            <li><strong>"All-weather machines will save skiing."</strong> They use several times the energy and make far less snow per day than a mountain needs.</li>
+                        </ul>
+                    </section>
+
+                    <section id="sources">
+                        <h2>Sources</h2>
+                        <ol class="sources">
+                            <li id="src-1">Olefs, M., Fischer, A. &amp; Lang, J. (2010). Boundary conditions for artificial snow production in the Austrian Alps. <em>Journal of Applied Meteorology and Climatology</em>, 49, 1096–1113. <a href="https://doi.org/10.1175/2010JAMC2251.1" rel="noopener">doi:10.1175/2010JAMC2251.1</a></li>
+                            <li id="src-2">Olefs, M., Koch, R., Schöner, W. &amp; Marke, T. (2020). Changes in snow depth, snow cover duration, and potential snowmaking conditions in Austria, 1961–2020: a model based approach. <em>Atmosphere</em>, 11, 1330. <a href="https://doi.org/10.3390/atmos11121330" rel="noopener">doi:10.3390/atmos11121330</a></li>
+                            <li id="src-3">Stull, R. (2011). Wet-bulb temperature from relative humidity and air temperature. <em>Journal of Applied Meteorology and Climatology</em>, 50, 2267–2269. <a href="https://doi.org/10.1175/JAMC-D-11-0143.1" rel="noopener">doi:10.1175/JAMC-D-11-0143.1</a></li>
+                            <li id="src-4">Grünewald, T. &amp; Wolfsperger, F. (2019). Water losses during technical snow production: results from field experiments. <em>Frontiers in Earth Science</em>, 7, 78. <a href="https://doi.org/10.3389/feart.2019.00078" rel="noopener">doi:10.3389/feart.2019.00078</a></li>
+                            <li id="src-5">Morin, S., François, H., Réveillet, M., Sauquet, E., Crochemore, L., Branger, F., Leblois, É. &amp; Dumont, M. (2023). Simulated hydrological effects of grooming and snowmaking in a ski resort on the local water balance. <em>Hydrology and Earth System Sciences</em>, 27, 4257–4277. <a href="https://doi.org/10.5194/hess-27-4257-2023" rel="noopener">doi:10.5194/hess-27-4257-2023</a></li>
+                            <li id="src-6">Koop, T., Luo, B., Tsias, A. &amp; Peter, T. (2000). Water activity as the determinant for homogeneous ice nucleation in aqueous solutions. <em>Nature</em>, 406, 611–614. <a href="https://doi.org/10.1038/35020537" rel="noopener">doi:10.1038/35020537</a></li>
+                            <li id="src-7">Lukas, M. et al. (2022). Toward understanding bacterial ice nucleation. <em>The Journal of Physical Chemistry B</em>. <a href="https://pure.mpg.de/rest/items/item_3376250_3/component/file_3376257/content" rel="noopener">Max Planck open-access copy</a></li>
+                            <li id="src-8">Weng, L. et al. (2017). Controlled ice nucleation using freeze-dried <em>Pseudomonas syringae</em> encapsulated in alginate beads. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5501296/" rel="noopener">PMC5501296</a></li>
+                            <li id="src-9">Polen, M., Lawlis, E. &amp; Sullivan, R. C. (2016). The unstable ice nucleation properties of Snomax bacterial particles. <em>Journal of Geophysical Research: Atmospheres</em>, 121. <a href="https://doi.org/10.1002/2016JD025251" rel="noopener">doi:10.1002/2016JD025251</a></li>
+                            <li id="src-10">Chen, A. &amp; Kevorkian, V. (1971). Heat and mass transfer in making artificial snow. <em>Industrial &amp; Engineering Chemistry Process Design and Development</em>, 10, 75–78. <a href="https://doi.org/10.1021/i260037a014" rel="noopener">doi:10.1021/i260037a014</a></li>
+                            <li id="src-11">Lagriffoul, A. et al. (2010). Bacterial-based additives for the production of artificial snow: what are the risks to human health? <em>Science of the Total Environment</em>, 408, 1659–1666. <a href="https://hal.science/hal-00558461" rel="noopener">HAL open-access copy</a></li>
+                            <li id="src-12">Fierz, C. et al. (2009). <em>The International Classification for Seasonal Snow on the Ground</em>. UNESCO-IHP, Paris.</li>
+                            <li id="src-13">Wipf, S., Rixen, C., Fischer, M., Schmid, B. &amp; Stoeckli, V. (2005). Effects of ski piste preparation on alpine vegetation. <em>Journal of Applied Ecology</em>, 42, 306–316. <a href="https://doi.org/10.1111/j.1365-2664.2005.01011.x" rel="noopener">doi:10.1111/j.1365-2664.2005.01011.x</a></li>
+                            <li id="src-14">Rixen, C. et al. (2008). Altered snow density and chemistry change soil nitrogen mineralization and plant growth. <em>Arctic, Antarctic, and Alpine Research</em>, 40, 568–575. <a href="https://doi.org/10.1657/1523-0430(07-044)[RIXEN]2.0.CO;2" rel="noopener">doi:10.1657/1523-0430(07-044)[RIXEN]2.0.CO;2</a></li>
+                            <li id="src-15">Rixen, C. et al. (2011). Winter tourism and climate change in the Alps: an assessment of resource consumption, snow reliability, and future snowmaking potential. <em>Mountain Research and Development</em>, 31, 229–236. <a href="https://doi.org/10.1659/MRD-JOURNAL-D-10-00112.1" rel="noopener">doi:10.1659/MRD-JOURNAL-D-10-00112.1</a></li>
+                            <li id="src-16">Spandre, P. et al. (2016). Integration of snow management processes into a detailed snowpack model. <em>Cold Regions Science and Technology</em>, 125, 48–64. <a href="https://doi.org/10.1016/j.coldregions.2016.01.002" rel="noopener">doi:10.1016/j.coldregions.2016.01.002</a></li>
+                            <li id="src-17">François, H. et al. (2023). Climate change exacerbates snow-water-energy challenges for European ski tourism. <em>Nature Climate Change</em>, 13, 935–942. <a href="https://doi.org/10.1038/s41558-023-01759-5" rel="noopener">doi:10.1038/s41558-023-01759-5</a></li>
+                            <li id="src-18">Scott, D., Steiger, R., Knowles, N. &amp; Fang, Y. (2020). Regional ski tourism risk to climate change: an inter-comparison of Eastern Canada and US Northeast markets. <em>Journal of Sustainable Tourism</em>, 28, 568–586. <a href="https://doi.org/10.1080/09669582.2019.1684932" rel="noopener">doi:10.1080/09669582.2019.1684932</a></li>
+                            <li id="src-19">IDE Technologies. All Weather Snowmaker (VIM) brochure. Manufacturer figures. <a href="https://ide-tech.com/wp-content/uploads/2022/12/VIM-Brochure-English-Final.pdf" rel="noopener">ide-tech.com</a></li>
+                            <li id="src-20">TechnoAlpin. SnowFactory. Manufacturer figures. <a href="https://www.technoalpin.com/en-us/snow-guns/snowfactory/" rel="noopener">technoalpin.com</a></li>
+                            <li id="src-21">Grünewald, T., Wolfsperger, F. &amp; Lehning, M. (2018). Snow farming: conserving snow over the summer season. <em>The Cryosphere</em>, 12, 385–400. <a href="https://doi.org/10.5194/tc-12-385-2018" rel="noopener">doi:10.5194/tc-12-385-2018</a></li>
+                        </ol>
+                        <p class="guide-note">Worked examples (heat to freeze water, freezing times, snow per hour) are our own arithmetic from standard physical constants. Spotted an error? Email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

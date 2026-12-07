@@ -76,7 +76,7 @@ meta_description = "What temperature do ski resorts need to make snow? A wet-bul
                             <li data-tier="marginal"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Marginal</strong>, below {{ (-2)|temp|raw }}: the guns can run, but the snow is wet and output is low.</li>
                             <li data-tier="too_warm"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Too warm</strong>, {{ (-2)|temp|raw }} or warmer: even below freezing, the droplets won't freeze before they land.</li>
                         </ul>
-                        <p>The exact starting point varies by a degree or so with the equipment. TechnoAlpin, one of the big snow gun makers, puts it at −2.5 °C (27.5 °F) wet-bulb for its machines.</p>
+                        <p>Peer-reviewed research on Alpine snowmaking uses the same {{ (-2)|temp|raw }} line, with gun output climbing as it gets colder until about {{ (-14)|temp|raw }}, where guns reach full flow (<a href="{{ 'snowmaking-science'|page }}#thresholds">sources</a>). The exact starting point varies by a degree or so with the equipment. TechnoAlpin, one of the big snow gun makers, puts it at −2.5 °C (27.5 °F) wet-bulb for its machines.</p>
                     </section>
 
                     <section id="wet-bulb">
@@ -116,7 +116,7 @@ meta_description = "What temperature do ski resorts need to make snow? A wet-bul
                             <li data-tier="too_warm"><span class="guide-tiers__key" aria-hidden="true"></span>Too warm</li>
                             <li data-tier="no_chance"><span class="guide-tiers__key" aria-hidden="true"></span>Wet-bulb above freezing</li>
                         </ul>
-                        <p class="guide-note">Worked out with the same formula as every forecast here (<a href="{{ 'how-it-works'|page }}#math">Stull, 2011</a>) at sea-level air pressure. Up a mountain the air is thinner, which lowers the wet-bulb a little, so these numbers err on the warm side.</p>
+                        <p class="guide-note">Worked out with the same formula as every forecast here (<a href="{{ 'how-it-works'|page }}#math">Stull, 2011</a>) at sea-level air pressure. It's accurate to within about 1 °C; thinner air up a mountain lowers the true wet-bulb a little. <a href="{{ 'snowmaking-science'|page }}#forecasts">More on accuracy</a>.</p>
                     </section>
 
                     <section id="above-freezing">
@@ -150,7 +150,8 @@ meta_description = "What temperature do ski resorts need to make snow? A wet-bul
 
                     <section id="machine-snow">
                         <h2>Is machine-made snow different?</h2>
-                        <p>Yes. It's made of small, rounded grains of ice instead of the branching crystals of natural snowflakes, so it packs denser and holds up better to traffic and warm spells. The trade-off is that it can feel firmer, and icy after a freeze-thaw.</p>
+                        <p>Yes. It's made of small, rounded grains of ice, about 0.1 to 1 mm across, instead of the branching crystals of natural snowflakes. It lands several times denser than fresh snow, so it packs hard and holds up better to traffic and warm spells: Swiss studies found trails with machine-made snow melt out two to three weeks later in spring. The trade-off is that it can feel firmer, and icy after a freeze-thaw.</p>
+                        <p>For how droplets freeze, how much water it takes and what a warming climate means, read <a href="{{ 'snowmaking-science'|page }}">the science of snowmaking</a>.</p>
                     </section>
 
                     <section id="check">
@@ -160,6 +161,7 @@ meta_description = "What temperature do ski resorts need to make snow? A wet-bul
                             <li><a href="{{ 'snowmaking-forecast'|page }}">Where can they make snow?</a> Every resort ranked by snowmaking hours in the next 48.</li>
                             <li><a href="{{ 'resorts'|page }}">Ski resorts by state</a>, each with its own page.</li>
                             <li><a href="{{ 'alerts'|page }}">Email alerts</a> when your resort can make snow or a powder day is coming.</li>
+                            <li><a href="{{ 'snowmaking-science'|page }}">The science of snowmaking</a>: the physics, water, energy and climate, with sources.</li>
                             <li><a href="{{ 'how-it-works'|page }}">How it works</a>: the formula, NOAA's data and how the site is built.</li>
                         </ul>
                     </section>
