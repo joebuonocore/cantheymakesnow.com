@@ -105,7 +105,9 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                         <ul>
                             <li>Every hour, a background job refreshes every resort that hasn't been checked in the last 90 minutes, so each one updates about every two hours even if nobody looks it up.</li>
                             <li>To be polite to NOAA, responses are cached: grid forecasts for 30 minutes (NOAA updates them about hourly), grid lookups for a day, and station observations for 10 minutes.</li>
-                            <li>Each time a resort is checked, its current hour and the next three are written to an hourly log. Later checks overwrite them, so every past hour keeps the closest-to-real-time forecast for it. That log is the start of a season history.</li>
+                            <li>Each time a resort is checked, its current hour and the next three are written to an hourly log. Later checks overwrite them, so every past hour keeps the closest-to-real-time forecast for it. Each hour keeps the wet-bulb at base and summit, the temperature and humidity behind it, wind, gusts, the chance of precipitation and new snow. That log is the start of a season history.</li>
+                            <li>Alongside it we keep the nearest weather station's readings (a measurement to set beside the forecast) and the first 7-day forecast issued each day, so forecasts can later be checked against what happened.</li>
+                            <li>Every hour the log is added up into days per resort, which drive each resort's season bests and the <a href="{{ 'season'|page }}">season page</a>'s daily index and leaderboards.</li>
                         </ul>
                     </section>
 

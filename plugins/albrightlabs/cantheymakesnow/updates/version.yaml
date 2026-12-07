@@ -44,3 +44,7 @@ v1.7.0:
 v1.8.0:
     - Add more ski resorts, mostly smaller ones, from the updated seed list
     - seed_more_resorts.php
+v1.9.0:
+    - Log conditions, station readings, daily forecasts and page views, with a daily rollup for season stats
+    - add_history_columns.php
+    - create_history_tables.php

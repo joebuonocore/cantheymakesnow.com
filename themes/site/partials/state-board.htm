@@ -60,6 +60,23 @@ description = "A state's page (/resorts/vermont): its resorts ranked by new snow
 
     </section>
 
+    {% set seasonBoards = Locations.seasonLeaders(code, 5) %}
+    {% if seasonBoards.share|length or seasonBoards.window|length %}
+        <section class="list-card state-season" aria-labelledby="stateSeasonTitle">
+            <h2 class="section-title" id="stateSeasonTitle">This season <span>most often cold enough to make snow</span></h2>
+            {% if seasonBoards.share|length %}
+                <ol class="top-list">
+                    {% for row in seasonBoards.share %}
+                        <li><span><a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__detail">{{ row.detail }} h</span></span> <strong>{{ row.value|round }}%</strong></li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+            {% set longest = seasonBoards.window|first %}
+            {% if longest %}<p class="snow-board__meta">Longest snowmaking window in {{ statePage.name }}: <a href="{{ longest.url }}">{{ longest.name }}</a>, {{ longest.value }} hours from {{ longest.detail|date('M j', 'America/New_York') }}.</p>{% endif %}
+            <p class="snow-board__meta"><a href="{{ 'season'|page }}">Every resort this season →</a></p>
+        </section>
+    {% endif %}
+
     {% partial 'alerts-area-form' %}
 
     <p class="snow-board__meta">

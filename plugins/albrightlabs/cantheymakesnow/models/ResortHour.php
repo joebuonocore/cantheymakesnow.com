@@ -35,26 +35,29 @@ class ResortHour extends Model
     {
         $rows = self::rowsFrom($resortId, $result, $now ?: Carbon::now('UTC'));
         if ($rows) {
-            static::upsert($rows, ['resort_id', 'hour'], ['base_wet_bulb', 'summit_wet_bulb', 'snow_in']);
+            static::upsert($rows, ['resort_id', 'hour'], array_values(array_diff(array_keys($rows[0]), ['resort_id', 'hour'])));
         }
     }
 
     /**
      * The rows logFrom() writes: the current hour and the next
-     * LOG_AHEAD_HOURS, with base and summit wet-bulb (°C) and new snow
-     * (inches). Hours missing from the forecast are skipped.
+     * LOG_AHEAD_HOURS, with base and summit wet-bulb, air temperature (°C)
+     * and humidity (%), new snow (inches), and the base's wind, gusts (mph)
+     * and chance of precipitation (%). Hours missing from the forecast are
+     * skipped; anything NOAA leaves out is null.
      */
     public static function rowsFrom(int $resortId, array $result, Carbon $now): array
     {
-        $wetBulbs = function (?array $zone) {
+        $points = function (?array $zone) {
             $byHour = [];
             foreach ($zone['hourly'] ?? [] as $point) {
-                $byHour[$point['time']->timestamp] = $point['wetBulbC'];
+                $byHour[$point['time']->timestamp] = $point;
             }
             return $byHour;
         };
-        $base = $wetBulbs($result['zones']['base'] ?? ['hourly' => $result['hourly'] ?? []]);
-        $summit = $wetBulbs($result['zones']['summit'] ?? null);
+        $base = $points($result['zones']['base'] ?? ['hourly' => $result['hourly'] ?? []]);
+        $summit = $points($result['zones']['summit'] ?? null);
+        $extras = $result['hourlyExtras'] ?? [];
         $snow = $result['snow']['hourly'] ?? null;
         $round = fn ($value, int $places) => $value === null ? null : round((float) $value, $places);
 
@@ -68,9 +71,16 @@ class ResortHour extends Model
             $rows[] = [
                 'resort_id' => $resortId,
                 'hour' => Carbon::createFromTimestampUTC($t)->toDateTimeString(),
-                'base_wet_bulb' => $round($base[$t], 2),
-                'summit_wet_bulb' => $round($summit[$t] ?? null, 2),
+                'base_wet_bulb' => $round($base[$t]['wetBulbC'], 2),
+                'summit_wet_bulb' => $round($summit[$t]['wetBulbC'] ?? null, 2),
                 'snow_in' => $snow === null ? null : $round($snow[$t] ?? 0.0, 2),
+                'base_temp_c' => $round($base[$t]['tempC'] ?? null, 2),
+                'base_rh' => $round($base[$t]['rh'] ?? null, 2),
+                'summit_temp_c' => $round($summit[$t]['tempC'] ?? null, 2),
+                'summit_rh' => $round($summit[$t]['rh'] ?? null, 2),
+                'wind_mph' => $extras[$t]['windMph'] ?? null,
+                'gust_mph' => $extras[$t]['gustMph'] ?? null,
+                'precip_pct' => $extras[$t]['precipPct'] ?? null,
             ];
         }
         return $rows;

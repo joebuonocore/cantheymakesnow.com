@@ -12,7 +12,7 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
-use AlbrightLabs\CanTheyMakeSnow\Models\ResortHour;
+use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
 
@@ -375,6 +375,6 @@ class SendAlerts extends Command
             return;
         }
         $resort->newQuery()->whereKey($resort->getKey())->update(Resort::conditionsFrom($result) + ['last_checked_at' => $now]);
-        ResortHour::logFrom($resort->id, $result, $now);
+        ResortHistory::record($resort->id, $result, $now);
     }
 }

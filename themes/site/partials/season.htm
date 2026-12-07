@@ -1,6 +1,8 @@
-description = "A resort's season so far (SeasonHistory::forResort): totals, weekly snowmaking hours and new snow as bars, and a table. Expects season and result."
+description = "A resort's season so far (SeasonHistory::forResort): totals, season bests (from ctms:rollup), a day-by-day calendar, weekly snowmaking hours and new snow as bars, and a table. Expects season and result."
 ==
 {% set s = season %}
+{% set st = s.stats %}
+{% set tz = result.timeZone ?? 'America/New_York' %}
 <section class="season" aria-labelledby="seasonTitle">
     <h2 class="section-title" id="seasonTitle">This season <span>from our hourly forecast log</span> {% partial 'info-tip' label='About the season history' %}</h2>
     {% if s.weeks|length %}
@@ -9,6 +11,28 @@ description = "A resort's season so far (SeasonHistory::forResort): totals, week
             <div class="snowfall__total"><dt>Great or better</dt><dd>{{ s.totals.greatHours }} h</dd></div>
             <div class="snowfall__total{{ s.totals.snowIn >= 1 ? ' is-snowy' }}"><dt>New snow</dt><dd>{{ s.totals.snowIn|snow|raw }}</dd></div>
         </dl>
+        {% if st and st.smHours > 0 %}
+            <dl class="season-bests">
+                <div><dt>Best snowmaking day</dt><dd>{{ st.bestDay.date|date('M j') }} <span class="season-bests__note">{{ st.bestDay.smHours }} h{% if st.bestDay.greatHours %}, {{ st.bestDay.greatHours }} great{% endif %}</span></dd></div>
+                <div><dt>Longest window</dt><dd>{{ st.longestWindow.hours }} h <span class="season-bests__note">{{ st.longestWindow.start|date('M j, g A', tz) }} – {{ st.longestWindow.end|date(st.longestWindow.end|date('Y-m-d', tz) == st.longestWindow.start|date('Y-m-d', tz) ? 'g A' : 'M j, g A', tz) }}</span></dd></div>
+                <div><dt>First snowmaking</dt><dd>{{ st.firstSnowmaking|date('M j', tz) }} <span class="season-bests__note">{{ st.firstSnowmaking|date('g A', tz) }}</span></dd></div>
+                <div><dt>Coldest wet-bulb</dt><dd>{{ st.coldest.wetBulbC|temp|raw }} <span class="season-bests__note">{{ st.coldest.at|date('M j, g A', tz) }}</span></dd></div>
+                <div><dt>Cold enough to make snow</dt><dd>{{ st.smShare|round }}% <span class="season-bests__note">of {{ st.hoursLogged }} hours logged</span></dd></div>
+                {% if st.snowiestDay %}<div><dt>Snowiest day</dt><dd>{{ st.snowiestDay.snowIn|snow|raw }} <span class="season-bests__note">{{ st.snowiestDay.date|date('M j') }}</span></dd></div>{% endif %}
+            </dl>
+        {% endif %}
+        {% if s.days|length > 1 %}
+            <figure class="season-calendar">
+                <figcaption>Day by day <span>shaded by snowmaking hours; a dot marks new snow; outlined days weren't logged</span></figcaption>
+                <ol class="season-calendar__days" aria-hidden="true">
+                    {% for d in s.days %}
+                        {% set level = d.smHours == 0 ? 0 : (d.smHours < 6 ? 1 : (d.smHours < 13 ? 2 : 3)) %}
+                        <li class="season-calendar__day" data-level="{{ d.hoursLogged ? level : 'none' }}"{% if d.snowIn >= 0.1 %} data-snow{% endif %} title="{{ d.date|date('D M j') }}: {% if d.hoursLogged %}{{ d.smHours }} h of snowmaking{% if d.snowIn >= 0.1 %}, {{ d.snowIn|snowText }} new snow{% endif %}{% if d.hoursLogged < 24 %} ({{ d.hoursLogged }} of 24 hours logged){% endif %}{% else %}not logged{% endif %}"></li>
+                    {% endfor %}
+                </ol>
+                <p class="season-calendar__range">{{ (s.days|first).date|date('M j') }} – {{ (s.days|last).date|date('M j') }}</p>
+            </figure>
+        {% endif %}
         <div class="season-charts">
             {% set charts = [] %}
             {% if s.totals.smHours > 0 %}{% set charts = charts|merge([{ key: 'smPct', title: 'Snowmaking hours', kind: 'sm' }]) %}{% endif %}
@@ -43,7 +67,7 @@ description = "A resort's season so far (SeasonHistory::forResort): totals, week
                 </table>
             </div>
         </details>
-        <p class="snowfall__none">Hours when the base or summit was cold enough to make snow, by NOAA's closest-to-real-time forecast for each hour. Weeks run Monday to Sunday, so the latest one may not be finished. Weeks with gaps in the log count fewer hours.</p>
+        <p class="snowfall__none">Hours when the base or summit was cold enough to make snow, by NOAA's closest-to-real-time forecast for each hour, logged since {{ s.since|date('M j, Y') }}. Weeks run Monday to Sunday, so the latest one may not be finished. Weeks with gaps in the log count fewer hours. <a href="{{ 'season'|page }}">Compare every resort this season →</a></p>
     {% else %}
         <p class="snowfall__none">We started logging every resort's hourly forecast on {{ s.since|date('M j, Y') }}. This fills in as the season goes.</p>
     {% endif %}

@@ -198,6 +198,22 @@ class Locations extends ComponentBase
     }
 
     /**
+     * The national snowmaking index for /season (SeasonHistory::index()).
+     */
+    public function seasonIndex(): array
+    {
+        return SeasonHistory::index();
+    }
+
+    /**
+     * Season leaderboards, nationally or for one state (SeasonHistory::leaders()).
+     */
+    public function seasonLeaders(?string $state = null, int $limit = 10): array
+    {
+        return SeasonHistory::leaders($state, $limit);
+    }
+
+    /**
      * A dated, quotable summary of a state's board, or every resort's.
      */
     public function boardSummary(?string $state = null): ?string

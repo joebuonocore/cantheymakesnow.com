@@ -275,4 +275,31 @@ class SiteTest extends PluginTestCase
         $footer = explode('<footer', $this->get('/privacy')->getContent())[1];
         $this->assertStringContainsString('href="' . url('/resorts/north-dakota') . '"', $footer);
     }
+
+    public function testSeasonStatsFromTheRollup()
+    {
+        $resort = $this->resort('test-peak');
+        $resort->state = 'ND';
+        $resort->time_zone = 'America/New_York';
+        $resort->save();
+        // Yesterday in New York: 24 logged hours, 14 cold enough (6 of them great), 2" of snow.
+        $start = now('America/New_York')->subDay()->startOfDay()->utc();
+        $rows = [];
+        for ($i = 0; $i < 24; $i++) {
+            $wb = $i < 14 ? ($i < 6 ? -6.0 : -3.0) : 2.0;
+            $rows[] = ['resort_id' => $resort->id, 'hour' => $start->copy()->addHours($i)->toDateTimeString(), 'base_wet_bulb' => $wb, 'summit_wet_bulb' => null, 'snow_in' => $i < 4 ? 0.5 : 0.0];
+        }
+        \DB::table('albrightlabs_cantheymakesnow_resort_hours')->insert($rows);
+
+        $this->assertSame(0, \Artisan::call('ctms:rollup'));
+        $stats = Resort::find($resort->id)->season_stats;
+        $this->assertSame([24, 14, 6, 14], [$stats['hoursLogged'], $stats['smHours'], $stats['greatHours'], $stats['longestWindow']['hours']]);
+
+        $label = $start->copy()->setTimezone('America/New_York')->format('D, M j');
+        $this->get('/season')->assertStatus(200)
+            ->assertSee("On {$label}, 1 of 1 US ski resorts (100%) could make snow for at least an hour", false)
+            ->assertSee('Test-peak, ND</a> (14 h)', false);
+        $this->get('/resorts/north-dakota')->assertStatus(200)->assertSee('Longest snowmaking window in North Dakota', false);
+        $this->get('/resorts/test-peak')->assertStatus(200)->assertSee('Best snowmaking day')->assertSee('<dt>Longest window</dt><dd>14 h', false);
+    }
 }

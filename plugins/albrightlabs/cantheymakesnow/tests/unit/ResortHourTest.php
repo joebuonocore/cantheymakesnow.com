@@ -42,7 +42,8 @@ class ResortHourTest extends TestCase
         ], $this->now);
 
         $this->assertCount(4, $rows);
-        $this->assertSame(['resort_id' => 7, 'hour' => '2026-12-10 18:00:00', 'base_wet_bulb' => -1.23, 'summit_wet_bulb' => -6.0, 'snow_in' => 0.25], $rows[0]);
+        $this->assertSame(['resort_id' => 7, 'hour' => '2026-12-10 18:00:00', 'base_wet_bulb' => -1.23, 'summit_wet_bulb' => -6.0, 'snow_in' => 0.25,
+            'base_temp_c' => null, 'base_rh' => null, 'summit_temp_c' => null, 'summit_rh' => null, 'wind_mph' => null, 'gust_mph' => null, 'precip_pct' => null], $rows[0]);
         $this->assertSame('2026-12-10 21:00:00', $rows[3]['hour']);
         $this->assertSame(0.0, $rows[2]['snow_in']); // inside the snow forecast, no snow that hour
     }
@@ -76,5 +77,32 @@ class ResortHourTest extends TestCase
         $this->assertCount(6, $hourly);
         $this->assertSame(10.0, $hourly[Carbon::parse('2026-12-10T18:00:00Z')->timestamp]);
         $this->assertSame(10.0, $hourly[Carbon::parse('2026-12-10T23:00:00Z')->timestamp]);
+    }
+
+    public function testLogsTheConditionsBehindEachHour()
+    {
+        $t = $this->now->copy()->startOfHour();
+        $rows = ResortHour::rowsFrom(7, [
+            'zones' => [
+                'base' => ['hourly' => [['time' => $t, 'wetBulbC' => -3.0, 'tempC' => -1.234, 'rh' => 61.5]]],
+                'summit' => ['hourly' => [['time' => $t, 'wetBulbC' => -8.0, 'tempC' => -6.0, 'rh' => 80.0]]],
+            ],
+            'hourlyExtras' => [$t->timestamp => ['windMph' => 12, 'gustMph' => 25, 'precipPct' => 40]],
+        ], $this->now);
+
+        $this->assertSame([-1.23, 61.5, -6.0, 80.0, 12, 25, 40], [$rows[0]['base_temp_c'], $rows[0]['base_rh'], $rows[0]['summit_temp_c'], $rows[0]['summit_rh'], $rows[0]['wind_mph'], $rows[0]['gust_mph'], $rows[0]['precip_pct']]);
+    }
+
+    public function testHourlyExtrasConvertWindToMph()
+    {
+        $grid = [
+            'windSpeed' => ['values' => [['validTime' => '2026-12-10T18:00:00+00:00/PT2H', 'value' => 16.0]]],
+            'probabilityOfPrecipitation' => ['values' => [['validTime' => '2026-12-10T18:00:00+00:00/PT1H', 'value' => 35]]],
+        ];
+        $extras = (new WeatherService())->hourlyExtras($grid);
+        $t = $this->now->copy()->startOfHour()->timestamp;
+
+        $this->assertSame(['windMph' => 10, 'gustMph' => null, 'precipPct' => 35], $extras[$t]);
+        $this->assertSame(['windMph' => 10, 'gustMph' => null, 'precipPct' => null], $extras[$t + 3600]);
     }
 }

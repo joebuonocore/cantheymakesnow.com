@@ -19,6 +19,7 @@ class Sitemap
             '/snowmaking-forecast' => 'Snowmaking forecast',
             '/will-it-snow' => 'Will it snow?',
             '/early-season' => 'Early-season watch',
+            '/season' => 'Snowmaking season',
         ],
         'Tools' => [
             '/trip-planner' => 'Trip planner',
@@ -35,7 +36,7 @@ class Sitemap
     ];
 
     /** Pages (besides state and resort pages) whose content changes with the forecast. */
-    const FORECAST_PATHS = ['/', '/snow-forecast', '/snowmaking-forecast', '/early-season'];
+    const FORECAST_PATHS = ['/', '/snow-forecast', '/snowmaking-forecast', '/early-season', '/season'];
 
     /**
      * Every public page: the pages above, the resort directory, each state

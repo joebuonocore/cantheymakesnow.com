@@ -1,0 +1,128 @@
+url = "/season"
+layout = "default"
+title = "Snowmaking season"
+description = "The season at every resort: a daily snowmaking index (share of resorts that could make snow each day, SeasonHistory::index) and leaderboards (SeasonHistory::leaders), from the daily rollup of our hourly forecast log (ctms:rollup)."
+meta_title = "Snowmaking Season {season}: Daily Index and Leaderboards for US Ski Resorts | Can They Make Snow?"
+meta_description = "How many US ski resorts could make snow each day this season, and which have had the most snowmaking, the longest windows, the coldest nights and the most new snow. From our hourly log of NOAA forecasts for {resorts} resorts."
+
+[Locations]
+==
+<?php
+// The season ("2026–27") and resort count in the title and description stay current on their own.
+function onStart()
+{
+    $now = \Carbon\Carbon::now('America/New_York');
+    $year = $now->month >= 7 ? $now->year : $now->year - 1;
+    $this['seasonLabel'] = $year . '–' . substr((string) ($year + 1), -2);
+    $count = \AlbrightLabs\CanTheyMakeSnow\Models\Resort::isEnabled()->count();
+    $this->page->meta_title = str_replace('{season}', $this['seasonLabel'], $this->page->meta_title);
+    $this->page->meta_description = str_replace('{resorts}', $count, $this->page->meta_description);
+}
+?>
+==
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'CollectionPage', 'name': 'Snowmaking season ' ~ seasonLabel ~ ': daily index and leaderboards for US ski resorts', 'url': 'https://cantheymakesnow.com/season' },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Snowmaking season', 'item': 'https://cantheymakesnow.com/season' }
+        ] }
+    ]
+}|json_encode|raw }}</script>
+{% endput %}
+{% set index = Locations.seasonIndex() %}
+{% set boards = Locations.seasonLeaders() %}
+{% set latest = index.latest %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page season-page">
+            <h1 class="page-title">Snowmaking season {{ seasonLabel }}</h1>
+            <p class="prose">How many US ski resorts could make snow each day this season, and which have had the most of it. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
+            {% if latest %}
+                <p class="page-head__summary">On {{ latest.date|date('D, M j') }}, {{ latest.making }} of {{ latest.resorts }} US ski resorts ({{ latest.pct }}%) could make snow for at least an hour, by NOAA's hourly forecasts.{% if latest.top %} The most snowmaking: <a href="{{ latest.top.url }}">{{ latest.top.name }}, {{ latest.top.state }}</a> ({{ latest.top.smHours }} h).{% endif %}</p>
+            {% endif %}
+
+            <section class="season" aria-labelledby="indexTitle">
+                <h2 class="section-title" id="indexTitle">Snowmaking index <span>share of resorts that could make snow, by day</span></h2>
+                {% if index.days|length %}
+                    <figure class="season-chart season-index">
+                        <figcaption>Resorts that could make snow <span>for at least an hour that day</span></figcaption>
+                        <div class="season-bars" aria-hidden="true">
+                            {% set best = index.days|filter(d => d.pct == max(index.days|map(x => x.pct)))|last %}
+                            {% for d in index.days %}
+                                <div class="season-bar{{ d.date == best.date ? ' is-best' }}" title="{{ d.date|date('D M j') }}: {{ d.making }} of {{ d.resorts }} resorts"><div class="season-bar__inner">
+                                    <span class="season-bar__value">{{ d.pct }}%</span>
+                                    <span class="season-bar__fill" style="height: {{ max(d.pct, d.pct > 0 ? 3 : 0) }}%"></span>
+                                    <span class="season-bar__label">{{ d.label }}</span>
+                                </div></div>
+                            {% endfor %}
+                        </div>
+                    </figure>
+                    <details class="forecast__table">
+                        <summary>Index table</summary>
+                        <div class="forecast__table-scroll">
+                            <table class="table table-sm">
+                                <thead><tr><th scope="col">Day</th><th scope="col">Could make snow</th><th scope="col">Resorts logged</th><th scope="col">Share</th></tr></thead>
+                                <tbody>
+                                    {% for d in index.days|reverse %}
+                                        <tr><td>{{ d.date|date('D M j') }}</td><td>{{ d.making }}</td><td>{{ d.resorts }}</td><td>{{ d.pct }}%</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                {% else %}
+                    <p class="snowfall__none">The index starts once a full day has been logged at most resorts. Check back tomorrow.</p>
+                {% endif %}
+            </section>
+
+            {% set lists = [
+                { key: 'week', title: 'Most snowmaking', sub: 'last 7 days' },
+                { key: 'month', title: 'Most snowmaking', sub: 'this month' },
+                { key: 'share', title: 'Most often cold enough', sub: 'share of hours this season' },
+                { key: 'window', title: 'Longest snowmaking window', sub: 'this season' },
+                { key: 'coldest', title: 'Coldest wet-bulb', sub: 'this season' },
+                { key: 'snowiest', title: 'Snowiest day', sub: 'this season, at the base' },
+            ] %}
+            <div class="season-boards">
+                {% for list in lists %}
+                    {% set rows = boards[list.key] %}
+                    <section class="list-card" aria-labelledby="board-{{ list.key }}">
+                        <h2 class="section-title" id="board-{{ list.key }}">{{ list.title }} <span>{{ list.sub }}</span></h2>
+                        {% if rows|length %}
+                            <ol class="top-list">
+                                {% for row in rows %}
+                                    <li>
+                                        <span>
+                                            <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
+                                            {% if list.key == 'share' %}<span class="top-list__detail">{{ row.detail }} h</span>
+                                            {% elseif list.key in ['window', 'coldest'] %}<span class="top-list__detail">{{ row.detail|date('M j', 'America/New_York') }}</span>
+                                            {% elseif list.key == 'snowiest' %}<span class="top-list__detail">{{ row.detail|date('M j') }}</span>{% endif %}
+                                        </span>
+                                        <strong>
+                                            {% if list.key == 'share' %}{{ row.value|round }}%
+                                            {% elseif list.key == 'coldest' %}{{ row.value|temp|raw }}
+                                            {% elseif list.key == 'snowiest' %}{{ row.value|snow|raw }}
+                                            {% else %}{{ row.value }} h{% endif %}
+                                        </strong>
+                                    </li>
+                                {% endfor %}
+                            </ol>
+                        {% else %}
+                            <p class="top-list__empty">Nothing logged yet.</p>
+                        {% endif %}
+                    </section>
+                {% endfor %}
+            </div>
+
+            <p class="snow-board__meta">
+                Snowmaking means a wet-bulb below {{ (-2)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>). Each hour holds NOAA's closest-to-real-time forecast for it, logged since {{ '2026-11-10'|date('M j, Y') }}; resorts added later count from their first logged hour, so the season ranking uses the share of logged hours, not totals. Days count once at least 20 hours are logged.
+                See also the <a href="{{ 'early-season'|page }}">early-season watch</a>, <a href="{{ 'resorts'|page }}">every resort by state</a> and <a href="{{ 'how-it-works'|page }}#fresh">how the log works</a>.
+            </p>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

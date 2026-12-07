@@ -354,6 +354,7 @@ class SnowReport
             'grid' => $forecast['grid'],
             'series' => $series,
             'seriesLong' => $forecast['seriesLong'],
+            'hourlyExtras' => $this->weather->hourlyExtras($gridProps),
             'snowHourlyIn' => array_map(fn ($mm) => $mm / WeatherService::MM_PER_INCH, $this->weather->snowfallHourly($gridProps['snowfallAmount']['values'] ?? [], $gridProps['snowfallAmount']['uom'] ?? null)),
             'elevationFt' => $forecast['elevationFt'],
             'updatedLabel' => $updated ? $updated->setTimezone($timeZone)->format('g:i A') : null,

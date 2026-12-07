@@ -769,6 +769,25 @@ class WeatherService
         };
     }
 
+    /**
+     * Wind, gusts and chance of precipitation by hour from a NOAA grid, for
+     * the hourly log: [hour-start timestamp => ['windMph', 'gustMph',
+     * 'precipPct']], whole numbers, null where NOAA has none.
+     */
+    public function hourlyExtras(array $grid): array
+    {
+        $fields = ['windMph' => 'windSpeed', 'gustMph' => 'windGust', 'precipPct' => 'probabilityOfPrecipitation'];
+        $byField = array_map(fn ($field) => $this->expandHourly($grid[$field]['values'] ?? []), $fields);
+        $hours = [];
+        foreach ($byField as $key => $values) {
+            foreach ($values as $t => $value) {
+                $hours[$t] ??= ['windMph' => null, 'gustMph' => null, 'precipPct' => null];
+                $hours[$t][$key] = (int) round($key === 'precipPct' ? $value : $this->kmhToMph($value));
+            }
+        }
+        return $hours;
+    }
+
     public function kmhToMph(float $kmh): float
     {
         return $kmh * 0.621371;

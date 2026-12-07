@@ -4,13 +4,14 @@ use Carbon\Carbon;
 use Cms\Classes\ComponentBase;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Session;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ShareImage;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Models\Location;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
-use AlbrightLabs\CanTheyMakeSnow\Models\ResortHour;
+use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory;
 
 /**
  * WeatherData Component
@@ -307,9 +308,10 @@ class WeatherData extends ComponentBase
             $query->update($conditions);
         } else {
             $query->increment('lookups', 1, $conditions);
+            ResortHistory::countLookup($resort->id, $resort->time_zone, Request::userAgent());
             $recent[$resort->slug] = time();
         }
-        ResortHour::logFrom($resort->id, $result);
+        ResortHistory::record($resort->id, $result);
 
         Session::put($sessionKey, $recent);
     }
