@@ -221,12 +221,15 @@ class SnowReport
         }
 
         $gridProps = $grid['data']['properties'] ?? [];
+        // NOAA's temperatures are for the grid cell's elevation, so its wet-bulb uses that air pressure.
+        $elevationM = isset($gridProps['elevation']['value']) ? (float) $gridProps['elevation']['value'] : null;
         $series = $this->weather->hourlySeries(
             $gridProps['temperature']['values'] ?? [],
             $gridProps['relativeHumidity']['values'] ?? [],
             $gridProps['temperature']['uom'] ?? 'wmoUnit:degC',
             $now,
-            self::FORECAST_HOURS
+            self::FORECAST_HOURS,
+            $elevationM
         );
         if (!$series) {
             return ['error' => 'weather_unavailable'];
@@ -238,10 +241,10 @@ class SnowReport
             $gridProps['relativeHumidity']['values'] ?? [],
             $gridProps['temperature']['uom'] ?? 'wmoUnit:degC',
             $now,
-            self::DAILY_HOURS
+            self::DAILY_HOURS,
+            $elevationM
         );
 
-        $elevationM = $gridProps['elevation']['value'] ?? null;
         return [
             'props' => $props,
             'gridId' => $gridId,
@@ -309,9 +312,10 @@ class SnowReport
         }
         if (!$summit && $summitFt && $result['elevationFt'] !== null && $summitFt - $result['elevationFt'] >= 300) {
             $lift = ($summitFt - $result['elevationFt']) / 3.28084;
-            $series = $this->weather->adjustForElevation($result['series'], $lift);
+            $gridM = $result['elevationFt'] / 3.28084;
+            $series = $this->weather->adjustForElevation($result['series'], $lift, $gridM);
             $summit = $this->zoneFromSeries($series, $result['timeZone'], (float) $resort->lat, (float) $resort->lon, $now)
-                + ['gridElevationFt' => null, 'estimated' => true, 'seriesLong' => $this->weather->adjustForElevation($result['seriesLong'], $lift)];
+                + ['gridElevationFt' => null, 'estimated' => true, 'seriesLong' => $this->weather->adjustForElevation($result['seriesLong'], $lift, $gridM)];
         }
         if ($summit) {
             $zones['summit'] = $summit + ['label' => 'Summit', 'elevationFt' => $summitFt];

@@ -48,3 +48,6 @@ v1.9.0:
     - Log conditions, station readings, daily forecasts and page views, with a daily rollup for season stats
     - add_history_columns.php
     - create_history_tables.php
+v1.10.0:
+    - Wet-bulb accounts for air pressure at the forecast's elevation; recalculate logged hours that have temperature and humidity, and rebuild the season rollups
+    - recompute_wet_bulbs.php

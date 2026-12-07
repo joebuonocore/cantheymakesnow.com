@@ -20,6 +20,9 @@ use Cms\Classes\ComponentBase;
  */
 class Locations extends ComponentBase
 {
+    /** Elevation the snowmaking guide's wet-bulb chart is worked out for. */
+    const CHART_ELEVATION_FT = 3000;
+
     public $locations;
     public $resorts;
 
@@ -176,25 +179,25 @@ class Locations extends ComponentBase
     /**
      * The snowmaking guide's chart: wet-bulb and snowmaking tier for air
      * temperatures from 20°F to 40°F (every 2°F) and humidity from 30% to
-     * 100%, from the same formula as every forecast on the site. (Below
-     * 30% humidity in deep cold, Stull's approximation stops rising
-     * steadily, so the chart starts there.)
+     * 100%, from the same formula as every forecast on the site, at
+     * CHART_ELEVATION_FT (a typical Eastern base).
      */
     public function wetBulbChart(): array
     {
         $weather = new WeatherService();
+        $elevationM = self::CHART_ELEVATION_FT / 3.28084;
         $humidities = range(30, 100, 10);
         $rows = [];
         foreach (range(20, 40, 2) as $airF) {
             $airC = ($airF - 32) * 5 / 9;
             $cells = [];
             foreach ($humidities as $rh) {
-                $wetBulbC = $weather->calculateWetBulb($airC, $rh);
+                $wetBulbC = $weather->calculateWetBulb($airC, $rh, $elevationM);
                 $cells[] = ['rh' => $rh, 'wetBulbC' => $wetBulbC, 'tier' => $weather->snowmakingTier($wetBulbC)['tier']];
             }
             $rows[] = ['airC' => $airC, 'cells' => $cells];
         }
-        return ['humidities' => $humidities, 'rows' => $rows];
+        return ['humidities' => $humidities, 'rows' => $rows, 'elevationFt' => self::CHART_ELEVATION_FT];
     }
 
     /**

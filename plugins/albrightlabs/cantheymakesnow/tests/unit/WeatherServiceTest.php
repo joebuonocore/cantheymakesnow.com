@@ -23,9 +23,50 @@ class WeatherServiceTest extends TestCase
 
     public function test_wet_bulb_at_20c_and_50_percent_humidity_matches_known_reference()
     {
-        // Stull (2011) reference value for T=20°C, RH=50% is ~13.7°C.
+        // Sea-level psychrometric charts (and Stull's 2011 check value) give ~13.7–13.8 °C.
         $wb = $this->service->calculateWetBulb(20.0, 0.50);
-        $this->assertEqualsWithDelta(13.7, $wb, 0.5);
+        $this->assertEqualsWithDelta(13.78, $wb, 0.1);
+        $this->assertEqualsWithDelta(13.7, $this->service->stullWetBulb(20.0, 50), 0.1);
+    }
+
+    public function test_wet_bulb_matches_ashrae_psychrometrics_near_freezing()
+    {
+        // Reference values from ASHRAE Fundamentals' psychrometric equations
+        // (Hyland–Wexler saturation pressure), standard-atmosphere pressure.
+        $cases = [
+            // [air °C, RH %, elevation m, wet-bulb °C]
+            [0.0, 50, 0, -2.90], [-1.0, 90, 0, -1.54], [1.0, 50, 0, -2.04], [-2.0, 60, 0, -4.08],
+            [0.0, 50, 2000, -3.36], [1.0, 50, 2000, -2.52], [-2.0, 60, 2000, -4.43],
+            [0.0, 50, 3000, -3.62], [-2.0, 60, 3000, -4.62],
+        ];
+        foreach ($cases as [$t, $rh, $z, $expected]) {
+            $this->assertEqualsWithDelta($expected, $this->service->calculateWetBulb($t, $rh, $z), 0.05, "{$t} °C, {$rh}%, {$z} m");
+        }
+    }
+
+    public function test_thinner_air_lowers_the_wet_bulb()
+    {
+        $sea = $this->service->calculateWetBulb(0.0, 60);
+        $this->assertEqualsWithDelta($sea, $this->service->calculateWetBulb(0.0, 60, null), 1e-9);
+        $mid = $this->service->calculateWetBulb(0.0, 60, 1500);
+        $high = $this->service->calculateWetBulb(0.0, 60, 3000);
+        $this->assertLessThan($sea, $mid);
+        $this->assertLessThan($mid, $high);
+        $this->assertEqualsWithDelta(1013.25, $this->service->pressureAt(0), 0.01);
+        $this->assertEqualsWithDelta(701.1, $this->service->pressureAt(3000), 0.5);
+    }
+
+    public function test_wet_bulb_sits_between_dewpoint_and_air_temperature()
+    {
+        foreach ([[-10, 30], [-3, 70], [0, 99], [2, 40], [15, 20]] as [$t, $rh]) {
+            foreach ([0, 2500] as $z) {
+                $wb = $this->service->calculateWetBulb($t, $rh, $z);
+                $this->assertLessThanOrEqual($t + 1e-6, $wb);
+                $this->assertGreaterThanOrEqual($this->service->dewpointFromRh($t, $rh) - 1e-6, $wb);
+            }
+        }
+        // Saturated air: wet-bulb equals air temperature.
+        $this->assertEqualsWithDelta(-2.0, $this->service->calculateWetBulb(-2.0, 100, 1000), 0.01);
     }
 
     public function test_wet_bulb_below_zero_when_cold_and_dry()

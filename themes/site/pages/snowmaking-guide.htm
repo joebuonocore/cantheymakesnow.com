@@ -116,12 +116,12 @@ meta_description = "What temperature do ski resorts need to make snow? A wet-bul
                             <li data-tier="too_warm"><span class="guide-tiers__key" aria-hidden="true"></span>Too warm</li>
                             <li data-tier="no_chance"><span class="guide-tiers__key" aria-hidden="true"></span>Wet-bulb above freezing</li>
                         </ul>
-                        <p class="guide-note">Worked out with the same formula as every forecast here (<a href="{{ 'how-it-works'|page }}#math">Stull, 2011</a>) at sea-level air pressure. It's accurate to within about 1 °C; thinner air up a mountain lowers the true wet-bulb a little. <a href="{{ 'snowmaking-science'|page }}#forecasts">More on accuracy</a>.</p>
+                        <p class="guide-note">Worked out with the <a href="{{ 'how-it-works'|page }}#math">same formula</a> as every forecast here, for air pressure at {{ chart.elevationFt|number_format }} ft, a typical base elevation in the East. Higher up, the thinner air makes the wet-bulb slightly colder: about half a degree Celsius colder at 10,000 ft. At sea level it's a few tenths warmer.</p>
                     </section>
 
                     <section id="above-freezing">
                         <h2>Can resorts make snow above freezing?</h2>
-                        <p>Yes, if the air is dry enough. From the chart: at {{ (1.11)|temp|raw }}, the wet-bulb gets below {{ (-2)|temp|raw }} at about 50% humidity or lower. At {{ (2.22)|temp|raw }} it takes about 40% or lower, and by {{ (3.33)|temp|raw }} only very dry air (around 20%) will do.</p>
+                        <p>Yes, if the air is dry enough. From the chart: at {{ (1.11)|temp|raw }}, the wet-bulb gets below {{ (-2)|temp|raw }} at about 50% humidity or lower. At {{ (2.22)|temp|raw }} it takes about 40% or lower, and by {{ (3.33)|temp|raw }} only very dry air (around 25%) will do.</p>
                         <p>In fog or light rain the humidity is near 100%, the wet-bulb is about the same as the air temperature, and resorts need it below {{ (-2)|temp|raw }} on the thermometer itself.</p>
                     </section>
 

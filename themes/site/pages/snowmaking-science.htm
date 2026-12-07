@@ -192,8 +192,8 @@ meta_description = "How snow guns really work, with sources: why wet-bulb below 
 
                     <section id="forecasts">
                         <h2>What it means for our forecasts</h2>
-                        <p>Every forecast here uses the {{ (-2)|temp|raw }} line above and works out wet-bulb from NOAA's temperature and humidity with Stull's formula.{{ c.cite(3) }} It's accurate to within about 1 °C, and assumes sea-level air pressure. Up a mountain the thinner air lowers the true wet-bulb a little. Near freezing, the formula usually reads a few tenths of a degree colder than a full calculation at low elevations, and closer to it higher up.</p>
-                        <p>Add the usual sensor error, around a few tenths of a degree, and the total can approach 1 °C, about the width of the marginal band. So a "marginal" hour really is marginal, and a resort can be making snow when we say it's just too warm, or the other way around. <a href="{{ 'how-it-works'|page }}">How it works</a> has the formula and the data.</p>
+                        <p>Every forecast here uses the {{ (-2)|temp|raw }} line above. We work out wet-bulb from NOAA's temperature and humidity with the full psychrometric equation, at the air pressure for the forecast's elevation, so thinner air up the mountain counts. Until December 2026 we used Stull's quicker formula, which assumes sea-level pressure;{{ c.cite(3) }} near freezing in humid air it read about half a degree too cold, enough to show a few too many marginal hours at lower resorts.</p>
+                        <p>The forecast itself is now the bigger uncertainty: a forecast a degree off moves an hour across the line, and humidity is hardest to forecast and measure when the air is nearly saturated. A "marginal" hour really is marginal, and a resort can be making snow when we say it's just too warm, or the other way around. <a href="{{ 'how-it-works'|page }}">How it works</a> has the formula and the data.</p>
                     </section>
 
                     <section id="myths">

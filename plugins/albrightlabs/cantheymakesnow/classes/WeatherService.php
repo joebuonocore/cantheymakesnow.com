@@ -17,6 +17,11 @@ class WeatherService
 
     const MM_PER_INCH = 25.4;
 
+    /** Psychrometric constants: cp of air (J/kg/K), water/air molar mass ratio, latent heat of vaporization at 0 °C (J/kg). */
+    const CP_AIR = 1005.0;
+    const EPSILON = 0.622;
+    const LV_WATER = 2.501e6;
+
     const TEMP_LAPSE_C_PER_KM = 6.5;
     const DEWPOINT_LAPSE_C_PER_KM = 1.8;
 
@@ -46,13 +51,55 @@ class WeatherService
 
 
     /**
-     * Stull (2011) wet-bulb approximation.
-     * Inputs: dry-bulb temperature in Celsius, relative humidity as a
-     * percentage in [0, 100]. Output: wet-bulb temperature in Celsius.
+     * Wet-bulb temperature (°C) from air temperature (°C), relative humidity
+     * (%, or a fraction <= 1.0) and elevation (metres; null = sea level).
      *
-     * Accepts fractional RH (<= 1.0) for convenience and scales it up.
+     * Solves the psychrometric equation e = es(Tw) − γ·(T − Tw), with
+     * γ = cp·p / (ε·Lv), by bisection, using the same Magnus es() as the
+     * dewpoint helpers. Pressure comes from elevation (standard atmosphere):
+     * thinner air lowers the wet-bulb a little. Checked against ASHRAE's full
+     * psychrometric equations: within 0.05 °C from −10 to 5 °C, 20–95% RH,
+     * 0–3,000 m. Stull's sea-level fit (stullWetBulb) reads 0.2–0.5 °C colder
+     * than this near freezing.
      */
-    public function calculateWetBulb(float $dryBulbC, float $relativeHumidityPct): float
+    public function calculateWetBulb(float $dryBulbC, float $relativeHumidityPct, ?float $elevationM = null): float
+    {
+        if ($relativeHumidityPct <= 1.0) {
+            $relativeHumidityPct *= 100.0;
+        }
+        $rh = max(0.1, min(100.0, $relativeHumidityPct));
+
+        $es = fn (float $t) => 6.1094 * exp(17.625 * $t / (243.04 + $t));
+        $gamma = self::CP_AIR * $this->pressureAt($elevationM) / (self::EPSILON * self::LV_WATER);
+        $e = $rh / 100 * $es($dryBulbC);
+
+        // es(Tw) + γ·Tw rises with Tw, so the root is bracketed by [−80, T].
+        $lo = -80.0;
+        $hi = $dryBulbC;
+        for ($i = 0; $i < 50; $i++) {
+            $mid = ($lo + $hi) / 2;
+            if ($es($mid) - $gamma * ($dryBulbC - $mid) - $e > 0) {
+                $hi = $mid;
+            } else {
+                $lo = $mid;
+            }
+        }
+        return ($lo + $hi) / 2;
+    }
+
+    /**
+     * Standard-atmosphere air pressure (hPa) at an elevation in metres.
+     */
+    public function pressureAt(?float $elevationM): float
+    {
+        return 1013.25 * pow(1 - 2.25577e-5 * max(-500.0, $elevationM ?? 0.0), 5.25588);
+    }
+
+    /**
+     * Stull (2011) wet-bulb approximation, at sea-level pressure only. Used
+     * until December 2026; kept for comparison. Inputs as calculateWetBulb().
+     */
+    public function stullWetBulb(float $dryBulbC, float $relativeHumidityPct): float
     {
         if ($relativeHumidityPct <= 1.0) {
             $relativeHumidityPct *= 100.0;
@@ -145,7 +192,7 @@ class WeatherService
      * Each point: ['time' => Carbon (UTC), 'tempC', 'rh', 'wetBulbC', 'snow', 'tier'].
      * Hours missing either temperature or humidity are skipped.
      */
-    public function hourlySeries(array $temperatures, array $humidities, ?string $temperatureUom, Carbon $from, int $hours = 48): array
+    public function hourlySeries(array $temperatures, array $humidities, ?string $temperatureUom, Carbon $from, int $hours = 48, ?float $elevationM = null): array
     {
         $temps = $this->expandHourly($temperatures);
         $rhs = $this->expandHourly($humidities);
@@ -158,7 +205,7 @@ class WeatherService
                 continue;
             }
             $tempC = $this->toCelsius($temps[$t], $temperatureUom);
-            $wetBulb = $this->calculateWetBulb($tempC, $rhs[$t]);
+            $wetBulb = $this->calculateWetBulb($tempC, $rhs[$t], $elevationM);
             $tier = $this->snowmakingTier($wetBulb);
             $series[] = [
                 'time' => Carbon::createFromTimestampUTC($t),
@@ -822,7 +869,7 @@ class WeatherService
             'time' => Carbon::parse($p['timestamp'])->utc(),
             'tempC' => $tempC,
             'rh' => (float) $rh,
-            'wetBulbC' => $this->calculateWetBulb($tempC, (float) $rh),
+            'wetBulbC' => $this->calculateWetBulb($tempC, (float) $rh, $response['station']['elevationM'] ?? $p['elevation']['value'] ?? null),
             'text' => ($p['textDescription'] ?? '') ?: null,
             'windMph' => $speed('windSpeed'),
             'gustMph' => $speed('windGust'),
@@ -844,14 +891,15 @@ class WeatherService
      * fallback when NOAA has no separate forecast for that elevation: it
      * can't know about cold-air inversions. Each point gains 'estimated'.
      */
-    public function adjustForElevation(array $series, float $deltaM): array
+    public function adjustForElevation(array $series, float $deltaM, ?float $fromElevationM = null): array
     {
         $km = $deltaM / 1000;
-        return array_map(function (array $point) use ($km) {
+        $elevationM = $fromElevationM === null ? null : $fromElevationM + $deltaM;
+        return array_map(function (array $point) use ($km, $elevationM) {
             $tempC = $point['tempC'] - self::TEMP_LAPSE_C_PER_KM * $km;
             $dewC = min($tempC, $this->dewpointFromRh($point['tempC'], $point['rh']) - self::DEWPOINT_LAPSE_C_PER_KM * $km);
             $rh = $this->relativeHumidityFromDewpoint($tempC, $dewC);
-            $wetBulb = $this->calculateWetBulb($tempC, $rh);
+            $wetBulb = $this->calculateWetBulb($tempC, $rh, $elevationM);
             $tier = $this->snowmakingTier($wetBulb);
             return ['tempC' => $tempC, 'rh' => $rh, 'wetBulbC' => $wetBulb, 'snow' => $tier['snow'], 'tier' => $tier['tier'], 'estimated' => true] + $point;
         }, $series);
