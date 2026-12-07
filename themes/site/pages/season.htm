@@ -3,7 +3,7 @@ layout = "default"
 title = "Snowmaking season"
 description = "The season at every resort: a daily snowmaking index (share of resorts that could make snow each day, SeasonHistory::index) and leaderboards (SeasonHistory::leaders), from the daily rollup of our hourly forecast log (ctms:rollup)."
 meta_title = "Snowmaking Season {season}: Daily Index and Leaderboards for US Ski Resorts | Can They Make Snow?"
-meta_description = "How many US ski resorts could make snow each day this season, and which have had the most snowmaking, the longest windows, the coldest nights and the most new snow. From our hourly log of NOAA forecasts for {resorts} resorts."
+meta_description = "How many US ski resorts could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA forecasts for {resorts} resorts."
 
 [Locations]
 ==
@@ -39,7 +39,7 @@ function onStart()
     <section class="screen__content page-width">
         <div class="wide-page season-page">
             <h1 class="page-title">Snowmaking season {{ seasonLabel }}</h1>
-            <p class="prose">How many US ski resorts could make snow each day this season, and which have had the most of it. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
+            <p class="prose">How many US ski resorts could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
             {% if latest %}
                 <p class="page-head__summary">On {{ latest.date|date('D, M j') }}, {{ latest.making }} of {{ latest.resorts }} US ski resorts ({{ latest.pct }}%) could make snow for at least an hour, by NOAA's hourly forecasts.{% if latest.top %} The most snowmaking: <a href="{{ latest.top.url }}">{{ latest.top.name }}, {{ latest.top.state }}</a> ({{ latest.top.smHours }} h).{% endif %}</p>
             {% endif %}
@@ -82,6 +82,9 @@ function onStart()
                 { key: 'week', title: 'Most snowmaking', sub: 'last 7 days' },
                 { key: 'month', title: 'Most snowmaking', sub: 'this month' },
                 { key: 'share', title: 'Most often cold enough', sub: 'share of hours this season' },
+                { key: 'snowWeek', title: 'Most new snow', sub: 'last 7 days, at the base' },
+                { key: 'snowMonth', title: 'Most new snow', sub: 'this month, at the base' },
+                { key: 'snowSeason', title: 'Most new snow', sub: 'this season, at the base' },
                 { key: 'window', title: 'Longest snowmaking window', sub: 'this season' },
                 { key: 'coldest', title: 'Coldest wet-bulb', sub: 'this season' },
                 { key: 'snowiest', title: 'Snowiest day', sub: 'this season, at the base' },
@@ -99,12 +102,13 @@ function onStart()
                                             <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
                                             {% if list.key == 'share' %}<span class="top-list__detail">{{ row.detail }} h</span>
                                             {% elseif list.key in ['window', 'coldest'] %}<span class="top-list__detail">{{ row.detail|date('M j', 'America/New_York') }}</span>
-                                            {% elseif list.key == 'snowiest' %}<span class="top-list__detail">{{ row.detail|date('M j') }}</span>{% endif %}
+                                            {% elseif list.key == 'snowiest' %}<span class="top-list__detail">{{ row.detail|date('M j') }}</span>
+                                            {% elseif list.key == 'snowSeason' and row.detail %}<span class="top-list__detail">since {{ row.detail|date('M j', 'America/New_York') }}</span>{% endif %}
                                         </span>
                                         <strong>
                                             {% if list.key == 'share' %}{{ row.value|round }}%
                                             {% elseif list.key == 'coldest' %}{{ row.value|temp|raw }}
-                                            {% elseif list.key == 'snowiest' %}{{ row.value|snow|raw }}
+                                            {% elseif list.key in ['snowiest', 'snowWeek', 'snowMonth', 'snowSeason'] %}{{ row.value|snow|raw }}
                                             {% else %}{{ row.value }} h{% endif %}
                                         </strong>
                                     </li>

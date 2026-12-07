@@ -209,8 +209,9 @@ class SeasonHistory
      * Leaderboards for the season page (every resort) or a state page.
      * Each board is a list of up to $limit rows: name, state, url, value
      * and, where it helps, detail. Week and month rank by snowmaking hours
-     * (everyone has those days logged); the season ranks by share of logged
-     * hours, since resorts joined the log on different dates.
+     * or new snow (everyone has those days logged); the season ranks
+     * snowmaking by share of logged hours, since resorts joined the log on
+     * different dates, and new snow by total, noting a later start.
      */
     public static function leaders(?string $state = null, int $limit = 10, ?Carbon $now = null): array
     {
@@ -221,15 +222,18 @@ class SeasonHistory
             $row = fn (Resort $r, $value, $detail = null) => ['name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'value' => $value, 'detail' => $detail];
 
             $local = $now->copy()->setTimezone('America/New_York');
-            $hoursSince = function (string $from) use ($resorts, $row, $limit) {
+            // Snowmaking hours or new snow (inches) per resort since a date, most first.
+            $sumSince = function (string $column, string $from, float $min) use ($resorts, $row, $limit) {
                 return DB::table(self::DAYS_TABLE)
-                    ->selectRaw('resort_id, SUM(sm_hours) AS hours')
+                    ->selectRaw("resort_id, SUM({$column}) AS total")
                     ->whereIn('resort_id', $resorts->keys())
                     ->where('date', '>=', $from)
-                    ->groupBy('resort_id')->havingRaw('SUM(sm_hours) > 0')
-                    ->orderByDesc('hours')->limit($limit)->get()
-                    ->map(fn ($d) => $row($resorts[$d->resort_id], (int) $d->hours))->all();
+                    ->groupBy('resort_id')->havingRaw("SUM({$column}) >= " . (float) $min) // a literal: SQLite won't compare a sum with a bound string
+                    ->orderByDesc('total')->limit($limit)->get()
+                    ->map(fn ($d) => $row($resorts[$d->resort_id], $column === 'sm_hours' ? (int) $d->total : round((float) $d->total, 1)))->all();
             };
+            $weekStart = $local->copy()->subDays(6)->toDateString();
+            $monthStart = $local->copy()->startOfMonth()->toDateString();
 
             $stats = $resorts->filter(fn (Resort $r) => !empty($r->season_stats));
             $top = fn ($filtered, callable $key, bool $desc, callable $make) => $filtered
@@ -239,8 +243,16 @@ class SeasonHistory
                 ->take($limit)->map($make)->values()->all();
 
             return [
-                'week' => $hoursSince($local->copy()->subDays(6)->toDateString()),
-                'month' => $hoursSince($local->copy()->startOfMonth()->toDateString()),
+                'week' => $sumSince('sm_hours', $weekStart, 1),
+                'month' => $sumSince('sm_hours', $monthStart, 1),
+                'snowWeek' => $sumSince('snow_in', $weekStart, 0.1),
+                'snowMonth' => $sumSince('snow_in', $monthStart, 0.1),
+                // Season totals: a resort whose log began after the first season's start says so (detail = its first day).
+                'snowSeason' => $top(
+                    $stats->filter(fn ($r) => ($r->season_stats['snowIn'] ?? 0) >= 0.1),
+                    fn ($s) => $s['snowIn'], true,
+                    fn ($r) => $row($r, $r->season_stats['snowIn'], Carbon::parse($r->season_stats['since'])->toDateString() > self::LOG_STARTED ? $r->season_stats['since'] : null)
+                ),
                 'share' => $top(
                     $stats->filter(fn ($r) => $r->season_stats['hoursLogged'] >= self::SHARE_MIN_HOURS && $r->season_stats['smHours'] > 0),
                     fn ($s) => $s['smShare'], true,

@@ -298,7 +298,10 @@ class SiteTest extends PluginTestCase
         $label = $start->copy()->setTimezone('America/New_York')->format('D, M j');
         $this->get('/season')->assertStatus(200)
             ->assertSee("On {$label}, 1 of 1 US ski resorts (100%) could make snow for at least an hour", false)
-            ->assertSee('Test-peak, ND</a> (14 h)', false);
+            ->assertSee('Test-peak, ND</a> (14 h)', false)
+            ->assertSee('id="board-snowWeek"', false);
+        $leaders = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::leaders('ND');
+        $this->assertSame([2.0, 2.0], [$leaders['snowWeek'][0]['value'], $leaders['snowSeason'][0]['value'] + 0.0]);
         $this->get('/resorts/north-dakota')->assertStatus(200)->assertSee('Longest snowmaking window in North Dakota', false);
         $this->get('/resorts/test-peak')->assertStatus(200)->assertSee('Best snowmaking day')->assertSee('<dt>Longest window</dt><dd>14 h', false);
     }
