@@ -873,9 +873,20 @@ html.ios-app { scroll-padding-top: 60px; }
 .info-tip__body p:last-child { margin-bottom: 0; }
 
 /* --- Season page: the index chart runs full width; leaderboards share a responsive grid. --- */
-.season-page .season { border-top: 0; padding-top: 0; margin-top: 1.25rem; }
+.season-page .season { border-top: 0; margin-top: 1.25rem; }
 .season-index .season-bars { height: 160px; }
-.season-boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; margin: 1.5rem 0 1rem; }
+.season-group { margin: 1.75rem 0 0; }
+.season-group > .section-title { margin: 0 0 0.6rem; font-size: 1.15rem; }
+/* Three boards per group: three across, or two with the third full width, or one column. */
+.season-boards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 0 0 1rem; }
+@media (min-width: 720px) {
+    .season-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .season-boards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+    .season-boards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .season-boards > :last-child:nth-child(odd) { grid-column: auto; }
+}
 
 /* --- Early-season watch --- */
 .watch-filter { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 1rem 0; }

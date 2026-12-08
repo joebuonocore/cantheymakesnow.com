@@ -78,49 +78,59 @@ function onStart()
                 {% endif %}
             </section>
 
-            {% set lists = [
-                { key: 'week', title: 'Most snowmaking', sub: 'last 7 days' },
-                { key: 'month', title: 'Most snowmaking', sub: 'this month' },
-                { key: 'share', title: 'Most often cold enough', sub: 'share of hours this season' },
-                { key: 'snowWeek', title: 'Most new snow', sub: 'last 7 days, at the base' },
-                { key: 'snowMonth', title: 'Most new snow', sub: 'this month, at the base' },
-                { key: 'snowSeason', title: 'Most new snow', sub: 'this season, at the base' },
-                { key: 'window', title: 'Longest snowmaking window', sub: 'this season' },
-                { key: 'coldest', title: 'Coldest wet-bulb', sub: 'this season' },
-                { key: 'snowiest', title: 'Snowiest day', sub: 'this season, at the base' },
+            {% set groups = [
+                { title: 'Snowmaking', sub: 'hours cold enough to make snow', lists: [
+                    { key: 'week', title: 'Last 7 days' },
+                    { key: 'month', title: 'This month' },
+                    { key: 'share', title: 'Most often cold enough', sub: 'share of hours this season' },
+                ] },
+                { title: 'New snow', sub: 'at the base', lists: [
+                    { key: 'snowWeek', title: 'Last 7 days' },
+                    { key: 'snowMonth', title: 'This month' },
+                    { key: 'snowSeason', title: 'This season' },
+                ] },
+                { title: 'Season records', sub: 'since the log began', lists: [
+                    { key: 'window', title: 'Longest snowmaking window' },
+                    { key: 'coldest', title: 'Coldest wet-bulb' },
+                    { key: 'snowiest', title: 'Snowiest day', sub: 'at the base' },
+                ] },
             ] %}
-            <div class="season-boards">
-                {% for list in lists %}
-                    {% set rows = boards[list.key] %}
-                    <section class="list-card" aria-labelledby="board-{{ list.key }}">
-                        <h2 class="section-title" id="board-{{ list.key }}">{{ list.title }} <span>{{ list.sub }}</span></h2>
-                        {% if rows|length %}
-                            <ol class="top-list">
-                                {% for row in rows %}
-                                    <li>
-                                        <span>
-                                            <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
-                                            {% if list.key == 'share' %}<span class="top-list__detail">{{ row.detail }} h</span>
-                                            {% elseif list.key in ['window', 'coldest'] %}<span class="top-list__detail">{{ row.detail|date('M j', 'America/New_York') }}</span>
-                                            {% elseif list.key == 'snowiest' %}<span class="top-list__detail">{{ row.detail|date('M j') }}</span>
-                                            {% elseif list.key == 'snowSeason' and row.detail %}<span class="top-list__detail">since {{ row.detail|date('M j', 'America/New_York') }}</span>{% endif %}
-                                        </span>
-                                        <strong>
-                                            {% if list.key == 'share' %}{{ row.value|round }}%
-                                            {% elseif list.key == 'coldest' %}{{ row.value|temp|raw }}
-                                            {% elseif list.key in ['snowiest', 'snowWeek', 'snowMonth', 'snowSeason'] %}{{ row.value|snow|raw }}
-                                            {% else %}{{ row.value }} h{% endif %}
-                                        </strong>
-                                    </li>
-                                {% endfor %}
-                            </ol>
-                        {% else %}
-                            <p class="top-list__empty">Nothing logged yet.</p>
-                        {% endif %}
-                    </section>
-                {% endfor %}
-            </div>
-
+            {% for group in groups %}
+                <section class="season-group" aria-labelledby="group-{{ loop.index }}">
+                    <h2 class="section-title" id="group-{{ loop.index }}">{{ group.title }} <span>{{ group.sub }}</span></h2>
+                    <div class="season-boards">
+                        {% for list in group.lists %}
+                            {% set rows = boards[list.key] %}
+                            <section class="list-card" aria-labelledby="board-{{ list.key }}">
+                                <h3 class="section-title" id="board-{{ list.key }}">{{ list.title }}{% if list.sub %} <span>{{ list.sub }}</span>{% endif %}</h3>
+                                {% if rows|length %}
+                                    <ol class="top-list">
+                                        {% for row in rows %}
+                                            <li>
+                                                <span>
+                                                    <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
+                                                    {% if list.key == 'share' %}<span class="top-list__detail">{{ row.detail }} h</span>
+                                                    {% elseif list.key in ['window', 'coldest'] %}<span class="top-list__detail">{{ row.detail|date('M j', 'America/New_York') }}</span>
+                                                    {% elseif list.key == 'snowiest' %}<span class="top-list__detail">{{ row.detail|date('M j') }}</span>
+                                                    {% elseif list.key == 'snowSeason' and row.detail %}<span class="top-list__detail">since {{ row.detail|date('M j', 'America/New_York') }}</span>{% endif %}
+                                                </span>
+                                                <strong>
+                                                    {% if list.key == 'share' %}{{ row.value|round }}%
+                                                    {% elseif list.key == 'coldest' %}{{ row.value|temp|raw }}
+                                                    {% elseif list.key in ['snowiest', 'snowWeek', 'snowMonth', 'snowSeason'] %}{{ row.value|snow|raw }}
+                                                    {% else %}{{ row.value }} h{% endif %}
+                                                </strong>
+                                            </li>
+                                        {% endfor %}
+                                    </ol>
+                                {% else %}
+                                    <p class="top-list__empty">Nothing logged yet.</p>
+                                {% endif %}
+                            </section>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endfor %}
             <p class="snow-board__meta">
                 Snowmaking means a wet-bulb below {{ (-2)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>). Each hour holds NOAA's closest-to-real-time forecast for it, logged since {{ '2026-11-10'|date('M j, Y') }}; resorts added later count from their first logged hour, so the season ranking uses the share of logged hours, not totals. Days count once at least 20 hours are logged.
                 See also the <a href="{{ 'early-season'|page }}">early-season watch</a>, <a href="{{ 'resorts'|page }}">every resort by state</a> and <a href="{{ 'how-it-works'|page }}#fresh">how the log works</a>.
