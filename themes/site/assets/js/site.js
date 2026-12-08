@@ -793,6 +793,9 @@
         too_warm: 'Too warm', no_chance: 'Too warm'
     };
     var STALE_MS = 3 * 3600 * 1000;
+    // Resort names show from about state-level zoom (state pages open there).
+    var LABEL_ZOOM = 6.5;
+    var TIER_RANK = { ideal: 4, great: 3, marginal: 2, too_warm: 1, no_chance: 0 };
 
     // Snow mode shades resorts by new snow in the next 48 hours, in steps
     // that match the powder alert thresholds (3, 6 and 12 inches).
@@ -828,6 +831,7 @@
         var markers = [];
         var current = null;
         var pendingPin = null;
+        var currentPos = null;
         // The snow forecast page always opens in snow mode; elsewhere the
         // visitor's last choice is kept.
         var mode = el.getAttribute('data-mode') === 'snow' || store.get('ctms.mapMode', 'tiers') === 'snow' ? 'snow' : 'tiers';
@@ -890,6 +894,26 @@
             return pin;
         }
 
+        /**
+         * A resort marker with its name beside it. The label is positioned
+         * absolutely, so the pin stays exactly on the resort; labels that
+         * would overlap are hidden by layoutLabels(). Resorts Compare
+         * already names on their tag get no second label.
+         */
+        function withLabel(point, content) {
+            if (point.type !== 'resort' || (picked.indexOf(point.slug) !== -1 && !numbered)) {
+                return content;
+            }
+            var wrap = document.createElement('div');
+            wrap.className = 'map-marker';
+            wrap.appendChild(content);
+            var label = document.createElement('span');
+            label.className = 'map-label';
+            label.textContent = point.label.split(',')[0];
+            wrap.appendChild(label);
+            return wrap;
+        }
+
         /** A resort in snow mode: a chip with the amount (both units; CSS shows one), or a small dot for none. */
         function snowElement(point) {
             var snow = point.snow48;
@@ -934,7 +958,10 @@
                 return;
             }
             var behavior = (libs.marker.CollisionBehavior || {});
-            m.marker.content = snow ? snowElement(m.point) : pinElement(m.point, false);
+            m.marker.content = withLabel(m.point, snow ? snowElement(m.point) : pinElement(m.point, false));
+            if (m.point.slug && m.point.slug === highlighted) {
+                m.marker.content.classList.add('is-highlighted');
+            }
             m.marker.title = title(m.point);
             m.marker.zIndex = picked.indexOf(m.point.slug) !== -1 ? 2000 : (snow && m.point.snow48 ? Math.round(m.point.snow48.in * 10) : null);
             m.marker.collisionBehavior = snow
@@ -955,33 +982,194 @@
             });
             if (map) {
                 markers.forEach(render);
+                layoutLabels();
             }
         }
+
+        /**
+         * Show resort names when zoomed in far enough, hiding any that would
+         * overlap a more important one (highlighted, chosen, more new snow in
+         * snow mode, better snowmaking otherwise). Pins always stay visible.
+         */
+        var layoutQueued = false;
+        // State pages: that state's resorts get their names first.
+        var fitState = el.getAttribute('data-fit-state');
+        function layoutLabels() {
+            if (!map || layoutQueued) {
+                return;
+            }
+            layoutQueued = true;
+            // Markers settle a moment after the map goes idle, so measure a little later.
+            setTimeout(function () {
+                layoutQueued = false;
+                var on = map.getZoom() >= LABEL_ZOOM;
+                el.classList.toggle('map-labels-off', !on);
+                if (!on) {
+                    return;
+                }
+                var box = el.getBoundingClientRect();
+                var items = [];
+                markers.forEach(function (m) {
+                    var label = m.marker.map && m.marker.content.querySelector && m.marker.content.querySelector('.map-label');
+                    if (!label) {
+                        return;
+                    }
+                    label.classList.remove('is-hidden');
+                    // The place just checked already has its name on the result tag.
+                    if (currentPos && Math.abs(m.point.lat - currentPos.lat) < 0.01 && Math.abs(m.point.lng - currentPos.lng) < 0.01) {
+                        label.classList.add('is-hidden');
+                        return;
+                    }
+                    var r = label.getBoundingClientRect();
+                    if (!r.width || r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom) {
+                        return;
+                    }
+                    var p = m.point;
+                    var rank = (p.slug === highlighted ? 1e6 : 0) + (picked.indexOf(p.slug) !== -1 || inRange.indexOf(p.slug) !== -1 || (fitState && p.state === fitState) ? 1e5 : 0)
+                        + (mode === 'snow' ? (p.snow48 ? p.snow48.in * 100 : 0) : (TIER_RANK[p.tier] || 0) * 100);
+                    items.push({ label: label, r: r, rank: rank, name: p.label });
+                });
+                items.sort(function (a, b) { return b.rank - a.rank || a.name.localeCompare(b.name); });
+                var kept = [];
+                items.forEach(function (item) {
+                    var r = item.r;
+                    var clash = kept.some(function (k) {
+                        return r.left < k.right + 2 && r.right > k.left - 2 && r.top < k.bottom + 1 && r.bottom > k.top - 1;
+                    });
+                    if (clash) {
+                        item.label.classList.add('is-hidden');
+                    } else {
+                        kept.push(r);
+                    }
+                });
+            }, 150);
+        }
+
+        /**
+         * Choosing a marker opens a small card instead of jumping straight to
+         * the resort: its name, its conditions, and buttons to check it here
+         * or open its page. Choosing the map elsewhere closes the card first.
+         */
+        var card = null;
+        function closeCard() {
+            if (card && card.isOpen) {
+                card.close();
+                return true;
+            }
+            return false;
+        }
+        function openCard(m) {
+            var point = m.point;
+            var resort = point.type === 'resort';
+            var name = point.label.split(',')[0];
+            var wrap = document.createElement('div');
+            wrap.className = 'map-card';
+            var heading = document.createElement('strong');
+            heading.className = 'map-card__name';
+            heading.textContent = resort ? name : point.label;
+            wrap.appendChild(heading);
+            var status = document.createElement('p');
+            status.className = 'map-card__status';
+            var fresh = !isStale(point);
+            if (mode === 'snow' && resort) {
+                var snow = point.snow48;
+                status.textContent = (snow && snowLevel(snow.in) ? snow[units()] + ' of new snow' : 'No new snow') + ' in the next 48 hours' + (fresh ? '' : ', when last checked');
+            } else if (point.tier) {
+                var dot = document.createElement('i');
+                dot.className = 'map-pin';
+                dot.setAttribute('data-tier', point.tier);
+                status.appendChild(dot);
+                status.appendChild(document.createTextNode(TIER_NAMES[point.tier] + (fresh ? ' now' : ' when last checked')));
+            } else {
+                status.textContent = 'Not checked recently';
+            }
+            wrap.appendChild(status);
+            var actions = document.createElement('div');
+            actions.className = 'map-card__actions';
+            if (document.getElementById('lookupForm')) {
+                var check = document.createElement('button');
+                check.type = 'button';
+                check.className = 'map-card__check';
+                check.textContent = resort ? 'Check ' + name : 'Check here';
+                check.addEventListener('click', function () {
+                    closeCard();
+                    lookup(resort ? { resort: point.slug } : { lat: point.lat, lon: point.lng }, { fromMap: true });
+                });
+                actions.appendChild(check);
+            }
+            if (resort) {
+                var link = document.createElement('a');
+                link.href = '/resorts/' + point.slug;
+                link.textContent = document.getElementById('lookupForm') ? 'Resort page →' : 'Open ' + name + ' →';
+                actions.appendChild(link);
+            }
+            wrap.appendChild(actions);
+            if (!card) {
+                card = new libs.maps.InfoWindow({ headerDisabled: true, maxWidth: 260 });
+                card.addListener('closeclick', function () { card.isOpen = false; });
+            }
+            card.setContent(wrap);
+            card.open({ anchor: m.marker, map: map, shouldFocus: false });
+            card.isOpen = true;
+        }
+
+        /**
+         * Pointing at a resort link anywhere on the page (the state list,
+         * the boards) highlights its pin and shows its name.
+         */
+        var highlighted = null;
+        function highlight(slug) {
+            if (slug === highlighted) {
+                return;
+            }
+            highlighted = slug;
+            markers.forEach(function (m) {
+                if (m.point.type !== 'resort') {
+                    return;
+                }
+                var on = m.point.slug === slug;
+                if (m.marker.content.classList) {
+                    m.marker.content.classList.toggle('is-highlighted', on);
+                }
+                m.marker.zIndex = on ? 5000 : (picked.indexOf(m.point.slug) !== -1 ? 2000 : (mode === 'snow' && m.point.snow48 ? Math.round(m.point.snow48.in * 10) : null));
+            });
+            layoutLabels();
+        }
+        function slugOf(link) {
+            var match = /^\/resorts\/([a-z0-9-]+)\/?$/.exec(link.pathname || '');
+            return match ? match[1] : null;
+        }
+        ['mouseover', 'focusin'].forEach(function (type) {
+            document.addEventListener(type, function (event) {
+                var link = event.target.closest && event.target.closest('a[href*="/resorts/"]');
+                if (link && map && !el.contains(link)) {
+                    var slug = slugOf(link);
+                    if (slug && markers.some(function (m) { return m.point.slug === slug; })) {
+                        highlight(slug);
+                    }
+                }
+            });
+        });
+        ['mouseout', 'focusout'].forEach(function (type) {
+            document.addEventListener(type, function (event) {
+                var link = event.target.closest && event.target.closest('a[href*="/resorts/"]');
+                if (link && map && highlighted && !link.contains(event.relatedTarget)) {
+                    highlight(null);
+                }
+            });
+        });
 
         function addPoint(point) {
             var marker = new libs.marker.AdvancedMarkerElement({
                 map: map,
                 position: { lat: point.lat, lng: point.lng },
-                content: pinElement(point, false),
+                content: withLabel(point, pinElement(point, false)),
                 title: title(point),
                 zIndex: picked.indexOf(point.slug) !== -1 ? 2000 : null,
                 gmpClickable: true
             });
-            marker.addEventListener('gmp-click', function () {
-                // Pages without the search (Compare) open the resort's own page instead.
-                if (!document.getElementById('lookupForm')) {
-                    if (point.type === 'resort') {
-                        window.location.href = '/resorts/' + point.slug;
-                    }
-                    return;
-                }
-                if (point.type === 'resort') {
-                    lookup({ resort: point.slug }, { fromMap: true });
-                } else {
-                    lookup({ lat: point.lat, lon: point.lng }, { fromMap: true });
-                }
-            });
             var m = { marker: marker, point: point };
+            marker.addEventListener('gmp-click', function () { openCard(m); });
             markers.push(m);
             if (mode === 'snow') {
                 render(m);
@@ -995,6 +1183,7 @@
                 return;
             }
             var position = { lat: pin.lat, lng: pin.lng };
+            currentPos = position;
             var point = { type: 'current', label: 'Checked here', tier: pin.tier, lat: pin.lat, lng: pin.lng };
             // A resort is labelled with its name; any other place keeps the round pin.
             var content = pin.resort ? resortTag(pin.resort, pin.tier) : pinElement(point, true);
@@ -1020,6 +1209,7 @@
             if (map.getZoom() < 7) {
                 map.setZoom(7);
             }
+            layoutLabels();
         }
 
         /** State pages: frame that state's resorts (not too close for a state with one or two). */
@@ -1090,6 +1280,10 @@
             }
 
             map.addListener('click', function (event) {
+                // The first click away from an open card just closes it.
+                if (closeCard()) {
+                    return;
+                }
                 if (event.latLng && document.getElementById('lookupForm')) {
                     lookup({ lat: round3(event.latLng.lat()), lon: round3(event.latLng.lng()) }, { fromMap: true });
                 }
@@ -1098,6 +1292,7 @@
             if (pin) {
                 showResult(pin);
             }
+            map.addListener('idle', layoutLabels);
         }
 
         function start() {

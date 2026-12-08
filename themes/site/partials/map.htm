@@ -1,4 +1,4 @@
-description = "Interactive map: resorts and looked-up cities coloured by last known snowmaking tier, or resorts labelled with new snow in the next 48 hours. Pass mapMode='snow' to start in snow mode, fitState='VT' to zoom to one state's resorts, or fitSlugs=[…] to frame and label chosen resorts (Compare), plus inRange=[…] and center={lat, lon, radius, place} for the trip planner (start marker, radius circle, highlighted resorts). Driven by site.js."
+description = "Interactive map: resorts and looked-up cities coloured by last known snowmaking tier, or resorts labelled with new snow in the next 48 hours. Resort names show from about state zoom (overlaps hidden); choosing a pin opens a small card; pointing at a resort link elsewhere on the page highlights its pin. Pass mapMode='snow' to start in snow mode, fitState='VT' to zoom to one state's resorts, or fitSlugs=[…] to frame and label chosen resorts (Compare), plus inRange=[…] and center={lat, lon, radius, place} for the trip planner (start marker, radius circle, highlighted resorts). Driven by site.js."
 ==
 {% set mode = mapMode == 'snow' ? 'snow' : 'tiers' %}
 <div id="map" class="screen__map-canvas" data-mode="{{ mode }}"{% if fitState %} data-fit-state="{{ fitState }}"{% endif %}{% if fitSlugs %} data-fit-slugs="{{ fitSlugs|join(',') }}"{% endif %}{% if inRange %} data-in-range="{{ inRange|join(',') }}"{% endif %}{% if numbered %} data-numbered{% endif %}{% if center %} data-center-lat="{{ center.lat }}" data-center-lng="{{ center.lon }}" data-center-radius="{{ center.radius }}" data-center-label="{{ center.place }}"{% endif %} aria-label="Map of resorts and recently checked places. Choose any spot to check it."></div>
@@ -29,4 +29,4 @@ description = "Interactive map: resorts and looked-up cities coloured by last kn
     </div>
     </details>
 </div>
-<p class="map-hint">{{ fitSlugs ? 'Choose a pin to open that resort.' : 'Choose a pin or any spot to check it.' }}</p>
+<p class="map-hint">{{ fitSlugs ? 'Choose a pin to see that resort.' : 'Choose a pin to see it, or any spot to check it.' }}</p>

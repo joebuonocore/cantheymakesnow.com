@@ -1427,3 +1427,31 @@ html.ios-app { scroll-padding-top: 60px; }
 .timeline__meta { font-size: 0.8rem; color: var(--text-muted); }
 .timeline__disputed { font-size: 0.85rem; padding-left: 0.6rem; border-left: 2px solid var(--chart-grid); }
 .history-era[hidden], .timeline__item[hidden] { display: none; }
+
+/* Map: resort names, the click card and list highlighting. */
+.map-marker { position: relative; display: grid; place-items: center; }
+.map-label { position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%); padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--surface-raised) 88%, transparent); color: var(--bs-body-color); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); font-size: 11px; font-weight: 600; line-height: 1.35; white-space: nowrap; pointer-events: none; }
+.map-label.is-hidden, .map-labels-off .map-marker:not(.is-highlighted) .map-label { display: none; }
+.map-marker.is-highlighted > :first-child { transform: scale(1.5); outline: 3px solid var(--brand); outline-offset: 2px; }
+.map-marker.is-highlighted > .map-pin--resort { transform: scale(1.5); }
+.map-marker.is-highlighted .map-label { display: block; background: var(--brand); color: #fff; }
+.map-card { min-width: 11rem; color: #1d1d1b; font-size: 0.85rem; }
+.map-card__name { display: block; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.15rem; }
+.map-card__status { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.55rem; color: #55544f; }
+.map-card__status .map-pin { width: 10px; height: 10px; border-width: 1.5px; box-shadow: none; flex: 0 0 auto; }
+.map-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.map-card__check { border: 0; border-radius: 6px; padding: 0.3rem 0.65rem; background: #1f63b8; color: #fff; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+.map-card__check:hover { background: #174f95; }
+.map-card a { color: #1f63b8; font-weight: 600; font-size: 0.8rem; }
+
+/* Resorts are mountains: a triangle in the snowmaking colour with a white
+   edge (an outer white triangle with the coloured one inset). Its base sits
+   on the resort's position. */
+.map-pin--resort { position: relative; width: 17px; height: 15px; border: 0; border-radius: 0; transform: none; background: #fff; box-shadow: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.map-pin--resort::before { content: ""; position: absolute; inset: 3.5px 2.5px 1.5px; background: var(--tier, #8a8984); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.map-pin--resort.map-pin--in-range { width: 21px; height: 18px; background: var(--answer-yes); }
+.map-pin--resort.map-pin--dry { width: 10px; height: 9px; background: rgba(255, 255, 255, 0.85); }
+.map-pin--resort.map-pin--dry::before { inset: 2.5px 1.8px 1px; }
+.map-legend .map-pin--resort { width: 11px; height: 10px; margin: 0; }
+.map-legend .map-pin--resort::before { inset: 2.5px 1.8px 1px; }
+.map-legend .map-pin--resort.map-pin--dry { width: 9px; height: 8px; margin: 0 1px; }
