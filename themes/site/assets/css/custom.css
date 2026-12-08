@@ -180,7 +180,7 @@ body.screen-root { display: flex; flex-direction: column; }
     .split--answer { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .split--answer > .split__col:first-child { justify-content: center; }
     /* Cards in a row end together, except beside the much taller outlook. */
-    .split--answer, .split--even { align-items: stretch; }
+    .split--answer { align-items: stretch; }
     .split--outlook > .outlook { order: -1; }
     .split > :only-child { grid-column: 1 / -1; }
     /* As tall as the list beside it, up to the whole visible height. */
