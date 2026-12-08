@@ -695,7 +695,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .wx-stats dt { font-weight: 400; color: var(--text-muted); }
 .wx-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
 
-.hero-answer__powder { margin: 0; font-weight: 600; color: var(--answer-yes); }
+.hero-answer__powder { margin: 0; font-weight: 600; color: var(--answer-yes); text-align: center; text-wrap: balance; }
 .hero-answer__powder:not([data-level]) { font-weight: 500; color: inherit; }
 
 .snowfall__totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0 0 0.75rem; }
