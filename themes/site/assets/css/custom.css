@@ -832,22 +832,28 @@ html.ios-app { scroll-padding-top: 60px; }
 .season-bar__label { position: absolute; top: 100%; margin-top: 3px; font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; }
 /* A bar is added every week: as they narrow, label every 2nd, 4th, then 8th (counting back from the latest). */
 /* Season bests: a wrapping grid of label/value pairs. */
-.season-bests { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.6rem 1rem; margin: 0.75rem 0; }
+.season-totals .snowfall__total { display: flex; flex-direction: column; }
+.season-totals .season-totals__note { margin-top: auto; font-size: 0.75rem; font-weight: 400; color: var(--text-muted); }
+.season-bests { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem 1rem; margin: 0.25rem 0 1rem; padding: 0.75rem 0.1rem; border-block: 1px solid var(--chart-grid); }
 .season-bests dt { font-size: 0.75rem; font-weight: 400; color: var(--text-muted); }
-.season-bests dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.season-bests__note { font-weight: 400; color: var(--text-muted); font-size: 0.85rem; }
-/* Calendar: one square per logged day, darker with more snowmaking hours; a dot for new snow. */
-.season-calendar { margin: 0.75rem 0; }
+.season-bests dd { margin: 0; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.season-bests dd.season-bests__note { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+
+.season-calendar { margin: 0.75rem 0 1rem; }
 .season-calendar figcaption { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; }
-.season-calendar figcaption span { font-weight: 400; color: var(--text-muted); }
-.season-calendar__days { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; padding: 0; margin: 0; }
-.season-calendar__day { position: relative; width: 14px; height: 14px; border-radius: 3px; background: var(--chart-grid); }
+.season-calendar__grid { display: grid; grid-template-columns: auto repeat(var(--weeks), minmax(0, 24px)); grid-template-rows: auto repeat(7, auto); gap: 3px; align-items: center; justify-content: start; }
+.season-calendar__weekday, .season-calendar__month { font-size: 0.7rem; color: var(--text-muted); line-height: 1; white-space: nowrap; }
+.season-calendar__weekday { grid-column: 1; padding-right: 0.3rem; }
+.season-calendar__month { grid-row: 1; padding-bottom: 2px; overflow: visible; }
+.season-calendar__day { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 3px; background: var(--chart-grid); }
 .season-calendar__day[data-level="1"] { background: var(--tier-marginal); }
 .season-calendar__day[data-level="2"] { background: var(--tier-great); }
 .season-calendar__day[data-level="3"] { background: var(--tier-ideal); }
 .season-calendar__day[data-level="none"] { background: none; box-shadow: inset 0 0 0 1px var(--chart-grid); }
-.season-calendar__day[data-snow]::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--new-snow); }
-.season-calendar__range { margin: 0.3rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
+.season-calendar__day[data-snow]::after { content: ""; position: absolute; inset: 28%; border-radius: 50%; background: var(--new-snow); }
+.season-calendar__key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
+.season-calendar__key li { display: inline-flex; align-items: center; gap: 0.3rem; }
+.season-calendar__key .season-calendar__day { width: 12px; flex: 0 0 12px; }
 @container season-bar (max-width: 40px) {
     .season-bar:not(:nth-last-child(2n + 1)) .season-bar__label { display: none; }
     .season-bar:not(.is-best) .season-bar__value { display: none; }
