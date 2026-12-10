@@ -110,7 +110,7 @@ meta_description = "A sourced timeline of machine-made snow: shaved-ice jumps in
                         <h2>Sources</h2>
                         <ol class="sources">
                             {% for s in h.sources %}
-                                <li id="src-{{ s.n }}">{{ s.text }} <a href="{{ s.url }}" rel="noopener">{{ s.url|replace({'https://': '', 'www.': ''})|split('/')|first }}</a></li>
+                                <li id="src-{{ s.n }}">{{ s.text }} <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.url|replace({'https://': '', 'www.': ''})|split('/')|first }} {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                             {% endfor %}
                         </ol>
                         <p class="guide-note">Built from our own research, checked against these sources where we could read them. Spotted an error or have a source we missed? Email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>

@@ -5,36 +5,66 @@ description = "What Can They Make Snow? stores and why."
 meta_title = "Privacy · Can They Make Snow?"
 meta_description = "What Can They Make Snow? stores about you, and how to remove it."
 ==
+{% set sections = [
+    ['short', 'In short'],
+    ['lookups', 'Lookups'],
+    ['settings', 'Saved places and settings'],
+    ['alerts', 'Email alerts'],
+    ['widget', 'Our widget on other sites'],
+    ['analytics', 'Analytics and maps'],
+    ['contact', 'Questions and deletion'],
+] %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
-        <div class="wide-page">
+        <div class="wide-page how-page">
             <h1 class="page-title">Privacy</h1>
-            <p>Can They Make Snow? is run by Albright Labs LLC. We keep as little as we can.</p>
 
-            <div class="guide-cols guide-cols--2">
-                <section>
-                <h2>Lookups</h2>
-            <p>When you check a place, we count lookups by city and state (not your exact location or address) to show recently checked places on the map. Your current location, if you share it, is rounded to about a mile before it leaves your browser and is only used to look up the forecast. We don't save it, but it's part of the result page's address (so you can reload or share it), and our web server's logs may record page addresses. For each ski resort we also count how many times its page is viewed each day: one total per resort, nothing about who viewed it.</p>
-                </section>
-                <section>
-                <h2>Saved places and settings</h2>
-            <p>Saved and recent places and your °F/°C choice are kept in your browser only. Our own cookie, <code>october_session</code>, lasts two hours: it keeps forms and alert sign-ups secure and stops one visit counting a resort's page twice.</p>
-                </section>
-                <section>
-                <h2>Email alerts</h2>
-            <p>If you sign up for alerts we store your email address, the resorts and alert types you chose, your units, and when we last emailed you. For powder alerts near you, we also store the place you picked (or your location, if you share it) rounded to about a mile, with the nearest town's name. Emails are sent through <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo</a>. We never sell or share your address, and we only email you after you confirm. Every email has a link to change or stop alerts; unsubscribing stops all emails right away. To have your address deleted entirely, email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
-                </section>
-                <section>
-                <h2>Our widget on other sites</h2>
-            <p>If a website shows our forecast widget, your browser loads the widget's script and that resort's forecast from cantheymakesnow.com. The widget sets no cookies and runs no analytics.</p>
-                </section>
-                <section>
-                <h2>Analytics and maps</h2>
-            <p>We use Google Analytics to count visits. It sets cookies (named <code>_ga</code>) to tell one visit from another, except for visitors in the EU, the UK and Switzerland: there it sets none and sends only anonymous counts. It gets page titles, which can name the town or resort you checked, but not your location or what you typed, and it doesn't run on the private links in our emails. We use Google Maps for the map and place search; Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> applies to those. Forecasts come from NOAA's National Weather Service.</p>
-                </section>
+            <div class="how-layout">
+                <nav class="how-toc" aria-labelledby="privacyTocTitle">
+                    <h2 class="section-title" id="privacyTocTitle">On this page</h2>
+                    <ol>
+                        {% for s in sections %}<li><a href="#{{ s[0] }}">{{ s[1] }}</a></li>{% endfor %}
+                    </ol>
+                </nav>
+
+                <div class="prose how-body">
+                    <section id="short">
+                        <h2>In short</h2>
+                        <p>Can They Make Snow? is run by Albright Labs LLC. We keep as little as we can.</p>
+                    </section>
+
+                    <section id="lookups">
+                        <h2>Lookups</h2>
+                        <p>When you check a place, we count lookups by city and state (not your exact location or address) to show recently checked places on the map. Your current location, if you share it, is rounded to about a mile before it leaves your browser and is only used to look up the forecast. We don't save it, but it's part of the result page's address (so you can reload or share it), and our web server's logs may record page addresses. For each ski resort we also count how many times its page is viewed each day: one total per resort, nothing about who viewed it.</p>
+                    </section>
+
+                    <section id="settings">
+                        <h2>Saved places and settings</h2>
+                        <p>Saved and recent places and your °F/°C choice are kept in your browser only. Our own cookie, <code>october_session</code>, lasts two hours: it keeps forms and alert sign-ups secure and stops one visit counting a resort's page twice.</p>
+                    </section>
+
+                    <section id="alerts">
+                        <h2>Email alerts</h2>
+                        <p>If you sign up for alerts we store your email address, the resorts and alert types you chose, your units, and when we last emailed you. For powder alerts near you, we also store the place you picked (or your location, if you share it) rounded to about a mile, with the nearest town's name. Emails are sent through <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>. We never sell or share your address, and we only email you after you confirm. Every email has a link to change or stop alerts; unsubscribing stops all emails right away. To have your address deleted entirely, email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
+                    </section>
+
+                    <section id="widget">
+                        <h2>Our widget on other sites</h2>
+                        <p>If a website shows our forecast widget, your browser loads the widget's script and that resort's forecast from cantheymakesnow.com. The widget sets no cookies and runs no analytics.</p>
+                    </section>
+
+                    <section id="analytics">
+                        <h2>Analytics and maps</h2>
+                        <p>We use Google Analytics to count visits. It sets cookies (named <code>_ga</code>) to tell one visit from another, except for visitors in the EU, the UK and Switzerland: there it sets none and sends only anonymous counts. It gets page titles, which can name the town or resort you checked, but not your location or what you typed, and it doesn't run on the private links in our emails. We use Google Maps for the map and place search; Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> applies to those. Forecasts come from NOAA's National Weather Service.</p>
+                    </section>
+
+                    <section id="contact">
+                        <h2>Questions and deletion</h2>
+                        <p>Questions about your data, or want your email address deleted? Email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
+                        <p class="privacy-back"><a href="{{ 'home'|page }}" class="btn btn-primary">Back to the snow check</a></p>
+                    </section>
+                </div>
             </div>
-
-            <p class="privacy-back"><a href="{{ 'home'|page }}" class="btn btn-primary">Back to the snow check</a></p>
         </div>
     </section>
 
