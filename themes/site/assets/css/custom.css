@@ -850,7 +850,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .season-calendar__day[data-level="2"] { background: var(--tier-great); }
 .season-calendar__day[data-level="3"] { background: var(--tier-ideal); }
 .season-calendar__day[data-level="none"] { background: none; box-shadow: inset 0 0 0 1px var(--chart-grid); }
-.season-calendar__day[data-snow]::after { content: ""; position: absolute; inset: 28%; border-radius: 50%; background: var(--new-snow); }
+.season-calendar__day[data-snow]::after { content: ""; position: absolute; inset: 25%; border-radius: 50%; background: var(--new-snow); box-shadow: 0 0 0 1.5px var(--surface); }
 .season-calendar__key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
 .season-calendar__key li { display: inline-flex; align-items: center; gap: 0.3rem; }
 .season-calendar__key .season-calendar__day { width: 12px; flex: 0 0 12px; }
