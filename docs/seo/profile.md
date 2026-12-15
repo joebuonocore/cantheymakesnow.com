@@ -1,0 +1,76 @@
+# SEO profile: cantheymakesnow.com
+
+Kept by the seo-loop skill. Facts here are specific to this site; the rules are in the skill's rulebook.md and the process in its playbook.md. Set up 2026-12-15.
+
+## Site
+
+- URL: https://cantheymakesnow.com
+- Owner: ours (Albright Labs side project). Joe approves every change.
+- Goal: readers who come back. Search and AI answers should bring people to resort forecasts, the guides and the tools; alert sign-ups are the only real conversion.
+- Page types: home; 251 resort pages (/resorts/{slug}); 34 state hubs (/resorts/{state}); /resorts index; live rankings (/snow-forecast, /snowmaking-forecast, /early-season, /season); tools (/compare, /trip-planner, /will-it-snow, /embed widget, /alerts); guides (/snowmaking-guide, /snowmaking-science, /snowmaking-history, /how-it-works); /sitemap, /privacy.
+- Seasons or peaks: November to March. Demand follows cold snaps: "can they make snow" searches fall in warm spells.
+- Local business: no.
+- Markets and languages: US only, English.
+- YMYL topics: no.
+
+## Setup that matters for SEO
+
+- CMS and stack: October CMS 4 on Laravel 12, PHP 8.3. Pages are Twig files in `themes/site/pages`; data and SEO helpers in the plugin `plugins/albrightlabs/cantheymakesnow` (`classes/Sitemap.php`, `components/Locations.php`). Titles and descriptions are `meta_title` / `meta_description` in each page file; resort and state titles are built in the plugin.
+- Deploys: push to `main` deploys to production through Envoyer (project 125067). Since 2026-12-11 the site runs on the albright.software server (Forge site 3546348). No staging. Check the live HTML after each release (rulebook §5.3).
+- Web root is the repository root, so private files must be blocked by nginx. On 2026-12-15 the old server's deny rules were added to the new server's nginx config: /docs/, /storage/, /vendor/, composer files, root .md files and plugin/theme source return 404. Keep docs/seo/ blocked if the server moves again.
+- Sitemap: https://cantheymakesnow.com/sitemap.xml, built by `classes/Sitemap.php`, real last-modified dates; a test fails if a public page is missing. 302 URLs on 2026-12-15.
+- robots.txt: a static file in the web root (nginx serves it). Blocks /admin and the ?address= and ?lat= lookup URLs.
+- Structured data: home has WebSite, Organization and WebApplication; resort pages SkiResort, BreadcrumbList and FAQPage (dated quick answers); guides Article, BreadcrumbList and FAQPage. FAQ rich results ended May 2026, so FAQ data earns nothing in Google but matches the visible text.
+- IndexNow / Bing: IndexNow live since 2026-10-25 (daily `ctms:indexnow` at 11:00 UTC). Bing Webmaster Tools added by import from Search Console.
+- Pages kept out of search on purpose: /embed?resort= and /compare?r= variants canonicalize to their base page (51 "alternate page" URLs in Search Console, expected); /my-resorts is noindexed.
+- AI access policy: robots.txt allows every crawler, training crawlers included. Search Console's generative AI control not checked yet (assumed off). No CDN.
+- Authors and entity: Organization markup; no bylines or author pages.
+
+## Data sources
+
+| Source | Access | Notes |
+| --- | --- | --- |
+| Search Console | Chrome, reading only | `sc-domain:cantheymakesnow.com`. Date ranges work in the URL: `&start_date=YYYYMMDD&end_date=YYYYMMDD&breakdown=page|query|country`. The generative AI report is `/performance/search-analytics/ai?...`. |
+| GA4 | Chrome, reading only | Account 150984134, property 463679309 (G-2QX58NHYF6). Internal traffic filtered (`?internal=on`). GA4 has a native "AI Assistant" channel here. Key events since 2026-12-06: lookup, compare_resorts, embed_copy (usage, not conversions); alert_signup to be marked after the first real sign-up. |
+| Bing Webmaster Tools | Chrome, reading only | Search Performance and AI Performance (Copilot citations). |
+| Leads by channel | none | Alert subscribers are the only conversion; not recorded by channel. |
+
+## Known exclusions
+
+- GA4 visits from Singapore, China and Vietnam (bots; 93, 42 and 27 users in the 28 days to 2026-12-13).
+- Joe is near Lehighton, PA and checks Pocono resorts (Camelback, Blue Mountain, Jack Frost, Shawnee) himself; GA4 filters his devices, Search Console can't. Treat single-digit click changes on those pages with care.
+- Big-name resorts (Stowe, Breckenridge, Park City, Alta, Vail) rank at positions 35 to 50 against the resorts' own sites and big brands; tracked, not chased (rulebook §2.1, grow where competition is thin).
+
+## Baseline
+
+| Window | Clicks | Impressions | Position | Note |
+| --- | --- | --- | --- | --- |
+| 2026-12-06 to 12-12 (7 days) | 317 | 10,000 | 10.4 | 168 clicks and 3,470 impressions from Google's AI features; 305 clicks from the US |
+| 2026-11-15 to 12-12 (28 days) | 437 | 15,000 | 14.1 | 300 pages indexed; 0 independent linking sites |
+| 2026-11-29 to 12-05 (7 days) | 61 | 2,240 | 20.9 | before the Dec 5 release took effect |
+
+## History
+
+| Date | Change | What it taught |
+| --- | --- | --- |
+| 2026-12-15 | nginx deny rules restored after the server move | A server move can silently drop web-server rules: check private paths after every move |
+| 2026-12-11 | Moved to the albright.software server | — |
+| 2026-12-07 | /snowmaking-science and /snowmaking-history (cited sources); indexing requested | — |
+| 2026-12-07 | Elevation-aware wet-bulb | — |
+| 2026-12-06 | Season stats, /season leaderboards, daily history logging | Original data nobody else keeps free is the site's best linkable asset |
+| 2026-12-05 | 132 more resorts (251 in 34 states), /snowmaking-guide, dated quick answers with FAQ data, footer links to every state | Clicks went from 61 to 317 a week; the guide became the top page within a week |
+| 2026-11-30 | Visual /sitemap; sitemap.xml with real last-modified dates; sitemap test | Guard SEO basics with tests |
+| 2026-11-19 | Four outreach emails to ski blogs and clubs | No replies; cold email rarely earns links |
+| 2026-11-17 | Resort titles "{Name} Snow Forecast & Snow Report" | Titles should use searchers' words |
+| 2026-11-16 | Example links to robots-blocked ?address= URLs nofollowed | Internal links to blocked URLs show as errors |
+| 2026-11-10 | State pages, leaderboards, widget, "Will it snow?" | Hubs give long-tail pages a place in the structure |
+| 2026-10-25 | /resorts/{slug} URLs, JSON-LD, IndexNow, Bing | One stable URL per entity comes first |
+
+## Open checks
+
+| Date | Check |
+| --- | --- |
+| 2026-12-22 | /resorts/maryland indexed? (E-002; indexing requested 2026-12-15) |
+| 2027-01-02 | E-003: AI referral sessions and resort click-through rate at 28 days |
+| When it happens | Mark alert_signup as a GA4 key event after the first real sign-up |
+| Monthly | Search Console's generative AI control and AI impression share (not shown for this property yet) |
