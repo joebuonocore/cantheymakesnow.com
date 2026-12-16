@@ -3,7 +3,7 @@ layout = "default"
 title = "Snowmaking season"
 description = "The season at every resort: a daily snowmaking index (share of resorts that could make snow each day, SeasonHistory::index) and leaderboards (SeasonHistory::leaders), from the daily rollup of our hourly forecast log (ctms:rollup)."
 meta_title = "Snowmaking Season {season}: Daily Index and Leaderboards for US Ski Resorts | Can They Make Snow?"
-meta_description = "How many US ski resorts could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA forecasts for {resorts} resorts."
+meta_description = "How many US and Canadian ski resorts could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA forecasts for {resorts} resorts."
 
 [Locations]
 ==
@@ -24,7 +24,7 @@ function onStart()
 <script type="application/ld+json">{{ {
     '@context': 'https://schema.org',
     '@graph': [
-        { '@type': 'CollectionPage', 'name': 'Snowmaking season ' ~ seasonLabel ~ ': daily index and leaderboards for US ski resorts', 'url': 'https://cantheymakesnow.com/season' },
+        { '@type': 'CollectionPage', 'name': 'Snowmaking season ' ~ seasonLabel ~ ': daily index and leaderboards for US and Canadian ski resorts', 'url': 'https://cantheymakesnow.com/season' },
         { '@type': 'BreadcrumbList', 'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
             { '@type': 'ListItem', 'position': 2, 'name': 'Snowmaking season', 'item': 'https://cantheymakesnow.com/season' }
@@ -39,9 +39,9 @@ function onStart()
     <section class="screen__content page-width">
         <div class="wide-page season-page">
             <h1 class="page-title">Snowmaking season {{ seasonLabel }}</h1>
-            <p class="prose">How many US ski resorts could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
+            <p class="prose">How many US and Canadian ski resorts could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
             {% if latest %}
-                <p class="page-head__summary">On {{ latest.date|date('D, M j') }}, {{ latest.making }} of {{ latest.resorts }} US ski resorts ({{ latest.pct }}%) could make snow for at least an hour, by NOAA's hourly forecasts.{% if latest.top %} The most snowmaking: <a href="{{ latest.top.url }}">{{ latest.top.name }}, {{ latest.top.state }}</a> ({{ latest.top.smHours }} h).{% endif %}</p>
+                <p class="page-head__summary">On {{ latest.date|date('D, M j') }}, {{ latest.making }} of {{ latest.resorts }} US and Canadian ski resorts ({{ latest.pct }}%) could make snow for at least an hour, by NOAA's hourly forecasts.{% if latest.top %} The most snowmaking: <a href="{{ latest.top.url }}">{{ latest.top.name }}, {{ latest.top.state }}</a> ({{ latest.top.smHours }} h).{% endif %}</p>
             {% endif %}
 
             <section class="season" aria-labelledby="indexTitle">
@@ -132,7 +132,7 @@ function onStart()
                 </section>
             {% endfor %}
             <p class="snow-board__meta">
-                Snowmaking means a wet-bulb below {{ (-2)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>). Each hour holds NOAA's closest-to-real-time forecast for it, logged since {{ '2026-11-10'|date('M j, Y') }}; resorts added later count from their first logged hour, so the season ranking uses the share of logged hours, not totals. Days count once at least 20 hours are logged.
+                Snowmaking means a wet-bulb below {{ (-2)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>). Each hour holds the closest-to-real-time forecast for it, logged since {{ '2026-11-10'|date('M j, Y') }}; resorts added later count from their first logged hour, so the season ranking uses the share of logged hours, not totals. Days count once at least 20 hours are logged.
                 See also the <a href="{{ 'early-season'|page }}">early-season watch</a>, <a href="{{ 'resorts'|page }}">every resort by state</a> and <a href="{{ 'how-it-works'|page }}#fresh">how the log works</a>.
             </p>
         </div>

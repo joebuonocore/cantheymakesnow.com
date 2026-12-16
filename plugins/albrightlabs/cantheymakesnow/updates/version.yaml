@@ -54,3 +54,6 @@ v1.10.0:
 v1.11.0:
     - Store a 10-day model snow outlook per resort (Open-Meteo), and the models' snow beside NOAA's in each forecast snapshot
     - add_outlook_columns.php
+v1.12.0:
+    - Add Canadian ski resorts, forecast by Open-Meteo
+    - seed_canada_resorts.php

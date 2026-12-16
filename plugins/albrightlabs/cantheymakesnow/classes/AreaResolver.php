@@ -4,7 +4,8 @@
  * Turns what someone typed (a resort name or a town) or their location into
  * a point and a town name, for area alerts and the trip planner. Resort
  * names cost nothing; towns use the (throttled) Google geocode; NOAA names
- * the nearest town and confirms the point is in the US.
+ * the nearest town and confirms the point is in the US. In Canada (no NOAA
+ * coverage) the geocoder's own town name is used.
  */
 class AreaResolver
 {
@@ -27,10 +28,16 @@ class AreaResolver
                 return ['error' => SnowReport::errorMessage($geocode['error'])];
             }
             [$lat, $lon] = [$geocode['lat'], $geocode['lon']];
+            if (($geocode['country'] ?? 'US') === 'CA') {
+                return ['label' => $geocode['label'] ?? mb_substr($place, 0, 120), 'lat' => round($lat, 2), 'lon' => round($lon, 2)];
+            }
         }
 
         // NOAA names the nearest town for free, and confirms the point is in the US.
         $points = (new NoaaClient())->points(round($lat, 2), round($lon, 2));
+        if (!$points['ok'] && $points['error'] === 'not_found' && SnowReport::inCanadaBox($lat, $lon)) {
+            return ['label' => mb_substr($place ?: 'your location', 0, 120), 'lat' => round($lat, 2), 'lon' => round($lon, 2)];
+        }
         if (!$points['ok']) {
             return ['error' => SnowReport::errorMessage($points['error'] === 'not_found' ? 'outside_us' : 'weather_unavailable')];
         }

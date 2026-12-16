@@ -35,7 +35,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                 <div class="prose how-body">
                     <section id="short">
                         <h2>The short version</h2>
-                        <p>For any US ski resort or town, we take the National Weather Service's hourly forecast, work out the <strong>wet-bulb temperature</strong> for every hour, and check it against the point where snow guns can run. Resorts are checked at the base and the summit. The same forecast gives new snow for the next three days and a day-by-day outlook for the week. Every resort is refreshed about every two hours whether anyone is looking or not, so the rankings, maps and alerts stay current.</p>
+                        <p>For any US or Canadian ski resort or town, we take the National Weather Service's hourly forecast, work out the <strong>wet-bulb temperature</strong> for every hour, and check it against the point where snow guns can run. Resorts are checked at the base and the summit. The same forecast gives new snow for the next three days and a day-by-day outlook for the week. Every resort is refreshed about every two hours whether anyone is looking or not, so the rankings, maps and alerts stay current.</p>
                     </section>
 
                     <section id="science">
@@ -73,7 +73,7 @@ p      = 1013.25 · (1 − 2.25577×10⁻⁵ · z)^5.25588   standard atmosphere
                             <li><strong>Forecast</strong>: the plain-language 7-day forecast ("Chance Snow Showers"), for the outlook cards and the snow ranges in them.</li>
                             <li><strong>Observations</strong>: the latest reading from the nearest weather station, shown for comparison when it's recent.</li>
                         </ol>
-                        <p>NOAA's forecast covers the US and its territories only, which is why lookups elsewhere say so.</p>
+                        <p>NOAA's forecast covers the US and its territories only. For <strong>Canada</strong>, forecasts come from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a>, which serves the national weather models (including Environment Canada's GEM) for any point and elevation. We ask for the forecast at each resort's base lodge and top lift, at the terrain's own height there (as NOAA's grid does in the US), take its hourly temperature, humidity, snowfall, wind and cloud cover, and run them through exactly the same wet-bulb maths, snowmaking tiers and snow totals as the US. There's no station reading beside the forecast there, and the forecast is refreshed every two hours (moved on to the current hour in between). Places outside the US and Canada aren't covered yet.</p>
                     </section>
 
                     <section id="summit">
@@ -87,7 +87,7 @@ p      = 1013.25 · (1 − 2.25577×10⁻⁵ · z)^5.25588   standard atmosphere
                         <h2>New snow</h2>
                         <p>NOAA forecasts snowfall in blocks of a few hours. We spread each block evenly across its hours, then add them up into 6-hour periods for the chart and into 24-, 48- and 72-hour totals. A "storm" is a run of 6-hour periods with at least 0.1″ each; the "powder" headline is the biggest storm starting in the next 48 hours.</p>
                         <p>"Will it snow?" answers <strong>YES</strong> when at least 0.1″ is forecast in the next 72 hours, <strong>MAYBE</strong> when only the 7-day text forecast mentions snow (or sleet, flurries or a wintry mix), and <strong>NO</strong> otherwise.</p>
-                        <p>NOAA gives snow amounts for about the next 3 days. Past that, the 7-day outlook shows NOAA's chance of precipitation on days its forecast mentions snow, and resort pages add a <strong>snow outlook</strong> to day 10 from three global weather models (the American GFS, the European ECMWF and Canada's GEM), via <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a>. Each day shows the range across the models at the resort's base elevation, with the middle one marked, and says so when they disagree. It's refreshed every 6 hours and is much less certain than NOAA's first 3 days.</p>
+                        <p>NOAA gives snow amounts for about the next 3 days. Past that, the 7-day outlook shows NOAA's chance of precipitation on days its forecast mentions snow, and resort pages add a <strong>snow outlook</strong> to day 10 from three global weather models (the American GFS, the European ECMWF and Canada's GEM), via <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a>. Each day shows the range across the models at the resort's base, with the middle one marked, and says so when they disagree. It's refreshed every 6 hours and is much less certain than NOAA's first 3 days.</p>
                     </section>
 
                     <section id="tools">

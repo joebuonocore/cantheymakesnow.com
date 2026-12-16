@@ -26,6 +26,7 @@ class SiteTest extends PluginTestCase
     private int $gridNotModified = 0;
 
     private int $openMeteoRequests = 0;
+    private int $openMeteoForecasts = 0;
 
     public function createApplication()
     {
@@ -56,9 +57,24 @@ class SiteTest extends PluginTestCase
             if (!$this->noaaUp) {
                 return Http::response('', 503);
             }
-            $dates = array_map(fn ($i) => now()->addDays($i)->toDateString(), range(0, 9));
-            $models = array_fill_keys(['snowfall_sum_gfs_seamless', 'snowfall_sum_ecmwf_ifs025', 'snowfall_sum_gem_seamless'], array_fill(0, 10, 5.08));
-            return Http::response(['daily' => ['time' => $dates] + $models], 200, ['X-RateLimit-Cost' => '1.0']);
+            if (str_contains($url, 'models=')) {
+                $dates = array_map(fn ($i) => now()->addDays($i)->toDateString(), range(0, 9));
+                $models = array_fill_keys(['snowfall_sum_gfs_seamless', 'snowfall_sum_ecmwf_ifs025', 'snowfall_sum_gem_seamless'], array_fill(0, 10, 5.08));
+                return Http::response(['daily' => ['time' => $dates] + $models], 200, ['X-RateLimit-Cost' => '1.0']);
+            }
+            // The full forecast (Canada): 8 days of -8 °C at 60% with snow in the first hours.
+            $this->openMeteoForecasts++;
+            $t0 = now()->subDay()->startOfDay()->timestamp;
+            $n = 24 * 9;
+            $hourly = ['time' => array_map(fn ($h) => $t0 + $h * 3600, range(0, $n - 1))]
+                + array_fill_keys(['temperature_2m', 'apparent_temperature'], array_fill(0, $n, -8.0))
+                + ['relative_humidity_2m' => array_fill(0, $n, 60), 'precipitation_probability' => array_fill(0, $n, 50), 'weather_code' => array_fill(0, $n, 71),
+                   'cloud_cover' => array_fill(0, $n, 90), 'wind_speed_10m' => array_fill(0, $n, 15.0), 'wind_gusts_10m' => array_fill(0, $n, 30.0),
+                   'snowfall' => array_map(fn ($h) => $h >= 24 && $h < 36 ? 0.5 : 0.0, range(0, $n - 1))];
+            $daily = ['time' => array_map(fn ($d) => $t0 + $d * 86400, range(0, 8)), 'temperature_2m_max' => array_fill(0, 9, -5.0), 'temperature_2m_min' => array_fill(0, 9, -12.0),
+                      'snowfall_sum' => array_fill(0, 9, 2.0), 'weather_code' => array_fill(0, 9, 71), 'precipitation_probability_max' => array_fill(0, 9, 60)];
+            $elevation = preg_match('/elevation=(\d+)/', $url, $m) ? (float) $m[1] : 500.0;
+            return Http::response(['timezone' => 'America/Vancouver', 'utc_offset_seconds' => 0, 'elevation' => $elevation, 'hourly' => $hourly, 'daily' => $daily], 200, ['X-RateLimit-Cost' => '3.2']);
         }
         $this->noaaRequests++;
         if (!$this->noaaUp) {
@@ -226,6 +242,41 @@ class SiteTest extends PluginTestCase
             ->assertSee('Open-Meteo.com');
     }
 
+    public function testCanadianResortsAreForecastByOpenMeteo()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $resort = new Resort();
+        $resort->fill(['name' => 'Test Ridge', 'slug' => 'test-ridge', 'state' => 'BC', 'lat' => 50.11, 'lon' => -122.95, 'base_elev_ft' => 2214, 'summit_elev_ft' => 7494, 'summit_lat' => 50.06, 'summit_lon' => -122.89, 'is_enabled' => true]);
+        $resort->save();
+        $this->noaaRequests = 0;
+
+        $this->get('/resorts/test-ridge')->assertStatus(200)
+            ->assertSee('Can they make snow at Test Ridge?')
+            ->assertSee('Open-Meteo forecast')
+            ->assertSee('"addressCountry":"CA"', false)
+            ->assertSee('href="' . url('/resorts/canada') . '">Canada</a>', false);
+        $this->assertSame(0, $this->noaaRequests, 'NOAA is never asked about a Canadian resort');
+        $this->assertSame(2, $this->openMeteoForecasts, 'One forecast for the base, one for the summit');
+        $this->assertSame('CA', Resort::find($resort->id)->country);
+        $this->assertNotNull(Resort::find($resort->id)->last_checked_at);
+
+        // Its province and Canada pages, and the hourly job.
+        $this->get('/resorts/british-columbia')->assertStatus(200)->assertSee('British Columbia ski resorts: snow and snowmaking forecast')->assertSee("Open-Meteo's hourly forecast", false);
+        $this->get('/resorts/canada')->assertStatus(200)->assertSee('Canadian ski resorts: snow and snowmaking forecast');
+        // An hour on: rechecked from the cached forecast (kept 2 hours), moved on to the new hour.
+        $this->openMeteoForecasts = 0;
+        $this->travel(1)->hours();
+        $this->assertSame(0, Artisan::call('ctms:refresh-resorts'));
+        $this->assertSame(0, $this->openMeteoForecasts);
+        $this->assertTrue(Resort::find($resort->id)->last_checked_at->greaterThanOrEqualTo(now()->startOfHour()));
+        // Past the cache: Open-Meteo is asked again, and the cost is logged.
+        $this->travel(2)->hours();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertSame(2, $this->openMeteoForecasts);
+        $this->assertStringContainsString('Open-Meteo forecasts cost 6.4', Artisan::output());
+        $this->assertSame(0, $this->noaaRequests);
+    }
+
     public function testPriorityPassChecksOnlyResortsWhoseAnswerMayChange()
     {
         Resort::query()->update(['is_enabled' => false]);
@@ -365,7 +416,7 @@ class SiteTest extends PluginTestCase
         // The resort page's check makes the state's board current.
         $this->get('/resorts/north-dakota')->assertStatus(200)
             ->assertSee('North Dakota ski resort snow report and forecast for Test-peak:', false)
-            ->assertSee('1 of the 1 North Dakota ski resorts with a current NOAA forecast can make snow right now.', false)
+            ->assertSee('1 of the 1 North Dakota ski resorts with a current forecast can make snow right now.', false)
             ->assertSee('No measurable new snow is forecast in the next 48 hours.');
 
         // Every page's footer links every state with a resort.
@@ -422,7 +473,7 @@ class SiteTest extends PluginTestCase
 
         $label = $start->copy()->setTimezone('America/New_York')->format('D, M j');
         $this->get('/season')->assertStatus(200)
-            ->assertSee("On {$label}, 1 of 1 US ski resorts (100%) could make snow for at least an hour", false)
+            ->assertSee("On {$label}, 1 of 1 US and Canadian ski resorts (100%) could make snow for at least an hour", false)
             ->assertSee('Test-peak, ND</a> (14 h)', false)
             ->assertSee('id="board-snowWeek"', false);
         $leaders = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::leaders('ND');

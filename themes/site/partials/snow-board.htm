@@ -37,7 +37,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
             {% endfor %}
         </div>
     </div>
-    <p class="snow-board__intro">US ski resorts ranked by new snow in NOAA's forecast for the next <span data-hours-label>{{ hours }}</span> hours, at the base. Summits often get more.</p>
+    <p class="snow-board__intro">US and Canadian ski resorts ranked by new snow in the forecast (NOAA in the US, Open-Meteo in Canada) for the next <span data-hours-label>{{ hours }}</span> hours, at the base. Summits often get more.</p>
 
     <ol class="snow-board__list">
         {% for row in board.rows %}
@@ -63,7 +63,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
         <a href="{{ 'resorts'|page }}">See every resort's snowmaking forecast</a>.
     </p>
 
-    {% if board.updatedLabel %}<p class="snow-board__meta">From NOAA forecasts for {{ board.checked }} resorts, updated {{ board.updatedLabel }}.</p>{% endif %}
+    {% if board.updatedLabel %}<p class="snow-board__meta">From NOAA and Open-Meteo forecasts for {{ board.checked }} resorts, updated {{ board.updatedLabel }}.</p>{% endif %}
 </section>
 
 {% partial 'alerts-area-form' %}

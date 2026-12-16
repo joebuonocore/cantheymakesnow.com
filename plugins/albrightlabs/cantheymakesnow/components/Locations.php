@@ -55,15 +55,16 @@ class Locations extends ComponentBase
     }
 
     /**
-     * Enabled resorts grouped by state name (A–Z), for the resort directory.
-     * Returns [['code' => 'VT', 'name' => 'Vermont', 'url' => state page, 'resorts' => Resort[]], ...].
+     * Enabled resorts grouped by state or province: US states A–Z, then
+     * Canadian provinces A–Z, for the resort directory. Returns [['code' =>
+     * 'VT', 'name' => 'Vermont', 'country' => 'US', 'url' => state page, 'resorts' => Resort[]], ...].
      */
     public function resortsByState(): array
     {
         return Resort::isEnabled()->orderBy('name')->get()
             ->groupBy('state')
-            ->map(fn ($resorts, $code) => ['code' => $code, 'name' => Resort::STATE_NAMES[$code] ?? $code, 'url' => Resort::stateUrl($code), 'resorts' => $resorts])
-            ->sortBy('name')
+            ->map(fn ($resorts, $code) => ['code' => $code, 'name' => Resort::SUBDIVISION_NAMES[$code] ?? $code, 'country' => Resort::countryOf($code), 'url' => Resort::stateUrl($code), 'resorts' => $resorts])
+            ->sortBy(fn ($g) => ($g['country'] === 'US' ? '0' : '1') . $g['name'])
             ->values()
             ->all();
     }
@@ -121,7 +122,7 @@ class Locations extends ComponentBase
             'near' => mb_substr($q('near'), 0, 120),
             'lat' => $q('lat'), 'lon' => $q('lon'),
             'radius' => in_array((int) $q('radius'), TripPlanner::RADII, true) ? (int) $q('radius') : TripPlanner::DEFAULT_RADIUS,
-            'state' => array_key_exists(strtoupper($q('state')), Resort::STATE_NAMES) ? strtoupper($q('state')) : '',
+            'state' => array_key_exists(strtoupper($q('state')), Resort::SUBDIVISION_NAMES) ? strtoupper($q('state')) : '',
             'from' => in_array($q('from'), $dates, true) ? $q('from') : $dates[0],
             'to' => in_array($q('to'), $dates, true) ? $q('to') : $dates[min(2, count($dates) - 1)],
         ];
@@ -131,7 +132,7 @@ class Locations extends ComponentBase
         $plan = ['days' => $days, 'states' => $this->resortsByState(), 'query' => $query, 'area' => null, 'results' => [], 'error' => null];
 
         if ($query['state']) {
-            $area = ['state' => $query['state'], 'label' => Resort::STATE_NAMES[$query['state']]];
+            $area = ['state' => $query['state'], 'label' => Resort::SUBDIVISION_NAMES[$query['state']]];
         } elseif ($query['near'] !== '' || (is_numeric($query['lat']) && is_numeric($query['lon']))) {
             $place = AreaResolver::resolve($query['near'], is_numeric($query['lat']) ? (float) $query['lat'] : null, is_numeric($query['lon']) ? (float) $query['lon'] : null);
             if (isset($place['error'])) {

@@ -505,7 +505,7 @@
                 return lib.AutocompleteSuggestion.fetchAutocompleteSuggestions({
                     input: query,
                     sessionToken: sessionToken,
-                    includedRegionCodes: ['us']
+                    includedRegionCodes: ['us', 'ca']
                 });
             }).then(function (response) {
                 if (!response || mine !== seq) {
@@ -1274,7 +1274,7 @@
             // Without a result, frame the lower 48 whatever the card's size; fitPoints() narrows
             // it where it applies. (fitBounds finishes late, so it would undo a result's zoom.)
             if (!pin) {
-                map.fitBounds({ north: 49.5, south: 31, east: -67, west: -124.5 }, 8);
+                map.fitBounds({ north: 52, south: 31, east: -60, west: -124.5 }, 8); // lower 48 and southern Canada
                 fitPoints();
             }
 

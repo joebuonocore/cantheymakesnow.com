@@ -19,7 +19,7 @@ description = "Will it snow? result (WeatherData mode = snow): YES / MAYBE / NO 
         {% elseif sa.answer == 'maybe' %}
             No measurable snow in the next 3 days, but snow is possible {{ sa.day }}.
         {% else %}
-            No snow in NOAA's 7-day forecast for <strong>{{ result.place }}</strong>.
+            No snow in {{ result.sourceName ?? 'NOAA' }}'s 7-day forecast for <strong>{{ result.place }}</strong>.
         {% endif %}
     </p>
 
@@ -51,7 +51,7 @@ description = "Will it snow? result (WeatherData mode = snow): YES / MAYBE / NO 
 
     <p class="hero-answer__source">
         Forecast for {{ now.timeLabel }}
-        {% if result.updatedLabel %}&middot; NOAA grid updated {{ result.updatedLabel }}{% endif %}
-        &middot; new snow from NOAA's grid forecast{% if multi %} at the base{% endif %}, later days from its 7-day outlook
+        {% if result.updatedLabel %}&middot; {{ result.sourceName == 'Open-Meteo' ? 'Open-Meteo forecast checked' : 'NOAA grid updated' }} {{ result.updatedLabel }}{% endif %}
+        &middot; new snow from {{ result.sourceName ?? 'NOAA' }}'s forecast{% if multi %} at the base{% endif %}, later days from its 7-day outlook
     </p>
 </div>

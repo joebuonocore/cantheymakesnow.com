@@ -151,10 +151,10 @@ class SnowBoard
             ->value('time_zone') ?: 'America/New_York') : 'America/New_York';
         $local = $now->copy()->setTimezone($zone);
         // A region names itself ("Northeast ski resorts") rather than listing its states.
-        $where = ($label ?: ($codes ? Resort::statesName($codes) : 'US')) . ' ski resorts';
+        $where = ($label ?: ($codes ? Resort::statesName($codes) : 'US and Canadian')) . ' ski resorts';
         $making = count(array_filter($board['rows'], fn ($row) => in_array($row['tier'], ['ideal', 'great', 'marginal'], true)));
 
-        $text = 'As of ' . $local->format('g:i A T') . ' on ' . $local->format('M j, Y') . ", {$making} of the {$board['checked']} {$where} with a current NOAA forecast can make snow right now";
+        $text = 'As of ' . $local->format('g:i A T') . ' on ' . $local->format('M j, Y') . ", {$making} of the {$board['checked']} {$where} with a current forecast can make snow right now";
         $text .= $board['checked'] < $total ? " ({$total} tracked)." : '.';
         $snowy = array_slice(array_filter(self::rank($board['rows'], 48), fn ($row) => ($row['totals'][48] ?? 0) >= self::MIN_IN), 0, 3);
         if ($snowy) {

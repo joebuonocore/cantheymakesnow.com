@@ -17,7 +17,7 @@ class Resort extends Model
     public $rules = [
         'name' => 'required',
         'slug' => 'required|alpha_dash|unique:albrightlabs_cantheymakesnow_resorts',
-        'state' => 'required|size:2',
+        'state' => 'required|size:2',  // a US state or Canadian province code (SUBDIVISION_NAMES)
         'lat' => 'required|numeric|between:-90,90',
         'lon' => 'required|numeric|between:-180,180',
         'summit_lat' => 'nullable|numeric|between:-90,90|required_with:summit_lon',
@@ -55,8 +55,11 @@ class Resort extends Model
      */
     public function beforeValidate()
     {
+        if (!str_contains($this->rules['state'], 'in:')) {
+            $this->rules['state'] .= '|in:' . implode(',', array_keys(self::SUBDIVISION_NAMES));
+        }
         if (!str_contains($this->rules['slug'], 'not_in:')) {
-            $this->rules['slug'] .= '|not_in:' . implode(',', array_map([self::class, 'stateSlug'], array_keys(self::STATE_NAMES)));
+            $this->rules['slug'] .= '|not_in:' . implode(',', array_map([self::class, 'stateSlug'], array_keys(self::SUBDIVISION_NAMES)));
         }
     }
 
@@ -105,7 +108,7 @@ class Resort extends Model
 
     public function getStateNameAttribute(): string
     {
-        return self::STATE_NAMES[$this->state] ?? $this->state;
+        return self::SUBDIVISION_NAMES[$this->state] ?? $this->state;
     }
 
     /**
@@ -136,12 +139,12 @@ class Resort extends Model
      */
     public static function stateSlug(string $code): string
     {
-        return strtolower(str_replace(' ', '-', self::STATE_NAMES[$code] ?? $code));
+        return strtolower(str_replace(' ', '-', self::SUBDIVISION_NAMES[$code] ?? $code));
     }
 
     public static function stateCodeForSlug(string $slug): ?string
     {
-        foreach (array_keys(self::STATE_NAMES) as $code) {
+        foreach (array_keys(self::SUBDIVISION_NAMES) as $code) {
             if (self::stateSlug($code) === $slug) {
                 return $code;
             }
@@ -158,7 +161,7 @@ class Resort extends Model
      * Region pages (/resorts/northeast): the ski industry's usual regions.
      * 'label' (when set) is the form used before "ski resorts" in titles:
      * "Rocky Mountain ski resorts", while links say "Rocky Mountains".
-     * Every state in STATE_NAMES belongs to exactly one (a unit test guards
+     * Every state and province in SUBDIVISION_NAMES belongs to exactly one (a unit test guards
      * this, and that no slug clashes with a state or resort).
      */
     const REGIONS = [
@@ -168,6 +171,8 @@ class Resort extends Model
         'rocky-mountains' => ['name' => 'Rocky Mountains', 'label' => 'Rocky Mountain', 'where' => 'the Rocky Mountains', 'codes' => ['CO', 'ID', 'MT', 'NM', 'SD', 'UT', 'WY']],
         'pacific-northwest' => ['name' => 'Pacific Northwest', 'where' => 'the Pacific Northwest', 'codes' => ['AK', 'OR', 'WA']],
         'pacific-southwest' => ['name' => 'Pacific Southwest', 'where' => 'the Pacific Southwest', 'codes' => ['AZ', 'CA', 'NV']],
+        // One page for Canada to start; split east and west once there are enough resorts.
+        'canada' => ['name' => 'Canada', 'label' => 'Canadian', 'where' => 'Canada', 'codes' => ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'QC', 'SK', 'YT']],
     ];
 
     /** A region by its slug, with 'slug' added; null if there's none. */
@@ -283,11 +288,11 @@ class Resort extends Model
         $codes = [];
         foreach ($parts as $part) {
             $code = is_string($part) ? strtoupper(trim($part)) : '';
-            if (isset(self::STATE_NAMES[$code]) && !in_array($code, $codes, true)) {
+            if (isset(self::SUBDIVISION_NAMES[$code]) && !in_array($code, $codes, true)) {
                 $codes[] = $code;
             }
         }
-        usort($codes, fn ($a, $b) => strcmp(self::STATE_NAMES[$a], self::STATE_NAMES[$b]));
+        usort($codes, fn ($a, $b) => strcmp(self::SUBDIVISION_NAMES[$a], self::SUBDIVISION_NAMES[$b]));
         return array_slice($codes, 0, self::MAX_COMBINED_STATES);
     }
 
@@ -297,7 +302,7 @@ class Resort extends Model
      */
     public static function statesName(array $codes): string
     {
-        $names = array_map(fn ($code) => self::STATE_NAMES[$code] ?? $code, $codes);
+        $names = array_map(fn ($code) => self::SUBDIVISION_NAMES[$code] ?? $code, $codes);
         $last = array_pop($names);
         return $names ? implode(', ', $names) . " and {$last}" : (string) $last;
     }
@@ -320,4 +325,30 @@ class Resort extends Model
         'VA' => 'Virginia', 'VT' => 'Vermont', 'WA' => 'Washington', 'WI' => 'Wisconsin', 'WV' => 'West Virginia',
         'WY' => 'Wyoming',
     ];
+
+    /** Canadian provinces and territories with ski areas (Release C, 2026-12). */
+    const PROVINCE_NAMES = [
+        'AB' => 'Alberta', 'BC' => 'British Columbia', 'MB' => 'Manitoba', 'NB' => 'New Brunswick',
+        'NL' => 'Newfoundland and Labrador', 'NS' => 'Nova Scotia', 'ON' => 'Ontario', 'QC' => 'Quebec',
+        'SK' => 'Saskatchewan', 'YT' => 'Yukon',
+    ];
+
+    /**
+     * Every state and province a resort can be in: state pages, slugs and
+     * names work the same for both (/resorts/vermont, /resorts/quebec). No
+     * code is in both lists (a unit test guards this).
+     */
+    const SUBDIVISION_NAMES = self::STATE_NAMES + self::PROVINCE_NAMES;
+
+    /** 'CA' for a Canadian province code, otherwise 'US'. */
+    public static function countryOf(?string $code): string
+    {
+        return isset(self::PROVINCE_NAMES[$code]) ? 'CA' : 'US';
+    }
+
+    /** The resort's country, from its state or province. */
+    public function getCountryAttribute(): string
+    {
+        return self::countryOf($this->state);
+    }
 }

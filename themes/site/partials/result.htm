@@ -116,7 +116,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
                 <h2 class="section-title" id="resortAboutTitle">About this forecast</h2>
                 <p>
                     {{ r.name }} is a ski resort in {{ r.stateName }}{% if r.baseFt and r.summitFt %} with a base at {{ r.baseFt|number_format }} ft and a summit at {{ r.summitFt|number_format }} ft, {{ (r.summitFt - r.baseFt)|number_format }} ft of vertical{% endif %}.
-                    This page checks NOAA's hourly forecast {% if multi %}at the base and the summit{% else %}for the mountain{% endif %} every time you load it and works out the wet-bulb temperature, which is what decides whether snow guns can run.
+                    This page checks {{ result.sourceName ?? 'NOAA' }}'s hourly forecast {% if multi %}at the base and the summit{% else %}for the mountain{% endif %} every time you load it and works out the wet-bulb temperature, which is what decides whether snow guns can run.
                     Snowmakers can start below {{ (-2)|temp|raw }} wet-bulb, and make good snow below {{ (-4)|temp|raw }}. If you're skiing or snowboarding there this week, look for new snow and long snowmaking windows in the forecast above.
                 </p>
                 <p class="resort-about__all"><a href="{{ 'snowmaking-guide'|page }}">What temperature do resorts need to make snow? →</a></p>
@@ -149,16 +149,16 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
 
         <p class="hero-answer__source">
             Forecast for {{ now.timeLabel }}
-            {% if result.updatedLabel %}&middot; NOAA grid updated {{ result.updatedLabel }}{% endif %}
+            {% if result.updatedLabel %}&middot; {{ result.sourceName == 'Open-Meteo' ? 'Open-Meteo forecast checked' : 'NOAA grid updated' }} {{ result.updatedLabel }}{% endif %}
             {% if result.elevationFt and not multi %}&middot; grid elevation {{ result.elevationFt|number_format }} ft{% endif %}
         </p>
         {% if multi %}
             <p class="hero-answer__source">
-                Base: NOAA's forecast for the base area{% if zones.base.gridElevationFt %} (forecast grid elevation {{ zones.base.gridElevationFt|number_format }} ft){% endif %}.
+                Base: {{ result.sourceName ?? 'NOAA' }}'s forecast for the base area{% if zones.base.gridElevationFt %} (forecast {{ result.sourceName == 'Open-Meteo' ? 'elevation' : 'grid elevation' }} {{ zones.base.gridElevationFt|number_format }} ft){% endif %}.
                 {% if zones.summit.estimated %}
                     Summit: estimated from the base forecast with typical cooling by elevation; on calm, clear nights cold air can pool at the base instead.
                 {% else %}
-                    Summit: NOAA's forecast for the top of the mountain{% if zones.summit.gridElevationFt %} (forecast grid elevation {{ zones.summit.gridElevationFt|number_format }} ft){% endif %}.
+                    Summit: {{ result.sourceName ?? 'NOAA' }}'s forecast for the top of the mountain{% if zones.summit.gridElevationFt %} (forecast {{ result.sourceName == 'Open-Meteo' ? 'elevation' : 'grid elevation' }} {{ zones.summit.gridElevationFt|number_format }} ft){% endif %}.
                 {% endif %}
             </p>
         {% elseif result.resort and result.resort.baseFt %}

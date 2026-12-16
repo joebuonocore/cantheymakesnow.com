@@ -123,9 +123,9 @@ class Plugin extends PluginBase
             'functions' => [
                 // Site-wide card for pages without a lookup result (null if it can't be drawn).
                 'defaultShareImage' => fn () => ShareImage::available() ? url('share.png') : null,
-                // Every state with an enabled resort, by name, for the footer's state links.
+                // Every state and province with an enabled resort, by name, for the footer's links.
                 'resortStates' => fn () => Resort::isEnabled()->distinct()->pluck('state')
-                    ->map(fn ($code) => ['name' => Resort::STATE_NAMES[$code] ?? $code, 'url' => Resort::stateUrl($code)])
+                    ->map(fn ($code) => ['name' => Resort::SUBDIVISION_NAMES[$code] ?? $code, 'country' => Resort::countryOf($code), 'url' => Resort::stateUrl($code)])
                     ->sortBy('name')->values()->all(),
                 // Regions with an enabled resort (Resort::REGIONS), for the footer and directory.
                 'resortRegions' => fn () => Resort::activeRegions(),

@@ -3,7 +3,7 @@ layout = "default"
 title = "Home"
 description = "Home page"
 meta_title = "Can They Make Snow? Live Snowmaking Forecasts for US Ski Resorts"
-meta_description = "Can ski resorts make snow right now? Live wet-bulb checks from NOAA's hourly forecast for {resorts} US ski resorts at the base and summit, plus any town: when the next snowmaking window opens, new snow and powder alerts."
+meta_description = "Can ski resorts make snow right now? Live wet-bulb checks from NOAA's hourly forecast for {resorts} US and Canadian ski resorts at the base and summit, plus any town: when the next snowmaking window opens, new snow and powder alerts."
 
 [WeatherData]
 
@@ -26,7 +26,7 @@ function onStart()
     '@graph': [
         { '@type': 'WebSite', 'name': 'Can They Make Snow?', 'url': 'https://cantheymakesnow.com/' },
         { '@type': 'WebApplication', 'name': 'Can They Make Snow?', 'url': 'https://cantheymakesnow.com/', 'applicationCategory': 'WeatherApplication', 'operatingSystem': 'Any',
-          'description': 'Live snowmaking forecasts for US ski resorts: wet-bulb temperature at the base and summit from NOAA hourly forecasts.',
+          'description': 'Live snowmaking forecasts for US and Canadian ski resorts: wet-bulb temperature at the base and summit from NOAA (US) and Open-Meteo (Canada) hourly forecasts.',
           'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD' },
           'publisher': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' } }
     ]

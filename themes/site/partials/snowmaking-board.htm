@@ -21,5 +21,5 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
         <p class="snow-board__empty">No resort is forecast to be cold enough to make snow in the next 48 hours. <a href="{{ 'snow-forecast'|page }}">See where it's snowing</a>.</p>
     {% endif %}
 
-    {% if board.updatedLabel %}<p class="snow-board__meta">From NOAA forecasts for {{ board.checked }} resorts, updated {{ board.updatedLabel }}. Look up a resort and tap {% partial 'icon' name='bell' %}Get alerts to hear when its next window opens.</p>{% endif %}
+    {% if board.updatedLabel %}<p class="snow-board__meta">From NOAA and Open-Meteo forecasts for {{ board.checked }} resorts, updated {{ board.updatedLabel }}. Look up a resort and tap {% partial 'icon' name='bell' %}Get alerts to hear when its next window opens.</p>{% endif %}
 </section>

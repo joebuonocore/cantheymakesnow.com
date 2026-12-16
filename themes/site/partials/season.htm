@@ -89,7 +89,7 @@ description = "A resort's season so far (SeasonHistory::forResort): totals, seas
                 </table>
             </div>
         </details>
-        <p class="snowfall__none">Hours when the base or summit was cold enough to make snow, by NOAA's closest-to-real-time forecast for each hour, logged since {{ s.since|date('M j, Y') }}. Weeks run Monday to Sunday, so the latest one may not be finished. Weeks with gaps in the log count fewer hours. <a href="{{ 'season'|page }}">Compare every resort this season →</a></p>
+        <p class="snowfall__none">Hours when the base or summit was cold enough to make snow, by the closest-to-real-time forecast for each hour, logged since {{ s.since|date('M j, Y') }}. Weeks run Monday to Sunday, so the latest one may not be finished. Weeks with gaps in the log count fewer hours. <a href="{{ 'season'|page }}">Compare every resort this season →</a></p>
     {% else %}
         <p class="snowfall__none">We started logging every resort's hourly forecast on {{ s.since|date('M j, Y') }}. This fills in as the season goes.</p>
     {% endif %}

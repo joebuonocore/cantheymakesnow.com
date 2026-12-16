@@ -102,7 +102,8 @@ class RefreshResorts extends Command
 
         $seconds = round(microtime(true) - $started);
         $summary = ($this->option('priority') ? 'Priority pass: refreshed ' : 'Refreshed ')
-            . "{$refreshed} resorts ({$noaa->downloads} new NOAA forecasts, {$noaa->notModified} unchanged), {$errors} errors"
+            . "{$refreshed} resorts ({$noaa->downloads} new NOAA forecasts, {$noaa->notModified} unchanged"
+            . ($report->openMeteo()->cost ? ", Open-Meteo forecasts cost " . round($report->openMeteo()->cost, 1) : '') . "), {$errors} errors"
             . ($outlooks ? ", {$outlooks['count']} snow outlooks (Open-Meteo cost {$outlooks['cost']})" : '')
             . ", {$seconds}s";
         $this->info($summary);
@@ -127,8 +128,8 @@ class RefreshResorts extends Command
             if ($i > 0) {
                 usleep(self::PAUSE_MICROSECONDS);
             }
-            $elevationM = $resort->base_elev_ft ? $resort->base_elev_ft / 3.28084 : null;
-            $days = $outlook->fetch((float) $resort->lat, (float) $resort->lon, $elevationM);
+            // At the lodge point's terrain height, like the forecast itself.
+            $days = $outlook->fetch((float) $resort->lat, (float) $resort->lon, null);
             if (!$days) {
                 continue;
             }

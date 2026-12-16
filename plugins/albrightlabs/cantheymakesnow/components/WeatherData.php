@@ -197,7 +197,7 @@ class WeatherData extends ComponentBase
         // Only states that have resorts get a table (a region may list others).
         $withResorts = Resort::isEnabled()->whereIn('state', $codes)->distinct()->pluck('state')->all();
         $codes = array_values(array_filter($codes, fn ($c) => in_array($c, $withResorts, true)));
-        usort($codes, fn ($a, $b) => strcmp(Resort::STATE_NAMES[$a] ?? $a, Resort::STATE_NAMES[$b] ?? $b));
+        usort($codes, fn ($a, $b) => strcmp(Resort::SUBDIVISION_NAMES[$a] ?? $a, Resort::SUBDIVISION_NAMES[$b] ?? $b));
         $count = $codes ? Resort::isEnabled()->whereIn('state', $codes)->count() : 0;
         if (!$count) {
             $this->controller->setStatusCode(404);
@@ -216,9 +216,11 @@ class WeatherData extends ComponentBase
         $this->page['statePage'] = [
             'code' => $code, 'codes' => $codes, 'multi' => $multi, 'name' => $name, 'label' => $label, 'url' => $url, 'count' => $count,
             'where' => $region ? $region['where'] : $name,
+            // NOAA for US states, Open-Meteo for Canadian provinces, both when mixed.
+            'sourceName' => implode(' and ', array_unique(array_map(fn ($c) => Resort::countryOf($c) === 'CA' ? 'Open-Meteo' : 'NOAA', $codes))),
             'region' => $region ? $region['slug'] : null,
             'parent' => $parent,
-            'states' => array_map(fn ($c) => ['code' => $c, 'name' => Resort::STATE_NAMES[$c], 'url' => Resort::stateUrl($c)], $codes),
+            'states' => array_map(fn ($c) => ['code' => $c, 'name' => Resort::SUBDIVISION_NAMES[$c], 'url' => Resort::stateUrl($c)], $codes),
         ];
         if ($region) {
             $this->page['canonicalUrl'] = 'https://cantheymakesnow.com/resorts/' . $region['slug'];
@@ -236,7 +238,7 @@ class WeatherData extends ComponentBase
         }
         $last = array_pop($names);
         $listed = $names ? implode(', ', $names) . " and {$last}" : $last;
-        $this->page->meta_description = "{$label} ski resort snow report and forecast for {$listed}: which can make snow right now, snowmaking hours and new snow over the next 48 hours, live from NOAA.";
+        $this->page->meta_description = "{$label} ski resort snow report and forecast for {$listed}: which can make snow right now, snowmaking hours and new snow over the next 48 hours, live from " . implode(' and ', array_unique(array_map(fn ($c) => Resort::countryOf($c) === 'CA' ? 'Open-Meteo' : 'NOAA', $codes))) . ".";
 
         if ($multi && !$region) {
             return;
@@ -278,7 +280,7 @@ class WeatherData extends ComponentBase
                     '@type' => 'SkiResort',
                     'name' => $r['name'],
                     'url' => $r['url'],
-                    'address' => ['@type' => 'PostalAddress', 'addressRegion' => $r['state'], 'addressCountry' => 'US'],
+                    'address' => ['@type' => 'PostalAddress', 'addressRegion' => $r['state'], 'addressCountry' => $r['country'] ?? 'US'],
                     'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $result['pinLat'], 'longitude' => $result['pinLon']],
                 ],
                 [

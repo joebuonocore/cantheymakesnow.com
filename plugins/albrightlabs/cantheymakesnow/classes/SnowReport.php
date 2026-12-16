@@ -32,17 +32,37 @@ class SnowReport
         'not_found' => "We couldn't find that location. Try a different city and state.",
         'over_limit' => 'Too many lookups right now. Please try again in a moment.',
         'rate_limited' => "You're checking a lot of places quickly. Please wait a minute and try again.",
-        'outside_us' => 'NOAA forecasts only cover the US and its territories, so we can\'t check that location.',
-        'weather_unavailable' => "We couldn't load NOAA weather data for that location. Please try again shortly.",
+        'outside_us' => "We forecast the US and Canada so far, so we can't check that location yet.",
+        'weather_unavailable' => "We couldn't load the weather forecast for that location. Please try again shortly.",
     ];
 
     protected WeatherService $weather;
     protected NoaaClient $noaa;
 
-    public function __construct(?WeatherService $weather = null, ?NoaaClient $noaa = null)
+    /** Canada (and later other countries): Open-Meteo, reshaped to NOAA's format. */
+    protected OpenMeteoForecast $openMeteo;
+
+    public function __construct(?WeatherService $weather = null, ?NoaaClient $noaa = null, ?OpenMeteoForecast $openMeteo = null)
     {
         $this->weather = $weather ?: new WeatherService();
         $this->noaa = $noaa ?: new NoaaClient();
+        // Jobs pass a NoaaClient that never serves old data; Open-Meteo follows the same rule.
+        $this->openMeteo = $openMeteo ?: new OpenMeteoForecast($noaa === null);
+    }
+
+    /** The Open-Meteo client in use, for jobs that log its cost. */
+    public function openMeteo(): OpenMeteoForecast
+    {
+        return $this->openMeteo;
+    }
+
+    /** Roughly Canada: a point NOAA doesn't cover inside this box is forecast by Open-Meteo. */
+    const CANADA_BOX = ['south' => 41.6, 'north' => 83.2, 'west' => -141.1, 'east' => -52.5];
+
+    public static function inCanadaBox(float $lat, float $lon): bool
+    {
+        $b = self::CANADA_BOX;
+        return $lat >= $b['south'] && $lat <= $b['north'] && $lon >= $b['west'] && $lon <= $b['east'];
     }
 
     /**
@@ -71,9 +91,12 @@ class SnowReport
             $resort = $this->matchResortName($address);
         }
 
+        $source = null;
+        $label = null;
         if ($resort) {
             [$lat, $lon] = [$resort->lat, $resort->lon];
             $query = ['resort' => $resort->slug];
+            $source = ($resort->country ?? 'US') === 'US' ? null : 'openmeteo';
         } elseif ($address) {
             $geocode = $this->geocode($address);
             if (isset($geocode['error'])) {
@@ -81,6 +104,10 @@ class SnowReport
             }
             [$lat, $lon] = [$geocode['lat'], $geocode['lon']];
             $query = ['address' => $address];
+            if (($geocode['country'] ?? 'US') === 'CA') {
+                $source = 'openmeteo';
+                $label = $geocode['label'] ?? null;
+            }
         } else {
             if (!$this->isValidCoordinate($lat, $lon)) {
                 return ['error' => 'bad_coords'];
@@ -94,9 +121,14 @@ class SnowReport
             $query = ['lat' => $lat, 'lon' => $lon];
         }
 
-        $result = $this->build((float) $lat, (float) $lon, (bool) $resort);
+        // Forecast at the lodge point's own terrain height, as NOAA's grid does for
+        // US resorts; the published base elevation is shown, not forecast at.
+        $result = $this->build((float) $lat, (float) $lon, (bool) $resort, $source);
         if (isset($result['error'])) {
             return $result;
+        }
+        if ($label) {
+            $result['place'] = $label;
         }
 
         if ($resort) {
@@ -105,6 +137,7 @@ class SnowReport
                 'slug' => $resort->slug,
                 'name' => $resort->name,
                 'state' => $resort->state,
+                'country' => $resort->country,
                 'stateName' => $resort->state_name,
                 'stateUrl' => $resort->state_url,
                 // The region hub above the state (/resorts/northeast), for the breadcrumb.
@@ -140,7 +173,9 @@ class SnowReport
             unset($result['zones'][$key]['seriesLong']);
         }
 
-        $result['degraded'] = $this->noaa->degraded;
+        $result['degraded'] = $result['source'] === 'openmeteo' ? $this->openMeteo->degraded : $this->noaa->degraded;
+        // Named on the page: NOAA (US) or Open-Meteo (Canada).
+        $result['sourceName'] = $result['source'] === 'openmeteo' ? 'Open-Meteo' : 'NOAA';
         $result['query'] = $query;
         $result['shareUrl'] = $resort ? $resort->url : rtrim(url('/'), '/') . '/?' . http_build_query($query);
 
@@ -198,8 +233,11 @@ class SnowReport
      * ['error' => code] or the grid ids, properties, time zone and the
      * 48-hour series.
      */
-    protected function gridForecast(float $lat, float $lon, Carbon $now, bool $precise = false): array
+    protected function gridForecast(float $lat, float $lon, Carbon $now, bool $precise = false, ?string $source = null, ?float $elevationM = null): array
     {
+        if ($source === 'openmeteo') {
+            return $this->openMeteoForecast($lat, $lon, $now, $elevationM);
+        }
         // Resort points (a fixed, cached set) use 4 decimals: rounding to 2
         // can shift a summit ~1 km into a lower grid cell. PHP prints these
         // floats without trailing zeros, so NOAA doesn't redirect them.
@@ -207,6 +245,10 @@ class SnowReport
             ? $this->noaa->points(round($lat, 4), round($lon, 4))
             : $this->noaa->points($this->weather->customRound($lat), $this->weather->customRound($lon));
         if (!$points['ok']) {
+            // Outside NOAA's coverage but in Canada (a map click or coordinates): Open-Meteo.
+            if ($points['error'] === 'not_found' && self::inCanadaBox($lat, $lon)) {
+                return $this->openMeteoForecast($lat, $lon, $now, $elevationM);
+            }
             return ['error' => $points['error'] === 'not_found' ? 'outside_us' : 'weather_unavailable'];
         }
 
@@ -259,6 +301,39 @@ class SnowReport
             'elevationFt' => $elevationM !== null ? (int) round($elevationM * 3.28084) : null,
             'series' => $series,
             'seriesLong' => $seriesLong,
+            'source' => 'noaa',
+        ];
+    }
+
+    /**
+     * gridForecast() from Open-Meteo: the same keys, with its forecast at the
+     * given elevation (a resort's base or summit) reshaped to NOAA's format.
+     */
+    protected function openMeteoForecast(float $lat, float $lon, Carbon $now, ?float $elevationM): array
+    {
+        $grid = $this->openMeteo->grid($lat, $lon, $elevationM);
+        if (!$grid['ok']) {
+            return ['error' => 'weather_unavailable'];
+        }
+        $gridProps = $grid['data']['properties'];
+        $gridM = $gridProps['elevation']['value'] ?? $elevationM;
+        $make = fn (int $hours) => $this->weather->hourlySeries($gridProps['temperature']['values'], $gridProps['relativeHumidity']['values'], 'wmoUnit:degC', $now, $hours, $gridM);
+        $series = $make(self::FORECAST_HOURS);
+        if (!$series) {
+            return ['error' => 'weather_unavailable'];
+        }
+        return [
+            'props' => [],
+            'gridId' => null, 'gridX' => null, 'gridY' => null,
+            // Its own "cell" per point and elevation, so a summit gets its own forecast.
+            'grid' => 'om:' . round($lat, 3) . ',' . round($lon, 3) . '@' . round((float) $gridM),
+            'gridProps' => $gridProps,
+            'periods' => $grid['data']['periods'],
+            'timeZone' => $grid['data']['timeZone'],
+            'elevationFt' => $gridM !== null ? (int) round($gridM * 3.28084) : null,
+            'series' => $series,
+            'seriesLong' => $make(self::DAILY_HOURS),
+            'source' => 'openmeteo',
         ];
     }
 
@@ -307,7 +382,9 @@ class SnowReport
         $summitFt = $resort->summit_elev_ft;
         $summit = null;
         if ($resort->summit_lat !== null && $resort->summit_lon !== null) {
-            $forecast = $this->gridForecast((float) $resort->summit_lat, (float) $resort->summit_lon, $now, true);
+            $source = ($result['source'] ?? 'noaa') === 'openmeteo' ? 'openmeteo' : null;
+            // The top-of-lift point's terrain height, like NOAA's summit grid cell.
+            $forecast = $this->gridForecast((float) $resort->summit_lat, (float) $resort->summit_lon, $now, true, $source);
             if (!isset($forecast['error']) && $forecast['grid'] !== $result['grid']) {
                 $summit = $this->zoneFromSeries($forecast['series'], $forecast['timeZone'], (float) $resort->summit_lat, (float) $resort->summit_lon, $now)
                     + ['gridElevationFt' => $forecast['elevationFt'], 'estimated' => false, 'seriesLong' => $forecast['seriesLong']];
@@ -330,10 +407,10 @@ class SnowReport
      * Fetch NOAA data for a point and assemble everything the result view needs.
      * Returns the result array or ['error' => code].
      */
-    public function build(float $lat, float $lon, bool $precise = false): array
+    public function build(float $lat, float $lon, bool $precise = false, ?string $source = null, ?float $elevationM = null): array
     {
         $now = Carbon::now('UTC');
-        $forecast = $this->gridForecast($lat, $lon, $now, $precise);
+        $forecast = $this->gridForecast($lat, $lon, $now, $precise, $source, $elevationM);
         if (isset($forecast['error'])) {
             return $forecast;
         }
@@ -365,10 +442,12 @@ class SnowReport
             'snowHourlyIn' => array_map(fn ($mm) => $mm / WeatherService::MM_PER_INCH, $this->weather->snowfallHourly($gridProps['snowfallAmount']['values'] ?? [], $gridProps['snowfallAmount']['uom'] ?? null)),
             'elevationFt' => $forecast['elevationFt'],
             'updatedLabel' => $updated ? $updated->setTimezone($timeZone)->format('g:i A') : null,
-            'observation' => $this->observation($gridId, $gridX, $gridY, $timeZone, $now),
+            // Open-Meteo has no stations, and its daily forecast is reshaped into NOAA's periods.
+            'observation' => $gridId ? $this->observation($gridId, $gridX, $gridY, $timeZone, $now) : null,
             'conditions' => $this->weather->conditionsAt($gridProps, $now) + ['night' => $this->isNight($now, $lat, $lon)],
             'snow' => $this->snowForecast($gridProps, $now, $timeZone, $lat, $lon),
-            'outlook' => $this->outlook($gridId, $gridX, $gridY),
+            'outlook' => $gridId ? $this->outlook($gridId, $gridX, $gridY) : $this->weather->parseOutlook(['properties' => ['periods' => $forecast['periods'] ?? []]]),
+            'source' => $forecast['source'],
         ] + $zone;
     }
 
@@ -481,15 +560,16 @@ class SnowReport
 
     public function snowMetaDescription(array $result): string
     {
+        $src = $result['sourceName'] ?? 'NOAA';
         $snow = $result['snowAnswer'];
         if ($snow['answer'] === 'yes') {
             $amount = Units::snow($snow['totalIn'], 'f') . ' (' . Units::snow($snow['totalIn'], 'c') . ')';
-            return "{$result['place']}: {$amount} of new snow in NOAA's forecast for the next 72 hours." . ($snow['when'] ? " Heaviest: {$snow['when']}." : '');
+            return "{$result['place']}: {$amount} of new snow in {$src}'s forecast for the next 72 hours." . ($snow['when'] ? " Heaviest: {$snow['when']}." : '');
         }
         if ($snow['answer'] === 'maybe') {
-            return "{$result['place']}: no measurable snow in the next 3 days, but snow is possible {$snow['day']} in NOAA's 7-day forecast.";
+            return "{$result['place']}: no measurable snow in the next 3 days, but snow is possible {$snow['day']} in {$src}'s 7-day forecast.";
         }
-        return "{$result['place']}: no snow in NOAA's 7-day forecast.";
+        return "{$result['place']}: no snow in {$src}'s 7-day forecast.";
     }
 
     /**
@@ -536,6 +616,7 @@ class SnowReport
      */
     protected function resortMetaDescription(array $result): string
     {
+        $src = $result['sourceName'] ?? 'NOAA';
         $r = $result['resort'];
         $snow = $result['snow']['totals'][48] ?? null;
         $hours = $this->weather->snowmakingStats($result['zones'] ?? ['here' => $result])['hours'];
@@ -544,7 +625,7 @@ class SnowReport
             $parts[] = ($snow >= 0.1 ? Units::snow($snow, 'f') . ' (' . Units::snow($snow, 'c') . ')' : 'no') . ' new snow';
         }
         $parts[] = $hours ? "{$hours} hours of snowmaking weather" : 'too warm to make snow';
-        return "{$r['name']}, {$r['state']} snow report, forecast and conditions: base and summit temperatures, snowmaking hours, new snow and a 7-day outlook, live from NOAA. "
+        return "{$r['name']}, {$r['state']} snow report, forecast and conditions: base and summit temperatures, snowmaking hours, new snow and a 7-day outlook, live from {$src}. "
             . 'Next 48 hours: ' . implode(', ', $parts) . '.';
     }
 
@@ -558,6 +639,7 @@ class SnowReport
      */
     public function resortFaq(array $result, ?Carbon $now = null): array
     {
+        $src = $result['sourceName'] ?? 'NOAA';
         if (empty($result['resort'])) {
             return [];
         }
@@ -588,9 +670,9 @@ class SnowReport
         $faq[] = [
             'q' => "When can {$name} make snow next?",
             'a' => ($stats['hours']
-                ? "NOAA's hourly forecast has {$stats['hours']} hours of snowmaking weather at {$name} in the next 48 hours"
+                ? "{$src}'s hourly forecast has {$stats['hours']} hours of snowmaking weather at {$name} in the next 48 hours"
                     . ($stats['greatHours'] ? ", including {$stats['greatHours']} great hours with a wet-bulb below " . $temp(-4.0) : '') . '. '
-                : "NOAA's hourly forecast has no snowmaking weather at {$name} in the next 48 hours. ")
+                : "{$src}'s hourly forecast has no snowmaking weather at {$name} in the next 48 hours. ")
                 . ($stats['hours'] && $window ? $window . ' ' : '') . "({$asOf}.)",
         ];
 
@@ -606,9 +688,9 @@ class SnowReport
             $faq[] = [
                 'q' => "How much new snow is {$name} getting?",
                 'a' => (max(array_map('floatval', $totals)) >= 0.1
-                    ? "NOAA forecasts " . implode(', ', $parts) . " at {$name}'s base."
+                    ? "{$src} forecasts " . implode(', ', $parts) . " at {$name}'s base."
                         . ($storm && $storm['totalIn'] >= 1 ? ' The biggest storm brings ' . $snowText((float) $storm['totalIn']) . ", starting {$storm['startLabel']}." : '')
-                    : "NOAA forecasts no measurable new snow at {$name} in the next 72 hours.")
+                    : "{$src} forecasts no measurable new snow at {$name} in the next 72 hours.")
                     . " ({$asOf}.)",
             ];
         }
@@ -627,6 +709,22 @@ class SnowReport
      * Geocode a free-text address via Google Maps.
      * Returns ['lat' => float, 'lon' => float] or ['error' => code].
      */
+    /** "Banff, AB" from a Google geocoding result (locality and province or state), or null. */
+    protected function placeLabel(array $result): ?string
+    {
+        $city = $region = null;
+        foreach ($result['address_components'] ?? [] as $component) {
+            $types = $component['types'] ?? [];
+            if (!$city && (in_array('locality', $types, true) || in_array('postal_town', $types, true))) {
+                $city = $component['long_name'] ?? null;
+            }
+            if (in_array('administrative_area_level_1', $types, true)) {
+                $region = $component['short_name'] ?? null;
+            }
+        }
+        return $city && $region ? "{$city}, {$region}" : null;
+    }
+
     public function geocode(string $address): array
     {
         $cacheKey = 'geocode:' . md5(strtolower($address));
@@ -671,9 +769,9 @@ class SnowReport
                     $country = $component['short_name'] ?? null;
                 }
             }
-            $geocoded = $country && !$this->weather->isNoaaCountry($country)
+            $geocoded = $country && !$this->weather->isNoaaCountry($country) && $country !== 'CA'
                 ? ['error' => 'outside_us']
-                : ['lat' => (float) $first['geometry']['location']['lat'], 'lon' => (float) $first['geometry']['location']['lng']];
+                : ['lat' => (float) $first['geometry']['location']['lat'], 'lon' => (float) $first['geometry']['location']['lng'], 'country' => $country ?: 'US', 'label' => $this->placeLabel($first)];
             Cache::put($cacheKey, $geocoded, self::CACHE_TTL_GEOCODE);
             return $geocoded;
         }

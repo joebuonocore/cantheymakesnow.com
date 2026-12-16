@@ -1502,3 +1502,6 @@ html.ios-app { scroll-padding-top: 60px; }
 .snow-outlook__day strong { grid-area: amount; text-align: right; font-size: 0.9rem; white-space: nowrap; }
 .snow-outlook__day.is-snowy strong { color: var(--new-snow, inherit); }
 .snow-outlook__split { grid-area: split; font-style: normal; font-size: 0.78rem; color: var(--text-muted); }
+
+/* The directory's state list: Canadian provinces after a label. */
+.directory__country { color: var(--text-muted); font-size: 0.9em; margin-left: 0.5rem; }

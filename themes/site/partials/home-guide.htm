@@ -50,7 +50,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
 
     <section aria-labelledby="homeResortsTitle">
         <div class="home__head">
-            <h2 id="homeResortsTitle">Snowmaking forecasts for US ski resorts</h2>
+            <h2 id="homeResortsTitle">Snowmaking forecasts for US and Canadian ski resorts</h2>
             <a href="{{ 'resorts'|page }}">See all ski resorts by state →</a>
         </div>
         <p class="home__intro">YES or NO is whether they can make snow right now. Pick a resort for its live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook.</p>
@@ -84,14 +84,14 @@ description = "Home page sections: the resorts with the most new snow and snowma
     <p>
         Air usually gets colder with height, so the summit can often make snow before the base. On calm, clear nights it can flip:
         cold air drains into the valleys and the base ends up colder than the top. That's why resorts are checked at both, each
-        with NOAA's forecast for its own elevation.
+        with a forecast for its own elevation.
     </p>
 
     </div>
     <div>
     <h2>Where the numbers come from</h2>
     <p>
-        Forecasts come from the National Weather Service (NOAA) hourly grid forecast, updated through the day. The wet-bulb
+        Forecasts come from the National Weather Service (NOAA) hourly grid forecast in the US and from Open-Meteo's weather models in Canada, updated through the day. The wet-bulb
         temperature is calculated for every hour of the next two days, and the 7-day outlook and snowfall totals come from the
         same forecast. You can also <a href="{{ 'alerts'|page }}">get an email</a> when a resort can make snow or a powder day is coming.
     </p>

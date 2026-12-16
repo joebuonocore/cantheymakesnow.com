@@ -14,7 +14,7 @@ description = "7-day outlook from NOAA's day/night forecast. Each day: its name,
 {% macro tone(c) %}{{ c < -7 ? '#1c5cab' : (c < -2 ? '#3987e5' : (c < 2 ? '#86b6ef' : (c < 8 ? '#a9a8a1' : (c < 15 ? '#d9b45a' : '#e08a3c')))) }}{% endmacro %}
 {% import _self as m %}
 <section class="outlook" aria-labelledby="outlookTitle">
-    <h2 class="section-title" id="outlookTitle">7-day outlook <span>NOAA forecast</span></h2>
+    <h2 class="section-title" id="outlookTitle">7-day outlook <span>{{ result.sourceName ?? 'NOAA' }} forecast</span></h2>
     <ol class="outlook__days">
         {% for day in outlook %}
             {% set daily = result.daily|filter(d => d.date == day.date)|first %}
@@ -50,7 +50,7 @@ description = "7-day outlook from NOAA's day/night forecast. Each day: its name,
                         <span>New snow</span>
                         {# Solid up to the low end of the range, lighter up to the high end. #}
                         <span class="outlook__meter" aria-hidden="true">{% if day.snow and day.snow.hi > 0 %}<i class="is-range" style="width: max(6px, {{ (day.snow.hi / snowMax * 100)|round(1) }}%)"></i>{% if day.snow.lo > 0 %}<i style="width: max(6px, {{ (day.snow.lo / snowMax * 100)|round(1) }}%)"></i>{% endif %}{% endif %}</span>
-                        <strong>{% if day.snow and day.snow.hi > 0 %}{{ day.snow|snowRange|raw }}{% elseif day.snowWord and day.precipPct %}<span class="outlook__chance" title="No snow amount from NOAA this far out; {{ day.precipPct }}% chance of precipitation, and its forecast mentions snow">{{ day.precipPct }}% chance</span>{% else %}{{ m.none() }}{% endif %}</strong>
+                        <strong>{% if day.snow and day.snow.hi > 0 %}{{ day.snow|snowRange|raw }}{% elseif day.snowWord and day.precipPct %}<span class="outlook__chance" title="No snow amount from {{ result.sourceName ?? 'NOAA' }} this far out; {{ day.precipPct }}% chance of precipitation, and its forecast mentions snow">{{ day.precipPct }}% chance</span>{% else %}{{ m.none() }}{% endif %}</strong>
                     </div>
                 </div>
             </li>

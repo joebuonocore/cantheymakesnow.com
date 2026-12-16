@@ -3,7 +3,7 @@ description = "Snow outlook past NOAA's snow amounts (about 3 days) to day 10: e
 {% set scale = max(snowOutlook|map(d => d.high)|merge([6])) %}
 <section class="list-card snow-outlook" aria-labelledby="snowOutlookTitle">
     <h2 class="section-title" id="snowOutlookTitle">Snow outlook <span>through {{ (snowOutlook|last).date|date('D M j') }} · weather models</span></h2>
-    <p class="snow-outlook__note">Past NOAA's snow amounts, so less certain. Each bar is the range of new snow across three weather models (GFS, ECMWF and Canada's GEM) at the base elevation, with a tick at the middle one.</p>
+    <p class="snow-outlook__note">Past {{ result.sourceName ?? 'NOAA' }}'s snow amounts, so less certain. Each bar is the range of new snow across three weather models (GFS, ECMWF and Canada's GEM) at the base, with a tick at the middle one.</p>
     <ol class="snow-outlook__days">
         {% for day in snowOutlook %}
             <li class="snow-outlook__day{{ day.median >= 1 ? ' is-snowy' }}">
@@ -20,5 +20,5 @@ description = "Snow outlook past NOAA's snow amounts (about 3 days) to day 10: e
             </li>
         {% endfor %}
     </ol>
-    <p class="snow-board__meta">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a> (CC BY 4.0). The first days come from NOAA's forecast above.</p>
+    <p class="snow-board__meta">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a> (CC BY 4.0). The first days come from {{ result.sourceName ?? 'NOAA' }}'s forecast above.</p>
 </section>
