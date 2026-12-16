@@ -8,7 +8,7 @@ description = "Combine states: a form that opens /resorts?states=NY,VT (several 
             <legend class="visually-hidden">Pick two or more states</legend>
             <div class="states-picker__list">
                 {% for group in groups %}
-                    <label class="states-picker__state">
+                    <label class="states-picker__state" data-cc="{{ group.country|lower }}"{% if group.code in (picked ?? []) %} data-cc-keep{% endif %}>
                         <input type="checkbox" name="states[]" value="{{ group.code }}"{% if group.code in (picked ?? []) %} checked{% endif %}>
                         {{ group.name }}
                     </label>

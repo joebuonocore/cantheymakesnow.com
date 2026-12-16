@@ -170,13 +170,17 @@ class SeasonHistory
      * ['days' => [date, label, resorts, making, pct], 'latest' => the last
      * day plus its top resort (name, state, url, smHours), or null].
      */
-    public static function index(?Carbon $now = null): array
+    public static function index(?Carbon $now = null, string|array|null $state = null): array
     {
         $now = $now ?: Carbon::now('UTC');
-        return Cache::remember(self::cacheKey('index'), self::CACHE_SECONDS, function () use ($now) {
+        $key = $state ? 'index:' . implode(',', (array) $state) : 'index';
+        return Cache::remember(self::cacheKey($key), self::CACHE_SECONDS, function () use ($now, $state) {
             $yesterday = $now->copy()->setTimezone('America/New_York')->subDay()->toDateString();
+            // One country's index (the country switch): only its resorts' days.
+            $ids = $state ? SnowBoard::inStates(Resort::query(), $state)->pluck('id')->all() : null;
             $days = DB::table(self::DAYS_TABLE)
                 ->selectRaw('date, COUNT(*) AS resorts, SUM(CASE WHEN sm_hours > 0 THEN 1 ELSE 0 END) AS making')
+                ->when($ids !== null, fn ($q) => $q->whereIn('resort_id', $ids ?: [0]))
                 ->where('hours_logged', '>=', self::INDEX_MIN_HOURS)
                 ->whereBetween('date', [max(self::LOG_STARTED, self::seasonStart($now)->toDateString()), $yesterday])
                 ->groupBy('date')
@@ -195,6 +199,7 @@ class SeasonHistory
                 $top = DB::table(self::DAYS_TABLE . ' as d')
                     ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 'd.resort_id')
                     ->where('d.date', $latest['date'])->where('r.is_enabled', true)
+                    ->when($ids !== null, fn ($q) => $q->whereIn('r.id', $ids ?: [0]))
                     ->orderByDesc('d.sm_hours')->orderByDesc('d.great_hours')->orderBy('r.name')
                     ->first(['r.name', 'r.state', 'r.slug', 'd.sm_hours']);
                 $latest['top'] = $top && $top->sm_hours > 0

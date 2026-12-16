@@ -26,14 +26,27 @@ class ResortHistory
     public static function record(int $resortId, array $result, ?Carbon $now = null): void
     {
         $now = $now ?: Carbon::now('UTC');
-        ResortHour::logFrom($resortId, $result, $now);
+        self::retryOnDeadlock(fn () => ResortHour::logFrom($resortId, $result, $now));
 
         if ($row = self::observationRow($resortId, $result)) {
-            DB::table(self::OBSERVATIONS)->upsert([$row + ['created_at' => $now, 'updated_at' => $now]], ['resort_id', 'observed_at'], ['updated_at']);
+            self::retryOnDeadlock(fn () => DB::table(self::OBSERVATIONS)->upsert([$row + ['created_at' => $now, 'updated_at' => $now]], ['resort_id', 'observed_at'], ['updated_at']));
         }
         if ($rows = self::snapshotRows($resortId, $result, $now)) {
-            DB::table(self::SNAPSHOTS)->insertOrIgnore(array_map(fn ($r) => $r + ['created_at' => $now], $rows));
+            self::retryOnDeadlock(fn () => DB::table(self::SNAPSHOTS)->insertOrIgnore(array_map(fn ($r) => $r + ['created_at' => $now], $rows)));
         }
+    }
+
+    /**
+     * The refresh, the priority pass and visitors' lookups can write the same
+     * resort's hours at once; MySQL then picks one write to abort (deadlock,
+     * SQLSTATE 40001). Run it again, up to three times, a moment later.
+     */
+    public static function retryOnDeadlock(callable $write): void
+    {
+        retry(3, $write, fn (int $attempt) => 100 * $attempt + random_int(0, 100), function ($e) {
+            return $e instanceof \Illuminate\Database\QueryException
+                && ($e->getCode() === '40001' || str_contains($e->getMessage(), 'Deadlock found'));
+        });
     }
 
     /**

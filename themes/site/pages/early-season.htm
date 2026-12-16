@@ -8,6 +8,8 @@ meta_description = "Which US and Canadian ski resorts have had the most snowmaki
 [Locations]
 ==
 {% set rows = Locations.seasonWatch() %}
+{# Chips: US states A–Z, then Canadian provinces after a label (the country switch hides the other country's). #}
+{% set caCodes = Locations.countryCodes('CA') %}
 {% set states = Locations.resortsByState()|map(g => g.code)|sort %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
@@ -17,8 +19,11 @@ meta_description = "Which US and Canadian ski resorts have had the most snowmaki
 
             <div class="watch-filter" role="group" aria-label="Show resorts in these states (pick one or more)">
                 <button type="button" class="saved__chip" data-state="" aria-pressed="true">All states</button>
-                {% for code in states %}<button type="button" class="saved__chip" data-state="{{ code }}" aria-pressed="false">{{ code }}</button>{% endfor %}
+                {% for code in states %}{% if code not in caCodes %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="us" aria-pressed="false">{{ code }}</button>{% endif %}{% endfor %}
+                {% set provinces = states|filter(c => c in caCodes) %}
+                {% if provinces|length %}<span class="directory__country" data-cc="ca">Canada:</span>{% for code in provinces %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="ca" aria-pressed="false">{{ code }}</button>{% endfor %}{% endif %}
             </div>
+            {% partial 'country-note' %}
             <p class="snow-board__meta" data-watch-count aria-live="polite"></p>
 
             <div class="state-table__scroll">
@@ -28,7 +33,7 @@ meta_description = "Which US and Canadian ski resorts have had the most snowmaki
                     </thead>
                     <tbody>
                         {% for r in rows %}
-                            <tr data-state="{{ r.state }}">
+                            <tr data-state="{{ r.state }}" data-cc="{{ r.state in caCodes ? 'ca' : 'us' }}">
                                 <td class="watch-table__rank">{{ loop.index }}</td>
                                 <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state }}</span></th>
                                 <td>{{ r.soFar }} h{% if r.greatSoFar %} <span class="compare-table__note">({{ r.greatSoFar }} great)</span>{% endif %}</td>

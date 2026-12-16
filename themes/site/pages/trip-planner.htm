@@ -34,7 +34,11 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                         <label>A whole state
                             <select name="state" class="form-select">
                                 <option value="">Any</option>
-                                {% for g in plan.states %}<option value="{{ g.code }}"{{ q.state == g.code ? ' selected' }}>{{ g.name }}</option>{% endfor %}
+                                {% for country in [{code: 'US', name: 'United States'}, {code: 'CA', name: 'Canada'}] %}
+                                    <optgroup label="{{ country.name }}">
+                                        {% for g in plan.states|filter(g => g.country == country.code) %}<option value="{{ g.code }}"{{ q.state == g.code ? ' selected' }}>{{ g.name }}</option>{% endfor %}
+                                    </optgroup>
+                                {% endfor %}
                             </select>
                         </label>
                     </div>
@@ -65,9 +69,11 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                     </section>
                     <div class="snow-board">
                     {% partial 'day-key' %}
+                    {% if plan.area.state is not defined %}{% partial 'country-note' %}{% endif %}
                     <ol class="snow-board__list trip-results">
                         {% for r in plan.results %}
-                            <li class="snow-board__row">
+                            {# A distance search follows the country switch; a state picked by hand always shows. #}
+                            <li class="snow-board__row" data-cc="{{ r.state in Locations.countryCodes('CA') ? 'ca' : 'us' }}"{% if plan.area.state is defined %} data-cc-keep{% endif %}>
                                 <div class="snow-board__place">
                                     <a href="{{ r.url }}">{{ r.name }}</a> <span class="snow-board__state">{{ r.state }}{% if r.distanceMi is not null %} · {{ r.distanceMi }} mi{% endif %}</span>
                                     <span class="snow-board__detail">{{ r.smHours }} h of snowmaking{% if r.best %} · best day {{ r.best.date|date('D') }}{% if r.best.snowIn >= 0.1 %} ({{ r.best.snowIn|snow|raw }}){% endif %}{% endif %}</span>
@@ -87,11 +93,14 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                 {% endif %}
             {% else %}
                 <h2 class="section-title trip-results__title">Or start with a state</h2>
-                <ul class="tiles">
-                    {% for g in plan.states|sort((a, b) => b.resorts|length <=> a.resorts|length)|slice(0, 8) %}
+                {# The country switch: the biggest states, the biggest provinces, or both (data-scope). #}
+                {% for scope in [{key: 'both', country: null}, {key: 'us', country: 'US'}, {key: 'ca', country: 'CA'}] %}
+                <ul class="tiles" data-scope="{{ scope.key }}">
+                    {% for g in plan.states|filter(g => not scope.country or g.country == scope.country)|sort((a, b) => b.resorts|length <=> a.resorts|length)|slice(0, 8) %}
                         <li><a href="{{ 'trip-planner'|page }}?state={{ g.code }}" rel="nofollow"><span class="tiles__name">{{ g.name }}</span> <span>{{ g.resorts|length }} resorts</span></a></li>
                     {% endfor %}
                 </ul>
+                {% endfor %}
             {% endif %}
         </div>
     </section>

@@ -22,7 +22,8 @@ meta_description = "Compare up to four US and Canadian ski resorts side by side:
                         <select name="r[]" class="form-select">
                             <option value="">Choose a resort</option>
                             {% for group in groups %}
-                                <optgroup label="{{ group.name }}">
+                                {# The country switch hides the other country's groups, but never the one already picked. #}
+                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{% if picked[i] is defined and picked[i].slug in group.resorts|map(r => r.slug) %} data-cc-keep{% endif %}>
                                     {% for r in group.resorts %}
                                         <option value="{{ r.slug }}"{{ picked[i] is defined and picked[i].slug == r.slug ? ' selected' }}>{{ r.name }}</option>
                                     {% endfor %}

@@ -42,11 +42,11 @@ description = "Site footer on every page: about, forecast pages, tools and info,
             <h2 id="footerRegions">Ski resorts by region</h2>
             <ul>
                 {% for region in resortRegions() %}
-                    <li><a href="{{ region.url }}">{{ region.name }}</a></li>
+                    <li data-cc="{{ region.slug == 'canada' ? 'ca' : 'us' }}"><a href="{{ region.url }}">{{ region.name }}</a></li>
                 {% endfor %}
             </ul>
         </nav>
-        <nav class="site-footer__states" aria-labelledby="footerStates">
+        <nav class="site-footer__states" aria-labelledby="footerStates" data-cc="us">
             <h2 id="footerStates">Ski resorts by state</h2>
             <ul>
                 {% for state in resortStates()|filter(s => s.country == 'US') %}
@@ -56,7 +56,7 @@ description = "Site footer on every page: about, forecast pages, tools and info,
         </nav>
         {% set provinces = resortStates()|filter(s => s.country == 'CA') %}
         {% if provinces|length %}
-        <nav class="site-footer__states" aria-labelledby="footerProvinces">
+        <nav class="site-footer__states" aria-labelledby="footerProvinces" data-cc="ca">
             <h2 id="footerProvinces">Ski resorts in Canada</h2>
             <ul>
                 {% for state in provinces %}

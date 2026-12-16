@@ -74,6 +74,44 @@
         document.dispatchEvent(new CustomEvent('ctms:units'));
     }
 
+    // ---- Country switch (Both / US / Canada) ------------------------------
+    // Browsing lists render every country; CSS shows the chosen one from
+    // <html data-country> (rows: data-cc; per-country versions: data-scope).
+    // Resort, state and region pages are never filtered.
+
+    var PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'QC', 'SK', 'YT'];
+
+    function country() {
+        var c = document.documentElement.getAttribute('data-country');
+        return c === 'us' || c === 'ca' ? c : '';
+    }
+    CTMS.country = country;
+
+    function countryOf(state) {
+        return PROVINCES.indexOf(String(state || '').toUpperCase()) !== -1 ? 'ca' : 'us';
+    }
+
+    function setCountry(next) {
+        if (next === 'us' || next === 'ca') {
+            document.documentElement.setAttribute('data-country', next);
+        } else {
+            document.documentElement.removeAttribute('data-country');
+            next = '';
+        }
+        try {
+            if (next) { localStorage.setItem('ctms.country', next); } else { localStorage.removeItem('ctms.country'); }
+        } catch (e) {}
+        syncCountryButtons();
+        document.dispatchEvent(new CustomEvent('ctms:country'));
+    }
+    CTMS.setCountry = setCountry;
+
+    function syncCountryButtons() {
+        document.querySelectorAll('[data-country-choice]').forEach(function (button) {
+            button.setAttribute('aria-pressed', button.getAttribute('data-country-choice') === country() ? 'true' : 'false');
+        });
+    }
+
     function syncUnitButtons() {
         document.querySelectorAll('.units-toggle [data-units]').forEach(function (button) {
             button.setAttribute('aria-pressed', button.getAttribute('data-units') === units() ? 'true' : 'false');
@@ -433,7 +471,11 @@
                 .sort(function (a, b) {
                     var aStarts = a.hay.indexOf(q) === 0 ? 0 : 1;
                     var bStarts = b.hay.indexOf(q) === 0 ? 0 : 1;
-                    return aStarts - bStarts || a.label.localeCompare(b.label);
+                    // The country switch puts its country's resorts first; none are hidden.
+                    var home = country();
+                    var aHome = home && countryOf(a.sub) !== home ? 1 : 0;
+                    var bHome = home && countryOf(b.sub) !== home ? 1 : 0;
+                    return aHome - bHome || aStarts - bStarts || a.label.localeCompare(b.label);
                 })
                 .slice(0, 5);
         }
@@ -505,7 +547,7 @@
                 return lib.AutocompleteSuggestion.fetchAutocompleteSuggestions({
                     input: query,
                     sessionToken: sessionToken,
-                    includedRegionCodes: ['us', 'ca']
+                    includedRegionCodes: country() ? [country()] : ['us', 'ca']
                 });
             }).then(function (response) {
                 if (!response || mine !== seq) {
@@ -967,6 +1009,7 @@
             m.marker.collisionBehavior = snow
                 ? behavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY || 'OPTIONAL_AND_HIDES_LOWER_PRIORITY'
                 : behavior.REQUIRED || 'REQUIRED';
+            applyCountry(m);
         }
 
         function setMode(next, remember) {
@@ -1174,7 +1217,41 @@
             if (mode === 'snow') {
                 render(m);
             }
+            applyCountry(m);
         }
+
+        // The country switch (browsing pages only): the other country's resorts fade
+        // and stop taking clicks, so the border stays readable without getting in the way.
+        var countryFilter = el.hasAttribute('data-country-filter');
+        function otherCountry(point) {
+            return countryFilter && country() && point.type === 'resort' && point.country && point.country.toLowerCase() !== country();
+        }
+        function applyCountry(m) {
+            var faded = otherCountry(m.point);
+            if (m.marker.content && m.marker.content.classList) {
+                m.marker.content.classList.toggle('is-other-country', !!faded);
+            }
+            m.marker.gmpClickable = !faded;
+        }
+        function defaultBounds() {
+            if (countryFilter && country() === 'us') {
+                return { north: 49.5, south: 31, east: -67, west: -124.5 };
+            }
+            if (countryFilter && country() === 'ca') {
+                return { north: 60, south: 42, east: -52, west: -140 };
+            }
+            return { north: 52, south: 31, east: -60, west: -124.5 }; // lower 48 and southern Canada
+        }
+        document.addEventListener('ctms:country', function () {
+            if (!map || !countryFilter) {
+                return;
+            }
+            markers.forEach(applyCountry);
+            if (!currentPos && !el.hasAttribute('data-fit-state') && !el.hasAttribute('data-fit-slugs')) {
+                map.fitBounds(defaultBounds(), 8);
+            }
+            layoutLabels();
+        });
 
         /** Highlight the place just checked and refresh any matching pin's tier. */
         function showResult(pin) {
@@ -1274,7 +1351,7 @@
             // Without a result, frame the lower 48 whatever the card's size; fitPoints() narrows
             // it where it applies. (fitBounds finishes late, so it would undo a result's zoom.)
             if (!pin) {
-                map.fitBounds({ north: 52, south: 31, east: -60, west: -124.5 }, 8); // lower 48 and southern Canada
+                map.fitBounds(defaultBounds(), 8); // lower 48 and southern Canada, or the country chosen
                 fitPoints();
             }
 
@@ -1535,7 +1612,8 @@
             var visible = 0;
             rows.forEach(function (row) {
                 row.hidden = amount(row, hours) < 0.1;
-                visible += row.hidden ? 0 : 1;
+                // The country switch hides other-country rows with CSS; count only the ones shown.
+                visible += row.hidden || (country() && row.getAttribute('data-cc') !== country()) ? 0 : 1;
                 row.querySelectorAll('[data-window]').forEach(function (value) {
                     value.hidden = value.getAttribute('data-window') !== String(hours);
                 });
@@ -1551,6 +1629,15 @@
         board.querySelectorAll('button[data-hours]').forEach(function (button) {
             button.addEventListener('click', function () { show(parseInt(button.getAttribute('data-hours'), 10)); });
         });
+        function current() {
+            var pressed = board.querySelector('button[data-hours][aria-pressed="true"]');
+            return pressed ? parseInt(pressed.getAttribute('data-hours'), 10) : 48;
+        }
+        // The server renders every country; recount the empty note for the chosen one.
+        if (country()) {
+            show(current());
+        }
+        document.addEventListener('ctms:country', function () { show(current()); });
     }
 
     // ---- My resorts (/my-resorts) -------------------------------------------------------
@@ -1755,9 +1842,14 @@
                 all.setAttribute('aria-pressed', picked.length ? 'false' : 'true');
             }
             var n = 0;
+            // States picked by hand (or in a shared ?states= link) show whatever the country switch says.
+            stateChips.forEach(function (c) { c.toggleAttribute('data-cc-keep', picked.indexOf(c.getAttribute('data-state')) !== -1); });
             document.querySelectorAll('.watch-table tbody tr').forEach(function (row) {
-                row.hidden = picked.length > 0 && picked.indexOf(row.getAttribute('data-state')) === -1;
-                if (!row.hidden) {
+                var state = row.getAttribute('data-state');
+                row.hidden = picked.length > 0 && picked.indexOf(state) === -1;
+                row.toggleAttribute('data-cc-keep', picked.indexOf(state) !== -1);
+                var shown = !row.hidden && (picked.length > 0 || !country() || row.getAttribute('data-cc') === country());
+                if (shown) {
                     row.querySelector('.watch-table__rank').textContent = ++n;
                 }
             });
@@ -1792,9 +1884,10 @@
                 apply(true);
             });
         });
-        if (picked.length) {
+        if (picked.length || country()) {
             apply(false);
         }
+        document.addEventListener('ctms:country', function () { apply(false); });
     }
 
     // ---- Combine states (/resorts?states=NY,VT) ---------------------------------------
@@ -1969,6 +2062,17 @@
         syncUnitButtons();
         document.querySelectorAll('.units-toggle [data-units]').forEach(function (button) {
             button.addEventListener('click', function () { setUnits(button.getAttribute('data-units')); });
+        });
+        syncCountryButtons();
+        document.querySelectorAll('[data-country-choice]').forEach(function (button) {
+            button.addEventListener('click', function () { setCountry(button.getAttribute('data-country-choice')); });
+        });
+        document.addEventListener('click', function (event) {
+            var all = event.target.closest && event.target.closest('[data-country-all]');
+            if (all) {
+                event.preventDefault();
+                setCountry('');
+            }
         });
         initLookupForm();
         initSearch();

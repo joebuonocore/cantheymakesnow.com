@@ -1,4 +1,4 @@
-description = "Site header bar on every page: the name (home link), main pages and the °F/°C toggle. Below 992px the pages fold behind a Menu button (site.js initMenu)."
+description = "Site header bar on every page: the name (home link), main pages, the country switch (Both / US / Canada, which browsing lists follow; site.js setCountry) and the °F/°C toggle. Below 992px the pages and the country switch fold behind a Menu button (site.js initMenu)."
 ==
 {% set current = this.page.baseFileName in ['resort', 'resorts'] ? 'resorts' : this.page.baseFileName %}
 {% set links = [
@@ -24,8 +24,21 @@ description = "Site header bar on every page: the name (home link), main pages a
             {% for extra in [{ page: 'my-resorts', label: 'My resorts' }, { page: 'early-season', label: 'Early-season watch' }, { page: 'embed', label: 'Widget for your website' }, { page: 'how-it-works', label: 'How it works' }] %}
                 <a class="site-header__nav-extra" href="{{ extra.page|page }}"{% if current == extra.page %} aria-current="page"{% endif %}>{{ extra.label }}</a>
             {% endfor %}
+            <div class="site-header__nav-extra site-header__country">
+                <span id="countryMenuLabel">Show resorts in</span>
+                <div class="seg-toggle country-toggle" role="group" aria-labelledby="countryMenuLabel">
+                    <button type="button" data-country-choice="" aria-pressed="true">Both</button>
+                    <button type="button" data-country-choice="us" aria-pressed="false">US</button>
+                    <button type="button" data-country-choice="ca" aria-pressed="false">Canada</button>
+                </div>
+            </div>
         </nav>
         <div class="site-header__tools">
+            <div class="seg-toggle country-toggle country-toggle--bar" role="group" aria-label="Show resorts in">
+                <button type="button" data-country-choice="" aria-pressed="true" aria-label="Resorts in both countries" title="Resorts in the US and Canada">All</button>
+                <button type="button" data-country-choice="us" aria-pressed="false" aria-label="US resorts only" title="US resorts only">US</button>
+                <button type="button" data-country-choice="ca" aria-pressed="false" aria-label="Canadian resorts only" title="Canadian resorts only">CA</button>
+            </div>
             <div class="units-toggle" role="group" aria-label="Temperature units">
                 <button type="button" data-units="f" aria-pressed="true">°F</button>
                 <button type="button" data-units="c" aria-pressed="false">°C</button>

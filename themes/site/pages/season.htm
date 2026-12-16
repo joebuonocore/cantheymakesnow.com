@@ -32,20 +32,25 @@ function onStart()
     ]
 }|json_encode|raw }}</script>
 {% endput %}
-{% set index = Locations.seasonIndex() %}
-{% set boards = Locations.seasonLeaders() %}
-{% set latest = index.latest %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page season-page">
             <h1 class="page-title">Snowmaking season {{ seasonLabel }}</h1>
             <p class="prose">How many US and Canadian ski resorts could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
+            {% partial 'country-note' %}
+            {# The country switch: the summary, index and leaderboards for every resort, US only and Canada only (data-scope). #}
+            {% for scope in [{key: 'both', codes: null, what: 'US and Canadian ski resorts'}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US ski resorts'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian ski resorts'}] %}
+            {% set index = scope.codes ? Locations.seasonIndex(scope.codes) : Locations.seasonIndex() %}
+            {% set boards = scope.codes ? Locations.seasonLeaders(scope.codes) : Locations.seasonLeaders() %}
+            {% set latest = index.latest %}
+            {% set sfx = scope.codes ? '-' ~ scope.key : '' %}
+            <div data-scope="{{ scope.key }}">
             {% if latest %}
-                <p class="page-head__summary">On {{ latest.date|date('D, M j') }}, {{ latest.making }} of {{ latest.resorts }} US and Canadian ski resorts ({{ latest.pct }}%) could make snow for at least an hour, by NOAA's hourly forecasts.{% if latest.top %} The most snowmaking: <a href="{{ latest.top.url }}">{{ latest.top.name }}, {{ latest.top.state }}</a> ({{ latest.top.smHours }} h).{% endif %}</p>
+                <p class="page-head__summary">On {{ latest.date|date('D, M j') }}, {{ latest.making }} of {{ latest.resorts }} {{ scope.what }} ({{ latest.pct }}%) could make snow for at least an hour, by the hourly forecasts.{% if latest.top %} The most snowmaking: <a href="{{ latest.top.url }}">{{ latest.top.name }}, {{ latest.top.state }}</a> ({{ latest.top.smHours }} h).{% endif %}</p>
             {% endif %}
 
-            <section class="season" aria-labelledby="indexTitle">
-                <h2 class="section-title" id="indexTitle">Snowmaking index <span>share of resorts that could make snow, by day</span></h2>
+            <section class="season" aria-labelledby="indexTitle{{ sfx }}">
+                <h2 class="section-title" id="indexTitle{{ sfx }}">Snowmaking index <span>share of resorts that could make snow, by day</span></h2>
                 {% if index.days|length %}
                     <figure class="season-chart season-index">
                         <figcaption>Resorts that could make snow <span>for at least an hour that day</span></figcaption>
@@ -96,13 +101,13 @@ function onStart()
                 ] },
             ] %}
             {% for group in groups %}
-                <section class="season-group" aria-labelledby="group-{{ loop.index }}">
-                    <h2 class="section-title" id="group-{{ loop.index }}">{{ group.title }} <span>{{ group.sub }}</span></h2>
+                <section class="season-group" aria-labelledby="group-{{ loop.index }}{{ sfx }}">
+                    <h2 class="section-title" id="group-{{ loop.index }}{{ sfx }}">{{ group.title }} <span>{{ group.sub }}</span></h2>
                     <div class="season-boards">
                         {% for list in group.lists %}
                             {% set rows = boards[list.key] %}
-                            <section class="list-card" aria-labelledby="board-{{ list.key }}">
-                                <h3 class="section-title" id="board-{{ list.key }}">{{ list.title }}{% if list.sub %} <span>{{ list.sub }}</span>{% endif %}</h3>
+                            <section class="list-card" aria-labelledby="board-{{ list.key }}{{ sfx }}">
+                                <h3 class="section-title" id="board-{{ list.key }}{{ sfx }}">{{ list.title }}{% if list.sub %} <span>{{ list.sub }}</span>{% endif %}</h3>
                                 {% if rows|length %}
                                     <ol class="top-list">
                                         {% for row in rows %}
@@ -130,6 +135,8 @@ function onStart()
                         {% endfor %}
                     </div>
                 </section>
+            {% endfor %}
+            </div>
             {% endfor %}
             <p class="snow-board__meta">
                 Snowmaking means a wet-bulb below {{ (-2)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>). Each hour holds the closest-to-real-time forecast for it, logged since {{ '2026-11-10'|date('M j, Y') }}; resorts added later count from their first logged hour, so the season ranking uses the share of logged hours, not totals. Days count once at least 20 hours are logged.

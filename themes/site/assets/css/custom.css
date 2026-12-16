@@ -1505,3 +1505,32 @@ html.ios-app { scroll-padding-top: 60px; }
 
 /* The directory's state list: Canadian provinces after a label. */
 .directory__country { color: var(--text-muted); font-size: 0.9em; margin-left: 0.5rem; }
+
+/* ---- Country switch (Both / US / Canada) -----------------------------------
+   Browsing lists render every country. Rows carry data-cc ("us"/"ca");
+   lists whose top N or counts differ by country render three versions with
+   data-scope ("both"/"us"/"ca"). <html data-country> (set before paint)
+   picks what shows. Resort, state and region pages never carry either. */
+:root[data-country="us"] [data-cc="ca"]:not([data-cc-keep]),
+:root[data-country="ca"] [data-cc="us"]:not([data-cc-keep]) { display: none !important; }
+[data-scope="us"], [data-scope="ca"] { display: none !important; }
+:root[data-country="us"] [data-scope="both"], :root[data-country="ca"] [data-scope="both"] { display: none !important; }
+:root[data-country="us"] [data-scope="us"], :root[data-country="ca"] [data-scope="ca"] { display: revert !important; }
+.country-toggle button { padding-left: 0.55rem; padding-right: 0.55rem; }
+.site-header__country { align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.site-header__country > span { color: var(--text-muted); font-size: 0.9rem; }
+/* The bar version shows on wide screens; on narrow ones it's in the menu panel. */
+@media (max-width: 991.98px) { .country-toggle--bar { display: none; } }
+@media (min-width: 992px) { .site-header__country { display: none !important; } }
+/* "Showing US resorts only · Show all" under a filtered page's heading. */
+.country-note { display: none; margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
+:root[data-country] .country-note { display: block; }
+.country-note button { background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; cursor: pointer; font: inherit; }
+@media (max-width: 991.98px) { .site-header__nav-extra.site-header__country { display: flex; padding: 0.5rem 0; } }
+/* Region links: separators drawn by CSS so hidden links leave no stray dot. */
+.region-links a + a::before, .directory__regions a + a::before { content: "·"; display: inline-block; margin: 0 0.4em; color: var(--text-muted); text-decoration: none; }
+/* Canada only: its link is the first one shown, so no leading dot. (US only: Canada is last, nothing to fix.) */
+:root[data-country="ca"] .region-links a[data-cc="ca"]::before, :root[data-country="ca"] .directory__regions a[data-cc="ca"]::before { content: none; }
+/* Map pins outside the chosen country (browsing pages): faded, no name. */
+.is-other-country { opacity: 0.22; }
+.is-other-country .map-label { display: none !important; }

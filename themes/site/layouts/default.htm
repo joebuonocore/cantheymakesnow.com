@@ -70,6 +70,14 @@ description = "Default layout"
                         document.documentElement.setAttribute('data-units', 'c');
                     }
                 } catch (e) {}
+
+                // And the country switch (browsing lists show US or Canadian resorts only).
+                try {
+                    var country = localStorage.getItem('ctms.country');
+                    if (country === 'us' || country === 'ca') {
+                        document.documentElement.setAttribute('data-country', country);
+                    }
+                } catch (e) {}
             })();
         </script>
 

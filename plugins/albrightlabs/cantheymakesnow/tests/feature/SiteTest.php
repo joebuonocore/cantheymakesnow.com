@@ -277,6 +277,38 @@ class SiteTest extends PluginTestCase
         $this->assertSame(0, $this->noaaRequests);
     }
 
+    public function testCountrySwitchVersionsOnBrowsingPagesOnly()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $this->resort('test-peak');
+        $ca = new Resort();
+        $ca->fill(['name' => 'Test Ridge', 'slug' => 'test-ridge', 'state' => 'BC', 'lat' => 50.11, 'lon' => -122.95, 'is_enabled' => true]);
+        $ca->save();
+        $this->get('/resorts/test-peak');
+        $this->get('/resorts/test-ridge');
+
+        // Browsing pages: rows tagged by country, and per-country versions of top lists and counts.
+        $home = $this->get('/')->assertStatus(200)->getContent();
+        $this->assertStringContainsString('data-scope="us"', $home);
+        $this->assertStringContainsString('data-scope="ca"', $home);
+        $this->assertMatchesRegularExpression('/data-scope="ca">\s*<strong>Yes<\/strong>, right now at 1 of 1 Canadian ski resorts/', $home);
+        $this->assertStringContainsString('data-country-filter', $home);
+        $board = $this->get('/snowmaking-forecast')->assertStatus(200)->getContent();
+        $this->assertStringContainsString('data-cc="ca"', $board);
+        $this->assertStringContainsString('data-cc="us"', $board);
+        $this->get('/resorts')->assertStatus(200)->assertSee('class="directory__state" id="bc" data-cc="ca"', false);
+        // (/early-season can't render under SQLite: its season query uses MySQL's LEAST().)
+        $this->get('/season')->assertStatus(200)->assertSee('id="board-week-ca"', false);
+
+        // Resort, state, province and region pages are never filtered (the footer and header aside).
+        foreach (['/resorts/test-ridge', '/resorts/vermont', '/resorts/british-columbia', '/resorts/canada'] as $url) {
+            $main = explode('<footer', explode('<main', $this->get($url)->getContent())[1])[0];
+            $this->assertStringNotContainsString('data-cc=', $main, $url);
+            $this->assertStringNotContainsString('data-scope=', $main, $url);
+            $this->assertStringNotContainsString('data-country-filter', $main, $url);
+        }
+    }
+
     public function testPriorityPassChecksOnlyResortsWhoseAnswerMayChange()
     {
         Resort::query()->update(['is_enabled' => false]);

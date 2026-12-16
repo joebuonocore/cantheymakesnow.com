@@ -116,11 +116,11 @@ class SnowBoard
     /**
      * The most-checked resorts, as rows with 'fresh' like stateResorts().
      */
-    public static function popular(int $limit, ?Carbon $now = null): array
+    public static function popular(int $limit, ?Carbon $now = null, string|array|null $state = null): array
     {
         $now = $now ?: Carbon::now('UTC');
         $cutoff = $now->copy()->subHours(self::FRESH_HOURS)->timestamp;
-        return Resort::isEnabled()->orderByDesc('lookups')->orderBy('name')->limit($limit)->get()
+        return self::inStates(Resort::isEnabled(), $state)->orderByDesc('lookups')->orderBy('name')->limit($limit)->get()
             ->map(fn (Resort $resort) => self::row(self::attributes($resort), $now) + [
                 'fresh' => $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff,
             ])
@@ -248,9 +248,9 @@ class SnowBoard
      * 24 hours or able to make snow now. Most new snow first, then the
      * better snowmaking tier now, then most snowmaking hours, then by name.
      */
-    public static function best(?Carbon $now = null): array
+    public static function best(?Carbon $now = null, string|array|null $state = null): array
     {
-        return self::board($now, null, fn ($rows) => self::rankBest($rows));
+        return self::board($now, $state, fn ($rows) => self::rankBest($rows));
     }
 
     public static function rankBest(array $rows): array

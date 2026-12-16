@@ -81,9 +81,18 @@ class Locations extends ComponentBase
     /**
      * The most-checked resorts and whether they can make snow now, for the home page.
      */
-    public function popularResorts(int $limit = 12): array
+    public function popularResorts(int $limit = 12, string|array|null $state = null): array
     {
-        return SnowBoard::popular($limit);
+        return SnowBoard::popular($limit, null, $state);
+    }
+
+    /**
+     * A country's state or province codes ('US', 'CA'), for the country
+     * switch's per-country lists (Resort::countryCodes()).
+     */
+    public function countryCodes(string $country): array
+    {
+        return Resort::countryCodes($country);
     }
 
     /**
@@ -165,9 +174,9 @@ class Locations extends ComponentBase
     /**
      * Resorts with the best snow conditions right now, for the snow forecast page.
      */
-    public function bestBoard(): array
+    public function bestBoard(string|array|null $state = null): array
     {
-        return SnowBoard::best();
+        return SnowBoard::best(null, $state);
     }
 
     /**
@@ -214,9 +223,9 @@ class Locations extends ComponentBase
     /**
      * The national snowmaking index for /season (SeasonHistory::index()).
      */
-    public function seasonIndex(): array
+    public function seasonIndex(string|array|null $state = null): array
     {
-        return SeasonHistory::index();
+        return SeasonHistory::index(null, $state);
     }
 
     /**
@@ -258,6 +267,7 @@ class Locations extends ComponentBase
                 'type' => 'resort',
                 'slug' => $resort->slug,
                 'state' => $resort->state,
+                'country' => Resort::countryOf($resort->state),
                 'label' => "{$resort->name}, {$resort->state}",
                 'lat' => (float) $resort->lat,
                 'lng' => (float) $resort->lon,

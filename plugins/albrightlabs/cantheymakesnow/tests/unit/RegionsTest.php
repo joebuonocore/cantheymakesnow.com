@@ -46,6 +46,14 @@ class RegionsTest extends TestCase
         $this->assertSame('Newfoundland and Labrador', Resort::statesName(['NL']));
     }
 
+    public function testCountryCodes()
+    {
+        $this->assertContains('VT', Resort::countryCodes('US'));
+        $this->assertNotContains('BC', Resort::countryCodes('US'));
+        $this->assertSame(array_keys(Resort::PROVINCE_NAMES), Resort::countryCodes('ca'));
+        $this->assertCount(count(Resort::SUBDIVISION_NAMES), Resort::countryCodes(null));
+    }
+
     public function testRegionLookups()
     {
         $this->assertSame('northeast', Resort::regionOf('VT'));

@@ -340,6 +340,19 @@ class Resort extends Model
      */
     const SUBDIVISION_NAMES = self::STATE_NAMES + self::PROVINCE_NAMES;
 
+    /**
+     * The state or province codes of a country ('US' or 'CA'), for the
+     * country switch's per-country lists. Anything else: every code.
+     */
+    public static function countryCodes(?string $country): array
+    {
+        return match (strtoupper((string) $country)) {
+            'US' => array_keys(self::STATE_NAMES),
+            'CA' => array_keys(self::PROVINCE_NAMES),
+            default => array_keys(self::SUBDIVISION_NAMES),
+        };
+    }
+
     /** 'CA' for a Canadian province code, otherwise 'US'. */
     public static function countryOf(?string $code): string
     {

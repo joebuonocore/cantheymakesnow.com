@@ -42,9 +42,10 @@ class Plugin extends PluginBase
     }
 
     /**
-     * registerSchedule: check alerts hourly, refresh resort forecasts at
-     * half past (clear of the alerts run), roll the log up into days and
-     * season bests at ten to, and ping IndexNow daily (the host already runs
+     * registerSchedule: check alerts hourly, refresh every resort's forecast
+     * just after the hour and the changeable ones every 15 minutes between,
+     * roll the log up into days and season bests at ten to, and ping
+     * IndexNow daily (the host already runs
      * `php artisan schedule:run` every minute).
      */
     public function registerSchedule($schedule)
@@ -52,6 +53,9 @@ class Plugin extends PluginBase
         $schedule->command('ctms:send-alerts')->hourly()->withoutOverlapping(30);
         // Just after the hour, so every resort shows this hour's answer (RefreshResorts).
         $schedule->command('ctms:refresh-resorts')->hourlyAt(2)->withoutOverlapping(50);
+        // Between the hourly runs: resorts whose answer may change soon (near the
+        // snowmaking line, snow due, most viewed), if not checked in the last 14 minutes.
+        $schedule->command('ctms:refresh-resorts --priority')->cron('17,32,47 * * * *')->withoutOverlapping(14);
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
     }

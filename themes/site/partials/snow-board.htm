@@ -1,30 +1,37 @@
 description = "Snow forecast page: resorts ranked by new snow at the base in the next 24/48/72 hours (SnowBoard). Every resort with snow in any window is rendered; site.js re-sorts and hides rows when the window changes."
 ==
+{# The country switch: rows carry data-cc; the top 5, counts and the empty note come per country (data-scope). #}
+{% set scopes = [{key: 'both', codes: null, adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), adj: 'Canadian'}] %}
+{% set caCodes = Locations.countryCodes('CA') %}
 {% set board = Locations.snowBoard() %}
 {% set hours = board.hours %}
 {% set visible = board.rows|filter(r => (r.totals[hours] ?? 0) >= 0.1)|length %}
 <div class="split__col">
 <section class="list-card" aria-labelledby="bestTitle">
-    {% set best = Locations.bestBoard().rows|slice(0, 5) %}
     <h2 class="section-title" id="bestTitle">Best snow conditions for skiing and snowboarding right now</h2>
     <p class="snow-board__intro">Ranked by new snow due in the next 24 hours, then whether they can make snow right now.</p>
-    {% if best|length %}
-        <ol class="top-list">
-            {% for row in best %}
-                {% set snowNow = row.totals[24] ?? 0 %}
-                {% set making = row.tier in ['ideal', 'great', 'marginal'] %}
-                <li>
-                    <span>
-                        <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
-                        <span class="top-list__detail">{{ row.when }}{% if row.when and making %} · {% endif %}{% if making %}{{ row.when ? 's' : 'S' }}nowmaking now{% endif %}</span>
-                    </span>
-                    <strong>{{ snowNow >= 0.1 ? snowNow|snow|raw : 'Making snow' }}</strong>
-                </li>
-            {% endfor %}
-        </ol>
-    {% else %}
-        <p class="top-list__empty">No resort has new snow due in the next 24 hours or can make snow right now.</p>
-    {% endif %}
+    {% for scope in scopes %}
+    {% set best = Locations.bestBoard(scope.codes).rows|slice(0, 5) %}
+    <div data-scope="{{ scope.key }}">
+        {% if best|length %}
+            <ol class="top-list">
+                {% for row in best %}
+                    {% set snowNow = row.totals[24] ?? 0 %}
+                    {% set making = row.tier in ['ideal', 'great', 'marginal'] %}
+                    <li>
+                        <span>
+                            <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
+                            <span class="top-list__detail">{{ row.when }}{% if row.when and making %} · {% endif %}{% if making %}{{ row.when ? 's' : 'S' }}nowmaking now{% endif %}</span>
+                        </span>
+                        <strong>{{ snowNow >= 0.1 ? snowNow|snow|raw : 'Making snow' }}</strong>
+                    </li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p class="top-list__empty">No {{ scope.adj ? scope.adj ~ ' ' }}resort has new snow due in the next 24 hours or can make snow right now.</p>
+        {% endif %}
+    </div>
+    {% endfor %}
 
 </section>
 
@@ -39,9 +46,10 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
     </div>
     <p class="snow-board__intro">US and Canadian ski resorts ranked by new snow in the forecast (NOAA in the US, Open-Meteo in Canada) for the next <span data-hours-label>{{ hours }}</span> hours, at the base. Summits often get more.</p>
 
+    {% partial 'country-note' %}
     <ol class="snow-board__list">
         {% for row in board.rows %}
-            <li class="snow-board__row" data-name="{{ row.name }}"{% for h in [24, 48, 72] %} data-in-{{ h }}="{{ row.totals[h] ?? 0 }}"{% endfor %}{{ (row.totals[hours] ?? 0) < 0.1 ? ' hidden' }}>
+            <li class="snow-board__row" data-cc="{{ row.state in caCodes ? 'ca' : 'us' }}" data-name="{{ row.name }}"{% for h in [24, 48, 72] %} data-in-{{ h }}="{{ row.totals[h] ?? 0 }}"{% endfor %}{{ (row.totals[hours] ?? 0) < 0.1 ? ' hidden' }}>
                 <div class="snow-board__place">
                     <a href="{{ row.url }}">{{ row.name }}</a> <span class="snow-board__state">{{ row.state }}</span>
                     {% if row.when or row.tier in ['ideal', 'great', 'marginal'] %}
@@ -59,7 +67,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
         {% endfor %}
     </ol>
     <p class="snow-board__empty"{{ visible ? ' hidden' }}>
-        No measurable snow is forecast at any of our resorts in the next <span data-hours-label>{{ hours }}</span> hours.
+        No measurable snow is forecast at any of our <span data-scope="us">US </span><span data-scope="ca">Canadian </span>resorts in the next <span data-hours-label>{{ hours }}</span> hours.
         <a href="{{ 'resorts'|page }}">See every resort's snowmaking forecast</a>.
     </p>
 

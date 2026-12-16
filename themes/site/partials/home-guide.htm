@@ -1,50 +1,60 @@
 description = "Home page sections: the resorts with the most new snow and snowmaking beside the map, popular resorts with their live answer, and a plain-language explainer. Expects smBoard and the Locations component."
 ==
-{% set snowRows = Locations.snowBoard().rows|filter(r => (r.totals[48] ?? 0) >= 0.1)|slice(0, 5) %}
-{% set smRows = smBoard.rows|slice(0, 5) %}
+{# The country switch: each list in three versions (data-scope), so a US- or Canada-only visitor sees a full top 5. #}
+{% set scopes = [{key: 'both', codes: null, what: 'resorts', adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US resorts', adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian resorts', adj: 'Canadian'}] %}
 <div class="home">
     <div class="home__now">
         <section class="list-card" aria-labelledby="homeSnowTitle">
             <h2 class="section-title" id="homeSnowTitle">Most new snow <span>next 48 hours</span></h2>
-            {% if snowRows|length %}
-                <ol class="top-list">
-                    {% for row in snowRows %}
-                        <li>
-                            <span>
-                                <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
-                                {% if row.when %}<span class="top-list__detail">{{ row.when }}</span>{% endif %}
-                            </span>
-                            <strong>{{ row.totals[48]|snow|raw }}</strong>
-                        </li>
-                    {% endfor %}
-                </ol>
-            {% else %}
-                <p>No measurable snow is forecast at any of our resorts.</p>
-            {% endif %}
+            {% for scope in scopes %}
+            {% set snowRows = Locations.snowBoard(scope.codes).rows|filter(r => (r.totals[48] ?? 0) >= 0.1)|slice(0, 5) %}
+            <div data-scope="{{ scope.key }}">
+                {% if snowRows|length %}
+                    <ol class="top-list">
+                        {% for row in snowRows %}
+                            <li>
+                                <span>
+                                    <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
+                                    {% if row.when %}<span class="top-list__detail">{{ row.when }}</span>{% endif %}
+                                </span>
+                                <strong>{{ row.totals[48]|snow|raw }}</strong>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% else %}
+                    <p>No measurable snow is forecast at any of our {{ scope.what }}.</p>
+                {% endif %}
+            </div>
+            {% endfor %}
             <p class="home__more"><a href="{{ 'snow-forecast'|page }}">See where it's snowing →</a></p>
         </section>
         <section class="list-card" aria-labelledby="homeSnowmakingTitle">
             <h2 class="section-title" id="homeSnowmakingTitle">Most snowmaking <span>next 48 hours</span></h2>
-            {% if smRows|length %}
-                <ol class="top-list">
-                    {% for row in smRows %}
-                        {% set sm = row.snowmaking %}
-                        <li>
-                            <span>
-                                <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
-                                <span class="top-list__detail">{% if sm.starts == 'now' %}Can make snow now{% elseif sm.starts %}Starts {{ sm.starts }}{% endif %}{% if sm.coldestWetBulbC is not null %}{{ sm.starts ? ' · ' }}coldest {{ sm.coldestWetBulbC|temp|raw }} wet-bulb{% endif %}</span>
-                            </span>
-                            <strong>{{ sm.hours }} h</strong>
-                        </li>
-                    {% endfor %}
-                </ol>
-            {% else %}
-                <p>No resort is cold enough to make snow in the next 48 hours.</p>
-            {% endif %}
+            {% for scope in scopes %}
+            {% set smRows = (scope.key == 'both' ? smBoard : Locations.snowmakingBoard(scope.codes)).rows|slice(0, 5) %}
+            <div data-scope="{{ scope.key }}">
+                {% if smRows|length %}
+                    <ol class="top-list">
+                        {% for row in smRows %}
+                            {% set sm = row.snowmaking %}
+                            <li>
+                                <span>
+                                    <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
+                                    <span class="top-list__detail">{% if sm.starts == 'now' %}Can make snow now{% elseif sm.starts %}Starts {{ sm.starts }}{% endif %}{% if sm.coldestWetBulbC is not null %}{{ sm.starts ? ' · ' }}coldest {{ sm.coldestWetBulbC|temp|raw }} wet-bulb{% endif %}</span>
+                                </span>
+                                <strong>{{ sm.hours }} h</strong>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% else %}
+                    <p>No {{ scope.key == 'both' ? '' : scope.adj ~ ' ' }}resort is cold enough to make snow in the next 48 hours.</p>
+                {% endif %}
+            </div>
+            {% endfor %}
             <p class="home__more"><a href="{{ 'snowmaking-forecast'|page }}">See where they can make snow →</a> <a href="{{ 'early-season'|page }}">Season so far →</a></p>
         </section>
         <section class="screen__map compare-map" aria-label="Map">
-            {% partial 'map' mapMode='tiers' %}
+            {% partial 'map' mapMode='tiers' countryFilter=true %}
         </section>
     </div>
 
@@ -53,9 +63,11 @@ description = "Home page sections: the resorts with the most new snow and snowma
             <h2 id="homeResortsTitle">Snowmaking forecasts for US and Canadian ski resorts</h2>
             <a href="{{ 'resorts'|page }}">See all ski resorts by state →</a>
         </div>
+        {% partial 'country-note' %}
         <p class="home__intro">YES or NO is whether they can make snow right now. Pick a resort for its live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook.</p>
-        <ul class="tiles">
-            {% for row in Locations.popularResorts() %}
+        {% for scope in scopes %}
+        <ul class="tiles" data-scope="{{ scope.key }}">
+            {% for row in Locations.popularResorts(12, scope.codes) %}
                 {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
                 <li>
                     <a href="{{ row.url }}">
@@ -65,6 +77,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
                 </li>
             {% endfor %}
         </ul>
+        {% endfor %}
     </section>
 
     <div class="guide-cols">

@@ -55,7 +55,7 @@ description = "The app: search, saved places, result, an optional section below 
             {% if beside %}
                 <div class="split">
                     <section class="screen__map compare-map" aria-label="Map">
-                        {% partial 'map' mapMode=(board == 'snow' ? 'snow' : 'tiers') fitState=(board == 'state' ? statePage.codes|join(',') : null) %}
+                        {% partial 'map' mapMode=(board == 'snow' ? 'snow' : 'tiers') fitState=(board == 'state' ? statePage.codes|join(',') : null) countryFilter=(board in ['snow', 'snowmaking']) %}
                     </section>
                     {% if board == 'snow' %}{% partial 'snow-board' %}{% endif %}
                     {% if board == 'snowmaking' %}{% partial 'snowmaking-board' %}{% endif %}
@@ -63,7 +63,7 @@ description = "The app: search, saved places, result, an optional section below 
                 </div>
             {% elseif not guide %}
                 <section class="screen__map compare-map" aria-label="Map">
-                    {% partial 'map' mapMode='tiers' %}
+                    {% partial 'map' mapMode='tiers' countryFilter=(board in ['directory', 'willsnow'] and not resortPage) %}
                 </section>
             {% endif %}
         </div>
