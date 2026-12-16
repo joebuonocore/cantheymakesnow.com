@@ -107,6 +107,9 @@ class SnowReport
                 'state' => $resort->state,
                 'stateName' => $resort->state_name,
                 'stateUrl' => $resort->state_url,
+                // The region hub above the state (/resorts/northeast), for the breadcrumb.
+                'regionName' => ($region = Resort::regionOf($resort->state)) ? Resort::REGIONS[$region]['name'] : null,
+                'regionUrl' => $region ? Resort::regionUrl($region) : null,
                 'url' => $resort->url,
                 'baseFt' => $resort->base_elev_ft,
                 'summitFt' => $resort->summit_elev_ft,

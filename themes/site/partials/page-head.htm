@@ -7,11 +7,13 @@ description = "Title and introduction for the pages with a search (forecast boar
         {% set summary = Locations.boardSummary() %}
         {% if summary %}<p class="page-head__summary">{{ summary }}</p>{% endif %}
         {% partial 'board-switch' current='snow' %}
+        {% partial 'region-links' %}
     {% elseif board == 'snowmaking' %}
         <h1 class="page-title">Where can they make snow?</h1>
         <p>US ski resorts ranked by how many of the next 48 hours are cold and dry enough to make snow (wet-bulb below {{ (-2)|temp|raw }}) at the base or the summit, from NOAA's hourly forecast. "Great" hours are below {{ (-4)|temp|raw }}. <a href="{{ 'snowmaking-guide'|page }}">Why wet-bulb?</a></p>
         <p>Looking for fresh snow instead? See the <a href="{{ 'snow-forecast'|page }}">best snow conditions for skiing right now</a>.</p>
         {% partial 'board-switch' current='snowmaking' %}
+        {% partial 'region-links' %}
     {% elseif board == 'state' %}
         <h1 class="page-title">{{ statePage.label }} ski resorts: snow and snowmaking forecast</h1>
         <p>Live from NOAA's hourly forecast for {{ statePage.count == 1 ? 'the resort' : 'all ' ~ statePage.count ~ ' resorts' }} we track in {{ statePage.where }}, at the base and the summit.</p>

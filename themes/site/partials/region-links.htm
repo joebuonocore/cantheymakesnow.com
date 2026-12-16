@@ -1,0 +1,6 @@
+description = "One line of links to the region pages (/resorts/northeast …), for the forecast boards' heads."
+==
+<nav class="region-links" aria-label="Ski resorts by region">
+    <span>By region:</span>
+    {% for region in resortRegions() %}<a href="{{ region.url }}">{{ region.name }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}
+</nav>

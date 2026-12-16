@@ -278,12 +278,18 @@ class WeatherData extends ComponentBase
                 ],
                 [
                     '@type' => 'BreadcrumbList',
-                    'itemListElement' => [
-                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Can They Make Snow?', 'item' => $home],
-                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Ski resorts', 'item' => $home . 'resorts'],
-                        ['@type' => 'ListItem', 'position' => 3, 'name' => $r['stateName'], 'item' => $r['stateUrl']],
-                        ['@type' => 'ListItem', 'position' => 4, 'name' => $r['name'], 'item' => $r['url']],
-                    ],
+                    // Ski resorts › (Region ›) State › Resort.
+                    'itemListElement' => array_map(
+                        fn ($step, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $step[0], 'item' => $step[1]],
+                        $trail = array_values(array_filter([
+                            ['Can They Make Snow?', $home],
+                            ['Ski resorts', $home . 'resorts'],
+                            !empty($r['regionUrl']) ? [$r['regionName'], $r['regionUrl']] : null,
+                            [$r['stateName'], $r['stateUrl']],
+                            [$r['name'], $r['url']],
+                        ])),
+                        array_keys($trail)
+                    ),
                 ],
                 ...($faq ? [[
                     '@type' => 'FAQPage',

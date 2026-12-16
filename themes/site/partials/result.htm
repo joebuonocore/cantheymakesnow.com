@@ -22,6 +22,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
         {% if result.resort %}
             <nav class="crumbs" aria-label="Breadcrumb">
                 <a href="{{ 'resorts'|page }}">Ski resorts</a> <span aria-hidden="true">›</span>
+                {% if result.resort.regionUrl %}<a href="{{ result.resort.regionUrl }}">{{ result.resort.regionName }}</a> <span aria-hidden="true">›</span>{% endif %}
                 <a href="{{ result.resort.stateUrl }}">{{ result.resort.stateName }}</a>
             </nav>
             <{{ headingTag }} class="hero-answer__question">Can they make snow at {{ result.resort.name }}?</{{ headingTag }}>
