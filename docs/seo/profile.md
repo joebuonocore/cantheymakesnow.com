@@ -10,7 +10,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 - Page types: home; 251 resort pages (/resorts/{slug}); 34 state hubs (/resorts/{state}); /resorts index; live rankings (/snow-forecast, /snowmaking-forecast, /early-season, /season); tools (/compare, /trip-planner, /will-it-snow, /embed widget, /alerts); guides (/snowmaking-guide, /snowmaking-science, /snowmaking-history, /how-it-works); /sitemap, /privacy.
 - Seasons or peaks: November to March. Demand follows cold snaps: "can they make snow" searches fall in warm spells.
 - Local business: no.
-- Markets and languages: US only, English.
+- Markets and languages: US and Canada (since 2026-12-16), English.
 - YMYL topics: no.
 
 ## Setup that matters for SEO
@@ -53,6 +53,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 | Date | Change | What it taught |
 | --- | --- | --- |
+| 2026-12-16 | Canada: 61 resorts, provinces and /resorts/canada, forecast by Open-Meteo (2b35e4d); 10-day model snow outlook on resort pages (b00d7e3) | — |
 | 2026-12-16 | Region pages (6), /resorts?states= combined view (noindex), early-season ?states= filter (82f0bfe) | Built for a backlink request (NYSkiBlog asked for a NY + VT link) |
 | 2026-12-15 | nginx deny rules restored after the server move | A server move can silently drop web-server rules: check private paths after every move |
 | 2026-12-11 | Moved to the albright.software server | — |
@@ -75,5 +76,6 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | 2027-01-02 | E-003: AI referral sessions and resort click-through rate at 28 days |
 | 2027-01-12 | E-004 and E-005 at 28 days |
 | 2027-01-13 | E-006: region pages indexed and getting impressions |
+| 2027-01-13 | E-007: Canadian pages indexed; Canadian clicks vs the Dec 6–12 baseline |
 | When it happens | Mark alert_signup as a GA4 key event after the first real sign-up |
 | Monthly | Search Console's generative AI control and AI impression share (not shown for this property yet) |
