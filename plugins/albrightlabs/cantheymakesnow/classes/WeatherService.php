@@ -339,6 +339,9 @@ class WeatherService
             $first = false;
         }
         $start = $now->copy()->utc()->startOfHour()->timestamp;
+        // NOAA's snowfall amounts stop after about 3 days (temperature runs 7+):
+        // a day the snowfall data doesn't reach the end of has no total, not 0.
+        $snowUntil = $snowIn ? max(array_keys($snowIn)) : null;
         foreach ($snowIn as $t => $inches) {
             if ($t >= $start && isset($byDate[$date = $day($t)]) && $byDate[$date]['hours']) {
                 $byDate[$date]['snowIn'] += $inches;
@@ -349,13 +352,15 @@ class WeatherService
         $out = [];
         foreach (array_slice(array_values(array_filter($byDate, fn ($d) => $d['hours'])), 0, $days) as $d) {
             $hours = $d['hours'];
+            $covered = $snowUntil !== null && $snowUntil >= max(array_keys($hours));
             $out[] = [
                 'date' => $d['date'],
                 'label' => $d['label'],
                 'smHours' => count(array_filter($hours, fn ($h) => $h['snow'])),
                 'greatHours' => count(array_filter($hours, fn ($h) => $h['great'])),
                 'coldestWb' => round(min(array_column($hours, 'wetBulbC')), 1),
-                'snowIn' => round($d['snowIn'], 1),
+                'snowIn' => $covered ? round($d['snowIn'], 1) : null,
+                'snowCovered' => $covered,
                 'highC' => $d['highC'] === null ? null : round($d['highC'], 1),
                 'lowC' => $d['lowC'] === null ? null : round($d['lowC'], 1),
                 'hoursCovered' => count($hours),
@@ -707,11 +712,18 @@ class WeatherService
                 ? $this->toCelsius((float) $period['temperature'], ($period['temperatureUnit'] ?? 'F') === 'F' ? 'degF' : 'degC')
                 : null;
             $snow = $this->parseSnowAccumulation($period['detailedForecast'] ?? '');
+            // Days 4–7 have no snow amounts: keep NOAA's chance and whether it says snow.
+            $precip = isset($period['probabilityOfPrecipitation']['value']) ? (int) $period['probabilityOfPrecipitation']['value'] : null;
+            $snowWord = (bool) preg_match('/snow|flurr/i', ($period['shortForecast'] ?? '') . ' ' . ($period['detailedForecast'] ?? ''));
 
             $last = count($days) - 1;
             if (empty($period['isDaytime']) && $last >= 0 && $days[$last]['lowC'] === null && $days[$last]['highC'] !== null) {
                 $days[$last]['lowC'] = $tempC;
                 $days[$last]['snow'] = $this->addSnow($days[$last]['snow'], $snow);
+                if ($precip !== null) {
+                    $days[$last]['precipPct'] = max($days[$last]['precipPct'] ?? 0, $precip);
+                }
+                $days[$last]['snowWord'] = $days[$last]['snowWord'] || $snowWord;
                 continue;
             }
 
@@ -727,6 +739,8 @@ class WeatherService
                 'icon' => $this->iconFromText($period['shortForecast'] ?? '') ?? $this->iconFromUrl($period['icon'] ?? ''),
                 'short' => $period['shortForecast'] ?? '',
                 'snow' => $snow,
+                'precipPct' => $precip,
+                'snowWord' => $snowWord,
             ];
         }
         return $days;

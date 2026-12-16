@@ -42,13 +42,13 @@ class Resort extends Model
         'is_enabled',
     ];
 
-    public $dates = ['last_checked_at', 'last_storm_start', 'last_storm_end', 'last_sm_next_start'];
+    public $dates = ['last_checked_at', 'last_storm_start', 'last_storm_end', 'last_sm_next_start', 'last_outlook_at'];
 
     /**
      * @var array jsonable: the day-by-day outlook (WeatherService::dailySummary())
      * and the season's bests (SeasonHistory::seasonStats(), from ctms:rollup).
      */
-    public $jsonable = ['last_daily', 'season_stats'];
+    public $jsonable = ['last_daily', 'season_stats', 'last_outlook'];
 
     /**
      * A resort can't take a state's slug: /resorts/vermont is the state page.

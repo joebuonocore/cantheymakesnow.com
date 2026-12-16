@@ -64,7 +64,9 @@ class TripPlanner
                 }
             }
             $results[] = $resort + [
-                'snowIn' => round(array_sum(array_column($days, 'snowIn')), 1),
+                // Days past NOAA's snowfall amounts (about 3 days) have no total: summed as 0, flagged.
+                'snowIn' => round(array_sum(array_map(fn ($d) => (float) ($d['snowIn'] ?? 0), $days)), 1),
+                'snowPartial' => (bool) array_filter($days, fn ($d) => ($d['snowIn'] ?? null) === null),
                 'smHours' => array_sum(array_column($days, 'smHours')),
                 'days' => $days,
                 'best' => $best,

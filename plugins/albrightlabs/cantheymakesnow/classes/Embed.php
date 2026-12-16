@@ -38,7 +38,7 @@ class Embed
                 'date' => $day['date'],
                 'label' => $day['label'],
                 'smHours' => $day['smHours'],
-                'snow' => $both(fn ($u) => Units::snow((float) $day['snowIn'], $u)),
+                'snow' => ($day['snowIn'] ?? null) === null ? null : $both(fn ($u) => Units::snow((float) $day['snowIn'], $u)),
                 'snowIn' => $day['snowIn'],
             ], $resort['daily'] ?? []) : [],
         ];

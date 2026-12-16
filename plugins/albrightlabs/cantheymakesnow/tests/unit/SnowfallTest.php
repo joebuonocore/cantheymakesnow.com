@@ -192,6 +192,24 @@ class SnowfallTest extends TestCase
         $this->assertNull($days[2]['lowC']);
     }
 
+    public function test_outlook_keeps_the_chance_of_precipitation_and_whether_it_says_snow()
+    {
+        $period = fn ($name, $day, $short, $pop) => [
+            'name' => $name, 'isDaytime' => $day, 'temperature' => 30, 'temperatureUnit' => 'F',
+            'shortForecast' => $short, 'detailedForecast' => '', 'probabilityOfPrecipitation' => ['value' => $pop],
+        ];
+        $days = $this->service->parseOutlook(['properties' => ['periods' => [
+            $period('Saturday', true, 'Chance Snow Showers', 30),
+            $period('Saturday Night', false, 'Snow Likely', 60),
+            $period('Sunday', true, 'Chance Rain', 40),
+            $period('Sunday Night', false, 'Mostly Cloudy', null),
+        ]]]);
+
+        // The day takes the higher of its day and night chances; snow in either counts.
+        $this->assertSame([60, true], [$days[0]['precipPct'], $days[0]['snowWord']]);
+        $this->assertSame([40, false], [$days[1]['precipPct'], $days[1]['snowWord']], 'Rain only: no snow chance to show');
+    }
+
     public function test_outlook_days_are_matched_by_date_before_and_after_midnight()
     {
         $period = fn ($name, $day, $start) => ['name' => $name, 'isDaytime' => $day, 'startTime' => $start, 'temperature' => 30, 'temperatureUnit' => 'F'];

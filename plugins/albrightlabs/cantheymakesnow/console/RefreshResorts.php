@@ -7,6 +7,8 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowOutlook;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Just after each hour: recompute every resort not yet checked this hour, so
@@ -34,6 +36,9 @@ class RefreshResorts extends Command
 
     /** With --priority: resorts checked within this many minutes are skipped. */
     const PRIORITY_MINUTES = 14;
+
+    /** The model snow outlook (SnowOutlook) is fetched again after this long. */
+    const OUTLOOK_HOURS = 6;
 
     /**
      * Pause between resorts, to keep the burst of NOAA requests polite.
@@ -93,12 +98,48 @@ class RefreshResorts extends Command
             }
         }
 
+        $outlooks = $this->option('priority') ? null : $this->refreshOutlooks($now);
+
         $seconds = round(microtime(true) - $started);
         $summary = ($this->option('priority') ? 'Priority pass: refreshed ' : 'Refreshed ')
-            . "{$refreshed} resorts ({$noaa->downloads} new NOAA forecasts, {$noaa->notModified} unchanged), {$errors} errors, {$seconds}s";
+            . "{$refreshed} resorts ({$noaa->downloads} new NOAA forecasts, {$noaa->notModified} unchanged), {$errors} errors"
+            . ($outlooks ? ", {$outlooks['count']} snow outlooks (Open-Meteo cost {$outlooks['cost']})" : '')
+            . ", {$seconds}s";
         $this->info($summary);
         // Logged every run for now, to watch the timing; errors always.
         $errors ? Log::warning($summary) : Log::info($summary);
         return 0;
+    }
+
+    /**
+     * Fetch the model snow outlook for resorts whose copy is older than
+     * OUTLOOK_HOURS (the models update about four times a day), store it,
+     * and put the models' median beside NOAA's snow in today's snapshots.
+     */
+    protected function refreshOutlooks(Carbon $now): array
+    {
+        $outlook = new SnowOutlook();
+        $count = 0;
+        $due = Resort::isEnabled()
+            ->where(fn ($q) => $q->whereNull('last_outlook_at')->orWhere('last_outlook_at', '<', $now->copy()->subHours(self::OUTLOOK_HOURS)))
+            ->orderBy('last_outlook_at')->get();
+        foreach ($due as $i => $resort) {
+            if ($i > 0) {
+                usleep(self::PAUSE_MICROSECONDS);
+            }
+            $elevationM = $resort->base_elev_ft ? $resort->base_elev_ft / 3.28084 : null;
+            $days = $outlook->fetch((float) $resort->lat, (float) $resort->lon, $elevationM);
+            if (!$days) {
+                continue;
+            }
+            $resort->newQuery()->whereKey($resort->getKey())->update(['last_outlook' => json_encode($days), 'last_outlook_at' => $now]);
+            $issued = $now->copy()->setTimezone($resort->time_zone ?: 'America/New_York')->toDateString();
+            foreach ($days as $date => $day) {
+                DB::table(ResortHistory::SNAPSHOTS)->where('resort_id', $resort->id)->where('issued_on', $issued)
+                    ->where('target_date', $date)->whereNull('model_snow_in')->update(['model_snow_in' => $day['median']]);
+            }
+            $count++;
+        }
+        return ['count' => $count, 'cost' => round($outlook->cost, 1)];
     }
 }

@@ -104,6 +104,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
             </div>
             {% if result.outlook %}{% partial 'outlook' outlook=result.outlook %}{% endif %}
         </div>
+        {% if snowOutlook %}{% partial 'snow-outlook' %}{% endif %}
 
 
         {% if result.resort %}

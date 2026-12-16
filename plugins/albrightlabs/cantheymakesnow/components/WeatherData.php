@@ -12,6 +12,7 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Models\Location;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowOutlook;
 
 /**
  * WeatherData Component
@@ -175,6 +176,10 @@ class WeatherData extends ComponentBase
             $report['resort'] ? $this->recordResortLookup($report['resort'], $result) : $this->recordLookup($result);
         }
         $this->page['season'] = $report['resort'] && !$this->snowFirst() ? SeasonHistory::forResort($report['resort']) : null;
+        // The model snow outlook past NOAA's snow amounts (stored by the hourly job).
+        $this->page['snowOutlook'] = $report['resort'] && !$this->snowFirst()
+            ? SnowOutlook::forPage($report['resort']->last_outlook, $result['daily'] ?? [], $result['timeZone'] ?? 'America/New_York', Carbon::now('UTC'))
+            : [];
 
         return $result;
     }

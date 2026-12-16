@@ -1626,7 +1626,7 @@
                     d.daily.forEach(function (day) {
                         var li = el('li');
                         li.appendChild(el('span', 'my-card__day', day.label));
-                        li.appendChild(both(day.snow));
+                        li.appendChild(day.snow ? both(day.snow) : el('span', 'my-card__none', '–'));
                         li.appendChild(el('span', 'my-card__sm', day.smHours + ' h'));
                         if (day.snowIn >= 0.1) { li.className = 'is-snowy'; }
                         days.appendChild(li);

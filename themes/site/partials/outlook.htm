@@ -1,4 +1,4 @@
-description = "7-day outlook from NOAA's day/night forecast. Each day: its name, the conditions (icon and text), then temperature (on the week's scale), snowmaking hours (that date in result.daily, out of 24) and new snow (NOAA's range) as three lined-up bars. Expects outlook and result."
+description = "7-day outlook from NOAA's day/night forecast. Each day: its name, the conditions (icon and text), then temperature (on the week's scale), snowmaking hours (that date in result.daily, out of 24) and new snow (NOAA's range; past its amounts, its chance of precipitation when it mentions snow) as three lined-up bars. Expects outlook and result."
 ==
 {# The bars share one scale: the week's lowest low to its highest high. #}
 {% set lows = outlook|map(d => d.lowC)|filter(v => v is not null) %}
@@ -50,7 +50,7 @@ description = "7-day outlook from NOAA's day/night forecast. Each day: its name,
                         <span>New snow</span>
                         {# Solid up to the low end of the range, lighter up to the high end. #}
                         <span class="outlook__meter" aria-hidden="true">{% if day.snow and day.snow.hi > 0 %}<i class="is-range" style="width: max(6px, {{ (day.snow.hi / snowMax * 100)|round(1) }}%)"></i>{% if day.snow.lo > 0 %}<i style="width: max(6px, {{ (day.snow.lo / snowMax * 100)|round(1) }}%)"></i>{% endif %}{% endif %}</span>
-                        <strong>{% if day.snow and day.snow.hi > 0 %}{{ day.snow|snowRange|raw }}{% else %}{{ m.none() }}{% endif %}</strong>
+                        <strong>{% if day.snow and day.snow.hi > 0 %}{{ day.snow|snowRange|raw }}{% elseif day.snowWord and day.precipPct %}<span class="outlook__chance" title="No snow amount from NOAA this far out; {{ day.precipPct }}% chance of precipitation, and its forecast mentions snow">{{ day.precipPct }}% chance</span>{% else %}{{ m.none() }}{% endif %}</strong>
                     </div>
                 </div>
             </li>

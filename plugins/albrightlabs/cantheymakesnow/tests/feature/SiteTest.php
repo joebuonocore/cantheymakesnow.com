@@ -25,6 +25,8 @@ class SiteTest extends PluginTestCase
     private int $gridDownloads = 0;
     private int $gridNotModified = 0;
 
+    private int $openMeteoRequests = 0;
+
     public function createApplication()
     {
         $app = parent::createApplication();
@@ -48,6 +50,16 @@ class SiteTest extends PluginTestCase
     /** Points at longitude -100 get a grid whose data is malformed. */
     private function noaa(string $url, ?string $ifModifiedSince = null)
     {
+        // Open-Meteo (the model snow outlook): 2 inches a day from every model, unless NOAA is "down" too.
+        if (str_contains($url, 'api.open-meteo.com')) {
+            $this->openMeteoRequests++;
+            if (!$this->noaaUp) {
+                return Http::response('', 503);
+            }
+            $dates = array_map(fn ($i) => now()->addDays($i)->toDateString(), range(0, 9));
+            $models = array_fill_keys(['snowfall_sum_gfs_seamless', 'snowfall_sum_ecmwf_ifs025', 'snowfall_sum_gem_seamless'], array_fill(0, 10, 5.08));
+            return Http::response(['daily' => ['time' => $dates] + $models], 200, ['X-RateLimit-Cost' => '1.0']);
+        }
         $this->noaaRequests++;
         if (!$this->noaaUp) {
             return Http::response('', 503);
@@ -189,6 +201,29 @@ class SiteTest extends PluginTestCase
         $this->travel(1)->hours();
         Artisan::call('ctms:refresh-resorts');
         $this->assertSame([2, 1], [$this->gridDownloads, $this->gridNotModified]);
+    }
+
+    public function testRefreshStoresTheModelSnowOutlookAndThePageShowsItPastNoaa()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $this->resort('test-peak');
+
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertStringContainsString('1 snow outlooks (Open-Meteo cost 1)', Artisan::output());
+        $resort = Resort::where('slug', 'test-peak')->first();
+        $this->assertCount(10, $resort->last_outlook);
+        $this->assertEquals(2.0, $resort->last_outlook[now()->toDateString()]['median']);
+
+        // Fresh for 6 hours: the next hour's run doesn't ask again.
+        $this->openMeteoRequests = 0;
+        $this->travel(1)->hours();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertSame(0, $this->openMeteoRequests);
+
+        // The fake grid has no snowfall amounts, so the outlook starts today and runs to day 10.
+        $this->get('/resorts/test-peak')->assertStatus(200)
+            ->assertSee('Snow outlook')
+            ->assertSee('Open-Meteo.com');
     }
 
     public function testPriorityPassChecksOnlyResortsWhoseAnswerMayChange()

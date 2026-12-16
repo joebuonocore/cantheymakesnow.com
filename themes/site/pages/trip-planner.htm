@@ -72,14 +72,14 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                                     <a href="{{ r.url }}">{{ r.name }}</a> <span class="snow-board__state">{{ r.state }}{% if r.distanceMi is not null %} · {{ r.distanceMi }} mi{% endif %}</span>
                                     <span class="snow-board__detail">{{ r.smHours }} h of snowmaking{% if r.best %} · best day {{ r.best.date|date('D') }}{% if r.best.snowIn >= 0.1 %} ({{ r.best.snowIn|snow|raw }}){% endif %}{% endif %}</span>
                                     <ol class="my-card__days trip-results__days" style="grid-template-columns: repeat({{ r.days|length }}, minmax(0, 1fr));">
-                                        {% for d in r.days %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}</span>{{ d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endfor %}
+                                        {% for d in r.days %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}</span>{{ d.snowIn is null ? '–' : d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endfor %}
                                     </ol>
                                 </div>
                                 <span class="snow-board__amount">{{ r.snowIn|snow|raw }} <small>new snow</small></span>
                             </li>
                         {% endfor %}
                     </ol>
-                    <p class="snow-board__meta">Ranked by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. From NOAA's forecast, which gets less certain further out.</p>
+                    <p class="snow-board__meta">Ranked by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. From NOAA's forecast, which gets less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –.</p>
                     </div>
                     </div>
                 {% else %}

@@ -51,3 +51,6 @@ v1.9.0:
 v1.10.0:
     - Wet-bulb accounts for air pressure at the forecast's elevation; recalculate logged hours that have temperature and humidity, and rebuild the season rollups
     - recompute_wet_bulbs.php
+v1.11.0:
+    - Store a 10-day model snow outlook per resort (Open-Meteo), and the models' snow beside NOAA's in each forecast snapshot
+    - add_outlook_columns.php
