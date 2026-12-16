@@ -126,6 +126,8 @@ class Plugin extends PluginBase
                 'resortStates' => fn () => Resort::isEnabled()->distinct()->pluck('state')
                     ->map(fn ($code) => ['name' => Resort::STATE_NAMES[$code] ?? $code, 'url' => Resort::stateUrl($code)])
                     ->sortBy('name')->values()->all(),
+                // Regions with an enabled resort (Resort::REGIONS), for the footer and directory.
+                'resortRegions' => fn () => Resort::activeRegions(),
             ],
             'filters' => [
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''

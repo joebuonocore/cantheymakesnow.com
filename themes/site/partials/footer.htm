@@ -38,6 +38,14 @@ description = "Site footer on every page: about, forecast pages, tools and info,
                 <li><a href="https://albrightlabs.com/contact" target="_blank" rel="noopener">Contact {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a></li>
             </ul>
         </nav>
+        <nav class="site-footer__states" aria-labelledby="footerRegions">
+            <h2 id="footerRegions">Ski resorts by region</h2>
+            <ul>
+                {% for region in resortRegions() %}
+                    <li><a href="{{ region.url }}">{{ region.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
         <nav class="site-footer__states" aria-labelledby="footerStates">
             <h2 id="footerStates">Ski resorts by state</h2>
             <ul>

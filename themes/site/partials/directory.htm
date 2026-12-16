@@ -2,11 +2,18 @@ description = "Resort directory for /resorts: every resort grouped by state, eac
 ==
 {% set groups = Locations.resortsByState() %}
 <section class="directory" aria-label="Ski resorts by state">
+    <nav class="directory__regions" aria-label="Regions">
+        <span>By region:</span>
+        {% for region in resortRegions() %}
+            <a href="{{ region.url }}">{{ region.name }}</a>{{ loop.last ? '' : ' ·' }}
+        {% endfor %}
+    </nav>
     <nav class="directory__states" aria-label="States">
         {% for group in groups %}
             <a href="#{{ group.code|lower }}">{{ group.name }}</a>
         {% endfor %}
     </nav>
+    {% partial 'states-picker' %}
 
     <div class="directory__groups">
     {% for group in groups %}

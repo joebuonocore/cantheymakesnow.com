@@ -4,10 +4,10 @@ Independent referring domains only; links from sites we own are listed separatel
 
 | Date sent | To | Offer | Follow-up due | Reply | Link landed |
 | --- | --- | --- | --- | --- | --- |
-| 2026-11-19 | NYSkiBlog (email) | Live snowmaking forecast for NY resorts | 2026-12-01 to 12-08; deferred by Joe ("not now"). New hook: New York went from 8 to 23 resorts | None (checked 2026-12-05) | No |
-| 2026-11-19 | skipig (email) | Add to their Wx Links page | Deferred by Joe. New hooks: /snowmaking-guide chart, /snowmaking-history | None | No |
-| 2026-11-19 | Met NY Ski Council (email) | Snowmaking forecast for members | Deferred by Joe. New hooks: /snowmaking-guide, /season leaderboards | None | No |
-| 2026-11-19 | Seacoast Ski Club (email) | NH resort forecasts | Deferred by Joe. New hook: New Hampshire went from 11 to 17 resorts | None | No |
+| 2026-11-17 | NYSkiBlog (email, harvey44@) | Live snowmaking forecast for NY resorts, early-season watch | Follow-up drafted 2026-12-15 as a reply in the thread (23 NY resorts, /season log), for Joe to send. No second follow-up | None (checked 2026-12-15) | No |
+| 2026-11-17 | skipig (email, Joe Messina) | Add to their Wx Links page | None: closed | Replied 2026-11-17: the page is retired (new site skipig.org) and they cover backcountry only, so snowmaking isn't a fit. Joe thanked him | No (not a fit) |
+| 2026-11-17 | Met NY Ski Council (email, Lenny) | Trip planner and widget for member clubs | Follow-up drafted 2026-12-15 in the thread (251 resorts, 23 in NY, /snowmaking-guide; offers ready-to-use newsletter lines), for Joe to send | None (checked 2026-12-15) | No |
+| 2026-11-17 | Seacoast Ski Club (email, info@) | Widget for trip pages, trip planner | Follow-up drafted 2026-12-15 in the thread (17 NH resorts; all four trip mountains covered; offers the embed lines per trip page), for Joe to send | None (checked 2026-12-15) | No |
 | 2026-11-17 | AlternativeTo (listing) | Listing | Waiting on their review queue | — | No |
 
 Not sent yet (Joe): Storm Skiing Journal, Boston.com tip form, NewEnglandSkiIndustry tip form, DCSki Facebook group, r/COsnow mods, NELSAP contact form. Reddit after 1 to 2 weeks of normal account use. Show HN and Product Hunt together. Drafts: ~/Downloads/cantheymakesnow-outreach-messages.md.

@@ -13,13 +13,22 @@ description = "Title and introduction for the pages with a search (forecast boar
         <p>Looking for fresh snow instead? See the <a href="{{ 'snow-forecast'|page }}">best snow conditions for skiing right now</a>.</p>
         {% partial 'board-switch' current='snowmaking' %}
     {% elseif board == 'state' %}
-        <h1 class="page-title">{{ statePage.name }} ski resorts: snow and snowmaking forecast</h1>
-        <p>Live from NOAA's hourly forecast for {{ statePage.count == 1 ? 'the resort' : 'all ' ~ statePage.count ~ ' resorts' }} we track in {{ statePage.name }}, at the base and the summit.</p>
-        {% set summary = Locations.boardSummary(statePage.code) %}
+        <h1 class="page-title">{{ statePage.label }} ski resorts: snow and snowmaking forecast</h1>
+        <p>Live from NOAA's hourly forecast for {{ statePage.count == 1 ? 'the resort' : 'all ' ~ statePage.count ~ ' resorts' }} we track in {{ statePage.where }}, at the base and the summit.</p>
+        {% set summary = Locations.boardSummary(statePage.codes, statePage.region ? statePage.label : null) %}
         {% if summary %}<p class="page-head__summary">{{ summary }}</p>{% endif %}
         <nav class="crumbs" aria-label="Breadcrumb">
-            <a href="{{ 'resorts'|page }}">Ski resorts</a> <span aria-hidden="true">›</span> {{ statePage.name }}
+            <a href="{{ 'resorts'|page }}">Ski resorts</a> <span aria-hidden="true">›</span>
+            {% if statePage.region %}
+                {{ statePage.name }}
+            {% elseif statePage.multi %}
+                {% for state in statePage.states %}<a href="{{ state.url }}">{{ state.name }}</a>{{ loop.last ? '' : (loop.revindex == 2 ? ' and ' : ', ') }}{% endfor %}
+            {% else %}
+                {% if statePage.parent %}<a href="{{ statePage.parent.url }}">{{ statePage.parent.name }}</a> <span aria-hidden="true">›</span>{% endif %}
+                {{ statePage.name }}
+            {% endif %}
         </nav>
+        {% if statePage.multi and not statePage.region %}{% partial 'states-picker' picked=statePage.codes %}{% endif %}
     {% elseif board == 'willsnow' %}
         <h1 class="page-title">Will it snow in your town?</h1>
         <p>Search for any US town, or use your location. You'll get a straight answer from NOAA's forecast: <strong>YES</strong> when at least a tenth of an inch is forecast in the next 3 days (with how much and when), <strong>MAYBE</strong> when only the 7-day outlook mentions snow, and <strong>NO</strong> otherwise.</p>

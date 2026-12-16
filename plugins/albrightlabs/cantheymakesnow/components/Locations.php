@@ -89,7 +89,7 @@ class Locations extends ComponentBase
      * Resorts ranked by new snow (optionally in one state), for the snow
      * forecast page, the home page and state pages.
      */
-    public function snowBoard(?string $state = null): array
+    public function snowBoard(string|array|null $state = null): array
     {
         return SnowBoard::build(null, $state);
     }
@@ -172,7 +172,7 @@ class Locations extends ComponentBase
     /**
      * Resorts ranked by snowmaking hours in the next 48 (optionally in one state).
      */
-    public function snowmakingBoard(?string $state = null): array
+    public function snowmakingBoard(string|array|null $state = null): array
     {
         return SnowBoard::snowmaking(null, $state);
     }
@@ -221,7 +221,7 @@ class Locations extends ComponentBase
     /**
      * Season leaderboards, nationally or for one state (SeasonHistory::leaders()).
      */
-    public function seasonLeaders(?string $state = null, int $limit = 10): array
+    public function seasonLeaders(string|array|null $state = null, int $limit = 10): array
     {
         return SeasonHistory::leaders($state, $limit);
     }
@@ -229,15 +229,15 @@ class Locations extends ComponentBase
     /**
      * A dated, quotable summary of a state's board, or every resort's.
      */
-    public function boardSummary(?string $state = null): ?string
+    public function boardSummary(string|array|null $state = null, ?string $label = null): ?string
     {
-        return SnowBoard::summary($state);
+        return SnowBoard::summary($state, null, $label);
     }
 
     /**
      * Every resort in a state with its stored forecast, for the state page table.
      */
-    public function stateResorts(string $state): array
+    public function stateResorts(string|array $state): array
     {
         return SnowBoard::stateResorts($state);
     }

@@ -992,8 +992,8 @@
          * snow mode, better snowmaking otherwise). Pins always stay visible.
          */
         var layoutQueued = false;
-        // State pages: that state's resorts get their names first.
-        var fitState = el.getAttribute('data-fit-state');
+        // State pages: that state's resorts get their names first ("NY,VT" when several).
+        var fitStates = (el.getAttribute('data-fit-state') || '').split(',').filter(Boolean);
         function layoutLabels() {
             if (!map || layoutQueued) {
                 return;
@@ -1025,7 +1025,7 @@
                         return;
                     }
                     var p = m.point;
-                    var rank = (p.slug === highlighted ? 1e6 : 0) + (picked.indexOf(p.slug) !== -1 || inRange.indexOf(p.slug) !== -1 || (fitState && p.state === fitState) ? 1e5 : 0)
+                    var rank = (p.slug === highlighted ? 1e6 : 0) + (picked.indexOf(p.slug) !== -1 || inRange.indexOf(p.slug) !== -1 || fitStates.indexOf(p.state) !== -1 ? 1e5 : 0)
                         + (mode === 'snow' ? (p.snow48 ? p.snow48.in * 100 : 0) : (TIER_RANK[p.tier] || 0) * 100);
                     items.push({ label: label, r: r, rank: rank, name: p.label });
                 });
@@ -1212,10 +1212,9 @@
             layoutLabels();
         }
 
-        /** State pages: frame that state's resorts (not too close for a state with one or two). */
-        /** State pages and Compare: frame those resorts (not too close for one or two). */
+        /** State pages (one state or several) and Compare: frame those resorts (not too close for one or two). */
         function fitPoints() {
-            var code = el.getAttribute('data-fit-state');
+            var codes = (el.getAttribute('data-fit-state') || '').split(',').filter(Boolean);
             // Trip planner: the start point and the search radius, framed together.
             var centerLat = parseFloat(el.getAttribute('data-center-lat'));
             if (!isNaN(centerLat)) {
@@ -1232,7 +1231,7 @@
                 return;
             }
             var inState = points.filter(function (p) {
-                return p.type === 'resort' && (code ? p.state === code : picked.indexOf(p.slug) !== -1);
+                return p.type === 'resort' && (codes.length ? codes.indexOf(p.state) !== -1 : picked.indexOf(p.slug) !== -1);
             });
             if (!inState.length) {
                 return;
@@ -1736,22 +1735,79 @@
 
     // ---- Early-season watch (/early-season): state filter --------------------------
 
+    // State chips combine (NY + VT); the choice lives in ?states=NY,VT so it can be
+    // shared. replaceState, not pushState: picking chips adds no back-button entries.
     function initSeasonWatch() {
-        var chips = document.querySelectorAll('.watch-filter [data-state]');
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.watch-filter [data-state]'));
         if (!chips.length) {
             return;
         }
+        var all = chips.filter(function (c) { return !c.getAttribute('data-state'); })[0];
+        var stateChips = chips.filter(function (c) { return c !== all; });
+        var known = stateChips.map(function (c) { return c.getAttribute('data-state'); });
+        var status = document.querySelector('[data-watch-count]');
+        var picked = (new URLSearchParams(window.location.search).get('states') || '').toUpperCase().split(',')
+            .filter(function (code, i, list) { return known.indexOf(code) !== -1 && list.indexOf(code) === i; });
+
+        function apply(updateUrl) {
+            stateChips.forEach(function (c) { c.setAttribute('aria-pressed', picked.indexOf(c.getAttribute('data-state')) !== -1 ? 'true' : 'false'); });
+            if (all) {
+                all.setAttribute('aria-pressed', picked.length ? 'false' : 'true');
+            }
+            var n = 0;
+            document.querySelectorAll('.watch-table tbody tr').forEach(function (row) {
+                row.hidden = picked.length > 0 && picked.indexOf(row.getAttribute('data-state')) === -1;
+                if (!row.hidden) {
+                    row.querySelector('.watch-table__rank').textContent = ++n;
+                }
+            });
+            if (status) {
+                status.textContent = picked.length
+                    ? 'Showing ' + n + ' resort' + (n === 1 ? '' : 's') + ' in ' + picked.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'
+                    : '';
+            }
+            if (updateUrl && window.history.replaceState) {
+                var params = new URLSearchParams(window.location.search);
+                if (picked.length) {
+                    params.set('states', picked.join(','));
+                } else {
+                    params.delete('states');
+                }
+                var query = params.toString().replace(/%2C/g, ',');
+                window.history.replaceState(window.history.state, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+            }
+        }
+
         chips.forEach(function (chip) {
             chip.addEventListener('click', function () {
-                var state = chip.getAttribute('data-state');
-                chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-                var n = 0;
-                document.querySelectorAll('.watch-table tbody tr').forEach(function (row) {
-                    row.hidden = !!state && row.getAttribute('data-state') !== state;
-                    if (!row.hidden) {
-                        row.querySelector('.watch-table__rank').textContent = ++n;
-                    }
-                });
+                var code = chip.getAttribute('data-state');
+                if (!code) {
+                    picked = [];
+                } else if (picked.indexOf(code) === -1) {
+                    picked.push(code);
+                    picked.sort();
+                } else {
+                    picked.splice(picked.indexOf(code), 1);
+                }
+                apply(true);
+            });
+        });
+        if (picked.length) {
+            apply(false);
+        }
+    }
+
+    // ---- Combine states (/resorts?states=NY,VT) ---------------------------------------
+    // The form would send states[]=NY&states[]=VT; a short comma list is nicer to share.
+    function initStatesPicker() {
+        document.querySelectorAll('[data-states-picker]').forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                var codes = Array.prototype.map.call(form.querySelectorAll('input[name="states[]"]:checked'), function (box) { return box.value; });
+                if (!codes.length) {
+                    return;
+                }
+                event.preventDefault();
+                window.location.href = form.getAttribute('action') + '?states=' + codes.join(',');
             });
         });
     }
@@ -1926,6 +1982,7 @@
         initTripPlanner();
         initSeasonWatch();
         initHistoryFilter();
+        initStatesPicker();
         initInfoTips();
         initSnowBoard();
         initEmbedBuilder();

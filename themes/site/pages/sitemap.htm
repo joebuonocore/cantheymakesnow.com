@@ -26,6 +26,13 @@ meta_description = "Every page on Can They Make Snow? in one place: snow and sno
                 {% endfor %}
             </div>
 
+            <h2 class="sitemap-title">Ski resorts by region</h2>
+            <ul class="resort-links sitemap-regions">
+                {% for region in resortRegions() %}
+                    <li><a href="{{ region.url }}">{{ region.name }}</a></li>
+                {% endfor %}
+            </ul>
+
             <h2 class="sitemap-title"><a href="{{ 'resorts'|page }}">Ski resorts by state</a></h2>
             <div class="directory__groups">
                 {% for group in Locations.resortsByState() %}

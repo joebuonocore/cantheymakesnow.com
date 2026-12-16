@@ -1466,3 +1466,17 @@ html.ios-app { scroll-padding-top: 60px; }
 .map-legend .map-pin--resort { width: 11px; height: 10px; margin: 0; }
 .map-legend .map-pin--resort::before { inset: 2.5px 1.8px 1px; }
 .map-legend .map-pin--resort.map-pin--dry { width: 9px; height: 8px; margin: 0 1px; }
+
+/* Combine states (/resorts?states=NY,VT): a disclosure with a checkbox per state. */
+.states-picker { margin: 0.75rem 0 0; font-size: 0.9rem; }
+.states-picker summary { cursor: pointer; color: var(--brand); display: inline-block; }
+.states-picker__form { margin-top: 0.6rem; text-align: left; }
+.states-picker fieldset { border: 0; margin: 0; padding: 0; }
+.states-picker__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.15rem 0.75rem; margin-bottom: 0.6rem; }
+.states-picker__state { display: flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; cursor: pointer; }
+.states-picker__state input { width: 1.05rem; height: 1.05rem; accent-color: var(--brand); }
+
+/* Region links above the state list on /resorts. */
+.directory__regions { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: baseline; margin-bottom: 0.75rem; font-size: 0.95rem; }
+.directory__regions span { color: var(--text-muted); }
+.sitemap-regions { margin-bottom: 1.5rem; }

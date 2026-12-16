@@ -71,7 +71,26 @@ class WeatherData extends ComponentBase
 
         // /resorts/vermont is the state page, not a resort.
         if ($slug && ($state = Resort::stateCodeForSlug($slug))) {
-            return $this->runStatePage($state);
+            return $this->runStatePage([$state]);
+        }
+
+        // /resorts/northeast is a region: its states together, as one page.
+        if ($slug && ($region = Resort::regionForSlug($slug))) {
+            return $this->runStatePage($region['codes'], $region);
+        }
+
+        // /resorts?states=NY,VT: several states on one page, for sharing. One
+        // state goes to its own page; nothing usable leaves the directory.
+        if (!$slug && $this->page->url === '/resorts' && get('states') !== null) {
+            $codes = Resort::statesFromInput(get('states'));
+            $withResorts = $codes ? Resort::isEnabled()->whereIn('state', $codes)->distinct()->pluck('state')->all() : [];
+            $codes = array_values(array_filter($codes, fn ($code) => in_array($code, $withResorts, true)));
+            if (count($codes) === 1) {
+                return Redirect::to(Resort::stateUrl($codes[0]), 301);
+            }
+            if ($codes) {
+                return $this->runStatePage($codes);
+            }
         }
 
         $this->page['resortPage'] = (bool) $slug;
@@ -96,7 +115,7 @@ class WeatherData extends ComponentBase
     public function onLookup()
     {
         $slug = $this->param('slug');
-        $this->page['resortPage'] = $slug && !Resort::stateCodeForSlug($slug);
+        $this->page['resortPage'] = $slug && !Resort::stateCodeForSlug($slug) && !Resort::regionForSlug($slug);
         $this->page['snowFirst'] = $this->snowFirst();
         $result = $this->runLookup(post('address'), post('lat'), post('lon'), post('resort'));
 
@@ -161,43 +180,77 @@ class WeatherData extends ComponentBase
     }
 
     /**
-     * A state's page: its resorts ranked and listed (theme partial
-     * state-board), with its own title, description, canonical and
-     * breadcrumbs. 404 for a state with no resorts.
+     * A state's page, a region's (/resorts/northeast), or several states
+     * together (/resorts?states=NY,VT): the resorts ranked and listed (theme
+     * partial state-board), with a title, description, canonical and
+     * breadcrumbs. 404 for a state with no resorts. The several-states view
+     * is for sharing, so it's noindex (its links are still followed); state
+     * and region pages are indexed.
      */
-    protected function runStatePage(string $code)
+    protected function runStatePage(array $codes, ?array $region = null)
     {
-        $count = Resort::isEnabled()->where('state', $code)->count();
+        // Only states that have resorts get a table (a region may list others).
+        $withResorts = Resort::isEnabled()->whereIn('state', $codes)->distinct()->pluck('state')->all();
+        $codes = array_values(array_filter($codes, fn ($c) => in_array($c, $withResorts, true)));
+        usort($codes, fn ($a, $b) => strcmp(Resort::STATE_NAMES[$a] ?? $a, Resort::STATE_NAMES[$b] ?? $b));
+        $count = $codes ? Resort::isEnabled()->whereIn('state', $codes)->count() : 0;
         if (!$count) {
             $this->controller->setStatusCode(404);
             return $this->controller->run('404');
         }
 
-        $name = Resort::STATE_NAMES[$code];
-        $url = Resort::stateUrl($code);
+        $multi = count($codes) > 1;
+        $code = $codes[0];
+        $name = $region ? $region['name'] : Resort::statesName($codes);
+        // Before "ski resorts": "Rocky Mountain ski resorts".
+        $label = $region['label'] ?? $name;
+        $url = $region ? Resort::regionUrl($region['slug']) : ($multi ? Resort::statesUrl($codes) : Resort::stateUrl($code));
+        $parentSlug = !$region && !$multi ? Resort::regionOf($code) : null;
+        $parent = $parentSlug ? ['name' => Resort::REGIONS[$parentSlug]['name'], 'url' => Resort::regionUrl($parentSlug)] : null;
         $this->page['resortPage'] = false;
-        $this->page['statePage'] = ['code' => $code, 'name' => $name, 'url' => $url, 'count' => $count];
-        $this->page['canonicalUrl'] = 'https://cantheymakesnow.com/resorts/' . Resort::stateSlug($code);
-        $this->page->meta_title = "{$name} Ski Resorts: Snow Report & Snow Forecast | Can They Make Snow?";
+        $this->page['statePage'] = [
+            'code' => $code, 'codes' => $codes, 'multi' => $multi, 'name' => $name, 'label' => $label, 'url' => $url, 'count' => $count,
+            'where' => $region ? $region['where'] : $name,
+            'region' => $region ? $region['slug'] : null,
+            'parent' => $parent,
+            'states' => array_map(fn ($c) => ['code' => $c, 'name' => Resort::STATE_NAMES[$c], 'url' => Resort::stateUrl($c)], $codes),
+        ];
+        if ($region) {
+            $this->page['canonicalUrl'] = 'https://cantheymakesnow.com/resorts/' . $region['slug'];
+        } elseif ($multi) {
+            $this->page['canonicalUrl'] = 'https://cantheymakesnow.com/resorts?states=' . implode(',', $codes);
+        } else {
+            $this->page['canonicalUrl'] = 'https://cantheymakesnow.com/resorts/' . Resort::stateSlug($code);
+        }
+        $this->page['noindex'] = $multi && !$region;
+        $this->page->meta_title = "{$label} Ski Resorts: Snow Report & Snow Forecast | Can They Make Snow?";
         // Name the best-known resorts (most looked up), so the snippet matches searches for them.
-        $names = Resort::isEnabled()->where('state', $code)->orderByDesc('lookups')->orderBy('name')->limit(3)->pluck('name')->all();
+        $names = Resort::isEnabled()->whereIn('state', $codes)->orderByDesc('lookups')->orderBy('name')->limit(3)->pluck('name')->all();
         if ($count > 3) {
             $names[] = ($count - 3) . ' more';
         }
         $last = array_pop($names);
         $listed = $names ? implode(', ', $names) . " and {$last}" : $last;
-        $this->page->meta_description = "{$name} ski resort snow report and forecast for {$listed}: which can make snow right now, snowmaking hours and new snow over the next 48 hours, live from NOAA.";
+        $this->page->meta_description = "{$label} ski resort snow report and forecast for {$listed}: which can make snow right now, snowmaking hours and new snow over the next 48 hours, live from NOAA.";
 
+        if ($multi && !$region) {
+            return;
+        }
         $home = rtrim(url('/'), '/') . '/';
+        // Ski resorts › (Region ›) State: each state page sits under its region.
+        $trail = [['name' => 'Can They Make Snow?', 'item' => $home], ['name' => 'Ski resorts', 'item' => $home . 'resorts']];
+        if ($parent) {
+            $trail[] = ['name' => $parent['name'], 'item' => $parent['url']];
+        }
+        $trail[] = ['name' => $name, 'item' => $url];
         $this->page['jsonLd'] = [
             '@context' => 'https://schema.org',
             '@graph' => [
-                ['@type' => 'CollectionPage', 'name' => "{$name} ski resorts: snow and snowmaking forecast", 'url' => $url],
-                ['@type' => 'BreadcrumbList', 'itemListElement' => [
-                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Can They Make Snow?', 'item' => $home],
-                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Ski resorts', 'item' => $home . 'resorts'],
-                    ['@type' => 'ListItem', 'position' => 3, 'name' => $name, 'item' => $url],
-                ]],
+                ['@type' => 'CollectionPage', 'name' => "{$label} ski resorts: snow and snowmaking forecast", 'url' => $url],
+                ['@type' => 'BreadcrumbList', 'itemListElement' => array_map(
+                    fn ($step, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $step['name'], 'item' => $step['item']],
+                    $trail, array_keys($trail)
+                )],
             ],
         ];
     }

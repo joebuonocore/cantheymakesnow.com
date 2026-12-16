@@ -153,6 +153,102 @@ class Resort extends Model
         return self::urlFor(self::stateSlug($code));
     }
 
+    /**
+     * Region pages (/resorts/northeast): the ski industry's usual regions.
+     * 'label' (when set) is the form used before "ski resorts" in titles:
+     * "Rocky Mountain ski resorts", while links say "Rocky Mountains".
+     * Every state in STATE_NAMES belongs to exactly one (a unit test guards
+     * this, and that no slug clashes with a state or resort).
+     */
+    const REGIONS = [
+        'northeast' => ['name' => 'Northeast', 'where' => 'the Northeast', 'codes' => ['CT', 'MA', 'ME', 'NH', 'NJ', 'NY', 'PA', 'VT']],
+        'southeast' => ['name' => 'Southeast', 'where' => 'the Southeast', 'codes' => ['MD', 'NC', 'TN', 'VA', 'WV']],
+        'midwest' => ['name' => 'Midwest', 'where' => 'the Midwest', 'codes' => ['IA', 'IL', 'IN', 'MI', 'MN', 'MO', 'OH', 'WI', 'ND']],
+        'rocky-mountains' => ['name' => 'Rocky Mountains', 'label' => 'Rocky Mountain', 'where' => 'the Rocky Mountains', 'codes' => ['CO', 'ID', 'MT', 'NM', 'SD', 'UT', 'WY']],
+        'pacific-northwest' => ['name' => 'Pacific Northwest', 'where' => 'the Pacific Northwest', 'codes' => ['AK', 'OR', 'WA']],
+        'pacific-southwest' => ['name' => 'Pacific Southwest', 'where' => 'the Pacific Southwest', 'codes' => ['AZ', 'CA', 'NV']],
+    ];
+
+    /** A region by its slug, with 'slug' added; null if there's none. */
+    public static function regionForSlug(string $slug): ?array
+    {
+        return isset(self::REGIONS[$slug]) ? self::REGIONS[$slug] + ['slug' => $slug] : null;
+    }
+
+    /** The slug of the region a state belongs to. */
+    public static function regionOf(string $code): ?string
+    {
+        foreach (self::REGIONS as $slug => $region) {
+            if (in_array($code, $region['codes'], true)) {
+                return $slug;
+            }
+        }
+        return null;
+    }
+
+    public static function regionUrl(string $slug): string
+    {
+        return self::urlFor($slug);
+    }
+
+    /**
+     * Regions with at least one enabled resort, in REGIONS order, as
+     * ['slug', 'name', 'url'], for the footer, directory and sitemap.
+     */
+    public static function activeRegions(): array
+    {
+        $states = self::isEnabled()->distinct()->pluck('state')->all();
+        $regions = [];
+        foreach (self::REGIONS as $slug => $region) {
+            if (array_intersect($region['codes'], $states)) {
+                $regions[] = ['slug' => $slug, 'name' => $region['name'], 'url' => self::regionUrl($slug)];
+            }
+        }
+        return $regions;
+    }
+
+    /** Most states one combined view (/resorts?states=NY,VT) shows. */
+    const MAX_COMBINED_STATES = 8;
+
+    /**
+     * State codes from a ?states= value: "NY,VT" or ['NY', 'VT'], any case.
+     * Unknown codes and repeats are dropped; the rest are sorted by state
+     * name and capped at MAX_COMBINED_STATES. Whether a state has resorts
+     * is the caller's check.
+     */
+    public static function statesFromInput($input): array
+    {
+        $parts = is_array($input) ? $input : explode(',', is_string($input) ? $input : '');
+        $codes = [];
+        foreach ($parts as $part) {
+            $code = is_string($part) ? strtoupper(trim($part)) : '';
+            if (isset(self::STATE_NAMES[$code]) && !in_array($code, $codes, true)) {
+                $codes[] = $code;
+            }
+        }
+        usort($codes, fn ($a, $b) => strcmp(self::STATE_NAMES[$a], self::STATE_NAMES[$b]));
+        return array_slice($codes, 0, self::MAX_COMBINED_STATES);
+    }
+
+    /**
+     * States' names as one phrase: "Vermont", "New York and Vermont",
+     * "Maine, New Hampshire and Vermont".
+     */
+    public static function statesName(array $codes): string
+    {
+        $names = array_map(fn ($code) => self::STATE_NAMES[$code] ?? $code, $codes);
+        $last = array_pop($names);
+        return $names ? implode(', ', $names) . " and {$last}" : (string) $last;
+    }
+
+    /**
+     * The combined view of several states, e.g. /resorts?states=NY,VT.
+     */
+    public static function statesUrl(array $codes): string
+    {
+        return rtrim(url('/'), '/') . '/resorts?states=' . implode(',', $codes);
+    }
+
     const STATE_NAMES = [
         'AK' => 'Alaska', 'AZ' => 'Arizona', 'CA' => 'California', 'CO' => 'Colorado', 'CT' => 'Connecticut',
         'ID' => 'Idaho', 'IL' => 'Illinois', 'IN' => 'Indiana', 'IA' => 'Iowa', 'MA' => 'Massachusetts',

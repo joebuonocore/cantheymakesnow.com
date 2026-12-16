@@ -213,6 +213,7 @@ class SiteTest extends PluginTestCase
             }
         }
         $this->assertArrayHasKey('/resorts/vermont', $dates);
+        $this->assertArrayHasKey('/resorts/northeast', $dates);
         $this->assertArrayHasKey('/resorts/test-peak', $dates);
         $this->assertArrayNotHasKey('/my-resorts', $dates);
 
@@ -223,6 +224,7 @@ class SiteTest extends PluginTestCase
         $checked = Resort::where('slug', 'test-peak')->first()->last_checked_at->toAtomString();
         $xml = $this->get('/sitemap.xml')->getContent();
         $this->assertStringContainsString("/resorts/test-peak</loc><lastmod>{$checked}</lastmod>", $xml);
+        $this->assertStringContainsString("/resorts/northeast</loc><lastmod>{$checked}</lastmod>", $xml);
         $this->assertStringContainsString('/privacy</loc></url>', $xml);
 
         // The page people see links to exactly the same addresses.
@@ -274,6 +276,34 @@ class SiteTest extends PluginTestCase
         // Every page's footer links every state with a resort.
         $footer = explode('<footer', $this->get('/privacy')->getContent())[1];
         $this->assertStringContainsString('href="' . url('/resorts/north-dakota') . '"', $footer);
+    }
+
+    public function testRegionAndCombinedStatePages()
+    {
+        $this->resort('test-peak');
+
+        // A region is an indexed page with a table for each of its states.
+        $region = $this->get('/resorts/northeast')->assertStatus(200)
+            ->assertSee('Northeast ski resorts: snow and snowmaking forecast')
+            ->assertSee('<link rel="canonical" href="https://cantheymakesnow.com/resorts/northeast" />', false)
+            ->assertDontSee('name="robots"', false)
+            ->getContent();
+        $this->assertMatchesRegularExpression('/All <a href="[^"]*\/resorts\/vermont">Vermont<\/a> resorts/', $region);
+
+        // A state page sits under its region, on the page and in its breadcrumb data.
+        $this->get('/resorts/vermont')->assertStatus(200)
+            ->assertSee('href="' . url('/resorts/northeast') . '">Northeast</a>', false)
+            ->assertSee('"name":"Northeast"', false);
+
+        // Several states by link: a page for sharing, kept out of search.
+        $this->get('/resorts?states=vt,ny')->assertStatus(200)
+            ->assertSee('New York and Vermont ski resorts: snow and snowmaking forecast')
+            ->assertSee('<link rel="canonical" href="https://cantheymakesnow.com/resorts?states=NY,VT" />', false)
+            ->assertSee('<meta name="robots" content="noindex" />', false);
+
+        // One state goes to its own page; nothing usable is just the directory.
+        $this->get('/resorts?states=VT')->assertRedirect(url('/resorts/vermont'))->assertStatus(301);
+        $this->get('/resorts?states=XX')->assertStatus(200)->assertSee('Ski resorts by state');
     }
 
     public function testSeasonStatsFromTheRollup()

@@ -1,7 +1,7 @@
 url = "/resorts"
 layout = "default"
 title = "Ski resorts"
-description = "Directory of every resort with a snowmaking forecast, grouped by state."
+description = "Directory of every resort with a snowmaking forecast, grouped by state. With ?states=NY,VT it shows those states together like a state page (WeatherData::runStatePage; noindex)."
 meta_title = "Snowmaking Forecasts for US Ski Resorts by State | Can They Make Snow?"
 meta_description = "Every US ski resort we check, grouped by state: live answers to whether they can make snow at the base and summit, the next snowmaking window, new snow and powder."
 
@@ -11,6 +11,7 @@ meta_description = "Every US ski resort we check, grouped by state: live answers
 
 [Alerts]
 ==
+{% if not statePage %}
 {% put head %}
 <script type="application/ld+json">{{ {
     '@context': 'https://schema.org',
@@ -23,4 +24,5 @@ meta_description = "Every US ski resort we check, grouped by state: live answers
     ]
 }|json_encode|raw }}</script>
 {% endput %}
-{% partial 'app' board='directory' %}
+{% endif %}
+{% partial 'app' board=(statePage ? 'state' : 'directory') %}

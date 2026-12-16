@@ -1,0 +1,20 @@
+description = "Combine states: a form that opens /resorts?states=NY,VT (several states on one page). site.js turns the ticked boxes into the comma list; without JavaScript states[] works too. A form, not links, so crawlers don't walk every combination. Pass picked=[codes] to tick them."
+==
+{% set groups = Locations.resortsByState() %}
+<details class="states-picker">
+    <summary>{{ picked ? 'Change states' : 'See several states together' }}</summary>
+    <form action="{{ 'resorts'|page }}" method="get" class="states-picker__form" data-states-picker>
+        <fieldset>
+            <legend class="visually-hidden">Pick two or more states</legend>
+            <div class="states-picker__list">
+                {% for group in groups %}
+                    <label class="states-picker__state">
+                        <input type="checkbox" name="states[]" value="{{ group.code }}"{% if group.code in (picked ?? []) %} checked{% endif %}>
+                        {{ group.name }}
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+        <button type="submit" class="btn btn-primary btn-sm">Show these states</button>
+    </form>
+</details>

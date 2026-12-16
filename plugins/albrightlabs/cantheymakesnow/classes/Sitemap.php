@@ -41,13 +41,13 @@ class Sitemap
     const FORECAST_PATHS = ['/', '/snow-forecast', '/snowmaking-forecast', '/early-season', '/season'];
 
     /**
-     * Every public page: the pages above, the resort directory, each state
-     * with resorts and each enabled resort.
+     * Every public page: the pages above, the resort directory, each region
+     * and state with resorts and each enabled resort.
      */
     public static function urls(): array
     {
         $paths = array_merge(...array_map('array_keys', array_values(self::PAGES)));
-        return array_merge(self::absolute([...$paths, '/resorts']), self::stateUrls(), self::resortUrls());
+        return array_merge(self::absolute([...$paths, '/resorts']), self::regionUrls(), self::stateUrls(), self::resortUrls());
     }
 
     /**
@@ -56,12 +56,20 @@ class Sitemap
      */
     public static function forecastUrls(): array
     {
-        return array_merge(self::absolute(self::FORECAST_PATHS), self::stateUrls(), self::resortUrls());
+        return array_merge(self::absolute(self::FORECAST_PATHS), self::regionUrls(), self::stateUrls(), self::resortUrls());
     }
 
     protected static function absolute(array $paths): array
     {
         return array_map(fn ($path) => rtrim(url('/'), '/') . $path, $paths);
+    }
+
+    /**
+     * Region pages (/resorts/northeast), for regions with at least one enabled resort.
+     */
+    public static function regionUrls(): array
+    {
+        return array_column(Resort::activeRegions(), 'url');
     }
 
     /**
@@ -93,7 +101,8 @@ class Sitemap
         $shared = self::absolute(self::FORECAST_PATHS);
         $dates = [];
         foreach (Resort::isEnabled()->whereNotNull('last_checked_at')->get(['slug', 'state', 'last_checked_at']) as $resort) {
-            foreach ([$resort->url, $resort->state_url, ...$shared] as $url) {
+            $region = Resort::regionOf($resort->state);
+            foreach ([$resort->url, $resort->state_url, ...($region ? [Resort::regionUrl($region)] : []), ...$shared] as $url) {
                 $dates[$url] = max($dates[$url] ?? null, $resort->last_checked_at);
             }
         }

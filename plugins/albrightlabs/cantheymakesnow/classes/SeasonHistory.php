@@ -213,11 +213,12 @@ class SeasonHistory
      * snowmaking by share of logged hours, since resorts joined the log on
      * different dates, and new snow by total, noting a later start.
      */
-    public static function leaders(?string $state = null, int $limit = 10, ?Carbon $now = null): array
+    public static function leaders(string|array|null $state = null, int $limit = 10, ?Carbon $now = null): array
     {
         $now = $now ?: Carbon::now('UTC');
-        return Cache::remember(self::cacheKey('leaders:' . ($state ?: 'all') . ":{$limit}"), self::CACHE_SECONDS, function () use ($state, $limit, $now) {
-            $resorts = Resort::isEnabled()->when($state, fn ($q) => $q->where('state', $state))
+        $key = $state ? implode(',', (array) $state) : 'all';
+        return Cache::remember(self::cacheKey("leaders:{$key}:{$limit}"), self::CACHE_SECONDS, function () use ($state, $limit, $now) {
+            $resorts = SnowBoard::inStates(Resort::isEnabled(), $state)
                 ->get(['id', 'name', 'slug', 'state', 'season_stats'])->keyBy('id');
             $row = fn (Resort $r, $value, $detail = null) => ['name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'value' => $value, 'detail' => $detail];
 
