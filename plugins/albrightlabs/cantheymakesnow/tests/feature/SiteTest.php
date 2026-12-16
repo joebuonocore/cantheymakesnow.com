@@ -300,12 +300,20 @@ class SiteTest extends PluginTestCase
         // (/early-season can't render under SQLite: its season query uses MySQL's LEAST().)
         $this->get('/season')->assertStatus(200)->assertSee('id="board-week-ca"', false);
 
+        // The on-page switch (phones) sits in the main content of every browsing page.
+        foreach (['/', '/snow-forecast', '/snowmaking-forecast', '/season', '/resorts'] as $url) {
+            $main = explode('<footer', explode('<main', $this->get($url)->getContent())[1])[0];
+            $this->assertStringContainsString('class="country-filter"', $main, $url);
+            $this->assertStringContainsString('data-country-choice="ca"', $main, $url);
+        }
+
         // Resort, state, province and region pages are never filtered (the footer and header aside).
         foreach (['/resorts/test-ridge', '/resorts/vermont', '/resorts/british-columbia', '/resorts/canada'] as $url) {
             $main = explode('<footer', explode('<main', $this->get($url)->getContent())[1])[0];
             $this->assertStringNotContainsString('data-cc=', $main, $url);
             $this->assertStringNotContainsString('data-scope=', $main, $url);
             $this->assertStringNotContainsString('data-country-filter', $main, $url);
+            $this->assertStringNotContainsString('data-country-choice', $main, $url);
         }
     }
 

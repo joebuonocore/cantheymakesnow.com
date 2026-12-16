@@ -7,6 +7,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
 {% set hours = board.hours %}
 {% set visible = board.rows|filter(r => (r.totals[hours] ?? 0) >= 0.1)|length %}
 <div class="split__col">
+{% partial 'country-note' %}
 <section class="list-card" aria-labelledby="bestTitle">
     <h2 class="section-title" id="bestTitle">Best snow conditions for skiing and snowboarding right now</h2>
     <p class="snow-board__intro">Ranked by new snow due in the next 24 hours, then whether they can make snow right now.</p>
@@ -46,7 +47,6 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
     </div>
     <p class="snow-board__intro">US and Canadian ski resorts ranked by new snow in the forecast (NOAA in the US, Open-Meteo in Canada) for the next <span data-hours-label>{{ hours }}</span> hours, at the base. Summits often get more.</p>
 
-    {% partial 'country-note' %}
     <ol class="snow-board__list">
         {% for row in board.rows %}
             <li class="snow-board__row" data-cc="{{ row.state in caCodes ? 'ca' : 'us' }}" data-name="{{ row.name }}"{% for h in [24, 48, 72] %} data-in-{{ h }}="{{ row.totals[h] ?? 0 }}"{% endfor %}{{ (row.totals[hours] ?? 0) < 0.1 ? ' hidden' }}>

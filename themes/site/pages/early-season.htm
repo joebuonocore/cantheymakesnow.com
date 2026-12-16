@@ -17,13 +17,13 @@ meta_description = "Which US and Canadian ski resorts have had the most snowmaki
             <h1 class="page-title">Early-season snowmaking watch {% partial 'info-tip' label='About the season data' %}</h1>
             <p class="prose">Resorts need cold, dry hours to build a base before natural snow arrives. This ranks every resort by how many hours it has been cold enough to make snow (wet-bulb below {{ (-2)|temp|raw }} at the base or summit) so far this season, plus how many more are forecast for the next 7 days. It says nothing about when a resort will open: that depends on water, crews and how much terrain they cover.</p>
 
+            {% partial 'country-note' %}
             <div class="watch-filter" role="group" aria-label="Show resorts in these states (pick one or more)">
                 <button type="button" class="saved__chip" data-state="" aria-pressed="true">All states</button>
                 {% for code in states %}{% if code not in caCodes %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="us" aria-pressed="false">{{ code }}</button>{% endif %}{% endfor %}
                 {% set provinces = states|filter(c => c in caCodes) %}
                 {% if provinces|length %}<span class="directory__country" data-cc="ca">Canada:</span>{% for code in provinces %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="ca" aria-pressed="false">{{ code }}</button>{% endfor %}{% endif %}
             </div>
-            {% partial 'country-note' %}
             <p class="snow-board__meta" data-watch-count aria-live="polite"></p>
 
             <div class="state-table__scroll">

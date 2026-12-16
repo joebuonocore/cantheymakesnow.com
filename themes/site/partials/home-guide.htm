@@ -3,6 +3,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
 {# The country switch: each list in three versions (data-scope), so a US- or Canada-only visitor sees a full top 5. #}
 {% set scopes = [{key: 'both', codes: null, what: 'resorts', adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US resorts', adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian resorts', adj: 'Canadian'}] %}
 <div class="home">
+    {% partial 'country-note' %}
     <div class="home__now">
         <section class="list-card" aria-labelledby="homeSnowTitle">
             <h2 class="section-title" id="homeSnowTitle">Most new snow <span>next 48 hours</span></h2>
@@ -63,7 +64,6 @@ description = "Home page sections: the resorts with the most new snow and snowma
             <h2 id="homeResortsTitle">Snowmaking forecasts for US and Canadian ski resorts</h2>
             <a href="{{ 'resorts'|page }}">See all ski resorts by state →</a>
         </div>
-        {% partial 'country-note' %}
         <p class="home__intro">YES or NO is whether they can make snow right now. Pick a resort for its live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook.</p>
         {% for scope in scopes %}
         <ul class="tiles" data-scope="{{ scope.key }}">

@@ -1,6 +1,16 @@
-description = "Under a filtered page's heading: says the country switch is hiding the other country's resorts, with a one-tap Show all (site.js data-country-all). Hidden when the switch is on Both."
+description = "At the top of a page's filtered lists. On phones: the country switch itself (Resorts in Both / US / Canada; site.js wires every [data-country-choice]), since the header's copy is folded into the menu there. On desktop, where the header has the switch: a note when it's hiding the other country's resorts, with a one-tap Show all (data-country-all)."
 ==
-<p class="country-note" role="status">
-    <span data-scope="us">Showing US resorts only.</span><span data-scope="ca">Showing Canadian resorts only.</span>
-    <button type="button" data-country-all>Show all</button>
-</p>
+<div class="country-filter">
+    <div class="country-filter__control">
+        <span class="country-filter__label" aria-hidden="true">Resorts in</span>
+        <div class="seg-toggle country-toggle" role="group" aria-label="Show resorts in">
+            <button type="button" data-country-choice="" aria-pressed="true">Both</button>
+            <button type="button" data-country-choice="us" aria-pressed="false">US</button>
+            <button type="button" data-country-choice="ca" aria-pressed="false">Canada</button>
+        </div>
+    </div>
+    <p class="country-note" role="status">
+        <span data-scope="us">Showing US resorts only.</span><span data-scope="ca">Showing Canadian resorts only.</span>
+        <button type="button" data-country-all>Show all</button>
+    </p>
+</div>

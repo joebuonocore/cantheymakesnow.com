@@ -93,6 +93,7 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                 {% endif %}
             {% else %}
                 <h2 class="section-title trip-results__title">Or start with a state</h2>
+                {% partial 'country-note' %}
                 {# The country switch: the biggest states, the biggest provinces, or both (data-scope). #}
                 {% for scope in [{key: 'both', country: null}, {key: 'us', country: 'US'}, {key: 'ca', country: 'CA'}] %}
                 <ul class="tiles" data-scope="{{ scope.key }}">

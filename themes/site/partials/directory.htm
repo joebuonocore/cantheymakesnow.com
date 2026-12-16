@@ -2,6 +2,7 @@ description = "Resort directory for /resorts: every resort grouped by state (US 
 ==
 {% set groups = Locations.resortsByState() %}
 <section class="directory" aria-label="Ski resorts by state">
+    {% partial 'country-note' %}
     <nav class="directory__regions" aria-label="Regions">
         <span>By region:</span>
         {% for region in resortRegions() %}
@@ -16,7 +17,6 @@ description = "Resort directory for /resorts: every resort grouped by state (US 
         {% endfor %}
     </nav>
     {% partial 'states-picker' %}
-    {% partial 'country-note' %}
 
     <div class="directory__groups">
     {% for group in groups %}
