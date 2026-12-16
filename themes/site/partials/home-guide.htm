@@ -3,6 +3,8 @@ description = "Home page sections: the resorts with the most new snow and snowma
 {# The country switch: each list in three versions (data-scope), so a US- or Canada-only visitor sees a full top 5. #}
 {% set scopes = [{key: 'both', codes: null, what: 'resorts', adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US resorts', adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian resorts', adj: 'Canadian'}] %}
 <div class="home">
+    {# The country bar and the lists share one grid cell, so the bar sits close above them, not a section gap away. #}
+    <div>
     {% partial 'country-note' %}
     <div class="home__now">
         <section class="list-card" aria-labelledby="homeSnowTitle">
@@ -57,6 +59,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
         <section class="screen__map compare-map" aria-label="Map">
             {% partial 'map' mapMode='tiers' countryFilter=true %}
         </section>
+    </div>
     </div>
 
     <section aria-labelledby="homeResortsTitle">

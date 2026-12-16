@@ -1533,6 +1533,8 @@ html.ios-app { scroll-padding-top: 60px; }
 /* The on-page country bar: the switch on phones (the header's is in the menu there),
    the "Showing … only · Show all" note on desktop when filtered. */
 .country-filter { margin: 0 0 0.75rem; }
+/* In a column that already spaces its children (the snow forecast), the column's gap is enough. */
+.split__col > .country-filter { margin-bottom: 0 !important; }
 .country-filter__control { display: flex; align-items: center; gap: 0.6rem; }
 .country-filter__label { font-size: 0.85rem; color: var(--text-muted); }
 .country-filter .country-toggle button { font-size: 0.85rem; min-height: 34px; padding-left: 0.8rem; padding-right: 0.8rem; }
