@@ -1446,14 +1446,19 @@ html.ios-app { scroll-padding-top: 60px; }
 .map-marker.is-highlighted > :first-child { transform: scale(1.5); outline: 3px solid var(--brand); outline-offset: 2px; }
 .map-marker.is-highlighted > .map-pin--resort { transform: scale(1.5); }
 .map-marker.is-highlighted .map-label { display: block; background: var(--brand); color: #fff; }
-.map-card { min-width: 11rem; color: #1d1d1b; font-size: 0.85rem; }
+.map-card { min-width: 11rem; color: var(--bs-emphasis-color, #1d1d1b); font-size: 0.85rem; }
 .map-card__name { display: block; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.15rem; }
-.map-card__status { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.55rem; color: #55544f; }
+.map-card__status { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.55rem; color: var(--text-muted); }
 .map-card__status .map-pin { width: 10px; height: 10px; border-width: 1.5px; box-shadow: none; flex: 0 0 auto; }
 .map-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
 .map-card__check { border: 0; border-radius: 6px; padding: 0.3rem 0.65rem; background: #1f63b8; color: #fff; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
 .map-card__check:hover { background: #174f95; }
-.map-card a { color: #1f63b8; font-weight: 600; font-size: 0.8rem; }
+.map-card a { color: var(--brand); font-weight: 600; font-size: 0.8rem; }
+/* Google's InfoWindow bubble and its tail are white; in the dark theme they match the map's other dark panels. */
+:root[data-bs-theme="dark"] .gm-style .gm-style-iw-c { background: var(--surface-raised); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.55); }
+:root[data-bs-theme="dark"] .gm-style .gm-style-iw-tc::after { background: var(--surface-raised); }
+/* Google forces scrollbars on the content box; their light tracks showed as white strips. */
+:root[data-bs-theme="dark"] .gm-style .gm-style-iw-d { overflow: auto !important; }
 
 /* Resorts are mountains: a triangle in the snowmaking colour with a white
    edge (an outer white triangle with the coloured one inset). Its base sits
