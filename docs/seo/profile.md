@@ -53,6 +53,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 | Date | Change | What it taught |
 | --- | --- | --- |
+| 2026-12-16 | Region pages (6), /resorts?states= combined view (noindex), early-season ?states= filter (82f0bfe) | Built for a backlink request (NYSkiBlog asked for a NY + VT link) |
 | 2026-12-15 | nginx deny rules restored after the server move | A server move can silently drop web-server rules: check private paths after every move |
 | 2026-12-11 | Moved to the albright.software server | — |
 | 2026-12-07 | /snowmaking-science and /snowmaking-history (cited sources); indexing requested | — |
@@ -72,5 +73,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | --- | --- |
 | 2026-12-22 | /resorts/maryland indexed? (E-002; indexing requested 2026-12-15) |
 | 2027-01-02 | E-003: AI referral sessions and resort click-through rate at 28 days |
+| 2027-01-12 | E-004 and E-005 at 28 days |
+| 2027-01-13 | E-006: region pages indexed and getting impressions |
 | When it happens | Mark alert_signup as a GA4 key event after the first real sign-up |
 | Monthly | Search Console's generative AI control and AI impression share (not shown for this property yet) |
