@@ -1,6 +1,7 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Models;
 
 use Model;
+use Carbon\Carbon;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 
 /**
@@ -205,6 +206,66 @@ class Resort extends Model
             }
         }
         return $regions;
+    }
+
+    /** Resorts the 15-minute refresh pass watches (isPriority), by these rules. */
+    const PRIORITY_EDGE_LOW_C = -4.0;   // within 2 °C either side of the -2 °C snowmaking line
+    const PRIORITY_EDGE_HIGH_C = 0.0;
+    const PRIORITY_WINDOW_HOURS = 3;    // snowmaking about to start
+    const PRIORITY_STORM_HOURS = 12;    // a storm about to start
+    const PRIORITY_POPULAR = 30;        // most looked up over the last week
+    const PRIORITY_POPULAR_DAYS = 7;
+
+    /**
+     * Whether a resort's answer is likely to change soon, so it's worth
+     * checking NOAA every 15 minutes rather than hourly: right at the
+     * snowmaking line, a snowmaking window or storm about to start (or a
+     * storm under way), or among the most looked-up or subscribed resorts.
+     * $resort: 'wetBulb' (°C), 'smNextStart', 'stormStart', 'stormEnd' (Carbon|null).
+     */
+    public static function isPriority(array $resort, Carbon $now, bool $popular = false): bool
+    {
+        if ($popular) {
+            return true;
+        }
+        $wetBulb = $resort['wetBulb'] ?? null;
+        if ($wetBulb !== null && $wetBulb >= self::PRIORITY_EDGE_LOW_C && $wetBulb <= self::PRIORITY_EDGE_HIGH_C) {
+            return true;
+        }
+        $soon = fn (?Carbon $at, int $hours) => $at && $at->greaterThan($now) && $at->lessThanOrEqualTo($now->copy()->addHours($hours));
+        if ($soon($resort['smNextStart'] ?? null, self::PRIORITY_WINDOW_HOURS)) {
+            return true;
+        }
+        $start = $resort['stormStart'] ?? null;
+        $end = $resort['stormEnd'] ?? null;
+        if ($soon($start, self::PRIORITY_STORM_HOURS) || ($start && $end && $start->lessThanOrEqualTo($now) && $end->greaterThanOrEqualTo($now))) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Ids of the enabled resorts that are a priority right now (isPriority),
+     * counting the most looked up this week and any with an active alert.
+     */
+    public static function priorityIds(?Carbon $now = null): array
+    {
+        $now = $now ?: Carbon::now('UTC');
+        $popular = \Illuminate\Support\Facades\DB::table(\AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory::LOOKUP_DAYS)
+            ->where('date', '>=', $now->copy()->subDays(self::PRIORITY_POPULAR_DAYS)->toDateString())
+            ->groupBy('resort_id')->orderByRaw('SUM(lookups) DESC')->limit(self::PRIORITY_POPULAR)
+            ->pluck('resort_id')->all();
+        $subscribed = Subscription::active()->whereNotNull('resort_id')->distinct()->pluck('resort_id')->all();
+        $watched = array_flip(array_merge($popular, $subscribed));
+
+        return self::isEnabled()->get(['id', 'last_wet_bulb', 'last_sm_next_start', 'last_storm_start', 'last_storm_end'])
+            ->filter(fn (Resort $r) => self::isPriority([
+                'wetBulb' => $r->last_wet_bulb === null ? null : (float) $r->last_wet_bulb,
+                'smNextStart' => $r->last_sm_next_start,
+                'stormStart' => $r->last_storm_start,
+                'stormEnd' => $r->last_storm_end,
+            ], $now, isset($watched[$r->id])))
+            ->pluck('id')->values()->all();
     }
 
     /** Most states one combined view (/resorts?states=NY,VT) shows. */

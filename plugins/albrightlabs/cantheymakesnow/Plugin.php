@@ -50,7 +50,8 @@ class Plugin extends PluginBase
     public function registerSchedule($schedule)
     {
         $schedule->command('ctms:send-alerts')->hourly()->withoutOverlapping(30);
-        $schedule->command('ctms:refresh-resorts')->hourlyAt(30)->withoutOverlapping(50);
+        // Just after the hour, so every resort shows this hour's answer (RefreshResorts).
+        $schedule->command('ctms:refresh-resorts')->hourlyAt(2)->withoutOverlapping(50);
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
     }

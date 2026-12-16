@@ -17,8 +17,8 @@ class ResortHour extends Model
     public $table = 'albrightlabs_cantheymakesnow_resort_hours';
 
     /**
-     * Hours after the current one to write. Every resort is fetched at
-     * least every couple of hours, so this overlaps the next fetch.
+     * Hours after the current one to write. Every resort is rechecked
+     * every hour (RefreshResorts), so this overlaps the next fetch.
      */
     const LOG_AHEAD_HOURS = 3;
 

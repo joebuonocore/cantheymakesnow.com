@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Http;
 use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
+use AlbrightLabs\CanTheyMakeSnow\Models\ResortHour;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
 
@@ -16,6 +17,13 @@ class SiteTest extends PluginTestCase
 
     private bool $noaaUp = true;
     private int $noaaRequests = 0;
+
+    /** The fake grid forecast's Last-Modified; change it to "publish" a new forecast. */
+    private string $gridLastModified = 'Wed, 16 Dec 2026 06:30:12 GMT';
+
+    /** Grid forecasts sent in full, and answered 304 (not modified). */
+    private int $gridDownloads = 0;
+    private int $gridNotModified = 0;
 
     public function createApplication()
     {
@@ -34,11 +42,11 @@ class SiteTest extends PluginTestCase
         app('router')->getRoutes()->refreshNameLookups(); // the plugin's routes load after Laravel's own refresh
         config(['services.google_maps.server_key' => null]);
         Http::preventStrayRequests();
-        Http::fake(fn ($request) => $this->noaa($request->url()));
+        Http::fake(fn ($request) => $this->noaa($request->url(), $request->header('If-Modified-Since')[0] ?? null));
     }
 
     /** Points at longitude -100 get a grid whose data is malformed. */
-    private function noaa(string $url)
+    private function noaa(string $url, ?string $ifModifiedSince = null)
     {
         $this->noaaRequests++;
         if (!$this->noaaUp) {
@@ -51,13 +59,18 @@ class SiteTest extends PluginTestCase
             ]]);
         }
         if (preg_match('#/gridpoints/BTV/(\d+),1$#', $url, $m)) {
+            if ($ifModifiedSince === $this->gridLastModified) {
+                $this->gridNotModified++;
+                return Http::response('', 304);
+            }
+            $this->gridDownloads++;
             $values = fn ($value) => [['validTime' => now()->subDay()->startOfHour()->toIso8601String() . '/P9D', 'value' => $value]];
             return Http::response(['properties' => [
                 'updateTime' => now()->toIso8601String(),
                 'elevation' => ['value' => 500],
                 'temperature' => ['uom' => 'wmoUnit:degC', 'values' => $m[1] === '13' ? 'malformed' : $values(-8)],
                 'relativeHumidity' => ['values' => $values(50)],
-            ]]);
+            ]], 200, ['Last-Modified' => $this->gridLastModified]);
         }
         return Http::response('', 404);
     }
@@ -144,6 +157,53 @@ class SiteTest extends PluginTestCase
 
         $this->assertNull(Resort::where('slug', 'a-malformed')->value('last_checked_at'));
         $this->assertNotNull(Resort::where('slug', 'b-fine')->value('last_checked_at'));
+    }
+
+    public function testRefreshRechecksEveryResortEachHourDownloadingOnlyWhatChanged()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $this->resort('test-peak');
+        $this->travelTo(now()->startOfHour()->addMinutes(2));
+
+        $this->assertSame(0, Artisan::call('ctms:refresh-resorts'));
+        $first = Resort::where('slug', 'test-peak')->value('last_checked_at');
+        $this->assertNotNull($first);
+        $this->assertSame([1, 0], [$this->gridDownloads, $this->gridNotModified]);
+
+        // Already checked this hour: skipped, NOAA untouched.
+        $this->noaaRequests = 0;
+        $this->travel(30)->minutes();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertSame(0, $this->noaaRequests);
+
+        // Next hour: checked again; NOAA says the grid hasn't changed, so no download.
+        $this->travel(30)->minutes();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertNotEquals($first, Resort::where('slug', 'test-peak')->value('last_checked_at'));
+        $this->assertSame([1, 1], [$this->gridDownloads, $this->gridNotModified]);
+        $this->assertTrue(ResortHour::where('hour', now()->utc()->startOfHour())->exists(), "This hour is logged from the kept forecast");
+        $this->assertStringContainsString('(0 new NOAA forecasts, 1 unchanged)', Artisan::output());
+
+        // NOAA publishes a new forecast: the next hour downloads it.
+        $this->gridLastModified = 'Wed, 16 Dec 2026 12:30:00 GMT';
+        $this->travel(1)->hours();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertSame([2, 1], [$this->gridDownloads, $this->gridNotModified]);
+    }
+
+    public function testPriorityPassChecksOnlyResortsWhoseAnswerMayChange()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $edge = $this->resort('edge-peak');
+        $cold = $this->resort('cold-peak');
+        $earlier = now()->subMinutes(20);
+        Resort::whereKey($edge->id)->update(['last_wet_bulb' => -1.5, 'last_checked_at' => $earlier, 'time_zone' => 'America/New_York']);
+        Resort::whereKey($cold->id)->update(['last_wet_bulb' => -12.0, 'last_checked_at' => $earlier, 'time_zone' => 'America/New_York']);
+
+        $this->assertSame(0, Artisan::call('ctms:refresh-resorts', ['--priority' => true]));
+        $this->assertNotEquals($earlier->timestamp, Resort::find($edge->id)->last_checked_at->timestamp);
+        $this->assertSame($earlier->timestamp, Resort::find($cold->id)->last_checked_at->timestamp);
+        $this->assertStringContainsString('Priority pass: refreshed 1 resorts', Artisan::output());
     }
 
     public function testOneBadForecastDoesNotStopTheAlerts()

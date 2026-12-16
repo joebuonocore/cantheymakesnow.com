@@ -15,6 +15,11 @@ use Illuminate\Support\Facades\Http;
  * after one timeout the rest of that page's requests are skipped, so an
  * outage costs one short wait. The scheduled jobs pass $staleOk = false:
  * they always try NOAA, and store and email only current forecasts.
+ *
+ * Forecasts (gridpoints and the 12-hour periods) are revalidated rather than
+ * downloaded again: NOAA updates a grid only a few times a day, so once an
+ * entry is past its TTL we ask with If-Modified-Since and a 304 (no body)
+ * keeps the copy we have. That makes checking every resort every hour cheap.
  */
 class NoaaClient
 {
@@ -31,9 +36,17 @@ class NoaaClient
     const CACHE_TTL_OBSERVATION = 600;
     const STALE_SECONDS = 21600;
     const RETRY_SECONDS = 60;
+    /** How long a revalidatable forecast is kept to ask NOAA "has this changed?". */
+    const KEEP_REVALIDATABLE_SECONDS = 86400;
 
     /** @var bool degraded is true once an answer was out of date or skipped. */
     public bool $degraded = false;
+
+    /** Forecasts downloaded because NOAA had something new (or we had nothing). */
+    public int $downloads = 0;
+
+    /** Forecasts NOAA confirmed unchanged (304), so the kept copy was used. */
+    public int $notModified = 0;
 
     protected bool $timedOut = false;
 
@@ -48,7 +61,7 @@ class NoaaClient
 
     public function gridpoints(string $gridId, int $gridX, int $gridY): array
     {
-        return $this->cached("noaa:grid:{$gridId}:{$gridX},{$gridY}", self::CACHE_TTL_GRIDPOINTS, "/gridpoints/{$gridId}/{$gridX},{$gridY}");
+        return $this->cached("noaa:grid:{$gridId}:{$gridX},{$gridY}", self::CACHE_TTL_GRIDPOINTS, "/gridpoints/{$gridId}/{$gridX},{$gridY}", true);
     }
 
     /**
@@ -56,7 +69,7 @@ class NoaaClient
      */
     public function forecast(string $gridId, int $gridX, int $gridY): array
     {
-        return $this->cached("noaa:forecast:{$gridId}:{$gridX},{$gridY}", self::CACHE_TTL_GRIDPOINTS, "/gridpoints/{$gridId}/{$gridX},{$gridY}/forecast");
+        return $this->cached("noaa:forecast:{$gridId}:{$gridX},{$gridY}", self::CACHE_TTL_GRIDPOINTS, "/gridpoints/{$gridId}/{$gridX},{$gridY}/forecast", true);
     }
 
     /**
@@ -87,25 +100,40 @@ class NoaaClient
         return $observation;
     }
 
-    protected function cached(string $key, int $ttl, string $path): array
+    protected function cached(string $key, int $ttl, string $path, bool $revalidate = false): array
     {
         // "v2": entries hold when they were fetched, unlike the plain data cached before.
         $key = "v2:{$key}";
         $saved = Cache::get($key);
-        if ($saved && now()->timestamp - $saved['at'] < $ttl) {
+        $age = $saved ? now()->timestamp - $saved['at'] : null;
+        if ($saved && $age < $ttl) {
             return ['ok' => true, 'error' => null, 'data' => $saved['data']];
         }
-        $fallback = $this->staleOk ? $saved : null;
+        // Kept longer only to revalidate: an outage still falls back no further than before.
+        $fallback = $this->staleOk && $saved && $age < $ttl + self::STALE_SECONDS ? $saved : null;
+        $lastModified = $revalidate ? ($saved['lastModified'] ?? null) : null;
+        $keep = $revalidate ? max($ttl + self::STALE_SECONDS, self::KEEP_REVALIDATABLE_SECONDS) : $ttl + self::STALE_SECONDS;
 
         $unavailable = ['ok' => false, 'error' => 'unavailable', 'data' => null];
         $skip = $this->staleOk && ($this->timedOut || Cache::get("{$key}:down"));
         $result = $skip
             ? $unavailable
-            : $this->fetch(self::BASE_URL . $path, $fallback ? self::HTTP_TIMEOUT_WITH_FALLBACK : self::HTTP_TIMEOUT);
+            : $this->fetch(self::BASE_URL . $path, $fallback ? self::HTTP_TIMEOUT_WITH_FALLBACK : self::HTTP_TIMEOUT, $lastModified);
 
-        if ($result['ok']) {
-            Cache::put($key, ['at' => now()->timestamp, 'data' => $result['data']], $ttl + self::STALE_SECONDS);
+        if ($result['ok'] && !empty($result['notModified'])) {
+            // NOAA has nothing newer: the copy we kept is current again.
+            Cache::put($key, ['at' => now()->timestamp, 'data' => $saved['data'], 'lastModified' => $lastModified], $keep);
             Cache::forget("{$key}:down");
+            $this->notModified++;
+            return ['ok' => true, 'error' => null, 'data' => $saved['data']];
+        }
+        if ($result['ok']) {
+            Cache::put($key, ['at' => now()->timestamp, 'data' => $result['data'], 'lastModified' => $result['lastModified'] ?? null], $keep);
+            Cache::forget("{$key}:down");
+            if ($revalidate) {
+                $this->downloads++;
+            }
+            unset($result['notModified'], $result['lastModified']);
             return $result;
         }
         if ($result['error'] === 'unavailable') {
@@ -120,10 +148,19 @@ class NoaaClient
         return $result;
     }
 
-    protected function fetch(string $url, int $timeout): array
+    /**
+     * GET a NOAA URL. With $ifModifiedSince, a 304 comes back as
+     * ['ok' => true, 'notModified' => true, 'data' => null]; a 200 also
+     * returns the response's Last-Modified, to revalidate it next time.
+     */
+    protected function fetch(string $url, int $timeout, ?string $ifModifiedSince = null): array
     {
+        $headers = ['User-Agent' => self::USER_AGENT, 'Accept' => 'application/geo+json'];
+        if ($ifModifiedSince) {
+            $headers['If-Modified-Since'] = $ifModifiedSince;
+        }
         try {
-            $response = Http::withHeaders(['User-Agent' => self::USER_AGENT, 'Accept' => 'application/geo+json'])
+            $response = Http::withHeaders($headers)
                 ->connectTimeout(min(self::HTTP_CONNECT_TIMEOUT, $timeout))
                 ->timeout($timeout)
                 ->get($url);
@@ -132,6 +169,9 @@ class NoaaClient
             return ['ok' => false, 'error' => 'unavailable', 'data' => null];
         }
 
+        if ($ifModifiedSince && $response->status() === 304) {
+            return ['ok' => true, 'error' => null, 'data' => null, 'notModified' => true];
+        }
         if ($response->status() === 404) {
             return ['ok' => false, 'error' => 'not_found', 'data' => null];
         }
@@ -139,6 +179,6 @@ class NoaaClient
             return ['ok' => false, 'error' => 'unavailable', 'data' => null];
         }
 
-        return ['ok' => true, 'error' => null, 'data' => $response->json()];
+        return ['ok' => true, 'error' => null, 'data' => $response->json(), 'lastModified' => $response->header('Last-Modified') ?: null];
     }
 }
