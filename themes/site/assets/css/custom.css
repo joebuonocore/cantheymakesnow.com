@@ -1476,6 +1476,8 @@ html.ios-app { scroll-padding-top: 60px; }
 
 /* Combine states (/resorts?states=NY,VT): a disclosure with a checkbox per state. */
 .states-picker { margin: 0.75rem 0 0; font-size: 0.9rem; }
+/* In the directory it sits between the state links and the first card: the cards' own gap on both sides. */
+.directory > .states-picker { margin: 1.25rem 0; }
 .states-picker summary { cursor: pointer; color: var(--brand); display: inline-block; }
 .states-picker__form { margin-top: 0.6rem; text-align: left; }
 .states-picker fieldset { border: 0; margin: 0; padding: 0; }
