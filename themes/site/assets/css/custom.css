@@ -704,6 +704,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .snowfall__total dd { margin: 0; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .snowfall__total.is-snowy { border-color: var(--tier-great); }
 .snowfall__none { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+.forecast__table + .snowfall__none { margin-top: 0.75rem; }
 .forecast__bar--snow { fill: var(--new-snow); }
 
 /* --- Alerts: signup form, manage page, privacy page --- */
@@ -716,7 +717,7 @@ html.ios-app { scroll-padding-top: 60px; }
     text-align: left;
     font-size: 0.9rem;
 }
-.alerts-form__title { font-weight: 600; margin: 0 0 0.4rem; }
+.alerts-form__title { font-weight: 600; margin: 0 0 0.4rem; text-wrap: balance; }
 .alerts-area-form { margin: 0; max-width: none; }
 .alerts-area-form .input-group { margin-top: 0.2rem; }
 .alerts-option { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; }
@@ -732,7 +733,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .alerts-page { padding: 0; }
 .alerts-page__notice { padding: 0.5rem 0.75rem; border-left: 3px solid var(--answer-yes); background: var(--chart-night); }
 .alerts-page .section-title { margin-top: 1.25rem; font-size: 1rem; }
-.page-cols__aside > .section-title:first-child { margin-top: -0.18em; }
+.page-cols__aside > .section-title:first-child { margin-top: -0.18em; margin-bottom: 0.75rem; }
 .alerts-page__more { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
 .alerts-manage__resort, .alerts-manage__units { border: 1px solid var(--chart-grid); padding: 0.6rem 0.9rem 0.4rem; margin: 0 0 0.75rem; }
 .alerts-manage__remove { padding: 0; color: var(--text-muted); }
@@ -931,12 +932,13 @@ html.ios-app { scroll-padding-top: 60px; }
 .trip-form__row label:first-child { flex-basis: 14rem; }
 .trip-form__row .input-group { flex-wrap: nowrap; }
 .trip-form__or { padding-bottom: 0.45rem; color: var(--text-muted); }
-.trip-results__title { margin-top: 1.5rem; }
+.trip-results__title { margin: 1.5rem 0 0.75rem; }
 .trip-results__days { max-width: 24rem; }
 .day-key { max-width: 70ch; margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
 .day-key strong { color: var(--bs-body-color); }
+.my-resorts .day-key { margin-bottom: 1.25rem; }
 .my-resorts:not(:has(.my-resorts__group:not([hidden]))) .day-key { display: none; }
-.snow-board__amount { text-align: right; }
+.snow-board__amount { padding-left: 0.75rem; text-align: right; }
 .snow-board__amount small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--text-muted); }
 
 /* --- Compare --- */
@@ -1319,6 +1321,7 @@ html.ios-app { scroll-padding-top: 60px; }
 }
 .alerts-page__notice { padding: 0.75rem 1rem; }
 .state-table__scroll { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.how-body .state-table__scroll { margin-bottom: 1.25rem; }
 .state-table tbody tr:last-child th, .state-table tbody tr:last-child td { border-bottom: 0; }
 /* Floated, a legend sits inside its card instead of across the top edge. */
 .alerts-manage legend { float: left; width: 100%; padding: 0; margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 600; }
@@ -1404,11 +1407,21 @@ html.ios-app { scroll-padding-top: 60px; }
     .compare-table.compare-table thead th { font-size: 0.7rem; }
     .compare-table td, .compare-table thead th:not(:first-child) { min-width: 4.4rem; padding-inline: 0.35rem; }
     .compare-table__note { display: block; }
+    .map-hint { max-width: min(12rem, calc(100% - 146px)); text-wrap: balance; } /* wraps beside the Key button, not under it */
+    .compare-table__dot { display: none; } /* the note is on its own line */
+    /* Season index: the caption's small print goes under it, not beside it. */
+    .season-index figcaption { flex-wrap: wrap; row-gap: 0; }
+    .season-index figcaption span { flex: 1 0 100%; padding-left: 1.15rem; }
     .compare-days .compare-table__note { font-size: 0.75rem; }
     /* Early season: every column fits, the total included. */
     .watch-table thead th { white-space: normal; vertical-align: bottom; }
     .watch-table__rank { width: 1.6rem; }
     .watch-table :is(th, td) { padding-right: 0.35rem; }
+}
+/* Powder alert: "6″+ within 200 miles of" stays on one line (the smallest phones still wrap it). */
+@media (min-width: 370px) and (max-width: 575.98px) {
+    .alerts-area-form .alerts-option { flex-wrap: nowrap; gap: 0.25rem; }
+    .alerts-area-form .alerts-option .form-select { flex: 0 1 auto; min-width: 0; padding-left: 0.4rem; padding-right: 1.4rem; background-position: right 0.35rem center; }
 }
 @media (max-width: 379.98px) {
     .map-hint { display: none; } /* no room beside the Key button */
@@ -1488,11 +1501,10 @@ html.ios-app { scroll-padding-top: 60px; }
 /* Region links above the state list on /resorts. */
 .directory__regions { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: baseline; margin-bottom: 0.75rem; font-size: 0.95rem; }
 .directory__regions span { color: var(--text-muted); }
-.sitemap-regions { margin-bottom: 1.5rem; }
+.directory .sitemap-regions { margin-bottom: 2rem; }
 
 /* Region links in the forecast boards' heads. */
-.region-links { margin-top: 0.6rem; font-size: 0.85rem; color: var(--text-muted); }
-.region-links span { margin-right: 0.25rem; }
+.region-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.4em; margin-top: 0.6rem; font-size: 0.85rem; color: var(--text-muted); }
 
 /* Outlook days past NOAA's snow amounts: its chance, when it mentions snow. */
 .outlook__chance { font-weight: 500; font-size: 0.85em; color: var(--text-muted); white-space: nowrap; }
@@ -1504,6 +1516,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .snow-outlook__days { list-style: none; margin: 0; padding: 0; }
 .snow-outlook__day { display: grid; grid-template-columns: 6.5rem 1fr 6rem; grid-template-areas: "date meter amount" ". split split"; align-items: center; gap: 0.15rem 0.75rem; padding: 0.4rem 0; border-top: 1px solid var(--chart-grid); }
 .snow-outlook__day:first-child { border-top: 0; }
+.snow-outlook__days + .snow-board__meta { margin-top: 0.75rem; }
 .snow-outlook__date { grid-area: date; font-size: 0.9rem; }
 .snow-outlook__meter { grid-area: meter; overflow: visible; }
 .snow-outlook__meter i { left: 0; right: auto; background: var(--new-snow, var(--tier-great)); }
@@ -1513,7 +1526,8 @@ html.ios-app { scroll-padding-top: 60px; }
 .snow-outlook__split { grid-area: split; font-style: normal; font-size: 0.78rem; color: var(--text-muted); }
 
 /* The directory's state list: Canadian provinces after a label. */
-.directory__country { color: var(--text-muted); font-size: 0.9em; margin-left: 0.5rem; }
+.directory__country { align-self: center; color: var(--text-muted); font-size: 0.9em; margin-left: 0.5rem; }
+:root[data-country="ca"] .directory__country { margin-left: 0; }
 
 /* ---- Country switch (Both / US / Canada) -----------------------------------
    Browsing lists render every country. Rows carry data-cc ("us"/"ca");

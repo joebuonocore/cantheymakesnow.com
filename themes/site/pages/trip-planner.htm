@@ -76,7 +76,7 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                             <li class="snow-board__row" data-cc="{{ r.state in Locations.countryCodes('CA') ? 'ca' : 'us' }}"{% if plan.area.state is defined %} data-cc-keep{% endif %}>
                                 <div class="snow-board__place">
                                     <a href="{{ r.url }}">{{ r.name }}</a> <span class="snow-board__state">{{ r.state }}{% if r.distanceMi is not null %} · {{ r.distanceMi }} mi{% endif %}</span>
-                                    <span class="snow-board__detail">{{ r.smHours }} h of snowmaking{% if r.best %} · best day {{ r.best.date|date('D') }}{% if r.best.snowIn >= 0.1 %} ({{ r.best.snowIn|snow|raw }}){% endif %}{% endif %}</span>
+                                    <span class="snow-board__detail">{{ r.smHours }} h of snowmaking{% if r.best %}&nbsp;· best day {{ r.best.date|date('D') }}{% if r.best.snowIn >= 0.1 %} ({{ r.best.snowIn|snow|raw }}){% endif %}{% endif %}</span>
                                     <ol class="my-card__days trip-results__days" style="grid-template-columns: repeat({{ r.days|length }}, minmax(0, 1fr));">
                                         {% for d in r.days %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}</span>{{ d.snowIn is null ? '–' : d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endfor %}
                                     </ol>
