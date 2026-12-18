@@ -1854,30 +1854,28 @@
 
     // ---- Info tips (ⓘ) ----------------------------------------------------------
     // One open at a time, placed under its icon but kept inside the window;
-    // a tap elsewhere, Escape or scrolling closes it.
+    // a tap elsewhere, Escape or scrolling closes it. Handled on the document,
+    // so tips in a result that a lookup re-rendered work too (bound to each
+    // tip, those opened unplaced in the window's top-left corner).
 
     function initInfoTips() {
-        var tips = document.querySelectorAll('.info-tip');
-        if (!tips.length) {
-            return;
-        }
         function closeAll(except) {
-            tips.forEach(function (tip) { if (tip !== except) { tip.open = false; } });
+            document.querySelectorAll('.info-tip[open]').forEach(function (tip) { if (tip !== except) { tip.open = false; } });
         }
-        tips.forEach(function (tip) {
-            tip.addEventListener('toggle', function () {
-                if (!tip.open) {
-                    return;
-                }
-                closeAll(tip);
-                var icon = tip.querySelector('summary').getBoundingClientRect();
-                var body = tip.querySelector('.info-tip__body');
-                var width = body.offsetWidth;
-                var left = Math.min(Math.max(icon.left + icon.width / 2 - width / 2, 8), window.innerWidth - width - 8);
-                body.style.left = left + 'px';
-                body.style.top = (icon.bottom + 6) + 'px';
-            });
-        });
+        // toggle doesn't bubble, so it's caught on its way down.
+        document.addEventListener('toggle', function (event) {
+            var tip = event.target;
+            if (!tip.classList || !tip.classList.contains('info-tip') || !tip.open) {
+                return;
+            }
+            closeAll(tip);
+            var icon = tip.querySelector('summary').getBoundingClientRect();
+            var body = tip.querySelector('.info-tip__body');
+            var width = body.offsetWidth;
+            var left = Math.min(Math.max(icon.left + icon.width / 2 - width / 2, 8), window.innerWidth - width - 8);
+            body.style.left = left + 'px';
+            body.style.top = (icon.bottom + 6) + 'px';
+        }, true);
         document.addEventListener('click', function (event) {
             if (!event.target.closest || !event.target.closest('.info-tip')) {
                 closeAll(null);
