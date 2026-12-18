@@ -991,7 +991,7 @@
         /**
          * Draw one marker for the current mode. In snow mode cities are
          * hidden, and where chips overlap the bigger total wins; the others
-         * reappear as you zoom in.
+         * reappear as you zoom in (declutter()).
          */
         function render(m) {
             var snow = mode === 'snow';
@@ -999,17 +999,86 @@
                 m.marker.map = snow ? null : map;
                 return;
             }
-            var behavior = (libs.marker.CollisionBehavior || {});
             m.marker.content = withLabel(m.point, snow ? snowElement(m.point) : pinElement(m.point, false));
             if (m.point.slug && m.point.slug === highlighted) {
                 m.marker.content.classList.add('is-highlighted');
             }
             m.marker.title = title(m.point);
             m.marker.zIndex = picked.indexOf(m.point.slug) !== -1 ? 2000 : (snow && m.point.snow48 ? Math.round(m.point.snow48.in * 10) : null);
-            m.marker.collisionBehavior = snow
-                ? behavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY || 'OPTIONAL_AND_HIDES_LOWER_PRIORITY'
-                : behavior.REQUIRED || 'REQUIRED';
+            if (!m.marker.map) {
+                m.marker.map = map; // back from declutter(); it hides again if still crowded
+            }
             applyCountry(m);
+        }
+
+        /**
+         * Snow mode: where markers would overlap, the one with more new snow
+         * stays (the one pointed at, or a Compare pick, always does) and the
+         * others leave the map until you zoom in. Worked out from the map's
+         * projection rather than Google's collision handling, which could
+         * flip between two layouts many times a second on a map that wasn't
+         * moving. Runs only when something changes: the map settles, the
+         * mode, country or units switch, or a resort is pointed at.
+         */
+        var sizes = {};
+        function declutter() {
+            if (!map || !libs) {
+                return;
+            }
+            var projection = map.getProjection();
+            if (mode !== 'snow' || !projection) {
+                return;
+            }
+            var scale = Math.pow(2, map.getZoom());
+            var u = units();
+            var items = [];
+            markers.forEach(function (m) {
+                var p = m.point;
+                if (p.type !== 'resort') {
+                    return;
+                }
+                if (!m.world) {
+                    m.world = projection.fromLatLngToPoint(new google.maps.LatLng(p.lat, p.lng));
+                }
+                var level = p.snow48 ? snowLevel(p.snow48.in) : 0;
+                var key = level ? u + p.snow48[u] : 'dry';
+                // Sizes are read from any marker on the map, all reads before any change.
+                var content = m.marker.content;
+                var shape = m.marker.map && (content.classList.contains('map-marker') ? content.firstElementChild : content);
+                if (!sizes[key] && shape && shape.offsetWidth) {
+                    sizes[key] = { w: shape.offsetWidth, h: shape.offsetHeight };
+                }
+                var other = otherCountry(p);
+                items.push({
+                    m: m,
+                    key: key,
+                    level: level,
+                    keep: p.slug === highlighted || picked.indexOf(p.slug) !== -1,
+                    rank: (other ? 0 : 1e4) + (level ? p.snow48.in * 100 : 0),
+                    x: m.world.x * scale,
+                    y: m.world.y * scale
+                });
+            });
+            items.sort(function (a, b) {
+                return (b.keep - a.keep) || (b.rank - a.rank) || (a.m.point.slug < b.m.point.slug ? -1 : 1);
+            });
+            var kept = [];
+            items.forEach(function (item) {
+                // Not measured yet (none on the map): about what a chip or dot takes.
+                var size = sizes[item.key] || (item.level ? { w: 14 + 6.5 * item.key.length, h: 21 } : { w: 10, h: 9 });
+                // The marker's bottom centre sits on the resort.
+                var r = { left: item.x - size.w / 2 - 1, right: item.x + size.w / 2 + 1, top: item.y - size.h - 1, bottom: item.y + 1 };
+                var show = item.keep || !kept.some(function (k) {
+                    return r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top;
+                });
+                if (show) {
+                    kept.push(r);
+                }
+                if (!!item.m.marker.map !== show) {
+                    item.m.marker.map = show ? map : null;
+                }
+            });
+            el.classList.remove('map-settling');
         }
 
         function setMode(next, remember) {
@@ -1038,6 +1107,7 @@
         // State pages: that state's resorts get their names first ("NY,VT" when several).
         var fitStates = (el.getAttribute('data-fit-state') || '').split(',').filter(Boolean);
         function layoutLabels() {
+            declutter();
             if (!map || layoutQueued) {
                 return;
             }
@@ -1343,6 +1413,8 @@
             });
 
             CTMS.map = map;
+            // Snow chips wait for declutter() once the map has settled, so they never show piled up.
+            el.classList.toggle('map-settling', mode === 'snow');
             var answer = document.querySelector('#result .hero-answer');
             var pin = pendingPin || (answer && answer.dataset.pinLat
                 ? { lat: parseFloat(answer.dataset.pinLat), lng: parseFloat(answer.dataset.pinLng), tier: answer.dataset.tier, resort: answer.dataset.resort || null }
@@ -1428,6 +1500,7 @@
         document.addEventListener('ctms:units', function () {
             if (map && mode === 'snow') {
                 markers.forEach(function (m) { m.marker.title = title(m.point); });
+                layoutLabels(); // chips change width with the units
             }
         });
     }

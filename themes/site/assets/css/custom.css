@@ -1456,6 +1456,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .map-marker { position: relative; display: grid; place-items: center; }
 .map-label { position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%); padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--surface-raised) 88%, transparent); color: var(--bs-body-color); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); font-size: 11px; font-weight: 600; line-height: 1.35; white-space: nowrap; pointer-events: none; }
 .map-label.is-hidden, .map-labels-off .map-marker:not(.is-highlighted) .map-label { display: none; }
+.map-settling .map-chip, .map-settling .map-pin--dry { visibility: hidden; } /* until the snow map has sorted out overlaps */
 .map-marker.is-highlighted > :first-child { transform: scale(1.5); outline: 3px solid var(--brand); outline-offset: 2px; }
 .map-marker.is-highlighted > .map-pin--resort { transform: scale(1.5); }
 .map-marker.is-highlighted .map-label { display: block; background: var(--brand); color: #fff; }
