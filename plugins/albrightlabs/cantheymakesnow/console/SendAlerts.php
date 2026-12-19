@@ -158,6 +158,7 @@ class SendAlerts extends Command
         $stats['subscriptions'] += $areas->count();
 
         $resorts = Resort::isEnabled()->whereNotNull('last_storm_in')->get()->map(fn (Resort $r) => [
+            'slug' => $r->slug,
             'name' => $r->name,
             'state' => $r->state,
             'url' => $r->url,
@@ -172,7 +173,10 @@ class SendAlerts extends Command
 
         foreach ($areas as $sub) {
             try {
-                $storms = AreaAlerts::storms((float) $sub->area_lat, (float) $sub->area_lon, (int) $sub->area_radius_mi, $resorts, $now);
+                // Limited to the subscriber's passes: only resorts one of them covers.
+                $access = $sub->passIds() ? \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::combinedAccess($sub->passIds(), $now) : null;
+                $candidates = $access === null ? $resorts : array_values(array_filter($resorts, fn ($r) => isset($access[$r['slug']])));
+                $storms = AreaAlerts::storms((float) $sub->area_lat, (float) $sub->area_lon, (int) $sub->area_radius_mi, $candidates, $now);
                 $powder = $this->rules->powderAlert(
                     $storms,
                     (int) $sub->powder_threshold_in,
@@ -195,6 +199,7 @@ class SendAlerts extends Command
                     'area' => AreaAlerts::qualifying($storms, (int) $sub->powder_threshold_in, $now),
                     'subscription' => $sub,
                     'timeZone' => $timeZone,
+                    'access' => $access,
                 ];
                 $stats['alerts']++;
             } catch (\Throwable $e) {
@@ -328,7 +333,16 @@ class SendAlerts extends Command
             $resort = $storm['resort'];
             $localNow = $now->copy()->setTimezone($resort['timeZone']);
             $local = fn (Carbon $t) => $this->weather->relativeTime($t->copy()->setTimezone($resort['timeZone']), $localNow);
-            $lines[] = "{$resort['name']}, {$resort['state']}: " . Units::snow(round($storm['totalIn']), $u) . " of new snow, {$local($storm['start'])} – {$local($storm['end'])}.";
+            $line = "{$resort['name']}, {$resort['state']}: " . Units::snow(round($storm['totalIn']), $u) . " of new snow, {$local($storm['start'])} – {$local($storm['end'])}.";
+            // On passes: say when the day after the storm starts is blacked out on them.
+            $day = $storm['start']->copy()->setTimezone($resort['timeZone'])->toDateString();
+            foreach ((array) ($hit['access'][$resort['slug'] ?? '']['blackouts'] ?? []) as [$from, $to]) {
+                if ($day >= $from && $day <= $to) {
+                    $line .= ' Blacked out on your pass that day.';
+                    break;
+                }
+            }
+            $lines[] = $line;
         }
 
         $top = $hit['powder']['storm'];
@@ -338,7 +352,7 @@ class SendAlerts extends Command
             : "\u{2744} Powder near {$sub->area_label}: {$amount} at {$top['resort']['name']}";
 
         return [[
-            'resort' => "Within {$sub->area_radius_mi} miles of {$sub->area_label}",
+            'resort' => "Within {$sub->area_radius_mi} miles of {$sub->area_label}" . ($sub->passNames() ? " on your {$sub->passNames()}" : ''),
             'lines' => $lines,
             'url' => url('snow-forecast'),
         ], $subject];

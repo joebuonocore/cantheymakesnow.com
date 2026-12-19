@@ -344,6 +344,102 @@ class SiteTest extends PluginTestCase
         $this->assertSame([1, 1, 1], [$stats['errors'], $stats['alerts'], $stats['emails']]);
     }
 
+    public function testAreaAlertsCanBeLimitedToYourPasses()
+    {
+        // Two resorts with a storm coming; only Test-peak is on the Ikon Base Pass, and it's blacked out tomorrow.
+        $peak = $this->resort('test-peak');
+        $ridge = $this->resort('test-ridge', -72.6);
+        $start = now('America/New_York')->addDay()->setTime(6, 0)->utc();
+        foreach ([[$peak, 8], [$ridge, 12]] as [$resort, $inches]) {
+            $resort->last_storm_in = $inches;
+            $resort->last_storm_start = $start;
+            $resort->last_storm_end = $start->copy()->addHours(18);
+            $resort->last_checked_at = now();
+            $resort->time_zone = 'America/New_York';
+            $resort->forceSave();
+        }
+        $day = $start->copy()->setTimezone('America/New_York')->toDateString();
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => now()->subMonths(2)->toDateString(), 'ends' => now()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base']],
+                'resorts' => [['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/test-peak',
+                    'access' => ['ikon-base' => ['days' => 5, 'blackouts' => [[$day, $day]]]]]]]],
+        ]]);
+        try {
+            $subscriber = $this->subscriber(['confirmed_at' => now()]);
+            $area = new Subscription();
+            $area->subscriber_id = $subscriber->id;
+            $area->area_label = 'Montpelier, VT';
+            $area->area_lat = 44.26;
+            $area->area_lon = -72.58;
+            $area->area_radius_mi = 100;
+            $area->powder = true;
+            $area->powder_threshold_in = 6;
+            $area->passes = 'ikon-base,nope';
+            $area->confirmed_at = now();
+            $area->save();
+            $this->assertSame(['ikon-base'], $area->passIds());
+            $this->assertSame('powder (6″+ in 48 hours) at resorts on your Ikon Base Pass', $area->describe());
+
+            $sent = [];
+            \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($event) use (&$sent) {
+                $sent[] = $event->message;
+            });
+            $this->assertSame(0, Artisan::call('ctms:send-alerts', ['--force' => true]));
+            $this->assertCount(1, $sent);
+            $body = (string) $sent[0]->getHtmlBody();
+            $this->assertStringContainsString('on your Ikon Base Pass', $body);
+            $this->assertStringContainsString('Test-peak, VT', $body);
+            $this->assertStringNotContainsString('Test-ridge', $body, 'Not on the pass');
+            $this->assertStringContainsString('Blacked out on your pass that day.', $body);
+
+            // The manage page shows the limit, and unticking it drops it.
+            $this->get($subscriber->manageUrl())->assertStatus(200)->assertSee('Only resorts on your Ikon Base Pass');
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
+    }
+
+    public function testLostSkiAreaPages()
+    {
+        $this->resort('test-peak');
+        $table = \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::TABLE;
+        $row = fn ($id, $slug, $name, array $extra = []) => $extra + [
+            'openskimap_id' => $id, 'slug' => $slug, 'name' => $name, 'state' => 'VT', 'locality' => 'Stowe', 'lat' => 44.5, 'lon' => -72.7,
+            'skimap_id' => '123', 'websites' => json_encode(['https://www.nelsap.org/vt/old-hill.html']), 'lift_count' => 0, 'run_count' => 0,
+            'history' => null, 'created_at' => now(), 'updated_at' => now(),
+        ];
+        \Illuminate\Support\Facades\DB::table($table)->insert([
+            $row('a1', 'old-hill', 'Old Hill', ['history' => json_encode(['text' => 'Old Hill opened in 1938 with a rope tow and closed in 1971.', 'source' => 'https://en.wikipedia.org/wiki/Old_Hill'])]),
+            $row('a2', 'tiny-tow', 'Tiny Tow'),
+            $row('a3', 'rocky-bowl', 'Rocky Bowl', ['state' => 'RI', 'locality' => null]),
+        ]);
+
+        // The index: states with counts (Rhode Island has no open resort but still lists).
+        $this->get('/lost-ski-areas')->assertStatus(200)->assertSee('Lost ski areas of the US and Canada')
+            ->assertSee('/lost-ski-areas/vermont', false)->assertSee('/lost-ski-areas/rhode-island', false);
+        // A state's list: a page only for the area with a history; the nearest open resort; the history sites.
+        $this->get('/lost-ski-areas/vermont')->assertStatus(200)
+            ->assertSee('Lost ski areas in Vermont')
+            ->assertSee('/lost-ski-areas/vermont/old-hill', false)
+            ->assertDontSee('/lost-ski-areas/vermont/tiny-tow', false)
+            ->assertSee(' mi</span>', false)
+            ->assertSee('New England Lost Ski Areas Project')
+            ->assertSee('https://skimap.org/skiareas/view/123', false);
+        $this->get('/lost-ski-areas/vermont/old-hill')->assertStatus(200)
+            ->assertSee('Old Hill opened in 1938 with a rope tow and closed in 1971.')
+            ->assertSee('Open resorts nearby');
+        $this->get('/lost-ski-areas/vermont/tiny-tow')->assertStatus(404);
+        $this->get('/lost-ski-areas/narnia')->assertStatus(404);
+        // The state's resort page links its list; the sitemap has the lists and the pages, not the thin ones.
+        $this->get('/resorts/vermont')->assertSee('Lost ski areas in Vermont →', false);
+        $sitemap = $this->get('/sitemap.xml')->getContent();
+        $this->assertStringContainsString('/lost-ski-areas/vermont/old-hill</loc>', $sitemap);
+        $this->assertStringContainsString('/lost-ski-areas/rhode-island</loc>', $sitemap);
+        $this->assertStringNotContainsString('tiny-tow', $sitemap);
+    }
+
     public function testConfirmingNeedsAClickAndStartsOnlyThatAlert()
     {
         $subscriber = $this->subscriber(['confirmed_at' => now()->subMonth(), 'unsubscribed_at' => now()->subWeek()]);

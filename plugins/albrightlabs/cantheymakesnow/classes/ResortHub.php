@@ -275,9 +275,9 @@ class ResortHub
     }
 
     /** "A", "A and B", "A, B and C". */
-    public static function listWords(array $words): string
+    public static function listWords(array $words, string $and = 'and'): string
     {
-        return count($words) > 1 ? implode(', ', array_slice($words, 0, -1)) . ' and ' . end($words) : (string) ($words[0] ?? '');
+        return count($words) > 1 ? implode(', ', array_slice($words, 0, -1)) . " {$and} " . end($words) : (string) ($words[0] ?? '');
     }
 
     /**

@@ -42,6 +42,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.check-passes', \AlbrightLabs\CanTheyMakeSnow\Console\CheckPasses::class);
         $this->registerConsoleCommand('ctms.import-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportSkiAreas::class);
         $this->registerConsoleCommand('ctms.import-terrain', \AlbrightLabs\CanTheyMakeSnow\Console\ImportTerrain::class);
+        $this->registerConsoleCommand('ctms.import-lost-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportLostSkiAreas::class);
         $this->registerConsoleCommand('ctms.refresh-status', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStatus::class);
     }
 
@@ -67,6 +68,8 @@ class Plugin extends PluginBase
         // Monthly: resort profiles (OpenSkiMap ski areas, Wikidata), then their runs and lifts.
         $schedule->command('ctms:import-ski-areas')->monthlyOn(3, '4:10')->timezone('America/New_York')->withoutOverlapping(120)->runInBackground();
         $schedule->command('ctms:import-terrain')->monthlyOn(3, '5:40')->timezone('America/New_York')->withoutOverlapping(120)->runInBackground();
+        // Lost ski areas (R10): the closed ones, with any mapped runs and lifts.
+        $schedule->command('ctms:import-lost-ski-areas')->monthlyOn(3, '6:40')->timezone('America/New_York')->withoutOverlapping(120)->runInBackground();
         // Mondays: have the pass websites changed their data (PassCheck)?
         $schedule->command('ctms:check-passes')->weeklyOn(1, '9:15')->timezone('America/New_York');
     }
@@ -153,6 +156,8 @@ class Plugin extends PluginBase
                 // "90% of trails have snowmaking" for a resort slug, or null (SnowmakingFacts).
                 'snowmakingLine' => fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::shortLine((string) $slug),
                 'snowmakingFacts' => fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::forSlug((string) $slug),
+                // Lost ski areas (R10): a state's list, when it has any.
+                'lostSkiAreasUrl' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::stateUrlIfAny((string) $code),
             ],
             'filters' => [
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''

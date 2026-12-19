@@ -32,6 +32,7 @@ class Sitemap
             '/snowmaking-guide' => 'Snowmaking guide',
             '/snowmaking-science' => 'The science of snowmaking',
             '/snowmaking-history' => 'History of snowmaking',
+            '/lost-ski-areas' => 'Lost ski areas',
             '/how-it-works' => 'How it works',
             '/privacy' => 'Privacy',
             '/sitemap' => 'Sitemap',
@@ -48,7 +49,8 @@ class Sitemap
     public static function urls(): array
     {
         $paths = array_merge(...array_map('array_keys', array_values(self::PAGES)));
-        return array_merge(self::absolute([...$paths, '/resorts']), self::passUrls(), self::regionUrls(), self::stateUrls(), self::resortUrls());
+        return array_merge(self::absolute([...$paths, '/resorts']), self::passUrls(), self::regionUrls(), self::stateUrls(), self::resortUrls(),
+            LostSkiAreas::stateUrls(), LostSkiAreas::pageUrls());
     }
 
     /**

@@ -1922,6 +1922,21 @@
     // Delegated, because the result (and its form) is re-rendered by lookups.
 
     function initAlerts() {
+        // Area alerts: offer "only resorts on my passes" when the visitor has saved passes.
+        document.querySelectorAll('.alerts-area-form').forEach(function (form) {
+            var ids = myPasses();
+            var box = form.querySelector('.alerts-area-form__passes');
+            if (!box || !ids.length) {
+                return;
+            }
+            var names = {};
+            try {
+                JSON.parse(form.querySelector('[data-pass-names]').textContent).forEach(function (p) { names[p[0]] = p[1]; });
+            } catch (e) { /* the generic label stays */ }
+            var list = ids.map(function (id) { return names[id]; }).filter(Boolean);
+            box.querySelector('[data-area-pass-names]').textContent = list.length > 1 ? list.slice(0, -1).join(', ') + ' or ' + list[list.length - 1] : (list[0] || 'passes');
+            box.hidden = false;
+        });
         // Area alerts: the location button fills in the visitor's location, rounded to about a
         // kilometre before it leaves the browser; typing a place clears it.
         document.addEventListener('click', function (event) {
@@ -2003,6 +2018,7 @@
                     lon: form.elements.lon.value,
                     radius: form.elements.radius.value,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
+                    passes: form.elements.on_passes && form.elements.on_passes.checked ? myPasses().join(',') : '',
                     units: units()
                 } : {
                     resort: form.getAttribute('data-resort'),
@@ -2725,6 +2741,87 @@
     // ---- "Suggest a correction" on resort pages (Locations::onSuggestCorrection) ----
     // On the document, so the form in a result a lookup re-rendered works too.
 
+    /**
+     * Lost ski areas (R10): a map of closed areas (grey dots; those with a page link to it),
+     * and on an area's page its old runs and lifts in muted colours.
+     */
+    function initLostMap() {
+        var el = document.querySelector('[data-lost-map]');
+        var pinsEl = document.querySelector('[data-lost-pins]');
+        if (!el || !pinsEl) {
+            return;
+        }
+        var pins = [];
+        var terrainData = null;
+        try {
+            pins = JSON.parse(pinsEl.textContent);
+            var t = document.querySelector('[data-lost-terrain]');
+            terrainData = t ? JSON.parse(t.textContent) : null;
+        } catch (e) {
+            return;
+        }
+        function dot(withPage) {
+            var d = document.createElement('span');
+            d.className = 'lost-dot' + (withPage ? ' has-page' : '');
+            return d;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) {
+                return;
+            }
+            observer.disconnect();
+            loadMaps()
+                .then(function (maps) { return Promise.all([maps.importLibrary('maps'), maps.importLibrary('marker')]); })
+                .then(function (libs) {
+                    var map = new libs[0].Map(el, {
+                        center: { lat: pins[0] ? pins[0].lat : 45, lng: pins[0] ? pins[0].lon : -95 },
+                        zoom: terrainData ? 14 : 6,
+                        mapId: meta('ctms-map-id') || 'DEMO_MAP_ID',
+                        colorScheme: 'FOLLOW_SYSTEM',
+                        mapTypeId: terrainData ? 'terrain' : 'roadmap',
+                        gestureHandling: 'cooperative',
+                        clickableIcons: false,
+                        streetViewControl: false,
+                        mapTypeControl: false,
+                        fullscreenControl: true
+                    });
+                    var bounds = new google.maps.LatLngBounds();
+                    pins.forEach(function (p) {
+                        var position = { lat: p.lat, lng: p.lon };
+                        bounds.extend(position);
+                        if (terrainData) {
+                            return;
+                        }
+                        var marker = new libs[1].AdvancedMarkerElement({ map: map, position: position, content: dot(!!p.u), title: p.n, gmpClickable: !!p.u });
+                        if (p.u) {
+                            marker.addListener('gmp-click', function () { window.location.href = p.u; });
+                        }
+                    });
+                    if (terrainData) {
+                        var line = function (points, style) {
+                            var path = points.map(function (q) { var ll = { lat: q[1], lng: q[0] }; bounds.extend(ll); return ll; });
+                            new libs[0].Polyline(Object.assign({ map: map, path: path, clickable: false }, style));
+                        };
+                        (terrainData.runs || []).forEach(function (r) {
+                            (r.l || []).forEach(function (l) { line(l, { strokeColor: '#ffffff', strokeOpacity: 0.85, strokeWeight: 3 }); });
+                        });
+                        (terrainData.lifts || []).forEach(function (l) {
+                            line(l.l, { strokeColor: '#0b0d10', strokeOpacity: 0, strokeWeight: 3, icons: [{ icon: { path: 'M 0,-1 0,1', strokeColor: '#c9cdd2', strokeOpacity: 1, strokeWeight: 3, scale: 2 }, offset: '0', repeat: '9px' }] });
+                        });
+                    }
+                    if (pins.length > 1 || terrainData) {
+                        map.fitBounds(bounds, 24);
+                    }
+                })
+                .catch(function (e) {
+                    el.classList.add('is-unavailable');
+                    el.textContent = 'The map is unavailable right now.';
+                    console.info(e.message);
+                });
+        });
+        observer.observe(el);
+    }
+
     function initCorrections() {
         document.addEventListener('submit', function (event) {
             var form = event.target;
@@ -3286,6 +3383,7 @@
         initPassFinder();
         initStripTips();
         initCorrections();
+        initLostMap();
         initSnowBoard();
         initEmbedBuilder();
         initMap();

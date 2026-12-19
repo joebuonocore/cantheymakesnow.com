@@ -69,3 +69,6 @@ v1.15.0:
 v1.16.0:
     - "Lift and terrain alerts: a daily log of what each resort had open, and the alert switch on subscriptions"
     - add_lift_alerts.php
+v1.17.0:
+    - "Lost ski areas (R10), and area alerts limited to the subscriber's passes"
+    - add_lost_ski_areas.php

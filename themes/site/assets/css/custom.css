@@ -2113,3 +2113,29 @@ html.ios-app { scroll-padding-top: 60px; }
 .lift-history__name small { margin-left: 0.25rem; font-size: 0.78rem; color: var(--text-muted); }
 .lift-history__replaced { display: block; font-size: 0.75rem; color: var(--text-muted); }
 .lift-history__more summary { cursor: pointer; margin-bottom: 0.4rem; font-size: 0.85rem; }
+
+/* --- Lost ski areas (R10) --- */
+.lost-map { height: 22rem; margin: 0.5rem 0 1rem; border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.lost-map--wide { height: 26rem; }
+@media (max-width: 767.98px) { .lost-map, .lost-map--wide { height: 18rem; } }
+.lost-dot { display: block; width: 10px; height: 10px; border-radius: 50%; background: #8a9098; box-shadow: 0 0 0 1.5px #0b0d10; }
+.lost-dot.has-page { width: 12px; height: 12px; background: #c9cdd2; cursor: pointer; }
+.lost-tag { display: inline-block; vertical-align: middle; margin-left: 0.4rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--tile); color: var(--text-muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.lost-muted { color: var(--text-muted); font-size: 0.85em; }
+.lost-place { display: block; font-weight: 400; }
+/* The state list: the site's state-table; names, nearest resorts and links can wrap. */
+.lost-table td, .lost-table th { vertical-align: top; }
+.lost-table td { white-space: normal; }
+.lost-table thead th:first-child { width: 34%; }
+.lost-table .lost-place { font-size: 0.78rem; }
+.lost-states { display: block; columns: 4 12rem; column-gap: 2rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+.lost-states li { break-inside: avoid; padding: 0.2rem 0; }
+.lost-country { margin-top: 1.25rem; }
+.lost-nearby { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; gap: 0.45rem; }
+.lost-nearby li { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.lost-nearby .state-table__answer { margin-left: auto; }
+
+.lost-head { margin-bottom: 1rem; }
+.lost-head .crumbs { margin: 0 0 0.4rem; text-align: left; justify-content: flex-start; }
+.lost-head .prose { max-width: 72ch; }
+.lost-layout .lost-map { margin-top: 0.25rem; }

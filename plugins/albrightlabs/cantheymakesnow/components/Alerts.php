@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Throttle;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
@@ -219,6 +220,9 @@ class Alerts extends ComponentBase
         $subscription->snowmaking = false;
         $subscription->powder = true;
         $subscription->powder_threshold_in = $data['powder_threshold_in'];
+        // Only resorts on the visitor's saved passes, when they ask for that (sent from the browser).
+        $passes = Passes::parseProducts(post('passes'));
+        $subscription->passes = $passes ? implode(',', $passes) : null;
         $subscription->confirmed_at = null;
         $subscription->save();
 
@@ -270,6 +274,10 @@ class Alerts extends ComponentBase
             }
             if ($subscription->isArea() && in_array((int) ($fields['radius'] ?? 0), Subscription::RADII, true)) {
                 $subscription->area_radius_mi = (int) $fields['radius'];
+            }
+            // Unticking "only resorts on your passes" drops the limit (it's set again from the sign-up form).
+            if ($subscription->isArea() && $subscription->passes && empty($fields['on_passes'])) {
+                $subscription->passes = null;
             }
             $subscription->save();
         }

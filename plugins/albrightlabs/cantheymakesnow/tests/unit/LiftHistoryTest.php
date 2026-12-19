@@ -48,6 +48,19 @@ class LiftHistoryTest extends PluginTestCase
         }
     }
 
+    public function testTheLostHistoriesFileIsValid()
+    {
+        $data = json_decode((string) file_get_contents(__DIR__ . '/../../data/lost-histories.json'), true);
+        $this->assertIsArray($data['areas'] ?? null);
+        foreach ($data['areas'] as $id => $h) {
+            $this->assertMatchesRegularExpression('#^https://en\.wikipedia\.org/#', $h['source'] ?? '', "{$id}: links its article");
+            $words = str_word_count($h['text'] ?? '');
+            $this->assertGreaterThanOrEqual(25, $words, "{$id}: long enough");
+            $this->assertLessThanOrEqual(85, $words, "{$id}: short");
+            $this->assertStringNotContainsString('—', $h['text'], "{$id}: no em dashes");
+        }
+    }
+
     public function testNewestFirstWithTheOldestStillRunning()
     {
         LiftHistory::use(['resorts' => [

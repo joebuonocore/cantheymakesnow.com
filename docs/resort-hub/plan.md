@@ -182,6 +182,11 @@ Each release goes live on its own and is useful without the ones after it. Later
 - **Not possible yet:** OpenStreetMap has build dates for only 22 of 4,681 US and Canadian lifts. Skimap.org's terms forbid automated reading without permission.
 - **R9b, waiting on permission:** Lift Blog (every resort's lifts) and Skimap.org (trail map years). Drafts are in `docs/resort-hub/outreach.md`, for Joe to send.
 
+**Batch 5 (2026-12-19):**
+- **R10, lost ski areas:** `ctms:import-lost-ski-areas` (monthly, the 3rd at 6:40 ET) imports OpenSkiMap's closed US and Canadian ski areas (579, from Skimap.org's list) with any mapped runs and lifts. `/lost-ski-areas` has a map and the states; `/lost-ski-areas/{state}` lists each area with the nearest open resort and its live answer; `/lost-ski-areas/{state}/{area}` exists only for areas with a history (`data/lost-histories.json`, Wikipedia in our own words) or at least 3 mapped runs and lifts, so there are no thin pages. No outreach: we only link to NELSAP, Colorado Ski History and the others.
+- **More status resorts:** 28 more read from their own status pages with recipes ported from Liftie (BSD-3, `NOTICE-liftie.txt`, `LiftieScrape`), lifts only; 74 in all. The other 21 of Liftie's recipes no longer read their pages (changed, or loaded by script).
+- **Area alerts on your passes:** area powder alerts can be limited to the subscriber's saved passes (`subscriptions.passes`); the email says when the storm day is blacked out on them.
+
 **Your passes:** since 2026-12-19 visitors can save up to 4 passes (`ctms.passes`). Everything pass-aware uses all of them, and a day only counts as blacked out at a resort when every saved pass that covers it is blacked out (`Passes::combinedAccess`).
 
 **What "your passes" adds to later releases:**

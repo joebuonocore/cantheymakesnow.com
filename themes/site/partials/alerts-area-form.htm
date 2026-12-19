@@ -21,6 +21,11 @@ description = "Area powder alert signup: any resort within a distance of a town,
         <input type="text" name="place" class="form-control" placeholder="Town, state or ski resort" aria-label="Town, state or ski resort" maxlength="120">
     </div>
     <input type="hidden" name="lat"><input type="hidden" name="lon">
+    {# Shown by site.js when the visitor has saved passes ("your passes" live in the browser). #}
+    <label class="alerts-option alerts-area-form__passes" hidden>
+        <input type="checkbox" name="on_passes" class="form-check-input"> Only resorts on my <span data-area-pass-names>passes</span>
+    </label>
+    <script type="application/json" data-pass-names>{{ passChoices()|map(p => p.products)|reduce((all, ps) => all|merge(ps), [])|map(p => [p.id, p.name])|json_encode|raw }}</script>
     <div class="alerts-form__row">
         <input type="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" aria-label="Email address" value="{{ email }}" required>
         <button type="submit" class="btn btn-primary">Get alerts</button>

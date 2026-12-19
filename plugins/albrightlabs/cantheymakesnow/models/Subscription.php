@@ -115,6 +115,20 @@ class Subscription extends Model
         if ($this->lifts) {
             $parts[] = 'lifts or new terrain opening';
         }
-        return count($parts) > 1 ? implode(', ', array_slice($parts, 0, -1)) . ' and ' . end($parts) : ($parts[0] ?? 'nothing');
+        $text = count($parts) > 1 ? implode(', ', array_slice($parts, 0, -1)) . ' and ' . end($parts) : ($parts[0] ?? 'nothing');
+        return $this->isArea() && $this->passNames() ? $text . ' at resorts on your ' . $this->passNames() : $text;
+    }
+
+    /** Area alerts limited to passes: the product ids. */
+    public function passIds(): array
+    {
+        return \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts($this->passes);
+    }
+
+    /** "Ikon Pass or Epic Local Pass", or null without a limit. */
+    public function passNames(): ?string
+    {
+        $names = array_map(fn ($id) => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::product($id)['product']['name'], $this->passIds());
+        return $names ? \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords($names, 'or') : null;
     }
 }

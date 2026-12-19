@@ -32,6 +32,12 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
                             {% endfor %}
                         </select>
                     </label>
+                    {% if sub.passNames() %}
+                        <label class="alerts-option">
+                            <input type="checkbox" name="subs[{{ sub.id }}][on_passes]" value="1" class="form-check-input" checked>
+                            Only resorts on your {{ sub.passNames() }}
+                        </label>
+                    {% endif %}
                     <button type="button" class="btn btn-link btn-sm alerts-manage__remove"
                         data-request="Alerts::onRemove" data-request-data="token: '{{ subscriber.token }}', id: {{ sub.id }}">Remove this area</button>
                 </fieldset>

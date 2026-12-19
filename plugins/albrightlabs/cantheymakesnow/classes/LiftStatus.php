@@ -33,7 +33,7 @@ class LiftStatus
         // Single resorts: their own feed or page.
         'jackson' => 'status feed', 'propsnow' => 'status feed', 'shawnee' => 'status feed', 'bridger' => 'status feed',
         'resorts-interactive' => 'trail map', 'alta' => 'status page', 'bogus' => 'status page', 'killington' => 'status page',
-        'red' => 'mountain report', 'whistler' => 'lift feed',
+        'red' => 'mountain report', 'whistler' => 'lift feed', 'liftie' => 'status page',
     ];
 
     /** Slug => ['source', 'id'] from data/resort-ids.json. */
@@ -71,6 +71,8 @@ class LiftStatus
             'red' => self::red(self::json($source['id'])),
             'whistler' => self::whistler(self::text($source['id'])),
             'bridger' => self::bridger(self::postJson($source['id'], ['query' => 'query Query { lift_status { display_name status } }'])),
+            // Status pages read with recipes ported from Liftie (lifts only); "id" is our slug.
+            'liftie' => ['lifts' => LiftieScrape::parse($source['id'], self::text(LiftieScrape::RECIPES[$source['id']]['url'] ?? '')), 'trails' => [], 'reportedAt' => null],
             default => throw new \InvalidArgumentException("Unknown status source {$source['source']}"),
         };
     }
