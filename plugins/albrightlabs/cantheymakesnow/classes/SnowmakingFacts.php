@@ -6,11 +6,12 @@
  * many snow guns, where the water comes from, and one short note. Curated
  * in data/snowmaking.json from the resorts' own sites, press and news, every
  * value with its source; checked once a year (see open work). Resorts that
- * publish nothing have no entry.
+ * publish nothing have no entry. Resorts that say they make no snow at all
+ * (natural snow only) have {"none": true} with the source that says so.
  *
  * File: {"checked": "Y-m-d", "resorts": {slug: {coveragePct, coverageOf
  * ("trails" | "terrain", or absent when the source doesn't say), acres,
- * guns, water, note, asOf, sources: [url]}}}
+ * guns, water, note, asOf, sources: [url]} or {none: true, note, asOf, sources}}}
  */
 class SnowmakingFacts
 {
@@ -35,13 +36,19 @@ class SnowmakingFacts
     public static function forSlug(?string $slug): ?array
     {
         $f = self::all()['resorts'][$slug ?? ''] ?? null;
-        if (!$f || !array_filter(array_intersect_key($f, array_flip(['coveragePct', 'acres', 'guns', 'water'])))) {
+        $none = !empty($f['none']);
+        if (!$f || (!$none && !array_filter(array_intersect_key($f, array_flip(['coveragePct', 'acres', 'guns', 'water']))))) {
             return null;
+        }
+        if ($none) {
+            // No snowmaking at all: only the note, the date and the sources apply.
+            $f = array_intersect_key($f, array_flip(['note', 'asOf', 'sources']));
         }
         $pct = isset($f['coveragePct']) && $f['coveragePct'] > 0 ? (int) $f['coveragePct'] : null;
         // Only what the source says: "of trails", "of terrain", or neither.
         $of = in_array($f['coverageOf'] ?? null, ['trails', 'terrain'], true) ? $f['coverageOf'] : null;
         return [
+            'none' => $none,
             'pct' => $pct,
             'of' => $of,
             'coverage' => $pct !== null ? ($of ? "{$pct}% of {$of}" : "{$pct}% coverage") : null,
@@ -63,6 +70,9 @@ class SnowmakingFacts
         if (!$f) {
             return null;
         }
+        if ($f['none']) {
+            return 'No snowmaking (natural snow only)';
+        }
         if ($f['pct'] !== null) {
             if (!$f['of']) {
                 return "{$f['pct']}% snowmaking coverage";
@@ -78,6 +88,13 @@ class SnowmakingFacts
         $f = self::forSlug($slug);
         if (!$f) {
             return null;
+        }
+        if ($f['none']) {
+            $host = $f['sources'][0]['host'] ?? null;
+            return "No. {$name} has no snowmaking and relies on natural snow"
+                . ($host ? ", according to {$host}" : '') . ($f['asOf'] ? " ({$f['asOf']})" : '') . '.'
+                . ($f['note'] ? " {$f['note']}." : '')
+                . ' This page still forecasts the wet-bulb temperature there, so you can compare it with resorts nearby that do make snow.';
         }
         $parts = array_filter([
             $f['pct'] !== null ? (!$f['of'] ? "{$f['pct']}% snowmaking coverage" : ($f['pct'] >= 100 ? "snowmaking on all its {$f['of']}" : "snowmaking on {$f['pct']}% of its {$f['of']}")) : null,

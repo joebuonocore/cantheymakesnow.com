@@ -1588,12 +1588,14 @@
                 });
             }
             var statusByName = liftStatusByName();
-            // A light outline under every line, so black runs show on the dark map and on satellite.
-            // It's wider than the line, so it's also the click target (lines are thin to hit).
+            // An edge under every line, so black runs show on the dark map and on satellite: thin and
+            // light for runs, dark for lifts. Plus a wide invisible line on top that takes
+            // the clicks, since the lines themselves are too thin to hit, above all on phones.
             function halo(linePath, weight, zIndex, item, colour) {
-                var outline = new libs.maps.Polyline({ map: map, path: linePath, strokeColor: colour || '#ffffff', strokeOpacity: colour ? 0.9 : 0.75, strokeWeight: weight + 6, zIndex: zIndex });
-                outline.addListener('click', function (event) { openInfo(item, event.latLng); });
-                terrain.lines.push({ halo: true, shape: outline });
+                var outline = new libs.maps.Polyline({ map: map, path: linePath, strokeColor: colour || '#ffffff', strokeOpacity: colour ? 0.9 : 0.7, strokeWeight: weight + (colour ? 4 : 2.5), zIndex: zIndex, clickable: false });
+                var target = new libs.maps.Polyline({ map: map, path: linePath, strokeColor: '#000000', strokeOpacity: 0.01, strokeWeight: weight + 12, zIndex: zIndex + 30 });
+                target.addListener('click', function (event) { openInfo(item, event.latLng); });
+                terrain.lines.push({ halo: true, shape: outline }, { halo: true, shape: target });
                 return outline;
             }
             data.runs.forEach(function (r) {

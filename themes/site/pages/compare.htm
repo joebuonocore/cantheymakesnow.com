@@ -53,7 +53,7 @@ meta_description = "Compare up to four US and Canadian ski resorts side by side:
                             <tr><th scope="row">New snow, next 24 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[24] is not null ? row.totals[24]|snow|raw : 'n/a' }}</td>{% endfor %}</tr>
                             <tr><th scope="row">New snow, next 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[48] is not null ? row.totals[48]|snow|raw : 'n/a' }}</td>{% endfor %}</tr>
                             <tr><th scope="row">Snowmaking, next 48 h</th>{% for row in picked %}{% set sm = row.snowmaking %}<td>{% if row.fresh and sm.hours is not null %}{{ sm.hours }} h{% if sm.starts and sm.starts != 'now' %} <span class="compare-table__note compare-table__from">from {{ sm.starts }}</span>{% endif %}{% else %}n/a{% endif %}</td>{% endfor %}</tr>
-                            <tr><th scope="row">Snowmaking coverage</th>{% for row in picked %}{% set f = snowmakingFacts(row.slug) %}<td>{{ f ? (f.coverage ?: (f.acres ? f.acres|number_format ~ ' acres' : 'Published, no figure')) : 'Not published' }}</td>{% endfor %}</tr>
+                            <tr><th scope="row">Snowmaking coverage</th>{% for row in picked %}{% set f = snowmakingFacts(row.slug) %}<td>{{ f ? (f.none ? 'None (natural snow only)' : (f.coverage ?: (f.acres ? f.acres|number_format ~ ' acres' : 'Published, no figure'))) : 'Not published' }}</td>{% endfor %}</tr>
                             <tr><th scope="row">Coldest wet-bulb, 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.snowmaking.coldestWetBulbC is not null ? row.snowmaking.coldestWetBulbC|temp|raw : 'n/a' }}</td>{% endfor %}</tr>
                         </tbody>
                     </table>

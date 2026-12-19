@@ -63,6 +63,10 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
         {% elseif storm and storm.totalIn >= 1 %}
             <p class="hero-answer__powder">{% partial 'icon' name='flake' %}{{ storm.totalIn|snow|raw }} of new snow expected, starting {{ storm.startLabel }}</p>
         {% endif %}
+        {% if result.resort and result.resort.snowmakingFacts and result.resort.snowmakingFacts.none %}
+            {# The answer above is about the weather; this resort says it makes no snow at all. #}
+            <p class="hero-answer__pass is-off">{{ result.resort.name }} has no snowmaking: it relies on natural snow.</p>
+        {% endif %}
         {% if result.resort and result.resort.passSeason %}
             {# The visitor's own pass, filled in the browser (site.js renderPassLines) from this JSON. #}
             <p class="hero-answer__pass" data-pass-line hidden></p>

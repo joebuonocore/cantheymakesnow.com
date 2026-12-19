@@ -23,6 +23,9 @@ class SnowmakingFactsTest extends PluginTestCase
             foreach ($f['sources'] as $url) {
                 $this->assertMatchesRegularExpression('#^https?://#', $url, "{$slug}: source URL");
             }
+            if (!empty($f['none'])) {
+                $this->assertEmpty(array_intersect_key($f, array_flip(['coveragePct', 'acres', 'guns', 'water'])), "{$slug}: no snowmaking has no figures");
+            }
             if (isset($f['coveragePct'])) {
                 $this->assertGreaterThan(0, $f['coveragePct'], $slug);
                 $this->assertLessThanOrEqual(100, $f['coveragePct'], $slug);
@@ -50,7 +53,16 @@ class SnowmakingFactsTest extends PluginTestCase
             'all-hill' => ['coveragePct' => 100, 'coverageOf' => 'terrain', 'sources' => ['https://allhill.example']],
             'empty-hill' => ['note' => 'something', 'sources' => ['https://empty.example']],
             'bare-hill' => ['coveragePct' => 90, 'sources' => ['https://bare.example']],
+            'natural-hill' => ['none' => true, 'note' => 'it relies on lake-effect snow', 'sources' => ['https://en.wikipedia.org/wiki/Natural_Hill']],
         ]]);
+        // A resort that says it makes no snow.
+        $this->assertTrue(SnowmakingFacts::forSlug('natural-hill')['none']);
+        $this->assertFalse(SnowmakingFacts::forSlug('big-peak')['none']);
+        $this->assertSame('No snowmaking (natural snow only)', SnowmakingFacts::shortLine('natural-hill'));
+        $this->assertSame(
+            'No. Natural Hill has no snowmaking and relies on natural snow, according to en.wikipedia.org. It relies on lake-effect snow. This page still forecasts the wet-bulb temperature there, so you can compare it with resorts nearby that do make snow.',
+            SnowmakingFacts::sentence('natural-hill', 'Natural Hill')
+        );
         $f = SnowmakingFacts::forSlug('big-peak');
         $this->assertSame('90% of trails', $f['coverage']);
         $this->assertSame([['url' => 'https://www.bigpeak.example/snowmaking', 'host' => 'bigpeak.example']], $f['sources']);

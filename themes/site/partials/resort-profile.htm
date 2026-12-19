@@ -33,7 +33,13 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
         {# Published snowmaking facts (R8, SnowmakingFacts): coverage as a meter, then acres, guns and water. #}
         <div class="hub-block">
             <h3 class="hub-subtitle">Snowmaking</h3>
-            {% if sm.pct is not null %}
+            {% if sm.none %}
+                {# The resort says it makes no snow at all. #}
+                <div class="sm-coverage">
+                    <span class="sm-coverage__value">None</span>
+                    <span class="sm-coverage__label">natural snow only</span>
+                </div>
+            {% elseif sm.pct is not null %}
                 <div class="sm-coverage">
                     <span class="sm-coverage__value">{{ sm.pct }}%</span>
                     <span class="sm-coverage__label">{{ sm.of ? 'of ' ~ sm.of ~ ' covered' : 'snowmaking coverage' }}</span>

@@ -674,6 +674,17 @@ class SiteTest extends PluginTestCase
             \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(null);
         }
 
+        // A resort that says it makes no snow: the hero says so under the weather answer, and so do the card and the FAQ.
+        \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(['resorts' => ['hub-peak' => ['none' => true, 'sources' => ['https://hubpeak.example/about']]]]);
+        try {
+            $this->get('/resorts/hub-peak')->assertStatus(200)
+                ->assertSee('has no snowmaking: it relies on natural snow.', false)
+                ->assertSee('<span class="sm-coverage__value">None</span>', false)
+                ->assertSee('has no snowmaking and relies on natural snow, according to hubpeak.example.', false);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(null);
+        }
+
         // A short history at the top of the About card, linked to its article (and no second Wikipedia chip).
         \AlbrightLabs\CanTheyMakeSnow\Classes\HistoryNotes::use(['resorts' => ['hub-peak' => ['text' => 'Hub-peak opened in 1960 on a farm.', 'source' => 'https://en.wikipedia.org/wiki/Hub_Peak']]]);
         try {
