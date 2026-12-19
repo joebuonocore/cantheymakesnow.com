@@ -19,17 +19,15 @@ class PassPages
     /**
      * /passes: each pass with its products and how many resorts each
      * covers (unlimited or limited days, with blackout dates, with
-     * reservations), and the "check a date" answer when the query names a
-     * product and a date in the season (?product=ikon-base&date=2026-12-27).
+     * reservations). Checking a date is on each pass page.
      */
     public static function overview(array $query = [], ?Carbon $now = null): array
     {
         $season = Passes::current($now);
         if (!$season) {
-            return ['season' => null, 'passes' => [], 'check' => null, 'choices' => []];
+            return ['season' => null, 'passes' => []];
         }
         $passes = [];
-        $choices = [];
         foreach ($season['passes'] as $id => $pass) {
             $products = [];
             foreach ($pass['products'] as $pid => $product) {
@@ -42,7 +40,6 @@ class PassPages
                     'withBlackouts' => count(array_filter($covered, fn ($r) => !empty($r['access'][$pid]['blackouts']))),
                     'withReservations' => count(array_filter($covered, fn ($r) => !empty($r['access'][$pid]['reservations']))),
                 ];
-                $choices[] = ['id' => $pid, 'name' => $product['name'], 'pass' => $pass['name']];
             }
             $countries = array_count_values(array_map(fn ($r) => Resort::countryOf($r['state']), $pass['resorts']));
             $passes[] = array_diff_key($pass, ['resorts' => 1, 'products' => 1]) + [
@@ -59,8 +56,6 @@ class PassPages
             'starts' => $season['starts'],
             'ends' => $season['ends'],
             'passes' => $passes,
-            'choices' => $choices,
-            'check' => self::check($season, $query, $now),
             // One date when every pass was checked the same day.
             'checkedOn' => count(array_unique(array_column($season['passes'], 'checkedOn'))) === 1 ? reset($season['passes'])['checkedOn'] : null,
             'onSale' => (bool) Passes::onSale($now),
@@ -73,66 +68,6 @@ class PassPages
     protected static function isMain(int $resorts, int $index): bool
     {
         return $index === 0 || $resorts >= self::MAIN_MIN_RESORTS;
-    }
-
-    /**
-     * "Check a date": which resorts a product is blacked out at on a date,
-     * and which it's good at. Null unless the query names a known product
-     * and a date within the season.
-     */
-    protected static function check(array $season, array $query, ?Carbon $now): ?array
-    {
-        $productId = is_string($query['product'] ?? null) ? $query['product'] : '';
-        $date = is_string($query['date'] ?? null) ? $query['date'] : '';
-        $pass = null;
-        foreach ($season['passes'] as $p) {
-            if (isset($p['products'][$productId])) {
-                $pass = $p;
-            }
-        }
-        if (!$pass || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || $date < $season['starts'] || $date > $season['ends']) {
-            return $productId || $date ? ['error' => 'Choose a pass and a date in the ' . self::seasonLabel($season) . ' season.', 'product' => $productId, 'date' => $date] : null;
-        }
-        $urls = Resort::isEnabled()->pluck('slug')->flip();
-        $out = [];
-        $open = [];
-        foreach ($pass['resorts'] as $slug => $resort) {
-            $access = $resort['access'][$productId] ?? null;
-            if (!$access) {
-                continue;
-            }
-            $item = ['name' => $resort['name'], 'state' => $resort['state'], 'url' => isset($urls[$slug]) ? Resort::urlFor($slug) : null];
-            $hit = null;
-            foreach ($access['blackouts'] ?? [] as $range) {
-                if ($range[0] <= $date && $date <= $range[1]) {
-                    $hit = $range;
-                }
-            }
-            if ($hit) {
-                $out[$hit[0] . '|' . $hit[1]] ??= ['label' => Passes::rangeLabel($hit), 'from' => $hit[0], 'resorts' => []];
-                $out[$hit[0] . '|' . $hit[1]]['resorts'][] = $item;
-            } else {
-                $open[] = $item;
-            }
-        }
-        $byName = fn ($a, $b) => strcmp($a['name'], $b['name']);
-        // Blacked-out resorts grouped by the blackout they're in (most resorts first), names A–Z.
-        foreach ($out as &$group) {
-            usort($group['resorts'], $byName);
-        }
-        unset($group);
-        usort($out, fn ($a, $b) => count($b['resorts']) <=> count($a['resorts']) ?: strcmp($a['from'], $b['from']));
-        usort($open, $byName);
-        return [
-            'product' => $productId,
-            'productName' => $pass['products'][$productId]['name'],
-            'date' => $date,
-            'dateLabel' => Carbon::parse($date)->format('l, M j, Y'),
-            'groups' => $out,
-            'blackedOutCount' => array_sum(array_map(fn ($g) => count($g['resorts']), $out)),
-            'open' => $open,
-            'total' => array_sum(array_map(fn ($g) => count($g['resorts']), $out)) + count($open),
-        ];
     }
 
     /**
@@ -242,8 +177,20 @@ class PassPages
             $products[] = $product + ['resorts' => $count, 'main' => self::isMain($count, $i)];
         }
         $countries = array_count_values(array_map(fn ($r) => Resort::countryOf($r['state']), $pass['resorts']));
+        // Product => slug => blackout ranges, for the date picker (site.js).
+        $blackoutMap = [];
+        foreach ($pass['resorts'] as $slug => $resort) {
+            foreach ($resort['access'] as $pid => $access) {
+                if (!empty($access['blackouts'])) {
+                    $blackoutMap[$pid][$slug] = $access['blackouts'];
+                }
+            }
+        }
         return [
             'season' => self::seasonLabel($season),
+            'starts' => $season['starts'],
+            'ends' => $season['ends'],
+            'blackoutMap' => $blackoutMap,
             'pass' => array_diff_key($pass, ['resorts' => 1, 'products' => 1]),
             'products' => $products,
             'selected' => $selected,

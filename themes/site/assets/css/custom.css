@@ -1636,21 +1636,6 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-select label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
 .pass-select .form-select { width: auto; max-width: 100%; }
 
-/* Check a date. */
-.pass-check__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; margin: 0.25rem 0 1.25rem; }
-.pass-check__form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--text-muted); }
-.pass-check__form .form-select { min-width: min(100%, 17rem); }
-.pass-check__error { margin: 0; color: var(--answer-no); }
-.pass-check__summary { margin: 0 0 1rem; }
-.pass-check__group { margin: 0 0 0.5rem; font-size: 0.95rem; font-weight: 700; }
-.pass-check__group span { margin-left: 0.35rem; font-weight: 400; font-size: 0.85rem; color: var(--text-muted); }
-.pass-check__open { margin: 0.25rem 0 1rem; }
-.pass-check__open summary { cursor: pointer; font-weight: 600; }
-.pass-check__open[open] summary { margin-bottom: 0.6rem; }
-.pass-check__result > :last-child { margin-bottom: 0; }
-.name-columns { columns: 13.5rem auto; column-gap: 2rem; list-style: none; margin: 0 0 1.25rem; padding: 0; font-size: 0.9rem; }
-.name-columns li { break-inside: avoid; padding: 0.15rem 0; }
-
 /* Phones: rows stack instead of scrolling sideways. Hidden rows stay hidden (the product switch). */
 @media (max-width: 575.98px) {
     /* Each stacked row labels its own values, so the header row goes (hidden, it still took width). */
@@ -1676,6 +1661,8 @@ html.ios-app { scroll-padding-top: 60px; }
     .pass-compare tr > .pt-name { flex: 1 0 100%; margin-bottom: 0.2rem; }
     .pass-compare td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); }
     .pass-compare .pass-compare__more { display: block; }
+    .pass-compare td.pt-when { flex: 1 0 100%; order: 10; min-width: 0; }
+    .pass-compare td.pt-when:empty { display: none; }
     .pass-blackouts th[scope="row"] { width: 40%; }
 }
 
@@ -1720,4 +1707,31 @@ html.ios-app { scroll-padding-top: 60px; }
     .home .pass-best .top-list li { align-items: flex-start; margin: 0; padding: 0.75rem 0.9rem; border: 0; border-radius: var(--radius-sm); background: var(--tile); }
     .home .pass-best .top-list li > span::before { left: 0.9rem; }
     .home .pass-best .top-list li strong { line-height: 1.5; }
+}
+
+/* --- Season strips (Nov–Apr, blackout days shaded) and the pass page's date picker --- */
+.pass-strip { display: block; width: 100%; max-width: 22rem; margin-top: 0.4rem; }
+.pass-strip__track { position: relative; display: block; height: 0.55rem; border-radius: 3px; background: color-mix(in srgb, var(--chart-grid) 85%, transparent); overflow: hidden; }
+.pass-strip__seg { position: absolute; top: 0; bottom: 0; background: var(--brand); border-radius: 2px; }
+.pass-strip__seg.is-past { background: var(--text-muted); opacity: 0.45; }
+.pass-strip__today { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--bs-body-color); }
+.pass-strip__months { position: relative; display: block; height: 0.95rem; margin-top: 0.15rem; font-size: 0.65rem; line-height: 1; color: var(--text-muted); }
+.pass-strip__months > span { position: absolute; top: 0.15rem; }
+.pass-mine__strip { display: block; margin-top: 0.15rem; }
+.pass-mine__strip[hidden] { display: none; }
+.pass-compare .pt-when { min-width: 13rem; }
+.pass-compare td.pt-when .pass-strip { margin-top: 0.2rem; }
+.pass-blackouts th[scope="row"] .pass-strip { max-width: 16rem; font-weight: 400; }
+.pass-products .pass-strip { max-width: 18rem; }
+.pass-tools { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; align-items: center; margin: 0 0 0.75rem; }
+.pass-tools__field { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+.pass-tools__field .form-control, .pass-tools__field .form-select { width: auto; }
+.pass-tools__summary { margin: 0 0 0.75rem; font-size: 0.9rem; font-weight: 600; }
+.pass-flag { display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--tile); color: var(--bs-body-color); font-size: 0.72rem; font-weight: 600; vertical-align: 0.1em; }
+.pass-flag[hidden] { display: none; }
+.pass-table tr.is-blacked > :not(.pt-name), .pass-table tr.is-blacked .pt-name > a { opacity: 0.45; }
+.pass-table.is-sorted .pass-table__group { display: none; }
+@media (max-width: 575.98px) {
+    .pass-table.is-sorted .pass-table__group { display: none !important; }
+    .pass-strip { max-width: none; }
 }

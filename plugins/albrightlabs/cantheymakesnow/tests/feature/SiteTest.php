@@ -553,18 +553,18 @@ class SiteTest extends PluginTestCase
             $this->get('/resorts/test-ridge')->assertStatus(200)
                 ->assertSee("Test-ridge isn&#039;t on the Epic, Ikon, Indy or Mountain Collective passes", false);
 
-            // The passes side by side, and "check a date".
-            $this->get('/passes')->assertStatus(200)->assertSee('Ikon Base Pass')->assertSee('Blackout dates at')->assertSee('Choose a pass');
-            $this->get('/passes?product=ikon-base&date=' . $from)->assertStatus(200)->assertSee('is blacked out at 1 of its 1 resorts')->assertSee('Blacked out ' . $label);
-            $this->get('/passes?product=ikon&date=' . $from)->assertStatus(200)->assertSee('has no blackout dates at any of its 1 resorts');
-            $this->get('/passes?product=nope&date=' . $from)->assertStatus(200)->assertSee('Choose a pass and a date');
+            // The passes side by side.
+            $this->get('/passes')->assertStatus(200)->assertSee('Ikon Base Pass')->assertSee('Blackout dates at');
 
             // One pass: its own canonical, the resort with its days and dates; unknown passes are a 404.
             $this->get('/passes/ikon')->assertStatus(200)
                 ->assertSee('<link rel="canonical" href="https://cantheymakesnow.com/passes/ikon" />', false)
                 ->assertSee('Ikon Pass resorts and blackout dates')
                 ->assertSee('href="' . url('/resorts/test-peak') . '"', false)
-                ->assertSee($label);
+                ->assertSee($label)
+                ->assertSee('data-slug="test-peak"', false)
+                ->assertSee('aria-label="When it&#039;s blacked out (darker: at more of its resorts). Blackout dates: ' . $label . '"', false)
+                ->assertSee('<script type="application/json" id="passBlackouts">{"ikon-base":{"test-peak":[["' . $from . '","' . $to . '"]]}}</script>', false);
             $this->get('/passes/nope')->assertStatus(404);
 
             // The sitemap lists the pass pages.
@@ -577,7 +577,9 @@ class SiteTest extends PluginTestCase
                 ->getContent();
             preg_match('#<script type="application/json" id="passAccess">(.*?)</script>#s', $page, $m);
             $access = json_decode($m[1] ?? 'null', true);
-            $this->assertSame(['name' => 'Ikon Base Pass', 'days' => '5 days', 'blackouts' => $label, 'hadBlackouts' => true, 'notes' => ''], $access['ikon-base']);
+            $this->assertSame(['name' => 'Ikon Base Pass', 'days' => '5 days', 'blackouts' => $label, 'hadBlackouts' => true, 'notes' => ''], array_diff_key($access['ikon-base'], ['strip' => 1]));
+            $this->assertCount(1, $access['ikon-base']['strip']['segments']);
+            $this->assertNull($access['ikon']['strip']);
             $this->assertSame('Unlimited', $access['ikon']['days']);
 
             // "Best on your pass": checked resorts on the product, with blackout dates in the next week.

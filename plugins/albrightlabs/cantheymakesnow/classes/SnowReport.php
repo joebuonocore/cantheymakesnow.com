@@ -652,6 +652,8 @@ class SnowReport
                     'blackouts' => implode(', ', array_column($a['upcoming'], 'label')),
                     'hadBlackouts' => $a['hadBlackouts'],
                     'notes' => implode(' ', array_filter([$a['restrictions'] ?? null, !empty($a['reservations']) ? 'Reservations needed.' : null])),
+                    // The season strip for the line (site.js draws it).
+                    'strip' => $a['blackouts'] && ($season = Passes::current()) ? Passes::strip($a['blackouts'], $season, Passes::today()) : null,
                 ];
             }
         }

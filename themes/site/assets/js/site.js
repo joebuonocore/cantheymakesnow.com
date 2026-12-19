@@ -1295,8 +1295,13 @@
         var countryFilter = el.hasAttribute('data-country-filter');
         // Season pass pages: resorts not on the pass fade the same way.
         var onlySlugs = (el.getAttribute('data-only-slugs') || '').split(',').filter(Boolean);
+        // And, on a pass page with a date picked, the resorts blacked out that day.
+        var fadeSlugs = [];
         function otherCountry(point) {
             if (onlySlugs.length && point.type === 'resort' && onlySlugs.indexOf(point.slug) === -1) {
+                return true;
+            }
+            if (fadeSlugs.length && point.type === 'resort' && fadeSlugs.indexOf(point.slug) !== -1) {
                 return true;
             }
             return countryFilter && country() && point.type === 'resort' && point.country && point.country.toLowerCase() !== country();
@@ -1317,6 +1322,13 @@
             }
             return { north: 52, south: 31, east: -60, west: -124.5 }; // lower 48 and southern Canada
         }
+        document.addEventListener('ctms:map-fade', function (event) {
+            fadeSlugs = (event.detail && event.detail.slugs) || [];
+            if (map) {
+                markers.forEach(applyCountry);
+                layoutLabels();
+            }
+        });
         document.addEventListener('ctms:country', function () {
             if (!map || !countryFilter) {
                 return;
@@ -1894,6 +1906,42 @@
     }
     CTMS.setPass = setPass;
 
+    // A season strip (the same markup as partials/pass-strip.htm) from Passes::strip data.
+    function buildStrip(strip) {
+        var root = document.createElement('span');
+        root.className = 'pass-strip';
+        root.setAttribute('role', 'img');
+        root.setAttribute('aria-label', strip.label);
+        root.title = strip.label;
+        var track = document.createElement('span');
+        track.className = 'pass-strip__track';
+        strip.segments.forEach(function (seg) {
+            var s = document.createElement('span');
+            s.className = 'pass-strip__seg' + (seg.past ? ' is-past' : '');
+            s.style.left = seg.left + '%';
+            s.style.width = seg.width + '%';
+            track.appendChild(s);
+        });
+        if (strip.today !== null) {
+            var t = document.createElement('span');
+            t.className = 'pass-strip__today';
+            t.style.left = strip.today + '%';
+            track.appendChild(t);
+        }
+        root.appendChild(track);
+        var months = document.createElement('span');
+        months.className = 'pass-strip__months';
+        months.setAttribute('aria-hidden', 'true');
+        strip.months.forEach(function (m) {
+            var label = document.createElement('span');
+            label.style.left = m.left + '%';
+            label.textContent = m.label;
+            months.appendChild(label);
+        });
+        root.appendChild(months);
+        return root;
+    }
+
     // Resort pages: the visitor's pass in a line under the answer and in the passes
     // section, from the result's passAccess JSON (product id => days, blackout dates).
     function renderPassLines() {
@@ -1902,6 +1950,14 @@
         var data = readJson('passAccess') || {};
         document.querySelectorAll('[data-pass-chip]').forEach(function (chip) {
             chip.classList.toggle('is-mine', chip.getAttribute('data-pass-chip') === id);
+        });
+        document.querySelectorAll('[data-pass-strip]').forEach(function (holder) {
+            var a = id ? data[id] : null;
+            holder.textContent = '';
+            holder.hidden = !(a && a.strip && a.strip.segments.length);
+            if (!holder.hidden) {
+                holder.appendChild(buildStrip(a.strip));
+            }
         });
         lines.forEach(function (line) {
             line.textContent = '';
@@ -2119,6 +2175,7 @@
                     cell.hidden = cell.getAttribute('data-product') !== id;
                 }
             });
+            document.dispatchEvent(new CustomEvent('ctms:pass-product', { detail: { id: id } }));
         }
         function choose(id) {
             show(id);
@@ -2135,6 +2192,90 @@
         });
         if (select) {
             select.addEventListener('change', function () { choose(select.value); });
+        }
+    }
+
+    // ---- Season pass page: "blacked out on" a date, and sorting --------------------
+    // A date fades the resorts the chosen product is blacked out at that day (rows and
+    // map pins, via ctms:map-fade); sorting moves the rows out of their state groups.
+
+    function initPassTools() {
+        var table = document.querySelector('[data-pass-table]');
+        var dateInput = document.querySelector('[data-pass-date]');
+        var sortSelect = document.querySelector('[data-pass-sort]');
+        var summary = document.querySelector('[data-pass-date-summary]');
+        if (!table || !dateInput || !sortSelect) {
+            return;
+        }
+        var map = readJson('passBlackouts') || {};
+        var rows = Array.prototype.slice.call(table.querySelectorAll('tr[data-products]'));
+        var homes = rows.map(function (row) { return { row: row, parent: row.parentNode }; });
+        var sorted = null;
+
+        function product() {
+            return table.getAttribute('data-product');
+        }
+        function applyDate() {
+            var date = dateInput.value;
+            var ranges = map[product()] || {};
+            var out = [];
+            var shown = 0;
+            rows.forEach(function (row) {
+                var slug = row.getAttribute('data-slug');
+                var hit = !!date && (ranges[slug] || []).some(function (r) { return r[0] <= date && date <= r[1]; });
+                row.classList.toggle('is-blacked', hit);
+                row.querySelector('.pass-flag').hidden = !hit;
+                if (!row.hidden) {
+                    shown++;
+                    if (hit) {
+                        out.push(slug);
+                    }
+                }
+            });
+            if (summary) {
+                summary.hidden = !date;
+                if (date) {
+                    var d = new Date(date + 'T12:00:00');
+                    var label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+                    var name = table.getAttribute('data-pass-name');
+                    var current = document.querySelector('[data-pass-product="' + product() + '"]') || document.querySelector('[data-pass-select] option[value="' + product() + '"]');
+                    var productName = current ? current.textContent.replace(/\s*\(\d+\)$/, '') : name;
+                    summary.textContent = out.length
+                        ? label + ': the ' + productName + ' is blacked out at ' + out.length + ' of its ' + shown + ' resorts (faded below and on the map).'
+                        : label + ': no blackout dates on the ' + productName + ' at any of its ' + shown + ' resorts.';
+                }
+            }
+            document.dispatchEvent(new CustomEvent('ctms:map-fade', { detail: { slugs: out } }));
+        }
+        function applySort() {
+            var key = sortSelect.value;
+            table.classList.toggle('is-sorted', key !== 'state');
+            if (key === 'state') {
+                if (sorted) {
+                    homes.forEach(function (h) { h.parent.appendChild(h.row); });
+                    sorted.remove();
+                    sorted = null;
+                }
+                return;
+            }
+            if (!sorted) {
+                sorted = document.createElement('tbody');
+                sorted.className = 'pass-table__sorted';
+                table.appendChild(sorted);
+            }
+            var num = function (row, attr) { return parseFloat(row.getAttribute(attr)); };
+            rows.slice().sort(function (a, b) {
+                var byKey = key === 'yes'
+                    ? (num(b, 'data-yes') - num(a, 'data-yes')) || (num(b, 'data-snow') - num(a, 'data-snow'))
+                    : (num(b, 'data-snow') - num(a, 'data-snow')) || (num(b, 'data-yes') - num(a, 'data-yes'));
+                return byKey || a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+            }).forEach(function (row) { sorted.appendChild(row); });
+        }
+        dateInput.addEventListener('change', applyDate);
+        sortSelect.addEventListener('change', applySort);
+        document.addEventListener('ctms:pass-product', applyDate);
+        if (dateInput.value) {
+            applyDate();
         }
     }
 
@@ -2408,6 +2549,7 @@
         initInfoTips();
         initPasses();
         initPassProducts();
+        initPassTools();
         initSnowBoard();
         initEmbedBuilder();
         initMap();

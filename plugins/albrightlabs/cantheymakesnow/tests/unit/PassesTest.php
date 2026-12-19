@@ -146,6 +146,29 @@ class PassesTest extends TestCase
         $this->assertSame(['Jan 9–10', 'Jan 16–17'], array_column(Passes::chunks([['2027-01-09', '2027-01-10'], ['2027-01-16', '2027-01-17']]), 'label'));
     }
 
+    public function testSeasonStrips()
+    {
+        $season = ['season' => '2026-27'];
+        $this->assertSame(['2026-11-01', '2027-04-30'], Passes::stripWindow($season));
+        // 181 days: Nov 1 is 0%, Dec 26 is 55 days in.
+        $strip = Passes::strip([['2026-11-27', '2026-11-28'], ['2026-12-26', '2026-12-31'], ['2027-06-01', '2027-06-02']], $season, '2026-12-19');
+        $this->assertCount(2, $strip['segments'], 'Ranges outside Nov–Apr are left out');
+        $this->assertTrue($strip['segments'][0]['past']);
+        $this->assertFalse($strip['segments'][1]['past']);
+        $this->assertSame(round(55 / 181 * 100, 3), $strip['segments'][1]['left']);
+        $this->assertSame(round(6 / 181 * 100, 3), $strip['segments'][1]['width']);
+        $this->assertSame(['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'], array_column($strip['months'], 'label'));
+        $this->assertSame('Blackout dates: Nov 27–28 and Dec 26–31', $strip['label']);
+        $this->assertNull(Passes::strip([], $season, '2027-06-10')['today']);
+
+        // A whole product: runs of days with the same share of resorts blacked out.
+        Passes::useSeasons([$this->fixture()]);
+        $weights = Passes::productWeights('ikon-base', Carbon::parse('2026-12-18'));
+        $this->assertSame(1.0, $weights['2026-12-26']);
+        $segments = Passes::strip([], $season, null, $weights)['segments'];
+        $this->assertSame(['Dec 26–31', 'Jan 16–17'], array_column($segments, 'label'));
+    }
+
     public function testLabelsAndTheQuotableSentence()
     {
         $this->assertSame('Dec 26–31', Passes::rangeLabel(['2026-12-26', '2026-12-31']));

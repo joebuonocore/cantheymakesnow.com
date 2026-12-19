@@ -48,6 +48,7 @@ function onStart()
                                     <a href="{{ product.url }}" target="_blank" rel="noopener">{{ product.name }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>
                                     <span class="pass-products__count">{{ product.resorts }} {{ product.resorts == 1 ? 'resort' : 'resorts' }}</span>
                                     {% if product.notes %}<span class="pass-note">{{ product.notes }}</span>{% endif %}
+                                    {% set ps = productStrip(product.id) %}{% if ps and ps.segments|length %}{% partial 'pass-strip' strip=ps label=('When it\'s blacked out (darker: at more of its resorts). ' ~ ps.label) %}{% endif %}
                                     {% if product.onSaleNow and product.price and (product.onSaleUntil is empty or product.onSaleUntil >= 'now'|date('Y-m-d', 'America/New_York')) %}<span class="pass-products__price">{{ product.price.currency == 'USD' ? '$' : product.price.currency ~ ' ' }}{{ product.price.adult|number_format }} adult{% if product.onSaleUntil %}, on sale until {{ product.onSaleUntil|date('M j') }}{% endif %}{% if product.priceRisesOn %}, price rises {{ product.priceRisesOn|date('M j') }}{% endif %}</span>{% endif %}
                                 </li>
                             {% endfor %}
@@ -85,7 +86,21 @@ function onStart()
                         {% endfor %}
                     </nav>
                 {% endif %}
-                <table class="state-table pass-table" data-pass-table data-product="{{ p.selected }}">
+                <div class="pass-tools">
+                    <label class="pass-tools__field">Blacked out on
+                        <input type="date" class="form-control form-control-sm" data-pass-date min="{{ p.starts }}" max="{{ p.ends }}">
+                    </label>
+                    <label class="pass-tools__field">Sort
+                        <select class="form-select form-select-sm" data-pass-sort>
+                            <option value="state">By state</option>
+                            <option value="snow">Most new snow</option>
+                            <option value="yes">Can make snow now</option>
+                        </select>
+                    </label>
+                </div>
+                <p class="pass-tools__summary" data-pass-date-summary aria-live="polite" hidden></p>
+                <script type="application/json" id="passBlackouts">{{ p.blackoutMap|json_encode|raw }}</script>
+                <table class="state-table pass-table" data-pass-table data-product="{{ p.selected }}" data-pass-name="{{ pass.name }}">
                     <thead>
                         <tr><th scope="col">Resort</th><th scope="col">Days</th><th scope="col">Blackout dates left</th><th scope="col">Can make snow now</th><th scope="col">New snow, 48 h</th></tr>
                     </thead>
@@ -93,11 +108,11 @@ function onStart()
                         <tbody>
                             <tr class="pass-table__group"{% if p.selected not in group.products %} hidden{% endif %} data-group-products="{{ group.products|join(' ') }}"><th scope="colgroup" colspan="5">{{ group.name }}</th></tr>
                             {% for r in group.resorts %}
-                                <tr data-products="{{ r.products }}"{% if p.selected not in r.products|split(' ') %} hidden{% endif %}>
-                                    <th scope="row" class="pt-name">{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% for pid, a in r.access %}{% set notes = [a.restrictions, a.reservations ? 'Reservations needed.' : null, a.note]|filter(x => x) %}{% if notes|length %}<span class="pass-note" data-product="{{ pid }}"{% if pid != p.selected %} hidden{% endif %}>{{ notes|map(x => x|trim('.') ~ '.')|join(' ') }}</span>{% endif %}{% endfor %}</th>
+                                {% set row = r.row %}
+                                <tr data-products="{{ r.products }}" data-slug="{{ r.slug }}" data-name="{{ r.name }}" data-snow="{{ row and row.fresh and row.totals[48] is not null ? row.totals[48] : -1 }}" data-yes="{{ row and row.fresh ? (row.tier in ['ideal', 'great', 'marginal'] ? 1 : 0) : -1 }}"{% if p.selected not in r.products|split(' ') %} hidden{% endif %}>
+                                    <th scope="row" class="pt-name">{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}<span class="pass-flag" hidden>Blacked out that day</span>{% for pid, a in r.access %}{% set notes = [a.restrictions, a.reservations ? 'Reservations needed.' : null, a.note]|filter(x => x) %}{% if notes|length %}<span class="pass-note" data-product="{{ pid }}"{% if pid != p.selected %} hidden{% endif %}>{{ notes|map(x => x|trim('.') ~ '.')|join(' ') }}</span>{% endif %}{% endfor %}</th>
                                     <td class="pt-days">{% for pid, a in r.access %}<span data-product="{{ pid }}"{% if pid != p.selected %} hidden{% endif %}>{{ a.daysLabel ?? 'Included' }}</span>{% endfor %}</td>
                                     <td class="pt-dates">{% for pid, a in r.access %}<span data-product="{{ pid }}"{% if pid != p.selected %} hidden{% endif %}>{% partial 'pass-dates' a=a %}</span>{% endfor %}</td>
-                                    {% set row = r.row %}
                                     {% if row and row.fresh %}
                                         {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
                                         <td class="pt-now"><span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span></td>
@@ -122,7 +137,7 @@ function onStart()
                             <thead><tr><th scope="col">Dates</th><th scope="col">Resorts</th></tr></thead>
                             <tbody>
                                 {% for set in b.sets %}
-                                    <tr><th scope="row">{{ set.text }}</th><td>{% for r in set.resorts %}{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+                                    <tr><th scope="row">{{ set.text }}{% partial 'pass-strip' strip=passStrip(set.ranges) %}</th><td>{% for r in set.resorts %}{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
                                 {% endfor %}
                                 {% if b.none %}<tr><th scope="row"><span class="pass-none">None</span></th><td>The other {{ b.none }} {{ b.none == 1 ? 'resort' : 'resorts' }}</td></tr>{% endif %}
                             </tbody>

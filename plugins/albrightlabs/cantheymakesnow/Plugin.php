@@ -135,6 +135,11 @@ class Plugin extends PluginBase
                 'resortRegions' => fn () => Resort::activeRegions(),
                 // This season's pass products, grouped by pass, for the "your pass" pickers.
                 'passChoices' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::choices(),
+                // Season strips (Nov–Apr, blackout days shaded): for a list of ranges, or for a whole product.
+                'passStrip' => fn ($ranges) => ($season = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::current())
+                    ? \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::strip((array) $ranges, $season, \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::today()) : null,
+                'productStrip' => fn ($productId) => ($season = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::current())
+                    ? \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::strip([], $season, \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::today(), \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::productWeights($productId)) : null,
             ],
             'filters' => [
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''

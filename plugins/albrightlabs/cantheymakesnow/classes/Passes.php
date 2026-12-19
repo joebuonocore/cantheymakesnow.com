@@ -306,6 +306,105 @@ class Passes
         return $out;
     }
 
+    /**
+     * The window a season strip shows: Nov 1 to Apr 30 of the season
+     * ("2026-27" → 2026-11-01 to 2027-04-30), when nearly every blackout falls.
+     */
+    public static function stripWindow(array $season): array
+    {
+        $year = (int) substr($season['season'], 0, 4);
+        return [sprintf('%d-11-01', $year), sprintf('%d-04-30', $year + 1)];
+    }
+
+    /**
+     * A season strip for a set of blackout ranges: each range as a segment
+     * placed in % of the window (left, width) with its label and whether
+     * it's past; the month ticks; and where today falls (null outside the
+     * window). With $weights (date => 0..1, for a whole product) segments
+     * are runs of days with the same share of resorts blacked out.
+     */
+    public static function strip(array $ranges, array $season, ?string $today = null, ?array $weights = null): array
+    {
+        [$from, $to] = self::stripWindow($season);
+        $start = Carbon::parse($from);
+        $days = $start->diffInDays(Carbon::parse($to)) + 1;
+        $pos = fn (string $date) => round(max(0, min($days, $start->diffInDays(Carbon::parse($date), false))) / $days * 100, 3);
+        $segments = [];
+        if ($weights !== null) {
+            ksort($weights);
+            $run = null;
+            foreach ($weights as $date => $w) {
+                if ($date < $from || $date > $to) {
+                    continue;
+                }
+                $w = round($w, 2);
+                if ($run && $run['w'] === $w && Carbon::parse($run['to'])->addDay()->toDateString() === $date) {
+                    $run['to'] = $date;
+                    continue;
+                }
+                if ($run) {
+                    $segments[] = $run;
+                }
+                $run = ['from' => $date, 'to' => $date, 'w' => $w];
+            }
+            if ($run) {
+                $segments[] = $run;
+            }
+            $segments = array_map(fn ($r) => ['range' => [$r['from'], $r['to']], 'weight' => $r['w']], $segments);
+        } else {
+            $segments = array_map(fn ($r) => ['range' => $r, 'weight' => 1.0], $ranges);
+        }
+        $out = [];
+        foreach ($segments as $seg) {
+            [$a, $b] = $seg['range'];
+            if ($b < $from || $a > $to) {
+                continue;
+            }
+            $left = $pos($a);
+            $out[] = [
+                'left' => $left,
+                'width' => max(0.6, round($pos(Carbon::parse($b)->addDay()->toDateString()) - $left, 3)),
+                'label' => self::rangeLabel([$a, $b]),
+                'past' => $today !== null && $b < $today,
+                'weight' => $seg['weight'],
+            ];
+        }
+        $months = [];
+        for ($m = $start->copy(); $m->lte(Carbon::parse($to)); $m->addMonth()) {
+            $months[] = ['label' => $m->format('M'), 'left' => $pos($m->toDateString())];
+        }
+        return [
+            'segments' => $out,
+            'months' => $months,
+            'today' => $today !== null && $today >= $from && $today <= $to ? $pos($today) : null,
+            // For screen readers and the tooltip.
+            'label' => $out ? 'Blackout dates: ' . self::listText(array_column($out, 'label'), ', ') : 'No blackout dates',
+        ];
+    }
+
+    /**
+     * Date => share of a product's resorts blacked out that day (0..1), for
+     * a product-wide strip; only days with any blackout.
+     */
+    public static function productWeights(string $productId, ?Carbon $now = null): array
+    {
+        $access = self::productAccess($productId, $now);
+        $total = count($access);
+        $counts = [];
+        foreach ($access as $ranges) {
+            $seen = [];
+            foreach ($ranges as [$a, $b]) {
+                for ($d = Carbon::parse($a); $d->lte(Carbon::parse($b)); $d->addDay()) {
+                    $seen[$d->toDateString()] = true;
+                }
+            }
+            foreach (array_keys($seen) as $date) {
+                $counts[$date] = ($counts[$date] ?? 0) + 1;
+            }
+        }
+        return $total ? array_map(fn ($c) => (float) ($c / $total), $counts) : [];
+    }
+
     /** "Dec 26–31", "Dec 30–Jan 2", or "Feb 14" for one day. */
     public static function rangeLabel(array $range): string
     {
