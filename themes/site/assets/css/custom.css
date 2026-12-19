@@ -1893,10 +1893,12 @@ html.ios-app { scroll-padding-top: 60px; }
 .map-terrain-controls[hidden] { display: none; }
 .map-line { display: inline-block; width: 18px; height: 3px; margin-right: 0.4rem; border-radius: 2px; background: var(--c); vertical-align: middle; }
 .map-line--thick { height: 5px; }
-.map-line--lift { height: 2px; position: relative; }
-.map-line--lift::before, .map-line--lift::after { content: ""; position: absolute; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
-.map-line--lift::before { left: -2px; }
-.map-line--lift::after { right: -2px; }
+/* Lifts as on the map: a dark casing, a station at each end; closed ones dashed. */
+.map-line--lift { width: 22px; height: 3px; position: relative; border-radius: 0; box-shadow: 0 0 0 1.5px #0b0d10; }
+.map-line--lift::before, .map-line--lift::after { content: ""; position: absolute; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #0b0d10; }
+.map-line--lift::before { left: -4px; }
+.map-line--lift::after { right: -4px; }
+.map-line--closed { background: repeating-linear-gradient(90deg, var(--c) 0 4px, #0b0d10 4px 7px); }
 .map-legend--terrain[data-colour="difficulty"] .map-legend__by-snowmaking,
 .map-legend--terrain[data-colour="snowmaking"] .map-legend__by-difficulty { display: none; }
 .map-legend--terrain:not([data-status]) .map-legend__by-status { display: none; }
@@ -1988,14 +1990,21 @@ html.ios-app { scroll-padding-top: 60px; }
     .rating-open__meter { grid-column: 1 / -1; grid-row: 2; }
 }
 
-/* Resort pages: pairs of cards (the season and the resort; how the forecast works and the
-   state's other resorts) side by side at the same height; one card alone takes the row. */
+/* Resort pages: full-width cards, each with its own columns on wide screens. */
 @media (min-width: 992px) {
-    .split.split--one { grid-template-columns: minmax(0, 1fr); }
+    /* This season: the calendar beside the weekly charts. */
+    .season-visuals { display: grid; grid-template-columns: minmax(15rem, max-content) minmax(0, 1fr); gap: 1.75rem; align-items: start; margin: 0.75rem 0 1rem; }
+    /* The calendar sets its column's width; its key wraps to fit. */
+    .season-visuals .season-calendar__key { width: 0; min-width: 100%; }
+    /* Narrower charts beside the calendar: "by week starting" on its own line, under the title. */
+    .season-visuals .season-chart figcaption { flex-wrap: wrap; row-gap: 0.1rem; }
+    .season-visuals .season-chart figcaption span { flex-basis: 100%; padding-left: 1.15rem; font-size: 0.78rem; }
+    .season-visuals > :only-child { grid-column: 1 / -1; }
+    .season-visuals > .season-calendar, .season-visuals > .season-charts { margin: 0; }
+    /* About this forecast: the explanation beside its links. */
+    .resort-forecast-about__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 2.5rem; }
 }
-/* Both columns end together: the right column's last card takes up the slack. */
-.split--stretch { align-items: stretch; }
-.split__col--fill > :last-child { flex: 1 1 auto; }
+.season .snowfall__none, .resort-forecast-about__cols > p { max-width: 80ch; }
 /* The state's other resorts: names in as many columns as fit. */
 .resort-nearby .resort-links { display: block; columns: 4 12rem; column-gap: 2rem; }
 .resort-nearby .resort-links li { break-inside: avoid; padding: 0.15rem 0; }
@@ -2010,7 +2019,52 @@ html.ios-app { scroll-padding-top: 60px; }
 .hub-subtitle { margin: 0 0 0.5rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
 .rating-rows .rating-open__meter { background: none; }
 .rating-rows li { grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr) 5.5rem; }
-.hub-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0 1.5rem; }
+/* About {resort}: the blocks (trails, snowmaking, lifts, vertical) in at most two columns,
+   always in that order. */
+.profile-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(15rem, calc((100% - 3rem) / 2)), 1fr)); gap: 0 3rem; }
+
+/* Resort pages: a main column (status, season, the resort, passes, FAQ, the forecast) and a sidebar
+   with the resort at a glance, which stays in view while the main column scrolls. On phones both
+   wrappers step aside and the cards share one column, the glance card just before About {resort}. */
+.resort-layout { display: flex; flex-direction: column; gap: 1.25rem; width: 100%; }
+.resort-layout__main, .resort-layout__side { display: contents; }
+.resort-layout .resort-status { order: 1; }
+.resort-layout .season { order: 2; }
+.resort-layout .resort-glance { order: 3; }
+.resort-layout .resort-profile { order: 4; }
+.resort-layout .resort-passes { order: 5; }
+.resort-layout .resort-faq { order: 6; }
+.resort-layout .resort-forecast-about { order: 7; }
+.resort-layout .resort-toc { order: 8; }
+@media (min-width: 992px) {
+    .resort-layout { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(17rem, 1fr); align-items: start; }
+    .resort-layout__main, .resort-layout__side { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+    /* Two columns inside the main column only where there's room for them. */
+    .resort-layout .resort-forecast-about__cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 992px) and (min-height: 640px) {
+    /* The page scrolls inside .screen, under the header, so 1rem from that panel's top. */
+    .resort-layout__side { position: sticky; top: 1rem; }
+}
+@media (min-width: 1200px) {
+    .resort-layout .resort-forecast-about__cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+/* On this page: wide screens only (on phones the cards are already in reading order). */
+.resort-toc { display: none; }
+@media (min-width: 992px) {
+    .resort-toc { display: block; padding-block: 0.8rem; font-size: 0.85rem; }
+    .resort-toc ul { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+    .resort-toc a:not(:hover, :focus-visible) { color: var(--text-muted); text-decoration: none; }
+    .resort-layout__main .section-title { scroll-margin-top: 1rem; }
+}
+/* The glance card: live status, then the figures two by two, who runs it and the links. */
+.resort-glance .section-title { margin-bottom: 0.75rem; }
+.resort-glance .spec-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1rem; margin: 0 0 1rem; }
+.resort-glance .resort-facts { padding-top: 0.85rem; border-top: 1px solid var(--chart-grid); }
+.glance-open { display: flex; align-items: baseline; gap: 0.5rem; margin: 0 0 1rem; padding: 0.55rem 0.75rem; border-radius: var(--radius-sm); background: var(--tile); color: var(--bs-body-color); font-size: 0.88rem; text-decoration: none; }
+.glance-open:hover { background: color-mix(in srgb, var(--brand) 18%, var(--tile)); color: var(--bs-body-color); }
+.glance-open small { color: var(--text-muted); white-space: nowrap; }
+.glance-open__dot { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #1fa84f; transform: translateY(-0.05em); }
 .lift-types { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; color: var(--text-muted); }
 .lift-types li { display: flex; align-items: center; gap: 0.55rem; }
 .lift-types strong { min-width: 1.4rem; color: var(--bs-body-color); font-size: 1.05rem; font-weight: 600; text-align: right; }
@@ -2042,3 +2096,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .sm-meter > span { background: var(--brand); }
 .sm-facts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; }
 .sm-note { margin: 0.35rem 0 0; font-size: 0.85rem; }
+
+/* A resort's short history, at the top of its About card. */
+.resort-history { margin: 0.1rem 0 1.1rem; max-width: 70ch; color: var(--bs-body-color); line-height: 1.55; }
+.resort-history__source { font-size: 0.82rem; white-space: nowrap; }

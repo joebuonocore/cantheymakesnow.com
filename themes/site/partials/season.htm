@@ -28,6 +28,8 @@ description = "A resort's season so far (SeasonHistory::forResort): totals, seas
                 {% if st.coldest %}<div><dt>Coldest wet-bulb</dt><dd>{{ st.coldest.wetBulbC|temp|raw }}</dd><dd class="season-bests__note">{{ st.coldest.at|date('M j, g A', tz) }}</dd></div>{% endif %}
             </dl>
         {% endif %}
+        {# Wide screens: the calendar and the weekly charts side by side (custom.css). #}
+        <div class="season-visuals">
         {% if s.days|length > 1 %}
             {# Calendar: a column per week (Monday on top), so it lines up with the weekly bars below. #}
             {% set pad = (s.days|first).date|date('N') - 1 %}
@@ -75,6 +77,7 @@ description = "A resort's season so far (SeasonHistory::forResort): totals, seas
                     </div>
                 </figure>
             {% endfor %}
+        </div>
         </div>
         <details class="forecast__table">
             <summary>Season table</summary>

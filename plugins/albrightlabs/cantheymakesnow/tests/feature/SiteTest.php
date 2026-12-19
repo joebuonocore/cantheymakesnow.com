@@ -674,6 +674,17 @@ class SiteTest extends PluginTestCase
             \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(null);
         }
 
+        // A short history at the top of the About card, linked to its article (and no second Wikipedia chip).
+        \AlbrightLabs\CanTheyMakeSnow\Classes\HistoryNotes::use(['resorts' => ['hub-peak' => ['text' => 'Hub-peak opened in 1960 on a farm.', 'source' => 'https://en.wikipedia.org/wiki/Hub_Peak']]]);
+        try {
+            $page = $this->get('/resorts/hub-peak')->assertStatus(200)
+                ->assertSee('<p class="resort-history">Hub-peak opened in 1960 on a farm. <a href="https://en.wikipedia.org/wiki/Hub_Peak"', false)
+                ->getContent();
+            $this->assertSame(1, substr_count($page, 'https://en.wikipedia.org/wiki/Hub_Peak'));
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\HistoryNotes::use(null);
+        }
+
         $terrain = $this->get('/resorts/hub-peak/terrain.json')->assertStatus(200)->json();
         $this->assertSame(['Run A'], array_column($terrain['runs'], 'n'));
         $this->assertSame('Chair 1', $terrain['lifts'][0]['n']);

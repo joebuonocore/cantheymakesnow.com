@@ -159,6 +159,8 @@ class SnowReport
                 'hasTerrain' => $hasTerrain = Terrain::has($resort->id),
                 // Published snowmaking facts (coverage, acres, guns, water), where the resort publishes them.
                 'snowmakingFacts' => SnowmakingFacts::forSlug($resort->slug),
+                // A short history in our own words, linked to its Wikipedia article.
+                'history' => HistoryNotes::forSlug($resort->slug),
                 // Live lift and trail status, where the resort publishes a feed we read (R5).
                 'status' => LiftStatus::forResort($resort->id, $resort->time_zone ?: ($result['timeZone'] ?? 'America/New_York')),
                 // Season passes this season (Epic, Ikon, Indy, Mountain Collective), for the passes section.

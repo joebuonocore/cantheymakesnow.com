@@ -1514,10 +1514,21 @@
             };
         }
 
+        // Lifts look nothing like runs: a dark casing (runs have a light one), a station at each
+        // end, and chairs along the cable. Open lifts are yellow, so they can't pass for green runs;
+        // closed ones are grey and dashed; lifts without a status are white.
+        var LIFT_CASING = '#0b0d10';
         function liftStyle(lift) {
-            var colour = lift.open === true ? '#1fa84f' : (lift.open === false ? '#8a8f98' : '#d7322b');
-            var dot = { path: google.maps.SymbolPath.CIRCLE, scale: 3, fillColor: colour, fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 1 };
-            return { strokeColor: colour, strokeWeight: 2.5, strokeOpacity: 1, zIndex: 20, icons: [{ icon: dot, offset: '0%' }, { icon: dot, offset: '100%' }] };
+            var colour = lift.open === true ? '#ffd43b' : (lift.open === false ? '#9aa0a6' : '#f1f3f5');
+            var station = { path: google.maps.SymbolPath.CIRCLE, scale: 4, fillColor: colour, fillOpacity: 1, strokeColor: LIFT_CASING, strokeWeight: 2 };
+            var icons = [{ icon: station, offset: '0%' }, { icon: station, offset: '100%' }];
+            if (lift.open === false) {
+                // Dashed: the line itself is hidden and drawn as dashes.
+                icons.unshift({ icon: { path: 'M 0,-1 0,1', strokeColor: colour, strokeOpacity: 1, strokeWeight: 3, scale: 2 }, offset: '0', repeat: '9px' });
+                return { strokeColor: colour, strokeOpacity: 0, strokeWeight: 3, zIndex: 20, icons: icons };
+            }
+            icons.unshift({ icon: { path: google.maps.SymbolPath.CIRCLE, scale: 1.4, fillColor: LIFT_CASING, fillOpacity: 1, strokeWeight: 0 }, offset: '7px', repeat: '14px' });
+            return { strokeColor: colour, strokeOpacity: 1, strokeWeight: 3, zIndex: 20, icons: icons };
         }
 
         function openInfo(item, latLng) {
@@ -1579,8 +1590,8 @@
             var statusByName = liftStatusByName();
             // A light outline under every line, so black runs show on the dark map and on satellite.
             // It's wider than the line, so it's also the click target (lines are thin to hit).
-            function halo(linePath, weight, zIndex, item) {
-                var outline = new libs.maps.Polyline({ map: map, path: linePath, strokeColor: '#ffffff', strokeOpacity: 0.75, strokeWeight: weight + 6, zIndex: zIndex });
+            function halo(linePath, weight, zIndex, item, colour) {
+                var outline = new libs.maps.Polyline({ map: map, path: linePath, strokeColor: colour || '#ffffff', strokeOpacity: colour ? 0.9 : 0.75, strokeWeight: weight + 6, zIndex: zIndex });
                 outline.addListener('click', function (event) { openInfo(item, event.latLng); });
                 terrain.lines.push({ halo: true, shape: outline });
                 return outline;
@@ -1604,7 +1615,7 @@
             data.lifts.forEach(function (l) {
                 var lift = { kind: 'lift', name: l.n, t: l.t, lines: [l.l], open: l.n ? statusByName.get(l.n) : undefined };
                 var liftPath = path(l.l);
-                halo(liftPath, 2.5, 19, lift);
+                halo(liftPath, 3, 19, lift, LIFT_CASING);
                 var poly = new libs.maps.Polyline(Object.assign({ map: map, path: liftPath }, liftStyle(lift)));
                 poly.addListener('click', function (event) { openInfo(lift, event.latLng); });
                 terrain.lines.push({ item: lift, shape: poly });

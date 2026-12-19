@@ -27,8 +27,14 @@ class LiftStatus
     const TIMEOUT = 20;
     const STALE_HOURS = 6;
 
-    /** Who publishes each feed, for the credit line. */
-    const SOURCE_NAMES = ['mtnpowder' => 'MtnPowder', 'boyne' => 'Boyne Resorts', 'powdr' => 'Powdr', 'aspen' => 'Aspen Snowmass'];
+    /** The credit line's ending: "From Mammoth Mountain's own status feed (via MtnPowder)." */
+    const SOURCE_NAMES = [
+        'mtnpowder' => 'status feed (via MtnPowder)', 'boyne' => 'status feed (via Boyne Resorts)', 'powdr' => 'status feed (via Powdr)', 'aspen' => 'status feed (via Aspen Snowmass)',
+        // Single resorts: their own feed or page.
+        'jackson' => 'status feed', 'propsnow' => 'status feed', 'shawnee' => 'status feed', 'bridger' => 'status feed',
+        'resorts-interactive' => 'trail map', 'alta' => 'status page', 'bogus' => 'status page', 'killington' => 'status page',
+        'red' => 'mountain report', 'whistler' => 'lift feed',
+    ];
 
     /** Slug => ['source', 'id'] from data/resort-ids.json. */
     public static function sources(): array
@@ -54,8 +60,38 @@ class LiftStatus
                 self::json('https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=' . rawurlencode($source['id'])),
                 self::json('https://www.aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=' . rawurlencode($source['id']))
             ),
+            // Single resorts: "id" is the feed or page URL.
+            'jackson' => self::jackson(self::json($source['id'])),
+            'propsnow' => self::propsnow(self::text($source['id'])),
+            'shawnee' => self::shawnee(self::json($source['id'])),
+            'resorts-interactive' => self::resortsInteractive(self::json($source['id'])),
+            'alta' => self::alta(self::text($source['id'])),
+            'bogus' => self::bogus(self::text($source['id'])),
+            'killington' => self::killington(self::text($source['id'])),
+            'red' => self::red(self::json($source['id'])),
+            'whistler' => self::whistler(self::text($source['id'])),
+            'bridger' => self::bridger(self::postJson($source['id'], ['query' => 'query Query { lift_status { display_name status } }'])),
             default => throw new \InvalidArgumentException("Unknown status source {$source['source']}"),
         };
+    }
+
+    /** A page or feed as text. */
+    protected static function text(string $url): string
+    {
+        $response = Http::withHeaders(['User-Agent' => NoaaClient::USER_AGENT])->timeout(self::TIMEOUT)->get($url);
+        if (!$response->successful()) {
+            throw new \RuntimeException("HTTP {$response->status()} from " . parse_url($url, PHP_URL_HOST));
+        }
+        return $response->body();
+    }
+
+    protected static function postJson(string $url, array $body): array
+    {
+        $response = Http::withHeaders(['User-Agent' => NoaaClient::USER_AGENT, 'Accept' => 'application/json'])->timeout(self::TIMEOUT)->post($url, $body);
+        if (!$response->successful() || !is_array($response->json())) {
+            throw new \RuntimeException("HTTP {$response->status()} from " . parse_url($url, PHP_URL_HOST));
+        }
+        return $response->json();
     }
 
     protected static function json(string $url): array
@@ -91,11 +127,11 @@ class LiftStatus
         return match (true) {
             $v === '' || $v === 'n/a' => null,
             str_contains($v, 'park') => 'park',
-            str_contains($v, 'double') || str_contains($v, 'expert') || str_contains($v, 'extreme') || str_contains($v, 'exposure') => 'expert',
-            str_contains($v, 'blueblack') || str_contains($v, 'advanced-intermediate') || str_contains($v, 'advanced intermediate') => 'advanced',
+            (str_contains($v, 'double') && str_contains($v, 'black')) || str_contains($v, 'expert') || str_contains($v, 'extreme') || str_contains($v, 'exposure') => 'expert',
+            str_contains($v, 'blueblack') || str_contains($v, 'blue_black') || str_contains($v, 'double_blue') || str_contains($v, 'double blue') || str_contains($v, 'advanced-intermediate') || str_contains($v, 'advanced intermediate') => 'advanced',
             str_contains($v, 'black') || str_contains($v, 'advanced') || str_contains($v, 'most') => 'advanced',
             str_contains($v, 'blue') || str_contains($v, 'intermediate') || str_contains($v, 'more') => 'intermediate',
-            str_contains($v, 'green') || str_contains($v, 'easy') || str_contains($v, 'beginner') || str_contains($v, 'novice') => 'easy',
+            str_contains($v, 'green') || str_contains($v, 'easy') || str_contains($v, 'easiest') || str_contains($v, 'beginner') || str_contains($v, 'novice') => 'easy',
             default => null,
         };
     }
@@ -161,6 +197,161 @@ class LiftStatus
         return [
             'lifts' => array_map(fn ($l) => ['n' => trim((string) ($l['liftName'] ?? '')), 's' => self::normalise($l['status'] ?? null), 't' => null, 'a' => $l['area'] ?? null], array_values(array_filter($lifts['liftStatuses'] ?? [], 'is_array'))),
             'trails' => $trails,
+            'reportedAt' => null,
+        ];
+    }
+
+    /** Jackson Hole's api/all.json (Lumiplan-style: OPEN, CLOSED, FORECAST). */
+    public static function jackson(array $json): array
+    {
+        $lifts = array_map(fn ($l) => ['n' => trim((string) ($l['name'] ?? '')), 's' => self::normalise($l['openingStatus'] ?? null), 't' => $l['liftType'] ?? null, 'a' => null], array_values((array) ($json['lifts'] ?? [])));
+        $trails = array_map(fn ($t) => ['n' => trim((string) ($t['name'] ?? '')), 's' => self::normalise($t['openingStatus'] ?? null), 'd' => self::difficulty($t['trailLevel'] ?? null), 'a' => null],
+            array_values(array_filter((array) ($json['trails'] ?? []), fn ($t) => in_array($t['trailType'] ?? 'DOWNHILL_SKIING', ['DOWNHILL_SKIING', 'TERRAIN_PARK'], true))));
+        return ['lifts' => $lifts, 'trails' => $trails, 'reportedAt' => self::later(null, $json['lastModified'] ?? null)];
+    }
+
+    /** Propeller propSNOW (Bolton Valley): JSON with stray commas, so tidied first. */
+    public static function propsnow(string $body): array
+    {
+        // Stray commas: before a closing bracket, and doubled or leading ones ("[ , {").
+        $clean = preg_replace('/,(\s*[}\]])/', '$1', $body);
+        do {
+            $before = $clean;
+            $clean = preg_replace('/([\[{,])\s*,/', '$1', $clean);
+        } while ($clean !== $before);
+        $json = json_decode($clean, true) ?: [];
+        $report = $json['report'] ?? [];
+        // Statuses come as a list ("Groomed", "Open"): open when any says so.
+        $status = fn (array $i) => in_array('open', array_map('strtolower', (array) ($i['statuses'] ?? [$i['status'] ?? ''])), true) ? 'open' : self::normalise($i['statuses'][0] ?? $i['status'] ?? null);
+        $map = fn (array $items, bool $trail) => array_map(fn ($i) => ['n' => trim((string) ($i['name'] ?? '')), 's' => $status($i)]
+            + ($trail ? ['d' => self::difficulty($i['difficulty'] ?? null), 'a' => null] : ['t' => $i['type'] ?? null, 'a' => null]),
+            array_values(array_filter($items, fn ($i) => is_array($i) && empty($i['excluded']))));
+        return [
+            'lifts' => $map((array) ($report['facilities']['lifts'] ?? []), false),
+            'trails' => $map((array) ($report['facilities']['trails'] ?? []), true),
+            'reportedAt' => self::later(null, $report['updated'] ?? null),
+        ];
+    }
+
+    /** Shawnee Mountain (PA): its weather widget's lifts and trails, by easy, medium, hard. */
+    public static function shawnee(array $json): array
+    {
+        $addtl = $json['addtl'] ?? [];
+        $lifts = array_map(fn ($l) => ['n' => trim((string) ($l['friendly'] ?? '')), 's' => !empty($l['open']) ? 'open' : 'closed', 't' => null, 'a' => null], array_values(array_filter((array) ($addtl['lifts'] ?? []), 'is_array')));
+        $trails = [];
+        foreach (['easy' => 'easy', 'medium' => 'intermediate', 'hard' => 'advanced'] as $group => $rating) {
+            foreach ((array) ($addtl['trails'][$group] ?? []) as $t) {
+                if (is_array($t)) {
+                    $trails[] = ['n' => trim((string) ($t['friendly'] ?? '')), 's' => !empty($t['open']) ? 'open' : 'closed', 'd' => $rating, 'a' => null];
+                }
+            }
+        }
+        return ['lifts' => $lifts, 'trails' => $trails, 'reportedAt' => self::later(null, $addtl['last_updated'] ?? null)];
+    }
+
+    /** Resorts Interactive trail-map API (King Pine). */
+    public static function resortsInteractive(array $json): array
+    {
+        $map = fn (array $items, bool $trail) => array_map(fn ($i) => ['n' => trim((string) ($i['name'] ?? '')), 's' => self::normalise($i['status'] ?? null)]
+            + ($trail ? ['d' => null, 'a' => null] : ['t' => null, 'a' => null]), array_values(array_filter($items, 'is_array')));
+        return ['lifts' => $map((array) ($json['lifts'] ?? []), false), 'trails' => $map((array) ($json['trails'] ?? []), true), 'reportedAt' => null];
+    }
+
+    /** Alta's status page: the window.Alta data in it (lifts, each with its runs). */
+    public static function alta(string $html): array
+    {
+        $start = strpos($html, 'window.Alta = ');
+        $end = $start === false ? false : strpos($html, '</script>', $start);
+        $data = $start === false || $end === false ? [] : (json_decode(rtrim(trim(substr($html, $start + 14, $end - $start - 14)), ';'), true) ?: []);
+        $lifts = $trails = [];
+        foreach ((array) ($data['liftStatus']['lifts'] ?? []) as $l) {
+            $lifts[] = ['n' => trim((string) ($l['name'] ?? '')), 's' => !empty($l['open']) ? 'open' : 'closed', 't' => null, 'a' => null];
+            foreach ((array) ($l['runs'] ?? []) as $r) {
+                $trails[$r['name'] ?? ''] = ['n' => trim((string) ($r['name'] ?? '')), 's' => !empty($r['open']) ? 'open' : 'closed', 'd' => self::difficulty($r['difficulty'] ?? null), 'a' => $l['name'] ?? null];
+            }
+        }
+        return ['lifts' => $lifts, 'trails' => array_values($trails), 'reportedAt' => null];
+    }
+
+    /** Bogus Basin's grooming page: the data-data JSON on its status component. */
+    public static function bogus(string $html): array
+    {
+        preg_match("/x-filterable-lift-trail-status[^>]*data-data='([^']*)'/", $html, $m);
+        $data = json_decode(html_entity_decode($m[1] ?? '', ENT_QUOTES | ENT_HTML5), true) ?: [];
+        $lifts = $trails = [];
+        foreach ((array) ($data['lifts'] ?? []) as $l) {
+            $lifts[] = ['n' => trim((string) ($l['title'] ?? '')), 's' => self::normalise($l['openingStatus'] ?? null), 't' => $l['liftType'] ?? null, 'a' => null];
+            foreach ((array) ($l['trails'] ?? []) as $t) {
+                if (($t['trailType'] ?? 'DOWNHILL_SKIING') === 'DOWNHILL_SKIING' && empty($t['doNotCountInTotals'])) {
+                    $trails[$t['title'] ?? ''] = ['n' => trim((string) ($t['title'] ?? '')), 's' => self::normalise($t['openingStatus'] ?? null), 'd' => self::difficulty($t['trailLevel'] ?? null), 'a' => $l['title'] ?? null];
+                }
+            }
+        }
+        return ['lifts' => $lifts, 'trails' => array_values($trails), 'reportedAt' => null];
+    }
+
+    /** Killington's status page: data-lift-status and data-trail-status on each card. */
+    public static function killington(string $html): array
+    {
+        $html = preg_replace('/<svg.*?<\/svg>/s', '', $html);
+        $lifts = $trails = [];
+        if (preg_match_all('/data-lift-status="([^"]*)"(.*?)(?=data-lift-status=|<h3>Trails<\/h3>|$)/s', $html, $m, PREG_SET_ORDER)) {
+            foreach ($m as [, $status, $card]) {
+                if (preg_match('/class="lift-name">(.*?)<\/div>/s', $card, $name)) {
+                    $n = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($name[1]), ENT_QUOTES | ENT_HTML5)));
+                    $lifts[$n] = ['n' => $n, 's' => self::normalise($status), 't' => null, 'a' => null];
+                }
+            }
+        }
+        if (preg_match_all('/data-difficulty="([^"]*)" data-trail-status="([^"]*)".*?<span class="trail-name">([^<]*)<\/span>/s', $html, $m, PREG_SET_ORDER)) {
+            foreach ($m as [, $difficulty, $status, $name]) {
+                $n = trim(html_entity_decode($name, ENT_QUOTES | ENT_HTML5));
+                $trails[$n] = ['n' => $n, 's' => self::normalise($status), 'd' => self::difficulty($difficulty), 'a' => null];
+            }
+        }
+        return ['lifts' => array_values($lifts), 'trails' => array_values($trails), 'reportedAt' => null];
+    }
+
+    /** RED Mountain's full report (lifts only; status blank before the morning report). */
+    public static function red(array $json): array
+    {
+        $report = $json['MountainReport'] ?? [];
+        return [
+            'lifts' => array_map(fn ($l) => ['n' => trim((string) ($l['Name'] ?? '')), 's' => self::normalise($l['Status'] ?? null), 't' => null, 'a' => null], array_values(array_filter((array) ($report['Lifts'] ?? []), 'is_array'))),
+            'trails' => [],
+            'reportedAt' => self::later(null, $report['DateTime'] ?? null),
+        ];
+    }
+
+    /** Whistler Blackcomb's lift XML (lifts only). */
+    public static function whistler(string $xml): array
+    {
+        $doc = @simplexml_load_string($xml);
+        if (!$doc) {
+            throw new \RuntimeException('Unreadable XML');
+        }
+        $lifts = [];
+        foreach ($doc->Lift as $l) {
+            $lifts[] = ['n' => ucwords(strtolower(trim((string) $l['name']))), 's' => self::normalise((string) $l['status']), 't' => null, 'a' => (string) $l['mountain'] ?: null];
+        }
+        $updated = (string) ($doc['updated'] ?? '');
+        $at = null;
+        if ($updated !== '') {
+            try {
+                $at = Carbon::createFromFormat('n/j/Y g:i:s A', $updated, 'America/Vancouver')->utc();
+            } catch (\Throwable $e) {
+                $at = null;
+            }
+        }
+        return ['lifts' => $lifts, 'trails' => [], 'reportedAt' => $at];
+    }
+
+    /** Bridger Bowl's GraphQL lift status (lifts only). */
+    public static function bridger(array $json): array
+    {
+        return [
+            'lifts' => array_map(fn ($l) => ['n' => trim((string) ($l['display_name'] ?? '')), 's' => self::normalise($l['status'] ?? null), 't' => null, 'a' => null], array_values(array_filter((array) ($json['data']['lift_status'] ?? []), 'is_array'))),
+            'trails' => [],
             'reportedAt' => null,
         ];
     }

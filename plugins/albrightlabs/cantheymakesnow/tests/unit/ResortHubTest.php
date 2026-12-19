@@ -134,4 +134,44 @@ class ResortHubTest extends PluginTestCase
         $this->assertSame('2026-27', LiftStatus::season(Carbon::parse('2027-02-01')));
         $this->assertSame('2027-28', LiftStatus::season(Carbon::parse('2027-07-01')));
     }
+
+    public function testSingleResortStatusFeeds()
+    {
+        $this->assertSame('advanced', LiftStatus::difficulty('DOUBLE_BLUE_SQUARE'));
+        $this->assertSame('expert', LiftStatus::difficulty('DOUBLE_BLACK_DIAMOND'));
+        $this->assertSame('scheduled', LiftStatus::normalise('FORECAST'));
+
+        $jackson = LiftStatus::jackson(['lastModified' => '2026-12-19T08:00:00-07:00',
+            'lifts' => ['1' => ['name' => 'Teton Quad', 'openingStatus' => 'OPEN', 'liftType' => 'DETACHABLE_CHAIRLIFT']],
+            'trails' => ['2' => ['name' => 'Nez Perce', 'openingStatus' => 'CLOSED', 'trailLevel' => 'DOUBLE_BLUE_SQUARE', 'trailType' => 'DOWNHILL_SKIING'],
+                '3' => ['name' => 'Nordic Loop', 'openingStatus' => 'OPEN', 'trailType' => 'CROSS_COUNTRY']]]);
+        $this->assertSame([[1, 1], [0, 1]], [LiftStatus::counts($jackson['lifts']), LiftStatus::counts($jackson['trails'])]);
+        $this->assertSame('2026-12-19 15:00', $jackson['reportedAt']->format('Y-m-d H:i'));
+
+        // propSNOW: stray commas, and statuses as a list.
+        $bolton = LiftStatus::propsnow('{"report": {"updated": "2026-12-19T06:51:00-05:00", "facilities": {"lifts": [ , {"name": "Mid Mountain", "type": "Double", "statuses": ["Open"]}, ], "trails": [{"name": "Abenaki", "difficulty": "easiest", "statuses": ["Groomed", "Open"]}, {"name": "Old", "excluded": true, "statuses": ["Open"]},]}}}');
+        $this->assertSame([[1, 1], [1, 1]], [LiftStatus::counts($bolton['lifts']), LiftStatus::counts($bolton['trails'])]);
+        $this->assertSame('easy', $bolton['trails'][0]['d']);
+
+        $shawnee = LiftStatus::shawnee(['addtl' => ['lifts' => ['b' => ['friendly' => 'B. Arrowhead', 'open' => true]], 'trails' => ['hard' => ['x' => ['friendly' => 'Tomahawk', 'open' => false]]]]]);
+        $this->assertSame([['n' => 'Tomahawk', 's' => 'closed', 'd' => 'advanced', 'a' => null]], $shawnee['trails']);
+
+        $alta = LiftStatus::alta('<script>window.Alta = {"liftStatus":{"lifts":[{"name":"Sunnyside","open":true,"runs":[{"name":"Crooked Mile","open":true,"difficulty":"green"}]}]}};</script>');
+        $this->assertSame([[1, 1], [1, 1]], [LiftStatus::counts($alta['lifts']), LiftStatus::counts($alta['trails'])]);
+
+        $bogus = LiftStatus::bogus("<x-filterable-lift-trail-status data-data='" . htmlspecialchars('{"lifts":[{"title":"Deer Point Express","openingStatus":"OPEN","trails":[{"title":"Claim Jumper","openingStatus":"CLOSED","trailType":"DOWNHILL_SKIING","trailLevel":"BLUE_SQUARE"}]}]}', ENT_QUOTES) . "'>");
+        $this->assertSame([[1, 1], [0, 1]], [LiftStatus::counts($bogus['lifts']), LiftStatus::counts($bogus['trails'])]);
+
+        $killington = LiftStatus::killington('<div data-lift-status="open" data-lift-type="Quad"><div class="lift-name"><span class="lift-type"><svg><path/></svg></span>North Ridge Quad</div></div><h3>Trails</h3><div data-type="alpine_trail" data-difficulty="black" data-trail-status="closed"><span class="trail-name">Powerline</span></div>');
+        $this->assertSame([['n' => 'North Ridge Quad', 's' => 'open', 't' => null, 'a' => null]], $killington['lifts']);
+        $this->assertSame([['n' => 'Powerline', 's' => 'closed', 'd' => 'advanced', 'a' => null]], $killington['trails']);
+
+        $whistler = LiftStatus::whistler('<?xml version="1.0"?><Lifts updated="12/19/2026 9:51:30 AM"><Lift mountain="Blackcomb" name="7TH HEAVEN EXPRESS" status="OPEN" /></Lifts>');
+        $this->assertSame('7th Heaven Express', $whistler['lifts'][0]['n']);
+        $this->assertSame('2026-12-19 17:51', $whistler['reportedAt']->format('Y-m-d H:i'));
+
+        $this->assertSame([1, 2], LiftStatus::counts(LiftStatus::bridger(['data' => ['lift_status' => [['display_name' => 'Bridger', 'status' => 'open'], ['display_name' => 'Pierre', 'status' => 'closed']]]])['lifts']));
+        $this->assertSame([0, 1], LiftStatus::counts(LiftStatus::red(['MountainReport' => ['Lifts' => [['Name' => 'Grey Quad', 'Status' => '']]]])['lifts']));
+        $this->assertSame([1, 1], LiftStatus::counts(LiftStatus::resortsInteractive(['lifts' => [['name' => 'Bear Rug Carpet', 'status' => 'Open']], 'trails' => []])['lifts']));
+    }
 }

@@ -1,0 +1,32 @@
+description = "Resort page sidebar: the resort at a glance (R2): open lifts and trails now (R5), the headline figures, who runs it and its links. Sticky beside the long main column on wide screens (custom.css .resort-layout). Expects r (result.resort) with r.profile."
+==
+{% set p = r.profile %}
+{% set s = r.status %}
+{% set vertical = r.baseFt and r.summitFt and r.summitFt > r.baseFt ? r.summitFt - r.baseFt : null %}
+{% set opened = p.facts|filter(f => f[0] == 'Opened')|first %}
+{% set others = p.facts|filter(f => f[0] != 'Opened') %}
+<section class="resort-about resort-glance" aria-labelledby="resortGlanceTitle">
+    <h2 class="section-title" id="resortGlanceTitle">{{ r.name }} at a glance</h2>
+    {% if s and s.liftsTotal and not s.stale %}
+        {# Live status, linked to the full report in the main column. #}
+        <a class="glance-open" href="#lifts"><span class="glance-open__dot" aria-hidden="true"></span><span><strong>{{ s.liftsOpen }}</strong> of {{ s.liftsTotal }} lifts{% if s.trailsTotal %} and <strong>{{ s.trailsOpen }}</strong> of {{ s.trailsTotal }} trails{% endif %} open <small>{{ s.at }}</small></span></a>
+    {% endif %}
+    {# The headline figures. #}
+    <div class="spec-strip">
+        {% if p.trails %}<div class="spec"><span class="spec__value">{{ p.trails.total }}</span><span class="spec__label">trails</span></div>{% endif %}
+        {% if p.lifts %}<div class="spec"><span class="spec__value">{{ p.lifts.total }}</span><span class="spec__label">lifts</span></div>{% endif %}
+        {% if vertical %}<div class="spec"><span class="spec__value">{{ vertical|number_format }}<small> ft</small></span><span class="spec__label">vertical</span></div>{% endif %}
+        {% if p.trails and p.trails.miles %}<div class="spec"><span class="spec__value">{{ p.trails.miles }}<small> mi</small></span><span class="spec__label">of runs</span></div>{% endif %}
+        {% if opened %}<div class="spec"><span class="spec__value">{{ opened[1] }}</span><span class="spec__label">opened</span></div>{% endif %}
+    </div>
+    {% if others|length %}
+        <dl class="resort-facts">
+            {% for f in others %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}
+        </dl>
+    {% endif %}
+    {# The history already links its Wikipedia article. #}
+    {% set links = p.links|filter(l => not (r.history and l[0] == 'Wikipedia')) %}
+    {% if links|length %}
+        <p class="link-chips">{% for l in links %}<a class="link-chip" href="{{ l[1] }}" target="_blank" rel="noopener">{{ l[0] }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endfor %}</p>
+    {% endif %}
+</section>

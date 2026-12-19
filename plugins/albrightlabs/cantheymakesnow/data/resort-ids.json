@@ -218,5 +218,65 @@
             "source": "mtnpowder",
             "id": 5
         }
+    },
+    "jackson-hole": {
+        "status": {
+            "source": "jackson",
+            "id": "https://www.jacksonhole.com/api/all.json"
+        }
+    },
+    "bolton-valley": {
+        "status": {
+            "source": "propsnow",
+            "id": "https://www.boltonvalley.com/wp-admin/admin-ajax.php?action=get_prop_conditions"
+        }
+    },
+    "shawnee-mountain": {
+        "status": {
+            "source": "shawnee",
+            "id": "https://www.shawneemt.com/wp-json/shawnee-widget/v1/weather/"
+        }
+    },
+    "king-pine": {
+        "status": {
+            "source": "resorts-interactive",
+            "id": "https://vicomap-cdn.resorts-interactive.com/api/details/821"
+        }
+    },
+    "alta": {
+        "status": {
+            "source": "alta",
+            "id": "https://www.alta.com/lift-terrain-status"
+        }
+    },
+    "bogus-basin": {
+        "status": {
+            "source": "bogus",
+            "id": "https://bogusbasin.org/your-mountain/trails-grooming/"
+        }
+    },
+    "killington-resort": {
+        "status": {
+            "source": "killington",
+            "id": "https://killington.com/lifts-and-trails-status"
+        }
+    },
+    "red-mountain-resort": {
+        "status": {
+            "source": "red",
+            "id": "https://api.redresort.com/report/full"
+        }
+    },
+    "whistler-blackcomb": {
+        "status": {
+            "source": "whistler",
+            "id": "https://secure.whistlerblackcomb.com/ls/lifts.aspx"
+        }
+    },
+    "bridger-bowl": {
+        "status": {
+            "source": "bridger",
+            "id": "https://api.bridgerbowl.com/graphql"
+        }
     }
 }

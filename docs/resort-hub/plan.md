@@ -169,6 +169,12 @@ Each release goes live on its own and is useful without the ones after it. Later
 - **R6, lift and terrain alerts:** `resort_status_days` logs what was open each day; `LiftAlerts` compares today with the previous 7 logged days (opening after a closed spell, a lift that hadn't run, or 3+ new trails; needs 3 earlier days). Sent 9 AM to 1 PM local, at most once a day per resort. Opt-in: off for existing followers; ticked by default for new sign-ups at resorts with a status feed.
 - **R8, snowmaking details:** researched for all 394 resorts, with every value sourced; in `data/snowmaking.json`. Shown in the About card, as a quick answer, on the "Where can they make snow?" board and in the compare table. Rechecked yearly.
 
+**Batch 3 (2026-12-19):**
+- **More status feeds:** 10 resorts read from their own sites (Jackson Hole, Alta, Killington, Bolton Valley, Bogus Basin, King Pine, Shawnee PA, Whistler Blackcomb, Bridger Bowl, RED Mountain), so 46 in all. The source is `id` = URL in `data/resort-ids.json`, with a parser per site in `LiftStatus`.
+- **Histories (from R2):** 254 resorts get 2–3 sentences in our own words from their Wikipedia article (`data/histories.json`, `HistoryNotes`), at the top of the About card. 35 resorts whose article has no real history get none.
+- **Resort page layout:** a main column (status, season, the resort, passes, FAQ, the forecast) and a sticky sidebar (the resort at a glance and "On this page"), so cards of different heights never sit side by side.
+- **Map:** lifts are yellow (open), grey dashed (closed) or white (no status), with a dark casing and chairs, so they can't pass for green runs.
+
 **Your passes:** since 2026-12-19 visitors can save up to 4 passes (`ctms.passes`). Everything pass-aware uses all of them, and a day only counts as blacked out at a resort when every saved pass that covers it is blacked out (`Passes::combinedAccess`).
 
 **What "your passes" adds to later releases:**
