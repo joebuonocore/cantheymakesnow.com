@@ -90,6 +90,29 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
     {% endif %}
     </div>
 
+    {% set lh = r.liftHistory %}
+    {% if lh %}
+        {# Lifts by the year they were built (R9a, LiftHistory), newest first; the first 10, then the rest folded away. #}
+        {% set opened = p.facts|filter(f => f[0] == 'Opened')|first %}
+        <div class="hub-block lift-history">
+            <h3 class="hub-subtitle">Lifts through the years</h3>
+            <p class="lift-history__summary">
+                {% if opened %}Opened in {{ opened[1] }}. {% endif %}Newest lift: <strong>{{ lh.newest.name }}</strong> ({{ lh.newest.year }}). Oldest still running: <strong>{{ lh.oldest.name }}</strong> ({{ lh.oldest.year }}).
+            </p>
+            {% for part in [lh.lifts|slice(0, 10), lh.lifts|slice(10)] %}
+                {% if part|length %}
+                    {% if not loop.first %}<details class="lift-history__more"><summary>All {{ lh.lifts|length }} lifts</summary>{% endif %}
+                    <ul class="lift-history__list">
+                        {% for l in part %}
+                            <li><span class="lift-history__year">{{ l.year }}</span><span class="lift-history__name">{{ l.name }}{% if l.type %} <small>{{ l.type }}</small>{% endif %}{% if l.replaced %}<span class="lift-history__replaced">Replaced {{ l.replaced }}</span>{% endif %}</span></li>
+                        {% endfor %}
+                    </ul>
+                    {% if not loop.first %}</details>{% endif %}
+                {% endif %}
+            {% endfor %}
+            <p class="resort-profile__source">Years built from the lift table in <a href="{{ lh.source }}" target="_blank" rel="noopener">its Wikipedia article</a>.</p>
+        </div>
+    {% endif %}
     {% if p.sources %}<p class="resort-profile__source">From {{ p.sources }}{% if p.checked %}, checked {{ p.checked|date('M j, Y') }}{% endif %}. Trail and lift counts are as mapped in OpenStreetMap, so they can be off.</p>{% endif %}
     <details class="resort-correction">
         <summary>Suggest a correction</summary>

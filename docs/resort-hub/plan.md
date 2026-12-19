@@ -175,6 +175,13 @@ Each release goes live on its own and is useful without the ones after it. Later
 - **Resort page layout:** a main column (status, season, the resort, passes, FAQ, the forecast) and a sticky sidebar (the resort at a glance and "On this page"), so cards of different heights never sit side by side.
 - **Map:** lifts are yellow (open), grey dashed (closed) or white (no status), with a dark casing and chairs, so they can't pass for green runs.
 
+**Batch 4 (2026-12-19):**
+- **Lifts open on your passes:** "8 of 19 lifts open" in the "Best on your passes" card and on the pass pages (`LiftStatus::openBySlug`). Live status covers 38 of 71 Ikon resorts, 10 of 24 Mountain Collective, 3 of 178 Indy and 1 of 44 Epic.
+- **Webcams (from R2):** a link to each resort's own webcam page in the glance card (`data/webcams.json`), found from the resorts' own sites. Links only; the images belong to the resorts.
+- **R9a, lifts through the years:** 52 resorts' current lifts by year built, from the lift tables in their Wikipedia articles (`data/lift-history.json`), each name and year checked against the article.
+- **Not possible yet:** OpenStreetMap has build dates for only 22 of 4,681 US and Canadian lifts. Skimap.org's terms forbid automated reading without permission.
+- **R9b, waiting on permission:** Lift Blog (every resort's lifts) and Skimap.org (trail map years). Drafts are in `docs/resort-hub/outreach.md`, for Joe to send.
+
 **Your passes:** since 2026-12-19 visitors can save up to 4 passes (`ctms.passes`). Everything pass-aware uses all of them, and a day only counts as blacked out at a resort when every saved pass that covers it is blacked out (`Passes::combinedAccess`).
 
 **What "your passes" adds to later releases:**

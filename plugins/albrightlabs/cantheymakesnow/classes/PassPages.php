@@ -174,6 +174,7 @@ class PassPages
         $today = Passes::today($now);
         $weekEnd = Carbon::parse($today)->addDays(6)->toDateString();
         $rows = array_values(array_filter(SnowBoard::forSlugs(array_keys($access), $now), fn ($r) => $r['fresh']));
+        $lifts = LiftStatus::openBySlug(array_column($rows, 'slug'), $now);
         usort($rows, fn ($a, $b) => [($b['totals'][48] ?? 0), ($b['snowmaking']['hours'] ?? 0), $a['name']] <=> [($a['totals'][48] ?? 0), ($a['snowmaking']['hours'] ?? 0), $b['name']]);
         $out = [];
         foreach (array_slice($rows, 0, $limit) as $row) {
@@ -189,6 +190,8 @@ class PassPages
                 'smHours' => $row['snowmaking']['hours'],
                 'blackedOutSoon' => array_map(fn ($r) => Passes::rangeLabel($r) . ($r[0] <= $today ? ' (now)' : ''), $soon),
                 'on' => array_map(fn ($id) => $names[$id], $access[$row['slug']]['products']),
+                // Live lift status, where the resort publishes it: {open, total}.
+                'lifts' => $lifts[$row['slug']] ?? null,
             ];
         }
         $first = Passes::product($ids[0], $now);
@@ -217,6 +220,7 @@ class PassPages
         }
         $today = Passes::today($now);
         $rows = SnowBoard::forSlugs(array_keys($pass['resorts']), $now);
+        $lifts = LiftStatus::openBySlug(array_keys($pass['resorts']), $now);
         $groups = [];
         $sets = [];
         foreach ($pass['resorts'] as $slug => $resort) {
@@ -238,6 +242,7 @@ class PassPages
                 'state' => $code,
                 'url' => $rows[$slug]['url'] ?? null,
                 'row' => $rows[$slug] ?? null,
+                'lifts' => $lifts[$slug] ?? null,
                 'access' => $access,
                 'products' => implode(' ', array_keys($access)),
             ];

@@ -161,6 +161,9 @@ class SnowReport
                 'snowmakingFacts' => SnowmakingFacts::forSlug($resort->slug),
                 // A short history in our own words, linked to its Wikipedia article.
                 'history' => HistoryNotes::forSlug($resort->slug),
+                // Lifts by year built (Wikipedia lift tables) and the resort's own webcam page.
+                'liftHistory' => LiftHistory::forSlug($resort->slug),
+                'webcams' => WebcamLinks::forSlug($resort->slug),
                 // Live lift and trail status, where the resort publishes a feed we read (R5).
                 'status' => LiftStatus::forResort($resort->id, $resort->time_zone ?: ($result['timeZone'] ?? 'America/New_York')),
                 // Season passes this season (Epic, Ikon, Indy, Mountain Collective), for the passes section.

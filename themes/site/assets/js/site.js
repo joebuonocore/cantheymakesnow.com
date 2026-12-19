@@ -2585,13 +2585,15 @@
                     left.appendChild(st);
                     var detail = document.createElement('span');
                     detail.className = 'top-list__detail';
+                    // Live lifts first, where the resort publishes them.
+                    var liftsOpen = r.lifts ? r.lifts.open + ' of ' + r.lifts.total + ' lifts open · ' : '';
                     if (r.blackedOutSoon.length) {
                         detail.classList.add('pass-best__blacked');
                         detail.textContent = 'Blacked out ' + r.blackedOutSoon.join(', ');
                     } else if (r.smHours) {
-                        detail.textContent = r.smHours + ' h of snowmaking';
+                        detail.textContent = liftsOpen + r.smHours + ' h of snowmaking';
                     } else {
-                        detail.textContent = r.canMakeSnow ? 'Can make snow now' : 'Too warm to make snow';
+                        detail.textContent = liftsOpen + (r.canMakeSnow ? 'Can make snow now' : 'Too warm to make snow');
                     }
                     // With more than one pass, which of them gets you in.
                     if (myPasses().length > 1 && r.on && r.on.length) {

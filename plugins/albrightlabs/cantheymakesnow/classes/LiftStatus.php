@@ -429,4 +429,25 @@ class LiftStatus
             'map' => collect($lifts)->filter(fn ($l) => ($l['n'] ?? '') !== '')->mapWithKeys(fn ($l) => [$l['n'] => $l['s'] === 'open'])->all(),
         ];
     }
+
+    /**
+     * Lifts open now at many resorts at once, for lists ("8 of 19 lifts open"):
+     * [slug => ['open' => int, 'total' => int]]. Reports older than STALE_HOURS
+     * are left out, as on the resort page.
+     */
+    public static function openBySlug(array $slugs, ?Carbon $now = null): array
+    {
+        if (!$slugs) {
+            return [];
+        }
+        $cutoff = ($now ?? Carbon::now())->copy()->subHours(self::STALE_HOURS)->utc();
+        return DB::table(self::TABLE . ' as s')
+            ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 's.resort_id')
+            ->whereIn('r.slug', array_values($slugs))
+            ->where('s.lifts_total', '>', 0)
+            ->get(['r.slug', 's.lifts_open', 's.lifts_total', 's.reported_at', 's.fetched_at'])
+            ->filter(fn ($row) => Carbon::parse($row->reported_at ?? $row->fetched_at, 'UTC')->gte($cutoff))
+            ->mapWithKeys(fn ($row) => [$row->slug => ['open' => (int) $row->lifts_open, 'total' => (int) $row->lifts_total]])
+            ->all();
+    }
 }

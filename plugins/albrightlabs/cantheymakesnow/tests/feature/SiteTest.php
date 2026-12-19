@@ -614,6 +614,20 @@ class SiteTest extends PluginTestCase
             $this->assertSame([], $best['rows'][0]['blackedOutSoon']);
             $this->getJson('/passes/best.json?product=nope,also-nope')->assertStatus(404);
 
+            // Live lifts open, where the resort publishes them; reports older than a few hours are left out.
+            $peak = \AlbrightLabs\CanTheyMakeSnow\Models\Resort::where('slug', 'test-peak')->first();
+            \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_status')->insert([
+                'resort_id' => $peak->id, 'source' => 'boyne', 'lifts' => '[]', 'trails' => '[]', 'lifts_open' => 3, 'lifts_total' => 5,
+                'fetched_at' => now()->subHour(), 'created_at' => now(), 'updated_at' => now(),
+            ]);
+            \Illuminate\Support\Facades\Cache::flush();
+            $this->assertSame(['open' => 3, 'total' => 5], $this->getJson('/passes/best.json?product=ikon')->json()['rows'][0]['lifts']);
+            $this->get('/passes/ikon')->assertSee('3 of 5 lifts open');
+            \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_status')->where('resort_id', $peak->id)->update(['fetched_at' => now()->subHours(8)]);
+            \Illuminate\Support\Facades\Cache::flush();
+            $this->assertNull($this->getJson('/passes/best.json?product=ikon')->json()['rows'][0]['lifts']);
+            $this->get('/passes/ikon')->assertDontSee('lifts open');
+
             // The trip planner sticks to the pass; an unknown pass is ignored.
             $this->get('/trip-planner?state=VT&pass=ikon-base')->assertStatus(200)->assertSee('Best bets on your Ikon Base Pass in Vermont');
             $this->get('/trip-planner?state=VT&pass=nope')->assertStatus(200)->assertSee('Best bets in Vermont');
@@ -684,6 +698,22 @@ class SiteTest extends PluginTestCase
         } finally {
             \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(null);
         }
+
+        // Webcams first among the glance card's links; lifts through the years in the About card.
+        \AlbrightLabs\CanTheyMakeSnow\Classes\WebcamLinks::use(['resorts' => ['hub-peak' => 'https://hubpeak.example/webcams']]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHistory::use(['resorts' => ['hub-peak' => ['source' => 'https://en.wikipedia.org/wiki/Hub_Peak', 'lifts' => [
+            ['name' => 'Summit Express', 'type' => 'high-speed quad', 'year' => 2022], ['name' => 'Chair 1', 'type' => 'double', 'year' => 1968], ['name' => 'Tow', 'year' => 1990],
+        ]]]]);
+        try {
+            $this->get('/resorts/hub-peak')->assertStatus(200)
+                ->assertSee('<a class="link-chip" href="https://hubpeak.example/webcams"', false)
+                ->assertSee('Lifts through the years')
+                ->assertSee('Newest lift: <strong>Summit Express</strong> (2022). Oldest still running: <strong>Chair 1</strong> (1968).', false);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\WebcamLinks::use(null);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHistory::use(null);
+        }
+        $this->get('/resorts/hub-peak')->assertDontSee('Lifts through the years')->assertDontSee('>Webcams<', false);
 
         // A short history at the top of the About card, linked to its article (and no second Wikipedia chip).
         \AlbrightLabs\CanTheyMakeSnow\Classes\HistoryNotes::use(['resorts' => ['hub-peak' => ['text' => 'Hub-peak opened in 1960 on a farm.', 'source' => 'https://en.wikipedia.org/wiki/Hub_Peak']]]);

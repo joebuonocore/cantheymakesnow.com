@@ -2100,3 +2100,16 @@ html.ios-app { scroll-padding-top: 60px; }
 /* A resort's short history, at the top of its About card. */
 .resort-history { margin: 0.1rem 0 1.1rem; max-width: 70ch; color: var(--bs-body-color); line-height: 1.55; }
 .resort-history__source { font-size: 0.82rem; white-space: nowrap; }
+
+/* Pass pages: live lifts open under a resort's name, where it publishes them. */
+.pt-lifts { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.15rem; font-size: 0.75rem; font-weight: 400; color: var(--text-muted); }
+.pt-lifts__dot { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #1fa84f; }
+
+/* About {resort}: lifts through the years, newest first, in two columns where there's room. */
+.lift-history__summary { margin: 0 0 0.6rem; font-size: 0.9rem; }
+.lift-history__list { list-style: none; margin: 0 0 0.5rem; padding: 0; columns: 2 17rem; column-gap: 2.5rem; font-size: 0.88rem; }
+.lift-history__list li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.5rem; padding: 0.3rem 0; border-bottom: 1px solid var(--chart-grid); break-inside: avoid; }
+.lift-history__year { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text-muted); }
+.lift-history__name small { margin-left: 0.25rem; font-size: 0.78rem; color: var(--text-muted); }
+.lift-history__replaced { display: block; font-size: 0.75rem; color: var(--text-muted); }
+.lift-history__more summary { cursor: pointer; margin-bottom: 0.4rem; font-size: 0.85rem; }
