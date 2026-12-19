@@ -169,6 +169,35 @@ class PassesTest extends TestCase
         $this->assertSame(['Dec 26–31', 'Jan 16–17'], array_column($segments, 'label'));
     }
 
+    public function testSeveralPassesTogether()
+    {
+        $fixture = $this->fixture();
+        $fixture['passes'][0]['products'][] = ['id' => 'indy-plus', 'name' => 'Indy+ Pass', 'url' => 'https://example.com/indy'];
+        $fixture['passes'][0]['products'][] = ['id' => 'indy-base', 'name' => 'Indy Base Pass', 'url' => 'https://example.com/indy'];
+        // Big Peak is on the Indy Pass too, blacked out Dec 28 to Jan 2.
+        $fixture['passes'][0]['resorts'][] = ['slug' => 'big-peak', 'name' => 'Big Peak', 'state' => 'VT', 'access' => ['indy' => ['days' => 2, 'blackouts' => [['2026-12-28', '2027-01-02']]]]];
+        Passes::useSeasons([$fixture]);
+        $now = Carbon::parse('2026-12-18 12:00', 'America/New_York');
+
+        // Only the days every covering pass is blacked out count.
+        $both = Passes::combinedAccess(['ikon-base', 'indy'], $now);
+        $this->assertSame(['ikon-base', 'indy'], $both['big-peak']['products']);
+        $this->assertSame([['2026-12-28', '2026-12-31']], $both['big-peak']['blackouts']);
+        $this->assertSame(['products' => ['indy'], 'blackouts' => [['2027-02-13', '2027-02-14']]], $both['small-hill']);
+        // A covering pass with no blackouts leaves none.
+        $this->assertSame([], Passes::combinedAccess(['ikon-base', 'ikon'], $now)['big-peak']['blackouts']);
+        // One pass is the same as its own access.
+        $this->assertSame([['2026-12-26', '2026-12-31'], ['2027-01-16', '2027-01-17']], Passes::combinedAccess(['ikon-base'], $now)['big-peak']['blackouts']);
+
+        $this->assertSame([['2026-12-30', '2027-01-01'], ['2027-01-03', '2027-01-03']], Passes::packDays(['2027-01-03', '2026-12-31', '2026-12-30', '2027-01-01']));
+
+        // A comma list from a query: known products only, no repeats, at most four.
+        $this->assertSame(['ikon-base', 'indy'], Passes::parseProducts('ikon-base,nope,indy,ikon-base,Bad Id', $now));
+        $this->assertSame([], Passes::parseProducts(null, $now));
+        $this->assertSame([], Passes::parseProducts(['ikon'], $now));
+        $this->assertSame(['ikon', 'ikon-base', 'indy', 'indy-plus'], Passes::parseProducts('ikon,ikon-base,indy,ikon,indy-plus,indy-base', $now));
+    }
+
     public function testLabelsAndTheQuotableSentence()
     {
         $this->assertSame('Dec 26–31', Passes::rangeLabel(['2026-12-26', '2026-12-31']));

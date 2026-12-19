@@ -1667,9 +1667,9 @@ html.ios-app { scroll-padding-top: 60px; }
 }
 
 /* --- Your season pass: the picker, the resort page line, the "best on your pass" card --- */
-.pass-picker { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+.pass-picker { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; font-size: 0.85rem; }
 .pass-picker__label { color: var(--text-muted); white-space: nowrap; }
-.pass-picker .form-select { width: 15rem; max-width: 60vw; }
+.pass-picker .form-select { width: 13rem; max-width: 60vw; }
 .pass-mine { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.25rem 0 0.9rem; }
 .pass-mine__line { margin: 0; font-size: 0.9rem; }
 .pass-mine__line.is-off, .hero-answer__pass.is-off { color: var(--text-muted); }
@@ -1847,3 +1847,25 @@ html.ios-app { scroll-padding-top: 60px; }
 .strip-tip { position: fixed; z-index: 1060; transform: translate(-50%, calc(-100% - 8px)); padding: 0.4rem 0.6rem; border: 1px solid var(--chart-grid); border-radius: 8px; background: var(--surface-raised); color: var(--bs-body-color); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); font-size: 0.78rem; line-height: 1.35; white-space: nowrap; pointer-events: none; }
 .strip-tip strong { display: block; font-weight: 600; }
 .strip-tip span { display: block; color: var(--text-muted); }
+
+/* "Your passes": saved passes as chips with an x, then the add list. */
+.pass-picker__chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.pass-picker__chips[hidden] { display: none; }
+.pass-chip__remove { margin: -0.2rem -0.3rem -0.2rem 0.25rem; padding: 0.2rem 0.3rem; border: 0; background: none; color: var(--text-muted); font-weight: 700; line-height: 1; cursor: pointer; }
+.pass-chip__remove:hover { color: var(--bs-body-color); }
+.pass-chip__remove:focus-visible { outline: 2px solid var(--answer-yes); outline-offset: 1px; border-radius: 4px; }
+.pass-best__head .pass-picker__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* One line per saved pass on resort pages; the passes that don't cover it, muted. */
+.pass-line { display: block; }
+.pass-line + .pass-line { margin-top: 0.15rem; }
+.pass-line--off { color: var(--text-muted); }
+.pass-mine__strip-item { display: block; }
+.pass-mine__strip-name { display: block; margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted); }
+.pass-best__on { display: block; font-weight: 600; color: var(--bs-body-color); }
+.trip-results__pass { color: var(--bs-body-color); font-weight: 600; }
+/* "Yours" on the visitor's own products (/passes). */
+.pass-yours { display: inline-block; margin-left: 0.45rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: color-mix(in srgb, var(--answer-yes) 24%, var(--tile)); color: var(--bs-body-color); font-size: 0.7rem; font-weight: 600; vertical-align: 0.1em; }
+.pass-yours[hidden] { display: none; }
+.pass-finder__grid thead .pass-yours { display: table; margin: 0.25rem 0 0; }
+.pass-finder__grid thead .pass-yours[hidden] { display: none; }
+.pass-finder__mine { margin: 0 0 0.6rem; font-weight: 600; }

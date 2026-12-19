@@ -1869,42 +1869,108 @@
         });
     }
 
-    // ---- Your season pass -----------------------------------------------------------
-    // One pass product (ikon-base) kept in this browser and set on <html data-pass>
-    // before paint (layout). Pickers ([data-pass-choice]) are handled on the
-    // document, so those in a result a lookup re-rendered work too.
+    // ---- Your season passes ---------------------------------------------------------
+    // Up to MAX_PASSES pass products (ikon-base, indy-base) kept in this browser as
+    // ctms.passes and set on <html data-pass="ikon-base indy-base"> before paint
+    // (layout, which also moves an older single ctms.pass over). Pickers show the
+    // saved passes as chips with an x, and an "Add a pass" list ([data-pass-choice]);
+    // both are handled on the document, so pickers in a result a lookup re-rendered
+    // work too.
+
+    var MAX_PASSES = 4;
+
+    function myPasses() {
+        var attr = document.documentElement.getAttribute('data-pass') || '';
+        return attr ? attr.split(' ').filter(Boolean) : [];
+    }
+    CTMS.myPasses = myPasses;
 
     function myPass() {
-        return document.documentElement.getAttribute('data-pass') || '';
+        return myPasses()[0] || '';
     }
     CTMS.myPass = myPass;
 
     function passName(id) {
-        var option = id ? document.querySelector('[data-pass-choice] option[value="' + id + '"]') : null;
+        var option = id ? document.querySelector('[data-pass-choice] option[value="' + id + '"], [data-trip-pass] option[value="' + id + '"]') : null;
         return option ? option.textContent : '';
     }
 
+    // "Ikon Base Pass or Indy Base Pass", "A, B or C".
+    function passList(ids, word) {
+        var names = ids.map(function (id) { return passName(id) || 'pass'; });
+        return names.length > 1 ? names.slice(0, -1).join(', ') + ' ' + (word || 'or') + ' ' + names[names.length - 1] : (names[0] || '');
+    }
+
     function syncPassPickers() {
-        var id = myPass();
+        var ids = myPasses();
         document.querySelectorAll('[data-pass-choice]').forEach(function (select) {
-            select.value = id && select.querySelector('option[value="' + id + '"]') ? id : '';
+            var first = select.options[0];
+            Array.prototype.forEach.call(select.options, function (option) {
+                if (option.value) {
+                    var saved = ids.indexOf(option.value) !== -1;
+                    option.hidden = saved;
+                    option.disabled = saved;
+                }
+            });
+            select.value = '';
+            select.disabled = ids.length >= MAX_PASSES;
+            first.textContent = ids.length >= MAX_PASSES ? 'Up to ' + MAX_PASSES + ' passes' : (ids.length ? 'Add a pass' : 'Choose your pass');
+            var picker = select.closest('.pass-picker');
+            var chips = picker ? picker.querySelector('[data-pass-chips]') : null;
+            if (!chips) {
+                return;
+            }
+            chips.textContent = '';
+            ids.forEach(function (id) {
+                var chip = document.createElement('span');
+                chip.className = 'pass-chip is-mine pass-chip--removable';
+                chip.textContent = passName(id) || id;
+                var remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'pass-chip__remove';
+                remove.setAttribute('data-pass-remove', id);
+                remove.setAttribute('aria-label', 'Remove ' + (passName(id) || id));
+                remove.textContent = '×';
+                chip.appendChild(remove);
+                chips.appendChild(chip);
+            });
+            chips.hidden = !ids.length;
         });
     }
 
-    function setPass(id) {
-        id = /^[a-z0-9-]{1,60}$/.test(id || '') ? id : '';
-        if (id) {
-            document.documentElement.setAttribute('data-pass', id);
+    function setPasses(ids) {
+        var clean = [];
+        (ids || []).forEach(function (id) {
+            if (/^[a-z0-9-]{1,60}$/.test(id || '') && clean.indexOf(id) === -1 && clean.length < MAX_PASSES) {
+                clean.push(id);
+            }
+        });
+        if (clean.length) {
+            document.documentElement.setAttribute('data-pass', clean.join(' '));
         } else {
             document.documentElement.removeAttribute('data-pass');
         }
         try {
-            if (id) { localStorage.setItem('ctms.pass', id); } else { localStorage.removeItem('ctms.pass'); }
+            if (clean.length) { localStorage.setItem('ctms.passes', JSON.stringify(clean)); } else { localStorage.removeItem('ctms.passes'); }
+            localStorage.removeItem('ctms.pass');
         } catch (e) {}
         syncPassPickers();
         document.dispatchEvent(new CustomEvent('ctms:pass'));
     }
-    CTMS.setPass = setPass;
+    CTMS.setPasses = setPasses;
+
+    function addPass(id) {
+        setPasses(myPasses().concat([id]));
+    }
+
+    function removePass(id) {
+        setPasses(myPasses().filter(function (p) { return p !== id; }));
+    }
+
+    // Older callers: one pass replaces the list.
+    CTMS.setPass = function (id) {
+        setPasses(id ? [id] : []);
+    };
 
     // A season strip (the same markup as partials/pass-strip.htm) from Passes::strip data.
     function buildStrip(strip) {
@@ -2060,45 +2126,66 @@
         }, { passive: true, capture: true });
     }
 
-    // Resort pages: the visitor's pass in a line under the answer and in the passes
-    // section, from the result's passAccess JSON (product id => days, blackout dates).
+    // Resort pages: the visitor's passes in lines under the answer and in the passes
+    // section, from the result's passAccess JSON (product id => days, blackout dates):
+    // a line for each saved pass that covers the resort, then one for those that don't.
     function renderPassLines() {
-        var lines = document.querySelectorAll('[data-pass-line]');
-        var id = myPass();
+        var ids = myPasses();
         var data = readJson('passAccess') || {};
+        var on = ids.filter(function (id) { return data[id]; });
+        var off = ids.filter(function (id) { return !data[id]; });
         document.querySelectorAll('[data-pass-chip]').forEach(function (chip) {
-            chip.classList.toggle('is-mine', chip.getAttribute('data-pass-chip') === id);
+            chip.classList.toggle('is-mine', ids.indexOf(chip.getAttribute('data-pass-chip')) !== -1);
         });
         document.querySelectorAll('[data-pass-strip]').forEach(function (holder) {
-            var a = id ? data[id] : null;
             holder.textContent = '';
-            holder.hidden = !(a && a.strip && a.strip.segments.length);
-            if (!holder.hidden) {
-                holder.appendChild(buildStrip(a.strip));
-            }
+            var withDates = on.filter(function (id) { return data[id].strip && data[id].strip.segments.length; });
+            withDates.forEach(function (id) {
+                var item = document.createElement('span');
+                item.className = 'pass-mine__strip-item';
+                if (on.length > 1) {
+                    var caption = document.createElement('span');
+                    caption.className = 'pass-mine__strip-name';
+                    caption.textContent = data[id].name;
+                    item.appendChild(caption);
+                }
+                item.appendChild(buildStrip(data[id].strip));
+                holder.appendChild(item);
+            });
+            holder.hidden = !withDates.length;
         });
-        lines.forEach(function (line) {
+        document.querySelectorAll('[data-pass-line]').forEach(function (line) {
             line.textContent = '';
-            line.hidden = !id;
-            line.classList.toggle('is-off', !!id && !data[id]);
-            if (!id) {
-                return;
+            line.hidden = !ids.length;
+            line.classList.toggle('is-off', ids.length > 0 && !on.length);
+            on.forEach(function (id) {
+                var a = data[id];
+                var item = document.createElement('span');
+                item.className = 'pass-line';
+                var lead = document.createElement('strong');
+                lead.textContent = 'On your ' + a.name;
+                item.appendChild(lead);
+                var bits = [a.days || 'Included'];
+                bits.push(a.blackouts ? 'Blacked out ' + a.blackouts : (a.hadBlackouts ? 'No blackout dates left' : 'No blackout dates'));
+                if (a.notes) {
+                    bits.push(a.notes.replace(/\.$/, ''));
+                }
+                item.appendChild(document.createTextNode(' · ' + bits.join(' · ')));
+                line.appendChild(item);
+            });
+            if (off.length) {
+                var rest = document.createElement('span');
+                rest.className = 'pass-line' + (on.length ? ' pass-line--off' : '');
+                var text = 'Not on your ' + passList(off) + '.';
+                if (on.length) {
+                    rest.textContent = text;
+                } else {
+                    var strong = document.createElement('strong');
+                    strong.textContent = text;
+                    rest.appendChild(strong);
+                }
+                line.appendChild(rest);
             }
-            var a = data[id];
-            var lead = document.createElement('strong');
-            if (!a) {
-                lead.textContent = 'Not on your ' + (passName(id) || 'pass') + '.';
-                line.appendChild(lead);
-                return;
-            }
-            lead.textContent = 'On your ' + a.name;
-            line.appendChild(lead);
-            var bits = [a.days || 'Included'];
-            bits.push(a.blackouts ? 'Blacked out ' + a.blackouts : (a.hadBlackouts ? 'No blackout dates left' : 'No blackout dates'));
-            if (a.notes) {
-                bits.push(a.notes.replace(/\.$/, ''));
-            }
-            line.appendChild(document.createTextNode(' · ' + bits.join(' · ')));
         });
     }
 
@@ -2149,6 +2236,13 @@
                     } else {
                         detail.textContent = r.canMakeSnow ? 'Can make snow now' : 'Too warm to make snow';
                     }
+                    // With more than one pass, which of them gets you in.
+                    if (myPasses().length > 1 && r.on && r.on.length) {
+                        var on = document.createElement('span');
+                        on.className = 'pass-best__on';
+                        on.textContent = r.on.map(function (n) { return n.replace(/ Pass$/, ''); }).join(' or ');
+                        detail.insertBefore(on, detail.firstChild);
+                    }
                     left.appendChild(detail);
                     var amount = document.createElement('strong');
                     if (r.snow48Label) {
@@ -2164,20 +2258,24 @@
             });
         }
         function render() {
-            var id = myPass();
+            var ids = myPasses();
+            var key = ids.join(',');
             cards.forEach(function (card) {
                 var trip = card.querySelector('[data-pass-best-trip]');
-                trip.href = trip.href.split('?')[0] + (id ? '?pass=' + encodeURIComponent(id) : '');
-                card.querySelectorAll('[data-pass-best-name]').forEach(function (n) { n.textContent = passName(id) || 'pass'; });
+                trip.href = trip.href.split('?')[0] + (key ? '?pass=' + encodeURIComponent(key) : '');
+                trip.textContent = 'Plan a trip on your ' + (ids.length > 1 ? 'passes' : 'pass') + ' →';
+                card.querySelectorAll('[data-pass-best-name]').forEach(function (n) {
+                    n.textContent = ids.length > 1 ? 'passes' : (passName(ids[0]) || 'pass');
+                });
             });
-            if (!id) {
+            if (!key) {
                 return;
             }
-            requests[id] = requests[id] || fetch('/passes/best.json?product=' + encodeURIComponent(id))
+            requests[key] = requests[key] || fetch('/passes/best.json?product=' + encodeURIComponent(key))
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .catch(function () { return null; });
-            requests[id].then(function (data) {
-                if (myPass() === id) {
+            requests[key].then(function (data) {
+                if (myPasses().join(',') === key) {
                     fill(data);
                 }
             });
@@ -2187,20 +2285,56 @@
         document.addEventListener('ctms:country', render);
     }
 
+    // /passes: "Yours" on the visitor's own products (the comparison rows and the finder's
+    // columns), and how many of the finder's resorts their passes cover.
+    function renderYours() {
+        var ids = myPasses();
+        document.querySelectorAll('[data-yours]').forEach(function (tag) {
+            var holder = tag.closest('[data-product]');
+            tag.hidden = !holder || ids.indexOf(holder.getAttribute('data-product')) === -1;
+        });
+        var mine = document.querySelector('[data-finder-mine]');
+        if (!mine) {
+            return;
+        }
+        var rows = document.querySelectorAll('.pass-finder__grid tr[data-products]');
+        mine.hidden = !ids.length || !rows.length;
+        if (mine.hidden) {
+            return;
+        }
+        var covered = 0;
+        rows.forEach(function (row) {
+            var products = row.getAttribute('data-products').split(' ');
+            if (ids.some(function (id) { return products.indexOf(id) !== -1; })) {
+                covered++;
+            }
+        });
+        mine.textContent = (ids.length > 1 ? 'Your passes cover ' : 'Your ' + (passName(ids[0]) || 'pass') + ' covers ')
+            + (covered ? covered + ' of these ' + rows.length + ' resorts.' : 'none of these resorts.');
+    }
+
     function initPasses() {
         syncPassPickers();
         renderPassLines();
+        renderYours();
+        document.addEventListener('ctms:pass', renderYours);
         document.addEventListener('change', function (event) {
             var select = event.target;
-            if (select.matches && select.matches('[data-pass-choice]')) {
-                setPass(select.value);
+            if (select.matches && select.matches('[data-pass-choice]') && select.value) {
+                addPass(select.value);
             }
-            // The trip planner's own select (it has "Any resort"): a pass chosen there is saved too.
-            if (select.matches && select.matches('[data-trip-pass]') && select.value) {
-                setPass(select.value);
+            // The trip planner's own select (it has "Any resort"): with no pass saved yet,
+            // one chosen there is saved; it never replaces passes already saved.
+            if (select.matches && select.matches('[data-trip-pass]') && select.value && !myPasses().length && select.value.indexOf(',') === -1) {
+                setPasses([select.value]);
             }
         });
         document.addEventListener('click', function (event) {
+            var remove = event.target.closest ? event.target.closest('[data-pass-remove]') : null;
+            if (remove) {
+                removePass(remove.getAttribute('data-pass-remove'));
+                return;
+            }
             if (event.target.closest && event.target.closest('[data-pass-prompt-hide]')) {
                 document.documentElement.setAttribute('data-pass-prompt', 'hidden');
                 try { localStorage.setItem('ctms.passPrompt', 'hidden'); } catch (e) {}
@@ -2211,14 +2345,20 @@
             syncPassPickers();
             renderPassLines();
         });
-        // The trip planner's form starts on the saved pass (not once a search has run without one).
+        // The trip planner's form: with more than one saved pass, a "Your passes" choice
+        // (all of them); the form starts on the saved passes (not once a search has run).
         var trip = document.querySelector('[data-trip-pass]');
         var params = new URLSearchParams(window.location.search);
-        if (trip && !params.has('pass') && !params.has('near') && !params.has('state') && !params.has('lat')) {
-            var id = myPass();
-            if (id && trip.querySelector('option[value="' + id + '"]')) {
-                trip.value = id;
-            }
+        var ids = myPasses().filter(function (id) { return trip && trip.querySelector('option[value="' + id + '"]'); });
+        if (trip && ids.length > 1 && !trip.querySelector('[data-trip-mine]')) {
+            var mine = document.createElement('option');
+            mine.value = ids.join(',');
+            mine.setAttribute('data-trip-mine', '');
+            mine.textContent = 'Your passes: ' + ids.map(function (id) { return passName(id).replace(/ Pass$/, ''); }).join(' + ');
+            trip.options[0].insertAdjacentElement('afterend', mine);
+        }
+        if (trip && ids.length && !params.has('pass') && !params.has('near') && !params.has('state') && !params.has('lat')) {
+            trip.value = ids.join(',');
         }
         initPassBest();
     }
@@ -2310,6 +2450,18 @@
         });
         if (select) {
             select.addEventListener('change', function () { choose(select.value); });
+        }
+        // With no product in the address, open on the visitor's own product from this pass.
+        if (!new URLSearchParams(window.location.search).has('product')) {
+            var mine = myPasses().filter(function (id) {
+                return document.querySelector('[data-pass-product="' + id + '"]') || (select && select.querySelector('option[value="' + id + '"]'));
+            })[0];
+            if (mine && mine !== table.getAttribute('data-product')) {
+                show(mine);
+                if (select) {
+                    select.value = mine;
+                }
+            }
         }
     }
 

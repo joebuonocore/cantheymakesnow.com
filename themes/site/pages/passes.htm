@@ -27,8 +27,8 @@ function onStart()
                 <p>Which US and Canadian resorts each pass covers, how many days you get and when you can't use it, with every resort linked to its live snow forecast.</p>
             </header>
             <div class="pass-bar pass-mine">
-                {% partial 'pass-picker' label='Your pass' %}
-                <span class="pass-mine__hint">Saved in this browser, so forecasts, the trip planner and resort pages can use it.</span>
+                {% partial 'pass-picker' label='Your passes' %}
+                <span class="pass-mine__hint">Saved in this browser (up to 4), so forecasts, the trip planner and resort pages can use them.</span>
             </div>
 
             {% if o.passes|length %}
@@ -73,13 +73,14 @@ function onStart()
                         <a class="pass-finder__clear" href="{{ 'passes'|page }}#finder">Clear</a>
                     </p>
                     {% if f.columns|length %}
+                        <p class="pass-finder__mine" data-finder-mine hidden></p>
                         {% if f.columns|length > 1 %}<p class="pass-finder__swipe">Swipe the table sideways for more passes →</p>{% endif %}
                         <div class="state-table__scroll pass-finder__scroll">
                             <table class="state-table pass-finder__grid" style="--cols: {{ f.columns|length }}">
                                 <thead>
                                     <tr>
                                         <th scope="col">Your resorts</th>
-                                        {% for c in f.columns %}<th scope="col"><a href="{{ ('passes/' ~ c.passId)|app }}?product={{ c.id }}#resorts">{{ c.name }}</a></th>{% endfor %}
+                                        {% for c in f.columns %}<th scope="col" data-product="{{ c.id }}"><a href="{{ ('passes/' ~ c.passId)|app }}?product={{ c.id }}#resorts">{{ c.name }}</a><span class="pass-yours" data-yours hidden>Yours</span></th>{% endfor %}
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -90,7 +91,7 @@ function onStart()
                                         {% endfor %}
                                     </tr>
                                     {% for r in f.resorts %}
-                                        <tr>
+                                        <tr data-products="{{ r.all|join(' ') }}">
                                             <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state }}</span></th>
                                             {% for c in f.columns %}
                                                 {% set cell = c.cells[r.slug] %}
@@ -122,8 +123,8 @@ function onStart()
                         <tbody>
                             <tr class="pass-table__group"><th scope="colgroup" colspan="{{ prices ? 7 : 6 }}"><a class="pass-group__name" href="{{ pass.pageUrl }}">{{ pass.name|replace({' Pass': ''}) }}</a> <span class="pass-group__meta">{{ pass.operator }}{% if pass.saleNote %} · {{ pass.saleNote }}{% endif %}</span></th></tr>
                             {% for p in pass.products %}
-                                <tr>
-                                    <th scope="row" class="pt-name">{{ p.name }}{% if p.notes %}<span class="pass-note">{{ p.notes }}</span>{% endif %}</th>
+                                <tr data-product="{{ p.id }}">
+                                    <th scope="row" class="pt-name">{{ p.name }}<span class="pass-yours" data-yours hidden>Yours</span>{% if p.notes %}<span class="pass-note">{{ p.notes }}</span>{% endif %}</th>
                                     <td data-label="Resorts" class="is-num">{{ p.resorts }}</td>
                                     <td data-label="Unlimited at" class="is-num{{ p.unlimited ? '' : ' is-zero' }}">{{ p.unlimited }}</td>
                                     <td data-label="Blackouts at" class="is-num{{ p.withBlackouts ? '' : ' is-zero' }}">{{ p.withBlackouts }}</td>

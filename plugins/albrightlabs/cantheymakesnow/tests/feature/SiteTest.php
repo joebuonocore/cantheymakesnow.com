@@ -569,7 +569,9 @@ class SiteTest extends PluginTestCase
             $this->get('/passes?r=test-peak,bad%20slug&add=test-ridge')->assertStatus(200)
                 ->assertSee('data-slugs="test-peak,test-ridge"', false)
                 ->assertSee('<strong>1 of 2</strong>', false)
-                ->assertSee('Not on any of these passes: Test-ridge.');
+                ->assertSee('Not on any of these passes: Test-ridge.')
+                ->assertSee('<tr data-products="ikon ikon-base">', false)
+                ->assertSee('<tr data-products="">', false);
 
             // One pass: its own canonical, the resort with its days and dates; unknown passes are a 404.
             $this->get('/passes/ikon')->assertStatus(200)
@@ -603,9 +605,22 @@ class SiteTest extends PluginTestCase
             $this->assertSame([$label], $best['rows'][0]['blackedOutSoon']);
             $this->getJson('/passes/best.json?product=nope')->assertStatus(404);
 
+            // Several passes at once: the union, which of them covers each resort, and only the
+            // days every covering pass is blacked out (the Ikon Pass has none at Test-peak).
+            $best = $this->getJson('/passes/best.json?product=ikon,ikon-base,nope')->assertStatus(200)->json();
+            $this->assertSame(['ikon', 'ikon-base'], array_column($best['products'], 'id'));
+            $this->assertSame(['Test-peak'], array_column($best['rows'], 'name'));
+            $this->assertSame(['Ikon Pass', 'Ikon Base Pass'], $best['rows'][0]['on']);
+            $this->assertSame([], $best['rows'][0]['blackedOutSoon']);
+            $this->getJson('/passes/best.json?product=nope,also-nope')->assertStatus(404);
+
             // The trip planner sticks to the pass; an unknown pass is ignored.
             $this->get('/trip-planner?state=VT&pass=ikon-base')->assertStatus(200)->assertSee('Best bets on your Ikon Base Pass in Vermont');
             $this->get('/trip-planner?state=VT&pass=nope')->assertStatus(200)->assertSee('Best bets in Vermont');
+            $this->get('/trip-planner?state=VT&pass=ikon,ikon-base')->assertStatus(200)
+                ->assertSee('Best bets on your passes in Vermont')
+                ->assertSee('Your passes: Ikon + Ikon Base')
+                ->assertSee('On your Ikon Pass or Ikon Base Pass');
         } finally {
             \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
         }

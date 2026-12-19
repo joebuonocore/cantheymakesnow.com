@@ -79,11 +79,23 @@ description = "Default layout"
                     }
                 } catch (e) {}
 
-                // And the visitor's season pass (a product id), and whether they hid the pass prompt.
+                // And the visitor's season passes (up to 4 product ids; an older single
+                // ctms.pass moves over), and whether they hid the pass prompt.
                 try {
-                    var pass = localStorage.getItem('ctms.pass');
-                    if (pass && /^[a-z0-9-]{1,60}$/.test(pass)) {
-                        document.documentElement.setAttribute('data-pass', pass);
+                    var passes = JSON.parse(localStorage.getItem('ctms.passes') || 'null');
+                    var single = localStorage.getItem('ctms.pass');
+                    if (!Array.isArray(passes)) {
+                        passes = single ? [single] : [];
+                    }
+                    passes = passes.filter(function (id, i) {
+                        return typeof id === 'string' && /^[a-z0-9-]{1,60}$/.test(id) && passes.indexOf(id) === i;
+                    }).slice(0, 4);
+                    if (single) {
+                        localStorage.setItem('ctms.passes', JSON.stringify(passes));
+                        localStorage.removeItem('ctms.pass');
+                    }
+                    if (passes.length) {
+                        document.documentElement.setAttribute('data-pass', passes.join(' '));
                     }
                     if (localStorage.getItem('ctms.passPrompt') === 'hidden') {
                         document.documentElement.setAttribute('data-pass-prompt', 'hidden');

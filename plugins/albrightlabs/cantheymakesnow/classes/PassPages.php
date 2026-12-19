@@ -137,6 +137,12 @@ class PassPages
             }
         }
         usort($columns, fn ($a, $b) => [$b['covered'], $b['unlimited'], $a['withBlackouts'], $a['order']] <=> [$a['covered'], $a['unlimited'], $b['withBlackouts'], $b['order']]);
+        // Every product covering each resort (not only the columns shown), so the page can
+        // say how many of them the visitor's own passes cover.
+        foreach ($resorts as &$r) {
+            $r['all'] = array_values(array_map(fn ($c) => $c['id'], array_filter($columns, fn ($c) => $c['cells'][$r['slug']] !== null)));
+        }
+        unset($r);
         return [
             'season' => self::seasonLabel($season),
             'resorts' => $resorts,
@@ -147,25 +153,31 @@ class PassPages
     }
 
     /**
-     * "Best on your pass" (passes/best.json): a product's resorts with a
-     * current forecast, most new snow in 48 hours first, then most
-     * snowmaking hours; with each one's country, and its blackout dates
-     * that touch the next 7 days. Null for an unknown product.
+     * "Best on your passes" (passes/best.json): the resorts on any of the
+     * given products with a current forecast, most new snow in 48 hours
+     * first, then most snowmaking hours; with each one's country, which of
+     * the products cover it, and the blackout dates touching the next 7 days
+     * (days when every covering product is blacked out). Takes one id or a
+     * list (Passes::parseProducts); null when none is a product this season.
      */
-    public static function best(?string $productId, int $limit = 15, ?Carbon $now = null): ?array
+    public static function best($productIds, int $limit = 15, ?Carbon $now = null): ?array
     {
-        $found = Passes::product($productId, $now);
-        if (!$found) {
+        $ids = array_values(array_filter((array) $productIds, fn ($id) => is_string($id) && Passes::product($id, $now)));
+        if (!$ids) {
             return null;
         }
-        $access = Passes::productAccess($productId, $now);
+        $names = [];
+        foreach ($ids as $id) {
+            $names[$id] = Passes::product($id, $now)['product']['name'];
+        }
+        $access = Passes::combinedAccess($ids, $now);
         $today = Passes::today($now);
         $weekEnd = Carbon::parse($today)->addDays(6)->toDateString();
         $rows = array_values(array_filter(SnowBoard::forSlugs(array_keys($access), $now), fn ($r) => $r['fresh']));
         usort($rows, fn ($a, $b) => [($b['totals'][48] ?? 0), ($b['snowmaking']['hours'] ?? 0), $a['name']] <=> [($a['totals'][48] ?? 0), ($a['snowmaking']['hours'] ?? 0), $b['name']]);
         $out = [];
         foreach (array_slice($rows, 0, $limit) as $row) {
-            $soon = array_values(array_filter($access[$row['slug']], fn ($r) => $r[1] >= $today && $r[0] <= $weekEnd));
+            $soon = array_values(array_filter($access[$row['slug']]['blackouts'], fn ($r) => $r[1] >= $today && $r[0] <= $weekEnd));
             $out[] = [
                 'name' => $row['name'],
                 'state' => $row['state'],
@@ -176,11 +188,15 @@ class PassPages
                 'snow48Label' => $row['totals'][48] === null ? null : ['f' => Units::snow($row['totals'][48], 'f'), 'c' => Units::snow($row['totals'][48], 'c')],
                 'smHours' => $row['snowmaking']['hours'],
                 'blackedOutSoon' => array_map(fn ($r) => Passes::rangeLabel($r) . ($r[0] <= $today ? ' (now)' : ''), $soon),
+                'on' => array_map(fn ($id) => $names[$id], $access[$row['slug']]['products']),
             ];
         }
+        $first = Passes::product($ids[0], $now);
         return [
-            'product' => ['id' => $found['product']['id'], 'name' => $found['product']['name']],
-            'pass' => ['id' => $found['pass']['id'], 'name' => $found['pass']['name'], 'url' => url('passes/' . $found['pass']['id'])],
+            'products' => array_map(fn ($id) => ['id' => $id, 'name' => $names[$id]], $ids),
+            // The first product and its pass, as before (one saved pass).
+            'product' => ['id' => $ids[0], 'name' => $names[$ids[0]]],
+            'pass' => ['id' => $first['pass']['id'], 'name' => $first['pass']['name'], 'url' => url('passes/' . $first['pass']['id'])],
             'resortCount' => count($access),
             'rows' => $out,
         ];

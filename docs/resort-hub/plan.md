@@ -140,9 +140,11 @@ Each release goes live on its own and is useful without the ones after it. Later
 
 **Shipped:** R1a (ea87b67) and R1b (905cf1e) on 2026-12-18; R1c on 2026-12-19, with fixed column widths in the pass tables and a hover tip on the season strips.
 
-**What "your pass" adds to later releases:**
-- **R5:** "lifts open on your pass".
-- **R6:** alerts limited to resorts on your pass. This needs the pass stored with the subscriber on the server, since "your pass" otherwise lives only in the browser.
+**Your passes:** since 2026-12-19 visitors can save up to 4 passes (`ctms.passes`). Everything pass-aware uses all of them, and a day only counts as blacked out at a resort when every saved pass that covers it is blacked out (`Passes::combinedAccess`).
+
+**What "your passes" adds to later releases:**
+- **R5:** "lifts open on your passes".
+- **R6:** alerts limited to resorts on your passes. This needs the list stored with the subscriber on the server, since "your passes" otherwise live only in the browser.
 - **R7 and the newsletter:** a "where to ski this weekend" section tailored to the reader's pass, if the sign-up asks for it.
 
 **Why this order:**

@@ -197,15 +197,23 @@ class Locations extends ComponentBase
             'state' => array_key_exists(strtoupper($q('state')), Resort::SUBDIVISION_NAMES) ? strtoupper($q('state')) : '',
             'from' => in_array($q('from'), $dates, true) ? $q('from') : $dates[0],
             'to' => in_array($q('to'), $dates, true) ? $q('to') : $dates[min(2, count($dates) - 1)],
-            // A season pass product (?pass=ikon-base): only its resorts, blackout days marked.
-            'pass' => Passes::product($q('pass')) ? $q('pass') : '',
+            // Season pass products (?pass=ikon-base, or a visitor's passes ?pass=ikon,indy-base):
+            // only their resorts, with the days every covering pass is blacked out marked.
+            'pass' => implode(',', Passes::parseProducts($q('pass'))),
         ];
         if ($query['to'] < $query['from']) {
             $query['to'] = $query['from'];
         }
-        $pass = $query['pass'] ? Passes::product($query['pass']) : null;
+        $passIds = $query['pass'] === '' ? [] : explode(',', $query['pass']);
+        $passes = array_map(fn ($id) => ['id' => $id, 'name' => Passes::product($id)['product']['name']], $passIds);
+        $combined = $passIds ? Passes::combinedAccess($passIds) : null;
+        $names = array_column($passes, 'name', 'id');
         $plan = ['days' => $days, 'states' => $this->resortsByState(), 'query' => $query, 'area' => null, 'results' => [], 'error' => null,
-            'pass' => $pass ? ['id' => $pass['product']['id'], 'name' => $pass['product']['name']] : null, 'blackedOut' => []];
+            // The first pass (as before), all of them, how to name them in a sentence, and which cover each resort.
+            'pass' => $passes[0] ?? null, 'passes' => $passes,
+            'passLabel' => count($passes) > 1 ? 'passes' : ($passes[0]['name'] ?? ''),
+            'onPasses' => $combined && count($passes) > 1 ? array_map(fn ($c) => implode(' or ', array_map(fn ($id) => $names[$id], $c['products'])), $combined) : [],
+            'blackedOut' => []];
 
         if ($query['state']) {
             $area = ['state' => $query['state'], 'label' => Resort::SUBDIVISION_NAMES[$query['state']]];
@@ -227,7 +235,7 @@ class Locations extends ComponentBase
             'daily' => $r->last_daily ?: [],
         ])->all();
 
-        $results = TripPlanner::rank($resorts, $area, $chosen, $pass ? Passes::productAccess($query['pass']) : null, $blackedOut);
+        $results = TripPlanner::rank($resorts, $area, $chosen, $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined), $blackedOut);
         return ['area' => $area, 'results' => $results, 'blackedOut' => $blackedOut] + $plan;
     }
 

@@ -35,8 +35,8 @@ function onStart()
                 <p class="prose">The {{ pass.name }} from {{ pass.operator }} covers {{ p.us }} US{% if p.ca %} and {{ p.ca }} Canadian{% endif %} resorts for <span class="text-nowrap">{{ p.season }}</span>. Here's what each product gets you at each one, the blackout dates still to come, and whether each resort can make snow right now.</p>
             </header>
             <div class="pass-bar pass-mine">
-                {% partial 'pass-picker' label='Your pass' %}
-                <span class="pass-mine__hint">Saved in this browser, so forecasts, the trip planner and resort pages can use it.</span>
+                {% partial 'pass-picker' label='Your passes' %}
+                <span class="pass-mine__hint">Saved in this browser (up to 4), so forecasts, the trip planner and resort pages can use them.</span>
             </div>
 
             <div class="split">

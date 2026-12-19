@@ -125,9 +125,11 @@ Route::get('embed.js', function () {
  * pass lives in their browser, so the page asks for it here. Cached 10 minutes.
  */
 Route::get('passes/best.json', function () {
-    $product = request()->query('product');
-    $product = is_string($product) && preg_match('/^[a-z0-9-]{1,60}$/', $product) ? $product : null;
-    $data = $product ? Cache::remember('pass-best:' . $product, 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($product)) : null;
+    // One product or a comma list (a visitor's passes, up to Passes::MAX_SAVED).
+    $ids = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts(request()->query('product'));
+    $key = $ids;
+    sort($key);
+    $data = $ids ? Cache::remember('pass-best:' . implode(',', $key), 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($ids)) : null;
     if (!$data) {
         return response()->json(['error' => 'not_found'], 404);
     }

@@ -168,6 +168,72 @@ class Passes
         return $out;
     }
 
+    /** The most passes a visitor can save ("your passes"). */
+    const MAX_SAVED = 4;
+
+    /**
+     * A comma list of product ids from a query (?pass=ikon,indy-base): the
+     * ones this season has, without repeats, at most MAX_SAVED, in order.
+     */
+    public static function parseProducts($csv, ?Carbon $now = null): array
+    {
+        $ids = [];
+        foreach (explode(',', is_string($csv) ? $csv : '') as $id) {
+            $id = trim($id);
+            if ($id !== '' && preg_match('/^[a-z0-9-]{1,60}$/', $id) && !in_array($id, $ids, true) && self::product($id, $now)) {
+                $ids[] = $id;
+            }
+        }
+        return array_slice($ids, 0, self::MAX_SAVED);
+    }
+
+    /**
+     * Several products together (a visitor's passes): slug => ['products' =>
+     * the ids covering that resort, 'blackouts' => the ranges when every one
+     * of them is blacked out there]. One covering product with no blackouts
+     * leaves none, since that pass still gets you in.
+     */
+    public static function combinedAccess(array $productIds, ?Carbon $now = null): array
+    {
+        $covering = [];
+        foreach ($productIds as $id) {
+            foreach (self::productAccess($id, $now) as $slug => $ranges) {
+                $covering[$slug][$id] = $ranges;
+            }
+        }
+        $out = [];
+        foreach ($covering as $slug => $byProduct) {
+            $days = null;
+            foreach ($byProduct as $ranges) {
+                $set = [];
+                foreach ($ranges as [$a, $b]) {
+                    for ($d = Carbon::parse($a); $d->lte(Carbon::parse($b)); $d->addDay()) {
+                        $set[$d->toDateString()] = true;
+                    }
+                }
+                $days = $days === null ? $set : array_intersect_key($days, $set);
+            }
+            $out[$slug] = ['products' => array_keys($byProduct), 'blackouts' => self::packDays(array_keys($days ?? []))];
+        }
+        return $out;
+    }
+
+    /** Dates (Y-m-d) packed into [from, to] ranges of consecutive days. */
+    public static function packDays(array $dates): array
+    {
+        sort($dates);
+        $ranges = [];
+        foreach ($dates as $date) {
+            $last = count($ranges) - 1;
+            if ($last >= 0 && Carbon::parse($ranges[$last][1])->addDay()->toDateString() === $date) {
+                $ranges[$last][1] = $date;
+            } else {
+                $ranges[] = [$date, $date];
+            }
+        }
+        return $ranges;
+    }
+
     /** Slugs of the resorts a pass covers (any of its products). */
     public static function resortSlugs(string $passId, ?array $season = null): array
     {
