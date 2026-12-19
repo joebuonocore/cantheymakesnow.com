@@ -2055,7 +2055,9 @@ html.ios-app { scroll-padding-top: 60px; }
     .resort-toc { display: block; padding-block: 0.8rem; font-size: 0.85rem; }
     .resort-toc ul { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
     .resort-toc a:not(:hover, :focus-visible) { color: var(--text-muted); text-decoration: none; }
-    .resort-layout__main .section-title { scroll-margin-top: 1rem; }
+    /* "On this page" lands with the whole card in view: room above a heading for its card's padding. */
+    .resort-layout__main .section-title { scroll-margin-top: 2.25rem; }
+    .resort-layout__main > section[id] { scroll-margin-top: 1rem; }
 }
 /* The glance card: live status, then the figures two by two, who runs it and the links. */
 .resort-glance .section-title { margin-bottom: 0.75rem; }

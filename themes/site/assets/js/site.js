@@ -216,6 +216,7 @@
         if (!options.fromHistory && data.ok && data.shareUrl && data.shareUrl !== window.location.href) {
             keepPlaceFromAnalytics(data.shareUrl);
             history.pushState({ ctms: true }, '', data.shareUrl);
+            shownPage = pageOf(window.location.href);
         }
 
         // The map sits away from the answer; bring the answer into view.
@@ -278,6 +279,13 @@
 
         history.replaceState({ ctms: true }, '', window.location.href);
         window.addEventListener('popstate', function () {
+            // In-page links (#lifts, #seasonTitle) also fire popstate. Only the hash changed, and
+            // the browser has already scrolled there: nothing to look up.
+            var page = pageOf(window.location.href);
+            if (page === shownPage) {
+                return;
+            }
+            shownPage = page;
             lookup(paramsFromSearch(searchOf(window.location.href)), { fromHistory: true });
         });
     }
@@ -379,6 +387,13 @@
         var el = document.querySelector('meta[name="' + name + '"]');
         return el ? el.getAttribute('content') : '';
     }
+
+    // The page (path and query, not the #hash) the result on screen belongs to.
+    function pageOf(href) {
+        var url = new URL(href, window.location.href);
+        return url.pathname + url.search;
+    }
+    var shownPage = pageOf(window.location.href);
 
     /**
      * Load the Maps JS API once (async, with importLibrary support).
@@ -2959,6 +2974,7 @@
             url.searchParams.set('product', id);
             url.hash = '';
             history.replaceState(history.state, '', url.pathname + url.search);
+            shownPage = pageOf(window.location.href);
         }
         links.forEach(function (link) {
             link.addEventListener('click', function (event) {
@@ -3030,6 +3046,7 @@
         var params = new URLSearchParams(window.location.search);
         if (slugs && (params.has('add') || params.has('near') || params.has('lat'))) {
             history.replaceState(history.state, '', '/passes?r=' + slugs + '#finder');
+            shownPage = pageOf(window.location.href);
         }
     }
 
@@ -3164,6 +3181,7 @@
                 }
                 var query = params.toString().replace(/%2C/g, ',');
                 window.history.replaceState(window.history.state, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+                shownPage = pageOf(window.location.href);
             }
         }
 
