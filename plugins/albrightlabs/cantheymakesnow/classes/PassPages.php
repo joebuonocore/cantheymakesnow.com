@@ -70,6 +70,82 @@ class PassPages
         return $index === 0 || $resorts >= self::MAIN_MIN_RESORTS;
     }
 
+    /** The most resorts the pass finder compares at once. */
+    const FINDER_MAX = 10;
+
+    /** Products shown as columns; the rest are counted below the grid. */
+    const FINDER_COLUMNS = 8;
+
+    /**
+     * The pass finder (/passes?r=slug,slug): for the visitor's resorts, every
+     * product that covers at least one, as columns sorted by how many of
+     * them it covers (then unlimited days, then fewer blackouts). Each cell
+     * holds that product's access at that resort (days, whether unlimited,
+     * blackout dates still to come), or null.
+     */
+    public static function finder(array $slugs, ?Carbon $now = null): array
+    {
+        $season = Passes::current($now);
+        $today = Passes::today($now);
+        $found = Resort::isEnabled()->whereIn('slug', $slugs)->get()->keyBy('slug');
+        $resorts = [];
+        foreach ($slugs as $slug) {
+            if ($r = $found->get($slug)) {
+                $resorts[] = ['slug' => $slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url];
+            }
+        }
+        $columns = [];
+        $order = 0;
+        foreach ($season['passes'] ?? [] as $pass) {
+            foreach ($pass['products'] as $pid => $product) {
+                $order++;
+                $cells = [];
+                $covered = $unlimited = $withBlackouts = 0;
+                foreach ($resorts as $r) {
+                    $access = $pass['resorts'][$r['slug']]['access'][$pid] ?? null;
+                    if (!$access) {
+                        $cells[$r['slug']] = null;
+                        continue;
+                    }
+                    $a = Passes::describe($access, $today);
+                    $covered++;
+                    $isUnlimited = ($access['days'] ?? null) === 'unlimited';
+                    $unlimited += $isUnlimited ? 1 : 0;
+                    $withBlackouts += $a['upcoming'] ? 1 : 0;
+                    $cells[$r['slug']] = [
+                        'days' => $a['daysLabel'] ?? 'Included',
+                        'unlimited' => $isUnlimited,
+                        'blackouts' => $a['upcoming'] ? implode(', ', array_column($a['upcoming'], 'label')) : null,
+                        'notes' => implode(' ', array_filter([$a['restrictions'] ?? null, !empty($a['reservations']) ? 'Reservations needed.' : null])),
+                    ];
+                }
+                if (!$covered) {
+                    continue;
+                }
+                $columns[] = [
+                    'id' => $pid,
+                    'name' => $product['name'],
+                    'passId' => $pass['id'],
+                    'covered' => $covered,
+                    'unlimited' => $unlimited,
+                    'withBlackouts' => $withBlackouts,
+                    'price' => Passes::isOnSale($product, $now) && !empty($product['price']) ? $product['price'] : null,
+                    'onSaleUntil' => Passes::isOnSale($product, $now) ? ($product['onSaleUntil'] ?? null) : null,
+                    'order' => $order,
+                    'cells' => $cells,
+                ];
+            }
+        }
+        usort($columns, fn ($a, $b) => [$b['covered'], $b['unlimited'], $a['withBlackouts'], $a['order']] <=> [$a['covered'], $a['unlimited'], $b['withBlackouts'], $b['order']]);
+        return [
+            'season' => self::seasonLabel($season),
+            'resorts' => $resorts,
+            'columns' => array_slice($columns, 0, self::FINDER_COLUMNS),
+            'more' => max(0, count($columns) - self::FINDER_COLUMNS),
+            'uncovered' => array_values(array_filter($resorts, fn ($r) => !array_filter($columns, fn ($c) => $c['cells'][$r['slug']] !== null))),
+        ];
+    }
+
     /**
      * "Best on your pass" (passes/best.json): a product's resorts with a
      * current forecast, most new snow in 48 hours first, then most

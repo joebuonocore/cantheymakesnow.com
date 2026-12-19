@@ -554,7 +554,22 @@ class SiteTest extends PluginTestCase
                 ->assertSee("Test-ridge isn&#039;t on the Epic, Ikon, Indy or Mountain Collective passes", false);
 
             // The passes side by side.
-            $this->get('/passes')->assertStatus(200)->assertSee('Ikon Base Pass')->assertSee('Blackout dates at');
+            $this->get('/passes')->assertStatus(200)->assertSee('Ikon Base Pass')->assertSee('When blacked out');
+
+            // The pass finder: the visitor's resorts down the side, the products covering any of them across.
+            $finder = \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::finder(['test-peak', 'test-ridge', 'no-such-resort']);
+            $this->assertSame(['test-peak', 'test-ridge'], array_column($finder['resorts'], 'slug'));
+            // Both products cover Test-peak only; the unlimited one comes first.
+            $this->assertSame(['ikon', 'ikon-base'], array_column($finder['columns'], 'id'));
+            $this->assertSame([1, 1], array_column($finder['columns'], 'covered'));
+            $this->assertSame(['days' => 'Unlimited', 'unlimited' => true, 'blackouts' => null, 'notes' => ''], $finder['columns'][0]['cells']['test-peak']);
+            $this->assertSame($label, $finder['columns'][1]['cells']['test-peak']['blackouts']);
+            $this->assertNull($finder['columns'][0]['cells']['test-ridge']);
+            $this->assertSame(['test-ridge'], array_column($finder['uncovered'], 'slug'));
+            $this->get('/passes?r=test-peak,bad%20slug&add=test-ridge')->assertStatus(200)
+                ->assertSee('data-slugs="test-peak,test-ridge"', false)
+                ->assertSee('<strong>1 of 2</strong>', false)
+                ->assertSee('Not on any of these passes: Test-ridge.');
 
             // One pass: its own canonical, the resort with its days and dates; unknown passes are a 404.
             $this->get('/passes/ikon')->assertStatus(200)

@@ -323,7 +323,7 @@ class Passes
      * window). With $weights (date => 0..1, for a whole product) segments
      * are runs of days with the same share of resorts blacked out.
      */
-    public static function strip(array $ranges, array $season, ?string $today = null, ?array $weights = null): array
+    public static function strip(array $ranges, array $season, ?string $today = null, ?array $weights = null, ?int $of = null): array
     {
         [$from, $to] = self::stripWindow($season);
         $start = Carbon::parse($from);
@@ -337,7 +337,7 @@ class Passes
                 if ($date < $from || $date > $to) {
                     continue;
                 }
-                $w = round($w, 2);
+                $w = round($w, 4);
                 if ($run && $run['w'] === $w && Carbon::parse($run['to'])->addDay()->toDateString() === $date) {
                     $run['to'] = $date;
                     continue;
@@ -366,7 +366,9 @@ class Passes
                 'width' => max(0.6, round($pos(Carbon::parse($b)->addDay()->toDateString()) - $left, 3)),
                 'label' => self::rangeLabel([$a, $b]),
                 'past' => $today !== null && $b < $today,
-                'weight' => $seg['weight'],
+                'weight' => round($seg['weight'], 2),
+                // How many of the product's resorts (weighted strips), for the hover tip.
+                'note' => $weights !== null && $of ? (($n = (int) round($seg['weight'] * $of)) >= $of ? "at all {$of} resorts" : "at {$n} of {$of} resorts") : null,
             ];
         }
         $months = [];
@@ -374,12 +376,22 @@ class Passes
             $months[] = ['label' => $m->format('M'), 'left' => $pos($m->toDateString())];
         }
         return [
+            // The window (first day, number of days), so the hover tip can name the day under the pointer.
+            'from' => $from,
+            'days' => $days,
             'segments' => $out,
             'months' => $months,
             'today' => $today !== null && $today >= $from && $today <= $to ? $pos($today) : null,
             // For screen readers and the tooltip.
             'label' => $out ? 'Blackout dates: ' . self::listText(array_column($out, 'label'), ', ') : 'No blackout dates',
         ];
+    }
+
+    /** A product's season strip, each day shaded by the share of its resorts blacked out. */
+    public static function productStrip(string $productId, ?Carbon $now = null): ?array
+    {
+        $season = self::current($now);
+        return $season ? self::strip([], $season, self::today($now), self::productWeights($productId, $now), count(self::productAccess($productId, $now))) : null;
     }
 
     /**

@@ -92,10 +92,53 @@ class Locations extends ComponentBase
         return $pages;
     }
 
-    /** /passes: the passes side by side and "check a date" (PassPages::overview). */
+    /** /passes: the passes side by side (PassPages::overview). */
     public function passesOverview(): array
     {
         return PassPages::overview(request()->query());
+    }
+
+    /**
+     * The pass finder on /passes: the visitor's resorts from ?r=slug,slug,
+     * plus ?add=slug, plus the resorts nearest ?near= (or lat/lon) within
+     * ?radius= miles, up to PassPages::FINDER_MAX; then PassPages::finder().
+     * Returns ['slugs', 'finder' (null with no resorts), 'query', 'error', 'groups'].
+     */
+    public function passFinder(): array
+    {
+        $q = fn ($key) => is_string(request()->query($key)) ? trim(request()->query($key)) : '';
+        $valid = fn ($s) => (bool) preg_match('/^[a-z0-9-]{1,80}$/', $s);
+        $slugs = array_values(array_unique(array_filter(explode(',', $q('r')), $valid)));
+        if ($valid($q('add'))) {
+            $slugs[] = $q('add');
+        }
+        $radius = in_array((int) $q('radius'), TripPlanner::RADII, true) ? (int) $q('radius') : 100;
+        $query = ['near' => mb_substr($q('near'), 0, 120), 'radius' => $radius];
+        $error = null;
+        if ($query['near'] !== '' || (is_numeric($q('lat')) && is_numeric($q('lon')))) {
+            $place = AreaResolver::resolve($query['near'], is_numeric($q('lat')) ? (float) $q('lat') : null, is_numeric($q('lon')) ? (float) $q('lon') : null);
+            if (isset($place['error'])) {
+                $error = $place['error'];
+            } else {
+                $nearby = Resort::isEnabled()->get(['slug', 'lat', 'lon'])
+                    ->map(fn ($r) => ['slug' => $r->slug, 'mi' => \AlbrightLabs\CanTheyMakeSnow\Classes\AreaAlerts::distanceMi($place['lat'], $place['lon'], (float) $r->lat, (float) $r->lon)])
+                    ->filter(fn ($r) => $r['mi'] <= $radius)->sortBy('mi')->pluck('slug')->all();
+                $slugs = array_merge($slugs, $nearby);
+                if (!$nearby) {
+                    $error = "No resorts we track are within {$radius} miles of {$place['label']}. Try a wider distance.";
+                }
+            }
+        }
+        $slugs = array_slice(array_values(array_unique($slugs)), 0, PassPages::FINDER_MAX);
+        $finder = $slugs ? PassPages::finder($slugs) : null;
+        return [
+            'slugs' => $finder ? array_column($finder['resorts'], 'slug') : [],
+            'finder' => $finder && $finder['resorts'] ? $finder : null,
+            'query' => $query,
+            'error' => $error,
+            'groups' => $this->resortsByState(),
+            'max' => PassPages::FINDER_MAX,
+        ];
     }
 
     /**

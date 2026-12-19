@@ -24,33 +24,112 @@ function onStart()
         <div class="wide-page pass-layout">
             <header class="pass-head">
                 <h1 class="page-title">Ski season passes compared{% if o.season %}, <span class="text-nowrap">{{ o.season }}</span>{% endif %}</h1>
-                <p class="prose">Which US and Canadian resorts each pass covers, how many days you get, and when you can't use it. Every resort links to its live snow and snowmaking forecast, so you can see where a pass is worth the most this week.</p>
-                <div class="pass-mine pass-mine--page">
-                    {% partial 'pass-picker' label='Your pass' %}
-                    <span class="pass-mine__hint">Saved in this browser. The forecast pages then show where it's best, the trip planner sticks to it, and resort pages say whether it's included.</span>
-                </div>
+                <p>Which US and Canadian resorts each pass covers, how many days you get and when you can't use it, with every resort linked to its live snow forecast.</p>
             </header>
+            <div class="pass-bar pass-mine">
+                {% partial 'pass-picker' label='Your pass' %}
+                <span class="pass-mine__hint">Saved in this browser, so forecasts, the trip planner and resort pages can use it.</span>
+            </div>
 
             {% if o.passes|length %}
+            {% set pf = Locations.passFinder() %}
+            {% set f = pf.finder %}
+            <section class="snow-board pass-finder" id="finder" aria-labelledby="passFinderTitle" data-pass-finder data-slugs="{{ pf.slugs|join(',') }}">
+                <h2 class="section-title" id="passFinderTitle">Which pass covers the resorts you ski?</h2>
+                <p class="state-table__note">Add your resorts, or the ones near you. We'll line up every pass that covers them, with days and blackout dates at each.</p>
+                <form class="pass-finder__form" method="get" action="{{ 'passes'|page }}#finder" data-finder-form>
+                    <input type="hidden" name="r" value="{{ pf.slugs|join(',') }}">
+                    <input type="hidden" name="lat" value=""><input type="hidden" name="lon" value="">
+                    <label>Add a resort
+                        <select name="add" class="form-select" data-finder-add{{ pf.slugs|length >= pf.max ? ' disabled' }}>
+                            <option value="">Choose a resort</option>
+                            {% for group in pf.groups %}
+                                <optgroup label="{{ group.name }}">
+                                    {% for r in group.resorts %}{% if r.slug not in pf.slugs %}<option value="{{ r.slug }}">{{ r.name }}</option>{% endif %}{% endfor %}
+                                </optgroup>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <span class="trip-form__or">or</span>
+                    <label>Near
+                        <span class="input-group">
+                            <button type="button" class="btn btn-outline-secondary" data-finder-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
+                            <input type="text" name="near" class="form-control" placeholder="Town, state or ski resort" value="{{ pf.query.near }}" maxlength="120">
+                        </span>
+                    </label>
+                    <label>Within
+                        <select name="radius" class="form-select">
+                            {% for miles in [25, 50, 100, 150, 200] %}<option value="{{ miles }}"{{ pf.query.radius == miles ? ' selected' }}>{{ miles }} miles</option>{% endfor %}
+                        </select>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+                <p class="pass-finder__saved" data-finder-saved hidden><a href="#finder">Start from my saved resorts</a></p>
+                {% if pf.error %}<p class="pass-finder__error" role="alert">{{ pf.error }}</p>{% endif %}
+
+                {% if f %}
+                    <p class="pass-finder__chips">
+                        {% for r in f.resorts %}<span class="pass-chip pass-chip--removable">{{ r.name }} <a href="{{ 'passes'|page }}?r={{ pf.slugs|filter(x => x != r.slug)|join(',') }}#finder" aria-label="Remove {{ r.name }}">×</a></span>{% endfor %}
+                        <a class="pass-finder__clear" href="{{ 'passes'|page }}#finder">Clear</a>
+                    </p>
+                    {% if f.columns|length %}
+                        {% if f.columns|length > 1 %}<p class="pass-finder__swipe">Swipe the table sideways for more passes →</p>{% endif %}
+                        <div class="state-table__scroll pass-finder__scroll">
+                            <table class="state-table pass-finder__grid" style="--cols: {{ f.columns|length }}">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Your resorts</th>
+                                        {% for c in f.columns %}<th scope="col"><a href="{{ ('passes/' ~ c.passId)|app }}?product={{ c.id }}#resorts">{{ c.name }}</a></th>{% endfor %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="pass-finder__summary">
+                                        <th scope="row">Covers</th>
+                                        {% for c in f.columns %}
+                                            <td{{ c.covered == f.resorts|length ? ' class="is-all"' }}><strong>{{ c.covered }} of {{ f.resorts|length }}</strong>{% if c.withBlackouts %}<span class="pass-note">blackouts at {{ c.withBlackouts }}</span>{% else %}<span class="pass-note">no blackouts</span>{% endif %}{% if c.price %}<span class="pass-note pass-finder__price">{{ c.price.currency == 'USD' ? '$' : c.price.currency ~ ' ' }}{{ c.price.adult|number_format }}{% if c.onSaleUntil %} until {{ c.onSaleUntil|date('M j') }}{% endif %}</span>{% endif %}</td>
+                                        {% endfor %}
+                                    </tr>
+                                    {% for r in f.resorts %}
+                                        <tr>
+                                            <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state }}</span></th>
+                                            {% for c in f.columns %}
+                                                {% set cell = c.cells[r.slug] %}
+                                                <td class="pass-finder__cell {{ cell ? (cell.unlimited ? 'is-unlimited' : 'is-limited') : 'is-none' }}"{% if cell and (cell.blackouts or cell.notes) %} title="{{ [cell.blackouts ? 'Blacked out ' ~ cell.blackouts : null, cell.notes]|filter(x => x)|join('. ') }}"{% endif %}>
+                                                    {% if cell %}{{ cell.days }}{% if cell.blackouts %}<span class="pass-finder__blackout">blackouts</span>{% endif %}{% else %}<span class="pass-none" aria-label="Not included">–</span>{% endif %}
+                                                </td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="snow-board__meta">Darker cells are unlimited days. "Blackouts" means dates still to come this season; point at a cell for them, or open the pass for the calendar.{% if f.more %} {{ f.more }} more {{ f.more == 1 ? 'product covers' : 'products cover' }} fewer of your resorts.{% endif %}{% if f.uncovered|length %} Not on any of these passes: {{ f.uncovered|map(r => r.name)|join(', ') }}.{% endif %}</p>
+                    {% else %}
+                        <p class="pass-finder__error">None of these resorts is on the Epic, Ikon, Indy or Mountain Collective passes.</p>
+                    {% endif %}
+                {% endif %}
+            </section>
+
             <section class="snow-board" aria-labelledby="passCompareTitle">
                 <h2 class="section-title" id="passCompareTitle">The passes side by side</h2>
-                <p class="state-table__note">Counts are US and Canadian resorts. Choose a pass for its resorts, days and blackout dates at each one.</p>
+                <p class="state-table__note">US and Canadian resorts each covers, and how many of those have unlimited days, blackout dates and reservations. Choose a pass for every resort, day and date.</p>
                 <table class="state-table pass-compare">
+                    <colgroup><col><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-when"><col class="c-num c-num--wide">{% if prices %}<col class="c-price">{% endif %}</colgroup>
                     <thead>
-                        <tr><th scope="col">Pass</th><th scope="col">Resorts</th><th scope="col">Unlimited days at</th><th scope="col">Blackout dates at</th><th scope="col" class="pt-when">When</th><th scope="col">Reservations at</th>{% if prices %}<th scope="col">Price</th>{% endif %}</tr>
+                        <tr><th scope="col">Pass</th><th scope="col" class="is-num">Resorts</th><th scope="col" class="is-num">Unlimited</th><th scope="col" class="is-num">Blackouts</th><th scope="col" class="pt-when">When blacked out</th><th scope="col" class="is-num">Reservations</th>{% if prices %}<th scope="col" class="is-num">Price</th>{% endif %}</tr>
                     </thead>
                     {% for pass in o.passes %}
                         <tbody>
-                            <tr class="pass-table__group"><th scope="colgroup" colspan="{{ prices ? 7 : 6 }}"><a href="{{ pass.pageUrl }}">{{ pass.name|replace({' Pass': ''}) }}</a> <span class="pass-group__meta">{{ pass.operator }}{% if pass.saleNote %} · {{ pass.saleNote }}{% endif %}</span></th></tr>
+                            <tr class="pass-table__group"><th scope="colgroup" colspan="{{ prices ? 7 : 6 }}"><a class="pass-group__name" href="{{ pass.pageUrl }}">{{ pass.name|replace({' Pass': ''}) }}</a> <span class="pass-group__meta">{{ pass.operator }}{% if pass.saleNote %} · {{ pass.saleNote }}{% endif %}</span></th></tr>
                             {% for p in pass.products %}
                                 <tr>
                                     <th scope="row" class="pt-name">{{ p.name }}{% if p.notes %}<span class="pass-note">{{ p.notes }}</span>{% endif %}</th>
-                                    <td data-label="Resorts">{{ p.resorts }}</td>
-                                    <td data-label="Unlimited at">{{ p.unlimited ?: '–' }}</td>
-                                    <td data-label="Blackouts at">{{ p.withBlackouts ?: 'None' }}</td>
+                                    <td data-label="Resorts" class="is-num">{{ p.resorts }}</td>
+                                    <td data-label="Unlimited at" class="is-num{{ p.unlimited ? '' : ' is-zero' }}">{{ p.unlimited }}</td>
+                                    <td data-label="Blackouts at" class="is-num{{ p.withBlackouts ? '' : ' is-zero' }}">{{ p.withBlackouts }}</td>
                                     <td class="pt-when">{% set ps = p.withBlackouts ? productStrip(p.id) : null %}{% if ps and ps.segments|length %}{% partial 'pass-strip' strip=ps label=('Blackouts (darker: at more of its resorts). ' ~ ps.label) %}{% endif %}</td>
-                                    <td data-label="Reservations at">{{ p.withReservations ?: 'None' }}</td>
-                                    {% if prices %}<td data-label="Price"{% if not (p.onSale and p.price) %} class="is-empty"{% endif %}>{% if p.onSale and p.price %}{{ p.price.currency == 'USD' ? '$' : p.price.currency ~ ' ' }}{{ p.price.adult|number_format }}{% if p.onSaleUntil %}<span class="pass-note">until {{ p.onSaleUntil|date('M j') }}</span>{% endif %}{% else %}<span class="pass-none" title="Not on sale now">–</span>{% endif %}</td>{% endif %}
+                                    <td data-label="Reservations at" class="is-num{{ p.withReservations ? '' : ' is-zero' }}">{{ p.withReservations }}</td>
+                                    {% if prices %}<td data-label="Price" class="is-num{% if not (p.onSale and p.price) %} is-empty{% endif %}">{% if p.onSale and p.price %}{{ p.price.currency == 'USD' ? '$' : p.price.currency ~ ' ' }}{{ p.price.adult|number_format }}{% if p.onSaleUntil %}<span class="pass-note">until {{ p.onSaleUntil|date('M j') }}</span>{% endif %}{% else %}<span class="pass-none" title="Not on sale now">–</span>{% endif %}</td>{% endif %}
                                 </tr>
                             {% endfor %}
                             {% if pass.localProducts|length %}
@@ -61,7 +140,7 @@ function onStart()
                 </table>
             </section>
 
-            <p class="pass-source">{% if o.checkedOn %}Checked against the pass websites on {{ o.checkedOn|date('M j, Y') }}: {% else %}From the pass websites: {% endif %}{% for pass in o.passes %}<a href="{{ pass.url }}" target="_blank" rel="noopener">{{ pass.name|replace({' Pass': ''}) }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not o.checkedOn %} ({{ pass.checkedOn|date('M j, Y') }}){% endif %}{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}. Days, blackout dates and prices can change, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
+            <p class="pass-source">{% if o.checkedOn %}Checked against the pass websites on {{ o.checkedOn|date('M j, Y') }}: {% else %}From the pass websites: {% endif %}{% for pass in o.passes %}<a href="{{ pass.url }}" target="_blank" rel="noopener">{{ pass.name|replace({' Pass': ''}) }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not o.checkedOn %} ({{ pass.checkedOn|date('M j, Y') }}){% endif %}{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}.<br>Days, blackout dates and prices can change, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
             {% else %}
                 <p>Season pass details are on their way.</p>
             {% endif %}

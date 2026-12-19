@@ -1328,7 +1328,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .alerts-manage legend ~ * { clear: both; }
 .btn.alerts-manage__remove, .btn.my-card__remove { padding: 0; }
 /* Tiles and fields inside a card */
-:is(.snow-board, .snowmaking-more, .my-card, .how-toc, .alerts-form, .alerts-manage__resort, .alerts-manage__units, .wx-now, .snowfall, .outlook, .season, .resort-about, .pass-best) :is(.form-control.form-control, .form-select.form-select, .alerts-form, .btn.btn-outline-secondary) {
+:is(.snow-board, .snowmaking-more, .my-card, .how-toc, .alerts-form, .alerts-manage__resort, .alerts-manage__units, .wx-now, .snowfall, .outlook, .season, .resort-about, .pass-best, .pass-bar) :is(.form-control.form-control, .form-select.form-select, .alerts-form, .btn.btn-outline-secondary) {
     --bs-btn-bg: var(--tile);
     --bs-btn-border-color: var(--tile);
     background-color: var(--tile);
@@ -1583,7 +1583,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-head .page-title { margin-bottom: 0.5rem; }
 .pass-head .prose { margin: 0; }
 .pass-crumbs { text-align: left; margin: 0 0 0.6rem; }
-.pass-source { margin: 0; max-width: 90ch; font-size: 0.85rem; color: var(--text-muted); }
+.pass-source { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
 .resort-passes .pass-source { margin: 0.75rem 0 0.5rem; font-size: 0.8rem; }
 @media (min-width: 576px) {
     .resort-passes .pass-mini .pt-name { width: 46%; }
@@ -1735,3 +1735,115 @@ html.ios-app { scroll-padding-top: 60px; }
     .pass-table.is-sorted .pass-table__group { display: none !important; }
     .pass-strip { max-width: none; }
 }
+
+/* --- Pass finder (/passes): your resorts down the side, the passes that cover them across --- */
+.pass-finder__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; margin: 0.25rem 0 0.75rem; font-size: 0.85rem; }
+.pass-finder__form label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--text-muted); }
+.pass-finder__form label:first-child { flex: 1 1 14rem; max-width: 20rem; }
+.pass-finder__form .input-group { flex-wrap: nowrap; min-width: 14rem; }
+.pass-finder__form .trip-form__or { padding-bottom: 0.45rem; }
+.pass-finder__saved { margin: 0 0 0.75rem; font-size: 0.85rem; }
+.pass-finder__error { margin: 0 0 0.75rem; color: var(--answer-no); }
+.pass-finder__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.25rem 0 1rem; }
+.pass-chip--removable a { margin-left: 0.25rem; color: var(--text-muted); text-decoration: none; font-weight: 700; }
+.pass-chip--removable a:hover { color: var(--bs-body-color); }
+.pass-finder__clear { margin-left: 0.25rem; font-size: 0.82rem; }
+.pass-finder__grid { min-width: 100%; }
+.pass-finder__grid th, .pass-finder__grid td { padding: 0.5rem 0.75rem 0.5rem 0; vertical-align: top; }
+.pass-finder__grid thead th { white-space: normal; min-width: 7rem; max-width: 10rem; line-height: 1.3; }
+.pass-finder__grid thead th a { color: var(--bs-body-color); }
+.pass-finder__grid tbody th[scope="row"] { min-width: 12.5rem; }
+.pass-finder__grid > :is(thead, tbody) > tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+.pass-finder__summary td strong { display: block; }
+.pass-finder__summary td.is-all strong { color: var(--brand); }
+.pass-finder__price { color: var(--bs-body-color); font-weight: 600; }
+.pass-finder__cell { white-space: nowrap; font-size: 0.85rem; }
+.pass-finder__cell.is-unlimited { color: var(--bs-body-color); font-weight: 600; }
+.pass-finder__cell.is-unlimited, .pass-finder__cell.is-limited { position: relative; }
+/* Pass columns: even padding, the tint inset inside the cell so neighbours never touch. */
+.pass-finder__grid > :is(thead, tbody) > tr > :not(:first-child) { padding-left: 0.65rem; padding-right: 0.65rem; }
+.pass-finder__grid > :is(thead, tbody) > tr > :first-child { padding-right: 1rem; }
+.pass-finder__cell.is-unlimited::before, .pass-finder__cell.is-limited::before { content: ""; position: absolute; inset: 0.2rem 0.2rem; z-index: -1; border-radius: 6px; background: color-mix(in srgb, var(--answer-yes) 26%, transparent); }
+.pass-finder__cell.is-limited::before { background: color-mix(in srgb, var(--answer-yes) 11%, transparent); }
+.pass-finder__grid tbody tr { position: relative; z-index: 0; }
+.pass-finder__blackout { display: block; margin-top: 0.1rem; font-size: 0.72rem; font-weight: 600; color: var(--answer-no); }
+
+.pass-finder__swipe { display: none; margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--text-muted); }
+@media (max-width: 575.98px) {
+    .pass-finder__swipe { display: block; }
+    .pass-finder__grid tbody th[scope="row"] { min-width: 8.5rem; max-width: 9.5rem; }
+    .pass-finder__grid thead th { min-width: 6.5rem; }
+}
+
+/* Column widths for the pass tables (wider screens; phones stack the rows instead).
+   Fixed widths for the numbers and dates; the name column takes what's left. */
+.pass-compare .is-num, .pass-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+.pass-compare td.is-zero { color: var(--text-muted); }
+@media (min-width: 992px) {
+    .pass-compare, .pass-table { table-layout: fixed; }
+    .pass-compare col.c-num { width: 5.5rem; }
+    .pass-compare col.c-num--wide { width: 6.75rem; }
+    .pass-compare col.c-when { width: 11.5rem; }
+    .pass-compare col.c-price { width: 5.75rem; }
+    .pass-compare .pt-when { min-width: 0; padding-left: 1.25rem; }
+    .pass-compare .pt-when .pass-strip { max-width: none; }
+    .pass-compare .pt-name .pass-note { max-width: 62ch; }
+    .pass-compare :is(th, td).is-num { padding-right: 0.75rem; }
+    .pass-table col.c-days { width: 7.5rem; }
+    .pass-table col.c-dates { width: 16rem; }
+    .pass-table col.c-now { width: 8.5rem; }
+    .pass-table col.c-snow { width: 7rem; }
+    .pass-table .pt-name { min-width: 0; }
+    .pass-table td.pt-dates { min-width: 0; }
+}
+@media (min-width: 1400px) {
+    .pass-compare col.c-num { width: 6.5rem; }
+    .pass-compare col.c-num--wide { width: 7.75rem; }
+    .pass-compare col.c-when { width: 15rem; }
+    .pass-compare col.c-price { width: 6.5rem; }
+    .pass-compare .pt-when { padding-left: 1.75rem; }
+}
+/* Below 992px the comparison is a card per product, as on phones (the fixed columns need the room). */
+@media (max-width: 991.98px) {
+    .pass-compare, .pass-compare tbody, .pass-compare .pass-table__group, .pass-compare .pass-table__group th { display: block; }
+    .pass-compare thead, .pass-compare colgroup { display: none; }
+    .pass-compare tbody tr:not(.pass-table__group):not(.pass-compare__more) { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--chart-grid); }
+    .pass-compare tbody tr:not(.pass-table__group) > * { padding: 0; border: 0; min-width: 0; text-align: left; }
+    .pass-compare tr > .pt-name { flex: 1 0 100%; margin-bottom: 0.2rem; }
+    .pass-compare td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); }
+    .pass-compare .pass-compare__more { display: block; }
+    .pass-compare td.pt-when { flex: 1 0 100%; order: 10; }
+    .pass-compare td.pt-when:empty, .pass-compare td.is-empty { display: none; }
+    .pass-compare td.pt-when .pass-strip { max-width: 24rem; }
+}
+/* The finder: the resort column set, the pass columns sharing the rest equally
+   (fixed layout), scrolling sideways once each would drop under 7.5rem. */
+.pass-finder__grid { table-layout: fixed; width: 100%; min-width: calc(12.5rem + var(--cols, 4) * 7.5rem); }
+.pass-finder__grid > thead > tr > :first-child { width: 12.5rem; }
+.pass-finder__grid thead th { min-width: 0; max-width: none; }
+@media (max-width: 575.98px) {
+    .pass-finder__grid { min-width: calc(9rem + var(--cols, 4) * 7rem); }
+    .pass-finder__grid > thead > tr > :first-child { width: 9rem; }
+}
+
+/* Pass family headings in the comparison (Epic, Ikon, Indy, Mountain Collective): a real
+   heading with room above and an accent rule under it; the owner and sale note quieter. */
+.pass-compare .pass-table__group th { padding-top: 2.25rem; padding-bottom: 0.55rem; font-size: 0.85rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-muted); border-bottom: 2px solid color-mix(in srgb, var(--brand) 60%, transparent); }
+.pass-compare tbody:first-of-type .pass-table__group th { padding-top: 1rem; }
+.pass-compare .pass-group__name { margin-right: 0.6rem; font-size: 1.2rem; font-weight: 700; color: var(--bs-body-color); text-decoration: none; }
+.pass-compare .pass-group__name::after { content: " →"; font-weight: 400; color: var(--text-muted); }
+.pass-compare .pass-group__name:hover { text-decoration: underline; }
+/* State headings on a pass page: easier to spot while scrolling a long list. */
+.pass-table .pass-table__group th { color: var(--bs-body-color); padding-top: 1.4rem; border-bottom: 1px solid color-mix(in srgb, var(--bs-body-color) 35%, transparent); }
+
+/* "Your pass" on the pass pages: a slim bar at the cards' width, under the page intro. */
+.pass-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0; padding: 0.75rem 1.25rem; border-radius: var(--radius); background: var(--surface); }
+.pass-bar .pass-mine__hint { max-width: none; }
+.pass-head p { margin: 0; }
+
+/* The season strip's hover tip and the hairline under the pointer. */
+.pass-strip { cursor: crosshair; touch-action: pan-y; }
+.pass-strip__cursor { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--bs-body-color); opacity: 0.7; pointer-events: none; }
+.strip-tip { position: fixed; z-index: 1060; transform: translate(-50%, calc(-100% - 8px)); padding: 0.4rem 0.6rem; border: 1px solid var(--chart-grid); border-radius: 8px; background: var(--surface-raised); color: var(--bs-body-color); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); font-size: 0.78rem; line-height: 1.35; white-space: nowrap; pointer-events: none; }
+.strip-tip strong { display: block; font-weight: 600; }
+.strip-tip span { display: block; color: var(--text-muted); }

@@ -1912,7 +1912,13 @@
         root.className = 'pass-strip';
         root.setAttribute('role', 'img');
         root.setAttribute('aria-label', strip.label);
-        root.title = strip.label;
+        if (strip.from) {
+            root.setAttribute('data-strip-from', strip.from);
+            root.setAttribute('data-strip-days', strip.days);
+        }
+        if (strip.today !== null) {
+            root.setAttribute('data-strip-today', strip.today);
+        }
         var track = document.createElement('span');
         track.className = 'pass-strip__track';
         strip.segments.forEach(function (seg) {
@@ -1920,6 +1926,13 @@
             s.className = 'pass-strip__seg' + (seg.past ? ' is-past' : '');
             s.style.left = seg.left + '%';
             s.style.width = seg.width + '%';
+            s.setAttribute('data-label', seg.label);
+            if (seg.note) {
+                s.setAttribute('data-note', seg.note);
+            }
+            if (seg.past) {
+                s.setAttribute('data-past', '');
+            }
             track.appendChild(s);
         });
         if (strip.today !== null) {
@@ -1940,6 +1953,111 @@
         });
         root.appendChild(months);
         return root;
+    }
+
+    // Season strips: hovering (or tapping) one shows what's under the pointer in a small
+    // floating tip: a blackout run ("Blacked out Dec 26–30, at 39 of 50 resorts"), today,
+    // or the plain date ("Jan 12, no blackout dates"), with a hairline marking the spot.
+    // Segments are a few pixels wide, so the nearest one within 4px counts.
+
+    function initStripTips() {
+        var tip = null;
+        var line = null;
+        var current = null;
+        function dayLabel(from, offset) {
+            var p = from.split('-');
+            return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + offset))
+                .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+        }
+        function hide() {
+            if (tip) {
+                tip.hidden = true;
+            }
+            if (line && line.parentNode) {
+                line.parentNode.removeChild(line);
+            }
+            current = null;
+        }
+        function show(strip, clientX) {
+            var track = strip.querySelector('.pass-strip__track');
+            var rect = track ? track.getBoundingClientRect() : null;
+            if (!rect || !rect.width) {
+                return;
+            }
+            var pct = Math.max(0, Math.min(100, (clientX - rect.left) / rect.width * 100));
+            var near = 4 / rect.width * 100;
+            var from = strip.getAttribute('data-strip-from');
+            var days = +strip.getAttribute('data-strip-days') || 0;
+            var today = strip.getAttribute('data-strip-today');
+            var best = null;
+            var bestGap = Infinity;
+            strip.querySelectorAll('.pass-strip__seg').forEach(function (seg) {
+                var left = parseFloat(seg.style.left);
+                var right = left + parseFloat(seg.style.width);
+                var gap = pct < left ? left - pct : (pct > right ? pct - right : 0);
+                if (gap <= near && gap < bestGap) {
+                    best = seg;
+                    bestGap = gap;
+                }
+            });
+            var head;
+            var detail;
+            if (best) {
+                head = 'Blacked out ' + best.getAttribute('data-label');
+                detail = [best.getAttribute('data-note'), best.hasAttribute('data-past') ? 'already past' : null].filter(Boolean).join(', ');
+            } else if (today !== null && Math.abs(pct - parseFloat(today)) <= near) {
+                head = 'Today';
+                detail = from ? dayLabel(from, Math.round(parseFloat(today) / 100 * days)) : '';
+            } else if (from && days) {
+                head = dayLabel(from, Math.min(days - 1, Math.floor(pct / 100 * days)));
+                detail = 'No blackout dates';
+            } else {
+                hide();
+                return;
+            }
+            if (!tip) {
+                tip = document.createElement('div');
+                tip.className = 'strip-tip';
+                tip.setAttribute('aria-hidden', 'true');
+                tip.innerHTML = '<strong></strong><span></span>';
+                document.body.appendChild(tip);
+                line = document.createElement('span');
+                line.className = 'pass-strip__cursor';
+            }
+            tip.firstChild.textContent = head;
+            tip.lastChild.textContent = detail;
+            tip.lastChild.hidden = !detail;
+            tip.hidden = false;
+            var half = tip.offsetWidth / 2;
+            tip.style.left = Math.max(8 + half, Math.min(window.innerWidth - 8 - half, clientX)) + 'px';
+            tip.style.top = rect.top + 'px';
+            line.style.left = pct + '%';
+            if (line.parentNode !== track) {
+                track.appendChild(line);
+            }
+            current = strip;
+        }
+        document.addEventListener('pointermove', function (e) {
+            var strip = e.target.closest ? e.target.closest('.pass-strip') : null;
+            if (strip) {
+                show(strip, e.clientX);
+            } else if (current) {
+                hide();
+            }
+        });
+        document.addEventListener('pointerdown', function (e) {
+            var strip = e.target.closest ? e.target.closest('.pass-strip') : null;
+            if (strip) {
+                show(strip, e.clientX);
+            } else if (current) {
+                hide();
+            }
+        });
+        window.addEventListener('scroll', function () {
+            if (current) {
+                hide();
+            }
+        }, { passive: true, capture: true });
     }
 
     // Resort pages: the visitor's pass in a line under the answer and in the passes
@@ -2192,6 +2310,56 @@
         });
         if (select) {
             select.addEventListener('change', function () { choose(select.value); });
+        }
+    }
+
+    // ---- Pass finder (/passes): add resorts, near me, start from saved ---------------
+    // The page does the work (?r=slug,slug); this submits on choosing a resort, fills in
+    // the visitor's location (rounded to about a mile), offers their saved resorts, and
+    // tidies the address to ?r= so it can be shared.
+
+    function initPassFinder() {
+        var root = document.querySelector('[data-pass-finder]');
+        if (!root) {
+            return;
+        }
+        var form = root.querySelector('[data-finder-form]');
+        var add = root.querySelector('[data-finder-add]');
+        if (add) {
+            add.addEventListener('change', function () {
+                if (add.value) {
+                    form.submit();
+                }
+            });
+        }
+        var locate = root.querySelector('[data-finder-locate]');
+        if (locate && navigator.geolocation) {
+            locate.addEventListener('click', function () {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    form.elements.lat.value = position.coords.latitude.toFixed(2);
+                    form.elements.lon.value = position.coords.longitude.toFixed(2);
+                    form.elements.near.value = '';
+                    form.submit();
+                }, function () {
+                    form.elements.near.focus();
+                }, { maximumAge: 600000, timeout: 10000 });
+            });
+        }
+        // The visitor's saved resorts (My resorts), when there are any and none are chosen yet.
+        var saved = (store.get('ctms.favorites', []) || []).map(function (f) {
+            var match = /[?&]resort=([a-z0-9-]+)/.exec(f.search || '');
+            return match ? match[1] : null;
+        }).filter(Boolean);
+        var savedLink = root.querySelector('[data-finder-saved]');
+        if (savedLink && saved.length && !root.getAttribute('data-slugs')) {
+            savedLink.querySelector('a').href = '/passes?r=' + saved.slice(0, 10).join(',') + '#finder';
+            savedLink.hidden = false;
+        }
+        // Share-friendly address once the page has worked out the resorts.
+        var slugs = root.getAttribute('data-slugs');
+        var params = new URLSearchParams(window.location.search);
+        if (slugs && (params.has('add') || params.has('near') || params.has('lat'))) {
+            history.replaceState(history.state, '', '/passes?r=' + slugs + '#finder');
         }
     }
 
@@ -2550,6 +2718,8 @@
         initPasses();
         initPassProducts();
         initPassTools();
+        initPassFinder();
+        initStripTips();
         initSnowBoard();
         initEmbedBuilder();
         initMap();

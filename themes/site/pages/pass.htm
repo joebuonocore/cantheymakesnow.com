@@ -34,6 +34,10 @@ function onStart()
                 <h1 class="page-title">{{ pass.name }} resorts and blackout dates, <span class="text-nowrap">{{ p.season }}</span></h1>
                 <p class="prose">The {{ pass.name }} from {{ pass.operator }} covers {{ p.us }} US{% if p.ca %} and {{ p.ca }} Canadian{% endif %} resorts for <span class="text-nowrap">{{ p.season }}</span>. Here's what each product gets you at each one, the blackout dates still to come, and whether each resort can make snow right now.</p>
             </header>
+            <div class="pass-bar pass-mine">
+                {% partial 'pass-picker' label='Your pass' %}
+                <span class="pass-mine__hint">Saved in this browser, so forecasts, the trip planner and resort pages can use it.</span>
+            </div>
 
             <div class="split">
                 <section class="snow-board" id="products" aria-labelledby="passProductsTitle">
@@ -101,8 +105,9 @@ function onStart()
                 <p class="pass-tools__summary" data-pass-date-summary aria-live="polite" hidden></p>
                 <script type="application/json" id="passBlackouts">{{ p.blackoutMap|json_encode|raw }}</script>
                 <table class="state-table pass-table" data-pass-table data-product="{{ p.selected }}" data-pass-name="{{ pass.name }}">
+                    <colgroup><col><col class="c-days"><col class="c-dates"><col class="c-now"><col class="c-snow"></colgroup>
                     <thead>
-                        <tr><th scope="col">Resort</th><th scope="col">Days</th><th scope="col">Blackout dates left</th><th scope="col">Can make snow now</th><th scope="col">New snow, 48 h</th></tr>
+                        <tr><th scope="col">Resort</th><th scope="col">Days</th><th scope="col">Blackout dates left</th><th scope="col">Snowmaking now</th><th scope="col" class="is-num">New snow, 48 h</th></tr>
                     </thead>
                     {% for group in p.groups %}
                         <tbody>
@@ -116,7 +121,7 @@ function onStart()
                                     {% if row and row.fresh %}
                                         {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
                                         <td class="pt-now"><span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span></td>
-                                        <td class="pt-snow">{{ row.totals[48] is null ? 'n/a' : row.totals[48]|snow|raw }}</td>
+                                        <td class="pt-snow is-num">{{ row.totals[48] is null ? 'n/a' : row.totals[48]|snow|raw }}</td>
                                     {% else %}
                                         <td class="pt-now state-table__stale" colspan="2">Not checked recently</td>
                                     {% endif %}
@@ -146,7 +151,7 @@ function onStart()
                 </section>
             {% endif %}
 
-            <p class="pass-source">Checked against <a href="{{ pass.url }}" target="_blank" rel="noopener">the {{ pass.name }} website{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> on {{ pass.checkedOn|date('M j, Y') }}. Days and blackout dates can change, so check there before you buy. We aren't affiliated with any pass. <a href="{{ 'passes'|page }}">Compare all the passes →</a></p>
+            <p class="pass-source">Checked against <a href="{{ pass.url }}" target="_blank" rel="noopener">the {{ pass.name }} website{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> on {{ pass.checkedOn|date('M j, Y') }}.<br>Days and blackout dates can change, so check there before you buy. We aren't affiliated with any pass. <a href="{{ 'passes'|page }}">Compare all the passes →</a></p>
         </div>
     </section>
 

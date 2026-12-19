@@ -138,6 +138,8 @@ Each release goes live on its own and is useful without the ones after it. Later
 
 **R1 reworked (2026-12-18):** Joe found the first version of R1 (long tables of every pass, product and resort) not digestible or interactive enough. People arrive with their own question: where to ski on the pass they have, when they can't use it, and which pass to buy. So R1 now leads with the visitor's own pass, saved in the browser like °F/°C, and uses it to filter the live forecasts. The planned pass-family filter for lists and the map was replaced by this.
 
+**Shipped:** R1a (ea87b67) and R1b (905cf1e) on 2026-12-18; R1c on 2026-12-19, with fixed column widths in the pass tables and a hover tip on the season strips.
+
 **What "your pass" adds to later releases:**
 - **R5:** "lifts open on your pass".
 - **R6:** alerts limited to resorts on your pass. This needs the pass stored with the subscriber on the server, since "your pass" otherwise lives only in the browser.
