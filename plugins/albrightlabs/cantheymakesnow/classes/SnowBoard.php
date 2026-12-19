@@ -114,6 +114,22 @@ class SnowBoard
     }
 
     /**
+     * Rows (with 'fresh', like stateResorts()) for these slugs, keyed by
+     * slug, for the season pass pages. Unknown or disabled slugs are left out.
+     */
+    public static function forSlugs(array $slugs, ?Carbon $now = null): array
+    {
+        $now = $now ?: Carbon::now('UTC');
+        $cutoff = $now->copy()->subHours(self::FRESH_HOURS)->timestamp;
+        return Resort::isEnabled()->whereIn('slug', $slugs)->orderBy('name')->get()
+            ->mapWithKeys(fn (Resort $resort) => [$resort->slug => self::row(self::attributes($resort), $now) + [
+                'slug' => $resort->slug,
+                'fresh' => $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff,
+            ]])
+            ->all();
+    }
+
+    /**
      * The most-checked resorts, as rows with 'fresh' like stateResorts().
      */
     public static function popular(int $limit, ?Carbon $now = null, string|array|null $state = null): array

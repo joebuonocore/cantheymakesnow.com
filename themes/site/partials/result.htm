@@ -63,6 +63,11 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
         {% elseif storm and storm.totalIn >= 1 %}
             <p class="hero-answer__powder">{% partial 'icon' name='flake' %}{{ storm.totalIn|snow|raw }} of new snow expected, starting {{ storm.startLabel }}</p>
         {% endif %}
+        {% if result.resort and result.resort.passSeason %}
+            {# The visitor's own pass, filled in the browser (site.js renderPassLines) from this JSON. #}
+            <p class="hero-answer__pass" data-pass-line hidden></p>
+            <script type="application/json" id="passAccess">{{ result.resort.passAccess|json_encode|raw }}</script>
+        {% endif %}
 
         <div class="hero-answer__actions">
             <button type="button" class="btn btn-sm btn-outline-secondary" data-action="favorite" aria-pressed="false">{% partial 'icon' name='star' %}<span>Save</span></button>
@@ -136,6 +141,8 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
             {% endif %}
             </div>
             </div>
+            {# Its own full-width row: beside the season card it made the columns uneven. #}
+            {% if r.passSeason %}{% partial 'resort-passes' r=r %}{% endif %}
             {% if faq %}
             <section class="resort-about resort-faq" aria-labelledby="resortFaqTitle">
                 <h2 class="section-title" id="resortFaqTitle">{{ r.name }} snow report: quick answers</h2>

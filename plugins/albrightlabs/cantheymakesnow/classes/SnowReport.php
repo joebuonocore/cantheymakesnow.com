@@ -154,6 +154,12 @@ class SnowReport
                     ->get(['slug', 'name'])
                     ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'url' => $r->url])
                     ->all(),
+                // Season passes this season (Epic, Ikon, Indy, Mountain Collective), for the passes section.
+                'passes' => $passes = Passes::forResort($resort->slug),
+                // Product id => a short summary, for the "your pass" line (filled in the browser).
+                'passAccess' => self::passAccess($passes),
+                'passSeason' => PassPages::seasonLabel(Passes::current()),
+                'passChecked' => ($checked = array_map(fn ($e) => $e['pass']['checkedOn'], Passes::forResort($resort->slug))) ? Carbon::parse(max($checked))->format('M j, Y') : null,
                 // The two closest resorts in any state, for "Compare with nearby resorts".
                 'closest' => Resort::isEnabled()->where('id', '!=', $resort->id)->get(['slug', 'lat', 'lon'])
                     ->sortBy(fn ($r) => AreaAlerts::distanceMi((float) $resort->lat, (float) $resort->lon, (float) $r->lat, (float) $r->lon))
@@ -630,6 +636,29 @@ class SnowReport
     }
 
     /**
+     * Each product covering a resort, for the "your pass" line: product id =>
+     * ['name', 'days', 'blackouts' (dates still to come, "Dec 26–30, Jan
+     * 16–17"), 'hadBlackouts', 'notes'].
+     */
+    public static function passAccess(array $passes): array
+    {
+        $out = [];
+        foreach ($passes as $entry) {
+            foreach ($entry['products'] as $p) {
+                $a = $p['access'];
+                $out[$p['product']['id']] = [
+                    'name' => $p['product']['name'],
+                    'days' => $a['daysLabel'],
+                    'blackouts' => implode(', ', array_column($a['upcoming'], 'label')),
+                    'hadBlackouts' => $a['hadBlackouts'],
+                    'notes' => implode(' ', array_filter([$a['restrictions'] ?? null, !empty($a['reservations']) ? 'Reservations needed.' : null])),
+                ];
+            }
+        }
+        return $out;
+    }
+
+    /**
      * Plain-text questions and answers for a resort page, each answer one
      * self-contained, dated statement, so search engines and AI assistants
      * can quote it as is. Shown on the page and as FAQPage data. Empty for
@@ -693,6 +722,10 @@ class SnowReport
                     : "{$src} forecasts no measurable new snow at {$name} in the next 72 hours.")
                     . " ({$asOf}.)",
             ];
+        }
+
+        if (!empty($result['resort']['slug']) && ($passes = Passes::sentence($result['resort']['slug'], $name, $now))) {
+            $faq[] = ['q' => "Is {$name} on the Epic, Ikon, Indy or Mountain Collective pass?", 'a' => $passes];
         }
         return $faq;
     }

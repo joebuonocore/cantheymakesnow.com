@@ -1328,7 +1328,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .alerts-manage legend ~ * { clear: both; }
 .btn.alerts-manage__remove, .btn.my-card__remove { padding: 0; }
 /* Tiles and fields inside a card */
-:is(.snow-board, .snowmaking-more, .my-card, .how-toc, .alerts-form, .alerts-manage__resort, .alerts-manage__units, .wx-now, .snowfall, .outlook, .season, .resort-about) :is(.form-control.form-control, .form-select.form-select, .alerts-form, .btn.btn-outline-secondary) {
+:is(.snow-board, .snowmaking-more, .my-card, .how-toc, .alerts-form, .alerts-manage__resort, .alerts-manage__units, .wx-now, .snowfall, .outlook, .season, .resort-about, .pass-best) :is(.form-control.form-control, .form-select.form-select, .alerts-form, .btn.btn-outline-secondary) {
     --bs-btn-bg: var(--tile);
     --bs-btn-border-color: var(--tile);
     background-color: var(--tile);
@@ -1343,8 +1343,10 @@ html.ios-app { scroll-padding-top: 60px; }
 .board-switch { display: inline-flex; padding: 2px; border-radius: var(--radius-sm); background: var(--surface); }
 .board-switch a { border-radius: 6px; }
 .board-switch a[aria-current="page"] { background: var(--tile); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
-.snow-board .seg-toggle { background: var(--tile); }
-.snow-board .seg-toggle button[aria-pressed="true"] { background: var(--surface); }
+/* Switches inside a card read like the header's (All/US/CA, °F/°C): a darker track, the choice a raised, lighter pill. */
+.snow-board :is(.seg-toggle, .board-switch) { background: rgba(0, 0, 0, 0.07); }
+:root[data-bs-theme="dark"] .snow-board :is(.seg-toggle, .board-switch) { background: rgba(0, 0, 0, 0.28); }
+.snow-board .seg-toggle button[aria-pressed="true"], .snow-board .board-switch a[aria-current="page"] { background: var(--tile); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); opacity: 1; font-weight: 600; }
 .watch-filter .saved__chip[aria-pressed="true"] { background: var(--brand); color: #fff; }
 /* Pop-ups: suggestions, tooltips, info tips, the How-this-works note, map panels and the phone menu */
 .suggest, .forecast__tooltip, .info-tip__body, .hero-howto[open] .how-it-works-body { border: 0; border-radius: var(--radius-sm); }
@@ -1572,3 +1574,150 @@ html.ios-app { scroll-padding-top: 60px; }
 /* Map pins outside the chosen country (browsing pages): faded, no name. */
 .is-other-country { opacity: 0.22; }
 .is-other-country .map-label { display: none !important; }
+
+/* --- Season passes (/passes, /passes/ikon, and the resort page section) ---
+   One vocabulary for the three tables: products or resorts as rows, a muted
+   note under a name, blackout ranges that never break across lines. */
+.pass-layout { display: flex; flex-direction: column; gap: 1.25rem; }
+.pass-layout > .split { margin: 0; }
+.pass-head .page-title { margin-bottom: 0.5rem; }
+.pass-head .prose { margin: 0; }
+.pass-crumbs { text-align: left; margin: 0 0 0.6rem; }
+.pass-source { margin: 0; max-width: 90ch; font-size: 0.85rem; color: var(--text-muted); }
+.resort-passes .pass-source { margin: 0.75rem 0 0.5rem; font-size: 0.8rem; }
+@media (min-width: 576px) {
+    .resort-passes .pass-mini .pt-name { width: 46%; }
+    .resort-passes .pass-mini .pt-days { width: 14%; }
+}
+
+/* Rows: a name with an optional note under it; numbers and dates beside. */
+.pass-note { display: block; margin-top: 0.15rem; font-size: 0.78rem; font-weight: 400; line-height: 1.35; color: var(--text-muted); white-space: normal; }
+.pass-none { color: var(--text-muted); }
+.pass-dates { display: inline; }
+.pass-date { display: inline-block; white-space: nowrap; }
+.pass-date:not(:last-child)::after { content: ","; }
+.pass-date:first-child::first-letter { text-transform: uppercase; }
+.pass-date.is-next { font-weight: 600; }
+.pass-date__plus { white-space: normal; }
+.pass-compare__more td { white-space: normal; }
+.pass-table, .pass-mini, .pass-compare, .pass-blackouts { table-layout: auto; }
+:is(.pass-table, .pass-mini, .pass-compare, .pass-blackouts) th, :is(.pass-table, .pass-mini, .pass-compare, .pass-blackouts) td { padding: 0.55rem 1rem 0.55rem 0; vertical-align: top; }
+:is(.pass-table, .pass-mini, .pass-compare, .pass-blackouts) :is(th, td):last-child { padding-right: 0; }
+:is(.pass-table, .pass-mini, .pass-compare) .pt-name { min-width: 11rem; font-weight: 500; }
+:is(.pass-table, .pass-mini) td.pt-dates { white-space: normal; min-width: 10rem; }
+.pass-table td.pt-days, .pass-mini td.pt-days { min-width: 6rem; }
+.pass-table td.pt-days > span > .pass-note, .pass-mini td.pt-days > .pass-note { max-width: 16rem; }
+.pass-table .pass-table__group th, .pass-mini .pass-table__group th, .pass-compare .pass-table__group th { padding-top: 1.1rem; padding-bottom: 0.4rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.pass-table tbody:first-of-type .pass-table__group th, .pass-mini tbody:first-of-type .pass-table__group th, .pass-compare tbody:first-of-type .pass-table__group th { padding-top: 0.5rem; }
+.pass-mini .pass-table__group a, .pass-compare .pass-table__group a { color: var(--bs-body-color); }
+.pass-group__meta { margin-left: 0.4rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.pass-compare td { font-variant-numeric: tabular-nums; }
+.pass-compare__more td { padding-top: 0.35rem; font-size: 0.85rem; }
+.pass-blackouts { margin-bottom: 0.5rem; }
+.pass-blackouts th[scope="row"] { width: 34%; font-weight: 600; white-space: normal; }
+.pass-blackouts td { white-space: normal; line-height: 1.6; }
+.pass-blackouts__product { margin: 1.25rem 0 0.25rem; font-size: 0.95rem; font-weight: 700; }
+.pass-blackouts__product:first-of-type { margin-top: 0.25rem; }
+
+/* Products beside the map on a pass page. */
+.pass-products { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+.pass-products li { font-size: 0.9rem; }
+.pass-products__count { margin-left: 0.35rem; font-size: 0.8rem; color: var(--text-muted); }
+.pass-products__price { display: block; margin-top: 0.2rem; font-size: 0.85rem; font-weight: 600; }
+.pass-variants { margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); }
+.pass-variants summary { cursor: pointer; }
+.pass-variants[open] summary { margin-bottom: 0.6rem; }
+.pass-variants ul { margin: 0; padding-left: 1.1rem; }
+.pass-variants .pass-products { padding-left: 0; color: var(--bs-body-color); }
+
+/* The product switch above a pass's resort table. */
+.pass-switch { flex-wrap: wrap; margin: 0 0 1rem; }
+.pass-select { margin: 0 0 1rem; }
+.pass-select label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+.pass-select .form-select { width: auto; max-width: 100%; }
+
+/* Check a date. */
+.pass-check__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; margin: 0.25rem 0 1.25rem; }
+.pass-check__form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--text-muted); }
+.pass-check__form .form-select { min-width: min(100%, 17rem); }
+.pass-check__error { margin: 0; color: var(--answer-no); }
+.pass-check__summary { margin: 0 0 1rem; }
+.pass-check__group { margin: 0 0 0.5rem; font-size: 0.95rem; font-weight: 700; }
+.pass-check__group span { margin-left: 0.35rem; font-weight: 400; font-size: 0.85rem; color: var(--text-muted); }
+.pass-check__open { margin: 0.25rem 0 1rem; }
+.pass-check__open summary { cursor: pointer; font-weight: 600; }
+.pass-check__open[open] summary { margin-bottom: 0.6rem; }
+.pass-check__result > :last-child { margin-bottom: 0; }
+.name-columns { columns: 13.5rem auto; column-gap: 2rem; list-style: none; margin: 0 0 1.25rem; padding: 0; font-size: 0.9rem; }
+.name-columns li { break-inside: avoid; padding: 0.15rem 0; }
+
+/* Phones: rows stack instead of scrolling sideways. Hidden rows stay hidden (the product switch). */
+@media (max-width: 575.98px) {
+    /* Each stacked row labels its own values, so the header row goes (hidden, it still took width). */
+    :is(.pass-table, .pass-mini, .pass-compare) thead { display: none; }
+    .pass-compare td.is-empty { display: none; }
+    :is(.pass-table, .pass-mini, .pass-compare) { display: block; }
+    :is(.pass-table, .pass-mini, .pass-compare) tbody { display: block; }
+    :is(.pass-table, .pass-mini, .pass-compare) .pass-table__group { display: block; }
+    :is(.pass-table, .pass-mini, .pass-compare) .pass-table__group th { display: block; }
+    :is(.pass-table, .pass-mini, .pass-compare) tbody tr:not(.pass-table__group) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--chart-grid); }
+    :is(.pass-table, .pass-mini, .pass-compare) tbody tr:not(.pass-table__group) > * { padding: 0; border: 0; min-width: 0; }
+    :is(.pass-table, .pass-mini, .pass-compare) tr[hidden] { display: none !important; }
+    .pass-table tr > .pt-name { grid-column: 1; grid-row: 1; }
+    .pass-table tr > .pt-now { grid-column: 2; grid-row: 1; text-align: right; }
+    .pass-table tr > .pt-days { grid-column: 1; grid-row: 2; }
+    .pass-table tr > .pt-snow { grid-column: 2; grid-row: 2; text-align: right; }
+    .pass-table tr > .pt-dates, .pass-mini tr > .pt-dates { grid-column: 1 / -1; margin-top: 0.3rem; }
+    .pass-table tr > .pt-dates::before, .pass-mini tr > .pt-dates::before { content: "Blackout dates left: "; color: var(--text-muted); }
+    .pass-table tr > .pt-dates .pass-date:first-child::first-letter, .pass-mini tr > .pt-dates .pass-date:first-child::first-letter { text-transform: none; }
+    .pass-mini tr > .pt-days { text-align: right; }
+    .pass-table .pt-days, .pass-mini .pt-days { color: var(--text-muted); }
+    .pass-compare tbody tr:not(.pass-table__group):not(.pass-compare__more) { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+    .pass-compare tr > .pt-name { flex: 1 0 100%; margin-bottom: 0.2rem; }
+    .pass-compare td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); }
+    .pass-compare .pass-compare__more { display: block; }
+    .pass-blackouts th[scope="row"] { width: 40%; }
+}
+
+/* --- Your season pass: the picker, the resort page line, the "best on your pass" card --- */
+.pass-picker { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+.pass-picker__label { color: var(--text-muted); white-space: nowrap; }
+.pass-picker .form-select { width: 15rem; max-width: 60vw; }
+.pass-mine { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.25rem 0 0.9rem; }
+.pass-mine__line { margin: 0; font-size: 0.9rem; }
+.pass-mine__line.is-off, .hero-answer__pass.is-off { color: var(--text-muted); }
+.pass-mine__hint { font-size: 0.8rem; color: var(--text-muted); max-width: 56ch; }
+.pass-mine--page { margin: 1rem 0 0; }
+.hero-answer__pass { margin: 0; font-size: 0.92rem; text-align: center; text-wrap: balance; }
+.pass-included { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.9rem; }
+.pass-included__label { margin-right: 0.25rem; font-size: 0.85rem; color: var(--text-muted); }
+.pass-chip { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--tile); color: var(--bs-body-color); font-size: 0.82rem; }
+.resort-passes .pass-mine { display: block; }
+.resort-passes .pass-mine__line { margin-top: 0.6rem; }
+.pass-chip.is-mine { background: color-mix(in srgb, var(--answer-yes) 24%, var(--tile)); font-weight: 600; }
+.pass-all { margin: 0 0 0.5rem; }
+.pass-all summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+.pass-all[open] summary { margin-bottom: 0.75rem; }
+.pass-best { margin: 0 0 1.25rem; }
+.split__col > .pass-best { margin-bottom: 0; }
+.pass-best__card { display: none; }
+:root[data-pass] .pass-best__card { display: block; }
+:root[data-pass] .pass-best__prompt { display: none; }
+:root[data-pass-prompt="hidden"]:not([data-pass]) .pass-best { display: none; }
+.pass-best__prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.pass-best__ask { margin: 0; font-size: 0.9rem; }
+.pass-best__hide { margin-left: auto; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
+.pass-best__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.5rem; }
+.pass-best__head .section-title { margin: 0; }
+.pass-best__blacked { color: var(--answer-no); font-weight: 600; }
+.pass-best__empty { margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--text-muted); }
+.trip-results__blacked { margin: 0.75rem 0 0.5rem; font-size: 0.9rem; color: var(--text-muted); }
+.my-card__days li.is-blacked { justify-content: center; color: var(--text-muted); font-size: 0.7rem; line-height: 1.2; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px); }
+.section-title .pass-best__name { color: inherit; font-weight: inherit; }
+/* Home: the card spans the page, so its resorts sit side by side as tiles. */
+@media (min-width: 768px) {
+    .home .pass-best .top-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; }
+    .home .pass-best .top-list li { align-items: flex-start; margin: 0; padding: 0.75rem 0.9rem; border: 0; border-radius: var(--radius-sm); background: var(--tile); }
+    .home .pass-best .top-list li > span::before { left: 0.9rem; }
+    .home .pass-best .top-list li strong { line-height: 1.5; }
+}

@@ -442,7 +442,8 @@ class SiteTest extends PluginTestCase
 
     public function testResortAndStatePagesGiveDatedQuotableAnswers()
     {
-        // North Dakota: a state the seeded resorts don't cover.
+        // North Dakota, with its seeded resorts switched off, so Test-peak is the only one.
+        Resort::where('state', 'ND')->update(['is_enabled' => false]);
         $resort = $this->resort('test-peak');
         $resort->state = 'ND';
         $resort->save();
@@ -520,5 +521,76 @@ class SiteTest extends PluginTestCase
         $this->assertSame([2.0, 2.0], [$leaders['snowWeek'][0]['value'], $leaders['snowSeason'][0]['value'] + 0.0]);
         $this->get('/resorts/north-dakota')->assertStatus(200)->assertSee('Longest snowmaking window in North Dakota', false);
         $this->get('/resorts/test-peak')->assertStatus(200)->assertSee('Best snowmaking day')->assertSee('<dt>Longest window</dt><dd>14 h', false);
+    }
+
+    public function testSeasonPassPagesAndTheResortSection()
+    {
+        $this->resort('test-peak');
+        $this->resort('test-ridge', -72.5);
+        $today = now('America/New_York');
+        $from = $today->copy()->addDays(3)->toDateString();
+        $to = $today->copy()->addDays(5)->toDateString();
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => $today->copy()->subMonths(2)->toDateString(), 'ends' => $today->copy()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra Mountain Company', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [
+                    ['id' => 'ikon', 'name' => 'Ikon Pass', 'url' => 'https://example.com/ikon', 'notes' => 'Unlimited or 7 days.'],
+                    ['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base'],
+                ],
+                'resorts' => [['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/test-peak', 'access' => [
+                    'ikon' => ['days' => 'unlimited', 'blackouts' => []],
+                    'ikon-base' => ['days' => 5, 'blackouts' => [[$from, $to]]],
+                ]]]]],
+        ]]);
+        try {
+            $label = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::rangeLabel([$from, $to]);
+
+            // The resort page: its passes, days and blackout dates, and the quotable answer.
+            $this->get('/resorts/test-peak')->assertStatus(200)
+                ->assertSee('id="resortPassesTitle"', false)
+                ->assertSee('Ikon Base Pass')->assertSee('5 days')->assertSee($label)
+                ->assertSee('Is Test-peak on the Epic, Ikon, Indy or Mountain Collective pass?');
+            $this->get('/resorts/test-ridge')->assertStatus(200)
+                ->assertSee("Test-ridge isn&#039;t on the Epic, Ikon, Indy or Mountain Collective passes", false);
+
+            // The passes side by side, and "check a date".
+            $this->get('/passes')->assertStatus(200)->assertSee('Ikon Base Pass')->assertSee('Blackout dates at')->assertSee('Choose a pass');
+            $this->get('/passes?product=ikon-base&date=' . $from)->assertStatus(200)->assertSee('is blacked out at 1 of its 1 resorts')->assertSee('Blacked out ' . $label);
+            $this->get('/passes?product=ikon&date=' . $from)->assertStatus(200)->assertSee('has no blackout dates at any of its 1 resorts');
+            $this->get('/passes?product=nope&date=' . $from)->assertStatus(200)->assertSee('Choose a pass and a date');
+
+            // One pass: its own canonical, the resort with its days and dates; unknown passes are a 404.
+            $this->get('/passes/ikon')->assertStatus(200)
+                ->assertSee('<link rel="canonical" href="https://cantheymakesnow.com/passes/ikon" />', false)
+                ->assertSee('Ikon Pass resorts and blackout dates')
+                ->assertSee('href="' . url('/resorts/test-peak') . '"', false)
+                ->assertSee($label);
+            $this->get('/passes/nope')->assertStatus(404);
+
+            // The sitemap lists the pass pages.
+            $this->assertStringContainsString('/passes/ikon</loc>', $this->get('/sitemap.xml')->getContent());
+
+            // The resort page carries its passes for the "your pass" line, and folds the table away.
+            $page = $this->get('/resorts/test-peak')->assertStatus(200)
+                ->assertSee('<details class="pass-all">', false)
+                ->assertSee('data-pass-choice', false)
+                ->getContent();
+            preg_match('#<script type="application/json" id="passAccess">(.*?)</script>#s', $page, $m);
+            $access = json_decode($m[1] ?? 'null', true);
+            $this->assertSame(['name' => 'Ikon Base Pass', 'days' => '5 days', 'blackouts' => $label, 'hadBlackouts' => true, 'notes' => ''], $access['ikon-base']);
+            $this->assertSame('Unlimited', $access['ikon']['days']);
+
+            // "Best on your pass": checked resorts on the product, with blackout dates in the next week.
+            $best = $this->getJson('/passes/best.json?product=ikon-base')->assertStatus(200)->json();
+            $this->assertSame(['Test-peak'], array_column($best['rows'], 'name'));
+            $this->assertSame([$label], $best['rows'][0]['blackedOutSoon']);
+            $this->getJson('/passes/best.json?product=nope')->assertStatus(404);
+
+            // The trip planner sticks to the pass; an unknown pass is ignored.
+            $this->get('/trip-planner?state=VT&pass=ikon-base')->assertStatus(200)->assertSee('Best bets on your Ikon Base Pass in Vermont');
+            $this->get('/trip-planner?state=VT&pass=nope')->assertStatus(200)->assertSee('Best bets in Vermont');
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
     }
 }

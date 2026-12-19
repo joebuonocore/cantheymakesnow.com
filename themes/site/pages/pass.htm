@@ -1,0 +1,139 @@
+url = "/passes/:pass"
+layout = "default"
+title = "Season pass"
+description = "One season pass (/passes/ikon): its products beside a map of its resorts, then every US and Canadian resort it covers grouped by state or province with days, the blackout dates still to come and live snowmaking and new snow (switch product with ?product=, or the buttons via site.js), and blackout dates grouped by identical dates. 404 for a pass the season doesn't have. Data: PassPages::pass."
+meta_title = "{pass} Resorts and Blackout Dates {season} | Can They Make Snow?"
+meta_description = "Every US and Canadian resort on the {pass} for {season}: days on each product, blackout dates and reservations, with each resort's live snow and snowmaking forecast."
+
+[Locations]
+==
+<?php
+// Unknown passes are a 404; the page's own URL is its canonical (not /passes).
+function onStart()
+{
+    $data = \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::pass($this->param('pass'), request()->query());
+    if (!$data) {
+        $this->controller->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+    $this['p'] = $data;
+    $this['canonicalUrl'] = 'https://cantheymakesnow.com/passes/' . $data['pass']['id'];
+    foreach (['meta_title', 'meta_description'] as $key) {
+        $this->page->{$key} = str_replace(['{pass}', '{season}'], [$data['pass']['name'], $data['season']], $this->page->{$key});
+    }
+}
+?>
+==
+{% set pass = p.pass %}
+{% set family = pass.name|replace({' Pass': ''}) %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page pass-layout">
+            <header class="pass-head">
+                <nav class="crumbs pass-crumbs" aria-label="Breadcrumb"><a href="{{ 'passes'|page }}">Season passes</a> <span aria-hidden="true">›</span> {{ pass.name }}</nav>
+                <h1 class="page-title">{{ pass.name }} resorts and blackout dates, <span class="text-nowrap">{{ p.season }}</span></h1>
+                <p class="prose">The {{ pass.name }} from {{ pass.operator }} covers {{ p.us }} US{% if p.ca %} and {{ p.ca }} Canadian{% endif %} resorts for <span class="text-nowrap">{{ p.season }}</span>. Here's what each product gets you at each one, the blackout dates still to come, and whether each resort can make snow right now.</p>
+            </header>
+
+            <div class="split">
+                <section class="snow-board" id="products" aria-labelledby="passProductsTitle">
+                    <h2 class="section-title" id="passProductsTitle">{{ family }} products</h2>
+                    {% if pass.saleNote %}<p class="state-table__note">{{ pass.saleNote }}</p>{% endif %}
+                    {% for list in [p.products|filter(x => x.main), p.products|filter(x => not x.main)] %}
+                        {% if list|length %}
+                        {% if not loop.first %}<details class="pass-variants"><summary>{{ list|length }} more {{ family }} {{ list|length == 1 ? 'pass' : 'passes' }} for one or a few resorts</summary>{% endif %}
+                        <ul class="pass-products">
+                            {% for product in list %}
+                                <li>
+                                    <a href="{{ product.url }}" target="_blank" rel="noopener">{{ product.name }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>
+                                    <span class="pass-products__count">{{ product.resorts }} {{ product.resorts == 1 ? 'resort' : 'resorts' }}</span>
+                                    {% if product.notes %}<span class="pass-note">{{ product.notes }}</span>{% endif %}
+                                    {% if product.onSaleNow and product.price and (product.onSaleUntil is empty or product.onSaleUntil >= 'now'|date('Y-m-d', 'America/New_York')) %}<span class="pass-products__price">{{ product.price.currency == 'USD' ? '$' : product.price.currency ~ ' ' }}{{ product.price.adult|number_format }} adult{% if product.onSaleUntil %}, on sale until {{ product.onSaleUntil|date('M j') }}{% endif %}{% if product.priceRisesOn %}, price rises {{ product.priceRisesOn|date('M j') }}{% endif %}</span>{% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        {% if not loop.first %}</details>{% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    {% if pass.variants|length %}
+                        <details class="pass-variants">
+                            <summary>Other versions</summary>
+                            <ul>{% for v in pass.variants %}<li>{{ v }}</li>{% endfor %}</ul>
+                        </details>
+                    {% endif %}
+                </section>
+                <section class="screen__map compare-map" aria-label="Map of the {{ pass.name }} resorts">
+                    {% partial 'map' onlySlugs=p.slugs %}
+                </section>
+            </div>
+
+            <section class="snow-board" id="resorts" aria-labelledby="passResortsTitle">
+                <h2 class="section-title" id="passResortsTitle">{{ pass.name }} resorts</h2>
+                {% if p.products|length > 5 %}
+                    <form class="pass-select" method="get" action="#resorts">
+                        <label>Show resorts for
+                            <select name="product" class="form-select" data-pass-select>
+                                {% for product in p.products %}<option value="{{ product.id }}"{{ product.id == p.selected ? ' selected' }}>{{ product.name }} ({{ product.resorts }})</option>{% endfor %}
+                            </select>
+                        </label>
+                        <noscript><button type="submit" class="btn btn-outline-secondary">Show</button></noscript>
+                    </form>
+                {% elseif p.products|length > 1 %}
+                    <nav class="seg-toggle board-switch pass-switch" aria-label="Show resorts for">
+                        {% for product in p.products %}
+                            <a href="?product={{ product.id }}#resorts" data-pass-product="{{ product.id }}"{% if product.id == p.selected %} aria-current="page"{% endif %}>{{ product.name }}</a>
+                        {% endfor %}
+                    </nav>
+                {% endif %}
+                <table class="state-table pass-table" data-pass-table data-product="{{ p.selected }}">
+                    <thead>
+                        <tr><th scope="col">Resort</th><th scope="col">Days</th><th scope="col">Blackout dates left</th><th scope="col">Can make snow now</th><th scope="col">New snow, 48 h</th></tr>
+                    </thead>
+                    {% for group in p.groups %}
+                        <tbody>
+                            <tr class="pass-table__group"{% if p.selected not in group.products %} hidden{% endif %} data-group-products="{{ group.products|join(' ') }}"><th scope="colgroup" colspan="5">{{ group.name }}</th></tr>
+                            {% for r in group.resorts %}
+                                <tr data-products="{{ r.products }}"{% if p.selected not in r.products|split(' ') %} hidden{% endif %}>
+                                    <th scope="row" class="pt-name">{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% for pid, a in r.access %}{% set notes = [a.restrictions, a.reservations ? 'Reservations needed.' : null, a.note]|filter(x => x) %}{% if notes|length %}<span class="pass-note" data-product="{{ pid }}"{% if pid != p.selected %} hidden{% endif %}>{{ notes|map(x => x|trim('.') ~ '.')|join(' ') }}</span>{% endif %}{% endfor %}</th>
+                                    <td class="pt-days">{% for pid, a in r.access %}<span data-product="{{ pid }}"{% if pid != p.selected %} hidden{% endif %}>{{ a.daysLabel ?? 'Included' }}</span>{% endfor %}</td>
+                                    <td class="pt-dates">{% for pid, a in r.access %}<span data-product="{{ pid }}"{% if pid != p.selected %} hidden{% endif %}>{% partial 'pass-dates' a=a %}</span>{% endfor %}</td>
+                                    {% set row = r.row %}
+                                    {% if row and row.fresh %}
+                                        {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
+                                        <td class="pt-now"><span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span></td>
+                                        <td class="pt-snow">{{ row.totals[48] is null ? 'n/a' : row.totals[48]|snow|raw }}</td>
+                                    {% else %}
+                                        <td class="pt-now state-table__stale" colspan="2">Not checked recently</td>
+                                    {% endif %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    {% endfor %}
+                </table>
+            </section>
+
+            {% if p.blackouts|length %}
+                <section class="snow-board" aria-labelledby="passBlackoutsTitle">
+                    <h2 class="section-title" id="passBlackoutsTitle">Blackout dates, {{ p.season }}</h2>
+                    <p class="state-table__note">Every blackout date this season, including any already past, with the resorts that share them.</p>
+                    {% for b in p.blackouts %}
+                        <h3 class="pass-blackouts__product">{{ b.product.name }}</h3>
+                        <table class="state-table pass-blackouts">
+                            <thead><tr><th scope="col">Dates</th><th scope="col">Resorts</th></tr></thead>
+                            <tbody>
+                                {% for set in b.sets %}
+                                    <tr><th scope="row">{{ set.text }}</th><td>{% for r in set.resorts %}{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+                                {% endfor %}
+                                {% if b.none %}<tr><th scope="row"><span class="pass-none">None</span></th><td>The other {{ b.none }} {{ b.none == 1 ? 'resort' : 'resorts' }}</td></tr>{% endif %}
+                            </tbody>
+                        </table>
+                    {% endfor %}
+                </section>
+            {% endif %}
+
+            <p class="pass-source">Checked against <a href="{{ pass.url }}" target="_blank" rel="noopener">the {{ pass.name }} website{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> on {{ pass.checkedOn|date('M j, Y') }}. Days and blackout dates can change, so check there before you buy. We aren't affiliated with any pass. <a href="{{ 'passes'|page }}">Compare all the passes →</a></p>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

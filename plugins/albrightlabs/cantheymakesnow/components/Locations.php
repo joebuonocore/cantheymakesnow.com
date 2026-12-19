@@ -1,6 +1,8 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Components;
 
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
+use AlbrightLabs\CanTheyMakeSnow\Classes\PassPages;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
@@ -75,7 +77,25 @@ class Locations extends ComponentBase
      */
     public function sitemapPages(): array
     {
-        return Sitemap::PAGES;
+        // Each season pass page sits under "Season passes" (/passes).
+        $pages = [];
+        foreach (Sitemap::PAGES as $section => $paths) {
+            foreach ($paths as $path => $name) {
+                $pages[$section][$path] = $name;
+                if ($path === '/passes') {
+                    foreach (Passes::current()['passes'] ?? [] as $id => $pass) {
+                        $pages[$section]['/passes/' . $id] = $pass['name'];
+                    }
+                }
+            }
+        }
+        return $pages;
+    }
+
+    /** /passes: the passes side by side and "check a date" (PassPages::overview). */
+    public function passesOverview(): array
+    {
+        return PassPages::overview(request()->query());
     }
 
     /**
@@ -134,11 +154,15 @@ class Locations extends ComponentBase
             'state' => array_key_exists(strtoupper($q('state')), Resort::SUBDIVISION_NAMES) ? strtoupper($q('state')) : '',
             'from' => in_array($q('from'), $dates, true) ? $q('from') : $dates[0],
             'to' => in_array($q('to'), $dates, true) ? $q('to') : $dates[min(2, count($dates) - 1)],
+            // A season pass product (?pass=ikon-base): only its resorts, blackout days marked.
+            'pass' => Passes::product($q('pass')) ? $q('pass') : '',
         ];
         if ($query['to'] < $query['from']) {
             $query['to'] = $query['from'];
         }
-        $plan = ['days' => $days, 'states' => $this->resortsByState(), 'query' => $query, 'area' => null, 'results' => [], 'error' => null];
+        $pass = $query['pass'] ? Passes::product($query['pass']) : null;
+        $plan = ['days' => $days, 'states' => $this->resortsByState(), 'query' => $query, 'area' => null, 'results' => [], 'error' => null,
+            'pass' => $pass ? ['id' => $pass['product']['id'], 'name' => $pass['product']['name']] : null, 'blackedOut' => []];
 
         if ($query['state']) {
             $area = ['state' => $query['state'], 'label' => Resort::SUBDIVISION_NAMES[$query['state']]];
@@ -160,7 +184,8 @@ class Locations extends ComponentBase
             'daily' => $r->last_daily ?: [],
         ])->all();
 
-        return ['area' => $area, 'results' => TripPlanner::rank($resorts, $area, $chosen)] + $plan;
+        $results = TripPlanner::rank($resorts, $area, $chosen, $pass ? Passes::productAccess($query['pass']) : null, $blackedOut);
+        return ['area' => $area, 'results' => $results, 'blackedOut' => $blackedOut] + $plan;
     }
 
     /**

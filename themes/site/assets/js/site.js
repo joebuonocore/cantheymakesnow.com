@@ -1293,7 +1293,12 @@
         // The country switch (browsing pages only): the other country's resorts fade
         // and stop taking clicks, so the border stays readable without getting in the way.
         var countryFilter = el.hasAttribute('data-country-filter');
+        // Season pass pages: resorts not on the pass fade the same way.
+        var onlySlugs = (el.getAttribute('data-only-slugs') || '').split(',').filter(Boolean);
         function otherCountry(point) {
+            if (onlySlugs.length && point.type === 'resort' && onlySlugs.indexOf(point.slug) === -1) {
+                return true;
+            }
             return countryFilter && country() && point.type === 'resort' && point.country && point.country.toLowerCase() !== country();
         }
         function applyCountry(m) {
@@ -1852,6 +1857,198 @@
         });
     }
 
+    // ---- Your season pass -----------------------------------------------------------
+    // One pass product (ikon-base) kept in this browser and set on <html data-pass>
+    // before paint (layout). Pickers ([data-pass-choice]) are handled on the
+    // document, so those in a result a lookup re-rendered work too.
+
+    function myPass() {
+        return document.documentElement.getAttribute('data-pass') || '';
+    }
+    CTMS.myPass = myPass;
+
+    function passName(id) {
+        var option = id ? document.querySelector('[data-pass-choice] option[value="' + id + '"]') : null;
+        return option ? option.textContent : '';
+    }
+
+    function syncPassPickers() {
+        var id = myPass();
+        document.querySelectorAll('[data-pass-choice]').forEach(function (select) {
+            select.value = id && select.querySelector('option[value="' + id + '"]') ? id : '';
+        });
+    }
+
+    function setPass(id) {
+        id = /^[a-z0-9-]{1,60}$/.test(id || '') ? id : '';
+        if (id) {
+            document.documentElement.setAttribute('data-pass', id);
+        } else {
+            document.documentElement.removeAttribute('data-pass');
+        }
+        try {
+            if (id) { localStorage.setItem('ctms.pass', id); } else { localStorage.removeItem('ctms.pass'); }
+        } catch (e) {}
+        syncPassPickers();
+        document.dispatchEvent(new CustomEvent('ctms:pass'));
+    }
+    CTMS.setPass = setPass;
+
+    // Resort pages: the visitor's pass in a line under the answer and in the passes
+    // section, from the result's passAccess JSON (product id => days, blackout dates).
+    function renderPassLines() {
+        var lines = document.querySelectorAll('[data-pass-line]');
+        var id = myPass();
+        var data = readJson('passAccess') || {};
+        document.querySelectorAll('[data-pass-chip]').forEach(function (chip) {
+            chip.classList.toggle('is-mine', chip.getAttribute('data-pass-chip') === id);
+        });
+        lines.forEach(function (line) {
+            line.textContent = '';
+            line.hidden = !id;
+            line.classList.toggle('is-off', !!id && !data[id]);
+            if (!id) {
+                return;
+            }
+            var a = data[id];
+            var lead = document.createElement('strong');
+            if (!a) {
+                lead.textContent = 'Not on your ' + (passName(id) || 'pass') + '.';
+                line.appendChild(lead);
+                return;
+            }
+            lead.textContent = 'On your ' + a.name;
+            line.appendChild(lead);
+            var bits = [a.days || 'Included'];
+            bits.push(a.blackouts ? 'Blacked out ' + a.blackouts : (a.hadBlackouts ? 'No blackout dates left' : 'No blackout dates'));
+            if (a.notes) {
+                bits.push(a.notes.replace(/\.$/, ''));
+            }
+            line.appendChild(document.createTextNode(' · ' + bits.join(' · ')));
+        });
+    }
+
+    // "Best on your pass" (home and forecast boards): the pass's resorts with the most
+    // new snow, then snowmaking (passes/best.json), after the country switch.
+    function initPassBest() {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('[data-pass-best]'));
+        if (!cards.length) {
+            return;
+        }
+        var requests = {};
+        function snowSpan(label) {
+            var outer = document.createElement('span');
+            outer.className = 't';
+            ['f', 'c'].forEach(function (u) {
+                var span = document.createElement('span');
+                span.className = 'u-' + u;
+                span.textContent = label[u];
+                outer.appendChild(span);
+            });
+            return outer;
+        }
+        function fill(data) {
+            var c = country();
+            var rows = data && data.rows ? data.rows.filter(function (r) { return !c || r.country === c; }).slice(0, 5) : [];
+            cards.forEach(function (card) {
+                var list = card.querySelector('[data-pass-best-list]');
+                list.textContent = '';
+                rows.forEach(function (r) {
+                    var li = document.createElement('li');
+                    var left = document.createElement('span');
+                    var link = document.createElement('a');
+                    link.href = r.url;
+                    link.textContent = r.name;
+                    left.appendChild(link);
+                    var st = document.createElement('span');
+                    st.className = 'top-list__state';
+                    st.textContent = r.state;
+                    left.appendChild(document.createTextNode(' '));
+                    left.appendChild(st);
+                    var detail = document.createElement('span');
+                    detail.className = 'top-list__detail';
+                    if (r.blackedOutSoon.length) {
+                        detail.classList.add('pass-best__blacked');
+                        detail.textContent = 'Blacked out ' + r.blackedOutSoon.join(', ');
+                    } else if (r.smHours) {
+                        detail.textContent = r.smHours + ' h of snowmaking';
+                    } else {
+                        detail.textContent = r.canMakeSnow ? 'Can make snow now' : 'Too warm to make snow';
+                    }
+                    left.appendChild(detail);
+                    var amount = document.createElement('strong');
+                    if (r.snow48Label) {
+                        amount.appendChild(snowSpan(r.snow48Label));
+                    } else {
+                        amount.textContent = '–';
+                    }
+                    li.appendChild(left);
+                    li.appendChild(amount);
+                    list.appendChild(li);
+                });
+                card.querySelector('[data-pass-best-empty]').hidden = rows.length > 0 || !data;
+            });
+        }
+        function render() {
+            var id = myPass();
+            cards.forEach(function (card) {
+                var trip = card.querySelector('[data-pass-best-trip]');
+                trip.href = trip.href.split('?')[0] + (id ? '?pass=' + encodeURIComponent(id) : '');
+                card.querySelectorAll('[data-pass-best-name]').forEach(function (n) { n.textContent = passName(id) || 'pass'; });
+            });
+            if (!id) {
+                return;
+            }
+            requests[id] = requests[id] || fetch('/passes/best.json?product=' + encodeURIComponent(id))
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; });
+            requests[id].then(function (data) {
+                if (myPass() === id) {
+                    fill(data);
+                }
+            });
+        }
+        render();
+        document.addEventListener('ctms:pass', render);
+        document.addEventListener('ctms:country', render);
+    }
+
+    function initPasses() {
+        syncPassPickers();
+        renderPassLines();
+        document.addEventListener('change', function (event) {
+            var select = event.target;
+            if (select.matches && select.matches('[data-pass-choice]')) {
+                setPass(select.value);
+            }
+            // The trip planner's own select (it has "Any resort"): a pass chosen there is saved too.
+            if (select.matches && select.matches('[data-trip-pass]') && select.value) {
+                setPass(select.value);
+            }
+        });
+        document.addEventListener('click', function (event) {
+            if (event.target.closest && event.target.closest('[data-pass-prompt-hide]')) {
+                document.documentElement.setAttribute('data-pass-prompt', 'hidden');
+                try { localStorage.setItem('ctms.passPrompt', 'hidden'); } catch (e) {}
+            }
+        });
+        document.addEventListener('ctms:pass', renderPassLines);
+        document.addEventListener('ctms:result', function () {
+            syncPassPickers();
+            renderPassLines();
+        });
+        // The trip planner's form starts on the saved pass (not once a search has run without one).
+        var trip = document.querySelector('[data-trip-pass]');
+        var params = new URLSearchParams(window.location.search);
+        if (trip && !params.has('pass') && !params.has('near') && !params.has('state') && !params.has('lat')) {
+            var id = myPass();
+            if (id && trip.querySelector('option[value="' + id + '"]')) {
+                trip.value = id;
+            }
+        }
+        initPassBest();
+    }
+
     // ---- Info tips (ⓘ) ----------------------------------------------------------
     // One open at a time, placed under its icon but kept inside the window;
     // a tap elsewhere, Escape or scrolling closes it. Handled on the document,
@@ -1889,6 +2086,56 @@
         // Fixed placement doesn't follow scrolling, so scrolling closes it.
         document.addEventListener('scroll', function () { closeAll(null); }, true);
         window.addEventListener('resize', function () { closeAll(null); });
+    }
+
+    // ---- Season pass page (/passes/ikon): product switch ---------------------------
+    // The table holds every product's days and blackout dates; the buttons show one
+    // product's (the links work without the script, as ?product=).
+
+    function initPassProducts() {
+        var table = document.querySelector('[data-pass-table]');
+        var links = document.querySelectorAll('[data-pass-product]');
+        var select = document.querySelector('[data-pass-select]');
+        if (!table || (!links.length && !select)) {
+            return;
+        }
+        function show(id) {
+            table.setAttribute('data-product', id);
+            links.forEach(function (link) {
+                if (link.getAttribute('data-pass-product') === id) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+            table.querySelectorAll('tr[data-products]').forEach(function (row) {
+                row.hidden = row.getAttribute('data-products').split(' ').indexOf(id) === -1;
+            });
+            table.querySelectorAll('[data-group-products]').forEach(function (row) {
+                row.hidden = row.getAttribute('data-group-products').split(' ').indexOf(id) === -1;
+            });
+            table.querySelectorAll('[data-product]').forEach(function (cell) {
+                if (cell !== table) {
+                    cell.hidden = cell.getAttribute('data-product') !== id;
+                }
+            });
+        }
+        function choose(id) {
+            show(id);
+            var url = new URL(window.location.href);
+            url.searchParams.set('product', id);
+            url.hash = '';
+            history.replaceState(history.state, '', url.pathname + url.search);
+        }
+        links.forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                choose(link.getAttribute('data-pass-product'));
+            });
+        });
+        if (select) {
+            select.addEventListener('change', function () { choose(select.value); });
+        }
     }
 
     // ---- Early-season watch (/early-season): state filter --------------------------
@@ -2159,6 +2406,8 @@
         initHistoryFilter();
         initStatesPicker();
         initInfoTips();
+        initPasses();
+        initPassProducts();
         initSnowBoard();
         initEmbedBuilder();
         initMap();

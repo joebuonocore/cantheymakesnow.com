@@ -24,6 +24,7 @@ class Sitemap
         'Tools' => [
             '/trip-planner' => 'Trip planner',
             '/compare' => 'Compare resorts',
+            '/passes' => 'Season passes',
             '/alerts' => 'Email alerts',
             '/embed' => 'Widget for your website',
         ],
@@ -47,7 +48,7 @@ class Sitemap
     public static function urls(): array
     {
         $paths = array_merge(...array_map('array_keys', array_values(self::PAGES)));
-        return array_merge(self::absolute([...$paths, '/resorts']), self::regionUrls(), self::stateUrls(), self::resortUrls());
+        return array_merge(self::absolute([...$paths, '/resorts']), self::passUrls(), self::regionUrls(), self::stateUrls(), self::resortUrls());
     }
 
     /**
@@ -62,6 +63,14 @@ class Sitemap
     protected static function absolute(array $paths): array
     {
         return array_map(fn ($path) => rtrim(url('/'), '/') . $path, $paths);
+    }
+
+    /**
+     * Season pass pages (/passes/ikon), for the passes this season's data covers.
+     */
+    public static function passUrls(): array
+    {
+        return self::absolute(array_map(fn ($id) => '/passes/' . $id, array_keys(Passes::current()['passes'] ?? [])));
     }
 
     /**

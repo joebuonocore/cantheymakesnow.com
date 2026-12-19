@@ -78,6 +78,17 @@ description = "Default layout"
                         document.documentElement.setAttribute('data-country', country);
                     }
                 } catch (e) {}
+
+                // And the visitor's season pass (a product id), and whether they hid the pass prompt.
+                try {
+                    var pass = localStorage.getItem('ctms.pass');
+                    if (pass && /^[a-z0-9-]{1,60}$/.test(pass)) {
+                        document.documentElement.setAttribute('data-pass', pass);
+                    }
+                    if (localStorage.getItem('ctms.passPrompt') === 'hidden') {
+                        document.documentElement.setAttribute('data-pass-prompt', 'hidden');
+                    }
+                } catch (e) {}
             })();
         </script>
 

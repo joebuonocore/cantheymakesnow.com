@@ -1,0 +1,170 @@
+# Resort hub plan
+
+Saved 2026-12-18 from a discussion with Joe; nothing built yet. The work is split into releases that each go live on their own (see "Releases, in order"). Every release is planned in plan mode before it is built, previewed locally, and pushed only with Joe's OK.
+
+## The idea
+
+**Joe's ideas (2026-12-18):**
+
+- **A resort database** for the countries we cover (US and Canada so far), with as much detail as possible on each resort, including its history, curated from as many sources as possible.
+  - Current and past trail maps, so you can see how a resort has changed over the years.
+- **Topographic maps** showing elevation and terrain.
+- **Run and lift status**, like the Slopes iOS app has, even though Slopes isn't affiliated with every resort.
+- **Status alerts:** the newsletter or daily alerts could tell people when runs and lifts change status.
+- **Season passes, added by Joe**, so people can shop as informed as possible. This includes blackout dates, which the pass websites publish every year.
+
+**The principle: no silos.** The resort database is the hub. Each resort record stores the IDs it has in outside sources (Wikidata, OpenStreetMap and OpenSkiMap, Skimap.org, Liftie, the passes it's on), and every feature reads from that one record:
+
+- the maps;
+- run and lift status;
+- the alerts;
+- the newsletter;
+- the season stats and awards.
+
+None of this has to be done at once.
+
+## What we have today (2026-12-18)
+
+- **Resorts:** 312, US and Canada.
+  - Each has a name, slug, state or province, base and summit coordinates, base and summit elevation and a time zone.
+  - Each also has its forecast fields: snowmaking now, 24/48/72-hour snow, the 7-day forecast and the 10-day outlook.
+  - They are seeded from `plugins/albrightlabs/cantheymakesnow/updates/seeds/resorts.json`.
+- **Elevation checks** already use OpenStreetMap lifts and the USGS elevation service.
+- **Our own history:** the hourly forecast log, season stats and the snowmaking index; monthly awards start with January 2027 (see the stats-and-awards plan).
+- **Alerts:** powder and snowmaking alerts, per resort and by area.
+- **Newsletter:** planned in `docs/newsletter/plan.md`, not built.
+
+## 1. The resort database (the hub)
+
+- **Wikidata:** facts such as the year it opened and the owners. It's CC0, so it can be reused freely.
+- **Wikipedia:** history. Its text is CC BY-SA, so we summarize in our own words and link to it, never copying text.
+- **OpenStreetMap:** lifts and runs. Its license (ODbL) requires credit, and any data set we build from it has to be shared under the same terms.
+- **[Skimap.org](https://skimap.org/):** an archive of over 33,000 trail maps, including 11,546 for the US and 3,980 for Canada, going back more than 90 years. This is the "how a resort changed over the years" archive.
+  - The maps belong to the resorts and the artists, so we link to each resort's map history rather than host the images.
+  - To check: whether Skimap.org offers a data feed of its ski areas and their IDs.
+- **Curated across sources:** each fact keeps its source and the date we checked it.
+
+## 2. Topographic maps
+
+- **[OpenSkiMap](https://wiki.openstreetmap.org/wiki/OpenSkiMap):** built on OpenStreetMap. It has every run and lift as map lines with difficulty, and its data can be downloaded as GeoJSON.
+  - It inherits OpenStreetMap's ODbL terms (credit, and share-alike for any data set we build from it).
+  - Coverage and accuracy vary by region, because the data is community-contributed.
+- **Elevation data:** USGS for the US (3DEP, already used for elevation checks) and Natural Resources Canada for Canada.
+- **The result:** a terrain map of each resort with runs, lifts and elevations, showing the runs and lifts over shaded relief.
+
+## 3. Run and lift status
+
+- **Slopes:**
+  - [Slopes' list](https://blog.getslopes.com/live-lift-trail-status-new-feature-for-an-epic-season/) (updated Nov 15, 2025) shows live status for 60+ resorts in North America (plus one in Japan).
+  - Lift status is free; trail status needs Slopes Premium.
+  - Slopes doesn't say where the data comes from. It adds resorts a few at a time, because each "takes a few spins, runs, and weeks to test". That points to separate work for each resort, not one shared feed.
+- **[Liftie](https://liftie.info/about):** an open-source lift-status reader with a public API ([GitHub, original](https://github.com/FATMAP/liftie); a maintained fork is pirxpilot/liftie).
+  - It asks for the credit line "Lift status provided by Liftie", and a User-Agent header that names our app and a contact.
+  - Each resort is set up one by one, using either the resort's own JSON feed or its status page.
+- **Paid feeds** that cover full lift and trail status:
+  - the [OnTheSnow / Mountain News partner API](https://partner.docs.onthesnow.com/api-reference/resort-snowreport), with an API key;
+  - [The Weather Company's Snow and Ski Conditions API](https://developer.weather.com/docs/openapi/snow-and-ski-conditions-3-0);
+  - [SnoCountry](https://en.wikipedia.org/wiki/Snocountry), whose conditions feeds go to partners.
+- **Realistic path:** start with lift status through Liftie, plus the resorts that publish their own status data, and grow from there.
+
+### The decision that shapes this: free sources or a paid feed
+
+- **Free:** keeps coverage partial and the site non-commercial.
+- **Paid:** covers every resort, but would likely need ads or other money to cover it. That makes the site commercial, which changes our Open-Meteo terms: their paid plan, or a switch to MET Norway (see the international-and-outlook notes).
+- **When:** not needed now, but it must be decided before the lift-status release.
+
+## 4. Status alerts
+
+- **Alerts:** build on the alert system we already have, with new alert types such as "lifts at Killington opened" or "new terrain open after the storm".
+- **Newsletter:** its "Where to ski this weekend" section can use the same status data.
+
+## 5. Season passes
+
+Pass coverage so people can shop as informed as possible, and filter by pass. For example: "Ikon resorts that can make snow tonight". Pass lists are public, so this is easy and useful.
+
+- **Passes to cover (to confirm when planning the release):**
+  - Epic: Epic Pass, Epic Local, Epic Day Pass and Epic's regional passes;
+  - Ikon: Ikon Pass, Ikon Base and Ikon Session;
+  - Indy Pass;
+  - Mountain Collective;
+  - regional and reciprocal passes that matter in the US and Canada, such as the Power Pass and the Freedom Pass.
+- **For each pass product:**
+  - which resorts it covers;
+  - days included at each (unlimited or a number);
+  - **blackout dates for each resort, from the pass websites, every year**;
+  - reservation rules;
+  - price and the dates prices go up;
+  - who it's for (adult, child);
+  - a link to the official page;
+  - the date we checked.
+- **Yearly upkeep:** next season's passes go on sale in spring, and the blackout dates are published with them. Refresh then, and check again in the fall.
+
+## 6. Ideas that connect these to what only we have
+
+1. **Runs colored by snowmaking now.** We already forecast wet-bulb temperature at the base and summit. With each run's elevation we can show which runs are cold enough for snowmaking tonight. Nobody else can show that.
+2. **An opening-day record and predictor.**
+   - Status data tells us when each resort actually opens.
+   - Over seasons it pairs with our snowmaking hours, for example: "In years with this much cold by Dec 1, this resort opened around Dec 10".
+   - It feeds the awards.
+3. **Lift history:** when each lift went in, was replaced or was removed.
+   - Lift Blog keeps a database of US lifts, so it could be a partner or a link.
+   - This ties into the trail map archive as one timeline.
+4. **Lost ski areas.** Closed resorts get history pages of their own. NELSAP (the New England Lost Ski Areas Project) and DCSki are already on our outreach list, so working with them could earn links.
+5. **Snowmaking details per resort:** the share of terrain covered by snowmaking, and water sources, where resorts publish them. That explains why some resorts open first in cold snaps.
+6. **Season passes:** section 5.
+7. **Webcam links** on resort pages. Linking is fine; embedding needs the resort's permission.
+8. **"Suggest a correction"** on resort data: better data, and a start on community.
+
+## Releases, in order
+
+Each release goes live on its own and is useful without the ones after it. Later releases build on earlier ones where noted.
+
+| # | Release | What visitors get | Builds on |
+| --- | --- | --- | --- |
+| R1a | **Season passes, led by "your pass"** | The pass data (Epic, Ikon, Indy, Mountain Collective) and the 82 pass resorts we didn't track; /passes and a page per pass; on resort pages a line for the visitor's own pass, product chips and the full table folded away; "Best on your pass" on the home page and forecast boards; the trip planner limited to your pass, with blacked-out days marked | Nothing |
+| R1b | **Blackout calendars** | A season strip (Nov–Apr) for each product with blackout days shaded; a date picker on pass pages that fades resorts blacked out that day on the map and list; sort a pass's resorts by snow or snowmaking. Replaces "Check a date" | R1a |
+| R1c | **Pass finder** | On /passes: pick the resorts you ski (or near me) and see which products cover them, with days, blackouts and price; shareable link. Before 2027–28 sales open in spring | R1a |
+| R1d | **Weekly pass check** | A weekly job reads Ikon's, Indy's and Mountain Collective's published data; when nothing changed the "checked" date moves forward, when something did it emails Joe. Epic stays a manual check | R1a |
+| R2 | **Resort profiles (the hub)** | Facts from Wikidata (year opened, owners), a short history in our words with a Wikipedia link, a link to the resort's trail map history on Skimap.org, webcam links, and "Suggest a correction"; behind the scenes, each resort's IDs in outside sources | Nothing |
+| R3 | **Terrain maps** | Each resort's runs and lifts over shaded relief, with elevations (OpenSkiMap, USGS, Natural Resources Canada) | R2 (OpenSkiMap IDs) |
+| R4 | **Runs colored by snowmaking now** | Which runs are cold enough for snowmaking tonight, from our base and summit forecasts and each run's elevation | R3 |
+| R5 | **Lift status** | Live lift status through Liftie and resort feeds; the opening-day record starts | R2 (Liftie IDs); the free-or-paid decision |
+| R6 | **Status alerts** | Alerts when lifts open or new terrain opens | R5 and the alerts we have |
+| R7 | **Newsletter: where to ski** | The newsletter's weekend section uses status and passes | R5, R1 and the newsletter plan |
+| R8 | **Snowmaking details** | Snowmaking coverage and water sources per resort, where published | R2 |
+| R9 | **History timelines** | Lift history (with Lift Blog as a partner or link) and trail maps by year, as one timeline | R2 |
+| R10 | **Lost ski areas** | History pages for closed resorts, with NELSAP and DCSki | R2, R9 |
+| R11 | **Opening-day predictor** | "Likely to open around…" from our snowmaking hours and past opening days; ties into the awards | R5, plus a season of opening days |
+
+**R1 reworked (2026-12-18):** Joe found the first version of R1 (long tables of every pass, product and resort) not digestible or interactive enough. People arrive with their own question: where to ski on the pass they have, when they can't use it, and which pass to buy. So R1 now leads with the visitor's own pass, saved in the browser like °F/°C, and uses it to filter the live forecasts. The planned pass-family filter for lists and the map was replaced by this.
+
+**What "your pass" adds to later releases:**
+- **R5:** "lifts open on your pass".
+- **R6:** alerts limited to resorts on your pass. This needs the pass stored with the subscriber on the server, since "your pass" otherwise lives only in the browser.
+- **R7 and the newsletter:** a "where to ski this weekend" section tailored to the reader's pass, if the sign-up asks for it.
+
+**Why this order:**
+
+- **R1a** is useful on its own and worth having before the holiday blackouts (from Dec 26). **R1c** should be live before next season's passes go on sale in spring 2027.
+- **R2** is the hub that R3, R5 and R8 to R10 hang off.
+- **R3 and R4** bring our snowmaking data onto the mountain itself.
+- **R5 and R6** wait for the free-or-paid decision.
+- **R11** needs a season of opening days, so it comes last.
+
+## Open decisions for Joe
+
+1. Free sources or a paid feed for lift and run status (before R5).
+2. Which passes are in R1 beyond Epic, Ikon, Indy and Mountain Collective.
+3. Whether to approach Lift Blog, NELSAP and DCSki as partners (R9, R10).
+
+## Sources (checked 2026-12-18)
+
+- [Slopes: Live lift & trail status, supported resorts](https://blog.getslopes.com/live-lift-trail-status-new-feature-for-an-epic-season/)
+- [Liftie: About and API terms](https://liftie.info/about)
+- [Liftie on GitHub (original)](https://github.com/FATMAP/liftie)
+- [Skimap.org](https://skimap.org/)
+- [OpenSkiMap on the OpenStreetMap wiki](https://wiki.openstreetmap.org/wiki/OpenSkiMap)
+- [OpenStreetMap's license (ODbL)](https://wiki.openstreetmap.org/wiki/ODBL)
+- [OnTheSnow / Mountain News partner API: resort snow report](https://partner.docs.onthesnow.com/api-reference/resort-snowreport)
+- [The Weather Company: Snow and Ski Conditions API](https://developer.weather.com/docs/openapi/snow-and-ski-conditions-3-0)
+- [SnoCountry on Wikipedia](https://en.wikipedia.org/wiki/Snocountry)

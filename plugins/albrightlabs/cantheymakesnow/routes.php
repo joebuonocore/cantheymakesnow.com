@@ -119,6 +119,21 @@ Route::get('embed.js', function () {
     ]);
 });
 
+/**
+ * "Best on your pass": a product's resorts by new snow, then snowmaking,
+ * with blackout dates in the next week (PassPages::best). The visitor's
+ * pass lives in their browser, so the page asks for it here. Cached 10 minutes.
+ */
+Route::get('passes/best.json', function () {
+    $product = request()->query('product');
+    $product = is_string($product) && preg_match('/^[a-z0-9-]{1,60}$/', $product) ? $product : null;
+    $data = $product ? Cache::remember('pass-best:' . $product, 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($product)) : null;
+    if (!$data) {
+        return response()->json(['error' => 'not_found'], 404);
+    }
+    return response()->json($data, 200, ['Cache-Control' => 'public, max-age=600']);
+});
+
 Route::get('embed/{slug}.json', function ($slug) {
     $headers = ['Access-Control-Allow-Origin' => '*', 'Cache-Control' => 'public, max-age=900'];
     $resort = Resort::isEnabled()->where('slug', $slug)->first();

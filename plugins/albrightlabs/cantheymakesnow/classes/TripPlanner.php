@@ -34,12 +34,21 @@ class TripPlanner
      * ['state' => 'VT']. $dates: 'Y-m-d' strings.
      * Each result adds snowIn and smHours (summed over the chosen days),
      * days (those days only), best (the best day) and distanceMi.
+     *
+     * With $blackouts (a pass: slug => blackout ranges), only resorts on
+     * the pass count; a blacked-out day is marked (blackedOut) and left out
+     * of the sums and the best day; a resort blacked out on every chosen day
+     * is left out and added to $blackedOut instead.
      */
-    public static function rank(array $resorts, array $area, array $dates): array
+    public static function rank(array $resorts, array $area, array $dates, ?array $blackouts = null, ?array &$blackedOut = null): array
     {
         $results = [];
+        $blackedOut = [];
         foreach ($resorts as $resort) {
             if (empty($resort['fresh'])) {
+                continue;
+            }
+            if ($blackouts !== null && !array_key_exists($resort['slug'] ?? '', $blackouts)) {
                 continue;
             }
             $distance = null;
@@ -57,23 +66,33 @@ class TripPlanner
             if (!$days) {
                 continue;
             }
+            if ($blackouts !== null) {
+                $ranges = $blackouts[$resort['slug']];
+                $days = array_map(fn ($d) => $d + ['blackedOut' => (bool) array_filter($ranges, fn ($r) => $r[0] <= $d['date'] && $d['date'] <= $r[1])], $days);
+                if (!array_filter($days, fn ($d) => !$d['blackedOut'])) {
+                    $blackedOut[] = ['name' => $resort['name'], 'url' => $resort['url'], 'state' => $resort['state'], 'distanceMi' => $distance === null ? null : (int) round($distance)];
+                    continue;
+                }
+            }
+            $open = array_values(array_filter($days, fn ($d) => empty($d['blackedOut'])));
             $best = null;
-            foreach ($days as $day) {
+            foreach ($open as $day) {
                 if (($day['snowIn'] >= 0.1 || $day['smHours'] > 0) && (!$best || [$day['snowIn'], $day['smHours']] > [$best['snowIn'], $best['smHours']])) {
                     $best = $day;
                 }
             }
             $results[] = $resort + [
                 // Days past NOAA's snowfall amounts (about 3 days) have no total: summed as 0, flagged.
-                'snowIn' => round(array_sum(array_map(fn ($d) => (float) ($d['snowIn'] ?? 0), $days)), 1),
-                'snowPartial' => (bool) array_filter($days, fn ($d) => ($d['snowIn'] ?? null) === null),
-                'smHours' => array_sum(array_column($days, 'smHours')),
+                'snowIn' => round(array_sum(array_map(fn ($d) => (float) ($d['snowIn'] ?? 0), $open)), 1),
+                'snowPartial' => (bool) array_filter($open, fn ($d) => ($d['snowIn'] ?? null) === null),
+                'smHours' => array_sum(array_column($open, 'smHours')),
                 'days' => $days,
                 'best' => $best,
                 'distanceMi' => $distance === null ? null : (int) round($distance),
             ];
         }
         usort($results, fn ($a, $b) => [$b['snowIn'], $b['smHours'], $a['distanceMi'] ?? 0, $a['name']] <=> [$a['snowIn'], $a['smHours'], $b['distanceMi'] ?? 0, $b['name']]);
+        usort($blackedOut, fn ($a, $b) => [$a['distanceMi'] ?? 0, $a['name']] <=> [$b['distanceMi'] ?? 0, $b['name']]);
         return $results;
     }
 }

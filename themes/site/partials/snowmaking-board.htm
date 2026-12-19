@@ -5,6 +5,7 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
 {% set caCodes = Locations.countryCodes('CA') %}
 {% set counts = {both: board.rows|length, ca: board.rows|filter(r => r.state in caCodes)|length} %}
 {% set counts = counts|merge({us: counts.both - counts.ca}) %}
+{% partial 'pass-best' %}
 <section class="snow-board" aria-label="Resorts ranked by snowmaking hours">
     {% partial 'country-note' %}
     {% if board.rows|length %}

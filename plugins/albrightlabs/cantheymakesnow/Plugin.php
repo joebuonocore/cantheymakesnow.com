@@ -133,6 +133,8 @@ class Plugin extends PluginBase
                     ->sortBy('name')->values()->all(),
                 // Regions with an enabled resort (Resort::REGIONS), for the footer and directory.
                 'resortRegions' => fn () => Resort::activeRegions(),
+                // This season's pass products, grouped by pass, for the "your pass" pickers.
+                'passChoices' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::choices(),
             ],
             'filters' => [
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''
