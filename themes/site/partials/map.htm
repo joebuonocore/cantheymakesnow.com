@@ -2,7 +2,7 @@ description = "Interactive map: resorts and looked-up cities coloured by last kn
 ==
 {% set mode = mapMode == 'snow' ? 'snow' : 'tiers' %}
 <div id="map" class="screen__map-canvas" data-mode="{{ mode }}"{% if fitState %} data-fit-state="{{ fitState }}"{% endif %}{% if fitSlugs %} data-fit-slugs="{{ fitSlugs|join(',') }}"{% endif %}{% if inRange %} data-in-range="{{ inRange|join(',') }}"{% endif %}{% if numbered %} data-numbered{% endif %}{% if countryFilter %} data-country-filter{% endif %}{% if onlySlugs %} data-only-slugs="{{ onlySlugs|join(',') }}"{% endif %}{% if center %} data-center-lat="{{ center.lat }}" data-center-lng="{{ center.lon }}" data-center-radius="{{ center.radius }}" data-center-label="{{ center.place }}"{% endif %} aria-label="Map of resorts and recently checked places. Choose any spot to check it."></div>
-<script type="application/json" id="mapData">{{ mapPoints|json_encode|raw }}</script>
+<script type="application/json" id="mapData">{{ mapPoints|jsonScript|raw }}</script>
 
 <div class="map-panel">
     <div class="seg-toggle map-mode" role="group" aria-label="Map shows">

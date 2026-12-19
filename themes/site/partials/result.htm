@@ -70,15 +70,15 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
         {% if result.resort and result.resort.passSeason %}
             {# The visitor's own pass, filled in the browser (site.js renderPassLines) from this JSON. #}
             <p class="hero-answer__pass" data-pass-line hidden></p>
-            <script type="application/json" id="passAccess">{{ result.resort.passAccess|json_encode|raw }}</script>
+            <script type="application/json" id="passAccess">{{ result.resort.passAccess|jsonScript|raw }}</script>
         {% endif %}
         {% if result.resort.status ?? false %}
             {# Lift name => open, for colouring lifts on the terrain map (site.js). #}
-            <script type="application/json" id="liftStatus">{{ result.resort.status.map|json_encode|raw }}</script>
+            <script type="application/json" id="liftStatus">{{ result.resort.status.map|jsonScript|raw }}</script>
         {% endif %}
         {% if result.runSnowmaking ?? false %}
             {# Tonight's wet-bulb at two heights, for colouring runs on the terrain map (site.js). #}
-            <script type="application/json" id="runSnowmaking">{{ result.runSnowmaking|json_encode|raw }}</script>
+            <script type="application/json" id="runSnowmaking">{{ result.runSnowmaking|jsonScript|raw }}</script>
         {% endif %}
 
         <div class="hero-answer__actions">

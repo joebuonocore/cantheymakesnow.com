@@ -38,10 +38,14 @@ class ImportLostSkiAreas extends Command
         $slugs = [];
         $existing = DB::table(LostSkiAreas::TABLE)->pluck('slug', 'openskimap_id')->all();
         foreach ($areas as $id => $a) {
-            // Slugs stay put once given; new ones are the name, then the state when taken.
+            // Slugs stay put once given (except ones made before "/" counted as a word break, which
+            // the page redirects from); new ones are the name, then the state when taken.
             $slug = $existing[$id] ?? null;
+            if ($slug && $slug === Str::slug($a['name']) && $slug !== LostSkiAreas::slugFor($a['name'])) {
+                $slug = null;
+            }
             if (!$slug) {
-                $base = Str::slug($a['name']) ?: 'ski-area';
+                $base = LostSkiAreas::slugFor($a['name']) ?: 'ski-area';
                 $slug = $base;
                 for ($n = 2; in_array($slug, $slugs, true) || (in_array($slug, $existing, true) && array_search($slug, $existing, true) !== $id); $n++) {
                     $slug = $n === 2 ? $base . '-' . strtolower($a['state']) : "{$base}-{$n}";

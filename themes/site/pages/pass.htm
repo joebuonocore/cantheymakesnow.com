@@ -21,6 +21,12 @@ function onStart()
     foreach (['meta_title', 'meta_description'] as $key) {
         $this->page->{$key} = str_replace(['{pass}', '{season}'], [$data['pass']['name'], $data['season']], $this->page->{$key});
     }
+    // The visible breadcrumb, as data.
+    $this['jsonLd'] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Can They Make Snow?', 'item' => 'https://cantheymakesnow.com/'],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Season passes', 'item' => 'https://cantheymakesnow.com/passes'],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $data['pass']['name'], 'item' => $this['canonicalUrl']],
+    ]];
 }
 ?>
 ==
@@ -103,7 +109,7 @@ function onStart()
                     </label>
                 </div>
                 <p class="pass-tools__summary" data-pass-date-summary aria-live="polite" hidden></p>
-                <script type="application/json" id="passBlackouts">{{ p.blackoutMap|json_encode|raw }}</script>
+                <script type="application/json" id="passBlackouts">{{ p.blackoutMap|jsonScript|raw }}</script>
                 <table class="state-table pass-table" data-pass-table data-product="{{ p.selected }}" data-pass-name="{{ pass.name }}">
                     <colgroup><col><col class="c-days"><col class="c-dates"><col class="c-now"><col class="c-snow"></colgroup>
                     <thead>

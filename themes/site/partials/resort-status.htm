@@ -8,6 +8,14 @@ description = "Resort page: live lift and trail status (R5, LiftStatus via ctms:
             <span class="hub-tile__value">{{ s.liftsOpen }} <small>of {{ s.liftsTotal }}</small></span>
             <span class="open-meter" role="img" aria-label="{{ s.liftsOpen }} of {{ s.liftsTotal }} lifts open"><span style="width: {{ s.liftShare }}%;"></span></span>
         </div>
+        {% if not s.trailsTotal %}
+            {# Lifts-only feeds: the lifts running now beside the count, rather than an empty row. #}
+            {% set running = s.lifts|filter(l => l.s == 'open')|map(l => l.n) %}
+            <div class="hub-tile hub-tile--wide status-running">
+                <span class="hub-tile__label">Running now</span>
+                <span class="status-running__names">{{ running|length ? running|join(' · ') : 'No lifts are running right now.' }}</span>
+            </div>
+        {% endif %}
         {% if s.trailsTotal %}
             <div class="hub-tile">
                 <span class="hub-tile__label">Trails open</span>

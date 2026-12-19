@@ -31,7 +31,7 @@ meta_description = "A sourced timeline of machine-made snow: shaved-ice jumps in
             { '@type': 'ListItem', 'position': 2, 'name': 'History of snowmaking', 'item': 'https://cantheymakesnow.com/snowmaking-history' }
         ] }
     ]
-}|json_encode|raw }}</script>
+}|jsonScript|raw }}</script>
 {% endput %}
 {# cites([numbers]) -> superscript links to the source list. #}
 {% macro cites(numbers) %}{% for num in numbers %}<sup class="cite"><a href="#src-{{ num }}" aria-label="Source {{ num }}">{{ num }}</a></sup>{% endfor %}{% endmacro %}

@@ -408,36 +408,95 @@ class SiteTest extends PluginTestCase
         $row = fn ($id, $slug, $name, array $extra = []) => $extra + [
             'openskimap_id' => $id, 'slug' => $slug, 'name' => $name, 'state' => 'VT', 'locality' => 'Stowe', 'lat' => 44.5, 'lon' => -72.7,
             'skimap_id' => '123', 'websites' => json_encode(['https://www.nelsap.org/vt/old-hill.html']), 'lift_count' => 0, 'run_count' => 0,
-            'history' => null, 'created_at' => now(), 'updated_at' => now(),
+            'history' => null, 'terrain' => null, 'created_at' => now(), 'updated_at' => now(),
         ];
         \Illuminate\Support\Facades\DB::table($table)->insert([
             $row('a1', 'old-hill', 'Old Hill', ['history' => json_encode(['text' => 'Old Hill opened in 1938 with a rope tow and closed in 1971.', 'source' => 'https://en.wikipedia.org/wiki/Old_Hill'])]),
             $row('a2', 'tiny-tow', 'Tiny Tow'),
-            $row('a3', 'rocky-bowl', 'Rocky Bowl', ['state' => 'RI', 'locality' => null]),
+            $row('a3', 'big-hill', 'Big Hill (Upper Slopes)', ['lift_count' => 2, 'run_count' => 3, 'terrain' => json_encode(['runs' => [['n' => 'Run A', 'd' => 'easy', 'l' => [[[-72.7, 44.5, 400], [-72.71, 44.51, 300]]]]], 'lifts' => [['n' => 'Chair 1', 't' => 'chair_lift', 'l' => [[-72.7, 44.5, 300], [-72.71, 44.51, 450]]]]])]),
+            $row('a4', 'rocky-bowl', 'Rocky Bowl', ['state' => 'RI', 'locality' => null]),
         ]);
 
-        // The index: states with counts (Rhode Island has no open resort but still lists).
+        // The index: states with their own lists, every area page, and the states with only a few listed in place.
         $this->get('/lost-ski-areas')->assertStatus(200)->assertSee('Lost ski areas of the US and Canada')
-            ->assertSee('/lost-ski-areas/vermont', false)->assertSee('/lost-ski-areas/rhode-island', false);
-        // A state's list: a page only for the area with a history; the nearest open resort; the history sites.
+            ->assertSee('/lost-ski-areas/vermont"', false)
+            ->assertSee('/lost-ski-areas/vermont/old-hill', false)
+            ->assertSee('id="rhode-island"', false)->assertSee('Rocky Bowl')
+            ->assertSee('class="site-footer', false);
+        $this->get('/lost-ski-areas/rhode-island')->assertRedirect('/lost-ski-areas#rhode-island');
+        // A state's list: a page only for areas with a history or mapped terrain; the nearest open resort; the history sites.
         $this->get('/lost-ski-areas/vermont')->assertStatus(200)
             ->assertSee('Lost ski areas in Vermont')
+            ->assertSee('Skimap.org lists 3 closed ski areas in Vermont')
             ->assertSee('/lost-ski-areas/vermont/old-hill', false)
             ->assertDontSee('/lost-ski-areas/vermont/tiny-tow', false)
             ->assertSee(' mi</span>', false)
             ->assertSee('New England Lost Ski Areas Project')
             ->assertSee('https://skimap.org/skiareas/view/123', false);
+        // An area page: its history, the breadcrumb to the hub (not to itself), the footer, its breadcrumb data.
         $this->get('/lost-ski-areas/vermont/old-hill')->assertStatus(200)
             ->assertSee('Old Hill opened in 1938 with a rope tow and closed in 1971.')
-            ->assertSee('Open resorts nearby');
+            ->assertSee('/lost-ski-areas">Lost ski areas</a>', false)
+            ->assertSee('"@type":"BreadcrumbList"', false)
+            ->assertSee('Open resorts nearby')
+            ->assertSee('Other lost ski areas nearby')
+            ->assertSee('class="site-footer', false);
+        // A terrain page says what's mapped in the page itself; its title uses the first name and "Ski Area".
+        $this->get('/lost-ski-areas/vermont/big-hill')->assertStatus(200)
+            ->assertSee('<h1 class="page-title">Big Hill</h1>', false)
+            ->assertSee('Chair 1')
+            ->assertSee('1 beginner');
+        // Old slugs (from the whole name) move to the new ones.
+        $this->get('/lost-ski-areas/vermont/big-hill-upper-slopes')->assertRedirect('/lost-ski-areas/vermont/big-hill');
         $this->get('/lost-ski-areas/vermont/tiny-tow')->assertStatus(404);
         $this->get('/lost-ski-areas/narnia')->assertStatus(404);
-        // The state's resort page links its list; the sitemap has the lists and the pages, not the thin ones.
-        $this->get('/resorts/vermont')->assertSee('Lost ski areas in Vermont →', false);
+        // The state's resort page links its list and names its area pages.
+        $this->get('/resorts/vermont')->assertSee('Lost ski areas in Vermont →', false)->assertSee('/lost-ski-areas/vermont/old-hill', false);
         $sitemap = $this->get('/sitemap.xml')->getContent();
         $this->assertStringContainsString('/lost-ski-areas/vermont/old-hill</loc>', $sitemap);
-        $this->assertStringContainsString('/lost-ski-areas/rhode-island</loc>', $sitemap);
+        $this->assertStringContainsString('/lost-ski-areas/vermont</loc>', $sitemap);
+        $this->assertStringNotContainsString('rhode-island', $sitemap);
         $this->assertStringNotContainsString('tiny-tow', $sitemap);
+    }
+
+    public function testAlertSignupsDontRevealSubscribersOrFloodAnInbox()
+    {
+        foreach (range(1, 12) as $i) {
+            $this->resort("peak-{$i}", -72.78 + $i / 100);
+        }
+        $sent = 0;
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function () use (&$sent) {
+            $sent++;
+        });
+        $signup = fn (array $data) => $this->post('/resorts/peak-1', $data + ['email' => 'skier@example.test', 'snowmaking' => 1],
+            ['X-AJAX-HANDLER' => 'Alerts::onSubscribe', 'X-Requested-With' => 'XMLHttpRequest', 'REMOTE_ADDR' => '10.0.0.' . random_int(1, 250)]);
+
+        // A bot filling the hidden field gets the usual answer, and nothing happens.
+        $signup(['resort' => 'peak-1', 'website' => 'http://spam.example'])->assertJsonFragment(['ok' => true]);
+        $this->assertSame(0, Subscription::count());
+        // Arrays where text belongs don't break anything.
+        $signup(['resort' => ['peak-1'], 'email' => ['x']])->assertJsonFragment(['ok' => false]);
+        // An address with angle brackets or quotes is refused.
+        $signup(['resort' => 'peak-1', 'email' => '"a<b>"@example.test'])->assertJsonFragment(['ok' => false]);
+
+        // Already subscribed: the same answer as a new sign-up (no way to test who subscribes).
+        $first = $signup(['resort' => 'peak-1'])->json('message');
+        Subscription::query()->update(['confirmed_at' => now()]);
+        $this->assertSame($first, $signup(['resort' => 'peak-1'])->json('message'));
+
+        // Many sign-ups for one address: at most 6 emails an hour, at most 10 waiting to be confirmed.
+        foreach (range(2, 12) as $i) {
+            $signup(['resort' => "peak-{$i}"])->assertJsonFragment(['ok' => true]);
+        }
+        $this->assertLessThanOrEqual(6, $sent);
+        $this->assertLessThanOrEqual(10, Subscription::whereNull('confirmed_at')->count());
+
+        // Unconfirmed sign-ups go once their link has expired.
+        Subscription::whereNull('confirmed_at')->update(['created_at' => now()->subDays(9)]);
+        [$gone] = Subscription::prunePending();
+        $this->assertGreaterThan(0, $gone);
+        $this->assertSame(0, Subscription::whereNull('confirmed_at')->count());
+        $this->assertSame(1, Subscription::count(), 'The confirmed one stays');
     }
 
     public function testConfirmingNeedsAClickAndStartsOnlyThatAlert()
@@ -790,7 +849,10 @@ class SiteTest extends PluginTestCase
             $this->get('/resorts/hub-peak')->assertStatus(200)
                 ->assertSee('has no snowmaking: it relies on natural snow.', false)
                 ->assertSee('<span class="sm-coverage__value">None</span>', false)
-                ->assertSee('has no snowmaking and relies on natural snow, according to hubpeak.example.', false);
+                ->assertSee('has no snowmaking and relies on natural snow, according to hubpeak.example.', false)
+                // The first quick answer and the share title lead with it too.
+                ->assertSee('No. Hub-peak has no snowmaking; it relies on natural snow.', false)
+                ->assertSee('has no snowmaking (natural snow only)', false);
         } finally {
             \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(null);
         }

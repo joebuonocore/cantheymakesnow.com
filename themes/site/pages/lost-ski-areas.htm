@@ -1,7 +1,7 @@
 url = "/lost-ski-areas/:state?/:area?"
 layout = "default"
 title = "Lost ski areas"
-description = "Lost ski areas (R10, LostSkiAreas): the US and Canada index with a map (/lost-ski-areas), each state's or province's closed ski areas with the nearest open resort and its live answer (/lost-ski-areas/vermont), and a page for each area with a history or mapped runs and lifts (/lost-ski-areas/vermont/{area}). Unknown states and areas without a page are 404s."
+description = "Lost ski areas (R10, LostSkiAreas): the US and Canada index with a map, every state's count, the areas with pages and the areas of states with few (/lost-ski-areas); each state's closed ski areas with the nearest open resort and its live answer, for states with at least 3 (/lost-ski-areas/vermont; smaller states redirect to their part of the index); and a page for each area with a history or mapped runs and lifts (/lost-ski-areas/vermont/{area}). Old slugs redirect; other unknown URLs are 404s."
 meta_title = "Lost Ski Areas of the US and Canada | Can They Make Snow?"
 meta_description = "Closed ski areas across the US and Canada, state by state: where they were, what's left on the map, and the nearest resort still making snow today."
 ==
@@ -16,33 +16,53 @@ function onStart()
     if ($state && !$code) {
         return $this->notFound();
     }
+    $home = ['@type' => 'ListItem', 'position' => 1, 'name' => 'Can They Make Snow?', 'item' => 'https://cantheymakesnow.com/'];
+    $hub = ['@type' => 'ListItem', 'position' => 2, 'name' => 'Lost ski areas', 'item' => LostSkiAreas::url()];
     if ($slug) {
         $area = LostSkiAreas::area($code, $slug);
         if (!$area) {
+            // Slugs made before "/" counted as a word break move to the new ones.
+            if ($moved = LostSkiAreas::movedTo($code, $slug)) {
+                return \Redirect::to($moved, 301);
+            }
             return $this->notFound();
         }
         $this['area'] = $area;
-        $place = ($area['locality'] ? $area['locality'] . ', ' : '') . $area['stateName'];
-        $this->page->meta_title = "{$area['name']}: a Lost Ski Area in {$area['stateName']} | Can They Make Snow?";
+        $st = $area['state'];
+        $where = $area['locality'] ? "{$area['locality']}, {$st}" : $area['stateName'];
+        $this->page->meta_title = $area['history']
+            ? "{$area['displayName']} ({$where}): History of a Lost Ski Area | Can They Make Snow?"
+            : "{$area['displayName']} ({$where}): Old Runs and Lifts | Can They Make Snow?";
         $this->page->meta_description = $area['history']
             ? mb_strimwidth($area['history']['text'], 0, 155, '…')
-            : "{$area['name']} was a ski area near {$place}. See its old runs and lifts on the map, and the nearest resorts still making snow today.";
+            : "{$area['displayName']} was a ski area " . ($area['locality'] ? "near {$area['locality']}, " : 'in ') . "{$area['stateName']}. Its old lifts and runs as still mapped, and the nearest resorts making snow today.";
         $this['canonicalUrl'] = LostSkiAreas::url($code, $slug);
+        $this['jsonLd'] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+            $home, $hub,
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $area['stateName'], 'item' => $area['stateUrl']],
+            ['@type' => 'ListItem', 'position' => 4, 'name' => $area['displayName'], 'item' => $this['canonicalUrl']],
+        ]];
         return;
     }
     if ($code) {
         $list = LostSkiAreas::state($code);
         if (!$list) {
-            return $this->notFound();
+            // Too few areas for a page of their own: they're listed on the index.
+            $url = LostSkiAreas::stateUrlIfAny($code);
+            return $url ? \Redirect::to($url, 301) : $this->notFound();
         }
         $this['list'] = $list;
-        $this->page->meta_title = "Lost Ski Areas in {$list['name']} | Can They Make Snow?";
-        $this->page->meta_description = count($list['areas']) . " closed ski areas in {$list['name']}: where they were, links to their history and trail maps, and the nearest resort still making snow today.";
+        $this->page->meta_title = "Lost Ski Areas in {$list['name']}: " . count($list['areas']) . " Closed Ski Areas | Can They Make Snow?";
+        $this->page->meta_description = "Skimap.org lists " . count($list['areas']) . " closed ski areas in {$list['name']}. Where each one was, links to its history and old trail maps, and the nearest resort still making snow today.";
         $this['canonicalUrl'] = $list['url'];
+        $this['jsonLd'] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+            $home, $hub, ['@type' => 'ListItem', 'position' => 3, 'name' => $list['name'], 'item' => $list['url']],
+        ]];
         return;
     }
     $this['index'] = LostSkiAreas::index();
     $this['canonicalUrl'] = LostSkiAreas::url();
+    $this['jsonLd'] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [$home, $hub]];
 }
 
 function notFound()
@@ -52,17 +72,22 @@ function notFound()
 }
 ?>
 ==
+{% set hubUrl = 'lost-ski-areas'|page({}, false) %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page lost-page">
         {% if area %}
-            {# One area: its history, the old runs and lifts, and the open resorts nearby. #}
+            {# One area: its history, what's still mapped (as facts and on the map), and what's near it. #}
+            {% set f = area.facts %}
             <header class="lost-head">
-                <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ 'lost-ski-areas'|page }}">Lost ski areas</a> <span aria-hidden="true">›</span> <a href="{{ area.stateUrl }}">{{ area.stateName }}</a> <span aria-hidden="true">›</span> {{ area.name }}</nav>
-                <h1 class="page-title">{{ area.name }} <span class="lost-tag">Closed</span></h1>
-                <p class="prose">A lost ski area{% if area.locality %} near {{ area.locality }},{% else %} in{% endif %} {{ area.stateName }}.</p>
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ hubUrl }}">Lost ski areas</a> <span aria-hidden="true">›</span> <a href="{{ area.stateUrl }}">{{ area.stateName }}</a> <span aria-hidden="true">›</span> {{ area.displayName }}</nav>
+                <div class="lost-title">
+                    <h1 class="page-title">{{ area.displayName }}</h1>
+                    <span class="lost-tag">Closed</span>
+                </div>
+                <p class="prose">A lost ski area {% if area.locality %}near {{ area.locality }}, {% else %}in {% endif %}{{ area.stateName }}{% if area.name != area.displayName and area.name != area.displayName|replace({' Ski Area': ''}) %}, listed as {{ area.name }}{% endif %}.{% if f.verticalFt %} Its mapped lifts and runs span {{ f.verticalFt|number_format }} ft of vertical, from {{ f.bottom|number_format }} to {{ f.top|number_format }} ft.{% endif %}</p>
             </header>
-            {# Main column: the history, what's left on the map and the links; sidebar: open resorts nearby. #}
+            {# Main column: the history and what's left; sidebar: open resorts and other lost areas nearby. #}
             <div class="resort-layout lost-layout">
                 <div class="resort-layout__main">
                     <section class="resort-about">
@@ -71,16 +96,20 @@ function notFound()
                             <p class="resort-history">{{ area.history.text }} <a href="{{ area.history.source }}" target="_blank" rel="noopener" class="resort-history__source">Wikipedia{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
                         {% endif %}
                         <h2 class="section-title">What's left on the map</h2>
-                        {% if area.lifts or area.runs or area.verticalFt %}
-                            <div class="spec-strip">
-                                {% if area.runs %}<div class="spec"><span class="spec__value">{{ area.runs }}</span><span class="spec__label">{{ area.runs == 1 ? 'run' : 'runs' }} mapped</span></div>{% endif %}
-                                {% if area.lifts %}<div class="spec"><span class="spec__value">{{ area.lifts }}</span><span class="spec__label">{{ area.lifts == 1 ? 'lift' : 'lifts' }} mapped</span></div>{% endif %}
-                                {% if area.verticalFt %}<div class="spec"><span class="spec__value">{{ area.verticalFt|number_format }}<small> ft</small></span><span class="spec__label">lift vertical</span></div>{% endif %}
-                            </div>
+                        {% if area.lifts or area.runs %}
+                            <p class="lost-facts">
+                                OpenStreetMap still shows {{ area.lifts }} {{ area.lifts == 1 ? 'lift' : 'lifts' }}{% if f.liftTypes|length %} ({% for t, n in f.liftTypes %}{{ n }} {{ t }}{{ n == 1 ? '' : 's' }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}
+                                and {{ area.runs }} {{ area.runs == 1 ? 'run' : 'runs' }}{% if f.runsByRating|length %} ({% for r in f.runsByRating %}{{ r.n }} {{ r.label|lower }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}{% if f.top %}, between {{ f.bottom|number_format }} and {{ f.top|number_format }} ft{% endif %}.
+                            </p>
+                            {% if f.lifts|length %}
+                                <ul class="lost-lifts" role="list">
+                                    {% for l in f.lifts %}<li><strong>{{ l.name }}</strong>{% if l.type %} <span class="lost-muted">{{ l.type }}</span>{% endif %}</li>{% endfor %}
+                                </ul>
+                            {% endif %}
                         {% endif %}
-                        <div class="lost-map lost-map--wide" data-lost-map aria-label="Map of {{ area.name }}"></div>
-                        <script type="application/json" data-lost-pins>{{ [{n: area.name, lat: area.lat, lon: area.lon, u: null}]|json_encode|raw }}</script>
-                        {% if area.terrain %}<script type="application/json" data-lost-terrain>{{ area.terrain|json_encode|raw }}</script>{% endif %}
+                        <div class="lost-map lost-map--wide" data-lost-map aria-label="Map of {{ area.displayName }}"></div>
+                        <script type="application/json" data-lost-pins>{{ [{n: area.name, lat: area.lat, lon: area.lon, u: null}]|jsonScript|raw }}</script>
+                        {% if area.terrain %}<script type="application/json" data-lost-terrain>{{ area.terrain|jsonScript|raw }}</script>{% endif %}
                         {% if area.links|length %}
                             <p class="link-chips">{% for l in area.links %}<a class="link-chip" href="{{ l[1] }}" target="_blank" rel="noopener">{{ l[0] }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endfor %}</p>
                         {% endif %}
@@ -96,47 +125,56 @@ function notFound()
                             {% endfor %}
                         </ul>
                         <p class="resort-profile__source">YES or NO: whether it's cold enough to make snow there now.</p>
-                        <p class="resort-profile__source"><a href="{{ area.stateUrl }}">Every lost ski area in {{ area.stateName }} →</a></p>
                     </section>
+                    {% if area.nearbyLost|length %}
+                        <section class="resort-about">
+                            <h2 class="section-title">Other lost ski areas nearby</h2>
+                            <ul class="lost-nearby" role="list">
+                                {% for n in area.nearbyLost %}<li><a href="{{ n.url }}">{{ n.name }}</a> <span class="lost-muted">{{ n.state }} · {{ n.mi }} mi</span></li>{% endfor %}
+                            </ul>
+                            <p class="resort-profile__source"><a href="{{ area.stateUrl }}">Every lost ski area in {{ area.stateName }} →</a></p>
+                        </section>
+                    {% endif %}
                 </div>
             </div>
         {% elseif list %}
             {# A state's lost ski areas. #}
+            {% set n = list.areas|length %}
             <header class="lost-head">
-                <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ 'lost-ski-areas'|page }}">Lost ski areas</a> <span aria-hidden="true">›</span> {{ list.name }}</nav>
+                <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ hubUrl }}">Lost ski areas</a> <span aria-hidden="true">›</span> {{ list.name }}</nav>
                 <h1 class="page-title">Lost ski areas in {{ list.name }}</h1>
-                <p class="prose">{{ list.areas|length }} ski {{ list.areas|length == 1 ? 'area' : 'areas' }} in {{ list.name }} that have closed, with links to their history and old trail maps, and the nearest resort still running today.{% if list.resortsUrl %} For the ones still open, see <a href="{{ list.resortsUrl }}">{{ list.name }} ski resorts</a>.{% endif %}</p>
+                <p class="prose">Skimap.org lists {{ n }} closed ski areas in {{ list.name }}{% if list.historySites|length %}, and {{ list.historySites|join(' and ') }} {{ list.historySites|length == 1 ? 'documents' : 'document' }} many more{% endif %}. Here's where each one was, with links to its history and old trail maps, and the nearest resort still running today.{% if list.resortsUrl %} For the ones still open, see <a href="{{ list.resortsUrl }}">{{ list.name }} ski resorts</a>.{% endif %}</p>
             </header>
             <div class="lost-map lost-map--wide" data-lost-map aria-label="Map of lost ski areas in {{ list.name }}"></div>
-            <script type="application/json" data-lost-pins>{{ list.pins|json_encode|raw }}</script>
+            <script type="application/json" data-lost-pins>{{ list.pins|jsonScript|raw }}</script>
             <section class="snow-board lost-board">
-            <h2 class="section-title">All {{ list.areas|length }} lost ski {{ list.areas|length == 1 ? 'area' : 'areas' }} in {{ list.name }}</h2>
-            <p class="state-table__note">With the nearest resort still open and whether it can make snow now.</p>
+            <h2 class="section-title">All {{ n }} lost ski areas in {{ list.name }}</h2>
+            <p class="state-table__note">With the nearest resort still open and whether it can make snow now. Areas with a history or mapped runs and lifts link to a page of their own.</p>
             <div class="state-table__scroll">
                 <table class="state-table lost-table">
                     <thead><tr><th scope="col">Ski area</th><th scope="col">Nearest open resort</th><th scope="col">Now</th><th scope="col">History and maps</th></tr></thead>
                     <tbody>
                         {% for a in list.areas %}
                             <tr>
-                                <th scope="row">{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.locality %}<span class="lost-muted lost-place">{{ a.locality }}</span>{% endif %}</th>
-                                <td>{% if a.nearest %}<a href="{{ a.nearest.url }}">{{ a.nearest.name }}</a> <span class="lost-muted">{{ a.nearest.mi }} mi</span>{% endif %}</td>
-                                <td>{% if a.nearest and a.nearest.yes is not null %}<span class="state-table__answer" data-answer="{{ a.nearest.yes ? 'yes' : 'no' }}">{{ a.nearest.yes ? 'YES' : 'NO' }}</span>{% else %}<span class="state-table__stale">Not checked</span>{% endif %}</td>
+                                <th scope="row" class="lost-table__name">{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.locality %}<span class="lost-muted lost-place">{{ a.locality }}</span>{% endif %}</th>
+                                <td class="lost-table__nearest" data-label="Nearest open resort">{% if a.nearest %}<a href="{{ a.nearest.url }}">{{ a.nearest.name }}</a> <span class="lost-muted">{{ a.nearest.mi }} mi</span>{% endif %}</td>
+                                <td class="lost-table__now">{% if a.nearest and a.nearest.yes is not null %}<span class="state-table__answer" data-answer="{{ a.nearest.yes ? 'yes' : 'no' }}">{{ a.nearest.yes ? 'YES' : 'NO' }}</span>{% else %}<span class="state-table__stale">Not checked recently</span>{% endif %}</td>
                                 <td class="lost-links">{% for l in a.links %}<a href="{{ l[1] }}" target="_blank" rel="noopener">{{ l[0] }}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
                             </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
-            <p class="snow-board__meta">Closed ski areas from Skimap.org's list via OpenSkiMap. Areas with a history or mapped runs and lifts have a page of their own.</p>
+            <p class="snow-board__meta">Closed ski areas from Skimap.org's list via OpenSkiMap. <a href="{{ hubUrl }}">Lost ski areas in other states and provinces →</a></p>
             </section>
         {% else %}
-            {# Every state and province. #}
+            {# Every state and province; the areas with a page of their own; the states with only a few. #}
             <header class="lost-head">
                 <h1 class="page-title">Lost ski areas of the US and Canada</h1>
-                <p class="prose">Hundreds of small ski areas have closed since the 1930s, often for want of snow, money or a lift that could pass inspection. Here are {{ index.total|number_format }} of them, state by state, with links to their history and old trail maps and the nearest resort still making snow today.</p>
+                <p class="prose">Skimap.org lists {{ index.total|number_format }} ski areas in the US and Canada that have closed, many of them small hills that ran in the 1940s to the 1980s and gave up for want of snow, money or a lift that could pass inspection. Here they are state by state, with links to their history and old trail maps and the nearest resort still making snow today. {{ index.pageCount }} have a page of their own, with a short history or the runs and lifts still on the map.</p>
             </header>
             <div class="lost-map lost-map--wide" data-lost-map aria-label="Map of lost ski areas"></div>
-            <script type="application/json" data-lost-pins>{{ index.pins|json_encode|raw }}</script>
+            <script type="application/json" data-lost-pins>{{ index.pins|jsonScript|raw }}</script>
             {% for country, label in {US: 'United States', CA: 'Canada'} %}
                 {% set states = index.states|filter(s => s.country == country) %}
                 {% if states|length %}
@@ -146,8 +184,28 @@ function notFound()
                     </ul>
                 {% endif %}
             {% endfor %}
+            <section class="snow-board lost-board">
+                <h2 class="section-title">Lost ski areas with a page of their own</h2>
+                <dl class="lost-pages">
+                    {% for s in index.states|merge(index.small)|filter(s => s.pages|length)|sort((a, b) => a.name <=> b.name) %}
+                        <div><dt>{{ s.name }}</dt><dd>{% for p in s.pages %}<a href="{{ p.url }}">{{ p.name }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}</dd></div>
+                    {% endfor %}
+                </dl>
+            </section>
+            {% if index.small|length %}
+                <section class="snow-board lost-board">
+                    <h2 class="section-title">Other states and provinces</h2>
+                    <p class="state-table__note">Places where Skimap.org lists only one or two closed ski areas.</p>
+                    <dl class="lost-pages">
+                        {% for s in index.small %}
+                            <div id="{{ s.slug }}"><dt>{{ s.name }}</dt><dd>{% for a in s.areas %}{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.locality %} <span class="lost-muted">({{ a.locality }})</span>{% endif %}{{ loop.last ? '' : ' · ' }}{% endfor %}</dd></div>
+                        {% endfor %}
+                    </dl>
+                </section>
+            {% endif %}
             <p class="resort-profile__source">Closed ski areas from Skimap.org's list via OpenSkiMap; runs and lifts © OpenStreetMap contributors. Histories are summaries in our own words of each area's Wikipedia article.</p>
         {% endif %}
         </div>
     </section>
+    {% partial 'footer' %}
 </main>

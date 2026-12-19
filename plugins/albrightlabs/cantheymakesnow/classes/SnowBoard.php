@@ -286,7 +286,9 @@ class SnowBoard
      */
     public static function rankSnowmaking(array $rows): array
     {
-        $rows = array_values(array_filter($rows, fn ($row) => ($row['snowmaking']['hours'] ?? 0) > 0));
+        // Resorts that make no snow at all (natural snow only) aren't ranked for snowmaking.
+        $rows = array_values(array_filter($rows, fn ($row) => ($row['snowmaking']['hours'] ?? 0) > 0
+            && !(SnowmakingFacts::forSlug($row['slug'] ?? null)['none'] ?? false)));
         usort($rows, fn ($a, $b) => [$b['snowmaking']['hours'], $b['snowmaking']['greatHours'], $a['snowmaking']['coldestWetBulbC'] ?? 99, $a['name']]
             <=> [$a['snowmaking']['hours'], $a['snowmaking']['greatHours'], $b['snowmaking']['coldestWetBulbC'] ?? 99, $b['name']]);
         return $rows;

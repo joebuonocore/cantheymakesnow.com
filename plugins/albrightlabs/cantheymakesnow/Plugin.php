@@ -71,6 +71,8 @@ class Plugin extends PluginBase
         // Lost ski areas (R10): the closed ones, with any mapped runs and lifts.
         $schedule->command('ctms:import-lost-ski-areas')->monthlyOn(3, '6:40')->timezone('America/New_York')->withoutOverlapping(120)->runInBackground();
         // Mondays: have the pass websites changed their data (PassCheck)?
+        // Unconfirmed alert sign-ups are deleted once their link has expired.
+        $schedule->call(fn () => \AlbrightLabs\CanTheyMakeSnow\Models\Subscription::prunePending())->dailyAt('04:20')->timezone('America/New_York')->name('ctms:prune-pending')->withoutOverlapping();
         $schedule->command('ctms:check-passes')->weeklyOn(1, '9:15')->timezone('America/New_York');
     }
 
@@ -158,6 +160,7 @@ class Plugin extends PluginBase
                 'snowmakingFacts' => fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::forSlug((string) $slug),
                 // Lost ski areas (R10): a state's list, when it has any.
                 'lostSkiAreasUrl' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::stateUrlIfAny((string) $code),
+                'lostSkiAreaPages' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::statePages((string) $code),
             ],
             'filters' => [
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''
@@ -172,6 +175,12 @@ class Plugin extends PluginBase
                     : $both(fn ($u) => Units::snowRange($range['lo'], $range['hi'], $u)),
                 'speed' => fn ($mph) => $mph === null ? ''
                     : $both(fn ($u) => Units::speed($mph, $u)),
+                // Text from outside (lift names, a typed place) in Markdown emails: no URLs, and the
+                // characters that make links and images escaped, so it can't become a link or a picture.
+                'md' => fn ($text) => preg_replace('/([\\\\`\[\]!])/', '\\\\$1', trim(preg_replace('#\b(?:https?://|www\.)\S+#i', '', (string) $text))),
+                // JSON for <script> blocks: < > and & as \u escapes, so no value from outside (a name with
+                // "<!--" or "</script>") can end the block or change how the page parses.
+                'jsonScript' => fn ($value) => json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP),
             ],
         ];
     }

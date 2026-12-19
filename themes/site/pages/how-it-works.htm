@@ -5,6 +5,18 @@ description = "How the site works, start to finish: the snowmaking science, the 
 meta_title = "How It Works: Wet-Bulb Science, NOAA Data and the Code | Can They Make Snow?"
 meta_description = "Exactly how Can They Make Snow? works: why snowmaking depends on the wet-bulb temperature, the formula we use, where NOAA's forecasts come from, how base and summit are checked, and how the site is built."
 ==
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'AboutPage', 'name': 'How Can They Make Snow? works', 'url': 'https://cantheymakesnow.com/how-it-works', 'publisher': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' } },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'How it works', 'item': 'https://cantheymakesnow.com/how-it-works' }
+        ] }
+    ]
+}|jsonScript|raw }}</script>
+{% endput %}
 {% set sections = [
     ['short', 'The short version'],
     ['science', 'The science of snowmaking'],
@@ -35,7 +47,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                 <div class="prose how-body">
                     <section id="short">
                         <h2>The short version</h2>
-                        <p>For any US or Canadian ski resort or town, we take the National Weather Service's hourly forecast, work out the <strong>wet-bulb temperature</strong> for every hour, and check it against the point where snow guns can run. Resorts are checked at the base and the summit. The same forecast gives new snow for the next three days and a day-by-day outlook for the week. Every resort is refreshed about every two hours whether anyone is looking or not, so the rankings, maps and alerts stay current.</p>
+                        <p>For any US ski resort or town we take the National Weather Service's hourly forecast (for Canada, Open-Meteo's), work out the <strong>wet-bulb temperature</strong> for every hour, and check it against the point where snow guns can run. Resorts are checked at the base and the summit. The same forecast gives new snow for the next three days and a day-by-day outlook for the week. Every resort is refreshed about every two hours whether anyone is looking or not, so the rankings, maps and alerts stay current.</p>
                     </section>
 
                     <section id="science">

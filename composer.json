@@ -8,7 +8,8 @@
         "php": "^8.2",
         "october/rain": "^4.0",
         "laravel/framework": "^12.0",
-        "october/all": "^4.0"
+        "october/all": "^4.0",
+        "albrightlabs/mfa-plugin": "^1.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^8.5|^9.0",
@@ -49,10 +50,18 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "repositories": {
+        "mfa": {
+            "type": "vcs",
+            "url": "https://github.com/albrightlabs/mfa-plugin"
+        },
         "octobercms": {
             "type": "composer",
             "url": "https://gateway.octobercms.com",
-            "only": ["october/*", "*-plugin", "*-theme"]
+            "only": [
+                "october/*",
+                "*-plugin",
+                "*-theme"
+            ]
         }
     }
 }

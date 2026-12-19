@@ -22,7 +22,7 @@ meta_description = "Every ski resort we check, grouped by state: live answers to
             { '@type': 'ListItem', 'position': 2, 'name': 'Ski resorts', 'item': 'https://cantheymakesnow.com/resorts' }
         ] }
     ]
-}|json_encode|raw }}</script>
+}|jsonScript|raw }}</script>
 {% endput %}
 {% endif %}
 {% partial 'app' board=(statePage ? 'state' : 'directory') %}

@@ -30,7 +30,19 @@ class LiftieScrapeTest extends PluginTestCase
         $this->assertSame(['Breezeway' => 'open', 'Garfield' => 'closed'], array_column(LiftieScrape::parse('monarch-mountain', $html), 's', 'n'));
     }
 
-    public function testStatusWords()
+    public function testOutsideNamesAreCleanedAndEscapedForEmail()
+    {
+        $clean = LiftStatus::clean(['lifts' => [['n' => '<b>Summit</b> [Confirm](https://evil.example) ' . str_repeat('x', 200), 's' => 'open']], 'trails' => array_fill(0, 600, ['n' => 'Run', 's' => 'open'])]);
+        $this->assertStringNotContainsString('https://', $clean['lifts'][0]['n']);
+        $this->assertStringNotContainsString('<b>', $clean['lifts'][0]['n']);
+        $this->assertLessThanOrEqual(LiftStatus::MAX_NAME, mb_strlen($clean['lifts'][0]['n']));
+        $this->assertCount(LiftStatus::MAX_ITEMS, $clean['trails']);
+
+        $md = (new \AlbrightLabs\CanTheyMakeSnow\Plugin(app()))->registerMarkupTags()['filters']['md'];
+        $this->assertSame('\\[Go\\]( \\!\\[x\\](y) Chair_1 (Upper)', $md('[Go](https://evil.example) ![x](y) Chair_1 (Upper)'));
+    }
+
+        public function testStatusWords()
     {
         foreach (['Open' => 'open', 'green' => 'open', 'tick' => 'open', 'CLOSED' => 'closed', 'red' => 'closed', 'remove' => 'closed',
             'Wind Hold' => 'hold', 'Opening at 10' => 'scheduled', '9:00 am' => null, '' => null] as $raw => $ours) {

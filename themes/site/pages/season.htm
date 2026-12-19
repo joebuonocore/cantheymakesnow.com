@@ -2,8 +2,8 @@ url = "/season"
 layout = "default"
 title = "Snowmaking season"
 description = "The season at every resort: a daily snowmaking index (share of resorts that could make snow each day, SeasonHistory::index) and leaderboards (SeasonHistory::leaders), from the daily rollup of our hourly forecast log (ctms:rollup)."
-meta_title = "Snowmaking Season {season}: Daily Index and Leaderboards for US Ski Resorts | Can They Make Snow?"
-meta_description = "How many US and Canadian ski resorts could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA forecasts for {resorts} resorts."
+meta_title = "Snowmaking Season {season}: Daily Index and Resort Leaderboards | Can They Make Snow?"
+meta_description = "How many US and Canadian ski resorts could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA and Open-Meteo forecasts for {resorts} resorts."
 
 [Locations]
 ==
@@ -30,7 +30,7 @@ function onStart()
             { '@type': 'ListItem', 'position': 2, 'name': 'Snowmaking season', 'item': 'https://cantheymakesnow.com/season' }
         ] }
     ]
-}|json_encode|raw }}</script>
+}|jsonScript|raw }}</script>
 {% endput %}
 <main class="screen screen--page">
     <section class="screen__content page-width">

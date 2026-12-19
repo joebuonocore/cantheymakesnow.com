@@ -45,6 +45,14 @@ class SnowmakingFactsTest extends PluginTestCase
         }
     }
 
+    public function testResortsThatMakeNoSnowArentRankedForSnowmaking()
+    {
+        SnowmakingFacts::use(['resorts' => ['natural-hill' => ['none' => true, 'sources' => ['https://natural.example']]]]);
+        $row = fn ($slug, $hours) => ['slug' => $slug, 'name' => $slug, 'snowmaking' => ['hours' => $hours, 'greatHours' => 0, 'coldestWetBulbC' => -5]];
+        $ranked = \AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard::rankSnowmaking([$row('natural-hill', 48), $row('gun-hill', 20), $row('warm-hill', 0)]);
+        $this->assertSame(['gun-hill'], array_column($ranked, 'slug'));
+    }
+
     public function testFactsReadPlainly()
     {
         SnowmakingFacts::use(['checked' => '2026-12-19', 'resorts' => [

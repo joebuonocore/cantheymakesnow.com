@@ -30,3 +30,6 @@ nbproject
 
 # seo-loop: HTML views of the reports (regenerated from the .md)
 docs/seo/reports/*.html
+
+# Installed by Composer on deploy (albrightlabs/mfa-plugin), like vendor/.
+/plugins/albrightlabs/mfa

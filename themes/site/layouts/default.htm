@@ -167,7 +167,7 @@ description = "Default layout"
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#212529" />
 
-        {% if jsonLd %}<script type="application/ld+json">{{ jsonLd|json_encode|raw }}</script>{% endif %}
+        {% if jsonLd %}<script type="application/ld+json">{{ jsonLd|jsonScript|raw }}</script>{% endif %}
         {% placeholder head %}
 
         {% styles %}

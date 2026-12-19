@@ -731,7 +731,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .alerts-form__fine a { color: inherit; }
 
 .alerts-page { padding: 0; }
-.alerts-page__notice { padding: 0.5rem 0.75rem; border-left: 3px solid var(--answer-yes); background: var(--chart-night); }
+.alerts-page__notice { padding: 0.55rem 0.8rem; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--answer-yes) 14%, var(--surface)); }
 .alerts-page .section-title { margin-top: 1.25rem; font-size: 1rem; }
 .page-cols__aside > .section-title:first-child { margin-top: -0.18em; margin-bottom: 0.75rem; }
 .alerts-page__more { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
@@ -2139,3 +2139,48 @@ html.ios-app { scroll-padding-top: 60px; }
 .lost-head .crumbs { margin: 0 0 0.4rem; text-align: left; justify-content: flex-start; }
 .lost-head .prose { max-width: 72ch; }
 .lost-layout .lost-map { margin-top: 0.25rem; }
+
+/* Phones: each lost ski area stacks (name, then the nearest resort with its answer, then the links). */
+@media (max-width: 767.98px) {
+    .lost-table thead { display: none; }
+    .lost-table, .lost-table tbody { display: block; }
+    .lost-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--chart-grid); }
+    .lost-table tr:last-child { border-bottom: 0; }
+    .lost-table th, .lost-table td { display: block; padding: 0; border: 0; }
+    .lost-table__name { grid-column: 1 / -1; }
+    .lost-table__nearest { grid-column: 1; }
+    .lost-table__nearest::before { content: attr(data-label) ": "; color: var(--text-muted); }
+    .lost-table__now { grid-column: 2; text-align: right; }
+    .lost-links { grid-column: 1 / -1; }
+}
+
+/* --- Browser surfaces, themed: focus, selection, controls, scrollbars, underlines --- */
+:where(a, button, summary, select, input, textarea, [tabindex]):focus-visible { outline: 2px solid var(--answer-yes); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--brand) 32%, transparent); }
+:root { accent-color: var(--brand); scrollbar-color: color-mix(in srgb, var(--text-muted) 45%, transparent) transparent; }
+a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
+
+.status-running__names { font-size: 0.88rem; line-height: 1.5; }
+@media (min-width: 768px) {
+    .resort-status .hub-tiles:has(.status-running) { grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr); }
+}
+
+/* Lost ski area pages: the closed tag beside the title (not in it), the facts, every page by state. */
+.lost-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; }
+.lost-title .page-title { margin: 0; }
+.lost-title .lost-tag { margin-left: 0; }
+.lost-facts { margin: 0 0 0.6rem; max-width: 72ch; }
+.lost-lifts { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; list-style: none; margin: 0 0 0.9rem; padding: 0; font-size: 0.88rem; }
+.lost-pages { display: grid; gap: 0.45rem; margin: 0; font-size: 0.88rem; }
+.lost-pages > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.15rem 1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--chart-grid); scroll-margin-top: 1rem; }
+.lost-pages > div:last-child { border-bottom: 0; }
+.lost-pages dt { font-weight: 600; }
+.lost-pages dd { margin: 0; }
+@media (max-width: 575.98px) { .lost-pages > div { grid-template-columns: minmax(0, 1fr); } }
+
+.hero-brand__asof { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: var(--text-muted); }
+
+/* A heading with its info tip beside it (outside the heading). */
+.heading-tip { display: flex; align-items: flex-start; }
+.heading-tip > .info-tip { top: 0; margin-top: 0.28em; }
+.heading-tip > h1 + .info-tip { margin-top: 0.75em; }

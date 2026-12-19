@@ -5,6 +5,7 @@ use Cms\Classes\ComponentBase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus;
@@ -25,6 +26,12 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
 class Alerts extends ComponentBase
 {
     const RESEND_SECONDS = 600;
+
+    /** At most this many sign-up emails an hour to one address, however many resorts or areas. */
+    const MAILS_PER_ADDRESS_HOUR = 6;
+
+    /** Unconfirmed sign-ups an address can have at once. */
+    const MAX_PENDING = 10;
 
     public function componentDetails()
     {
@@ -71,18 +78,22 @@ class Alerts extends ComponentBase
     public function onSubscribe()
     {
         $data = [
-            'email' => trim((string) post('email')),
-            'resort' => (string) post('resort'),
+            'email' => trim(self::text('email')),
+            'resort' => self::text('resort'),
             'snowmaking' => (bool) post('snowmaking'),
-            'snowmaking_min_tier' => post('snowmaking_min_tier', 'marginal'),
+            'snowmaking_min_tier' => self::text('snowmaking_min_tier') ?: 'marginal',
             'powder' => (bool) post('powder'),
             'powder_threshold_in' => (int) post('powder_threshold_in', 6),
             'lifts' => (bool) post('lifts'),
             'units' => post('units') === 'c' ? 'c' : 'f',
         ];
 
+        // The hidden "website" field is only ever filled in by bots: say the usual thing, do nothing.
+        if (self::text('website') !== '') {
+            return $this->reply(true, 'Almost done. Check your inbox for a link to confirm.');
+        }
         $validator = Validator::make($data, [
-            'email' => 'required|email|max:254',
+            'email' => 'required|email|max:254|not_regex:/["<>]/',
             'resort' => 'required',
             'snowmaking_min_tier' => 'in:' . implode(',', Subscription::SNOWMAKING_TIERS),
             'powder_threshold_in' => 'in:' . implode(',', Subscription::POWDER_THRESHOLDS),
@@ -124,10 +135,13 @@ class Alerts extends ComponentBase
             if (!$sent) {
                 return $this->reply(false, "We couldn't send email just now. Please try again in a few minutes.");
             }
-            return $this->reply(true, "You're already getting alerts for {$resort->name}. We've emailed a link to change them. {$inbox}");
+            return $this->reply(true, "Almost done. {$inbox}");
         }
 
-        $subscription->fill(array_intersect_key($data, array_flip(['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts'])));
+        if (!$subscription->exists && $subscriber->subscriptions()->whereNull('confirmed_at')->count() >= self::MAX_PENDING) {
+            return $this->reply(true, "Almost done. {$inbox}");
+        }
+                $subscription->fill(array_intersect_key($data, array_flip(['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts'])));
         $subscription->confirmed_at = null;
         $subscription->save();
 
@@ -152,14 +166,17 @@ class Alerts extends ComponentBase
     public function onSubscribeArea()
     {
         $data = [
-            'email' => trim((string) post('email')),
-            'place' => trim((string) post('place')),
+            'email' => trim(self::text('email')),
+            'place' => trim(self::text('place')),
             'area_radius_mi' => (int) post('radius', 200),
             'powder_threshold_in' => (int) post('powder_threshold_in', 6),
             'units' => post('units') === 'c' ? 'c' : 'f',
         ];
+        if (self::text('website') !== '') {
+            return $this->reply(true, 'Almost done. Check your inbox for a link to confirm.');
+        }
         $validator = Validator::make($data, [
-            'email' => 'required|email|max:254',
+            'email' => 'required|email|max:254|not_regex:/["<>]/',
             'place' => 'max:120',
             'area_radius_mi' => 'in:' . implode(',', Subscription::RADII),
             'powder_threshold_in' => 'in:' . implode(',', Subscription::POWDER_THRESHOLDS),
@@ -205,12 +222,13 @@ class Alerts extends ComponentBase
             if (!$sent) {
                 return $this->reply(false, "We couldn't send email just now. Please try again in a few minutes.");
             }
-            return $this->reply(true, $active
-                ? "You already have alerts near {$area['label']}. We've emailed a link to change them. {$inbox}"
-                : 'You can have up to ' . Subscription::MAX_AREAS . " areas. We've emailed a link to manage them. {$inbox}");
+            return $this->reply(true, "Almost done. {$inbox}");
         }
 
-        $subscription = $subscription ?: new Subscription();
+        if (!$subscription && $subscriber->subscriptions()->whereNull('confirmed_at')->count() >= self::MAX_PENDING) {
+            return $this->reply(true, "Almost done. {$inbox}");
+        }
+                $subscription = $subscription ?: new Subscription();
         $subscription->subscriber_id = $subscriber->id;
         $subscription->resort_id = null;
         $subscription->area_label = $area['label'];
@@ -221,7 +239,7 @@ class Alerts extends ComponentBase
         $subscription->powder = true;
         $subscription->powder_threshold_in = $data['powder_threshold_in'];
         // Only resorts on the visitor's saved passes, when they ask for that (sent from the browser).
-        $passes = Passes::parseProducts(post('passes'));
+        $passes = Passes::parseProducts(self::text('passes'));
         $subscription->passes = $passes ? implode(',', $passes) : null;
         $subscription->confirmed_at = null;
         $subscription->save();
@@ -310,7 +328,7 @@ class Alerts extends ComponentBase
 
     protected function subscriberFromPost(): Subscriber
     {
-        $subscriber = Subscriber::findByToken(post('token'));
+        $subscriber = Subscriber::findByToken(self::text('token'));
         if (!$subscriber) {
             throw new \ApplicationException('That link is no longer valid.');
         }
@@ -346,6 +364,10 @@ class Alerts extends ComponentBase
         if (!Cache::add($cacheKey, 1, self::RESEND_SECONDS)) {
             return true;
         }
+        // One inbox can't be flooded with confirmations from many sign-ups; past the limit, quietly skip.
+        if (!RateLimiter::attempt('ctms:mailto:' . sha1(strtolower($subscriber->email)), self::MAILS_PER_ADDRESS_HOUR, fn () => true, 3600)) {
+            return true;
+        }
         try {
             Mail::send($view, $vars + ['manageUrl' => $subscriber->manageUrl()], function ($message) use ($subscriber) {
                 $message->to($subscriber->email);
@@ -358,7 +380,14 @@ class Alerts extends ComponentBase
         return true;
     }
 
-    protected function reply(bool $ok, string $message): array
+    /** A posted value as a string ('' when missing or not a string, e.g. an array). */
+    protected static function text(string $key): string
+    {
+        $value = post($key);
+        return is_string($value) || is_numeric($value) ? (string) $value : '';
+    }
+
+        protected function reply(bool $ok, string $message): array
     {
         return ['ok' => $ok, 'message' => $message];
     }

@@ -60,7 +60,10 @@ description = "A state's page (/resorts/vermont), or several states together (/r
         </table>
     </div>
     {% set lostUrl = lostSkiAreasUrl(state.code) %}
-    {% if lostUrl %}<p class="snow-board__meta"><a href="{{ lostUrl }}">Lost ski areas in {{ state.name }} →</a></p>{% endif %}
+    {% if lostUrl %}
+        {% set lostPages = lostSkiAreaPages(state.code) %}
+        <p class="snow-board__meta"><a href="{{ lostUrl }}">Lost ski areas in {{ state.name }} →</a>{% if lostPages|length %} Including {% for p in lostPages|slice(0, 6) %}<a href="{{ p.url }}">{{ p.name }}</a>{{ loop.last ? '' : ', ' }}{% endfor %}{% if lostPages|length > 6 %} and more{% endif %}.{% endif %}</p>
+    {% endif %}
 
     </section>
     {% endfor %}
@@ -88,6 +91,6 @@ description = "A state's page (/resorts/vermont), or several states together (/r
         <a href="{{ 'snow-forecast'|page }}">Where it's snowing</a> ·
         <a href="{{ 'snowmaking-forecast'|page }}">Where they can make snow</a> ·
         <a href="{{ 'resorts'|page }}">All ski resorts by state</a> ·
-        <a href="{{ 'lost-ski-areas'|page }}">Lost ski areas</a>
+        <a href="{{ 'lost-ski-areas'|page({}, false) }}">Lost ski areas</a>
     </p>
 </div>

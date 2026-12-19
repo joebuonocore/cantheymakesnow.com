@@ -3,10 +3,10 @@ layout = "albrightlabs.cantheymakesnow::mail.layout-ctms"
 description = "Snowmaking, powder and lift alerts for a subscriber's resorts (one email per hourly check)"
 ==
 {% for item in items %}
-### {{ item.resort }}
+### {{ item.resort|md }}
 
 {% for line in item.lines %}
-- {{ line }}
+- {{ line|md }}
 {% endfor %}
 
 [See the full forecast →]({{ item.url }})

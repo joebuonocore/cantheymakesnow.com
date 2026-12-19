@@ -39,7 +39,7 @@ class PassCheck
     /** Fetch a pass's published data and boil it down. Throws when it can't. */
     public static function fetch(string $passId, string $season): array
     {
-        $response = Http::withHeaders(['User-Agent' => self::USER_AGENT])->timeout(self::TIMEOUT)->get(self::SOURCES[$passId]);
+        $response = LiftStatus::http(['User-Agent' => self::USER_AGENT])->get(self::SOURCES[$passId]);
         if (!$response->successful()) {
             throw new \RuntimeException("HTTP {$response->status()} from " . parse_url(self::SOURCES[$passId], PHP_URL_HOST));
         }

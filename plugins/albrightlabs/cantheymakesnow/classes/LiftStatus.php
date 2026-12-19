@@ -26,6 +26,9 @@ class LiftStatus
     const OPENINGS = 'albrightlabs_cantheymakesnow_resort_openings';
     const TIMEOUT = 20;
     const STALE_HOURS = 6;
+    const MAX_NAME = 80;
+    const MAX_ITEMS = 500;
+    const MAX_BYTES = 8 * 1024 * 1024;
 
     /** The credit line's ending: "From Mammoth Mountain's own status feed (via MtnPowder)." */
     const SOURCE_NAMES = [
@@ -45,6 +48,33 @@ class LiftStatus
 
     /** Fetch one resort's status: ['lifts' => [...], 'trails' => [...], 'reportedAt' => ?Carbon]. */
     public static function fetch(array $source): array
+    {
+        return self::clean(self::read($source));
+    }
+
+    /**
+     * Names from outside feeds and pages, made safe to show and email: no tags or links,
+     * whitespace collapsed, at most MAX_NAME characters; at most MAX_ITEMS lifts and trails.
+     */
+    public static function clean(array $status): array
+    {
+        foreach (['lifts', 'trails'] as $list) {
+            $items = array_slice(array_values((array) ($status[$list] ?? [])), 0, self::MAX_ITEMS);
+            foreach ($items as &$item) {
+                foreach (['n', 'a'] as $key) {
+                    if (isset($item[$key]) && is_string($item[$key])) {
+                        $name = preg_replace('#\b(?:https?://|www\.)\S+#i', '', strip_tags($item[$key]));
+                        $item[$key] = mb_substr(trim(preg_replace('/\s+/u', ' ', $name)), 0, self::MAX_NAME);
+                    }
+                }
+            }
+            unset($item);
+            $status[$list] = $items;
+        }
+        return $status;
+    }
+
+    protected static function read(array $source): array
     {
         return match ($source['source']) {
             'mtnpowder' => self::mtnpowder(array_map(fn ($id) => self::json("https://mtnpowder.com/feed?resortId={$id}"), (array) $source['id'])),
@@ -77,31 +107,57 @@ class LiftStatus
         };
     }
 
+    /**
+     * Requests to outside feeds and pages: short timeouts, at most 3 redirects and only to
+     * https (never to plain http or an internal address by way of a redirect), and at most
+     * MAX_BYTES of body.
+     */
+    public static function http(array $headers = []): \Illuminate\Http\Client\PendingRequest
+    {
+        return Http::withHeaders($headers + ['User-Agent' => NoaaClient::USER_AGENT])
+            ->connectTimeout(5)
+            ->timeout(self::TIMEOUT)
+            ->withOptions([
+                'allow_redirects' => ['max' => 3, 'protocols' => ['https']],
+                'curl' => [CURLOPT_MAXFILESIZE_LARGE => self::MAX_BYTES],
+            ]);
+    }
+
+    protected static function checkSize(\Illuminate\Http\Client\Response $response, string $url): void
+    {
+        if (strlen($response->body()) > self::MAX_BYTES) {
+            throw new \RuntimeException('Response too large from ' . parse_url($url, PHP_URL_HOST));
+        }
+    }
+
     /** A page or feed as text. */
     protected static function text(string $url): string
     {
-        $response = Http::withHeaders(['User-Agent' => NoaaClient::USER_AGENT])->timeout(self::TIMEOUT)->get($url);
+        $response = self::http()->get($url);
         if (!$response->successful()) {
             throw new \RuntimeException("HTTP {$response->status()} from " . parse_url($url, PHP_URL_HOST));
         }
+        self::checkSize($response, $url);
         return $response->body();
     }
 
     protected static function postJson(string $url, array $body): array
     {
-        $response = Http::withHeaders(['User-Agent' => NoaaClient::USER_AGENT, 'Accept' => 'application/json'])->timeout(self::TIMEOUT)->post($url, $body);
+        $response = self::http(['Accept' => 'application/json'])->post($url, $body);
         if (!$response->successful() || !is_array($response->json())) {
             throw new \RuntimeException("HTTP {$response->status()} from " . parse_url($url, PHP_URL_HOST));
         }
+        self::checkSize($response, $url);
         return $response->json();
     }
 
     protected static function json(string $url): array
     {
-        $response = Http::withHeaders(['User-Agent' => NoaaClient::USER_AGENT, 'Accept' => 'application/json'])->timeout(self::TIMEOUT)->get($url);
+        $response = self::http(['Accept' => 'application/json'])->get($url);
         if (!$response->successful()) {
             throw new \RuntimeException("HTTP {$response->status()} from " . parse_url($url, PHP_URL_HOST));
         }
+        self::checkSize($response, $url);
         $json = $response->json();
         if (!is_array($json)) {
             throw new \RuntimeException('Not JSON from ' . parse_url($url, PHP_URL_HOST));

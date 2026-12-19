@@ -33,7 +33,11 @@ class AreaResolver
             }
         }
 
-        // NOAA names the nearest town for free, and confirms the point is in the US.
+        // NOAA names the nearest town for free, and confirms the point is in the US. Any coordinates
+        // can be sent here, so it's throttled like the forecast lookups.
+        if (!Throttle::attempt('lookup')) {
+            return ['error' => SnowReport::errorMessage('rate_limited')];
+        }
         $points = (new NoaaClient())->points(round($lat, 2), round($lon, 2));
         if (!$points['ok'] && $points['error'] === 'not_found' && SnowReport::inCanadaBox($lat, $lon)) {
             return ['label' => mb_substr($place ?: 'your location', 0, 120), 'lat' => round($lat, 2), 'lon' => round($lon, 2)];

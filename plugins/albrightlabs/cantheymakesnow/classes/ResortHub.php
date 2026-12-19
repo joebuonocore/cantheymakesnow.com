@@ -42,6 +42,23 @@ class ResortHub
     }
 
     /** Great-circle distance in km. */
+    /**
+     * Official-website links come from OpenStreetMap and Wikidata, which anyone can edit. A new
+     * link on the same site replaces the old one; one on a different site waits (the old one stays)
+     * until it's approved with a "website" override in data/resort-ids.json. Returns [url, held].
+     */
+    public static function reviewWebsite(?string $old, ?string $new, ?string $approved = null): array
+    {
+        if ($approved) {
+            return [$approved, false];
+        }
+        $host = fn (?string $url) => $url ? preg_replace('/^www\./', '', strtolower((string) parse_url($url, PHP_URL_HOST))) : null;
+        if (!$new || !$old || $host($old) === $host($new)) {
+            return [$new ?? $old, false];
+        }
+        return [$old, true];
+    }
+
     public static function km(float $lat1, float $lon1, float $lat2, float $lon2): float
     {
         $r = 6371.0;
@@ -252,7 +269,7 @@ class ResortHub
         if (!empty($ids['skimap'])) {
             $links[] = ['Trail maps through the years', 'https://skimap.org/skiareas/view/' . rawurlencode($ids['skimap'])];
         }
-        if (!empty($wd['wikipedia'])) {
+        if (!empty($wd['wikipedia']) && preg_match('#^https://#', $wd['wikipedia'])) {
             $links[] = ['Wikipedia', $wd['wikipedia']];
         }
         if (!$facts && !$links && !$trails && !$lifts) {

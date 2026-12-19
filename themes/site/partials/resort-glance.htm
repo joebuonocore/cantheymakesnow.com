@@ -27,6 +27,6 @@ description = "Resort page sidebar: the resort at a glance (R2): open lifts and 
     {# The resort's own webcam page first; the history already links its Wikipedia article. #}
     {% set links = (r.webcams ? [['Webcams', r.webcams]] : [])|merge(p.links|filter(l => not (r.history and l[0] == 'Wikipedia'))) %}
     {% if links|length %}
-        <p class="link-chips">{% for l in links %}<a class="link-chip" href="{{ l[1] }}" target="_blank" rel="noopener">{{ l[0] }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endfor %}</p>
+        <p class="link-chips">{% for l in links %}<a class="link-chip" href="{{ l[1] }}" target="_blank" rel="{{ l[0] == 'Official website' ? 'noopener nofollow ugc' : 'noopener' }}">{{ l[0] }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endfor %}</p>
     {% endif %}
 </section>

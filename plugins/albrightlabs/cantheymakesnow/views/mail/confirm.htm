@@ -2,7 +2,7 @@ subject = "Confirm your alerts for {{ resort }}"
 layout = "albrightlabs.cantheymakesnow::mail.layout-ctms"
 description = "Double opt-in link for a new resort alert subscription"
 ==
-Please confirm that you'd like email alerts for **{{ resort }}**: {{ what }}.
+Please confirm that you'd like email alerts for **{{ resort|md }}**: {{ what|md }}.
 
 {% partial 'button' url=confirmUrl body %}
     Confirm alerts

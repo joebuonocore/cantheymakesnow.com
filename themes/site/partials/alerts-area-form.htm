@@ -25,11 +25,13 @@ description = "Area powder alert signup: any resort within a distance of a town,
     <label class="alerts-option alerts-area-form__passes" hidden>
         <input type="checkbox" name="on_passes" class="form-check-input"> Only resorts on my <span data-area-pass-names>passes</span>
     </label>
-    <script type="application/json" data-pass-names>{{ passChoices()|map(p => p.products)|reduce((all, ps) => all|merge(ps), [])|map(p => [p.id, p.name])|json_encode|raw }}</script>
+    <script type="application/json" data-pass-names>{{ passChoices()|map(p => p.products)|reduce((all, ps) => all|merge(ps), [])|map(p => [p.id, p.name])|jsonScript|raw }}</script>
     <div class="alerts-form__row">
         <input type="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" aria-label="Email address" value="{{ email }}" required>
         <button type="submit" class="btn btn-primary">Get alerts</button>
     </div>
     <p class="alerts-form__message" role="status" hidden></p>
     <p class="alerts-form__fine">We'll email a link to confirm. One email per storm, never overnight; unsubscribe anytime. We keep the place you pick rounded to about a mile. <a href="/privacy">Privacy</a></p>
+    {# Hidden from people; bots fill it in (Alerts ignores those sign-ups). #}
+    <span class="correction-form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
 </form>

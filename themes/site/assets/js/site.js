@@ -2019,6 +2019,7 @@
                     radius: form.elements.radius.value,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
                     passes: form.elements.on_passes && form.elements.on_passes.checked ? myPasses().join(',') : '',
+                    website: form.elements.website ? form.elements.website.value : '',
                     units: units()
                 } : {
                     resort: form.getAttribute('data-resort'),
@@ -2028,6 +2029,7 @@
                     powder: form.elements.powder.checked ? 1 : 0,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
                     lifts: form.elements.lifts && form.elements.lifts.checked ? 1 : 0,
+                    website: form.elements.website ? form.elements.website.value : '',
                     units: units()
                 },
                 successFunc: function (el, context, data) {
@@ -2811,6 +2813,12 @@
                     }
                     if (pins.length > 1 || terrainData) {
                         map.fitBounds(bounds, 24);
+                        // A single short run shouldn't fill the map: stop at about street level.
+                        google.maps.event.addListenerOnce(map, 'idle', function () {
+                            if (map.getZoom() > 15) {
+                                map.setZoom(15);
+                            }
+                        });
                     }
                 })
                 .catch(function (e) {

@@ -24,16 +24,21 @@ class ImportSkiAreas extends Command
 
     protected $description = 'Match resorts to OpenSkiMap ski areas and Wikidata, and save their profile facts';
 
+    /** data/resort-ids.json: per-resort overrides (an OpenSkiMap ski area, an approved website, a status feed). */
+    protected array $overrides = [];
+
     public function handle()
     {
+        $this->overrides = json_decode((string) @file_get_contents(dirname(__DIR__) . '/data/resort-ids.json'), true) ?: [];
         $today = Carbon::now()->toDateString();
         if ($this->option('wikidata-only')) {
             $this->wikidata(Resort::isEnabled()->get(), $today);
+            $this->reportHeldWebsites();
             return 0;
         }
         $areas = $this->skiAreas();
         $this->info(count($areas) . ' US and Canadian downhill ski areas in OpenSkiMap');
-        $overrides = json_decode((string) @file_get_contents(dirname(__DIR__) . '/data/resort-ids.json'), true) ?: [];
+        $overrides = $this->overrides;
         $byId = array_column($areas, null, 'id');
 
         $resorts = Resort::isEnabled()->get();
@@ -50,6 +55,7 @@ class ImportSkiAreas extends Command
             }
             $ids = array_diff_key((array) $resort->ids, array_flip(['openskimap', 'skimap', 'osm']));
             $profile = (array) $resort->profile;
+            $oldWebsite = $profile['website'] ?? null;
             unset($profile['skiArea'], $profile['stats'], $profile['website']);
             // Wikidata facts and when we last searched stay until the Wikidata step redoes them.
             if ($area) {
@@ -58,7 +64,10 @@ class ImportSkiAreas extends Command
                 $ids = $facts['ids'] + $ids;
                 $profile['skiArea'] = ['id' => $area['id'], 'name' => $area['name'], 'km' => $area['km'], 'checked' => $today];
                 $profile['stats'] = $facts['stats'];
-                $profile['website'] = $facts['website'];
+                [$profile['website'], $held] = ResortHub::reviewWebsite($oldWebsite, $facts['website'], $overrides[$resort->slug]['website'] ?? null);
+                if ($held) {
+                    $this->heldWebsites[] = "{$resort->name}: OpenStreetMap now says {$facts['website']} (showing {$oldWebsite})";
+                }
                 if ($this->option('dry-run') || $this->getOutput()->isVerbose()) {
                     $this->line(sprintf('%-40s → %s (%s km, names %s)', $resort->name, $area['name'], $area['km'] ?? 'override', $area['similarity'] ?? '-'));
                 }
@@ -66,7 +75,7 @@ class ImportSkiAreas extends Command
                 $unmatched[] = "{$resort->name} ({$resort->state})";
             }
             // Overrides for other sources (mtnpowder and the like) always win.
-            $ids = array_merge($ids, array_filter((array) ($overrides[$resort->slug] ?? []), fn ($v, $k) => $k !== 'openskimap' && $v, ARRAY_FILTER_USE_BOTH));
+            $ids = array_merge($ids, array_filter((array) ($overrides[$resort->slug] ?? []), fn ($v, $k) => !in_array($k, ['openskimap', 'website'], true) && $v, ARRAY_FILTER_USE_BOTH));
             $resort->ids = array_filter($ids) ?: null;
             $resort->profile = array_filter($profile) ?: null;
             if (!$this->option('dry-run')) {
@@ -82,7 +91,30 @@ class ImportSkiAreas extends Command
         if (!$this->option('skip-wikidata') && !$this->option('dry-run')) {
             $this->wikidata(Resort::isEnabled()->get(), $today);
         }
+        $this->reportHeldWebsites();
         return 0;
+    }
+
+    /** Website links that moved to another site, held for a person to check. */
+    protected array $heldWebsites = [];
+
+    protected function reportHeldWebsites(): void
+    {
+        if (!$this->heldWebsites) {
+            return;
+        }
+        $text = "These resorts' official-website links changed to a different site in OpenStreetMap or Wikidata. "
+            . "The old link still shows. To accept a new one, add \"website\": \"<url>\" for the resort in data/resort-ids.json.\n\n- "
+            . implode("\n- ", $this->heldWebsites);
+        Log::warning('Ski areas: website changes held for review', ['changes' => $this->heldWebsites]);
+        $this->warn($text);
+        if ($admin = config('services.ctms.admin_email')) {
+            try {
+                \Illuminate\Support\Facades\Mail::raw($text, fn ($m) => $m->to($admin)->subject('cantheymakesnow.com: resort website links to check'));
+            } catch (\Throwable $e) {
+                Log::error('Held websites email failed', ['error' => $e->getMessage()]);
+            }
+        }
     }
 
     /** OpenSkiMap's US and Canadian downhill ski areas: [id, name, shape, properties]. */
@@ -194,7 +226,14 @@ class ImportSkiAreas extends Command
             ]);
             $withFacts += count($facts) > 2 ? 1 : 0;
             foreach ($list as $resort) {
-                $resort->profile = array_merge((array) $resort->profile, ['wikidata' => $facts]);
+                $resortFacts = $facts;
+                $old = $resort->profile['wikidata']['website'] ?? null;
+                [$website, $held] = ResortHub::reviewWebsite($old, $facts['website'] ?? null, $this->overrides[$resort->slug]['website'] ?? null);
+                if ($held) {
+                    $this->heldWebsites[] = "{$resort->name}: Wikidata now says {$facts['website']} (showing {$old})";
+                }
+                $resortFacts['website'] = $website;
+                $resort->profile = array_merge((array) $resort->profile, ['wikidata' => array_filter($resortFacts)]);
                 $resort->forceSave();
             }
         }

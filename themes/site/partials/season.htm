@@ -4,7 +4,7 @@ description = "A resort's season so far (SeasonHistory::forResort): totals, seas
 {% set st = s.stats %}
 {% set tz = result.timeZone ?? 'America/New_York' %}
 <section class="season" aria-labelledby="seasonTitle">
-    <h2 class="section-title" id="seasonTitle">This season <span>from our hourly forecast log</span> {% partial 'info-tip' label='About the season history' %}</h2>
+    <div class="heading-tip"><h2 class="section-title" id="seasonTitle">This season <span>from our hourly forecast log</span></h2>{% partial 'info-tip' label='About the season history' %}</div>
     {% if s.weeks|length %}
         <dl class="snowfall__totals season-totals">
             <div class="snowfall__total">

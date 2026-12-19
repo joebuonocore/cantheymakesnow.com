@@ -55,13 +55,15 @@ class Locations extends ComponentBase
     public function onSuggestCorrection()
     {
         $reply = fn (bool $ok, string $message) => ['ok' => $ok, 'message' => $message];
-        if (trim((string) post('website')) !== '') {
+        // Posted arrays (where a string belongs) count as empty rather than erroring.
+        $text = fn (string $key) => is_string(post($key)) ? (string) post($key) : '';
+        if (trim($text('website')) !== '') {
             return $reply(true, 'Thanks! We\'ll take a look.');
         }
-        $field = (string) post('field');
-        $message = trim((string) post('message'));
-        $email = trim((string) post('email'));
-        $resort = Resort::isEnabled()->where('slug', (string) post('resort'))->first();
+        $field = $text('field');
+        $message = trim($text('message'));
+        $email = trim($text('email'));
+        $resort = Resort::isEnabled()->where('slug', $text('resort'))->first();
         if (!$resort || !isset(self::CORRECTION_FIELDS[$field])) {
             return $reply(false, 'Something went wrong. Please reload the page and try again.');
         }
@@ -71,7 +73,7 @@ class Locations extends ComponentBase
         if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return $reply(false, 'That email address doesn\'t look right. It\'s optional, so you can leave it out.');
         }
-        if (!\AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::attempt('correction')) {
+        if (!\AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::attempt('correction') || !\AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::attemptLong('correction')) {
             return $reply(false, 'Too many corrections from your connection. Please try again in a minute.');
         }
         \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_corrections')->insert([
@@ -231,8 +233,9 @@ class Locations extends ComponentBase
     public function compare(): array
     {
         $r = request()->query('r');
-        $slugs = is_array($r) ? $r : explode(',', (string) $r);
-        $rows = SnowBoard::compare(array_map('trim', $slugs));
+        $slugs = is_array($r) ? $r : explode(',', is_string($r) ? $r : '');
+        // Only plain strings (r[][]=… nests arrays).
+        $rows = SnowBoard::compare(array_map('trim', array_filter($slugs, 'is_string')));
         return ['rows' => $rows, 'days' => SnowBoard::compareDays($rows)];
     }
 

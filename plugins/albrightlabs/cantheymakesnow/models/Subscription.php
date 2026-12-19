@@ -119,6 +119,19 @@ class Subscription extends Model
         return $this->isArea() && $this->passNames() ? $text . ' at resorts on your ' . $this->passNames() : $text;
     }
 
+    /**
+     * Sign-ups never confirmed, once their link has expired (plus a day), and subscribers left with
+     * no alerts and never unsubscribed: we don't keep addresses nobody confirmed. Returns the counts.
+     */
+    public static function prunePending(?\Carbon\Carbon $now = null): array
+    {
+        $cutoff = ($now ?? \Carbon\Carbon::now())->copy()->subDays(self::CONFIRM_LINK_DAYS + 1);
+        $subscriptions = static::whereNull('confirmed_at')->where('created_at', '<', $cutoff)->delete();
+        $subscribers = Subscriber::whereNull('unsubscribed_at')->where('created_at', '<', $cutoff)
+            ->whereDoesntHave('subscriptions')->delete();
+        return [$subscriptions, $subscribers];
+    }
+
     /** Area alerts limited to passes: the product ids. */
     public function passIds(): array
     {

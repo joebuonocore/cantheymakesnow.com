@@ -7,7 +7,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 - URL: https://cantheymakesnow.com
 - Owner: ours (Albright Labs side project). Joe approves every change.
 - Goal: readers who come back. Search and AI answers should bring people to resort forecasts, the guides and the tools; alert sign-ups are the only real conversion.
-- Page types: home; 251 resort pages (/resorts/{slug}); 34 state hubs (/resorts/{state}); /resorts index; live rankings (/snow-forecast, /snowmaking-forecast, /early-season, /season); tools (/compare, /trip-planner, /will-it-snow, /embed widget, /alerts); guides (/snowmaking-guide, /snowmaking-science, /snowmaking-history, /how-it-works); /sitemap, /privacy.
+- Page types: home; 394 resort pages (/resorts/{slug}, 251 US + 61 Canada + 82 pass resorts); state and province hubs (/resorts/{state}); 7 region pages; /resorts index; season passes (/passes, /passes/{pass}); lost ski areas (/lost-ski-areas, state lists, 60 area pages); live rankings (/snow-forecast, /snowmaking-forecast, /early-season, /season); tools (/compare, /trip-planner, /will-it-snow, /embed widget, /alerts); guides (/snowmaking-guide, /snowmaking-science, /snowmaking-history, /how-it-works); /sitemap, /privacy.
 - Seasons or peaks: November to March. Demand follows cold snaps: "can they make snow" searches fall in warm spells.
 - Local business: no.
 - Markets and languages: US and Canada (since 2026-12-16), English.
@@ -18,7 +18,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 - CMS and stack: October CMS 4 on Laravel 12, PHP 8.3. Pages are Twig files in `themes/site/pages`; data and SEO helpers in the plugin `plugins/albrightlabs/cantheymakesnow` (`classes/Sitemap.php`, `components/Locations.php`). Titles and descriptions are `meta_title` / `meta_description` in each page file; resort and state titles are built in the plugin.
 - Deploys: push to `main` deploys to production through Envoyer (project 125067). Since 2026-12-11 the site runs on the albright.software server (Forge site 3546348). No staging. Check the live HTML after each release (rulebook §5.3).
 - Web root is the repository root, so private files must be blocked by nginx. On 2026-12-15 the old server's deny rules were added to the new server's nginx config: /docs/, /storage/, /vendor/, composer files, root .md files and plugin/theme source return 404. Keep docs/seo/ blocked if the server moves again.
-- Sitemap: https://cantheymakesnow.com/sitemap.xml, built by `classes/Sitemap.php`, real last-modified dates; a test fails if a public page is missing. 302 URLs on 2026-12-15.
+- Sitemap: https://cantheymakesnow.com/sitemap.xml, built by `classes/Sitemap.php`, real last-modified dates; a test fails if a public page is missing. 302 URLs on 2026-12-15; 579 on 2026-12-19 (about 560 after the lost-area changes: small-state lists fold into the index).
 - robots.txt: a static file in the web root (nginx serves it). Blocks /admin and the ?address= and ?lat= lookup URLs.
 - Structured data: home has WebSite, Organization and WebApplication; resort pages SkiResort, BreadcrumbList and FAQPage (dated quick answers); guides Article, BreadcrumbList and FAQPage. FAQ rich results ended May 2026, so FAQ data earns nothing in Google but matches the visible text.
 - IndexNow / Bing: IndexNow live since 2026-10-25 (daily `ctms:indexnow` at 11:00 UTC). Bing Webmaster Tools added by import from Search Console.
@@ -53,6 +53,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 | Date | Change | What it taught |
 | --- | --- | --- |
+| 2026-12-19 | Resort hub releases (histories, snowmaking facts, lift status and history, webcams, sidebar layout), lost ski areas (R10), then a design, security and SEO pass: breadcrumbs and footer on the lost pages, thin lost pages given facts or folded into the index, no-snowmaking answers first, Canada named in titles and descriptions, info tips out of headings, Organization and breadcrumb data | — (E-009, E-010) |
 | 2026-12-16 | Canada: 61 resorts, provinces and /resorts/canada, forecast by Open-Meteo (2b35e4d); 10-day model snow outlook on resort pages (b00d7e3) | — |
 | 2026-12-16 | Region pages (6), /resorts?states= combined view (noindex), early-season ?states= filter (82f0bfe) | Built for a backlink request (NYSkiBlog asked for a NY + VT link) |
 | 2026-12-15 | nginx deny rules restored after the server move | A server move can silently drop web-server rules: check private paths after every move |

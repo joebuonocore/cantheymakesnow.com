@@ -607,6 +607,10 @@ class SnowReport
 
     public function metaTitle(array $result): string
     {
+        // A resort that makes no snow at all: that's the answer, whatever the weather.
+        if (!empty($result['resort']['slug']) && (SnowmakingFacts::forSlug($result['resort']['slug'])['none'] ?? false)) {
+            return "NO: {$result['place']} has no snowmaking (natural snow only)";
+        }
         $answer = $result['answer']['snow'] ? 'YES' : 'NO';
         $preposition = empty($result['resort']) ? 'in' : 'at';
         return "{$answer}: can they make snow {$preposition} {$result['place']}?";
@@ -644,7 +648,8 @@ class SnowReport
         if ($snow !== null) {
             $parts[] = ($snow >= 0.1 ? Units::snow($snow, 'f') . ' (' . Units::snow($snow, 'c') . ')' : 'no') . ' new snow';
         }
-        $parts[] = $hours ? "{$hours} hours of snowmaking weather" : 'too warm to make snow';
+        $none = SnowmakingFacts::forSlug($r['slug'] ?? null)['none'] ?? false;
+        $parts[] = $none ? 'no snowmaking here (natural snow only)' : ($hours ? "{$hours} hours of snowmaking weather" : 'too warm to make snow');
         return "{$r['name']}, {$r['state']} snow report, forecast and conditions: base and summit temperatures, snowmaking hours, new snow and a 7-day outlook, live from {$src}. "
             . 'Next 48 hours: ' . implode(', ', $parts) . '.';
     }
@@ -703,11 +708,15 @@ class SnowReport
         }
         $readings = implode(' and ', $readings);
         $threshold = $temp(WeatherService::SNOWMAKING_THRESHOLD_C);
+        // A resort that makes no snow at all leads with that; the weather follows.
+        $noSnowmaking = SnowmakingFacts::forSlug($result['resort']['slug'] ?? null)['none'] ?? false;
         $faq = [[
             'q' => "Can {$name} make snow right now?",
-            'a' => $answer['snow']
+            'a' => $noSnowmaking
+                ? "No. {$name} has no snowmaking; it relies on natural snow. {$asOf}, it " . ($answer['snow'] ? 'is cold enough that snow guns could run there' : 'is too warm for snow guns there anyway') . ": {$readings}."
+                : ($answer['snow']
                 ? "Yes. {$asOf}, it's cold enough to make snow " . self::whereText(array_map(fn ($k) => $k === 'here' ? 'base' : $k, $answer['where'])) . ": {$readings}. Snow guns can run below {$threshold} wet-bulb."
-                : "No. {$asOf}, it's too warm to make snow: {$readings}. Snow guns need a wet-bulb temperature below {$threshold}.",
+                : "No. {$asOf}, it's too warm to make snow: {$readings}. Snow guns need a wet-bulb temperature below {$threshold}."),
         ]];
 
         $stats = $this->weather->snowmakingStats($zones);
@@ -789,7 +798,7 @@ class SnowReport
         if (!$apiKey) {
             return ['error' => 'not_configured'];
         }
-        if (!Throttle::attempt('geocode')) {
+        if (!Throttle::attempt('geocode') || !Throttle::attemptLong('geocode')) {
             return ['error' => 'rate_limited'];
         }
 
@@ -801,12 +810,12 @@ class SnowReport
                     'key' => $apiKey,
                 ]);
         } catch (\Throwable $e) {
-            Log::warning('Geocode network error', ['address' => $address, 'error' => $e->getMessage()]);
+            Log::warning('Geocode network error', ['address' => substr(sha1($address), 0, 10), 'error' => $e->getMessage()]);
             return ['error' => 'geocode_unreachable'];
         }
 
         if (!$response->successful()) {
-            Log::warning('Geocode HTTP error', ['address' => $address, 'status' => $response->status()]);
+            Log::warning('Geocode HTTP error', ['address' => substr(sha1($address), 0, 10), 'status' => $response->status()]);
             return ['error' => 'geocode_unavailable'];
         }
 
@@ -829,7 +838,7 @@ class SnowReport
         }
 
         Log::warning('Geocode non-OK', [
-            'address' => $address,
+            'address' => substr(sha1($address), 0, 10),
             'google_status' => $gStatus,
             'google_error' => $jsonData['error_message'] ?? null,
         ]);
