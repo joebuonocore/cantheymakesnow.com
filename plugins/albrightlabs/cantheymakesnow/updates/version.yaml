@@ -66,3 +66,6 @@ v1.14.0:
 v1.15.0:
     - "Resort hub: outside IDs and profiles, runs and lifts, lift and trail status, opening days, corrections"
     - create_resort_hub_tables.php
+v1.16.0:
+    - "Lift and terrain alerts: a daily log of what each resort had open, and the alert switch on subscriptions"
+    - add_lift_alerts.php

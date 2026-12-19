@@ -165,6 +165,10 @@ Each release goes live on its own and is useful without the ones after it. Later
 - **R5:** live status from four platforms, with `ctms:refresh-status` every 30 minutes from 6 AM to 6 PM local time. Opening days are recorded from the first season we watch from its start (2027-28).
 - **Not built:** OSM tags snowmaking coverage (R8) at too few ski areas to use.
 
+**Batch 2 (built 2026-12-19):**
+- **R6, lift and terrain alerts:** `resort_status_days` logs what was open each day; `LiftAlerts` compares today with the previous 7 logged days (opening after a closed spell, a lift that hadn't run, or 3+ new trails; needs 3 earlier days). Sent 9 AM to 1 PM local, at most once a day per resort. Opt-in: off for existing followers; ticked by default for new sign-ups at resorts with a status feed.
+- **R8, snowmaking details:** researched for all 394 resorts, with every value sourced; in `data/snowmaking.json`. Shown in the About card, as a quick answer, on the "Where can they make snow?" board and in the compare table. Rechecked yearly.
+
 **Your passes:** since 2026-12-19 visitors can save up to 4 passes (`ctms.passes`). Everything pass-aware uses all of them, and a day only counts as blacked out at a resort when every saved pass that covers it is blacked out (`Passes::combinedAccess`).
 
 **What "your passes" adds to later releases:**

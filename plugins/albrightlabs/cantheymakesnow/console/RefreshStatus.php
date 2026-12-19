@@ -72,6 +72,8 @@ class RefreshStatus extends Command
                         'created_at' => $now, 'updated_at' => $now,
                     ]);
                 }
+                // The day's log of what was open, for lift and terrain alerts (LiftAlerts).
+                \AlbrightLabs\CanTheyMakeSnow\Classes\LiftAlerts::record($resort->id, $local->toDateString(), $status['lifts'], $status['trails'], $now);
                 $done++;
                 $this->line(sprintf('%-28s lifts %d/%d, trails %s', $resort->name, $liftsOpen, $liftsTotal, $trailsTotal ? "{$trailsOpen}/{$trailsTotal}" : '-'));
             } catch (\Throwable $e) {

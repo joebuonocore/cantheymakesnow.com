@@ -34,6 +34,36 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
         </div>
     {% endif %}
 
+    {% set sm = r.snowmakingFacts %}
+    {% if sm %}
+        {# Published snowmaking facts (R8, SnowmakingFacts): coverage as a meter, then acres, guns and water. #}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Snowmaking</h3>
+            {% if sm.pct is not null %}
+                <div class="sm-coverage">
+                    <span class="sm-coverage__value">{{ sm.pct }}%</span>
+                    <span class="sm-coverage__label">{{ sm.of ? 'of ' ~ sm.of ~ ' covered' : 'snowmaking coverage' }}</span>
+                </div>
+                <span class="open-meter sm-meter" role="img" aria-label="{{ sm.coverage }} with snowmaking"><span style="width: {{ min(sm.pct, 100) }}%;"></span></span>
+            {% elseif sm.acres %}
+                {# No percentage published: the acreage is the headline figure. #}
+                <div class="sm-coverage">
+                    <span class="sm-coverage__value">{{ sm.acres|number_format }}</span>
+                    <span class="sm-coverage__label">acres with snowmaking</span>
+                </div>
+            {% endif %}
+            {% if (sm.acres and sm.pct is not null) or sm.guns or sm.water %}
+                <ul class="hub-tile__list sm-facts">
+                    {% if sm.acres and sm.pct is not null %}<li><strong>{{ sm.acres|number_format }}</strong> acres covered</li>{% endif %}
+                    {% if sm.guns %}<li><strong>{{ sm.guns|number_format }}</strong> snow guns</li>{% endif %}
+                    {% if sm.water %}<li>Water source: <strong>{{ sm.water }}</strong></li>{% endif %}
+                </ul>
+            {% endif %}
+            {% if sm.note %}<p class="sm-note">{{ sm.note }}.</p>{% endif %}
+            <p class="resort-profile__source">Published by {% for src in sm.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.host }}</a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}{% if sm.asOf %} ({{ sm.asOf }}){% endif %}.</p>
+        </div>
+    {% endif %}
+
     {% if (p.lifts and p.lifts.byType|length) or vertical %}
         <div class="hub-pair">
             {% if p.lifts and p.lifts.byType|length %}

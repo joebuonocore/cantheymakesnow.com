@@ -2033,3 +2033,12 @@ html.ios-app { scroll-padding-top: 60px; }
 @media (max-width: 575.98px) {
     .rating-rows li { grid-template-columns: minmax(0, 1fr) auto; }
 }
+
+/* --- Snowmaking facts (About {resort}) --- */
+.sm-coverage { display: flex; align-items: baseline; gap: 0.4rem; margin-bottom: 0.35rem; }
+.sm-coverage__value { font-size: 1.65rem; font-weight: 600; line-height: 1.1; }
+.sm-coverage__label { font-size: 0.85rem; color: var(--text-muted); }
+.sm-meter { max-width: 22rem; margin-bottom: 0.6rem; background: color-mix(in srgb, var(--brand) 22%, transparent); }
+.sm-meter > span { background: var(--brand); }
+.sm-facts { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; }
+.sm-note { margin: 0.35rem 0 0; font-size: 0.85rem; }

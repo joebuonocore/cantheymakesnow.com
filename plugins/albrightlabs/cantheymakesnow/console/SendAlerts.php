@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AlertRules;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaAlerts;
+use AlbrightLabs\CanTheyMakeSnow\Classes\LiftAlerts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
@@ -242,6 +243,17 @@ class SendAlerts extends Command
             }
         }
 
+        // Lifts or new terrain open (resorts with a status feed): late morning, once a day.
+        if ($sub->lifts && ($force || LiftAlerts::inWindow($now, $result['timeZone']))) {
+            $today = $now->copy()->setTimezone($result['timeZone'])->toDateString();
+            if ($force || (string) $sub->last_lifts_sent_on !== $today) {
+                $alert = LiftAlerts::newlyOpen((int) $sub->resort_id, $today);
+                if ($alert) {
+                    $hit['lifts'] = $alert + ['date' => $today];
+                }
+            }
+        }
+
         return $hit ?: null;
     }
 
@@ -284,10 +296,16 @@ class SendAlerts extends Command
                 $subjects[] = "Snowmaking " . ($window['start']->timestamp <= $now->timestamp ? 'now' : $local($window['start'])) . " at {$resort->name}" . ($window['zone'] ? " ({$window['zone']})" : '');
             }
 
+            if (isset($hit['lifts'])) {
+                $lines = array_merge($lines, LiftAlerts::lines($hit['lifts']));
+                $subjects[] = $hit['lifts']['opening'] ? "Lifts running again at {$resort->name}" : "Newly open today at {$resort->name}";
+            }
+
             $items[] = [
                 'resort' => $resort->label,
                 'lines' => $lines,
-                'url' => $resort->url,
+                // Only lift news: straight to Lifts and trails.
+                'url' => $resort->url . (isset($hit['lifts']) && !isset($hit['powder']) && !isset($hit['snowmaking']) ? '#lifts' : ''),
             ];
         }
 
@@ -353,6 +371,9 @@ class SendAlerts extends Command
                 $sub->last_snowmaking_start = $hit['snowmaking']['start'];
                 $sub->last_snowmaking_end = $hit['snowmaking']['end'];
                 $sub->last_snowmaking_sent_at = $now;
+            }
+            if (isset($hit['lifts'])) {
+                $sub->last_lifts_sent_on = $hit['lifts']['date'];
             }
             if (isset($hit['powder'])) {
                 $sub->last_powder_start = $hit['powder']['storm']['start'];

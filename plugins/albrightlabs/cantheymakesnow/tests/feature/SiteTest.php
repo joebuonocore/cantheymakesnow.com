@@ -634,6 +634,7 @@ class SiteTest extends PluginTestCase
         $this->assertStringNotContainsString('resort-profile', $page);
         $this->assertStringNotContainsString('data-slug="hub-peak" data-terrain', $page);
         $this->assertStringNotContainsString('Lifts and trails', $page);
+        $this->assertStringNotContainsString('name="lifts"', $page, 'No lift alerts without a status feed');
         $this->get('/resorts/hub-peak/terrain.json')->assertStatus(404);
 
         $resort->ids = ['openskimap' => 'x', 'skimap' => '42'];
@@ -657,6 +658,22 @@ class SiteTest extends PluginTestCase
             ->assertSee('may be out of date')
             ->assertSee('<script type="application/json" id="liftStatus">{"Chair 1":true,"Chair 2":false}</script>', false)
             ->getContent();
+        $this->assertStringContainsString('name="lifts"', $page, 'Lift alerts offered with a status feed');
+
+        // Published snowmaking facts: the About card's Snowmaking block and a quick answer.
+        \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(['checked' => '2026-12-19', 'resorts' => ['hub-peak' => [
+            'coveragePct' => 85, 'coverageOf' => 'trails', 'guns' => 300, 'water' => 'Hub Pond', 'sources' => ['https://hubpeak.example/snowmaking'],
+        ]]]);
+        try {
+            $this->get('/resorts/hub-peak')->assertStatus(200)
+                ->assertSee('of trails covered')
+                ->assertSee('Water source: <strong>Hub Pond</strong>', false)
+                ->assertSee('Does Hub-peak have snowmaking?')
+                ->assertSee('Yes. Hub-peak has snowmaking on 85% of its trails and 300 snow guns. Water source: Hub Pond.');
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(null);
+        }
+
         $terrain = $this->get('/resorts/hub-peak/terrain.json')->assertStatus(200)->json();
         $this->assertSame(['Run A'], array_column($terrain['runs'], 'n'));
         $this->assertSame('Chair 1', $terrain['lifts'][0]['n']);

@@ -1998,6 +1998,7 @@
                     snowmaking_min_tier: form.elements.snowmaking_min_tier.value,
                     powder: form.elements.powder.checked ? 1 : 0,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
+                    lifts: form.elements.lifts && form.elements.lifts.checked ? 1 : 0,
                     units: units()
                 },
                 successFunc: function (el, context, data) {

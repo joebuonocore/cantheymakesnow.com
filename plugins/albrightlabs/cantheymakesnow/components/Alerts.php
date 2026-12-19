@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
+use AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Throttle;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
@@ -75,6 +76,7 @@ class Alerts extends ComponentBase
             'snowmaking_min_tier' => post('snowmaking_min_tier', 'marginal'),
             'powder' => (bool) post('powder'),
             'powder_threshold_in' => (int) post('powder_threshold_in', 6),
+            'lifts' => (bool) post('lifts'),
             'units' => post('units') === 'c' ? 'c' : 'f',
         ];
 
@@ -87,13 +89,14 @@ class Alerts extends ComponentBase
         if ($validator->fails()) {
             return $this->reply(false, 'Please enter a valid email address.');
         }
-        if (!$data['snowmaking'] && !$data['powder']) {
-            return $this->reply(false, 'Pick at least one kind of alert.');
-        }
-
         $resort = Resort::isEnabled()->where('slug', $data['resort'])->first();
         if (!$resort) {
             return $this->reply(false, 'Alerts are only available for ski resorts.');
+        }
+        // Lift alerts only where we read a status feed.
+        $data['lifts'] = $data['lifts'] && isset(LiftStatus::sources()[$resort->slug]);
+        if (!$data['snowmaking'] && !$data['powder'] && !$data['lifts']) {
+            return $this->reply(false, 'Pick at least one kind of alert.');
         }
         if (!Throttle::attempt('subscribe')) {
             return $this->reply(false, 'Too many signups from your connection. Please try again in a minute.');
@@ -123,7 +126,7 @@ class Alerts extends ComponentBase
             return $this->reply(true, "You're already getting alerts for {$resort->name}. We've emailed a link to change them. {$inbox}");
         }
 
-        $subscription->fill(array_intersect_key($data, array_flip(['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in'])));
+        $subscription->fill(array_intersect_key($data, array_flip(['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts'])));
         $subscription->confirmed_at = null;
         $subscription->save();
 
@@ -258,6 +261,7 @@ class Alerts extends ComponentBase
             $fields = (array) post("subs.{$subscription->id}", []);
             $subscription->snowmaking = !empty($fields['snowmaking']);
             $subscription->powder = !empty($fields['powder']);
+            $subscription->lifts = !empty($fields['lifts']) && !$subscription->isArea() && isset(LiftStatus::sources()[$subscription->resort->slug ?? '']);
             if (in_array($fields['snowmaking_min_tier'] ?? null, Subscription::SNOWMAKING_TIERS, true)) {
                 $subscription->snowmaking_min_tier = $fields['snowmaking_min_tier'];
             }
@@ -311,6 +315,8 @@ class Alerts extends ComponentBase
         $confirmed = $subscriber ? $subscriber->subscriptions()->whereNotNull('confirmed_at')->with('resort')->get() : collect();
         $this->page['subscriptions'] = $confirmed->reject(fn ($s) => $s->isArea())->sortBy('resort.name')->values();
         $this->page['areaSubscriptions'] = $confirmed->filter(fn ($s) => $s->isArea())->sortBy('area_label')->values();
+        // Resorts with a lift status feed, which can have lift alerts.
+        $this->page['statusSlugs'] = array_keys(LiftStatus::sources());
     }
 
     protected function refreshManage(Subscriber $subscriber, string $message): array

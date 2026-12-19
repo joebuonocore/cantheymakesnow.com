@@ -1,0 +1,94 @@
+<?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
+
+/**
+ * Each resort's published snowmaking facts (R8): how much of the mountain
+ * has snowmaking (as a share of trails or of terrain, and in acres), how
+ * many snow guns, where the water comes from, and one short note. Curated
+ * in data/snowmaking.json from the resorts' own sites, press and news, every
+ * value with its source; checked once a year (see open work). Resorts that
+ * publish nothing have no entry.
+ *
+ * File: {"checked": "Y-m-d", "resorts": {slug: {coveragePct, coverageOf
+ * ("trails" | "terrain", or absent when the source doesn't say), acres,
+ * guns, water, note, asOf, sources: [url]}}}
+ */
+class SnowmakingFacts
+{
+    protected static ?array $data = null;
+
+    public static function all(): array
+    {
+        if (self::$data === null) {
+            $json = json_decode((string) @file_get_contents(dirname(__DIR__) . '/data/snowmaking.json'), true);
+            self::$data = is_array($json) ? $json + ['resorts' => [], 'checked' => null] : ['resorts' => [], 'checked' => null];
+        }
+        return self::$data;
+    }
+
+    /** Tests: use this data instead of the file (null goes back to the file). */
+    public static function use(?array $data): void
+    {
+        self::$data = $data === null ? null : $data + ['resorts' => [], 'checked' => null];
+    }
+
+    /** A resort's facts, ready to show, or null. */
+    public static function forSlug(?string $slug): ?array
+    {
+        $f = self::all()['resorts'][$slug ?? ''] ?? null;
+        if (!$f || !array_filter(array_intersect_key($f, array_flip(['coveragePct', 'acres', 'guns', 'water'])))) {
+            return null;
+        }
+        $pct = isset($f['coveragePct']) && $f['coveragePct'] > 0 ? (int) $f['coveragePct'] : null;
+        // Only what the source says: "of trails", "of terrain", or neither.
+        $of = in_array($f['coverageOf'] ?? null, ['trails', 'terrain'], true) ? $f['coverageOf'] : null;
+        return [
+            'pct' => $pct,
+            'of' => $of,
+            'coverage' => $pct !== null ? ($of ? "{$pct}% of {$of}" : "{$pct}% coverage") : null,
+            'acres' => isset($f['acres']) && $f['acres'] > 0 ? (int) $f['acres'] : null,
+            'guns' => isset($f['guns']) && $f['guns'] > 0 ? (int) $f['guns'] : null,
+            // Shown after "Water source:", so it starts with a capital.
+            'water' => isset($f['water']) && $f['water'] !== '' ? ucfirst(rtrim($f['water'], '.')) : null,
+            'note' => isset($f['note']) && $f['note'] !== '' ? ucfirst(rtrim($f['note'], '.')) : null,
+            'asOf' => $f['asOf'] ?? null,
+            'sources' => array_values(array_map(fn ($url) => ['url' => $url, 'host' => preg_replace('/^www\./', '', (string) parse_url($url, PHP_URL_HOST))], array_filter((array) ($f['sources'] ?? []), fn ($u) => is_string($u) && preg_match('#^https?://#', $u)))),
+            'checked' => self::all()['checked'],
+        ];
+    }
+
+    /** One line for lists: "90% of trails have snowmaking", "620 acres of snowmaking", or null. */
+    public static function shortLine(?string $slug): ?string
+    {
+        $f = self::forSlug($slug);
+        if (!$f) {
+            return null;
+        }
+        if ($f['pct'] !== null) {
+            if (!$f['of']) {
+                return "{$f['pct']}% snowmaking coverage";
+            }
+            return $f['pct'] >= 100 ? "Snowmaking on all {$f['of']}" : "{$f['pct']}% of {$f['of']} have snowmaking";
+        }
+        return $f['acres'] ? number_format($f['acres']) . ' acres of snowmaking' : null;
+    }
+
+    /** The FAQ answer: dated and quotable, or null. */
+    public static function sentence(string $slug, string $name): ?string
+    {
+        $f = self::forSlug($slug);
+        if (!$f) {
+            return null;
+        }
+        $parts = array_filter([
+            $f['pct'] !== null ? (!$f['of'] ? "{$f['pct']}% snowmaking coverage" : ($f['pct'] >= 100 ? "snowmaking on all its {$f['of']}" : "snowmaking on {$f['pct']}% of its {$f['of']}")) : null,
+            $f['acres'] ? number_format($f['acres']) . ' acres covered' : null,
+            $f['guns'] ? number_format($f['guns']) . ' snow guns' : null,
+        ]);
+        $text = "Yes. {$name} " . ($parts ? 'has ' . ResortHub::listWords(array_values($parts)) : 'makes snow');
+        $text .= '.' . ($f['water'] ? " Water source: {$f['water']}." : '');
+        if ($f['asOf']) {
+            $text .= " (Published figures as of {$f['asOf']}.)";
+        }
+        return $text . ' Whether it can make snow right now depends on the wet-bulb temperature, which this page forecasts hour by hour.';
+    }
+}

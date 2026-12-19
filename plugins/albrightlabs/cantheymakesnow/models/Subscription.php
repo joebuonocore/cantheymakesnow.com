@@ -29,7 +29,7 @@ class Subscription extends Model
         'area_radius_mi' => 'nullable|in:100,200,300',
     ];
 
-    public $fillable = ['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in'];
+    public $fillable = ['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts'];
 
     public $dates = [
         'confirmed_at',
@@ -49,7 +49,7 @@ class Subscription extends Model
     public function scopeActive($query)
     {
         return $query->whereNotNull('confirmed_at')
-            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true))
+            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true))
             ->whereHas('subscriber', fn ($q) => $q->active())
             ->where(fn ($q) => $q->whereNull('resort_id')->orWhereHas('resort', fn ($r) => $r->isEnabled()));
     }
@@ -112,6 +112,9 @@ class Subscription extends Model
         if ($this->powder) {
             $parts[] = "powder ({$this->powder_threshold_in}\u{2033}+ in 48 hours)";
         }
-        return implode(' and ', $parts) ?: 'nothing';
+        if ($this->lifts) {
+            $parts[] = 'lifts or new terrain opening';
+        }
+        return count($parts) > 1 ? implode(', ', array_slice($parts, 0, -1)) . ' and ' . end($parts) : ($parts[0] ?? 'nothing');
     }
 }

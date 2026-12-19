@@ -216,6 +216,7 @@ class SnowBoard
     {
         return [
             'name' => $resort->name,
+            'slug' => $resort->slug,
             'state' => $resort->state,
             'url' => $resort->url,
             'tier' => $resort->last_tier,
@@ -245,6 +246,7 @@ class SnowBoard
         $hours = $resort['smHours'] ?? null;
         return [
             'name' => $resort['name'],
+            'slug' => $resort['slug'] ?? null,
             'state' => $resort['state'],
             'url' => $resort['url'],
             'tier' => $resort['tier'] ?? null,

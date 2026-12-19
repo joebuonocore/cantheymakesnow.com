@@ -59,6 +59,12 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
                         </select>
                         in 48 hours
                     </label>
+                    {% if sub.resort.slug in statusSlugs %}
+                        <label class="alerts-option">
+                            <input type="checkbox" name="subs[{{ sub.id }}][lifts]" value="1" {{ sub.lifts ? 'checked' }}>
+                            Lifts or new terrain open
+                        </label>
+                    {% endif %}
                     <button type="button" class="btn btn-link btn-sm alerts-manage__remove"
                         data-request="Alerts::onRemove" data-request-data="token: '{{ subscriber.token }}', id: {{ sub.id }}">Remove {{ sub.resort.name }}</button>
                 </fieldset>

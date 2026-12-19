@@ -150,6 +150,9 @@ class Plugin extends PluginBase
                 'passStrip' => fn ($ranges) => ($season = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::current())
                     ? \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::strip((array) $ranges, $season, \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::today()) : null,
                 'productStrip' => fn ($productId) => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::productStrip((string) $productId),
+                // "90% of trails have snowmaking" for a resort slug, or null (SnowmakingFacts).
+                'snowmakingLine' => fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::shortLine((string) $slug),
+                'snowmakingFacts' => fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::forSlug((string) $slug),
             ],
             'filters' => [
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''

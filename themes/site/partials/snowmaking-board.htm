@@ -16,7 +16,7 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
                     <div class="snow-board__place">
                         <a href="{{ row.url }}">{{ row.name }}</a> <span class="snow-board__state">{{ row.state }}</span>
                         <span class="snow-board__detail">
-                            {% if sm.starts == 'now' %}Can make snow now · {% elseif sm.starts %}Starts {{ sm.starts }} · {% endif %}{% if sm.greatHours %}{{ sm.greatHours }} h great · {% endif %}coldest {{ sm.coldestWetBulbC|temp|raw }} wet-bulb
+                            {% if sm.starts == 'now' %}Can make snow now · {% elseif sm.starts %}Starts {{ sm.starts }} · {% endif %}{% if sm.greatHours %}{{ sm.greatHours }} h great · {% endif %}coldest {{ sm.coldestWetBulbC|temp|raw }} wet-bulb{% set line = snowmakingLine(row.slug) %}{% if line %} · {{ line }}{% endif %}
                         </span>
                     </div>
                     <span class="snow-board__amount">{{ sm.hours }} h</span>

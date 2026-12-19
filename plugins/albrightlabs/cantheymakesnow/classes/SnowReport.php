@@ -157,6 +157,8 @@ class SnowReport
                 // The hub: facts and links from OpenSkiMap and Wikidata, and whether there's a terrain map.
                 'profile' => ResortHub::profileFor((array) $resort->ids, (array) $resort->profile),
                 'hasTerrain' => $hasTerrain = Terrain::has($resort->id),
+                // Published snowmaking facts (coverage, acres, guns, water), where the resort publishes them.
+                'snowmakingFacts' => SnowmakingFacts::forSlug($resort->slug),
                 // Live lift and trail status, where the resort publishes a feed we read (R5).
                 'status' => LiftStatus::forResort($resort->id, $resort->time_zone ?: ($result['timeZone'] ?? 'America/New_York')),
                 // Season passes this season (Epic, Ikon, Indy, Mountain Collective), for the passes section.
@@ -733,6 +735,9 @@ class SnowReport
             ];
         }
 
+        if (!empty($result['resort']['slug']) && ($facts = SnowmakingFacts::sentence($result['resort']['slug'], $name))) {
+            $faq[] = ['q' => "Does {$name} have snowmaking?", 'a' => $facts];
+        }
         if (!empty($result['resort']['slug']) && ($passes = Passes::sentence($result['resort']['slug'], $name, $now))) {
             $faq[] = ['q' => "Is {$name} on the Epic, Ikon, Indy or Mountain Collective pass?", 'a' => $passes];
         }
