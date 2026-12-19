@@ -39,6 +39,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.indexnow', \AlbrightLabs\CanTheyMakeSnow\Console\SubmitIndexNow::class);
         $this->registerConsoleCommand('ctms.refresh-resorts', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshResorts::class);
         $this->registerConsoleCommand('ctms.rollup', \AlbrightLabs\CanTheyMakeSnow\Console\Rollup::class);
+        $this->registerConsoleCommand('ctms.check-passes', \AlbrightLabs\CanTheyMakeSnow\Console\CheckPasses::class);
     }
 
     /**
@@ -58,6 +59,8 @@ class Plugin extends PluginBase
         $schedule->command('ctms:refresh-resorts --priority')->cron('17,32,47 * * * *')->withoutOverlapping(14);
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
+        // Mondays: have the pass websites changed their data (PassCheck)?
+        $schedule->command('ctms:check-passes')->weeklyOn(1, '9:15')->timezone('America/New_York');
     }
 
     /**

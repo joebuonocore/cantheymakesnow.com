@@ -60,3 +60,6 @@ v1.12.0:
 v1.13.0:
     - Add the resorts on the Epic, Ikon, Indy and Mountain Collective passes that weren't tracked yet
     - seed_pass_resorts.php
+v1.14.0:
+    - Weekly check of the pass websites (pass_checks)
+    - create_pass_checks_table.php

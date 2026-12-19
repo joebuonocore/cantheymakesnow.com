@@ -141,7 +141,10 @@ function onStart()
                 </table>
             </section>
 
-            <p class="pass-source">{% if o.checkedOn %}Checked against the pass websites on {{ o.checkedOn|date('M j, Y') }}: {% else %}From the pass websites: {% endif %}{% for pass in o.passes %}<a href="{{ pass.url }}" target="_blank" rel="noopener">{{ pass.name|replace({' Pass': ''}) }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not o.checkedOn %} ({{ pass.checkedOn|date('M j, Y') }}){% endif %}{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}.<br>Days, blackout dates and prices can change, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
+            {# Grouped by the day each pass was last checked (the weekly check moves most of them on). #}
+            {% set byDate = {} %}
+            {% for pass in o.passes %}{% set byDate = byDate|merge({(pass.checkedOn): (byDate[pass.checkedOn] ?? [])|merge([pass])}) %}{% endfor %}
+            <p class="pass-source">Checked against the pass websites: {% for date, list in byDate %}{% for pass in list %}<a href="{{ pass.url }}" target="_blank" rel="noopener">{{ pass.name|replace({' Pass': ''}) }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %} on {{ date|date('M j, Y') }}{{ loop.last ? '.' : '; ' }}{% endfor %}<br>Days, blackout dates and prices can change, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
             {% else %}
                 <p>Season pass details are on their way.</p>
             {% endif %}

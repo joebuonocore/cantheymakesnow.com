@@ -24,6 +24,8 @@ return [
     'ctms' => [
         'client_ip_header' => env('CLIENT_IP_HEADER'),
         'og_font_path' => env('OG_FONT_PATH'),
+        // Where the weekly pass check (ctms:check-passes) emails changes.
+        'admin_email' => env('CTMS_ADMIN_EMAIL'),
     ],
 
     'mailgun' => [

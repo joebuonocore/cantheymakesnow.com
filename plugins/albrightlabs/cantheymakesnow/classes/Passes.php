@@ -37,7 +37,7 @@ class Passes
             foreach (glob(dirname(__DIR__) . '/data/passes/*.json') ?: [] as $file) {
                 $season = json_decode((string) file_get_contents($file), true);
                 if (is_array($season) && isset($season['season'], $season['passes'])) {
-                    $seasons[] = self::prepare($season);
+                    $seasons[] = self::withChecks(self::prepare($season));
                 }
             }
             usort($seasons, fn ($a, $b) => strcmp($a['starts'], $b['starts']));
@@ -64,6 +64,20 @@ class Passes
         }
         uksort($passes, fn ($a, $b) => self::rank($a) <=> self::rank($b));
         $season['passes'] = $passes;
+        return $season;
+    }
+
+    /**
+     * A pass's checkedOn moves forward to the last day the weekly check
+     * (PassCheck) found its published data unchanged.
+     */
+    protected static function withChecks(array $season): array
+    {
+        foreach (PassCheck::verifiedDates($season['season']) as $passId => $date) {
+            if (isset($season['passes'][$passId]) && $date > ($season['passes'][$passId]['checkedOn'] ?? '')) {
+                $season['passes'][$passId]['checkedOn'] = $date;
+            }
+        }
         return $season;
     }
 
