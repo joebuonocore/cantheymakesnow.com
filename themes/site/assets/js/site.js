@@ -877,6 +877,16 @@
         // The snow forecast page always opens in snow mode; elsewhere the
         // visitor's last choice is kept.
         var mode = el.getAttribute('data-mode') === 'snow' || store.get('ctms.mapMode', 'tiers') === 'snow' ? 'snow' : 'tiers';
+        // Resort pages with runs and lifts (OpenSkiMap) open on them ("Runs & lifts").
+        if (terrainSlug()) {
+            mode = 'terrain';
+        }
+
+        /** The result's resort slug when it has a terrain map, else null. */
+        function terrainSlug() {
+            var answer = document.querySelector('#result .hero-answer');
+            return answer && answer.hasAttribute('data-terrain') ? answer.getAttribute('data-slug') : null;
+        }
 
         function round3(n) {
             return Math.round(n * 1000) / 1000;
@@ -995,6 +1005,10 @@
          */
         function render(m) {
             var snow = mode === 'snow';
+            if (mode === 'terrain') {
+                m.marker.map = null;
+                return;
+            }
             if (m.point.type !== 'resort') {
                 m.marker.map = snow ? null : map;
                 return;
@@ -1082,9 +1096,23 @@
         }
 
         function setMode(next, remember) {
-            mode = next === 'snow' ? 'snow' : 'tiers';
-            if (remember) {
+            var was = mode;
+            mode = next === 'snow' || (next === 'terrain' && terrainSlug()) ? next : 'tiers';
+            if (remember && mode !== 'terrain') {
                 store.set('ctms.mapMode', mode);
+            }
+            var terrainButton = document.querySelector('[data-map-mode="terrain"]');
+            if (terrainButton) {
+                terrainButton.hidden = !terrainSlug();
+            }
+            // One size for every mode on a resort with a trail map (custom.css).
+            el.classList.toggle('has-terrain', !!terrainSlug());
+            if (map) {
+                if (mode === 'terrain') {
+                    showTerrain();
+                } else if (was === 'terrain') {
+                    hideTerrain();
+                }
             }
             document.querySelectorAll('[data-map-mode]').forEach(function (button) {
                 button.setAttribute('aria-pressed', button.getAttribute('data-map-mode') === mode ? 'true' : 'false');
@@ -1415,6 +1443,303 @@
             });
         }
 
+        // ---- "Runs & lifts": the resort's runs and lifts over Google's terrain (or
+        // satellite) map, from /resorts/{slug}/terrain.json (OpenSkiMap). Runs are
+        // coloured by difficulty or, from the page's runSnowmaking profile, by how
+        // much of tonight they're cold enough for snowmaking. Lifts are red lines
+        // with a dot at each end (or green/grey with live status, liftStatus()).
+        var terrain = { slug: null, lines: [], data: {}, colorBy: 'difficulty', base: 'terrain', view: null, info: null };
+        CTMS.terrain = terrain;
+        var RUN_COLOURS = { easy: '#21a038', intermediate: '#1f5fd6', advanced: '#111111', expert: '#111111', freeride: '#e5780b', park: '#e5780b' };
+        var RUN_WORDS = { easy: 'Beginner (green)', intermediate: 'Intermediate (blue)', advanced: 'Advanced (black)', expert: 'Expert (double black)', freeride: 'Freeride', park: 'Terrain park' };
+
+        function feet(m) {
+            return m === null || m === undefined ? null : m * 3.28084;
+        }
+        function heightLabel(ft) {
+            return units() === 'c' ? Math.round(ft / 3.28084).toLocaleString() + ' m' : Math.round(ft).toLocaleString() + ' ft';
+        }
+        // Top and bottom of a run or lift, in feet, from its points' elevations (m).
+        function ends(lines) {
+            var top = -Infinity;
+            var bottom = Infinity;
+            lines.forEach(function (line) {
+                line.forEach(function (p) {
+                    if (p[2] !== null && p[2] !== undefined) {
+                        top = Math.max(top, p[2]);
+                        bottom = Math.min(bottom, p[2]);
+                    }
+                });
+            });
+            return top === -Infinity ? null : { top: feet(top), bottom: feet(bottom) };
+        }
+
+        // Tonight at a height: the hours cold enough for snowmaking.
+        function coldHours(ft) {
+            var profile = readJson('runSnowmaking');
+            if (!profile) {
+                return null;
+            }
+            return profile.hours.filter(function (h) {
+                var wb = h.low + (h.high - h.low) * (ft - profile.lowFt) / ((profile.highFt - profile.lowFt) || 1);
+                return wb < profile.threshold;
+            }).map(function (h) { return h.t; });
+        }
+        function snowmakingOf(run) {
+            var e = ends(run.lines);
+            var profile = readJson('runSnowmaking');
+            if (!e || !profile) {
+                return null;
+            }
+            var top = coldHours(e.top);
+            var bottom = coldHours(e.bottom);
+            var all = profile.hours.length;
+            var level = top.length === all && bottom.length === all ? 'all' : (top.length || bottom.length ? 'part' : 'none');
+            function span(hours) {
+                return hours.length ? (hours.length === all ? 'all night' : hours[0] + '–' + hours[hours.length - 1]) : null;
+            }
+            return { level: level, top: span(top), bottom: span(bottom), ends: e };
+        }
+
+        function runStyle(run) {
+            if (terrain.colorBy === 'snowmaking') {
+                var sm = snowmakingOf(run);
+                var colour = !sm ? '#9aa0a6' : sm.level === 'all' ? '#0b63f6' : (sm.level === 'part' ? '#7fb2ff' : '#9aa0a6');
+                return { strokeColor: colour, strokeWeight: sm && sm.level !== 'none' ? 4 : 3, strokeOpacity: 0.95 };
+            }
+            return {
+                strokeColor: RUN_COLOURS[run.d] || '#8a8f98',
+                strokeWeight: run.d === 'expert' ? 5 : 3.5,
+                strokeOpacity: run.d ? 0.95 : 0.7
+            };
+        }
+
+        function liftStyle(lift) {
+            var colour = lift.open === true ? '#1fa84f' : (lift.open === false ? '#8a8f98' : '#d7322b');
+            var dot = { path: google.maps.SymbolPath.CIRCLE, scale: 3, fillColor: colour, fillOpacity: 1, strokeColor: '#ffffff', strokeWeight: 1 };
+            return { strokeColor: colour, strokeWeight: 2.5, strokeOpacity: 1, zIndex: 20, icons: [{ icon: dot, offset: '0%' }, { icon: dot, offset: '100%' }] };
+        }
+
+        function openInfo(item, latLng) {
+            var e = ends(item.lines);
+            var rows = [];
+            var title = item.name || (item.kind === 'lift' ? 'Lift' : 'Unnamed run');
+            if (item.kind === 'lift') {
+                rows.push((item.t || 'lift').replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); }));
+                if (item.open !== undefined && item.open !== null) {
+                    rows.push(item.open ? 'Open now' : 'Closed now');
+                }
+            } else {
+                rows.push(RUN_WORDS[item.d] || 'Difficulty not mapped');
+                if (item.s) {
+                    rows.push('Snowmaking');
+                }
+            }
+            if (e) {
+                rows.push('Top ' + heightLabel(e.top) + ' · bottom ' + heightLabel(e.bottom) + ' · ' + heightLabel(e.top - e.bottom) + ' vertical');
+            }
+            if (item.kind === 'run') {
+                var sm = snowmakingOf(item);
+                if (sm) {
+                    rows.push(sm.top && sm.bottom && sm.top === sm.bottom
+                        ? 'Cold enough for snowmaking ' + sm.top + ' tonight'
+                        : sm.top || sm.bottom
+                            ? 'Cold enough for snowmaking ' + (sm.top ? sm.top + ' at the top' : '') + (sm.top && sm.bottom ? ' and ' : '') + (sm.bottom ? sm.bottom + ' at the bottom' : '') + (!sm.bottom ? '; too warm at the bottom' : (!sm.top ? '; too warm at the top' : '')) + ' tonight'
+                            : 'Too warm for snowmaking tonight');
+                }
+            }
+            var box = document.createElement('div');
+            box.className = 'terrain-info';
+            var strong = document.createElement('strong');
+            strong.textContent = title;
+            box.appendChild(strong);
+            rows.forEach(function (row) {
+                var line = document.createElement('span');
+                line.textContent = row;
+                box.appendChild(line);
+            });
+            if (!terrain.info) {
+                terrain.info = new libs.maps.InfoWindow();
+            }
+            terrain.info.setContent(box);
+            terrain.info.setPosition(latLng);
+            terrain.info.open({ map: map });
+        }
+
+        function drawTerrain(data) {
+            clearTerrain();
+            var bounds = new google.maps.LatLngBounds();
+            function path(line) {
+                return line.map(function (p) {
+                    var ll = { lat: p[1], lng: p[0] };
+                    bounds.extend(ll);
+                    return ll;
+                });
+            }
+            var statusByName = liftStatusByName();
+            // A light outline under every line, so black runs show on the dark map and on satellite.
+            // It's wider than the line, so it's also the click target (lines are thin to hit).
+            function halo(linePath, weight, zIndex, item) {
+                var outline = new libs.maps.Polyline({ map: map, path: linePath, strokeColor: '#ffffff', strokeOpacity: 0.75, strokeWeight: weight + 6, zIndex: zIndex });
+                outline.addListener('click', function (event) { openInfo(item, event.latLng); });
+                terrain.lines.push({ halo: true, shape: outline });
+                return outline;
+            }
+            data.runs.forEach(function (r) {
+                var run = { kind: 'run', name: r.n, d: r.d, s: r.s, lines: r.l || (r.a ? [r.a] : []) };
+                var style = runStyle(run);
+                (r.l || []).forEach(function (line) {
+                    var linePath = path(line);
+                    halo(linePath, style.strokeWeight, 9, run);
+                    var poly = new libs.maps.Polyline(Object.assign({ map: map, path: linePath, zIndex: 10 }, style));
+                    poly.addListener('click', function (event) { openInfo(run, event.latLng); });
+                    terrain.lines.push({ item: run, shape: poly });
+                });
+                if (r.a) {
+                    var area = new libs.maps.Polygon({ map: map, paths: path(r.a), strokeColor: style.strokeColor, strokeWeight: 1, fillColor: style.strokeColor, fillOpacity: 0.25, zIndex: 5 });
+                    area.addListener('click', function (event) { openInfo(run, event.latLng); });
+                    terrain.lines.push({ item: run, shape: area, isArea: true });
+                }
+            });
+            data.lifts.forEach(function (l) {
+                var lift = { kind: 'lift', name: l.n, t: l.t, lines: [l.l], open: l.n ? statusByName.get(l.n) : undefined };
+                var liftPath = path(l.l);
+                halo(liftPath, 2.5, 19, lift);
+                var poly = new libs.maps.Polyline(Object.assign({ map: map, path: liftPath }, liftStyle(lift)));
+                poly.addListener('click', function (event) { openInfo(lift, event.latLng); });
+                terrain.lines.push({ item: lift, shape: poly });
+            });
+            if (!bounds.isEmpty()) {
+                map.fitBounds(bounds, 24);
+            }
+            syncTerrainControls();
+        }
+
+        function restyleTerrain() {
+            terrain.lines.forEach(function (entry) {
+                if (entry.halo) {
+                    return;
+                }
+                if (entry.item.kind === 'lift') {
+                    entry.shape.setOptions(liftStyle(entry.item));
+                } else {
+                    var style = runStyle(entry.item);
+                    entry.shape.setOptions(entry.isArea ? { strokeColor: style.strokeColor, fillColor: style.strokeColor } : style);
+                }
+            });
+            syncTerrainControls();
+        }
+
+        function clearTerrain() {
+            terrain.lines.forEach(function (entry) { entry.shape.setMap(null); });
+            terrain.lines = [];
+            if (terrain.info) {
+                terrain.info.close();
+            }
+        }
+
+        function showTerrain() {
+            var slug = terrainSlug();
+            if (!slug || !map) {
+                return;
+            }
+            if (!terrain.view) {
+                terrain.view = { center: map.getCenter(), zoom: map.getZoom() };
+            }
+            map.setMapTypeId(terrain.base);
+            if (current) {
+                current.map = null;
+            }
+            if (terrain.slug === slug && terrain.lines.length) {
+                return;
+            }
+            terrain.slug = slug;
+            terrain.data[slug] = terrain.data[slug] || fetch('/resorts/' + slug + '/terrain.json')
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; });
+            terrain.data[slug].then(function (data) {
+                if (data && mode === 'terrain' && terrain.slug === slug) {
+                    drawTerrain(data);
+                }
+            });
+        }
+
+        function hideTerrain() {
+            clearTerrain();
+            terrain.slug = null;
+            map.setMapTypeId('roadmap');
+            if (current) {
+                current.map = map;
+            }
+            if (currentPos) {
+                map.panTo(currentPos);
+                map.setZoom(Math.max(7, terrain.view ? Math.min(terrain.view.zoom, 9) : 7));
+            }
+            terrain.view = null;
+            syncTerrainControls();
+        }
+
+        function syncTerrainControls() {
+            var on = mode === 'terrain';
+            el.classList.toggle('is-terrain', on);
+            var hasProfile = !!readJson('runSnowmaking');
+            document.querySelectorAll('[data-terrain-colour]').forEach(function (b) {
+                b.setAttribute('aria-pressed', b.getAttribute('data-terrain-colour') === terrain.colorBy ? 'true' : 'false');
+                if (b.getAttribute('data-terrain-colour') === 'snowmaking') {
+                    b.hidden = !hasProfile;
+                }
+            });
+            document.querySelectorAll('[data-terrain-base]').forEach(function (b) {
+                b.setAttribute('aria-pressed', b.getAttribute('data-terrain-base') === terrain.base ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-terrain-controls]').forEach(function (c) { c.hidden = !on; });
+            document.querySelectorAll('[data-legend="terrain"]').forEach(function (legend) {
+                legend.hidden = !on;
+                legend.setAttribute('data-colour', terrain.colorBy);
+                legend.toggleAttribute('data-status', !!readJson('liftStatus'));
+            });
+        }
+
+        document.addEventListener('click', function (event) {
+            var colour = event.target.closest ? event.target.closest('[data-terrain-colour]') : null;
+            var base = event.target.closest ? event.target.closest('[data-terrain-base]') : null;
+            if (colour) {
+                terrain.colorBy = colour.getAttribute('data-terrain-colour');
+                restyleTerrain();
+            } else if (base && map) {
+                terrain.base = base.getAttribute('data-terrain-base');
+                map.setMapTypeId(terrain.base);
+                syncTerrainControls();
+            }
+        });
+
+        // Live lift status on the page (#liftStatus: name => open), matched by name.
+        function normalName(name) {
+            return String(name).toLowerCase().replace(/\b(the|lift|chair|chairlift|quad|triple|double|express|high-speed|detachable|six|6-pack|gondola)\b/g, '').replace(/[^a-z0-9]+/g, '');
+        }
+        // Matched on the whole name first, then without numbers ("Schoolyard Express 17" is
+        // "Schoolyard Express" on the map) unless that makes two lifts look alike ("Chair 12", "Chair 13").
+        function liftStatusByName() {
+            var status = readJson('liftStatus') || {};
+            var out = {};
+            var loose = {};
+            Object.keys(status).forEach(function (name) {
+                out[normalName(name)] = status[name];
+                var key = normalName(name).replace(/[0-9]+/g, '');
+                if (key) {
+                    loose[key] = key in loose ? null : status[name];
+                }
+            });
+            return { get: function (name) {
+                var full = normalName(name);
+                if (full in out) {
+                    return out[full];
+                }
+                var key = full.replace(/[0-9]+/g, '');
+                return key && loose[key] !== undefined && loose[key] !== null ? loose[key] : undefined;
+            } };
+        }
+
         function build() {
             map = new libs.maps.Map(el, {
                 center: { lat: 39.5, lng: -98.35 },
@@ -1449,6 +1774,13 @@
                 if (closeCard()) {
                     return;
                 }
+                // Exploring runs and lifts: a click beside them only closes their card.
+                if (mode === 'terrain') {
+                    if (terrain.info) {
+                        terrain.info.close();
+                    }
+                    return;
+                }
                 if (event.latLng && document.getElementById('lookupForm')) {
                     lookup({ lat: round3(event.latLng.lat()), lon: round3(event.latLng.lng()) }, { fromMap: true });
                 }
@@ -1458,6 +1790,9 @@
                 showResult(pin);
             }
             map.addListener('idle', layoutLabels);
+            if (mode === 'terrain') {
+                showTerrain();
+            }
         }
 
         function start() {
@@ -1506,6 +1841,14 @@
         document.addEventListener('ctms:result', function (event) {
             if (event.detail && event.detail.pin) {
                 showResult(event.detail.pin);
+            }
+            // A new result: open on its runs and lifts if it has them; leave them if it doesn't.
+            if (terrainSlug()) {
+                setMode('terrain', false);
+            } else if (mode === 'terrain') {
+                setMode(store.get('ctms.mapMode', 'tiers'), false);
+            } else {
+                setMode(mode, false);
             }
         });
 
@@ -2363,6 +2706,60 @@
         initPassBest();
     }
 
+    // ---- "Suggest a correction" on resort pages (Locations::onSuggestCorrection) ----
+    // On the document, so the form in a result a lookup re-rendered works too.
+
+    function initCorrections() {
+        document.addEventListener('submit', function (event) {
+            var form = event.target;
+            if (!form.classList || !form.classList.contains('correction-form')) {
+                return;
+            }
+            event.preventDefault();
+            var message = form.querySelector('.correction-form__message');
+            var show = function (text, ok) {
+                message.textContent = text;
+                message.hidden = false;
+                message.classList.toggle('is-error', !ok);
+            };
+            var text = form.elements.message.value.trim();
+            if (text.length < 5) {
+                show("Please say what's wrong.", false);
+                form.elements.message.focus();
+                return;
+            }
+            if (!window.oc) {
+                return;
+            }
+            var submit = form.querySelector('[type="submit"]');
+            submit.disabled = true;
+            oc.ajax('Locations::onSuggestCorrection', {
+                data: {
+                    resort: form.getAttribute('data-resort'),
+                    field: form.elements.field.value,
+                    message: text,
+                    email: form.elements.email.value.trim(),
+                    website: form.elements.website.value
+                },
+                successFunc: function (el, context, data) {
+                    data = data || {};
+                    show(data.message || 'Thanks!', !!data.ok);
+                    if (data.ok) {
+                        form.elements.message.value = '';
+                        track('correction_suggested', { field: form.elements.field.value });
+                    }
+                },
+                errorFunc: function () {
+                    show('Something went wrong. Please try again.', false);
+                    return false;
+                },
+                completeFunc: function () {
+                    submit.disabled = false;
+                }
+            });
+        });
+    }
+
     // ---- Info tips (ⓘ) ----------------------------------------------------------
     // One open at a time, placed under its icon but kept inside the window;
     // a tap elsewhere, Escape or scrolling closes it. Handled on the document,
@@ -2872,6 +3269,7 @@
         initPassTools();
         initPassFinder();
         initStripTips();
+        initCorrections();
         initSnowBoard();
         initEmbedBuilder();
         initMap();

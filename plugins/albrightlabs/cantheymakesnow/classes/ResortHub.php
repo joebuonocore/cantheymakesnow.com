@@ -1,0 +1,336 @@
+<?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
+
+/**
+ * The resort hub (docs/resort-hub/plan.md): matching our resorts to the same
+ * place in outside sources (OpenSkiMap ski areas, Wikidata), the facts we
+ * keep from them, and the geometry helpers for the terrain map.
+ *
+ * OpenSkiMap (openskimap.org) is built on OpenStreetMap: © OpenStreetMap
+ * contributors, ODbL. Wikidata is CC0.
+ */
+class ResortHub
+{
+    /** OpenSkiMap's published data, one GeoJSON feature per line. */
+    const OPENSKIMAP = 'https://tiles.openskimap.org/geojson/';
+
+    /** How far (km) a ski area may be from a resort's base or summit to be the same place. */
+    const MATCH_KM = 3.0;
+
+    const M_PER_FT = 0.3048;
+
+    /** Words that don't tell resorts apart ("Killington Resort" = "Killington"). */
+    const FILLER = ['the', 'ski', 'area', 'areas', 'resort', 'resorts', 'mountain', 'mountains', 'mt', 'mount', 'and', 'at', 'of', 'snow', 'valley', 'club', 'hill', 'center', 'centre', 'bowl', 'basin', 'peak', 'station', 'de', 'du', 'la', 'le', 'ski-area'];
+
+    /** Lowercase words without accents or filler. */
+    public static function nameWords(string $name): array
+    {
+        $ascii = strtolower(\Normalizer::normalize($name, \Normalizer::FORM_D) ?: $name);
+        $ascii = preg_replace('/[\x{0300}-\x{036f}]/u', '', $ascii);
+        $words = preg_split('/[^a-z0-9]+/', $ascii, -1, PREG_SPLIT_NO_EMPTY);
+        return array_values(array_diff($words, self::FILLER));
+    }
+
+    /** 0..1: how many of the shorter name's words the other shares. */
+    public static function nameSimilarity(string $a, string $b): float
+    {
+        $wa = array_unique(self::nameWords($a));
+        $wb = array_unique(self::nameWords($b));
+        if (!$wa || !$wb) {
+            return 0.0;
+        }
+        return count(array_intersect($wa, $wb)) / min(count($wa), count($wb));
+    }
+
+    /** Great-circle distance in km. */
+    public static function km(float $lat1, float $lon1, float $lat2, float $lon2): float
+    {
+        $r = 6371.0;
+        $dLat = deg2rad($lat2 - $lat1);
+        $dLon = deg2rad($lon2 - $lon1);
+        $a = sin($dLat / 2) ** 2 + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLon / 2) ** 2;
+        return 2 * $r * asin(min(1, sqrt($a)));
+    }
+
+    /** Is a point inside a GeoJSON polygon ring ([[lon, lat], ...])? */
+    public static function inRing(float $lat, float $lon, array $ring): bool
+    {
+        $inside = false;
+        $n = count($ring);
+        for ($i = 0, $j = $n - 1; $i < $n; $j = $i++) {
+            [$xi, $yi] = $ring[$i];
+            [$xj, $yj] = $ring[$j];
+            if ((($yi > $lat) !== ($yj > $lat)) && ($lon < ($xj - $xi) * ($lat - $yi) / (($yj - $yi) ?: 1e-12) + $xi)) {
+                $inside = !$inside;
+            }
+        }
+        return $inside;
+    }
+
+    /**
+     * A ski area's shape for matching: its outer rings (polygons) and points
+     * to measure distance to (the point itself, or the rings' vertices).
+     */
+    public static function shape(array $geometry): array
+    {
+        $rings = match ($geometry['type'] ?? '') {
+            'Polygon' => [$geometry['coordinates'][0] ?? []],
+            'MultiPolygon' => array_map(fn ($p) => $p[0] ?? [], $geometry['coordinates'] ?? []),
+            default => [],
+        };
+        $points = $rings ? array_merge(...$rings) : (($geometry['type'] ?? '') === 'Point' ? [$geometry['coordinates']] : []);
+        return ['rings' => $rings, 'points' => $points];
+    }
+
+    /** km from a point to a ski area's shape (0 inside it). */
+    public static function distanceTo(float $lat, float $lon, array $shape): float
+    {
+        foreach ($shape['rings'] as $ring) {
+            if (count($ring) > 2 && self::inRing($lat, $lon, $ring)) {
+                return 0.0;
+            }
+        }
+        $best = INF;
+        foreach ($shape['points'] as $p) {
+            $best = min($best, self::km($lat, $lon, (float) $p[1], (float) $p[0]));
+        }
+        return $best;
+    }
+
+    /**
+     * The best ski area for a resort among candidates ([id, name, shape]),
+     * or null: within MATCH_KM of its base or summit; a shared name wins over
+     * a closer area with another name, and an area that contains the resort
+     * wins when names don't decide.
+     */
+    public static function pick(array $resort, array $candidates): ?array
+    {
+        $best = null;
+        $bestScore = -INF;
+        foreach ($candidates as $c) {
+            $d = self::distanceTo((float) $resort['lat'], (float) $resort['lon'], $c['shape']);
+            if (!empty($resort['summit_lat'])) {
+                $d = min($d, self::distanceTo((float) $resort['summit_lat'], (float) $resort['summit_lon'], $c['shape']));
+            }
+            if ($d > self::MATCH_KM) {
+                continue;
+            }
+            $similar = self::nameSimilarity($resort['name'], (string) $c['name']);
+            // Names count most; then being inside; then closeness.
+            $score = $similar * 10 + ($d === 0.0 ? 3 : 0) - $d;
+            if ($score > $bestScore) {
+                $best = $c + ['km' => round($d, 2), 'similarity' => round($similar, 2)];
+                $bestScore = $score;
+            }
+        }
+        // Far-ish and differently named: more likely a neighbour than the same place.
+        if ($best && $best['similarity'] < 0.5 && $best['km'] > 1.0) {
+            return null;
+        }
+        return $best;
+    }
+
+    /**
+     * What we keep from an OpenSkiMap ski area: IDs in other sources and the
+     * run and lift statistics (counts, km, top and bottom in feet).
+     */
+    public static function skiAreaFacts(array $properties): array
+    {
+        $ids = ['openskimap' => $properties['id'] ?? null];
+        foreach ($properties['sources'] ?? [] as $source) {
+            if (($source['type'] ?? '') === 'skimap.org') {
+                $ids['skimap'] = (string) $source['id'];
+            } elseif (($source['type'] ?? '') === 'openstreetmap') {
+                $ids['osm'] = (string) $source['id'];
+            }
+        }
+        if (!empty($properties['wikidataID'])) {
+            $ids['wikidata'] = (string) $properties['wikidataID'];
+        }
+        $stats = $properties['statistics'] ?? [];
+        $runs = [];
+        $runKm = 0.0;
+        foreach (($stats['runs']['byActivity']['downhill']['byDifficulty'] ?? []) as $difficulty => $s) {
+            $runs[$difficulty] = (int) ($s['count'] ?? 0);
+            $runKm += (float) ($s['lengthInKm'] ?? 0);
+        }
+        $lifts = [];
+        foreach (($stats['lifts']['byType'] ?? []) as $type => $s) {
+            $lifts[$type] = (int) ($s['count'] ?? 0);
+        }
+        $top = $stats['maxElevation'] ?? null;
+        $bottom = $stats['minElevation'] ?? null;
+        return [
+            'ids' => array_filter($ids),
+            'website' => $properties['websites'][0] ?? null,
+            'stats' => array_filter([
+                'runs' => $runs ?: null,
+                'runCount' => array_sum($runs) ?: null,
+                'runKm' => $runKm ? round($runKm, 1) : null,
+                'lifts' => $lifts ?: null,
+                'liftCount' => array_sum($lifts) ?: null,
+                'topFt' => $top !== null ? (int) round($top / self::M_PER_FT) : null,
+                'bottomFt' => $bottom !== null ? (int) round($bottom / self::M_PER_FT) : null,
+            ], fn ($v) => $v !== null),
+        ];
+    }
+
+    /** Lift types, as people say them. */
+    const LIFT_GROUPS = [
+        'chair_lift' => 'chairlift',
+        'gondola' => 'gondola', 'cable_car' => 'gondola', 'mixed_lift' => 'gondola', 'funicular' => 'gondola',
+        'drag_lift' => 'surface lift', 't-bar' => 'surface lift', 'j-bar' => 'surface lift', 'platter' => 'surface lift',
+        'rope_tow' => 'surface lift', 'magic_carpet' => 'surface lift',
+    ];
+
+    /** Trail ratings in order, with their names and the symbol on trail maps. */
+    const RATINGS = [
+        'easy' => ['Beginner', '●'],
+        'intermediate' => ['Intermediate', '■'],
+        'advanced' => ['Advanced', '◆'],
+        'expert' => ['Expert', '◆◆'],
+        'freeride' => ['Freeride', '▲'],
+    ];
+
+    /** OpenSkiMap's difficulties as our ratings. */
+    const RATING_OF = ['novice' => 'easy', 'easy' => 'easy', 'intermediate' => 'intermediate', 'advanced' => 'advanced', 'expert' => 'expert', 'extreme' => 'expert', 'freeride' => 'freeride'];
+
+    /**
+     * A resort's profile for its page: trails (total, miles, by rating with
+     * shares for the bar), lifts (total, by type), facts from Wikidata
+     * (label, value), links (label, url) and where they're from; null
+     * without any.
+     */
+    public static function profileFor(array $ids, array $profile): ?array
+    {
+        $wd = $profile['wikidata'] ?? [];
+        $stats = $profile['stats'] ?? [];
+        $facts = [];
+        if (!empty($wd['opened'])) {
+            $facts[] = ['Opened', (string) $wd['opened']];
+        }
+        $operator = $wd['operator'] ?? [];
+        $owner = array_values(array_diff($wd['owner'] ?? [], $operator));
+        if ($operator) {
+            $facts[] = ['Operated by', implode(' and ', $operator)];
+        }
+        if ($owner) {
+            $facts[] = ['Owned by', implode(' and ', $owner)];
+        }
+        $trails = null;
+        if (!empty($stats['runCount'])) {
+            $counts = [];
+            foreach ($stats['runs'] ?? [] as $difficulty => $n) {
+                if ($key = self::RATING_OF[$difficulty] ?? null) {
+                    $counts[$key] = ($counts[$key] ?? 0) + (int) $n;
+                }
+            }
+            $rated = array_sum($counts);
+            $byRating = [];
+            foreach (self::RATINGS as $key => [$label, $symbol]) {
+                if (!empty($counts[$key])) {
+                    $byRating[] = ['key' => $key, 'label' => $label, 'symbol' => $symbol, 'n' => $counts[$key], 'share' => (int) round($counts[$key] / $rated * 100)];
+                }
+            }
+            $trails = ['total' => (int) $stats['runCount'], 'miles' => !empty($stats['runKm']) ? (int) round($stats['runKm'] * 0.621371) : null, 'byRating' => $byRating];
+        }
+        $lifts = null;
+        if (!empty($stats['liftCount'])) {
+            $groups = [];
+            foreach ($stats['lifts'] ?? [] as $type => $n) {
+                $word = self::LIFT_GROUPS[$type] ?? 'other lift';
+                $groups[$word] = ($groups[$word] ?? 0) + (int) $n;
+            }
+            arsort($groups);
+            $icons = ['chairlift' => 'chair', 'gondola' => 'gondola', 'surface lift' => 'surface', 'other lift' => 'other'];
+            $lifts = ['total' => (int) $stats['liftCount'], 'byType' => array_map(fn ($w, $n) => ['key' => $icons[$w] ?? 'other', 'label' => $w . ($n === 1 ? '' : 's'), 'n' => $n], array_keys($groups), $groups)];
+        }
+        $links = [];
+        $website = $wd['website'] ?? $profile['website'] ?? null;
+        if ($website && preg_match('#^https?://#', $website)) {
+            $links[] = ['Official website', $website];
+        }
+        if (!empty($ids['skimap'])) {
+            $links[] = ['Trail maps through the years', 'https://skimap.org/skiareas/view/' . rawurlencode($ids['skimap'])];
+        }
+        if (!empty($wd['wikipedia'])) {
+            $links[] = ['Wikipedia', $wd['wikipedia']];
+        }
+        if (!$facts && !$links && !$trails && !$lifts) {
+            return null;
+        }
+        $sources = array_filter([
+            !empty($profile['skiArea']) ? 'OpenStreetMap (via OpenSkiMap)' : null,
+            $wd && count($wd) > 2 ? 'Wikidata' : null,
+            !empty($ids['skimap']) ? 'Skimap.org' : null,
+        ]);
+        $checked = max(array_filter([$profile['skiArea']['checked'] ?? null, $wd['checked'] ?? null]) ?: [null]);
+        return [
+            'trails' => $trails,
+            'lifts' => $lifts,
+            'facts' => $facts,
+            'links' => $links,
+            'sources' => $sources ? self::listWords(array_values($sources)) : null,
+            'checked' => $checked,
+        ];
+    }
+
+    /** "A", "A and B", "A, B and C". */
+    public static function listWords(array $words): string
+    {
+        return count($words) > 1 ? implode(', ', array_slice($words, 0, -1)) . ' and ' . end($words) : (string) ($words[0] ?? '');
+    }
+
+    /**
+     * Douglas–Peucker: drop points within $toleranceM metres of the line
+     * between their neighbours. Points are [lon, lat] or [lon, lat, elevation].
+     */
+    public static function simplify(array $points, float $toleranceM = 5.0): array
+    {
+        $n = count($points);
+        if ($n < 3) {
+            return $points;
+        }
+        // Metres per degree near these points, for a flat approximation.
+        $lat0 = deg2rad((float) $points[0][1]);
+        $mx = 111320 * cos($lat0);
+        $my = 110540;
+        $keep = array_fill(0, $n, false);
+        $keep[0] = $keep[$n - 1] = true;
+        $stack = [[0, $n - 1]];
+        while ($stack) {
+            [$a, $b] = array_pop($stack);
+            $ax = $points[$a][0] * $mx; $ay = $points[$a][1] * $my;
+            $bx = $points[$b][0] * $mx; $by = $points[$b][1] * $my;
+            $dx = $bx - $ax; $dy = $by - $ay;
+            $len = sqrt($dx * $dx + $dy * $dy) ?: 1e-9;
+            $far = 0.0;
+            $index = null;
+            for ($i = $a + 1; $i < $b; $i++) {
+                $px = $points[$i][0] * $mx; $py = $points[$i][1] * $my;
+                $d = abs($dy * $px - $dx * $py + $bx * $ay - $by * $ax) / $len;
+                if ($d > $far) {
+                    $far = $d;
+                    $index = $i;
+                }
+            }
+            if ($index !== null && $far > $toleranceM) {
+                $keep[$index] = true;
+                $stack[] = [$a, $index];
+                $stack[] = [$index, $b];
+            }
+        }
+        $out = [];
+        foreach ($points as $i => $p) {
+            if ($keep[$i]) {
+                $out[] = $p;
+            }
+        }
+        return $out;
+    }
+
+    /** A line's coordinates, simplified and rounded: [lon, lat, elevation m]. */
+    public static function compactLine(array $coordinates): array
+    {
+        return array_map(fn ($p) => [round((float) $p[0], 5), round((float) $p[1], 5), isset($p[2]) ? (int) round((float) $p[2]) : null], self::simplify($coordinates));
+    }
+}

@@ -136,6 +136,16 @@ Route::get('passes/best.json', function () {
     return response()->json($data, 200, ['Cache-Control' => 'public, max-age=600']);
 });
 
+// A resort's runs and lifts for the terrain map (OpenSkiMap; © OpenStreetMap contributors, ODbL).
+Route::get('resorts/{slug}/terrain.json', function ($slug) {
+    $resort = preg_match('/^[a-z0-9-]{1,80}$/', $slug) ? Resort::isEnabled()->where('slug', $slug)->first(['id']) : null;
+    $terrain = $resort ? \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::forResort($resort->id) : null;
+    if (!$terrain) {
+        return response()->json(['error' => 'not_found'], 404);
+    }
+    return response()->json($terrain + ['credit' => '© OpenStreetMap contributors (ODbL), via OpenSkiMap'], 200, ['Cache-Control' => 'public, max-age=86400']);
+});
+
 Route::get('embed/{slug}.json', function ($slug) {
     $headers = ['Access-Control-Allow-Origin' => '*', 'Cache-Control' => 'public, max-age=900'];
     $resort = Resort::isEnabled()->where('slug', $slug)->first();

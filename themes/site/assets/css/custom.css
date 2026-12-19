@@ -1869,3 +1869,167 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-finder__grid thead .pass-yours { display: table; margin: 0.25rem 0 0; }
 .pass-finder__grid thead .pass-yours[hidden] { display: none; }
 .pass-finder__mine { margin: 0 0 0.6rem; font-weight: 600; }
+
+/* --- Resort profile (the hub): facts, links, sources, and "Suggest a correction" --- */
+.resort-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; margin: 0 0 0.9rem; }
+.resort-facts > div { display: contents; }
+.resort-facts dt { font-weight: 400; color: var(--text-muted); }
+.resort-facts dd { margin: 0; }
+.resort-profile__source { margin: 0.6rem 0 0.5rem; font-size: 0.78rem; color: var(--text-muted); }
+.resort-correction { margin-top: 0.5rem; }
+.resort-correction summary { cursor: pointer; font-size: 0.85rem; color: var(--text-muted); }
+.resort-correction[open] summary { margin-bottom: 0.6rem; }
+.correction-form { display: grid; gap: 0.6rem; font-size: 0.85rem; }
+.correction-form label { display: grid; gap: 0.25rem; color: var(--text-muted); }
+.correction-form .btn { justify-self: start; }
+.correction-form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.correction-form__message { margin: 0; }
+.correction-form__message.is-error { color: var(--answer-no); }
+
+/* --- Terrain map ("Runs & lifts") --- */
+.map-terrain-controls { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0 auto; pointer-events: auto; }
+.map-terrain-controls .seg-toggle { background: var(--surface-raised); border-radius: var(--radius-sm); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15); }
+.map-terrain-controls button { font-size: 0.75rem; padding: 0.2rem 0.55rem; }
+.map-terrain-controls[hidden] { display: none; }
+.map-line { display: inline-block; width: 18px; height: 3px; margin-right: 0.4rem; border-radius: 2px; background: var(--c); vertical-align: middle; }
+.map-line--thick { height: 5px; }
+.map-line--lift { height: 2px; position: relative; }
+.map-line--lift::before, .map-line--lift::after { content: ""; position: absolute; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.map-line--lift::before { left: -2px; }
+.map-line--lift::after { right: -2px; }
+.map-legend--terrain[data-colour="difficulty"] .map-legend__by-snowmaking,
+.map-legend--terrain[data-colour="snowmaking"] .map-legend__by-difficulty { display: none; }
+.map-legend--terrain:not([data-status]) .map-legend__by-status { display: none; }
+.map-legend__credit { flex-basis: 100%; font-size: 0.7rem; color: var(--text-muted); }
+.terrain-info { display: grid; gap: 0.15rem; max-width: 16rem; color: inherit; font-size: 0.82rem; line-height: 1.35; }
+.terrain-info strong { font-size: 0.9rem; }
+
+/* --- Lifts and trails (live status) --- */
+.resort-status__stale { margin: 0 0 0.6rem; color: var(--answer-no); font-size: 0.85rem; }
+.resort-status__opened { margin: 0 0 0.6rem; font-size: 0.9rem; }
+.resort-status__lists summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+.resort-status__lists[open] summary { margin-bottom: 0.75rem; }
+.resort-status__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 2rem; }
+.resort-status__cols h3 { margin: 0 0 0.4rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.status-list { list-style: none; margin: 0; padding: 0; columns: 2 12rem; column-gap: 1.5rem; font-size: 0.85rem; }
+.status-list li { display: flex; align-items: baseline; gap: 0.4rem; padding: 0.12rem 0; break-inside: avoid; }
+.status-list li:not([data-status="open"]) { color: var(--text-muted); }
+.status-list small { color: var(--text-muted); }
+.status-dot { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--chart-grid); transform: translateY(-0.05em); }
+.status-list li[data-status="open"] .status-dot { background: #1fa84f; }
+.status-list li[data-status="hold"] .status-dot, .status-list li[data-status="scheduled"] .status-dot { background: #e5a50b; }
+
+/* Resort pages with a trail map: taller in every mode, so switching modes doesn't resize it. */
+.compare-map.compare-map:has(.has-terrain) { height: 34rem; max-height: 80svh; }
+@media (max-width: 767.98px) { .compare-map.compare-map:has(.has-terrain) { height: 28rem; } }
+
+.map-legend--terrain:not([data-status]) .map-legend__lift-unknown,
+.map-legend--terrain[data-status] .map-legend__lift-plain { display: none; }
+/* "Choose a pin…" doesn't apply while exploring runs and lifts. */
+.screen__map:has(.is-terrain) .map-hint { display: none; }
+
+/* --- Resort figures (About, Lifts and trails): tiles, the difficulty bar, open meters ---
+   Trail ratings keep the ski-map convention (green, blue, black); "black" is a dark grey
+   in light mode and a light grey in dark mode, and every use also shows the trail-map
+   symbol (● ■ ◆ ◆◆), so colour is never the only cue. */
+:root {
+    --r-easy: #1f8f3a; --r-intermediate: #1f5fd6; --r-advanced: #7b8290; --r-expert: #212529; --r-freeride: #c76a0a; --r-park: #c76a0a;
+    --r-on-advanced: #fff; --r-on-expert: #fff;
+    --open: #1f8f3a;
+}
+:root[data-bs-theme="dark"] {
+    --r-easy: #2fa84f; --r-intermediate: #3b82f6; --r-advanced: #8a9098; --r-expert: #c9cdd2; --r-freeride: #e5780b; --r-park: #e5780b;
+    --r-on-advanced: #111; --r-on-expert: #111;
+    --open: #2fa84f;
+}
+[data-rating="easy"] { --r: var(--r-easy); --r-on: #fff; }
+[data-rating="intermediate"] { --r: var(--r-intermediate); --r-on: #fff; }
+[data-rating="advanced"] { --r: var(--r-advanced); --r-on: var(--r-on-advanced); }
+[data-rating="expert"] { --r: var(--r-expert); --r-on: var(--r-on-expert); }
+[data-rating="freeride"], [data-rating="park"] { --r: var(--r-freeride); --r-on: #fff; }
+
+.hub-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr)); gap: 0.6rem; margin: 0 0 0.9rem; }
+.hub-tile { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); background: var(--tile); }
+.hub-tile--wide { grid-column: 1 / -1; }
+.hub-tile__label { font-size: 0.78rem; color: var(--text-muted); }
+.hub-tile__value { font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+.hub-tile__value small { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
+.hub-tile__list { list-style: none; margin: 0.15rem 0 0; padding: 0; font-size: 0.82rem; color: var(--text-muted); }
+.hub-tile__list strong { color: var(--bs-body-color); font-weight: 600; }
+
+.rating-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0.2rem 0 0; padding: 0; font-size: 0.8rem; color: var(--text-muted); }
+
+/* Trail-map symbols: a fixed-width slot so labels line up, sized so they look alike. */
+.rating-symbol { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.3rem; color: var(--r); font-size: 0.8em; line-height: 1; }
+/* Diamonds draw smaller than ● and ■ at the same size: about 2px bigger so they look alike. */
+[data-rating="advanced"] .rating-symbol, .rating-symbol[data-rating="advanced"] { font-size: 1.1em; }
+[data-rating="expert"] .rating-symbol, .rating-symbol[data-rating="expert"] { font-size: 0.95em; letter-spacing: -0.2em; padding-right: 0.2em; }
+.rating-open__name, .rating-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.status-list .rating-symbol { margin-right: 0.1rem; }
+
+.open-meter { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--open) 22%, transparent); overflow: hidden; }
+.open-meter > span { display: block; height: 100%; border-radius: 3px; background: var(--open); }
+.rating-open { display: grid; gap: 0.35rem; list-style: none; margin: 0.15rem 0 0; padding: 0; font-size: 0.85rem; }
+.rating-open li { display: grid; grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr) 4.5rem; align-items: center; gap: 0.75rem; }
+.rating-open__meter { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--r) 22%, transparent); overflow: hidden; }
+.rating-open__meter > span { display: block; height: 100%; border-radius: 3px; background: var(--r); }
+.rating-open__n { text-align: right; color: var(--text-muted); white-space: nowrap; }
+.rating-open__n strong { color: var(--bs-body-color); font-weight: 600; }
+.resort-links-row { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0 0 0.25rem; font-size: 0.9rem; }
+/* Lifts and trails: the two open counts, then the breakdown beside them on wide screens. */
+@media (min-width: 992px) {
+    .resort-status .hub-tiles { grid-template-columns: minmax(9rem, 12rem) minmax(9rem, 12rem) minmax(0, 1fr); }
+    .resort-status .hub-tile--wide { grid-column: auto; }
+}
+
+/* Narrow: each difficulty's meter gets its own line under the label and count. */
+@media (max-width: 575.98px) {
+    .rating-open li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; }
+    .rating-open__meter { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Resort pages: pairs of cards (the season and the resort; how the forecast works and the
+   state's other resorts) side by side at the same height; one card alone takes the row. */
+@media (min-width: 992px) {
+    .split.split--one { grid-template-columns: minmax(0, 1fr); }
+}
+/* Both columns end together: the right column's last card takes up the slack. */
+.split--stretch { align-items: stretch; }
+.split__col--fill > :last-child { flex: 1 1 auto; }
+/* The state's other resorts: names in as many columns as fit. */
+.resort-nearby .resort-links { display: block; columns: 4 12rem; column-gap: 2rem; }
+.resort-nearby .resort-links li { break-inside: avoid; padding: 0.15rem 0; }
+
+/* --- About {resort}: the headline figures, trails by difficulty, lifts and vertical --- */
+.spec-strip { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 0.25rem 0 1.25rem; }
+.spec { display: flex; flex-direction: column; gap: 0.1rem; padding-left: 0.75rem; border-left: 2px solid var(--chart-grid); }
+.spec__value { font-size: 1.65rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.spec__value small { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+.spec__label { font-size: 0.8rem; color: var(--text-muted); }
+.hub-block { margin: 0 0 1.25rem; min-width: 0; }
+.hub-subtitle { margin: 0 0 0.5rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.rating-rows .rating-open__meter { background: none; }
+.rating-rows li { grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr) 5.5rem; }
+.hub-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0 1.5rem; }
+.lift-types { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; color: var(--text-muted); }
+.lift-types li { display: flex; align-items: center; gap: 0.55rem; }
+.lift-types strong { min-width: 1.4rem; color: var(--bs-body-color); font-size: 1.05rem; font-weight: 600; text-align: right; }
+.lift-icon { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vertical-figure { display: block; width: 100%; max-width: 17rem; height: auto; overflow: visible; }
+.vertical-figure__ground { fill: color-mix(in srgb, var(--brand) 22%, transparent); stroke: var(--brand); stroke-width: 1.5; stroke-linejoin: round; }
+.vertical-figure__level { fill: none; stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.vertical-figure__drop { fill: none; stroke: var(--bs-body-color); stroke-width: 1.5; }
+.vertical-figure__value { fill: var(--bs-body-color); font-size: 13px; font-weight: 600; }
+.vertical-figure__label { fill: var(--text-muted); font-size: 10.5px; }
+.link-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem; }
+.link-chip { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--tile); color: var(--bs-body-color); font-size: 0.82rem; text-decoration: none; }
+.link-chip:hover { background: color-mix(in srgb, var(--brand) 22%, var(--tile)); color: var(--bs-body-color); }
+.link-chip svg { color: var(--text-muted); }
+
+/* Phones: the figures two by two. */
+@media (max-width: 575.98px) {
+    .spec-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    .rating-rows li { grid-template-columns: minmax(0, 1fr) auto; }
+}

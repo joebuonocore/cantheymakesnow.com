@@ -40,6 +40,9 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.refresh-resorts', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshResorts::class);
         $this->registerConsoleCommand('ctms.rollup', \AlbrightLabs\CanTheyMakeSnow\Console\Rollup::class);
         $this->registerConsoleCommand('ctms.check-passes', \AlbrightLabs\CanTheyMakeSnow\Console\CheckPasses::class);
+        $this->registerConsoleCommand('ctms.import-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportSkiAreas::class);
+        $this->registerConsoleCommand('ctms.import-terrain', \AlbrightLabs\CanTheyMakeSnow\Console\ImportTerrain::class);
+        $this->registerConsoleCommand('ctms.refresh-status', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStatus::class);
     }
 
     /**
@@ -59,6 +62,11 @@ class Plugin extends PluginBase
         $schedule->command('ctms:refresh-resorts --priority')->cron('17,32,47 * * * *')->withoutOverlapping(14);
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
+        // Live lift and trail status (only 6 AM to 6 PM at each resort; RefreshStatus).
+        $schedule->command('ctms:refresh-status')->cron('8,38 * * * *')->withoutOverlapping(25);
+        // Monthly: resort profiles (OpenSkiMap ski areas, Wikidata), then their runs and lifts.
+        $schedule->command('ctms:import-ski-areas')->monthlyOn(3, '4:10')->timezone('America/New_York')->withoutOverlapping(120)->runInBackground();
+        $schedule->command('ctms:import-terrain')->monthlyOn(3, '5:40')->timezone('America/New_York')->withoutOverlapping(120)->runInBackground();
         // Mondays: have the pass websites changed their data (PassCheck)?
         $schedule->command('ctms:check-passes')->weeklyOn(1, '9:15')->timezone('America/New_York');
     }

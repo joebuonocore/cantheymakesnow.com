@@ -63,3 +63,6 @@ v1.13.0:
 v1.14.0:
     - Weekly check of the pass websites (pass_checks)
     - create_pass_checks_table.php
+v1.15.0:
+    - "Resort hub: outside IDs and profiles, runs and lifts, lift and trail status, opening days, corrections"
+    - create_resort_hub_tables.php

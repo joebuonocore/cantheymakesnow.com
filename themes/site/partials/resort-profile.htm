@@ -1,0 +1,94 @@
+description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiMap and Wikidata (opened, owner and operator, trails, lifts), links (official site, Skimap.org trail map history, Wikipedia), where they're from, and a folded-away 'Suggest a correction' form (Locations::onSuggestCorrection, site.js). Expects r (result.resort) with r.profile."
+==
+{% set p = r.profile %}
+{% set vertical = r.baseFt and r.summitFt and r.summitFt > r.baseFt ? r.summitFt - r.baseFt : null %}
+{% set opened = p.facts|filter(f => f[0] == 'Opened')|first %}
+{% set others = p.facts|filter(f => f[0] != 'Opened') %}
+<section class="resort-about resort-profile" aria-labelledby="resortProfileTitle">
+    <h2 class="section-title" id="resortProfileTitle">About {{ r.name }}</h2>
+
+    {# The headline figures, in one strip. #}
+    <div class="spec-strip">
+        {% if p.trails %}<div class="spec"><span class="spec__value">{{ p.trails.total }}</span><span class="spec__label">trails</span></div>{% endif %}
+        {% if p.lifts %}<div class="spec"><span class="spec__value">{{ p.lifts.total }}</span><span class="spec__label">lifts</span></div>{% endif %}
+        {% if vertical %}<div class="spec"><span class="spec__value">{{ vertical|number_format }}<small> ft</small></span><span class="spec__label">vertical</span></div>{% endif %}
+        {% if p.trails and p.trails.miles %}<div class="spec"><span class="spec__value">{{ p.trails.miles }}<small> mi</small></span><span class="spec__label">of runs</span></div>{% endif %}
+        {% if opened %}<div class="spec"><span class="spec__value">{{ opened[1] }}</span><span class="spec__label">opened</span></div>{% endif %}
+    </div>
+
+    {% if p.trails and p.trails.byRating|length %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Trails by difficulty</h3>
+            {# One row per rating, the same on every resort and at any width (like "Trails open by difficulty"
+               under Lifts and trails): name, a bar against the biggest rating, then count and share. #}
+            {% set most = max(p.trails.byRating|map(b => b.n)) %}
+            <ul class="rating-open rating-rows" role="list">
+                {% for b in p.trails.byRating %}
+                    <li data-rating="{{ b.key }}">
+                        <span class="rating-open__name"><span class="rating-symbol" aria-hidden="true">{{ b.symbol }}</span>{{ b.label }}</span>
+                        <span class="rating-open__meter" aria-hidden="true"><span style="width: {{ (b.n / most * 100)|round(1) }}%;"></span></span>
+                        <span class="rating-open__n"><strong>{{ b.n }}</strong> · {{ b.share }}%</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if (p.lifts and p.lifts.byType|length) or vertical %}
+        <div class="hub-pair">
+            {% if p.lifts and p.lifts.byType|length %}
+                <div class="hub-block">
+                    <h3 class="hub-subtitle">Lifts</h3>
+                    <ul class="lift-types">
+                        {% for t in p.lifts.byType %}
+                            <li><svg class="lift-icon" viewBox="0 0 24 24" aria-hidden="true">{% if t.key == 'chair' %}<path d="M2 6.5 22 3.5M13 5v7M8 12h8M8 12v4h8"/>{% elseif t.key == 'gondola' %}<path d="M2 5.5 22 2.5M12 4v4"/><rect x="6.5" y="8" width="11" height="12" rx="2.5"/><path d="M6.5 13h11"/>{% elseif t.key == 'surface' %}<path d="M2 5.5 22 2.5M12 4v12M8 16h8"/>{% else %}<path d="M2 5.5 22 2.5"/><circle cx="12" cy="12" r="4"/>{% endif %}</svg><strong>{{ t.n }}</strong> {{ t.label }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+            {% if vertical %}
+                <div class="hub-block">
+                    <h3 class="hub-subtitle">Vertical</h3>
+                    {# A mountain drawn to the base and summit, with the drop between them marked. #}
+                    <svg class="vertical-figure" viewBox="0 0 240 104" role="img" aria-label="Summit {{ r.summitFt|number_format }} ft, base {{ r.baseFt|number_format }} ft: {{ vertical|number_format }} ft of vertical">
+                        <path class="vertical-figure__ground" d="M0 92 L38 74 L62 80 L104 16 L128 40 L146 30 L176 92 Z"/>
+                        <path class="vertical-figure__level" d="M104 16 H200 M176 92 H200"/>
+                        <path class="vertical-figure__drop" d="M196 20 V88 M192 20 H200 M192 88 H200"/>
+                        <text class="vertical-figure__value" x="190" y="58" text-anchor="end">{{ vertical|number_format }} ft</text>
+                        <text class="vertical-figure__label" x="104" y="10" text-anchor="middle">{{ r.summitFt|number_format }} ft</text>
+                        <text class="vertical-figure__label" x="2" y="103">Base {{ r.baseFt|number_format }} ft</text>
+                    </svg>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if others|length %}
+        <dl class="resort-facts">
+            {% for f in others %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}
+        </dl>
+    {% endif %}
+    {% if p.links|length %}
+        <p class="link-chips">{% for l in p.links %}<a class="link-chip" href="{{ l[1] }}" target="_blank" rel="noopener">{{ l[0] }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endfor %}</p>
+    {% endif %}
+    {% if p.sources %}<p class="resort-profile__source">From {{ p.sources }}{% if p.checked %}, checked {{ p.checked|date('M j, Y') }}{% endif %}. Trail and lift counts are as mapped in OpenStreetMap, so they can be off.</p>{% endif %}
+    <details class="resort-correction">
+        <summary>Suggest a correction</summary>
+        <form class="correction-form" data-resort="{{ r.slug }}" novalidate>
+            <label>What's wrong?
+                <select name="field" class="form-select form-select-sm">
+                    {% for key, label in {opened: 'Year opened', owner: 'Owner or operator', trails: 'Trails', lifts: 'Lifts', links: 'Website or links', map: 'Terrain map', status: 'Lift and trail status', other: 'Something else'} %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                </select>
+            </label>
+            <label>The correction
+                <textarea name="message" class="form-control" rows="3" maxlength="1000" required></textarea>
+            </label>
+            <label>Your email, if we may reply (optional)
+                <input type="email" name="email" class="form-control" autocomplete="email">
+            </label>
+            <span class="correction-form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
+            <button type="submit" class="btn btn-sm btn-primary">Send</button>
+            <p class="correction-form__message" role="status" hidden></p>
+        </form>
+    </details>
+</section>

@@ -16,6 +16,7 @@ class Throttle
         'geocode' => 20,
         'subscribe' => 5,
         'share' => 30,
+        'correction' => 5,
     ];
 
     /**

@@ -15,7 +15,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
     {% if snow %}{% partial 'snow' %}{% endif %}
 
     <div class="hero-answer" data-share-url="{{ result.shareUrl }}" data-place="{{ result.place }}"
-        data-pin-lat="{{ result.pinLat }}" data-pin-lng="{{ result.pinLon }}" data-tier="{{ answer.tier }}"{% if result.resort %} data-resort="{{ result.resort.name }}" data-slug="{{ result.resort.slug }}"{% endif %}>
+        data-pin-lat="{{ result.pinLat }}" data-pin-lng="{{ result.pinLon }}" data-tier="{{ answer.tier }}"{% if result.resort %} data-resort="{{ result.resort.name }}" data-slug="{{ result.resort.slug }}"{% if result.resort.hasTerrain %} data-terrain{% endif %}{% endif %}>
         <div class="split split--answer">
         <div class="split__col">
         {% set headingTag = resortPage ? 'h1' : 'h2' %}
@@ -68,6 +68,14 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
             <p class="hero-answer__pass" data-pass-line hidden></p>
             <script type="application/json" id="passAccess">{{ result.resort.passAccess|json_encode|raw }}</script>
         {% endif %}
+        {% if result.resort.status ?? false %}
+            {# Lift name => open, for colouring lifts on the terrain map (site.js). #}
+            <script type="application/json" id="liftStatus">{{ result.resort.status.map|json_encode|raw }}</script>
+        {% endif %}
+        {% if result.runSnowmaking ?? false %}
+            {# Tonight's wet-bulb at two heights, for colouring runs on the terrain map (site.js). #}
+            <script type="application/json" id="runSnowmaking">{{ result.runSnowmaking|json_encode|raw }}</script>
+        {% endif %}
 
         <div class="hero-answer__actions">
             <button type="button" class="btn btn-sm btn-outline-secondary" data-action="favorite" aria-pressed="false">{% partial 'icon' name='star' %}<span>Save</span></button>
@@ -112,11 +120,14 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
         {% if snowOutlook %}{% partial 'snow-outlook' %}{% endif %}
 
 
+        {% if result.resort and result.resort.status %}{% partial 'resort-status' s=result.resort.status r=result.resort %}{% endif %}
         {% if result.resort %}
-            <div class="split split--even">
-            {% if season %}{% partial 'season' %}{% endif %}
             {% set r = result.resort %}
-            <div class="split__col">
+            {# The season so far beside the resort itself and how this forecast works; both columns end together. #}
+            <div class="split split--stretch{{ not season ? ' split--one' }}">
+                {% if season %}{% partial 'season' %}{% endif %}
+                <div class="split__col split__col--fill">
+                    {% if r.profile %}{% partial 'resort-profile' r=r %}{% endif %}
             <section class="resort-about" aria-labelledby="resortAboutTitle">
                 <h2 class="section-title" id="resortAboutTitle">About this forecast</h2>
                 <p>
@@ -129,19 +140,8 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
                 <p class="resort-about__all"><a href="{{ 'compare'|page }}?r={{ ([r.slug]|merge(r.closest))|join(',') }}">Compare with nearby resorts →</a></p>
                 <p class="resort-about__all"><a href="{{ 'embed'|page }}?resort={{ r.slug }}">Put this forecast on your website →</a></p>
             </section>
-            {% if r.nearby %}
-            <section class="resort-about">
-                <h2 class="section-title">Other ski resorts in {{ r.stateName }}</h2>
-                <ul class="resort-links">
-                    {% for other in r.nearby %}
-                        <li><a href="{{ other.url }}">{{ other.name }}</a></li>
-                    {% endfor %}
-                </ul>
-            </section>
-            {% endif %}
+                </div>
             </div>
-            </div>
-            {# Its own full-width row: beside the season card it made the columns uneven. #}
             {% if r.passSeason %}{% partial 'resort-passes' r=r %}{% endif %}
             {% if faq %}
             <section class="resort-about resort-faq" aria-labelledby="resortFaqTitle">
@@ -150,6 +150,17 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
                     <h3>{{ item.q }}</h3>
                     <p>{{ item.a }}</p>
                 {% endfor %}
+            </section>
+            {% endif %}
+            {# The state's other resorts: a full-width row to browse on from. #}
+            {% if r.nearby %}
+            <section class="resort-about resort-nearby">
+                <h2 class="section-title">Other ski resorts in {{ r.stateName }}</h2>
+                <ul class="resort-links">
+                    {% for other in r.nearby %}
+                        <li><a href="{{ other.url }}">{{ other.name }}</a></li>
+                    {% endfor %}
+                </ul>
             </section>
             {% endif %}
         {% endif %}

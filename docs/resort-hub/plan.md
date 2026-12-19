@@ -67,6 +67,24 @@ None of this has to be done at once.
   - [SnoCountry](https://en.wikipedia.org/wiki/Snocountry), whose conditions feeds go to partners.
 - **Realistic path:** start with lift status through Liftie, plus the resorts that publish their own status data, and grow from there.
 
+### Decided 2026-12-19: free sources
+
+Joe chose free sources, so the site stays non-commercial. What we found (research notes from the build):
+
+- **Built (R5):** four platforms with public JSON, 36 resorts:
+  - MtnPowder: 17, lifts and trails, with update times;
+  - Boyne Resorts: 10, lifts and trails, no times;
+  - Powdr: 5, lifts and trails;
+  - Aspen Snowmass: 4, lifts, plus trails from its grooming report.
+  - Each resort's feed is in `data/resort-ids.json` ("status").
+- **Possible later:**
+  - about 9 single-resort JSON feeds (Jackson Hole, Bolton Valley, Alta, Bogus Basin, Bridger Bowl and others);
+  - about 50 resorts whose status pages could be scraped, following Liftie's parsers (BSD-3-Clause; keep its notice if any code is adapted). These are less reliable.
+- **Not possible:**
+  - **Vail Resorts:** its sites (35 of ours) block servers, and we don't work around that.
+  - **Liftie's own API** sits behind a Cloudflare challenge.
+  - **About 240 resorts** have no known free source.
+
 ### The decision that shapes this: free sources or a paid feed
 
 - **Free:** keeps coverage partial and the site non-commercial.
@@ -139,6 +157,13 @@ Each release goes live on its own and is useful without the ones after it. Later
 **R1 reworked (2026-12-18):** Joe found the first version of R1 (long tables of every pass, product and resort) not digestible or interactive enough. People arrive with their own question: where to ski on the pass they have, when they can't use it, and which pass to buy. So R1 now leads with the visitor's own pass, saved in the browser like °F/°C, and uses it to filter the live forecasts. The planned pass-family filter for lists and the map was replaced by this.
 
 **Shipped:** R1a (ea87b67) and R1b (905cf1e) on 2026-12-18; R1c on 2026-12-19, with fixed column widths in the pass tables and a hover tip on the season strips; R1d on 2026-12-19 (`ctms:check-passes`, Mondays 9:15 ET; it emails `CTMS_ADMIN_EMAIL`, set in the server's .env; Epic is checked by hand monthly).
+
+**Shipped in one batch (2026-12-19):**
+- **R2:** profiles from OpenSkiMap and Wikidata, with `ctms:import-ski-areas` run monthly and overrides in `data/resort-ids.json`.
+- **R3:** the "Runs & lifts" mode on the resort page map, with `ctms:import-terrain` run monthly.
+- **R4:** "Snowmaking tonight" run colours.
+- **R5:** live status from four platforms, with `ctms:refresh-status` every 30 minutes from 6 AM to 6 PM local time. Opening days are recorded from the first season we watch from its start (2027-28).
+- **Not built:** OSM tags snowmaking coverage (R8) at too few ski areas to use.
 
 **Your passes:** since 2026-12-19 visitors can save up to 4 passes (`ctms.passes`). Everything pass-aware uses all of them, and a day only counts as blacked out at a resort when every saved pass that covers it is blacked out (`Passes::combinedAccess`).
 

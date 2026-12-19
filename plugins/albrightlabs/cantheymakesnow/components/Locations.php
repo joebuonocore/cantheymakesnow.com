@@ -45,6 +45,63 @@ class Locations extends ComponentBase
         return [];
     }
 
+    /** What a correction can be about (the select on resort pages). */
+    const CORRECTION_FIELDS = ['opened' => 'Year opened', 'owner' => 'Owner or operator', 'trails' => 'Trails', 'lifts' => 'Lifts', 'links' => 'Website or links', 'map' => 'Terrain map', 'status' => 'Lift and trail status', 'other' => 'Something else'];
+
+    /**
+     * "Suggest a correction" on a resort page: saved, and emailed to the
+     * admin address. A filled-in "website" field is a bot (it's hidden).
+     */
+    public function onSuggestCorrection()
+    {
+        $reply = fn (bool $ok, string $message) => ['ok' => $ok, 'message' => $message];
+        if (trim((string) post('website')) !== '') {
+            return $reply(true, 'Thanks! We\'ll take a look.');
+        }
+        $field = (string) post('field');
+        $message = trim((string) post('message'));
+        $email = trim((string) post('email'));
+        $resort = Resort::isEnabled()->where('slug', (string) post('resort'))->first();
+        if (!$resort || !isset(self::CORRECTION_FIELDS[$field])) {
+            return $reply(false, 'Something went wrong. Please reload the page and try again.');
+        }
+        if (mb_strlen($message) < 5 || mb_strlen($message) > 1000) {
+            return $reply(false, 'Please say what\'s wrong (up to 1,000 characters).');
+        }
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return $reply(false, 'That email address doesn\'t look right. It\'s optional, so you can leave it out.');
+        }
+        if (!\AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::attempt('correction')) {
+            return $reply(false, 'Too many corrections from your connection. Please try again in a minute.');
+        }
+        \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_corrections')->insert([
+            'resort_id' => $resort->id, 'field' => $field, 'message' => $message, 'email' => $email ?: null,
+            'ip_hash' => hash('sha256', \AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::clientIp() . config('app.key')),
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        if ($to = config('services.ctms.admin_email')) {
+            try {
+                \Illuminate\Support\Facades\Mail::raw(implode("\n", [
+                    "A correction for {$resort->name} ({$resort->url}):",
+                    '',
+                    'About: ' . self::CORRECTION_FIELDS[$field],
+                    '',
+                    $message,
+                    '',
+                    $email ? "From: {$email}" : 'No email given.',
+                ]), function ($m) use ($to, $resort, $email) {
+                    $m->to($to)->subject("Correction suggested: {$resort->name}");
+                    if ($email) {
+                        $m->replyTo($email);
+                    }
+                });
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('Correction email failed: ' . $e->getMessage());
+            }
+        }
+        return $reply(true, 'Thanks! We\'ll check it and fix the page.');
+    }
+
     public function onRun()
     {
         $this->locations = $this->getLocations();

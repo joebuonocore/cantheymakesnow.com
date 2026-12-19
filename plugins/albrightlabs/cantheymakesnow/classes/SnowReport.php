@@ -154,6 +154,11 @@ class SnowReport
                     ->get(['slug', 'name'])
                     ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'url' => $r->url])
                     ->all(),
+                // The hub: facts and links from OpenSkiMap and Wikidata, and whether there's a terrain map.
+                'profile' => ResortHub::profileFor((array) $resort->ids, (array) $resort->profile),
+                'hasTerrain' => $hasTerrain = Terrain::has($resort->id),
+                // Live lift and trail status, where the resort publishes a feed we read (R5).
+                'status' => LiftStatus::forResort($resort->id, $resort->time_zone ?: ($result['timeZone'] ?? 'America/New_York')),
                 // Season passes this season (Epic, Ikon, Indy, Mountain Collective), for the passes section.
                 'passes' => $passes = Passes::forResort($resort->slug),
                 // Product id => a short summary, for the "your pass" line (filled in the browser).
@@ -168,6 +173,8 @@ class SnowReport
             $result['pinLat'] = (float) $resort->lat;
             $result['pinLon'] = (float) $resort->lon;
             $result['zones'] = $this->resortZones($resort, $result, Carbon::now('UTC'));
+            // Tonight's wet-bulb at two heights, for colouring runs on the terrain map.
+            $result['runSnowmaking'] = $hasTerrain ? RunSnowmaking::profile($result['zones'], $result['timeZone'], Carbon::now('UTC'), $this->weather) : null;
         }
         $result['answer'] = $this->weather->combineZones($result['zones'] ?? ['here' => $result]);
         $result['snowAnswer'] = $this->snowAnswerFor($result);

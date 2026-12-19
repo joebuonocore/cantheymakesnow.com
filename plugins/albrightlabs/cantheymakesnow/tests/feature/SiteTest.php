@@ -625,4 +625,53 @@ class SiteTest extends PluginTestCase
             \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
         }
     }
+
+    public function testResortHubSections()
+    {
+        $resort = $this->resort('hub-peak');
+        // Without hub data: no profile, no terrain, no status, and terrain.json is a 404.
+        $page = $this->get('/resorts/hub-peak')->assertStatus(200)->getContent();
+        $this->assertStringNotContainsString('resort-profile', $page);
+        $this->assertStringNotContainsString('data-slug="hub-peak" data-terrain', $page);
+        $this->assertStringNotContainsString('Lifts and trails', $page);
+        $this->get('/resorts/hub-peak/terrain.json')->assertStatus(404);
+
+        $resort->ids = ['openskimap' => 'x', 'skimap' => '42'];
+        $resort->profile = ['skiArea' => ['checked' => '2026-12-19'], 'stats' => ['runCount' => 2, 'runs' => ['easy' => 1, 'expert' => 1], 'liftCount' => 1, 'lifts' => ['chair_lift' => 1]]];
+        $resort->forceSave();
+        $line = [[-72.78, 44.53, 600], [-72.781, 44.531, 500]];
+        \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_terrain')->insert([
+            'resort_id' => $resort->id, 'runs' => json_encode([['n' => 'Run A', 'd' => 'easy', 'l' => [$line]]]), 'lifts' => json_encode([['n' => 'Chair 1', 't' => 'chair_lift', 'l' => $line]]),
+            'source_date' => '2026-12-19', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_status')->insert([
+            'resort_id' => $resort->id, 'source' => 'boyne', 'lifts' => json_encode([['n' => 'Chair 1', 's' => 'open'], ['n' => 'Chair 2', 's' => 'closed']]), 'trails' => json_encode([['n' => 'Run A', 's' => 'open', 'd' => 'easy']]),
+            'lifts_open' => 1, 'lifts_total' => 2, 'trails_open' => 1, 'trails_total' => 1, 'fetched_at' => now()->subHours(8), 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $page = $this->get('/resorts/hub-peak')->assertStatus(200)
+            ->assertSee('About Hub-peak')
+            ->assertSee('<span class="rating-open__n"><strong>1</strong> · 50%</span>', false)
+            ->assertSee('https://skimap.org/skiareas/view/42', false)
+            ->assertSee('data-slug="hub-peak" data-terrain', false)
+            ->assertSee('aria-label="1 of 2 lifts open"', false)
+            ->assertSee('may be out of date')
+            ->assertSee('<script type="application/json" id="liftStatus">{"Chair 1":true,"Chair 2":false}</script>', false)
+            ->getContent();
+        $terrain = $this->get('/resorts/hub-peak/terrain.json')->assertStatus(200)->json();
+        $this->assertSame(['Run A'], array_column($terrain['runs'], 'n'));
+        $this->assertSame('Chair 1', $terrain['lifts'][0]['n']);
+
+        // Suggest a correction: saved; a bot filling the hidden field isn't; the throttle stops floods.
+        config(['services.ctms.admin_email' => null]);
+        $post = fn (array $data) => $this->post('/resorts/hub-peak', $data, ['X-AJAX-HANDLER' => 'Locations::onSuggestCorrection', 'X-Requested-With' => 'XMLHttpRequest']);
+        $post(['resort' => 'hub-peak', 'field' => 'lifts', 'message' => 'There are three lifts now.'])->assertJsonFragment(['ok' => true]);
+        $post(['resort' => 'hub-peak', 'field' => 'lifts', 'message' => 'Buy cheap stuff', 'website' => 'http://spam.example'])->assertJsonFragment(['ok' => true]);
+        $post(['resort' => 'hub-peak', 'field' => 'nope', 'message' => 'Something'])->assertJsonFragment(['ok' => false]);
+        $post(['resort' => 'hub-peak', 'field' => 'other', 'message' => 'x'])->assertJsonFragment(['ok' => false]);
+        $this->assertSame(['There are three lifts now.'], \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_corrections')->pluck('message')->all());
+        for ($i = 0; $i < 5; $i++) {
+            $last = $post(['resort' => 'hub-peak', 'field' => 'other', 'message' => "Note number {$i}"]);
+        }
+        $last->assertJsonFragment(['ok' => false]);
+    }
 }
