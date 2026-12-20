@@ -23,7 +23,7 @@ class LiftCensusTest extends TestCase
             $this->lift('magic_carpet', null, -72.79, 43.60, 40),                   // short, but a real carpet
         ]);
         $this->assertSame(3, $census['total']);
-        $this->assertSame([['gondola', '2 gondolas'], ['surface', '1 magic carpet']],
+        $this->assertSame([['gondola', '2 gondolas'], ['carpet', '1 magic carpet']],
             array_map(fn ($t) => [$t['key'], $t['n'] . ' ' . $t['label']], $census['byType']));
     }
 
@@ -68,5 +68,20 @@ class LiftCensusTest extends TestCase
             $this->lift('chair_lift', 'Bear Mountain Quad', -72.82, 43.61, 900, ['o' => 4]),
         ], $wiki);
         $this->assertSame(['1 high-speed quad', '1 fixed-grip quad', '1 quad chairlift'], array_map(fn ($t) => $t['n'] . ' ' . $t['label'], $census['byType']));
+    }
+
+    public function testAnExactNameWinsAndApostrophesDontMatter()
+    {
+        $wiki = [
+            ['name' => 'Snowdon', 'type' => 'Fixed-grip quad'],
+            ['name' => 'Snowdon Six', 'type' => 'High-speed six'],
+            ['name' => 'Needles Eye Express', 'type' => 'High-speed quad'],
+        ];
+        $census = LiftCensus::count([
+            $this->lift('chair_lift', 'Snowdon Six', -72.80, 43.61, 1200, ['o' => 6]),
+            $this->lift('chair_lift', "Needle's Eye Express Quad", -72.81, 43.61, 900, ['o' => 4]),
+        ], $wiki);
+        $this->assertSame(['1 high-speed six-pack', '1 high-speed quad'], array_map(fn ($t) => $t['n'] . ' ' . $t['label'], $census['byType']));
+        $this->assertSame([6, 4], array_column($census['byType'], 'seats'));
     }
 }

@@ -2211,6 +2211,18 @@
         document.addEventListener('ctms:result', watch);
     }
 
+    // ---- Lift names (resort pages): "+ 9 more" shows the rest in the same line ------------
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest && event.target.closest('[data-more-names]');
+        var extra = button && document.getElementById(button.getAttribute('aria-controls'));
+        if (!extra) {
+            return;
+        }
+        extra.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+        button.hidden = true;
+    });
+
     // ---- Pass planner (/passes/planner) -------------------------------------------------
     // Picking a resort adds it at once; a visitor with saved resorts can start from them;
     // a checked plan is counted (pass_plan), never with its resorts.

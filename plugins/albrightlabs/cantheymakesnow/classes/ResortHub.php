@@ -261,7 +261,7 @@ class ResortHub
                 $groups[$word] = ($groups[$word] ?? 0) + (int) $n;
             }
             arsort($groups);
-            $icons = ['chairlift' => 'chair', 'gondola' => 'gondola', 'aerial tram' => 'gondola', 'chondola' => 'gondola', 'funicular' => 'gondola', 'surface lift' => 'surface', 'other lift' => 'other'];
+            $icons = ['chairlift' => 'chair', 'gondola' => 'gondola', 'aerial tram' => 'tram', 'chondola' => 'gondola', 'funicular' => 'funicular', 'surface lift' => 'surface', 'other lift' => 'other'];
             $lifts = ['total' => (int) $stats['liftCount'], 'byType' => array_map(fn ($w, $n) => ['key' => $icons[$w] ?? 'other', 'label' => $w . ($n === 1 ? '' : 's'), 'n' => $n], array_keys($groups), $groups)];
         }
         $links = [];

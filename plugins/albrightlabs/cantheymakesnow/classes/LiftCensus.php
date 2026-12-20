@@ -23,17 +23,17 @@ class LiftCensus
 
     /** Lift types (OpenSkiMap's liftType) as people say them, in the order they're listed. */
     const KINDS = [
-        'cable_car' => ['aerial tram', 'gondola'],
+        'cable_car' => ['aerial tram', 'tram'],
         'gondola' => ['gondola', 'gondola'],
         'mixed_lift' => ['chondola', 'gondola'],
-        'funicular' => ['funicular', 'gondola'],
+        'funicular' => ['funicular', 'funicular'],
         'chair_lift' => ['chairlift', 'chair'],
         't-bar' => ['T-bar', 'surface'],
-        'j-bar' => ['J-bar', 'surface'],
-        'platter' => ['platter lift', 'surface'],
+        'j-bar' => ['J-bar', 'jbar'],
+        'platter' => ['platter lift', 'platter'],
         'drag_lift' => ['surface lift', 'surface'],
-        'rope_tow' => ['rope tow', 'surface'],
-        'magic_carpet' => ['magic carpet', 'surface'],
+        'rope_tow' => ['rope tow', 'rope'],
+        'magic_carpet' => ['magic carpet', 'carpet'],
     ];
 
     /** For a resort page: the census from its terrain lifts, cached until they're re-imported. */
@@ -61,7 +61,7 @@ class LiftCensus
             if (!isset(self::KINDS[$type])) {
                 continue;
             }
-            $aerial = in_array(self::KINDS[$type][1], ['chair', 'gondola'], true);
+            $aerial = in_array(self::KINDS[$type][1], ['chair', 'gondola', 'tram'], true);
             if ($aerial && empty($lift['n']) && self::length($lift['l'] ?? []) < self::ARTIFACT_M) {
                 continue;
             }
@@ -74,9 +74,14 @@ class LiftCensus
 
         $groups = [];
         foreach ($kept as $lift) {
-            [$label, $key, $rank] = self::describe($lift, self::wikiType($lift['n'] ?? null, $wiki));
-            $groups[$label] ??= ['key' => $key, 'label' => $label, 'n' => 0, 'bubbles' => 0, 'rank' => $rank];
+            [$label, $key, $rank, $seats] = self::describe($lift, self::wikiType($lift['n'] ?? null, $wiki));
+            $groups[$label] ??= ['key' => $key, 'label' => $label, 'n' => 0, 'bubbles' => 0, 'rank' => $rank, 'names' => [], 'unnamed' => 0, 'seats' => $seats];
             $groups[$label]['n']++;
+            if (!empty($lift['n'])) {
+                $groups[$label]['names'][] = $lift['n'];
+            } else {
+                $groups[$label]['unnamed']++;
+            }
             // Bubbles only mean something on chairs (gondola cabins are closed anyway).
             $groups[$label]['bubbles'] += !empty($lift['b']) && $lift['t'] === 'chair_lift' ? 1 : 0;
         }
@@ -88,6 +93,11 @@ class LiftCensus
                 'label' => $g['n'] === 1 ? $g['label'] : self::plural($g['label']),
                 'n' => $g['n'],
                 'bubbles' => $g['bubbles'],
+                // Chairs: seats per chair (null when unknown), for the icon's width.
+                'seats' => $g['seats'],
+                // The lifts' names as mapped (the terrain map's labels), and how many have none.
+                'names' => self::sortNames(array_values(array_unique($g['names']))),
+                'unnamed' => $g['unnamed'],
             ], $groups),
         ];
     }
@@ -101,9 +111,9 @@ class LiftCensus
         if ($type !== 'chair_lift') {
             // Wikipedia names the gondola kind more exactly ("pulse gondola", "chondola").
             if ($wiki && in_array($wiki, ['pulse gondola', 'chondola', 'aerial tram', 'funicular'], true)) {
-                return [$wiki, $key, $rank];
+                return [$wiki, $key, $rank, null];
             }
-            return [$word, $key, $rank];
+            return [$word, $key, $rank, null];
         }
         $seats = isset($lift['o']) ? (int) $lift['o'] : null;
         $speed = isset($lift['d']) ? ($lift['d'] ? 'high-speed' : 'fixed-grip') : null;
@@ -128,7 +138,14 @@ class LiftCensus
             $seatWord !== null => "{$seatWord} chairlift",
             default => 'chairlift',
         };
-        return [$label, $key, $rank];
+        return [$label, $key, $rank, isset(self::SEATS[$seats]) ? $seats : null];
+    }
+
+    /** Natural order, so "Lift 2" comes before "Lift 10". */
+    protected static function sortNames(array $names): array
+    {
+        natcasesort($names);
+        return array_values($names);
     }
 
     protected static function plural(string $label): string
@@ -211,6 +228,12 @@ class LiftCensus
         if (!$name || !$wiki) {
             return null;
         }
+        // The same name (punctuation aside) first: "Snowdon Six" is the Snowdon Six, not the Snowdon quad.
+        $plain = fn (string $s) => trim(preg_replace('/[^a-z0-9]+/', ' ', str_replace(["'", '’'], '', strtolower($s))));
+        $exact = array_values(array_unique(array_filter(array_map(fn ($row) => $plain((string) ($row['name'] ?? '')) === $plain($name) && isset($row['type']) ? strtolower((string) $row['type']) : null, $wiki))));
+        if (count($exact) === 1) {
+            return $exact[0];
+        }
         $key = self::nameKey($name);
         if ($key === '') {
             return null;
@@ -229,7 +252,7 @@ class LiftCensus
     /** "K-1 Express Gondola" and "K-I Gondola" both become "k 1". */
     protected static function nameKey(string $name): string
     {
-        $s = strtolower($name);
+        $s = str_replace(["'", '’'], '', strtolower($name));
         $s = preg_replace('/\b(stage|section|phase)\s*(\d+|i{1,3}|iv)\b/', '', $s);
         $s = preg_replace_callback('/\b(iv|i{1,3})\b/', fn ($m) => (string) ['i' => 1, 'ii' => 2, 'iii' => 3, 'iv' => 4][$m[1]], $s);
         $s = preg_replace('/\b(the|express|high[- ]speed|detachable|fixed[- ]grip|quad|triple|double|single|six|sixpack|six-pack|eight|chair|chairlift|lift|gondola|tram|aerial|t-bar|tbar|j-bar|platter|surface|carpet|magic|tow|rope|superchair|super)\b/', ' ', $s);

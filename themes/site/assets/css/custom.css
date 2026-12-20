@@ -2346,3 +2346,15 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .pass-news-form__pass > span, .alerts-area-form__passes > span { min-width: 0; padding-top: 0.1rem; }
 /* Inside a card (the planner's sidebar), the pass sale form is the card's content, not a box of its own. */
 .list-card > .pass-news-form.pass-news-form { padding: 0; border: 0; border-radius: 0; background: none; }
+/* Lifts by type, each with its lifts' names on a muted line under the type. */
+.lift-types li:has(.lift-types__names) { align-items: flex-start; }
+.lift-types li:has(.lift-types__names) .lift-icon { margin-top: 0.15rem; }
+.lift-types__text { min-width: 0; }
+/* Each name stays whole; the line breaks between names (the hidden rest wraps like the rest). */
+.lift-types__names > span:not(.lift-types__extra), .lift-types__extra > span { white-space: nowrap; }
+.lift-types { grid-template-columns: minmax(0, 1fr); }
+.lift-types__names { display: block; margin-top: 0.1rem; font-size: 0.8rem; line-height: 1.35; color: var(--text-muted); text-wrap: pretty; }
+/* "+ 9 more" sits after the fourth name; the rest open in the same line of text. */
+.lift-types__more { padding: 0; border: 0; background: none; font: inherit; color: var(--brand); cursor: pointer; white-space: nowrap; }
+.lift-types__more:hover { text-decoration: underline; }
+.lift-icon .lift-icon__seats { stroke-width: 1; opacity: 0.6; }
