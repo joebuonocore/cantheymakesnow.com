@@ -156,7 +156,7 @@ class SnowReport
                     ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'url' => $r->url])
                     ->all(),
                 // The hub: facts and links from OpenSkiMap and Wikidata, and whether there's a terrain map.
-                'profile' => ResortHub::profileFor((array) $resort->ids, (array) $resort->profile),
+                'profile' => ResortHub::profileFor((array) $resort->ids, (array) $resort->profile, LiftCensus::forResort($resort->id, $resort->slug)),
                 'hasTerrain' => $hasTerrain = Terrain::has($resort->id),
                 // Published snowmaking facts (coverage, acres, guns, water), where the resort publishes them.
                 'snowmakingFacts' => SnowmakingFacts::forSlug($resort->slug),

@@ -194,7 +194,7 @@ class ResortHub
     /** Lift types, as people say them. */
     const LIFT_GROUPS = [
         'chair_lift' => 'chairlift',
-        'gondola' => 'gondola', 'cable_car' => 'gondola', 'mixed_lift' => 'gondola', 'funicular' => 'gondola',
+        'gondola' => 'gondola', 'cable_car' => 'aerial tram', 'mixed_lift' => 'chondola', 'funicular' => 'funicular',
         'drag_lift' => 'surface lift', 't-bar' => 'surface lift', 'j-bar' => 'surface lift', 'platter' => 'surface lift',
         'rope_tow' => 'surface lift', 'magic_carpet' => 'surface lift',
     ];
@@ -217,7 +217,7 @@ class ResortHub
      * (label, value), links (label, url) and where they're from; null
      * without any.
      */
-    public static function profileFor(array $ids, array $profile): ?array
+    public static function profileFor(array $ids, array $profile, ?array $liftCensus = null): ?array
     {
         $wd = $profile['wikidata'] ?? [];
         $stats = $profile['stats'] ?? [];
@@ -251,14 +251,17 @@ class ResortHub
             $trails = ['total' => (int) $stats['runCount'], 'miles' => !empty($stats['runKm']) ? (int) round($stats['runKm'] * 0.621371) : null, 'byRating' => $byRating];
         }
         $lifts = null;
-        if (!empty($stats['liftCount'])) {
+        if ($liftCensus) {
+            // Counted from the lifts on the terrain map: stages merged, types named exactly (LiftCensus).
+            $lifts = $liftCensus;
+        } elseif (!empty($stats['liftCount'])) {
             $groups = [];
             foreach ($stats['lifts'] ?? [] as $type => $n) {
                 $word = self::LIFT_GROUPS[$type] ?? 'other lift';
                 $groups[$word] = ($groups[$word] ?? 0) + (int) $n;
             }
             arsort($groups);
-            $icons = ['chairlift' => 'chair', 'gondola' => 'gondola', 'surface lift' => 'surface', 'other lift' => 'other'];
+            $icons = ['chairlift' => 'chair', 'gondola' => 'gondola', 'aerial tram' => 'gondola', 'chondola' => 'gondola', 'funicular' => 'gondola', 'surface lift' => 'surface', 'other lift' => 'other'];
             $lifts = ['total' => (int) $stats['liftCount'], 'byType' => array_map(fn ($w, $n) => ['key' => $icons[$w] ?? 'other', 'label' => $w . ($n === 1 ? '' : 's'), 'n' => $n], array_keys($groups), $groups)];
         }
         $links = [];

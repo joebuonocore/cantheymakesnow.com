@@ -71,6 +71,22 @@ class LiftStatus
             unset($item);
             $status[$list] = $items;
         }
+        // A lift listed twice under the same name (Whistler's feed has Peak 2 Peak twice) is one
+        // lift; it keeps the more open of its two statuses.
+        $rank = ['open' => 0, 'hold' => 1, 'scheduled' => 2, 'closed' => 3, 'season' => 4];
+        $byName = [];
+        foreach ($status['lifts'] ?? [] as $item) {
+            $name = mb_strtolower(trim((string) ($item['n'] ?? '')));
+            $key = 'n:' . $name;
+            if ($name === '') {
+                $byName[] = $item;
+            } elseif (!isset($byName[$key])) {
+                $byName[$key] = $item;
+            } elseif (($rank[$item['s'] ?? ''] ?? 9) < ($rank[$byName[$key]['s'] ?? ''] ?? 9)) {
+                $byName[$key]['s'] = $item['s'];
+            }
+        }
+        $status['lifts'] = array_values($byName);
         return $status;
     }
 

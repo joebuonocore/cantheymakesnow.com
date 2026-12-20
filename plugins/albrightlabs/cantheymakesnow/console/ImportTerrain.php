@@ -20,7 +20,8 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 class ImportTerrain extends Command
 {
     protected $signature = 'ctms:import-terrain
-        {--resort= : Only this resort (slug)}';
+        {--resort= : Only this resort (slug)}
+        {--lifts-only : Only the lifts (keeps each resort\'s runs; skips the 870 MB runs file)}';
 
     protected $description = "Import each resort's runs and lifts from OpenSkiMap";
 
@@ -42,23 +43,27 @@ class ImportTerrain extends Command
         }
         $runs = [];
         $lifts = [];
-        $this->stream('runs', function (array $f, array $resortIds) use (&$runs) {
-            $p = $f['properties'];
-            if (!array_intersect($p['uses'] ?? [], ['downhill', 'snow_park', 'sled']) || in_array($p['status'] ?? 'operating', ['abandoned', 'disused', 'proposed'], true)) {
-                return;
-            }
-            if (!in_array('downhill', $p['uses'] ?? [], true) && !in_array('snow_park', $p['uses'] ?? [], true)) {
-                return;
-            }
-            $run = Terrain::run($f);
-            if ($run) {
-                foreach ($resortIds as $id) {
-                    $runs[$id][] = $run;
+        $liftsOnly = (bool) $this->option('lifts-only');
+        if (!$liftsOnly) {
+            $this->stream('runs', function (array $f, array $resortIds) use (&$runs) {
+                $p = $f['properties'];
+                if (!array_intersect($p['uses'] ?? [], ['downhill', 'snow_park', 'sled']) || in_array($p['status'] ?? 'operating', ['abandoned', 'disused', 'proposed'], true)) {
+                    return;
                 }
-            }
-        }, $areaToResort);
+                if (!in_array('downhill', $p['uses'] ?? [], true) && !in_array('snow_park', $p['uses'] ?? [], true)) {
+                    return;
+                }
+                $run = Terrain::run($f);
+                if ($run) {
+                    foreach ($resortIds as $id) {
+                        $runs[$id][] = $run;
+                    }
+                }
+            }, $areaToResort);
+        }
         $this->stream('lifts', function (array $f, array $resortIds) use (&$lifts) {
-            if (in_array($f['properties']['status'] ?? 'operating', ['abandoned', 'disused', 'proposed', 'construction'], true)) {
+            if (in_array($f['properties']['status'] ?? 'operating', ['abandoned', 'disused', 'proposed', 'construction'], true)
+                || ($f['properties']['access'] ?? null) === 'private') {
                 return;
             }
             $lift = Terrain::lift($f);
@@ -72,6 +77,16 @@ class ImportTerrain extends Command
         $now = Carbon::now();
         $saved = 0;
         foreach (array_unique(array_values($areaToResort)) as $resortId) {
+            if ($liftsOnly) {
+                // The runs stay as they were; only resorts that already have terrain are updated.
+                $l = $lifts[$resortId] ?? [];
+                $saved += DB::table(Terrain::TABLE)->where('resort_id', $resortId)->update([
+                    'lifts' => json_encode($l),
+                    'imported_at' => $now,
+                    'updated_at' => $now,
+                ]);
+                continue;
+            }
             $r = $runs[$resortId] ?? [];
             $l = $lifts[$resortId] ?? [];
             if (!$r && !$l) {
@@ -89,7 +104,7 @@ class ImportTerrain extends Command
             ]);
             $saved++;
         }
-        $this->info("Saved runs and lifts for {$saved} resorts (" . array_sum(array_map('count', $runs)) . ' runs, ' . array_sum(array_map('count', $lifts)) . ' lifts).');
+        $this->info(($liftsOnly ? "Saved lifts for {$saved} resorts (" : "Saved runs and lifts for {$saved} resorts (" . array_sum(array_map('count', $runs)) . ' runs, ') . array_sum(array_map('count', $lifts)) . ' lifts).');
         Log::info("Terrain: runs and lifts for {$saved} resorts");
         return 0;
     }

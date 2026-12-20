@@ -1,0 +1,239 @@
+<?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
+
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * A resort's lifts counted the way skiers count them, and named as specifically as the
+ * data allows ("2 gondolas, 1 aerial tram, 6 high-speed quads, 3 fixed-grip triples").
+ *
+ * From the lifts on the terrain map (OpenSkiMap, from OpenStreetMap; operating lifts only):
+ * - the stages of one lift are one lift ("Skyeship Stage I" and "Stage II"; "Lower" and
+ *   "Upper" when the two lines meet);
+ * - an unnamed aerial "lift" shorter than 150 m is a mapping leftover (a station track);
+ * - chairlifts get their seats (aerialway:occupancy) and, where OpenStreetMap or the
+ *   resort's Wikipedia lift table says so, high-speed (detachable) or fixed-grip. Nothing is
+ *   guessed from names: "Express" usually means detachable, but not always.
+ */
+class LiftCensus
+{
+    const ARTIFACT_M = 150;
+    const MEET_M = 150;
+    const SEATS = [1 => 'single', 2 => 'double', 3 => 'triple', 4 => 'quad', 6 => 'six-pack', 8 => 'eight-pack'];
+
+    /** Lift types (OpenSkiMap's liftType) as people say them, in the order they're listed. */
+    const KINDS = [
+        'cable_car' => ['aerial tram', 'gondola'],
+        'gondola' => ['gondola', 'gondola'],
+        'mixed_lift' => ['chondola', 'gondola'],
+        'funicular' => ['funicular', 'gondola'],
+        'chair_lift' => ['chairlift', 'chair'],
+        't-bar' => ['T-bar', 'surface'],
+        'j-bar' => ['J-bar', 'surface'],
+        'platter' => ['platter lift', 'surface'],
+        'drag_lift' => ['surface lift', 'surface'],
+        'rope_tow' => ['rope tow', 'surface'],
+        'magic_carpet' => ['magic carpet', 'surface'],
+    ];
+
+    /** For a resort page: the census from its terrain lifts, cached until they're re-imported. */
+    public static function forResort(int $resortId, string $slug): ?array
+    {
+        $row = DB::table(Terrain::TABLE)->where('resort_id', $resortId)->first(['lifts', 'imported_at']);
+        if (!$row) {
+            return null;
+        }
+        return Cache::remember("ctms:lift-census:{$resortId}:" . md5((string) $row->imported_at . (LiftHistory::all()['checked'] ?? '')), 86400 * 7, function () use ($row, $slug) {
+            return self::count(json_decode((string) $row->lifts, true) ?: [], LiftHistory::forSlug($slug)['lifts'] ?? []);
+        });
+    }
+
+    /**
+     * $lifts: terrain lifts (n name, t type, l line [[lon, lat, ele]], o seats, d detachable,
+     * b bubble). $wiki: the resort's Wikipedia lift table rows (name, type).
+     * Returns ['total', 'byType' => [['key' (icon), 'label', 'n', 'bubbles']]] or null.
+     */
+    public static function count(array $lifts, array $wiki = []): ?array
+    {
+        $kept = [];
+        foreach ($lifts as $lift) {
+            $type = $lift['t'] ?? null;
+            if (!isset(self::KINDS[$type])) {
+                continue;
+            }
+            $aerial = in_array(self::KINDS[$type][1], ['chair', 'gondola'], true);
+            if ($aerial && empty($lift['n']) && self::length($lift['l'] ?? []) < self::ARTIFACT_M) {
+                continue;
+            }
+            $kept[] = $lift;
+        }
+        $kept = self::mergeStages($kept);
+        if (!$kept) {
+            return null;
+        }
+
+        $groups = [];
+        foreach ($kept as $lift) {
+            [$label, $key, $rank] = self::describe($lift, self::wikiType($lift['n'] ?? null, $wiki));
+            $groups[$label] ??= ['key' => $key, 'label' => $label, 'n' => 0, 'bubbles' => 0, 'rank' => $rank];
+            $groups[$label]['n']++;
+            // Bubbles only mean something on chairs (gondola cabins are closed anyway).
+            $groups[$label]['bubbles'] += !empty($lift['b']) && $lift['t'] === 'chair_lift' ? 1 : 0;
+        }
+        usort($groups, fn ($a, $b) => [$a['rank'], $a['label']] <=> [$b['rank'], $b['label']]);
+        return [
+            'total' => count($kept),
+            'byType' => array_map(fn ($g) => [
+                'key' => $g['key'],
+                'label' => $g['n'] === 1 ? $g['label'] : self::plural($g['label']),
+                'n' => $g['n'],
+                'bubbles' => $g['bubbles'],
+            ], $groups),
+        ];
+    }
+
+    /** One lift's label, icon key and sort rank. A Wikipedia type, where it names the lift, wins. */
+    protected static function describe(array $lift, ?string $wiki): array
+    {
+        $type = $lift['t'];
+        [$word, $key] = self::KINDS[$type];
+        $rank = array_search($type, array_keys(self::KINDS), true) * 100;
+        if ($type !== 'chair_lift') {
+            // Wikipedia names the gondola kind more exactly ("pulse gondola", "chondola").
+            if ($wiki && in_array($wiki, ['pulse gondola', 'chondola', 'aerial tram', 'funicular'], true)) {
+                return [$wiki, $key, $rank];
+            }
+            return [$word, $key, $rank];
+        }
+        $seats = isset($lift['o']) ? (int) $lift['o'] : null;
+        $speed = isset($lift['d']) ? ($lift['d'] ? 'high-speed' : 'fixed-grip') : null;
+        if ($wiki) {
+            if (str_starts_with($wiki, 'high-speed')) {
+                $speed = 'high-speed';
+            } elseif (str_starts_with($wiki, 'fixed-grip')) {
+                $speed = 'fixed-grip';
+            }
+            foreach (self::SEATS as $n => $name) {
+                if (str_contains($wiki, $name) || ($n === 6 && str_contains($wiki, ' six')) || ($n === 8 && str_contains($wiki, ' eight'))) {
+                    $seats ??= $n;
+                }
+            }
+        }
+        $seatWord = self::SEATS[$seats] ?? null;
+        // High-speed first, then fixed-grip, then unknown; more seats first within each.
+        $rank += ($speed === 'high-speed' ? 0 : ($speed === 'fixed-grip' ? 20 : 40)) + (10 - min(9, $seats ?? 0));
+        $label = match (true) {
+            $speed !== null && $seatWord !== null => "{$speed} {$seatWord}",
+            $speed !== null => "{$speed} chairlift",
+            $seatWord !== null => "{$seatWord} chairlift",
+            default => 'chairlift',
+        };
+        return [$label, $key, $rank];
+    }
+
+    protected static function plural(string $label): string
+    {
+        return $label . 's';
+    }
+
+    /**
+     * Stages of one lift become one: same type and the same name once "Stage 2", "Section II"
+     * and the like are taken off (always), or once "Lower"/"Upper" are (only when the lines meet).
+     */
+    protected static function mergeStages(array $lifts): array
+    {
+        $out = [];
+        foreach ($lifts as $lift) {
+            $name = (string) ($lift['n'] ?? '');
+            $staged = preg_replace('/\s*[-–,]?\s*\b(stage|section|phase)\s*(\d+|i{1,3}|iv|one|two|three)\b/i', '', $name);
+            $tiered = trim(preg_replace('/\s*[-–,]?\s*\b(lower|upper|bottom|top)\b\s*/i', ' ', $staged));
+            $merged = false;
+            foreach ($out as &$prev) {
+                if ($name === '' || $prev['t'] !== $lift['t']) {
+                    continue;
+                }
+                $prevName = (string) ($prev['n'] ?? '');
+                $prevStaged = preg_replace('/\s*[-–,]?\s*\b(stage|section|phase)\s*(\d+|i{1,3}|iv|one|two|three)\b/i', '', $prevName);
+                $prevTiered = trim(preg_replace('/\s*[-–,]?\s*\b(lower|upper|bottom|top)\b\s*/i', ' ', $prevStaged));
+                $byStage = $staged !== $name && strcasecmp(trim($staged), trim($prevStaged)) === 0;
+                $byTier = $tiered !== trim($staged) && strcasecmp($tiered, $prevTiered) === 0 && self::meet($prev['l'] ?? [], $lift['l'] ?? []);
+                if ($byStage || $byTier) {
+                    $prev['n'] = trim($byStage ? $staged : $tiered);
+                    $prev['b'] = !empty($prev['b']) || !empty($lift['b']);
+                    $merged = true;
+                    break;
+                }
+            }
+            unset($prev);
+            if (!$merged) {
+                $out[] = $lift;
+            }
+        }
+        return $out;
+    }
+
+    /** Do two lines meet (an end of one within MEET_M of an end of the other)? */
+    protected static function meet(array $a, array $b): bool
+    {
+        if (!$a || !$b) {
+            return false;
+        }
+        foreach ([$a[0], end($a)] as $p) {
+            foreach ([$b[0], end($b)] as $q) {
+                if (self::metres($p, $q) <= self::MEET_M) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    protected static function length(array $line): float
+    {
+        $m = 0.0;
+        for ($i = 1; $i < count($line); $i++) {
+            $m += self::metres($line[$i - 1], $line[$i]);
+        }
+        return $m;
+    }
+
+    protected static function metres(array $p, array $q): float
+    {
+        $lat = deg2rad(($p[1] + $q[1]) / 2);
+        $dx = deg2rad($q[0] - $p[0]) * cos($lat) * 6371000;
+        $dy = deg2rad($q[1] - $p[1]) * 6371000;
+        return sqrt($dx * $dx + $dy * $dy);
+    }
+
+    /** The Wikipedia lift type for a lift name, when one row clearly names the same lift. */
+    protected static function wikiType(?string $name, array $wiki): ?string
+    {
+        if (!$name || !$wiki) {
+            return null;
+        }
+        $key = self::nameKey($name);
+        if ($key === '') {
+            return null;
+        }
+        $found = [];
+        foreach ($wiki as $row) {
+            $other = self::nameKey((string) ($row['name'] ?? ''));
+            if ($other !== '' && ($other === $key || str_starts_with($other . ' ', $key . ' ') || str_starts_with($key . ' ', $other . ' '))) {
+                $found[] = isset($row['type']) ? strtolower((string) $row['type']) : null;
+            }
+        }
+        $found = array_values(array_unique(array_filter($found)));
+        return count($found) === 1 ? $found[0] : null;
+    }
+
+    /** "K-1 Express Gondola" and "K-I Gondola" both become "k 1". */
+    protected static function nameKey(string $name): string
+    {
+        $s = strtolower($name);
+        $s = preg_replace('/\b(stage|section|phase)\s*(\d+|i{1,3}|iv)\b/', '', $s);
+        $s = preg_replace_callback('/\b(iv|i{1,3})\b/', fn ($m) => (string) ['i' => 1, 'ii' => 2, 'iii' => 3, 'iv' => 4][$m[1]], $s);
+        $s = preg_replace('/\b(the|express|high[- ]speed|detachable|fixed[- ]grip|quad|triple|double|single|six|sixpack|six-pack|eight|chair|chairlift|lift|gondola|tram|aerial|t-bar|tbar|j-bar|platter|surface|carpet|magic|tow|rope|superchair|super)\b/', ' ', $s);
+        $s = preg_replace('/[^a-z0-9]+/', ' ', $s);
+        return trim(preg_replace('/\s+/', ' ', $s));
+    }
+}

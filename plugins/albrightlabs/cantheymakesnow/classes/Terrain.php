@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\DB;
  *   freeride, park), g grooming, s snowmaking (true when tagged), l lines
  *   [[lon, lat, elevation m], ...] (several for a run in pieces), or a area
  *   ring for runs mapped as areas;
- * - lift: n name, t type (chair_lift, gondola, t-bar, magic_carpet...), l line.
+ * - lift: n name, t type (chair_lift, gondola, t-bar, magic_carpet...), l line, and where
+ *   OpenStreetMap has them o seats per carrier, d detachable (true/false), b bubble.
  */
 class Terrain
 {
@@ -65,7 +66,13 @@ class Terrain
             return null;
         }
         $p = $feature['properties'] ?? [];
-        return array_filter(['n' => $p['name'] ?? null, 't' => $p['liftType'] ?? null, 'l' => $line], fn ($v) => $v !== null);
+        // Seats per carrier, detachable grips and bubbles (OpenStreetMap aerialway:* tags), for LiftCensus.
+        return array_filter([
+            'n' => $p['name'] ?? null, 't' => $p['liftType'] ?? null, 'l' => $line,
+            'o' => is_numeric($p['occupancy'] ?? null) ? (int) $p['occupancy'] : null,
+            'd' => is_bool($p['detachable'] ?? null) ? $p['detachable'] : null,
+            'b' => ($p['bubble'] ?? null) === true ? true : null,
+        ], fn ($v) => $v !== null);
     }
 
     /** A resort's runs and lifts, or null when it has none. */
