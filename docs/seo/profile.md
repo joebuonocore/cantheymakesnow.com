@@ -44,9 +44,9 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | Event | When | Parameters | Key event |
 | --- | --- | --- | --- |
 | `lookup` | A forecast lookup | `lookup_type` (resort, location, place) | Yes (usage) |
-| `alert_signup` | An alert sign-up is accepted | `alert_type`: resort, area, weekend (weekend email only), area_weekend (both) | Yes, mark at release |
-| `favorite_saved` | A resort or place is saved | `place_type` | Yes, mark at release |
-| `pass_saved` | A season pass is added | `pass_id`, `pass_count` | Yes, mark at release |
+| `alert_signup` | An alert sign-up is accepted | `alert_type`: resort, area, weekend (weekend email only), area_weekend (both) | Yes (marked 2026-12-19) |
+| `favorite_saved` | A resort or place is saved | `place_type` | Yes: star it in GA4 once it first shows under Recent events |
+| `pass_saved` | A season pass is added | `pass_id`, `pass_count` | Yes: star it in GA4 once it first shows under Recent events |
 | `verdict_seen` | "Should I go?" half in view, once per resort page view | `rating` | No |
 | `webcam_click`, `official_site_click` | Outbound from the resort glance card | `link_domain` | No |
 | `compare_resorts`, `embed_copy`, `correction_suggested` | As named | | compare and embed yes (usage) |
