@@ -53,7 +53,24 @@
      "onSaleUntil": null,
      "onSaleNow": false,
      "notes": "Pick 1 to 7 days, good at any resort on this tier. Holiday blackouts unless you added peak dates when you bought it.",
-     "totalDays": 7
+     "totalDays": 7,
+     "lastPrice": {
+      "adult": 147,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-10-22",
+      "source": "https://web.archive.org/web/20261022141550/https://www.epicpass.com/Passes/Epic-Day-Pass.aspx?days=7&restricted=true&access=2&plan=true&adult=1&child=0&epicFlexPay=false",
+      "byDays": {
+       "1": 147,
+       "2": 274,
+       "3": 386,
+       "4": 481,
+       "5": 560,
+       "6": 641,
+       "7": 716
+      }
+     }
     },
     {
      "id": "epic-day-32",
@@ -64,7 +81,24 @@
      "onSaleUntil": null,
      "onSaleNow": false,
      "notes": "Pick 1 to 7 days at 32 resorts (not Vail, Beaver Creek, Breckenridge, Park City or Whistler Blackcomb). Holiday blackouts unless you added peak dates.",
-     "totalDays": 7
+     "totalDays": 7,
+     "lastPrice": {
+      "adult": 115,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-10-22",
+      "source": "https://web.archive.org/web/20261022141550/https://www.epicpass.com/Passes/Epic-Day-Pass.aspx?days=7&restricted=true&access=2&plan=true&adult=1&child=0&epicFlexPay=false",
+      "byDays": {
+       "1": 115,
+       "2": 216,
+       "3": 299,
+       "4": 375,
+       "5": 434,
+       "6": 492,
+       "7": 548
+      }
+     }
     },
     {
      "id": "epic-day-22",
@@ -75,7 +109,24 @@
      "onSaleUntil": null,
      "onSaleNow": false,
      "notes": "Pick 1 to 7 days at 22 smaller resorts in New Hampshire, the Mid-Atlantic and the Midwest. Holiday blackouts unless you added peak dates.",
-     "totalDays": 7
+     "totalDays": 7,
+     "lastPrice": {
+      "adult": 72,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-10-22",
+      "source": "https://web.archive.org/web/20261022141550/https://www.epicpass.com/Passes/Epic-Day-Pass.aspx?days=7&restricted=true&access=2&plan=true&adult=1&child=0&epicFlexPay=false",
+      "byDays": {
+       "1": 72,
+       "2": 131,
+       "3": 184,
+       "4": 228,
+       "5": 267,
+       "6": 303,
+       "7": 337
+      }
+     }
     },
     {
      "id": "epic-tahoe-local",
@@ -85,7 +136,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited at Heavenly, Northstar and Kirkwood with holiday blackouts, plus 5 days combined at six resorts in Colorado and Utah."
+     "notes": "Unlimited at Heavenly, Northstar and Kirkwood with holiday blackouts, plus 5 days combined at six resorts in Colorado and Utah.",
+     "lastPrice": {
+      "adult": 713,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-09-18",
+      "source": "https://web.archive.org/web/20260918000139/https://www.epicpass.com/api/LiftAccessApi/GetPassCategoryDetail?categoryAttributeValue=Tahoe%20Local%20Pass&_=1789689697769"
+     }
     },
     {
      "id": "epic-tahoe-value",
@@ -200,7 +259,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited, unrestricted access to Alpine Valley, Boston Mills, Brandywine and Mad River Mountain."
+     "notes": "Unlimited, unrestricted access to Alpine Valley, Boston Mills, Brandywine and Mad River Mountain.",
+     "lastPrice": {
+      "adult": 458,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-09-01",
+      "source": "https://web.archive.org/web/20260901030825/https://www.epicpass.com/pass-results/passes.aspx?VRI_v99=p00_DataAxleHeroA&ampid=67e1d201-8df1-3779-9740-a744677a4f7e&cmpid=EML_2917EDDD-5128-4496-9C68-769F5F96AC02_20260831_V01_EP_TG0004_EX001_0f6aa69e11923fa87927b5314bffc7e376d12556a8f570c415b1f3a181dc5a9a"
+     }
     },
     {
      "id": "epic-wilmot",
@@ -210,7 +277,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited, unrestricted access to Wilmot, WI."
+     "notes": "Unlimited, unrestricted access to Wilmot, WI.",
+     "lastPrice": {
+      "adult": 567,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-09-01",
+      "source": "https://web.archive.org/web/20260901030825/https://www.epicpass.com/pass-results/passes.aspx?VRI_v99=p00_DataAxleHeroA&ampid=67e1d201-8df1-3779-9740-a744677a4f7e&cmpid=EML_2917EDDD-5128-4496-9C68-769F5F96AC02_20260831_V01_EP_TG0004_EX001_0f6aa69e11923fa87927b5314bffc7e376d12556a8f570c415b1f3a181dc5a9a"
+     }
     },
     {
      "id": "epic-afton-alps",
@@ -220,7 +295,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited, unrestricted access to Afton Alps, MN."
+     "notes": "Unlimited, unrestricted access to Afton Alps, MN.",
+     "lastPrice": {
+      "adult": 541,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-09-01",
+      "source": "https://web.archive.org/web/20260901030825/https://www.epicpass.com/pass-results/passes.aspx?VRI_v99=p00_DataAxleHeroA&ampid=67e1d201-8df1-3779-9740-a744677a4f7e&cmpid=EML_2917EDDD-5128-4496-9C68-769F5F96AC02_20260831_V01_EP_TG0004_EX001_0f6aa69e11923fa87927b5314bffc7e376d12556a8f570c415b1f3a181dc5a9a"
+     }
     },
     {
      "id": "epic-mt-brighton",
@@ -230,7 +313,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited, unrestricted access to Mt. Brighton, MI."
+     "notes": "Unlimited, unrestricted access to Mt. Brighton, MI.",
+     "lastPrice": {
+      "adult": 610,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-09-01",
+      "source": "https://web.archive.org/web/20260901030825/https://www.epicpass.com/pass-results/passes.aspx?VRI_v99=p00_DataAxleHeroA&ampid=67e1d201-8df1-3779-9740-a744677a4f7e&cmpid=EML_2917EDDD-5128-4496-9C68-769F5F96AC02_20260831_V01_EP_TG0004_EX001_0f6aa69e11923fa87927b5314bffc7e376d12556a8f570c415b1f3a181dc5a9a"
+     }
     },
     {
      "id": "epic-paoli-peaks",
@@ -240,7 +331,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited, unrestricted access to Paoli Peaks, IN."
+     "notes": "Unlimited, unrestricted access to Paoli Peaks, IN.",
+     "lastPrice": {
+      "adult": 407,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-09-01",
+      "source": "https://web.archive.org/web/20260901030825/https://www.epicpass.com/pass-results/passes.aspx?VRI_v99=p00_DataAxleHeroA&ampid=67e1d201-8df1-3779-9740-a744677a4f7e&cmpid=EML_2917EDDD-5128-4496-9C68-769F5F96AC02_20260831_V01_EP_TG0004_EX001_0f6aa69e11923fa87927b5314bffc7e376d12556a8f570c415b1f3a181dc5a9a"
+     }
     },
     {
      "id": "epic-snow-creek",
@@ -250,7 +349,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited, unrestricted access to Snow Creek, MO."
+     "notes": "Unlimited, unrestricted access to Snow Creek, MO.",
+     "lastPrice": {
+      "adult": 407,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-09-01",
+      "source": "https://web.archive.org/web/20260901030825/https://www.epicpass.com/pass-results/passes.aspx?VRI_v99=p00_DataAxleHeroA&ampid=67e1d201-8df1-3779-9740-a744677a4f7e&cmpid=EML_2917EDDD-5128-4496-9C68-769F5F96AC02_20260831_V01_EP_TG0004_EX001_0f6aa69e11923fa87927b5314bffc7e376d12556a8f570c415b1f3a181dc5a9a"
+     }
     },
     {
      "id": "epic-hidden-valley",
@@ -260,7 +367,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited, unrestricted access to Hidden Valley, MO (not Hidden Valley, PA)."
+     "notes": "Unlimited, unrestricted access to Hidden Valley, MO (not Hidden Valley, PA).",
+     "lastPrice": {
+      "adult": 475,
+      "currency": "USD",
+      "from": true,
+      "floor": true,
+      "asOf": "2026-09-01",
+      "source": "https://web.archive.org/web/20260901030825/https://www.epicpass.com/pass-results/passes.aspx?VRI_v99=p00_DataAxleHeroA&ampid=67e1d201-8df1-3779-9740-a744677a4f7e&cmpid=EML_2917EDDD-5128-4496-9C68-769F5F96AC02_20260831_V01_EP_TG0004_EX001_0f6aa69e11923fa87927b5314bffc7e376d12556a8f570c415b1f3a181dc5a9a"
+     }
     }
    ],
    "variants": [

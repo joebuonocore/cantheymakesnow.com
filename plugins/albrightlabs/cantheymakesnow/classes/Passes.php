@@ -139,7 +139,8 @@ class Passes
      * price listed this season (lastPrice, researched and sourced). For day-count products
      * (Epic Day Pass) with prices by number of days, $days picks the right one.
      * Returns ['amount', 'currency', 'kind' (sale|last), 'from' (a starting price, not the
-     * price for $days), 'until' (sale end), 'asOf' (when last listed), 'source'], or null.
+     * price for $days), 'floor' (an earlier official price: the final one was higher),
+     * 'until' (sale end), 'asOf' (when last listed), 'source'], or null.
      */
     public static function displayPrice(array $product, ?int $days = null, ?Carbon $now = null): ?array
     {
@@ -163,6 +164,7 @@ class Passes
             'currency' => $price['currency'] ?? 'USD',
             'kind' => $onSale ? 'sale' : 'last',
             'from' => $from,
+            'floor' => !$onSale && !empty($price['floor']),
             'until' => $onSale ? ($product['onSaleUntil'] ?? null) : null,
             'asOf' => $onSale ? null : ($price['asOf'] ?? null),
             'source' => $onSale ? ($product['url'] ?? null) : ($price['source'] ?? null),

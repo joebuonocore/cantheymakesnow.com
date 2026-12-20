@@ -282,11 +282,17 @@ body.screen-root { display: flex; flex-direction: column; }
 .site-header__menu[aria-expanded="true"] .site-header__menu-bot { transform: rotate(-45deg) translateY(-5px); }
 @media (hover: hover) { .site-header__menu:hover { background: var(--chart-grid); } }
 @media (prefers-reduced-motion: reduce) { .site-header__menu path { transition: none; } }
-/* Small laptops and landscape tablets: all seven links, and the units toggle, fit on one line. */
-@media (min-width: 992px) and (max-width: 1159.98px) {
+/* Small laptops and landscape tablets: all seven links, the country switch and the units
+   toggle fit on one line. Below 1100px the name gives way to the logo (it keeps its name
+   for screen readers), or the units toggle would be pushed off the right edge. */
+@media (min-width: 992px) and (max-width: 1239.98px) {
     .site-header__inner { gap: 0.75rem; }
     .site-header__nav { gap: 0; }
     .site-header__nav a { padding-inline: 0.4rem; font-size: 0.85rem; }
+    .site-header__tools { gap: 0.4rem; }
+}
+@media (min-width: 992px) and (max-width: 1099.98px) {
+    .site-header__brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* Opened from the home screen on an iPhone or iPad (html.ios-app, set in the layout),
@@ -1523,16 +1529,19 @@ html.ios-app { scroll-padding-top: 60px; }
 /* Snow outlook (days past NOAA's snow amounts): model range bar with a median tick. */
 .snow-outlook__note { color: var(--text-muted); font-size: 0.9rem; margin: 0.25rem 0 0.75rem; max-width: 70ch; }
 .snow-outlook__days { list-style: none; margin: 0; padding: 0; }
-.snow-outlook__day { display: grid; grid-template-columns: 6.5rem 1fr 6rem; grid-template-areas: "date meter amount" ". split split"; align-items: center; gap: 0.15rem 0.75rem; padding: 0.4rem 0; border-top: 1px solid var(--chart-grid); }
+.snow-outlook__day { display: grid; grid-template-columns: 6.5rem 1fr 6rem; grid-template-areas: "date meter amount"; align-items: center; gap: 0.15rem 0.75rem; padding: 0.4rem 0; border-top: 1px solid var(--chart-grid); }
 .snow-outlook__day:first-child { border-top: 0; }
 .snow-outlook__days + .snow-board__meta { margin-top: 0.75rem; }
 .snow-outlook__date { grid-area: date; font-size: 0.9rem; }
 .snow-outlook__meter { grid-area: meter; overflow: visible; }
 .snow-outlook__meter i { left: 0; right: auto; background: var(--new-snow, var(--tier-great)); }
-.snow-outlook__meter b { position: absolute; top: -3px; width: 2px; height: 12px; margin-left: -1px; border-radius: 1px; background: var(--text); }
+/* The middle model: a tick in the text colour, with a ring of the card so it reads over the bar. */
+.snow-outlook__meter b { position: absolute; top: -4px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: var(--bs-body-color); box-shadow: 0 0 0 2px var(--surface); }
+/* Models far apart: the range is striped (the note says so; screen readers get the words). */
+.snow-outlook__day.is-split .snow-outlook__meter i { background: repeating-linear-gradient(-45deg, var(--new-snow, var(--tier-great)) 0 4px, color-mix(in srgb, var(--new-snow, var(--tier-great)) 30%, transparent) 4px 7px); }
 .snow-outlook__day strong { grid-area: amount; text-align: right; font-size: 0.9rem; white-space: nowrap; }
 .snow-outlook__day.is-snowy strong { color: var(--new-snow, inherit); }
-.snow-outlook__split { grid-area: split; font-style: normal; font-size: 0.78rem; color: var(--text-muted); }
+
 
 /* The directory's state list: Canadian provinces after a label. */
 .directory__country { align-self: center; color: var(--text-muted); font-size: 0.9em; margin-left: 0.5rem; }
@@ -1993,8 +2002,15 @@ html.ios-app { scroll-padding-top: 60px; }
     .resort-status .hub-tile--wide { grid-column: auto; }
 }
 
-/* Narrow: each difficulty's meter gets its own line under the label and count. */
+/* Narrow: each difficulty's meter gets its own line under the label and count. That's
+   on phones, and wherever the tile itself is narrow (beside the two counts in the resort
+   page's main column), so the rows never run out of their tile. */
 @media (max-width: 575.98px) {
+    .rating-open li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; }
+    .rating-open__meter { grid-column: 1 / -1; grid-row: 2; }
+}
+.hub-tile--wide { container: hub-tile / inline-size; min-width: 0; }
+@container hub-tile (max-width: 24rem) {
     .rating-open li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; }
     .rating-open__meter { grid-column: 1 / -1; grid-row: 2; }
 }

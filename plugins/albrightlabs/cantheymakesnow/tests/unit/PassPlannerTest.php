@@ -131,4 +131,27 @@ class PassPlannerTest extends TestCase
         $this->assertSame(['zulu'], array_column($plan['uncovered'], 'slug'));
         $this->assertTrue($plan['results'][0]['coversAll'], 'Covers every day a pass can');
     }
+
+    public function testAnEarlierPriceIsAFloorNotACostPerDay()
+    {
+        $product = ['url' => 'https://example.com', 'onSaleNow' => false,
+            'lastPrice' => ['adult' => 458, 'currency' => 'USD', 'from' => true, 'floor' => true, 'asOf' => '2026-09-01', 'byDays' => ['1' => 100, '2' => 190]]];
+        $price = Passes::displayPrice($product, 2, $this->now);
+        $this->assertSame([190.0, true], [$price['amount'], $price['floor']], 'The 2-day price, still a floor');
+
+        // A floor-priced product ranks after an exactly priced one covering as much, and never in a pair.
+        Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => '2026-10-01', 'ends' => '2027-06-30',
+            'passes' => [['id' => 'p', 'name' => 'P Pass', 'operator' => 'P', 'url' => 'https://example.com', 'checkedOn' => '2026-12-18',
+                'products' => [
+                    ['id' => 'cheap-floor', 'name' => 'Cheap Floor', 'url' => 'x', 'lastPrice' => ['adult' => 100, 'currency' => 'USD', 'from' => true, 'floor' => true, 'asOf' => '2026-09-01']],
+                    ['id' => 'exact', 'name' => 'Exact', 'url' => 'x', 'lastPrice' => ['adult' => 900, 'currency' => 'USD', 'from' => false, 'asOf' => '2026-12-01']],
+                ],
+                'resorts' => [['slug' => 'alpha', 'name' => 'Alpha', 'state' => 'VT', 'source' => 'x', 'access' => [
+                    'cheap-floor' => ['days' => 'unlimited', 'blackouts' => []], 'exact' => ['days' => 'unlimited', 'blackouts' => []]]]]]],
+        ]]);
+        $plan = PassPlanner::evaluate($this->rows('alpha:3'), $this->now);
+        $this->assertSame(['exact', 'cheap-floor'], array_column($plan['results'], 'id'));
+        $this->assertNull($plan['results'][1]['perDay']);
+    }
 }

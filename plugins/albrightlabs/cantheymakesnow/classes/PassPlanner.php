@@ -128,9 +128,9 @@ class PassPlanner
         }
         unset($p);
         usort($products, fn ($a, $b) => [
-            $b['coversAll'], $a['coversAll'] ? 0 : -$a['covered'], $a['price'] === null ? 1 : 0, $a['price']['amount'] ?? 0, count($a['caveats']), $a['order'],
+            $b['coversAll'], $a['coversAll'] ? 0 : -$a['covered'], self::exact($a) ? 0 : ($a['price'] ? 1 : 2), $a['price']['amount'] ?? 0, count($a['caveats']), $a['order'],
         ] <=> [
-            $a['coversAll'], $b['coversAll'] ? 0 : -$b['covered'], $b['price'] === null ? 1 : 0, $b['price']['amount'] ?? 0, count($b['caveats']), $b['order'],
+            $a['coversAll'], $b['coversAll'] ? 0 : -$b['covered'], self::exact($b) ? 0 : ($b['price'] ? 1 : 2), $b['price']['amount'] ?? 0, count($b['caveats']), $b['order'],
         ]);
 
         $pair = null;
@@ -215,14 +215,20 @@ class PassPlanner
             'total' => $total,
             'caveats' => array_values($caveats),
             'price' => $price,
-            'perDay' => $price && !$price['from'] && $covered ? round($price['amount'] / $covered) : null,
+            'perDay' => $price && !$price['from'] && !$price['floor'] && $covered ? round($price['amount'] / $covered) : null,
         ];
+    }
+
+    /** A price we can rank and add up: listed for these days, not a floor or a "from" price. */
+    protected static function exact(array $product): bool
+    {
+        return $product['price'] && !$product['price']['from'] && !$product['price']['floor'];
     }
 
     /** The cheapest two priced products that together cover every coverable day, or null. */
     protected static function bestPair(array $products, array $rows, int $coverable): ?array
     {
-        $priced = array_values(array_filter($products, fn ($p) => $p['price'] && !$p['price']['from'] && $p['price']['currency'] === 'USD'));
+        $priced = array_values(array_filter($products, fn ($p) => self::exact($p) && $p['price']['currency'] === 'USD'));
         $best = null;
         for ($i = 0; $i < count($priced); $i++) {
             for ($j = $i + 1; $j < count($priced); $j++) {

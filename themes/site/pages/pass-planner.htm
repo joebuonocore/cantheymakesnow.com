@@ -37,7 +37,7 @@ function onStart()
 ==
 {% set plan = pp.plan %}
 {% macro money(price) %}{{ price.currency == 'USD' ? '$' : price.currency ~ ' ' }}{{ price.amount|number_format }}{% endmacro %}
-{% macro priceNote(price) %}{% if price.kind == 'sale' %}on sale{% if price.until %} until {{ price.until|date('M j') }}{% endif %}{% else %}last listed {{ price.asOf ? price.asOf|date('M j') : 'this season' }}{% endif %}{% endmacro %}
+{% macro priceNote(price) %}{% if price.kind == 'sale' %}on sale{% if price.until %} until {{ price.until|date('M j') }}{% endif %}{% elseif price.floor %}listed {{ price.asOf|date('M j') }}, before prices went up{% else %}last listed {{ price.asOf ? price.asOf|date('M j') : 'this season' }}{% endif %}{% endmacro %}
 {% import _self as m %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
@@ -133,7 +133,7 @@ function onStart()
                                     </div>
                                     <p class="planner-card__price">
                                         {% if p.price %}
-                                            <strong>{{ p.price.from ? 'From ' }}{{ m.money(p.price) }}</strong> <span>{{ m.priceNote(p.price) }}</span>{% if p.perDay %} · <strong>{{ m.money({amount: p.perDay, currency: p.price.currency}) }}</strong> <span>a ski day</span>{% endif %}
+                                            <strong>{{ p.price.from or p.price.floor ? 'From ' }}{{ m.money(p.price) }}</strong> <span>{{ m.priceNote(p.price) }}</span>{% if p.perDay %} · <strong>{{ m.money({amount: p.perDay, currency: p.price.currency}) }}</strong> <span>a ski day</span>{% endif %}
                                         {% else %}
                                             <span>Price not listed</span>
                                         {% endif %}
@@ -163,7 +163,7 @@ function onStart()
                             <p class="planner-examples__note">Or add your own resorts. Plans stay in the link: nothing is saved on our side.</p>
                         </section>
                     {% endif %}
-                    <p class="pass-source">Days, blackout dates and prices come from the pass websites{% if pp.checkedOn %} (checked {{ pp.checkedOn|date('M j, Y') }}){% endif %}. Prices are adult prices; "last listed" is the price when the pass was last on sale this season. Some passes share days between resorts or limit holidays in ways a table can't show, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
+                    <p class="pass-source">Days, blackout dates and prices come from the pass websites{% if pp.checkedOn %} (checked {{ pp.checkedOn|date('M j, Y') }}){% endif %}. Prices are adult prices; "last listed" is the price when the pass was last on sale this season. A "from" price is the pass's own earlier price, from before its last price rise, so the final price was higher. Some passes share days between resorts or limit holidays in ways a table can't show, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
                 </div>
             </div>
         </div>

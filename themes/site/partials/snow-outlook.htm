@@ -3,10 +3,10 @@ description = "Snow outlook past NOAA's snow amounts (about 3 days) to day 10: e
 {% set scale = max(snowOutlook|map(d => d.high)|merge([6])) %}
 <section class="list-card snow-outlook" aria-labelledby="snowOutlookTitle">
     <h2 class="section-title" id="snowOutlookTitle">Snow outlook <span>through {{ (snowOutlook|last).date|date('D M j') }} · weather models</span></h2>
-    <p class="snow-outlook__note">Past {{ result.sourceName ?? 'NOAA' }}'s snow amounts, so less certain. Each bar is the range of new snow across three weather models (GFS, ECMWF and Canada's GEM) at the base, with a tick at the middle one.</p>
+    <p class="snow-outlook__note">Past {{ result.sourceName ?? 'NOAA' }}'s snow amounts, so less certain. Each bar is the range of new snow across three weather models (GFS, ECMWF and Canada's GEM) at the base, with a tick at the middle one. Striped bars: the models disagree.</p>
     <ol class="snow-outlook__days">
         {% for day in snowOutlook %}
-            <li class="snow-outlook__day{{ day.median >= 1 ? ' is-snowy' }}">
+            <li class="snow-outlook__day{{ day.median >= 1 ? ' is-snowy' }}{{ not day.agree ? ' is-split' }}"{% if not day.agree %} title="The three models are far apart for this day"{% endif %}>
                 <span class="snow-outlook__date">{{ day.date|date('D M j') }}</span>
                 <span class="outlook__meter snow-outlook__meter" aria-hidden="true">
                     {% if day.high >= 0.1 %}<i class="is-range" style="left: {{ (day.low / scale * 100)|round(1) }}%; width: max(6px, {{ ((day.high - day.low) / scale * 100)|round(1) }}%)"></i><b style="left: {{ (day.median / scale * 100)|round(1) }}%"></b>{% endif %}
@@ -15,8 +15,8 @@ description = "Snow outlook past NOAA's snow amounts (about 3 days) to day 10: e
                     {% if day.high < 0.1 %}{{ 0|snow|raw }}
                     {% elseif day.low < 0.1 %}up to {{ day.high|snow|raw }}
                     {% else %}{{ day.low|snow|raw }}–{{ day.high|snow|raw }}{% endif %}
+                    {% if not day.agree %}<span class="visually-hidden"> (the models disagree)</span>{% endif %}
                 </strong>
-                {% if not day.agree %}<em class="snow-outlook__split" title="The models are far apart for this day">models disagree</em>{% endif %}
             </li>
         {% endfor %}
     </ol>
