@@ -49,7 +49,7 @@ class Subscription extends Model
     public function scopeActive($query)
     {
         return $query->whereNotNull('confirmed_at')
-            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true))
+            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true)->orWhere('weekend', true))
             ->whereHas('subscriber', fn ($q) => $q->active())
             ->where(fn ($q) => $q->whereNull('resort_id')->orWhereHas('resort', fn ($r) => $r->isEnabled()));
     }
@@ -114,6 +114,9 @@ class Subscription extends Model
         }
         if ($this->lifts) {
             $parts[] = 'lifts or new terrain opening';
+        }
+        if ($this->weekend) {
+            $parts[] = 'a Thursday email on where to ski this weekend';
         }
         $text = count($parts) > 1 ? implode(', ', array_slice($parts, 0, -1)) . ' and ' . end($parts) : ($parts[0] ?? 'nothing');
         return $this->isArea() && $this->passNames() ? $text . ' at resorts on your ' . $this->passNames() : $text;

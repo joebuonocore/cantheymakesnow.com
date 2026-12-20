@@ -146,6 +146,23 @@ Route::get('resorts/{slug}/terrain.json', function ($slug) {
     return response()->json($terrain + ['credit' => '© OpenStreetMap contributors (ODbL), via OpenSkiMap'], 200, ['Cache-Control' => 'public, max-age=86400']);
 });
 
+/**
+ * Data the pages used to carry inline (about 210 KB on every page): the resort list for the
+ * search box (fetched on first use) and the map's points (fetched when the map starts).
+ */
+Route::get('data/resorts.json', function () {
+    $list = Cache::remember('ctms:data:resorts', 3600, fn () => \AlbrightLabs\CanTheyMakeSnow\Components\Locations::resortsList()
+        ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'state' => $r->state])->values()->all());
+    return response()->json($list, 200, ['Cache-Control' => 'public, max-age=3600']);
+});
+Route::get('data/map-points.json', function () {
+    $points = Cache::remember('ctms:data:map-points', 300, fn () => \AlbrightLabs\CanTheyMakeSnow\Components\Locations::mapPoints(
+        \AlbrightLabs\CanTheyMakeSnow\Components\Locations::resortsList(),
+        \AlbrightLabs\CanTheyMakeSnow\Components\Locations::locationsList()
+    ));
+    return response()->json($points, 200, ['Cache-Control' => 'public, max-age=300']);
+});
+
 Route::get('embed/{slug}.json', function ($slug) {
     $headers = ['Access-Control-Allow-Origin' => '*', 'Cache-Control' => 'public, max-age=900'];
     $resort = Resort::isEnabled()->where('slug', $slug)->first();
@@ -164,5 +181,6 @@ Route::get('embed/{slug}.json', function ($slug) {
         'timeZone' => $resort->time_zone,
         'checkedAt' => $resort->last_checked_at,
         'daily' => $resort->last_daily ?: [],
+        'verdict' => $resort->last_verdict ?: null,
     ], now()), 200, $headers);
 })->where('slug', '[a-z0-9-]+');

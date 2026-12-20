@@ -396,9 +396,18 @@ class Locations extends ComponentBase
      */
     public function getMapPoints(): array
     {
+        return self::mapPoints($this->resorts, $this->locations);
+    }
+
+    /**
+     * Every resort and checked town for the map (/data/map-points.json; the map fetches it when
+     * it starts, so pages don't carry it).
+     */
+    public static function mapPoints($resorts, $locations): array
+    {
         $points = [];
 
-        foreach ($this->resorts as $resort) {
+        foreach ($resorts as $resort) {
             $points[] = [
                 'type' => 'resort',
                 'slug' => $resort->slug,
@@ -417,7 +426,7 @@ class Locations extends ComponentBase
             ];
         }
 
-        foreach ($this->locations as $location) {
+        foreach ($locations as $location) {
             $points[] = [
                 'type' => 'city',
                 'label' => "{$location->city}, {$location->state}",
@@ -433,12 +442,22 @@ class Locations extends ComponentBase
 
     public function getResorts()
     {
+        return self::resortsList();
+    }
+
+    public static function resortsList()
+    {
         return Resort::isEnabled()
             ->orderBy('name')
             ->get(['slug', 'name', 'state', 'lat', 'lon', 'last_wet_bulb', 'last_tier', 'last_checked_at', 'last_snow_48h_in']);
     }
 
     public function getLocations()
+    {
+        return self::locationsList();
+    }
+
+    public static function locationsList()
     {
         return Location::whereNotNull('lat')
             ->whereNotNull('lon')

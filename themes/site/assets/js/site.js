@@ -450,9 +450,25 @@
         }
 
         var attribution = box.querySelector('.suggest__attribution');
-        var resorts = (readJson('resortData') || []).map(function (r) {
-            return { type: 'resort', slug: r.slug, label: r.name, sub: r.state, hay: (r.name + ' ' + r.state).toLowerCase() };
-        });
+        // The resort list comes from /data/resorts.json the first time the box is used.
+        var resorts = [];
+        var resortsLoading = null;
+        function loadResorts() {
+            if (!resortsLoading) {
+                resortsLoading = fetch('/data/resorts.json')
+                    .then(function (response) { return response.ok ? response.json() : []; })
+                    .then(function (list) {
+                        resorts = list.map(function (r) {
+                            return { type: 'resort', slug: r.slug, label: r.name, sub: r.state, hay: (r.name + ' ' + r.state).toLowerCase() };
+                        });
+                        if (input.value.trim() && document.activeElement === input) {
+                            update();
+                        }
+                    })
+                    .catch(function () { resortsLoading = null; });
+            }
+            return resortsLoading;
+        }
         var items = [];
         var active = -1;
         var seq = 0;
@@ -601,10 +617,14 @@
         }
 
         input.addEventListener('input', function () {
+            loadResorts();
             clearTimeout(timer);
             timer = setTimeout(update, 150);
         });
-        input.addEventListener('focus', ensurePlaces);
+        input.addEventListener('focus', function () {
+            loadResorts();
+            ensurePlaces();
+        });
         input.addEventListener('keydown', function (event) {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 if (!items.length) {
@@ -798,6 +818,7 @@
                     list = list.filter(function (f) { return f.search !== place.search; });
                 } else {
                     list.unshift({ label: place.label, search: place.search });
+                    track('favorite_saved', { place_type: /[?&]resort=/.test(place.search) ? 'resort' : 'place' });
                 }
                 if (!store.set('ctms.favorites', list.slice(0, MAX_FAVORITES))) {
                     notice("Your browser isn't letting this site save places.");
@@ -876,7 +897,8 @@
         syncKey();
         wide.addEventListener('change', syncKey);
 
-        var points = readJson('mapData') || [];
+        // The points come from /data/map-points.json when the map starts.
+        var points = [];
         // Compare: the chosen resorts are labelled on the map and framed by it.
         var picked = (el.getAttribute('data-fit-slugs') || '').split(',').filter(Boolean);
         // Trip planner: every resort in range is highlighted; the top ones are labelled.
@@ -1828,10 +1850,14 @@
                 return;
             }
             started = true;
+            var pointsReady = fetch('/data/map-points.json')
+                .then(function (response) { return response.ok ? response.json() : []; })
+                .catch(function () { return []; });
             loadMaps()
-                .then(function (maps) { return Promise.all([maps.importLibrary('maps'), maps.importLibrary('marker')]); })
+                .then(function (maps) { return Promise.all([maps.importLibrary('maps'), maps.importLibrary('marker'), pointsReady]); })
                 .then(function (loaded) {
                     libs = { maps: loaded[0], marker: loaded[1] };
+                    points = loaded[2] || [];
                     build();
                 })
                 .catch(function (e) {
@@ -2023,6 +2049,10 @@
                 form.elements.place.focus();
                 return;
             }
+            if (area && form.elements.powder && !form.elements.powder.checked && !form.elements.weekend.checked) {
+                show('Tick powder alerts, the weekend email, or both.', false);
+                return;
+            }
 
             submit.disabled = true;
             oc.ajax(area ? 'Alerts::onSubscribeArea' : 'Alerts::onSubscribe', {
@@ -2033,6 +2063,8 @@
                     lon: form.elements.lon.value,
                     radius: form.elements.radius.value,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
+                    powder: !form.elements.powder || form.elements.powder.checked ? 1 : 0,
+                    weekend: form.elements.weekend && form.elements.weekend.checked ? 1 : 0,
                     passes: form.elements.on_passes && form.elements.on_passes.checked ? myPasses().join(',') : '',
                     website: form.elements.website ? form.elements.website.value : '',
                     units: units()
@@ -2051,7 +2083,7 @@
                     data = data || {};
                     show(data.message || 'Check your inbox to confirm.', !!data.ok);
                     if (data.ok) {
-                        track('alert_signup', { alert_type: area ? 'area' : 'resort' });
+                        track('alert_signup', { alert_type: area ? (form.elements.weekend && form.elements.weekend.checked ? (form.elements.powder.checked ? 'area_weekend' : 'weekend') : 'area') : 'resort' });
                         form.elements.email.value = '';
                     }
                 },
@@ -2118,6 +2150,115 @@
             show(current());
         }
         document.addEventListener('ctms:country', function () { show(current()); });
+    }
+
+    // ---- Measurement: outbound resort links and "Should I go?" seen -------------------
+    // Webcam and official-site links (the resort glance card) and the verdict band coming
+    // into view (once per resort per page view; lookups re-render the result).
+    function initMeasure() {
+        document.addEventListener('click', function (event) {
+            var link = event.target.closest && event.target.closest('a[data-track-out]');
+            if (link) {
+                track(link.getAttribute('data-track-out'), { link_domain: link.hostname });
+            }
+        });
+        var seen = {};
+        function watch() {
+            var band = document.getElementById('should-i-go');
+            var key = band ? window.location.pathname : null;
+            if (!band || seen[key] || !('IntersectionObserver' in window)) {
+                return;
+            }
+            var observer = new IntersectionObserver(function (entries) {
+                if (entries.some(function (e) { return e.isIntersecting; }) && !seen[key]) {
+                    seen[key] = true;
+                    observer.disconnect();
+                    track('verdict_seen', { rating: band.getAttribute('data-verdict') });
+                }
+            }, { threshold: 0.5 });
+            observer.observe(band);
+        }
+        watch();
+        document.addEventListener('ctms:result', watch);
+    }
+
+    // ---- Your resorts (home page) ------------------------------------------------------
+    // A visitor with saved resorts sees them first: today's "Should I go?" rating and its
+    // first reason, new snow in the next 48 hours and the snowmaking answer now.
+    function initMyHome() {
+        var card = document.querySelector('[data-my-home]');
+        if (!card) {
+            return;
+        }
+        var list = card.querySelector('[data-my-home-list]');
+        var slugs = store.get('ctms.favorites', []).map(function (f) {
+            var match = /[?&]resort=([a-z0-9-]+)/.exec(f.search || '');
+            return match ? match[1] : null;
+        }).filter(Boolean).slice(0, 6);
+        if (!slugs.length) {
+            return;
+        }
+        function el(tag, className, text) {
+            var node = document.createElement(tag);
+            if (className) { node.className = className; }
+            if (text !== undefined && text !== null) { node.textContent = text; }
+            return node;
+        }
+        function both(value, className) {
+            var span = el('span', className || '');
+            span.appendChild(el('span', 'u-f', value.f));
+            span.appendChild(el('span', 'u-c', value.c));
+            return span;
+        }
+        Promise.all(slugs.map(function (slug) {
+            return fetch('/embed/' + slug + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        })).then(function (rows) {
+            rows = rows.filter(Boolean);
+            if (!rows.length) {
+                return;
+            }
+            rows.forEach(function (d) {
+                var li = el('li', 'my-home__row');
+                var name = el('span', 'my-home__name');
+                var link = el('a', '', d.name);
+                link.href = d.url;
+                name.appendChild(link);
+                name.appendChild(el('span', 'top-list__state', ' ' + d.state));
+                li.appendChild(name);
+
+                var verdict = el('span', 'my-home__verdict');
+                if (d.verdict) {
+                    var pill = el('span', 'verdict-pill verdict-pill--sm', d.verdict.ratingLabel);
+                    pill.setAttribute('data-rating', d.verdict.rating);
+                    verdict.appendChild(pill);
+                    var why = el('span', 'my-home__why');
+                    why.appendChild(el('span', 'my-home__day', d.verdict.name + ': '));
+                    if (d.verdict.reason) {
+                        why.appendChild(both(d.verdict.reason));
+                    }
+                    verdict.appendChild(why);
+                } else {
+                    verdict.appendChild(el('span', 'my-home__why', d.fresh ? 'No rating yet' : 'Forecast updating'));
+                }
+                li.appendChild(verdict);
+
+                var facts = el('span', 'my-home__facts');
+                if (d.fresh) {
+                    var answer = el('strong', 'state-table__answer', d.answer.toUpperCase());
+                    answer.setAttribute('data-answer', d.answer);
+                    answer.title = d.answer === 'yes' ? 'Cold enough to make snow now' : 'Too warm to make snow now';
+                    facts.appendChild(answer);
+                    if (d.snow48) {
+                        facts.appendChild(document.createTextNode(' · '));
+                        facts.appendChild(both(d.snow48));
+                        facts.appendChild(document.createTextNode(' in 48 h'));
+                    }
+                }
+                li.appendChild(facts);
+                list.appendChild(li);
+            });
+            card.hidden = false;
+        });
     }
 
     // ---- My resorts (/my-resorts) -------------------------------------------------------
@@ -2333,6 +2474,13 @@
         (ids || []).forEach(function (id) {
             if (/^[a-z0-9-]{1,60}$/.test(id || '') && clean.indexOf(id) === -1 && clean.length < MAX_PASSES) {
                 clean.push(id);
+            }
+        });
+        // Each pass the visitor adds (the head script restores saved passes without coming here).
+        var before = myPasses();
+        clean.forEach(function (id) {
+            if (before.indexOf(id) === -1) {
+                track('pass_saved', { pass_id: id, pass_count: clean.length });
             }
         });
         if (clean.length) {
@@ -2576,6 +2724,18 @@
                 }
                 line.appendChild(rest);
             }
+        });
+        // "Should I go?": the days every saved pass that covers the resort is blacked out.
+        document.querySelectorAll('[data-verdict-pass]').forEach(function (line) {
+            var tile = line.closest('.verdict-day');
+            var date = tile ? tile.getAttribute('data-date') : '';
+            var out = on.filter(function (id) {
+                return (data[id].ranges || []).some(function (r) { return date >= r[0] && date <= r[1]; });
+            });
+            var fine = on.filter(function (id) { return out.indexOf(id) === -1; });
+            tile.classList.toggle('is-blacked-out', out.length > 0 && !fine.length);
+            line.hidden = !out.length;
+            line.textContent = !out.length ? '' : 'Blacked out on your ' + passList(out) + (fine.length ? '; fine on your ' + passList(fine) : '');
         });
     }
 
@@ -3398,6 +3558,8 @@
         initMenu();
         initComparePicker();
         initMyResorts();
+        initMyHome();
+        initMeasure();
         initTripPlanner();
         initSeasonWatch();
         initHistoryFilter();

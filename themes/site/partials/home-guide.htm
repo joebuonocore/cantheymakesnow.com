@@ -6,6 +6,12 @@ description = "Home page sections: the resorts with the most new snow and snowma
     {# The country bar and the lists share one grid cell, so the bar sits close above them, not a section gap away. #}
     <div>
     {% partial 'country-note' %}
+    {# A returning visitor's saved resorts first (site.js fills it from /embed/{slug}.json; hidden until then). #}
+    <section class="list-card my-home" aria-labelledby="myHomeTitle" data-my-home hidden>
+        <h2 class="section-title" id="myHomeTitle">Your resorts <span>should you go?</span></h2>
+        <ol class="my-home__list" data-my-home-list aria-live="polite"></ol>
+        <p class="home__more"><a href="/my-resorts">All your saved resorts →</a></p>
+    </section>
     {% partial 'pass-best' %}
     <div class="home__now">
         <section class="list-card" aria-labelledby="homeSnowTitle">

@@ -27,6 +27,9 @@ description = "7-day outlook from NOAA's day/night forecast. Each day: its name,
                         {# Sentence case, like "Right now". #}
                         <span>{{ day.short|lower|capitalize }}</span>
                     </p>
+                    {# Resorts: wind holds, rain and ice for the day (DayVerdict), on daytime periods only. #}
+                    {% set notes = day.highC is not null ? (result.resort.verdict.notes[day.date] ?? []) : [] %}
+                    {% if notes|length %}<p class="outlook__note">{% for n in notes %}<span>{% if n.f == n.c %}{{ n.f }}{% else %}<span class="u-f">{{ n.f }}</span><span class="u-c">{{ n.c }}</span>{% endif %}</span>{% endfor %}</p>{% endif %}
                 </div>
                 {# Always the same three lines. A dash means there's no figure, which isn't the same as 0. #}
                 <div class="outlook__metrics">

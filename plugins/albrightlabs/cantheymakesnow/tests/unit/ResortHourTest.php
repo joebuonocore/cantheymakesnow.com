@@ -102,7 +102,7 @@ class ResortHourTest extends TestCase
         $extras = (new WeatherService())->hourlyExtras($grid);
         $t = $this->now->copy()->startOfHour()->timestamp;
 
-        $this->assertSame(['windMph' => 10, 'gustMph' => null, 'precipPct' => 35], $extras[$t]);
-        $this->assertSame(['windMph' => 10, 'gustMph' => null, 'precipPct' => null], $extras[$t + 3600]);
+        $this->assertSame(['windMph' => 10, 'gustMph' => null, 'precipPct' => 35, 'precipType' => null], $extras[$t]);
+        $this->assertSame(['windMph' => 10, 'gustMph' => null, 'precipPct' => null, 'precipType' => null], $extras[$t + 3600]);
     }
 }

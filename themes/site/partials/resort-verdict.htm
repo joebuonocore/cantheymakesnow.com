@@ -1,0 +1,27 @@
+description = "Resort page: \"Should I go?\" Today's facts (temperature now, new snow since yesterday afternoon, gusts, lifts open), then the next three ski days rated Powder day, Good, Fair or Poor with up to three reasons each (DayVerdict). site.js marks days the visitor's saved passes are blacked out. Expects v (result.resort.verdict) and r (result.resort)."
+==
+{% macro text(t) %}{% if t.f == t.c %}{{ t.f }}{% else %}<span class="u-f">{{ t.f }}</span><span class="u-c">{{ t.c }}</span>{% endif %}{% endmacro %}
+{% import _self as m %}
+<section class="verdict" id="should-i-go" aria-labelledby="verdictTitle" data-verdict="{{ v.days[0].rating }}">
+    <h2 class="section-title" id="verdictTitle">Should I go? <span>the next {{ v.days|length > 1 ? v.days|length ~ ' ski days' : 'ski day' }}</span></h2>
+    {% if v.today|length %}
+        <dl class="verdict__today">
+            {% for fact in v.today %}
+                <div><dt>{{ fact.label }}</dt><dd>{{ m.text(fact.value) }}</dd></div>
+            {% endfor %}
+        </dl>
+    {% endif %}
+    <ol class="verdict__days">
+        {% for d in v.days %}
+            <li class="verdict-day" data-rating="{{ d.rating }}" data-date="{{ d.date }}">
+                <p class="verdict-day__when"><strong>{{ d.name }}</strong> <span>{{ d.label }}</span></p>
+                <p class="verdict-pill" data-rating="{{ d.rating }}">{{ d.ratingLabel }}</p>
+                <ul class="verdict-day__why">
+                    {% for reason in d.reasons %}<li data-kind="{{ reason.kind }}">{{ m.text(reason) }}</li>{% endfor %}
+                </ul>
+                <p class="verdict-day__pass" data-verdict-pass hidden></p>
+            </li>
+        {% endfor %}
+    </ol>
+    <p class="verdict__note">From the {{ result.sourceName ?? 'NOAA' }} forecast{{ r.status ? ' and the resort’s lift feed' }}. New snow counts from 4 PM the day before to 2 PM; wind and rain from 9 AM to 4 PM. The resort’s own report always wins.</p>
+</section>

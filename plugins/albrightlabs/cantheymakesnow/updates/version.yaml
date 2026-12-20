@@ -72,3 +72,6 @@ v1.16.0:
 v1.17.0:
     - "Lost ski areas (R10), and area alerts limited to the subscriber's passes"
     - add_lost_ski_areas.php
+v1.18.0:
+    - "Should I go? ratings per resort, and the Thursday weekend email opt-in"
+    - add_verdicts_and_weekend.php

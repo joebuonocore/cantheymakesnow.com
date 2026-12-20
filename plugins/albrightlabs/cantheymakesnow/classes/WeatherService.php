@@ -842,8 +842,51 @@ class WeatherService
         $hours = [];
         foreach ($byField as $key => $values) {
             foreach ($values as $t => $value) {
-                $hours[$t] ??= ['windMph' => null, 'gustMph' => null, 'precipPct' => null];
+                $hours[$t] ??= ['windMph' => null, 'gustMph' => null, 'precipPct' => null, 'precipType' => null];
                 $hours[$t][$key] = (int) round($key === 'precipPct' ? $value : $this->kmhToMph($value));
+            }
+        }
+        foreach ($this->precipTypes($grid['weather']['values'] ?? []) as $t => $type) {
+            if (isset($hours[$t])) {
+                $hours[$t]['precipType'] = $type;
+            }
+        }
+        return $hours;
+    }
+
+    /**
+     * The kind of precipitation in each hour from the grid's weather items: freezing (freezing
+     * rain or drizzle), mixed (sleet, or rain and snow together), rain or snow. Hours with no
+     * precipitation in the forecast are left out. [unix hour => type]
+     */
+    public function precipTypes(array $values): array
+    {
+        $hours = [];
+        foreach ($values as $item) {
+            if (!$interval = $this->parseInterval($item['validTime'] ?? '')) {
+                continue;
+            }
+            $kinds = [];
+            foreach ((array) ($item['value'] ?? []) as $w) {
+                $name = is_array($w) ? (string) ($w['weather'] ?? '') : '';
+                $kinds[] = match (true) {
+                    str_starts_with($name, 'freezing') => 'freezing',
+                    in_array($name, ['sleet', 'ice_pellets', 'hail'], true) => 'mixed',
+                    in_array($name, ['rain', 'rain_showers', 'drizzle', 'thunderstorms'], true) => 'rain',
+                    in_array($name, ['snow', 'snow_showers', 'blowing_snow', 'snow_grains'], true) => 'snow',
+                    default => null,
+                };
+            }
+            $kinds = array_unique(array_filter($kinds));
+            if (!$kinds) {
+                continue;
+            }
+            $type = in_array('freezing', $kinds, true) ? 'freezing'
+                : (in_array('mixed', $kinds, true) || (in_array('rain', $kinds, true) && in_array('snow', $kinds, true)) ? 'mixed'
+                : (in_array('rain', $kinds, true) ? 'rain' : 'snow'));
+            [$start, $end] = $interval;
+            for ($t = $start->copy()->startOfHour()->timestamp; $t < $end->timestamp; $t += 3600) {
+                $hours[$t] = $type;
             }
         }
         return $hours;

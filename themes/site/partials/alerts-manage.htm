@@ -17,8 +17,8 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
             {% for sub in areaSubscriptions %}
                 <fieldset class="alerts-manage__resort">
                     <legend>Resorts near {{ sub.area_label }}</legend>
-                    <input type="hidden" name="subs[{{ sub.id }}][powder]" value="1">
                     <label class="alerts-option">
+                        <input type="checkbox" name="subs[{{ sub.id }}][powder]" value="1" class="form-check-input" {{ sub.powder ? 'checked' }}>
                         Powder, at least
                         <select name="subs[{{ sub.id }}][powder_threshold_in]" class="form-select form-select-sm" aria-label="Powder threshold">
                             {% for inches, cm in { 3: 8, 6: 15, 12: 30 } %}
@@ -31,6 +31,10 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
                                 <option value="{{ miles }}" {{ sub.area_radius_mi == miles ? 'selected' }}>{{ miles }} miles ({{ (miles * 1.609)|round(-1) }} km)</option>
                             {% endfor %}
                         </select>
+                    </label>
+                    <label class="alerts-option">
+                        <input type="checkbox" name="subs[{{ sub.id }}][weekend]" value="1" class="form-check-input" {{ sub.weekend ? 'checked' }}>
+                        Every Thursday: where to ski this weekend
                     </label>
                     {% if sub.passNames() %}
                         <label class="alerts-option">

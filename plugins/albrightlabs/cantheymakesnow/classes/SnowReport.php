@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
+use AlbrightLabs\CanTheyMakeSnow\Models\ResortHour;
 
 /**
  * Turns a request (free-text address, coordinates or resort slug) into a
@@ -188,9 +189,23 @@ class SnowReport
         // Day by day for the next week (either zone for snowmaking, base for snow and temperatures).
         $long = array_map(fn ($zone) => $zone['seriesLong'] ?? [], $result['zones'] ?? ['here' => $result]);
         $result['daily'] = $this->weather->dailySummary($long, $result['snowHourlyIn'], $result['timeZone'], Carbon::now('UTC'));
+        if ($resort) {
+            // "Should I go?": the next three ski days, and today's facts.
+            $result['resort']['verdict'] = DayVerdict::build([
+                'timeZone' => $result['timeZone'],
+                'now' => Carbon::now('UTC'),
+                'base' => $long['base'] ?? reset($long) ?: [],
+                'summit' => $long['summit'] ?? [],
+                'extras' => $result['hourlyExtras'] ?? [],
+                'summitExtras' => $result['zones']['summit']['extras'] ?? [],
+                'snowIn' => $result['snowHourlyIn'],
+                'past' => ResortHour::recent($resort->id, Carbon::now('UTC')),
+                'status' => $result['resort']['status'] ?? null,
+            ]);
+        }
         unset($result['series'], $result['seriesLong'], $result['snowHourlyIn']);
         foreach (array_keys($result['zones'] ?? []) as $key) {
-            unset($result['zones'][$key]['seriesLong']);
+            unset($result['zones'][$key]['seriesLong'], $result['zones'][$key]['extras']);
         }
 
         $result['degraded'] = $result['source'] === 'openmeteo' ? $this->openMeteo->degraded : $this->noaa->degraded;
@@ -407,7 +422,9 @@ class SnowReport
             $forecast = $this->gridForecast((float) $resort->summit_lat, (float) $resort->summit_lon, $now, true, $source);
             if (!isset($forecast['error']) && $forecast['grid'] !== $result['grid']) {
                 $summit = $this->zoneFromSeries($forecast['series'], $forecast['timeZone'], (float) $resort->summit_lat, (float) $resort->summit_lon, $now)
-                    + ['gridElevationFt' => $forecast['elevationFt'], 'estimated' => false, 'seriesLong' => $forecast['seriesLong']];
+                    + ['gridElevationFt' => $forecast['elevationFt'], 'estimated' => false, 'seriesLong' => $forecast['seriesLong'],
+                        // Summit wind for the "Should I go?" wind holds (dropped once that's built).
+                        'extras' => $this->weather->hourlyExtras($forecast['gridProps'] ?? [])];
             }
         }
         if (!$summit && $summitFt && $result['elevationFt'] !== null && $summitFt - $result['elevationFt'] >= 300) {
@@ -669,6 +686,8 @@ class SnowReport
                     'name' => $p['product']['name'],
                     'days' => $a['daysLabel'],
                     'blackouts' => implode(', ', array_column($a['upcoming'], 'label')),
+                    // Blackout ranges still to come, for marking days in "Should I go?".
+                    'ranges' => array_values(array_filter($a['blackouts'] ?? [], fn ($r) => $r[1] >= Passes::today())),
                     'hadBlackouts' => $a['hadBlackouts'],
                     'notes' => implode(' ', array_filter([$a['restrictions'] ?? null, !empty($a['reservations']) ? 'Reservations needed.' : null])),
                     // The season strip for the line (site.js draws it).

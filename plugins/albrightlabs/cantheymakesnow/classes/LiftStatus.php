@@ -482,6 +482,7 @@ class LiftStatus
             'at' => $at->isSameDay($now->copy()->setTimezone($timeZone)) ? $at->format('g:i A') : $at->format('M j, g:i A'),
             'reported' => $row->reported_at !== null,
             'stale' => $at->lt($now->copy()->subHours(self::STALE_HOURS)),
+            'today' => $at->isSameDay($now->copy()->setTimezone($timeZone)),
             'openedOn' => $opened ? Carbon::parse($opened)->format('M j') : null,
             // Name => open, for colouring lifts on the terrain map.
             'map' => collect($lifts)->filter(fn ($l) => ($l['n'] ?? '') !== '')->mapWithKeys(fn ($l) => [$l['n'] => $l['s'] === 'open'])->all(),

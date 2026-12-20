@@ -114,6 +114,8 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
         </div>
         </div>
 
+        {% if result.resort.verdict ?? null %}{% partial 'resort-verdict' v=result.resort.verdict r=result.resort %}{% endif %}
+
         <div class="split split--outlook">
             <div class="split__col">
                 {% if result.conditions %}{% partial 'conditions' atBase=multi %}{% endif %}

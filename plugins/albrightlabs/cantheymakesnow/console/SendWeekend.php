@@ -1,0 +1,139 @@
+<?php namespace AlbrightLabs\CanTheyMakeSnow\Console;
+
+use Carbon\Carbon;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
+use AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks;
+use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
+use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
+
+/**
+ * The Thursday "where to ski this weekend" email, for area subscribers who ticked it:
+ * the best resorts within their distance (on their passes, if they chose that) for
+ * Friday to Sunday. Runs Thursdays at 4 PM Eastern; each subscription gets it once a day.
+ */
+class SendWeekend extends Command
+{
+    protected $signature = 'ctms:send-weekend
+        {--dry-run : List what would be sent, without sending or recording it}
+        {--email= : Only this subscriber}
+        {--force : Send even if it already went out today}';
+
+    protected $description = 'Email the Thursday "where to ski this weekend" picks to area subscribers who asked for them';
+
+    public function handle()
+    {
+        $now = Carbon::now('UTC');
+        $today = $now->copy()->setTimezone('America/New_York')->toDateString();
+        $dates = WeekendPicks::dates($now);
+        $dryRun = (bool) $this->option('dry-run');
+        $force = (bool) $this->option('force');
+
+        $query = Subscription::active()->areas()->where('weekend', true)->with('subscriber');
+        if ($email = $this->option('email')) {
+            $query->whereHas('subscriber', fn ($q) => $q->where('email', strtolower($email)));
+        }
+        $subs = $query->get();
+        if ($subs->isEmpty()) {
+            $this->info('No weekend subscribers.');
+            return 0;
+        }
+
+        $cutoff = Carbon::now()->subHours(SnowBoard::FRESH_HOURS);
+        $resorts = Resort::isEnabled()->get()->map(fn (Resort $r) => [
+            'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon,
+            'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff),
+            'daily' => $r->last_daily ?: [],
+        ])->all();
+
+        $sent = 0;
+        foreach ($subs as $sub) {
+            if (!$force && (string) $sub->last_weekend_sent_on === $today) {
+                continue;
+            }
+            try {
+                $combined = $sub->passIds() ? Passes::combinedAccess($sub->passIds(), $now) : null;
+                $area = ['lat' => (float) $sub->area_lat, 'lon' => (float) $sub->area_lon, 'radius' => (int) $sub->area_radius_mi];
+                $picks = WeekendPicks::pick($resorts, $area, $dates, $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined));
+                if (!$picks) {
+                    $this->line("{$sub->subscriber->email}: no resorts with a current forecast near {$sub->area_label}");
+                    continue;
+                }
+                $email = $this->compose($sub, $picks, $dates);
+                $this->line("{$sub->subscriber->email}: {$email['subject']}");
+                if ($dryRun) {
+                    continue;
+                }
+                $this->send($sub, $email);
+                $sub->last_weekend_sent_on = $today;
+                $sub->save();
+                $sent++;
+            } catch (\Throwable $e) {
+                $this->error("weekend email {$sub->id}: {$e->getMessage()}");
+                Log::error("Weekend email {$sub->id} failed", ['exception' => $e]);
+            }
+        }
+        $this->info(($dryRun ? 'Would send' : 'Sent') . " to " . ($dryRun ? $subs->count() : $sent) . ' subscriptions.');
+        return 0;
+    }
+
+    /** The subject and the resorts, in the subscriber's units. */
+    public function compose(Subscription $sub, array $picks, array $dates): array
+    {
+        $u = $sub->subscriber->units === 'c' ? 'c' : 'f';
+        $day = fn (?array $d) => $d === null ? null : $d;
+        $snowDay = fn (?array $d, string $name) => $name . ' ' . ($d === null ? 'n/a' : (($d['snowIn'] ?? null) === null ? 'no amount yet' : Units::snow((float) $d['snowIn'], $u)));
+        $smDay = fn (?array $d, string $name) => $name . ' ' . ($d === null ? 'n/a' : $d['smHours'] . ' h');
+        $passNames = $sub->passNames();
+        $rows = [];
+        foreach ($picks as $p) {
+            $out = array_values(array_filter([$p['sat'], $p['sun']], fn ($d) => $d && !empty($d['blackedOut'])));
+            $rows[] = [
+                'name' => $p['name'],
+                'state' => $p['state'],
+                'distanceMi' => $p['distanceMi'],
+                'snowLine' => implode(' · ', [$snowDay($p['fri'], 'Fri'), $snowDay($p['sat'], 'Sat'), $snowDay($p['sun'], 'Sun')]),
+                'smLine' => implode(' · ', [$smDay($p['fri'], 'Fri'), $smDay($p['sat'], 'Sat'), $smDay($p['sun'], 'Sun')]),
+                'bestLine' => $p['best'] ? 'Best day: ' . Carbon::parse($p['best']['date'])->format('l') : null,
+                'blackoutLine' => $out ? 'Blacked out ' . implode(' and ', array_map(fn ($d) => Carbon::parse($d['date'])->format('l'), $out)) . ' on your ' . $passNames : null,
+                'link' => WeekendPicks::tag($p['url'], 'weekend'),
+            ];
+        }
+        $top = $picks[0];
+        $lead = $top['snowIn'] >= 0.1 ? Units::snow($top['snowIn'], $u) . ' of new snow' : $top['smHours'] . ' h of snowmaking';
+        $plan = url('trip-planner') . '?' . http_build_query(array_filter([
+            'lat' => (float) $sub->area_lat, 'lon' => (float) $sub->area_lon, 'radius' => (int) $sub->area_radius_mi,
+            'from' => $dates['sat'], 'to' => $dates['sun'], 'pass' => $sub->passes,
+        ]));
+        return [
+            'subject' => "Where to ski this weekend near {$sub->area_label}: {$top['name']}, {$lead}",
+            'rows' => $rows,
+            'place' => $sub->area_label,
+            'radius' => (int) $sub->area_radius_mi,
+            'passNames' => $passNames,
+            'weekend' => Carbon::parse($dates['sat'])->format('M j') . ' and ' . Carbon::parse($dates['sun'])->format(Carbon::parse($dates['sat'])->month === Carbon::parse($dates['sun'])->month ? 'j' : 'M j'),
+            'planUrl' => WeekendPicks::tag($plan, 'weekend'),
+        ];
+    }
+
+    protected function send(Subscription $sub, array $email): void
+    {
+        $subscriber = $sub->subscriber;
+        $oneClick = url('alerts/unsubscribe-now/' . $subscriber->token);
+        Mail::send('albrightlabs.cantheymakesnow::mail.weekend', $email + [
+            'manageUrl' => $subscriber->manageUrl(),
+            'unsubscribeUrl' => $subscriber->unsubscribeUrl(),
+        ], function ($message) use ($subscriber, $oneClick) {
+            $message->to($subscriber->email);
+            $headers = $message->getHeaders();
+            $headers->addTextHeader('List-Unsubscribe', "<{$oneClick}>");
+            $headers->addTextHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
+        });
+        $subscriber->last_emailed_at = Carbon::now();
+        $subscriber->save();
+    }
+}

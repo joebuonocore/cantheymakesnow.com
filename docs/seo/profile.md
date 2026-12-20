@@ -35,6 +35,24 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | Bing Webmaster Tools | Chrome, reading only | Search Performance and AI Performance (Copilot citations). |
 | Leads by channel | none | Alert subscribers are the only conversion; not recorded by channel. |
 
+## Measurement
+
+**North star: weekly returning users.** People who come back are the point of the site (saved resorts, alerts, the Thursday email, "Should I go?"). Read it in GA4 under Reports > Retention (returning users, by week) or an exploration with "New / established" as the dimension and weeks as rows. Exclude the countries under Known exclusions. Baseline: take it in the first weekly run after 2026-12-19.
+
+**Events** (site.js `track()`; names are stable, change them only with a note here):
+
+| Event | When | Parameters | Key event |
+| --- | --- | --- | --- |
+| `lookup` | A forecast lookup | `lookup_type` (resort, location, place) | Yes (usage) |
+| `alert_signup` | An alert sign-up is accepted | `alert_type`: resort, area, weekend (weekend email only), area_weekend (both) | Yes, mark at release |
+| `favorite_saved` | A resort or place is saved | `place_type` | Yes, mark at release |
+| `pass_saved` | A season pass is added | `pass_id`, `pass_count` | Yes, mark at release |
+| `verdict_seen` | "Should I go?" half in view, once per resort page view | `rating` | No |
+| `webcam_click`, `official_site_click` | Outbound from the resort glance card | `link_domain` | No |
+| `compare_resorts`, `embed_copy`, `correction_suggested` | As named | | compare and embed yes (usage) |
+
+**Email visits:** every link in alert and weekend emails carries `utm_source=email&utm_medium=email&utm_campaign=alert|weekend` (not the manage or unsubscribe links), so email-driven sessions show under that source/medium.
+
 ## Known exclusions
 
 - GA4 visits from Singapore, China and Vietnam (bots; 93, 42 and 27 users in the 28 days to 2026-12-13).

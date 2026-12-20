@@ -1,13 +1,8 @@
-description = "Area powder alert signup: any resort within a distance of a town, resort or the visitor's location. Submitted by site.js to Alerts::onSubscribeArea. Pass email to prefill it (the manage page)."
+description = "Area email signup: powder alerts for any resort within a distance of a town, resort or the visitor's location, and (opt-in) the Thursday \"where to ski this weekend\" email. Submitted by site.js to Alerts::onSubscribeArea. Pass email to prefill it (the manage page)."
 ==
 <form class="alerts-form alerts-area-form" novalidate>
-    <p class="alerts-form__title">{% partial 'icon' name='bell' %}Email me when a resort near me is forecast for</p>
+    <p class="alerts-form__title">{% partial 'icon' name='bell' %}Email me about ski resorts</p>
     <div class="alerts-option">
-        <select name="powder_threshold_in" class="form-select form-select-sm" aria-label="How much new snow">
-            <option value="3">3″ (8 cm)+</option>
-            <option value="6" selected>6″ (15 cm)+</option>
-            <option value="12">12″ (30 cm)+</option>
-        </select>
         within
         <select name="radius" class="form-select form-select-sm" aria-label="Distance">
             <option value="100">100 miles</option>
@@ -21,6 +16,21 @@ description = "Area powder alert signup: any resort within a distance of a town,
         <input type="text" name="place" class="form-control" placeholder="Town, state or ski resort" aria-label="Town, state or ski resort" maxlength="120">
     </div>
     <input type="hidden" name="lat"><input type="hidden" name="lon">
+    <div class="alerts-area-form__what">
+        <label class="alerts-option alerts-option--check">
+            <input type="checkbox" name="powder" class="form-check-input" checked>
+            Powder: when one is forecast for
+            <select name="powder_threshold_in" class="form-select form-select-sm" aria-label="How much new snow">
+                <option value="3">3″ (8 cm)+</option>
+                <option value="6" selected>6″ (15 cm)+</option>
+                <option value="12">12″ (30 cm)+</option>
+            </select>
+        </label>
+        <label class="alerts-option alerts-option--check">
+            <input type="checkbox" name="weekend" class="form-check-input">
+            Every Thursday: where to ski this weekend
+        </label>
+    </div>
     {# Shown by site.js when the visitor has saved passes ("your passes" live in the browser). #}
     <label class="alerts-option alerts-area-form__passes" hidden>
         <input type="checkbox" name="on_passes" class="form-check-input"> Only resorts on my <span data-area-pass-names>passes</span>
@@ -31,7 +41,7 @@ description = "Area powder alert signup: any resort within a distance of a town,
         <button type="submit" class="btn btn-primary">Get alerts</button>
     </div>
     <p class="alerts-form__message" role="status" hidden></p>
-    <p class="alerts-form__fine">We'll email a link to confirm. One email per storm, never overnight; unsubscribe anytime. We keep the place you pick rounded to about a mile. <a href="/privacy">Privacy</a></p>
+    <p class="alerts-form__fine">We'll email a link to confirm. One email per storm, never overnight, and the weekend email only if you tick it; unsubscribe anytime. We keep the place you pick rounded to about a mile. <a href="/privacy">Privacy</a></p>
     {# Hidden from people; bots fill it in (Alerts ignores those sign-ups). #}
     <span class="correction-form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
 </form>

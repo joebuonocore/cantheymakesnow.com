@@ -36,6 +36,7 @@ class Plugin extends PluginBase
     public function register()
     {
         $this->registerConsoleCommand('ctms.send-alerts', \AlbrightLabs\CanTheyMakeSnow\Console\SendAlerts::class);
+        $this->registerConsoleCommand('ctms.send-weekend', \AlbrightLabs\CanTheyMakeSnow\Console\SendWeekend::class);
         $this->registerConsoleCommand('ctms.indexnow', \AlbrightLabs\CanTheyMakeSnow\Console\SubmitIndexNow::class);
         $this->registerConsoleCommand('ctms.refresh-resorts', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshResorts::class);
         $this->registerConsoleCommand('ctms.rollup', \AlbrightLabs\CanTheyMakeSnow\Console\Rollup::class);
@@ -56,6 +57,8 @@ class Plugin extends PluginBase
     public function registerSchedule($schedule)
     {
         $schedule->command('ctms:send-alerts')->hourly()->withoutOverlapping(30);
+        // The Thursday "where to ski this weekend" email (opt-in, area subscribers).
+        $schedule->command('ctms:send-weekend')->weeklyOn(4, '16:00')->timezone('America/New_York')->withoutOverlapping(60);
         // Just after the hour, so every resort shows this hour's answer (RefreshResorts).
         $schedule->command('ctms:refresh-resorts')->hourlyAt(2)->withoutOverlapping(50);
         // Between the hourly runs: resorts whose answer may change soon (near the
@@ -161,6 +164,8 @@ class Plugin extends PluginBase
                 // Lost ski areas (R10): a state's list, when it has any.
                 'lostSkiAreasUrl' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::stateUrlIfAny((string) $code),
                 'lostSkiAreaPages' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::statePages((string) $code),
+                // State of the season: every completed week, newest first (/season).
+                'seasonWeeks' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::weeks(),
             ],
             'filters' => [
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''

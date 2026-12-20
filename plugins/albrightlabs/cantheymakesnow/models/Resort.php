@@ -2,6 +2,7 @@
 
 use Model;
 use Carbon\Carbon;
+use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 
 /**
@@ -48,7 +49,7 @@ class Resort extends Model
      * @var array jsonable: the day-by-day outlook (WeatherService::dailySummary())
      * and the season's bests (SeasonHistory::seasonStats(), from ctms:rollup).
      */
-    public $jsonable = ['last_daily', 'season_stats', 'last_outlook', 'ids', 'profile'];
+    public $jsonable = ['last_daily', 'season_stats', 'last_outlook', 'ids', 'profile', 'last_verdict'];
 
     /**
      * A resort can't take a state's slug: /resorts/vermont is the state page.
@@ -98,6 +99,8 @@ class Resort extends Model
             'last_sm_next_start' => $snowmaking['nextStart'],
             // Saved through the query builder (not the model), so encoded here.
             'last_daily' => isset($result['daily']) ? json_encode($result['daily']) : null,
+            // "Should I go?" for the first day, for the home page and the embed JSON.
+            'last_verdict' => ($headline = DayVerdict::headline($result['resort']['verdict'] ?? null)) ? json_encode($headline) : null,
         ];
     }
 

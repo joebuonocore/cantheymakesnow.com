@@ -41,6 +41,10 @@ class Embed
                 'snow' => ($day['snowIn'] ?? null) === null ? null : $both(fn ($u) => Units::snow((float) $day['snowIn'], $u)),
                 'snowIn' => $day['snowIn'],
             ], $resort['daily'] ?? []) : [],
+            // "Should I go?" for today (or tomorrow, after 2 PM): rating and the first reason.
+            'verdict' => $fresh && !empty($resort['verdict']['date'])
+                && $resort['verdict']['date'] >= $now->copy()->setTimezone($resort['timeZone'] ?: 'America/New_York')->toDateString()
+                ? $resort['verdict'] : null,
         ];
     }
 }

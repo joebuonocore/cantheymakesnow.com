@@ -549,9 +549,14 @@ class SiteTest extends PluginTestCase
             $page = file_get_contents($file);
             preg_match('/^url = "([^"]+)"/m', $page, $m);
             $path = explode('/:', $m[1])[0];
-            if (!preg_match('/^noindex = 1/m', $page)) {
-                $this->assertArrayHasKey($path, $dates, basename($file) . ' is missing: add it to Sitemap::PAGES');
+            if (preg_match('/^noindex = 1/m', $page)) {
+                continue;
             }
+            // A page that only exists with a parameter (/season/week/:week) is listed by its own test.
+            if (str_contains($m[1], '/:') && !str_contains($m[1], '?')) {
+                continue;
+            }
+            $this->assertArrayHasKey($path, $dates, basename($file) . ' is missing: add it to Sitemap::PAGES');
         }
         $this->assertArrayHasKey('/resorts/vermont', $dates);
         $this->assertArrayHasKey('/resorts/northeast', $dates);
@@ -749,7 +754,9 @@ class SiteTest extends PluginTestCase
                 ->getContent();
             preg_match('#<script type="application/json" id="passAccess">(.*?)</script>#s', $page, $m);
             $access = json_decode($m[1] ?? 'null', true);
-            $this->assertSame(['name' => 'Ikon Base Pass', 'days' => '5 days', 'blackouts' => $label, 'hadBlackouts' => true, 'notes' => ''], array_diff_key($access['ikon-base'], ['strip' => 1]));
+            $this->assertSame(['name' => 'Ikon Base Pass', 'days' => '5 days', 'blackouts' => $label, 'hadBlackouts' => true, 'notes' => ''], array_diff_key($access['ikon-base'], ['strip' => 1, 'ranges' => 1]));
+            // The blackout ranges still to come, for marking days in "Should I go?".
+            $this->assertCount(1, $access['ikon-base']['ranges']);
             $this->assertCount(1, $access['ikon-base']['strip']['segments']);
             $this->assertNull($access['ikon']['strip']);
             $this->assertSame('Unlimited', $access['ikon']['days']);
@@ -900,5 +907,139 @@ class SiteTest extends PluginTestCase
             $last = $post(['resort' => 'hub-peak', 'field' => 'other', 'message' => "Note number {$i}"]);
         }
         $last->assertJsonFragment(['ok' => false]);
+    }
+
+    public function testPagesFetchTheResortListAndMapPointsInsteadOfCarryingThem()
+    {
+        $this->resort('test-peak');
+        $home = $this->get('/')->assertStatus(200)->getContent();
+        $this->assertStringNotContainsString('id="resortData"', $home);
+        $this->assertStringNotContainsString('id="mapData"', $home);
+
+        $list = $this->get('/data/resorts.json')->assertStatus(200)->assertHeader('Cache-Control', 'max-age=3600, public');
+        $this->assertSame(['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT'], collect($list->json())->firstWhere('slug', 'test-peak'));
+        $points = $this->get('/data/map-points.json')->assertStatus(200)->assertHeader('Cache-Control', 'max-age=300, public')->json();
+        $this->assertSame(['resort', 'test-peak', 'VT'], array_values(array_intersect_key(collect($points)->firstWhere('slug', 'test-peak'), array_flip(['type', 'slug', 'state']))));
+    }
+
+    public function testResortPagesSayWhetherToGo()
+    {
+        $this->resort('test-peak');
+        $page = $this->get('/resorts/test-peak')->assertStatus(200)
+            ->assertSee('id="should-i-go"', false)
+            ->assertSee('Should I go?')
+            ->assertSee('class="verdict-pill" data-rating="', false)
+            ->assertSee('data-verdict-pass hidden', false);
+        // The first day's rating is kept for the home page and the embed.
+        $verdict = Resort::where('slug', 'test-peak')->first()->last_verdict;
+        $this->assertContains($verdict['rating'], ['powder', 'good', 'fair', 'poor']);
+        $embed = $this->get('/embed/test-peak.json')->assertStatus(200)->json();
+        $this->assertSame($verdict['rating'], $embed['verdict']['rating']);
+    }
+
+    public function testTheWeekendEmail()
+    {
+        $dates = \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::dates(now());
+        $day = fn ($date, $snow, $sm) => ['date' => $date, 'label' => 'x', 'smHours' => $sm, 'greatHours' => 0, 'coldestWb' => -3.0, 'snowIn' => $snow, 'snowCovered' => $snow !== null, 'highC' => -2.0, 'lowC' => -9.0];
+        // Peak: on the pass, blacked out Saturday; Ridge: more snow, but not on the pass; Far: out of range.
+        foreach ([['test-peak', -72.78, [4.0, 2.0, null]], ['test-ridge', -72.6, [8.0, 6.0, 1.0]], ['test-far', -60.0, [20.0, 20.0, 20.0]]] as [$slug, $lon, $snow]) {
+            $r = $this->resort($slug, $lon);
+            $r->last_checked_at = now();
+            $r->last_daily = [$day($dates['fri'], $snow[0], 10), $day($dates['sat'], $snow[1], 8), $day($dates['sun'], $snow[2], 6)];
+            $r->forceSave();
+        }
+        $sent = [];
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($event) use (&$sent) {
+            $sent[] = $event->message;
+        });
+
+        // Sign-up: the weekend email alone, or nothing (refused).
+        $signup = fn (array $data) => $this->post('/alerts', $data + ['email' => 'skier@example.test', 'place' => '', 'lat' => '44.26', 'lon' => '-72.58', 'radius' => 100],
+            ['X-AJAX-HANDLER' => 'Alerts::onSubscribeArea', 'X-Requested-With' => 'XMLHttpRequest', 'REMOTE_ADDR' => '10.0.1.' . random_int(1, 250)]);
+        $signup(['powder' => 0, 'weekend' => 0])->assertJsonFragment(['ok' => false]);
+        $signup(['powder' => 0, 'weekend' => 1])->assertJsonFragment(['ok' => true]);
+        $sub = Subscription::areas()->first();
+        $this->assertSame([false, true], [(bool) $sub->powder, (bool) $sub->weekend]);
+        $this->assertStringContainsString('a Thursday email on where to ski this weekend', $sub->describe());
+
+        // Not confirmed yet: nothing goes out.
+        $sent = [];
+        Artisan::call('ctms:send-weekend');
+        $this->assertCount(0, $sent);
+
+        $sub->confirmed_at = now();
+        $sub->save();
+        $sub->subscriber->confirmed_at = now();
+        $sub->subscriber->save();
+        $this->assertSame(0, Artisan::call('ctms:send-weekend'));
+        $this->assertCount(1, $sent);
+        $this->assertStringStartsWith('Where to ski this weekend near ', $sent[0]->getSubject());
+        $this->assertStringContainsString('Test-ridge, 15″ of new snow', $sent[0]->getSubject());
+        $body = (string) $sent[0]->getHtmlBody();
+        $this->assertStringContainsString('1. Test-ridge, VT', $body);
+        $this->assertStringContainsString('2. Test-peak, VT', $body);
+        $this->assertStringNotContainsString('Test-far', $body);
+        $this->assertStringContainsString('Sun no amount yet', $body);
+        $this->assertStringContainsString('utm_campaign=weekend', $body);
+        $this->assertSame(now('America/New_York')->toDateString(), (string) Subscription::find($sub->id)->last_weekend_sent_on);
+
+        // Once a day.
+        Artisan::call('ctms:send-weekend');
+        $this->assertCount(1, $sent);
+
+        // Limited to a pass: only its resorts, with the blacked-out day named.
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => now()->subMonths(2)->toDateString(), 'ends' => now()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base']],
+                'resorts' => [['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/test-peak',
+                    'access' => ['ikon-base' => ['days' => 5, 'blackouts' => [[$dates['sat'], $dates['sat']]]]]]]]],
+        ]]);
+        try {
+            Subscription::where('id', $sub->id)->update(['passes' => 'ikon-base']);
+            Artisan::call('ctms:send-weekend', ['--force' => true]);
+            $this->assertCount(2, $sent);
+            $body = (string) $sent[1]->getHtmlBody();
+            $this->assertStringContainsString('on your Ikon Base Pass', $body);
+            $this->assertStringNotContainsString('Test-ridge', $body);
+            $this->assertStringContainsString('Blacked out Saturday on your Ikon Base Pass', $body);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
+
+        // The manage page can turn it off.
+        $this->get($sub->subscriber->manageUrl())->assertStatus(200)->assertSee('Every Thursday: where to ski this weekend');
+    }
+
+    public function testStateOfTheSeasonWeekPages()
+    {
+        \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2026-12-19 12:00', 'America/New_York'));
+        try {
+            $peak = $this->resort('test-peak');
+            $ridge = $this->resort('test-ridge', -72.6);
+            $rows = [];
+            for ($d = \Carbon\Carbon::parse('2026-11-30'); $d->lte(\Carbon\Carbon::parse('2026-12-13')); $d->addDay()) {
+                $second = $d->toDateString() >= '2026-12-07';
+                $rows[] = ['resort_id' => $peak->id, 'date' => $d->toDateString(), 'sm_hours' => 12, 'great_hours' => 4, 'coldest_wb' => -6.5, 'snow_in' => 1.0, 'hours_logged' => 24];
+                $rows[] = ['resort_id' => $ridge->id, 'date' => $d->toDateString(), 'sm_hours' => $second ? 3 : 0, 'great_hours' => 0, 'coldest_wb' => -2.5, 'snow_in' => 0.0, 'hours_logged' => 24];
+            }
+            \DB::table('albrightlabs_cantheymakesnow_resort_days')->insert($rows);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::bumpCacheVersion();
+
+            $this->get('/season/week/2026-12-07')->assertStatus(200)
+                ->assertSee('Dec 7–13, 2026')
+                ->assertSee('In the week of Dec 7–13, 2026, 2 of the 2 US and Canadian ski resorts we log (100%) could make snow on at least one day, up from 1 the week before.', false)
+                ->assertSee('Test-peak, VT</a> had the most hours cold enough to make snow: 84 of 168.', false)
+                ->assertSee('rel="prev"', false)
+                ->assertSee('<link rel="canonical" href="' . url('/season/week/2026-12-07') . '"', false);
+            // Not a Monday, not finished yet, before the log: no page.
+            $this->get('/season/week/2026-12-08')->assertStatus(404);
+            $this->get('/season/week/2026-12-14')->assertStatus(404);
+            $this->get('/season/week/2026-11-23')->assertStatus(404);
+            $this->get('/season')->assertStatus(200)->assertSee('Week of Dec 7–13, 2026');
+            $this->assertStringContainsString('/season/week/2026-11-30</loc>', $this->get('/sitemap.xml')->getContent());
+        } finally {
+            \Carbon\Carbon::setTestNow();
+        }
     }
 }

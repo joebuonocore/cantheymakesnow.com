@@ -310,7 +310,7 @@ class SendAlerts extends Command
                 'resort' => $resort->label,
                 'lines' => $lines,
                 // Only lift news: straight to Lifts and trails.
-                'url' => $resort->url . (isset($hit['lifts']) && !isset($hit['powder']) && !isset($hit['snowmaking']) ? '#lifts' : ''),
+                'url' => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::tag($resort->url . (isset($hit['lifts']) && !isset($hit['powder']) && !isset($hit['snowmaking']) ? '#lifts' : ''), 'alert'),
             ];
         }
 
@@ -354,7 +354,7 @@ class SendAlerts extends Command
         return [[
             'resort' => "Within {$sub->area_radius_mi} miles of {$sub->area_label}" . ($sub->passNames() ? " on your {$sub->passNames()}" : ''),
             'lines' => $lines,
-            'url' => url('snow-forecast'),
+            'url' => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::tag(url('snow-forecast'), 'alert'),
         ], $subject];
     }
 

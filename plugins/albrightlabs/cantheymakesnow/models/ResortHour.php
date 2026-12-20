@@ -40,6 +40,24 @@ class ResortHour extends Model
     }
 
     /**
+     * The logged hours before now (the last $hours), for "Should I go?": [unix hour =>
+     * tempC (base), snowIn, making (either height cold enough to make snow)].
+     */
+    public static function recent(int $resortId, Carbon $now, int $hours = 80): array
+    {
+        $to = $now->copy()->utc()->startOfHour();
+        return static::where('resort_id', $resortId)
+            ->whereBetween('hour', [$to->copy()->subHours($hours)->toDateTimeString(), $to->copy()->subHour()->toDateTimeString()])
+            ->get(['hour', 'base_temp_c', 'snow_in', 'base_wet_bulb', 'summit_wet_bulb'])
+            ->mapWithKeys(fn ($r) => [Carbon::parse($r->getRawOriginal('hour'), 'UTC')->timestamp => [
+                'tempC' => $r->base_temp_c === null ? null : (float) $r->base_temp_c,
+                'snowIn' => $r->snow_in === null ? null : (float) $r->snow_in,
+                'making' => collect([$r->base_wet_bulb, $r->summit_wet_bulb])->filter(fn ($wb) => $wb !== null)
+                    ->contains(fn ($wb) => (float) $wb < \AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService::SNOWMAKING_THRESHOLD_C),
+            ]])->all();
+    }
+
+    /**
      * The rows logFrom() writes: the current hour and the next
      * LOG_AHEAD_HOURS, with base and summit wet-bulb, air temperature (°C)
      * and humidity (%), new snow (inches), and the base's wind, gusts (mph)

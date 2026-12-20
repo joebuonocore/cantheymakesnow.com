@@ -138,6 +138,15 @@ function onStart()
             {% endfor %}
             </div>
             {% endfor %}
+            {% set weeks = seasonWeeks() %}
+            {% if weeks|length %}
+                <section class="season-group" id="weeks" aria-labelledby="weeksTitle">
+                    <h2 class="section-title" id="weeksTitle">Week by week <span>the state of the season, every completed week</span></h2>
+                    <ul class="season-weeks">
+                        {% for wk in weeks %}<li><a href="{{ wk.url }}">Week of {{ wk.label }}</a></li>{% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
             <p class="snow-board__meta">
                 Snowmaking means a wet-bulb below {{ (-2)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>). Each hour holds the closest-to-real-time forecast for it, logged since {{ '2026-11-10'|date('M j, Y') }}; resorts added later count from their first logged hour, so the season ranking uses the share of logged hours, not totals. Days count once at least 20 hours are logged.
                 See also the <a href="{{ 'early-season'|page }}">early-season watch</a>, <a href="{{ 'resorts'|page }}">every resort by state</a> and <a href="{{ 'how-it-works'|page }}#fresh">how the log works</a>.
