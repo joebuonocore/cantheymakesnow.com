@@ -18,7 +18,14 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited at every Vail Resorts mountain, plus 7 days at Telluride and 7 at the Resorts of the Canadian Rockies."
+     "notes": "Unlimited at every Vail Resorts mountain, plus 7 days at Telluride and 7 at the Resorts of the Canadian Rockies.",
+     "lastPrice": {
+      "adult": 1245,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-06",
+      "source": "https://web.archive.org/web/20261206185058/https://www.epicpass.com/api/LiftAccessApi/GetPassCategoryDetail?categoryAttributeValue=Epic%20Pass&_=1796583055314"
+     }
     },
     {
      "id": "epic-local",
@@ -28,7 +35,14 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited at most Epic resorts; 10 days combined at Vail, Beaver Creek and Whistler Blackcomb; holiday blackouts at 8 resorts."
+     "notes": "Unlimited at most Epic resorts; 10 days combined at Vail, Beaver Creek and Whistler Blackcomb; holiday blackouts at 8 resorts.",
+     "lastPrice": {
+      "adult": 959,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-11-16",
+      "source": "https://news.vailresorts.com/2026-11-16-How-to-Save-on-Your-Ski-Season-Before-Epic-Passes-Go-Off-Sale-After-December-6"
+     }
     },
     {
      "id": "epic-day",
@@ -38,7 +52,8 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Pick 1 to 7 days, good at any resort on this tier. Holiday blackouts unless you added peak dates when you bought it."
+     "notes": "Pick 1 to 7 days, good at any resort on this tier. Holiday blackouts unless you added peak dates when you bought it.",
+     "totalDays": 7
     },
     {
      "id": "epic-day-32",
@@ -48,7 +63,8 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Pick 1 to 7 days at 32 resorts (not Vail, Beaver Creek, Breckenridge, Park City or Whistler Blackcomb). Holiday blackouts unless you added peak dates."
+     "notes": "Pick 1 to 7 days at 32 resorts (not Vail, Beaver Creek, Breckenridge, Park City or Whistler Blackcomb). Holiday blackouts unless you added peak dates.",
+     "totalDays": 7
     },
     {
      "id": "epic-day-22",
@@ -58,7 +74,8 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Pick 1 to 7 days at 22 smaller resorts in New Hampshire, the Mid-Atlantic and the Midwest. Holiday blackouts unless you added peak dates."
+     "notes": "Pick 1 to 7 days at 22 smaller resorts in New Hampshire, the Mid-Atlantic and the Midwest. Holiday blackouts unless you added peak dates.",
+     "totalDays": 7
     },
     {
      "id": "epic-tahoe-local",
@@ -108,7 +125,14 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited at most of its 21 resorts; holiday blackouts at Okemo, Mount Snow and Hunter; 10 days at Stowe."
+     "notes": "Unlimited at most of its 21 resorts; holiday blackouts at Okemo, Mount Snow and Hunter; 10 days at Stowe.",
+     "lastPrice": {
+      "adult": 720,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-11-16",
+      "source": "https://www.7springs.com/plan-your-trip/lift-access/passes/northeast-value-pass.aspx"
+     }
     },
     {
      "id": "epic-northeast-midweek",
@@ -118,7 +142,14 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Monday to Friday at the same 21 resorts, with a few holiday weekdays blacked out; 5 weekdays at Stowe."
+     "notes": "Monday to Friday at the same 21 resorts, with a few holiday weekdays blacked out; 5 weekdays at Stowe.",
+     "lastPrice": {
+      "adult": 542,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-11-18",
+      "source": "https://web.archive.org/web/20261118211057/https://www.epicpass.com/api/LiftAccessApi/GetPassCategoryDetail?categoryAttributeValue=Northeast%20Midweek%20Pass&_=1795036255102"
+     }
     },
     {
      "id": "epic-kirkwood",
@@ -158,7 +189,8 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "4 days total at Keystone and Crested Butte; restricted peak dates apply."
+     "notes": "4 days total at Keystone and Crested Butte; restricted peak dates apply.",
+     "totalDays": 4
     },
     {
      "id": "epic-ohio",
@@ -4744,7 +4776,14 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited at 18 destinations and up to 7 days at the rest, with no blackout dates, plus 2 days at each of 14 Bonus Mountains."
+     "notes": "Unlimited at 18 destinations and up to 7 days at the rest, with no blackout dates, plus 2 days at each of 14 Bonus Mountains.",
+     "lastPrice": {
+      "adult": 1529,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-11",
+      "source": "https://web.archive.org/web/20261211101943/https://www.ikonpass.com/en/shop-passes/ikon-pass"
+     }
     },
     {
      "id": "ikon-base",
@@ -4754,7 +4793,14 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited at 15 destinations and 5 days at most others (3 at Deer Valley), with holiday blackouts at most. No Alta, Jackson Hole, Snowbasin or Sun Valley."
+     "notes": "Unlimited at 15 destinations and 5 days at most others (3 at Deer Valley), with holiday blackouts at most. No Alta, Jackson Hole, Snowbasin or Sun Valley.",
+     "lastPrice": {
+      "adult": 1099,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-11",
+      "source": "https://web.archive.org/web/20261211101943/https://www.ikonpass.com/en/shop-passes/ikon-base-pass"
+     }
     },
     {
      "id": "ikon-session-2",
@@ -4764,7 +4810,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "2 days in total across 48 destinations, with holiday blackouts. No Aspen Snowmass, Alta, Snowbird, Deer Valley, Jackson Hole, Snowbasin or Sun Valley."
+     "notes": "2 days in total across 48 destinations, with holiday blackouts. No Aspen Snowmass, Alta, Snowbird, Deer Valley, Jackson Hole, Snowbasin or Sun Valley.",
+     "totalDays": 2,
+     "lastPrice": {
+      "adult": 369,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-16",
+      "source": "https://web.archive.org/web/20261216212525/https://www.ikonpass.com/en/shop-passes/ikon-session-pass"
+     }
     },
     {
      "id": "ikon-session-3",
@@ -4774,7 +4828,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "3 days in total across 48 destinations, with holiday blackouts. No Aspen Snowmass, Alta, Snowbird, Deer Valley, Jackson Hole, Snowbasin or Sun Valley."
+     "notes": "3 days in total across 48 destinations, with holiday blackouts. No Aspen Snowmass, Alta, Snowbird, Deer Valley, Jackson Hole, Snowbasin or Sun Valley.",
+     "totalDays": 3,
+     "lastPrice": {
+      "adult": 499,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-16",
+      "source": "https://web.archive.org/web/20261216212525/https://www.ikonpass.com/en/shop-passes/ikon-session-pass"
+     }
     },
     {
      "id": "ikon-session-4",
@@ -4784,7 +4846,15 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "4 days in total across 48 destinations, with holiday blackouts. No Aspen Snowmass, Alta, Snowbird, Deer Valley, Jackson Hole, Snowbasin or Sun Valley."
+     "notes": "4 days in total across 48 destinations, with holiday blackouts. No Aspen Snowmass, Alta, Snowbird, Deer Valley, Jackson Hole, Snowbasin or Sun Valley.",
+     "totalDays": 4,
+     "lastPrice": {
+      "adult": 599,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-16",
+      "source": "https://web.archive.org/web/20261216212525/https://www.ikonpass.com/en/shop-passes/ikon-session-pass"
+     }
     }
    ],
    "variants": [
@@ -9741,7 +9811,14 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "2 days at each resort, plus 25% off a third; blackout dates at some resorts."
+     "notes": "2 days at each resort, plus 25% off a third; blackout dates at some resorts.",
+     "lastPrice": {
+      "adult": 419,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-09-08",
+      "source": "https://www.indyskipass.com/this-is-indy/news/2627-fall-indy-pass-sale"
+     }
     },
     {
      "id": "indy-plus",
@@ -9751,7 +9828,14 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "2 days at each resort with no blackout dates."
+     "notes": "2 days at each resort with no blackout dates.",
+     "lastPrice": {
+      "adult": 469,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-09-08",
+      "source": "https://www.indyskipass.com/this-is-indy/news/2627-fall-indy-pass-sale"
+     }
     }
    ],
    "variants": [
@@ -14606,9 +14690,17 @@
       "currency": "USD"
      },
      "priceRisesOn": null,
-     "onSaleUntil": "2026-12-19",
+     "onSaleUntil": "2026-12-17",
      "onSaleNow": true,
-     "notes": "2 days at each destination with no blackout dates, then 50% off more days."
+     "notes": "2 days at each destination with no blackout dates, then 50% off more days.",
+     "lastPrice": {
+      "adult": 759,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-11-18",
+      "source": "https://web.archive.org/web/20261118053556/https://mountaincollective.com/",
+      "cad": 1049
+     }
     }
    ],
    "variants": [

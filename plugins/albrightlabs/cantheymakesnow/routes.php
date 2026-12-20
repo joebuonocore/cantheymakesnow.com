@@ -71,7 +71,7 @@ Route::post('alerts/confirm/{subscription}', function ($id) {
     }
     $subscription->confirm();
 
-    $confirmed = $subscription->resort ? $subscription->resort->slug : 'area-' . $subscription->id;
+    $confirmed = $subscription->resort ? $subscription->resort->slug : ($subscription->isPassNews() ? 'news-' : 'area-') . $subscription->id;
     return redirect('alerts/manage/' . $subscription->subscriber->token . '?' . http_build_query(['confirmed' => $confirmed]));
 })->name('ctms.alerts.confirm');
 

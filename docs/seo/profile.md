@@ -96,5 +96,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | 2027-01-12 | E-004 and E-005 at 28 days |
 | 2027-01-13 | E-006: region pages indexed and getting impressions |
 | 2027-01-13 | E-007: Canadian pages indexed; Canadian clicks vs the Dec 6–12 baseline |
-| When it happens | Mark alert_signup as a GA4 key event after the first real sign-up |
+| 2027-01-15 | E-008 read, then add links to /passes/planner and the pass sale alerts from /passes, the pass pages, the footer and the resort pages' pass section (held back so E-008 stays clean) |
+| 2027-01-20 | E-012: /passes/planner indexed and getting impressions |
+| When it happens | Star favorite_saved and pass_saved as GA4 key events once they first show (alert_signup marked 2026-12-19) |
 | Monthly | Search Console's generative AI control and AI impression share (not shown for this property yet) |

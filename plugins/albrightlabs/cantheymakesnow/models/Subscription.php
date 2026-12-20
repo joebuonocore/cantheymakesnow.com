@@ -49,19 +49,58 @@ class Subscription extends Model
     public function scopeActive($query)
     {
         return $query->whereNotNull('confirmed_at')
-            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true)->orWhere('weekend', true))
+            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true)->orWhere('weekend', true)->orWhereNotNull('pass_news'))
             ->whereHas('subscriber', fn ($q) => $q->active())
             ->where(fn ($q) => $q->whereNull('resort_id')->orWhereHas('resort', fn ($r) => $r->isEnabled()));
     }
 
     public function scopeAreas($query)
     {
-        return $query->whereNull('resort_id');
+        return $query->whereNull('resort_id')->whereNull('pass_news');
     }
 
     public function isArea(): bool
     {
-        return $this->resort_id === null;
+        return $this->resort_id === null && $this->pass_news === null;
+    }
+
+    /** Pass sale alerts (no resort or area): news about the passes in pass_news. */
+    public function scopePassNews($query)
+    {
+        return $query->whereNotNull('pass_news');
+    }
+
+    public function isPassNews(): bool
+    {
+        return $this->pass_news !== null;
+    }
+
+    /** The pass ids this pass-news subscription follows (epic, ikon, …), valid this season or later. */
+    public function newsPassIds(): array
+    {
+        $known = [];
+        foreach (\AlbrightLabs\CanTheyMakeSnow\Classes\Passes::seasons() as $season) {
+            $known += array_fill_keys(array_keys($season['passes']), true);
+        }
+        return array_values(array_filter(explode(',', (string) $this->pass_news), fn ($id) => isset($known[$id])));
+    }
+
+    /** "Epic and Ikon" for a pass-news subscription. */
+    public function newsPassNames(): string
+    {
+        $names = [];
+        foreach (\AlbrightLabs\CanTheyMakeSnow\Classes\Passes::seasons() as $season) {
+            foreach ($season['passes'] as $id => $pass) {
+                $names[$id] = preg_replace('/ Pass$/', '', $pass['name']);
+            }
+        }
+        return \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords(array_map(fn ($id) => $names[$id], $this->newsPassIds()), 'and');
+    }
+
+    /** Event keys already sent (see SendPassNews). */
+    public function passNewsSent(): array
+    {
+        return json_decode((string) $this->pass_news_sent, true) ?: [];
     }
 
     /**
@@ -69,6 +108,9 @@ class Subscription extends Model
      */
     public function placeLabel(): string
     {
+        if ($this->isPassNews()) {
+            return $this->newsPassNames() . ' pass sales';
+        }
         return $this->isArea()
             ? "resorts within {$this->area_radius_mi} miles of {$this->area_label}"
             : (string) $this->resort?->label;
@@ -105,6 +147,9 @@ class Subscription extends Model
 
     public function describe(): string
     {
+        if ($this->isPassNews()) {
+            return 'news when ' . $this->newsPassNames() . ' passes go on sale, a few days before prices rise and before sales end';
+        }
         $parts = [];
         if ($this->snowmaking) {
             $parts[] = $this->snowmaking_min_tier === 'great' ? 'great snowmaking windows' : 'snowmaking windows';

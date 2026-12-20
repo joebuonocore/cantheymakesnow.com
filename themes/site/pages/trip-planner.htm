@@ -68,6 +68,7 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                     </div>
                 </fieldset>
             </form>
+            <p class="trip-form__aside">Deciding which pass to buy? <a href="{{ 'pass-planner'|page({}, false) }}">The pass planner</a> checks every pass against the resorts and days you ski.</p>
 
             {% if plan.error %}
                 <p class="hero-alert" role="alert">{{ plan.error }}</p>

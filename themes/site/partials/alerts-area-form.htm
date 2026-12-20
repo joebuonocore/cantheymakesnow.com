@@ -33,7 +33,7 @@ description = "Area email signup: powder alerts for any resort within a distance
     </div>
     {# Shown by site.js when the visitor has saved passes ("your passes" live in the browser). #}
     <label class="alerts-option alerts-area-form__passes" hidden>
-        <input type="checkbox" name="on_passes" class="form-check-input"> Only resorts on my <span data-area-pass-names>passes</span>
+        <input type="checkbox" name="on_passes" class="form-check-input"> <span>Only resorts on my <span data-area-pass-names>passes</span></span>
     </label>
     <script type="application/json" data-pass-names>{{ passChoices()|map(p => p.products)|reduce((all, ps) => all|merge(ps), [])|map(p => [p.id, p.name])|jsonScript|raw }}</script>
     <div class="alerts-form__row">

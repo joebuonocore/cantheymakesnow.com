@@ -56,7 +56,9 @@ Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status col
 ### Shape and space
 
 - `--radius: 12px` for cards, `--radius-sm: 8px` for tiles, inputs and buttons; pills are fully round.
-- Card padding `1.1rem 1.25rem 1.2rem`; gaps between cards `1.25rem` (the `.split__col` and `.resort-layout` gap); tiles `0.6rem` apart.
+- Card padding `1.1rem 1.25rem 1.2rem`; tiles `0.6rem` apart.
+- **Stacking rhythm:** stacked cards are `--stack` (1.25rem, 20px) apart, on every page and at every width. A group heading that introduces cards sits `--stack-group` (2rem) below the card above it and 0.6rem above its own cards. Cards and maps carry **no outer margins**: the parent spaces its children with `gap: var(--stack)` (flex or grid), or, in plain block flow, the second of two adjacent cards gets `margin-top: var(--stack)`. A margin on a card adds to its parent's gap, which is how the uneven gaps crept in before.
+- To check: paste `docs/design/spacing-audit.js` into the console on any local page and run `await spacingAudit([...pages], 390)` (then 768). Every gap between two cards with nothing between them should be 20; the report lists any that aren't, and the gaps that have a heading or text in between.
 - Meters are 6px tall, 3px radius, on a `--chart-grid` track.
 - Breakpoints (Bootstrap's): 576, 768, 992, 1200, 1400. Most layouts change at 992 (one column below).
 
@@ -75,6 +77,7 @@ Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status col
 | Tile | `.hub-tile`, `.verdict-day`, `.snowfall__total` | `--tile`, `--radius-sm`; label (muted, 0.78rem) over value (1.6rem, 600) |
 | Ranked list | `.top-list` | Numbered rows, name + muted state, value right-aligned and bold |
 | Table | `.state-table` | Hairline rows, muted small headers, numbers tabular, the first column a `th` |
+| Field inside a card | `.form-control`, `.form-select` | `--tile` background inside any card (the "Tiles and fields inside a card" rule in custom.css). A new card class must be added to that rule's list, or its fields vanish into the card |
 | Folded table | `details.forecast__table` | The table view behind every chart ("Index table", "Snowfall table") |
 | Meter | `.open-meter`, `.outlook__meter`, `.rating-open__meter` | 6px track; a 6px dot is the smallest non-zero bar |
 | Bar chart | `.season-bars` / `.season-bar` | Values on top, labels below, the best bar marked `.is-best` |
@@ -107,7 +110,7 @@ Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status col
 
 ## Checks before shipping a visible change
 
-1. Light and dark mode, desktop and a 390px phone.
+1. Light and dark mode, desktop and a 390px phone; run the spacing audit on the pages you touched.
 2. The same section on three different resorts (one with a lift feed, one without, one Canadian): the layout must not change shape.
 3. Keyboard: tab through the new parts; the focus ring shows.
 4. Units: switch °F/°C and check every new number follows.

@@ -718,7 +718,7 @@ html.ios-app { scroll-padding-top: 60px; }
     font-size: 0.9rem;
 }
 .alerts-form__title { font-weight: 600; margin: 0 0 0.4rem; text-wrap: balance; }
-.alerts-area-form { margin: 0; max-width: none; }
+.alerts-area-form, .pass-news-form { margin: 0; max-width: none; }
 .alerts-area-form .input-group { margin-top: 0.2rem; }
 .alerts-option { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; }
 .alerts-option .form-select { width: auto; display: inline-block; padding-top: 0.15rem; padding-bottom: 0.15rem; }
@@ -799,7 +799,9 @@ html.ios-app { scroll-padding-top: 60px; }
 .embed-copy { margin: 0.5rem 0 1rem; }
 .embed-copy span { margin-left: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
 /* --- My resorts --- */
-.my-resorts__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.my-resorts__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--stack); margin: 0; }
+.my-resorts__group + .my-resorts__group { margin-top: var(--stack-group); }
+.my-resorts__group > .section-title { margin: 0 0 0.6rem; font-size: 1.15rem; }
 .my-card { border: 1px solid var(--chart-grid); padding: 0.9rem 1rem; font-size: 0.9rem; min-height: 9rem; }
 .my-card__name { font-size: 1rem; font-weight: 700; margin: 0 0 0.3rem; }
 .my-card__stats span.my-card__when { display: block; font-size: 0.8rem; }
@@ -811,7 +813,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .my-card__day { color: var(--text-muted); }
 .my-card__sm { color: var(--text-muted); }
 .my-card__remove { padding: 0; margin-top: 0.5rem; font-size: 0.8rem; }
-.my-resorts__compare { margin: -0.5rem 0 1rem; }
+.my-resorts__compare { margin: var(--stack) 0 0; }
 
 .privacy-back { margin-top: 2rem; }
 
@@ -876,10 +878,10 @@ html.ios-app { scroll-padding-top: 60px; }
 /* --- Season page: the index chart runs full width; leaderboards share a responsive grid. --- */
 .season-page .season { border-top: 0; margin-top: 1.25rem; }
 .season-index .season-bars { height: 160px; }
-.season-group { margin: 1.75rem 0 0; }
+.season-group { margin: var(--stack-group) 0 0; }
 .season-group > .section-title { margin: 0 0 0.6rem; font-size: 1.15rem; }
 /* Three boards per group: three across, or two with the third full width, or one column. */
-.season-boards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 0 0 1rem; }
+.season-boards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack); margin: 0; }
 @media (min-width: 720px) {
     .season-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .season-boards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -955,7 +957,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .compare-table__from { display: block; white-space: normal; }
 .compare-table__note { color: var(--text-muted); font-size: 0.8rem; }
 .compare-table td, .compare-table thead th:not(:first-child) { padding-left: 0.65rem; padding-right: 0.65rem; }
-.compare-map { height: 340px; margin: 0 0 0.5rem; border: 1px solid var(--chart-grid); }
+.compare-map { height: 340px; margin: 0; border: 1px solid var(--chart-grid); }
 .map-pick { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.5rem 0.2rem 0.35rem; background: var(--surface-raised); color: inherit; border: 2px solid var(--answer-yes); border-radius: 999px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .map-pick .map-pin { width: 10px; height: 10px; border-width: 1.5px; box-shadow: none; }
 .map-pick--rank { justify-content: center; min-width: 26px; height: 26px; padding: 0; background: var(--answer-yes); color: #fff; border-color: #fff; }
@@ -1179,6 +1181,10 @@ html.ios-app { scroll-padding-top: 60px; }
     --tile: #fff;
     --radius: 12px;
     --radius-sm: 8px;
+    /* Stacking rhythm (DESIGN.md): the space between stacked cards, and above a group
+       heading that introduces cards. Cards carry no outer margins; parents space them. */
+    --stack: 1.25rem;
+    --stack-group: 2rem;
 }
 :root[data-bs-theme="dark"] {
     --brand: #5b9be6;
@@ -1249,7 +1255,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .answer-card .gauge { max-width: none; }
 .answer-card :is(.hero-answer__inputs, .hero-answer__window) { text-align: left; }
 .forecast { padding-bottom: 0.85rem; }
-.alerts-form:not(.alerts-area-form) { max-width: 520px; }
+.alerts-form:not(.alerts-area-form, .pass-news-form) { max-width: 520px; }
 .section-title, .forecast__title { font-size: 1.05rem; text-wrap: balance; }
 .season .info-tip { top: -2px; }
 
@@ -1327,8 +1333,9 @@ html.ios-app { scroll-padding-top: 60px; }
 .alerts-manage legend { float: left; width: 100%; padding: 0; margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 600; }
 .alerts-manage legend ~ * { clear: both; }
 .btn.alerts-manage__remove, .btn.my-card__remove { padding: 0; }
-/* Tiles and fields inside a card */
-:is(.snow-board, .snowmaking-more, .my-card, .how-toc, .alerts-form, .alerts-manage__resort, .alerts-manage__units, .wx-now, .snowfall, .outlook, .season, .resort-about, .pass-best, .pass-bar) :is(.form-control.form-control, .form-select.form-select, .alerts-form, .btn.btn-outline-secondary) {
+/* Tiles and fields inside a card: a step lighter than the card, or they vanish into it.
+   Every card class belongs in this list (DESIGN.md, Components); .list-card is the generic one. */
+:is(.snow-board, .snowmaking-more, .my-card, .how-toc, .alerts-form, .alerts-manage__resort, .alerts-manage__units, .wx-now, .snowfall, .outlook, .season, .resort-about, .pass-best, .pass-bar, .list-card, .verdict, .answer-card) :is(.form-control.form-control, .form-select.form-select, .alerts-form, .btn.btn-outline-secondary) {
     --bs-btn-bg: var(--tile);
     --bs-btn-border-color: var(--tile);
     background-color: var(--tile);
@@ -1514,7 +1521,6 @@ html.ios-app { scroll-padding-top: 60px; }
 .my-card__none { color: var(--text-muted); }
 
 /* Snow outlook (days past NOAA's snow amounts): model range bar with a median tick. */
-.snow-outlook { margin-top: 1rem; }
 .snow-outlook__note { color: var(--text-muted); font-size: 0.9rem; margin: 0.25rem 0 0.75rem; max-width: 70ch; }
 .snow-outlook__days { list-style: none; margin: 0; padding: 0; }
 .snow-outlook__day { display: grid; grid-template-columns: 6.5rem 1fr 6rem; grid-template-areas: "date meter amount" ". split split"; align-items: center; gap: 0.15rem 0.75rem; padding: 0.4rem 0; border-top: 1px solid var(--chart-grid); }
@@ -1685,8 +1691,11 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-all { margin: 0 0 0.5rem; }
 .pass-all summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; }
 .pass-all[open] summary { margin-bottom: 0.75rem; }
-.pass-best { margin: 0 0 1.25rem; }
-.split__col > .pass-best { margin-bottom: 0; }
+.pass-best { margin: 0; }
+/* Home: the country bar, your resorts, best on your pass and the lists, a stack apart. */
+.home__top { display: flex; flex-direction: column; gap: var(--stack); }
+.home__top > .country-filter { margin: 0; }
+@media (min-width: 992px) { :root:not([data-country]) .home__top > .country-filter { display: none; } }
 .pass-best__card { display: none; }
 :root[data-pass] .pass-best__card { display: block; }
 :root[data-pass] .pass-best__prompt { display: none; }
@@ -2117,7 +2126,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .lift-history__more summary { cursor: pointer; margin-bottom: 0.4rem; font-size: 0.85rem; }
 
 /* --- Lost ski areas (R10) --- */
-.lost-map { height: 22rem; margin: 0.5rem 0 1rem; border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.lost-map { height: 22rem; margin: 0.5rem 0 var(--stack); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
 .lost-map--wide { height: 26rem; }
 @media (max-width: 767.98px) { .lost-map, .lost-map--wide { height: 18rem; } }
 .lost-dot { display: block; width: 10px; height: 10px; border-radius: 50%; background: #8a9098; box-shadow: 0 0 0 1.5px #0b0d10; }
@@ -2138,6 +2147,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .lost-nearby .state-table__answer { margin-left: auto; }
 
 .lost-head { margin-bottom: 1rem; }
+.lost-board + .lost-board { margin-top: var(--stack); }
 .lost-head .crumbs { margin: 0 0 0.4rem; text-align: left; justify-content: flex-start; }
 .lost-head .prose { max-width: 72ch; }
 .lost-layout .lost-map { margin-top: 0.25rem; }
@@ -2260,3 +2270,56 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 @media (min-width: 992px) and (min-height: 760px) {
     .split--outlook > .split__col { position: sticky; top: 1rem; align-self: start; }
 }
+
+/* Pass planner (/passes/planner): your plan and the sale alerts in a sticky sidebar on wide
+   screens (first on phones), the ranked passes in the main column; both columns a stack. */
+.planner-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack); }
+.planner-side, .planner-main { display: flex; flex-direction: column; gap: var(--stack); min-width: 0; }
+@media (min-width: 992px) {
+    .planner-layout { grid-template-columns: minmax(0, 1fr) 23rem; align-items: start; }
+    .planner-side { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; }
+    .planner-main { grid-column: 1; grid-row: 1; }
+}
+.planner-form { display: grid; gap: 0.6rem; font-size: 0.9rem; }
+.planner-row { min-width: 0; margin: 0; padding: 0.6rem 0 0; border: 0; border-top: 1px solid var(--chart-grid); }
+.planner-row:first-child { border-top: 0; padding-top: 0; }
+.planner-row legend { float: none; margin: 0 0 0.35rem; font-size: 0.95rem; font-weight: 600; }
+.planner-row__fields { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) minmax(0, 1fr); gap: 0.4rem 0.5rem; align-items: end; }
+.planner-row__remove.planner-row__remove { grid-column: 1 / -1; justify-self: start; padding: 0; font-size: 0.8rem; }
+:is(.planner-row, .planner-add) label { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; font-size: 0.78rem; color: var(--text-muted); }
+:is(.planner-row, .planner-add) .form-control, .planner-add .form-select { color: var(--bs-body-color); }
+.planner-add { display: grid; grid-template-columns: minmax(0, 1fr) 4.25rem; gap: 0.5rem; align-items: end; }
+.planner-form__hint, .planner-examples__note { margin: 0; font-size: 0.8rem; color: var(--text-muted); text-wrap: pretty; }
+.planner-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.planner-form__saved { margin: 0; font-size: 0.85rem; }
+.planner-summary p, .planner-pair p { margin: 0; text-wrap: pretty; }
+.planner-pair { background: var(--tile); }
+.planner-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--stack); }
+.planner-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem; }
+.planner-card__name { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.planner-card__rank { color: var(--text-muted); font-weight: 400; }
+.planner-card__price { margin: 0.35rem 0 0.6rem; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.planner-card__price span { color: var(--text-muted); font-size: 0.85rem; }
+.planner-card__rows { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; }
+.planner-card__rows li { display: grid; grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr); gap: 0.1rem 0.75rem; padding: 0.35rem 0 0.35rem 1rem; border-top: 1px solid var(--chart-grid); position: relative; }
+.planner-card__rows li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 7px; height: 7px; border-radius: 50%; background: var(--open); }
+.planner-card__rows li.is-part::before { background: var(--rate-fair-ink); }
+.planner-card__rows li.is-off::before { background: var(--tier-no_chance); }
+.planner-card__rows li.is-off > span:last-child { color: var(--text-muted); }
+.planner-card__resort { font-weight: 500; }
+.planner-card__caveat { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--text-muted); }
+.planner-examples__list { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.5rem; }
+.planner-examples__list a { font-weight: 600; }
+.planner-examples__list span { display: block; font-size: 0.85rem; color: var(--text-muted); }
+.pass-news-form__passes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.75rem; margin: 0.3rem 0 0.6rem; }
+@media (max-width: 575.98px) { .planner-card__rows li { grid-template-columns: minmax(0, 1fr); } }
+.trip-form__aside, .my-resorts__planner { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+.my-resorts__planner { margin-top: var(--stack); }
+/* /alerts sidebar: its group headings follow the site's group rhythm. */
+.alerts-page .page-cols__aside > .section-title { margin-bottom: 0.6rem; font-size: 1.15rem; }
+.alerts-page__group.alerts-page__group { margin-top: var(--stack-group); }
+/* A tick box and its words stay on one line; long words wrap beside the box. */
+.pass-news-form__pass, .alerts-area-form__passes { flex-wrap: nowrap !important; align-items: flex-start; }
+.pass-news-form__pass > span, .alerts-area-form__passes > span { min-width: 0; padding-top: 0.1rem; }
+/* Inside a card (the planner's sidebar), the pass sale form is the card's content, not a box of its own. */
+.list-card > .pass-news-form.pass-news-form { padding: 0; border: 0; border-radius: 0; background: none; }

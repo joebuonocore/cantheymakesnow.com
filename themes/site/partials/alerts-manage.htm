@@ -12,7 +12,7 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
     <h1 class="page-title">Your alerts</h1>
     <p class="alerts-page__email">{{ subscriber.email }}</p>
 
-    {% if subscriptions|length or areaSubscriptions|length %}
+    {% if subscriptions|length or areaSubscriptions|length or passNewsSubscriptions|length %}
         <form class="alerts-manage" data-request="Alerts::onSave" data-request-data="token: '{{ subscriber.token }}'">
             {% for sub in areaSubscriptions %}
                 <fieldset class="alerts-manage__resort">
@@ -44,6 +44,20 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
                     {% endif %}
                     <button type="button" class="btn btn-link btn-sm alerts-manage__remove"
                         data-request="Alerts::onRemove" data-request-data="token: '{{ subscriber.token }}', id: {{ sub.id }}">Remove this area</button>
+                </fieldset>
+            {% endfor %}
+            {% for sub in passNewsSubscriptions %}
+                <fieldset class="alerts-manage__resort">
+                    <legend>Pass sales</legend>
+                    <p class="alerts-option">When these passes go on sale, a few days before prices rise and before sales end:</p>
+                    {% for p in passChoices() %}
+                        <label class="alerts-option">
+                            <input type="checkbox" name="subs[{{ sub.id }}][passes][{{ p.id }}]" value="1" class="form-check-input" {{ p.id in sub.newsPassIds() ? 'checked' }}>
+                            {{ p.name }}
+                        </label>
+                    {% endfor %}
+                    <button type="button" class="btn btn-link btn-sm alerts-manage__remove"
+                        data-request="Alerts::onRemove" data-request-data="token: '{{ subscriber.token }}', id: {{ sub.id }}">Remove pass sale alerts</button>
                 </fieldset>
             {% endfor %}
             {% for sub in subscriptions %}

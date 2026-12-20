@@ -1,0 +1,21 @@
+subject = "{{ subject|raw }}"
+layout = "albrightlabs.cantheymakesnow::mail.layout-ctms"
+description = "Pass sale alerts: passes on sale, prices about to rise, sales about to end (SendPassNews)"
+==
+{% for s in sections %}
+### {{ s.title|md }}
+
+{% for line in s.products %}
+- {{ line|md }}
+{% endfor %}
+
+{% if s.link %}[{{ s.linkText|md }} →]({{ s.link }}){% endif %}
+
+{% endfor %}
+Not sure which pass fits how you ski? [The pass planner compares every pass for your resorts and days →]({{ plannerUrl }})
+
+---
+
+You're getting this because you asked for pass sale alerts at cantheymakesnow.com. Prices and dates come from the pass websites; check there before you buy. We aren't affiliated with any pass.
+
+[Manage alerts]({{ manageUrl }}) · [Unsubscribe]({{ unsubscribeUrl }})

@@ -1,0 +1,17 @@
+description = "Pass sale alerts sign-up: tick passes, enter an email; site.js posts it to Alerts::onSubscribePassNews (double opt-in). Emails when they go on sale, a few days before prices rise and before sales end (ctms:send-pass-news). Needs the Alerts component on the page."
+==
+<form class="alerts-form pass-news-form" novalidate>
+    <p class="alerts-form__title">{% partial 'icon' name='bell' %}Email me when these passes go on sale</p>
+    <div class="pass-news-form__passes">
+        {% for p in passChoices() %}
+            <label class="alerts-option pass-news-form__pass"><input type="checkbox" name="pass_news" value="{{ p.id }}" class="form-check-input"> <span>{{ p.name }}</span></label>
+        {% endfor %}
+    </div>
+    <div class="alerts-form__row">
+        <input type="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
+        <button type="submit" class="btn btn-primary">Email me</button>
+    </div>
+    <p class="alerts-form__message" role="status" hidden></p>
+    <p class="alerts-form__fine">We'll email a link to confirm. Then only when a pass you pick goes on sale for next season, a few days before its price goes up, and a few days before sales end. Unsubscribe anytime. <a href="/privacy">Privacy</a></p>
+    <span class="correction-form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
+</form>

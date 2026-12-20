@@ -4,7 +4,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
 {% set scopes = [{key: 'both', codes: null, what: 'resorts', adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US resorts', adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian resorts', adj: 'Canadian'}] %}
 <div class="home">
     {# The country bar and the lists share one grid cell, so the bar sits close above them, not a section gap away. #}
-    <div>
+    <div class="home__top">
     {% partial 'country-note' %}
     {# A returning visitor's saved resorts first (site.js fills it from /embed/{slug}.json; hidden until then). #}
     <section class="list-card my-home" aria-labelledby="myHomeTitle" data-my-home hidden>

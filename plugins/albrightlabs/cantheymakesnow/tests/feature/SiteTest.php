@@ -1042,4 +1042,133 @@ class SiteTest extends PluginTestCase
             \Carbon\Carbon::setTestNow();
         }
     }
+
+    private function planSeason(): void
+    {
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => now()->subMonths(2)->toDateString(), 'ends' => now()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [
+                    ['id' => 'ikon', 'name' => 'Ikon Pass', 'url' => 'https://example.com/full', 'lastPrice' => ['adult' => 1529, 'currency' => 'USD', 'from' => false, 'asOf' => '2026-12-11', 'source' => 'https://example.com']],
+                    ['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base', 'lastPrice' => ['adult' => 1099, 'currency' => 'USD', 'from' => false, 'asOf' => '2026-12-11', 'source' => 'https://example.com']],
+                ],
+                'resorts' => [['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/test-peak',
+                    'access' => ['ikon' => ['days' => 'unlimited', 'blackouts' => []], 'ikon-base' => ['days' => 5, 'blackouts' => [[now()->addDays(3)->toDateString(), now()->addDays(5)->toDateString()]]]]]]]],
+        ]]);
+    }
+
+    public function testThePassPlanner()
+    {
+        $this->resort('test-peak');
+        $this->resort('test-ridge', -72.6);
+        $this->planSeason();
+        try {
+            // Its own page, not a pass called "planner"; listed in the sitemap.
+            $this->get('/passes/planner')->assertStatus(200)
+                ->assertSee('Which ski pass is cheapest for your season?')
+                ->assertSee('Start with an example')
+                ->assertDontSee('<meta name="robots" content="noindex"', false);
+            $this->assertStringContainsString('/passes/planner</loc>', $this->get('/sitemap.xml')->getContent());
+
+            // The form's rows become a short link.
+            $this->get('/passes/planner?' . http_build_query(['r' => ['test-peak'], 'd' => ['4'], 'f' => [now()->addDays(2)->toDateString()], 't' => [''], 'add' => 'test-ridge', 'add_days' => '2']))
+                ->assertRedirect(url('passes/planner') . '?' . http_build_query(['plan' => 'test-peak:4@' . now()->addDays(2)->toDateString() . '..' . now()->addDays(5)->toDateString() . ',test-ridge:2']) . '#results');
+
+            // 4 days at Test-peak over the Base Pass's blackout, 2 at Test-ridge (on no pass).
+            $from = now()->addDays(2)->toDateString();
+            $to = now()->addDays(5)->toDateString();
+            $page = $this->get("/passes/planner?plan=test-peak:4@{$from}..{$to},test-ridge:2,nowhere:3")->assertStatus(200)
+                ->assertSee('<meta name="robots" content="noindex"', false)
+                ->assertSee('6 days at 2 resorts')
+                ->assertSee('Test-ridge isn', false)
+                ->getContent();
+            $this->assertMatchesRegularExpression('#1\.</span> <a [^>]+>Ikon Pass</a>#', $page, 'The pass covering every day it can comes first');
+            $this->assertStringContainsString('$1,529</strong> <span>last listed Dec 11</span>', $page);
+            $this->assertStringContainsString('$382</strong> <span>a ski day</span>', $page, '$1,529 over 4 days');
+            $this->assertStringContainsString('1 of 4 days', $page, 'Ikon Base: blacked out 3 of the 4 days');
+            $this->assertStringContainsString('blacked out ', $page);
+            // Bad input is ignored, not an error.
+            $this->get('/passes/planner?plan=' . urlencode('<script>:9,x:abc'))->assertStatus(200)->assertSee('Start with an example');
+            $this->get('/passes/ikon')->assertStatus(200);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
+    }
+
+    public function testPassSaleAlerts()
+    {
+        $sent = [];
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($event) use (&$sent) {
+            $sent[] = $event->message;
+        });
+        $seen = \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::seenFile();
+        @unlink($seen);
+        $season = fn (array $product) => [[
+            'season' => '2027-28', 'starts' => now()->subMonth()->toDateString(), 'ends' => now()->addMonths(6)->toDateString(),
+            'passes' => [
+                ['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                    'products' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'url' => 'https://example.com/full'] + $product], 'resorts' => []],
+                ['id' => 'epic', 'name' => 'Epic Pass', 'operator' => 'Vail', 'url' => 'https://example.com/epic', 'checkedOn' => '2026-12-18',
+                    'products' => [['id' => 'epic', 'name' => 'Epic Pass', 'url' => 'https://example.com/epic']], 'resorts' => []],
+            ],
+        ]];
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons($season(['onSaleNow' => false]));
+        try {
+            // Sign-up: at least one pass; double opt-in.
+            $signup = fn (array $data) => $this->post('/passes/planner', $data + ['email' => 'skier@example.test'],
+                ['X-AJAX-HANDLER' => 'Alerts::onSubscribePassNews', 'X-Requested-With' => 'XMLHttpRequest', 'REMOTE_ADDR' => '10.0.2.' . random_int(1, 250)]);
+            $signup(['passes' => 'nope'])->assertJsonFragment(['ok' => false]);
+            $signup(['passes' => 'ikon,nope'])->assertJsonFragment(['ok' => true]);
+            $sub = Subscription::passNews()->first();
+            $this->assertSame(['ikon'], $sub->newsPassIds());
+            $this->assertFalse($sub->isArea(), 'Not an area alert');
+            $this->assertSame(0, Subscription::areas()->count());
+            $this->assertCount(1, $sent);
+            $this->assertStringContainsString('Ikon pass sales', $sent[0]->getSubject());
+            $this->assertStringContainsString('news when Ikon passes go on sale', (string) $sent[0]->getHtmlBody());
+
+            // Confirmed. Nothing on sale: nothing to send.
+            $sub->confirmed_at = now()->subDay();
+            $sub->save();
+            $sub->subscriber->confirmed_at = now()->subDay();
+            $sub->subscriber->save();
+            Artisan::call('ctms:send-pass-news');
+            $this->assertCount(1, $sent);
+
+            // On sale, with a price rise in 3 days: one email with both, once.
+            $rise = now('America/New_York')->addDays(3)->toDateString();
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons($season(['onSaleNow' => true, 'price' => ['adult' => 1399, 'currency' => 'USD'], 'priceRisesOn' => $rise]));
+            Artisan::call('ctms:send-pass-news');
+            $this->assertCount(2, $sent);
+            $this->assertSame('2027–28 Ikon passes are on sale', $sent[1]->getSubject());
+            $body = (string) $sent[1]->getHtmlBody();
+            $this->assertStringContainsString('Ikon Pass: $1,399 (adult)', $body);
+            $this->assertStringContainsString('Ikon prices go up', $body);
+            $this->assertStringContainsString('utm_campaign=pass_news', $body);
+            $this->assertStringNotContainsString('Epic', $body, 'Only the passes they follow');
+            Artisan::call('ctms:send-pass-news');
+            $this->assertCount(2, $sent, 'Each event once');
+
+            // Someone signing up while it's already on sale hears about the end of sales, not "on sale".
+            $late = $this->subscriber(['email' => 'late@example.test', 'confirmed_at' => now()]);
+            $lateSub = new Subscription();
+            $lateSub->subscriber_id = $late->id;
+            $lateSub->pass_news = 'ikon';
+            $lateSub->confirmed_at = now()->addDay();
+            $lateSub->save();
+            $ends = now('America/New_York')->addDays(2)->toDateString();
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons($season(['onSaleNow' => true, 'price' => ['adult' => 1399, 'currency' => 'USD'], 'onSaleUntil' => $ends]));
+            Artisan::call('ctms:send-pass-news', ['--email' => 'late@example.test']);
+            $this->assertCount(3, $sent);
+            $this->assertStringStartsWith('Last days to buy: Ikon sales end', $sent[2]->getSubject());
+
+            // The manage page shows the group; area powder alerts never pick these rows up.
+            $this->get($sub->subscriber->manageUrl())->assertStatus(200)->assertSee('Pass sales')->assertSee('Remove pass sale alerts');
+            Artisan::call('ctms:send-alerts', ['--force' => true]);
+            $this->assertCount(3, $sent);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+            @unlink($seen);
+        }
+    }
 }

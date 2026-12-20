@@ -25,6 +25,7 @@ class Sitemap
             '/trip-planner' => 'Trip planner',
             '/compare' => 'Compare resorts',
             '/passes' => 'Season passes',
+            '/passes/planner' => 'Pass planner',
             '/alerts' => 'Email alerts',
             '/embed' => 'Widget for your website',
         ],

@@ -3,6 +3,7 @@
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\PassPages;
+use AlbrightLabs\CanTheyMakeSnow\Classes\PassPlanner;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
@@ -197,6 +198,29 @@ class Locations extends ComponentBase
             'error' => $error,
             'groups' => $this->resortsByState(),
             'max' => PassPages::FINDER_MAX,
+        ];
+    }
+
+    /**
+     * The pass planner (/passes/planner): the plan from ?plan=, every product against it
+     * (PassPlanner), and what the form needs (resorts by state, the season's dates).
+     */
+    public function passPlanner(): array
+    {
+        $season = Passes::current();
+        $plan = is_string(request()->query('plan')) ? request()->query('plan') : '';
+        $rows = PassPlanner::withResorts(PassPlanner::parse($plan, $season));
+        $checked = array_filter(array_column($season['passes'] ?? [], 'checkedOn'));
+        return [
+            'rows' => $rows,
+            'plan' => $rows ? PassPlanner::evaluate($rows) : null,
+            'serialized' => PassPlanner::serialize($rows),
+            'groups' => $this->resortsByState(),
+            'season' => PassPages::seasonLabel($season),
+            'starts' => max($season['starts'] ?? '', Passes::today()),
+            'ends' => $season['ends'] ?? '',
+            'max' => PassPlanner::MAX_ROWS,
+            'checkedOn' => $checked ? min($checked) : null,
         ];
     }
 

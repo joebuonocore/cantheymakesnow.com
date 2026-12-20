@@ -2043,6 +2043,35 @@
                 return;
             }
 
+            // Pass sale alerts: their own handler and fields.
+            if (form.classList.contains('pass-news-form')) {
+                var picked = Array.prototype.slice.call(form.querySelectorAll('input[name="pass_news"]:checked')).map(function (box) { return box.value; });
+                if (!picked.length) {
+                    show('Pick at least one pass.', false);
+                    return;
+                }
+                submit.disabled = true;
+                oc.ajax('Alerts::onSubscribePassNews', {
+                    data: { email: email, passes: picked.join(','), website: form.elements.website ? form.elements.website.value : '', units: units() },
+                    successFunc: function (el, context, data) {
+                        data = data || {};
+                        show(data.message || 'Check your inbox to confirm.', !!data.ok);
+                        if (data.ok) {
+                            track('alert_signup', { alert_type: 'pass_news' });
+                            form.elements.email.value = '';
+                        }
+                    },
+                    errorFunc: function () {
+                        show('Something went wrong. Please try again.', false);
+                        return false;
+                    },
+                    completeFunc: function () {
+                        submit.disabled = false;
+                    }
+                });
+                return;
+            }
+
             var area = form.classList.contains('alerts-area-form');
             if (area && !form.elements.place.value.trim() && !form.elements.lat.value) {
                 show('Enter a town or use your location.', false);
@@ -2180,6 +2209,40 @@
         }
         watch();
         document.addEventListener('ctms:result', watch);
+    }
+
+    // ---- Pass planner (/passes/planner) -------------------------------------------------
+    // Picking a resort adds it at once; a visitor with saved resorts can start from them;
+    // a checked plan is counted (pass_plan), never with its resorts.
+    function initPlanner() {
+        var form = document.querySelector('[data-planner-form]');
+        if (!form) {
+            return;
+        }
+        var add = form.querySelector('[data-planner-add]');
+        if (add) {
+            add.addEventListener('change', function () {
+                if (add.value) {
+                    form.submit();
+                }
+            });
+        }
+        var saved = form.querySelector('[data-planner-saved]');
+        var slugs = store.get('ctms.favorites', []).map(function (f) {
+            var match = /[?&]resort=([a-z0-9-]+)/.exec(f.search || '');
+            return match ? match[1] : null;
+        }).filter(Boolean).slice(0, 8);
+        if (saved && slugs.length && !form.querySelector('input[name="r[]"]')) {
+            saved.hidden = false;
+            saved.querySelector('a').addEventListener('click', function (event) {
+                event.preventDefault();
+                window.location.href = form.getAttribute('action') + '?plan=' + slugs.map(function (s) { return s + ':2'; }).join(',') + '#results';
+            });
+        }
+        var results = document.querySelector('[data-plan-resorts]');
+        if (results) {
+            track('pass_plan', { resort_count: parseInt(results.getAttribute('data-plan-resorts'), 10), covered: results.getAttribute('data-plan-covered') });
+        }
     }
 
     // ---- Your resorts (home page) ------------------------------------------------------
@@ -3560,6 +3623,7 @@
         initMyResorts();
         initMyHome();
         initMeasure();
+        initPlanner();
         initTripPlanner();
         initSeasonWatch();
         initHistoryFilter();

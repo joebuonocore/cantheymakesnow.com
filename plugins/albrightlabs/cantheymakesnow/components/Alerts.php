@@ -265,14 +265,91 @@ class Alerts extends ComponentBase
     }
 
     /**
+     * Pass sale alerts: email when the chosen passes go on sale, before prices rise and
+     * before sales end (SendPassNews). Double opt-in like every other alert.
+     */
+    public function onSubscribePassNews()
+    {
+        $email = trim(self::text('email'));
+        if (self::text('website') !== '') {
+            return $this->reply(true, 'Almost done. Check your inbox for a link to confirm.');
+        }
+        $validator = Validator::make(['email' => $email], ['email' => 'required|email|max:254|not_regex:/["<>]/']);
+        if ($validator->fails()) {
+            return $this->reply(false, 'Please enter a valid email address.');
+        }
+        $ids = array_values(array_intersect(explode(',', self::text('passes')), self::newsPassChoices()));
+        if (!$ids) {
+            return $this->reply(false, 'Pick at least one pass.');
+        }
+        if (!Throttle::attempt('subscribe')) {
+            return $this->reply(false, 'Too many signups from your connection. Please try again in a minute.');
+        }
+
+        $subscriber = Subscriber::firstOrNew(['email' => strtolower($email)]);
+        if (!$subscriber->exists) {
+            $subscriber->units = post('units') === 'c' ? 'c' : 'f';
+            $subscriber->save();
+        }
+        $inbox = "Check {$subscriber->email} for a link to confirm.";
+
+        // One pass-news subscription per address. Already confirmed: send the owner their manage
+        // link (where they can tick more passes) rather than change it for whoever typed the address.
+        $subscription = $subscriber->subscriptions()->passNews()->first();
+        if ($subscription && $subscription->confirmed_at && !$subscriber->unsubscribed_at) {
+            $sent = $this->sendOnce("manage:{$subscriber->id}", 'albrightlabs.cantheymakesnow::mail.manage', $subscriber, [
+                'resort' => $subscription->placeLabel(),
+                'limit' => null,
+                'manageUrl' => $subscriber->manageUrl(),
+            ]);
+            return $sent ? $this->reply(true, "Almost done. {$inbox}") : $this->reply(false, "We couldn't send email just now. Please try again in a few minutes.");
+        }
+        if (!$subscription && $subscriber->subscriptions()->whereNull('confirmed_at')->count() >= self::MAX_PENDING) {
+            return $this->reply(true, "Almost done. {$inbox}");
+        }
+
+        $subscription = $subscription ?: new Subscription();
+        $subscription->subscriber_id = $subscriber->id;
+        $subscription->resort_id = null;
+        $subscription->snowmaking = false;
+        $subscription->powder = false;
+        $subscription->pass_news = implode(',', $ids);
+        $subscription->confirmed_at = null;
+        $subscription->save();
+
+        $sent = $this->sendOnce("confirm:{$subscription->id}", 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
+            'resort' => $subscription->placeLabel(),
+            'what' => $subscription->describe(),
+            'confirmUrl' => $subscription->confirmUrl(),
+            'days' => Subscription::CONFIRM_LINK_DAYS,
+        ]);
+        if (!$sent) {
+            return $this->reply(false, "We couldn't send the confirmation email just now. Please try again in a few minutes.");
+        }
+        return $this->reply(true, "Almost done. {$inbox}");
+    }
+
+    /** Pass ids someone can follow: this season's and any later season's passes. */
+    public static function newsPassChoices(): array
+    {
+        $ids = [];
+        foreach (Passes::seasons() as $season) {
+            if ($season['ends'] >= Passes::today()) {
+                $ids = array_merge($ids, array_keys($season['passes']));
+            }
+        }
+        return array_values(array_unique($ids));
+    }
+
+    /**
      * What the confirm link just turned on, for the manage page notice:
      * a resort slug, or "area-{id}" for an area alert.
      */
     protected function confirmedLabel(Subscriber $subscriber, string $confirmed): ?string
     {
         $query = $subscriber->subscriptions()->with('resort');
-        $subscription = preg_match('/^area-(\d+)$/', $confirmed, $m)
-            ? $query->areas()->whereKey((int) $m[1])->first()
+        $subscription = preg_match('/^(area|news)-(\d+)$/', $confirmed, $m)
+            ? $query->whereNull('resort_id')->whereKey((int) $m[2])->first()
             : $query->whereHas('resort', fn ($q) => $q->where('slug', $confirmed))->first();
         return $subscription?->placeLabel();
     }
@@ -288,6 +365,15 @@ class Alerts extends ComponentBase
 
         foreach ($subscriber->subscriptions as $subscription) {
             $fields = (array) post("subs.{$subscription->id}", []);
+            if ($subscription->isPassNews()) {
+                // Pass sale alerts: which passes (unticking them all keeps the row; Remove drops it).
+                $ids = array_values(array_intersect(array_keys(array_filter((array) ($fields['passes'] ?? []))), self::newsPassChoices()));
+                if ($ids) {
+                    $subscription->pass_news = implode(',', $ids);
+                    $subscription->save();
+                }
+                continue;
+            }
             $subscription->snowmaking = !empty($fields['snowmaking']);
             $subscription->powder = !empty($fields['powder']);
             $subscription->weekend = $subscription->isArea() && !empty($fields['weekend']);
@@ -347,8 +433,9 @@ class Alerts extends ComponentBase
     {
         $this->page['subscriber'] = $subscriber;
         $confirmed = $subscriber ? $subscriber->subscriptions()->whereNotNull('confirmed_at')->with('resort')->get() : collect();
-        $this->page['subscriptions'] = $confirmed->reject(fn ($s) => $s->isArea())->sortBy('resort.name')->values();
+        $this->page['subscriptions'] = $confirmed->filter(fn ($s) => $s->resort_id !== null)->sortBy('resort.name')->values();
         $this->page['areaSubscriptions'] = $confirmed->filter(fn ($s) => $s->isArea())->sortBy('area_label')->values();
+        $this->page['passNewsSubscriptions'] = $confirmed->filter(fn ($s) => $s->isPassNews())->values();
         // Resorts with a lift status feed, which can have lift alerts.
         $this->page['statusSlugs'] = array_keys(LiftStatus::sources());
     }
