@@ -420,16 +420,16 @@
         },
         {
             "name": "composer/class-map-generator",
-            "version": "1.9.1",
+            "version": "1.9.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/class-map-generator.git",
-                "reference": "9369ec81fa9c31e5e971966898dda6007bb58a0a"
+                "reference": "f94b5ff2f0f70221317dbd375fee6462b179893d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/class-map-generator/zipball/9369ec81fa9c31e5e971966898dda6007bb58a0a",
-                "reference": "9369ec81fa9c31e5e971966898dda6007bb58a0a",
+                "url": "https://api.github.com/repos/composer/class-map-generator/zipball/f94b5ff2f0f70221317dbd375fee6462b179893d",
+                "reference": "f94b5ff2f0f70221317dbd375fee6462b179893d",
                 "shasum": ""
             },
             "require": {
@@ -473,7 +473,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/class-map-generator/issues",
-                "source": "https://github.com/composer/class-map-generator/tree/1.9.1"
+                "source": "https://github.com/composer/class-map-generator/tree/1.9.2"
             },
             "funding": [
                 {
@@ -485,7 +485,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-14T10:38:23+00:00"
+            "time": "2026-12-20T13:29:42+00:00"
         },
         {
             "name": "composer/composer",
@@ -4455,12 +4455,12 @@
         },
         {
             "name": "october/backend",
-            "version": "v4.4.14",
+            "version": "v4.4.15",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/backend/october-backend-v4.4.14-4978d3.zip",
-                "reference": "ec7fab07e1d88c8ecff93ce26f41141ae54ec577",
-                "shasum": "e92e6f38f458ec2ce984c43050d781b1412644ad"
+                "url": "https://gateway.octobercms.com/composer/dist/october/backend/october-backend-v4.4.15-6fb0e4.zip",
+                "reference": "9487af3820b98b2e5efe84b8ff9fddf2adaf9d07",
+                "shasum": "bc25168fe35723106687fafaafd93bc248028d0f"
             },
             "type": "october-module",
             "authors": [
@@ -4480,16 +4480,16 @@
                 "october",
                 "october cms"
             ],
-            "time": "2026-11-10T11:14:21+00:00"
+            "time": "2026-11-30T10:07:20+00:00"
         },
         {
             "name": "october/cms",
-            "version": "v4.4.14",
+            "version": "v4.4.15",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/cms/october-cms-v4.4.14-043381.zip",
-                "reference": "c2b54190eff76b53207c96f2ea570f1e2d1474d2",
-                "shasum": "c2720977ac9418aa38b150a2902fb4c5216e33e6"
+                "url": "https://gateway.octobercms.com/composer/dist/october/cms/october-cms-v4.4.15-3c698c.zip",
+                "reference": "f4fbd318b0d77d2516fd68295066890dedd593e4",
+                "shasum": "58653080ffc3304416c45c816a203c179360f685"
             },
             "type": "october-module",
             "authors": [
@@ -4509,16 +4509,16 @@
                 "october",
                 "october cms"
             ],
-            "time": "2026-11-10T10:42:14+00:00"
+            "time": "2026-11-23T10:24:14+00:00"
         },
         {
             "name": "october/dashboard",
-            "version": "v4.4.14",
+            "version": "v4.4.15",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/dashboard/october-dashboard-v4.4.14-d05530.zip",
-                "reference": "b3bcb619a82c3a1ad212d49eb6a4cd0499e3932e",
-                "shasum": "31e29008d70a557d9574073ecee6b3a261cfb96d"
+                "url": "https://gateway.octobercms.com/composer/dist/october/dashboard/october-dashboard-v4.4.15-1b8376.zip",
+                "reference": "e40f827c6c22b1dafb37b91e60d000ed47c15f0c",
+                "shasum": "4a8e303dc83feecb73f5e531143996374d718643"
             },
             "type": "october-module",
             "authors": [
@@ -4538,16 +4538,16 @@
                 "october",
                 "october cms"
             ],
-            "time": "2026-11-10T10:42:14+00:00"
+            "time": "2026-11-15T02:47:33+00:00"
         },
         {
             "name": "october/editor",
-            "version": "v4.4.14",
+            "version": "v4.4.15",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/editor/october-editor-v4.4.14-713841.zip",
+                "url": "https://gateway.octobercms.com/composer/dist/october/editor/october-editor-v4.4.15-713841.zip",
                 "reference": "04e10acc9d87dfe2dd501976ceaa67b20503d12e",
-                "shasum": "0206eb9743dfa25c32471c3803b3bf3434122619"
+                "shasum": "6d45b31b311c3679cd382a01dba7fff7d2eff7c2"
             },
             "type": "october-module",
             "authors": [
@@ -4571,12 +4571,12 @@
         },
         {
             "name": "october/media",
-            "version": "v4.4.14",
+            "version": "v4.4.15",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/media/october-media-v4.4.14-95685a.zip",
-                "reference": "10f928752249a7c491a2976cd09b110c1dd690c0",
-                "shasum": "3842f11fcee8ea8a68c8c2d5de67c45f2a3e397a"
+                "url": "https://gateway.octobercms.com/composer/dist/october/media/october-media-v4.4.15-0a3e77.zip",
+                "reference": "ee7baee12200632742e2edb731e071c7a3f70a06",
+                "shasum": "36cbbe897abbdb3b5ae1fb34a6fb9074d2702772"
             },
             "type": "october-module",
             "authors": [
@@ -4596,20 +4596,20 @@
                 "october",
                 "october cms"
             ],
-            "time": "2026-10-26T09:37:22+00:00"
+            "time": "2026-11-27T22:51:41+00:00"
         },
         {
             "name": "october/rain",
-            "version": "v4.4.14",
+            "version": "v4.4.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/octobercms/library.git",
-                "reference": "cef50a6f5213d6ed92ba5ecb83ef339e3b11572c"
+                "reference": "51e86607d4bd2e955356114c3b50d09dbe4ab809"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/octobercms/library/zipball/cef50a6f5213d6ed92ba5ecb83ef339e3b11572c",
-                "reference": "cef50a6f5213d6ed92ba5ecb83ef339e3b11572c",
+                "url": "https://api.github.com/repos/octobercms/library/zipball/51e86607d4bd2e955356114c3b50d09dbe4ab809",
+                "reference": "51e86607d4bd2e955356114c3b50d09dbe4ab809",
                 "shasum": ""
             },
             "require": {
@@ -4619,9 +4619,9 @@
                 "enshrined/svg-sanitize": "^1.0",
                 "intervention/image": "^3.10",
                 "jaybizzle/crawler-detect": "^1.3",
-                "larajax/larajax": "^3.0",
+                "larajax/larajax": "^3.1",
                 "laravel/tinker": "~2.0|~3.0",
-                "league/csv": "~9.1",
+                "league/csv": "^9.27",
                 "linkorb/jsmin-php": "~1.0",
                 "php": "^8.2",
                 "scssphp/scssphp": "~1.0",
@@ -4675,9 +4675,9 @@
                 "rain"
             ],
             "support": {
-                "source": "https://github.com/octobercms/library/tree/v4.4.14"
+                "source": "https://github.com/octobercms/library/tree/v4.4.15"
             },
-            "time": "2026-11-07T08:42:02+00:00"
+            "time": "2026-11-30T10:48:45+00:00"
         },
         {
             "name": "october/system",
@@ -4710,12 +4710,12 @@
         },
         {
             "name": "october/tailor",
-            "version": "v4.4.14",
+            "version": "v4.4.15",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/tailor/october-tailor-v4.4.14-7ea4e1.zip",
-                "reference": "78bd21dba1f689c92c99050d21304e4d40a81b0a",
-                "shasum": "18a10e5c7b3e2427a5493e567cadb0b39623ead6"
+                "url": "https://gateway.octobercms.com/composer/dist/october/tailor/october-tailor-v4.4.15-4d1d35.zip",
+                "reference": "a3aaa554ca22ca1f854657ad4b8c2ccfc91cc773",
+                "shasum": "f09f0539cd0cc1ca837f034be648b423106e234a"
             },
             "type": "october-module",
             "authors": [
@@ -4735,7 +4735,7 @@
                 "october cms",
                 "tailor"
             ],
-            "time": "2026-11-04T11:01:34+00:00"
+            "time": "2026-11-29T20:54:13+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -5773,16 +5773,16 @@
         },
         {
             "name": "seld/jsonlint",
-            "version": "1.12.4",
+            "version": "1.12.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Seldaek/jsonlint.git",
-                "reference": "3a4a635a6a98b3283d818f7b91105a33d7d5c5fe"
+                "reference": "b0fa44dc0a7e03f4ed8617a679ab3690ee0088f5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Seldaek/jsonlint/zipball/3a4a635a6a98b3283d818f7b91105a33d7d5c5fe",
-                "reference": "3a4a635a6a98b3283d818f7b91105a33d7d5c5fe",
+                "url": "https://api.github.com/repos/Seldaek/jsonlint/zipball/b0fa44dc0a7e03f4ed8617a679ab3690ee0088f5",
+                "reference": "b0fa44dc0a7e03f4ed8617a679ab3690ee0088f5",
                 "shasum": ""
             },
             "require": {
@@ -5821,7 +5821,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Seldaek/jsonlint/issues",
-                "source": "https://github.com/Seldaek/jsonlint/tree/1.12.4"
+                "source": "https://github.com/Seldaek/jsonlint/tree/1.12.5"
             },
             "funding": [
                 {
@@ -5829,7 +5829,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-15T21:46:30+00:00"
+            "time": "2026-12-20T12:47:55+00:00"
         },
         {
             "name": "seld/phar-utils",
@@ -9042,16 +9042,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                 "shasum": ""
             },
             "require": {
@@ -9106,7 +9106,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {
@@ -9118,7 +9118,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00"
+            "time": "2026-12-21T07:59:46+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
@@ -9280,25 +9280,25 @@
         },
         {
             "name": "wikimedia/less.php",
-            "version": "v5.5.1",
+            "version": "v5.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/less.php.git",
-                "reference": "f3e9516585fb28e5119a050e32c5a1708d9899a7"
+                "reference": "a95e2ff957f78f96ee5388c1b0db7203a485ea86"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/less.php/zipball/f3e9516585fb28e5119a050e32c5a1708d9899a7",
-                "reference": "f3e9516585fb28e5119a050e32c5a1708d9899a7",
+                "url": "https://api.github.com/repos/wikimedia/less.php/zipball/a95e2ff957f78f96ee5388c1b0db7203a485ea86",
+                "reference": "a95e2ff957f78f96ee5388c1b0db7203a485ea86",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.1"
             },
             "require-dev": {
-                "mediawiki/mediawiki-codesniffer": "48.0.0",
-                "mediawiki/mediawiki-phan-config": "0.19.0",
-                "mediawiki/minus-x": "1.1.3",
+                "mediawiki/mediawiki-codesniffer": "48.0.2",
+                "mediawiki/mediawiki-phan-config": "0.20.0",
+                "mediawiki/minus-x": "1.1.3 || 2.0.1",
                 "php-parallel-lint/php-console-highlighter": "1.0.0",
                 "php-parallel-lint/php-parallel-lint": "1.4.0",
                 "phpunit/phpunit": "10.5.63"
@@ -9349,9 +9349,9 @@
             ],
             "support": {
                 "issues": "https://github.com/wikimedia/less.php/issues",
-                "source": "https://github.com/wikimedia/less.php/tree/v5.5.1"
+                "source": "https://github.com/wikimedia/less.php/tree/v5.5.2"
             },
-            "time": "2026-02-14T00:12:28+00:00"
+            "time": "2026-12-01T14:08:34+00:00"
         }
     ],
     "packages-dev": [
@@ -9427,35 +9427,36 @@
         },
         {
             "name": "laravel/boost",
-            "version": "v2.10.4",
+            "version": "v2.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/boost.git",
-                "reference": "9cd5e7d81300b5dee4c8b1619ec4b36f4a6367fd"
+                "reference": "df11f33496bb31fb6b452eb78550941c9208a3fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/boost/zipball/9cd5e7d81300b5dee4c8b1619ec4b36f4a6367fd",
-                "reference": "9cd5e7d81300b5dee4c8b1619ec4b36f4a6367fd",
+                "url": "https://api.github.com/repos/laravel/boost/zipball/df11f33496bb31fb6b452eb78550941c9208a3fc",
+                "reference": "df11f33496bb31fb6b452eb78550941c9208a3fc",
                 "shasum": ""
             },
             "require": {
-                "guzzlehttp/guzzle": "^7.9|^8.0",
-                "illuminate/console": "^11.45.3|^12.41.1|^13.0",
-                "illuminate/contracts": "^11.45.3|^12.41.1|^13.0",
-                "illuminate/routing": "^11.45.3|^12.41.1|^13.0",
-                "illuminate/support": "^11.45.3|^12.41.1|^13.0",
+                "guzzlehttp/guzzle": "^7.15.2|^8.0.1",
+                "illuminate/console": "^12.41.1|^13.0",
+                "illuminate/contracts": "^12.41.1|^13.0",
+                "illuminate/routing": "^12.41.1|^13.0",
+                "illuminate/support": "^12.41.1|^13.0",
                 "laravel/mcp": "^0.7.1|^0.8.0|^0.9.0|^1.0",
                 "laravel/prompts": "^0.3.10",
-                "laravel/roster": "^1.0.0",
+                "laravel/roster": "^1.1",
+                "orchestra/sidekick": "^1.2.15",
                 "php": "^8.2"
             },
             "require-dev": {
                 "jasonmccreary/double": "^1.0",
                 "laravel/pint": "^1.27.0",
                 "mockery/mockery": "^1.6.12",
-                "orchestra/testbench": "^9.15.0|^10.6|^11.0",
-                "pestphp/pest": "^2.36.0|^3.8.4|^4.1.5|^5.3.3",
+                "orchestra/testbench": "^10.6|^11.0",
+                "pestphp/pest": "^3.8.4|^4.1.5|^5.3.3",
                 "phpstan/phpstan": "^2.1.27",
                 "rector/rector": "^2.1"
             },
@@ -9490,20 +9491,20 @@
                 "issues": "https://github.com/laravel/boost/issues",
                 "source": "https://github.com/laravel/boost"
             },
-            "time": "2026-10-29T18:31:16+00:00"
+            "time": "2026-12-18T07:46:33+00:00"
         },
         {
             "name": "laravel/mcp",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/mcp.git",
-                "reference": "f63967363cd6a41b50036cb9250beab21ee8b1c4"
+                "reference": "27ef953f1e6b23e347964e573e1a03f6bd04f4e5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/mcp/zipball/f63967363cd6a41b50036cb9250beab21ee8b1c4",
-                "reference": "f63967363cd6a41b50036cb9250beab21ee8b1c4",
+                "url": "https://api.github.com/repos/laravel/mcp/zipball/27ef953f1e6b23e347964e573e1a03f6bd04f4e5",
+                "reference": "27ef953f1e6b23e347964e573e1a03f6bd04f4e5",
                 "shasum": ""
             },
             "require": {
@@ -9567,34 +9568,34 @@
                 "issues": "https://github.com/laravel/mcp/issues",
                 "source": "https://github.com/laravel/mcp"
             },
-            "time": "2026-11-23T11:10:06+00:00"
+            "time": "2026-12-10T16:54:13+00:00"
         },
         {
             "name": "laravel/roster",
-            "version": "v1.0.0",
+            "version": "v1.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/roster.git",
-                "reference": "89e518bd88ae98ff50f6082f6b517c8d8e8245fa"
+                "reference": "d95d098cf99f1207d8c1243c350106609deff894"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/roster/zipball/89e518bd88ae98ff50f6082f6b517c8d8e8245fa",
-                "reference": "89e518bd88ae98ff50f6082f6b517c8d8e8245fa",
+                "url": "https://api.github.com/repos/laravel/roster/zipball/d95d098cf99f1207d8c1243c350106609deff894",
+                "reference": "d95d098cf99f1207d8c1243c350106609deff894",
                 "shasum": ""
             },
             "require": {
                 "composer/semver": "^3.0",
-                "illuminate/console": "^11.0|^12.0|^13.0",
-                "illuminate/contracts": "^11.0|^12.0|^13.0",
-                "illuminate/support": "^11.0|^12.0|^13.0",
+                "illuminate/console": "^12.0|^13.0",
+                "illuminate/contracts": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
                 "php": "^8.2",
                 "symfony/yaml": "^7.2|^8.0"
             },
             "require-dev": {
                 "laravel/pint": "^1.29",
                 "mockery/mockery": "^1.6",
-                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "orchestra/testbench": "^10.0|^11.0",
                 "pestphp/pest": "^3.0|^4.1",
                 "phpstan/phpstan": "^2.0",
                 "rector/rector": "^2.0"
@@ -9629,7 +9630,7 @@
                 "issues": "https://github.com/laravel/roster/issues",
                 "source": "https://github.com/laravel/roster"
             },
-            "time": "2026-07-18T17:53:15+00:00"
+            "time": "2026-12-16T09:52:45+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -9742,6 +9743,65 @@
                 "source": "https://github.com/octobercms/boost"
             },
             "time": "2026-08-11T07:17:39+00:00"
+        },
+        {
+            "name": "orchestra/sidekick",
+            "version": "v1.2.24",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/orchestral/sidekick.git",
+                "reference": "0966b41575bb37dcf56ef2e41a83d9c73d7461a7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/orchestral/sidekick/zipball/0966b41575bb37dcf56ef2e41a83d9c73d7461a7",
+                "reference": "0966b41575bb37dcf56ef2e41a83d9c73d7461a7",
+                "shasum": ""
+            },
+            "require": {
+                "composer-runtime-api": "^2.2",
+                "composer/semver": "^3.0",
+                "php": "^8.1",
+                "symfony/polyfill-php83": "^1.32"
+            },
+            "require-dev": {
+                "fakerphp/faker": "^1.21",
+                "laravel/framework": "^10.48.29|^11.44.7|^12.1.1|^13.0",
+                "laravel/pint": "^1.4",
+                "mockery/mockery": "^1.5.1",
+                "orchestra/testbench-core": "^8.37.0|^9.14.0|^10.2.0|^11.0",
+                "phpstan/phpstan": "2.2.14",
+                "phpunit/phpunit": "^10.0|^11.0|^12.0|^13.0",
+                "symfony/process": "^6.0|^7.0|^8.0"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/Eloquent/functions.php",
+                    "src/Filesystem/functions.php",
+                    "src/Http/functions.php",
+                    "src/functions.php"
+                ],
+                "psr-4": {
+                    "Orchestra\\Sidekick\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Mior Muhammad Zaki",
+                    "email": "crynobone@gmail.com"
+                }
+            ],
+            "description": "Packages Toolkit Utilities and Helpers for Laravel",
+            "support": {
+                "issues": "https://github.com/orchestral/sidekick/issues",
+                "source": "https://github.com/orchestral/sidekick/tree/v1.2.24"
+            },
+            "time": "2026-12-17T07:13:39+00:00"
         },
         {
             "name": "phar-io/manifest",
