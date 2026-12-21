@@ -1,0 +1,127 @@
+# Can They Make Snow? Design system
+
+How the site looks and why, so new pages match the old ones. The source of truth is `themes/site/assets/css/custom.css`; this file says which parts to reuse. When the two disagree, fix one of them.
+
+The site is a tool (Operate mode): people come to answer a question ("can they make snow?", "should I go?") and leave. Precision and consistency come first; personality lives in the details (the snowflake, the plain copy, the tier blues).
+
+## Principles
+
+1. **Answer first.** Every page leads with the answer in words (YES / NO, a rating, a sentence with a date), then the evidence.
+2. **One card style.** Sections are soft filled cards (`--surface`, `--radius`, no border, no shadow). Tiles inside a card are a step lighter (`--tile`). Space separates sections, not divider lines.
+3. **Same layout for every resort.** A section never moves or changes shape because one resort has more data than another. Missing data gets a dash or a short "not reported" line, never a collapsed layout.
+4. **No uneven side-by-side cards.** Cards in a row are the same height (grid with `align-items: stretch`), or the row becomes a main column plus a sticky sidebar (`.resort-layout`). Avoid long plain stacks of full-width cards too: group them.
+5. **Colour carries meaning, never alone.** Every coloured mark has a word, number or symbol beside it.
+6. **Light and dark are both first-class.** Every colour token has a dark step chosen for the dark surface, not an automatic flip.
+
+## Tokens
+
+### Colour
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--brand` | `#1f63b8` | `#5b9be6` | Links, primary buttons, YES, focus ring |
+| `--brand-strong` | `#174f95` | `#7db0ec` | Hover and pressed |
+| `--surface` | `#f3f5f8` | `#262a2f` | Section cards |
+| `--tile` | `#fff` | `#31363c` | Tiles inside cards, toggles' pressed state |
+| `--text-muted` | 62% black | 68% white | Secondary text, labels, units |
+| `--chart-grid` | 12% black | 14% white | Hairlines, meter tracks, table rules |
+| `--answer-yes` / `--answer-no` | `#2a78d6` / `#6b6a64` | `#6da7ec` / `#a9a8a1` | The snowmaking answer |
+
+**Snowmaking tiers** (an ordinal blue ramp, checked with the dataviz palette validator in both modes; warm tiers are greys): `--tier-ideal`, `--tier-great`, `--tier-marginal`, `--tier-too_warm`, `--tier-no_chance`. Dark mode re-steps the ramp so the coldest tier stays the most salient.
+
+**New snow on the map** (one hue, 4 steps with their own label ink): `--snow-1` to `--snow-4`, `--snow-ink-1` to `--snow-ink-4`.
+
+**"Should I go?" ratings** (pills: the word is always written):
+
+| Rating | Light bg / ink | Dark bg / ink |
+| --- | --- | --- |
+| Powder day | `--brand` / white (solid) | `#5b9be6` / `#0d1b2c` |
+| Good | `#dcefe0` / `#175f2a` | `#1f3a27` / `#9fd8ac` |
+| Fair | `#f6e7bf` / `#6e4a00` | `#3d3216` / `#f0cf7a` |
+| Poor | `#f7dad6` / `#8a2a20` | `#42221f` / `#f2aca3` |
+
+Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status colours; don't reuse them for series in charts.
+
+**Trail ratings** follow the North American signs: `--r-easy` (green), `--r-intermediate` (blue), `--r-advanced` (grey stands in for black on dark), `--r-expert`, `--r-freeride`, `--r-park`, each with its symbol (● ■ ◆ ◆◆). `--open` (green) is for lifts and trails open.
+
+### Type
+
+- System font stack (Bootstrap's `system-ui` stack), 16px base, 1.5 line height.
+- `.page-title`: `clamp(1.75rem, 3vw, 2.4rem)`, weight 800, tight tracking, balanced wrapping. One per page.
+- `.section-title`: 1.05rem, weight 600; a muted `<span>` after the title gives the qualifier ("Snowmaking index *share of resorts that could make snow, by day*").
+- Figures in tables and meters use `font-variant-numeric: tabular-nums`.
+- Small print (`.snow-board__meta`, notes): 0.78–0.8rem, muted.
+- Units: every temperature, snow amount and speed is rendered in both systems (`.u-f` / `.u-c` spans, the `|temp`, `|snow` Twig filters, `Units::` in PHP); the header's °F/°C switch picks one.
+
+### Shape and space
+
+- `--radius: 12px` for cards, `--radius-sm: 8px` for tiles, inputs and buttons; pills are fully round.
+- Card padding `1.1rem 1.25rem 1.2rem`; tiles `0.6rem` apart.
+- **Stacking rhythm:** stacked cards are `--stack` (1.25rem, 20px) apart, on every page and at every width. A group heading that introduces cards sits `--stack-group` (2rem) below the card above it and 0.6rem above its own cards. Cards and maps carry **no outer margins**: the parent spaces its children with `gap: var(--stack)` (flex or grid), or, in plain block flow, the second of two adjacent cards gets `margin-top: var(--stack)`. A margin on a card adds to its parent's gap, which is how the uneven gaps crept in before.
+- To check: paste `docs/design/spacing-audit.js` into the console on any local page and run `await spacingAudit([...pages], 390)` (then 768). Every gap between two cards with nothing between them should be 20; the report lists any that aren't, and the gaps that have a heading or text in between.
+- Meters are 6px tall, 3px radius, on a `--chart-grid` track.
+- Breakpoints (Bootstrap's): 576, 768, 992, 1200, 1400. Most layouts change at 992 (one column below).
+
+## Layouts
+
+- **The app page** (`partials/app.htm`): search, saved chips, result, then a map card. On the home page the map sits beside the lists.
+- **The split** (`.split`): the answer hero and the 48-hour chart side by side from 992px; `.split--outlook` puts the 7-day outlook beside "Right now" and the snowfall card.
+- **Resort pages** (`.resort-layout`): below the hero and the outlook, a main column for sections whose length varies by resort (lifts and trails, season, profile, passes, FAQ) and a sticky sidebar with the resort at a glance and "On this page". On phones it's one column with the glance card just before "About".
+- **Wide pages** (`.wide-page`): boards, tables and season pages, full page width, with `.season-boards` grids (three across from 1100px, two with the third full width from 720px).
+- **Features** (`/features`, from `data/features.json`): the How it works layout (sticky "On this page" beside the main column), one card per group, its features as tiles three across or one (never two). Every group has 3, 6 or 9 features, so no row is part-filled; a test holds it.
+
+## Components
+
+| Component | Class | Notes |
+| --- | --- | --- |
+| Section card | `.answer-card`, `.outlook`, `.season`, `.resort-about`, `.verdict`, `.list-card` | `--surface`, `--radius`, standard padding |
+| Tile | `.hub-tile`, `.verdict-day`, `.snowfall__total` | `--tile`, `--radius-sm`; label (muted, 0.78rem) over value (1.6rem, 600) |
+| Ranked list | `.top-list` | Numbered rows, name + muted state, value right-aligned and bold |
+| Table | `.state-table` | Hairline rows, muted small headers, numbers tabular, the first column a `th` |
+| Field inside a card | `.form-control`, `.form-select` | `--tile` background inside any card (the "Tiles and fields inside a card" rule in custom.css). A new card class must be added to that rule's list, or its fields vanish into the card |
+| Folded table | `details.forecast__table` | The table view behind every chart ("Index table", "Snowfall table") |
+| Meter | `.open-meter`, `.outlook__meter`, `.rating-open__meter` | 6px track; a 6px dot is the smallest non-zero bar |
+| Bar chart | `.season-bars` / `.season-bar` | Values on top, labels below, the best bar marked `.is-best` |
+| Pill | `.verdict-pill` (`--sm` for lists) | Rating word in the rating's colours |
+| Link chip | `.link-chip` | Outbound links (webcams, website, Wikipedia) with the external icon and "(opens in a new tab)" for screen readers |
+| Segmented toggle | `.seg-toggle`, `.units-toggle` | Pressed button on `--tile` with a soft shadow |
+| Info tip | `.info-tip` in `.heading-tip` | Never inside an `h1`/`h2`; sits after the heading |
+| Notice | tinted background, no side stripe | e.g. the alerts notice |
+| Map legend | `.map-key` | Tier swatches with words; the snow mode uses `--snow-*` |
+
+### Same layout on every resort
+
+A section never changes shape because one resort has less data:
+- **About {resort}:** always four blocks in fixed places, Trails by difficulty | Snowmaking, then Lifts | Vertical (one column on phones, same order). A block we have nothing for keeps its heading and says so in one muted line (`.hub-empty`). One gap (`--hub-gap`) between the history, the blocks and Lifts through the years.
+- **This season:** the Day by day calendar and both weekly charts always show (zero bars when there's nothing yet), as three tiles of equal height; the charts' bars grow to fill.
+- **Two-column lists** (Lifts through the years) are split so the left column is never the shorter (`LiftHistory::columns`), read down the left first.
+
+### "Should I go?" (resort pages)
+
+`partials/resort-verdict.htm`, data from `DayVerdict`. A full-width card under the hero: a one-line "today" strip (`dl.verdict__today`, label muted, value bold), then three equal day tiles in a grid (`repeat(auto-fit, minmax(13rem, 1fr))`, so they stack on phones). Each tile: day name and date, the rating pill, up to three reasons as a short dotted list, and a pass line that site.js fills when the visitor's saved pass is blacked out. A muted note at the bottom says where the numbers come from and that the resort's own report wins.
+
+## States
+
+- **Loading** (things site.js fills): the container stays hidden until it has content (`[data-my-home]`, `[data-pass-line]`), so nothing jumps or shows an empty frame.
+- **Empty:** a short sentence in the card ("Nothing logged yet.", "No measurable snow is forecast at any of our resorts.").
+- **Stale:** "Not checked recently" in muted italics (`.state-table__stale`); a stale lift feed is not used for ratings.
+- **No figure:** an en dash with a visually hidden "no figure", never 0.
+- **Focus:** the global `:focus-visible` ring in `--brand`; never remove it.
+
+## Copy
+
+- **Text fills its container.** No line-length caps (`max-width: 70ch` and the like) on paragraphs, intros, notes or articles: Joe's call, 2026-12-20. The detector's line-length warnings are expected and not acted on. (One exception: a note inside a pass-table cell on phones.)
+- Plain words. Say what it means for a skier, not how it's computed ("Gusts to 52 mph up top: wind holds likely").
+- No em dashes in site copy. Use a colon, a comma, parentheses or two sentences. En dashes only in ranges (Dec 7–13).
+- Sentence case everywhere, including buttons and headings.
+- Dates are written out ("Sun, Dec 20"); answers carry the date they're for, so they can be quoted.
+- Say where numbers come from (NOAA, Open-Meteo, the resort's feed) and that they're forecasts.
+
+## Checks before shipping a visible change
+
+1. Light and dark mode, desktop and a 390px phone; run the spacing audit on the pages you touched.
+2. The same section on three different resorts (one with a lift feed, one without, one Canadian): the layout must not change shape.
+3. Keyboard: tab through the new parts; the focus ring shows.
+4. Units: switch °F/°C and check every new number follows.
+5. The Impeccable design detector on new templates; colours for any new chart through the dataviz palette validator.
+6. Preview locally and get Joe's yes before pushing (pushing to `main` deploys).

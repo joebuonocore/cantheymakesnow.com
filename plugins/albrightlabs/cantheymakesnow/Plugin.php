@@ -7,6 +7,7 @@ use Cms\Classes\Page;
 use Cms\Classes\Partial;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ShareImage;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
+use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use System\Classes\PluginBase;
 
 /**
@@ -35,20 +36,50 @@ class Plugin extends PluginBase
     public function register()
     {
         $this->registerConsoleCommand('ctms.send-alerts', \AlbrightLabs\CanTheyMakeSnow\Console\SendAlerts::class);
+        $this->registerConsoleCommand('ctms.send-weekend', \AlbrightLabs\CanTheyMakeSnow\Console\SendWeekend::class);
+        $this->registerConsoleCommand('ctms.send-pass-news', \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::class);
         $this->registerConsoleCommand('ctms.indexnow', \AlbrightLabs\CanTheyMakeSnow\Console\SubmitIndexNow::class);
         $this->registerConsoleCommand('ctms.refresh-resorts', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshResorts::class);
+        $this->registerConsoleCommand('ctms.rollup', \AlbrightLabs\CanTheyMakeSnow\Console\Rollup::class);
+        $this->registerConsoleCommand('ctms.check-passes', \AlbrightLabs\CanTheyMakeSnow\Console\CheckPasses::class);
+        $this->registerConsoleCommand('ctms.import-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportSkiAreas::class);
+        $this->registerConsoleCommand('ctms.import-terrain', \AlbrightLabs\CanTheyMakeSnow\Console\ImportTerrain::class);
+        $this->registerConsoleCommand('ctms.import-lost-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportLostSkiAreas::class);
+        $this->registerConsoleCommand('ctms.refresh-status', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStatus::class);
     }
 
     /**
-     * registerSchedule: check alerts hourly, refresh resort forecasts at
-     * half past (clear of the alerts run) and ping IndexNow daily (the host
-     * already runs `php artisan schedule:run` every minute).
+     * registerSchedule: check alerts hourly, refresh every resort's forecast
+     * just after the hour and the changeable ones every 15 minutes between,
+     * roll the log up into days and season bests at ten to, and ping
+     * IndexNow daily (the host already runs
+     * `php artisan schedule:run` every minute).
      */
     public function registerSchedule($schedule)
     {
         $schedule->command('ctms:send-alerts')->hourly()->withoutOverlapping(30);
-        $schedule->command('ctms:refresh-resorts')->hourlyAt(30)->withoutOverlapping(50);
+        // The Thursday "where to ski this weekend" email (opt-in, area subscribers).
+        $schedule->command('ctms:send-weekend')->weeklyOn(4, '16:00')->timezone('America/New_York')->withoutOverlapping(60);
+        // Pass sale alerts (on sale, price rises, sales ending), from the pass data.
+        $schedule->command('ctms:send-pass-news')->dailyAt('10:00')->timezone('America/New_York')->withoutOverlapping(30);
+        // Just after the hour, so every resort shows this hour's answer (RefreshResorts).
+        $schedule->command('ctms:refresh-resorts')->hourlyAt(2)->withoutOverlapping(50);
+        // Between the hourly runs: resorts whose answer may change soon (near the
+        // snowmaking line, snow due, most viewed), if not checked in the last 14 minutes.
+        $schedule->command('ctms:refresh-resorts --priority')->cron('17,32,47 * * * *')->withoutOverlapping(14);
+        $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
+        // Live lift and trail status (only 6 AM to 6 PM at each resort; RefreshStatus).
+        $schedule->command('ctms:refresh-status')->cron('8,38 * * * *')->withoutOverlapping(25);
+        // Monthly: resort profiles (OpenSkiMap ski areas, Wikidata), then their runs and lifts.
+        $schedule->command('ctms:import-ski-areas')->monthlyOn(3, '4:10')->timezone('America/New_York')->withoutOverlapping(120)->runInBackground();
+        $schedule->command('ctms:import-terrain')->monthlyOn(3, '5:40')->timezone('America/New_York')->withoutOverlapping(120)->runInBackground();
+        // Lost ski areas (R10): the closed ones, with any mapped runs and lifts.
+        $schedule->command('ctms:import-lost-ski-areas')->monthlyOn(3, '6:40')->timezone('America/New_York')->withoutOverlapping(120)->runInBackground();
+        // Mondays: have the pass websites changed their data (PassCheck)?
+        // Unconfirmed alert sign-ups are deleted once their link has expired.
+        $schedule->call(fn () => \AlbrightLabs\CanTheyMakeSnow\Models\Subscription::prunePending())->dailyAt('04:20')->timezone('America/New_York')->name('ctms:prune-pending')->withoutOverlapping();
+        $schedule->command('ctms:check-passes')->weeklyOn(1, '9:15')->timezone('America/New_York');
     }
 
     /**
@@ -107,24 +138,46 @@ class Plugin extends PluginBase
      * registerMarkupTags: `temp`, `snow`, `snowRange` and `speed` render a
      * value in both unit systems; the theme shows one via the
      * html[data-units] attribute. `tempSvg` does the same with <tspan>s for
-     * use inside SVG <text>. Output is numeric only.
+     * use inside SVG <text>. Output is numeric only. The second unit sits in
+     * " (" and ")" that are never shown (.u-x), so search snippets, AI
+     * assistants and copied text read "28°F (−2°C)", not "28°F−2°C".
      */
     public function registerMarkupTags()
     {
         $both = fn (callable $format) => '<span class="t"><span class="u-f">' . e($format('f')) . '</span>'
-            . '<span class="u-c">' . e($format('c')) . '</span></span>';
+            . '<span class="u-x"> (</span><span class="u-c">' . e($format('c')) . '</span><span class="u-x">)</span></span>';
 
         return [
             'functions' => [
                 // Site-wide card for pages without a lookup result (null if it can't be drawn).
                 'defaultShareImage' => fn () => ShareImage::available() ? url('share.png') : null,
+                // Every state and province with an enabled resort, by name, for the footer's links.
+                'resortStates' => fn () => Resort::isEnabled()->distinct()->pluck('state')
+                    ->map(fn ($code) => ['name' => Resort::SUBDIVISION_NAMES[$code] ?? $code, 'country' => Resort::countryOf($code), 'url' => Resort::stateUrl($code)])
+                    ->sortBy('name')->values()->all(),
+                // Regions with an enabled resort (Resort::REGIONS), for the footer and directory.
+                'resortRegions' => fn () => Resort::activeRegions(),
+                // This season's pass products, grouped by pass, for the "your pass" pickers.
+                'passChoices' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::choices(),
+                // Season strips (Nov–Apr, blackout days shaded): for a list of ranges, or for a whole product.
+                'passStrip' => fn ($ranges) => ($season = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::current())
+                    ? \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::strip((array) $ranges, $season, \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::today()) : null,
+                'productStrip' => fn ($productId) => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::productStrip((string) $productId),
+                // "90% of trails have snowmaking" for a resort slug, or null (SnowmakingFacts).
+                'snowmakingLine' => fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::shortLine((string) $slug),
+                'snowmakingFacts' => fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::forSlug((string) $slug),
+                // Lost ski areas (R10): a state's list, when it has any.
+                'lostSkiAreasUrl' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::stateUrlIfAny((string) $code),
+                'lostSkiAreaPages' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::statePages((string) $code),
+                // State of the season: every completed week, newest first (/season).
+                'seasonWeeks' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::weeks(),
             ],
             'filters' => [
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''
                     : $both(fn ($u) => Units::temp($celsius, $u, $decimals)),
                 'tempSvg' => fn ($celsius, $decimals = 0) => $celsius === null ? ''
                     : '<tspan class="u-f">' . Units::temp($celsius, 'f', $decimals) . '</tspan>'
-                        . '<tspan class="u-c">' . Units::temp($celsius, 'c', $decimals) . '</tspan>',
+                        . '<tspan class="u-x"> (</tspan><tspan class="u-c">' . Units::temp($celsius, 'c', $decimals) . '</tspan><tspan class="u-x">)</tspan>',
                 'snow' => fn ($inches) => $inches === null ? ''
                     : $both(fn ($u) => Units::snow($inches, $u)),
                 'snowText' => fn ($inches, $system = 'f') => $inches === null ? '' : Units::snow($inches, $system),
@@ -132,6 +185,12 @@ class Plugin extends PluginBase
                     : $both(fn ($u) => Units::snowRange($range['lo'], $range['hi'], $u)),
                 'speed' => fn ($mph) => $mph === null ? ''
                     : $both(fn ($u) => Units::speed($mph, $u)),
+                // Text from outside (lift names, a typed place) in Markdown emails: no URLs, and the
+                // characters that make links and images escaped, so it can't become a link or a picture.
+                'md' => fn ($text) => preg_replace('/([\\\\`\[\]!])/', '\\\\$1', trim(preg_replace('#\b(?:https?://|www\.)\S+#i', '', (string) $text))),
+                // JSON for <script> blocks: < > and & as \u escapes, so no value from outside (a name with
+                // "<!--" or "</script>") can end the block or change how the page parses.
+                'jsonScript' => fn ($value) => json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP),
             ],
         ];
     }

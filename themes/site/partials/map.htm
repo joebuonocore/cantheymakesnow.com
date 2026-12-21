@@ -1,27 +1,57 @@
-description = "Interactive map: resorts and looked-up cities coloured by last known snowmaking tier, or resorts labelled with new snow in the next 48 hours. Pass mapMode='snow' to start in snow mode, fitState='VT' to zoom to one state's resorts, or fitSlugs=[…] to frame and label chosen resorts (Compare), plus inRange=[…] and center={lat, lon, radius, place} for the trip planner (start marker, radius circle, highlighted resorts). Driven by site.js."
+description = "Interactive map: resorts and looked-up cities coloured by last known snowmaking tier, or resorts labelled with new snow in the next 48 hours. Resort names show from about state zoom (overlaps hidden); choosing a pin opens a small card; pointing at a resort link elsewhere on the page highlights its pin. Pass mapMode='snow' to start in snow mode, fitState='VT' to zoom to one state's resorts, or fitSlugs=[…] to frame and label chosen resorts (Compare), plus inRange=[…] and center={lat, lon, radius, place} for the trip planner (start marker, radius circle, highlighted resorts). Pass countryFilter=true on browsing pages so the country switch fades the other country's pins and frames the chosen one, or onlySlugs=[…] (season pass pages) to fade every resort not in the list. Driven by site.js."
 ==
 {% set mode = mapMode == 'snow' ? 'snow' : 'tiers' %}
-<div id="map" class="screen__map-canvas" data-mode="{{ mode }}"{% if fitState %} data-fit-state="{{ fitState }}"{% endif %}{% if fitSlugs %} data-fit-slugs="{{ fitSlugs|join(',') }}"{% endif %}{% if inRange %} data-in-range="{{ inRange|join(',') }}"{% endif %}{% if numbered %} data-numbered{% endif %}{% if center %} data-center-lat="{{ center.lat }}" data-center-lng="{{ center.lon }}" data-center-radius="{{ center.radius }}" data-center-label="{{ center.place }}"{% endif %} aria-label="Map of resorts and recently checked places. Click anywhere to check that spot."></div>
-<script type="application/json" id="mapData">{{ mapPoints|json_encode|raw }}</script>
+<div id="map" class="screen__map-canvas" data-mode="{{ mode }}"{% if fitState %} data-fit-state="{{ fitState }}"{% endif %}{% if fitSlugs %} data-fit-slugs="{{ fitSlugs|join(',') }}"{% endif %}{% if inRange %} data-in-range="{{ inRange|join(',') }}"{% endif %}{% if numbered %} data-numbered{% endif %}{% if countryFilter %} data-country-filter{% endif %}{% if onlySlugs %} data-only-slugs="{{ onlySlugs|join(',') }}"{% endif %}{% if center %} data-center-lat="{{ center.lat }}" data-center-lng="{{ center.lon }}" data-center-radius="{{ center.radius }}" data-center-label="{{ center.place }}"{% endif %} aria-label="Map of resorts and recently checked places. Choose any spot to check it."></div>
 
 <div class="map-panel">
     <div class="seg-toggle map-mode" role="group" aria-label="Map shows">
         <button type="button" data-map-mode="tiers" aria-pressed="{{ mode == 'tiers' ? 'true' : 'false' }}">Snowmaking</button>
         <button type="button" data-map-mode="snow" aria-pressed="{{ mode == 'snow' ? 'true' : 'false' }}">New snow</button>
+        {# Resort pages with runs and lifts (OpenSkiMap); site.js shows it and opens on it. #}
+        <button type="button" data-map-mode="terrain" aria-pressed="false" hidden>Runs &amp; lifts</button>
     </div>
-    <div class="map-legend" data-legend="tiers" aria-hidden="true"{{ mode == 'snow' ? ' hidden' }}>
-        <span><i class="map-pin" data-tier="great"></i>Snowmaking</span>
+    <div class="map-terrain-controls" data-terrain-controls hidden>
+        <div class="seg-toggle" role="group" aria-label="Colour runs by">
+            <button type="button" data-terrain-colour="difficulty" aria-pressed="true">Difficulty</button>
+            <button type="button" data-terrain-colour="snowmaking" aria-pressed="false" hidden>Snowmaking tonight</button>
+        </div>
+        <div class="seg-toggle" role="group" aria-label="Map background">
+            <button type="button" data-terrain-base="terrain" aria-pressed="true">Terrain</button>
+            <button type="button" data-terrain-base="hybrid" aria-pressed="false">Satellite</button>
+        </div>
+    </div>
+    {# Always open on desktop; behind a Key button on smaller screens (site.js). #}
+    <details class="map-key" open>
+    <summary>Key</summary>
+    <div class="map-legend" data-legend="tiers"{{ mode == 'snow' ? ' hidden' }}>
+        <span><i class="map-pin" data-tier="great"></i>Can make snow</span>
         <span><i class="map-pin" data-tier="too_warm"></i>Too warm</span>
-        <span><i class="map-pin map-pin--resort"></i>Resort</span>
+        <span><i class="map-pin map-pin--resort"></i>Ski resort</span>
+        <span><i class="map-pin map-pin--unknown"></i>Town</span>
         <span><i class="map-pin map-pin--stale" data-tier="great"></i>Not checked in 3h</span>
     </div>
-    <div class="map-legend" data-legend="snow" aria-hidden="true"{{ mode == 'tiers' ? ' hidden' }}>
+    <div class="map-legend map-legend--terrain" data-legend="terrain" data-colour="difficulty" hidden>
+        <span class="map-legend__by-difficulty"><i class="map-line" style="--c: #21a038"></i>Beginner</span>
+        <span class="map-legend__by-difficulty"><i class="map-line" style="--c: #1f5fd6"></i>Intermediate</span>
+        <span class="map-legend__by-difficulty"><i class="map-line" style="--c: #111111"></i>Advanced</span>
+        <span class="map-legend__by-difficulty"><i class="map-line map-line--thick" style="--c: #111111"></i>Expert</span>
+        <span class="map-legend__by-difficulty"><i class="map-line" style="--c: #e5780b"></i>Park or freeride</span>
+        <span class="map-legend__by-snowmaking"><i class="map-line map-line--thick" style="--c: #0b63f6"></i>Cold enough all night</span>
+        <span class="map-legend__by-snowmaking"><i class="map-line" style="--c: #7fb2ff"></i>Part of the night</span>
+        <span class="map-legend__by-snowmaking"><i class="map-line" style="--c: #9aa0a6"></i>Too warm tonight</span>
+        <span class="map-legend__by-status"><i class="map-line map-line--lift" style="--c: #ffd43b"></i>Open lift</span>
+        <span class="map-legend__by-status"><i class="map-line map-line--lift map-line--closed" style="--c: #9aa0a6"></i>Closed lift</span>
+        <span><i class="map-line map-line--lift" style="--c: #f1f3f5"></i><span class="map-legend__lift-plain">Lift</span><span class="map-legend__lift-unknown">Lift, no status</span></span>
+        <span class="map-legend__credit">Runs and lifts © OpenStreetMap contributors, via OpenSkiMap</span>
+    </div>
+    <div class="map-legend" data-legend="snow"{{ mode == 'tiers' ? ' hidden' }}>
         <span class="map-legend__title">New snow, next 48 h</span>
-        <span><i class="map-chip" data-snow="1"></i><span class="u-f">Under 3″</span><span class="u-c">Under 8 cm</span></span>
-        <span><i class="map-chip" data-snow="2"></i><span class="u-f">3–5″</span><span class="u-c">8–15 cm</span></span>
-        <span><i class="map-chip" data-snow="3"></i><span class="u-f">6–11″</span><span class="u-c">15–30 cm</span></span>
-        <span><i class="map-chip" data-snow="4"></i><span class="u-f">12″ or more</span><span class="u-c">30 cm or more</span></span>
+        <span><i class="map-chip" data-snow="1"></i><span class="u-f">Under 3″</span><span class="u-x"> (</span><span class="u-c">Under 8 cm</span><span class="u-x">)</span></span>
+        <span><i class="map-chip" data-snow="2"></i><span class="u-f">3–5″</span><span class="u-x"> (</span><span class="u-c">8–15 cm</span><span class="u-x">)</span></span>
+        <span><i class="map-chip" data-snow="3"></i><span class="u-f">6–11″</span><span class="u-x"> (</span><span class="u-c">15–30 cm</span><span class="u-x">)</span></span>
+        <span><i class="map-chip" data-snow="4"></i><span class="u-f">12″ or more</span><span class="u-x"> (</span><span class="u-c">30 cm or more</span><span class="u-x">)</span></span>
         <span><i class="map-pin map-pin--resort map-pin--dry"></i>No new snow</span>
     </div>
+    </details>
 </div>
-<p class="map-hint">{{ fitSlugs ? 'Click a pin to open that resort.' : 'Click a pin or anywhere on the map to check it.' }}</p>
+<p class="map-hint">{{ fitSlugs ? 'Choose a pin to see that resort.' : 'Choose a pin to see it, or any spot to check it.' }}</p>

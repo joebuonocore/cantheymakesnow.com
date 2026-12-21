@@ -1,0 +1,91 @@
+url = "/sitemap"
+layout = "default"
+title = "Sitemap"
+description = "Every public page by section: the readable version of sitemap.xml. Both come from the Sitemap class, so they always match."
+meta_title = "Sitemap | Can They Make Snow?"
+meta_description = "Every page on Can They Make Snow? in one place: snow and snowmaking forecasts, tools, and all the US and Canadian ski resorts we check, by state."
+
+[Locations]
+==
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page directory">
+            <h1 class="page-title">Visual Sitemap</h1>
+            <p>The whole site, organized by section.</p>
+
+            <div class="sitemap-sections">
+                {% for section, pages in Locations.sitemapPages() %}
+                    <section class="directory__state">
+                        <h2 class="section-title">{{ section }}</h2>
+                        <ul class="resort-links">
+                            {% for path, name in pages %}
+                                <li><a href="{{ path|app }}">{{ name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% endfor %}
+            </div>
+
+            <h2 class="sitemap-title">Ski resorts by region</h2>
+            <div class="directory__state sitemap-card">
+                <ul class="resort-links sitemap-columns">
+                    {% for region in resortRegions() %}
+                        <li><a href="{{ region.url }}">{{ region.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <h2 class="sitemap-title"><a href="{{ 'resorts'|page }}">Ski resorts by state</a></h2>
+            <div class="directory__groups">
+                {% for group in Locations.resortsByState() %}
+                    <section class="directory__state">
+                        <h3 class="section-title"><a href="{{ group.url }}">{{ group.name }}</a></h3>
+                        <ul class="resort-links">
+                            {% for r in group.resorts %}
+                                <li><a href="{{ r.url }}">{{ r.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% endfor %}
+            </div>
+
+            {% set lost = Locations.sitemapLostSkiAreas() %}
+            {% if lost.lists|length or lost.pages|length %}
+                <h2 class="sitemap-title"><a href="{{ 'lost-ski-areas'|page({}, false) }}">Lost ski areas by state</a></h2>
+                <div class="directory__state sitemap-card">
+                    <ul class="resort-links sitemap-columns">
+                        {% for s in lost.lists %}
+                            <li><a href="{{ s.url }}">{{ s.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="directory__groups">
+                    {% for s in lost.pages %}
+                        <section class="directory__state">
+                            <h3 class="section-title"><a href="{{ s.url }}">{{ s.name }}</a></h3>
+                            <ul class="resort-links">
+                                {% for p in s.pages %}
+                                    <li><a href="{{ p.url }}">{{ p.name }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </section>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% set weeks = seasonWeeks() %}
+            {% if weeks|length %}
+                <h2 class="sitemap-title"><a href="{{ 'season'|page({}, false) }}">State of the season, week by week</a></h2>
+                <div class="directory__state sitemap-card">
+                    <ul class="resort-links sitemap-columns">
+                        {% for wk in weeks %}
+                            <li><a href="{{ wk.url }}">Week of {{ wk.label }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

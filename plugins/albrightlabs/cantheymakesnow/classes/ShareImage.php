@@ -29,7 +29,7 @@ class ShareImage
 
     public static function fontPath(): ?string
     {
-        $path = env('OG_FONT_PATH') ?: plugins_path('albrightlabs/cantheymakesnow/assets/fonts/share.ttf');
+        $path = config('services.ctms.og_font_path') ?: plugins_path('albrightlabs/cantheymakesnow/assets/fonts/share.ttf');
         return is_file($path) ? $path : null;
     }
 
@@ -74,8 +74,8 @@ class ShareImage
         $this->fitText($img, 26, self::PAD, 432, $contentWidth, $c['text'], $font, $zone['windows']['text']);
 
         $this->bars($img, $c, $zone['hourly'] ?? [], 470, 590);
-        $chartLabel = count($zones) > 1 ? 'Next 48 hours at the ' . strtolower($zone['label']) . ' · NOAA forecast' : 'Next 48 hours · NOAA forecast';
-        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, $chartLabel);
+        $chartLabel = count($zones) > 1 ? 'Next 48 hours at the ' . strtolower($zone['label']) : 'Next 48 hours';
+        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, $chartLabel . ' · bars below the line can make snow · ' . ($result['sourceName'] ?? 'NOAA') . ' forecast');
 
         return $this->png($img);
     }
@@ -103,7 +103,7 @@ class ShareImage
         } elseif ($snow['answer'] === 'maybe') {
             $lead = "No measurable snow in 3 days; snow possible {$snow['day']}";
         } else {
-            $lead = "No snow in NOAA's 7-day forecast";
+            $lead = 'No snow in ' . ($result['sourceName'] ?? 'NOAA') . "'s 7-day forecast";
         }
         $this->fitText($img, 28, self::PAD, 384, $contentWidth, $c['line'], $font, $lead);
         if ($snow['when']) {
@@ -127,7 +127,7 @@ class ShareImage
             }
             imageline($img, self::PAD, $bottom, self::WIDTH - self::PAD, $bottom, $c['line']);
         }
-        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, 'New snow per 6 hours, next 72 hours · NOAA forecast');
+        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, 'New snow per 6 hours, next 72 hours · ' . ($result['sourceName'] ?? 'NOAA') . ' forecast');
 
         return $this->png($img);
     }
@@ -145,7 +145,7 @@ class ShareImage
         $contentWidth = self::WIDTH - self::PAD * 2;
 
         $this->fitText($img, 76, self::PAD, 220, $contentWidth, $c['text'], $font, 'Can they make snow?');
-        $this->fitText($img, 30, self::PAD, 290, $contentWidth, $c['line'], $font, 'A live snowmaking check for any US town or ski resort.');
+        $this->fitText($img, 30, self::PAD, 290, $contentWidth, $c['line'], $font, 'A live snowmaking check for any US or Canadian town or ski resort.');
         $this->fitText($img, 26, self::PAD, 340, $contentWidth, $c['muted'], $font, 'Wet-bulb temperature, the next 48 hours and the next snowmaking window.');
 
         // An illustrative night of cooling, drawn like the result chart.
@@ -157,7 +157,7 @@ class ShareImage
             $hourly[] = ['wetBulbC' => $wetBulb, 'snow' => $tier['snow'], 'tier' => $tier['tier']];
         }
         $this->bars($img, $c, $hourly, 420, 590);
-        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, 'Forecasts from NOAA · free, no sign-up');
+        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, 'Forecasts from NOAA and Open-Meteo · free, no sign-up');
 
         return $this->png($img);
     }

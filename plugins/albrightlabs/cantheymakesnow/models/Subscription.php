@@ -1,5 +1,6 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Models;
 
+use Db;
 use Model;
 use Illuminate\Support\Facades\URL;
 
@@ -28,7 +29,7 @@ class Subscription extends Model
         'area_radius_mi' => 'nullable|in:100,200,300',
     ];
 
-    public $fillable = ['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in'];
+    public $fillable = ['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts'];
 
     public $dates = [
         'confirmed_at',
@@ -48,19 +49,58 @@ class Subscription extends Model
     public function scopeActive($query)
     {
         return $query->whereNotNull('confirmed_at')
-            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true))
+            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true)->orWhere('weekend', true)->orWhereNotNull('pass_news'))
             ->whereHas('subscriber', fn ($q) => $q->active())
             ->where(fn ($q) => $q->whereNull('resort_id')->orWhereHas('resort', fn ($r) => $r->isEnabled()));
     }
 
     public function scopeAreas($query)
     {
-        return $query->whereNull('resort_id');
+        return $query->whereNull('resort_id')->whereNull('pass_news');
     }
 
     public function isArea(): bool
     {
-        return $this->resort_id === null;
+        return $this->resort_id === null && $this->pass_news === null;
+    }
+
+    /** Pass sale alerts (no resort or area): news about the passes in pass_news. */
+    public function scopePassNews($query)
+    {
+        return $query->whereNotNull('pass_news');
+    }
+
+    public function isPassNews(): bool
+    {
+        return $this->pass_news !== null;
+    }
+
+    /** The pass ids this pass-news subscription follows (epic, ikon, …), valid this season or later. */
+    public function newsPassIds(): array
+    {
+        $known = [];
+        foreach (\AlbrightLabs\CanTheyMakeSnow\Classes\Passes::seasons() as $season) {
+            $known += array_fill_keys(array_keys($season['passes']), true);
+        }
+        return array_values(array_filter(explode(',', (string) $this->pass_news), fn ($id) => isset($known[$id])));
+    }
+
+    /** "Epic and Ikon" for a pass-news subscription. */
+    public function newsPassNames(): string
+    {
+        $names = [];
+        foreach (\AlbrightLabs\CanTheyMakeSnow\Classes\Passes::seasons() as $season) {
+            foreach ($season['passes'] as $id => $pass) {
+                $names[$id] = preg_replace('/ Pass$/', '', $pass['name']);
+            }
+        }
+        return \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords(array_map(fn ($id) => $names[$id], $this->newsPassIds()), 'and');
+    }
+
+    /** Event keys already sent (see SendPassNews). */
+    public function passNewsSent(): array
+    {
+        return json_decode((string) $this->pass_news_sent, true) ?: [];
     }
 
     /**
@@ -68,6 +108,9 @@ class Subscription extends Model
      */
     public function placeLabel(): string
     {
+        if ($this->isPassNews()) {
+            return $this->newsPassNames() . ' pass sales';
+        }
         return $this->isArea()
             ? "resorts within {$this->area_radius_mi} miles of {$this->area_label}"
             : (string) $this->resort?->label;
@@ -83,8 +126,30 @@ class Subscription extends Model
         return url($path);
     }
 
+    /**
+     * Turn this alert on. For someone who had unsubscribed from everything,
+     * only this alert starts: the ones they stopped stay off.
+     */
+    public function confirm(): void
+    {
+        Db::transaction(function () {
+            $subscriber = $this->subscriber;
+            if ($subscriber->unsubscribed_at) {
+                $subscriber->subscriptions()->where('id', '!=', $this->id)->update(['confirmed_at' => null]);
+            }
+            $this->confirmed_at = $this->confirmed_at ?: now();
+            $this->save();
+            $subscriber->confirmed_at = $subscriber->confirmed_at ?: now();
+            $subscriber->unsubscribed_at = null;
+            $subscriber->save();
+        });
+    }
+
     public function describe(): string
     {
+        if ($this->isPassNews()) {
+            return 'news when ' . $this->newsPassNames() . ' passes go on sale, a few days before prices rise and before sales end';
+        }
         $parts = [];
         if ($this->snowmaking) {
             $parts[] = $this->snowmaking_min_tier === 'great' ? 'great snowmaking windows' : 'snowmaking windows';
@@ -92,6 +157,39 @@ class Subscription extends Model
         if ($this->powder) {
             $parts[] = "powder ({$this->powder_threshold_in}\u{2033}+ in 48 hours)";
         }
-        return implode(' and ', $parts) ?: 'nothing';
+        if ($this->lifts) {
+            $parts[] = 'lifts or new terrain opening';
+        }
+        if ($this->weekend) {
+            $parts[] = 'a Thursday email on where to ski this weekend';
+        }
+        $text = count($parts) > 1 ? implode(', ', array_slice($parts, 0, -1)) . ' and ' . end($parts) : ($parts[0] ?? 'nothing');
+        return $this->isArea() && $this->passNames() ? $text . ' at resorts on your ' . $this->passNames() : $text;
+    }
+
+    /**
+     * Sign-ups never confirmed, once their link has expired (plus a day), and subscribers left with
+     * no alerts and never unsubscribed: we don't keep addresses nobody confirmed. Returns the counts.
+     */
+    public static function prunePending(?\Carbon\Carbon $now = null): array
+    {
+        $cutoff = ($now ?? \Carbon\Carbon::now())->copy()->subDays(self::CONFIRM_LINK_DAYS + 1);
+        $subscriptions = static::whereNull('confirmed_at')->where('created_at', '<', $cutoff)->delete();
+        $subscribers = Subscriber::whereNull('unsubscribed_at')->where('created_at', '<', $cutoff)
+            ->whereDoesntHave('subscriptions')->delete();
+        return [$subscriptions, $subscribers];
+    }
+
+    /** Area alerts limited to passes: the product ids. */
+    public function passIds(): array
+    {
+        return \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts($this->passes);
+    }
+
+    /** "Ikon Pass or Epic Local Pass", or null without a limit. */
+    public function passNames(): ?string
+    {
+        $names = array_map(fn ($id) => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::product($id)['product']['name'], $this->passIds());
+        return $names ? \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords($names, 'or') : null;
     }
 }

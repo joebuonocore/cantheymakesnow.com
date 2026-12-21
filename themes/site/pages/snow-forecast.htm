@@ -2,8 +2,8 @@ url = "/snow-forecast"
 layout = "default"
 title = "Snow forecast"
 description = "Where's it snowing? Resorts ranked by new snow in the next 24/48/72 hours, inside the app (search, map in snow mode)."
-meta_title = "Best Snow Conditions for Skiing Right Now: Ski Resort Snow Forecast | Can They Make Snow?"
-meta_description = "Where are the best snow conditions for skiing right now? US ski resorts ranked by new snow in the next 24, 48 and 72 hours and by snowmaking, live from NOAA's forecast and updated every couple of hours."
+meta_title = "Best Snow Conditions for Skiing & Snowboarding Right Now | Can They Make Snow?"
+meta_description = "Where are the best snow conditions for skiing and snowboarding right now? US and Canadian ski resorts ranked by new snow in the next 24, 48 and 72 hours and by snowmaking, live from NOAA's forecast and updated every couple of hours."
 
 [WeatherData]
 
@@ -15,12 +15,12 @@ meta_description = "Where are the best snow conditions for skiing right now? US 
 <script type="application/ld+json">{{ {
     '@context': 'https://schema.org',
     '@graph': [
-        { '@type': 'CollectionPage', 'name': "Where's it snowing? Ski resort snow forecast", 'url': 'https://cantheymakesnow.com/snow-forecast' },
+        { '@type': 'CollectionPage', 'name': "Best snow conditions right now: where it's snowing", 'url': 'https://cantheymakesnow.com/snow-forecast' },
         { '@type': 'BreadcrumbList', 'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
             { '@type': 'ListItem', 'position': 2, 'name': 'Snow forecast', 'item': 'https://cantheymakesnow.com/snow-forecast' }
         ] }
     ]
-}|json_encode|raw }}</script>
+}|jsonScript|raw }}</script>
 {% endput %}
 {% partial 'app' board='snow' %}

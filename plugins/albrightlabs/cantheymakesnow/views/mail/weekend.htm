@@ -1,0 +1,25 @@
+subject = "{{ subject|raw }}"
+layout = "albrightlabs.cantheymakesnow::mail.layout-ctms"
+description = "The Thursday weekend email: the best resorts near an area subscriber for Friday to Sunday (SendWeekend)"
+==
+The best places to ski this weekend ({{ weekend }}) within {{ radius }} miles of {{ place|md }}{% if passNames %}, on your {{ passNames|md }}{% endif %}, from this afternoon's forecast. Friday counts, since Friday's snow is what Saturday skis on.
+
+{% for r in rows %}
+### {{ loop.index }}. {{ r.name|md }}, {{ r.state }}{% if r.distanceMi is not null %} ({{ r.distanceMi }} mi){% endif %}
+
+- New snow: {{ r.snowLine|md }}
+- Cold enough to make snow: {{ r.smLine|md }}
+{% if r.bestLine %}- {{ r.bestLine|md }}
+{% endif %}{% if r.blackoutLine %}- {{ r.blackoutLine|md }}
+{% endif %}
+
+[See the full forecast →]({{ r.link }})
+
+{% endfor %}
+[Plan a different trip →]({{ planUrl }})
+
+---
+
+You're getting this because you asked for the Thursday weekend email at cantheymakesnow.com. Forecasts come from NOAA (Open-Meteo in Canada) and can change by the weekend.
+
+[Manage alerts]({{ manageUrl }}) · [Unsubscribe]({{ unsubscribeUrl }})

@@ -7,15 +7,13 @@ meta_description = "We're sorry, but the page you requested cannot be found."
 ==
 <main class="screen screen--page">
     <section class="screen__content page-width">
-        <div class="result">
-            <div class="hero-answer">
-                <h1 class="hero-answer__question">Page not found</h1>
-                <div class="hero-answer__headline" data-answer="no">404</div>
-                <p class="hero-answer__inputs">We couldn't find that page. You can still check whether they can make snow anywhere in the US.</p>
-                <div class="hero-answer__actions">
-                    <a href="{{ 'home'|page }}" class="btn btn-primary">Check a location</a>
-                </div>
-            </div>
+        <div class="message-page">
+            <h1 class="page-title">Page not found</h1>
+            <p>We couldn't find that page. You can still check whether they can make snow anywhere in the US.</p>
+            <p class="message-page__actions">
+                <a href="{{ 'home'|page }}" class="btn btn-primary">Check a location</a>
+                <a href="{{ 'resorts'|page }}" class="btn btn-outline-secondary">Browse ski resorts</a>
+            </p>
         </div>
     </section>
 

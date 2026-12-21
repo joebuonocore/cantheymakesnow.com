@@ -5,28 +5,67 @@ description = "What Can They Make Snow? stores and why."
 meta_title = "Privacy · Can They Make Snow?"
 meta_description = "What Can They Make Snow? stores about you, and how to remove it."
 ==
+{% set sections = [
+    ['short', 'In short'],
+    ['lookups', 'Lookups'],
+    ['settings', 'Saved places and settings'],
+    ['alerts', 'Email alerts'],
+    ['widget', 'Our widget on other sites'],
+    ['analytics', 'Analytics and maps'],
+    ['contact', 'Questions and deletion'],
+] %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
-        <div class="wide-page alerts-page prose">
-            <h1 class="alerts-page__title">Privacy</h1>
-            <p>Can They Make Snow? is run by Albright Labs LLC. We keep as little as we can.</p>
+        <div class="wide-page how-page">
+            <h1 class="page-title">Privacy</h1>
 
-            <h2 class="section-title">Lookups</h2>
-            <p>When you check a place, we count lookups by city and state (not your exact location or address) to show recently checked places on the map. Your current location, if you share it, is only sent to look up the forecast and is not stored.</p>
+            <div class="how-layout">
+                <nav class="how-toc" aria-labelledby="privacyTocTitle">
+                    <h2 class="section-title" id="privacyTocTitle">On this page</h2>
+                    <ol>
+                        {% for s in sections %}<li><a href="#{{ s[0] }}">{{ s[1] }}</a></li>{% endfor %}
+                    </ol>
+                </nav>
 
-            <h2 class="section-title">Saved places and settings</h2>
-            <p>Saved and recent places and your °F/°C choice are kept in your browser only.</p>
+                <div class="prose how-body">
+                    <section id="short">
+                        <h2>In short</h2>
+                        <p>Can They Make Snow? is run by Albright Labs LLC. We keep as little as we can.</p>
+                    </section>
 
-            <h2 class="section-title">Email alerts</h2>
-            <p>If you sign up for alerts we store your email address, the resorts and alert types you chose, your units, and when we last emailed you. For powder alerts near you, we also store the place you picked (or your location, if you share it) rounded to about a mile, with the nearest town's name. Emails are sent through <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo</a>. We never sell or share your address, and we only email you after you confirm. Every email has a link to change or stop alerts; unsubscribing stops all emails right away. To have your address deleted entirely, email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
+                    <section id="lookups">
+                        <h2>Lookups</h2>
+                        <p>When you check a place, we count lookups by city and state (not your exact location or address) to show recently checked places on the map. Your current location, if you share it, is rounded to about a mile before it leaves your browser and is only used to look up the forecast. We don't save it, but it's part of the result page's address (so you can reload or share it), and our web server's logs may record page addresses. For each ski resort we also count how many times its page is viewed each day: one total per resort, nothing about who viewed it.</p>
+                        <p>Forecasts come from NOAA and, for the longer snow outlook, from Open-Meteo. Our server sends them coordinates only (a resort's, or the place you looked up, rounded as above), never anything else about you.</p>
+                    </section>
 
-            <h2 class="section-title">Our widget on other sites</h2>
-            <p>If a website shows our forecast widget, your browser loads the widget's script and that resort's forecast from cantheymakesnow.com. The widget sets no cookies and runs no analytics.</p>
+                    <section id="settings">
+                        <h2>Saved places and settings</h2>
+                        <p>Saved and recent places, your season passes and your °F/°C choice are kept in your browser only. So is the place you travel from, if you set one for "Best on your passes": it's rounded to about a mile, and it's sent to our server only to name the town and work out distances, never saved there. Our own cookie, <code>october_session</code>, lasts two hours: it keeps forms and alert sign-ups secure and stops one visit counting a resort's page twice.</p>
+                    </section>
 
-            <h2 class="section-title">Analytics and maps</h2>
-            <p>We use Google Analytics to count visits and Google Maps for the map and place search; Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a> applies to those. Forecasts come from NOAA's National Weather Service.</p>
+                    <section id="alerts">
+                        <h2>Email alerts</h2>
+                        <p>If you sign up for alerts we store your email address, the resorts and alert types you chose, your units, and when we last emailed you. For powder alerts near you, we also store the place you picked (or your location, if you share it) rounded to about a mile, with the nearest town's name. Emails are sent through <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>. We never sell or share your address, and we only email you after you confirm. Every email has a link to change or stop alerts; unsubscribing stops all emails right away. To have your address deleted entirely, email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
+                    </section>
 
-            <p class="privacy-back"><a href="{{ 'home'|page }}" class="btn btn-primary">Back to the snow check</a></p>
+                    <section id="widget">
+                        <h2>Our widget on other sites</h2>
+                        <p>If a website shows our forecast widget, your browser loads the widget's script and that resort's forecast from cantheymakesnow.com. The widget sets no cookies and runs no analytics.</p>
+                    </section>
+
+                    <section id="analytics">
+                        <h2>Analytics and maps</h2>
+                        <p>We use Google Analytics to count visits. It sets cookies (named <code>_ga</code>) to tell one visit from another, except for visitors in the EU, the UK and Switzerland: there it sets none and sends only anonymous counts. It gets page titles, which can name the town or resort you checked, but not your location or what you typed, and it doesn't run on the private links in our emails. We use Google Maps for the map and place search; Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> applies to those. Forecasts come from NOAA's National Weather Service.</p>
+                    </section>
+
+                    <section id="contact">
+                        <h2>Questions and deletion</h2>
+                        <p>Questions about your data, or want your email address deleted? Email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
+                        <p class="privacy-back"><a href="{{ 'home'|page }}" class="btn btn-primary">Back to the snow check</a></p>
+                    </section>
+                </div>
+            </div>
         </div>
     </section>
 

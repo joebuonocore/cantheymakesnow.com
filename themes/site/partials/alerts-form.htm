@@ -19,6 +19,13 @@ description = "Alert signup form for a resort result; toggled by the Get alerts 
             <option value="12">12″ (30 cm)+</option>
         </select>
     </label>
+    {% if result.resort.status %}
+        {# Only where we read the resort's lift status feed (LiftStatus). #}
+        <label class="alerts-option">
+            <input type="checkbox" name="lifts" value="1" checked>
+            lifts or new terrain open (once a day, late morning)
+        </label>
+    {% endif %}
     <div class="alerts-form__row">
         <label class="visually-hidden" for="alertsEmail">Email address</label>
         <input type="email" id="alertsEmail" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
@@ -26,4 +33,6 @@ description = "Alert signup form for a resort result; toggled by the Get alerts 
     </div>
     <p class="alerts-form__message" role="status" hidden></p>
     <p class="alerts-form__fine">We'll email a link to confirm. At most one email per alert type per day; unsubscribe anytime. <a href="/privacy">Privacy</a></p>
+    {# Hidden from people; bots fill it in (Alerts ignores those sign-ups). #}
+    <span class="correction-form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
 </form>

@@ -3,30 +3,42 @@
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
-use AlbrightLabs\CanTheyMakeSnow\Models\ResortHour;
+use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowOutlook;
+use Illuminate\Support\Facades\DB;
 
 /**
- * Hourly: refresh every resort that hasn't been checked recently, so the
- * snow forecast page and the map pins stay current without anyone looking
- * the resort up. Uses NOAA only (no Google calls). A resort whose lookup
- * fails keeps its last known conditions.
+ * Just after each hour: recompute every resort not yet checked this hour, so
+ * "can they make snow right now", the snowmaking window and the totals are
+ * this hour's on every page without anyone looking the resort up. NOAA
+ * updates a grid only a few times a day, and NoaaClient asks "has it
+ * changed?" (a 304 costs no download), so most resorts are recomputed from
+ * the forecast we already have, moved on to the new hour.
+ *
+ * With --priority (every 15 minutes): only resorts whose answer may change
+ * soon (Resort::isPriority) and not checked in the last PRIORITY_MINUTES,
+ * so a new NOAA forecast shows within about 15 minutes where it matters.
+ *
+ * Uses NOAA only (no Google calls). A resort whose lookup fails keeps its
+ * last known conditions.
  */
 class RefreshResorts extends Command
 {
     protected $signature = 'ctms:refresh-resorts
         {--all : Refresh every enabled resort, however recently it was checked}
+        {--priority : Only resorts whose answer may change soon, not checked in the last 14 minutes}
         {--dry-run : List the resorts that would be refreshed}';
 
     protected $description = 'Refresh stored snowmaking and snowfall forecasts for resorts';
 
-    /**
-     * Resorts checked more recently than this (by a lookup, the alerts job
-     * or an earlier run) are skipped. Run hourly, that refreshes each resort
-     * about every two hours, inside the map's three-hour "stale" mark.
-     */
-    const FRESH_MINUTES = 90;
+    /** With --priority: resorts checked within this many minutes are skipped. */
+    const PRIORITY_MINUTES = 14;
+
+    /** The model snow outlook (SnowOutlook) is fetched again after this long. */
+    const OUTLOOK_HOURS = 6;
 
     /**
      * Pause between resorts, to keep the burst of NOAA requests polite.
@@ -35,13 +47,22 @@ class RefreshResorts extends Command
 
     public function handle()
     {
+        $started = microtime(true);
+        $now = Carbon::now();
+        $priority = Resort::priorityIds($now->copy()->utc());
         $query = Resort::isEnabled()->orderBy('last_checked_at')->orderBy('slug');
-        if (!$this->option('all')) {
-            $cutoff = Carbon::now()->subMinutes(self::FRESH_MINUTES);
+        if ($this->option('priority')) {
+            $query->whereIn('id', $priority ?: [0])
+                ->where(fn ($q) => $q->whereNull('last_checked_at')->orWhere('last_checked_at', '<', $now->copy()->subMinutes(self::PRIORITY_MINUTES)));
+        } elseif (!$this->option('all')) {
+            // Not yet checked this hour (by a visitor, the alerts job or an earlier run).
             // A null time zone means the resort was last checked before snowfall was stored.
-            $query->where(fn ($q) => $q->whereNull('last_checked_at')->orWhere('last_checked_at', '<', $cutoff)->orWhereNull('time_zone'));
+            $hour = $now->copy()->startOfHour();
+            $query->where(fn ($q) => $q->whereNull('last_checked_at')->orWhere('last_checked_at', '<', $hour)->orWhereNull('time_zone'));
         }
-        $resorts = $query->get();
+        // Priority resorts first, so they're current soonest; then the longest unchecked.
+        $first = array_flip($priority);
+        $resorts = $query->get()->sortBy(fn (Resort $r) => isset($first[$r->id]) ? 0 : 1)->values();
 
         if ($this->option('dry-run')) {
             foreach ($resorts as $resort) {
@@ -51,29 +72,75 @@ class RefreshResorts extends Command
             return 0;
         }
 
-        $report = new SnowReport();
+        $noaa = new NoaaClient(false);
+        $report = new SnowReport(null, $noaa);
         $refreshed = 0;
         $errors = 0;
         foreach ($resorts as $i => $resort) {
             if ($i > 0) {
                 usleep(self::PAUSE_MICROSECONDS);
             }
-            $lookup = $report->resolve(null, null, null, $resort->slug);
-            if (!$lookup || isset($lookup['error'])) {
+            // Oldest first, so without this one bad forecast would block every run at the same resort.
+            try {
+                $lookup = $report->resolve(null, null, null, $resort->slug);
+                if (!$lookup || isset($lookup['error'])) {
+                    $errors++;
+                    $this->warn("{$resort->slug}: " . ($lookup['error'] ?? 'no result'));
+                    continue;
+                }
+                $resort->newQuery()->whereKey($resort->getKey())->update(Resort::conditionsFrom($lookup['result']) + ['last_checked_at' => Carbon::now()]);
+                ResortHistory::record($resort->id, $lookup['result']);
+                $refreshed++;
+            } catch (\Throwable $e) {
                 $errors++;
-                $this->warn("{$resort->slug}: " . ($lookup['error'] ?? 'no result'));
-                continue;
+                $this->error("{$resort->slug}: {$e->getMessage()}");
+                Log::error('Resort refresh failed', ['resort' => $resort->slug, 'exception' => $e]);
             }
-            $resort->newQuery()->whereKey($resort->getKey())->update(Resort::conditionsFrom($lookup['result']) + ['last_checked_at' => Carbon::now()]);
-            ResortHour::logFrom($resort->id, $lookup['result']);
-            $refreshed++;
         }
 
-        $summary = "Refreshed {$refreshed} resorts, {$errors} errors";
+        $outlooks = $this->option('priority') ? null : $this->refreshOutlooks($now);
+
+        $seconds = round(microtime(true) - $started);
+        $summary = ($this->option('priority') ? 'Priority pass: refreshed ' : 'Refreshed ')
+            . "{$refreshed} resorts ({$noaa->downloads} new NOAA forecasts, {$noaa->notModified} unchanged"
+            . ($report->openMeteo()->cost ? ", Open-Meteo forecasts cost " . round($report->openMeteo()->cost, 1) : '') . "), {$errors} errors"
+            . ($outlooks ? ", {$outlooks['count']} snow outlooks (Open-Meteo cost {$outlooks['cost']})" : '')
+            . ", {$seconds}s";
         $this->info($summary);
-        if ($errors) {
-            Log::warning($summary);
-        }
+        // Logged every run for now, to watch the timing; errors always.
+        $errors ? Log::warning($summary) : Log::info($summary);
         return 0;
+    }
+
+    /**
+     * Fetch the model snow outlook for resorts whose copy is older than
+     * OUTLOOK_HOURS (the models update about four times a day), store it,
+     * and put the models' median beside NOAA's snow in today's snapshots.
+     */
+    protected function refreshOutlooks(Carbon $now): array
+    {
+        $outlook = new SnowOutlook();
+        $count = 0;
+        $due = Resort::isEnabled()
+            ->where(fn ($q) => $q->whereNull('last_outlook_at')->orWhere('last_outlook_at', '<', $now->copy()->subHours(self::OUTLOOK_HOURS)))
+            ->orderBy('last_outlook_at')->get();
+        foreach ($due as $i => $resort) {
+            if ($i > 0) {
+                usleep(self::PAUSE_MICROSECONDS);
+            }
+            // At the lodge point's terrain height, like the forecast itself.
+            $days = $outlook->fetch((float) $resort->lat, (float) $resort->lon, null);
+            if (!$days) {
+                continue;
+            }
+            $resort->newQuery()->whereKey($resort->getKey())->update(['last_outlook' => json_encode($days), 'last_outlook_at' => $now]);
+            $issued = $now->copy()->setTimezone($resort->time_zone ?: 'America/New_York')->toDateString();
+            foreach ($days as $date => $day) {
+                DB::table(ResortHistory::SNAPSHOTS)->where('resort_id', $resort->id)->where('issued_on', $issued)
+                    ->where('target_date', $date)->whereNull('model_snow_in')->update(['model_snow_in' => $day['median']]);
+            }
+            $count++;
+        }
+        return ['count' => $count, 'cost' => round($outlook->cost, 1)];
     }
 }

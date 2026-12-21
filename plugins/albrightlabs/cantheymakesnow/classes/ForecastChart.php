@@ -11,7 +11,7 @@ use Carbon\Carbon;
 class ForecastChart
 {
     const WIDTH = 480;
-    const HEIGHT = 150;
+    const HEIGHT = 130;
     const PLOT_TOP = 18;
     const PLOT_BOTTOM = 126;
     const BAR_GAP = 2;
@@ -40,10 +40,7 @@ class ForecastChart
         $baseline = $y($threshold);
 
         $bars = [];
-        $nights = [];
-        $days = [];
         $coldest = 0;
-        $sunCache = [];
 
         foreach ($series as $i => $point) {
             $local = $point['time']->copy()->setTimezone($timeZone);
@@ -65,21 +62,6 @@ class ForecastChart
             if ($point['wetBulbC'] < $series[$coldest]['wetBulbC']) {
                 $coldest = $i;
             }
-
-            if ($this->isNight($point['time'], $local, $lat, $lon, $sunCache)) {
-                $last = count($nights) - 1;
-                if ($last >= 0 && $nights[$last]['endIndex'] === $i - 1) {
-                    $nights[$last]['endIndex'] = $i;
-                    $nights[$last]['width'] = round(($i + 1) * $slot - $nights[$last]['x'], 2);
-                } else {
-                    $nights[] = ['x' => round($i * $slot, 2), 'width' => round($slot, 2), 'endIndex' => $i];
-                }
-            }
-
-            // Skip a day label that would collide with "Now" at the left edge.
-            if ($local->hour === 0 && $i * $slot >= 32) {
-                $days[] = ['x' => round($i * $slot, 2), 'label' => $local->format('D')];
-            }
         }
 
         return [
@@ -89,8 +71,7 @@ class ForecastChart
             'plotBottom' => self::PLOT_BOTTOM,
             'baseline' => round($baseline, 2),
             'bars' => $bars,
-            'nights' => $nights,
-            'days' => $days,
+            'axis' => $this->timeAxis($series[0]['time'], end($series)['time']->copy()->addHour(), $timeZone, $lat, $lon),
             'coldest' => [
                 'x' => round($coldest * $slot + $slot / 2, 2),
                 'y' => round($y($series[$coldest]['wetBulbC']), 2),
@@ -121,21 +102,70 @@ class ForecastChart
         );
     }
 
-    protected function isNight(Carbon $utc, Carbon $local, float $lat, float $lon, array &$cache): bool
+    /**
+     * The time scale under and behind a chart, as percentages of its width at
+     * the real times (a bar can span midnight or sunset):
+     * 'hours': every 6 hours ('major' at 12 AM and 12 PM), 'days': each date's
+     * part of the chart, 'sky': alternating day and night.
+     */
+    protected function timeAxis(Carbon $from, Carbon $to, string $timeZone, float $lat, float $lon): array
     {
-        $key = $local->format('Y-m-d');
-        if (!isset($cache[$key])) {
-            $noon = $local->copy()->setTime(12, 0)->timestamp;
-            $cache[$key] = date_sun_info($noon, $lat, $lon);
-        }
-        $sun = $cache[$key];
+        $start = $from->timestamp;
+        $end = $to->timestamp;
+        $x = fn (int $t) => round((max($start, min($end, $t)) - $start) / ($end - $start) * 100, 2);
 
-        // Polar day/night: date_sun_info returns true/false instead of timestamps.
-        if (!is_int($sun['sunrise']) || !is_int($sun['sunset'])) {
-            return $sun['sunrise'] === false;
+        $hours = $days = $nights = [];
+        for ($day = $from->copy()->setTimezone($timeZone)->startOfDay(); $day->timestamp < $end; $day = $next) {
+            $next = $day->copy()->addDay()->startOfDay();
+            $days[] = [
+                'left' => $x($day->timestamp),
+                'width' => round($x($next->timestamp) - $x($day->timestamp), 2),
+                'label' => $days ? $day->format('D') : 'Today',
+                'date' => $days ? $day->format('M j') : null,
+            ];
+
+            foreach ([0, 6, 12, 18] as $hour) {
+                $time = $day->copy()->setTime($hour, 0);
+                if ($time->timestamp > $start && $time->timestamp < $end) {
+                    $hours[] = ['x' => $x($time->timestamp), 'label' => $time->format('g A'), 'major' => $hour % 12 === 0];
+                }
+            }
+
+            // Polar day/night: date_sun_info returns true/false instead of timestamps.
+            $sun = date_sun_info($day->copy()->setTime(12, 0)->timestamp, $lat, $lon);
+            if (is_int($sun['sunrise']) && is_int($sun['sunset'])) {
+                $dark = [[$day->timestamp, $sun['sunrise']], [$sun['sunset'], $next->timestamp]];
+            } else {
+                $dark = $sun['sunrise'] === false ? [[$day->timestamp, $next->timestamp]] : [];
+            }
+            foreach ($dark as [$dusk, $dawn]) {
+                [$dusk, $dawn] = [max($dusk, $start), min($dawn, $end)];
+                if ($dusk >= $dawn) {
+                    continue;
+                }
+                $last = count($nights) - 1;
+                if ($last >= 0 && $dusk <= $nights[$last][1]) {
+                    $nights[$last][1] = $dawn; // one night, either side of midnight
+                } else {
+                    $nights[] = [$dusk, $dawn];
+                }
+            }
         }
 
-        $mid = $utc->timestamp + 1800;
-        return $mid < $sun['sunrise'] || $mid >= $sun['sunset'];
+        $sky = [];
+        $band = function (int $a, int $b, bool $night) use (&$sky, $x) {
+            if ($b > $a) {
+                $sky[] = ['left' => $x($a), 'width' => round($x($b) - $x($a), 2), 'night' => $night];
+            }
+        };
+        $at = $start;
+        foreach ($nights as [$dusk, $dawn]) {
+            $band($at, $dusk, false);
+            $band($dusk, $dawn, true);
+            $at = $dawn;
+        }
+        $band($at, $end, false);
+
+        return ['hours' => $hours, 'days' => $days, 'sky' => $sky];
     }
 }

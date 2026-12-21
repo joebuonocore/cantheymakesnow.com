@@ -9,6 +9,8 @@ description = "Wet-bulb gauge: where the current value sits against the snowmaki
         <span class="gauge__key" aria-hidden="true"></span>
         {{ label }}
     </div>
+    {# Over the marker, sliding from left- to right-aligned so it stays inside the card. The track's label covers it for screen readers. #}
+    <div class="gauge__value" aria-hidden="true"><span style="left: {{ pos }}%; transform: translateX(-{{ pos }}%)">{{ value|temp|raw }} wet-bulb</span></div>
     <div class="gauge__track" role="img" aria-label="Wet-bulb {{ value|round(1) }}°C on a scale from {{ lo }}°C to {{ hi }}°C. Snowmaking needs below -2°C.">
         <span class="gauge__band" data-tier="ideal" style="width: {{ ((edge.ideal - lo) / (hi - lo) * 100)|round(2) }}%"></span>
         <span class="gauge__band" data-tier="great" style="width: {{ ((edge.great - edge.ideal) / (hi - lo) * 100)|round(2) }}%"></span>

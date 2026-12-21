@@ -33,7 +33,7 @@ class SnowBoard
      * 'checked' => resorts with a fresh forecast, 'updatedAt' => ?Carbon (the
      * oldest of those forecasts) and 'updatedLabel' ("25 minutes ago")].
      */
-    public static function build(?Carbon $now = null, ?string $state = null): array
+    public static function build(?Carbon $now = null, string|array|null $state = null): array
     {
         return self::board($now, $state, fn ($rows) => self::rank($rows, self::DEFAULT_HOURS));
     }
@@ -42,7 +42,7 @@ class SnowBoard
      * Resorts that can make snow in the next 48 hours, most hours first.
      * Same shape as build().
      */
-    public static function snowmaking(?Carbon $now = null, ?string $state = null): array
+    public static function snowmaking(?Carbon $now = null, string|array|null $state = null): array
     {
         return self::board($now, $state, fn ($rows) => self::rankSnowmaking($rows));
     }
@@ -102,25 +102,92 @@ class SnowBoard
      * Every enabled resort in a state, by name, as rows with 'fresh' set
      * when its stored forecast is recent enough to show.
      */
-    public static function stateResorts(string $state, ?Carbon $now = null): array
+    public static function stateResorts(string|array $state, ?Carbon $now = null): array
     {
         $now = $now ?: Carbon::now('UTC');
         $cutoff = $now->copy()->subHours(self::FRESH_HOURS)->timestamp;
-        return Resort::isEnabled()->where('state', $state)->orderBy('name')->get()
+        return self::inStates(Resort::isEnabled(), $state)->orderBy('name')->get()
             ->map(fn (Resort $resort) => self::row(self::attributes($resort), $now) + [
                 'fresh' => $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff,
             ])
             ->all();
     }
 
-    protected static function board(?Carbon $now, ?string $state, callable $rank): array
+    /**
+     * Rows (with 'fresh', like stateResorts()) for these slugs, keyed by
+     * slug, for the season pass pages. Unknown or disabled slugs are left out.
+     */
+    public static function forSlugs(array $slugs, ?Carbon $now = null): array
+    {
+        $now = $now ?: Carbon::now('UTC');
+        $cutoff = $now->copy()->subHours(self::FRESH_HOURS)->timestamp;
+        return Resort::isEnabled()->whereIn('slug', $slugs)->orderBy('name')->get()
+            ->mapWithKeys(fn (Resort $resort) => [$resort->slug => self::row(self::attributes($resort), $now) + [
+                'slug' => $resort->slug,
+                'fresh' => $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff,
+            ]])
+            ->all();
+    }
+
+    /**
+     * The most-checked resorts, as rows with 'fresh' like stateResorts().
+     */
+    public static function popular(int $limit, ?Carbon $now = null, string|array|null $state = null): array
+    {
+        $now = $now ?: Carbon::now('UTC');
+        $cutoff = $now->copy()->subHours(self::FRESH_HOURS)->timestamp;
+        return self::inStates(Resort::isEnabled(), $state)->orderByDesc('lookups')->orderBy('name')->limit($limit)->get()
+            ->map(fn (Resort $resort) => self::row(self::attributes($resort), $now) + [
+                'fresh' => $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff,
+            ])
+            ->all();
+    }
+
+    /**
+     * One dated sentence or two summing up the board (a state's, or every
+     * resort's), for the top of the snow forecast and state pages, written
+     * to be quoted as is: how many resorts can make snow right now and
+     * where the most new snow is coming in the next 48 hours.
+     */
+    public static function summary(string|array|null $state = null, ?Carbon $now = null, ?string $label = null): ?string
+    {
+        $now = $now ?: Carbon::now('UTC');
+        $board = self::board($now, $state, fn ($rows) => $rows);
+        $total = self::inStates(Resort::isEnabled(), $state)->count();
+        $codes = (array) $state;
+        // Name each resort's state unless the summary covers one state only.
+        $oneState = count($codes) === 1;
+        // Too few current forecasts (NOAA trouble) to speak for the whole state or country.
+        if (!$board['checked'] || $board['checked'] * 2 < $total) {
+            return null;
+        }
+        // The time most of these resorts keep (a region spans zones; so do a few states).
+        $zone = $codes ? (self::inStates(Resort::isEnabled(), $codes)->whereNotNull('time_zone')
+            ->selectRaw('time_zone, COUNT(*) AS n')->groupBy('time_zone')->orderByDesc('n')->orderBy('time_zone')
+            ->value('time_zone') ?: 'America/New_York') : 'America/New_York';
+        $local = $now->copy()->setTimezone($zone);
+        // A region names itself ("Northeast ski resorts") rather than listing its states.
+        $where = ($label ?: ($codes ? Resort::statesName($codes) : 'US and Canadian')) . ' ski resorts';
+        $making = count(array_filter($board['rows'], fn ($row) => in_array($row['tier'], ['ideal', 'great', 'marginal'], true)));
+
+        $text = 'As of ' . $local->format('g:i A T') . ' on ' . $local->format('M j, Y') . ", {$making} of the {$board['checked']} {$where} with a current forecast can make snow right now";
+        $text .= $board['checked'] < $total ? " ({$total} tracked)." : '.';
+        $snowy = array_slice(array_filter(self::rank($board['rows'], 48), fn ($row) => ($row['totals'][48] ?? 0) >= self::MIN_IN), 0, 3);
+        if ($snowy) {
+            $names = array_map(fn ($row) => $row['name'] . ($oneState ? '' : ", {$row['state']}") . ' (' . Units::snow($row['totals'][48], 'f') . ')', $snowy);
+            $last = array_pop($names);
+            $text .= ' Most new snow in the next 48 hours: ' . ($names ? implode(', ', $names) . " and {$last}" : $last) . '.';
+        } else {
+            $text .= ' No measurable new snow is forecast in the next 48 hours.';
+        }
+        return $text;
+    }
+
+    protected static function board(?Carbon $now, string|array|null $state, callable $rank): array
     {
         $now = $now ?: Carbon::now('UTC');
         $query = Resort::isEnabled()->where('last_checked_at', '>=', $now->copy()->subHours(self::FRESH_HOURS));
-        if ($state) {
-            $query->where('state', $state);
-        }
-        $resorts = $query->get();
+        $resorts = self::inStates($query, $state)->get();
         $rows = $resorts->map(fn (Resort $resort) => self::row(self::attributes($resort), $now))->all();
 
         $updatedAt = $resorts->min('last_checked_at');
@@ -133,10 +200,23 @@ class SnowBoard
         ];
     }
 
+    /**
+     * Limit a resort query to one state ('VT'), several (['NY', 'VT']) or,
+     * for null or an empty list, none.
+     */
+    public static function inStates($query, string|array|null $state)
+    {
+        if (is_array($state)) {
+            return $state ? $query->whereIn('state', $state) : $query;
+        }
+        return $state ? $query->where('state', $state) : $query;
+    }
+
     protected static function attributes(Resort $resort): array
     {
         return [
             'name' => $resort->name,
+            'slug' => $resort->slug,
             'state' => $resort->state,
             'url' => $resort->url,
             'tier' => $resort->last_tier,
@@ -166,6 +246,7 @@ class SnowBoard
         $hours = $resort['smHours'] ?? null;
         return [
             'name' => $resort['name'],
+            'slug' => $resort['slug'] ?? null,
             'state' => $resort['state'],
             'url' => $resort['url'],
             'tier' => $resort['tier'] ?? null,
@@ -185,9 +266,9 @@ class SnowBoard
      * 24 hours or able to make snow now. Most new snow first, then the
      * better snowmaking tier now, then most snowmaking hours, then by name.
      */
-    public static function best(?Carbon $now = null): array
+    public static function best(?Carbon $now = null, string|array|null $state = null): array
     {
-        return self::board($now, null, fn ($rows) => self::rankBest($rows));
+        return self::board($now, $state, fn ($rows) => self::rankBest($rows));
     }
 
     public static function rankBest(array $rows): array
@@ -205,7 +286,9 @@ class SnowBoard
      */
     public static function rankSnowmaking(array $rows): array
     {
-        $rows = array_values(array_filter($rows, fn ($row) => ($row['snowmaking']['hours'] ?? 0) > 0));
+        // Resorts that make no snow at all (natural snow only) aren't ranked for snowmaking.
+        $rows = array_values(array_filter($rows, fn ($row) => ($row['snowmaking']['hours'] ?? 0) > 0
+            && !(SnowmakingFacts::forSlug($row['slug'] ?? null)['none'] ?? false)));
         usort($rows, fn ($a, $b) => [$b['snowmaking']['hours'], $b['snowmaking']['greatHours'], $a['snowmaking']['coldestWetBulbC'] ?? 99, $a['name']]
             <=> [$a['snowmaking']['hours'], $a['snowmaking']['greatHours'], $b['snowmaking']['coldestWetBulbC'] ?? 99, $b['name']]);
         return $rows;

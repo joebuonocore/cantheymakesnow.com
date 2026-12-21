@@ -17,6 +17,11 @@ class WeatherService
 
     const MM_PER_INCH = 25.4;
 
+    /** Psychrometric constants: cp of air (J/kg/K), water/air molar mass ratio, latent heat of vaporization at 0 °C (J/kg). */
+    const CP_AIR = 1005.0;
+    const EPSILON = 0.622;
+    const LV_WATER = 2.501e6;
+
     const TEMP_LAPSE_C_PER_KM = 6.5;
     const DEWPOINT_LAPSE_C_PER_KM = 1.8;
 
@@ -46,13 +51,55 @@ class WeatherService
 
 
     /**
-     * Stull (2011) wet-bulb approximation.
-     * Inputs: dry-bulb temperature in Celsius, relative humidity as a
-     * percentage in [0, 100]. Output: wet-bulb temperature in Celsius.
+     * Wet-bulb temperature (°C) from air temperature (°C), relative humidity
+     * (%, or a fraction <= 1.0) and elevation (metres; null = sea level).
      *
-     * Accepts fractional RH (<= 1.0) for convenience and scales it up.
+     * Solves the psychrometric equation e = es(Tw) − γ·(T − Tw), with
+     * γ = cp·p / (ε·Lv), by bisection, using the same Magnus es() as the
+     * dewpoint helpers. Pressure comes from elevation (standard atmosphere):
+     * thinner air lowers the wet-bulb a little. Checked against ASHRAE's full
+     * psychrometric equations: within 0.05 °C from −10 to 5 °C, 20–95% RH,
+     * 0–3,000 m. Stull's sea-level fit (stullWetBulb) reads 0.2–0.5 °C colder
+     * than this near freezing.
      */
-    public function calculateWetBulb(float $dryBulbC, float $relativeHumidityPct): float
+    public function calculateWetBulb(float $dryBulbC, float $relativeHumidityPct, ?float $elevationM = null): float
+    {
+        if ($relativeHumidityPct <= 1.0) {
+            $relativeHumidityPct *= 100.0;
+        }
+        $rh = max(0.1, min(100.0, $relativeHumidityPct));
+
+        $es = fn (float $t) => 6.1094 * exp(17.625 * $t / (243.04 + $t));
+        $gamma = self::CP_AIR * $this->pressureAt($elevationM) / (self::EPSILON * self::LV_WATER);
+        $e = $rh / 100 * $es($dryBulbC);
+
+        // es(Tw) + γ·Tw rises with Tw, so the root is bracketed by [−80, T].
+        $lo = -80.0;
+        $hi = $dryBulbC;
+        for ($i = 0; $i < 50; $i++) {
+            $mid = ($lo + $hi) / 2;
+            if ($es($mid) - $gamma * ($dryBulbC - $mid) - $e > 0) {
+                $hi = $mid;
+            } else {
+                $lo = $mid;
+            }
+        }
+        return ($lo + $hi) / 2;
+    }
+
+    /**
+     * Standard-atmosphere air pressure (hPa) at an elevation in metres.
+     */
+    public function pressureAt(?float $elevationM): float
+    {
+        return 1013.25 * pow(1 - 2.25577e-5 * max(-500.0, $elevationM ?? 0.0), 5.25588);
+    }
+
+    /**
+     * Stull (2011) wet-bulb approximation, at sea-level pressure only. Used
+     * until December 2026; kept for comparison. Inputs as calculateWetBulb().
+     */
+    public function stullWetBulb(float $dryBulbC, float $relativeHumidityPct): float
     {
         if ($relativeHumidityPct <= 1.0) {
             $relativeHumidityPct *= 100.0;
@@ -145,7 +192,7 @@ class WeatherService
      * Each point: ['time' => Carbon (UTC), 'tempC', 'rh', 'wetBulbC', 'snow', 'tier'].
      * Hours missing either temperature or humidity are skipped.
      */
-    public function hourlySeries(array $temperatures, array $humidities, ?string $temperatureUom, Carbon $from, int $hours = 48): array
+    public function hourlySeries(array $temperatures, array $humidities, ?string $temperatureUom, Carbon $from, int $hours = 48, ?float $elevationM = null): array
     {
         $temps = $this->expandHourly($temperatures);
         $rhs = $this->expandHourly($humidities);
@@ -158,7 +205,7 @@ class WeatherService
                 continue;
             }
             $tempC = $this->toCelsius($temps[$t], $temperatureUom);
-            $wetBulb = $this->calculateWetBulb($tempC, $rhs[$t]);
+            $wetBulb = $this->calculateWetBulb($tempC, $rhs[$t], $elevationM);
             $tier = $this->snowmakingTier($wetBulb);
             $series[] = [
                 'time' => Carbon::createFromTimestampUTC($t),
@@ -292,6 +339,9 @@ class WeatherService
             $first = false;
         }
         $start = $now->copy()->utc()->startOfHour()->timestamp;
+        // NOAA's snowfall amounts stop after about 3 days (temperature runs 7+):
+        // a day the snowfall data doesn't reach the end of has no total, not 0.
+        $snowUntil = $snowIn ? max(array_keys($snowIn)) : null;
         foreach ($snowIn as $t => $inches) {
             if ($t >= $start && isset($byDate[$date = $day($t)]) && $byDate[$date]['hours']) {
                 $byDate[$date]['snowIn'] += $inches;
@@ -302,13 +352,15 @@ class WeatherService
         $out = [];
         foreach (array_slice(array_values(array_filter($byDate, fn ($d) => $d['hours'])), 0, $days) as $d) {
             $hours = $d['hours'];
+            $covered = $snowUntil !== null && $snowUntil >= max(array_keys($hours));
             $out[] = [
                 'date' => $d['date'],
                 'label' => $d['label'],
                 'smHours' => count(array_filter($hours, fn ($h) => $h['snow'])),
                 'greatHours' => count(array_filter($hours, fn ($h) => $h['great'])),
                 'coldestWb' => round(min(array_column($hours, 'wetBulbC')), 1),
-                'snowIn' => round($d['snowIn'], 1),
+                'snowIn' => $covered ? round($d['snowIn'], 1) : null,
+                'snowCovered' => $covered,
                 'highC' => $d['highC'] === null ? null : round($d['highC'], 1),
                 'lowC' => $d['lowC'] === null ? null : round($d['lowC'], 1),
                 'hoursCovered' => count($hours),
@@ -647,8 +699,10 @@ class WeatherService
 
     /**
      * Turn a NOAA /forecast response into day cards: a daytime period plus the
-     * night after it (or a lone "Tonight"). Each day: ['name', 'highC', 'lowC',
-     * 'icon', 'short', 'snow' => ['lo','hi'] in inches or null].
+     * night after it (or a lone "Tonight"). Each day: ['name', 'date', 'highC',
+     * 'lowC', 'icon', 'short', 'snow' => ['lo','hi'] in inches or null].
+     * 'date' (local, or null) matches dailySummary(). After midnight the lone
+     * "Overnight" and the day after it share a date, which goes to the day.
      */
     public function parseOutlook(?array $response): array
     {
@@ -658,21 +712,35 @@ class WeatherService
                 ? $this->toCelsius((float) $period['temperature'], ($period['temperatureUnit'] ?? 'F') === 'F' ? 'degF' : 'degC')
                 : null;
             $snow = $this->parseSnowAccumulation($period['detailedForecast'] ?? '');
+            // Days 4–7 have no snow amounts: keep NOAA's chance and whether it says snow.
+            $precip = isset($period['probabilityOfPrecipitation']['value']) ? (int) $period['probabilityOfPrecipitation']['value'] : null;
+            $snowWord = (bool) preg_match('/snow|flurr/i', ($period['shortForecast'] ?? '') . ' ' . ($period['detailedForecast'] ?? ''));
 
             $last = count($days) - 1;
             if (empty($period['isDaytime']) && $last >= 0 && $days[$last]['lowC'] === null && $days[$last]['highC'] !== null) {
                 $days[$last]['lowC'] = $tempC;
                 $days[$last]['snow'] = $this->addSnow($days[$last]['snow'], $snow);
+                if ($precip !== null) {
+                    $days[$last]['precipPct'] = max($days[$last]['precipPct'] ?? 0, $precip);
+                }
+                $days[$last]['snowWord'] = $days[$last]['snowWord'] || $snowWord;
                 continue;
             }
 
+            $date = substr($period['startTime'] ?? '', 0, 10) ?: null;
+            if ($last >= 0 && $days[$last]['date'] === $date) {
+                $days[$last]['date'] = null;
+            }
             $days[] = [
                 'name' => $this->shortDayName($period['name'] ?? ''),
+                'date' => $date,
                 'highC' => !empty($period['isDaytime']) ? $tempC : null,
                 'lowC' => empty($period['isDaytime']) ? $tempC : null,
                 'icon' => $this->iconFromText($period['shortForecast'] ?? '') ?? $this->iconFromUrl($period['icon'] ?? ''),
                 'short' => $period['shortForecast'] ?? '',
                 'snow' => $snow,
+                'precipPct' => $precip,
+                'snowWord' => $snowWord,
             ];
         }
         return $days;
@@ -762,6 +830,68 @@ class WeatherService
         };
     }
 
+    /**
+     * Wind, gusts and chance of precipitation by hour from a NOAA grid, for
+     * the hourly log: [hour-start timestamp => ['windMph', 'gustMph',
+     * 'precipPct']], whole numbers, null where NOAA has none.
+     */
+    public function hourlyExtras(array $grid): array
+    {
+        $fields = ['windMph' => 'windSpeed', 'gustMph' => 'windGust', 'precipPct' => 'probabilityOfPrecipitation'];
+        $byField = array_map(fn ($field) => $this->expandHourly($grid[$field]['values'] ?? []), $fields);
+        $hours = [];
+        foreach ($byField as $key => $values) {
+            foreach ($values as $t => $value) {
+                $hours[$t] ??= ['windMph' => null, 'gustMph' => null, 'precipPct' => null, 'precipType' => null];
+                $hours[$t][$key] = (int) round($key === 'precipPct' ? $value : $this->kmhToMph($value));
+            }
+        }
+        foreach ($this->precipTypes($grid['weather']['values'] ?? []) as $t => $type) {
+            if (isset($hours[$t])) {
+                $hours[$t]['precipType'] = $type;
+            }
+        }
+        return $hours;
+    }
+
+    /**
+     * The kind of precipitation in each hour from the grid's weather items: freezing (freezing
+     * rain or drizzle), mixed (sleet, or rain and snow together), rain or snow. Hours with no
+     * precipitation in the forecast are left out. [unix hour => type]
+     */
+    public function precipTypes(array $values): array
+    {
+        $hours = [];
+        foreach ($values as $item) {
+            if (!$interval = $this->parseInterval($item['validTime'] ?? '')) {
+                continue;
+            }
+            $kinds = [];
+            foreach ((array) ($item['value'] ?? []) as $w) {
+                $name = is_array($w) ? (string) ($w['weather'] ?? '') : '';
+                $kinds[] = match (true) {
+                    str_starts_with($name, 'freezing') => 'freezing',
+                    in_array($name, ['sleet', 'ice_pellets', 'hail'], true) => 'mixed',
+                    in_array($name, ['rain', 'rain_showers', 'drizzle', 'thunderstorms'], true) => 'rain',
+                    in_array($name, ['snow', 'snow_showers', 'blowing_snow', 'snow_grains'], true) => 'snow',
+                    default => null,
+                };
+            }
+            $kinds = array_unique(array_filter($kinds));
+            if (!$kinds) {
+                continue;
+            }
+            $type = in_array('freezing', $kinds, true) ? 'freezing'
+                : (in_array('mixed', $kinds, true) || (in_array('rain', $kinds, true) && in_array('snow', $kinds, true)) ? 'mixed'
+                : (in_array('rain', $kinds, true) ? 'rain' : 'snow'));
+            [$start, $end] = $interval;
+            for ($t = $start->copy()->startOfHour()->timestamp; $t < $end->timestamp; $t += 3600) {
+                $hours[$t] = $type;
+            }
+        }
+        return $hours;
+    }
+
     public function kmhToMph(float $kmh): float
     {
         return $kmh * 0.621371;
@@ -796,7 +926,7 @@ class WeatherService
             'time' => Carbon::parse($p['timestamp'])->utc(),
             'tempC' => $tempC,
             'rh' => (float) $rh,
-            'wetBulbC' => $this->calculateWetBulb($tempC, (float) $rh),
+            'wetBulbC' => $this->calculateWetBulb($tempC, (float) $rh, $response['station']['elevationM'] ?? $p['elevation']['value'] ?? null),
             'text' => ($p['textDescription'] ?? '') ?: null,
             'windMph' => $speed('windSpeed'),
             'gustMph' => $speed('windGust'),
@@ -818,14 +948,15 @@ class WeatherService
      * fallback when NOAA has no separate forecast for that elevation: it
      * can't know about cold-air inversions. Each point gains 'estimated'.
      */
-    public function adjustForElevation(array $series, float $deltaM): array
+    public function adjustForElevation(array $series, float $deltaM, ?float $fromElevationM = null): array
     {
         $km = $deltaM / 1000;
-        return array_map(function (array $point) use ($km) {
+        $elevationM = $fromElevationM === null ? null : $fromElevationM + $deltaM;
+        return array_map(function (array $point) use ($km, $elevationM) {
             $tempC = $point['tempC'] - self::TEMP_LAPSE_C_PER_KM * $km;
             $dewC = min($tempC, $this->dewpointFromRh($point['tempC'], $point['rh']) - self::DEWPOINT_LAPSE_C_PER_KM * $km);
             $rh = $this->relativeHumidityFromDewpoint($tempC, $dewC);
-            $wetBulb = $this->calculateWetBulb($tempC, $rh);
+            $wetBulb = $this->calculateWetBulb($tempC, $rh, $elevationM);
             $tier = $this->snowmakingTier($wetBulb);
             return ['tempC' => $tempC, 'rh' => $rh, 'wetBulbC' => $wetBulb, 'snow' => $tier['snow'], 'tier' => $tier['tier'], 'estimated' => true] + $point;
         }, $series);

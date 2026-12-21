@@ -3,19 +3,48 @@ description = "Default layout"
 <!doctype html>
 <html lang="en" data-bs-theme="dark">
     <head>
+        {# Addresses can hold a private token or a place: never pass them on as the referrer. #}
+        <meta name="referrer" content="strict-origin" />
+        {# No analytics on the emailed links (/alerts/manage/…): their address is the key to the alerts. #}
+        {% if not this.param.action %}
         <script>
             // Analytics only on the live site, so local copies and test runs don't count as visits.
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            // Visitors in the EU/EEA, the UK and Switzerland get no analytics cookies: Google's consent
+            // mode, denied by default there, so Analytics only sends anonymous, cookieless counts.
+            // Everywhere else is unchanged. (Google decides the region from the visitor's IP address.)
+            gtag('consent', 'default', {
+                analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+                region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH']
+            });
+            // A page's address without the place that was looked up.
+            function publicUrl(href) {
+                var url = new URL(href, location.href);
+                ['lat', 'lon', 'address', 'near', 'internal'].forEach(function (key) { url.searchParams.delete(key); });
+                return url.href;
+            }
+            // ?internal=on marks this browser as the site owner's (GA4's "Internal traffic" filter drops it), ?internal=off undoes it.
+            var gaConfig = { page_location: publicUrl(location.href) };
+            try {
+                var internal = /[?&]internal=(on|off)\b/.exec(location.search);
+                if (internal) {
+                    internal[1] === 'on' ? localStorage.setItem('ctms.internal', '1') : localStorage.removeItem('ctms.internal');
+                }
+                if (localStorage.getItem('ctms.internal')) {
+                    gaConfig.traffic_type = 'internal';
+                }
+            } catch (e) {}
             if (location.hostname === 'cantheymakesnow.com') {
                 var ga = document.createElement('script');
                 ga.async = true;
                 ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-2QX58NHYF6';
                 document.head.appendChild(ga);
                 gtag('js', new Date());
-                gtag('config', 'G-2QX58NHYF6');
+                gtag('config', 'G-2QX58NHYF6', gaConfig);
             }
         </script>
+        {% endif %}
         <script>
             (function () {
                 // Follow the OS colour scheme; custom.css uses the same media query.
@@ -41,6 +70,37 @@ description = "Default layout"
                         document.documentElement.setAttribute('data-units', 'c');
                     }
                 } catch (e) {}
+
+                // And the country switch (browsing lists show US or Canadian resorts only).
+                try {
+                    var country = localStorage.getItem('ctms.country');
+                    if (country === 'us' || country === 'ca') {
+                        document.documentElement.setAttribute('data-country', country);
+                    }
+                } catch (e) {}
+
+                // And the visitor's season passes (up to 4 product ids; an older single
+                // ctms.pass moves over), and whether they hid the pass prompt.
+                try {
+                    var passes = JSON.parse(localStorage.getItem('ctms.passes') || 'null');
+                    var single = localStorage.getItem('ctms.pass');
+                    if (!Array.isArray(passes)) {
+                        passes = single ? [single] : [];
+                    }
+                    passes = passes.filter(function (id, i) {
+                        return typeof id === 'string' && /^[a-z0-9-]{1,60}$/.test(id) && passes.indexOf(id) === i;
+                    }).slice(0, 4);
+                    if (single) {
+                        localStorage.setItem('ctms.passes', JSON.stringify(passes));
+                        localStorage.removeItem('ctms.pass');
+                    }
+                    if (passes.length) {
+                        document.documentElement.setAttribute('data-pass', passes.join(' '));
+                    }
+                    if (localStorage.getItem('ctms.passPrompt') === 'hidden') {
+                        document.documentElement.setAttribute('data-pass-prompt', 'hidden');
+                    }
+                } catch (e) {}
             })();
         </script>
 
@@ -50,8 +110,8 @@ description = "Default layout"
         <meta name="description" content="{{ this.page.meta_description }}" />
         <meta name="title" content="{{ this.page.meta_title }}" />
         <meta name="author" content="Joe Buonocore" />
-        <meta name="ctms-maps-key" content="{{ env('GOOGLE_MAPS_BROWSER_KEY') ?: env('GOOGLE_MAPS_API_KEY') }}" />
-        <meta name="ctms-map-id" content="{{ env('GOOGLE_MAPS_MAP_ID') ?: 'DEMO_MAP_ID' }}" />
+        <meta name="ctms-maps-key" content="{{ config('services.google_maps.browser_key') }}" />
+        <meta name="ctms-map-id" content="{{ config('services.google_maps.map_id') }}" />
 
         {#
             Canonical: a resort's own page; pages with route parameters only at their base
@@ -68,7 +128,7 @@ description = "Default layout"
             {% set canonical = 'https://cantheymakesnow.com' ~ this.page.url %}
         {% endif %}
         <link rel="canonical" href="{{ canonical }}" />
-        {% if alertsAction or this.page.noindex %}<meta name="robots" content="noindex" />{% endif %}
+        {% if alertsAction or this.page.noindex or noindex %}<meta name="robots" content="noindex" />{% endif %}
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Can They Make Snow?" />
@@ -107,7 +167,7 @@ description = "Default layout"
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#212529" />
 
-        {% if jsonLd %}<script type="application/ld+json">{{ jsonLd|json_encode|raw }}</script>{% endif %}
+        {% if jsonLd %}<script type="application/ld+json">{{ jsonLd|jsonScript|raw }}</script>{% endif %}
         {% placeholder head %}
 
         {% styles %}

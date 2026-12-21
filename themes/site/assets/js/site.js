@@ -10,6 +10,13 @@
 
     var CTMS = window.CTMS = window.CTMS || {};
 
+    // Google Analytics event (see the layout). Never pass a typed address or coordinates.
+    function track(name, params) {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', name, params || {});
+        }
+    }
+
     var store = {
         get: function (key, fallback) {
             try {
@@ -31,6 +38,18 @@
     CTMS.store = store;
 
     // ---- Units ------------------------------------------------------------
+
+    // A value in both unit systems into parent, as the server writes it (Plugin.php): the
+    // header's °F/°C toggle shows one, and text readers get "28°F (−2°C)".
+    function appendUnits(parent, f, c) {
+        [['u-f', f], ['u-x', ' ('], ['u-c', c], ['u-x', ')']].forEach(function (part) {
+            var span = document.createElement('span');
+            span.className = part[0];
+            span.textContent = part[1];
+            parent.appendChild(span);
+        });
+        return parent;
+    }
 
     function units() {
         return document.documentElement.getAttribute('data-units') === 'c' ? 'c' : 'f';
@@ -65,6 +84,44 @@
         try { localStorage.setItem('ctms.units', next); } catch (e) {}
         syncUnitButtons();
         document.dispatchEvent(new CustomEvent('ctms:units'));
+    }
+
+    // ---- Country switch (Both / US / Canada) ------------------------------
+    // Browsing lists render every country; CSS shows the chosen one from
+    // <html data-country> (rows: data-cc; per-country versions: data-scope).
+    // Resort, state and region pages are never filtered.
+
+    var PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'QC', 'SK', 'YT'];
+
+    function country() {
+        var c = document.documentElement.getAttribute('data-country');
+        return c === 'us' || c === 'ca' ? c : '';
+    }
+    CTMS.country = country;
+
+    function countryOf(state) {
+        return PROVINCES.indexOf(String(state || '').toUpperCase()) !== -1 ? 'ca' : 'us';
+    }
+
+    function setCountry(next) {
+        if (next === 'us' || next === 'ca') {
+            document.documentElement.setAttribute('data-country', next);
+        } else {
+            document.documentElement.removeAttribute('data-country');
+            next = '';
+        }
+        try {
+            if (next) { localStorage.setItem('ctms.country', next); } else { localStorage.removeItem('ctms.country'); }
+        } catch (e) {}
+        syncCountryButtons();
+        document.dispatchEvent(new CustomEvent('ctms:country'));
+    }
+    CTMS.setCountry = setCountry;
+
+    function syncCountryButtons() {
+        document.querySelectorAll('[data-country-choice]').forEach(function (button) {
+            button.setAttribute('aria-pressed', button.getAttribute('data-country-choice') === country() ? 'true' : 'false');
+        });
     }
 
     function syncUnitButtons() {
@@ -122,6 +179,16 @@
      */
     function lookup(params, options) {
         options = options || {};
+        // A resort always opens its own page (the same layout and map however you got there),
+        // never an answer swapped into whatever page you were on.
+        if (params.resort && /^[a-z0-9-]{1,80}$/.test(params.resort)) {
+            var page = '/resorts/' + params.resort;
+            if (window.location.pathname.replace(/\/$/, '') !== page) {
+                track('lookup', { lookup_type: 'resort' });
+                window.location[options.fromHistory ? 'replace' : 'assign'](page);
+                return;
+            }
+        }
         if (busy || !window.oc) {
             return;
         }
@@ -133,7 +200,11 @@
             data: params,
             update: { result: '#result' },
             successFunc: function (el, context, data) {
-                afterLookup(data || {}, options);
+                data = data || {};
+                if (data.ok && !options.fromHistory) {
+                    track('lookup', { lookup_type: params.resort ? 'resort' : (params.lat ? 'location' : 'place') });
+                }
+                afterLookup(data, options);
             },
             errorFunc: function () {
                 notice("Something went wrong checking that location. Please try again.");
@@ -146,6 +217,14 @@
     }
     CTMS.lookup = lookup;
 
+    // Google's script logs every address change with the full old and new address, and
+    // ignores overrides. Once either names a place, switch it off until the next page load.
+    function keepPlaceFromAnalytics(nextUrl) {
+        if (/[?&](lat|lon|address|near)=/.test(window.location.href + ' ' + nextUrl)) {
+            window['ga-disable-G-2QX58NHYF6'] = true;
+        }
+    }
+
     function afterLookup(data, options) {
         var answer = document.querySelector('#result .hero-answer');
         var input = document.getElementById('address');
@@ -153,15 +232,25 @@
         if (data.ok && answer && input) {
             input.value = answer.getAttribute('data-place') || input.value;
         }
+        // A typed name that turned out to be a resort: open the resort's own page.
+        if (data.ok && data.shareUrl && !options.fromHistory) {
+            var target = new URL(data.shareUrl, window.location.href);
+            if (/^\/resorts\/[a-z0-9-]+\/?$/.test(target.pathname) && target.pathname !== window.location.pathname) {
+                window.location.assign(target.pathname);
+                return;
+            }
+        }
         if (data.pageTitle) {
             document.title = data.pageTitle;
         }
         if (!options.fromHistory && data.ok && data.shareUrl && data.shareUrl !== window.location.href) {
+            keepPlaceFromAnalytics(data.shareUrl);
             history.pushState({ ctms: true }, '', data.shareUrl);
+            shownPage = pageOf(window.location.href);
         }
 
-        // On phones the map sits below the results; bring the answer into view.
-        if (options.fromMap && window.matchMedia('(max-width: 991.98px)').matches) {
+        // The map sits away from the answer; bring the answer into view.
+        if (options.fromMap) {
             var result = document.getElementById('result');
             if (result) {
                 result.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -198,17 +287,19 @@
                     notice('Your browser does not support location lookup. Try entering a city and state instead.');
                     return;
                 }
+                var locIcon = locBtn.innerHTML;
                 locBtn.disabled = true;
                 locBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>';
                 navigator.geolocation.getCurrentPosition(
                     function (position) {
                         locBtn.disabled = false;
-                        locBtn.textContent = '📍';
-                        lookup({ lat: position.coords.latitude, lon: position.coords.longitude });
+                        locBtn.innerHTML = locIcon;
+                        // About a mile: all the forecast uses, and all that leaves the browser.
+                        lookup({ lat: position.coords.latitude.toFixed(2), lon: position.coords.longitude.toFixed(2) });
                     },
                     function () {
                         locBtn.disabled = false;
-                        locBtn.textContent = '📍';
+                        locBtn.innerHTML = locIcon;
                         notice("We couldn't get your location. Try entering a city and state instead.");
                     },
                     { maximumAge: 600000, timeout: 15000 }
@@ -218,6 +309,13 @@
 
         history.replaceState({ ctms: true }, '', window.location.href);
         window.addEventListener('popstate', function () {
+            // In-page links (#lifts, #seasonTitle) also fire popstate. Only the hash changed, and
+            // the browser has already scrolled there: nothing to look up.
+            var page = pageOf(window.location.href);
+            if (page === shownPage) {
+                return;
+            }
+            shownPage = page;
             lookup(paramsFromSearch(searchOf(window.location.href)), { fromHistory: true });
         });
     }
@@ -320,6 +418,13 @@
         return el ? el.getAttribute('content') : '';
     }
 
+    // The page (path and query, not the #hash) the result on screen belongs to.
+    function pageOf(href) {
+        var url = new URL(href, window.location.href);
+        return url.pathname + url.search;
+    }
+    var shownPage = pageOf(window.location.href);
+
     /**
      * Load the Maps JS API once (async, with importLibrary support).
      * Resolves with google.maps; rejects if there is no key or it fails.
@@ -375,9 +480,25 @@
         }
 
         var attribution = box.querySelector('.suggest__attribution');
-        var resorts = (readJson('resortData') || []).map(function (r) {
-            return { type: 'resort', slug: r.slug, label: r.name, sub: r.state, hay: (r.name + ' ' + r.state).toLowerCase() };
-        });
+        // The resort list comes from /data/resorts.json the first time the box is used.
+        var resorts = [];
+        var resortsLoading = null;
+        function loadResorts() {
+            if (!resortsLoading) {
+                resortsLoading = fetch('/data/resorts.json')
+                    .then(function (response) { return response.ok ? response.json() : []; })
+                    .then(function (list) {
+                        resorts = list.map(function (r) {
+                            return { type: 'resort', slug: r.slug, label: r.name, sub: r.state, hay: (r.name + ' ' + r.state).toLowerCase() };
+                        });
+                        if (input.value.trim() && document.activeElement === input) {
+                            update();
+                        }
+                    })
+                    .catch(function () { resortsLoading = null; });
+            }
+            return resortsLoading;
+        }
         var items = [];
         var active = -1;
         var seq = 0;
@@ -411,7 +532,11 @@
                 .sort(function (a, b) {
                     var aStarts = a.hay.indexOf(q) === 0 ? 0 : 1;
                     var bStarts = b.hay.indexOf(q) === 0 ? 0 : 1;
-                    return aStarts - bStarts || a.label.localeCompare(b.label);
+                    // The country switch puts its country's resorts first; none are hidden.
+                    var home = country();
+                    var aHome = home && countryOf(a.sub) !== home ? 1 : 0;
+                    var bHome = home && countryOf(b.sub) !== home ? 1 : 0;
+                    return aHome - bHome || aStarts - bStarts || a.label.localeCompare(b.label);
                 })
                 .slice(0, 5);
         }
@@ -429,7 +554,7 @@
                 var icon = document.createElement('span');
                 icon.className = 'suggest__icon';
                 icon.setAttribute('aria-hidden', 'true');
-                icon.textContent = item.type === 'resort' ? '⛷️' : '📍';
+                icon.innerHTML = '<svg class="icon"><use href="#place-' + (item.type === 'resort' ? 'resort' : 'town') + '"></use></svg>';
                 var main = document.createElement('span');
                 main.className = 'suggest__main';
                 main.textContent = item.label;
@@ -483,7 +608,7 @@
                 return lib.AutocompleteSuggestion.fetchAutocompleteSuggestions({
                     input: query,
                     sessionToken: sessionToken,
-                    includedRegionCodes: ['us']
+                    includedRegionCodes: country() ? [country()] : ['us', 'ca']
                 });
             }).then(function (response) {
                 if (!response || mine !== seq) {
@@ -522,10 +647,14 @@
         }
 
         input.addEventListener('input', function () {
+            loadResorts();
             clearTimeout(timer);
             timer = setTimeout(update, 150);
         });
-        input.addEventListener('focus', ensurePlaces);
+        input.addEventListener('focus', function () {
+            loadResorts();
+            ensurePlaces();
+        });
         input.addEventListener('keydown', function (event) {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 if (!items.length) {
@@ -622,7 +751,12 @@
 
     function currentAnswer() {
         var answer = document.querySelector('#result .hero-answer');
-        return answer ? { label: answer.dataset.place, search: searchOf(answer.dataset.shareUrl), url: answer.dataset.shareUrl } : null;
+        if (!answer) {
+            return null;
+        }
+        // A resort is saved by slug on every page, so it's never listed twice.
+        var search = answer.dataset.slug ? '?resort=' + answer.dataset.slug : searchOf(answer.dataset.shareUrl);
+        return { label: answer.dataset.place, search: search, url: answer.dataset.shareUrl };
     }
 
     function initSaved() {
@@ -642,7 +776,10 @@
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'saved__chip';
-            button.textContent = (starred ? '★ ' : '') + place.label;
+            if (starred) {
+                button.innerHTML = '<svg class="icon icon--star" aria-hidden="true"><use href="#icon-star"></use></svg>';
+            }
+            button.appendChild(document.createTextNode(place.label));
             button.addEventListener('click', function () {
                 document.getElementById('address').value = place.label;
                 lookup(paramsFromSearch(place.search));
@@ -685,7 +822,7 @@
             }
             var saved = isFavorite(place.search);
             button.setAttribute('aria-pressed', saved ? 'true' : 'false');
-            button.textContent = saved ? '★ Saved' : '☆ Save';
+            button.querySelector('span').textContent = saved ? 'Saved' : 'Save';
         }
 
         function rememberRecent() {
@@ -711,6 +848,7 @@
                     list = list.filter(function (f) { return f.search !== place.search; });
                 } else {
                     list.unshift({ label: place.label, search: place.search });
+                    track('favorite_saved', { place_type: /[?&]resort=/.test(place.search) ? 'resort' : 'place' });
                 }
                 if (!store.set('ctms.favorites', list.slice(0, MAX_FAVORITES))) {
                     notice("Your browser isn't letting this site save places.");
@@ -763,6 +901,9 @@
         too_warm: 'Too warm', no_chance: 'Too warm'
     };
     var STALE_MS = 3 * 3600 * 1000;
+    // Resort names show from about state-level zoom (state pages open there).
+    var LABEL_ZOOM = 6.5;
+    var TIER_RANK = { ideal: 4, great: 3, marginal: 2, too_warm: 1, no_chance: 0 };
 
     // Snow mode shades resorts by new snow in the next 48 hours, in steps
     // that match the powder alert thresholds (3, 6 and 12 inches).
@@ -779,7 +920,15 @@
             return;
         }
 
-        var points = readJson('mapData') || [];
+        // The key covers too much of a small map to start open.
+        var key = document.querySelector('.map-key');
+        var wide = window.matchMedia('(min-width: 992px)');
+        function syncKey() { key.open = wide.matches; }
+        syncKey();
+        wide.addEventListener('change', syncKey);
+
+        // The points come from /data/map-points.json when the map starts.
+        var points = [];
         // Compare: the chosen resorts are labelled on the map and framed by it.
         var picked = (el.getAttribute('data-fit-slugs') || '').split(',').filter(Boolean);
         // Trip planner: every resort in range is highlighted; the top ones are labelled.
@@ -791,9 +940,20 @@
         var markers = [];
         var current = null;
         var pendingPin = null;
+        var currentPos = null;
         // The snow forecast page always opens in snow mode; elsewhere the
         // visitor's last choice is kept.
         var mode = el.getAttribute('data-mode') === 'snow' || store.get('ctms.mapMode', 'tiers') === 'snow' ? 'snow' : 'tiers';
+        // Resort pages with runs and lifts (OpenSkiMap) open on them ("Runs & lifts").
+        if (terrainSlug()) {
+            mode = 'terrain';
+        }
+
+        /** The result's resort slug when it has a terrain map, else null. */
+        function terrainSlug() {
+            var answer = document.querySelector('#result .hero-answer');
+            return answer && answer.hasAttribute('data-terrain') ? answer.getAttribute('data-slug') : null;
+        }
 
         function round3(n) {
             return Math.round(n * 1000) / 1000;
@@ -853,6 +1013,26 @@
             return pin;
         }
 
+        /**
+         * A resort marker with its name beside it. The label is positioned
+         * absolutely, so the pin stays exactly on the resort; labels that
+         * would overlap are hidden by layoutLabels(). Resorts Compare
+         * already names on their tag get no second label.
+         */
+        function withLabel(point, content) {
+            if (point.type !== 'resort' || (picked.indexOf(point.slug) !== -1 && !numbered)) {
+                return content;
+            }
+            var wrap = document.createElement('div');
+            wrap.className = 'map-marker';
+            wrap.appendChild(content);
+            var label = document.createElement('span');
+            label.className = 'map-label';
+            label.textContent = point.label.split(',')[0];
+            wrap.appendChild(label);
+            return wrap;
+        }
+
         /** A resort in snow mode: a chip with the amount (both units; CSS shows one), or a small dot for none. */
         function snowElement(point) {
             var snow = point.snow48;
@@ -861,12 +1041,7 @@
             if (level) {
                 pin.className = 'map-chip';
                 pin.setAttribute('data-snow', level);
-                ['f', 'c'].forEach(function (u) {
-                    var span = document.createElement('span');
-                    span.className = 'u-' + u;
-                    span.textContent = snow[u];
-                    pin.appendChild(span);
-                });
+                appendUnits(pin, snow.f, snow.c);
             } else {
                 pin.className = 'map-pin map-pin--resort map-pin--dry';
             }
@@ -888,27 +1063,118 @@
         /**
          * Draw one marker for the current mode. In snow mode cities are
          * hidden, and where chips overlap the bigger total wins; the others
-         * reappear as you zoom in.
+         * reappear as you zoom in (declutter()).
          */
         function render(m) {
             var snow = mode === 'snow';
+            if (mode === 'terrain') {
+                m.marker.map = null;
+                return;
+            }
             if (m.point.type !== 'resort') {
                 m.marker.map = snow ? null : map;
                 return;
             }
-            var behavior = (libs.marker.CollisionBehavior || {});
-            m.marker.content = snow ? snowElement(m.point) : pinElement(m.point, false);
+            m.marker.content = withLabel(m.point, snow ? snowElement(m.point) : pinElement(m.point, false));
+            if (m.point.slug && m.point.slug === highlighted) {
+                m.marker.content.classList.add('is-highlighted');
+            }
             m.marker.title = title(m.point);
             m.marker.zIndex = picked.indexOf(m.point.slug) !== -1 ? 2000 : (snow && m.point.snow48 ? Math.round(m.point.snow48.in * 10) : null);
-            m.marker.collisionBehavior = snow
-                ? behavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY || 'OPTIONAL_AND_HIDES_LOWER_PRIORITY'
-                : behavior.REQUIRED || 'REQUIRED';
+            if (!m.marker.map) {
+                m.marker.map = map; // back from declutter(); it hides again if still crowded
+            }
+            applyCountry(m);
+        }
+
+        /**
+         * Snow mode: where markers would overlap, the one with more new snow
+         * stays (the one pointed at, or a Compare pick, always does) and the
+         * others leave the map until you zoom in. Worked out from the map's
+         * projection rather than Google's collision handling, which could
+         * flip between two layouts many times a second on a map that wasn't
+         * moving. Runs only when something changes: the map settles, the
+         * mode, country or units switch, or a resort is pointed at.
+         */
+        var sizes = {};
+        function declutter() {
+            if (!map || !libs) {
+                return;
+            }
+            var projection = map.getProjection();
+            if (mode !== 'snow' || !projection) {
+                return;
+            }
+            var scale = Math.pow(2, map.getZoom());
+            var u = units();
+            var items = [];
+            markers.forEach(function (m) {
+                var p = m.point;
+                if (p.type !== 'resort') {
+                    return;
+                }
+                if (!m.world) {
+                    m.world = projection.fromLatLngToPoint(new google.maps.LatLng(p.lat, p.lng));
+                }
+                var level = p.snow48 ? snowLevel(p.snow48.in) : 0;
+                var key = level ? u + p.snow48[u] : 'dry';
+                // Sizes are read from any marker on the map, all reads before any change.
+                var content = m.marker.content;
+                var shape = m.marker.map && (content.classList.contains('map-marker') ? content.firstElementChild : content);
+                if (!sizes[key] && shape && shape.offsetWidth) {
+                    sizes[key] = { w: shape.offsetWidth, h: shape.offsetHeight };
+                }
+                var other = otherCountry(p);
+                items.push({
+                    m: m,
+                    key: key,
+                    level: level,
+                    keep: p.slug === highlighted || picked.indexOf(p.slug) !== -1,
+                    rank: (other ? 0 : 1e4) + (level ? p.snow48.in * 100 : 0),
+                    x: m.world.x * scale,
+                    y: m.world.y * scale
+                });
+            });
+            items.sort(function (a, b) {
+                return (b.keep - a.keep) || (b.rank - a.rank) || (a.m.point.slug < b.m.point.slug ? -1 : 1);
+            });
+            var kept = [];
+            items.forEach(function (item) {
+                // Not measured yet (none on the map): about what a chip or dot takes.
+                var size = sizes[item.key] || (item.level ? { w: 14 + 6.5 * item.key.length, h: 21 } : { w: 10, h: 9 });
+                // The marker's bottom centre sits on the resort.
+                var r = { left: item.x - size.w / 2 - 1, right: item.x + size.w / 2 + 1, top: item.y - size.h - 1, bottom: item.y + 1 };
+                var show = item.keep || !kept.some(function (k) {
+                    return r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top;
+                });
+                if (show) {
+                    kept.push(r);
+                }
+                if (!!item.m.marker.map !== show) {
+                    item.m.marker.map = show ? map : null;
+                }
+            });
+            el.classList.remove('map-settling');
         }
 
         function setMode(next, remember) {
-            mode = next === 'snow' ? 'snow' : 'tiers';
-            if (remember) {
+            var was = mode;
+            mode = next === 'snow' || (next === 'terrain' && terrainSlug()) ? next : 'tiers';
+            if (remember && mode !== 'terrain') {
                 store.set('ctms.mapMode', mode);
+            }
+            var terrainButton = document.querySelector('[data-map-mode="terrain"]');
+            if (terrainButton) {
+                terrainButton.hidden = !terrainSlug();
+            }
+            // One size for every mode on a resort with a trail map (custom.css).
+            el.classList.toggle('has-terrain', !!terrainSlug());
+            if (map) {
+                if (mode === 'terrain') {
+                    showTerrain();
+                } else if (was === 'terrain') {
+                    hideTerrain();
+                }
             }
             document.querySelectorAll('[data-map-mode]').forEach(function (button) {
                 button.setAttribute('aria-pressed', button.getAttribute('data-map-mode') === mode ? 'true' : 'false');
@@ -918,38 +1184,251 @@
             });
             if (map) {
                 markers.forEach(render);
+                layoutLabels();
             }
         }
+
+        /**
+         * Show resort names when zoomed in far enough, hiding any that would
+         * overlap a more important one (highlighted, chosen, more new snow in
+         * snow mode, better snowmaking otherwise). Pins always stay visible.
+         */
+        var layoutQueued = false;
+        // State pages: that state's resorts get their names first ("NY,VT" when several).
+        var fitStates = (el.getAttribute('data-fit-state') || '').split(',').filter(Boolean);
+        function layoutLabels() {
+            declutter();
+            if (!map || layoutQueued) {
+                return;
+            }
+            layoutQueued = true;
+            // Markers settle a moment after the map goes idle, so measure a little later.
+            setTimeout(function () {
+                layoutQueued = false;
+                var on = map.getZoom() >= LABEL_ZOOM;
+                el.classList.toggle('map-labels-off', !on);
+                if (!on) {
+                    return;
+                }
+                var box = el.getBoundingClientRect();
+                var items = [];
+                markers.forEach(function (m) {
+                    var label = m.marker.map && m.marker.content.querySelector && m.marker.content.querySelector('.map-label');
+                    if (!label) {
+                        return;
+                    }
+                    label.classList.remove('is-hidden');
+                    // The place just checked already has its name on the result tag.
+                    if (currentPos && Math.abs(m.point.lat - currentPos.lat) < 0.01 && Math.abs(m.point.lng - currentPos.lng) < 0.01) {
+                        label.classList.add('is-hidden');
+                        return;
+                    }
+                    var r = label.getBoundingClientRect();
+                    if (!r.width || r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom) {
+                        return;
+                    }
+                    var p = m.point;
+                    var rank = (p.slug === highlighted ? 1e6 : 0) + (picked.indexOf(p.slug) !== -1 || inRange.indexOf(p.slug) !== -1 || fitStates.indexOf(p.state) !== -1 ? 1e5 : 0)
+                        + (mode === 'snow' ? (p.snow48 ? p.snow48.in * 100 : 0) : (TIER_RANK[p.tier] || 0) * 100);
+                    items.push({ label: label, r: r, rank: rank, name: p.label });
+                });
+                items.sort(function (a, b) { return b.rank - a.rank || a.name.localeCompare(b.name); });
+                var kept = [];
+                items.forEach(function (item) {
+                    var r = item.r;
+                    var clash = kept.some(function (k) {
+                        return r.left < k.right + 2 && r.right > k.left - 2 && r.top < k.bottom + 1 && r.bottom > k.top - 1;
+                    });
+                    if (clash) {
+                        item.label.classList.add('is-hidden');
+                    } else {
+                        kept.push(r);
+                    }
+                });
+            }, 150);
+        }
+
+        /**
+         * Choosing a marker opens a small card instead of jumping straight to
+         * the resort: its name, its conditions, and buttons to check it here
+         * or open its page. Choosing the map elsewhere closes the card first.
+         */
+        var card = null;
+        function closeCard() {
+            if (card && card.isOpen) {
+                card.close();
+                return true;
+            }
+            return false;
+        }
+        function openCard(m) {
+            var point = m.point;
+            var resort = point.type === 'resort';
+            var name = point.label.split(',')[0];
+            var wrap = document.createElement('div');
+            wrap.className = 'map-card';
+            var heading = document.createElement('strong');
+            heading.className = 'map-card__name';
+            heading.textContent = resort ? name : point.label;
+            wrap.appendChild(heading);
+            var status = document.createElement('p');
+            status.className = 'map-card__status';
+            var fresh = !isStale(point);
+            if (mode === 'snow' && resort) {
+                var snow = point.snow48;
+                status.textContent = (snow && snowLevel(snow.in) ? snow[units()] + ' of new snow' : 'No new snow') + ' in the next 48 hours' + (fresh ? '' : ', when last checked');
+            } else if (point.tier) {
+                var dot = document.createElement('i');
+                dot.className = 'map-pin';
+                dot.setAttribute('data-tier', point.tier);
+                status.appendChild(dot);
+                status.appendChild(document.createTextNode(TIER_NAMES[point.tier] + (fresh ? ' now' : ' when last checked')));
+            } else {
+                status.textContent = 'Not checked recently';
+            }
+            wrap.appendChild(status);
+            var actions = document.createElement('div');
+            actions.className = 'map-card__actions';
+            if (document.getElementById('lookupForm')) {
+                var check = document.createElement('button');
+                check.type = 'button';
+                check.className = 'map-card__check';
+                check.textContent = resort ? 'Check ' + name : 'Check here';
+                check.addEventListener('click', function () {
+                    closeCard();
+                    lookup(resort ? { resort: point.slug } : { lat: point.lat, lon: point.lng }, { fromMap: true });
+                });
+                actions.appendChild(check);
+            }
+            if (resort) {
+                var link = document.createElement('a');
+                link.href = '/resorts/' + point.slug;
+                link.textContent = document.getElementById('lookupForm') ? 'Resort page →' : 'Open ' + name + ' →';
+                actions.appendChild(link);
+            }
+            wrap.appendChild(actions);
+            if (!card) {
+                card = new libs.maps.InfoWindow({ headerDisabled: true, maxWidth: 260 });
+                card.addListener('closeclick', function () { card.isOpen = false; });
+            }
+            card.setContent(wrap);
+            card.open({ anchor: m.marker, map: map, shouldFocus: false });
+            card.isOpen = true;
+        }
+
+        /**
+         * Pointing at a resort link anywhere on the page (the state list,
+         * the boards) highlights its pin and shows its name.
+         */
+        var highlighted = null;
+        function highlight(slug) {
+            if (slug === highlighted) {
+                return;
+            }
+            highlighted = slug;
+            markers.forEach(function (m) {
+                if (m.point.type !== 'resort') {
+                    return;
+                }
+                var on = m.point.slug === slug;
+                if (m.marker.content.classList) {
+                    m.marker.content.classList.toggle('is-highlighted', on);
+                }
+                m.marker.zIndex = on ? 5000 : (picked.indexOf(m.point.slug) !== -1 ? 2000 : (mode === 'snow' && m.point.snow48 ? Math.round(m.point.snow48.in * 10) : null));
+            });
+            layoutLabels();
+        }
+        function slugOf(link) {
+            var match = /^\/resorts\/([a-z0-9-]+)\/?$/.exec(link.pathname || '');
+            return match ? match[1] : null;
+        }
+        ['mouseover', 'focusin'].forEach(function (type) {
+            document.addEventListener(type, function (event) {
+                var link = event.target.closest && event.target.closest('a[href*="/resorts/"]');
+                if (link && map && !el.contains(link)) {
+                    var slug = slugOf(link);
+                    if (slug && markers.some(function (m) { return m.point.slug === slug; })) {
+                        highlight(slug);
+                    }
+                }
+            });
+        });
+        ['mouseout', 'focusout'].forEach(function (type) {
+            document.addEventListener(type, function (event) {
+                var link = event.target.closest && event.target.closest('a[href*="/resorts/"]');
+                if (link && map && highlighted && !link.contains(event.relatedTarget)) {
+                    highlight(null);
+                }
+            });
+        });
 
         function addPoint(point) {
             var marker = new libs.marker.AdvancedMarkerElement({
                 map: map,
                 position: { lat: point.lat, lng: point.lng },
-                content: pinElement(point, false),
+                content: withLabel(point, pinElement(point, false)),
                 title: title(point),
                 zIndex: picked.indexOf(point.slug) !== -1 ? 2000 : null,
                 gmpClickable: true
             });
-            marker.addEventListener('gmp-click', function () {
-                // Pages without the search (Compare) open the resort's own page instead.
-                if (!document.getElementById('lookupForm')) {
-                    if (point.type === 'resort') {
-                        window.location.href = '/resorts/' + point.slug;
-                    }
-                    return;
-                }
-                if (point.type === 'resort') {
-                    lookup({ resort: point.slug }, { fromMap: true });
-                } else {
-                    lookup({ lat: point.lat, lon: point.lng }, { fromMap: true });
-                }
-            });
             var m = { marker: marker, point: point };
+            marker.addEventListener('gmp-click', function () { openCard(m); });
             markers.push(m);
             if (mode === 'snow') {
                 render(m);
             }
+            applyCountry(m);
         }
+
+        // The country switch (browsing pages only): the other country's resorts fade
+        // and stop taking clicks, so the border stays readable without getting in the way.
+        var countryFilter = el.hasAttribute('data-country-filter');
+        // Season pass pages: resorts not on the pass fade the same way.
+        var onlySlugs = (el.getAttribute('data-only-slugs') || '').split(',').filter(Boolean);
+        // And, on a pass page with a date picked, the resorts blacked out that day.
+        var fadeSlugs = [];
+        function otherCountry(point) {
+            if (onlySlugs.length && point.type === 'resort' && onlySlugs.indexOf(point.slug) === -1) {
+                return true;
+            }
+            if (fadeSlugs.length && point.type === 'resort' && fadeSlugs.indexOf(point.slug) !== -1) {
+                return true;
+            }
+            return countryFilter && country() && point.type === 'resort' && point.country && point.country.toLowerCase() !== country();
+        }
+        function applyCountry(m) {
+            var faded = otherCountry(m.point);
+            if (m.marker.content && m.marker.content.classList) {
+                m.marker.content.classList.toggle('is-other-country', !!faded);
+            }
+            m.marker.gmpClickable = !faded;
+        }
+        function defaultBounds() {
+            if (countryFilter && country() === 'us') {
+                return { north: 49.5, south: 31, east: -67, west: -124.5 };
+            }
+            if (countryFilter && country() === 'ca') {
+                return { north: 60, south: 42, east: -52, west: -140 };
+            }
+            return { north: 52, south: 31, east: -60, west: -124.5 }; // lower 48 and southern Canada
+        }
+        document.addEventListener('ctms:map-fade', function (event) {
+            fadeSlugs = (event.detail && event.detail.slugs) || [];
+            if (map) {
+                markers.forEach(applyCountry);
+                layoutLabels();
+            }
+        });
+        document.addEventListener('ctms:country', function () {
+            if (!map || !countryFilter) {
+                return;
+            }
+            markers.forEach(applyCountry);
+            if (!currentPos && !el.hasAttribute('data-fit-state') && !el.hasAttribute('data-fit-slugs')) {
+                map.fitBounds(defaultBounds(), 8);
+            }
+            layoutLabels();
+        });
 
         /** Highlight the place just checked and refresh any matching pin's tier. */
         function showResult(pin) {
@@ -958,6 +1437,7 @@
                 return;
             }
             var position = { lat: pin.lat, lng: pin.lng };
+            currentPos = position;
             var point = { type: 'current', label: 'Checked here', tier: pin.tier, lat: pin.lat, lng: pin.lng };
             // A resort is labelled with its name; any other place keeps the round pin.
             var content = pin.resort ? resortTag(pin.resort, pin.tier) : pinElement(point, true);
@@ -983,12 +1463,12 @@
             if (map.getZoom() < 7) {
                 map.setZoom(7);
             }
+            layoutLabels();
         }
 
-        /** State pages: frame that state's resorts (not too close for a state with one or two). */
-        /** State pages and Compare: frame those resorts (not too close for one or two). */
+        /** State pages (one state or several) and Compare: frame those resorts (not too close for one or two). */
         function fitPoints() {
-            var code = el.getAttribute('data-fit-state');
+            var codes = (el.getAttribute('data-fit-state') || '').split(',').filter(Boolean);
             // Trip planner: the start point and the search radius, framed together.
             var centerLat = parseFloat(el.getAttribute('data-center-lat'));
             if (!isNaN(centerLat)) {
@@ -1005,7 +1485,7 @@
                 return;
             }
             var inState = points.filter(function (p) {
-                return p.type === 'resort' && (code ? p.state === code : picked.indexOf(p.slug) !== -1);
+                return p.type === 'resort' && (codes.length ? codes.indexOf(p.state) !== -1 : picked.indexOf(p.slug) !== -1);
             });
             if (!inState.length) {
                 return;
@@ -1025,11 +1505,322 @@
             });
         }
 
+        // ---- "Runs & lifts": the resort's runs and lifts over Google's terrain (or
+        // satellite) map, from /resorts/{slug}/terrain.json (OpenSkiMap). Runs are
+        // coloured by difficulty or, from the page's runSnowmaking profile, by how
+        // much of tonight they're cold enough for snowmaking. Lifts are red lines
+        // with a dot at each end (or green/grey with live status, liftStatus()).
+        var terrain = { slug: null, lines: [], data: {}, colorBy: 'difficulty', base: 'terrain', view: null, info: null };
+        CTMS.terrain = terrain;
+        var RUN_COLOURS = { easy: '#21a038', intermediate: '#1f5fd6', advanced: '#111111', expert: '#111111', freeride: '#e5780b', park: '#e5780b' };
+        var RUN_WORDS = { easy: 'Beginner (green)', intermediate: 'Intermediate (blue)', advanced: 'Advanced (black)', expert: 'Expert (double black)', freeride: 'Freeride', park: 'Terrain park' };
+
+        function feet(m) {
+            return m === null || m === undefined ? null : m * 3.28084;
+        }
+        function heightLabel(ft) {
+            return units() === 'c' ? Math.round(ft / 3.28084).toLocaleString() + ' m' : Math.round(ft).toLocaleString() + ' ft';
+        }
+        // Top and bottom of a run or lift, in feet, from its points' elevations (m).
+        function ends(lines) {
+            var top = -Infinity;
+            var bottom = Infinity;
+            lines.forEach(function (line) {
+                line.forEach(function (p) {
+                    if (p[2] !== null && p[2] !== undefined) {
+                        top = Math.max(top, p[2]);
+                        bottom = Math.min(bottom, p[2]);
+                    }
+                });
+            });
+            return top === -Infinity ? null : { top: feet(top), bottom: feet(bottom) };
+        }
+
+        // Tonight at a height: the hours cold enough for snowmaking.
+        function coldHours(ft) {
+            var profile = readJson('runSnowmaking');
+            if (!profile) {
+                return null;
+            }
+            return profile.hours.filter(function (h) {
+                var wb = h.low + (h.high - h.low) * (ft - profile.lowFt) / ((profile.highFt - profile.lowFt) || 1);
+                return wb < profile.threshold;
+            }).map(function (h) { return h.t; });
+        }
+        function snowmakingOf(run) {
+            var e = ends(run.lines);
+            var profile = readJson('runSnowmaking');
+            if (!e || !profile) {
+                return null;
+            }
+            var top = coldHours(e.top);
+            var bottom = coldHours(e.bottom);
+            var all = profile.hours.length;
+            var level = top.length === all && bottom.length === all ? 'all' : (top.length || bottom.length ? 'part' : 'none');
+            function span(hours) {
+                return hours.length ? (hours.length === all ? 'all night' : hours[0] + '–' + hours[hours.length - 1]) : null;
+            }
+            return { level: level, top: span(top), bottom: span(bottom), ends: e };
+        }
+
+        function runStyle(run) {
+            if (terrain.colorBy === 'snowmaking') {
+                var sm = snowmakingOf(run);
+                var colour = !sm ? '#9aa0a6' : sm.level === 'all' ? '#0b63f6' : (sm.level === 'part' ? '#7fb2ff' : '#9aa0a6');
+                return { strokeColor: colour, strokeWeight: sm && sm.level !== 'none' ? 4 : 3, strokeOpacity: 0.95 };
+            }
+            return {
+                strokeColor: RUN_COLOURS[run.d] || '#8a8f98',
+                strokeWeight: run.d === 'expert' ? 5 : 3.5,
+                strokeOpacity: run.d ? 0.95 : 0.7
+            };
+        }
+
+        // Lifts look nothing like runs: a dark casing (runs have a light one), a station at each
+        // end, and chairs along the cable. Open lifts are yellow, so they can't pass for green runs;
+        // closed ones are grey and dashed; lifts without a status are white.
+        var LIFT_CASING = '#0b0d10';
+        function liftStyle(lift) {
+            var colour = lift.open === true ? '#ffd43b' : (lift.open === false ? '#9aa0a6' : '#f1f3f5');
+            var station = { path: google.maps.SymbolPath.CIRCLE, scale: 4, fillColor: colour, fillOpacity: 1, strokeColor: LIFT_CASING, strokeWeight: 2 };
+            var icons = [{ icon: station, offset: '0%' }, { icon: station, offset: '100%' }];
+            if (lift.open === false) {
+                // Dashed: the line itself is hidden and drawn as dashes.
+                icons.unshift({ icon: { path: 'M 0,-1 0,1', strokeColor: colour, strokeOpacity: 1, strokeWeight: 3, scale: 2 }, offset: '0', repeat: '9px' });
+                return { strokeColor: colour, strokeOpacity: 0, strokeWeight: 3, zIndex: 20, icons: icons };
+            }
+            icons.unshift({ icon: { path: google.maps.SymbolPath.CIRCLE, scale: 1.4, fillColor: LIFT_CASING, fillOpacity: 1, strokeWeight: 0 }, offset: '7px', repeat: '14px' });
+            return { strokeColor: colour, strokeOpacity: 1, strokeWeight: 3, zIndex: 20, icons: icons };
+        }
+
+        function openInfo(item, latLng) {
+            var e = ends(item.lines);
+            var rows = [];
+            var title = item.name || (item.kind === 'lift' ? 'Lift' : 'Unnamed run');
+            if (item.kind === 'lift') {
+                rows.push((item.t || 'lift').replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); }));
+                if (item.open !== undefined && item.open !== null) {
+                    rows.push(item.open ? 'Open now' : 'Closed now');
+                }
+            } else {
+                rows.push(RUN_WORDS[item.d] || 'Difficulty not mapped');
+                if (item.s) {
+                    rows.push('Snowmaking');
+                }
+            }
+            if (e) {
+                rows.push('Top ' + heightLabel(e.top) + ' · bottom ' + heightLabel(e.bottom) + ' · ' + heightLabel(e.top - e.bottom) + ' vertical');
+            }
+            if (item.kind === 'run') {
+                var sm = snowmakingOf(item);
+                if (sm) {
+                    rows.push(sm.top && sm.bottom && sm.top === sm.bottom
+                        ? 'Cold enough for snowmaking ' + sm.top + ' tonight'
+                        : sm.top || sm.bottom
+                            ? 'Cold enough for snowmaking ' + (sm.top ? sm.top + ' at the top' : '') + (sm.top && sm.bottom ? ' and ' : '') + (sm.bottom ? sm.bottom + ' at the bottom' : '') + (!sm.bottom ? '; too warm at the bottom' : (!sm.top ? '; too warm at the top' : '')) + ' tonight'
+                            : 'Too warm for snowmaking tonight');
+                }
+            }
+            var box = document.createElement('div');
+            box.className = 'terrain-info';
+            var strong = document.createElement('strong');
+            strong.textContent = title;
+            box.appendChild(strong);
+            rows.forEach(function (row) {
+                var line = document.createElement('span');
+                line.textContent = row;
+                box.appendChild(line);
+            });
+            if (!terrain.info) {
+                terrain.info = new libs.maps.InfoWindow();
+            }
+            terrain.info.setContent(box);
+            terrain.info.setPosition(latLng);
+            terrain.info.open({ map: map });
+        }
+
+        function drawTerrain(data) {
+            clearTerrain();
+            var bounds = new google.maps.LatLngBounds();
+            function path(line) {
+                return line.map(function (p) {
+                    var ll = { lat: p[1], lng: p[0] };
+                    bounds.extend(ll);
+                    return ll;
+                });
+            }
+            var statusByName = liftStatusByName();
+            // An edge under every line, so black runs show on the dark map and on satellite: thin and
+            // light for runs, dark for lifts. Plus a wide invisible line on top that takes
+            // the clicks, since the lines themselves are too thin to hit, above all on phones.
+            function halo(linePath, weight, zIndex, item, colour) {
+                var outline = new libs.maps.Polyline({ map: map, path: linePath, strokeColor: colour || '#ffffff', strokeOpacity: colour ? 0.9 : 0.7, strokeWeight: weight + (colour ? 4 : 2.5), zIndex: zIndex, clickable: false });
+                var target = new libs.maps.Polyline({ map: map, path: linePath, strokeColor: '#000000', strokeOpacity: 0.01, strokeWeight: weight + 12, zIndex: zIndex + 30 });
+                target.addListener('click', function (event) { openInfo(item, event.latLng); });
+                terrain.lines.push({ halo: true, shape: outline }, { halo: true, shape: target });
+                return outline;
+            }
+            data.runs.forEach(function (r) {
+                var run = { kind: 'run', name: r.n, d: r.d, s: r.s, lines: r.l || (r.a ? [r.a] : []) };
+                var style = runStyle(run);
+                (r.l || []).forEach(function (line) {
+                    var linePath = path(line);
+                    halo(linePath, style.strokeWeight, 9, run);
+                    var poly = new libs.maps.Polyline(Object.assign({ map: map, path: linePath, zIndex: 10 }, style));
+                    poly.addListener('click', function (event) { openInfo(run, event.latLng); });
+                    terrain.lines.push({ item: run, shape: poly });
+                });
+                if (r.a) {
+                    var area = new libs.maps.Polygon({ map: map, paths: path(r.a), strokeColor: style.strokeColor, strokeWeight: 1, fillColor: style.strokeColor, fillOpacity: 0.25, zIndex: 5 });
+                    area.addListener('click', function (event) { openInfo(run, event.latLng); });
+                    terrain.lines.push({ item: run, shape: area, isArea: true });
+                }
+            });
+            data.lifts.forEach(function (l) {
+                var lift = { kind: 'lift', name: l.n, t: l.t, lines: [l.l], open: l.n ? statusByName.get(l.n) : undefined };
+                var liftPath = path(l.l);
+                halo(liftPath, 3, 19, lift, LIFT_CASING);
+                var poly = new libs.maps.Polyline(Object.assign({ map: map, path: liftPath }, liftStyle(lift)));
+                poly.addListener('click', function (event) { openInfo(lift, event.latLng); });
+                terrain.lines.push({ item: lift, shape: poly });
+            });
+            if (!bounds.isEmpty()) {
+                map.fitBounds(bounds, 24);
+            }
+            syncTerrainControls();
+        }
+
+        function restyleTerrain() {
+            terrain.lines.forEach(function (entry) {
+                if (entry.halo) {
+                    return;
+                }
+                if (entry.item.kind === 'lift') {
+                    entry.shape.setOptions(liftStyle(entry.item));
+                } else {
+                    var style = runStyle(entry.item);
+                    entry.shape.setOptions(entry.isArea ? { strokeColor: style.strokeColor, fillColor: style.strokeColor } : style);
+                }
+            });
+            syncTerrainControls();
+        }
+
+        function clearTerrain() {
+            terrain.lines.forEach(function (entry) { entry.shape.setMap(null); });
+            terrain.lines = [];
+            if (terrain.info) {
+                terrain.info.close();
+            }
+        }
+
+        function showTerrain() {
+            var slug = terrainSlug();
+            if (!slug || !map) {
+                return;
+            }
+            if (!terrain.view) {
+                terrain.view = { center: map.getCenter(), zoom: map.getZoom() };
+            }
+            map.setMapTypeId(terrain.base);
+            if (current) {
+                current.map = null;
+            }
+            if (terrain.slug === slug && terrain.lines.length) {
+                return;
+            }
+            terrain.slug = slug;
+            terrain.data[slug] = terrain.data[slug] || fetch('/resorts/' + slug + '/terrain.json')
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; });
+            terrain.data[slug].then(function (data) {
+                if (data && mode === 'terrain' && terrain.slug === slug) {
+                    drawTerrain(data);
+                }
+            });
+        }
+
+        function hideTerrain() {
+            clearTerrain();
+            terrain.slug = null;
+            map.setMapTypeId('roadmap');
+            if (current) {
+                current.map = map;
+            }
+            if (currentPos) {
+                map.panTo(currentPos);
+                map.setZoom(Math.max(7, terrain.view ? Math.min(terrain.view.zoom, 9) : 7));
+            }
+            terrain.view = null;
+            syncTerrainControls();
+        }
+
+        function syncTerrainControls() {
+            var on = mode === 'terrain';
+            el.classList.toggle('is-terrain', on);
+            var hasProfile = !!readJson('runSnowmaking');
+            document.querySelectorAll('[data-terrain-colour]').forEach(function (b) {
+                b.setAttribute('aria-pressed', b.getAttribute('data-terrain-colour') === terrain.colorBy ? 'true' : 'false');
+                if (b.getAttribute('data-terrain-colour') === 'snowmaking') {
+                    b.hidden = !hasProfile;
+                }
+            });
+            document.querySelectorAll('[data-terrain-base]').forEach(function (b) {
+                b.setAttribute('aria-pressed', b.getAttribute('data-terrain-base') === terrain.base ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-terrain-controls]').forEach(function (c) { c.hidden = !on; });
+            document.querySelectorAll('[data-legend="terrain"]').forEach(function (legend) {
+                legend.hidden = !on;
+                legend.setAttribute('data-colour', terrain.colorBy);
+                legend.toggleAttribute('data-status', !!readJson('liftStatus'));
+            });
+        }
+
+        document.addEventListener('click', function (event) {
+            var colour = event.target.closest ? event.target.closest('[data-terrain-colour]') : null;
+            var base = event.target.closest ? event.target.closest('[data-terrain-base]') : null;
+            if (colour) {
+                terrain.colorBy = colour.getAttribute('data-terrain-colour');
+                restyleTerrain();
+            } else if (base && map) {
+                terrain.base = base.getAttribute('data-terrain-base');
+                map.setMapTypeId(terrain.base);
+                syncTerrainControls();
+            }
+        });
+
+        // Live lift status on the page (#liftStatus: name => open), matched by name.
+        function normalName(name) {
+            return String(name).toLowerCase().replace(/\b(the|lift|chair|chairlift|quad|triple|double|express|high-speed|detachable|six|6-pack|gondola)\b/g, '').replace(/[^a-z0-9]+/g, '');
+        }
+        // Matched on the whole name first, then without numbers ("Schoolyard Express 17" is
+        // "Schoolyard Express" on the map) unless that makes two lifts look alike ("Chair 12", "Chair 13").
+        function liftStatusByName() {
+            var status = readJson('liftStatus') || {};
+            var out = {};
+            var loose = {};
+            Object.keys(status).forEach(function (name) {
+                out[normalName(name)] = status[name];
+                var key = normalName(name).replace(/[0-9]+/g, '');
+                if (key) {
+                    loose[key] = key in loose ? null : status[name];
+                }
+            });
+            return { get: function (name) {
+                var full = normalName(name);
+                if (full in out) {
+                    return out[full];
+                }
+                var key = full.replace(/[0-9]+/g, '');
+                return key && loose[key] !== undefined && loose[key] !== null ? loose[key] : undefined;
+            } };
+        }
+
         function build() {
-            var wide = window.matchMedia('(min-width: 992px)').matches;
             map = new libs.maps.Map(el, {
                 center: { lat: 39.5, lng: -98.35 },
-                zoom: wide ? 4 : 3,
+                zoom: 3,
+                gestureHandling: 'cooperative', // swiping or scrolling over the map moves the page, not the map
+                isFractionalZoomEnabled: true, // so fitBounds fills the card
                 mapId: meta('ctms-map-id') || 'DEMO_MAP_ID',
                 colorScheme: 'FOLLOW_SYSTEM',
                 clickableIcons: false,
@@ -1039,20 +1830,43 @@
             });
 
             CTMS.map = map;
+            // Snow chips wait for declutter() once the map has settled, so they never show piled up.
+            el.classList.toggle('map-settling', mode === 'snow');
+            var answer = document.querySelector('#result .hero-answer');
+            var pin = pendingPin || (answer && answer.dataset.pinLat
+                ? { lat: parseFloat(answer.dataset.pinLat), lng: parseFloat(answer.dataset.pinLng), tier: answer.dataset.tier, resort: answer.dataset.resort || null }
+                : null);
             points.forEach(addPoint);
-            fitPoints();
+            // Without a result, frame the lower 48 whatever the card's size; fitPoints() narrows
+            // it where it applies. (fitBounds finishes late, so it would undo a result's zoom.)
+            if (!pin) {
+                map.fitBounds(defaultBounds(), 8); // lower 48 and southern Canada, or the country chosen
+                fitPoints();
+            }
 
             map.addListener('click', function (event) {
+                // The first click away from an open card just closes it.
+                if (closeCard()) {
+                    return;
+                }
+                // Exploring runs and lifts: a click beside them only closes their card.
+                if (mode === 'terrain') {
+                    if (terrain.info) {
+                        terrain.info.close();
+                    }
+                    return;
+                }
                 if (event.latLng && document.getElementById('lookupForm')) {
                     lookup({ lat: round3(event.latLng.lat()), lon: round3(event.latLng.lng()) }, { fromMap: true });
                 }
             });
 
-            var answer = document.querySelector('#result .hero-answer');
-            if (pendingPin) {
-                showResult(pendingPin);
-            } else if (answer && answer.dataset.pinLat) {
-                showResult({ lat: parseFloat(answer.dataset.pinLat), lng: parseFloat(answer.dataset.pinLng), tier: answer.dataset.tier, resort: answer.dataset.resort || null });
+            if (pin) {
+                showResult(pin);
+            }
+            map.addListener('idle', layoutLabels);
+            if (mode === 'terrain') {
+                showTerrain();
             }
         }
 
@@ -1061,10 +1875,14 @@
                 return;
             }
             started = true;
+            var pointsReady = fetch('/data/map-points.json')
+                .then(function (response) { return response.ok ? response.json() : []; })
+                .catch(function () { return []; });
             loadMaps()
-                .then(function (maps) { return Promise.all([maps.importLibrary('maps'), maps.importLibrary('marker')]); })
+                .then(function (maps) { return Promise.all([maps.importLibrary('maps'), maps.importLibrary('marker'), pointsReady]); })
                 .then(function (loaded) {
                     libs = { maps: loaded[0], marker: loaded[1] };
+                    points = loaded[2] || [];
                     build();
                 })
                 .catch(function (e) {
@@ -1103,6 +1921,14 @@
             if (event.detail && event.detail.pin) {
                 showResult(event.detail.pin);
             }
+            // A new result: open on its runs and lifts if it has them; leave them if it doesn't.
+            if (terrainSlug()) {
+                setMode('terrain', false);
+            } else if (mode === 'terrain') {
+                setMode(store.get('ctms.mapMode', 'tiers'), false);
+            } else {
+                setMode(mode, false);
+            }
         });
 
         document.querySelectorAll('[data-map-mode]').forEach(function (button) {
@@ -1113,6 +1939,7 @@
         document.addEventListener('ctms:units', function () {
             if (map && mode === 'snow') {
                 markers.forEach(function (m) { m.marker.title = title(m.point); });
+                layoutLabels(); // chips change width with the units
             }
         });
     }
@@ -1161,7 +1988,24 @@
     // Delegated, because the result (and its form) is re-rendered by lookups.
 
     function initAlerts() {
-        // Area alerts: 📍 fills in the visitor's location, rounded to about a
+        // Area alerts: offer "only resorts on my passes" when the visitor has saved passes.
+        document.querySelectorAll('.alerts-area-form').forEach(function (form) {
+            var ids = myPasses();
+            var box = form.querySelector('.alerts-area-form__passes');
+            if (!box || !ids.length) {
+                return;
+            }
+            var names = {};
+            try {
+                JSON.parse(form.querySelector('[data-pass-names]').textContent).forEach(function (p) { names[p[0]] = p[1]; });
+            } catch (e) { /* the generic label stays */ }
+            var list = ids.map(function (id) { return names[id]; }).filter(Boolean);
+            box.querySelector('[data-area-pass-names]').textContent = list.length > 1 ? list.slice(0, -1).join(', ') + ' or ' + list[list.length - 1] : (list[0] || 'passes');
+            box.hidden = false;
+        });
+        // Area alerts start from the visitor's saved starting point, if they've set one.
+        document.querySelectorAll('.alerts-area-form').forEach(function (form) { prefillNear(form, 'place'); });
+        // Area alerts: the location button fills in the visitor's location, rounded to about a
         // kilometre before it leaves the browser; typing a place clears it.
         document.addEventListener('click', function (event) {
             var locate = event.target.closest && event.target.closest('[data-area-locate]');
@@ -1226,10 +2070,43 @@
                 return;
             }
 
+            // Pass sale alerts: their own handler and fields.
+            if (form.classList.contains('pass-news-form')) {
+                var picked = Array.prototype.slice.call(form.querySelectorAll('input[name="pass_news"]:checked')).map(function (box) { return box.value; });
+                if (!picked.length) {
+                    show('Pick at least one pass.', false);
+                    return;
+                }
+                submit.disabled = true;
+                oc.ajax('Alerts::onSubscribePassNews', {
+                    data: { email: email, passes: picked.join(','), website: form.elements.website ? form.elements.website.value : '', units: units() },
+                    successFunc: function (el, context, data) {
+                        data = data || {};
+                        show(data.message || 'Check your inbox to confirm.', !!data.ok);
+                        if (data.ok) {
+                            track('alert_signup', { alert_type: 'pass_news' });
+                            form.elements.email.value = '';
+                        }
+                    },
+                    errorFunc: function () {
+                        show('Something went wrong. Please try again.', false);
+                        return false;
+                    },
+                    completeFunc: function () {
+                        submit.disabled = false;
+                    }
+                });
+                return;
+            }
+
             var area = form.classList.contains('alerts-area-form');
             if (area && !form.elements.place.value.trim() && !form.elements.lat.value) {
                 show('Enter a town or use your location.', false);
                 form.elements.place.focus();
+                return;
+            }
+            if (area && form.elements.powder && !form.elements.powder.checked && !form.elements.weekend.checked) {
+                show('Tick powder alerts, the weekend email, or both.', false);
                 return;
             }
 
@@ -1242,6 +2119,10 @@
                     lon: form.elements.lon.value,
                     radius: form.elements.radius.value,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
+                    powder: !form.elements.powder || form.elements.powder.checked ? 1 : 0,
+                    weekend: form.elements.weekend && form.elements.weekend.checked ? 1 : 0,
+                    passes: form.elements.on_passes && form.elements.on_passes.checked ? myPasses().join(',') : '',
+                    website: form.elements.website ? form.elements.website.value : '',
                     units: units()
                 } : {
                     resort: form.getAttribute('data-resort'),
@@ -1250,12 +2131,15 @@
                     snowmaking_min_tier: form.elements.snowmaking_min_tier.value,
                     powder: form.elements.powder.checked ? 1 : 0,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
+                    lifts: form.elements.lifts && form.elements.lifts.checked ? 1 : 0,
+                    website: form.elements.website ? form.elements.website.value : '',
                     units: units()
                 },
                 successFunc: function (el, context, data) {
                     data = data || {};
                     show(data.message || 'Check your inbox to confirm.', !!data.ok);
                     if (data.ok) {
+                        track('alert_signup', { alert_type: area ? (form.elements.weekend && form.elements.weekend.checked ? (form.elements.powder.checked ? 'area_weekend' : 'weekend') : 'area') : 'resort' });
                         form.elements.email.value = '';
                     }
                 },
@@ -1296,7 +2180,8 @@
             var visible = 0;
             rows.forEach(function (row) {
                 row.hidden = amount(row, hours) < 0.1;
-                visible += row.hidden ? 0 : 1;
+                // The country switch hides other-country rows with CSS; count only the ones shown.
+                visible += row.hidden || (country() && row.getAttribute('data-cc') !== country()) ? 0 : 1;
                 row.querySelectorAll('[data-window]').forEach(function (value) {
                     value.hidden = value.getAttribute('data-window') !== String(hours);
                 });
@@ -1312,10 +2197,171 @@
         board.querySelectorAll('button[data-hours]').forEach(function (button) {
             button.addEventListener('click', function () { show(parseInt(button.getAttribute('data-hours'), 10)); });
         });
+        function current() {
+            var pressed = board.querySelector('button[data-hours][aria-pressed="true"]');
+            return pressed ? parseInt(pressed.getAttribute('data-hours'), 10) : 48;
+        }
+        // The server renders every country; recount the empty note for the chosen one.
+        if (country()) {
+            show(current());
+        }
+        document.addEventListener('ctms:country', function () { show(current()); });
+    }
+
+    // ---- Measurement: outbound resort links and "Should I go?" seen -------------------
+    // Webcam and official-site links (the resort glance card) and the verdict band coming
+    // into view (once per resort per page view; lookups re-render the result).
+    function initMeasure() {
+        document.addEventListener('click', function (event) {
+            var link = event.target.closest && event.target.closest('a[data-track-out]');
+            if (link) {
+                track(link.getAttribute('data-track-out'), { link_domain: link.hostname });
+            }
+        });
+        var seen = {};
+        function watch() {
+            var band = document.getElementById('should-i-go');
+            var key = band ? window.location.pathname : null;
+            if (!band || seen[key] || !('IntersectionObserver' in window)) {
+                return;
+            }
+            var observer = new IntersectionObserver(function (entries) {
+                if (entries.some(function (e) { return e.isIntersecting; }) && !seen[key]) {
+                    seen[key] = true;
+                    observer.disconnect();
+                    track('verdict_seen', { rating: band.getAttribute('data-verdict') });
+                }
+            }, { threshold: 0.5 });
+            observer.observe(band);
+        }
+        watch();
+        document.addEventListener('ctms:result', watch);
+    }
+
+    // ---- Lift names (resort pages): "+ 9 more" shows the rest in the same line ------------
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest && event.target.closest('[data-more-names]');
+        var extra = button && document.getElementById(button.getAttribute('aria-controls'));
+        if (!extra) {
+            return;
+        }
+        extra.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+        button.hidden = true;
+    });
+
+    // ---- Pass planner (/passes/planner) -------------------------------------------------
+    // Picking a resort adds it at once; a visitor with saved resorts can start from them;
+    // a checked plan is counted (pass_plan), never with its resorts.
+    function initPlanner() {
+        var form = document.querySelector('[data-planner-form]');
+        if (!form) {
+            return;
+        }
+        var add = form.querySelector('[data-planner-add]');
+        if (add) {
+            add.addEventListener('change', function () {
+                if (add.value) {
+                    form.submit();
+                }
+            });
+        }
+        var saved = form.querySelector('[data-planner-saved]');
+        var slugs = store.get('ctms.favorites', []).map(function (f) {
+            var match = /[?&]resort=([a-z0-9-]+)/.exec(f.search || '');
+            return match ? match[1] : null;
+        }).filter(Boolean).slice(0, 8);
+        if (saved && slugs.length && !form.querySelector('input[name="r[]"]')) {
+            saved.hidden = false;
+            saved.querySelector('a').addEventListener('click', function (event) {
+                event.preventDefault();
+                window.location.href = form.getAttribute('action') + '?plan=' + slugs.map(function (s) { return s + ':2'; }).join(',') + '#results';
+            });
+        }
+        var results = document.querySelector('[data-plan-resorts]');
+        if (results) {
+            track('pass_plan', { resort_count: parseInt(results.getAttribute('data-plan-resorts'), 10), covered: results.getAttribute('data-plan-covered') });
+        }
+    }
+
+    // ---- Your resorts (home page) ------------------------------------------------------
+    // A visitor with saved resorts sees them first: today's "Should I go?" rating and its
+    // first reason, new snow in the next 48 hours and the snowmaking answer now.
+    function initMyHome() {
+        var card = document.querySelector('[data-my-home]');
+        if (!card) {
+            return;
+        }
+        var list = card.querySelector('[data-my-home-list]');
+        var slugs = store.get('ctms.favorites', []).map(function (f) {
+            var match = /[?&]resort=([a-z0-9-]+)/.exec(f.search || '');
+            return match ? match[1] : null;
+        }).filter(Boolean).slice(0, 6);
+        if (!slugs.length) {
+            return;
+        }
+        function el(tag, className, text) {
+            var node = document.createElement(tag);
+            if (className) { node.className = className; }
+            if (text !== undefined && text !== null) { node.textContent = text; }
+            return node;
+        }
+        function both(value, className) {
+            return appendUnits(el('span', className || ''), value.f, value.c);
+        }
+        Promise.all(slugs.map(function (slug) {
+            return fetch('/embed/' + slug + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        })).then(function (rows) {
+            rows = rows.filter(Boolean);
+            if (!rows.length) {
+                return;
+            }
+            rows.forEach(function (d) {
+                var li = el('li', 'my-home__row');
+                var name = el('span', 'my-home__name');
+                var link = el('a', '', d.name);
+                link.href = d.url;
+                name.appendChild(link);
+                name.appendChild(el('span', 'top-list__state', ' ' + d.state));
+                li.appendChild(name);
+
+                var verdict = el('span', 'my-home__verdict');
+                if (d.verdict) {
+                    var pill = el('span', 'verdict-pill verdict-pill--sm', d.verdict.ratingLabel);
+                    pill.setAttribute('data-rating', d.verdict.rating);
+                    verdict.appendChild(pill);
+                    var why = el('span', 'my-home__why');
+                    why.appendChild(el('span', 'my-home__day', d.verdict.name + ': '));
+                    if (d.verdict.reason) {
+                        why.appendChild(both(d.verdict.reason));
+                    }
+                    verdict.appendChild(why);
+                } else {
+                    verdict.appendChild(el('span', 'my-home__why', d.fresh ? 'No rating yet' : 'Forecast updating'));
+                }
+                li.appendChild(verdict);
+
+                var facts = el('span', 'my-home__facts');
+                if (d.fresh) {
+                    var answer = el('strong', 'state-table__answer', d.answer.toUpperCase());
+                    answer.setAttribute('data-answer', d.answer);
+                    answer.title = d.answer === 'yes' ? 'Cold enough to make snow now' : 'Too warm to make snow now';
+                    facts.appendChild(answer);
+                    if (d.snow48) {
+                        facts.appendChild(document.createTextNode(' · '));
+                        facts.appendChild(both(d.snow48));
+                        facts.appendChild(document.createTextNode(' in 48 h'));
+                    }
+                }
+                li.appendChild(facts);
+                list.appendChild(li);
+            });
+            card.hidden = false;
+        });
     }
 
     // ---- My resorts (/my-resorts) -------------------------------------------------------
-    // Saved (☆) and recent resorts from this browser, each drawn from the
+    // Saved and recent resorts from this browser, each drawn from the
     // widget's data (/embed/{slug}.json): answer now, 48 hours and 7 days.
 
     function initMyResorts() {
@@ -1339,10 +2385,7 @@
         }
         // Both unit systems, so the header's °F/°C toggle applies.
         function both(value) {
-            var span = el('span');
-            span.appendChild(el('span', 'u-f', value.f));
-            span.appendChild(el('span', 'u-c', value.c));
-            return span;
+            return appendUnits(el('span'), value.f, value.c);
         }
 
         function card(slug, removable, container) {
@@ -1378,7 +2421,8 @@
                     stats.appendChild(both(d.snow48));
                     stats.appendChild(document.createTextNode(' new snow · '));
                 }
-                stats.appendChild(document.createTextNode((d.snowmakingHours48 === null ? 'n/a' : d.snowmakingHours48 + ' h') + ' snowmaking, next 48 h'));
+                stats.appendChild(document.createTextNode((d.snowmakingHours48 === null ? 'n/a' : d.snowmakingHours48 + ' h') + ' snowmaking'));
+                stats.appendChild(el('span', 'my-card__when', 'in the next 48 hours'));
                 article.appendChild(stats);
 
                 if (d.daily && d.daily.length) {
@@ -1386,7 +2430,7 @@
                     d.daily.forEach(function (day) {
                         var li = el('li');
                         li.appendChild(el('span', 'my-card__day', day.label));
-                        li.appendChild(both(day.snow));
+                        li.appendChild(day.snow ? both(day.snow) : el('span', 'my-card__none', '–'));
                         li.appendChild(el('span', 'my-card__sm', day.smHours + ' h'));
                         if (day.snowIn >= 0.1) { li.className = 'is-snowy'; }
                         days.appendChild(li);
@@ -1421,7 +2465,7 @@
     }
 
     // ---- Trip planner (/trip-planner) ----------------------------------------------
-    // 📍 fills in the visitor's location (rounded to about a kilometre);
+    // The location button fills in the visitor's location (rounded to about a kilometre);
     // typing a place or picking a state clears it.
 
     function initTripPlanner() {
@@ -1441,6 +2485,7 @@
                 form.elements.state.value = '';
             }, function () { form.elements.near.focus(); }, { maximumAge: 600000, timeout: 10000 });
         });
+        prefillNear(form, 'near');
         form.elements.near.addEventListener('input', function () { clearPoint(); form.elements.state.value = ''; });
         form.elements.state.addEventListener('change', function () {
             if (form.elements.state.value) { clearPoint(); form.elements.near.value = ''; }
@@ -1452,32 +2497,957 @@
         });
     }
 
-    // ---- Info tips (ⓘ) ----------------------------------------------------------
-    // One open at a time, placed under its icon but kept inside the window;
-    // a tap elsewhere, Escape or scrolling closes it.
+    // ---- Your season passes ---------------------------------------------------------
+    // Up to MAX_PASSES pass products (ikon-base, indy-base) kept in this browser as
+    // ctms.passes and set on <html data-pass="ikon-base indy-base"> before paint
+    // (layout, which also moves an older single ctms.pass over). Pickers show the
+    // saved passes as chips with an x, and an "Add a pass" list ([data-pass-choice]);
+    // both are handled on the document, so pickers in a result a lookup re-rendered
+    // work too.
 
-    function initInfoTips() {
-        var tips = document.querySelectorAll('.info-tip');
-        if (!tips.length) {
+    // ---- Your starting point ----------------------------------------------------------
+    // Where the visitor travels from, for "Best on your passes" and to fill in the other
+    // tools: ctms.near = {label, lat, lon} (rounded to about a mile) and ctms.radius (miles,
+    // 0 for any distance), kept in this browser only. A typed place is looked up on our
+    // server (data/place.json, posted, nothing kept).
+
+    var NEAR_RADII = [50, 100, 150, 200, 300, 500];
+    var NEAR_DEFAULT = 200;
+
+    function myNear() {
+        var near = store.get('ctms.near', null);
+        return near && typeof near.lat === 'number' && typeof near.lon === 'number' && near.label ? near : null;
+    }
+    CTMS.myNear = myNear;
+
+    function myRadius() {
+        var radius = store.get('ctms.radius', null);
+        return radius === 0 || NEAR_RADII.indexOf(radius) !== -1 ? radius : NEAR_DEFAULT;
+    }
+
+    function setNear(near, radius) {
+        store.set('ctms.near', near ? {
+            label: String(near.label).slice(0, 120),
+            lat: Math.round(near.lat * 100) / 100,
+            lon: Math.round(near.lon * 100) / 100
+        } : null);
+        if (radius !== undefined) {
+            store.set('ctms.radius', radius);
+        }
+        document.dispatchEvent(new CustomEvent('ctms:near'));
+    }
+
+    // A distance in the visitor's units: "124 mi" or "200 km".
+    function distanceText(miles) {
+        return units() === 'c' ? Math.round(miles * 1.609344) + ' km' : miles + ' mi';
+    }
+    // A radius choice: "200 miles" or "320 km" (rounded to tens).
+    function radiusText(miles) {
+        return units() === 'c' ? Math.round(miles * 0.1609344) * 10 + ' km' : miles + ' miles';
+    }
+
+    // Look up a typed place, or name the point from the browser's location. Resolves to
+    // {label, lat, lon} or {error}.
+    function findPlace(params) {
+        return fetch('/data/place.json', { method: 'POST', body: new URLSearchParams(params) })
+            .then(function (r) { return r.json(); })
+            .catch(function () { return { error: "Something went wrong finding that place. Please try again." }; });
+    }
+
+    // Fill a tool's place (and its hidden lat/lon, and its distance) from the saved starting
+    // point, when the visitor hasn't filled anything in. Never changes the saved one.
+    // True when it filled them.
+    function prefillNear(form, field) {
+        var near = myNear();
+        var input = form && form.elements[field];
+        var el = form && form.elements;
+        if (!near || !input || input.value || (el.lat && el.lat.value) || (el.state && el.state.value)) {
+            return false;
+        }
+        input.value = near.label;
+        if (el.lat && el.lon) {
+            el.lat.value = near.lat.toFixed(2);
+            el.lon.value = near.lon.toFixed(2);
+        }
+        var select = el.radius;
+        var radius = myRadius();
+        if (select && radius) {
+            var values = Array.prototype.map.call(select.options, function (o) { return parseInt(o.value, 10); });
+            var fits = values.filter(function (v) { return v <= radius; });
+            select.value = String(fits.length ? fits[fits.length - 1] : values[0]);
+        }
+        return true;
+    }
+
+    var MAX_PASSES = 4;
+
+    function myPasses() {
+        var attr = document.documentElement.getAttribute('data-pass') || '';
+        return attr ? attr.split(' ').filter(Boolean) : [];
+    }
+    CTMS.myPasses = myPasses;
+
+    function myPass() {
+        return myPasses()[0] || '';
+    }
+    CTMS.myPass = myPass;
+
+    function passName(id) {
+        var option = id ? document.querySelector('[data-pass-choice] option[value="' + id + '"], [data-trip-pass] option[value="' + id + '"]') : null;
+        return option ? option.textContent : '';
+    }
+
+    // "Ikon Base Pass or Indy Base Pass", "A, B or C".
+    function passList(ids, word) {
+        var names = ids.map(function (id) { return passName(id) || 'pass'; });
+        return names.length > 1 ? names.slice(0, -1).join(', ') + ' ' + (word || 'or') + ' ' + names[names.length - 1] : (names[0] || '');
+    }
+
+    function syncPassPickers() {
+        var ids = myPasses();
+        document.querySelectorAll('[data-pass-choice]').forEach(function (select) {
+            var first = select.options[0];
+            Array.prototype.forEach.call(select.options, function (option) {
+                if (option.value) {
+                    var saved = ids.indexOf(option.value) !== -1;
+                    option.hidden = saved;
+                    option.disabled = saved;
+                }
+            });
+            select.value = '';
+            select.disabled = ids.length >= MAX_PASSES;
+            first.textContent = ids.length >= MAX_PASSES ? 'Up to ' + MAX_PASSES + ' passes' : (ids.length ? 'Add a pass' : 'Choose your pass');
+            var picker = select.closest('.pass-picker');
+            var chips = picker ? picker.querySelector('[data-pass-chips]') : null;
+            if (!chips) {
+                return;
+            }
+            chips.textContent = '';
+            ids.forEach(function (id) {
+                var chip = document.createElement('span');
+                chip.className = 'pass-chip is-mine pass-chip--removable';
+                chip.textContent = passName(id) || id;
+                var remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'pass-chip__remove';
+                remove.setAttribute('data-pass-remove', id);
+                remove.setAttribute('aria-label', 'Remove ' + (passName(id) || id));
+                remove.textContent = '×';
+                chip.appendChild(remove);
+                chips.appendChild(chip);
+            });
+            chips.hidden = !ids.length;
+        });
+    }
+
+    function setPasses(ids) {
+        var clean = [];
+        (ids || []).forEach(function (id) {
+            if (/^[a-z0-9-]{1,60}$/.test(id || '') && clean.indexOf(id) === -1 && clean.length < MAX_PASSES) {
+                clean.push(id);
+            }
+        });
+        // Each pass the visitor adds (the head script restores saved passes without coming here).
+        var before = myPasses();
+        clean.forEach(function (id) {
+            if (before.indexOf(id) === -1) {
+                track('pass_saved', { pass_id: id, pass_count: clean.length });
+            }
+        });
+        if (clean.length) {
+            document.documentElement.setAttribute('data-pass', clean.join(' '));
+        } else {
+            document.documentElement.removeAttribute('data-pass');
+        }
+        try {
+            if (clean.length) { localStorage.setItem('ctms.passes', JSON.stringify(clean)); } else { localStorage.removeItem('ctms.passes'); }
+            localStorage.removeItem('ctms.pass');
+        } catch (e) {}
+        syncPassPickers();
+        document.dispatchEvent(new CustomEvent('ctms:pass'));
+    }
+    CTMS.setPasses = setPasses;
+
+    function addPass(id) {
+        setPasses(myPasses().concat([id]));
+    }
+
+    function removePass(id) {
+        setPasses(myPasses().filter(function (p) { return p !== id; }));
+    }
+
+    // Older callers: one pass replaces the list.
+    CTMS.setPass = function (id) {
+        setPasses(id ? [id] : []);
+    };
+
+    // A season strip (the same markup as partials/pass-strip.htm) from Passes::strip data.
+    function buildStrip(strip) {
+        var root = document.createElement('span');
+        root.className = 'pass-strip';
+        root.setAttribute('role', 'img');
+        root.setAttribute('aria-label', strip.label);
+        if (strip.from) {
+            root.setAttribute('data-strip-from', strip.from);
+            root.setAttribute('data-strip-days', strip.days);
+        }
+        if (strip.today !== null) {
+            root.setAttribute('data-strip-today', strip.today);
+        }
+        var track = document.createElement('span');
+        track.className = 'pass-strip__track';
+        strip.segments.forEach(function (seg) {
+            var s = document.createElement('span');
+            s.className = 'pass-strip__seg' + (seg.past ? ' is-past' : '');
+            s.style.left = seg.left + '%';
+            s.style.width = seg.width + '%';
+            s.setAttribute('data-label', seg.label);
+            if (seg.note) {
+                s.setAttribute('data-note', seg.note);
+            }
+            if (seg.past) {
+                s.setAttribute('data-past', '');
+            }
+            track.appendChild(s);
+        });
+        if (strip.today !== null) {
+            var t = document.createElement('span');
+            t.className = 'pass-strip__today';
+            t.style.left = strip.today + '%';
+            track.appendChild(t);
+        }
+        root.appendChild(track);
+        var months = document.createElement('span');
+        months.className = 'pass-strip__months';
+        months.setAttribute('aria-hidden', 'true');
+        strip.months.forEach(function (m) {
+            var label = document.createElement('span');
+            label.style.left = m.left + '%';
+            label.textContent = m.label;
+            months.appendChild(label);
+        });
+        root.appendChild(months);
+        return root;
+    }
+
+    // Season strips: hovering (or tapping) one shows what's under the pointer in a small
+    // floating tip: a blackout run ("Blacked out Dec 26–30, at 39 of 50 resorts"), today,
+    // or the plain date ("Jan 12, no blackout dates"), with a hairline marking the spot.
+    // Segments are a few pixels wide, so the nearest one within 4px counts.
+
+    function initStripTips() {
+        var tip = null;
+        var line = null;
+        var current = null;
+        function dayLabel(from, offset) {
+            var p = from.split('-');
+            return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + offset))
+                .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+        }
+        function hide() {
+            if (tip) {
+                tip.hidden = true;
+            }
+            if (line && line.parentNode) {
+                line.parentNode.removeChild(line);
+            }
+            current = null;
+        }
+        function show(strip, clientX) {
+            var track = strip.querySelector('.pass-strip__track');
+            var rect = track ? track.getBoundingClientRect() : null;
+            if (!rect || !rect.width) {
+                return;
+            }
+            var pct = Math.max(0, Math.min(100, (clientX - rect.left) / rect.width * 100));
+            var near = 4 / rect.width * 100;
+            var from = strip.getAttribute('data-strip-from');
+            var days = +strip.getAttribute('data-strip-days') || 0;
+            var today = strip.getAttribute('data-strip-today');
+            var best = null;
+            var bestGap = Infinity;
+            strip.querySelectorAll('.pass-strip__seg').forEach(function (seg) {
+                var left = parseFloat(seg.style.left);
+                var right = left + parseFloat(seg.style.width);
+                var gap = pct < left ? left - pct : (pct > right ? pct - right : 0);
+                if (gap <= near && gap < bestGap) {
+                    best = seg;
+                    bestGap = gap;
+                }
+            });
+            var head;
+            var detail;
+            if (best) {
+                head = 'Blacked out ' + best.getAttribute('data-label');
+                detail = [best.getAttribute('data-note'), best.hasAttribute('data-past') ? 'already past' : null].filter(Boolean).join(', ');
+            } else if (today !== null && Math.abs(pct - parseFloat(today)) <= near) {
+                head = 'Today';
+                detail = from ? dayLabel(from, Math.round(parseFloat(today) / 100 * days)) : '';
+            } else if (from && days) {
+                head = dayLabel(from, Math.min(days - 1, Math.floor(pct / 100 * days)));
+                detail = 'No blackout dates';
+            } else {
+                hide();
+                return;
+            }
+            if (!tip) {
+                tip = document.createElement('div');
+                tip.className = 'strip-tip';
+                tip.setAttribute('aria-hidden', 'true');
+                tip.innerHTML = '<strong></strong><span></span>';
+                document.body.appendChild(tip);
+                line = document.createElement('span');
+                line.className = 'pass-strip__cursor';
+            }
+            tip.firstChild.textContent = head;
+            tip.lastChild.textContent = detail;
+            tip.lastChild.hidden = !detail;
+            tip.hidden = false;
+            var half = tip.offsetWidth / 2;
+            tip.style.left = Math.max(8 + half, Math.min(window.innerWidth - 8 - half, clientX)) + 'px';
+            tip.style.top = rect.top + 'px';
+            line.style.left = pct + '%';
+            if (line.parentNode !== track) {
+                track.appendChild(line);
+            }
+            current = strip;
+        }
+        document.addEventListener('pointermove', function (e) {
+            var strip = e.target.closest ? e.target.closest('.pass-strip') : null;
+            if (strip) {
+                show(strip, e.clientX);
+            } else if (current) {
+                hide();
+            }
+        });
+        document.addEventListener('pointerdown', function (e) {
+            var strip = e.target.closest ? e.target.closest('.pass-strip') : null;
+            if (strip) {
+                show(strip, e.clientX);
+            } else if (current) {
+                hide();
+            }
+        });
+        window.addEventListener('scroll', function () {
+            if (current) {
+                hide();
+            }
+        }, { passive: true, capture: true });
+    }
+
+    // Resort pages: the visitor's passes in lines under the answer and in the passes
+    // section, from the result's passAccess JSON (product id => days, blackout dates):
+    // a line for each saved pass that covers the resort, then one for those that don't.
+    function renderPassLines() {
+        var ids = myPasses();
+        var data = readJson('passAccess') || {};
+        var on = ids.filter(function (id) { return data[id]; });
+        var off = ids.filter(function (id) { return !data[id]; });
+        document.querySelectorAll('[data-pass-chip]').forEach(function (chip) {
+            chip.classList.toggle('is-mine', ids.indexOf(chip.getAttribute('data-pass-chip')) !== -1);
+        });
+        document.querySelectorAll('[data-pass-strip]').forEach(function (holder) {
+            holder.textContent = '';
+            var withDates = on.filter(function (id) { return data[id].strip && data[id].strip.segments.length; });
+            withDates.forEach(function (id) {
+                var item = document.createElement('span');
+                item.className = 'pass-mine__strip-item';
+                if (on.length > 1) {
+                    var caption = document.createElement('span');
+                    caption.className = 'pass-mine__strip-name';
+                    caption.textContent = data[id].name;
+                    item.appendChild(caption);
+                }
+                item.appendChild(buildStrip(data[id].strip));
+                holder.appendChild(item);
+            });
+            holder.hidden = !withDates.length;
+        });
+        document.querySelectorAll('[data-pass-line]').forEach(function (line) {
+            line.textContent = '';
+            line.hidden = !ids.length;
+            line.classList.toggle('is-off', ids.length > 0 && !on.length);
+            on.forEach(function (id) {
+                var a = data[id];
+                var item = document.createElement('span');
+                item.className = 'pass-line';
+                var lead = document.createElement('strong');
+                lead.textContent = 'On your ' + a.name;
+                item.appendChild(lead);
+                var bits = [a.days || 'Included'];
+                bits.push(a.blackouts ? 'Blacked out ' + a.blackouts : (a.hadBlackouts ? 'No blackout dates left' : 'No blackout dates'));
+                if (a.notes) {
+                    bits.push(a.notes.replace(/\.$/, ''));
+                }
+                item.appendChild(document.createTextNode(' · ' + bits.join(' · ')));
+                line.appendChild(item);
+            });
+            if (off.length) {
+                var rest = document.createElement('span');
+                rest.className = 'pass-line' + (on.length ? ' pass-line--off' : '');
+                var text = 'Not on your ' + passList(off) + '.';
+                if (on.length) {
+                    rest.textContent = text;
+                } else {
+                    var strong = document.createElement('strong');
+                    strong.textContent = text;
+                    rest.appendChild(strong);
+                }
+                line.appendChild(rest);
+            }
+        });
+        // "Should I go?": the days every saved pass that covers the resort is blacked out.
+        document.querySelectorAll('[data-verdict-pass]').forEach(function (line) {
+            var tile = line.closest('.verdict-day');
+            var date = tile ? tile.getAttribute('data-date') : '';
+            var out = on.filter(function (id) {
+                return (data[id].ranges || []).some(function (r) { return date >= r[0] && date <= r[1]; });
+            });
+            var fine = on.filter(function (id) { return out.indexOf(id) === -1; });
+            tile.classList.toggle('is-blacked-out', out.length > 0 && !fine.length);
+            line.hidden = !out.length;
+            line.textContent = !out.length ? '' : 'Blacked out on your ' + passList(out) + (fine.length ? '; fine on your ' + passList(fine) : '');
+        });
+    }
+
+    // "Best on your pass" (home and forecast boards): the pass's resorts with the most
+    // new snow, then snowmaking (passes/best.json), after the country switch.
+    function initPassBest() {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('[data-pass-best]'));
+        if (!cards.length) {
             return;
         }
-        function closeAll(except) {
-            tips.forEach(function (tip) { if (tip !== except) { tip.open = false; } });
+        var requests = {};
+        var editing = false;
+        // The starting point and distance as best.json takes them.
+        function currentWhere() {
+            var near = myNear();
+            return near ? '&lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2) + '&radius=' + myRadius() : '';
         }
-        tips.forEach(function (tip) {
-            tip.addEventListener('toggle', function () {
-                if (!tip.open) {
-                    return;
+        var LOCATE_ICON = '<svg class="icon icon--locate" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>';
+        cards.forEach(function (card) {
+            var empty = card.querySelector('[data-pass-best-empty]');
+            empty.setAttribute('data-default', empty.textContent);
+        });
+
+        function el(tag, className, text) {
+            var node = document.createElement(tag);
+            if (className) {
+                node.className = className;
+            }
+            if (text) {
+                node.textContent = text;
+            }
+            return node;
+        }
+        function linkButton(text, action) {
+            var button = el('button', 'pass-best__link', text);
+            button.type = 'button';
+            button.setAttribute('data-near', action);
+            return button;
+        }
+
+        // The line under the title: where from and how far, or the form to set it.
+        function nearLine(card) {
+            var line = card.querySelector('.pass-best__near');
+            if (!line) {
+                line = el('div', 'pass-best__near');
+                card.querySelector('.pass-best__head').insertAdjacentElement('afterend', line);
+            }
+            line.textContent = '';
+            var near = myNear();
+            if (editing) {
+                var form = el('form', 'pass-best__place');
+                form.setAttribute('novalidate', '');
+                var group = el('div', 'input-group input-group-sm');
+                var locate = el('button', 'btn btn-outline-secondary');
+                locate.type = 'button';
+                locate.title = 'Use my location';
+                locate.setAttribute('aria-label', 'Use my location');
+                locate.setAttribute('data-near', 'locate');
+                locate.innerHTML = LOCATE_ICON;
+                var input = el('input', 'form-control');
+                input.type = 'text';
+                input.name = 'q';
+                input.maxLength = 120;
+                input.placeholder = 'Town, zip code or ski resort';
+                input.setAttribute('aria-label', 'Where you travel from: town, zip code or ski resort');
+                // A place, not an account field: keep password managers' pop-ups off it.
+                input.autocomplete = 'off';
+                input.setAttribute('data-1p-ignore', '');
+                input.setAttribute('data-lpignore', 'true');
+                input.setAttribute('data-bwignore', '');
+                var set = el('button', 'btn btn-primary', 'Set');
+                set.type = 'submit';
+                group.appendChild(locate);
+                group.appendChild(input);
+                group.appendChild(set);
+                form.appendChild(group);
+                form.appendChild(linkButton('Cancel', 'cancel'));
+                if (near) {
+                    form.appendChild(linkButton('Forget it', 'clear'));
                 }
-                closeAll(tip);
-                var icon = tip.querySelector('summary').getBoundingClientRect();
-                var body = tip.querySelector('.info-tip__body');
-                var width = body.offsetWidth;
-                var left = Math.min(Math.max(icon.left + icon.width / 2 - width / 2, 8), window.innerWidth - width - 8);
-                body.style.left = left + 'px';
-                body.style.top = (icon.bottom + 6) + 'px';
+                var error = el('p', 'pass-best__place-error');
+                error.setAttribute('role', 'alert');
+                error.hidden = true;
+                form.appendChild(error);
+                line.appendChild(form);
+                return;
+            }
+            // "· Change" stays together when the line wraps.
+            function then(text) {
+                var tail = el('span', 'pass-best__then', '· ');
+                tail.appendChild(linkButton(text, 'edit'));
+                return tail;
+            }
+            if (!near) {
+                var anywhere = el('span', '', 'Anywhere ');
+                anywhere.appendChild(then('Set where you travel from'));
+                line.appendChild(anywhere);
+                return;
+            }
+            var radius = myRadius();
+            var select = el('select', 'form-select form-select-sm');
+            select.setAttribute('aria-label', 'How far you will travel');
+            select.setAttribute('data-near-radius', '');
+            NEAR_RADII.concat([0]).forEach(function (miles) {
+                var option = el('option', '', miles ? 'Within ' + radiusText(miles) : 'Any distance');
+                option.value = String(miles);
+                option.selected = miles === radius;
+                select.appendChild(option);
+            });
+            line.appendChild(select);
+            var from = el('span', '', radius ? 'of ' : 'from ');
+            from.appendChild(el('strong', '', near.label));
+            from.appendChild(document.createTextNode(' '));
+            from.appendChild(then('Change'));
+            line.appendChild(from);
+        }
+
+        function save(place, method) {
+            if (place.error) {
+                cards.forEach(function (card) {
+                    var error = card.querySelector('.pass-best__place-error');
+                    if (error) {
+                        error.textContent = place.error;
+                        error.hidden = false;
+                    }
+                });
+                return;
+            }
+            editing = false;
+            track('location_saved', { method: method });
+            setNear(place, myNear() ? myRadius() : NEAR_DEFAULT);
+        }
+        function busy(form, state) {
+            Array.prototype.forEach.call(form.querySelectorAll('button, input'), function (f) { f.disabled = state; });
+        }
+        document.addEventListener('submit', function (event) {
+            var form = event.target.closest && event.target.closest('.pass-best__place');
+            if (!form) {
+                return;
+            }
+            event.preventDefault();
+            var q = form.elements.q.value.trim();
+            if (!q) {
+                form.elements.q.focus();
+                return;
+            }
+            busy(form, true);
+            findPlace({ q: q }).then(function (place) { busy(form, false); save(place, 'typed'); });
+        });
+        document.addEventListener('click', function (event) {
+            var button = event.target.closest && event.target.closest('.pass-best [data-near]');
+            if (!button) {
+                return;
+            }
+            var action = button.getAttribute('data-near');
+            if (action === 'edit' || action === 'cancel') {
+                var card = button.closest('.pass-best');
+                editing = action === 'edit';
+                render();
+                var focus = card.querySelector(editing ? '.pass-best__place input[name="q"]' : '.pass-best__near [data-near="edit"]');
+                if (focus) {
+                    focus.focus();
+                }
+            } else if (action === 'clear') {
+                editing = false;
+                setNear(null);
+            } else if (action === 'locate' && navigator.geolocation) {
+                var form = button.closest('form');
+                busy(form, true);
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    findPlace({ lat: position.coords.latitude.toFixed(2), lon: position.coords.longitude.toFixed(2) })
+                        .then(function (place) { busy(form, false); save(place, 'device'); });
+                }, function () {
+                    busy(form, false);
+                    form.elements.q.focus();
+                }, { maximumAge: 600000, timeout: 10000 });
+            } else if (action === 'wider') {
+                var next = parseInt(button.getAttribute('data-radius'), 10);
+                track('pass_best_distance', { radius: next });
+                setNear(myNear(), next);
+            }
+        });
+        document.addEventListener('change', function (event) {
+            if (event.target.matches && event.target.matches('.pass-best [data-near-radius]')) {
+                var radius = parseInt(event.target.value, 10) || 0;
+                track('pass_best_distance', { radius: radius });
+                setNear(myNear(), radius);
+            }
+        });
+
+        function snowSpan(label) {
+            var outer = document.createElement('span');
+            outer.className = 't';
+            return appendUnits(outer, label.f, label.c);
+        }
+        function fill(data) {
+            var c = country();
+            var rows = data && data.rows ? data.rows.filter(function (r) { return !c || r.country === c; }).slice(0, 5) : [];
+            var near = myNear();
+            var radius = myRadius();
+            var word = myPasses().length > 1 ? 'passes' : 'pass';
+            cards.forEach(function (card) {
+                var list = card.querySelector('[data-pass-best-list]');
+                list.textContent = '';
+                rows.forEach(function (r) {
+                    var li = document.createElement('li');
+                    var left = document.createElement('span');
+                    var link = document.createElement('a');
+                    link.href = r.url;
+                    link.textContent = r.name;
+                    left.appendChild(link);
+                    var st = document.createElement('span');
+                    st.className = 'top-list__state';
+                    st.textContent = r.state + (typeof r.distanceMi === 'number' ? ' · ' + distanceText(r.distanceMi) : '');
+                    left.appendChild(document.createTextNode(' '));
+                    left.appendChild(st);
+                    var detail = document.createElement('span');
+                    detail.className = 'top-list__detail';
+                    // Live lifts first, where the resort publishes them.
+                    var liftsOpen = r.lifts ? r.lifts.open + ' of ' + r.lifts.total + ' lifts open · ' : '';
+                    if (r.blackedOutSoon.length) {
+                        detail.classList.add('pass-best__blacked');
+                        detail.textContent = 'Blacked out ' + r.blackedOutSoon.join(', ');
+                    } else if (r.smHours) {
+                        detail.textContent = liftsOpen + r.smHours + ' h of snowmaking';
+                    } else {
+                        detail.textContent = liftsOpen + (r.canMakeSnow ? 'Can make snow now' : 'Too warm to make snow');
+                    }
+                    // With more than one pass, which of them gets you in.
+                    if (myPasses().length > 1 && r.on && r.on.length) {
+                        var on = document.createElement('span');
+                        on.className = 'pass-best__on';
+                        on.textContent = r.on.map(function (n) { return n.replace(/ Pass$/, ''); }).join(' or ');
+                        detail.insertBefore(on, detail.firstChild);
+                    }
+                    left.appendChild(detail);
+                    var amount = document.createElement('strong');
+                    if (r.snow48Label) {
+                        amount.appendChild(snowSpan(r.snow48Label));
+                    } else {
+                        amount.textContent = '–';
+                    }
+                    li.appendChild(left);
+                    li.appendChild(amount);
+                    list.appendChild(li);
+                });
+                var empty = card.querySelector('[data-pass-best-empty]');
+                empty.textContent = empty.getAttribute('data-default');
+                if (data && near && radius && !data.rows.length) {
+                    // Nothing within the distance: say so, and offer the next one out.
+                    empty.textContent = data.withinCount
+                        ? 'None of the ' + data.withinCount + ' resorts on your ' + word + ' within ' + radiusText(radius) + ' of ' + near.label + ' has a current forecast right now. '
+                        : 'None of the resorts on your ' + word + ' is within ' + radiusText(radius) + ' of ' + near.label + '. ';
+                    var wider = NEAR_RADII.filter(function (m) { return m > radius; })[0] || 0;
+                    var more = linkButton(wider ? 'Show within ' + radiusText(wider) : 'Show any distance', 'wider');
+                    more.setAttribute('data-radius', String(wider));
+                    empty.appendChild(more);
+                }
+                empty.hidden = rows.length > 0 || !data;
+            });
+        }
+        function render() {
+            var ids = myPasses();
+            var key = ids.join(',');
+            var near = myNear();
+            var radius = myRadius();
+            var where = currentWhere();
+            cards.forEach(function (card) {
+                nearLine(card);
+                var trip = card.querySelector('[data-pass-best-trip]');
+                // The trip planner starts from the same place, when there's a distance to keep to.
+                var tripWhere = near && radius ? '&near=' + encodeURIComponent(near.label) + '&lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2) + '&radius=' + radius : '';
+                trip.href = trip.href.split('?')[0] + (key ? '?pass=' + encodeURIComponent(key) + tripWhere : '');
+                trip.textContent = 'Plan a trip on your ' + (ids.length > 1 ? 'passes' : 'pass') + ' →';
+                card.querySelectorAll('[data-pass-best-name]').forEach(function (n) {
+                    n.textContent = ids.length > 1 ? 'passes' : (passName(ids[0]) || 'pass');
+                });
+            });
+            if (!key) {
+                return;
+            }
+            var url = '/passes/best.json?product=' + encodeURIComponent(key) + where;
+            requests[url] = requests[url] || fetch(url)
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; });
+            requests[url].then(function (data) {
+                if (myPasses().join(',') === key && where === currentWhere()) {
+                    fill(data);
+                }
+            });
+        }
+        render();
+        document.addEventListener('ctms:pass', render);
+        document.addEventListener('ctms:country', render);
+        document.addEventListener('ctms:near', render);
+        document.addEventListener('ctms:units', render);
+    }
+
+    // /passes: "Yours" on the visitor's own products (the comparison rows and the finder's
+    // columns), and how many of the finder's resorts their passes cover.
+    function renderYours() {
+        var ids = myPasses();
+        document.querySelectorAll('[data-yours]').forEach(function (tag) {
+            var holder = tag.closest('[data-product]');
+            tag.hidden = !holder || ids.indexOf(holder.getAttribute('data-product')) === -1;
+        });
+        var mine = document.querySelector('[data-finder-mine]');
+        if (!mine) {
+            return;
+        }
+        var rows = document.querySelectorAll('.pass-finder__grid tr[data-products]');
+        mine.hidden = !ids.length || !rows.length;
+        if (mine.hidden) {
+            return;
+        }
+        var covered = 0;
+        rows.forEach(function (row) {
+            var products = row.getAttribute('data-products').split(' ');
+            if (ids.some(function (id) { return products.indexOf(id) !== -1; })) {
+                covered++;
+            }
+        });
+        mine.textContent = (ids.length > 1 ? 'Your passes cover ' : 'Your ' + (passName(ids[0]) || 'pass') + ' covers ')
+            + (covered ? covered + ' of these ' + rows.length + ' resorts.' : 'none of these resorts.');
+    }
+
+    function initPasses() {
+        syncPassPickers();
+        renderPassLines();
+        renderYours();
+        document.addEventListener('ctms:pass', renderYours);
+        document.addEventListener('change', function (event) {
+            var select = event.target;
+            if (select.matches && select.matches('[data-pass-choice]') && select.value) {
+                addPass(select.value);
+            }
+            // The trip planner's own select (it has "Any resort"): with no pass saved yet,
+            // one chosen there is saved; it never replaces passes already saved.
+            if (select.matches && select.matches('[data-trip-pass]') && select.value && !myPasses().length && select.value.indexOf(',') === -1) {
+                setPasses([select.value]);
+            }
+        });
+        document.addEventListener('click', function (event) {
+            var remove = event.target.closest ? event.target.closest('[data-pass-remove]') : null;
+            if (remove) {
+                removePass(remove.getAttribute('data-pass-remove'));
+                return;
+            }
+            if (event.target.closest && event.target.closest('[data-pass-prompt-hide]')) {
+                document.documentElement.setAttribute('data-pass-prompt', 'hidden');
+                try { localStorage.setItem('ctms.passPrompt', 'hidden'); } catch (e) {}
+            }
+        });
+        document.addEventListener('ctms:pass', renderPassLines);
+        document.addEventListener('ctms:result', function () {
+            syncPassPickers();
+            renderPassLines();
+        });
+        // The trip planner's form: with more than one saved pass, a "Your passes" choice
+        // (all of them); the form starts on the saved passes (not once a search has run).
+        var trip = document.querySelector('[data-trip-pass]');
+        var params = new URLSearchParams(window.location.search);
+        var ids = myPasses().filter(function (id) { return trip && trip.querySelector('option[value="' + id + '"]'); });
+        if (trip && ids.length > 1 && !trip.querySelector('[data-trip-mine]')) {
+            var mine = document.createElement('option');
+            mine.value = ids.join(',');
+            mine.setAttribute('data-trip-mine', '');
+            mine.textContent = 'Your passes: ' + ids.map(function (id) { return passName(id).replace(/ Pass$/, ''); }).join(' + ');
+            trip.options[0].insertAdjacentElement('afterend', mine);
+        }
+        if (trip && ids.length && !params.has('pass') && !params.has('near') && !params.has('state') && !params.has('lat')) {
+            trip.value = ids.join(',');
+        }
+        initPassBest();
+    }
+
+    // ---- "Suggest a correction" on resort pages (Locations::onSuggestCorrection) ----
+    // On the document, so the form in a result a lookup re-rendered works too.
+
+    /**
+     * Lost ski areas (R10): a map of closed areas (grey dots; those with a page link to it),
+     * and on an area's page its old runs and lifts in muted colours.
+     */
+    function initLostMap() {
+        var el = document.querySelector('[data-lost-map]');
+        var pinsEl = document.querySelector('[data-lost-pins]');
+        if (!el || !pinsEl) {
+            return;
+        }
+        var pins = [];
+        var terrainData = null;
+        try {
+            pins = JSON.parse(pinsEl.textContent);
+            var t = document.querySelector('[data-lost-terrain]');
+            terrainData = t ? JSON.parse(t.textContent) : null;
+        } catch (e) {
+            return;
+        }
+        function dot(withPage) {
+            var d = document.createElement('span');
+            d.className = 'lost-dot' + (withPage ? ' has-page' : '');
+            return d;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            if (!entries[0].isIntersecting) {
+                return;
+            }
+            observer.disconnect();
+            loadMaps()
+                .then(function (maps) { return Promise.all([maps.importLibrary('maps'), maps.importLibrary('marker')]); })
+                .then(function (libs) {
+                    var map = new libs[0].Map(el, {
+                        center: { lat: pins[0] ? pins[0].lat : 45, lng: pins[0] ? pins[0].lon : -95 },
+                        zoom: terrainData ? 14 : 6,
+                        mapId: meta('ctms-map-id') || 'DEMO_MAP_ID',
+                        colorScheme: 'FOLLOW_SYSTEM',
+                        mapTypeId: terrainData ? 'terrain' : 'roadmap',
+                        gestureHandling: 'cooperative',
+                        clickableIcons: false,
+                        streetViewControl: false,
+                        mapTypeControl: false,
+                        fullscreenControl: true
+                    });
+                    var bounds = new google.maps.LatLngBounds();
+                    pins.forEach(function (p) {
+                        var position = { lat: p.lat, lng: p.lon };
+                        bounds.extend(position);
+                        if (terrainData) {
+                            return;
+                        }
+                        var marker = new libs[1].AdvancedMarkerElement({ map: map, position: position, content: dot(!!p.u), title: p.n, gmpClickable: !!p.u });
+                        if (p.u) {
+                            marker.addListener('gmp-click', function () { window.location.href = p.u; });
+                        }
+                    });
+                    if (terrainData) {
+                        var line = function (points, style) {
+                            var path = points.map(function (q) { var ll = { lat: q[1], lng: q[0] }; bounds.extend(ll); return ll; });
+                            new libs[0].Polyline(Object.assign({ map: map, path: path, clickable: false }, style));
+                        };
+                        (terrainData.runs || []).forEach(function (r) {
+                            (r.l || []).forEach(function (l) { line(l, { strokeColor: '#ffffff', strokeOpacity: 0.85, strokeWeight: 3 }); });
+                        });
+                        (terrainData.lifts || []).forEach(function (l) {
+                            line(l.l, { strokeColor: '#0b0d10', strokeOpacity: 0, strokeWeight: 3, icons: [{ icon: { path: 'M 0,-1 0,1', strokeColor: '#c9cdd2', strokeOpacity: 1, strokeWeight: 3, scale: 2 }, offset: '0', repeat: '9px' }] });
+                        });
+                    }
+                    if (pins.length > 1 || terrainData) {
+                        map.fitBounds(bounds, 24);
+                        // A single short run shouldn't fill the map: stop at about street level.
+                        google.maps.event.addListenerOnce(map, 'idle', function () {
+                            if (map.getZoom() > 15) {
+                                map.setZoom(15);
+                            }
+                        });
+                    }
+                })
+                .catch(function (e) {
+                    el.classList.add('is-unavailable');
+                    el.textContent = 'The map is unavailable right now.';
+                    console.info(e.message);
+                });
+        });
+        observer.observe(el);
+    }
+
+    function initCorrections() {
+        document.addEventListener('submit', function (event) {
+            var form = event.target;
+            if (!form.classList || !form.classList.contains('correction-form')) {
+                return;
+            }
+            event.preventDefault();
+            var message = form.querySelector('.correction-form__message');
+            var show = function (text, ok) {
+                message.textContent = text;
+                message.hidden = false;
+                message.classList.toggle('is-error', !ok);
+            };
+            var text = form.elements.message.value.trim();
+            if (text.length < 5) {
+                show("Please say what's wrong.", false);
+                form.elements.message.focus();
+                return;
+            }
+            if (!window.oc) {
+                return;
+            }
+            var submit = form.querySelector('[type="submit"]');
+            submit.disabled = true;
+            oc.ajax('Locations::onSuggestCorrection', {
+                data: {
+                    resort: form.getAttribute('data-resort'),
+                    field: form.elements.field.value,
+                    message: text,
+                    email: form.elements.email.value.trim(),
+                    website: form.elements.website.value
+                },
+                successFunc: function (el, context, data) {
+                    data = data || {};
+                    show(data.message || 'Thanks!', !!data.ok);
+                    if (data.ok) {
+                        form.elements.message.value = '';
+                        track('correction_suggested', { field: form.elements.field.value });
+                    }
+                },
+                errorFunc: function () {
+                    show('Something went wrong. Please try again.', false);
+                    return false;
+                },
+                completeFunc: function () {
+                    submit.disabled = false;
+                }
             });
         });
+    }
+
+    // ---- Info tips (ⓘ) ----------------------------------------------------------
+    // One open at a time, placed under its icon but kept inside the window;
+    // a tap elsewhere, Escape or scrolling closes it. Handled on the document,
+    // so tips in a result that a lookup re-rendered work too (bound to each
+    // tip, those opened unplaced in the window's top-left corner).
+
+    function initInfoTips() {
+        function closeAll(except) {
+            document.querySelectorAll('.info-tip[open]').forEach(function (tip) { if (tip !== except) { tip.open = false; } });
+        }
+        // toggle doesn't bubble, so it's caught on its way down.
+        document.addEventListener('toggle', function (event) {
+            var tip = event.target;
+            if (!tip.classList || !tip.classList.contains('info-tip') || !tip.open) {
+                return;
+            }
+            closeAll(tip);
+            var icon = tip.querySelector('summary').getBoundingClientRect();
+            var body = tip.querySelector('.info-tip__body');
+            var width = body.offsetWidth;
+            var left = Math.min(Math.max(icon.left + icon.width / 2 - width / 2, 8), window.innerWidth - width - 8);
+            body.style.left = left + 'px';
+            body.style.top = (icon.bottom + 6) + 'px';
+        }, true);
         document.addEventListener('click', function (event) {
             if (!event.target.closest || !event.target.closest('.info-tip')) {
                 closeAll(null);
@@ -1493,24 +3463,327 @@
         window.addEventListener('resize', function () { closeAll(null); });
     }
 
+    // ---- Season pass page (/passes/ikon): product switch ---------------------------
+    // The table holds every product's days and blackout dates; the buttons show one
+    // product's (the links work without the script, as ?product=).
+
+    function initPassProducts() {
+        var table = document.querySelector('[data-pass-table]');
+        var links = document.querySelectorAll('[data-pass-product]');
+        var select = document.querySelector('[data-pass-select]');
+        if (!table || (!links.length && !select)) {
+            return;
+        }
+        function show(id) {
+            table.setAttribute('data-product', id);
+            links.forEach(function (link) {
+                if (link.getAttribute('data-pass-product') === id) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+            table.querySelectorAll('tr[data-products]').forEach(function (row) {
+                row.hidden = row.getAttribute('data-products').split(' ').indexOf(id) === -1;
+            });
+            table.querySelectorAll('[data-group-products]').forEach(function (row) {
+                row.hidden = row.getAttribute('data-group-products').split(' ').indexOf(id) === -1;
+            });
+            table.querySelectorAll('[data-product]').forEach(function (cell) {
+                if (cell !== table) {
+                    cell.hidden = cell.getAttribute('data-product') !== id;
+                }
+            });
+            document.dispatchEvent(new CustomEvent('ctms:pass-product', { detail: { id: id } }));
+        }
+        function choose(id) {
+            show(id);
+            var url = new URL(window.location.href);
+            url.searchParams.set('product', id);
+            url.hash = '';
+            history.replaceState(history.state, '', url.pathname + url.search);
+            shownPage = pageOf(window.location.href);
+        }
+        links.forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                choose(link.getAttribute('data-pass-product'));
+            });
+        });
+        if (select) {
+            select.addEventListener('change', function () { choose(select.value); });
+        }
+        // With no product in the address, open on the visitor's own product from this pass.
+        if (!new URLSearchParams(window.location.search).has('product')) {
+            var mine = myPasses().filter(function (id) {
+                return document.querySelector('[data-pass-product="' + id + '"]') || (select && select.querySelector('option[value="' + id + '"]'));
+            })[0];
+            if (mine && mine !== table.getAttribute('data-product')) {
+                show(mine);
+                if (select) {
+                    select.value = mine;
+                }
+            }
+        }
+    }
+
+    // ---- Pass finder (/passes): add resorts, near me, start from saved ---------------
+    // The page does the work (?r=slug,slug); this submits on choosing a resort, fills in
+    // the visitor's location (rounded to about a mile), offers their saved resorts, and
+    // tidies the address to ?r= so it can be shared.
+
+    function initPassFinder() {
+        var root = document.querySelector('[data-pass-finder]');
+        if (!root) {
+            return;
+        }
+        var form = root.querySelector('[data-finder-form]');
+        var add = root.querySelector('[data-finder-add]');
+        // Near: the saved starting point, until they type another place. Picking a resort
+        // to add doesn't also add the ones near it, unless they asked for those.
+        var prefilled = prefillNear(form, 'near');
+        form.elements.near.addEventListener('input', function () {
+            prefilled = false;
+            form.elements.lat.value = '';
+            form.elements.lon.value = '';
+        });
+        if (add) {
+            add.addEventListener('change', function () {
+                if (add.value) {
+                    if (prefilled) {
+                        form.elements.near.value = form.elements.lat.value = form.elements.lon.value = '';
+                    }
+                    form.submit();
+                }
+            });
+        }
+        var locate = root.querySelector('[data-finder-locate]');
+        if (locate && navigator.geolocation) {
+            locate.addEventListener('click', function () {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    form.elements.lat.value = position.coords.latitude.toFixed(2);
+                    form.elements.lon.value = position.coords.longitude.toFixed(2);
+                    form.elements.near.value = '';
+                    form.submit();
+                }, function () {
+                    form.elements.near.focus();
+                }, { maximumAge: 600000, timeout: 10000 });
+            });
+        }
+        // The visitor's saved resorts (My resorts), when there are any and none are chosen yet.
+        var saved = (store.get('ctms.favorites', []) || []).map(function (f) {
+            var match = /[?&]resort=([a-z0-9-]+)/.exec(f.search || '');
+            return match ? match[1] : null;
+        }).filter(Boolean);
+        var savedLink = root.querySelector('[data-finder-saved]');
+        if (savedLink && saved.length && !root.getAttribute('data-slugs')) {
+            savedLink.querySelector('a').href = '/passes?r=' + saved.slice(0, 10).join(',') + '#finder';
+            savedLink.hidden = false;
+        }
+        // Share-friendly address once the page has worked out the resorts.
+        var slugs = root.getAttribute('data-slugs');
+        var params = new URLSearchParams(window.location.search);
+        if (slugs && (params.has('add') || params.has('near') || params.has('lat'))) {
+            history.replaceState(history.state, '', '/passes?r=' + slugs + '#finder');
+            shownPage = pageOf(window.location.href);
+        }
+    }
+
+    // ---- Season pass page: "blacked out on" a date, and sorting --------------------
+    // A date fades the resorts the chosen product is blacked out at that day (rows and
+    // map pins, via ctms:map-fade); sorting moves the rows out of their state groups.
+
+    function initPassTools() {
+        var table = document.querySelector('[data-pass-table]');
+        var dateInput = document.querySelector('[data-pass-date]');
+        var sortSelect = document.querySelector('[data-pass-sort]');
+        var summary = document.querySelector('[data-pass-date-summary]');
+        if (!table || !dateInput || !sortSelect) {
+            return;
+        }
+        var map = readJson('passBlackouts') || {};
+        var rows = Array.prototype.slice.call(table.querySelectorAll('tr[data-products]'));
+        var homes = rows.map(function (row) { return { row: row, parent: row.parentNode }; });
+        var sorted = null;
+
+        function product() {
+            return table.getAttribute('data-product');
+        }
+        function applyDate() {
+            var date = dateInput.value;
+            var ranges = map[product()] || {};
+            var out = [];
+            var shown = 0;
+            rows.forEach(function (row) {
+                var slug = row.getAttribute('data-slug');
+                var hit = !!date && (ranges[slug] || []).some(function (r) { return r[0] <= date && date <= r[1]; });
+                row.classList.toggle('is-blacked', hit);
+                row.querySelector('.pass-flag').hidden = !hit;
+                if (!row.hidden) {
+                    shown++;
+                    if (hit) {
+                        out.push(slug);
+                    }
+                }
+            });
+            if (summary) {
+                summary.hidden = !date;
+                if (date) {
+                    var d = new Date(date + 'T12:00:00');
+                    var label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+                    var name = table.getAttribute('data-pass-name');
+                    var current = document.querySelector('[data-pass-product="' + product() + '"]') || document.querySelector('[data-pass-select] option[value="' + product() + '"]');
+                    var productName = current ? current.textContent.replace(/\s*\(\d+\)$/, '') : name;
+                    summary.textContent = out.length
+                        ? label + ': the ' + productName + ' is blacked out at ' + out.length + ' of its ' + shown + ' resorts (faded below and on the map).'
+                        : label + ': no blackout dates on the ' + productName + ' at any of its ' + shown + ' resorts.';
+                }
+            }
+            document.dispatchEvent(new CustomEvent('ctms:map-fade', { detail: { slugs: out } }));
+        }
+        function applySort() {
+            var key = sortSelect.value;
+            table.classList.toggle('is-sorted', key !== 'state');
+            if (key === 'state') {
+                if (sorted) {
+                    homes.forEach(function (h) { h.parent.appendChild(h.row); });
+                    sorted.remove();
+                    sorted = null;
+                }
+                return;
+            }
+            if (!sorted) {
+                sorted = document.createElement('tbody');
+                sorted.className = 'pass-table__sorted';
+                table.appendChild(sorted);
+            }
+            var num = function (row, attr) { return parseFloat(row.getAttribute(attr)); };
+            rows.slice().sort(function (a, b) {
+                var byKey = key === 'yes'
+                    ? (num(b, 'data-yes') - num(a, 'data-yes')) || (num(b, 'data-snow') - num(a, 'data-snow'))
+                    : (num(b, 'data-snow') - num(a, 'data-snow')) || (num(b, 'data-yes') - num(a, 'data-yes'));
+                return byKey || a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+            }).forEach(function (row) { sorted.appendChild(row); });
+        }
+        dateInput.addEventListener('change', applyDate);
+        sortSelect.addEventListener('change', applySort);
+        document.addEventListener('ctms:pass-product', applyDate);
+        if (dateInput.value) {
+            applyDate();
+        }
+    }
+
     // ---- Early-season watch (/early-season): state filter --------------------------
 
+    // State chips combine (NY + VT); the choice lives in ?states=NY,VT so it can be
+    // shared. replaceState, not pushState: picking chips adds no back-button entries.
     function initSeasonWatch() {
-        var chips = document.querySelectorAll('.watch-filter [data-state]');
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.watch-filter [data-state]'));
         if (!chips.length) {
             return;
         }
+        var all = chips.filter(function (c) { return !c.getAttribute('data-state'); })[0];
+        var stateChips = chips.filter(function (c) { return c !== all; });
+        var known = stateChips.map(function (c) { return c.getAttribute('data-state'); });
+        var status = document.querySelector('[data-watch-count]');
+        var picked = (new URLSearchParams(window.location.search).get('states') || '').toUpperCase().split(',')
+            .filter(function (code, i, list) { return known.indexOf(code) !== -1 && list.indexOf(code) === i; });
+
+        function apply(updateUrl) {
+            stateChips.forEach(function (c) { c.setAttribute('aria-pressed', picked.indexOf(c.getAttribute('data-state')) !== -1 ? 'true' : 'false'); });
+            if (all) {
+                all.setAttribute('aria-pressed', picked.length ? 'false' : 'true');
+            }
+            var n = 0;
+            // States picked by hand (or in a shared ?states= link) show whatever the country switch says.
+            stateChips.forEach(function (c) { c.toggleAttribute('data-cc-keep', picked.indexOf(c.getAttribute('data-state')) !== -1); });
+            document.querySelectorAll('.watch-table tbody tr').forEach(function (row) {
+                var state = row.getAttribute('data-state');
+                row.hidden = picked.length > 0 && picked.indexOf(state) === -1;
+                row.toggleAttribute('data-cc-keep', picked.indexOf(state) !== -1);
+                var shown = !row.hidden && (picked.length > 0 || !country() || row.getAttribute('data-cc') === country());
+                if (shown) {
+                    row.querySelector('.watch-table__rank').textContent = ++n;
+                }
+            });
+            if (status) {
+                status.textContent = picked.length
+                    ? 'Showing ' + n + ' resort' + (n === 1 ? '' : 's') + ' in ' + picked.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'
+                    : '';
+            }
+            if (updateUrl && window.history.replaceState) {
+                var params = new URLSearchParams(window.location.search);
+                if (picked.length) {
+                    params.set('states', picked.join(','));
+                } else {
+                    params.delete('states');
+                }
+                var query = params.toString().replace(/%2C/g, ',');
+                window.history.replaceState(window.history.state, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+                shownPage = pageOf(window.location.href);
+            }
+        }
+
         chips.forEach(function (chip) {
             chip.addEventListener('click', function () {
-                var state = chip.getAttribute('data-state');
+                var code = chip.getAttribute('data-state');
+                if (!code) {
+                    picked = [];
+                } else if (picked.indexOf(code) === -1) {
+                    picked.push(code);
+                    picked.sort();
+                } else {
+                    picked.splice(picked.indexOf(code), 1);
+                }
+                apply(true);
+            });
+        });
+        if (picked.length || country()) {
+            apply(false);
+        }
+        document.addEventListener('ctms:country', function () { apply(false); });
+    }
+
+    // ---- Combine states (/resorts?states=NY,VT) ---------------------------------------
+    // The form would send states[]=NY&states[]=VT; a short comma list is nicer to share.
+    function initStatesPicker() {
+        document.querySelectorAll('[data-states-picker]').forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                var codes = Array.prototype.map.call(form.querySelectorAll('input[name="states[]"]:checked'), function (box) { return box.value; });
+                if (!codes.length) {
+                    return;
+                }
+                event.preventDefault();
+                window.location.href = form.getAttribute('action') + '?states=' + codes.join(',');
+            });
+        });
+    }
+
+    // ---- History timeline (/snowmaking-history): category filter ----------------------
+
+    function initHistoryFilter() {
+        var chips = document.querySelectorAll('.history-filter [data-category]');
+        if (!chips.length) {
+            return;
+        }
+        var items = document.querySelectorAll('.timeline__item');
+        var status = document.querySelector('[data-history-count]');
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                var category = chip.getAttribute('data-category');
                 chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-                var n = 0;
-                document.querySelectorAll('.watch-table tbody tr').forEach(function (row) {
-                    row.hidden = !!state && row.getAttribute('data-state') !== state;
-                    if (!row.hidden) {
-                        row.querySelector('.watch-table__rank').textContent = ++n;
-                    }
+                var shown = 0;
+                items.forEach(function (item) {
+                    item.hidden = !!category && item.getAttribute('data-category') !== category;
+                    shown += item.hidden ? 0 : 1;
                 });
+                // An era with nothing left to show hides too.
+                document.querySelectorAll('.history-era').forEach(function (era) {
+                    era.hidden = !era.querySelector('.timeline__item:not([hidden])');
+                });
+                if (status) {
+                    status.textContent = category ? 'Showing ' + shown + ' of ' + items.length + ' events' : 'Showing all ' + items.length + ' events';
+                }
             });
         });
     }
@@ -1523,6 +3796,11 @@
         var form = document.getElementById('comparePicker');
         if (!form) {
             return;
+        }
+        var compared = /[?&]r=([^&]+)/.exec(window.location.search);
+        var count = compared ? decodeURIComponent(compared[1]).split(',').filter(Boolean).length : 0;
+        if (count >= 2) {
+            track('compare_resorts', { resort_count: count });
         }
         form.addEventListener('change', function () {
             var slugs = [];
@@ -1619,7 +3897,10 @@
 
         form.addEventListener('change', update);
         document.getElementById('embedCopy').addEventListener('click', function () {
-            var done = function () { copied.textContent = 'Copied.'; };
+            var done = function () {
+                copied.textContent = 'Copied.';
+                track('embed_copy');
+            };
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(code.value).then(done, function () { code.select(); });
             } else {
@@ -1636,6 +3917,17 @@
         document.querySelectorAll('.units-toggle [data-units]').forEach(function (button) {
             button.addEventListener('click', function () { setUnits(button.getAttribute('data-units')); });
         });
+        syncCountryButtons();
+        document.querySelectorAll('[data-country-choice]').forEach(function (button) {
+            button.addEventListener('click', function () { setCountry(button.getAttribute('data-country-choice')); });
+        });
+        document.addEventListener('click', function (event) {
+            var all = event.target.closest && event.target.closest('[data-country-all]');
+            if (all) {
+                event.preventDefault();
+                setCountry('');
+            }
+        });
         initLookupForm();
         initSearch();
         initForecast();
@@ -1645,9 +3937,21 @@
         initMenu();
         initComparePicker();
         initMyResorts();
+        initMyHome();
+        initMeasure();
+        initPlanner();
         initTripPlanner();
         initSeasonWatch();
+        initHistoryFilter();
+        initStatesPicker();
         initInfoTips();
+        initPasses();
+        initPassProducts();
+        initPassTools();
+        initPassFinder();
+        initStripTips();
+        initCorrections();
+        initLostMap();
         initSnowBoard();
         initEmbedBuilder();
         initMap();

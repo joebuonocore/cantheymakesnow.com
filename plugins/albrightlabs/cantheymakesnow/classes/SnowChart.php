@@ -2,12 +2,12 @@
 
 /**
  * Geometry for the 72-hour snowfall chart: one column per 6-hour bucket,
- * growing up from zero. Shares bar drawing and night shading with
+ * growing up from zero. Shares bar drawing and the time scale with
  * ForecastChart. Pure: no framework dependencies.
  */
 class SnowChart extends ForecastChart
 {
-    const HEIGHT = 120;
+    const HEIGHT = 100;
     const PLOT_TOP = 16;
     const PLOT_BOTTOM = 96;
     const MIN_SCALE_IN = 2.0;
@@ -28,10 +28,6 @@ class SnowChart extends ForecastChart
         $barWidth = min(28, $slot - self::BAR_GAP);
 
         $bars = [];
-        $nights = [];
-        $days = [];
-        $sunCache = [];
-        $previousDay = null;
 
         foreach ($buckets as $i => $bucket) {
             $start = $bucket['start']->copy()->setTimezone($timeZone);
@@ -46,23 +42,6 @@ class SnowChart extends ForecastChart
                 'in' => $bucket['in'],
                 'label' => $start->format('D g A') . ' – ' . $end->format('g A'),
             ];
-
-            $mid = $bucket['start']->copy()->addHours(3);
-            if ($this->isNight($mid, $mid->copy()->setTimezone($timeZone), $lat, $lon, $sunCache)) {
-                $last = count($nights) - 1;
-                if ($last >= 0 && $nights[$last]['endIndex'] === $i - 1) {
-                    $nights[$last]['endIndex'] = $i;
-                    $nights[$last]['width'] = round(($i + 1) * $slot - $nights[$last]['x'], 2);
-                } else {
-                    $nights[] = ['x' => round($i * $slot, 2), 'width' => round($slot, 2), 'endIndex' => $i];
-                }
-            }
-
-            $day = $start->format('D');
-            if ($day !== $previousDay) {
-                $days[] = ['x' => round($i * $slot + 2, 2), 'label' => $i === 0 ? 'Now' : $day];
-                $previousDay = $day;
-            }
         }
 
         $peak = array_keys(array_column($buckets, 'in'), max(array_column($buckets, 'in')))[0];
@@ -79,8 +58,7 @@ class SnowChart extends ForecastChart
                 'in' => $buckets[$peak]['in'],
             ],
             'bars' => $bars,
-            'nights' => $nights,
-            'days' => $days,
+            'axis' => $this->timeAxis($buckets[0]['start'], end($buckets)['end'], $timeZone, $lat, $lon),
         ];
     }
 }

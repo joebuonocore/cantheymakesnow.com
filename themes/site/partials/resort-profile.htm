@@ -1,0 +1,173 @@
+description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiMap and Wikidata (opened, owner and operator, trails, lifts), links (official site, Skimap.org trail map history, Wikipedia), where they're from, and a folded-away 'Suggest a correction' form (Locations::onSuggestCorrection, site.js). Expects r (result.resort) with r.profile."
+==
+{% set p = r.profile %}
+{% set vertical = r.baseFt and r.summitFt and r.summitFt > r.baseFt ? r.summitFt - r.baseFt : null %}
+<section class="resort-about resort-profile" aria-labelledby="resortProfileTitle">
+    <h2 class="section-title" id="resortProfileTitle">About {{ r.name }}</h2>
+    {% if r.history %}
+        {# Our own short history, from the resort's Wikipedia article. #}
+        <p class="resort-history">{{ r.history.text }} <a href="{{ r.history.source }}" target="_blank" rel="noopener" class="resort-history__source">Wikipedia{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    {% endif %}
+
+    {# Always the same four blocks in the same places (trails | snowmaking, lifts | vertical), so the
+       section looks the same on every resort; a block we have nothing for says so in a line. #}
+    <div class="profile-blocks">
+    {% if p.trails and p.trails.byRating|length %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Trails by difficulty</h3>
+            {# One row per rating, the same on every resort and at any width (like "Trails open by difficulty"
+               under Lifts and trails): name, a bar against the biggest rating, then count and share. #}
+            {% set most = max(p.trails.byRating|map(b => b.n)) %}
+            <ul class="rating-open rating-rows" role="list">
+                {% for b in p.trails.byRating %}
+                    <li data-rating="{{ b.key }}">
+                        <span class="rating-open__name"><span class="rating-symbol" aria-hidden="true">{{ b.symbol }}</span>{{ b.label }}</span>
+                        <span class="rating-open__meter" aria-hidden="true"><span style="width: {{ (b.n / most * 100)|round(1) }}%;"></span></span>
+                        <span class="rating-open__n"><strong>{{ b.n }}</strong> · {{ b.share }}%</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Trails by difficulty</h3>
+            <p class="hub-empty">Not mapped in OpenStreetMap yet.</p>
+        </div>
+    {% endif %}
+
+    {% set sm = r.snowmakingFacts %}
+    {% if sm %}
+        {# Published snowmaking facts (R8, SnowmakingFacts): coverage as a meter, then acres, guns and water. #}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Snowmaking</h3>
+            {% if sm.none %}
+                {# The resort says it makes no snow at all. #}
+                <div class="sm-coverage">
+                    <span class="sm-coverage__value">None</span>
+                    <span class="sm-coverage__label">natural snow only</span>
+                </div>
+            {% elseif sm.pct is not null %}
+                <div class="sm-coverage">
+                    <span class="sm-coverage__value">{{ sm.pct }}%</span>
+                    <span class="sm-coverage__label">{{ sm.of ? 'of ' ~ sm.of ~ ' covered' : 'snowmaking coverage' }}</span>
+                </div>
+                <span class="open-meter sm-meter" role="img" aria-label="{{ sm.coverage }} with snowmaking"><span style="width: {{ min(sm.pct, 100) }}%;"></span></span>
+            {% elseif sm.acres %}
+                {# No percentage published: the acreage is the headline figure. #}
+                <div class="sm-coverage">
+                    <span class="sm-coverage__value">{{ sm.acres|number_format }}</span>
+                    <span class="sm-coverage__label">acres with snowmaking</span>
+                </div>
+            {% endif %}
+            {% if (sm.acres and sm.pct is not null) or sm.guns or sm.water %}
+                <ul class="hub-tile__list sm-facts">
+                    {% if sm.acres and sm.pct is not null %}<li><strong>{{ sm.acres|number_format }}</strong> acres covered</li>{% endif %}
+                    {% if sm.guns %}<li><strong>{{ sm.guns|number_format }}</strong> snow guns</li>{% endif %}
+                    {% if sm.water %}<li>Water source: <strong>{{ sm.water }}</strong></li>{% endif %}
+                </ul>
+            {% endif %}
+            {% if sm.note %}<p class="sm-note">{{ sm.note }}.</p>{% endif %}
+            <p class="resort-profile__source">Published by {% for src in sm.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.host }}</a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}{% if sm.asOf %} ({{ sm.asOf }}){% endif %}.</p>
+        </div>
+    {% else %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Snowmaking</h3>
+            <p class="hub-empty">{{ r.name }} doesn't publish its snowmaking figures (acres covered, snow guns), as far as we can find.</p>
+        </div>
+    {% endif %}
+
+    {% if p.lifts and p.lifts.byType|length %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Lifts</h3>
+            <ul class="lift-types">
+                {% for t in p.lifts.byType %}
+                    <li><svg class="lift-icon" viewBox="0 0 24 24" aria-hidden="true">{% if t.key == 'chair' %}{# Front on: the bench is as wide as its seats (single to eight-pack), with a divider between seats. #}{% set seats = t.seats ?? null %}{% set w = {1: 4, 2: 6.5, 3: 9, 4: 11.5, 6: 16.5, 8: 20}[seats] ?? 11.5 %}{% set x = 12 - w / 2 %}<path d="M2 6.5 22 3.5M12 5v5"/><rect x="{{ x }}" y="10" width="{{ w }}" height="6" rx="1.2"/>{% if seats and seats > 1 %}<path class="lift-icon__seats" d="{% for i in 1..(seats - 1) %}M{{ (x + w * i / seats)|round(2) }} 11.5v3{% endfor %}"/>{% endif %}{% elseif t.key == 'gondola' %}<path d="M2 5.5 22 2.5M12 4v4"/><rect x="6.5" y="8" width="11" height="12" rx="2.5"/><path d="M6.5 13h11"/>{% elseif t.key == 'tram' %}{# Two track ropes, a carriage and one big cabin with a row of windows. #}<path d="M2 4 22 1M2 6.6 22 3.6M8.5 5.3 15.5 4.3M12 4.8V8"/><rect x="3.5" y="8" width="17" height="12.5" rx="2"/><path d="M3.5 13h17M9.2 8v5M14.8 8v5"/>{% elseif t.key == 'funicular' %}{# A car on a sloped track. #}<path d="M2 21.5 22 11.5"/><path d="M5.2 17.6 16.8 11.8 19 16.2 7.4 22Z"/><path d="M8.6 15.9 10 18.6M12.6 13.9 14 16.6"/>{% elseif t.key == 'surface' %}<path d="M2 5.5 22 2.5M12 4v12M8 16h8"/>{% elseif t.key == 'platter' %}<path d="M2 5.5 22 2.5M12 4v11"/><circle cx="12" cy="17.6" r="2.6"/>{% elseif t.key == 'jbar' %}<path d="M2 5.5 22 2.5M12 4v11a3.5 3.5 0 0 1-3.5 3.5H8"/>{% elseif t.key == 'rope' %}<path d="M5 17.2 19 10.2M6 21.2 20 14.2"/><circle cx="5" cy="19.2" r="2"/><circle cx="19" cy="12.2" r="2"/>{% elseif t.key == 'carpet' %}<path d="M3.5 18.2 20.5 12.2a1.9 1.9 0 0 1 1.2 3.6L4.7 21.8a1.9 1.9 0 0 1-1.2-3.6Z"/><circle cx="12.4" cy="4.6" r="1.7"/><path d="M12.5 6.6 12.8 12.4M10.4 9.3 14.6 8.4"/>{% else %}<path d="M2 5.5 22 2.5"/><circle cx="12" cy="12" r="4"/>{% endif %}</svg><strong>{{ t.n }}</strong> <div class="lift-types__text">{{ t.label }}{% if t.bubbles ?? 0 %} <span class="lift-types__note">({{ t.bubbles == t.n ? (t.n == 1 ? 'with a bubble' : 'all with bubbles') : (t.bubbles == 1 ? '1 with a bubble' : t.bubbles ~ ' with bubbles') }})</span>{% endif %}
+                        {# The lifts' names as mapped (the terrain map's labels): the first 4, the rest a tap away. #}
+                        {% set names = (t.names ?? [])|merge((t.unnamed ?? 0) and (t.names ?? [])|length ? [t.unnamed ~ ' unnamed'] : []) %}
+                        {# Each "·" is joined to the name before it by a no-break space, so a line never starts with one. #}
+                        {% if names|length %}<span class="lift-types__names">{% for n in names|slice(0, 4) %}<span>{{ n }}</span>{% if not loop.last %}&nbsp;· {% endif %}{% endfor %}{% if names|length > 4 %}<span class="lift-types__extra" id="liftNames{{ loop.index }}" hidden>{% for n in names|slice(4) %}&nbsp;· <span>{{ n }}</span>{% endfor %}</span> <button type="button" class="lift-types__more" aria-expanded="false" aria-controls="liftNames{{ loop.index }}" data-more-names>+ {{ names|length - 4 }} more</button>{% endif %}</span>{% endif %}
+                    </div></li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Lifts</h3>
+            <p class="hub-empty">Not mapped in OpenStreetMap yet.</p>
+        </div>
+    {% endif %}
+    {% if vertical %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Vertical</h3>
+            {# A mountain drawn to the base and summit, with the drop between them marked. It fills the
+               column at the same proportions; the labels are text at their usual size on top of it. #}
+            <div class="vertical-figure" role="img" aria-label="Summit {{ r.summitFt|number_format }} ft, base {{ r.baseFt|number_format }} ft: {{ vertical|number_format }} ft of vertical">
+                <svg viewBox="0 0 240 104" aria-hidden="true">
+                    <path class="vertical-figure__ground" d="M0 92 L38 74 L62 80 L104 16 L128 40 L146 30 L176 92 Z"/>
+                    <path class="vertical-figure__level" d="M104 16 H200 M176 92 H200"/>
+                    <path class="vertical-figure__drop" d="M196 20 V88 M192 20 H200 M192 88 H200"/>
+                </svg>
+                <span class="vertical-figure__summit">{{ r.summitFt|number_format }} ft</span>
+                <span class="vertical-figure__value">{{ vertical|number_format }} ft</span>
+                <span class="vertical-figure__base">Base {{ r.baseFt|number_format }} ft</span>
+            </div>
+        </div>
+    {% else %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Vertical</h3>
+            <p class="hub-empty">{{ r.summitFt and not r.baseFt ? 'Summit ' ~ r.summitFt|number_format ~ ' ft; the base elevation isn\'t published.' : (r.baseFt and not r.summitFt ? 'Base ' ~ r.baseFt|number_format ~ ' ft; the summit elevation isn\'t published.' : 'The base and summit elevations aren\'t published.') }}</p>
+        </div>
+    {% endif %}
+    </div>
+
+    {% set lh = r.liftHistory %}
+    {% if lh %}
+        {# Lifts by the year they were built (R9a, LiftHistory), newest first; the first 10, then the rest folded away. #}
+        {% set opened = p.facts|filter(f => f[0] == 'Opened')|first %}
+        <div class="hub-block lift-history">
+            <h3 class="hub-subtitle">Lifts through the years</h3>
+            <p class="lift-history__summary">
+                {% if opened %}Opened in {{ opened[1] }}. {% endif %}Newest lift: <strong>{{ lh.newest.name }}</strong> ({{ lh.newest.year }}). Oldest still running: <strong>{{ lh.oldest.name }}</strong> ({{ lh.oldest.year }}).
+            </p>
+            {# Two columns read down the left first; the left is never the shorter (LiftHistory::columns). #}
+            {% for cols in [lh.shown, lh.more] %}
+                {% if cols[0]|length %}
+                    {% if not loop.first %}<details class="lift-history__more"><summary>All {{ lh.lifts|length }} lifts</summary>{% endif %}
+                    <div class="lift-history__cols">
+                        {% for col in cols %}
+                            {% if col|length %}
+                                <ul class="lift-history__list">
+                                    {% for l in col %}
+                                        <li><span class="lift-history__year">{{ l.year }}</span><span class="lift-history__name">{{ l.name }}{% if l.type %} <small>{{ l.type }}</small>{% endif %}{% if l.replaced %}<span class="lift-history__replaced">Replaced {{ l.replaced }}</span>{% endif %}</span></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% if not loop.first %}</details>{% endif %}
+                {% endif %}
+            {% endfor %}
+            <p class="resort-profile__source">Years built from the lift table in <a href="{{ lh.source }}" target="_blank" rel="noopener">its Wikipedia article</a>.</p>
+        </div>
+    {% endif %}
+    {% if p.sources %}<p class="resort-profile__source">From {{ p.sources }}{% if p.checked %}, checked {{ p.checked|date('M j, Y') }}{% endif %}. Trail and lift counts are as mapped in OpenStreetMap, so they can be off.</p>{% endif %}
+    <details class="resort-correction">
+        <summary>Suggest a correction</summary>
+        <form class="correction-form" data-resort="{{ r.slug }}" novalidate>
+            <label>What's wrong?
+                <select name="field" class="form-select form-select-sm">
+                    {% for key, label in {opened: 'Year opened', owner: 'Owner or operator', trails: 'Trails', lifts: 'Lifts', links: 'Website or links', map: 'Terrain map', status: 'Lift and trail status', other: 'Something else'} %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                </select>
+            </label>
+            <label>The correction
+                <textarea name="message" class="form-control" rows="3" maxlength="1000" required></textarea>
+            </label>
+            <label>Your email, if we may reply (optional)
+                <input type="email" name="email" class="form-control" autocomplete="email">
+            </label>
+            <span class="correction-form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
+            <button type="submit" class="btn btn-sm btn-primary">Send</button>
+            <p class="correction-form__message" role="status" hidden></p>
+        </form>
+    </details>
+</section>

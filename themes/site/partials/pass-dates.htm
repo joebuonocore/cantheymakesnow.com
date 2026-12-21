@@ -1,0 +1,3 @@
+description = "A product's blackout dates still to come at one resort (Passes::describe → access.upcoming): each range or run of weekends kept on one line, the next one in bold, or 'None' / 'None left this season'. Expects a (the access entry)."
+==
+{% if a.upcoming|length %}<span class="pass-dates">{% for c in a.upcoming %}<span class="pass-date{{ c.next ? ' is-next' }}">{{ c.main }}{% if c.extra %} <span class="pass-date__plus">{{ c.extra }}</span>{% endif %}{% if c.now %} (now){% endif %}</span>{{ not loop.last ? ' ' }}{% endfor %}</span>{% elseif a.hadBlackouts %}<span class="pass-none">None left this season</span>{% else %}<span class="pass-none">None</span>{% endif %}

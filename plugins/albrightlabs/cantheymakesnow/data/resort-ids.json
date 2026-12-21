@@ -1,0 +1,450 @@
+{
+    "the-summit-at-snoqualmie": {
+        "openskimap": "bd78d22761819b620dbaca7bdbdafc9205b08a32",
+        "status": {
+            "source": "boyne",
+            "id": "ss"
+        }
+    },
+    "arapahoe-basin": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 93
+        }
+    },
+    "aspen-highlands": {
+        "status": {
+            "source": "aspen",
+            "id": "AspenHighlands"
+        }
+    },
+    "aspen-mountain": {
+        "status": {
+            "source": "aspen",
+            "id": "AspenMountain"
+        }
+    },
+    "big-bear-mountain-resort": {
+        "status": {
+            "source": "mtnpowder",
+            "id": [
+                57,
+                58
+            ]
+        }
+    },
+    "big-sky-resort": {
+        "status": {
+            "source": "boyne",
+            "id": "bs"
+        }
+    },
+    "blue-mountain-ontario": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 3
+        }
+    },
+    "boreal-mountain": {
+        "status": {
+            "source": "powdr",
+            "id": "api.rideboreal.com"
+        }
+    },
+    "boyne-mountain": {
+        "status": {
+            "source": "boyne",
+            "id": "bm"
+        }
+    },
+    "brighton": {
+        "status": {
+            "source": "boyne",
+            "id": "br"
+        }
+    },
+    "buttermilk": {
+        "status": {
+            "source": "aspen",
+            "id": "Buttermilk"
+        }
+    },
+    "copper-mountain": {
+        "status": {
+            "source": "powdr",
+            "id": "api.coppercolorado.com"
+        }
+    },
+    "crystal-mountain-wa": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 80
+        }
+    },
+    "cypress-mountain": {
+        "status": {
+            "source": "boyne",
+            "id": "cy"
+        }
+    },
+    "deer-valley": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 49
+        }
+    },
+    "eldora-mountain": {
+        "status": {
+            "source": "powdr",
+            "id": "api.eldora.com"
+        }
+    },
+    "june-mountain": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 59
+        }
+    },
+    "loon-mountain": {
+        "status": {
+            "source": "boyne",
+            "id": "lm"
+        }
+    },
+    "mammoth-mountain": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 60
+        }
+    },
+    "mont-tremblant": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 4
+        }
+    },
+    "mt-bachelor": {
+        "status": {
+            "source": "powdr",
+            "id": "api.mtbachelor.com"
+        }
+    },
+    "palisades-tahoe": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 61
+        }
+    },
+    "schweitzer": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 168
+        }
+    },
+    "shawnee-peak": {
+        "status": {
+            "source": "boyne",
+            "id": "pm"
+        }
+    },
+    "snow-valley": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 173
+        }
+    },
+    "snowbird": {
+        "status": {
+            "source": "powdr",
+            "id": "api.snowbird.com"
+        }
+    },
+    "snowmass": {
+        "status": {
+            "source": "aspen",
+            "id": "Snowmass"
+        }
+    },
+    "snowshoe-mountain": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 2
+        }
+    },
+    "solitude": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 65
+        }
+    },
+    "steamboat": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 6
+        }
+    },
+    "stratton-mountain": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 1
+        }
+    },
+    "sugarbush-resort": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 70
+        }
+    },
+    "sugarloaf": {
+        "status": {
+            "source": "boyne",
+            "id": "sl"
+        }
+    },
+    "sunday-river": {
+        "status": {
+            "source": "boyne",
+            "id": "sr"
+        }
+    },
+    "the-highlands": {
+        "status": {
+            "source": "boyne",
+            "id": "th"
+        }
+    },
+    "winter-park-resort": {
+        "status": {
+            "source": "mtnpowder",
+            "id": 5
+        }
+    },
+    "jackson-hole": {
+        "status": {
+            "source": "jackson",
+            "id": "https://www.jacksonhole.com/api/all.json"
+        }
+    },
+    "bolton-valley": {
+        "status": {
+            "source": "propsnow",
+            "id": "https://www.boltonvalley.com/wp-admin/admin-ajax.php?action=get_prop_conditions"
+        }
+    },
+    "shawnee-mountain": {
+        "status": {
+            "source": "shawnee",
+            "id": "https://www.shawneemt.com/wp-json/shawnee-widget/v1/weather/"
+        }
+    },
+    "king-pine": {
+        "status": {
+            "source": "resorts-interactive",
+            "id": "https://vicomap-cdn.resorts-interactive.com/api/details/821"
+        }
+    },
+    "alta": {
+        "status": {
+            "source": "alta",
+            "id": "https://www.alta.com/lift-terrain-status"
+        }
+    },
+    "bogus-basin": {
+        "status": {
+            "source": "bogus",
+            "id": "https://bogusbasin.org/your-mountain/trails-grooming/"
+        }
+    },
+    "killington-resort": {
+        "status": {
+            "source": "killington",
+            "id": "https://killington.com/lifts-and-trails-status"
+        }
+    },
+    "red-mountain-resort": {
+        "status": {
+            "source": "red",
+            "id": "https://api.redresort.com/report/full"
+        }
+    },
+    "whistler-blackcomb": {
+        "status": {
+            "source": "whistler",
+            "id": "https://secure.whistlerblackcomb.com/ls/lifts.aspx"
+        }
+    },
+    "bridger-bowl": {
+        "status": {
+            "source": "bridger",
+            "id": "https://api.bridgerbowl.com/graphql"
+        }
+    },
+    "angel-fire": {
+        "status": {
+            "source": "liftie",
+            "id": "angel-fire"
+        }
+    },
+    "berkshire-east": {
+        "status": {
+            "source": "liftie",
+            "id": "berkshire-east"
+        }
+    },
+    "big-white": {
+        "status": {
+            "source": "liftie",
+            "id": "big-white"
+        }
+    },
+    "bretton-woods": {
+        "status": {
+            "source": "liftie",
+            "id": "bretton-woods"
+        }
+    },
+    "brian-head": {
+        "status": {
+            "source": "liftie",
+            "id": "brian-head"
+        }
+    },
+    "cannon-mountain": {
+        "status": {
+            "source": "liftie",
+            "id": "cannon-mountain"
+        }
+    },
+    "cataloochee-ski-area": {
+        "status": {
+            "source": "liftie",
+            "id": "cataloochee-ski-area"
+        }
+    },
+    "cranmore-mountain": {
+        "status": {
+            "source": "liftie",
+            "id": "cranmore-mountain"
+        }
+    },
+    "grand-targhee": {
+        "status": {
+            "source": "liftie",
+            "id": "grand-targhee"
+        }
+    },
+    "granite-peak": {
+        "status": {
+            "source": "liftie",
+            "id": "granite-peak"
+        }
+    },
+    "greek-peak": {
+        "status": {
+            "source": "liftie",
+            "id": "greek-peak"
+        }
+    },
+    "grouse-mountain": {
+        "status": {
+            "source": "liftie",
+            "id": "grouse-mountain"
+        }
+    },
+    "hoodoo": {
+        "status": {
+            "source": "liftie",
+            "id": "hoodoo"
+        }
+    },
+    "loveland-ski-area": {
+        "status": {
+            "source": "liftie",
+            "id": "loveland-ski-area"
+        }
+    },
+    "mad-river-glen": {
+        "status": {
+            "source": "liftie",
+            "id": "mad-river-glen"
+        }
+    },
+    "mission-ridge": {
+        "status": {
+            "source": "liftie",
+            "id": "mission-ridge"
+        }
+    },
+    "monarch-mountain": {
+        "status": {
+            "source": "liftie",
+            "id": "monarch-mountain"
+        }
+    },
+    "mountain-high": {
+        "status": {
+            "source": "liftie",
+            "id": "mountain-high"
+        }
+    },
+    "mt-rose": {
+        "status": {
+            "source": "liftie",
+            "id": "mt-rose"
+        }
+    },
+    "powderhorn-mountain-resort": {
+        "status": {
+            "source": "liftie",
+            "id": "powderhorn-mountain-resort"
+        }
+    },
+    "red-lodge-mountain": {
+        "status": {
+            "source": "liftie",
+            "id": "red-lodge-mountain"
+        }
+    },
+    "sasquatch-mountain-resort": {
+        "status": {
+            "source": "liftie",
+            "id": "sasquatch-mountain-resort"
+        }
+    },
+    "sierra-at-tahoe": {
+        "status": {
+            "source": "liftie",
+            "id": "sierra-at-tahoe"
+        }
+    },
+    "smugglers-notch-resort": {
+        "status": {
+            "source": "liftie",
+            "id": "smugglers-notch-resort"
+        }
+    },
+    "sugar-bowl": {
+        "status": {
+            "source": "liftie",
+            "id": "sugar-bowl"
+        }
+    },
+    "sun-valley": {
+        "status": {
+            "source": "liftie",
+            "id": "sun-valley"
+        }
+    },
+    "swain": {
+        "status": {
+            "source": "liftie",
+            "id": "swain"
+        }
+    },
+    "telluride": {
+        "status": {
+            "source": "liftie",
+            "id": "telluride"
+        }
+    }
+}

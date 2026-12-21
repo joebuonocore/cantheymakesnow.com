@@ -19,15 +19,16 @@ class StateSlugTest extends TestCase
         $this->assertSame('NY', Resort::stateCodeForSlug('new-york'));
         $this->assertSame('WV', Resort::stateCodeForSlug('west-virginia'));
         $this->assertNull(Resort::stateCodeForSlug('killington-resort'));
-        foreach (array_keys(Resort::STATE_NAMES) as $code) {
+        foreach (array_keys(Resort::SUBDIVISION_NAMES) as $code) {
             $this->assertSame($code, Resort::stateCodeForSlug(Resort::stateSlug($code)));
         }
     }
 
     public function testNoSeededResortUsesAStateSlug()
     {
-        $slugs = array_column(json_decode(file_get_contents(__DIR__ . '/../../updates/seeds/resorts.json'), true), 'slug');
-        $states = array_map([Resort::class, 'stateSlug'], array_keys(Resort::STATE_NAMES));
+        $slugs = array_column(array_merge(...array_map(fn ($f) => json_decode(file_get_contents($f), true), glob(__DIR__ . '/../../updates/seeds/resorts*.json'))), 'slug');
+        $states = array_map([Resort::class, 'stateSlug'], array_keys(Resort::SUBDIVISION_NAMES));
+        $this->assertSame(count($slugs), count(array_unique($slugs)), 'No slug is used twice across the seed files');
 
         $this->assertNotEmpty($slugs);
         $this->assertSame([], array_values(array_intersect($slugs, $states)));

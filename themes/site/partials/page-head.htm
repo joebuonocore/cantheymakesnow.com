@@ -1,0 +1,51 @@
+description = "Title and introduction for the pages with a search (forecast boards, state pages, Will it snow?, the directory), shown beside the search on desktop. Pass board; state pages expect statePage. Hidden while a result is showing."
+==
+<div class="page-head">
+    {% if board == 'snow' %}
+        <h1 class="page-title">Best snow conditions right now: where it's snowing</h1>
+        <p>New snow at US and Canadian ski resorts over the next three days, from NOAA's forecast (Open-Meteo's in Canada).</p>
+        {# One summary per country-switch choice (data-scope). #}
+        {% for scope in [{key: 'both', codes: null, label: null}, {key: 'us', codes: Locations.countryCodes('US'), label: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), label: 'Canadian'}] %}
+            {% set summary = Locations.boardSummary(scope.codes, scope.label) %}
+            {% if summary %}<p class="page-head__summary" data-scope="{{ scope.key }}">{{ summary }}</p>{% endif %}
+        {% endfor %}
+        {% partial 'board-switch' current='snow' %}
+        {% partial 'region-links' %}
+    {% elseif board == 'snowmaking' %}
+        <h1 class="page-title">Where can they make snow?</h1>
+        <p>US and Canadian ski resorts ranked by how many of the next 48 hours are cold and dry enough to make snow (wet-bulb below {{ (-2)|temp|raw }}) at the base or the summit, from NOAA's hourly forecast (Open-Meteo's in Canada). "Great" hours are below {{ (-4)|temp|raw }}. <a href="{{ 'snowmaking-guide'|page }}">Why wet-bulb?</a></p>
+        <p>Looking for fresh snow instead? See the <a href="{{ 'snow-forecast'|page }}">best snow conditions for skiing right now</a>.</p>
+        {% partial 'board-switch' current='snowmaking' %}
+        {% partial 'region-links' %}
+    {% elseif board == 'state' %}
+        <h1 class="page-title">{{ statePage.label }} ski resorts: snow and snowmaking forecast</h1>
+        <p>Live from {{ statePage.sourceName ?? 'NOAA' }}'s hourly forecast for {{ statePage.count == 1 ? 'the resort' : 'all ' ~ statePage.count ~ ' resorts' }} we track in {{ statePage.where }}, at the base and the summit.</p>
+        {% set summary = Locations.boardSummary(statePage.codes, statePage.region ? statePage.label : null) %}
+        {% if summary %}<p class="page-head__summary">{{ summary }}</p>{% endif %}
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="{{ 'resorts'|page }}">Ski resorts</a> <span aria-hidden="true">›</span>
+            {% if statePage.region %}
+                {{ statePage.name }}
+            {% elseif statePage.multi %}
+                {% for state in statePage.states %}<a href="{{ state.url }}">{{ state.name }}</a>{{ loop.last ? '' : (loop.revindex == 2 ? ' and ' : ', ') }}{% endfor %}
+            {% else %}
+                {% if statePage.parent %}<a href="{{ statePage.parent.url }}">{{ statePage.parent.name }}</a> <span aria-hidden="true">›</span>{% endif %}
+                {{ statePage.name }}
+            {% endif %}
+        </nav>
+        {% if statePage.multi and not statePage.region %}{% partial 'states-picker' picked=statePage.codes %}{% endif %}
+    {% elseif board == 'willsnow' %}
+        <h1 class="page-title">Will it snow in your town?</h1>
+        <p>Search for any US or Canadian town, or use your location. You'll get a straight answer from NOAA's forecast (Open-Meteo's in Canada): <strong>YES</strong> when at least a tenth of an inch is forecast in the next 3 days (with how much and when), <strong>MAYBE</strong> when only the 7-day outlook mentions snow, and <strong>NO</strong> otherwise.</p>
+        <p>Try
+            {% for town in ['Denver, CO', 'Salt Lake City, UT', 'Minneapolis, MN', 'Buffalo, NY', 'Boston, MA', 'Seattle, WA'] %}
+                <a href="{{ 'will-it-snow'|page }}?{{ {address: town}|url_encode }}" rel="nofollow">{{ town }}</a>{{ not loop.last ? ' ·' }}
+            {% endfor %}
+        </p>
+        <p>Skiing or snowboarding? See <a href="{{ 'snow-forecast'|page }}">where it's snowing</a> and <a href="{{ 'snowmaking-forecast'|page }}">where they can make snow</a> at US and Canadian ski resorts.</p>
+    {% elseif board == 'directory' %}
+        <h1 class="page-title">Can they make snow? Ski resorts by state</h1>
+        <p>Each resort has its own page with a live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook, all from NOAA's hourly forecast (Open-Meteo's in Canada).</p>
+        <p>Looking for fresh snow instead? See the <a href="{{ 'snow-forecast'|page }}">best snow conditions for skiing right now</a>.</p>
+    {% endif %}
+</div>

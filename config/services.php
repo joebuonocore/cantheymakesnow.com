@@ -14,6 +14,21 @@ return [
     |
     */
 
+    // Read through config(), never env(), outside this file: env() is empty once config is cached.
+    'google_maps' => [
+        'server_key' => env('GOOGLE_MAPS_SERVER_KEY') ?: env('GOOGLE_MAPS_API_KEY'),
+        // The browser key is public (it's in every page), so it never falls back to another key.
+        'browser_key' => env('GOOGLE_MAPS_BROWSER_KEY'),
+        'map_id' => env('GOOGLE_MAPS_MAP_ID') ?: 'DEMO_MAP_ID',
+    ],
+
+    'ctms' => [
+        'client_ip_header' => env('CLIENT_IP_HEADER'),
+        'og_font_path' => env('OG_FONT_PATH'),
+        // Where the weekly pass check (ctms:check-passes) emails changes.
+        'admin_email' => env('CTMS_ADMIN_EMAIL'),
+    ],
+
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),

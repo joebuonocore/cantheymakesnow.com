@@ -3,22 +3,29 @@ layout = "default"
 title = "Early-season snowmaking watch"
 description = "Resorts ranked by snowmaking hours so far this season (hourly log) plus the next 7 days (stored outlook), with state filter chips (SeasonHistory::watch). No opening-date claims."
 meta_title = "Early-Season Snowmaking Watch: Which Ski Resorts Can Make the Most Snow? | Can They Make Snow?"
-meta_description = "Which US ski resorts have had the most snowmaking weather so far this season, and how much more is coming in the next 7 days? A live early-season ranking from NOAA's hourly forecasts."
+meta_description = "Which US and Canadian ski resorts have had the most snowmaking weather so far this season, and how much more is coming in the next 7 days? A live early-season ranking from NOAA's hourly forecasts (Open-Meteo's in Canada)."
 
 [Locations]
 ==
 {% set rows = Locations.seasonWatch() %}
+{# Chips: US states A–Z, then Canadian provinces after a label (the country switch hides the other country's). #}
+{% set caCodes = Locations.countryCodes('CA') %}
 {% set states = Locations.resortsByState()|map(g => g.code)|sort %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page watch-page">
-            <h1 class="wide-page__title">Early-season snowmaking watch {% partial 'info-tip' label='About the season data' %}</h1>
+            {# The tip sits beside the heading, not in it (headings hold text only). #}
+            <div class="heading-tip"><h1 class="page-title">Early-season snowmaking watch</h1>{% partial 'info-tip' label='About the season data' %}</div>
             <p class="prose">Resorts need cold, dry hours to build a base before natural snow arrives. This ranks every resort by how many hours it has been cold enough to make snow (wet-bulb below {{ (-2)|temp|raw }} at the base or summit) so far this season, plus how many more are forecast for the next 7 days. It says nothing about when a resort will open: that depends on water, crews and how much terrain they cover.</p>
 
-            <div class="watch-filter" role="group" aria-label="Show resorts in">
+            {% partial 'country-note' %}
+            <div class="watch-filter" role="group" aria-label="Show resorts in these states (pick one or more)">
                 <button type="button" class="saved__chip" data-state="" aria-pressed="true">All states</button>
-                {% for code in states %}<button type="button" class="saved__chip" data-state="{{ code }}" aria-pressed="false">{{ code }}</button>{% endfor %}
+                {% for code in states %}{% if code not in caCodes %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="us" aria-pressed="false">{{ code }}</button>{% endif %}{% endfor %}
+                {% set provinces = states|filter(c => c in caCodes) %}
+                {% if provinces|length %}<span class="directory__country" data-cc="ca">Canada:</span>{% for code in provinces %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="ca" aria-pressed="false">{{ code }}</button>{% endfor %}{% endif %}
             </div>
+            <p class="snow-board__meta" data-watch-count aria-live="polite"></p>
 
             <div class="state-table__scroll">
                 <table class="state-table watch-table">
@@ -27,7 +34,7 @@ meta_description = "Which US ski resorts have had the most snowmaking weather so
                     </thead>
                     <tbody>
                         {% for r in rows %}
-                            <tr data-state="{{ r.state }}">
+                            <tr data-state="{{ r.state }}" data-cc="{{ r.state in caCodes ? 'ca' : 'us' }}">
                                 <td class="watch-table__rank">{{ loop.index }}</td>
                                 <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state }}</span></th>
                                 <td>{{ r.soFar }} h{% if r.greatSoFar %} <span class="compare-table__note">({{ r.greatSoFar }} great)</span>{% endif %}</td>
@@ -38,7 +45,7 @@ meta_description = "Which US ski resorts have had the most snowmaking weather so
                     </tbody>
                 </table>
             </div>
-            <p class="snow-board__meta">"So far" counts hours since we started our hourly log on November 10, 2026, using NOAA's closest-to-real-time forecast for each hour; the next 7 days come from NOAA's forecast. See <a href="{{ 'how-it-works'|page }}">how it works</a>.</p>
+            <p class="snow-board__meta">"So far" counts hours since we started our hourly log on November 10, 2026, using NOAA's closest-to-real-time forecast for each hour; the next 7 days come from NOAA's forecast. See <a href="{{ 'how-it-works'|page }}">how it works</a>, and the <a href="{{ 'season'|page }}">season page</a> for daily totals and leaderboards.</p>
         </div>
     </section>
 

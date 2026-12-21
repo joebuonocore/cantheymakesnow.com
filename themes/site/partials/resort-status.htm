@@ -1,0 +1,63 @@
+description = "Resort page: live lift and trail status (R5, LiftStatus via ctms:refresh-status): open counts, when reported, whether stale, the season's opening day when known, and the full lists folded away. Expects s (result.resort.status) and r (result.resort)."
+==
+<section class="resort-about resort-status" id="lifts" aria-labelledby="resortStatusTitle">
+    <h2 class="section-title" id="resortStatusTitle">Lifts and trails <span>{{ s.reported ? 'reported' : 'checked' }} {{ s.at }}</span></h2>
+    <div class="hub-tiles">
+        <div class="hub-tile">
+            <span class="hub-tile__label">Lifts open</span>
+            <span class="hub-tile__value">{{ s.liftsOpen }} <small>of {{ s.liftsTotal }}</small></span>
+            <span class="open-meter" role="img" aria-label="{{ s.liftsOpen }} of {{ s.liftsTotal }} lifts open"><span style="width: {{ s.liftShare }}%;"></span></span>
+        </div>
+        {% if not s.trailsTotal %}
+            {# Lifts-only feeds: the lifts running now beside the count, rather than an empty row. #}
+            {% set running = s.lifts|filter(l => l.s == 'open')|map(l => l.n) %}
+            <div class="hub-tile hub-tile--wide status-running">
+                <span class="hub-tile__label">Running now</span>
+                <span class="status-running__names">{{ running|length ? running|join(' · ') : 'No lifts are running right now.' }}</span>
+            </div>
+        {% endif %}
+        {% if s.trailsTotal %}
+            <div class="hub-tile">
+                <span class="hub-tile__label">Trails open</span>
+                <span class="hub-tile__value">{{ s.trailsOpen }} <small>of {{ s.trailsTotal }}</small></span>
+                <span class="open-meter" role="img" aria-label="{{ s.trailsOpen }} of {{ s.trailsTotal }} trails open"><span style="width: {{ s.trailShare }}%;"></span></span>
+            </div>
+        {% endif %}
+        {% if s.byRating|length %}
+            <div class="hub-tile hub-tile--wide">
+                <span class="hub-tile__label">Trails open by difficulty</span>
+                <ul class="rating-open">
+                    {% for b in s.byRating %}
+                        <li data-rating="{{ b.key }}">
+                            <span class="rating-open__name"><span class="rating-symbol" aria-hidden="true">{{ b.symbol }}</span>{{ b.label }}</span>
+                            <span class="rating-open__meter" aria-hidden="true"><span style="width: {{ b.share }}%;"></span></span>
+                            <span class="rating-open__n"><strong>{{ b.open }}</strong> of {{ b.total }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+    {% if s.stale %}<p class="resort-status__stale">This report is more than a few hours old, so it may be out of date. Check {{ r.name }}'s own site before you go.</p>{% endif %}
+    {% if s.openedOn %}<p class="resort-status__opened">Opened for the season on {{ s.openedOn }}.</p>{% endif %}
+    <details class="resort-status__lists">
+        <summary>Every lift{{ s.trailsTotal ? ' and trail' }}</summary>
+        <div class="resort-status__cols">
+            <div>
+                <h3>Lifts</h3>
+                <ul class="status-list">
+                    {% for l in s.lifts %}<li data-status="{{ l.s }}"><span class="status-dot" aria-hidden="true"></span>{{ l.n }}<span class="visually-hidden"> ({{ l.s == 'season' ? 'closed for the season' : l.s }})</span>{% if l.s != 'open' and l.s != 'closed' %} <small>{{ l.s == 'season' ? 'closed for the season' : (l.s == 'hold' ? 'on hold' : 'scheduled') }}</small>{% endif %}</li>{% endfor %}
+                </ul>
+            </div>
+            {% if s.trailsTotal %}
+            <div>
+                <h3>Trails</h3>
+                <ul class="status-list">
+                    {% for t in s.trails %}<li data-status="{{ t.s }}"><span class="status-dot" aria-hidden="true"></span>{% if t.d %}<span class="rating-symbol" data-rating="{{ t.d }}" title="{{ {easy: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', expert: 'Expert', freeride: 'Freeride', park: 'Terrain park'}[t.d] }}">{{ {easy: '●', intermediate: '■', advanced: '◆', expert: '◆◆', freeride: '▲', park: '▬'}[t.d] }}</span>{% endif %}{{ t.n }}<span class="visually-hidden"> ({{ t.s == 'season' ? 'closed for the season' : t.s }})</span></li>{% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+    </details>
+    <p class="resort-profile__source">From {{ r.name }}'s own {{ s.source }}. Lifts usually show closed overnight and before the morning report.</p>
+</section>

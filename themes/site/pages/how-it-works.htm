@@ -5,6 +5,18 @@ description = "How the site works, start to finish: the snowmaking science, the 
 meta_title = "How It Works: Wet-Bulb Science, NOAA Data and the Code | Can They Make Snow?"
 meta_description = "Exactly how Can They Make Snow? works: why snowmaking depends on the wet-bulb temperature, the formula we use, where NOAA's forecasts come from, how base and summit are checked, and how the site is built."
 ==
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'AboutPage', 'name': 'How Can They Make Snow? works', 'url': 'https://cantheymakesnow.com/how-it-works', 'publisher': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' } },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'How it works', 'item': 'https://cantheymakesnow.com/how-it-works' }
+        ] }
+    ]
+}|jsonScript|raw }}</script>
+{% endput %}
 {% set sections = [
     ['short', 'The short version'],
     ['science', 'The science of snowmaking'],
@@ -22,7 +34,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page how-page">
-            <h1 class="wide-page__title">How it works</h1>
+            <h1 class="page-title">How it works</h1>
 
             <div class="how-layout">
                 <nav class="how-toc" aria-labelledby="howTocTitle">
@@ -35,13 +47,12 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                 <div class="prose how-body">
                     <section id="short">
                         <h2>The short version</h2>
-                        <p>For any US ski resort or town, we take the National Weather Service's hourly forecast, work out the <strong>wet-bulb temperature</strong> for every hour, and check it against the point where snow guns can run. Resorts are checked at the base and the summit. The same forecast gives new snow for the next three days and a day-by-day outlook for the week. Every resort is refreshed about every two hours whether anyone is looking or not, so the rankings, maps and alerts stay current.</p>
+                        <p>For any US ski resort or town we take the National Weather Service's hourly forecast (for Canada, Open-Meteo's), work out the <strong>wet-bulb temperature</strong> for every hour, and check it against the point where snow guns can run. Resorts are checked at the base and the summit. The same forecast gives new snow for the next three days and a day-by-day outlook for the week. Every resort is refreshed about every two hours whether anyone is looking or not, so the rankings, maps and alerts stay current.</p>
                     </section>
 
                     <section id="science">
                         <h2>The science of snowmaking</h2>
-                        <p>A snow gun sprays a fine mist of water into the air (often seeded with tiny ice nuclei and mixed with compressed air). For that mist to land as snow, each droplet has to freeze during the few seconds it spends in the air. Two things cool a droplet: cold air, and evaporation. As a little of the droplet evaporates, it takes heat with it, so dry air cools droplets much faster than damp air at the same temperature.</p>
-                        <p>The <strong>wet-bulb temperature</strong> captures both at once. It's the temperature a wet thermometer settles at as water evaporates from it, so it's always at or below the air temperature, and the drier the air, the lower it goes. That's why snowmakers watch the wet-bulb, not the thermometer: at {{ 0|temp|raw }} with low humidity they can often make snow, while at {{ (-1)|temp|raw }} in fog they can't.</p>
+                        <p>Snow guns spray a mist that has to freeze before it lands, and both cold and dry air help it freeze. The <strong>wet-bulb temperature</strong> measures both at once, so that's what snowmakers watch, not the thermometer. The <a href="{{ 'snowmaking-guide'|page }}">snowmaking guide</a> explains it with a chart of air temperature and humidity, and <a href="{{ 'snowmaking-science'|page }}">the science of snowmaking</a> goes deeper, with sources: droplet freezing, ice nucleation, water, energy and climate. <a href="{{ 'snowmaking-history'|page }}">A history of snowmaking</a> covers how it began.</p>
                         <p>We use the thresholds snowmaking crews commonly work to:</p>
                         <ul>
                             <li><strong>Marginal</strong>: wet-bulb below {{ (-2)|temp|raw }}. The guns can run, but the snow is wet and output is low.</li>
@@ -49,17 +60,19 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                             <li><strong>Ideal</strong>: below {{ (-7)|temp|raw }}. Dry snow, high output.</li>
                             <li><strong>Too warm</strong>: anything warmer. Between {{ (-2)|temp|raw }} and {{ 0|temp|raw }} it's below freezing but droplets won't freeze in flight.</li>
                         </ul>
+                        <p>Peer-reviewed studies of Alpine snowmaking use the same {{ (-2)|temp|raw }} wet-bulb line for production, with gun output rising until about {{ (-14)|temp|raw }}.</p>
                         <p>"YES" means the wet-bulb is below {{ (-2)|temp|raw }} at the base or the summit right now. A "snowmaking window" is a run of consecutive forecast hours below that line.</p>
                     </section>
 
                     <section id="math">
                         <h2>The wet-bulb math</h2>
-                        <p>The exact wet-bulb temperature comes from solving the psychrometric equations iteratively. We use Roland Stull's 2011 approximation instead (<em>Journal of Applied Meteorology and Climatology</em>, "Wet-Bulb Temperature from Relative Humidity and Air Temperature"), which needs only the air temperature <var>T</var> in °C and relative humidity <var>RH</var> in percent:</p>
-                        <pre class="how-formula"><code>Tw = T · atan(0.151977 · (RH + 8.313659)^½)
-   + atan(T + RH) − atan(RH − 1.676331)
-   + 0.00391838 · RH^(3/2) · atan(0.023101 · RH)
-   − 4.686035</code></pre>
-                        <p>It's accurate to within about 1 °C for humidity between 5% and 99% and temperatures from −20 °C to 50 °C, at sea-level pressure. That covers almost every snowmaking hour, and the result is always shown in your choice of °F or °C.</p>
+                        <p>We solve for the wet-bulb temperature <var>Tw</var> directly, from the air temperature <var>T</var> (°C), relative humidity <var>RH</var> (%) and the air pressure <var>p</var> (hPa) at the forecast's elevation. It's the temperature at which evaporation from a wet surface balances the heat the air brings to it (the psychrometric equation):</p>
+                        <pre class="how-formula"><code>e_s(Tw) − γ · (T − Tw) = RH/100 · e_s(T)
+e_s(t) = 6.1094 · e^(17.625·t / (243.04 + t))     saturation vapour pressure, hPa
+γ      = 1005 · p / (0.622 · 2,501,000)          ≈ 0.65 hPa/°C at sea level
+p      = 1013.25 · (1 − 2.25577×10⁻⁵ · z)^5.25588   standard atmosphere, z in metres</code></pre>
+                        <p>The equation is solved numerically to a tiny fraction of a degree. Its answers stay within 0.05 °C of ASHRAE's full psychrometric equations from {{ (-10)|temp|raw }} to {{ 5|temp|raw }} and sea level to 3,000 m (about 10,000 ft). The elevation <var>z</var> is the one NOAA's forecast is for: the grid square's average elevation, or the summit's for a summit estimate, or the weather station's for a station reading. Thinner air lets water evaporate faster, so the same temperature and humidity give a slightly colder wet-bulb up high: at {{ 0|temp|raw }} and 50% it's {{ (-2.90)|temp(1)|raw }} at sea level and {{ (-3.62)|temp(1)|raw }} at 3,000 m.</p>
+                        <p>Until December 2026 we used Roland Stull's 2011 approximation (<em>Journal of Applied Meteorology and Climatology</em>, "Wet-Bulb Temperature from Relative Humidity and Air Temperature"), which assumes sea-level pressure. Near freezing in humid air it reads about half a degree colder than the full calculation, so it found a few too many marginal snowmaking hours, mostly at lower resorts. The <a href="{{ 'season'|page }}">season page</a>'s logged hours since then were recalculated where we had the temperature and humidity.</p>
                         <p>Where we need humidity from a dewpoint (for the summit estimate below) we use the Magnus formula: <code>RH = 100 · e^(17.625·Td / (243.04 + Td)) / e^(17.625·T / (243.04 + T))</code>.</p>
                     </section>
 
@@ -72,7 +85,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                             <li><strong>Forecast</strong>: the plain-language 7-day forecast ("Chance Snow Showers"), for the outlook cards and the snow ranges in them.</li>
                             <li><strong>Observations</strong>: the latest reading from the nearest weather station, shown for comparison when it's recent.</li>
                         </ol>
-                        <p>NOAA's forecast covers the US and its territories only, which is why lookups elsewhere say so.</p>
+                        <p>NOAA's forecast covers the US and its territories only. For <strong>Canada</strong>, forecasts come from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a>, which serves the national weather models (including Environment Canada's GEM) for any point and elevation. We ask for the forecast at each resort's base lodge and top lift, at the terrain's own height there (as NOAA's grid does in the US), take its hourly temperature, humidity, snowfall, wind and cloud cover, and run them through exactly the same wet-bulb maths, snowmaking tiers and snow totals as the US. There's no station reading beside the forecast there, and the forecast is refreshed every two hours (moved on to the current hour in between). Places outside the US and Canada aren't covered yet.</p>
                     </section>
 
                     <section id="summit">
@@ -86,10 +99,12 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                         <h2>New snow</h2>
                         <p>NOAA forecasts snowfall in blocks of a few hours. We spread each block evenly across its hours, then add them up into 6-hour periods for the chart and into 24-, 48- and 72-hour totals. A "storm" is a run of 6-hour periods with at least 0.1″ each; the "powder" headline is the biggest storm starting in the next 48 hours.</p>
                         <p>"Will it snow?" answers <strong>YES</strong> when at least 0.1″ is forecast in the next 72 hours, <strong>MAYBE</strong> when only the 7-day text forecast mentions snow (or sleet, flurries or a wintry mix), and <strong>NO</strong> otherwise.</p>
+                        <p>NOAA gives snow amounts for about the next 3 days. Past that, the 7-day outlook shows NOAA's chance of precipitation on days its forecast mentions snow, and resort pages add a <strong>snow outlook</strong> to day 10 from three global weather models (the American GFS, the European ECMWF and Canada's GEM), via <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a>. Each day shows the range across the models at the resort's base, with the middle one marked, and says so when they disagree. It's refreshed every 6 hours and is much less certain than NOAA's first 3 days.</p>
                     </section>
 
                     <section id="tools">
                         <h2>The rankings and tools</h2>
+                        <p>How the main rankings and tools decide. For a short list of everything the site does, see <a href="{{ 'features'|page }}">all the features</a>.</p>
                         <ul>
                             <li><strong>Where's it snowing?</strong> ranks resorts by new snow in the chosen window. "Best snow conditions right now" ranks by new snow due in the next 24 hours, then by snowmaking tier right now.</li>
                             <li><strong>Where can they make snow?</strong> ranks by how many of the next 48 hours either base or summit is below {{ (-2)|temp|raw }}, then by "great" hours, then by the coldest wet-bulb.</li>
@@ -104,9 +119,11 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                     <section id="fresh">
                         <h2>Keeping it fresh</h2>
                         <ul>
-                            <li>Every hour, a background job refreshes every resort that hasn't been checked in the last 90 minutes, so each one updates about every two hours even if nobody looks it up.</li>
-                            <li>To be polite to NOAA, responses are cached: grid forecasts for 30 minutes (NOAA updates them about hourly), grid lookups for a day, and station observations for 10 minutes.</li>
-                            <li>Each time a resort is checked, its current hour and the next three are written to an hourly log. Later checks overwrite them, so every past hour keeps the closest-to-real-time forecast for it. That log is the start of a season history.</li>
+                            <li>Just after the start of every hour, a background job rechecks every resort that hasn't been checked yet that hour, so each resort's answer is for the current hour even if nobody looks it up. Every 15 minutes between those runs, the resorts whose answer could change soon (close to the snowmaking line, with snow on the way, most looked up or with alerts set) are checked again.</li>
+                            <li>To be polite to NOAA, responses are cached: grid forecasts for 30 minutes, grid lookups for a day, and station observations for 10 minutes. NOAA updates each grid forecast a few times a day, so after that we ask whether it has changed and download it again only when it has. Unchanged forecasts are still moved on to the current hour.</li>
+                            <li>Each time a resort is checked, its current hour and the next three are written to an hourly log. Later checks overwrite them, so every past hour keeps the closest-to-real-time forecast for it. Each hour keeps the wet-bulb at base and summit, the temperature and humidity behind it, wind, gusts, the chance of precipitation and new snow. That log is the start of a season history.</li>
+                            <li>Alongside it we keep the nearest weather station's readings (a measurement to set beside the forecast) and the first 7-day forecast issued each day, so forecasts can later be checked against what happened.</li>
+                            <li>Every hour the log is added up into days per resort, which drive each resort's season bests and the <a href="{{ 'season'|page }}">season page</a>'s daily index and leaderboards.</li>
                         </ul>
                     </section>
 
@@ -125,17 +142,23 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                     <section id="maps">
                         <h2>Maps and search</h2>
                         <p>The map and the place suggestions in the search box use Google Maps. Ski resorts are matched from our own list, so they never touch Google; typed towns are looked up once with Google's geocoder and cached for a day. Map pins for towns people have checked sit on NOAA's coordinates for the town, never on anyone's own location.</p>
+                        <p><strong>Runs and lifts</strong> on resort maps come from <a href="https://openskimap.org/" target="_blank" rel="noopener">OpenSkiMap {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a>, built on OpenStreetMap (© OpenStreetMap contributors, under the Open Database License), refreshed monthly. "Snowmaking tonight" colours each run by the wet-bulb at its top and bottom, read off the line between our base and summit forecasts for tonight (6 PM to 8 AM). The facts in "About" each resort (year opened, owner and operator) come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a>, and the trail and lift counts from OpenStreetMap, so they're only as good as the mapping. Spot a mistake? Every resort page has "Suggest a correction".</p>
+                        <p><strong>Live lift and trail status</strong> comes from the feeds and status pages resorts publish themselves (most through MtnPowder, Boyne Resorts, Powdr and Aspen Snowmass, and the rest from the resort's own site or status page; some status pages are read with recipes adapted from <a href="https://github.com/pirxpilot/liftie" target="_blank" rel="noopener">Liftie {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a>, under its BSD licence), checked every 30 minutes from 6 AM to 6 PM at the resort. Resorts that don't publish a feed we can read show no status. Followers of those resorts can also get a <strong>lift alert</strong>: one email, late morning, on a day the lifts start running again after a closed spell, a lift runs that hadn't all week, or at least three new trails open.</p>
+                        <p><strong>Lifts through the years</strong> come from the lift table in each resort's Wikipedia article: current lifts only, with the year each was built. <strong>Webcams</strong> link to each resort's own webcam page; the images belong to the resorts.</p>
+                        <p><strong>Lost ski areas</strong> are the closed ski areas on Skimap.org's list, via OpenSkiMap, with any old runs and lifts still mapped in OpenStreetMap (© OpenStreetMap contributors). Areas with a history or mapped runs and lifts get a page of their own; the rest are listed by state.</p>
+                        <p><strong>Resort histories</strong> are short summaries in our own words of each resort's Wikipedia article, linked to it. Resorts whose article has no real history show none.</p>
+                        <p><strong>Snowmaking details</strong> (how much of each mountain has snowmaking, acres, snow guns and water sources) are what each resort publishes on its own site, in press releases or in the news, gathered by hand with a link to every source and rechecked once a year. Resorts that don't publish them show nothing. Resorts that say they make no snow at all are marked "natural snow only".</p>
                     </section>
 
                     <section id="code">
                         <h2>How it is built</h2>
                         <ul>
-                            <li><strong>Server</strong>: PHP 8.3 with Laravel 12 and October CMS 4, on a MySQL database, deployed with Laravel Forge. The snowmaking logic lives in a small plugin: a NOAA client, a weather service with the formulas above, a report builder that turns a place into everything on the page, and the rankings, alert rules and scheduled jobs.</li>
+                            <li><strong>Server</strong>: PHP 8.3 with Laravel 12 and October CMS 4, on a MySQL database, on a server run with Laravel Forge and deployed with Laravel Envoyer. The snowmaking logic lives in a small plugin: a NOAA client, a weather service with the formulas above, a report builder that turns a place into everything on the page, and the rankings, alert rules and scheduled jobs.</li>
                             <li><strong>Pages</strong>: rendered on the server, so they load fast and search engines can read them. The charts are SVG drawn on the server, and share images are drawn with PHP's GD library.</li>
                             <li><strong>Browser</strong>: plain JavaScript with no build step, and Bootstrap for the base styles. The embeddable widget draws itself in a Shadow DOM so other sites' styles can't break it.</li>
                             <li><strong>Testing</strong>: the formulas, rankings and alert rules are covered by unit tests, and pages are checked in automated browsers at phone and desktop sizes before every release.</li>
                         </ul>
-                        <p>It's a free project by <a href="https://albrightlabs.com" target="_blank" rel="noopener">Albright Labs</a>.</p>
+                        <p>It's a free project by <a href="https://albrightlabs.com" target="_blank" rel="noopener">Albright Labs {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
                     </section>
 
                     <section id="limits">

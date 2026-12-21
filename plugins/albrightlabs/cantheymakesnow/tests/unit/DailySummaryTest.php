@@ -54,7 +54,27 @@ class DailySummaryTest extends TestCase
         $days = $this->service->dailySummary(['here' => $base], [$this->now->timestamp - 3600 => 3.0], 'America/New_York', $this->now);
 
         $this->assertCount(7, $days);
-        $this->assertSame(0.0, $days[0]['snowIn']);
+        // The only snowfall hour is before now: no day is covered, so none claims 0.
+        $this->assertNull($days[0]['snowIn']);
+        $this->assertFalse($days[0]['snowCovered']);
         $this->assertSame(0, $days[0]['smHours']);
+    }
+
+    public function testDaysPastNoaasSnowfallAmountsHaveNoTotal()
+    {
+        // Temperature for 5 days; snowfall data (all zero but one hour) for the first 48 hours only.
+        $base = $this->series(array_fill(0, 24 * 5, -5.0));
+        $snow = [];
+        for ($i = 0; $i < 48; $i++) {
+            $snow[$this->now->timestamp + $i * 3600] = $i === 30 ? 2.0 : 0.0;
+        }
+        $days = $this->service->dailySummary(['here' => $base], $snow, 'America/New_York', $this->now);
+
+        // Today (to 11 PM) and tomorrow are covered; the day after ends past the data.
+        $this->assertSame([0.0, 2.0], [$days[0]['snowIn'], $days[1]['snowIn']]);
+        $this->assertTrue($days[1]['snowCovered']);
+        $this->assertNull($days[2]['snowIn'], 'Partly covered: no total rather than a short one');
+        $this->assertNull($days[4]['snowIn']);
+        $this->assertSame(24, $days[4]['smHours'], 'Snowmaking hours still reach every day');
     }
 }

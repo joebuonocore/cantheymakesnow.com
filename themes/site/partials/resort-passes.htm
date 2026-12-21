@@ -1,0 +1,40 @@
+description = "Resort page: season passes this season. Leads with the visitor's own pass (picker plus a line filled by site.js from the passAccess JSON in the result), then the products that include the resort, and the full table (days and blackout dates still to come, by product) folded away. Expects r (result.resort)."
+==
+<section class="resort-about resort-passes" aria-labelledby="resortPassesTitle">
+    <h2 class="section-title" id="resortPassesTitle">Season passes <span>{{ r.passSeason }}</span></h2>
+    <div class="pass-mine">
+        {% partial 'pass-picker' label='Your passes' %}
+        <p class="pass-mine__line" data-pass-line hidden></p>
+        <span class="pass-mine__strip" data-pass-strip hidden></span>
+    </div>
+    {% if r.passes|length %}
+        <p class="pass-included"><span class="pass-included__label">Included on</span>
+            {% for entry in r.passes %}{% for p in entry.products %}<span class="pass-chip" data-pass-chip="{{ p.product.id }}">{{ p.product.name }}</span>{% endfor %}{% endfor %}
+        </p>
+        <details class="pass-all">
+            <summary>Days and blackout dates for each pass</summary>
+            <table class="state-table pass-mini">
+                <thead>
+                    <tr><th scope="col">Pass</th><th scope="col">Days</th><th scope="col">Blackout dates left</th></tr>
+                </thead>
+                {% for entry in r.passes %}
+                    <tbody>
+                        <tr class="pass-table__group"><th scope="colgroup" colspan="3"><a href="{{ ('passes/' ~ entry.pass.id)|app }}">{{ entry.pass.name|replace({' Pass': ''}) }}</a></th></tr>
+                        {% for p in entry.products %}
+                            {% set a = p.access %}
+                            <tr>
+                                {% set notes = [a.restrictions, a.reservations ? 'Reservations needed.' : null, a.note]|filter(x => x) %}<th scope="row" class="pt-name">{{ p.product.name }}{% if notes|length %}<span class="pass-note">{{ notes|map(x => x|trim('.') ~ '.')|join(' ') }}</span>{% endif %}</th>
+                                <td class="pt-days">{{ a.daysLabel ?? 'Included' }}</td>
+                                <td class="pt-dates">{% partial 'pass-dates' a=a %}{% if a.blackouts|length %}{% partial 'pass-strip' strip=passStrip(a.blackouts) %}{% endif %}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endfor %}
+            </table>
+            <p class="pass-source">Checked against the pass websites on {{ r.passChecked }}. Days and dates can change, so check {% for entry in r.passes %}<a href="{{ entry.source }}" target="_blank" rel="noopener">{{ entry.pass.name|replace({' Pass': ''}) }}'s site{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' or ' : ', ' }}{% endif %}{% endfor %} before you buy.</p>
+        </details>
+    {% else %}
+        <p class="pass-included">{{ r.name }} isn't on the Epic, Ikon, Indy or Mountain Collective passes for {{ r.passSeason }}. Many resorts sell their own season passes, so check {{ r.name }}'s website.</p>
+    {% endif %}
+    <p class="resort-about__all"><a href="{{ 'passes'|page }}">Compare season passes and blackout dates →</a></p>
+</section>

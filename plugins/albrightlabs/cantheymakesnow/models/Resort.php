@@ -1,6 +1,8 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Models;
 
 use Model;
+use Carbon\Carbon;
+use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 
 /**
@@ -16,7 +18,7 @@ class Resort extends Model
     public $rules = [
         'name' => 'required',
         'slug' => 'required|alpha_dash|unique:albrightlabs_cantheymakesnow_resorts',
-        'state' => 'required|size:2',
+        'state' => 'required|size:2',  // a US state or Canadian province code (SUBDIVISION_NAMES)
         'lat' => 'required|numeric|between:-90,90',
         'lon' => 'required|numeric|between:-180,180',
         'summit_lat' => 'nullable|numeric|between:-90,90|required_with:summit_lon',
@@ -41,20 +43,24 @@ class Resort extends Model
         'is_enabled',
     ];
 
-    public $dates = ['last_checked_at', 'last_storm_start', 'last_storm_end', 'last_sm_next_start'];
+    public $dates = ['last_checked_at', 'last_storm_start', 'last_storm_end', 'last_sm_next_start', 'last_outlook_at'];
 
     /**
-     * @var array jsonable: the day-by-day outlook (WeatherService::dailySummary()).
+     * @var array jsonable: the day-by-day outlook (WeatherService::dailySummary())
+     * and the season's bests (SeasonHistory::seasonStats(), from ctms:rollup).
      */
-    public $jsonable = ['last_daily'];
+    public $jsonable = ['last_daily', 'season_stats', 'last_outlook', 'ids', 'profile', 'last_verdict'];
 
     /**
      * A resort can't take a state's slug: /resorts/vermont is the state page.
      */
     public function beforeValidate()
     {
+        if (!str_contains($this->rules['state'], 'in:')) {
+            $this->rules['state'] .= '|in:' . implode(',', array_keys(self::SUBDIVISION_NAMES));
+        }
         if (!str_contains($this->rules['slug'], 'not_in:')) {
-            $this->rules['slug'] .= '|not_in:' . implode(',', array_map([self::class, 'stateSlug'], array_keys(self::STATE_NAMES)));
+            $this->rules['slug'] .= '|not_in:' . implode(',', array_map([self::class, 'stateSlug'], array_keys(self::SUBDIVISION_NAMES)));
         }
     }
 
@@ -93,6 +99,8 @@ class Resort extends Model
             'last_sm_next_start' => $snowmaking['nextStart'],
             // Saved through the query builder (not the model), so encoded here.
             'last_daily' => isset($result['daily']) ? json_encode($result['daily']) : null,
+            // "Should I go?" for the first day, for the home page and the embed JSON.
+            'last_verdict' => ($headline = DayVerdict::headline($result['resort']['verdict'] ?? null)) ? json_encode($headline) : null,
         ];
     }
 
@@ -103,7 +111,7 @@ class Resort extends Model
 
     public function getStateNameAttribute(): string
     {
-        return self::STATE_NAMES[$this->state] ?? $this->state;
+        return self::SUBDIVISION_NAMES[$this->state] ?? $this->state;
     }
 
     /**
@@ -134,12 +142,12 @@ class Resort extends Model
      */
     public static function stateSlug(string $code): string
     {
-        return strtolower(str_replace(' ', '-', self::STATE_NAMES[$code] ?? $code));
+        return strtolower(str_replace(' ', '-', self::SUBDIVISION_NAMES[$code] ?? $code));
     }
 
     public static function stateCodeForSlug(string $slug): ?string
     {
-        foreach (array_keys(self::STATE_NAMES) as $code) {
+        foreach (array_keys(self::SUBDIVISION_NAMES) as $code) {
             if (self::stateSlug($code) === $slug) {
                 return $code;
             }
@@ -152,6 +160,164 @@ class Resort extends Model
         return self::urlFor(self::stateSlug($code));
     }
 
+    /**
+     * Region pages (/resorts/northeast): the ski industry's usual regions.
+     * 'label' (when set) is the form used before "ski resorts" in titles:
+     * "Rocky Mountain ski resorts", while links say "Rocky Mountains".
+     * Every state and province in SUBDIVISION_NAMES belongs to exactly one (a unit test guards
+     * this, and that no slug clashes with a state or resort).
+     */
+    const REGIONS = [
+        'northeast' => ['name' => 'Northeast', 'where' => 'the Northeast', 'codes' => ['CT', 'MA', 'ME', 'NH', 'NJ', 'NY', 'PA', 'VT']],
+        'southeast' => ['name' => 'Southeast', 'where' => 'the Southeast', 'codes' => ['MD', 'NC', 'TN', 'VA', 'WV']],
+        'midwest' => ['name' => 'Midwest', 'where' => 'the Midwest', 'codes' => ['IA', 'IL', 'IN', 'MI', 'MN', 'MO', 'OH', 'WI', 'ND']],
+        'rocky-mountains' => ['name' => 'Rocky Mountains', 'label' => 'Rocky Mountain', 'where' => 'the Rocky Mountains', 'codes' => ['CO', 'ID', 'MT', 'NM', 'SD', 'UT', 'WY']],
+        'pacific-northwest' => ['name' => 'Pacific Northwest', 'where' => 'the Pacific Northwest', 'codes' => ['AK', 'OR', 'WA']],
+        'pacific-southwest' => ['name' => 'Pacific Southwest', 'where' => 'the Pacific Southwest', 'codes' => ['AZ', 'CA', 'NV']],
+        // One page for Canada to start; split east and west once there are enough resorts.
+        'canada' => ['name' => 'Canada', 'label' => 'Canadian', 'where' => 'Canada', 'codes' => ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'QC', 'SK', 'YT']],
+    ];
+
+    /** A region by its slug, with 'slug' added; null if there's none. */
+    public static function regionForSlug(string $slug): ?array
+    {
+        return isset(self::REGIONS[$slug]) ? self::REGIONS[$slug] + ['slug' => $slug] : null;
+    }
+
+    /** The slug of the region a state belongs to. */
+    public static function regionOf(string $code): ?string
+    {
+        foreach (self::REGIONS as $slug => $region) {
+            if (in_array($code, $region['codes'], true)) {
+                return $slug;
+            }
+        }
+        return null;
+    }
+
+    public static function regionUrl(string $slug): string
+    {
+        return self::urlFor($slug);
+    }
+
+    /**
+     * Regions with at least one enabled resort, in REGIONS order, as
+     * ['slug', 'name', 'url'], for the footer, directory and sitemap.
+     */
+    public static function activeRegions(): array
+    {
+        $states = self::isEnabled()->distinct()->pluck('state')->all();
+        $regions = [];
+        foreach (self::REGIONS as $slug => $region) {
+            if (array_intersect($region['codes'], $states)) {
+                $regions[] = ['slug' => $slug, 'name' => $region['name'], 'url' => self::regionUrl($slug)];
+            }
+        }
+        return $regions;
+    }
+
+    /** Resorts the 15-minute refresh pass watches (isPriority), by these rules. */
+    const PRIORITY_EDGE_LOW_C = -4.0;   // within 2 °C either side of the -2 °C snowmaking line
+    const PRIORITY_EDGE_HIGH_C = 0.0;
+    const PRIORITY_WINDOW_HOURS = 3;    // snowmaking about to start
+    const PRIORITY_STORM_HOURS = 12;    // a storm about to start
+    const PRIORITY_POPULAR = 30;        // most looked up over the last week
+    const PRIORITY_POPULAR_DAYS = 7;
+
+    /**
+     * Whether a resort's answer is likely to change soon, so it's worth
+     * checking NOAA every 15 minutes rather than hourly: right at the
+     * snowmaking line, a snowmaking window or storm about to start (or a
+     * storm under way), or among the most looked-up or subscribed resorts.
+     * $resort: 'wetBulb' (°C), 'smNextStart', 'stormStart', 'stormEnd' (Carbon|null).
+     */
+    public static function isPriority(array $resort, Carbon $now, bool $popular = false): bool
+    {
+        if ($popular) {
+            return true;
+        }
+        $wetBulb = $resort['wetBulb'] ?? null;
+        if ($wetBulb !== null && $wetBulb >= self::PRIORITY_EDGE_LOW_C && $wetBulb <= self::PRIORITY_EDGE_HIGH_C) {
+            return true;
+        }
+        $soon = fn (?Carbon $at, int $hours) => $at && $at->greaterThan($now) && $at->lessThanOrEqualTo($now->copy()->addHours($hours));
+        if ($soon($resort['smNextStart'] ?? null, self::PRIORITY_WINDOW_HOURS)) {
+            return true;
+        }
+        $start = $resort['stormStart'] ?? null;
+        $end = $resort['stormEnd'] ?? null;
+        if ($soon($start, self::PRIORITY_STORM_HOURS) || ($start && $end && $start->lessThanOrEqualTo($now) && $end->greaterThanOrEqualTo($now))) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Ids of the enabled resorts that are a priority right now (isPriority),
+     * counting the most looked up this week and any with an active alert.
+     */
+    public static function priorityIds(?Carbon $now = null): array
+    {
+        $now = $now ?: Carbon::now('UTC');
+        $popular = \Illuminate\Support\Facades\DB::table(\AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory::LOOKUP_DAYS)
+            ->where('date', '>=', $now->copy()->subDays(self::PRIORITY_POPULAR_DAYS)->toDateString())
+            ->groupBy('resort_id')->orderByRaw('SUM(lookups) DESC')->limit(self::PRIORITY_POPULAR)
+            ->pluck('resort_id')->all();
+        $subscribed = Subscription::active()->whereNotNull('resort_id')->distinct()->pluck('resort_id')->all();
+        $watched = array_flip(array_merge($popular, $subscribed));
+
+        return self::isEnabled()->get(['id', 'last_wet_bulb', 'last_sm_next_start', 'last_storm_start', 'last_storm_end'])
+            ->filter(fn (Resort $r) => self::isPriority([
+                'wetBulb' => $r->last_wet_bulb === null ? null : (float) $r->last_wet_bulb,
+                'smNextStart' => $r->last_sm_next_start,
+                'stormStart' => $r->last_storm_start,
+                'stormEnd' => $r->last_storm_end,
+            ], $now, isset($watched[$r->id])))
+            ->pluck('id')->values()->all();
+    }
+
+    /** Most states one combined view (/resorts?states=NY,VT) shows. */
+    const MAX_COMBINED_STATES = 8;
+
+    /**
+     * State codes from a ?states= value: "NY,VT" or ['NY', 'VT'], any case.
+     * Unknown codes and repeats are dropped; the rest are sorted by state
+     * name and capped at MAX_COMBINED_STATES. Whether a state has resorts
+     * is the caller's check.
+     */
+    public static function statesFromInput($input): array
+    {
+        $parts = is_array($input) ? $input : explode(',', is_string($input) ? $input : '');
+        $codes = [];
+        foreach ($parts as $part) {
+            $code = is_string($part) ? strtoupper(trim($part)) : '';
+            if (isset(self::SUBDIVISION_NAMES[$code]) && !in_array($code, $codes, true)) {
+                $codes[] = $code;
+            }
+        }
+        usort($codes, fn ($a, $b) => strcmp(self::SUBDIVISION_NAMES[$a], self::SUBDIVISION_NAMES[$b]));
+        return array_slice($codes, 0, self::MAX_COMBINED_STATES);
+    }
+
+    /**
+     * States' names as one phrase: "Vermont", "New York and Vermont",
+     * "Maine, New Hampshire and Vermont".
+     */
+    public static function statesName(array $codes): string
+    {
+        $names = array_map(fn ($code) => self::SUBDIVISION_NAMES[$code] ?? $code, $codes);
+        $last = array_pop($names);
+        return $names ? implode(', ', $names) . " and {$last}" : (string) $last;
+    }
+
+    /**
+     * The combined view of several states, e.g. /resorts?states=NY,VT.
+     */
+    public static function statesUrl(array $codes): string
+    {
+        return rtrim(url('/'), '/') . '/resorts?states=' . implode(',', $codes);
+    }
+
     const STATE_NAMES = [
         'AK' => 'Alaska', 'AZ' => 'Arizona', 'CA' => 'California', 'CO' => 'Colorado', 'CT' => 'Connecticut',
         'ID' => 'Idaho', 'IL' => 'Illinois', 'IN' => 'Indiana', 'IA' => 'Iowa', 'MA' => 'Massachusetts',
@@ -162,4 +328,43 @@ class Resort extends Model
         'VA' => 'Virginia', 'VT' => 'Vermont', 'WA' => 'Washington', 'WI' => 'Wisconsin', 'WV' => 'West Virginia',
         'WY' => 'Wyoming',
     ];
+
+    /** Canadian provinces and territories with ski areas (Release C, 2026-12). */
+    const PROVINCE_NAMES = [
+        'AB' => 'Alberta', 'BC' => 'British Columbia', 'MB' => 'Manitoba', 'NB' => 'New Brunswick',
+        'NL' => 'Newfoundland and Labrador', 'NS' => 'Nova Scotia', 'ON' => 'Ontario', 'QC' => 'Quebec',
+        'SK' => 'Saskatchewan', 'YT' => 'Yukon',
+    ];
+
+    /**
+     * Every state and province a resort can be in: state pages, slugs and
+     * names work the same for both (/resorts/vermont, /resorts/quebec). No
+     * code is in both lists (a unit test guards this).
+     */
+    const SUBDIVISION_NAMES = self::STATE_NAMES + self::PROVINCE_NAMES;
+
+    /**
+     * The state or province codes of a country ('US' or 'CA'), for the
+     * country switch's per-country lists. Anything else: every code.
+     */
+    public static function countryCodes(?string $country): array
+    {
+        return match (strtoupper((string) $country)) {
+            'US' => array_keys(self::STATE_NAMES),
+            'CA' => array_keys(self::PROVINCE_NAMES),
+            default => array_keys(self::SUBDIVISION_NAMES),
+        };
+    }
+
+    /** 'CA' for a Canadian province code, otherwise 'US'. */
+    public static function countryOf(?string $code): string
+    {
+        return isset(self::PROVINCE_NAMES[$code]) ? 'CA' : 'US';
+    }
+
+    /** The resort's country, from its state or province. */
+    public function getCountryAttribute(): string
+    {
+        return self::countryOf($this->state);
+    }
 }

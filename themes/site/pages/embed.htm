@@ -3,7 +3,7 @@ layout = "default"
 title = "Widget"
 description = "Widget builder: pick a resort, theme and units, preview the card and copy the snippet (embed.js + /embed/{slug}.json)."
 meta_title = "Free Snowmaking Widget for Your Website | Can They Make Snow?"
-meta_description = "Add a live card to your website, blog or ski club page showing whether a US ski resort can make snow, its snowmaking hours and new snow in the next 48 hours. Free, no sign-up, no tracking."
+meta_description = "Add a live card to your website, blog or ski club page showing whether a US or Canadian ski resort can make snow, its snowmaking hours and new snow in the next 48 hours. Free, no sign-up, no tracking."
 
 [Locations]
 ==
@@ -11,7 +11,7 @@ meta_description = "Add a live card to your website, blog or ski club page showi
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page embed-page">
-            <h1 class="wide-page__title">Add a snowmaking widget to your site</h1>
+            <h1 class="page-title">Add a snowmaking widget to your site</h1>
             <p class="prose">Show a live card for any resort on your website, blog or ski club page: can they make snow right now, how many of the next 48 hours they can, and how much new snow is coming. It follows NOAA's forecast, refreshed every couple of hours. Free, with no sign-up, no cookies and no tracking.</p>
 
             <div class="embed-layout">
@@ -19,7 +19,8 @@ meta_description = "Add a live card to your website, blog or ski club page showi
                     <label>Resort
                         <select name="resort" class="form-select">
                             {% for group in groups %}
-                                <optgroup label="{{ group.name }}">
+                                {# The country switch hides the other country's groups (the preselected Killington is in the US). #}
+                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}">
                                     {% for r in group.resorts %}
                                         <option value="{{ r.slug }}" data-name="{{ r.name }}"{{ r.slug == 'killington-resort' ? ' selected' }}>{{ r.name }}</option>
                                     {% endfor %}

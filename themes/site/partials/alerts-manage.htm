@@ -3,22 +3,22 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
 {% if alertsMessage %}<p class="alerts-page__notice" role="status">{{ alertsMessage }}</p>{% endif %}
 
 {% if subscriber.unsubscribed_at %}
-    <h1 class="alerts-page__title">You're unsubscribed</h1>
+    <h1 class="page-title">You're unsubscribed</h1>
     <p>{{ subscriber.email }} won't get any alerts.</p>
     <form data-request="Alerts::onResubscribe" data-request-data="token: '{{ subscriber.token }}'">
         <button type="submit" class="btn btn-outline-secondary">Turn alerts back on</button>
     </form>
 {% else %}
-    <h1 class="alerts-page__title">Your alerts</h1>
+    <h1 class="page-title">Your alerts</h1>
     <p class="alerts-page__email">{{ subscriber.email }}</p>
 
-    {% if subscriptions|length or areaSubscriptions|length %}
+    {% if subscriptions|length or areaSubscriptions|length or passNewsSubscriptions|length %}
         <form class="alerts-manage" data-request="Alerts::onSave" data-request-data="token: '{{ subscriber.token }}'">
             {% for sub in areaSubscriptions %}
                 <fieldset class="alerts-manage__resort">
                     <legend>Resorts near {{ sub.area_label }}</legend>
-                    <input type="hidden" name="subs[{{ sub.id }}][powder]" value="1">
                     <label class="alerts-option">
+                        <input type="checkbox" name="subs[{{ sub.id }}][powder]" value="1" class="form-check-input" {{ sub.powder ? 'checked' }}>
                         Powder, at least
                         <select name="subs[{{ sub.id }}][powder_threshold_in]" class="form-select form-select-sm" aria-label="Powder threshold">
                             {% for inches, cm in { 3: 8, 6: 15, 12: 30 } %}
@@ -32,8 +32,32 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
                             {% endfor %}
                         </select>
                     </label>
+                    <label class="alerts-option">
+                        <input type="checkbox" name="subs[{{ sub.id }}][weekend]" value="1" class="form-check-input" {{ sub.weekend ? 'checked' }}>
+                        Every Thursday: where to ski this weekend
+                    </label>
+                    {% if sub.passNames() %}
+                        <label class="alerts-option">
+                            <input type="checkbox" name="subs[{{ sub.id }}][on_passes]" value="1" class="form-check-input" checked>
+                            Only resorts on your {{ sub.passNames() }}
+                        </label>
+                    {% endif %}
                     <button type="button" class="btn btn-link btn-sm alerts-manage__remove"
                         data-request="Alerts::onRemove" data-request-data="token: '{{ subscriber.token }}', id: {{ sub.id }}">Remove this area</button>
+                </fieldset>
+            {% endfor %}
+            {% for sub in passNewsSubscriptions %}
+                <fieldset class="alerts-manage__resort">
+                    <legend>Pass sales</legend>
+                    <p class="alerts-option">When these passes go on sale, a few days before prices rise and before sales end:</p>
+                    {% for p in passChoices() %}
+                        <label class="alerts-option">
+                            <input type="checkbox" name="subs[{{ sub.id }}][passes][{{ p.id }}]" value="1" class="form-check-input" {{ p.id in sub.newsPassIds() ? 'checked' }}>
+                            {{ p.name }}
+                        </label>
+                    {% endfor %}
+                    <button type="button" class="btn btn-link btn-sm alerts-manage__remove"
+                        data-request="Alerts::onRemove" data-request-data="token: '{{ subscriber.token }}', id: {{ sub.id }}">Remove pass sale alerts</button>
                 </fieldset>
             {% endfor %}
             {% for sub in subscriptions %}
@@ -59,6 +83,12 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
                         </select>
                         in 48 hours
                     </label>
+                    {% if sub.resort.slug in statusSlugs %}
+                        <label class="alerts-option">
+                            <input type="checkbox" name="subs[{{ sub.id }}][lifts]" value="1" {{ sub.lifts ? 'checked' }}>
+                            Lifts or new terrain open
+                        </label>
+                    {% endif %}
                     <button type="button" class="btn btn-link btn-sm alerts-manage__remove"
                         data-request="Alerts::onRemove" data-request-data="token: '{{ subscriber.token }}', id: {{ sub.id }}">Remove {{ sub.resort.name }}</button>
                 </fieldset>
@@ -73,7 +103,7 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
             <button type="submit" class="btn btn-primary">Save</button>
         </form>
     {% else %}
-        <p>No alerts yet. Look up a ski resort and tap <strong>🔔 Get alerts</strong>, or <a href="{{ 'alerts'|page }}">get powder alerts for resorts near you</a>.</p>
+        <p>No alerts yet. Look up a ski resort and tap <strong>{% partial 'icon' name='bell' %}Get alerts</strong>, or <a href="{{ 'alerts'|page({}, false) }}">get powder alerts for resorts near you</a>.</p>
     {% endif %}
 
     <p class="alerts-page__stop">

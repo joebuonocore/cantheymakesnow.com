@@ -1,0 +1,2165 @@
+{
+    "checked": "2026-12-19",
+    "resorts": {
+        "49-degrees-north": {
+            "acres": 30,
+            "note": "New snowmaking system installed for the 2020-21 season",
+            "asOf": "2020",
+            "sources": [
+                "https://www.spokesman.com/stories/2020/oct/22/s-r-skiing-outlook-2020-new-owners-energy-for-49-d/"
+            ]
+        },
+        "afton-alps": {
+            "coveragePct": 100,
+            "note": "Added 72 snow guns in a 2013 upgrade",
+            "sources": [
+                "https://aftonalps.com/the-mountain/about-the-mountain/mountain-info.aspx",
+                "https://www.aftonalps.com/explore-the-resort/about-afton-alps"
+            ]
+        },
+        "alpine-valley": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "sources": [
+                "https://www.alpinevalleyohio.com/the-mountain/about-the-mountain/mountain-info.aspx",
+                "https://en.wikipedia.org/wiki/Alpine_Valley_Ski_Area"
+            ]
+        },
+        "alta": {
+            "water": "Cecret Lake reservoir, plus water storage at the base areas",
+            "sources": [
+                "https://www.alta.com/stories/snowmaking-in-a-changing-climate",
+                "https://www.alta.com/stories/water-out-the-barrel"
+            ]
+        },
+        "alyeska-resort": {
+            "acres": 113,
+            "sources": [
+                "https://www.alyeskaresort.com/wp-content/uploads/2025/10/alyeska-resort-winter-mountain-facts.pdf"
+            ]
+        },
+        "andes-tower-hills": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://www.indyskipass.com/our-resorts/andes-tower-hills"
+            ]
+        },
+        "angel-fire": {
+            "coveragePct": 52,
+            "coverageOf": "terrain",
+            "note": "Snowmaking also covers 85% of beginner terrain",
+            "sources": [
+                "https://www.angelfireresort.com/mountain-stats/"
+            ]
+        },
+        "anthony-lakes": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Anthony_Lakes_(ski_area)"
+            ]
+        },
+        "apex-mountain-resort": {
+            "guns": 12,
+            "note": "Snowmaking reaches top to bottom",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Apex_Mountain_Resort"
+            ]
+        },
+        "appalachian-ski-mtn": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "note": "Claims the Southeast's highest snowmaking pumping capacity per acre",
+            "sources": [
+                "https://appskimtn.com/mountain-stats",
+                "https://en.wikipedia.org/wiki/Appalachian_Ski_Mountain",
+                "https://appskimtn.com/snowmaking"
+            ]
+        },
+        "arapahoe-basin": {
+            "acres": 125,
+            "guns": 20,
+            "water": "North Fork of the Snake River, held in a small pond at the base",
+            "note": "Water borrowed under an agreement with Denver Water",
+            "sources": [
+                "https://www.coloradoski.com/resorts/arapahoe-basin/",
+                "https://en.wikipedia.org/wiki/Arapahoe_Basin",
+                "https://www.denverwater.org/tap/basin-opens-early-thanks-mother-nature-and-snow-machines"
+            ]
+        },
+        "arizona-snowbowl": {
+            "coveragePct": 65,
+            "coverageOf": "trails",
+            "water": "Class A+ reclaimed water bought from the City of Flagstaff",
+            "sources": [
+                "https://www.snowbowl.ski/the-mountain/snowmaking/",
+                "https://en.wikipedia.org/wiki/Arizona_Snowbowl"
+            ]
+        },
+        "asessippi-ski-area": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Asessippi_Ski_Area"
+            ]
+        },
+        "aspen-highlands": {
+            "acres": 121,
+            "sources": [
+                "https://www.coloradoski.com/resorts/aspen-highlands/"
+            ]
+        },
+        "aspen-mountain": {
+            "acres": 225,
+            "sources": [
+                "https://www.coloradoski.com/resorts/aspen-mountain-2/"
+            ]
+        },
+        "attitash-mountain-resort": {
+            "coveragePct": 98,
+            "note": "Over 50 new snow guns and pump house upgrades recently added",
+            "asOf": "2023",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Attitash_Mountain_Resort",
+                "https://www.attitash.com/the-mountain/about-the-mountain/mountain-info.aspx",
+                "https://vermontbiz.com/news/2023/november/22/cold-keeps-snowmaking-brisk-vails-northeast-ski-resorts"
+            ]
+        },
+        "bear-creek-mountain-resort": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://www.dcski.com/resorts/bearcreek"
+            ]
+        },
+        "bear-valley": {
+            "acres": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Bear_Valley_Mountain_Resort"
+            ]
+        },
+        "beaver-creek": {
+            "acres": 650,
+            "asOf": "2010",
+            "sources": [
+                "https://news.vailresorts.com/2010-08-30-Beaver-Creek-Fast-Facts"
+            ]
+        },
+        "beaver-mountain": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Beaver_Mountain"
+            ]
+        },
+        "beech-mountain-resort": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "sources": [
+                "https://www.beechmountainresort.com/mountain/mountain-stats/"
+            ]
+        },
+        "belleayre-mountain": {
+            "coveragePct": 96,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Belleayre_Mountain"
+            ]
+        },
+        "berkshire-east": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "water": "Includes a summit snowmaking pond for upper trails",
+            "note": "On-site wind and solar supply all its electricity",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Berkshire_East_Ski_Resort",
+                "https://berkshireeast.com/the-resort/100-renewable-energy"
+            ]
+        },
+        "big-bear-mountain-resort": {
+            "coveragePct": 100,
+            "guns": 330,
+            "water": "Big Bear Lake water bought from the municipal water district",
+            "note": "330 guns plus 40 fans shared across all three Big Bear areas",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Bear_Mountain_(ski_area)",
+                "https://www.bigbearmountainresort.com/ski-and-snowboard",
+                "https://bigbearmountainresort.com/blog/snowmaking"
+            ]
+        },
+        "big-rock-mountain": {
+            "coveragePct": 80,
+            "note": "$400,000 grant to extend snowmaking pipe and power, 2027",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Big_Rock_(ski_resort)",
+                "https://bigrockmaine.com/news/big-rock-awarded-400000-to-expand-snowmaking/"
+            ]
+        },
+        "big-sky-resort": {
+            "coveragePct": 10,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Big_Sky_Resort"
+            ]
+        },
+        "black-mountain": {
+            "coveragePct": 98,
+            "coverageOf": "terrain",
+            "note": "Among New England's first snowmaking systems, installed 1957",
+            "sources": [
+                "https://www.blackmt.com/the-mountain"
+            ]
+        },
+        "black-mountain-of-maine": {
+            "coveragePct": 90,
+            "note": "Grant-funded upgrade added 20 snow guns and a new pump house",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Black_Mountain_of_Maine",
+                "https://www.skiblackmountain.org/snowmaking-expansion"
+            ]
+        },
+        "blue-mountain-ontario": {
+            "acres": 360,
+            "note": "Fully automated snowmaking system since the late 1990s",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Blue_Mountain_(ski_resort)",
+                "https://www.bluemountain.ca/about-us/environment/snowmaking"
+            ]
+        },
+        "blue-mountain-resort": {
+            "coveragePct": 100,
+            "guns": 550,
+            "water": "A nearby creek",
+            "note": "Billed as the East Coast's largest snowmaking system",
+            "asOf": "2025",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Blue_Mountain_Resort",
+                "https://www.poconomountains.com/ptn-detail/pocono-snowmaking-at-blue-mountain-resort/67a0c286623c858edad7938e/",
+                "https://inquirer.com/news/ski-resorts-pennsylvania-poconos-fake-snow-blue-mountain-20200111.html",
+                "https://www.skibluemt.com/blueknowssnow/"
+            ]
+        },
+        "bogus-basin": {
+            "guns": 53,
+            "water": "On-site retention pond, plus some reclaimed water",
+            "note": "Nonprofit area; first snowmaking phase donor-funded in 2018",
+            "asOf": "2025-26",
+            "sources": [
+                "https://bogusbasin.org/about-bogus/culture/community-powered-the-story-of-snowmaking-at-bogus-basin",
+                "https://bogusbasin.org/your-mountain/sustainability/",
+                "https://bogusbasin.org/about-bogus/culture/the-magic-of-snowmaking-operations-update/"
+            ]
+        },
+        "boston-mills": {
+            "coveragePct": 100,
+            "note": "Figure is for Boston Mills and Brandywine combined",
+            "sources": [
+                "https://www.bmbw.com/the-mountain/about-the-mountain/mountain-info.aspx"
+            ]
+        },
+        "bottineau-winter-park": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Bottineau_Winter_Park"
+            ]
+        },
+        "bousquet-mountain": {
+            "coveragePct": 85,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Bousquet_Mountain"
+            ]
+        },
+        "boyne-mountain": {
+            "coveragePct": 90,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Boyne_Mountain_Resort"
+            ]
+        },
+        "brandywine": {
+            "coveragePct": 100,
+            "note": "Figure is for Boston Mills and Brandywine combined",
+            "sources": [
+                "https://www.bmbw.com/the-mountain/about-the-mountain/mountain-info.aspx"
+            ]
+        },
+        "breckenridge": {
+            "acres": 600,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Breckenridge_Ski_Resort"
+            ]
+        },
+        "bretton-woods": {
+            "coveragePct": 92,
+            "coverageOf": "trails",
+            "sources": [
+                "https://www.brettonwoods.com/",
+                "https://en.wikipedia.org/wiki/Bretton_Woods_Mountain_Resort"
+            ]
+        },
+        "bridger-bowl": {
+            "coveragePct": 5,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://www.bridgerbowl.com/mountain/stats"
+            ]
+        },
+        "bristol-mountain": {
+            "coveragePct": 97,
+            "coverageOf": "terrain",
+            "water": "Retention ponds fed by Mud Creek",
+            "note": "Every trail except Quantum Leap has snowmaking",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Bristol_Mountain_Ski_Resort"
+            ]
+        },
+        "bromley-mountain": {
+            "coveragePct": 86,
+            "coverageOf": "terrain",
+            "water": "A 9-million-gallon reservoir, built with the system in 1966",
+            "note": "Had the world's largest snowmaking system when built in 1966",
+            "sources": [
+                "https://bromley.com/about",
+                "https://en.wikipedia.org/wiki/Bromley_Mountain"
+            ]
+        },
+        "bromont": {
+            "guns": 1300,
+            "note": "Over 1,300 snow guns, 121 of them modern fan guns",
+            "sources": [
+                "https://www.bromontmontagne.com/decouvrir-la-montagne/",
+                "https://www.bromontmontagne.com/a-propos-de-nous/"
+            ]
+        },
+        "buck-hill": {
+            "water": "Burnsville city water tower",
+            "note": "Pump house doubled capacity to 5,000 gallons per minute",
+            "sources": [
+                "https://buckhill.com/notes-from-nate-volume-3-note-2",
+                "https://buckhill.com/so-god-made-a-snowfarmer-buck-hills-unsung-heroes/"
+            ]
+        },
+        "burke-mountain": {
+            "acres": 182,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Burke_Mountain_Ski_Area"
+            ]
+        },
+        "buttermilk": {
+            "acres": 108,
+            "sources": [
+                "https://www.coloradoski.com/resorts/buttermilk/"
+            ]
+        },
+        "caberfae-peaks": {
+            "guns": 160,
+            "note": "Snowmaking since 1957; 12 more guns and a pump added recently",
+            "asOf": "2026",
+            "sources": [
+                "https://glenarborsun.com/chasing-snow-northern-michigan-ski-resorts-adapt-to-a-warmer-world/",
+                "https://en.wikipedia.org/wiki/Caberfae_Peaks_Ski_%26_Golf_Resort"
+            ]
+        },
+        "calabogie-peaks": {
+            "coveragePct": 95,
+            "note": "New snowmaking system installed between 2009 and 2011",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Calabogie_Peaks"
+            ]
+        },
+        "camden-snow-bowl": {
+            "acres": 48,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Camden_Snow_Bowl"
+            ]
+        },
+        "camelback-resort": {
+            "water": "Pocono Creek, where melted snow is returned",
+            "note": "Low-energy snowmaking gear cut its energy use by 25%",
+            "asOf": "2023-24",
+            "sources": [
+                "https://www.camelbackresort.com/blog/2023-2024-poconos-ski-season"
+            ]
+        },
+        "camp-fortune": {
+            "guns": 177,
+            "note": "First TechnoAlpin fan gun bought in 2024, two more in 2025-26",
+            "asOf": "2025-26",
+            "sources": [
+                "https://campfortune.com/fr/histoire/"
+            ]
+        },
+        "campgaw-mountain": {
+            "coveragePct": 100,
+            "note": "Uses about 8.5 million gallons of water in a normal year",
+            "sources": [
+                "https://www.skicampgaw.com/the-mountain",
+                "https://www.skicampgaw.com/snowmaking-101"
+            ]
+        },
+        "canaan-valley-resort": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "note": "Snowmaking on all 26 trails",
+            "sources": [
+                "https://www.canaanresort.com/winter-activities/mountain-rules-and-stats"
+            ]
+        },
+        "cannon-mountain": {
+            "acres": 192,
+            "sources": [
+                "https://cannonmt.com/mountain/mountain-stats"
+            ]
+        },
+        "cascade-mountain": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "sources": [
+                "https://www.cascademountain.com/?p=440",
+                "https://www.snowseasoncentral.com/?p=531"
+            ]
+        },
+        "castle-mountain-resort": {
+            "water": "Mostly on-site groundwater held in two reservoirs; creeks only at high flow",
+            "note": "Reservoirs, pumps and piping built 2019-2021, about $3 million",
+            "asOf": "2024",
+            "sources": [
+                "https://globalnews.ca/news/10196321/castle-mountain-resort-warm-december"
+            ]
+        },
+        "cataloochee-ski-area": {
+            "coveragePct": 100,
+            "water": "Holding ponds that collect and recycle meltwater from the slopes",
+            "note": "Nearly all snow guns automated since 2005",
+            "sources": [
+                "https://cataloochee.com/the-mountain/cataloochee-ski-area-statistics-and-facts",
+                "https://blueridgeoutdoors.com/?p=79310"
+            ]
+        },
+        "catamount-mountain": {
+            "coveragePct": 93,
+            "coverageOf": "trails",
+            "sources": [
+                "https://catamountski.com/the-resort/catamount-resort/about-catamount-resort"
+            ]
+        },
+        "china-peak": {
+            "coveragePct": 40,
+            "coverageOf": "terrain",
+            "guns": 100,
+            "water": "Huntington Lake, piped in over about a mile",
+            "asOf": "2019",
+            "sources": [
+                "https://en.wikipedia.org/wiki/China_Peak",
+                "https://abc30.com/post/massive-new-snowmaking-system-lengthens-season-at-china-peak/5718873/"
+            ]
+        },
+        "coffee-mill-ski-area": {
+            "coveragePct": 90,
+            "sources": [
+                "https://coffeemillskiarea.com/"
+            ]
+        },
+        "copper-mountain": {
+            "acres": 379,
+            "sources": [
+                "https://www.coloradoski.com/resorts/copper-mountain/"
+            ]
+        },
+        "cranmore-mountain": {
+            "coveragePct": 100,
+            "note": "Over 500 energy-efficient snow guns added since 2010",
+            "sources": [
+                "https://cranmore.com/trail-map",
+                "https://bigpicture.cranmore.com/pages/sustainability"
+            ]
+        },
+        "crested-butte": {
+            "acres": 282,
+            "asOf": "2022",
+            "sources": [
+                "https://www.skicb.com/blog/snowmaking-at-cbmr-by-the-numbers.aspx",
+                "https://en.wikipedia.org/wiki/Crested_Butte_Mountain_Resort"
+            ]
+        },
+        "crotched-mountain": {
+            "coveragePct": 100,
+            "note": "Over 100 fan guns pumping 6,000 gallons of water a minute",
+            "sources": [
+                "https://www.crotchedmtn.com/the-mountain/about-the-mountain/mountain-info.aspx",
+                "https://vermontbiz.com/news/2023/november/22/cold-keeps-snowmaking-brisk-vails-northeast-ski-resorts"
+            ]
+        },
+        "crystal-mountain": {
+            "coveragePct": 93,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://www.crystalmountain.com/ski/our-mountain/mountain-facts"
+            ]
+        },
+        "crystal-mountain-wa": {
+            "acres": 70,
+            "guns": 179,
+            "water": "Water stored in an on-site pond",
+            "note": "$5 million snowmaking system on the lower mountain",
+            "sources": [
+                "https://www.crystalmountain.com/your-visit/about-us/blog/snowmaking-101",
+                "https://www.crystalmountainresort.com/the-mountain/snowmaking",
+                "https://www.klcc.org/2017-10-24/coming-to-washington-ski-slopes-fake-snow"
+            ]
+        },
+        "crystal-ridge": {
+            "coveragePct": 100,
+            "note": "Snowmaking upgrades began in 2017 under the current operators",
+            "sources": [
+                "https://crystalridge.com/mountain-info/trail-map",
+                "https://crystalridge.com/mountain-info/about-us"
+            ]
+        },
+        "cypress-mountain": {
+            "acres": 67,
+            "guns": 84,
+            "water": "Mountain reservoir (25 million litres) filled from an intake pump house",
+            "note": "System built for 2010 Olympic snowboard and freestyle events",
+            "asOf": "2023",
+            "sources": [
+                "https://www.cypressmountain.com/snowmaking"
+            ]
+        },
+        "dartmouth-skiway": {
+            "acres": 60,
+            "sources": [
+                "https://dartmouthskiway.com/mountain-2/"
+            ]
+        },
+        "deer-valley": {
+            "acres": 932,
+            "water": "Jordanelle Reservoir and Provo River, plus a new pond near Park Peak",
+            "note": "New 10-million-gallon snowmaking reservoir added for 2026–27",
+            "asOf": "2026-27",
+            "sources": [
+                "https://www.deervalley.com/media-room/062926-ee-updates"
+            ]
+        },
+        "devils-head-resort": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "guns": 348,
+            "note": "SMI snow guns",
+            "sources": [
+                "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/"
+            ]
+        },
+        "diamond-peak": {
+            "coveragePct": 75,
+            "coverageOf": "terrain",
+            "water": "Incline Village public works (IVGID) water supply",
+            "note": "First Tahoe-region resort to invest in snowmaking, in 1966",
+            "sources": [
+                "https://www.diamondpeak.com/about/snowmaking-grooming/",
+                "https://en.wikipedia.org/wiki/Diamond_Peak_(ski_area)"
+            ]
+        },
+        "eaglecrest": {
+            "guns": 10,
+            "water": "Cropley Lake, via a gravity-fed system",
+            "asOf": "2018",
+            "sources": [
+                "https://www.ktoo.org/2018/10/11/snowmaking-improvements-and-beer-and-wine-sales-in-store-for-eaglecrest-this-season/"
+            ]
+        },
+        "echo-mountain": {
+            "acres": 40,
+            "sources": [
+                "https://www.coloradoski.com/resorts/echo-mountain/"
+            ]
+        },
+        "eldora-mountain": {
+            "acres": 612,
+            "water": "Stored water in Peterson Lake, Lake Eldora and Kettle Pond",
+            "sources": [
+                "https://www.coloradoski.com/resorts/eldora/",
+                "https://en.wikipedia.org/wiki/Eldora_Mountain_Resort"
+            ]
+        },
+        "elk-mountain": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "acres": 180,
+            "water": "Snowmaking ponds",
+            "note": "Uses airless (on-board compressor) snow guns; system rebuilt after 1999 fire",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Elk_Mountain_Ski_Area",
+                "https://www.elkskier.com/snowmaking-grooming/"
+            ]
+        },
+        "elm-creek-park-reserve": {
+            "water": "A reservoir, piped underground to the guns",
+            "note": "Snowmaking on tubing hill and 2.5 km of cross-country trail",
+            "sources": [
+                "https://www.threeriversparks.org/location/elm-creek-winter-recreation-area",
+                "https://threeriversparks.org/blog/snowmaking-supporting-winter-activities-unreliable-weather"
+            ]
+        },
+        "fernie-alpine-resort": {
+            "coveragePct": 5,
+            "note": "Snowmaking mainly on the lower mountain",
+            "sources": [
+                "https://skifernie.com/?p=7904",
+                "https://www.snowseekers.ca/britishcolumbia/fernie/stats"
+            ]
+        },
+        "giants-ridge": {
+            "acres": 95,
+            "water": "Wynne Lake",
+            "note": "$16 million automated snowmaking overhaul completed in 2024",
+            "asOf": "2024",
+            "sources": [
+                "https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf",
+                "https://mn.gov/irrrb/assets/Facility%20Datasheet%20-%20FINAL%20%28Accessible%20Version%29_tcm1047-767842.pdf",
+                "https://www.mprnews.org/story/2009/11/23/northern-minn-ski-resort-waits-for-cold-weather"
+            ]
+        },
+        "glen-eden": {
+            "water": "Lake Kelso, a flood-control reservoir",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Kelso_Conservation_Area"
+            ]
+        },
+        "gore-mountain": {
+            "coveragePct": 97,
+            "coverageOf": "terrain",
+            "water": "Hudson River, stored in an on-mountain reservoir",
+            "note": "Began drawing Hudson River water in 1996",
+            "sources": [
+                "https://adktaste.com/blog/gore-mountain-adirondacks-sustainability",
+                "https://en.wikipedia.org/wiki/Gore_Mountain_(ski_resort)"
+            ]
+        },
+        "granby-ranch": {
+            "acres": 65,
+            "sources": [
+                "https://www.coloradoski.com/resorts/granby-ranch/"
+            ]
+        },
+        "grand-targhee": {
+            "coveragePct": 5,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Grand_Targhee_Resort"
+            ]
+        },
+        "granite-peak": {
+            "coveragePct": 100,
+            "water": "Rib Mountain Sanitary District (tapped in 1986 for extra water)",
+            "note": "Snowmaking since 1958; SMI Grizzly towers added in 2021",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Granite_Peak_Ski_Area",
+                "https://www.skigranitepeak.com/discover/our-history"
+            ]
+        },
+        "greek-peak": {
+            "coveragePct": 95,
+            "water": "Pond fed by a creek",
+            "note": "Adding 250 semi-automated HKD guns for 2026-27",
+            "asOf": "2026",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Greek_Peak_Mountain_Resort",
+                "https://spectrumlocalnews.com/nys/central-ny/news/2019/11/08/ski-mountain-gears-up-for-winter",
+                "https://www.greekpeak.net/?p=13870"
+            ]
+        },
+        "grouse-mountain": {
+            "coveragePct": 75,
+            "coverageOf": "terrain",
+            "guns": 37,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Grouse_Mountain"
+            ]
+        },
+        "gunstock-mountain-resort": {
+            "coveragePct": 98,
+            "water": "Reservoir made each fall by damming a runoff-fed stream",
+            "sources": [
+                "https://www.gunstock.com/about-us/resort-stats/",
+                "https://www.nhpr.org/nh-news/2025-10-20/to-keep-skiing-nh-through-droughts-warmer-winters-we-may-have-to-rethink-ski-season"
+            ]
+        },
+        "hatley-pointe": {
+            "coveragePct": 100,
+            "note": "Snowmaking first used here in 1976",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Hatley_Pointe"
+            ]
+        },
+        "heavenly": {
+            "coveragePct": 73,
+            "coverageOf": "trails",
+            "note": "Billed in 2008 as the West Coast's largest snowmaking system",
+            "asOf": "2008",
+            "sources": [
+                "https://news.vailresorts.com/2008-11-03-Heavenly-Fires-Up-West-Coasts-Largest-Snowmaking-System"
+            ]
+        },
+        "hidden-valley": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "guns": 110,
+            "note": "System pumps up to 6,600 gallons per minute",
+            "sources": [
+                "https://www.hiddenvalleyski.com/the-mountain/about-the-mountain/mountain-info.aspx",
+                "https://en.wikipedia.org/wiki/Hidden_Valley_Ski_Area"
+            ]
+        },
+        "hilltop-ski-area": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "sources": [
+                "https://www.hilltopskiarea.org/the-mountain"
+            ]
+        },
+        "holiday-valley": {
+            "coveragePct": 95,
+            "note": "Completely automated snowmaking system (as of 2011)",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Holiday_Valley_(ski_resort)"
+            ]
+        },
+        "holimont": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "note": "Patented snowmaking system, top to bottom",
+            "sources": [
+                "https://holimont.com/explore/about"
+            ]
+        },
+        "homewood-mountain-resort": {
+            "acres": 126,
+            "sources": [
+                "https://www.skihomewood.com/?p=18",
+                "https://www.onthesnow.com/california/homewood-mountain-resort/ski-resort"
+            ]
+        },
+        "hoodoo": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Hoodoo_(ski_area)"
+            ]
+        },
+        "horseshoe-resort": {
+            "coveragePct": 75,
+            "note": "First snowmaking machine installed in 1967",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Horseshoe_Valley_Resort"
+            ]
+        },
+        "howelsen-hill": {
+            "acres": 50,
+            "sources": [
+                "https://www.coloradoski.com/resorts/howelsen-hill/"
+            ]
+        },
+        "huff-hills-ski-area": {
+            "water": "Missouri River, piped 2.5 miles up to the ski area",
+            "sources": [
+                "https://www.huffhills.com/2026-season-update"
+            ]
+        },
+        "hunter-mountain": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "water": "Schoharie Creek and a tributary, Dolan's Lake and a reservoir",
+            "note": "First ski area with snowmaking on all trails (1980)",
+            "asOf": "2026-27",
+            "sources": [
+                "https://news.vailresorts.com/Hunter-Mountain-Winter-Tip-Sheet-2026",
+                "https://en.wikipedia.org/wiki/Hunter_Mountain_(ski_area)",
+                "https://vedderresearchlibrary.org/gc-historians-blog/2020/5/29/the-origin-of-mountain-air"
+            ]
+        },
+        "hurricane-ridge": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Hurricane_Ridge_Ski_and_Snowboard_Area"
+            ]
+        },
+        "hyland-hills": {
+            "coveragePct": 100,
+            "water": "A pond beside the ski area",
+            "note": "Park district has made snow here for over four decades",
+            "sources": [
+                "https://www.indyskipass.com/our-resorts/hyland-hills",
+                "https://threeriversparks.org/blog/snowmaking-supporting-winter-activities-unreliable-weather"
+            ]
+        },
+        "jackson-hole": {
+            "acres": 210,
+            "sources": [
+                "https://www.jacksonhole.com/mountain-stats"
+            ]
+        },
+        "jay-peak-resort": {
+            "coveragePct": 80,
+            "sources": [
+                "https://jaypeakresort.com/skiing-riding/mountain"
+            ]
+        },
+        "jiminy-peak": {
+            "guns": 450,
+            "note": "All 450-plus guns refitted with new LPX-Y heads in 2016",
+            "asOf": "2016",
+            "sources": [
+                "https://www.firsttracksonline.com/?p=34825"
+            ]
+        },
+        "kelly-canyon": {
+            "water": "New well feeding a million-gallon retention pond",
+            "note": "Over $1 million snowmaking expansion in summer 2023",
+            "asOf": "2023",
+            "sources": [
+                "https://localnews8.com/?p=1282966",
+                "https://www.byui.edu/radio/local-news/kelly-canyon-makes-major-updates-to-ski-resort"
+            ]
+        },
+        "kendall-mountain-ski-area": {
+            "none": true,
+            "sources": [
+                "https://www.skikendall.com/"
+            ]
+        },
+        "keystone": {
+            "acres": 662,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Keystone_Resort"
+            ]
+        },
+        "killington-resort": {
+            "acres": 600,
+            "guns": 2600,
+            "note": "Almost 100 miles of pipe; over 1,000 low-energy snowguns",
+            "sources": [
+                "https://www.killington.com/mountain-stats"
+            ]
+        },
+        "kimberley-alpine-resort": {
+            "coveragePct": 10,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Kimberley_Alpine_Resort"
+            ]
+        },
+        "king-pine": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/King_Pine"
+            ]
+        },
+        "kirkwood": {
+            "acres": 55,
+            "water": "Diverted from Caples Lake",
+            "asOf": "2007",
+            "sources": [
+                "https://ceqanet.lci.ca.gov/2007022059/4"
+            ]
+        },
+        "lake-louise-ski-resort": {
+            "water": "Pipestone River and Corral Creek",
+            "note": "New snowmaking system added at Richardson's Ridge for 2026-27",
+            "asOf": "2015",
+            "sources": [
+                "https://pcweb2.azureedge.net/-/media/pn-np/ab/banff/wet4/pdf/pdf/2015-llsa_sg-final.pdf",
+                "https://www.skilouise.com/things-to-do/more-mountain-for-2026-27/"
+            ]
+        },
+        "le-massif-de-charlevoix": {
+            "coveragePct": 70,
+            "coverageOf": "terrain",
+            "acres": 175,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Le_Massif"
+            ]
+        },
+        "le-relais": {
+            "coveragePct": 100,
+            "guns": 41,
+            "note": "15 km of snowmaking line",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Le_Relais",
+                "https://www.skirelais.com/faq/faq-montagne-et-piste/",
+                "https://www.skirelais.com/hiver/pistes-conditions-de-neige/"
+            ]
+        },
+        "lee-canyon": {
+            "coveragePct": 35,
+            "sources": [
+                "https://www.leecanyonlv.com/mountain-statistics/"
+            ]
+        },
+        "liberty-mountain-resort": {
+            "coveragePct": 100,
+            "sources": [
+                "https://www.libertymountainresort.com/the-mountain/about-the-mountain/mountain-info.aspx"
+            ]
+        },
+        "little-ski-hill": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Little_Ski_Hill"
+            ]
+        },
+        "lookout-pass": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Lookout_Pass_Ski_and_Recreation_Area"
+            ]
+        },
+        "loon-mountain": {
+            "coveragePct": 86,
+            "note": "Calls its system the most powerful in New Hampshire",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Loon_Mountain_Ski_Resort",
+                "https://www.loonmtn.com/mountain-stats"
+            ]
+        },
+        "lost-valley": {
+            "coveragePct": 100,
+            "acres": 45,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Lost_Valley_Ski_Area"
+            ]
+        },
+        "loveland-ski-area": {
+            "acres": 240,
+            "note": "First major Colorado ski area with snowmaking, 1967-68",
+            "asOf": "2026",
+            "sources": [
+                "https://skiloveland.com/snowmaking/",
+                "https://en.wikipedia.org/wiki/Loveland_Ski_Area"
+            ]
+        },
+        "lutsen-mountains": {
+            "acres": 231,
+            "water": "Lake Superior, by pipeline",
+            "note": "Lake Superior pipeline replaced Poplar River water in 2014",
+            "sources": [
+                "https://www.lutsen.com/mountain-info/trail-map-mountain-stats",
+                "https://en.wikipedia.org/wiki/Lutsen_Mountains"
+            ]
+        },
+        "mad-river-glen": {
+            "coveragePct": 15,
+            "note": "Snowmaking only below 2,200 feet, on low-elevation terrain",
+            "sources": [
+                "https://www.madriverglen.com/quick-facts/"
+            ]
+        },
+        "mad-river-mountain": {
+            "coveragePct": 100,
+            "note": "Largest snowmaking system in Ohio, with more than 100 guns",
+            "sources": [
+                "https://www.skimadriver.com/the-mountain/about-the-mountain/mountain-info.aspx"
+            ]
+        },
+        "magic-mountain": {
+            "coveragePct": 50,
+            "coverageOf": "trails",
+            "note": "Includes some steep expert trails on the West Side",
+            "sources": [
+                "https://www.magicmtn.com/about-magic",
+                "https://en.wikipedia.org/wiki/Magic_Mountain_Ski_Area"
+            ]
+        },
+        "magic-mountain-idaho": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Magic_Mountain_Resort"
+            ]
+        },
+        "mammoth-mountain": {
+            "acres": 700,
+            "note": "Snowmaking reaches 81 trails",
+            "asOf": "2025-26",
+            "sources": [
+                "https://www.mammothmountain.com/-/media/project/mammoth/library/pdfs/Fact-Sheets/25-26_Marketing_MMSA_Fact-Sheets_85x11"
+            ]
+        },
+        "marmot-basin": {
+            "guns": 15,
+            "water": "Reservoir on the lower mountain",
+            "note": "Lower-mountain snowmaking system installed in 2006",
+            "sources": [
+                "https://www.skimarmot.com/mountain/environmental-initiatives/",
+                "https://www.skimarmot.com/mountain/marmots-story"
+            ]
+        },
+        "marquette-mountain": {
+            "coveragePct": 50,
+            "note": "2025 upgrade added TechnoAlpin fan, mobile and lance guns",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Marquette_Mountain",
+                "https://www.marquettemountain.com/wp-content/uploads/2025/06/2025-Snowmaking-PR-1.pdf"
+            ]
+        },
+        "massanutten-resort": {
+            "water": "Painters Pond, Woodstone Golf Pond and Quail Run Creek",
+            "note": "Collects rain and runoff; uses low-energy HKD snow guns",
+            "sources": [
+                "https://www.massresort.com/about/sustainability/"
+            ]
+        },
+        "mcintyre-ski-area": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/McIntyre_Ski_Area"
+            ]
+        },
+        "mission-ridge": {
+            "acres": 75,
+            "guns": 20,
+            "water": "An 18-million-gallon reservoir",
+            "note": "First Pacific Northwest ski area to install snowmaking, in 1978",
+            "asOf": "2020",
+            "sources": [
+                "https://outthereoutdoors.com/?p=40526"
+            ]
+        },
+        "mission-ridge-winter-park": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Mission_Ridge_Winter_Park"
+            ]
+        },
+        "mohawk-mountain": {
+            "coveragePct": 100,
+            "note": "Calls itself the birthplace of snowmaking",
+            "sources": [
+                "https://www.mohawkmtn.com/mountain-stats/",
+                "https://www.mohawkmtn.com/history/"
+            ]
+        },
+        "monarch-mountain": {
+            "none": true,
+            "sources": [
+                "https://skimonarch.com/all-natural/",
+                "https://en.wikipedia.org/wiki/Monarch_Mountain_(ski_area)"
+            ]
+        },
+        "mont-blanc": {
+            "coveragePct": 85,
+            "guns": 320,
+            "note": "305 snow lances plus 15 fan guns",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Mont_Blanc,_Quebec",
+                "https://skimontblanc.com/info-montagne/"
+            ]
+        },
+        "mont-garceau": {
+            "coveragePct": 63,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://skigarceau.com/conditions-de-ski-et-carte-des-pistes/"
+            ]
+        },
+        "mont-gleason": {
+            "coveragePct": 92,
+            "coverageOf": "trails",
+            "water": "Rivière des Pins intake (2013) and a man-made snowmaking lake",
+            "sources": [
+                "https://www.montgleason.ca/montagne/montagne/carte-pistes-fiche-technique/",
+                "https://www.montgleason.ca/propos/histoire/"
+            ]
+        },
+        "mont-orford": {
+            "guns": 300,
+            "note": "2023-24 investments raised snowmaking capacity by 25%",
+            "sources": [
+                "https://montorford.com/en-ca/light-on-the-snowmaking",
+                "https://montorford.com/en-ca/winter/investissements-en-enneigement-saison-2023-24/"
+            ]
+        },
+        "mont-rigaud": {
+            "guns": 47,
+            "water": "River water drawn each fall under permit",
+            "note": "Grew from 4 to over 15 automated guns in 2018",
+            "sources": [
+                "https://montrigaud.com/notre-histoire/",
+                "https://montrigaud.com/developpement-durable/"
+            ]
+        },
+        "mont-sainte-anne": {
+            "coveragePct": 80,
+            "coverageOf": "terrain",
+            "acres": 340,
+            "sources": [
+                "https://mont-sainte-anne.com/en/mont-sainte-anne-mountain-statistics/"
+            ]
+        },
+        "mont-tremblant": {
+            "acres": 527,
+            "guns": 1286,
+            "water": "Lac Tremblant and the Rivière du Diable",
+            "sources": [
+                "https://tremblant.ca/mountain-village/mountain-info/stats",
+                "https://blogue.tremblant.ca/snowmaking-and-climate-change/"
+            ]
+        },
+        "montage-mountain": {
+            "coveragePct": 100,
+            "water": "A snowmaking reservoir topped up by rain",
+            "sources": [
+                "https://www.montagemountainresorts.com/trails/"
+            ]
+        },
+        "mount-kato": {
+            "coveragePct": 100,
+            "asOf": "2025-26",
+            "sources": [
+                "https://mountkato.com/"
+            ]
+        },
+        "mount-pakenham": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "water": "Snowmaking pond in the base area",
+            "note": "Upgraded with new fan guns after a $900,000+ investment",
+            "sources": [
+                "https://shop.mountpakenham.com/pages/snowmaking-101"
+            ]
+        },
+        "mount-peter": {
+            "coveragePct": 100,
+            "sources": [
+                "https://mtpeter.com/mountain-info/"
+            ]
+        },
+        "mount-snow": {
+            "coveragePct": 83,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://www.mountsnow.com/the-mountain/about-the-mountain/mountain-info.aspx"
+            ]
+        },
+        "mount-southington": {
+            "coveragePct": 100,
+            "sources": [
+                "https://mountsouthington.com/about-the-mountain",
+                "https://en.wikipedia.org/wiki/Mount_Southington"
+            ]
+        },
+        "mount-st-louis-moonstone": {
+            "coveragePct": 100,
+            "water": "Lake Huter, a 120-million-gallon reservoir behind the mountain",
+            "note": "Ran 250 snow guns at the start of the 2026/27 season",
+            "asOf": "2012",
+            "sources": [
+                "https://mountstlouis.com/mountain-facts/",
+                "https://mountstlouis.com/"
+            ]
+        },
+        "mount-sunapee": {
+            "coveragePct": 97,
+            "coverageOf": "terrain",
+            "note": "First snowmaking installed in 1982",
+            "sources": [
+                "https://www.mountsunapee.com/the-mountain/about-the-mountain/mountain-info.aspx",
+                "https://en.wikipedia.org/wiki/Mount_Sunapee_Resort",
+                "https://vermontbiz.com/news/2023/november/22/cold-keeps-snowmaking-brisk-vails-northeast-ski-resorts"
+            ]
+        },
+        "mountain-creek": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "note": "Over 1,000 snowmaking machines; $5M+ automated system added in 2024",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Mountain_Creek"
+            ]
+        },
+        "mountain-high": {
+            "coveragePct": 80,
+            "coverageOf": "trails",
+            "water": "Above-ground reservoirs and 11 underground wells",
+            "note": "Resort calls it one of the largest systems in the country",
+            "asOf": "2022",
+            "sources": [
+                "https://www.snowsports.org/mountain-high-invests-more-than-1-million-in-seasonal-improvements/",
+                "https://www.mthigh.com/site/connect/news/authors/mountain_high/mountain-high-prepares-for-winter"
+            ]
+        },
+        "mt-ashland": {
+            "none": true,
+            "note": "there is no water source for it",
+            "asOf": "2015",
+            "sources": [
+                "https://www.ijpr.org/2015-01-30/unreliable-snowfall-boosts-ski-resort-interest-in-snowmaking",
+                "https://en.wikipedia.org/wiki/Mount_Ashland_Ski_Area"
+            ]
+        },
+        "mt-bachelor": {
+            "acres": 17,
+            "guns": 13,
+            "note": "Four fixed towers plus nine portable guns; Thunderbird, Pine Marten, park",
+            "asOf": "2008",
+            "sources": [
+                "https://bendbulletin.com/2008/12/14/its-starting-to-feel-like-winter-for-bachelors-snow-makers-too"
+            ]
+        },
+        "mt-baker": {
+            "none": true,
+            "note": "it's the only ski area in the Washington Cascades without snowmaking",
+            "asOf": "2017",
+            "sources": [
+                "https://www.hcn.org/articles/recreation-ski-resorts-prepare-for-warmer-northwest-winters/"
+            ]
+        },
+        "mt-bohemia": {
+            "none": true,
+            "note": "it relies on lake-effect snow off Lake Superior",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Mount_Bohemia"
+            ]
+        },
+        "mt-brighton": {
+            "guns": 67,
+            "water": "On-site pond",
+            "note": "Can open fully after about 48 hours of snowmaking",
+            "asOf": "2024",
+            "sources": [
+                "https://www.yahoo.com/news/mount-brighton-powers-mild-winter-090302146.html",
+                "https://www.mtbrighton.com/explore-the-resort/about-the-resort/about-mt-brighton.aspx"
+            ]
+        },
+        "mt-holiday": {
+            "guns": 22,
+            "water": "Retention pond on the property",
+            "note": "Fleet grew from 8 to 22 guns in 2024 upgrade",
+            "asOf": "2024",
+            "sources": [
+                "https://www.traverseticker.com/news/let-it-snow-local-ski-resorts-hoping-for-a-comeback-season-after-2024s-dire-winter/"
+            ]
+        },
+        "mt-hood-skibowl": {
+            "guns": 8,
+            "note": "Snowmaking only on the tubing hill and ski school carpet",
+            "asOf": "2016",
+            "sources": [
+                "https://www.klcc.org/2016-01-05/how-northwest-ski-resorts-are-adapting-to-climate-change",
+                "https://en.wikipedia.org/wiki/Mount_Hood_Skibowl"
+            ]
+        },
+        "mt-norquay": {
+            "coveragePct": 85,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://banffnorquay.com/trail-map/",
+                "https://en.wikipedia.org/wiki/Mt_Norquay"
+            ]
+        },
+        "mt-shasta-ski-park": {
+            "coveragePct": 44,
+            "coverageOf": "terrain",
+            "acres": 277,
+            "sources": [
+                "https://www.skipark.com/public-relations"
+            ]
+        },
+        "mt-spokane": {
+            "none": true,
+            "asOf": "2020",
+            "sources": [
+                "https://outthereoutdoors.com/the-science-and-art-of-snowmaking/"
+            ]
+        },
+        "nakiska": {
+            "coveragePct": 75,
+            "coverageOf": "trails",
+            "note": "Snowmaking system built for the 1988 Calgary Olympics",
+            "asOf": "1988",
+            "sources": [
+                "https://www.snowseekers.ca/story/then-and-now-nakiska",
+                "https://en.wikipedia.org/wiki/Nakiska",
+                "https://skinakiska.com/blog/nakiska-ski-area-is-where-to-go-for-guaranteed-snow/"
+            ]
+        },
+        "nashoba-valley": {
+            "coveragePct": 100,
+            "sources": [
+                "https://skinashoba.com/trail-map/"
+            ]
+        },
+        "northstar-california": {
+            "coveragePct": 50,
+            "coverageOf": "trails",
+            "water": "Sawmill Reservoir, up the mountain past the Nordic center",
+            "asOf": "2016",
+            "sources": [
+                "https://www.laketahoenews.net/2016/12/intricacies-snowmaking-rival-ma-nature/",
+                "https://en.wikipedia.org/wiki/Northstar_California"
+            ]
+        },
+        "nubs-nob": {
+            "coveragePct": 97,
+            "coverageOf": "terrain",
+            "guns": 320,
+            "note": "Uses its own patented Nub's Nob snow guns",
+            "sources": [
+                "https://www.nubsnob.com/who-we-are/",
+                "https://www.visitcharlevoix.com/Nubs-Nob/"
+            ]
+        },
+        "oak-mountain": {
+            "coveragePct": 40,
+            "sources": [
+                "https://oakmountainski.com/media-kit"
+            ]
+        },
+        "okemo-mountain-resort": {
+            "coveragePct": 98,
+            "coverageOf": "terrain",
+            "acres": 654,
+            "water": "A snowmaking pond holding 155 million gallons",
+            "sources": [
+                "https://www.okemo.com/the-mountain/about-the-mountain/mountain-info.aspx",
+                "https://en.wikipedia.org/wiki/Okemo_Mountain"
+            ]
+        },
+        "owls-head": {
+            "coveragePct": 90,
+            "coverageOf": "terrain",
+            "acres": 110,
+            "water": "Lake Memphremagog",
+            "note": "More than 300 snow guns; new lake intake added in 2022",
+            "asOf": "2022",
+            "sources": [
+                "https://owlshead.com/en/?p=16865",
+                "https://owlshead.com/en/snowmaking/"
+            ]
+        },
+        "pajarito": {
+            "water": "10M-gallon summit reservoir; new pipeline from Los Alamos",
+            "note": "2026 upgrades raise snowmaking capacity and coverage by 50%",
+            "asOf": "2026",
+            "sources": [
+                "https://www.pajarito.ski/pipeline-project/",
+                "https://www.pajarito.ski/the-pipeline-project-update/"
+            ]
+        },
+        "palisades-tahoe": {
+            "water": "Holding ponds at Palisades; three retention ponds at Alpine",
+            "note": "Snowmaking serves 20 of 39 lifts across both mountains",
+            "sources": [
+                "https://blog.palisadestahoe.com/operations/operations-blog-snowmaking-101/",
+                "https://palisadestahoe.com/footer/mountain-statistics"
+            ]
+        },
+        "panorama-mountain-resort": {
+            "coveragePct": 40,
+            "coverageOf": "trails",
+            "note": "Snowmaking since 1983",
+            "sources": [
+                "https://www.panoramaresort.com/while-you-are-here/mountain-stats",
+                "https://en.wikipedia.org/wiki/Panorama_Mountain_Resort"
+            ]
+        },
+        "paoli-peaks": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://www.paolipeaks.com/the-mountain/about-the-mountain/mountain-info.aspx"
+            ]
+        },
+        "park-city-mountain": {
+            "acres": 500,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Park_City_Mountain_Resort"
+            ]
+        },
+        "pats-peak": {
+            "water": "New 21-million-gallon reservoir used only for snowmaking",
+            "note": "Pumping capacity near 8,000 gallons a minute after 2026 expansion",
+            "asOf": "2026",
+            "sources": [
+                "https://www.skinh.com/news/pats-peaks-major-snowmaking-expansion-headlines-capital-improvements-for-2026-2027-season"
+            ]
+        },
+        "pebble-creek-ski-area": {
+            "water": "On-site storage pond, capacity recently tripled",
+            "note": "Snowmaking on lower mountain and beginner area",
+            "asOf": "2025",
+            "sources": [
+                "https://www.eastidahonews.com/?p=800680"
+            ]
+        },
+        "peekn-peak": {
+            "coveragePct": 85,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Peek%27n_Peak"
+            ]
+        },
+        "perfect-north-slopes": {
+            "water": "On-site lake, fed through a pump house",
+            "sources": [
+                "https://perfectnorth.com/snowmaking-and-grooming/"
+            ]
+        },
+        "pico-mountain": {
+            "coveragePct": 75,
+            "sources": [
+                "https://www.picomountain.com/mountain-stats",
+                "https://en.wikipedia.org/wiki/Pico_Mountain"
+            ]
+        },
+        "pine-knob": {
+            "guns": 120,
+            "note": "More than 120 recently updated snow guns",
+            "sources": [
+                "https://www.wxyz.com/news/metro-detroits-pine-knob-stays-green-as-skiers-wait-on-mother-nature-for-snow-to-arrive"
+            ]
+        },
+        "pine-mountain": {
+            "coveragePct": 100,
+            "note": "Says it was the region's first with 100% snowmaking",
+            "sources": [
+                "https://www.pinemountainresort.com/about-us/"
+            ]
+        },
+        "plattekill-mountain": {
+            "coveragePct": 75,
+            "water": "Snowmaking pond",
+            "note": "Tower-mounted fan guns added on Lower Face",
+            "sources": [
+                "https://plattekill.com/on-the-trail/",
+                "https://plattekill.com/about-us-we-are-family-owned/",
+                "https://en.wikipedia.org/wiki/Plattekill_Mountain"
+            ]
+        },
+        "powder-ridge": {
+            "coveragePct": 90,
+            "coverageOf": "trails",
+            "acres": 68,
+            "note": "Snow factory makes snow in warmer temperatures",
+            "sources": [
+                "https://powderridgepark.com/park-info/frequently-asked-questions/",
+                "https://powderridgepark.com/"
+            ]
+        },
+        "powderhorn-mountain-resort": {
+            "acres": 46,
+            "sources": [
+                "https://www.coloradoski.com/resorts/powderhorn/"
+            ]
+        },
+        "purgatory-resort": {
+            "acres": 250,
+            "sources": [
+                "https://www.coloradoski.com/resorts/purgatory-resort/"
+            ]
+        },
+        "ragged-mountain": {
+            "coveragePct": 85,
+            "coverageOf": "trails",
+            "water": "A bog near the mountain",
+            "sources": [
+                "https://www.raggedmountainresort.com/about/",
+                "https://en.wikipedia.org/wiki/Ragged_Mountain_Resort",
+                "https://www.nhpr.org/nh-news/2025-10-20/to-keep-skiing-nh-through-droughts-warmer-winters-we-may-have-to-rethink-ski-season"
+            ]
+        },
+        "red-lodge-mountain": {
+            "coveragePct": 28,
+            "coverageOf": "trails",
+            "note": "Claims Montana's second-largest snowmaking capacity",
+            "sources": [
+                "https://www.redlodgemountain.com/mountain/the-mountain/"
+            ]
+        },
+        "red-river": {
+            "coveragePct": 85,
+            "coverageOf": "terrain",
+            "guns": 102,
+            "water": "Ponds at the Base Camp area",
+            "note": "Claims the most powerful snowmaking system in New Mexico",
+            "sources": [
+                "https://www.redriverskiarea.com/winter/winter-mountain/snowmaking/",
+                "https://www.redriverskiarea.com/winter/winter-mountain/hours-stats/"
+            ]
+        },
+        "roundtop-mountain-resort": {
+            "coveragePct": 100,
+            "sources": [
+                "https://www.skiroundtop.com/the-mountain/about-the-mountain/mountain-info.aspx"
+            ]
+        },
+        "saddleback-maine": {
+            "coveragePct": 85,
+            "coverageOf": "trails",
+            "note": "$6.5 million snowmaking upgrade; solar farm offsets snowmaking power",
+            "asOf": "2023",
+            "sources": [
+                "https://www.saddlebackmaine.com/wp-content/uploads/2023/12/Saddleback-MediaKit-2023.pdf",
+                "https://www.saddlebackmaine.com/the-stats/"
+            ]
+        },
+        "sapphire-valley": {
+            "water": "Horsepasture River",
+            "note": "Mostly automated HALO snowmakers; new system installed 2017",
+            "sources": [
+                "https://skisapphirevalley.com/snow-report-ski-sapphire-nc.html"
+            ]
+        },
+        "saskadena-six": {
+            "coveragePct": 60,
+            "note": "$1 million upgrade in 2026 replaced 10,000 feet of pipe",
+            "sources": [
+                "https://suicide6.com/the-mountain/mountain-info"
+            ]
+        },
+        "schweitzer": {
+            "acres": 200,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Schweitzer_Mountain"
+            ]
+        },
+        "searchmont-resort": {
+            "coveragePct": 90,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://searchmont.com/about/"
+            ]
+        },
+        "seven-springs": {
+            "coveragePct": 95,
+            "coverageOf": "trails",
+            "guns": 1000,
+            "note": "More than 1,000 snow guns",
+            "asOf": "2017",
+            "sources": [
+                "https://www.golaurelhighlands.com/articles/post/after-two-lean-winters-local-ski-resorts-boost-their-snowmaking-equipment-output/"
+            ]
+        },
+        "shames-mountain": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Shames_Mountain_Ski_Area"
+            ]
+        },
+        "shawnee-mountain": {
+            "water": "Snowmaking pond in the base area",
+            "note": "Relies on snowmaking to open trails all season",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Shawnee_Mountain_Ski_Area"
+            ]
+        },
+        "shawnee-peak": {
+            "coveragePct": 99,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Pleasant_Mountain_Ski_Area"
+            ]
+        },
+        "showdown-montana": {
+            "none": true,
+            "sources": [
+                "https://www.showdownmontana.com/"
+            ]
+        },
+        "silverstar-mountain-resort": {
+            "none": true,
+            "sources": [
+                "https://www.skisilverstar.com/"
+            ]
+        },
+        "sipapu": {
+            "guns": 20,
+            "water": "Rio Pueblo river, with most water flowing back to it",
+            "note": "Fourteen TechnoAlpin guns run automatically with onboard weather stations",
+            "sources": [
+                "https://www.sipapu.ski/snowmaking-at-sipapu/"
+            ]
+        },
+        "skaneateles-ski-club": {
+            "water": "Pond",
+            "note": "Volunteer-run club with its own snowmaking equipment",
+            "sources": [
+                "https://www.skiskan.com/about"
+            ]
+        },
+        "skeetawk": {
+            "guns": 20,
+            "note": "First snowmaking system installed summer 2025, grant-funded",
+            "asOf": "2025",
+            "sources": [
+                "https://www.technoalpin.com/en/about-us/news/skeetawk-ski-area-invests-in-its-first-snowmaking-system-with-technoalpin/",
+                "https://www.adn.com/alaska-news/mat-su/2025/12/28/no-snow-is-no-problem-at-skeetawk-in-hatcher-pass/"
+            ]
+        },
+        "ski-big-bear-at-masthope": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "guns": 150,
+            "note": "Water piped 1.5 miles to the summit, distributed from the top",
+            "asOf": "2026",
+            "sources": [
+                "https://www.ski-bigbear.com/first-timer-information",
+                "https://www.poconomountains.com/ptn-detail/ski-big-bear-celebrates-50-years/6b16b06c7cb6f30c56b51ec5/"
+            ]
+        },
+        "ski-brule": {
+            "coveragePct": 100,
+            "note": "Record opening date of October 24",
+            "sources": [
+                "https://skibrule.com/brule-mountain/trail-map-stats/",
+                "https://skibrule.com/brule-mountain/snow-best-michigan-skiing/"
+            ]
+        },
+        "ski-butternut": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "water": "Several on-site lakes holding millions of gallons",
+            "note": "Pumps push 5,200 gallons per minute to every trail",
+            "sources": [
+                "https://skibutternut.com/the-mountain/mountain-info/mountain-stats",
+                "https://skibutternut.com/the-mountain/mountain-info/environment",
+                "https://skibutternut.com/the-mountain/trails-conditions/the-art-of-great-snow"
+            ]
+        },
+        "ski-cooper": {
+            "none": true,
+            "sources": [
+                "https://www.skicooper.com/"
+            ]
+        },
+        "ski-martock": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "sources": [
+                "https://www.martock.com/mountain/skiing/"
+            ]
+        },
+        "ski-saint-bruno": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "guns": 61,
+            "water": "Retention pond, plus water from the neighbouring DJL quarry",
+            "note": "39 mobile guns and 22 tower guns",
+            "sources": [
+                "https://skisaintbruno.ca/la-montagne/",
+                "https://skisaintbruno.ca/developpement-durable/"
+            ]
+        },
+        "ski-santa-fe": {
+            "coveragePct": 55,
+            "coverageOf": "terrain",
+            "note": "Usually runs 15 to 20 snow guns at a time",
+            "sources": [
+                "https://skinewmexico.com/resorts/ski-santa-fe/",
+                "https://www.yahoo.com/news/ski-santa-fe-managing-low-050000171.html"
+            ]
+        },
+        "ski-sundown": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "sources": [
+                "https://skisundown.com/plan-your-trip/trail-map-statistics/"
+            ]
+        },
+        "ski-vallee-bleue": {
+            "coveragePct": 75,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://www.valleebleue.com/"
+            ]
+        },
+        "ski-wentworth": {
+            "coveragePct": 75,
+            "note": "Snowmaking upgrades doubled production capacity",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Ski_Wentworth",
+                "https://www.skiwentworth.ca/about-the-mountain"
+            ]
+        },
+        "smokey-mountain-ski-club": {
+            "none": true,
+            "sources": [
+                "https://www.newfoundlandlabrador.com/plan-and-book/attractions/212989"
+            ]
+        },
+        "snow-creek": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "guns": 60,
+            "note": "Can cover all terrain in as little as 72 hours",
+            "sources": [
+                "https://skisnowcreek.com/the-mountain/about-the-mountain/mountain-info.aspx"
+            ]
+        },
+        "snow-king-mountain": {
+            "acres": 150,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Snow_King_Mountain"
+            ]
+        },
+        "snow-trails": {
+            "water": "Five wells feeding a snowmaking pond",
+            "note": "First in the Midwest to heat buildings with snowmaking water",
+            "sources": [
+                "https://www.snowtrails.com/footer/snow-trails-quality-snow-standard",
+                "https://www.snowtrails.com/footer/get-to-know-snow-trails"
+            ]
+        },
+        "snow-valley": {
+            "guns": 87,
+            "water": "Two deep wells, one in the parking lot, one up the hill",
+            "note": "Uses fan guns only",
+            "sources": [
+                "https://bigbearmountainresort.com/blog/snowmaking"
+            ]
+        },
+        "snowbasin": {
+            "acres": 600,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Snowbasin"
+            ]
+        },
+        "snowmass": {
+            "acres": 312,
+            "sources": [
+                "https://www.coloradoski.com/resorts/snowmass/"
+            ]
+        },
+        "snowriver-mountain-resort": {
+            "coveragePct": 90,
+            "note": "Added 13 automated TechnoAlpin guns and 4 SMI guns",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Snow_River_Mountain_Resort",
+                "https://www.snowriver.com/discover/history-improvements"
+            ]
+        },
+        "snowshoe-mountain": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Snowshoe_Mountain"
+            ]
+        },
+        "snowy-range-ski-area": {
+            "guns": 11,
+            "asOf": "2023",
+            "sources": [
+                "https://www.wyomingpublicmedia.org/open-spaces/2023-12-22/small-ski-resorts-struggle-to-open-in-the-early-season-with-a-lack-of-snow-whats-their-future"
+            ]
+        },
+        "soldier-mountain": {
+            "guns": 30,
+            "asOf": "2023",
+            "sources": [
+                "https://www.kivitv.com/news/local-news/in-your-neighborhood/idaho-backroads/pray-for-snow-solider-mountain-prepares-for-the-winter-season"
+            ]
+        },
+        "sommet-saint-sauveur": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Mont_Saint-Sauveur"
+            ]
+        },
+        "spirit-mountain": {
+            "acres": 175,
+            "note": "Dedicated snow guns also serve the Lower Nordic Center",
+            "sources": [
+                "https://spiritmt.com/winter/snow-report/"
+            ]
+        },
+        "steamboat": {
+            "acres": 443,
+            "note": "Snowmaking added on Sunshine Peak in 2023-24",
+            "sources": [
+                "https://www.coloradoski.com/resorts/steamboat/",
+                "https://en.wikipedia.org/wiki/Steamboat_Ski_Resort"
+            ]
+        },
+        "stowe-mountain-resort": {
+            "coveragePct": 83,
+            "water": "A 110-million-gallon snowmaking reservoir",
+            "note": "Hundreds of HKD tower guns plus land and fan guns",
+            "asOf": "2024-25",
+            "sources": [
+                "https://news.vailresorts.com/stowe-mountain-resort-tip-sheet",
+                "https://gostowe.com/listing/stowe-mountain-resort/",
+                "https://www.theskidiva.com/?p=11222"
+            ]
+        },
+        "stratton-mountain": {
+            "coveragePct": 95,
+            "coverageOf": "terrain",
+            "guns": 1000,
+            "water": "Kendall Farm Road pond, Stratton Pond and a North Brookwood pond",
+            "note": "About 75 miles of snowmaking pipe",
+            "asOf": "2020",
+            "sources": [
+                "https://blog.stratton.com/2020/02/the-science-of-snowmaking/",
+                "https://blog.stratton.com/2021/11/snowmaking-questions-youve-always-wanted-to-know/"
+            ]
+        },
+        "sugar-bowl": {
+            "coveragePct": 25,
+            "coverageOf": "terrain",
+            "acres": 375,
+            "sources": [
+                "https://www.sugarbowl.com/stats",
+                "https://www.onthesnow.com/california/sugar-bowl-resort/ski-resort"
+            ]
+        },
+        "sugar-mountain": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "note": "Four water pumps; automated SMI tower snowmakers added in 2017",
+            "sources": [
+                "https://skisugar.com/snowmakingupgrade/",
+                "https://skisugar.com/sugar-mountain-stats/"
+            ]
+        },
+        "sugarbush-resort": {
+            "coveragePct": 68,
+            "water": "Mad River-fed pond near Route 100; brooks and a pond at Mt. Ellen",
+            "note": "Castlerock peak has no snowmaking",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Sugarbush_Resort",
+                "https://blog.sugarbush.com/magazine/backstage-at-sugarbush",
+                "https://blog.sugarbush.com/mountain/an-update-on-snowmaking-slide-brook-and-uphill-travel/"
+            ]
+        },
+        "sugarloaf": {
+            "coveragePct": 95,
+            "coverageOf": "trails",
+            "note": "Resort says all its snowmaking now uses energy-efficient equipment",
+            "sources": [
+                "https://www.sugarloaf.com/mountain-info",
+                "https://www.sugarloaf.com/sustainability"
+            ]
+        },
+        "sun-peaks-resort": {
+            "guns": 36,
+            "water": "Resort snowmaking reservoir, filled each spring and shared with the municipality",
+            "note": "$5.5 million six-year snowmaking upgrade began 2024; 19 fan guns on OSV",
+            "sources": [
+                "https://www.sunpeaksresort.com/node/4715",
+                "https://sunpeaksnews.com/?p=41616",
+                "https://sunpeaksnews.com/?p=39484"
+            ]
+        },
+        "sun-valley": {
+            "coveragePct": 78,
+            "coverageOf": "terrain",
+            "acres": 645,
+            "guns": 583,
+            "water": "Four wells",
+            "note": "Added 34 guns for the 2025 World Cup Finals",
+            "sources": [
+                "https://www.sunvalley.com/Blog/Article/Terrain",
+                "https://www.inlander.com/special-guides/the-science-of-snow-2266091",
+                "https://sunvalley.com/about"
+            ]
+        },
+        "sunburst": {
+            "water": "New 20-million-gallon pond that collects rain runoff from the hill",
+            "asOf": "2026",
+            "sources": [
+                "https://www.tmj4.com/news/local-news/county-reporting/washington-county/washington-county-ski-hills-make-their-own-snow-as-a-warmer-winter-threatens-the-2026-season-ahead"
+            ]
+        },
+        "sundance-mountain-resort": {
+            "coveragePct": 90,
+            "coverageOf": "trails",
+            "water": "19-million-gallon snowmaking pond built in 2021",
+            "note": "New pump house moves 800 to 3,500 gallons a minute",
+            "asOf": "2021",
+            "sources": [
+                "http://web.archive.org/web/20250622080428/https://act2.sundanceresort.com/act-two/completed-enhancements/expanded-snowmaking"
+            ]
+        },
+        "sunday-river": {
+            "coveragePct": 95,
+            "note": "More than 2,000 snowguns, per the resort",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Sunday_River_(ski_resort)",
+                "https://www.sundayriver.com/the-mountain"
+            ]
+        },
+        "sundown-mountain": {
+            "water": "Little Maquoketa River",
+            "note": "More than 150 fan guns and tower snow sticks",
+            "sources": [
+                "https://sundownmtn.com/snowmaking/"
+            ]
+        },
+        "sunlight-mountain": {
+            "acres": 21,
+            "sources": [
+                "https://www.coloradoski.com/resorts/sunlight/"
+            ]
+        },
+        "sunridge-ski-area": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Sunridge_Ski_Area"
+            ]
+        },
+        "swain": {
+            "coveragePct": 97,
+            "sources": [
+                "https://swain.com/mountain/"
+            ]
+        },
+        "tamarack-resort": {
+            "acres": 306,
+            "note": "TechnoAlpin tower fan guns added on Waltz and Lower Serenity in 2026",
+            "sources": [
+                "https://tamarackidaho.com/the-mountain",
+                "https://snowbrains.com/tamarack-resort-id-invests-heavily-in-snowmaking-ahead-of-2026-27-season/"
+            ]
+        },
+        "telluride": {
+            "acres": 220,
+            "sources": [
+                "https://www.coloradoski.com/resorts/telluride/"
+            ]
+        },
+        "terry-peak": {
+            "coveragePct": 85,
+            "coverageOf": "terrain",
+            "water": "Wells and holding ponds from the old Golden Reward mine site",
+            "note": "$6.5 million 2023–2025 upgrade tripled water-pumping capacity",
+            "asOf": "2025",
+            "sources": [
+                "https://terrypeak.com/snowmaking-project-upgrade-24-25/",
+                "https://terrypeak.com/about/"
+            ]
+        },
+        "the-highlands": {
+            "coveragePct": 93,
+            "note": "Added 14 HKD Impulse snow guns for 2024-25",
+            "sources": [
+                "https://www.highlandsharborsprings.com/media-room/resort-stats",
+                "https://www.highlandsharborsprings.com/media-room/press-release-overview/new-lift-and-enhanced-resort-offerings-for-winter-2024-25"
+            ]
+        },
+        "the-summit-at-snoqualmie": {
+            "water": "Bought from the local utility district (no water rights)",
+            "note": "Nine tower fan guns on Big Bill at Summit West, 2025-26",
+            "asOf": "2025-26",
+            "sources": [
+                "https://www.summitatsnoqualmie.com/summit/west-snowmaking-project",
+                "https://www.hcn.org/articles/recreation-ski-resorts-prepare-for-warmer-northwest-winters/"
+            ]
+        },
+        "thunder-ridge": {
+            "coveragePct": 95,
+            "note": "Coverage rose from 75% under previous owners",
+            "asOf": "2018",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Thunder_Ridge_Ski_Area"
+            ]
+        },
+        "timberline-lodge": {
+            "guns": 4,
+            "water": "Wy'East Day Lodge fire hydrants and the Government Camp Water Company main",
+            "note": "Two fan guns at Bruno's, two at Summit Pass",
+            "asOf": "2022",
+            "sources": [
+                "https://www.timberlinelodge.com/site/assets/files/5111/timberline_2022_master_development_plan.pdf"
+            ]
+        },
+        "timberline-mountain": {
+            "water": "the resort's own lake, via an on-site pump house",
+            "sources": [
+                "https://timberlinemountain.com/snowmaking-and-grooming/"
+            ]
+        },
+        "titus-mountain": {
+            "coveragePct": 90,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Titus_Mountain"
+            ]
+        },
+        "treetops": {
+            "guns": 30,
+            "note": "10 of its 30 guns are tower-mounted",
+            "asOf": "2026",
+            "sources": [
+                "https://glenarborsun.com/chasing-snow-northern-michigan-ski-resorts-adapt-to-a-warmer-world/"
+            ]
+        },
+        "trollhaugen": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "water": "On-site holding pond, dug in 1979",
+            "note": "Making snow since 1961",
+            "sources": [
+                "https://trollhaugen.com/history/",
+                "https://en.wikipedia.org/wiki/Trollhaugen"
+            ]
+        },
+        "tussey-mountain": {
+            "water": "Holding pond at the base, by the pavilion",
+            "note": "Meltwater refills the pond and is reused every winter",
+            "sources": [
+                "https://tusseymountain.com/snowmaking-101"
+            ]
+        },
+        "tyrol-basin": {
+            "water": "Pond filled with well water at the bottom of the hill",
+            "note": "Has used snowmaking machines since 1959",
+            "asOf": "2013",
+            "sources": [
+                "https://ibmadison.com/snow-men-the-business-of-snowmaking-at-tyrol-basin/",
+                "https://www.wisbusiness.com/2013/wisconsins-weather-makes-snowmaking-crucial-to-tyrol-basins-success/"
+            ]
+        },
+        "vail": {
+            "acres": 500,
+            "note": "421 new energy-efficient guns added in a 2019 expansion",
+            "asOf": "2019",
+            "sources": [
+                "https://www.vail.com/explore/snowmaking"
+            ]
+        },
+        "val-direne": {
+            "none": true,
+            "sources": [
+                "https://valdi.ski/en/mountain/map-of-trails.html"
+            ]
+        },
+        "val-saint-come": {
+            "coveragePct": 78,
+            "coverageOf": "terrain",
+            "guns": 100,
+            "note": "Began making snow after the poor 1982-83 winter",
+            "sources": [
+                "http://web.archive.org/web/20240224072546/https://www.valsaintcome.com/fr/montagne/fiche-technique",
+                "https://fr.wikipedia.org/wiki/Val_Saint-C%C3%B4me"
+            ]
+        },
+        "wachusett-mountain": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Wachusett_Mountain_(ski_area)"
+            ]
+        },
+        "waterville-valley": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "acres": 265,
+            "sources": [
+                "https://www.waterville.com/mountain-stats",
+                "https://en.wikipedia.org/wiki/Waterville_Valley_Resort"
+            ]
+        },
+        "welch-village": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "guns": 160,
+            "sources": [
+                "https://www.welchvillage.com/trail-map/",
+                "https://en.wikipedia.org/wiki/Welch_Village"
+            ]
+        },
+        "west-mountain": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/West_Mountain_(ski_area)"
+            ]
+        },
+        "whaleback": {
+            "coveragePct": 60,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Whaleback_(ski_area)"
+            ]
+        },
+        "whiteface-mountain": {
+            "coveragePct": 99,
+            "coverageOf": "trails",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Whiteface_Mountain"
+            ]
+        },
+        "whitefish-mountain": {
+            "guns": 22,
+            "note": "Guns target lower elevations that fill in slowly early season",
+            "asOf": "2026",
+            "sources": [
+                "https://nbcmontana.com/news/local/whitefish-mountain-resort-prepares-for-uncertain-winter"
+            ]
+        },
+        "whitetail-resort": {
+            "coveragePct": 100,
+            "sources": [
+                "https://www.skiwhitetail.com/the-mountain/about-the-mountain/mountain-info.aspx"
+            ]
+        },
+        "wild-mountain": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Wild_Mountain"
+            ]
+        },
+        "wildcat-mountain": {
+            "coveragePct": 90,
+            "asOf": "2023",
+            "sources": [
+                "https://vermontbiz.com/news/2023/november/22/cold-keeps-snowmaking-brisk-vails-northeast-ski-resorts",
+                "https://en.wikipedia.org/wiki/Wildcat_Mountain_Ski_Area"
+            ]
+        },
+        "willamette-pass": {
+            "guns": 19,
+            "note": "Snow gun fleet grew from 7 to 19 for 2026-27",
+            "asOf": "2026-27",
+            "sources": [
+                "https://snowbrains.com/willamette-pass-or-announces-massive-snowmaking-upgrades/"
+            ]
+        },
+        "wilmot-mountain": {
+            "coveragePct": 100,
+            "note": "Making snow every winter since 1952",
+            "sources": [
+                "https://www.wilmotmountain.com/the-mountain/about-the-mountain/mountain-info.aspx",
+                "https://en.wikipedia.org/wiki/Wilmot_Mountain"
+            ]
+        },
+        "windham-mountain": {
+            "coveragePct": 97,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Windham_Mountain_Club"
+            ]
+        },
+        "winsport-canada-olympic-park": {
+            "guns": 46,
+            "note": "Automated system; hill relies almost entirely on man-made snow",
+            "asOf": "2024",
+            "sources": [
+                "https://winsport.ca/blog/2024-the-snowball-effect-all-you-need-to-know-about-snowmaking-at-winsport",
+                "https://en.wikipedia.org/wiki/Canada_Olympic_Park"
+            ]
+        },
+        "winter-park-resort": {
+            "acres": 313,
+            "sources": [
+                "https://www.coloradoski.com/resorts/winter-park/"
+            ]
+        },
+        "wintergreen-resort": {
+            "coveragePct": 100,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Wintergreen_Resort"
+            ]
+        },
+        "winterplace": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "water": "A 50-million-gallon reservoir lake",
+            "note": "Pumps up to 7,000 gallons of water per minute",
+            "sources": [
+                "https://winterplace.com/mountain/mountain-facts",
+                "https://en.wikipedia.org/wiki/Winterplace_Ski_Resort"
+            ]
+        },
+        "wisp-resort": {
+            "coveragePct": 90,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Wisp_Ski_Resort"
+            ]
+        }
+    }
+}

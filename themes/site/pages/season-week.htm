@@ -1,0 +1,145 @@
+url = "/season/week/:week"
+layout = "default"
+title = "State of the season"
+description = "State of the season, one page per completed week (SeasonWeek): a plain summary, the daily snowmaking index for the 7 days, regions ranked by snowmaking, and the week's top resorts for snowmaking, great snowmaking and new snow, with links to the weeks before and after. Unknown or unfinished weeks are 404s."
+meta_title = "State of the Season, Week of {week} | Can They Make Snow?"
+meta_description = "Snowmaking and new snow at US and Canadian ski resorts in the week of {week}: how many could make snow, the best regions and the top resorts, from our hourly forecast log."
+==
+<?php
+function onStart()
+{
+    $start = (string) $this->param('week');
+    $data = preg_match('/^\d{4}-\d{2}-\d{2}$/', $start) ? \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::data($start) : null;
+    if (!$data) {
+        $this->controller->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+    $this['w'] = $data;
+    $this['canonicalUrl'] = $data['week']['url'];
+    $this->page->meta_title = str_replace('{week}', $data['week']['label'], $this->page->meta_title);
+    $this->page->meta_description = str_replace('{week}', $data['week']['label'], $this->page->meta_description);
+}
+?>
+==
+{% set week = w.week %}
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'WebPage', 'name': 'State of the season, week of ' ~ week.label, 'url': week.url },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Snowmaking season', 'item': 'https://cantheymakesnow.com/season' },
+            { '@type': 'ListItem', 'position': 3, 'name': 'Week of ' ~ week.label, 'item': week.url }
+        ] }
+    ]
+}|jsonScript|raw }}</script>
+{% endput %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page season-page season-week">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ 'season'|page({}, false) }}">Snowmaking season</a> <span aria-hidden="true">›</span> Week by week</nav>
+            <h1 class="page-title">State of the season <span class="season-week__dates">{{ week.label }}</span></h1>
+            {% set top = w.boards.smHours.rows|first %}
+            {% set ties = w.boards.smHours.ties %}
+            {% set snowTop = w.boards.snow.rows|first %}
+            {% set bestRegion = w.regions|first %}
+            <div class="prose season-week__summary">
+                <p>In the week of {{ week.label }}, {{ w.any }} of the {{ w.logged }} US and Canadian ski resorts we log ({{ w.anyPct }}%) could make snow on at least one day{% if w.prevAny is not null %}, {{ w.any > w.prevAny ? 'up from ' ~ w.prevAny : (w.any < w.prevAny ? 'down from ' ~ w.prevAny : 'the same as') }} the week before{% endif %}. {{ w.most }} could make snow on four days or more. On an average day, {{ w.avgPct }}% of resorts could make snow{% if w.prevAvgPct is not null %} ({{ w.prevAvgPct }}% the week before){% endif %}.</p>
+                {% if top %}<p>{% if ties > 1 and top.value == 168 %}{{ ties }} resorts were cold enough to make snow every hour of the week.{% elseif ties > 1 %}{{ ties }} resorts tied for the most hours cold enough to make snow: {{ top.value }} of 168.{% else %}<a href="{{ top.url }}">{{ top.name }}, {{ top.state }}</a> had the most hours cold enough to make snow: {{ top.value }} of 168.{% endif %}{% if w.coldest %} The coldest wet-bulb was {{ w.coldest.value|temp|raw }} at <a href="{{ w.coldest.url }}">{{ w.coldest.name }}, {{ w.coldest.state }}</a> on {{ w.coldest.date|date('l, M j') }}.{% endif %}</p>{% endif %}
+                {% if snowTop or bestRegion %}<p>{% if snowTop %}The most new snow fell at <a href="{{ snowTop.url }}">{{ snowTop.name }}, {{ snowTop.state }}</a>: {{ snowTop.value|snow|raw }} at the base.{% endif %}{% if bestRegion and bestRegion.avgSmHours > 0 %} {{ bestRegion.name }} was the best region for snowmaking, averaging {{ bestRegion.avgSmHours }} hours per resort.{% endif %}</p>{% endif %}
+            </div>
+
+            <section class="season" aria-labelledby="weekIndexTitle">
+                <h2 class="section-title" id="weekIndexTitle">Snowmaking index <span>share of resorts that could make snow, by day</span></h2>
+                <figure class="season-chart season-index">
+                    <figcaption>Resorts that could make snow <span>for at least an hour that day</span></figcaption>
+                    <div class="season-bars season-bars--week" aria-hidden="true">
+                        {% set best = w.days|filter(d => d.pct == max(w.days|map(x => x.pct)))|last %}
+                        {% for d in w.days %}
+                            <div class="season-bar is-labelled{{ d.date == best.date ? ' is-best' }}" title="{{ d.date|date('D M j') }}: {{ d.making }} of {{ d.resorts }} resorts"><div class="season-bar__inner">
+                                <span class="season-bar__value">{{ d.pct }}%</span>
+                                <span class="season-bar__fill" style="height: {{ max(d.pct, d.pct > 0 ? 3 : 0) }}%"></span>
+                                <span class="season-bar__label">{{ d.label }}</span>
+                            </div></div>
+                        {% endfor %}
+                    </div>
+                </figure>
+                <details class="forecast__table">
+                    <summary>Index table</summary>
+                    <div class="forecast__table-scroll">
+                        <table class="table table-sm">
+                            <thead><tr><th scope="col">Day</th><th scope="col">Could make snow</th><th scope="col">Resorts logged</th><th scope="col">Share</th></tr></thead>
+                            <tbody>
+                                {% for d in w.days %}<tr><td>{{ d.date|date('D M j') }}</td><td>{{ d.making }}</td><td>{{ d.resorts }}</td><td>{{ d.pct }}%</td></tr>{% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </section>
+
+            {% if w.regions|length %}
+            <section class="season-group" aria-labelledby="weekRegionsTitle">
+                <h2 class="section-title" id="weekRegionsTitle">By region <span>ranked by average snowmaking hours</span></h2>
+                <div class="list-card">
+                    <table class="state-table season-week__regions">
+                        <thead><tr><th scope="col">Region</th><th scope="col">Resorts</th><th scope="col">Avg. snowmaking</th><th scope="col">Could make snow</th><th scope="col">Most snowmaking</th></tr></thead>
+                        <tbody>
+                            {% for r in w.regions %}
+                                <tr>
+                                    <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a></th>
+                                    <td>{{ r.resorts }}</td>
+                                    <td>{{ r.avgSmHours }} h</td>
+                                    <td>{{ r.anyPct }}%</td>
+                                    <td>{% if r.top %}<a href="{{ r.top.url }}">{{ r.top.name }}</a> <span class="top-list__state">{{ r.top.smHours }} h</span>{% else %}<span class="state-table__stale">None</span>{% endif %}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            {% endif %}
+
+            <section class="season-group" aria-labelledby="weekTopTitle">
+                <h2 class="section-title" id="weekTopTitle">The week's leaders</h2>
+                <div class="season-boards">
+                    {% for list in [
+                        { key: 'smHours', title: 'Most snowmaking', sub: 'hours cold enough' },
+                        { key: 'greatHours', title: 'Best snowmaking', sub: 'hours below ' ~ (-4)|temp },
+                        { key: 'snow', title: 'Most new snow', sub: 'at the base' },
+                    ] %}
+                        {% set rows = w.boards[list.key].rows %}
+                        {% set tied = list.key != 'snow' and w.boards[list.key].ties > 1 %}
+                        <section class="list-card" aria-labelledby="weekBoard-{{ list.key }}">
+                            <h3 class="section-title" id="weekBoard-{{ list.key }}">{{ list.title }} <span>{{ list.sub|raw }}</span></h3>
+                            {% if tied %}<p class="season-week__ties">{{ w.boards[list.key].ties }} resorts had {{ rows|first.value }} h; the coldest first.</p>{% endif %}
+                            {% if rows|length %}
+                                <ol class="top-list">
+                                    {% for row in rows %}
+                                        <li>
+                                            <span><a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>{% if tied and row.coldest is not null %}<span class="top-list__detail">coldest {{ row.coldest|temp|raw }}</span>{% endif %}</span>
+                                            <strong>{% if list.key == 'snow' %}{{ row.value|snow|raw }}{% else %}{{ row.value }} h{% endif %}</strong>
+                                        </li>
+                                    {% endfor %}
+                                </ol>
+                            {% else %}
+                                <p class="top-list__empty">{{ list.key == 'snow' ? 'No new snow logged this week.' : 'No resort could make snow this week.' }}</p>
+                            {% endif %}
+                        </section>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <nav class="season-week__pager" aria-label="Other weeks">
+                {% if w.prev %}<a href="{{ w.prev.url }}" rel="prev">← Week of {{ w.prev.label }}</a>{% else %}<span></span>{% endif %}
+                <a href="{{ 'season'|page({}, false) }}#weeks">All weeks</a>
+                {% if w.next %}<a href="{{ w.next.url }}" rel="next">Week of {{ w.next.label }} →</a>{% else %}<span></span>{% endif %}
+            </nav>
+            <p class="snow-board__meta">
+                Snowmaking means a wet-bulb below {{ (-2)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>). Each hour holds the closest-to-real-time forecast for it from NOAA (Open-Meteo in Canada), so these are forecasts, not measurements. Days count once at least 20 hours are logged. <a href="{{ 'how-it-works'|page }}#fresh">How the log works</a>.
+            </p>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

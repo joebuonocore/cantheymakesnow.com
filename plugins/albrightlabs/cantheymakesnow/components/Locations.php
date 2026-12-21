@@ -1,8 +1,14 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Components;
 
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
+use AlbrightLabs\CanTheyMakeSnow\Classes\PassPages;
+use AlbrightLabs\CanTheyMakeSnow\Classes\PassPlanner;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingHistory;
+use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 use AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner;
 use Carbon\Carbon;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
@@ -18,6 +24,9 @@ use Cms\Classes\ComponentBase;
  */
 class Locations extends ComponentBase
 {
+    /** Elevation the snowmaking guide's wet-bulb chart is worked out for. */
+    const CHART_ELEVATION_FT = 3000;
+
     public $locations;
     public $resorts;
 
@@ -37,6 +46,65 @@ class Locations extends ComponentBase
         return [];
     }
 
+    /** What a correction can be about (the select on resort pages). */
+    const CORRECTION_FIELDS = ['opened' => 'Year opened', 'owner' => 'Owner or operator', 'trails' => 'Trails', 'lifts' => 'Lifts', 'links' => 'Website or links', 'map' => 'Terrain map', 'status' => 'Lift and trail status', 'other' => 'Something else'];
+
+    /**
+     * "Suggest a correction" on a resort page: saved, and emailed to the
+     * admin address. A filled-in "website" field is a bot (it's hidden).
+     */
+    public function onSuggestCorrection()
+    {
+        $reply = fn (bool $ok, string $message) => ['ok' => $ok, 'message' => $message];
+        // Posted arrays (where a string belongs) count as empty rather than erroring.
+        $text = fn (string $key) => is_string(post($key)) ? (string) post($key) : '';
+        if (trim($text('website')) !== '') {
+            return $reply(true, 'Thanks! We\'ll take a look.');
+        }
+        $field = $text('field');
+        $message = trim($text('message'));
+        $email = trim($text('email'));
+        $resort = Resort::isEnabled()->where('slug', $text('resort'))->first();
+        if (!$resort || !isset(self::CORRECTION_FIELDS[$field])) {
+            return $reply(false, 'Something went wrong. Please reload the page and try again.');
+        }
+        if (mb_strlen($message) < 5 || mb_strlen($message) > 1000) {
+            return $reply(false, 'Please say what\'s wrong (up to 1,000 characters).');
+        }
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return $reply(false, 'That email address doesn\'t look right. It\'s optional, so you can leave it out.');
+        }
+        if (!\AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::attempt('correction') || !\AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::attemptLong('correction')) {
+            return $reply(false, 'Too many corrections from your connection. Please try again in a minute.');
+        }
+        \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_corrections')->insert([
+            'resort_id' => $resort->id, 'field' => $field, 'message' => $message, 'email' => $email ?: null,
+            'ip_hash' => hash('sha256', \AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::clientIp() . config('app.key')),
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+        if ($to = config('services.ctms.admin_email')) {
+            try {
+                \Illuminate\Support\Facades\Mail::raw(implode("\n", [
+                    "A correction for {$resort->name} ({$resort->url}):",
+                    '',
+                    'About: ' . self::CORRECTION_FIELDS[$field],
+                    '',
+                    $message,
+                    '',
+                    $email ? "From: {$email}" : 'No email given.',
+                ]), function ($m) use ($to, $resort, $email) {
+                    $m->to($to)->subject("Correction suggested: {$resort->name}");
+                    if ($email) {
+                        $m->replyTo($email);
+                    }
+                });
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('Correction email failed: ' . $e->getMessage());
+            }
+        }
+        return $reply(true, 'Thanks! We\'ll check it and fix the page.');
+    }
+
     public function onRun()
     {
         $this->locations = $this->getLocations();
@@ -46,36 +114,154 @@ class Locations extends ComponentBase
         $this->page['resorts'] = $this->resorts;
 
         $this->page['mapPoints'] = $this->getMapPoints();
-        $this->page['popularResorts'] = $this->popularResorts();
     }
 
     /**
-     * Enabled resorts grouped by state name (A–Z), for the resort directory.
-     * Returns [['code' => 'VT', 'name' => 'Vermont', 'url' => state page, 'resorts' => Resort[]], ...].
+     * Enabled resorts grouped by state or province: US states A–Z, then
+     * Canadian provinces A–Z, for the resort directory. Returns [['code' =>
+     * 'VT', 'name' => 'Vermont', 'country' => 'US', 'url' => state page, 'resorts' => Resort[]], ...].
      */
     public function resortsByState(): array
     {
         return Resort::isEnabled()->orderBy('name')->get()
             ->groupBy('state')
-            ->map(fn ($resorts, $code) => ['code' => $code, 'name' => Resort::STATE_NAMES[$code] ?? $code, 'url' => Resort::stateUrl($code), 'resorts' => $resorts])
-            ->sortBy('name')
+            ->map(fn ($resorts, $code) => ['code' => $code, 'name' => Resort::SUBDIVISION_NAMES[$code] ?? $code, 'country' => Resort::countryOf($code), 'url' => Resort::stateUrl($code), 'resorts' => $resorts])
+            ->sortBy(fn ($g) => ($g['country'] === 'US' ? '0' : '1') . $g['name'])
             ->values()
             ->all();
     }
 
     /**
-     * The most-checked resorts, for links on the home page.
+     * The site's pages by section, for /sitemap (Sitemap::PAGES). State and
+     * resort pages come from resortsByState().
      */
-    public function popularResorts(int $limit = 12)
+    public function sitemapPages(): array
     {
-        return Resort::isEnabled()->orderByDesc('lookups')->orderBy('name')->limit($limit)->get();
+        // Each season pass page sits under "Season passes" (/passes).
+        $pages = [];
+        foreach (Sitemap::PAGES as $section => $paths) {
+            foreach ($paths as $path => $name) {
+                $pages[$section][$path] = $name;
+                if ($path === '/passes') {
+                    foreach (Passes::current()['passes'] ?? [] as $id => $pass) {
+                        $pages[$section]['/passes/' . $id] = $pass['name'];
+                    }
+                }
+            }
+        }
+        return $pages;
+    }
+
+    /**
+     * Lost ski areas for /sitemap (so it lists every page sitemap.xml does): 'lists', each state's
+     * own list, and 'pages', the areas with a page of their own grouped by state (US first), each
+     * group headed by its state's list (its page, or its part of the index for states with few).
+     */
+    public function sitemapLostSkiAreas(): array
+    {
+        $index = \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::index();
+        $groups = array_values(array_filter(array_merge($index['states'], $index['small']), fn ($s) => $s['pages']));
+        usort($groups, fn ($a, $b) => [$a['country'] !== 'US', $a['name']] <=> [$b['country'] !== 'US', $b['name']]);
+        return [
+            'lists' => array_map(fn ($s) => ['name' => $s['name'], 'url' => $s['url']], $index['states']),
+            'pages' => array_map(fn ($s) => ['name' => $s['name'], 'url' => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::stateListUrl($s['code'], $s['count']), 'pages' => $s['pages']], $groups),
+        ];
+    }
+
+    /** /passes: the passes side by side (PassPages::overview). */
+    public function passesOverview(): array
+    {
+        return PassPages::overview(request()->query());
+    }
+
+    /**
+     * The pass finder on /passes: the visitor's resorts from ?r=slug,slug,
+     * plus ?add=slug, plus the resorts nearest ?near= (or lat/lon) within
+     * ?radius= miles, up to PassPages::FINDER_MAX; then PassPages::finder().
+     * Returns ['slugs', 'finder' (null with no resorts), 'query', 'error', 'groups'].
+     */
+    public function passFinder(): array
+    {
+        $q = fn ($key) => is_string(request()->query($key)) ? trim(request()->query($key)) : '';
+        $valid = fn ($s) => (bool) preg_match('/^[a-z0-9-]{1,80}$/', $s);
+        $slugs = array_values(array_unique(array_filter(explode(',', $q('r')), $valid)));
+        if ($valid($q('add'))) {
+            $slugs[] = $q('add');
+        }
+        $radius = in_array((int) $q('radius'), TripPlanner::RADII, true) ? (int) $q('radius') : 100;
+        $query = ['near' => mb_substr($q('near'), 0, 120), 'radius' => $radius];
+        $error = null;
+        if ($query['near'] !== '' || (is_numeric($q('lat')) && is_numeric($q('lon')))) {
+            $place = AreaResolver::resolve($query['near'], is_numeric($q('lat')) ? (float) $q('lat') : null, is_numeric($q('lon')) ? (float) $q('lon') : null);
+            if (isset($place['error'])) {
+                $error = $place['error'];
+            } else {
+                $nearby = Resort::isEnabled()->get(['slug', 'lat', 'lon'])
+                    ->map(fn ($r) => ['slug' => $r->slug, 'mi' => \AlbrightLabs\CanTheyMakeSnow\Classes\AreaAlerts::distanceMi($place['lat'], $place['lon'], (float) $r->lat, (float) $r->lon)])
+                    ->filter(fn ($r) => $r['mi'] <= $radius)->sortBy('mi')->pluck('slug')->all();
+                $slugs = array_merge($slugs, $nearby);
+                if (!$nearby) {
+                    $error = "No resorts we track are within {$radius} miles of {$place['label']}. Try a wider distance.";
+                }
+            }
+        }
+        $slugs = array_slice(array_values(array_unique($slugs)), 0, PassPages::FINDER_MAX);
+        $finder = $slugs ? PassPages::finder($slugs) : null;
+        return [
+            'slugs' => $finder ? array_column($finder['resorts'], 'slug') : [],
+            'finder' => $finder && $finder['resorts'] ? $finder : null,
+            'query' => $query,
+            'error' => $error,
+            'groups' => $this->resortsByState(),
+            'max' => PassPages::FINDER_MAX,
+        ];
+    }
+
+    /**
+     * The pass planner (/passes/planner): the plan from ?plan=, every product against it
+     * (PassPlanner), and what the form needs (resorts by state, the season's dates).
+     */
+    public function passPlanner(): array
+    {
+        $season = Passes::current();
+        $plan = is_string(request()->query('plan')) ? request()->query('plan') : '';
+        $rows = PassPlanner::withResorts(PassPlanner::parse($plan, $season));
+        $checked = array_filter(array_column($season['passes'] ?? [], 'checkedOn'));
+        return [
+            'rows' => $rows,
+            'plan' => $rows ? PassPlanner::evaluate($rows) : null,
+            'serialized' => PassPlanner::serialize($rows),
+            'groups' => $this->resortsByState(),
+            'season' => PassPages::seasonLabel($season),
+            'starts' => max($season['starts'] ?? '', Passes::today()),
+            'ends' => $season['ends'] ?? '',
+            'max' => PassPlanner::MAX_ROWS,
+            'checkedOn' => $checked ? min($checked) : null,
+        ];
+    }
+
+    /**
+     * The most-checked resorts and whether they can make snow now, for the home page.
+     */
+    public function popularResorts(int $limit = 12, string|array|null $state = null): array
+    {
+        return SnowBoard::popular($limit, null, $state);
+    }
+
+    /**
+     * A country's state or province codes ('US', 'CA'), for the country
+     * switch's per-country lists (Resort::countryCodes()).
+     */
+    public function countryCodes(string $country): array
+    {
+        return Resort::countryCodes($country);
     }
 
     /**
      * Resorts ranked by new snow (optionally in one state), for the snow
      * forecast page, the home page and state pages.
      */
-    public function snowBoard(?string $state = null): array
+    public function snowBoard(string|array|null $state = null): array
     {
         return SnowBoard::build(null, $state);
     }
@@ -87,8 +273,9 @@ class Locations extends ComponentBase
     public function compare(): array
     {
         $r = request()->query('r');
-        $slugs = is_array($r) ? $r : explode(',', (string) $r);
-        $rows = SnowBoard::compare(array_map('trim', $slugs));
+        $slugs = is_array($r) ? $r : explode(',', is_string($r) ? $r : '');
+        // Only plain strings (r[][]=… nests arrays).
+        $rows = SnowBoard::compare(array_map('trim', array_filter($slugs, 'is_string')));
         return ['rows' => $rows, 'days' => SnowBoard::compareDays($rows)];
     }
 
@@ -107,17 +294,29 @@ class Locations extends ComponentBase
             'near' => mb_substr($q('near'), 0, 120),
             'lat' => $q('lat'), 'lon' => $q('lon'),
             'radius' => in_array((int) $q('radius'), TripPlanner::RADII, true) ? (int) $q('radius') : TripPlanner::DEFAULT_RADIUS,
-            'state' => array_key_exists(strtoupper($q('state')), Resort::STATE_NAMES) ? strtoupper($q('state')) : '',
+            'state' => array_key_exists(strtoupper($q('state')), Resort::SUBDIVISION_NAMES) ? strtoupper($q('state')) : '',
             'from' => in_array($q('from'), $dates, true) ? $q('from') : $dates[0],
             'to' => in_array($q('to'), $dates, true) ? $q('to') : $dates[min(2, count($dates) - 1)],
+            // Season pass products (?pass=ikon-base, or a visitor's passes ?pass=ikon,indy-base):
+            // only their resorts, with the days every covering pass is blacked out marked.
+            'pass' => implode(',', Passes::parseProducts($q('pass'))),
         ];
         if ($query['to'] < $query['from']) {
             $query['to'] = $query['from'];
         }
-        $plan = ['days' => $days, 'states' => $this->resortsByState(), 'query' => $query, 'area' => null, 'results' => [], 'error' => null];
+        $passIds = $query['pass'] === '' ? [] : explode(',', $query['pass']);
+        $passes = array_map(fn ($id) => ['id' => $id, 'name' => Passes::product($id)['product']['name']], $passIds);
+        $combined = $passIds ? Passes::combinedAccess($passIds) : null;
+        $names = array_column($passes, 'name', 'id');
+        $plan = ['days' => $days, 'states' => $this->resortsByState(), 'query' => $query, 'area' => null, 'results' => [], 'error' => null,
+            // The first pass (as before), all of them, how to name them in a sentence, and which cover each resort.
+            'pass' => $passes[0] ?? null, 'passes' => $passes,
+            'passLabel' => count($passes) > 1 ? 'passes' : ($passes[0]['name'] ?? ''),
+            'onPasses' => $combined && count($passes) > 1 ? array_map(fn ($c) => implode(' or ', array_map(fn ($id) => $names[$id], $c['products'])), $combined) : [],
+            'blackedOut' => []];
 
         if ($query['state']) {
-            $area = ['state' => $query['state'], 'label' => Resort::STATE_NAMES[$query['state']]];
+            $area = ['state' => $query['state'], 'label' => Resort::SUBDIVISION_NAMES[$query['state']]];
         } elseif ($query['near'] !== '' || (is_numeric($query['lat']) && is_numeric($query['lon']))) {
             $place = AreaResolver::resolve($query['near'], is_numeric($query['lat']) ? (float) $query['lat'] : null, is_numeric($query['lon']) ? (float) $query['lon'] : null);
             if (isset($place['error'])) {
@@ -136,7 +335,8 @@ class Locations extends ComponentBase
             'daily' => $r->last_daily ?: [],
         ])->all();
 
-        return ['area' => $area, 'results' => TripPlanner::rank($resorts, $area, $chosen)] + $plan;
+        $results = TripPlanner::rank($resorts, $area, $chosen, $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined), $blackedOut);
+        return ['area' => $area, 'results' => $results, 'blackedOut' => $blackedOut] + $plan;
     }
 
     /**
@@ -150,23 +350,80 @@ class Locations extends ComponentBase
     /**
      * Resorts with the best snow conditions right now, for the snow forecast page.
      */
-    public function bestBoard(): array
+    public function bestBoard(string|array|null $state = null): array
     {
-        return SnowBoard::best();
+        return SnowBoard::best(null, $state);
     }
 
     /**
      * Resorts ranked by snowmaking hours in the next 48 (optionally in one state).
      */
-    public function snowmakingBoard(?string $state = null): array
+    public function snowmakingBoard(string|array|null $state = null): array
     {
         return SnowBoard::snowmaking(null, $state);
     }
 
     /**
+     * The history of snowmaking timeline (SnowmakingHistory::build()).
+     * $textCites: source ids the page cites before the timeline.
+     */
+    public function snowmakingHistory(array $textCites = []): array
+    {
+        return SnowmakingHistory::build($textCites);
+    }
+
+    /**
+     * The snowmaking guide's chart: wet-bulb and snowmaking tier for air
+     * temperatures from 20°F to 40°F (every 2°F) and humidity from 30% to
+     * 100%, from the same formula as every forecast on the site, at
+     * CHART_ELEVATION_FT (a typical Eastern base).
+     */
+    public function wetBulbChart(): array
+    {
+        $weather = new WeatherService();
+        $elevationM = self::CHART_ELEVATION_FT / 3.28084;
+        $humidities = range(30, 100, 10);
+        $rows = [];
+        foreach (range(20, 40, 2) as $airF) {
+            $airC = ($airF - 32) * 5 / 9;
+            $cells = [];
+            foreach ($humidities as $rh) {
+                $wetBulbC = $weather->calculateWetBulb($airC, $rh, $elevationM);
+                $cells[] = ['rh' => $rh, 'wetBulbC' => $wetBulbC, 'tier' => $weather->snowmakingTier($wetBulbC)['tier']];
+            }
+            $rows[] = ['airC' => $airC, 'cells' => $cells];
+        }
+        return ['humidities' => $humidities, 'rows' => $rows, 'elevationFt' => self::CHART_ELEVATION_FT];
+    }
+
+    /**
+     * The national snowmaking index for /season (SeasonHistory::index()).
+     */
+    public function seasonIndex(string|array|null $state = null): array
+    {
+        return SeasonHistory::index(null, $state);
+    }
+
+    /**
+     * Season leaderboards, nationally or for one state (SeasonHistory::leaders()).
+     */
+    public function seasonLeaders(string|array|null $state = null, int $limit = 10): array
+    {
+        return SeasonHistory::leaders($state, $limit);
+    }
+
+    /**
+     * A dated, quotable summary of a state's board, or every resort's.
+     */
+    public function boardSummary(string|array|null $state = null, ?string $label = null): ?string
+    {
+        return SnowBoard::summary($state, null, $label);
+    }
+
+    /**
      * Every resort in a state with its stored forecast, for the state page table.
      */
-    public function stateResorts(string $state): array
+    public function stateResorts(string|array $state): array
     {
         return SnowBoard::stateResorts($state);
     }
@@ -179,13 +436,23 @@ class Locations extends ComponentBase
      */
     public function getMapPoints(): array
     {
+        return self::mapPoints($this->resorts, $this->locations);
+    }
+
+    /**
+     * Every resort and checked town for the map (/data/map-points.json; the map fetches it when
+     * it starts, so pages don't carry it).
+     */
+    public static function mapPoints($resorts, $locations): array
+    {
         $points = [];
 
-        foreach ($this->resorts as $resort) {
+        foreach ($resorts as $resort) {
             $points[] = [
                 'type' => 'resort',
                 'slug' => $resort->slug,
                 'state' => $resort->state,
+                'country' => Resort::countryOf($resort->state),
                 'label' => "{$resort->name}, {$resort->state}",
                 'lat' => (float) $resort->lat,
                 'lng' => (float) $resort->lon,
@@ -199,7 +466,7 @@ class Locations extends ComponentBase
             ];
         }
 
-        foreach ($this->locations as $location) {
+        foreach ($locations as $location) {
             $points[] = [
                 'type' => 'city',
                 'label' => "{$location->city}, {$location->state}",
@@ -215,12 +482,22 @@ class Locations extends ComponentBase
 
     public function getResorts()
     {
+        return self::resortsList();
+    }
+
+    public static function resortsList()
+    {
         return Resort::isEnabled()
             ->orderBy('name')
             ->get(['slug', 'name', 'state', 'lat', 'lon', 'last_wet_bulb', 'last_tier', 'last_checked_at', 'last_snow_48h_in']);
     }
 
     public function getLocations()
+    {
+        return self::locationsList();
+    }
+
+    public static function locationsList()
     {
         return Location::whereNotNull('lat')
             ->whereNotNull('lon')

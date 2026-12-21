@@ -1,0 +1,10 @@
+description = "A season strip (Nov to Apr) with blackout days shaded, from Passes::strip (via the passStrip()/productStrip() Twig functions). Expects strip; label overrides its own (the dates as text, for screen readers); months=false to leave out the month labels. Hovering or tapping it shows the day or blackout under the pointer (site.js initStripTips)."
+==
+{% set stripLabel = label ?: strip.label %}
+<span class="pass-strip" role="img" aria-label="{{ stripLabel }}"{% if strip.from is defined %} data-strip-from="{{ strip.from }}" data-strip-days="{{ strip.days }}"{% endif %}{% if strip.today is not null %} data-strip-today="{{ strip.today }}"{% endif %}>
+    <span class="pass-strip__track">
+        {% for seg in strip.segments %}<span class="pass-strip__seg{{ seg.past ? ' is-past' }}" style="left: {{ seg.left }}%; width: {{ seg.width }}%;{% if seg.weight < 1 %} opacity: {{ (0.35 + 0.65 * seg.weight)|round(2) }};{% endif %}" data-label="{{ seg.label }}"{% if seg.note is defined and seg.note %} data-note="{{ seg.note }}"{% endif %}{% if seg.past %} data-past{% endif %}></span>{% endfor %}
+        {% if strip.today is not null %}<span class="pass-strip__today" style="left: {{ strip.today }}%;"></span>{% endif %}
+    </span>
+    {% if months is not same as(false) %}<span class="pass-strip__months" aria-hidden="true">{% for m in strip.months %}<span style="left: {{ m.left }}%;">{{ m.label }}</span>{% endfor %}</span>{% endif %}
+</span>

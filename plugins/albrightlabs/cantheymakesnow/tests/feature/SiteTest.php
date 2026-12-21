@@ -1,0 +1,1260 @@
+<?php
+
+use Illuminate\Support\Facades\Http;
+use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
+use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
+use AlbrightLabs\CanTheyMakeSnow\Models\ResortHour;
+use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
+use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
+
+/**
+ * Pages, routes and jobs, against an in-memory database and a fake NOAA.
+ */
+class SiteTest extends PluginTestCase
+{
+    protected $useTransactions = true;
+
+    private bool $noaaUp = true;
+    private int $noaaRequests = 0;
+
+    /** The fake grid forecast's Last-Modified; change it to "publish" a new forecast. */
+    private string $gridLastModified = 'Wed, 16 Dec 2026 06:30:12 GMT';
+
+    /** Grid forecasts sent in full, and answered 304 (not modified). */
+    private int $gridDownloads = 0;
+    private int $gridNotModified = 0;
+
+    private int $openMeteoRequests = 0;
+    private int $openMeteoForecasts = 0;
+
+    public function createApplication()
+    {
+        $app = parent::createApplication();
+        // These tests migrate and cache fake forecasts: never let them near real data.
+        $config = $app['config'];
+        if ($config['database.default'] !== 'sqlite' || $config['database.connections.sqlite.database'] !== ':memory:' || $config['cache.default'] !== 'array') {
+            throw new RuntimeException('Tests must use the in-memory database and cache. Run them with php artisan plugin:test (after config:clear).');
+        }
+        return $app;
+    }
+
+    public function setUp(): void
+    {
+        parent::setUp();
+        app('router')->getRoutes()->refreshNameLookups(); // the plugin's routes load after Laravel's own refresh
+        config(['services.google_maps.server_key' => null]);
+        Http::preventStrayRequests();
+        Http::fake(fn ($request) => $this->noaa($request->url(), $request->header('If-Modified-Since')[0] ?? null));
+    }
+
+    /** Points at longitude -100 get a grid whose data is malformed. */
+    private function noaa(string $url, ?string $ifModifiedSince = null)
+    {
+        // Open-Meteo (the model snow outlook): 2 inches a day from every model, unless NOAA is "down" too.
+        if (str_contains($url, 'api.open-meteo.com')) {
+            $this->openMeteoRequests++;
+            if (!$this->noaaUp) {
+                return Http::response('', 503);
+            }
+            if (str_contains($url, 'models=')) {
+                $dates = array_map(fn ($i) => now()->addDays($i)->toDateString(), range(0, 9));
+                $models = array_fill_keys(['snowfall_sum_gfs_seamless', 'snowfall_sum_ecmwf_ifs025', 'snowfall_sum_gem_seamless'], array_fill(0, 10, 5.08));
+                return Http::response(['daily' => ['time' => $dates] + $models], 200, ['X-RateLimit-Cost' => '1.0']);
+            }
+            // The full forecast (Canada): 8 days of -8 °C at 60% with snow in the first hours.
+            $this->openMeteoForecasts++;
+            $t0 = now()->subDay()->startOfDay()->timestamp;
+            $n = 24 * 9;
+            $hourly = ['time' => array_map(fn ($h) => $t0 + $h * 3600, range(0, $n - 1))]
+                + array_fill_keys(['temperature_2m', 'apparent_temperature'], array_fill(0, $n, -8.0))
+                + ['relative_humidity_2m' => array_fill(0, $n, 60), 'precipitation_probability' => array_fill(0, $n, 50), 'weather_code' => array_fill(0, $n, 71),
+                   'cloud_cover' => array_fill(0, $n, 90), 'wind_speed_10m' => array_fill(0, $n, 15.0), 'wind_gusts_10m' => array_fill(0, $n, 30.0),
+                   'snowfall' => array_map(fn ($h) => $h >= 24 && $h < 36 ? 0.5 : 0.0, range(0, $n - 1))];
+            $daily = ['time' => array_map(fn ($d) => $t0 + $d * 86400, range(0, 8)), 'temperature_2m_max' => array_fill(0, 9, -5.0), 'temperature_2m_min' => array_fill(0, 9, -12.0),
+                      'snowfall_sum' => array_fill(0, 9, 2.0), 'weather_code' => array_fill(0, 9, 71), 'precipitation_probability_max' => array_fill(0, 9, 60)];
+            $elevation = preg_match('/elevation=(\d+)/', $url, $m) ? (float) $m[1] : 500.0;
+            return Http::response(['timezone' => 'America/Vancouver', 'utc_offset_seconds' => 0, 'elevation' => $elevation, 'hourly' => $hourly, 'daily' => $daily], 200, ['X-RateLimit-Cost' => '3.2']);
+        }
+        $this->noaaRequests++;
+        if (!$this->noaaUp) {
+            return Http::response('', 503);
+        }
+        if (str_contains($url, '/points/')) {
+            return Http::response(['properties' => [
+                'gridId' => 'BTV', 'gridX' => str_contains($url, ',-100') ? 13 : 1, 'gridY' => 1, 'timeZone' => 'America/New_York',
+                'relativeLocation' => ['geometry' => ['coordinates' => [-72.7, 44.5]], 'properties' => ['city' => 'Stowe', 'state' => 'VT']],
+            ]]);
+        }
+        if (preg_match('#/gridpoints/BTV/(\d+),1$#', $url, $m)) {
+            if ($ifModifiedSince === $this->gridLastModified) {
+                $this->gridNotModified++;
+                return Http::response('', 304);
+            }
+            $this->gridDownloads++;
+            $values = fn ($value) => [['validTime' => now()->subDay()->startOfHour()->toIso8601String() . '/P9D', 'value' => $value]];
+            return Http::response(['properties' => [
+                'updateTime' => now()->toIso8601String(),
+                'elevation' => ['value' => 500],
+                'temperature' => ['uom' => 'wmoUnit:degC', 'values' => $m[1] === '13' ? 'malformed' : $values(-8)],
+                'relativeHumidity' => ['values' => $values(50)],
+            ]], 200, ['Last-Modified' => $this->gridLastModified]);
+        }
+        return Http::response('', 404);
+    }
+
+    private function resort(string $slug, float $lon = -72.78): Resort
+    {
+        $resort = new Resort();
+        $resort->fill(['name' => ucfirst($slug), 'slug' => $slug, 'state' => 'VT', 'lat' => 44.53, 'lon' => $lon, 'is_enabled' => true]);
+        $resort->save();
+        return $resort;
+    }
+
+    private function subscribe(Subscriber $subscriber, Resort $resort, $confirmedAt = null): Subscription
+    {
+        $subscription = new Subscription();
+        $subscription->subscriber_id = $subscriber->id;
+        $subscription->resort_id = $resort->id;
+        $subscription->snowmaking = true;
+        $subscription->confirmed_at = $confirmedAt;
+        $subscription->save();
+        return $subscription;
+    }
+
+    private function subscriber(array $attributes = []): Subscriber
+    {
+        $subscriber = new Subscriber();
+        $subscriber->email = 'skier@example.test';
+        foreach ($attributes as $key => $value) {
+            $subscriber->$key = $value;
+        }
+        $subscriber->save();
+        return $subscriber;
+    }
+
+    public function testResortPagesSurviveNoaaOutages()
+    {
+        $this->resort('test-peak');
+        $this->get('/resorts/no-such-resort')->assertStatus(404);
+        $this->get('/resorts/test-peak')->assertStatus(200)->assertSee('Can they make snow at Test-peak?');
+
+        // Forecast no longer fresh: the saved one is shown, but not recorded as a new check.
+        $checked = Resort::where('slug', 'test-peak')->value('last_checked_at');
+        $this->noaaUp = false;
+        $this->travel(1)->hours();
+        $this->get('/resorts/test-peak')->assertStatus(200)->assertSee('Can they make snow at Test-peak?');
+        $this->assertEquals($checked, Resort::where('slug', 'test-peak')->value('last_checked_at'));
+
+        // Nothing saved to fall back on: temporary, not "gone".
+        $this->travel(2)->days();
+        $this->get('/resorts/test-peak')->assertStatus(503)->assertHeader('Retry-After', '600');
+    }
+
+    public function testNoaaFallsBackOnceThenWaitsToRetry()
+    {
+        $this->assertTrue((new NoaaClient())->points(44.53, -72.78)['ok']);
+        $this->travel(25)->hours();
+        $this->noaaUp = false;
+        $this->noaaRequests = 0;
+
+        $client = new NoaaClient();
+        $this->assertSame('BTV', $client->points(44.53, -72.78)['data']['properties']['gridId']);
+        $this->assertTrue($client->degraded);
+        $this->assertTrue((new NoaaClient())->points(44.53, -72.78)['ok']);
+        $this->assertSame(1, $this->noaaRequests, 'The second visitor does not wait for NOAA again');
+
+        // Jobs always try, and never use an old forecast.
+        $this->assertSame('unavailable', (new NoaaClient(false))->points(44.53, -72.78)['error']);
+        $this->assertSame(2, $this->noaaRequests);
+
+        $this->noaaUp = true;
+        $this->travel(2)->minutes();
+        $client = new NoaaClient();
+        $this->assertTrue($client->points(44.53, -72.78)['ok']);
+        $this->assertFalse($client->degraded);
+    }
+
+    public function testOneBadForecastDoesNotStopTheRefresh()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $this->resort('a-malformed', -100.0);
+        $this->resort('b-fine');
+
+        $this->assertSame(0, Artisan::call('ctms:refresh-resorts'));
+
+        $this->assertNull(Resort::where('slug', 'a-malformed')->value('last_checked_at'));
+        $this->assertNotNull(Resort::where('slug', 'b-fine')->value('last_checked_at'));
+    }
+
+    public function testRefreshRechecksEveryResortEachHourDownloadingOnlyWhatChanged()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $this->resort('test-peak');
+        $this->travelTo(now()->startOfHour()->addMinutes(2));
+
+        $this->assertSame(0, Artisan::call('ctms:refresh-resorts'));
+        $first = Resort::where('slug', 'test-peak')->value('last_checked_at');
+        $this->assertNotNull($first);
+        $this->assertSame([1, 0], [$this->gridDownloads, $this->gridNotModified]);
+
+        // Already checked this hour: skipped, NOAA untouched.
+        $this->noaaRequests = 0;
+        $this->travel(30)->minutes();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertSame(0, $this->noaaRequests);
+
+        // Next hour: checked again; NOAA says the grid hasn't changed, so no download.
+        $this->travel(30)->minutes();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertNotEquals($first, Resort::where('slug', 'test-peak')->value('last_checked_at'));
+        $this->assertSame([1, 1], [$this->gridDownloads, $this->gridNotModified]);
+        $this->assertTrue(ResortHour::where('hour', now()->utc()->startOfHour())->exists(), "This hour is logged from the kept forecast");
+        $this->assertStringContainsString('(0 new NOAA forecasts, 1 unchanged)', Artisan::output());
+
+        // NOAA publishes a new forecast: the next hour downloads it.
+        $this->gridLastModified = 'Wed, 16 Dec 2026 12:30:00 GMT';
+        $this->travel(1)->hours();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertSame([2, 1], [$this->gridDownloads, $this->gridNotModified]);
+    }
+
+    public function testRefreshStoresTheModelSnowOutlookAndThePageShowsItPastNoaa()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $this->resort('test-peak');
+
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertStringContainsString('1 snow outlooks (Open-Meteo cost 1)', Artisan::output());
+        $resort = Resort::where('slug', 'test-peak')->first();
+        $this->assertCount(10, $resort->last_outlook);
+        $this->assertEquals(2.0, $resort->last_outlook[now()->toDateString()]['median']);
+
+        // Fresh for 6 hours: the next hour's run doesn't ask again.
+        $this->openMeteoRequests = 0;
+        $this->travel(1)->hours();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertSame(0, $this->openMeteoRequests);
+
+        // The fake grid has no snowfall amounts, so the outlook starts today and runs to day 10.
+        $this->get('/resorts/test-peak')->assertStatus(200)
+            ->assertSee('Snow outlook')
+            ->assertSee('Open-Meteo.com');
+    }
+
+    public function testCanadianResortsAreForecastByOpenMeteo()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $resort = new Resort();
+        $resort->fill(['name' => 'Test Ridge', 'slug' => 'test-ridge', 'state' => 'BC', 'lat' => 50.11, 'lon' => -122.95, 'base_elev_ft' => 2214, 'summit_elev_ft' => 7494, 'summit_lat' => 50.06, 'summit_lon' => -122.89, 'is_enabled' => true]);
+        $resort->save();
+        $this->noaaRequests = 0;
+
+        $this->get('/resorts/test-ridge')->assertStatus(200)
+            ->assertSee('Can they make snow at Test Ridge?')
+            ->assertSee('Open-Meteo forecast')
+            ->assertSee('"addressCountry":"CA"', false)
+            ->assertSee('href="' . url('/resorts/canada') . '">Canada</a>', false);
+        $this->assertSame(0, $this->noaaRequests, 'NOAA is never asked about a Canadian resort');
+        $this->assertSame(2, $this->openMeteoForecasts, 'One forecast for the base, one for the summit');
+        $this->assertSame('CA', Resort::find($resort->id)->country);
+        $this->assertNotNull(Resort::find($resort->id)->last_checked_at);
+
+        // Its province and Canada pages, and the hourly job.
+        $this->get('/resorts/british-columbia')->assertStatus(200)->assertSee('British Columbia ski resorts: snow and snowmaking forecast')->assertSee("Open-Meteo's hourly forecast", false);
+        $this->get('/resorts/canada')->assertStatus(200)->assertSee('Canadian ski resorts: snow and snowmaking forecast');
+        // An hour on: rechecked from the cached forecast (kept 2 hours), moved on to the new hour.
+        $this->openMeteoForecasts = 0;
+        $this->travel(1)->hours();
+        $this->assertSame(0, Artisan::call('ctms:refresh-resorts'));
+        $this->assertSame(0, $this->openMeteoForecasts);
+        $this->assertTrue(Resort::find($resort->id)->last_checked_at->greaterThanOrEqualTo(now()->startOfHour()));
+        // Past the cache: Open-Meteo is asked again, and the cost is logged.
+        $this->travel(2)->hours();
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertSame(2, $this->openMeteoForecasts);
+        $this->assertStringContainsString('Open-Meteo forecasts cost 6.4', Artisan::output());
+        $this->assertSame(0, $this->noaaRequests);
+    }
+
+    public function testCountrySwitchVersionsOnBrowsingPagesOnly()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $this->resort('test-peak');
+        $ca = new Resort();
+        $ca->fill(['name' => 'Test Ridge', 'slug' => 'test-ridge', 'state' => 'BC', 'lat' => 50.11, 'lon' => -122.95, 'is_enabled' => true]);
+        $ca->save();
+        $this->get('/resorts/test-peak');
+        $this->get('/resorts/test-ridge');
+
+        // Browsing pages: rows tagged by country, and per-country versions of top lists and counts.
+        $home = $this->get('/')->assertStatus(200)->getContent();
+        $this->assertStringContainsString('data-scope="us"', $home);
+        $this->assertStringContainsString('data-scope="ca"', $home);
+        $this->assertMatchesRegularExpression('/data-scope="ca">\s*<strong>Yes<\/strong>, right now at 1 of 1 Canadian ski resorts/', $home);
+        $this->assertStringContainsString('data-country-filter', $home);
+        $board = $this->get('/snowmaking-forecast')->assertStatus(200)->getContent();
+        $this->assertStringContainsString('data-cc="ca"', $board);
+        $this->assertStringContainsString('data-cc="us"', $board);
+        $this->get('/resorts')->assertStatus(200)->assertSee('class="directory__state" id="bc" data-cc="ca"', false);
+        // (/early-season can't render under SQLite: its season query uses MySQL's LEAST().)
+        $this->get('/season')->assertStatus(200)->assertSee('id="board-week-ca"', false);
+
+        // The on-page switch (phones) sits in the main content of every browsing page.
+        foreach (['/', '/snow-forecast', '/snowmaking-forecast', '/season', '/resorts'] as $url) {
+            $main = explode('<footer', explode('<main', $this->get($url)->getContent())[1])[0];
+            $this->assertStringContainsString('class="country-filter"', $main, $url);
+            $this->assertStringContainsString('data-country-choice="ca"', $main, $url);
+        }
+
+        // Resort, state, province and region pages are never filtered (the footer and header aside).
+        foreach (['/resorts/test-ridge', '/resorts/vermont', '/resorts/british-columbia', '/resorts/canada'] as $url) {
+            $main = explode('<footer', explode('<main', $this->get($url)->getContent())[1])[0];
+            $this->assertStringNotContainsString('data-cc=', $main, $url);
+            $this->assertStringNotContainsString('data-scope=', $main, $url);
+            $this->assertStringNotContainsString('data-country-filter', $main, $url);
+            $this->assertStringNotContainsString('data-country-choice', $main, $url);
+        }
+    }
+
+    public function testPriorityPassChecksOnlyResortsWhoseAnswerMayChange()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $edge = $this->resort('edge-peak');
+        $cold = $this->resort('cold-peak');
+        $earlier = now()->subMinutes(20);
+        Resort::whereKey($edge->id)->update(['last_wet_bulb' => -1.5, 'last_checked_at' => $earlier, 'time_zone' => 'America/New_York']);
+        Resort::whereKey($cold->id)->update(['last_wet_bulb' => -12.0, 'last_checked_at' => $earlier, 'time_zone' => 'America/New_York']);
+
+        $this->assertSame(0, Artisan::call('ctms:refresh-resorts', ['--priority' => true]));
+        $this->assertNotEquals($earlier->timestamp, Resort::find($edge->id)->last_checked_at->timestamp);
+        $this->assertSame($earlier->timestamp, Resort::find($cold->id)->last_checked_at->timestamp);
+        $this->assertStringContainsString('Priority pass: refreshed 1 resorts', Artisan::output());
+    }
+
+    public function testOneBadForecastDoesNotStopTheAlerts()
+    {
+        $subscriber = $this->subscriber(['confirmed_at' => now()]);
+        $this->subscribe($subscriber, $this->resort('a-malformed', -100.0), now());
+        $this->subscribe($subscriber, $this->resort('b-fine'), now());
+
+        $this->assertSame(0, Artisan::call('ctms:send-alerts', ['--force' => true]));
+
+        $stats = Cache::get('ctms:alerts:last_run');
+        $this->assertSame([1, 1, 1], [$stats['errors'], $stats['alerts'], $stats['emails']]);
+    }
+
+    public function testAreaAlertsCanBeLimitedToYourPasses()
+    {
+        // Two resorts with a storm coming; only Test-peak is on the Ikon Base Pass, and it's blacked out tomorrow.
+        $peak = $this->resort('test-peak');
+        $ridge = $this->resort('test-ridge', -72.6);
+        $start = now('America/New_York')->addDay()->setTime(6, 0)->utc();
+        foreach ([[$peak, 8], [$ridge, 12]] as [$resort, $inches]) {
+            $resort->last_storm_in = $inches;
+            $resort->last_storm_start = $start;
+            $resort->last_storm_end = $start->copy()->addHours(18);
+            $resort->last_checked_at = now();
+            $resort->time_zone = 'America/New_York';
+            $resort->forceSave();
+        }
+        $day = $start->copy()->setTimezone('America/New_York')->toDateString();
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => now()->subMonths(2)->toDateString(), 'ends' => now()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base']],
+                'resorts' => [['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/test-peak',
+                    'access' => ['ikon-base' => ['days' => 5, 'blackouts' => [[$day, $day]]]]]]]],
+        ]]);
+        try {
+            $subscriber = $this->subscriber(['confirmed_at' => now()]);
+            $area = new Subscription();
+            $area->subscriber_id = $subscriber->id;
+            $area->area_label = 'Montpelier, VT';
+            $area->area_lat = 44.26;
+            $area->area_lon = -72.58;
+            $area->area_radius_mi = 100;
+            $area->powder = true;
+            $area->powder_threshold_in = 6;
+            $area->passes = 'ikon-base,nope';
+            $area->confirmed_at = now();
+            $area->save();
+            $this->assertSame(['ikon-base'], $area->passIds());
+            $this->assertSame('powder (6″+ in 48 hours) at resorts on your Ikon Base Pass', $area->describe());
+
+            $sent = [];
+            \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($event) use (&$sent) {
+                $sent[] = $event->message;
+            });
+            $this->assertSame(0, Artisan::call('ctms:send-alerts', ['--force' => true]));
+            $this->assertCount(1, $sent);
+            $body = (string) $sent[0]->getHtmlBody();
+            $this->assertStringContainsString('on your Ikon Base Pass', $body);
+            $this->assertStringContainsString('Test-peak, VT', $body);
+            $this->assertStringNotContainsString('Test-ridge', $body, 'Not on the pass');
+            $this->assertStringContainsString('Blacked out on your pass that day.', $body);
+
+            // The manage page shows the limit, and unticking it drops it.
+            $this->get($subscriber->manageUrl())->assertStatus(200)->assertSee('Only resorts on your Ikon Base Pass');
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
+    }
+
+    public function testLostSkiAreaPages()
+    {
+        $this->resort('test-peak');
+        $table = \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::TABLE;
+        $row = fn ($id, $slug, $name, array $extra = []) => $extra + [
+            'openskimap_id' => $id, 'slug' => $slug, 'name' => $name, 'state' => 'VT', 'locality' => 'Stowe', 'lat' => 44.5, 'lon' => -72.7,
+            'skimap_id' => '123', 'websites' => json_encode(['https://www.nelsap.org/vt/old-hill.html']), 'lift_count' => 0, 'run_count' => 0,
+            'history' => null, 'terrain' => null, 'created_at' => now(), 'updated_at' => now(),
+        ];
+        \Illuminate\Support\Facades\DB::table($table)->insert([
+            $row('a1', 'old-hill', 'Old Hill', ['history' => json_encode(['text' => 'Old Hill opened in 1938 with a rope tow and closed in 1971.', 'source' => 'https://en.wikipedia.org/wiki/Old_Hill'])]),
+            $row('a2', 'tiny-tow', 'Tiny Tow'),
+            $row('a3', 'big-hill', 'Big Hill (Upper Slopes)', ['lift_count' => 2, 'run_count' => 3, 'terrain' => json_encode(['runs' => [['n' => 'Run A', 'd' => 'easy', 'l' => [[[-72.7, 44.5, 400], [-72.71, 44.51, 300]]]]], 'lifts' => [['n' => 'Chair 1', 't' => 'chair_lift', 'l' => [[-72.7, 44.5, 300], [-72.71, 44.51, 450]]]]])]),
+            $row('a4', 'rocky-bowl', 'Rocky Bowl', ['state' => 'RI', 'locality' => null]),
+        ]);
+
+        // The index: states with their own lists, every area page, and the states with only a few listed in place.
+        $this->get('/lost-ski-areas')->assertStatus(200)->assertSee('Lost ski areas of the US and Canada')
+            ->assertSee('/lost-ski-areas/vermont"', false)
+            ->assertSee('/lost-ski-areas/vermont/old-hill', false)
+            ->assertSee('id="rhode-island"', false)->assertSee('Rocky Bowl')
+            ->assertSee('class="site-footer', false);
+        $this->get('/lost-ski-areas/rhode-island')->assertRedirect('/lost-ski-areas#rhode-island');
+        // A state's list: a page only for areas with a history or mapped terrain; the nearest open resort; the history sites.
+        $this->get('/lost-ski-areas/vermont')->assertStatus(200)
+            ->assertSee('Lost ski areas in Vermont')
+            ->assertSee('Skimap.org lists 3 closed ski areas in Vermont')
+            ->assertSee('/lost-ski-areas/vermont/old-hill', false)
+            ->assertDontSee('/lost-ski-areas/vermont/tiny-tow', false)
+            ->assertSee(' mi</span>', false)
+            ->assertSee('New England Lost Ski Areas Project')
+            ->assertSee('https://skimap.org/skiareas/view/123', false);
+        // An area page: its history, the breadcrumb to the hub (not to itself), the footer, its breadcrumb data.
+        $this->get('/lost-ski-areas/vermont/old-hill')->assertStatus(200)
+            ->assertSee('Old Hill opened in 1938 with a rope tow and closed in 1971.')
+            ->assertSee('/lost-ski-areas">Lost ski areas</a>', false)
+            ->assertSee('"@type":"BreadcrumbList"', false)
+            ->assertSee('Open resorts nearby')
+            ->assertSee('Other lost ski areas nearby')
+            ->assertSee('class="site-footer', false);
+        // A terrain page says what's mapped in the page itself; its title uses the first name and "Ski Area".
+        $this->get('/lost-ski-areas/vermont/big-hill')->assertStatus(200)
+            ->assertSee('<h1 class="page-title">Big Hill</h1>', false)
+            ->assertSee('Chair 1')
+            ->assertSee('1 beginner');
+        // Old slugs (from the whole name) move to the new ones.
+        $this->get('/lost-ski-areas/vermont/big-hill-upper-slopes')->assertRedirect('/lost-ski-areas/vermont/big-hill');
+        $this->get('/lost-ski-areas/vermont/tiny-tow')->assertStatus(404);
+        $this->get('/lost-ski-areas/narnia')->assertStatus(404);
+        // The state's resort page links its list and names its area pages.
+        $this->get('/resorts/vermont')->assertSee('Lost ski areas in Vermont →', false)->assertSee('/lost-ski-areas/vermont/old-hill', false);
+        $sitemap = $this->get('/sitemap.xml')->getContent();
+        $this->assertStringContainsString('/lost-ski-areas/vermont/old-hill</loc>', $sitemap);
+        $this->assertStringContainsString('/lost-ski-areas/vermont</loc>', $sitemap);
+        $this->assertStringNotContainsString('rhode-island', $sitemap);
+        $this->assertStringNotContainsString('tiny-tow', $sitemap);
+    }
+
+    public function testAlertSignupsDontRevealSubscribersOrFloodAnInbox()
+    {
+        foreach (range(1, 12) as $i) {
+            $this->resort("peak-{$i}", -72.78 + $i / 100);
+        }
+        $sent = 0;
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function () use (&$sent) {
+            $sent++;
+        });
+        $signup = fn (array $data) => $this->post('/resorts/peak-1', $data + ['email' => 'skier@example.test', 'snowmaking' => 1],
+            ['X-AJAX-HANDLER' => 'Alerts::onSubscribe', 'X-Requested-With' => 'XMLHttpRequest', 'REMOTE_ADDR' => '10.0.0.' . random_int(1, 250)]);
+
+        // A bot filling the hidden field gets the usual answer, and nothing happens.
+        $signup(['resort' => 'peak-1', 'website' => 'http://spam.example'])->assertJsonFragment(['ok' => true]);
+        $this->assertSame(0, Subscription::count());
+        // Arrays where text belongs don't break anything.
+        $signup(['resort' => ['peak-1'], 'email' => ['x']])->assertJsonFragment(['ok' => false]);
+        // An address with angle brackets or quotes is refused.
+        $signup(['resort' => 'peak-1', 'email' => '"a<b>"@example.test'])->assertJsonFragment(['ok' => false]);
+
+        // Already subscribed: the same answer as a new sign-up (no way to test who subscribes).
+        $first = $signup(['resort' => 'peak-1'])->json('message');
+        Subscription::query()->update(['confirmed_at' => now()]);
+        $this->assertSame($first, $signup(['resort' => 'peak-1'])->json('message'));
+
+        // Many sign-ups for one address: at most 6 emails an hour, at most 10 waiting to be confirmed.
+        foreach (range(2, 12) as $i) {
+            $signup(['resort' => "peak-{$i}"])->assertJsonFragment(['ok' => true]);
+        }
+        $this->assertLessThanOrEqual(6, $sent);
+        $this->assertLessThanOrEqual(10, Subscription::whereNull('confirmed_at')->count());
+
+        // Unconfirmed sign-ups go once their link has expired.
+        Subscription::whereNull('confirmed_at')->update(['created_at' => now()->subDays(9)]);
+        [$gone] = Subscription::prunePending();
+        $this->assertGreaterThan(0, $gone);
+        $this->assertSame(0, Subscription::whereNull('confirmed_at')->count());
+        $this->assertSame(1, Subscription::count(), 'The confirmed one stays');
+    }
+
+    public function testConfirmingNeedsAClickAndStartsOnlyThatAlert()
+    {
+        $subscriber = $this->subscriber(['confirmed_at' => now()->subMonth(), 'unsubscribed_at' => now()->subWeek()]);
+        $old = $this->subscribe($subscriber, $this->resort('old-peak'), now()->subMonth());
+        $new = $this->subscribe($subscriber, $this->resort('new-peak'));
+        $link = parse_url($new->confirmUrl(), PHP_URL_PATH) . '?' . parse_url($new->confirmUrl(), PHP_URL_QUERY);
+
+        // Opening the link (as email scanners do) changes nothing.
+        $this->get($link)->assertStatus(200)->assertSee('Confirm alerts')->assertDontSee('googletagmanager');
+        $this->assertSame(0, Subscription::active()->count());
+
+        $this->post('/alerts/confirm/' . $new->id)->assertRedirect('alerts?expired=1');
+        $this->assertSame(0, Subscription::active()->count());
+
+        $this->post($link)->assertRedirect('alerts/manage/' . $subscriber->token . '?confirmed=new-peak');
+        $this->assertSame([$new->id], Subscription::active()->pluck('id')->all());
+        $this->assertNull($old->fresh()->confirmed_at);
+    }
+
+    public function testConfirmingKeepsAnActiveSubscribersOtherAlerts()
+    {
+        $subscriber = $this->subscriber(['confirmed_at' => now()]);
+        $this->subscribe($subscriber, $this->resort('old-peak'), now());
+        $this->subscribe($subscriber, $this->resort('new-peak'))->confirm();
+        $this->assertSame(2, Subscription::active()->count());
+    }
+
+    public function testPrivateLinksSkipAnalytics()
+    {
+        $token = $this->subscriber(['confirmed_at' => now()])->token;
+        $this->get("/alerts/manage/{$token}")->assertStatus(200)
+            ->assertDontSee('googletagmanager')->assertSee('content="strict-origin"', false);
+        $this->get('/alerts')->assertSee('googletagmanager')->assertSee('content="strict-origin"', false);
+    }
+
+    public function testTheFeaturesPageListsEveryFeatureWithAWorkingLink()
+    {
+        $this->resort('test-peak');
+        $groups = \AlbrightLabs\CanTheyMakeSnow\Classes\Features::all();
+        $this->assertNotEmpty($groups);
+        $page = $this->get('/features')->assertStatus(200)
+            ->assertSee('<link rel="canonical" href="https://cantheymakesnow.com/features" />', false)
+            ->getContent();
+        $this->assertSame(\AlbrightLabs\CanTheyMakeSnow\Classes\Features::count(), substr_count($page, 'class="features__item"'));
+        foreach ($groups as $group) {
+            $this->assertStringContainsString('id="' . $group['id'] . '"', $page);
+            // Three across: a group of 3, 6 or 9 never leaves a row part-filled.
+            $this->assertSame(0, count($group['items']) % 3, $group['title'] . ' needs a multiple of three features');
+            foreach ($group['items'] as $feature) {
+                // Plain words, no em dashes, and every link is a page that exists (resort examples
+                // aside, and /early-season, which can't render under SQLite: MySQL's LEAST()).
+                $this->assertStringNotContainsString("\u{2014}", $feature['name'] . $feature['text']);
+                $path = explode('#', $feature['url'])[0];
+                if (!str_starts_with($path, '/resorts/') && $path !== '/early-season') {
+                    $this->get($path)->assertStatus(200);
+                }
+            }
+        }
+        $this->get('/how-it-works')->assertSee('href="' . url('/features') . '"', false);
+    }
+
+    public function testEveryPageHasTheSameFooter()
+    {
+        $this->resort('test-peak');
+        $paths = array_merge(...array_map('array_keys', array_values(\AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap::PAGES)));
+        // (/early-season can't render under SQLite: MySQL's LEAST().)
+        $paths = array_merge(array_diff($paths, ['/early-season']), ['/resorts', '/resorts/test-peak', '/resorts/vermont', '/alerts/manage/not-a-token']);
+        $footers = [];
+        foreach ($paths as $path) {
+            preg_match_all('#<footer class="site-footer">.*?</footer>#s', $this->get($path)->getContent(), $m);
+            $this->assertCount(1, $m[0], "$path has one footer");
+            // The same footer everywhere, apart from marking the page you're on; its links never
+            // carry the current page's address (the alerts manage page's token, a state).
+            $footers[$path] = preg_replace('/\s+aria-current="page"/', '', $m[0][0]);
+        }
+        $this->assertCount(1, array_unique($footers), 'Every page has the same footer');
+    }
+
+    public function testTheHtmlSitemapLinksEveryPageInSitemapXml()
+    {
+        $this->resort('test-peak');
+        $path = fn ($url) => rtrim(parse_url($url, PHP_URL_PATH) ?: '/', '/') ?: '/';
+        preg_match_all('#href="([^"]+)"#', $this->get('/sitemap')->assertStatus(200)->getContent(), $m);
+        $linked = array_unique(array_map($path, $m[1]));
+        foreach (simplexml_load_string($this->get('/sitemap.xml')->getContent())->url as $url) {
+            $this->assertContains($path((string) $url->loc), $linked, (string) $url->loc . ' is in sitemap.xml but not on /sitemap');
+        }
+    }
+
+    public function testDualUnitsReadAsOneValueToSearchEngines()
+    {
+        // The second unit sits in " (" and ")" that are never shown, so snippets and AI read "28°F (−2°C)".
+        $this->get('/snowmaking-guide')->assertStatus(200)
+            ->assertSee('<span class="u-f">28°F</span><span class="u-x"> (</span><span class="u-c">−2°C</span><span class="u-x">)</span>', false);
+    }
+
+    public function testSitemapListsEveryPublicPageAndMatchesItsPage()
+    {
+        $this->resort('test-peak');
+        $xml = simplexml_load_string($this->get('/sitemap.xml')->assertStatus(200)->getContent());
+        $dates = [];
+        foreach ($xml->url as $url) {
+            $dates[parse_url((string) $url->loc, PHP_URL_PATH) ?: '/'] = (string) $url->lastmod;
+        }
+        $this->assertCount(count($xml->url), $dates, 'No page is listed twice');
+
+        // Every indexable theme page, except those with route parameters (resorts and states are checked below).
+        foreach (glob(themes_path('site/pages/*.htm')) as $file) {
+            $page = file_get_contents($file);
+            preg_match('/^url = "([^"]+)"/m', $page, $m);
+            $path = explode('/:', $m[1])[0];
+            if (preg_match('/^noindex = 1/m', $page)) {
+                continue;
+            }
+            // A page that only exists with a parameter (/season/week/:week) is listed by its own test.
+            if (str_contains($m[1], '/:') && !str_contains($m[1], '?')) {
+                continue;
+            }
+            $this->assertArrayHasKey($path, $dates, basename($file) . ' is missing: add it to Sitemap::PAGES');
+        }
+        $this->assertArrayHasKey('/resorts/vermont', $dates);
+        $this->assertArrayHasKey('/resorts/northeast', $dates);
+        $this->assertArrayHasKey('/resorts/test-peak', $dates);
+        $this->assertArrayNotHasKey('/my-resorts', $dates);
+
+        // Only pages with a forecast have a date, once it has been checked.
+        $this->assertSame('', $dates['/privacy']);
+        $this->assertSame('', $dates['/resorts/test-peak']);
+        $this->get('/resorts/test-peak')->assertStatus(200);
+        $checked = Resort::where('slug', 'test-peak')->first()->last_checked_at->toAtomString();
+        $xml = $this->get('/sitemap.xml')->getContent();
+        $this->assertStringContainsString("/resorts/test-peak</loc><lastmod>{$checked}</lastmod>", $xml);
+        $this->assertStringContainsString("/resorts/northeast</loc><lastmod>{$checked}</lastmod>", $xml);
+        $this->assertStringContainsString('/privacy</loc></url>', $xml);
+
+        // The page people see links to exactly the same addresses.
+        $main = explode('<footer', explode('<main', $this->get('/sitemap')->assertStatus(200)->getContent())[1])[0];
+        preg_match_all('/href="([^"]+)"/', $main, $m);
+        $linked = array_unique(array_map(fn ($href) => parse_url($href, PHP_URL_PATH) ?: '/', $m[1]));
+        $this->assertEqualsCanonicalizing(array_keys($dates), array_values($linked));
+    }
+
+    public function testCoordinatesAreRoundedInShareLinks()
+    {
+        $result = (new SnowReport())->resolve(null, '44.53127', '-72.78164')['result'];
+        $this->assertStringEndsWith('/?lat=44.53&lon=-72.78', $result['shareUrl']);
+    }
+
+    public function testShareImagesIgnoreExtraInputAndAreLimited()
+    {
+        $same = ['resort' => 'stowe'];
+        $this->assertSame($same, SnowReport::canonicalInput(['resort' => ' Stowe ', 'address' => 'junk', 'lat' => '1', 'lon' => '2']));
+        $this->assertSame(['address' => 'stowe, vt'], SnowReport::canonicalInput(['address' => "Stowe,   VT\n", 'lat' => '1']));
+        $this->assertSame(['lat' => 44.53, 'lon' => -72.78], SnowReport::canonicalInput(['lat' => '44.5312', 'lon' => '-72.7816']));
+        $this->assertSame([], SnowReport::canonicalInput(['address' => ['array'], 'lat' => 'x']));
+
+        for ($i = 0; $i < 30; $i++) {
+            $this->get("/share.png?resort=unknown-{$i}")->assertStatus(404);
+        }
+        $this->get('/share.png?resort=unknown-30')->assertStatus(429);
+    }
+
+    public function testResortAndStatePagesGiveDatedQuotableAnswers()
+    {
+        // North Dakota, with its seeded resorts switched off, so Test-peak is the only one.
+        Resort::where('state', 'ND')->update(['is_enabled' => false]);
+        $resort = $this->resort('test-peak');
+        $resort->state = 'ND';
+        $resort->save();
+        $page = $this->get('/resorts/test-peak')->assertStatus(200)
+            ->assertSee('Test-peak, ND snow report, forecast and conditions: base and summit temperatures', false)
+            ->assertSee('Can Test-peak make snow right now?')
+            ->assertSee('"@type":"FAQPage"', false)
+            ->getContent();
+        $this->assertMatchesRegularExpression('/Yes\. As of \d{1,2}:\d{2} [AP]M E[SD]T on \w{3} \d{1,2}, \d{4}, it&#039;s cold enough to make snow at the base/', $page);
+
+        // The resort page's check makes the state's board current.
+        $this->get('/resorts/north-dakota')->assertStatus(200)
+            ->assertSee('North Dakota ski resort snow report and forecast for Test-peak:', false)
+            ->assertSee('1 of the 1 North Dakota ski resorts with a current forecast can make snow right now.', false)
+            ->assertSee('No measurable new snow is forecast in the next 48 hours.');
+
+        // Every page's footer links every state with a resort.
+        $footer = explode('<footer', $this->get('/privacy')->getContent())[1];
+        $this->assertStringContainsString('href="' . url('/resorts/north-dakota') . '"', $footer);
+    }
+
+    public function testRegionAndCombinedStatePages()
+    {
+        $this->resort('test-peak');
+
+        // A region is an indexed page with a table for each of its states.
+        $region = $this->get('/resorts/northeast')->assertStatus(200)
+            ->assertSee('Northeast ski resorts: snow and snowmaking forecast')
+            ->assertSee('<link rel="canonical" href="https://cantheymakesnow.com/resorts/northeast" />', false)
+            ->assertDontSee('name="robots"', false)
+            ->getContent();
+        $this->assertMatchesRegularExpression('/All <a href="[^"]*\/resorts\/vermont">Vermont<\/a> resorts/', $region);
+
+        // A state page sits under its region, on the page and in its breadcrumb data.
+        $this->get('/resorts/vermont')->assertStatus(200)
+            ->assertSee('href="' . url('/resorts/northeast') . '">Northeast</a>', false)
+            ->assertSee('"name":"Northeast"', false);
+
+        // Several states by link: a page for sharing, kept out of search.
+        $this->get('/resorts?states=vt,ny')->assertStatus(200)
+            ->assertSee('New York and Vermont ski resorts: snow and snowmaking forecast')
+            ->assertSee('<link rel="canonical" href="https://cantheymakesnow.com/resorts?states=NY,VT" />', false)
+            ->assertSee('<meta name="robots" content="noindex" />', false);
+
+        // One state goes to its own page; nothing usable is just the directory.
+        $this->get('/resorts?states=VT')->assertRedirect(url('/resorts/vermont'))->assertStatus(301);
+        $this->get('/resorts?states=XX')->assertStatus(200)->assertSee('Ski resorts by state');
+    }
+
+    public function testSeasonStatsFromTheRollup()
+    {
+        $resort = $this->resort('test-peak');
+        $resort->state = 'ND';
+        $resort->time_zone = 'America/New_York';
+        $resort->save();
+        // Yesterday in New York: 24 logged hours, 14 cold enough (6 of them great), 2" of snow.
+        $start = now('America/New_York')->subDay()->startOfDay()->utc();
+        $rows = [];
+        for ($i = 0; $i < 24; $i++) {
+            $wb = $i < 14 ? ($i < 6 ? -6.0 : -3.0) : 2.0;
+            $rows[] = ['resort_id' => $resort->id, 'hour' => $start->copy()->addHours($i)->toDateTimeString(), 'base_wet_bulb' => $wb, 'summit_wet_bulb' => null, 'snow_in' => $i < 4 ? 0.5 : 0.0];
+        }
+        \DB::table('albrightlabs_cantheymakesnow_resort_hours')->insert($rows);
+
+        $this->assertSame(0, \Artisan::call('ctms:rollup'));
+        $stats = Resort::find($resort->id)->season_stats;
+        $this->assertSame([24, 14, 6, 14], [$stats['hoursLogged'], $stats['smHours'], $stats['greatHours'], $stats['longestWindow']['hours']]);
+
+        $label = $start->copy()->setTimezone('America/New_York')->format('D, M j');
+        $this->get('/season')->assertStatus(200)
+            ->assertSee("On {$label}, 1 of 1 US and Canadian ski resorts (100%) could make snow for at least an hour", false)
+            ->assertSee('Test-peak, ND</a> (14 h)', false)
+            ->assertSee('id="board-snowWeek"', false);
+        $leaders = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::leaders('ND');
+        $this->assertSame([2.0, 2.0], [$leaders['snowWeek'][0]['value'], $leaders['snowSeason'][0]['value'] + 0.0]);
+        $this->get('/resorts/north-dakota')->assertStatus(200)->assertSee('Longest snowmaking window in North Dakota', false);
+        $this->get('/resorts/test-peak')->assertStatus(200)->assertSee('Best snowmaking day')->assertSee('<dt>Longest window</dt><dd>14 h', false);
+    }
+
+    public function testSeasonPassPagesAndTheResortSection()
+    {
+        $this->resort('test-peak');
+        $this->resort('test-ridge', -72.5);
+        $today = now('America/New_York');
+        $from = $today->copy()->addDays(3)->toDateString();
+        $to = $today->copy()->addDays(5)->toDateString();
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => $today->copy()->subMonths(2)->toDateString(), 'ends' => $today->copy()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra Mountain Company', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [
+                    ['id' => 'ikon', 'name' => 'Ikon Pass', 'url' => 'https://example.com/ikon', 'notes' => 'Unlimited or 7 days.'],
+                    ['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base'],
+                ],
+                'resorts' => [['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/test-peak', 'access' => [
+                    'ikon' => ['days' => 'unlimited', 'blackouts' => []],
+                    'ikon-base' => ['days' => 5, 'blackouts' => [[$from, $to]]],
+                ]]]]],
+        ]]);
+        try {
+            $label = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::rangeLabel([$from, $to]);
+
+            // The resort page: its passes, days and blackout dates, and the quotable answer.
+            $this->get('/resorts/test-peak')->assertStatus(200)
+                ->assertSee('id="resortPassesTitle"', false)
+                ->assertSee('Ikon Base Pass')->assertSee('5 days')->assertSee($label)
+                ->assertSee('Is Test-peak on the Epic, Ikon, Indy or Mountain Collective pass?');
+            $this->get('/resorts/test-ridge')->assertStatus(200)
+                ->assertSee("Test-ridge isn&#039;t on the Epic, Ikon, Indy or Mountain Collective passes", false);
+
+            // The passes side by side.
+            $this->get('/passes')->assertStatus(200)->assertSee('Ikon Base Pass')->assertSee('When blacked out');
+
+            // The pass finder: the visitor's resorts down the side, the products covering any of them across.
+            $finder = \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::finder(['test-peak', 'test-ridge', 'no-such-resort']);
+            $this->assertSame(['test-peak', 'test-ridge'], array_column($finder['resorts'], 'slug'));
+            // Both products cover Test-peak only; the unlimited one comes first.
+            $this->assertSame(['ikon', 'ikon-base'], array_column($finder['columns'], 'id'));
+            $this->assertSame([1, 1], array_column($finder['columns'], 'covered'));
+            $this->assertSame(['days' => 'Unlimited', 'unlimited' => true, 'blackouts' => null, 'notes' => ''], $finder['columns'][0]['cells']['test-peak']);
+            $this->assertSame($label, $finder['columns'][1]['cells']['test-peak']['blackouts']);
+            $this->assertNull($finder['columns'][0]['cells']['test-ridge']);
+            $this->assertSame(['test-ridge'], array_column($finder['uncovered'], 'slug'));
+            $this->get('/passes?r=test-peak,bad%20slug&add=test-ridge')->assertStatus(200)
+                ->assertSee('data-slugs="test-peak,test-ridge"', false)
+                ->assertSee('<strong>1 of 2</strong>', false)
+                ->assertSee('Not on any of these passes: Test-ridge.')
+                ->assertSee('<tr data-products="ikon ikon-base">', false)
+                ->assertSee('<tr data-products="">', false);
+
+            // One pass: its own canonical, the resort with its days and dates; unknown passes are a 404.
+            $this->get('/passes/ikon')->assertStatus(200)
+                ->assertSee('<link rel="canonical" href="https://cantheymakesnow.com/passes/ikon" />', false)
+                ->assertSee('Ikon Pass resorts and blackout dates')
+                ->assertSee('href="' . url('/resorts/test-peak') . '"', false)
+                ->assertSee($label)
+                ->assertSee('data-slug="test-peak"', false)
+                ->assertSee('aria-label="When it&#039;s blacked out (darker: at more of its resorts). Blackout dates: ' . $label . '"', false)
+                ->assertSee('<script type="application/json" id="passBlackouts">{"ikon-base":{"test-peak":[["' . $from . '","' . $to . '"]]}}</script>', false);
+            $this->get('/passes/nope')->assertStatus(404);
+
+            // The sitemap lists the pass pages.
+            $this->assertStringContainsString('/passes/ikon</loc>', $this->get('/sitemap.xml')->getContent());
+
+            // The resort page carries its passes for the "your pass" line, and folds the table away.
+            $page = $this->get('/resorts/test-peak')->assertStatus(200)
+                ->assertSee('<details class="pass-all">', false)
+                ->assertSee('data-pass-choice', false)
+                ->getContent();
+            preg_match('#<script type="application/json" id="passAccess">(.*?)</script>#s', $page, $m);
+            $access = json_decode($m[1] ?? 'null', true);
+            $this->assertSame(['name' => 'Ikon Base Pass', 'days' => '5 days', 'blackouts' => $label, 'hadBlackouts' => true, 'notes' => ''], array_diff_key($access['ikon-base'], ['strip' => 1, 'ranges' => 1]));
+            // The blackout ranges still to come, for marking days in "Should I go?".
+            $this->assertCount(1, $access['ikon-base']['ranges']);
+            $this->assertCount(1, $access['ikon-base']['strip']['segments']);
+            $this->assertNull($access['ikon']['strip']);
+            $this->assertSame('Unlimited', $access['ikon']['days']);
+
+            // "Best on your pass": checked resorts on the product, with blackout dates in the next week.
+            $best = $this->getJson('/passes/best.json?product=ikon-base')->assertStatus(200)->json();
+            $this->assertSame(['Test-peak'], array_column($best['rows'], 'name'));
+            $this->assertSame([$label], $best['rows'][0]['blackedOutSoon']);
+            $this->getJson('/passes/best.json?product=nope')->assertStatus(404);
+
+            // Several passes at once: the union, which of them covers each resort, and only the
+            // days every covering pass is blacked out (the Ikon Pass has none at Test-peak).
+            $best = $this->getJson('/passes/best.json?product=ikon,ikon-base,nope')->assertStatus(200)->json();
+            $this->assertSame(['ikon', 'ikon-base'], array_column($best['products'], 'id'));
+            $this->assertSame(['Test-peak'], array_column($best['rows'], 'name'));
+            $this->assertSame(['Ikon Pass', 'Ikon Base Pass'], $best['rows'][0]['on']);
+            $this->assertSame([], $best['rows'][0]['blackedOutSoon']);
+            $this->getJson('/passes/best.json?product=nope,also-nope')->assertStatus(404);
+
+            // Within a distance of where the visitor travels from: each resort's distance, how many
+            // of the pass resorts are within it, and nothing about where the resorts are.
+            $near = $this->get('/passes/best.json?product=ikon&lat=44.26&lon=-72.58&radius=50')->assertStatus(200);
+            $this->assertStringContainsString('private', $near->headers->get('Cache-Control'));
+            $near = $near->json();
+            $this->assertSame(['Test-peak'], array_column($near['rows'], 'name'));
+            $this->assertSame(21, $near['rows'][0]['distanceMi']);
+            $this->assertSame(1, $near['withinCount']);
+            $this->assertArrayNotHasKey('points', $near);
+            $this->assertArrayNotHasKey('slug', $near['rows'][0]);
+            $far = $this->getJson('/passes/best.json?product=ikon&lat=39.74&lon=-104.99&radius=500')->json();
+            $this->assertSame([], $far['rows']);
+            $this->assertSame(0, $far['withinCount']);
+            // A distance that isn't offered means any distance; without a place, nothing changes.
+            $this->assertSame(['Test-peak'], array_column($this->getJson('/passes/best.json?product=ikon&lat=39.74&lon=-104.99&radius=7')->json()['rows'], 'name'));
+            $plain = $this->get('/passes/best.json?product=ikon');
+            $this->assertStringContainsString('public', $plain->headers->get('Cache-Control'));
+            $this->assertArrayNotHasKey('distanceMi', $plain->json()['rows'][0]);
+            $this->assertArrayNotHasKey('withinCount', $plain->json());
+
+            // Naming the place: a resort's name, or the browser's location (NOAA names the town).
+            $this->postJson('/data/place.json', ['q' => 'Test-peak'])->assertStatus(200)->assertJson(['lat' => 44.53, 'lon' => -72.78]);
+            $this->postJson('/data/place.json', ['lat' => '44.5', 'lon' => '-72.7'])->assertStatus(200)->assertJson(['label' => 'Stowe, VT', 'lat' => 44.5, 'lon' => -72.7]);
+            $this->postJson('/data/place.json', ['q' => ' '])->assertStatus(422)->assertJsonStructure(['error']);
+
+            // Live lifts open, where the resort publishes them; reports older than a few hours are left out.
+            $peak = \AlbrightLabs\CanTheyMakeSnow\Models\Resort::where('slug', 'test-peak')->first();
+            \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_status')->insert([
+                'resort_id' => $peak->id, 'source' => 'boyne', 'lifts' => '[]', 'trails' => '[]', 'lifts_open' => 3, 'lifts_total' => 5,
+                'fetched_at' => now()->subHour(), 'created_at' => now(), 'updated_at' => now(),
+            ]);
+            \Illuminate\Support\Facades\Cache::flush();
+            $this->assertSame(['open' => 3, 'total' => 5], $this->getJson('/passes/best.json?product=ikon')->json()['rows'][0]['lifts']);
+            $this->get('/passes/ikon')->assertSee('3 of 5 lifts open');
+            \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_status')->where('resort_id', $peak->id)->update(['fetched_at' => now()->subHours(8)]);
+            \Illuminate\Support\Facades\Cache::flush();
+            $this->assertNull($this->getJson('/passes/best.json?product=ikon')->json()['rows'][0]['lifts']);
+            $this->get('/passes/ikon')->assertDontSee('lifts open');
+
+            // The trip planner sticks to the pass; an unknown pass is ignored.
+            $this->get('/trip-planner?state=VT&pass=ikon-base')->assertStatus(200)->assertSee('Best bets on your Ikon Base Pass in Vermont');
+            $this->get('/trip-planner?state=VT&pass=nope')->assertStatus(200)->assertSee('Best bets in Vermont');
+            $this->get('/trip-planner?state=VT&pass=ikon,ikon-base')->assertStatus(200)
+                ->assertSee('Best bets on your passes in Vermont')
+                ->assertSee('Your passes: Ikon + Ikon Base')
+                ->assertSee('On your Ikon Pass or Ikon Base Pass');
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
+    }
+
+    public function testResortHubSections()
+    {
+        $resort = $this->resort('hub-peak');
+        // Without hub data: no profile, no terrain, no status, and terrain.json is a 404.
+        $page = $this->get('/resorts/hub-peak')->assertStatus(200)->getContent();
+        $this->assertStringNotContainsString('resort-profile', $page);
+        $this->assertStringNotContainsString('data-slug="hub-peak" data-terrain', $page);
+        $this->assertStringNotContainsString('Lifts and trails', $page);
+        $this->assertStringNotContainsString('name="lifts"', $page, 'No lift alerts without a status feed');
+        $this->get('/resorts/hub-peak/terrain.json')->assertStatus(404);
+
+        $resort->ids = ['openskimap' => 'x', 'skimap' => '42'];
+        $resort->profile = ['skiArea' => ['checked' => '2026-12-19'], 'stats' => ['runCount' => 2, 'runs' => ['easy' => 1, 'expert' => 1], 'liftCount' => 1, 'lifts' => ['chair_lift' => 1]]];
+        $resort->forceSave();
+        $line = [[-72.78, 44.53, 600], [-72.781, 44.531, 500]];
+        \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_terrain')->insert([
+            'resort_id' => $resort->id, 'runs' => json_encode([['n' => 'Run A', 'd' => 'easy', 'l' => [$line]]]), 'lifts' => json_encode([['n' => 'Chair 1', 't' => 'chair_lift', 'l' => $line]]),
+            'source_date' => '2026-12-19', 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_status')->insert([
+            'resort_id' => $resort->id, 'source' => 'boyne', 'lifts' => json_encode([['n' => 'Chair 1', 's' => 'open'], ['n' => 'Chair 2', 's' => 'closed']]), 'trails' => json_encode([['n' => 'Run A', 's' => 'open', 'd' => 'easy']]),
+            'lifts_open' => 1, 'lifts_total' => 2, 'trails_open' => 1, 'trails_total' => 1, 'fetched_at' => now()->subHours(8), 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $page = $this->get('/resorts/hub-peak')->assertStatus(200)
+            ->assertSee('About Hub-peak')
+            ->assertSee('<span class="rating-open__n"><strong>1</strong> · 50%</span>', false)
+            ->assertSee('https://skimap.org/skiareas/view/42', false)
+            ->assertSee('data-slug="hub-peak" data-terrain', false)
+            ->assertSee('aria-label="1 of 2 lifts open"', false)
+            ->assertSee('may be out of date')
+            ->assertSee('<script type="application/json" id="liftStatus">{"Chair 1":true,"Chair 2":false}</script>', false)
+            ->getContent();
+        $this->assertStringContainsString('name="lifts"', $page, 'Lift alerts offered with a status feed');
+
+        // Published snowmaking facts: the About card's Snowmaking block and a quick answer.
+        \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(['checked' => '2026-12-19', 'resorts' => ['hub-peak' => [
+            'coveragePct' => 85, 'coverageOf' => 'trails', 'guns' => 300, 'water' => 'Hub Pond', 'sources' => ['https://hubpeak.example/snowmaking'],
+        ]]]);
+        try {
+            $this->get('/resorts/hub-peak')->assertStatus(200)
+                ->assertSee('of trails covered')
+                ->assertSee('Water source: <strong>Hub Pond</strong>', false)
+                ->assertSee('Does Hub-peak have snowmaking?')
+                ->assertSee('Yes. Hub-peak has snowmaking on 85% of its trails and 300 snow guns. Water source: Hub Pond.');
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(null);
+        }
+
+        // A resort that says it makes no snow: the hero says so under the weather answer, and so do the card and the FAQ.
+        \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(['resorts' => ['hub-peak' => ['none' => true, 'sources' => ['https://hubpeak.example/about']]]]);
+        try {
+            $this->get('/resorts/hub-peak')->assertStatus(200)
+                ->assertSee('has no snowmaking: it relies on natural snow.', false)
+                ->assertSee('<span class="sm-coverage__value">None</span>', false)
+                ->assertSee('has no snowmaking and relies on natural snow, according to hubpeak.example.', false)
+                // The first quick answer and the share title lead with it too.
+                ->assertSee('No. Hub-peak has no snowmaking; it relies on natural snow.', false)
+                ->assertSee('has no snowmaking (natural snow only)', false);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(null);
+        }
+
+        // Webcams first among the glance card's links; lifts through the years in the About card.
+        \AlbrightLabs\CanTheyMakeSnow\Classes\WebcamLinks::use(['resorts' => ['hub-peak' => 'https://hubpeak.example/webcams']]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHistory::use(['resorts' => ['hub-peak' => ['source' => 'https://en.wikipedia.org/wiki/Hub_Peak', 'lifts' => [
+            ['name' => 'Summit Express', 'type' => 'high-speed quad', 'year' => 2022], ['name' => 'Chair 1', 'type' => 'double', 'year' => 1968], ['name' => 'Tow', 'year' => 1990],
+        ]]]]);
+        try {
+            $this->get('/resorts/hub-peak')->assertStatus(200)
+                ->assertSee('<a class="link-chip" href="https://hubpeak.example/webcams"', false)
+                ->assertSee('Lifts through the years')
+                ->assertSee('Newest lift: <strong>Summit Express</strong> (2022). Oldest still running: <strong>Chair 1</strong> (1968).', false);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\WebcamLinks::use(null);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHistory::use(null);
+        }
+        $this->get('/resorts/hub-peak')->assertDontSee('Lifts through the years')->assertDontSee('>Webcams<', false);
+
+        // A short history at the top of the About card, linked to its article (and no second Wikipedia chip).
+        \AlbrightLabs\CanTheyMakeSnow\Classes\HistoryNotes::use(['resorts' => ['hub-peak' => ['text' => 'Hub-peak opened in 1960 on a farm.', 'source' => 'https://en.wikipedia.org/wiki/Hub_Peak']]]);
+        try {
+            $page = $this->get('/resorts/hub-peak')->assertStatus(200)
+                ->assertSee('<p class="resort-history">Hub-peak opened in 1960 on a farm. <a href="https://en.wikipedia.org/wiki/Hub_Peak"', false)
+                ->getContent();
+            $this->assertSame(1, substr_count($page, 'https://en.wikipedia.org/wiki/Hub_Peak'));
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\HistoryNotes::use(null);
+        }
+
+        $terrain = $this->get('/resorts/hub-peak/terrain.json')->assertStatus(200)->json();
+        $this->assertSame(['Run A'], array_column($terrain['runs'], 'n'));
+        $this->assertSame('Chair 1', $terrain['lifts'][0]['n']);
+
+        // Suggest a correction: saved; a bot filling the hidden field isn't; the throttle stops floods.
+        config(['services.ctms.admin_email' => null]);
+        $post = fn (array $data) => $this->post('/resorts/hub-peak', $data, ['X-AJAX-HANDLER' => 'Locations::onSuggestCorrection', 'X-Requested-With' => 'XMLHttpRequest']);
+        $post(['resort' => 'hub-peak', 'field' => 'lifts', 'message' => 'There are three lifts now.'])->assertJsonFragment(['ok' => true]);
+        $post(['resort' => 'hub-peak', 'field' => 'lifts', 'message' => 'Buy cheap stuff', 'website' => 'http://spam.example'])->assertJsonFragment(['ok' => true]);
+        $post(['resort' => 'hub-peak', 'field' => 'nope', 'message' => 'Something'])->assertJsonFragment(['ok' => false]);
+        $post(['resort' => 'hub-peak', 'field' => 'other', 'message' => 'x'])->assertJsonFragment(['ok' => false]);
+        $this->assertSame(['There are three lifts now.'], \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_corrections')->pluck('message')->all());
+        for ($i = 0; $i < 5; $i++) {
+            $last = $post(['resort' => 'hub-peak', 'field' => 'other', 'message' => "Note number {$i}"]);
+        }
+        $last->assertJsonFragment(['ok' => false]);
+    }
+
+    public function testPagesFetchTheResortListAndMapPointsInsteadOfCarryingThem()
+    {
+        $this->resort('test-peak');
+        $home = $this->get('/')->assertStatus(200)->getContent();
+        $this->assertStringNotContainsString('id="resortData"', $home);
+        $this->assertStringNotContainsString('id="mapData"', $home);
+
+        $list = $this->get('/data/resorts.json')->assertStatus(200)->assertHeader('Cache-Control', 'max-age=3600, public');
+        $this->assertSame(['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT'], collect($list->json())->firstWhere('slug', 'test-peak'));
+        $points = $this->get('/data/map-points.json')->assertStatus(200)->assertHeader('Cache-Control', 'max-age=300, public')->json();
+        $this->assertSame(['resort', 'test-peak', 'VT'], array_values(array_intersect_key(collect($points)->firstWhere('slug', 'test-peak'), array_flip(['type', 'slug', 'state']))));
+    }
+
+    public function testResortPagesSayWhetherToGo()
+    {
+        $this->resort('test-peak');
+        $page = $this->get('/resorts/test-peak')->assertStatus(200)
+            ->assertSee('id="should-i-go"', false)
+            ->assertSee('Should I go?')
+            ->assertSee('class="verdict-pill" data-rating="', false)
+            ->assertSee('data-verdict-pass hidden', false);
+        // The first day's rating is kept for the home page and the embed.
+        $verdict = Resort::where('slug', 'test-peak')->first()->last_verdict;
+        $this->assertContains($verdict['rating'], ['powder', 'good', 'fair', 'poor']);
+        $embed = $this->get('/embed/test-peak.json')->assertStatus(200)->json();
+        $this->assertSame($verdict['rating'], $embed['verdict']['rating']);
+    }
+
+    public function testTheWeekendEmail()
+    {
+        $dates = \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::dates(now());
+        $day = fn ($date, $snow, $sm) => ['date' => $date, 'label' => 'x', 'smHours' => $sm, 'greatHours' => 0, 'coldestWb' => -3.0, 'snowIn' => $snow, 'snowCovered' => $snow !== null, 'highC' => -2.0, 'lowC' => -9.0];
+        // Peak: on the pass, blacked out Saturday; Ridge: more snow, but not on the pass; Far: out of range.
+        foreach ([['test-peak', -72.78, [4.0, 2.0, null]], ['test-ridge', -72.6, [8.0, 6.0, 1.0]], ['test-far', -60.0, [20.0, 20.0, 20.0]]] as [$slug, $lon, $snow]) {
+            $r = $this->resort($slug, $lon);
+            $r->last_checked_at = now();
+            $r->last_daily = [$day($dates['fri'], $snow[0], 10), $day($dates['sat'], $snow[1], 8), $day($dates['sun'], $snow[2], 6)];
+            $r->forceSave();
+        }
+        $sent = [];
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($event) use (&$sent) {
+            $sent[] = $event->message;
+        });
+
+        // Sign-up: the weekend email alone, or nothing (refused).
+        $signup = fn (array $data) => $this->post('/alerts', $data + ['email' => 'skier@example.test', 'place' => '', 'lat' => '44.26', 'lon' => '-72.58', 'radius' => 100],
+            ['X-AJAX-HANDLER' => 'Alerts::onSubscribeArea', 'X-Requested-With' => 'XMLHttpRequest', 'REMOTE_ADDR' => '10.0.1.' . random_int(1, 250)]);
+        $signup(['powder' => 0, 'weekend' => 0])->assertJsonFragment(['ok' => false]);
+        $signup(['powder' => 0, 'weekend' => 1])->assertJsonFragment(['ok' => true]);
+        $sub = Subscription::areas()->first();
+        $this->assertSame([false, true], [(bool) $sub->powder, (bool) $sub->weekend]);
+        $this->assertStringContainsString('a Thursday email on where to ski this weekend', $sub->describe());
+
+        // Not confirmed yet: nothing goes out.
+        $sent = [];
+        Artisan::call('ctms:send-weekend');
+        $this->assertCount(0, $sent);
+
+        $sub->confirmed_at = now();
+        $sub->save();
+        $sub->subscriber->confirmed_at = now();
+        $sub->subscriber->save();
+        $this->assertSame(0, Artisan::call('ctms:send-weekend'));
+        $this->assertCount(1, $sent);
+        $this->assertStringStartsWith('Where to ski this weekend near ', $sent[0]->getSubject());
+        $this->assertStringContainsString('Test-ridge, 15″ of new snow', $sent[0]->getSubject());
+        $body = (string) $sent[0]->getHtmlBody();
+        $this->assertStringContainsString('1. Test-ridge, VT', $body);
+        $this->assertStringContainsString('2. Test-peak, VT', $body);
+        $this->assertStringNotContainsString('Test-far', $body);
+        $this->assertStringContainsString('Sun no amount yet', $body);
+        $this->assertStringContainsString('utm_campaign=weekend', $body);
+        $this->assertSame(now('America/New_York')->toDateString(), (string) Subscription::find($sub->id)->last_weekend_sent_on);
+
+        // Once a day.
+        Artisan::call('ctms:send-weekend');
+        $this->assertCount(1, $sent);
+
+        // Limited to a pass: only its resorts, with the blacked-out day named.
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => now()->subMonths(2)->toDateString(), 'ends' => now()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base']],
+                'resorts' => [['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/test-peak',
+                    'access' => ['ikon-base' => ['days' => 5, 'blackouts' => [[$dates['sat'], $dates['sat']]]]]]]]],
+        ]]);
+        try {
+            Subscription::where('id', $sub->id)->update(['passes' => 'ikon-base']);
+            Artisan::call('ctms:send-weekend', ['--force' => true]);
+            $this->assertCount(2, $sent);
+            $body = (string) $sent[1]->getHtmlBody();
+            $this->assertStringContainsString('on your Ikon Base Pass', $body);
+            $this->assertStringNotContainsString('Test-ridge', $body);
+            $this->assertStringContainsString('Blacked out Saturday on your Ikon Base Pass', $body);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
+
+        // The manage page can turn it off.
+        $this->get($sub->subscriber->manageUrl())->assertStatus(200)->assertSee('Every Thursday: where to ski this weekend');
+    }
+
+    public function testStateOfTheSeasonWeekPages()
+    {
+        \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2026-12-19 12:00', 'America/New_York'));
+        try {
+            $peak = $this->resort('test-peak');
+            $ridge = $this->resort('test-ridge', -72.6);
+            $rows = [];
+            for ($d = \Carbon\Carbon::parse('2026-11-30'); $d->lte(\Carbon\Carbon::parse('2026-12-13')); $d->addDay()) {
+                $second = $d->toDateString() >= '2026-12-07';
+                $rows[] = ['resort_id' => $peak->id, 'date' => $d->toDateString(), 'sm_hours' => 12, 'great_hours' => 4, 'coldest_wb' => -6.5, 'snow_in' => 1.0, 'hours_logged' => 24];
+                $rows[] = ['resort_id' => $ridge->id, 'date' => $d->toDateString(), 'sm_hours' => $second ? 3 : 0, 'great_hours' => 0, 'coldest_wb' => -2.5, 'snow_in' => 0.0, 'hours_logged' => 24];
+            }
+            \DB::table('albrightlabs_cantheymakesnow_resort_days')->insert($rows);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::bumpCacheVersion();
+
+            $this->get('/season/week/2026-12-07')->assertStatus(200)
+                ->assertSee('Dec 7–13, 2026')
+                ->assertSee('In the week of Dec 7–13, 2026, 2 of the 2 US and Canadian ski resorts we log (100%) could make snow on at least one day, up from 1 the week before.', false)
+                ->assertSee('Test-peak, VT</a> had the most hours cold enough to make snow: 84 of 168.', false)
+                ->assertSee('rel="prev"', false)
+                ->assertSee('<link rel="canonical" href="' . url('/season/week/2026-12-07') . '"', false);
+            // Not a Monday, not finished yet, before the log: no page.
+            $this->get('/season/week/2026-12-08')->assertStatus(404);
+            $this->get('/season/week/2026-12-14')->assertStatus(404);
+            $this->get('/season/week/2026-11-23')->assertStatus(404);
+            $this->get('/season')->assertStatus(200)->assertSee('Week of Dec 7–13, 2026');
+            $this->assertStringContainsString('/season/week/2026-11-30</loc>', $this->get('/sitemap.xml')->getContent());
+        } finally {
+            \Carbon\Carbon::setTestNow();
+        }
+    }
+
+    private function planSeason(): void
+    {
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => now()->subMonths(2)->toDateString(), 'ends' => now()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [
+                    ['id' => 'ikon', 'name' => 'Ikon Pass', 'url' => 'https://example.com/full', 'lastPrice' => ['adult' => 1529, 'currency' => 'USD', 'from' => false, 'asOf' => '2026-12-11', 'source' => 'https://example.com']],
+                    ['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base', 'lastPrice' => ['adult' => 1099, 'currency' => 'USD', 'from' => false, 'asOf' => '2026-12-11', 'source' => 'https://example.com']],
+                ],
+                'resorts' => [['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/test-peak',
+                    'access' => ['ikon' => ['days' => 'unlimited', 'blackouts' => []], 'ikon-base' => ['days' => 5, 'blackouts' => [[now()->addDays(3)->toDateString(), now()->addDays(5)->toDateString()]]]]]]]],
+        ]]);
+    }
+
+    public function testThePassPlanner()
+    {
+        $this->resort('test-peak');
+        $this->resort('test-ridge', -72.6);
+        $this->planSeason();
+        try {
+            // Its own page, not a pass called "planner"; listed in the sitemap.
+            $this->get('/passes/planner')->assertStatus(200)
+                ->assertSee('Which ski pass is cheapest for your season?')
+                ->assertSee('Start with an example')
+                ->assertDontSee('<meta name="robots" content="noindex"', false);
+            $this->assertStringContainsString('/passes/planner</loc>', $this->get('/sitemap.xml')->getContent());
+
+            // The form's rows become a short link.
+            $this->get('/passes/planner?' . http_build_query(['r' => ['test-peak'], 'd' => ['4'], 'f' => [now()->addDays(2)->toDateString()], 't' => [''], 'add' => 'test-ridge', 'add_days' => '2']))
+                ->assertRedirect(url('passes/planner') . '?' . http_build_query(['plan' => 'test-peak:4@' . now()->addDays(2)->toDateString() . '..' . now()->addDays(5)->toDateString() . ',test-ridge:2']) . '#results');
+
+            // 4 days at Test-peak over the Base Pass's blackout, 2 at Test-ridge (on no pass).
+            $from = now()->addDays(2)->toDateString();
+            $to = now()->addDays(5)->toDateString();
+            $page = $this->get("/passes/planner?plan=test-peak:4@{$from}..{$to},test-ridge:2,nowhere:3")->assertStatus(200)
+                ->assertSee('<meta name="robots" content="noindex"', false)
+                ->assertSee('6 days at 2 resorts')
+                ->assertSee('Test-ridge isn', false)
+                ->getContent();
+            $this->assertMatchesRegularExpression('#1\.</span> <a [^>]+>Ikon Pass</a>#', $page, 'The pass covering every day it can comes first');
+            $this->assertStringContainsString('$1,529</strong> <span>last listed Dec 11</span>', $page);
+            $this->assertStringContainsString('$382</strong> <span>a ski day</span>', $page, '$1,529 over 4 days');
+            $this->assertStringContainsString('1 of 4 days', $page, 'Ikon Base: blacked out 3 of the 4 days');
+            $this->assertStringContainsString('blacked out ', $page);
+            // Bad input is ignored, not an error.
+            $this->get('/passes/planner?plan=' . urlencode('<script>:9,x:abc'))->assertStatus(200)->assertSee('Start with an example');
+            $this->get('/passes/ikon')->assertStatus(200);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
+    }
+
+    public function testPassSaleAlerts()
+    {
+        $sent = [];
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($event) use (&$sent) {
+            $sent[] = $event->message;
+        });
+        $seen = \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::seenFile();
+        @unlink($seen);
+        $season = fn (array $product) => [[
+            'season' => '2027-28', 'starts' => now()->subMonth()->toDateString(), 'ends' => now()->addMonths(6)->toDateString(),
+            'passes' => [
+                ['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                    'products' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'url' => 'https://example.com/full'] + $product], 'resorts' => []],
+                ['id' => 'epic', 'name' => 'Epic Pass', 'operator' => 'Vail', 'url' => 'https://example.com/epic', 'checkedOn' => '2026-12-18',
+                    'products' => [['id' => 'epic', 'name' => 'Epic Pass', 'url' => 'https://example.com/epic']], 'resorts' => []],
+            ],
+        ]];
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons($season(['onSaleNow' => false]));
+        try {
+            // Sign-up: at least one pass; double opt-in.
+            $signup = fn (array $data) => $this->post('/passes/planner', $data + ['email' => 'skier@example.test'],
+                ['X-AJAX-HANDLER' => 'Alerts::onSubscribePassNews', 'X-Requested-With' => 'XMLHttpRequest', 'REMOTE_ADDR' => '10.0.2.' . random_int(1, 250)]);
+            $signup(['passes' => 'nope'])->assertJsonFragment(['ok' => false]);
+            $signup(['passes' => 'ikon,nope'])->assertJsonFragment(['ok' => true]);
+            $sub = Subscription::passNews()->first();
+            $this->assertSame(['ikon'], $sub->newsPassIds());
+            $this->assertFalse($sub->isArea(), 'Not an area alert');
+            $this->assertSame(0, Subscription::areas()->count());
+            $this->assertCount(1, $sent);
+            $this->assertStringContainsString('Ikon pass sales', $sent[0]->getSubject());
+            $this->assertStringContainsString('news when Ikon passes go on sale', (string) $sent[0]->getHtmlBody());
+
+            // Confirmed. Nothing on sale: nothing to send.
+            $sub->confirmed_at = now()->subDay();
+            $sub->save();
+            $sub->subscriber->confirmed_at = now()->subDay();
+            $sub->subscriber->save();
+            Artisan::call('ctms:send-pass-news');
+            $this->assertCount(1, $sent);
+
+            // On sale, with a price rise in 3 days: one email with both, once.
+            $rise = now('America/New_York')->addDays(3)->toDateString();
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons($season(['onSaleNow' => true, 'price' => ['adult' => 1399, 'currency' => 'USD'], 'priceRisesOn' => $rise]));
+            Artisan::call('ctms:send-pass-news');
+            $this->assertCount(2, $sent);
+            $this->assertSame('2027–28 Ikon passes are on sale', $sent[1]->getSubject());
+            $body = (string) $sent[1]->getHtmlBody();
+            $this->assertStringContainsString('Ikon Pass: $1,399 (adult)', $body);
+            $this->assertStringContainsString('Ikon prices go up', $body);
+            $this->assertStringContainsString('utm_campaign=pass_news', $body);
+            $this->assertStringNotContainsString('Epic', $body, 'Only the passes they follow');
+            Artisan::call('ctms:send-pass-news');
+            $this->assertCount(2, $sent, 'Each event once');
+
+            // Someone signing up while it's already on sale hears about the end of sales, not "on sale".
+            $late = $this->subscriber(['email' => 'late@example.test', 'confirmed_at' => now()]);
+            $lateSub = new Subscription();
+            $lateSub->subscriber_id = $late->id;
+            $lateSub->pass_news = 'ikon';
+            $lateSub->confirmed_at = now()->addDay();
+            $lateSub->save();
+            $ends = now('America/New_York')->addDays(2)->toDateString();
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons($season(['onSaleNow' => true, 'price' => ['adult' => 1399, 'currency' => 'USD'], 'onSaleUntil' => $ends]));
+            Artisan::call('ctms:send-pass-news', ['--email' => 'late@example.test']);
+            $this->assertCount(3, $sent);
+            $this->assertStringStartsWith('Last days to buy: Ikon sales end', $sent[2]->getSubject());
+
+            // The manage page shows the group; area powder alerts never pick these rows up.
+            $this->get($sub->subscriber->manageUrl())->assertStatus(200)->assertSee('Pass sales')->assertSee('Remove pass sale alerts');
+            Artisan::call('ctms:send-alerts', ['--force' => true]);
+            $this->assertCount(3, $sent);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+            @unlink($seen);
+        }
+    }
+}

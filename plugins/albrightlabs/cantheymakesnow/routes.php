@@ -5,6 +5,7 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\IndexNow;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ShareImage;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Throttle;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
@@ -21,7 +22,8 @@ Route::get('share.png', function () {
         abort(404);
     }
 
-    $input = array_filter(request()->only(['address', 'lat', 'lon', 'resort']), 'is_string');
+    // Only what decides the result, so extra parameters can't force new images.
+    $input = SnowReport::canonicalInput(request()->only(['address', 'lat', 'lon', 'resort']));
     // mode=snow draws the "Will it snow?" card for that page's results.
     $snowMode = request('mode') === 'snow' && $input;
     $cacheKey = 'share-png:' . md5(json_encode($input) . ($snowMode ? ':snow' : ''));
@@ -31,6 +33,9 @@ Route::get('share.png', function () {
         if (!$input) {
             $png = (new ShareImage())->renderDefault();
         } else {
+            if (!Throttle::attempt('share')) {
+                abort(429);
+            }
             $report = (new SnowReport())->resolve($input['address'] ?? null, $input['lat'] ?? null, $input['lon'] ?? null, $input['resort'] ?? null);
             if (($report['error'] ?? null) === 'rate_limited') {
                 abort(429);
@@ -55,27 +60,19 @@ Route::get('share.png', function () {
 });
 
 /**
- * Alert confirmation link (signed, from the confirm email). Confirms the
- * subscription and its subscriber, then shows the manage page.
+ * Alert confirmation. The emailed, signed link opens the alerts page, whose
+ * button posts back to the same URL: email scanners open links, but don't
+ * press buttons. The signature stands in for a CSRF token.
  */
-Route::get('alerts/confirm/{subscription}', function ($id) {
-    if (!request()->hasValidSignature(false)) {
-        return redirect('alerts?expired=1');
-    }
-    $subscription = Subscription::with(['subscriber', 'resort'])->find($id);
+Route::post('alerts/confirm/{subscription}', function ($id) {
+    $subscription = request()->hasValidSignature(false) ? Subscription::with(['subscriber', 'resort'])->find($id) : null;
     if (!$subscription) {
         return redirect('alerts?expired=1');
     }
+    $subscription->confirm();
 
-    $subscription->confirmed_at = $subscription->confirmed_at ?: now();
-    $subscription->save();
-    $subscriber = $subscription->subscriber;
-    $subscriber->confirmed_at = $subscriber->confirmed_at ?: now();
-    $subscriber->unsubscribed_at = null;
-    $subscriber->save();
-
-    $confirmed = $subscription->resort ? $subscription->resort->slug : 'area-' . $subscription->id;
-    return redirect('alerts/manage/' . $subscriber->token . '?' . http_build_query(['confirmed' => $confirmed]));
+    $confirmed = $subscription->resort ? $subscription->resort->slug : ($subscription->isPassNews() ? 'news-' : 'area-') . $subscription->id;
+    return redirect('alerts/manage/' . $subscription->subscriber->token . '?' . http_build_query(['confirmed' => $confirmed]));
 })->name('ctms.alerts.confirm');
 
 /**
@@ -122,6 +119,81 @@ Route::get('embed.js', function () {
     ]);
 });
 
+/**
+ * "Best on your pass": a product's resorts by new snow, then snowmaking,
+ * with blackout dates in the next week (PassPages::best). The visitor's
+ * pass lives in their browser, so the page asks for it here. Cached 10 minutes.
+ */
+Route::get('passes/best.json', function () {
+    // One product or a comma list (a visitor's passes, up to Passes::MAX_SAVED).
+    $ids = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts(request()->query('product'));
+    $key = $ids;
+    sort($key);
+    // Every resort on them, ranked, cached once per set of passes; ?lat=&lon=&radius= (a visitor's
+    // starting point, rounded, and a distance from TripPlanner::RADII or 0 for any) is applied after.
+    $data = $ids ? Cache::remember('pass-best:all:' . implode(',', $key), 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($ids, PHP_INT_MAX)) : null;
+    if (!$data) {
+        return response()->json(['error' => 'not_found'], 404);
+    }
+    $lat = request()->query('lat');
+    $lon = request()->query('lon');
+    $near = is_numeric($lat) && is_numeric($lon) && abs((float) $lat) <= 90 && abs((float) $lon) <= 180;
+    $radius = (int) request()->query('radius');
+    $radius = in_array($radius, \AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner::RADII, true) ? $radius : 0;
+    $out = $near
+        ? \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data, round((float) $lat, 2), round((float) $lon, 2), $radius)
+        : \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data);
+    return response()->json($out, 200, ['Cache-Control' => ($near ? 'private' : 'public') . ', max-age=600']);
+});
+
+/**
+ * A starting point for "Best on your passes": POST q (a town, zip or resort) or lat and lon.
+ * Returns {label, lat, lon} rounded to about a mile, or {error}. Nothing is kept; posted so the
+ * place stays out of the server's request logs.
+ */
+Route::post('data/place.json', function () {
+    $q = is_string(request()->input('q')) ? mb_substr(trim(request()->input('q')), 0, 120) : '';
+    $lat = request()->input('lat');
+    $lon = request()->input('lon');
+    $coords = is_numeric($lat) && is_numeric($lon);
+    $headers = ['Cache-Control' => 'private, no-store'];
+    if ($q === '' && !$coords) {
+        return response()->json(['error' => 'Type a town, zip code or ski resort.'], 422, $headers);
+    }
+    if (!Throttle::attempt('lookup')) {
+        return response()->json(['error' => SnowReport::errorMessage('rate_limited')], 429, $headers);
+    }
+    $place = \AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver::resolve($q, $coords ? (float) $lat : null, $coords ? (float) $lon : null);
+    return response()->json($place, isset($place['error']) ? 422 : 200, $headers);
+});
+
+// A resort's runs and lifts for the terrain map (OpenSkiMap; © OpenStreetMap contributors, ODbL).
+Route::get('resorts/{slug}/terrain.json', function ($slug) {
+    $resort = preg_match('/^[a-z0-9-]{1,80}$/', $slug) ? Resort::isEnabled()->where('slug', $slug)->first(['id']) : null;
+    $terrain = $resort ? \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::forResort($resort->id) : null;
+    if (!$terrain) {
+        return response()->json(['error' => 'not_found'], 404);
+    }
+    return response()->json($terrain + ['credit' => '© OpenStreetMap contributors (ODbL), via OpenSkiMap'], 200, ['Cache-Control' => 'public, max-age=86400']);
+});
+
+/**
+ * Data the pages used to carry inline (about 210 KB on every page): the resort list for the
+ * search box (fetched on first use) and the map's points (fetched when the map starts).
+ */
+Route::get('data/resorts.json', function () {
+    $list = Cache::remember('ctms:data:resorts', 3600, fn () => \AlbrightLabs\CanTheyMakeSnow\Components\Locations::resortsList()
+        ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'state' => $r->state])->values()->all());
+    return response()->json($list, 200, ['Cache-Control' => 'public, max-age=3600']);
+});
+Route::get('data/map-points.json', function () {
+    $points = Cache::remember('ctms:data:map-points', 300, fn () => \AlbrightLabs\CanTheyMakeSnow\Components\Locations::mapPoints(
+        \AlbrightLabs\CanTheyMakeSnow\Components\Locations::resortsList(),
+        \AlbrightLabs\CanTheyMakeSnow\Components\Locations::locationsList()
+    ));
+    return response()->json($points, 200, ['Cache-Control' => 'public, max-age=300']);
+});
+
 Route::get('embed/{slug}.json', function ($slug) {
     $headers = ['Access-Control-Allow-Origin' => '*', 'Cache-Control' => 'public, max-age=900'];
     $resort = Resort::isEnabled()->where('slug', $slug)->first();
@@ -140,5 +212,6 @@ Route::get('embed/{slug}.json', function ($slug) {
         'timeZone' => $resort->time_zone,
         'checkedAt' => $resort->last_checked_at,
         'daily' => $resort->last_daily ?: [],
+        'verdict' => $resort->last_verdict ?: null,
     ], now()), 200, $headers);
 })->where('slug', '[a-z0-9-]+');

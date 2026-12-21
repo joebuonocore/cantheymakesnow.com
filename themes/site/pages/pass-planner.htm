@@ -1,0 +1,173 @@
+url = "/passes/planner"
+layout = "default"
+title = "Pass planner"
+description = "The pass planner: the resorts you'll ski, how many days at each and (optionally) when, against every season pass product this season (PassPlanner). Products covering every day first, cheapest first, with cost per ski day, blackouts on your dates, reservations and day limits; the cheapest pair when no one pass covers it. The form posts its rows by GET and the page redirects to a short ?plan= URL that can be shared. Also the pass sale alerts sign-up."
+meta_title = "Ski Pass Planner {season}: Which Season Pass Is Cheapest for Your Days? | Can They Make Snow?"
+meta_description = "Add the resorts you ski and how many days, with your dates if you know them. We check every Epic, Ikon, Indy and Mountain Collective pass for {season}: day limits, blackout dates on your days, reservations, price and cost per ski day."
+
+[Locations]
+
+[Alerts]
+==
+<?php
+use AlbrightLabs\CanTheyMakeSnow\Classes\PassPlanner;
+
+function onStart()
+{
+    // The form's rows (r[], d[], f[], t[], add, remove) become a short shareable ?plan= URL.
+    if (request()->has('r') || request()->has('add') || request()->has('remove')) {
+        $plan = PassPlanner::fromForm(request()->query());
+        return redirect('passes/planner' . ($plan !== '' ? '?' . http_build_query(['plan' => $plan]) : '') . '#results');
+    }
+    $this['pp'] = $this->components['Locations']->passPlanner();
+    $season = $this['pp']['season'] ?? '';
+    foreach (['meta_title', 'meta_description'] as $key) {
+        $this->page->{$key} = str_replace('{season}', $season, $this->page->{$key});
+    }
+    $this['canonicalUrl'] = 'https://cantheymakesnow.com/passes/planner';
+    // A plan is one visitor's: only the empty planner is indexed (its canonical is that too).
+    $this['noindex'] = (bool) $this['pp']['rows'];
+    $this['jsonLd'] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Can They Make Snow?', 'item' => 'https://cantheymakesnow.com/'],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Season passes', 'item' => 'https://cantheymakesnow.com/passes'],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => 'Pass planner', 'item' => 'https://cantheymakesnow.com/passes/planner'],
+    ]];
+}
+?>
+==
+{% set plan = pp.plan %}
+{% macro money(price) %}{{ price.currency == 'USD' ? '$' : price.currency ~ ' ' }}{{ price.amount|number_format }}{% endmacro %}
+{% macro priceNote(price) %}{% if price.kind == 'sale' %}on sale{% if price.until %} until {{ price.until|date('M j') }}{% endif %}{% elseif price.floor %}listed {{ price.asOf|date('M j') }}, before prices went up{% else %}last listed {{ price.asOf ? price.asOf|date('M j') : 'this season' }}{% endif %}{% endmacro %}
+{% import _self as m %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page pass-layout planner-page">
+            <header class="pass-head">
+                <nav class="crumbs pass-crumbs" aria-label="Breadcrumb"><a href="{{ 'passes'|page }}">Season passes</a> <span aria-hidden="true">›</span> Pass planner</nav>
+                <h1 class="page-title">Which ski pass is cheapest for your season?{% if pp.season %} <span class="text-nowrap">{{ pp.season }}</span>{% endif %}</h1>
+                <p class="prose">Add the resorts you'll ski, how many days at each, and your dates if you know them. We check every Epic, Ikon, Indy and Mountain Collective pass against your plan: day limits, blackout dates on your days, reservations, price and what each ski day works out to.</p>
+            </header>
+
+            <div class="planner-layout">
+                <aside class="planner-side">
+                    <section class="list-card planner-form-card" id="plan" aria-labelledby="planTitle">
+                        <h2 class="section-title" id="planTitle">Your plan</h2>
+                        <form method="get" action="{{ 'pass-planner'|page({}, false) }}" class="planner-form" data-planner-form>
+                            {% for r in pp.rows %}
+                                <fieldset class="planner-row">
+                                    <legend><a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state }}</span></legend>
+                                    <input type="hidden" name="r[]" value="{{ r.slug }}">
+                                    <div class="planner-row__fields">
+                                        <label class="planner-row__days">Days <input type="number" name="d[]" value="{{ r.days }}" min="1" max="60" class="form-control form-control-sm" inputmode="numeric"></label>
+                                        <label>From <input type="date" name="f[]" value="{{ r.from }}" min="{{ pp.starts }}" max="{{ pp.ends }}" class="form-control form-control-sm"></label>
+                                        <label>To <input type="date" name="t[]" value="{{ r.to }}" min="{{ pp.starts }}" max="{{ pp.ends }}" class="form-control form-control-sm"></label>
+                                        <button type="submit" name="remove" value="{{ r.slug }}" class="btn btn-link btn-sm planner-row__remove" aria-label="Remove {{ r.name }}">Remove</button>
+                                    </div>
+                                </fieldset>
+                            {% endfor %}
+                            {% if pp.rows|length < pp.max %}
+                                <div class="planner-add">
+                                    <label>Add a resort
+                                        <select name="add" class="form-select" data-planner-add>
+                                            <option value="">Choose a resort</option>
+                                            {% set chosen = pp.rows|map(r => r.slug) %}
+                                            {% for group in pp.groups %}
+                                                <optgroup label="{{ group.name }}">
+                                                    {% for r in group.resorts %}{% if r.slug not in chosen %}<option value="{{ r.slug }}">{{ r.name }}</option>{% endif %}{% endfor %}
+                                                </optgroup>
+                                            {% endfor %}
+                                        </select>
+                                    </label>
+                                    <label class="planner-row__days">Days <input type="number" name="add_days" value="2" min="1" max="60" class="form-control" inputmode="numeric"></label>
+                                </div>
+                            {% endif %}
+                            <p class="planner-form__hint">Dates are optional: add them to check blackout dates on your days. With dates, the days are the dates.</p>
+                            <div class="planner-form__actions">
+                                <button type="submit" class="btn btn-primary">{{ pp.rows|length ? 'Update plan' : 'Check the passes' }}</button>
+                                {% if pp.rows|length %}<a href="{{ 'pass-planner'|page({}, false) }}" class="btn btn-link">Start over</a>{% endif %}
+                            </div>
+                            <p class="planner-form__saved" data-planner-saved hidden><a href="#plan">Start from my saved resorts</a></p>
+                        </form>
+                    </section>
+
+                    <section class="list-card" id="pass-sales" aria-labelledby="passSalesTitle">
+                        <h2 class="section-title" id="passSalesTitle">Pass sale alerts</h2>
+                        {% partial 'pass-news-form' %}
+                    </section>
+                </aside>
+
+                <div class="planner-main" id="results"{% if plan %} data-plan-resorts="{{ pp.rows|length }}" data-plan-covered="{{ plan.results|length and plan.results[0].coversAll ? 'all' : 'part' }}"{% endif %}>
+                    {% if plan %}
+                        {% set best = plan.results|first %}
+                        <section class="list-card planner-summary" aria-labelledby="summaryTitle">
+                            <h2 class="section-title" id="summaryTitle">{{ plan.plannedDays }} {{ plan.plannedDays == 1 ? 'day' : 'days' }} at {{ pp.rows|length }} {{ pp.rows|length == 1 ? 'resort' : 'resorts' }}</h2>
+                            <p>
+                                {% set full = plan.results|filter(r => r.coversAll) %}
+                                {% if not plan.results|length %}
+                                    None of the Epic, Ikon, Indy or Mountain Collective passes covers these resorts.
+                                {% elseif full|length and best.price %}
+                                    {{ full|length }} {{ full|length == 1 ? 'pass covers' : 'passes cover' }} {{ plan.coverableDays == plan.plannedDays ? 'every day' : 'every day a pass can' }}. The cheapest is the <strong>{{ best.name }}</strong> at {{ m.money(best.price) }} ({{ m.priceNote(best.price) }}){% if best.perDay %}, about <strong>{{ m.money({amount: best.perDay, currency: best.price.currency}) }} a ski day</strong>{% endif %}.
+                                {% elseif full|length %}
+                                    {{ full|length }} {{ full|length == 1 ? 'pass covers' : 'passes cover' }} every day; the {{ best.name }} leads the list.
+                                {% else %}
+                                    No single pass covers every day. The {{ best.name }} covers the most: {{ best.covered }} of {{ plan.coverableDays }}.
+                                {% endif %}
+                                {% if plan.uncovered|length %} {{ plan.uncovered|map(r => r.name)|join(', ') }} {{ plan.uncovered|length == 1 ? 'isn\'t' : 'aren\'t' }} on any of these passes, so you'd need lift tickets there.{% endif %}
+                            </p>
+                        </section>
+
+                        {% if plan.pair %}
+                            {% set a = plan.pair.products[0] %}{% set b = plan.pair.products[1] %}
+                            <section class="list-card planner-pair" aria-label="Two passes together">
+                                <p><strong>Two passes together cover every day:</strong> the {{ a.name }} and the {{ b.name }}, {{ m.money({amount: plan.pair.cost, currency: 'USD'}) }} together, about {{ m.money({amount: plan.pair.perDay, currency: 'USD'}) }} a ski day.</p>
+                            </section>
+                        {% endif %}
+
+                        <ol class="planner-results">
+                            {% for p in plan.results %}
+                                {% set share = plan.coverableDays ? p.covered / plan.coverableDays : 0 %}
+                                <li class="list-card planner-card">
+                                    <div class="planner-card__head">
+                                        <h3 class="planner-card__name"><span class="planner-card__rank">{{ loop.index }}.</span> <a href="{{ ('passes/' ~ p.passId)|app }}?product={{ p.id }}#resorts">{{ p.name }}</a></h3>
+                                        <span class="verdict-pill verdict-pill--sm" data-rating="{{ p.coversAll ? 'good' : (share >= 0.5 ? 'fair' : 'poor') }}">{{ p.coversAll ? (plan.coverableDays == plan.plannedDays ? 'Covers all ' ~ plan.plannedDays ~ ' days' : 'Covers ' ~ p.covered ~ ' of ' ~ plan.plannedDays ~ ' days') : 'Covers ' ~ p.covered ~ ' of ' ~ plan.plannedDays ~ ' days' }}</span>
+                                    </div>
+                                    <p class="planner-card__price">
+                                        {% if p.price %}
+                                            <strong>{{ p.price.from or p.price.floor ? 'From ' }}{{ m.money(p.price) }}</strong> <span>{{ m.priceNote(p.price) }}</span>{% if p.perDay %} · <strong>{{ m.money({amount: p.perDay, currency: p.price.currency}) }}</strong> <span>a ski day</span>{% endif %}
+                                        {% else %}
+                                            <span>Price not listed</span>
+                                        {% endif %}
+                                    </p>
+                                    <ul class="planner-card__rows">
+                                        {% for r in pp.rows %}
+                                            {% set c = p.rows[r.slug] %}
+                                            <li class="{{ not c.on ? 'is-off' : (c.covered < c.planned ? 'is-part' : 'is-full') }}">
+                                                <span class="planner-card__resort">{{ r.name }}</span>
+                                                <span>{% if not c.on %}Not on this pass{% else %}{{ c.covered }} of {{ c.planned }} {{ c.planned == 1 ? 'day' : 'days' }}{% if c.limit and c.limit < c.usable %} ({{ c.limit }}-day limit){% endif %}{% if c.blackedOut %} · blacked out {{ c.blackedOut }}{% endif %}{% if c.notes|length %} · {{ c.notes|first }}{% endif %}{% endif %}</span>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                    {% if p.total and p.caveats|length %}<p class="planner-card__caveat">{{ p.caveats|filter(c => 'total' in c)|first }}.</p>{% endif %}
+                                </li>
+                            {% endfor %}
+                        </ol>
+                        {% if plan.more %}<p class="snow-board__meta">{{ plan.more }} more {{ plan.more == 1 ? 'product covers' : 'products cover' }} part of your plan. <a href="{{ 'passes'|page }}#finder">See every pass that covers your resorts →</a></p>{% endif %}
+                    {% else %}
+                        <section class="list-card planner-examples" aria-labelledby="examplesTitle">
+                            <h2 class="section-title" id="examplesTitle">Start with an example</h2>
+                            <ul class="planner-examples__list">
+                                <li><a href="{{ 'pass-planner'|page({}, false) }}?plan=killington-resort:3,stowe-mountain-resort:2,sugarbush-resort:2,okemo-mountain-resort:2">A Vermont season</a> <span>9 days at Killington, Stowe, Sugarbush and Okemo</span></li>
+                                <li><a href="{{ 'pass-planner'|page({}, false) }}?plan=vail:3,breckenridge:3,keystone:2,arapahoe-basin:2">A Colorado week</a> <span>10 days at Vail, Breckenridge, Keystone and Arapahoe Basin</span></li>
+                                <li><a href="{{ 'pass-planner'|page({}, false) }}?plan=palisades-tahoe:3,heavenly:2,northstar-california:2,kirkwood:1">Lake Tahoe</a> <span>8 days at Palisades Tahoe, Heavenly, Northstar and Kirkwood</span></li>
+                            </ul>
+                            <p class="planner-examples__note">Or add your own resorts. Plans stay in the link: nothing is saved on our side.</p>
+                        </section>
+                    {% endif %}
+                    <p class="pass-source">Days, blackout dates and prices come from the pass websites{% if pp.checkedOn %} (checked {{ pp.checkedOn|date('M j, Y') }}){% endif %}. Prices are adult prices; "last listed" is the price when the pass was last on sale this season. A "from" price is the pass's own earlier price, from before its last price rise, so the final price was higher. Some passes share days between resorts or limit holidays in ways a table can't show, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

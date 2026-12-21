@@ -1,0 +1,63 @@
+url = "/features"
+layout = "default"
+title = "Features"
+description = "Every feature on the site in a sentence or two, grouped, each linking to where it lives. The list is plugins/albrightlabs/cantheymakesnow/data/features.json (Features)."
+meta_title = "Features: Snowmaking and Snow Forecasts, Passes, Trip Planning and Alerts | Can They Make Snow?"
+meta_description = "Everything Can They Make Snow? does, in a sentence or two each: snowmaking and snow forecasts for US and Canadian ski resorts, resort pages, season pass tools, trip planning and free email alerts."
+==
+<?php
+function onStart()
+{
+    $this['groups'] = \AlbrightLabs\CanTheyMakeSnow\Classes\Features::all();
+    $this['featureCount'] = \AlbrightLabs\CanTheyMakeSnow\Classes\Features::count();
+}
+?>
+==
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'WebPage', 'name': 'Features', 'url': 'https://cantheymakesnow.com/features', 'publisher': { '@type': 'Organization', 'name': 'Albright Labs LLC', 'url': 'https://albrightlabs.com' } },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Features', 'item': 'https://cantheymakesnow.com/features' }
+        ] }
+    ]
+}|jsonScript|raw }}</script>
+{% endput %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page features-page">
+            <h1 class="page-title">Features</h1>
+            <p>Everything the site does, in a sentence or two each: {{ featureCount }} features in all. It's free, there's no account to make, and your settings stay in your browser.</p>
+
+            <div class="how-layout">
+                <nav class="how-toc" aria-labelledby="featuresTocTitle">
+                    <h2 class="section-title" id="featuresTocTitle">On this page</h2>
+                    <ol>
+                        {% for g in groups %}<li><a href="#{{ g.id }}">{{ g.title }}</a></li>{% endfor %}
+                    </ol>
+                </nav>
+
+                <div class="features">
+                    {% for g in groups %}
+                        <section class="list-card features__group" id="{{ g.id }}" aria-labelledby="{{ g.id }}Title">
+                            <h2 class="section-title" id="{{ g.id }}Title">{{ g.title }}</h2>
+                            {% if g.intro %}<p class="features__intro">{{ g.intro }}</p>{% endif %}
+                            <ul class="features__list">
+                                {% for f in g.items %}
+                                    <li class="features__item">
+                                        <h3 class="features__name"><a href="{{ f.url|app }}">{{ f.name }}</a></h3>
+                                        <p>{{ f.text }}</p>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </section>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

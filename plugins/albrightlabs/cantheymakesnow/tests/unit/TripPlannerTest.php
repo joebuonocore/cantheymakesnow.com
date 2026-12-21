@@ -50,6 +50,28 @@ class TripPlannerTest extends TestCase
         $this->assertNull($results[0]['distanceMi']);
     }
 
+    public function testAPassKeepsItsResortsAndSkipsBlackedOutDays()
+    {
+        $resorts = [
+            ['slug' => 'killington'] + $this->resort('Killington', 'VT', 43.62, -72.80, [0, 2, 6], [10, 0, 20]),
+            ['slug' => 'stowe'] + $this->resort('Stowe', 'VT', 44.53, -72.78, [5, 0, 9], [24, 24, 24]),
+            ['slug' => 'stratton'] + $this->resort('Stratton', 'VT', 43.11, -72.91, [9, 9, 9], [24, 24, 24]),
+            ['slug' => 'not-on-pass'] + $this->resort('Elsewhere', 'VT', 43.5, -72.8, [30, 30, 30], [24, 24, 24]),
+        ];
+        // Killington is blacked out on the 12th; Stratton on both chosen days.
+        $blackouts = ['killington' => [['2026-12-12', '2026-12-12']], 'stowe' => [], 'stratton' => [['2026-12-10', '2026-12-13']]];
+        $results = TripPlanner::rank($resorts, ['state' => 'VT'], ['2026-12-11', '2026-12-12'], $blackouts, $blackedOut);
+
+        $this->assertSame(['Stowe', 'Killington'], array_column($results, 'name'));
+        // Killington counts only the 11th: 2 inches and no snowmaking; the 12th is marked, not summed.
+        $this->assertSame(2.0, $results[1]['snowIn']);
+        $this->assertSame(0, $results[1]['smHours']);
+        $this->assertSame([false, true], array_column($results[1]['days'], 'blackedOut'));
+        $this->assertSame('2026-12-11', $results[1]['best']['date']);
+        // Stratton is out on every chosen day, so it's listed apart; the resort not on the pass isn't anywhere.
+        $this->assertSame(['Stratton'], array_column($blackedOut, 'name'));
+    }
+
     public function testDaysStartTodayInEasternTime()
     {
         $days = TripPlanner::days(Carbon::parse('2026-12-11T03:00:00Z')); // 10 PM on the 10th in New York

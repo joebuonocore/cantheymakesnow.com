@@ -2,8 +2,8 @@ url = "/trip-planner"
 layout = "default"
 title = "Trip planner"
 description = "Trip planner: an area (town/resort/location + radius, or a state) and days in the next week; resorts ranked by new snow, then snowmaking (Locations::tripPlan, TripPlanner). Results canonicalize to /trip-planner."
-meta_title = "Ski Trip Planner: Best Snow This Week Near You | Can They Make Snow?"
-meta_description = "Pick your days and where you're skiing from. We rank the US ski resorts near you by new snow and snowmaking over those days, from NOAA's 7-day forecast."
+meta_title = "Ski & Snowboard Trip Planner: Best Snow This Week Near You | Can They Make Snow?"
+meta_description = "Pick your days and where you're skiing or riding from. We rank the US and Canadian ski resorts near you by new snow and snowmaking over those days, from NOAA's 7-day forecast (Open-Meteo's in Canada)."
 
 [Locations]
 ==
@@ -12,8 +12,8 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page trip-page">
-            <h1 class="wide-page__title">Ski trip planner</h1>
-            <p class="prose">Pick the days you can ski and where you're coming from. We'll rank the resorts in range by new snow, then by hours cold enough to make snow, from NOAA's forecast for the week ahead.</p>
+            <h1 class="page-title">Ski and snowboard trip planner</h1>
+            <p class="prose">Pick the days you can ski or ride and where you're coming from. We'll rank the resorts in range by new snow, then by hours cold enough to make snow, from NOAA's forecast for the week ahead.</p>
 
             <form class="trip-form" id="tripForm" method="get" action="{{ 'trip-planner'|page }}">
                 <fieldset class="trip-form__where">
@@ -21,7 +21,7 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
                     <div class="trip-form__row">
                         <label>Near
                             <span class="input-group">
-                                <button type="button" class="btn btn-outline-secondary" data-trip-locate title="Use my location" aria-label="Use my location">📍</button>
+                                <button type="button" class="btn btn-outline-secondary" data-trip-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
                                 <input type="text" name="near" class="form-control" placeholder="Town, state or ski resort" value="{{ q.near }}" maxlength="120">
                             </span>
                         </label>
@@ -34,7 +34,11 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
                         <label>A whole state
                             <select name="state" class="form-select">
                                 <option value="">Any</option>
-                                {% for g in plan.states %}<option value="{{ g.code }}"{{ q.state == g.code ? ' selected' }}>{{ g.name }}</option>{% endfor %}
+                                {% for country in [{code: 'US', name: 'United States'}, {code: 'CA', name: 'Canada'}] %}
+                                    <optgroup label="{{ country.name }}">
+                                        {% for g in plan.states|filter(g => g.country == country.code) %}<option value="{{ g.code }}"{{ q.state == g.code ? ' selected' }}>{{ g.name }}</option>{% endfor %}
+                                    </optgroup>
+                                {% endfor %}
                             </select>
                         </label>
                     </div>
@@ -49,37 +53,73 @@ meta_description = "Pick your days and where you're skiing from. We rank the US 
                         <label>To
                             <select name="to" class="form-select">{% for d in plan.days %}<option value="{{ d.date }}"{{ q.to == d.date ? ' selected' }}>{{ d.label }}</option>{% endfor %}</select>
                         </label>
+                        <label>Season pass
+                            <select name="pass" class="form-select" data-trip-pass>
+                                <option value="">Any resort</option>
+                                {% if plan.passes|length > 1 %}<option value="{{ q.pass }}" selected data-trip-mine>Your passes: {{ plan.passes|map(p => p.name|replace({' Pass': ''}))|join(' + ') }}</option>{% endif %}
+                                {% for group in passChoices() %}
+                                    <optgroup label="{{ group.name }}">
+                                        {% for p in group.products %}<option value="{{ p.id }}"{{ q.pass == p.id ? ' selected' }}>{{ p.name }}</option>{% endfor %}
+                                    </optgroup>
+                                {% endfor %}
+                            </select>
+                        </label>
                         <button type="submit" class="btn btn-primary">Plan my trip</button>
                     </div>
                 </fieldset>
             </form>
+            <p class="trip-form__aside">Deciding which pass to buy? <a href="{{ 'pass-planner'|page({}, false) }}">The pass planner</a> checks every pass against the resorts and days you ski.</p>
 
             {% if plan.error %}
                 <p class="hero-alert" role="alert">{{ plan.error }}</p>
             {% elseif plan.area %}
-                <h2 class="section-title trip-results__title">Best bets {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }}</h2>
+                <h2 class="section-title trip-results__title">Best bets{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }}</h2>
                 {% if plan.results|length %}
+                    <div class="split">
                     <section class="screen__map compare-map trip-map" aria-label="Map of the resorts in range">
                         {% partial 'map' numbered=true fitSlugs=plan.results|slice(0, 5)|map(r => r.slug) inRange=plan.results|map(r => r.slug) center=(plan.area.state is defined ? null : plan.area) fitState=(plan.area.state is defined ? plan.area.state : null) %}
                     </section>
+                    <div class="snow-board">
+                    {% partial 'day-key' %}
+                    {% if plan.area.state is not defined %}{% partial 'country-note' %}{% endif %}
                     <ol class="snow-board__list trip-results">
                         {% for r in plan.results %}
-                            <li class="snow-board__row">
+                            {# A distance search follows the country switch; a state picked by hand always shows. #}
+                            <li class="snow-board__row" data-cc="{{ r.state in Locations.countryCodes('CA') ? 'ca' : 'us' }}"{% if plan.area.state is defined %} data-cc-keep{% endif %}>
                                 <div class="snow-board__place">
                                     <a href="{{ r.url }}">{{ r.name }}</a> <span class="snow-board__state">{{ r.state }}{% if r.distanceMi is not null %} · {{ r.distanceMi }} mi{% endif %}</span>
-                                    <span class="snow-board__detail">{{ r.smHours }} h of snowmaking{% if r.best %} · best day {{ r.best.date|date('D') }}{% if r.best.snowIn >= 0.1 %} ({{ r.best.snowIn|snow|raw }}){% endif %}{% endif %}</span>
+                                    {% if plan.onPasses[r.slug] is defined %}<span class="snow-board__detail trip-results__pass">On your {{ plan.onPasses[r.slug] }}</span>{% endif %}
+                                    <span class="snow-board__detail">{{ r.smHours }} h of snowmaking{% if r.best %}&nbsp;· best day {{ r.best.date|date('D') }}{% if r.best.snowIn >= 0.1 %} ({{ r.best.snowIn|snow|raw }}){% endif %}{% endif %}</span>
                                     <ol class="my-card__days trip-results__days" style="grid-template-columns: repeat({{ r.days|length }}, minmax(0, 1fr));">
-                                        {% for d in r.days %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}</span>{{ d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endfor %}
+                                        {% for d in r.days %}{% if d.blackedOut ?? false %}<li class="is-blacked" title="{{ plan.passes|length > 1 ? 'Blacked out on every pass you have that covers it' : 'Blacked out on your ' ~ plan.passLabel }}"><span class="my-card__day">{{ d.date|date('D') }}</span>Blacked out</li>{% else %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}</span>{{ d.snowIn is null ? '–' : d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endif %}{% endfor %}
                                     </ol>
                                 </div>
-                                <span class="snow-board__amount">{{ r.snowIn|snow|raw }}</span>
+                                <span class="snow-board__amount">{{ r.snowIn|snow|raw }} <small>new snow</small></span>
                             </li>
                         {% endfor %}
                     </ol>
-                    <p class="snow-board__meta">Ranked by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. From NOAA's forecast, which gets less certain further out.</p>
+                    {% if plan.blackedOut|length %}
+                        <p class="trip-results__blacked">{{ plan.blackedOut|length }} more {{ plan.blackedOut|length == 1 ? 'resort' : 'resorts' }} on your {{ plan.passLabel }} {{ plan.blackedOut|length == 1 ? 'is' : 'are' }} blacked out on all of these days{{ plan.passes|length > 1 ? ' on every pass you have' }}: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+                    {% endif %}
+                    <p class="snow-board__meta">Ranked by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. From NOAA's forecast, which gets less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –.</p>
+                    </div>
+                    </div>
+                {% elseif plan.pass and plan.blackedOut|length %}
+                    <p class="prose">Every resort on your {{ plan.passLabel }} {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }} is blacked out on all of these days{{ plan.passes|length > 1 ? ' on every pass you have' }}: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Try other days, or a wider distance.</p>
                 {% else %}
-                    <p class="prose">No resorts we track are {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }}, or their forecast hasn't updated in the last few hours. Try a wider distance or another state.</p>
+                    <p class="prose">No resorts{% if plan.pass %} on your {{ plan.passLabel }}{% else %} we track{% endif %} are {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }}, or their forecast hasn't updated in the last few hours. Try a wider distance{% if plan.pass %}, another pass{% endif %} or another state.</p>
                 {% endif %}
+            {% else %}
+                <h2 class="section-title trip-results__title">Or start with a state</h2>
+                {% partial 'country-note' %}
+                {# The country switch: the biggest states, the biggest provinces, or both (data-scope). #}
+                {% for scope in [{key: 'both', country: null}, {key: 'us', country: 'US'}, {key: 'ca', country: 'CA'}] %}
+                <ul class="tiles" data-scope="{{ scope.key }}">
+                    {% for g in plan.states|filter(g => not scope.country or g.country == scope.country)|sort((a, b) => b.resorts|length <=> a.resorts|length)|slice(0, 8) %}
+                        <li><a href="{{ 'trip-planner'|page }}?state={{ g.code }}" rel="nofollow"><span class="tiles__name">{{ g.name }}</span> <span>{{ g.resorts|length }} resorts</span></a></li>
+                    {% endfor %}
+                </ul>
+                {% endfor %}
             {% endif %}
         </div>
     </section>
