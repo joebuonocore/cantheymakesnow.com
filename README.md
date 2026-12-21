@@ -1,69 +1,157 @@
-# About "Can They Make Snow?"
-cantheymakesnow.com tells you whether snowmakers can run at a place right now, and when they next can. Search for a city, a ski resort, or use your location (US only). The site pulls NOAA's hourly grid forecast, calculates the wet-bulb temperature for each hour, and shows:
+# Can They Make Snow?
 
-- a YES/NO answer, the air temperature and humidity behind it, and a gauge showing where the wet-bulb sits against the snowmaking tiers
-- a 48-hour wet-bulb chart and the next snowmaking window ("tonight 9 PM – 8 AM")
-- right-now weather (sky, feels-like, wind, precipitation chance) and the nearest station's latest observation
-- a snow forecast: 24/48/72-hour new-snow totals, a 72-hour snowfall chart, and a powder line when 6″+ is coming
-- a 7-day outlook with NOAA's snow accumulation ranges
-- an interactive map of ski resorts and recently checked places, coloured by their last known conditions
+[cantheymakesnow.com](https://cantheymakesnow.com) answers two questions for US and Canadian ski resorts and towns: can they make snow right now, and is it going to snow? It takes the hourly forecast (NOAA's National Weather Service in the US, Open-Meteo in Canada), works out the wet-bulb temperature for every hour, and turns it into a YES or NO, the next snowmaking window, new-snow totals and a 7-day outlook. Around that sit resort pages, season pass tools, trip planning, email alerts and a record of the season.
 
-Results load without a page reload and every result has a shareable URL (`?resort=…`, `?address=…` or `?lat=…&lon=…`) with its own share card. Visitors can switch °F/°C and keep favourite and recent places in their browser.
+A free project by Albright Labs.
 
-Ski resorts are checked at the **base and the summit**. The summit uses NOAA's forecast for the summit's own grid cell (summit coordinates are stored per resort: the top of the highest lift, found from OpenStreetMap lift data and editable in the backend). When a resort has no summit point, or it falls in the base's grid cell, the summit is estimated from the base forecast with standard lapse rates (air −6.5 °C/km, dewpoint −1.8 °C/km) and marked "est." The answer is YES when either can make snow, map pins use the colder of the two, and snowmaking alerts consider both.
+## What's on the site
 
-For ski resorts, visitors can sign up for **email alerts**: snowmaking windows (any, or great+) and/or powder (3″, 6″ or 12″ forecast within 48 hours). Signup is double opt-in per resort; every email has manage and one-click unsubscribe links (`/alerts`).
+**Forecasts**
+- **Home and lookups** (`/`): search any US or Canadian town or ski resort, or use your location. A YES/NO answer at the base and the summit, the wet-bulb gauge, a 48-hour chart, the next snowmaking window, new snow, weather now and the 7-day outlook. Towns answer in place with a shareable address; resorts open their own page.
+- **Will it snow?** (`/will-it-snow`): the same lookup, snow first.
+- **Snow forecast** (`/snow-forecast`) and **snowmaking forecast** (`/snowmaking-forecast`): resorts ranked by new snow, and by hours they can make snow, over the next 48 hours.
+- **The map**: every resort and recently checked town, coloured by snowmaking or new snow.
+
+**Resort pages** (`/resorts/{slug}`, and state pages like `/resorts/vermont`)
+- "Should I go?" verdict for the next few days, today's strip, base and summit forecast, and the snow outlook.
+- A runs and lifts map (difficulty, "snowmaking tonight", terrain or satellite) from OpenSkiMap.
+- About: the resort's history, trails by difficulty, snowmaking facts, lifts by exact type with names, vertical drop, and lifts through the years.
+- This season: the daily snowmaking calendar, snowmaking and snowfall charts and season bests.
+- Live lift and trail status, webcams, season passes that cover the resort, nearby resorts, and "Suggest a correction".
+- `/resorts` lists every resort by state.
+
+**Season passes**
+- **Passes compared** (`/passes`): Epic, Ikon, Indy and Mountain Collective products side by side, and a pass finder for your own resorts.
+- **Pass pages** (`/passes/{pass}`): every resort a pass covers, its blackout dates, and a date checker.
+- **Pass planner** (`/passes/planner`): the resorts and days you'll ski, against every product. Passes that cover it all come first, cheapest first, with the best pair of passes when no single one does.
+- **Best on your passes**: the card on the home and forecast pages ranks your saved passes' resorts by new snow and snowmaking, within a distance you choose.
+
+**Planning**
+- **Trip planner** (`/trip-planner`): pick days and an area (a town and distance, or a state), optionally your pass, and get resorts ranked for those days.
+- **Compare** (`/compare`): up to four resorts side by side.
+- **My resorts** (`/my-resorts`): resorts you saved or checked recently, kept in your browser.
+
+**Email**
+- **Resort alerts**: snowmaking windows and powder forecasts for one resort.
+- **Area alerts**: powder at any resort within a distance of a place, optionally only resorts on your passes.
+- **The Thursday weekend email**: where to ski this weekend near you.
+- **Pass sale alerts**: when passes go on sale, prices are about to rise and sales are about to end.
+- **Lift alerts**: when lifts start running again at a resort you follow.
+
+Every list is double opt-in, with manage and one-click unsubscribe links (`/alerts`).
+
+**The season and history**
+- **The season** (`/season`): the daily snowmaking index across all resorts and the season leaderboards. **State of the season** (`/season/week/{week}`) is one page per completed week.
+- **Early season** (`/early-season`): resorts ranked by snowmaking hours so far.
+- **Lost ski areas** (`/lost-ski-areas`): closed US and Canadian ski areas, by state, with pages for the ones with a history or mapped runs.
+- **Snowmaking guide** (`/snowmaking-guide`), **the science** (`/snowmaking-science`) and **the history of snowmaking** (`/snowmaking-history`).
+
+**Tools and the rest**
+- **Website widget** (`/embed`): a resort's forecast card for other sites (`embed.js`).
+- Share cards for every lookup (`/share.png`), °F/°C and US/Canada switches.
+- `/how-it-works`, `/privacy`, and `/sitemap` (the readable version of `sitemap.xml`).
+
+## Where the data comes from
+
+| What | Source |
+| --- | --- |
+| US forecasts | NOAA National Weather Service gridpoint forecasts (`classes/NoaaClient.php`) |
+| Canadian forecasts | Open-Meteo (`classes/OpenMeteoForecast.php`; non-commercial use) |
+| Search suggestions, geocoding, the map | Google Maps JavaScript API, Places API (New), Geocoding API |
+| Runs, lifts, trail and lift counts | OpenSkiMap, built on OpenStreetMap (© OpenStreetMap contributors, ODbL), imported monthly |
+| Resort facts (year opened, owner) | Wikidata |
+| Lifts through the years, resort histories | Each resort's Wikipedia article (histories are summaries in our own words, linked) |
+| Lost ski areas | Skimap.org's list, via OpenSkiMap |
+| Live lift and trail status | The resorts' own feeds and status pages (MtnPowder, Boyne, Powdr, Aspen Snowmass and others; some recipes adapted from Liftie, BSD licence) |
+| Snowmaking facts | Resorts' own sites, press releases and news, gathered by hand with sources (`data/snowmaking.json`) |
+| Season passes | The pass companies' own sites, entered by hand per season (`data/passes/2026-27.json`) and checked weekly for changes |
 
 ## Where things live
-- `plugins/albrightlabs/cantheymakesnow`: weather logic and data
-  - `classes/WeatherService.php`: wet-bulb math, tiers, hourly series, snowmaking windows (unit-tested)
-  - `classes/NoaaClient.php`, `classes/SnowReport.php`: cached NOAA requests, geocoding, and the full report for a lookup
-  - `classes/ForecastChart.php`, `classes/SnowChart.php`, `classes/ShareImage.php`: chart geometry and the share card image
-  - `classes/AlertRules.php` (when to email, unit-tested) and `console/SendAlerts.php` (`ctms:send-alerts`, scheduled hourly)
-  - `components/WeatherData.php` (lookups, `onLookup` AJAX handler), `components/Locations.php` (map and search data), `components/Alerts.php` (signup, manage, unsubscribe)
-  - `views/mail/`: confirm, manage and alert email templates
-  - Backend: **Locations** menu, with lookup locations, the curated **Resorts** list (seeded from `updates/seeds/resorts.json`; base-area coordinates are approximate, so correct them here) and **Alert subscribers**
-- `themes/site`: `pages/home.htm`, `pages/alerts.htm`, `pages/privacy.htm`, partials `result`, `gauge`, `forecast`, `conditions`, `snowfall`, `outlook`, `alerts-form`, `alerts-manage`, `map`, and `assets/js/site.js` (no build step)
 
-Run the tests with `php artisan plugin:test AlbrightLabs.CanTheyMakeSnow` (they use an in-memory database and cache, and a fake NOAA).
+- `plugins/albrightlabs/cantheymakesnow`: everything the site knows and does.
+  - `classes/`: the logic, one class per job.
+    - Forecasts: `WeatherService` (wet-bulb math, tiers, windows), `NoaaClient`, `OpenMeteoForecast`, `SnowReport` (the full report for a lookup), `SnowBoard` (rankings), `SnowOutlook`, `DayVerdict` ("Should I go?").
+    - Resorts: `ResortHub` (the About section), `Terrain`, `LiftCensus`, `LiftHistory`, `ResortHistory`, `LiftStatus` and `LiftieScrape`, `SnowmakingFacts`, `WebcamLinks`.
+    - Passes: `Passes`, `PassPages`, `PassPlanner`, `PassCheck`.
+    - Planning and email: `TripPlanner`, `AreaResolver`, `AreaAlerts`, `AlertRules`, `LiftAlerts`, `WeekendPicks`.
+    - The season: `SeasonHistory`, `SeasonWeek`, `LostSkiAreas`, `SnowmakingHistory`.
+    - The site: `Sitemap`, `IndexNow`, `ShareImage`, `Embed`, `Throttle`, `Units`.
+  - `components/`: `WeatherData` (lookups), `Locations` (pages, maps, planners), `Alerts` (sign-up, manage, unsubscribe).
+  - `console/`: the artisan commands (below). `routes.php`: the JSON, image and widget routes.
+  - `data/`: hand-kept data (passes, snowmaking facts, lift history, histories, webcams, the snowmaking timeline).
+  - `models/`: `Resort`, `ResortHour` (the hourly forecast log), `Location`, `Subscriber`, `Subscription`.
+  - `views/mail/`: the email templates.
+  - Backend: the **Locations** menu, with lookup locations, the **Resorts** list (base and summit coordinates are editable) and **Alert subscribers**.
+- `themes/site`: the pages, partials, `assets/css/custom.css` and `assets/js/site.js`. There's no build step.
+- `DESIGN.md`: the site's design rules (layout, spacing, copy).
+- `docs/`: plans and records, not served by the site.
+  - `seo/`: the SEO profile, experiment log, backlinks and weekly reports.
+  - `resort-hub/`: the resort page plan and outreach.
+  - `newsletter/`: the newsletter plan.
+  - `design/`: the spacing audit script.
 
-# Installation Guide
+## Scheduled jobs
+
+The server runs Laravel's scheduler every minute (`* * * * * php artisan schedule:run`). Times are Eastern unless noted.
+
+| Command | When | What it does |
+| --- | --- | --- |
+| `ctms:refresh-resorts` | Hourly at :02, plus `--priority` at :17, :32 and :47 | Refreshes every resort's stored forecast; the extra runs cover resorts near the snowmaking line, with snow due, or most viewed |
+| `ctms:rollup` | Hourly at :50 | Rolls the hourly log up into daily totals and season bests |
+| `ctms:refresh-status` | :08 and :38 | Live lift and trail status, 6 AM to 6 PM at each resort |
+| `ctms:send-alerts` | Hourly | Snowmaking, powder and lift alerts |
+| `ctms:send-weekend` | Thursdays 4 PM | The weekend email |
+| `ctms:send-pass-news` | Daily 10 AM | Pass sale alerts |
+| `ctms:indexnow` | Daily 11 AM (server time) | Asks IndexNow search engines to recrawl changed pages |
+| `ctms:check-passes` | Mondays 9:15 AM | Checks the pass websites for changes to the pass data |
+| `ctms:import-ski-areas` | Monthly, the 3rd | Matches resorts to OpenSkiMap and Wikidata, and saves profile facts |
+| `ctms:import-terrain` | Monthly, the 3rd | Runs and lifts from OpenSkiMap (`--lifts-only` to redo lifts) |
+| `ctms:import-lost-ski-areas` | Monthly, the 3rd | Closed ski areas from OpenSkiMap |
+| `ctms:prune-pending` | Daily 4:20 AM | Deletes unconfirmed sign-ups whose link has expired |
+
+The email commands take `--dry-run` and `--email=…`. `ctms:send-alerts` also takes `--resort=slug`, and `--force` (alerts and the weekend email) ignores quiet hours and spacing. Locally, set `MAIL_MAILER=log` to write emails to the log instead of sending them.
+
+## Tests
+
+```bash
+php artisan plugin:test AlbrightLabs.CanTheyMakeSnow
+```
+
+The tests use an in-memory database and cache, and fake NOAA and Open-Meteo, so they never touch the network.
+
+## Releasing
+
+Pushing to `main` deploys to production through Envoyer: `composer install --no-dev`, `october:migrate`, then cache and config clears. Check the live site after each release. There's no staging site.
+
+# Installation
 
 ## Requirements
-October CMS 4 (Laravel 12) on PHP 8.2 or newer, MySQL, and Composer with the October CMS gateway credentials in `auth.json`.
+October CMS 4 (Laravel 12) on PHP 8.2 or newer, MySQL, and Composer with the October CMS gateway credentials in `auth.json`. PHP GD with FreeType for the share cards.
 
-## Installation Steps
+## Steps
 
-### 1. Clone the Repository
-Clone the repository from the provided source.
+1. Clone the repository.
+   ```bash
+   git clone https://github.com/joebuonocore/cantheymakesnow.com
+   ```
+2. Add `auth.json` to the project root with the October CMS gateway credentials.
+3. Install dependencies.
+   ```bash
+   composer install
+   ```
+4. Create a MySQL database and set its connection in `.env`.
+5. Finish the setup.
+   ```bash
+   php artisan key:generate
+   php artisan theme:use site
+   php artisan october:migrate
+   ```
+6. Fill the resort data: the seeded resort list comes with the migrations. Then run `php artisan ctms:refresh-resorts`, `ctms:import-ski-areas`, `ctms:import-terrain` and `ctms:import-lost-ski-areas`. Run `ctms:rollup` after the first refreshes.
+7. Add Laravel's scheduler to cron (see Scheduled jobs).
 
-```bash
-git clone https://github.com/joebuonocore/cantheymakesnow.com
-```
+## Settings (`.env`)
 
-### 2. Add `auth.json`
-Ensure you have an `auth.json` file in the project root directory containing the necessary authentication credentials for private packages.
-
-### 3. Install Dependencies
-Run the following command in the project root directory to install all dependencies:
-
-```bash
-composer install
-```
-
-### 4. Create and Configure October CMS Database
-Create a new database for the October CMS project and configure your `.env` file with the appropriate database connection settings.
-
-### 5. Finalize Setup
-Run the following commands to finalize the installation:
-
-```bash
-php artisan key:generate
-php artisan theme:use site
-```
-
-### 6. Email configuration
-Add the Brevo credentials for email sending to the .env file.
+**Email** (Brevo):
 
 ```ini
 MAIL_MAILER=smtp
@@ -75,53 +163,34 @@ MAIL_FROM_ADDRESS=noreply@cantheymakesnow.com
 MAIL_FROM_NAME="${APP_NAME}"
 ```
 
-### 7. Add Google API Keys
-Use two separate Google Maps API keys so the public browser key can be restricted by HTTP referrer while the server key stays unrestricted from the browser:
+**Google Maps.** Use two keys so the browser key can be restricted by HTTP referrer and the server key by IP:
 
 ```ini
-# Used server-side for the Geocoding API. Restrict by IP in Google Cloud.
-GOOGLE_MAPS_SERVER_KEY=your_server_key_here
-
-# Used in the browser for the Maps JS API. Restrict by HTTP referrer in Google Cloud.
-GOOGLE_MAPS_BROWSER_KEY=your_browser_key_here
+# Geocoding API. Restrict by IP.
+GOOGLE_MAPS_SERVER_KEY=
+# Maps JavaScript API and Places API (New). Restrict by HTTP referrer.
+GOOGLE_MAPS_BROWSER_KEY=
+# A vector Map ID for Advanced Markers. DEMO_MAP_ID is used when it's missing (fine locally only).
+GOOGLE_MAPS_MAP_ID=
 ```
 
-For backwards compatibility, if these are not set, the code falls back to `GOOGLE_MAPS_API_KEY`. You should migrate off the shared key — leaving it in the browser exposes your server quota.
+If the two keys aren't set, the code falls back to `GOOGLE_MAPS_API_KEY`. Move off it: a shared key in the browser exposes the server quota.
 
-The browser key needs the **Maps JavaScript API** and **Places API (New)** (for search suggestions). The server key needs the **Geocoding API**.
-
-The map uses Advanced Markers, which need a Map ID. Create one in Google Cloud (Maps Management, JavaScript, vector) and set it; `DEMO_MAP_ID` is used if it is missing, which is fine locally but not for production:
+**Links.** Absolute links (share URLs, `og:image`, the sitemap, email links) are built from the request, so in production set:
 
 ```ini
-GOOGLE_MAPS_MAP_ID=your_map_id_here
+APP_URL=https://cantheymakesnow.com
+LINK_POLICY=force
 ```
 
-### Share cards
-Share images (`/share.png` for the home page, `/share.png?resort=…` etc. for results) are drawn with PHP GD and need FreeType support (`php -r 'print_r(gd_info());'` should show `FreeType Support => 1`). The font is Inter Bold, bundled at `plugins/albrightlabs/cantheymakesnow/assets/fonts/share.ttf` under the SIL Open Font License; set `OG_FONT_PATH` to use another `.ttf`. Without GD/FreeType, pages simply omit `og:image`.
+**Other settings:**
+- `CTMS_ADMIN_EMAIL`: where corrections and pass-data changes are sent.
+- `CLIENT_IP_HEADER`: behind Cloudflare or another proxy, the header with the visitor's IP (for example `CF-Connecting-IP`), so visitors don't share one rate limit.
+- `OG_FONT_PATH`: a `.ttf` for the share cards. The default is Inter Bold, bundled under the SIL Open Font License.
 
-### Rate limits and proxies
-Address lookups are limited to 20 geocodes per visitor per minute and map/coordinate lookups to 60 (`classes/Throttle.php`). Behind Cloudflare or another proxy, set the header that carries the visitor's IP, or every visitor shares one limit:
+## How things behave
 
-```ini
-CLIENT_IP_HEADER=CF-Connecting-IP
-```
-
-### When NOAA is down
-Pages fall back to the last saved NOAA data for up to 6 hours past its normal life, without recording it as a new check. With nothing saved, resort pages answer 503 (never 404, which would drop them from search results). The scheduled jobs use only current forecasts, and skip a resort that fails.
-
-### Links, robots and sitemap
-`robots.txt` and `favicon.ico` are static files in the web root (nginx answers those names itself); `sitemap.xml` and the `/sitemap` page list the same pages, from `classes/Sitemap.php`: add new pages to `Sitemap::PAGES` (a test fails if one is missing). Absolute links (share URLs, `og:image`, the sitemap) are built from the request, so in production set `APP_URL=https://cantheymakesnow.com` and `LINK_POLICY=force`.
-
-### Alerts
-Alerts are checked by `php artisan ctms:send-alerts`, registered with the scheduler to run hourly, so the server needs Laravel's scheduler (`* * * * * php artisan schedule:run`). Each run:
-
-- builds one report per resort that has confirmed subscriptions (cached NOAA data, no Google calls);
-- sends each subscriber at most one email covering every new alert, never during 10 PM–6 AM resort time, at most once per resort and alert type per 20 hours, and never twice for the same window or storm (a storm gets one follow-up if its forecast grows by half and at least 4″);
-- records the result in the cache key `ctms:alerts:last_run` and the log ("Alerts: N resorts, …").
-
-Check it with `php artisan ctms:send-alerts --dry-run`. `--resort=slug`, `--email=…` and `--force` (ignore quiet hours and spacing) help when testing. Email links are built from `APP_URL`, so it must be `https://cantheymakesnow.com` in production. Locally, run with `MAIL_MAILER=log` to write emails to the log instead of sending them.
-
-### 8. Run migrations
-```bash
-php artisan october:migrate
-```
+- **Rate limits.** Per visitor per minute: 20 geocodes and 60 coordinate lookups. Geocodes are also capped per visitor per hour and for the whole site per day (`classes/Throttle.php`).
+- **When NOAA is down.** Pages use the last saved forecast for up to 6 hours past its normal life. With nothing saved, resort pages answer 503 (never 404, which would drop them from search). Scheduled jobs skip a resort that fails.
+- **robots.txt and favicon.ico** are static files in the web root. `sitemap.xml` and `/sitemap` both come from `classes/Sitemap.php`. Add new pages to `Sitemap::PAGES`; a test fails if one is missing.
+- **Privacy.** Saved resorts, recent places, passes, the place you travel from and the °F/°C choice live in the visitor's browser. Analytics never gets a typed place or coordinates. The details are on `/privacy`.
