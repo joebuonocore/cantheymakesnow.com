@@ -167,6 +167,16 @@
      */
     function lookup(params, options) {
         options = options || {};
+        // A resort always opens its own page (the same layout and map however you got there),
+        // never an answer swapped into whatever page you were on.
+        if (params.resort && /^[a-z0-9-]{1,80}$/.test(params.resort)) {
+            var page = '/resorts/' + params.resort;
+            if (window.location.pathname.replace(/\/$/, '') !== page) {
+                track('lookup', { lookup_type: 'resort' });
+                window.location[options.fromHistory ? 'replace' : 'assign'](page);
+                return;
+            }
+        }
         if (busy || !window.oc) {
             return;
         }
@@ -209,6 +219,14 @@
 
         if (data.ok && answer && input) {
             input.value = answer.getAttribute('data-place') || input.value;
+        }
+        // A typed name that turned out to be a resort: open the resort's own page.
+        if (data.ok && data.shareUrl && !options.fromHistory) {
+            var target = new URL(data.shareUrl, window.location.href);
+            if (/^\/resorts\/[a-z0-9-]+\/?$/.test(target.pathname) && target.pathname !== window.location.pathname) {
+                window.location.assign(target.pathname);
+                return;
+            }
         }
         if (data.pageTitle) {
             document.title = data.pageTitle;
