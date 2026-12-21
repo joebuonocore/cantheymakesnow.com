@@ -153,7 +153,8 @@ body.screen-root { display: flex; flex-direction: column; }
    on the same line below the header, whether with a title, a search or a card. */
 .page-title, .hero-brand__name { margin: -0.16em 0 0; }
 .page-title { margin-bottom: 0.6rem; font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
-.page-title + p, .page-head p { max-width: 70ch; color: var(--text-muted); text-wrap: pretty; }
+/* Text fills its container: no line-length caps anywhere (DESIGN.md, Copy). */
+.page-title + p, .page-head p { color: var(--text-muted); text-wrap: pretty; }
 /* The title sits beside the search, on the same columns as the page below. Without a
    title (or once there's a result, which takes its place) the recent places do. */
 .lookup, .lookup__search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem 1.25rem; }
@@ -209,7 +210,7 @@ body.screen-root { display: flex; flex-direction: column; }
 .home__more { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: auto !important; font-size: 0.9rem; }
 .home__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
 .home__head a { font-size: 0.9rem; }
-.home .home__intro { max-width: 75ch; margin: 0.4rem 0 1rem; color: var(--text-muted); }
+.home .home__intro { margin: 0.4rem 0 1rem; color: var(--text-muted); }
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
 .tiles a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; height: 100%; padding: 0.7rem 0.9rem; background: var(--surface); border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
 .tiles a:focus-visible { outline: 2px solid var(--answer-yes); outline-offset: 2px; }
@@ -219,7 +220,7 @@ body.screen-root { display: flex; flex-direction: column; }
 @media (hover: hover) { .tiles a:hover { background: var(--chart-grid); } }
 .guide-cols { display: grid; gap: 1.75rem 2.5rem; }
 .guide-cols h2 { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 700; }
-.guide-cols p { max-width: 70ch; line-height: 1.6; margin: 0; }
+.guide-cols p { line-height: 1.6; margin: 0; }
 .guide-cols + .privacy-back { margin-top: 2rem; }
 .page-title + p + .guide-cols { margin-top: 2rem; }
 /* Short pages with one thing to say or do: confirm, unsubscribe, not found, errors */
@@ -848,8 +849,9 @@ html.ios-app { scroll-padding-top: 60px; }
 .season-bests dd { margin: 0; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .season-bests dd.season-bests__note { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
 
-.season-calendar { margin: 0.75rem 0 1rem; }
-.season-calendar figcaption { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; }
+/* Day by day: a tile like the weekly charts beside it. */
+.season-calendar { margin: 0.75rem 0 1rem; padding: 0.75rem 0.85rem 0.9rem; border-radius: var(--radius-sm); background: var(--tile); }
+.season-calendar figcaption { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.6rem; }
 .season-calendar__grid { display: grid; grid-template-columns: auto repeat(var(--weeks), minmax(0, 24px)); grid-template-rows: auto repeat(7, auto); gap: 3px; align-items: center; justify-content: start; }
 .season-calendar__weekday, .season-calendar__month { font-size: 0.7rem; color: var(--text-muted); line-height: 1; white-space: nowrap; }
 .season-calendar__weekday { grid-column: 1; padding-right: 0.3rem; }
@@ -860,8 +862,12 @@ html.ios-app { scroll-padding-top: 60px; }
 .season-calendar__day[data-level="3"] { background: var(--tier-ideal); }
 .season-calendar__day[data-level="none"] { background: none; box-shadow: inset 0 0 0 1px var(--chart-grid); }
 .season-calendar__day[data-snow]::after { content: ""; position: absolute; inset: 25%; border-radius: 50%; background: var(--new-snow); box-shadow: 0 0 0 1.5px var(--surface); }
-.season-calendar__key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
-.season-calendar__key li { display: inline-flex; align-items: center; gap: 0.3rem; }
+/* The key: a caption, the four shades on one line, then the two marks on the next. */
+.season-calendar__key { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
+.season-calendar__key-title { margin: 0 0 0.3rem; }
+.season-calendar__scale, .season-calendar__marks { display: flex; flex-wrap: wrap; gap: 0.3rem 0.75rem; list-style: none; margin: 0; padding: 0; }
+.season-calendar__marks { margin-top: 0.35rem; }
+.season-calendar__key li { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
 .season-calendar__key .season-calendar__day { width: 12px; flex: 0 0 12px; }
 @container season-bar (max-width: 40px) {
     .season-bar:not(:nth-last-child(2n + 1)) .season-bar__label { display: none; }
@@ -903,7 +909,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .watch-table__rank { color: var(--text-muted); width: 2.5rem; }
 
 /* --- How it works --- */
-.how-layout { display: grid; grid-template-columns: 16rem minmax(0, 70ch); gap: 1rem 4rem; align-items: start; margin-top: 1rem; }
+.how-layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1rem 4rem; align-items: start; margin-top: 1rem; }
 .how-toc { position: sticky; top: 1.5rem; padding: 0.9rem 1rem; border: 1px solid var(--chart-grid); font-size: 0.85rem; }
 .how-toc ol { margin: 0; padding-left: 1.7rem; display: grid; gap: 0.35rem; }
 .how-toc li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
@@ -942,7 +948,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .trip-form__or { padding-bottom: 0.45rem; color: var(--text-muted); }
 .trip-results__title { margin: 1.5rem 0 0.75rem; }
 .trip-results__days { max-width: 24rem; }
-.day-key { max-width: 70ch; margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
+.day-key { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
 .day-key strong { color: var(--bs-body-color); }
 .my-resorts .day-key { margin-bottom: 1.25rem; }
 .my-resorts:not(:has(.my-resorts__group:not([hidden]))) .day-key { display: none; }
@@ -1167,7 +1173,6 @@ html.ios-app { scroll-padding-top: 60px; }
  * stacked on phones; running text keeps a readable line length. --- */
 .page-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: start; }
 .page-cols__aside { position: sticky; top: 0; }
-.prose { max-width: 70ch; }
 .wide-page { width: 100%; }
 @media (max-width: 991.98px) {
     .page-cols { grid-template-columns: minmax(0, 1fr); }
@@ -1527,7 +1532,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .my-card__none { color: var(--text-muted); }
 
 /* Snow outlook (days past NOAA's snow amounts): model range bar with a median tick. */
-.snow-outlook__note { color: var(--text-muted); font-size: 0.9rem; margin: 0.25rem 0 0.75rem; max-width: 70ch; }
+.snow-outlook__note { color: var(--text-muted); font-size: 0.9rem; margin: 0.25rem 0 0.75rem; }
 .snow-outlook__days { list-style: none; margin: 0; padding: 0; }
 .snow-outlook__day { display: grid; grid-template-columns: 6.5rem 1fr 6rem; grid-template-areas: "date meter amount"; align-items: center; gap: 0.15rem 0.75rem; padding: 0.4rem 0; border-top: 1px solid var(--chart-grid); }
 .snow-outlook__day:first-child { border-top: 0; }
@@ -1688,7 +1693,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-mine { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.25rem 0 0.9rem; }
 .pass-mine__line { margin: 0; font-size: 0.9rem; }
 .pass-mine__line.is-off, .hero-answer__pass.is-off { color: var(--text-muted); }
-.pass-mine__hint { font-size: 0.8rem; color: var(--text-muted); max-width: 56ch; }
+.pass-mine__hint { font-size: 0.8rem; color: var(--text-muted); }
 .pass-mine--page { margin: 1rem 0 0; }
 .hero-answer__pass { margin: 0; font-size: 0.92rem; text-align: center; text-wrap: balance; }
 .pass-included { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.9rem; }
@@ -2018,7 +2023,10 @@ html.ios-app { scroll-padding-top: 60px; }
 /* Resort pages: full-width cards, each with its own columns on wide screens. */
 @media (min-width: 992px) {
     /* This season: the calendar beside the weekly charts. */
-    .season-visuals { display: grid; grid-template-columns: minmax(15rem, max-content) minmax(0, 1fr); gap: 1.75rem; align-items: start; margin: 0.75rem 0 1rem; }
+    /* All three tiles the same height: the charts stretch to the calendar, and their bars grow to fill. */
+    .season-visuals { display: grid; grid-template-columns: minmax(15rem, max-content) minmax(0, 1fr); gap: 1rem; align-items: stretch; margin: 0.75rem 0 1rem; }
+    .season-visuals .season-chart { display: flex; flex-direction: column; }
+    .season-visuals .season-chart .season-bars { flex: 1 1 auto; height: auto; min-height: 120px; }
     /* The calendar sets its column's width; its key wraps to fit. */
     .season-visuals .season-calendar__key { width: 0; min-width: 100%; }
     /* Narrower charts beside the calendar: "by week starting" on its own line, under the title. */
@@ -2029,7 +2037,6 @@ html.ios-app { scroll-padding-top: 60px; }
     /* About this forecast: the explanation beside its links. */
     .resort-forecast-about__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 2.5rem; }
 }
-.season .snowfall__none, .resort-forecast-about__cols > p { max-width: 80ch; }
 /* The state's other resorts: names in as many columns as fit. */
 .resort-nearby .resort-links { display: block; columns: 4 12rem; column-gap: 2rem; }
 .resort-nearby .resort-links li { break-inside: avoid; padding: 0.15rem 0; }
@@ -2040,13 +2047,19 @@ html.ios-app { scroll-padding-top: 60px; }
 .spec__value { font-size: 1.65rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
 .spec__value small { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
 .spec__label { font-size: 0.8rem; color: var(--text-muted); }
-.hub-block { margin: 0 0 1.25rem; min-width: 0; }
+/* About {resort}: one gap between the history, every block, and Lifts through the years. */
+.resort-profile { --hub-gap: 1.75rem; }
+.hub-block { margin: 0; min-width: 0; }
+.hub-empty { margin: 0; font-size: 0.85rem; color: var(--text-muted); text-wrap: pretty; }
 .hub-subtitle { margin: 0 0 0.5rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
 .rating-rows .rating-open__meter { background: none; }
 .rating-rows li { grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr) 5.5rem; }
 /* About {resort}: the blocks (trails, snowmaking, lifts, vertical) in at most two columns,
    always in that order. */
-.profile-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(15rem, calc((100% - 3rem) / 2)), 1fr)); gap: 0 3rem; }
+.profile-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(15rem, calc((100% - 3rem) / 2)), 1fr)); gap: var(--hub-gap) 3rem; margin: 0.25rem 0 0; }
+.resort-history + .profile-blocks { margin-top: var(--hub-gap); }
+.profile-blocks + .lift-history { margin-top: var(--hub-gap); }
+.profile-blocks + .resort-profile__source, .lift-history + .resort-profile__source { margin-top: var(--hub-gap); }
 
 /* Resort pages: a main column (status, season, the resort, passes, FAQ, the forecast) and a sidebar
    with the resort at a glance, which stays in view while the main column scrolls. On phones both
@@ -2132,7 +2145,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .sm-note { margin: 0.35rem 0 0; font-size: 0.85rem; }
 
 /* A resort's short history, at the top of its About card. */
-.resort-history { margin: 0.1rem 0 1.1rem; max-width: 70ch; color: var(--bs-body-color); line-height: 1.55; }
+.resort-history { margin: 0.1rem 0 0; color: var(--bs-body-color); line-height: 1.55; }
 .resort-history__source { font-size: 0.82rem; white-space: nowrap; }
 
 /* Pass pages: live lifts open under a resort's name, where it publishes them. */
@@ -2141,8 +2154,10 @@ html.ios-app { scroll-padding-top: 60px; }
 
 /* About {resort}: lifts through the years, newest first, in two columns where there's room. */
 .lift-history__summary { margin: 0 0 0.6rem; font-size: 0.9rem; }
-.lift-history__list { list-style: none; margin: 0 0 0.5rem; padding: 0; columns: 2 17rem; column-gap: 2.5rem; font-size: 0.88rem; }
-.lift-history__list li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.5rem; padding: 0.3rem 0; border-bottom: 1px solid var(--chart-grid); break-inside: avoid; }
+/* Two lists side by side, read down the left first; the left is never the shorter (LiftHistory::columns). */
+.lift-history__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); column-gap: 2.5rem; align-items: start; margin: 0 0 0.5rem; }
+.lift-history__list { list-style: none; margin: 0; padding: 0; font-size: 0.88rem; }
+.lift-history__list li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.5rem; padding: 0.3rem 0; border-bottom: 1px solid var(--chart-grid); }
 .lift-history__year { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text-muted); }
 .lift-history__name small { margin-left: 0.25rem; font-size: 0.78rem; color: var(--text-muted); }
 .lift-history__replaced { display: block; font-size: 0.75rem; color: var(--text-muted); }
@@ -2172,7 +2187,6 @@ html.ios-app { scroll-padding-top: 60px; }
 .lost-head { margin-bottom: 1rem; }
 .lost-board + .lost-board { margin-top: var(--stack); }
 .lost-head .crumbs { margin: 0 0 0.4rem; text-align: left; justify-content: flex-start; }
-.lost-head .prose { max-width: 72ch; }
 .lost-layout .lost-map { margin-top: 0.25rem; }
 
 /* Phones: each lost ski area stacks (name, then the nearest resort with its answer, then the links). */
@@ -2204,7 +2218,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .lost-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; }
 .lost-title .page-title { margin: 0; }
 .lost-title .lost-tag { margin-left: 0; }
-.lost-facts { margin: 0 0 0.6rem; max-width: 72ch; }
+.lost-facts { margin: 0 0 0.6rem; }
 .lost-lifts { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; list-style: none; margin: 0 0 0.9rem; padding: 0; font-size: 0.88rem; }
 .lost-pages { display: grid; gap: 0.45rem; margin: 0; font-size: 0.88rem; }
 .lost-pages > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.15rem 1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--chart-grid); scroll-margin-top: 1rem; }
@@ -2287,7 +2301,6 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .season-weeks a { display: block; padding: 0.55rem 0.8rem; border-radius: var(--radius-sm); background: var(--surface); }
 .season-week__ties { margin: -0.2rem 0 0.4rem; font-size: 0.8rem; color: var(--text-muted); }
 .season-week .crumbs { text-align: left; margin: 0 0 0.35rem; }
-.verdict__note, .season-week__summary, .season-week .snow-board__meta { max-width: 75ch; }
 /* "Right now" and New snow stay in view beside the long 7-day outlook, like the resort
    sidebar below; only on windows tall enough to show the whole column. */
 @media (min-width: 992px) and (min-height: 760px) {

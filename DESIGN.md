@@ -88,6 +88,13 @@ Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status col
 | Notice | tinted background, no side stripe | e.g. the alerts notice |
 | Map legend | `.map-key` | Tier swatches with words; the snow mode uses `--snow-*` |
 
+### Same layout on every resort
+
+A section never changes shape because one resort has less data:
+- **About {resort}:** always four blocks in fixed places, Trails by difficulty | Snowmaking, then Lifts | Vertical (one column on phones, same order). A block we have nothing for keeps its heading and says so in one muted line (`.hub-empty`). One gap (`--hub-gap`) between the history, the blocks and Lifts through the years.
+- **This season:** the Day by day calendar and both weekly charts always show (zero bars when there's nothing yet), as three tiles of equal height; the charts' bars grow to fill.
+- **Two-column lists** (Lifts through the years) are split so the left column is never the shorter (`LiftHistory::columns`), read down the left first.
+
 ### "Should I go?" (resort pages)
 
 `partials/resort-verdict.htm`, data from `DayVerdict`. A full-width card under the hero: a one-line "today" strip (`dl.verdict__today`, label muted, value bold), then three equal day tiles in a grid (`repeat(auto-fit, minmax(13rem, 1fr))`, so they stack on phones). Each tile: day name and date, the rating pill, up to three reasons as a short dotted list, and a pass line that site.js fills when the visitor's saved pass is blacked out. A muted note at the bottom says where the numbers come from and that the resort's own report wins.
@@ -102,6 +109,7 @@ Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status col
 
 ## Copy
 
+- **Text fills its container.** No line-length caps (`max-width: 70ch` and the like) on paragraphs, intros, notes or articles: Joe's call, 2026-12-20. The detector's line-length warnings are expected and not acted on. (One exception: a note inside a pass-table cell on phones.)
 - Plain words. Say what it means for a skier, not how it's computed ("Gusts to 52 mph up top: wind holds likely").
 - No em dashes in site copy. Use a colon, a comma, parentheses or two sentences. En dashes only in ranges (Dec 7–13).
 - Sentence case everywhere, including buttons and headings.

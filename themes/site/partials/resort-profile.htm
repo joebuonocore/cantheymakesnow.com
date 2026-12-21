@@ -9,6 +9,8 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
         <p class="resort-history">{{ r.history.text }} <a href="{{ r.history.source }}" target="_blank" rel="noopener" class="resort-history__source">Wikipedia{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     {% endif %}
 
+    {# Always the same four blocks in the same places (trails | snowmaking, lifts | vertical), so the
+       section looks the same on every resort; a block we have nothing for says so in a line. #}
     <div class="profile-blocks">
     {% if p.trails and p.trails.byRating|length %}
         <div class="hub-block">
@@ -25,6 +27,11 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
                     </li>
                 {% endfor %}
             </ul>
+        </div>
+    {% else %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Trails by difficulty</h3>
+            <p class="hub-empty">Not mapped in OpenStreetMap yet.</p>
         </div>
     {% endif %}
 
@@ -62,6 +69,11 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
             {% if sm.note %}<p class="sm-note">{{ sm.note }}.</p>{% endif %}
             <p class="resort-profile__source">Published by {% for src in sm.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.host }}</a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}{% if sm.asOf %} ({{ sm.asOf }}){% endif %}.</p>
         </div>
+    {% else %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Snowmaking</h3>
+            <p class="hub-empty">{{ r.name }} doesn't publish its snowmaking figures (acres covered, snow guns), as far as we can find.</p>
+        </div>
     {% endif %}
 
     {% if p.lifts and p.lifts.byType|length %}
@@ -77,6 +89,11 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
                     </div></li>
                 {% endfor %}
             </ul>
+        </div>
+    {% else %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Lifts</h3>
+            <p class="hub-empty">Not mapped in OpenStreetMap yet.</p>
         </div>
     {% endif %}
     {% if vertical %}
@@ -95,6 +112,11 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
                 <span class="vertical-figure__base">Base {{ r.baseFt|number_format }} ft</span>
             </div>
         </div>
+    {% else %}
+        <div class="hub-block">
+            <h3 class="hub-subtitle">Vertical</h3>
+            <p class="hub-empty">{{ r.summitFt and not r.baseFt ? 'Summit ' ~ r.summitFt|number_format ~ ' ft; the base elevation isn\'t published.' : (r.baseFt and not r.summitFt ? 'Base ' ~ r.baseFt|number_format ~ ' ft; the summit elevation isn\'t published.' : 'The base and summit elevations aren\'t published.') }}</p>
+        </div>
     {% endif %}
     </div>
 
@@ -107,14 +129,21 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
             <p class="lift-history__summary">
                 {% if opened %}Opened in {{ opened[1] }}. {% endif %}Newest lift: <strong>{{ lh.newest.name }}</strong> ({{ lh.newest.year }}). Oldest still running: <strong>{{ lh.oldest.name }}</strong> ({{ lh.oldest.year }}).
             </p>
-            {% for part in [lh.lifts|slice(0, 10), lh.lifts|slice(10)] %}
-                {% if part|length %}
+            {# Two columns read down the left first; the left is never the shorter (LiftHistory::columns). #}
+            {% for cols in [lh.shown, lh.more] %}
+                {% if cols[0]|length %}
                     {% if not loop.first %}<details class="lift-history__more"><summary>All {{ lh.lifts|length }} lifts</summary>{% endif %}
-                    <ul class="lift-history__list">
-                        {% for l in part %}
-                            <li><span class="lift-history__year">{{ l.year }}</span><span class="lift-history__name">{{ l.name }}{% if l.type %} <small>{{ l.type }}</small>{% endif %}{% if l.replaced %}<span class="lift-history__replaced">Replaced {{ l.replaced }}</span>{% endif %}</span></li>
+                    <div class="lift-history__cols">
+                        {% for col in cols %}
+                            {% if col|length %}
+                                <ul class="lift-history__list">
+                                    {% for l in col %}
+                                        <li><span class="lift-history__year">{{ l.year }}</span><span class="lift-history__name">{{ l.name }}{% if l.type %} <small>{{ l.type }}</small>{% endif %}{% if l.replaced %}<span class="lift-history__replaced">Replaced {{ l.replaced }}</span>{% endif %}</span></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
                         {% endfor %}
-                    </ul>
+                    </div>
                     {% if not loop.first %}</details>{% endif %}
                 {% endif %}
             {% endfor %}

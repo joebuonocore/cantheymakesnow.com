@@ -46,29 +46,33 @@ description = "A resort's season so far (SeasonHistory::forResort): totals, seas
                         <span class="season-calendar__day" style="grid-row: {{ (i % 7) + 2 }}; grid-column: {{ col }}" data-level="{{ d.hoursLogged ? level : 'none' }}"{% if d.snowIn >= 0.1 %} data-snow{% endif %} title="{{ d.date|date('D M j') }}: {% if d.hoursLogged %}{{ d.smHours }} h of snowmaking{% if d.snowIn >= 0.1 %}, {{ d.snowIn|snowText }} new snow{% endif %}{% if d.hoursLogged < 24 %} ({{ d.hoursLogged }} of 24 hours logged){% endif %}{% else %}not logged{% endif %}"></span>
                     {% endfor %}
                 </div>
-                <ul class="season-calendar__key">
-                    <li>Snowmaking hours</li>
-                    <li><span class="season-calendar__day" data-level="0"></span>0</li>
-                    <li><span class="season-calendar__day" data-level="1"></span>1–5</li>
-                    <li><span class="season-calendar__day" data-level="2"></span>6–12</li>
-                    <li><span class="season-calendar__day" data-level="3"></span>13+</li>
-                    <li><span class="season-calendar__day" data-level="0" data-snow></span>New snow</li>
-                    <li><span class="season-calendar__day" data-level="none"></span>Not logged</li>
-                </ul>
+                <div class="season-calendar__key">
+                    <p class="season-calendar__key-title">Snowmaking hours</p>
+                    <ul class="season-calendar__scale">
+                        <li><span class="season-calendar__day" data-level="0"></span>0</li>
+                        <li><span class="season-calendar__day" data-level="1"></span>1–5</li>
+                        <li><span class="season-calendar__day" data-level="2"></span>6–12</li>
+                        <li><span class="season-calendar__day" data-level="3"></span>13+</li>
+                    </ul>
+                    <ul class="season-calendar__marks">
+                        <li><span class="season-calendar__day" data-level="0" data-snow></span>New snow</li>
+                        <li><span class="season-calendar__day" data-level="none"></span>Not logged</li>
+                    </ul>
+                </div>
             </figure>
         {% endif %}
         <div class="season-charts">
-            {% set charts = [] %}
-            {% if s.totals.smHours > 0 %}{% set charts = charts|merge([{ key: 'smPct', title: 'Snowmaking hours', kind: 'sm' }]) %}{% endif %}
-            {% if s.totals.snowIn > 0 %}{% set charts = charts|merge([{ key: 'snowPct', title: 'New snow', kind: 'snow' }]) %}{% endif %}
+            {# Both charts on every resort, even at zero, so the section is laid out the same everywhere. #}
+            {% set charts = [{ key: 'smPct', title: 'Snowmaking hours', kind: 'sm' }, { key: 'snowPct', title: 'New snow', kind: 'snow' }] %}
             {% for chart in charts %}
                 <figure class="season-chart season-chart--{{ chart.kind }}">
                     <figcaption>{{ chart.title }} <span>by week starting</span></figcaption>
                     <div class="season-bars" aria-hidden="true">
                         {# Once the season is too long for every number, only the best week keeps its own (CSS). #}
-                        {% set best = s.weeks|filter(w => w[chart.key] == max(s.weeks|map(x => x[chart.key])))|first %}
+                        {% set top = max(s.weeks|map(x => x[chart.key])) %}
+                        {% set best = top > 0 ? s.weeks|filter(w => w[chart.key] == top)|first : null %}
                         {% for w in s.weeks %}
-                            <div class="season-bar{{ w.start == best.start ? ' is-best' }}"><div class="season-bar__inner">
+                            <div class="season-bar{{ best and w.start == best.start ? ' is-best' }}"><div class="season-bar__inner">
                                 <span class="season-bar__value">{{ chart.kind == 'sm' ? w.smHours ~ ' h' : w.snowIn|snow|raw }}</span>
                                 <span class="season-bar__fill" style="height: {{ max(w[chart.key], w[chart.key] > 0 ? 3 : 0) }}%"></span>
                                 <span class="season-bar__label">{{ w.label }}</span>

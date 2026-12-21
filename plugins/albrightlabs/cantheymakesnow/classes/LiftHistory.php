@@ -11,6 +11,9 @@ class LiftHistory
 {
     const MIN_LIFTS = 3;
 
+    /** Lifts shown before "All N lifts". */
+    const SHOWN = 10;
+
     protected static ?array $data = null;
 
     public static function all(): array
@@ -46,6 +49,33 @@ class LiftHistory
             'year' => $l['year'],
             'replaced' => $l['replaced'] ?? null,
         ], $lifts);
-        return ['lifts' => $lifts, 'newest' => $lifts[0], 'oldest' => end($lifts), 'source' => $h['source']];
+        return [
+            'lifts' => $lifts, 'newest' => $lifts[0], 'oldest' => end($lifts), 'source' => $h['source'],
+            // The first SHOWN in two columns, the rest (folded away) in two more: [left, right] each.
+            'shown' => self::columns(array_slice($lifts, 0, self::SHOWN)),
+            'more' => self::columns(array_slice($lifts, self::SHOWN)),
+        ];
+    }
+
+    /**
+     * Two columns read down the left first, newest first, with the left never the shorter: a row
+     * with a "Replaced …" line is about 1.6 rows tall, and the split comes at the first row where
+     * the left column is at least as tall as the right.
+     */
+    public static function columns(array $lifts): array
+    {
+        if (!$lifts) {
+            return [[], []];
+        }
+        $heights = array_map(fn ($l) => empty($l['replaced']) ? 1.0 : 1.6, $lifts);
+        $total = array_sum($heights);
+        $left = 0.0;
+        foreach ($heights as $i => $h) {
+            $left += $h;
+            if ($left >= $total - $left) {
+                return [array_slice($lifts, 0, $i + 1), array_slice($lifts, $i + 1)];
+            }
+        }
+        return [$lifts, []];
     }
 }
