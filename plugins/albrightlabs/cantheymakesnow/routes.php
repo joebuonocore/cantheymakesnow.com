@@ -129,11 +129,42 @@ Route::get('passes/best.json', function () {
     $ids = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts(request()->query('product'));
     $key = $ids;
     sort($key);
-    $data = $ids ? Cache::remember('pass-best:' . implode(',', $key), 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($ids)) : null;
+    // Every resort on them, ranked, cached once per set of passes; ?lat=&lon=&radius= (a visitor's
+    // starting point, rounded, and a distance from TripPlanner::RADII or 0 for any) is applied after.
+    $data = $ids ? Cache::remember('pass-best:all:' . implode(',', $key), 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($ids, PHP_INT_MAX)) : null;
     if (!$data) {
         return response()->json(['error' => 'not_found'], 404);
     }
-    return response()->json($data, 200, ['Cache-Control' => 'public, max-age=600']);
+    $lat = request()->query('lat');
+    $lon = request()->query('lon');
+    $near = is_numeric($lat) && is_numeric($lon) && abs((float) $lat) <= 90 && abs((float) $lon) <= 180;
+    $radius = (int) request()->query('radius');
+    $radius = in_array($radius, \AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner::RADII, true) ? $radius : 0;
+    $out = $near
+        ? \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data, round((float) $lat, 2), round((float) $lon, 2), $radius)
+        : \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data);
+    return response()->json($out, 200, ['Cache-Control' => ($near ? 'private' : 'public') . ', max-age=600']);
+});
+
+/**
+ * A starting point for "Best on your passes": POST q (a town, zip or resort) or lat and lon.
+ * Returns {label, lat, lon} rounded to about a mile, or {error}. Nothing is kept; posted so the
+ * place stays out of the server's request logs.
+ */
+Route::post('data/place.json', function () {
+    $q = is_string(request()->input('q')) ? mb_substr(trim(request()->input('q')), 0, 120) : '';
+    $lat = request()->input('lat');
+    $lon = request()->input('lon');
+    $coords = is_numeric($lat) && is_numeric($lon);
+    $headers = ['Cache-Control' => 'private, no-store'];
+    if ($q === '' && !$coords) {
+        return response()->json(['error' => 'Type a town, zip code or ski resort.'], 422, $headers);
+    }
+    if (!Throttle::attempt('lookup')) {
+        return response()->json(['error' => SnowReport::errorMessage('rate_limited')], 429, $headers);
+    }
+    $place = \AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver::resolve($q, $coords ? (float) $lat : null, $coords ? (float) $lon : null);
+    return response()->json($place, isset($place['error']) ? 422 : 200, $headers);
 });
 
 // A resort's runs and lifts for the terrain map (OpenSkiMap; © OpenStreetMap contributors, ODbL).

@@ -174,6 +174,9 @@ class PassPages
         $today = Passes::today($now);
         $weekEnd = Carbon::parse($today)->addDays(6)->toDateString();
         $rows = array_values(array_filter(SnowBoard::forSlugs(array_keys($access), $now), fn ($r) => $r['fresh']));
+        // Where each resort on the passes is, for within(): checked or not.
+        $points = Resort::isEnabled()->whereIn('slug', array_keys($access))->get(['slug', 'lat', 'lon'])
+            ->mapWithKeys(fn ($r) => [$r->slug => [(float) $r->lat, (float) $r->lon]])->all();
         $lifts = LiftStatus::openBySlug(array_column($rows, 'slug'), $now);
         usort($rows, fn ($a, $b) => [($b['totals'][48] ?? 0), ($b['snowmaking']['hours'] ?? 0), $a['name']] <=> [($a['totals'][48] ?? 0), ($a['snowmaking']['hours'] ?? 0), $b['name']]);
         $out = [];
@@ -192,6 +195,7 @@ class PassPages
                 'on' => array_map(fn ($id) => $names[$id], $access[$row['slug']]['products']),
                 // Live lift status, where the resort publishes it: {open, total}.
                 'lifts' => $lifts[$row['slug']] ?? null,
+                'slug' => $row['slug'],
             ];
         }
         $first = Passes::product($ids[0], $now);
@@ -202,7 +206,32 @@ class PassPages
             'pass' => ['id' => $first['pass']['id'], 'name' => $first['pass']['name'], 'url' => url('passes/' . $first['pass']['id'])],
             'resortCount' => count($access),
             'rows' => $out,
+            'points' => $points,
         ];
+    }
+
+    /**
+     * best() as sent to the browser: the top $limit rows, or with a starting point and a
+     * distance, the top $limit within $radiusMi of it, each with its distance in miles
+     * (rounded), and how many of the pass resorts are within it ('withinCount').
+     * The resorts' coordinates and slugs stay on the server.
+     */
+    public static function within(array $best, ?float $lat = null, ?float $lon = null, int $radiusMi = 0, int $limit = 15): array
+    {
+        $rows = $best['rows'];
+        $points = $best['points'] ?? [];
+        unset($best['points']);
+        if ($lat !== null && $lon !== null) {
+            $miles = array_map(fn ($p) => AreaAlerts::distanceMi($lat, $lon, $p[0], $p[1]), $points);
+            $rows = array_values(array_filter(array_map(
+                fn ($r) => isset($miles[$r['slug']]) ? $r + ['distanceMi' => (int) round($miles[$r['slug']])] : null,
+                $rows
+            ), fn ($r) => $r && (!$radiusMi || $r['distanceMi'] <= $radiusMi)));
+            $best['radiusMi'] = $radiusMi;
+            $best['withinCount'] = $radiusMi ? count(array_filter($miles, fn ($m) => $m <= $radiusMi)) : count($miles);
+        }
+        $best['rows'] = array_map(fn ($r) => array_diff_key($r, ['slug' => 1]), array_slice($rows, 0, $limit));
+        return $best;
     }
 
     /**

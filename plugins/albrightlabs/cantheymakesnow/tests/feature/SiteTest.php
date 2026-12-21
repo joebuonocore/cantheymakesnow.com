@@ -776,6 +776,31 @@ class SiteTest extends PluginTestCase
             $this->assertSame([], $best['rows'][0]['blackedOutSoon']);
             $this->getJson('/passes/best.json?product=nope,also-nope')->assertStatus(404);
 
+            // Within a distance of where the visitor travels from: each resort's distance, how many
+            // of the pass resorts are within it, and nothing about where the resorts are.
+            $near = $this->get('/passes/best.json?product=ikon&lat=44.26&lon=-72.58&radius=50')->assertStatus(200);
+            $this->assertStringContainsString('private', $near->headers->get('Cache-Control'));
+            $near = $near->json();
+            $this->assertSame(['Test-peak'], array_column($near['rows'], 'name'));
+            $this->assertSame(21, $near['rows'][0]['distanceMi']);
+            $this->assertSame(1, $near['withinCount']);
+            $this->assertArrayNotHasKey('points', $near);
+            $this->assertArrayNotHasKey('slug', $near['rows'][0]);
+            $far = $this->getJson('/passes/best.json?product=ikon&lat=39.74&lon=-104.99&radius=500')->json();
+            $this->assertSame([], $far['rows']);
+            $this->assertSame(0, $far['withinCount']);
+            // A distance that isn't offered means any distance; without a place, nothing changes.
+            $this->assertSame(['Test-peak'], array_column($this->getJson('/passes/best.json?product=ikon&lat=39.74&lon=-104.99&radius=7')->json()['rows'], 'name'));
+            $plain = $this->get('/passes/best.json?product=ikon');
+            $this->assertStringContainsString('public', $plain->headers->get('Cache-Control'));
+            $this->assertArrayNotHasKey('distanceMi', $plain->json()['rows'][0]);
+            $this->assertArrayNotHasKey('withinCount', $plain->json());
+
+            // Naming the place: a resort's name, or the browser's location (NOAA names the town).
+            $this->postJson('/data/place.json', ['q' => 'Test-peak'])->assertStatus(200)->assertJson(['lat' => 44.53, 'lon' => -72.78]);
+            $this->postJson('/data/place.json', ['lat' => '44.5', 'lon' => '-72.7'])->assertStatus(200)->assertJson(['label' => 'Stowe, VT', 'lat' => 44.5, 'lon' => -72.7]);
+            $this->postJson('/data/place.json', ['q' => ' '])->assertStatus(422)->assertJsonStructure(['error']);
+
             // Live lifts open, where the resort publishes them; reports older than a few hours are left out.
             $peak = \AlbrightLabs\CanTheyMakeSnow\Models\Resort::where('slug', 'test-peak')->first();
             \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_status')->insert([

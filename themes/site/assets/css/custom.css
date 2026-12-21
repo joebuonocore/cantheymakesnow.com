@@ -1721,6 +1721,15 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-best__head .section-title { margin: 0; }
 .pass-best__blacked { color: var(--answer-no); font-weight: 600; }
 .pass-best__empty { margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--text-muted); }
+/* Where from and how far (site.js), or the form to set it. */
+.pass-best__near { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.4rem; margin: 0 0 0.85rem; font-size: 0.85rem; color: var(--text-muted); }
+.pass-best__near strong { color: var(--bs-body-color); font-weight: 600; }
+.pass-best__near .form-select { width: auto; padding-top: 0.2rem; padding-bottom: 0.2rem; font-size: 0.85rem; }
+.pass-best__then { white-space: nowrap; }
+.pass-best__link { padding: 0; border: 0; background: none; color: var(--bs-link-color); font-size: inherit; text-decoration: underline; cursor: pointer; }
+.pass-best__place { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; width: 100%; }
+.pass-best__place .input-group { flex: 1 1 18rem; width: auto; max-width: 28rem; }
+.pass-best__place-error { flex-basis: 100%; margin: 0; color: var(--answer-no); }
 .trip-results__blacked { margin: 0.75rem 0 0.5rem; font-size: 0.9rem; color: var(--text-muted); }
 .my-card__days li.is-blacked { justify-content: center; color: var(--text-muted); font-size: 0.7rem; line-height: 1.2; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px); }
 .section-title .pass-best__name { color: inherit; font-weight: inherit; }

@@ -1996,6 +1996,8 @@
             box.querySelector('[data-area-pass-names]').textContent = list.length > 1 ? list.slice(0, -1).join(', ') + ' or ' + list[list.length - 1] : (list[0] || 'passes');
             box.hidden = false;
         });
+        // Area alerts start from the visitor's saved starting point, if they've set one.
+        document.querySelectorAll('.alerts-area-form').forEach(function (form) { prefillNear(form, 'place'); });
         // Area alerts: the location button fills in the visitor's location, rounded to about a
         // kilometre before it leaves the browser; typing a place clears it.
         document.addEventListener('click', function (event) {
@@ -2482,6 +2484,7 @@
                 form.elements.state.value = '';
             }, function () { form.elements.near.focus(); }, { maximumAge: 600000, timeout: 10000 });
         });
+        prefillNear(form, 'near');
         form.elements.near.addEventListener('input', function () { clearPoint(); form.elements.state.value = ''; });
         form.elements.state.addEventListener('change', function () {
             if (form.elements.state.value) { clearPoint(); form.elements.near.value = ''; }
@@ -2500,6 +2503,80 @@
     // saved passes as chips with an x, and an "Add a pass" list ([data-pass-choice]);
     // both are handled on the document, so pickers in a result a lookup re-rendered
     // work too.
+
+    // ---- Your starting point ----------------------------------------------------------
+    // Where the visitor travels from, for "Best on your passes" and to fill in the other
+    // tools: ctms.near = {label, lat, lon} (rounded to about a mile) and ctms.radius (miles,
+    // 0 for any distance), kept in this browser only. A typed place is looked up on our
+    // server (data/place.json, posted, nothing kept).
+
+    var NEAR_RADII = [50, 100, 150, 200, 300, 500];
+    var NEAR_DEFAULT = 200;
+
+    function myNear() {
+        var near = store.get('ctms.near', null);
+        return near && typeof near.lat === 'number' && typeof near.lon === 'number' && near.label ? near : null;
+    }
+    CTMS.myNear = myNear;
+
+    function myRadius() {
+        var radius = store.get('ctms.radius', null);
+        return radius === 0 || NEAR_RADII.indexOf(radius) !== -1 ? radius : NEAR_DEFAULT;
+    }
+
+    function setNear(near, radius) {
+        store.set('ctms.near', near ? {
+            label: String(near.label).slice(0, 120),
+            lat: Math.round(near.lat * 100) / 100,
+            lon: Math.round(near.lon * 100) / 100
+        } : null);
+        if (radius !== undefined) {
+            store.set('ctms.radius', radius);
+        }
+        document.dispatchEvent(new CustomEvent('ctms:near'));
+    }
+
+    // A distance in the visitor's units: "124 mi" or "200 km".
+    function distanceText(miles) {
+        return units() === 'c' ? Math.round(miles * 1.609344) + ' km' : miles + ' mi';
+    }
+    // A radius choice: "200 miles" or "320 km" (rounded to tens).
+    function radiusText(miles) {
+        return units() === 'c' ? Math.round(miles * 0.1609344) * 10 + ' km' : miles + ' miles';
+    }
+
+    // Look up a typed place, or name the point from the browser's location. Resolves to
+    // {label, lat, lon} or {error}.
+    function findPlace(params) {
+        return fetch('/data/place.json', { method: 'POST', body: new URLSearchParams(params) })
+            .then(function (r) { return r.json(); })
+            .catch(function () { return { error: "Something went wrong finding that place. Please try again." }; });
+    }
+
+    // Fill a tool's place (and its hidden lat/lon, and its distance) from the saved starting
+    // point, when the visitor hasn't filled anything in. Never changes the saved one.
+    // True when it filled them.
+    function prefillNear(form, field) {
+        var near = myNear();
+        var input = form && form.elements[field];
+        var el = form && form.elements;
+        if (!near || !input || input.value || (el.lat && el.lat.value) || (el.state && el.state.value)) {
+            return false;
+        }
+        input.value = near.label;
+        if (el.lat && el.lon) {
+            el.lat.value = near.lat.toFixed(2);
+            el.lon.value = near.lon.toFixed(2);
+        }
+        var select = el.radius;
+        var radius = myRadius();
+        if (select && radius) {
+            var values = Array.prototype.map.call(select.options, function (o) { return parseInt(o.value, 10); });
+            var fits = values.filter(function (v) { return v <= radius; });
+            select.value = String(fits.length ? fits[fits.length - 1] : values[0]);
+        }
+        return true;
+    }
 
     var MAX_PASSES = 4;
 
@@ -2840,6 +2917,185 @@
             return;
         }
         var requests = {};
+        var editing = false;
+        // The starting point and distance as best.json takes them.
+        function currentWhere() {
+            var near = myNear();
+            return near ? '&lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2) + '&radius=' + myRadius() : '';
+        }
+        var LOCATE_ICON = '<svg class="icon icon--locate" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>';
+        cards.forEach(function (card) {
+            var empty = card.querySelector('[data-pass-best-empty]');
+            empty.setAttribute('data-default', empty.textContent);
+        });
+
+        function el(tag, className, text) {
+            var node = document.createElement(tag);
+            if (className) {
+                node.className = className;
+            }
+            if (text) {
+                node.textContent = text;
+            }
+            return node;
+        }
+        function linkButton(text, action) {
+            var button = el('button', 'pass-best__link', text);
+            button.type = 'button';
+            button.setAttribute('data-near', action);
+            return button;
+        }
+
+        // The line under the title: where from and how far, or the form to set it.
+        function nearLine(card) {
+            var line = card.querySelector('.pass-best__near');
+            if (!line) {
+                line = el('div', 'pass-best__near');
+                card.querySelector('.pass-best__head').insertAdjacentElement('afterend', line);
+            }
+            line.textContent = '';
+            var near = myNear();
+            if (editing) {
+                var form = el('form', 'pass-best__place');
+                form.setAttribute('novalidate', '');
+                var group = el('div', 'input-group input-group-sm');
+                var locate = el('button', 'btn btn-outline-secondary');
+                locate.type = 'button';
+                locate.title = 'Use my location';
+                locate.setAttribute('aria-label', 'Use my location');
+                locate.setAttribute('data-near', 'locate');
+                locate.innerHTML = LOCATE_ICON;
+                var input = el('input', 'form-control');
+                input.type = 'text';
+                input.name = 'q';
+                input.maxLength = 120;
+                input.placeholder = 'Town, zip code or ski resort';
+                input.setAttribute('aria-label', 'Where you travel from: town, zip code or ski resort');
+                // A place, not an account field: keep password managers' pop-ups off it.
+                input.autocomplete = 'off';
+                input.setAttribute('data-1p-ignore', '');
+                input.setAttribute('data-lpignore', 'true');
+                input.setAttribute('data-bwignore', '');
+                var set = el('button', 'btn btn-primary', 'Set');
+                set.type = 'submit';
+                group.appendChild(locate);
+                group.appendChild(input);
+                group.appendChild(set);
+                form.appendChild(group);
+                form.appendChild(linkButton('Cancel', 'cancel'));
+                if (near) {
+                    form.appendChild(linkButton('Forget it', 'clear'));
+                }
+                var error = el('p', 'pass-best__place-error');
+                error.setAttribute('role', 'alert');
+                error.hidden = true;
+                form.appendChild(error);
+                line.appendChild(form);
+                return;
+            }
+            // "· Change" stays together when the line wraps.
+            function then(text) {
+                var tail = el('span', 'pass-best__then', '· ');
+                tail.appendChild(linkButton(text, 'edit'));
+                return tail;
+            }
+            if (!near) {
+                var anywhere = el('span', '', 'Anywhere ');
+                anywhere.appendChild(then('Set where you travel from'));
+                line.appendChild(anywhere);
+                return;
+            }
+            var radius = myRadius();
+            var select = el('select', 'form-select form-select-sm');
+            select.setAttribute('aria-label', 'How far you will travel');
+            select.setAttribute('data-near-radius', '');
+            NEAR_RADII.concat([0]).forEach(function (miles) {
+                var option = el('option', '', miles ? 'Within ' + radiusText(miles) : 'Any distance');
+                option.value = String(miles);
+                option.selected = miles === radius;
+                select.appendChild(option);
+            });
+            line.appendChild(select);
+            var from = el('span', '', radius ? 'of ' : 'from ');
+            from.appendChild(el('strong', '', near.label));
+            from.appendChild(document.createTextNode(' '));
+            from.appendChild(then('Change'));
+            line.appendChild(from);
+        }
+
+        function save(place, method) {
+            if (place.error) {
+                cards.forEach(function (card) {
+                    var error = card.querySelector('.pass-best__place-error');
+                    if (error) {
+                        error.textContent = place.error;
+                        error.hidden = false;
+                    }
+                });
+                return;
+            }
+            editing = false;
+            track('location_saved', { method: method });
+            setNear(place, myNear() ? myRadius() : NEAR_DEFAULT);
+        }
+        function busy(form, state) {
+            Array.prototype.forEach.call(form.querySelectorAll('button, input'), function (f) { f.disabled = state; });
+        }
+        document.addEventListener('submit', function (event) {
+            var form = event.target.closest && event.target.closest('.pass-best__place');
+            if (!form) {
+                return;
+            }
+            event.preventDefault();
+            var q = form.elements.q.value.trim();
+            if (!q) {
+                form.elements.q.focus();
+                return;
+            }
+            busy(form, true);
+            findPlace({ q: q }).then(function (place) { busy(form, false); save(place, 'typed'); });
+        });
+        document.addEventListener('click', function (event) {
+            var button = event.target.closest && event.target.closest('.pass-best [data-near]');
+            if (!button) {
+                return;
+            }
+            var action = button.getAttribute('data-near');
+            if (action === 'edit' || action === 'cancel') {
+                var card = button.closest('.pass-best');
+                editing = action === 'edit';
+                render();
+                var focus = card.querySelector(editing ? '.pass-best__place input[name="q"]' : '.pass-best__near [data-near="edit"]');
+                if (focus) {
+                    focus.focus();
+                }
+            } else if (action === 'clear') {
+                editing = false;
+                setNear(null);
+            } else if (action === 'locate' && navigator.geolocation) {
+                var form = button.closest('form');
+                busy(form, true);
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    findPlace({ lat: position.coords.latitude.toFixed(2), lon: position.coords.longitude.toFixed(2) })
+                        .then(function (place) { busy(form, false); save(place, 'device'); });
+                }, function () {
+                    busy(form, false);
+                    form.elements.q.focus();
+                }, { maximumAge: 600000, timeout: 10000 });
+            } else if (action === 'wider') {
+                var next = parseInt(button.getAttribute('data-radius'), 10);
+                track('pass_best_distance', { radius: next });
+                setNear(myNear(), next);
+            }
+        });
+        document.addEventListener('change', function (event) {
+            if (event.target.matches && event.target.matches('.pass-best [data-near-radius]')) {
+                var radius = parseInt(event.target.value, 10) || 0;
+                track('pass_best_distance', { radius: radius });
+                setNear(myNear(), radius);
+            }
+        });
+
         function snowSpan(label) {
             var outer = document.createElement('span');
             outer.className = 't';
@@ -2854,6 +3110,9 @@
         function fill(data) {
             var c = country();
             var rows = data && data.rows ? data.rows.filter(function (r) { return !c || r.country === c; }).slice(0, 5) : [];
+            var near = myNear();
+            var radius = myRadius();
+            var word = myPasses().length > 1 ? 'passes' : 'pass';
             cards.forEach(function (card) {
                 var list = card.querySelector('[data-pass-best-list]');
                 list.textContent = '';
@@ -2866,7 +3125,7 @@
                     left.appendChild(link);
                     var st = document.createElement('span');
                     st.className = 'top-list__state';
-                    st.textContent = r.state;
+                    st.textContent = r.state + (typeof r.distanceMi === 'number' ? ' · ' + distanceText(r.distanceMi) : '');
                     left.appendChild(document.createTextNode(' '));
                     left.appendChild(st);
                     var detail = document.createElement('span');
@@ -2899,15 +3158,33 @@
                     li.appendChild(amount);
                     list.appendChild(li);
                 });
-                card.querySelector('[data-pass-best-empty]').hidden = rows.length > 0 || !data;
+                var empty = card.querySelector('[data-pass-best-empty]');
+                empty.textContent = empty.getAttribute('data-default');
+                if (data && near && radius && !data.rows.length) {
+                    // Nothing within the distance: say so, and offer the next one out.
+                    empty.textContent = data.withinCount
+                        ? 'None of the ' + data.withinCount + ' resorts on your ' + word + ' within ' + radiusText(radius) + ' of ' + near.label + ' has a current forecast right now. '
+                        : 'None of the resorts on your ' + word + ' is within ' + radiusText(radius) + ' of ' + near.label + '. ';
+                    var wider = NEAR_RADII.filter(function (m) { return m > radius; })[0] || 0;
+                    var more = linkButton(wider ? 'Show within ' + radiusText(wider) : 'Show any distance', 'wider');
+                    more.setAttribute('data-radius', String(wider));
+                    empty.appendChild(more);
+                }
+                empty.hidden = rows.length > 0 || !data;
             });
         }
         function render() {
             var ids = myPasses();
             var key = ids.join(',');
+            var near = myNear();
+            var radius = myRadius();
+            var where = currentWhere();
             cards.forEach(function (card) {
+                nearLine(card);
                 var trip = card.querySelector('[data-pass-best-trip]');
-                trip.href = trip.href.split('?')[0] + (key ? '?pass=' + encodeURIComponent(key) : '');
+                // The trip planner starts from the same place, when there's a distance to keep to.
+                var tripWhere = near && radius ? '&near=' + encodeURIComponent(near.label) + '&lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2) + '&radius=' + radius : '';
+                trip.href = trip.href.split('?')[0] + (key ? '?pass=' + encodeURIComponent(key) + tripWhere : '');
                 trip.textContent = 'Plan a trip on your ' + (ids.length > 1 ? 'passes' : 'pass') + ' →';
                 card.querySelectorAll('[data-pass-best-name]').forEach(function (n) {
                     n.textContent = ids.length > 1 ? 'passes' : (passName(ids[0]) || 'pass');
@@ -2916,11 +3193,12 @@
             if (!key) {
                 return;
             }
-            requests[key] = requests[key] || fetch('/passes/best.json?product=' + encodeURIComponent(key))
+            var url = '/passes/best.json?product=' + encodeURIComponent(key) + where;
+            requests[url] = requests[url] || fetch(url)
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .catch(function () { return null; });
-            requests[key].then(function (data) {
-                if (myPasses().join(',') === key) {
+            requests[url].then(function (data) {
+                if (myPasses().join(',') === key && where === currentWhere()) {
                     fill(data);
                 }
             });
@@ -2928,6 +3206,8 @@
         render();
         document.addEventListener('ctms:pass', render);
         document.addEventListener('ctms:country', render);
+        document.addEventListener('ctms:near', render);
+        document.addEventListener('ctms:units', render);
     }
 
     // /passes: "Yours" on the visitor's own products (the comparison rows and the finder's
@@ -3264,9 +3544,20 @@
         }
         var form = root.querySelector('[data-finder-form]');
         var add = root.querySelector('[data-finder-add]');
+        // Near: the saved starting point, until they type another place. Picking a resort
+        // to add doesn't also add the ones near it, unless they asked for those.
+        var prefilled = prefillNear(form, 'near');
+        form.elements.near.addEventListener('input', function () {
+            prefilled = false;
+            form.elements.lat.value = '';
+            form.elements.lon.value = '';
+        });
         if (add) {
             add.addEventListener('change', function () {
                 if (add.value) {
+                    if (prefilled) {
+                        form.elements.near.value = form.elements.lat.value = form.elements.lon.value = '';
+                    }
                     form.submit();
                 }
             });
