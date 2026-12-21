@@ -68,6 +68,7 @@ Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status col
 - **The split** (`.split`): the answer hero and the 48-hour chart side by side from 992px; `.split--outlook` puts the 7-day outlook beside "Right now" and the snowfall card.
 - **Resort pages** (`.resort-layout`): below the hero and the outlook, a main column for sections whose length varies by resort (lifts and trails, season, profile, passes, FAQ) and a sticky sidebar with the resort at a glance and "On this page". On phones it's one column with the glance card just before "About".
 - **Wide pages** (`.wide-page`): boards, tables and season pages, full page width, with `.season-boards` grids (three across from 1100px, two with the third full width from 720px).
+- **Features** (`/features`, from `data/features.json`): the How it works layout (sticky "On this page" beside the main column), one card per group, its features as tiles three across or one (never two). Every group has 3, 6 or 9 features, so no row is part-filled; a test holds it.
 
 ## Components
 

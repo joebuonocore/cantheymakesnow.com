@@ -2,7 +2,7 @@
 
 [cantheymakesnow.com](https://cantheymakesnow.com) answers two questions for US and Canadian ski resorts and towns: can they make snow right now, and is it going to snow? It takes the hourly forecast (NOAA's National Weather Service in the US, Open-Meteo in Canada), works out the wet-bulb temperature for every hour, and turns it into a YES or NO, the next snowmaking window, new-snow totals and a 7-day outlook. Around that sit resort pages, season pass tools, trip planning, email alerts and a record of the season.
 
-A free project by Albright Labs.
+A free project by Albright Labs. The public list of every feature, a sentence or two each, is [/features](https://cantheymakesnow.com/features), kept in `plugins/albrightlabs/cantheymakesnow/data/features.json`. Add a line there when you add a feature (groups of 3, 6 or 9: a test holds it).
 
 ## What's on the site
 
@@ -49,7 +49,7 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 **Tools and the rest**
 - **Website widget** (`/embed`): a resort's forecast card for other sites (`embed.js`).
 - Share cards for every lookup (`/share.png`), °F/°C and US/Canada switches.
-- `/how-it-works`, `/privacy`, and `/sitemap` (the readable version of `sitemap.xml`).
+- `/features` (every feature in a sentence or two), `/how-it-works`, `/privacy`, and `/sitemap` (the readable version of `sitemap.xml`).
 
 ## Where the data comes from
 
@@ -78,7 +78,7 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
     - The site: `Sitemap`, `IndexNow`, `ShareImage`, `Embed`, `Throttle`, `Units`.
   - `components/`: `WeatherData` (lookups), `Locations` (pages, maps, planners), `Alerts` (sign-up, manage, unsubscribe).
   - `console/`: the artisan commands (below). `routes.php`: the JSON, image and widget routes.
-  - `data/`: hand-kept data (passes, snowmaking facts, lift history, histories, webcams, the snowmaking timeline).
+  - `data/`: hand-kept data (passes, snowmaking facts, lift history, histories, webcams, the snowmaking timeline, the features list).
   - `models/`: `Resort`, `ResortHour` (the hourly forecast log), `Location`, `Subscriber`, `Subscription`.
   - `views/mail/`: the email templates.
   - Backend: the **Locations** menu, with lookup locations, the **Resorts** list (base and summit coordinates are editable) and **Alert subscribers**.

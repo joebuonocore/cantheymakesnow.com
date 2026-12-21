@@ -1,0 +1,94 @@
+[
+ {
+  "id": "forecasts",
+  "title": "Forecasts",
+  "items": [
+   {"name": "Can they make snow?", "url": "/", "text": "A YES or NO on whether snow guns can run right now at any US or Canadian town or ski resort, at the base and the summit, and when they next can."},
+   {"name": "Will it snow?", "url": "/will-it-snow", "text": "New snow for the next 24, 48 and 72 hours anywhere in the US and Canada, with a day-by-day outlook for the week."},
+   {"name": "Snow forecast", "url": "/snow-forecast", "text": "Resorts ranked by how much new snow is coming in the next two days."},
+   {"name": "Snowmaking forecast", "url": "/snowmaking-forecast", "text": "Resorts ranked by how many hours they can make snow in the next two days."},
+   {"name": "The map", "url": "/snowmaking-forecast", "text": "Every resort and recently checked town on one map, colored by whether they can make snow or how much is on the way."},
+   {"name": "Resorts by state", "url": "/resorts", "text": "Every resort we check, by state and province, with state pages that rank them."}
+  ]
+ },
+ {
+  "id": "resorts",
+  "title": "Resort pages",
+  "intro": "On every resort page, wherever the resort's data allows. The links show Killington.",
+  "items": [
+   {"name": "Should I go?", "url": "/resorts/killington-resort#verdictTitle", "text": "The next three ski days rated powder day, good, fair or poor, with the reasons in plain words."},
+   {"name": "Long-range snow outlook", "url": "/resorts/killington-resort", "text": "New snow out to ten days from three global weather models, shown as a range, with striped bars where the models disagree."},
+   {"name": "Live lifts and trails", "url": "/resorts/killington-resort#lifts", "text": "How many lifts and trails are open, from the resort's own report, checked every 30 minutes during the day."},
+   {"name": "Runs and lifts map", "url": "/resorts/killington-resort", "text": "Every run by difficulty and every lift, on terrain or satellite, with which runs can make snow tonight."},
+   {"name": "About the mountain", "url": "/resorts/killington-resort#resortProfileTitle", "text": "Trails by difficulty, snowmaking coverage, lifts by exact type with their names, and the vertical drop, laid out the same at every resort."},
+   {"name": "Lifts through the years", "url": "/resorts/killington-resort#resortProfileTitle", "text": "The resort's current lifts and the year each one was built."},
+   {"name": "This season", "url": "/resorts/killington-resort#seasonTitle", "text": "Day by day, when the resort could make snow and when snow fell, with its best days so far."},
+   {"name": "Passes at the resort", "url": "/resorts/killington-resort#resortPassesTitle", "text": "Which season passes get you in, how many days and the blackout dates."},
+   {"name": "Webcams and corrections", "url": "/resorts/killington-resort", "text": "A link to the resort's own webcams, and a form to tell us when something on the page is wrong."}
+  ]
+ },
+ {
+  "id": "passes",
+  "title": "Season passes",
+  "items": [
+   {"name": "Passes compared", "url": "/passes", "text": "Epic, Ikon, Indy and Mountain Collective products side by side: resorts, days, blackout dates and prices."},
+   {"name": "Pass finder", "url": "/passes#finder", "text": "Add the resorts you ski and see which passes cover them."},
+   {"name": "Pass pages", "url": "/passes", "text": "Every resort on a pass with its blackout dates, and a date checker to see where you can ski on a given day."},
+   {"name": "Pass planner", "url": "/passes/planner", "text": "Enter the resorts and days you'll ski and see which passes cover it, cheapest first, with the cost per ski day."},
+   {"name": "Best on your passes", "url": "/", "text": "Save your passes and see where they're best in the next 48 hours, within the distance you'll travel."},
+   {"name": "Pass sale alerts", "url": "/alerts", "text": "An email when passes go on sale, before prices go up and before a sale ends."}
+  ]
+ },
+ {
+  "id": "planning",
+  "title": "Planning a trip",
+  "items": [
+   {"name": "Trip planner", "url": "/trip-planner", "text": "Pick your days and where you're coming from, or a state, and get resorts ranked by new snow, then snowmaking."},
+   {"name": "Compare resorts", "url": "/compare", "text": "Up to four resorts side by side: right now, the next 48 hours and the week ahead."},
+   {"name": "My resorts", "url": "/my-resorts", "text": "The resorts you've saved or checked, on one page. Kept in your browser, no account needed."}
+  ]
+ },
+ {
+  "id": "email",
+  "title": "Email alerts",
+  "intro": "Free, confirmed by email, and one click to stop.",
+  "items": [
+   {"name": "Resort alerts", "url": "/alerts", "text": "An email when a resort can make snow, when powder is forecast there, or when its lifts start running again."},
+   {"name": "Powder near you", "url": "/alerts", "text": "Powder at any resort within a distance of where you live, or only at resorts on your passes."},
+   {"name": "The weekend email", "url": "/alerts", "text": "Every Thursday, where to ski this weekend near you."}
+  ]
+ },
+ {
+  "id": "season",
+  "title": "The season and history",
+  "items": [
+   {"name": "The season", "url": "/season", "text": "How many resorts could make snow each day this season, and which resorts lead."},
+   {"name": "State of the season", "url": "/season", "text": "A short write-up of each week: snowmaking, new snow and which regions did best."},
+   {"name": "Early season", "url": "/early-season", "text": "Resorts ranked by hours of snowmaking so far, plus the week ahead."},
+   {"name": "Resort histories", "url": "/resorts/killington-resort#resortProfileTitle", "text": "A short history of each resort in our own words, linked to where it comes from."},
+   {"name": "Lost ski areas", "url": "/lost-ski-areas", "text": "Closed ski areas across the US and Canada by state, some with their old runs and lifts still on the map."},
+   {"name": "History of snowmaking", "url": "/snowmaking-history", "text": "From the first snow guns to today, with sources."}
+  ]
+ },
+ {
+  "id": "learn",
+  "title": "Learn how it works",
+  "items": [
+   {"name": "Snowmaking guide", "url": "/snowmaking-guide", "text": "What temperature resorts need to make snow, with a live chart of air temperature and humidity."},
+   {"name": "The science of snowmaking", "url": "/snowmaking-science", "text": "How a snow gun turns water into snow, with sources."},
+   {"name": "How it works", "url": "/how-it-works", "text": "The snowmaking math, where the data comes from and how the site is built."}
+  ]
+ },
+ {
+  "id": "tools",
+  "title": "Tools and settings",
+  "items": [
+   {"name": "Your starting point", "url": "/", "text": "Set where you travel from once, and the pass card, trip planner, alerts and pass finder all start from there."},
+   {"name": "Saved and recent places", "url": "/", "text": "The places you check and save sit under the search box, one tap to check again."},
+   {"name": "°F or °C", "url": "/", "text": "Switch units at the top of any page. Every number follows, and the site remembers."},
+   {"name": "US or Canada", "url": "/snow-forecast", "text": "Show only US or only Canadian resorts in the rankings and on the map."},
+   {"name": "Share any answer", "url": "/", "text": "Every answer has its own link and preview card, so you can send it to your group."},
+   {"name": "Website widget", "url": "/embed", "text": "Put a resort's live forecast on your own site with a short snippet."}
+  ]
+ }
+]

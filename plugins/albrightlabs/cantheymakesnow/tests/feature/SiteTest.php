@@ -534,6 +534,49 @@ class SiteTest extends PluginTestCase
         $this->get('/alerts')->assertSee('googletagmanager')->assertSee('content="strict-origin"', false);
     }
 
+    public function testTheFeaturesPageListsEveryFeatureWithAWorkingLink()
+    {
+        $this->resort('test-peak');
+        $groups = \AlbrightLabs\CanTheyMakeSnow\Classes\Features::all();
+        $this->assertNotEmpty($groups);
+        $page = $this->get('/features')->assertStatus(200)
+            ->assertSee('<link rel="canonical" href="https://cantheymakesnow.com/features" />', false)
+            ->getContent();
+        $this->assertSame(\AlbrightLabs\CanTheyMakeSnow\Classes\Features::count(), substr_count($page, 'class="features__item"'));
+        foreach ($groups as $group) {
+            $this->assertStringContainsString('id="' . $group['id'] . '"', $page);
+            // Three across: a group of 3, 6 or 9 never leaves a row part-filled.
+            $this->assertSame(0, count($group['items']) % 3, $group['title'] . ' needs a multiple of three features');
+            foreach ($group['items'] as $feature) {
+                // Plain words, no em dashes, and every link is a page that exists (resort examples
+                // aside, and /early-season, which can't render under SQLite: MySQL's LEAST()).
+                $this->assertStringNotContainsString("\u{2014}", $feature['name'] . $feature['text']);
+                $path = explode('#', $feature['url'])[0];
+                if (!str_starts_with($path, '/resorts/') && $path !== '/early-season') {
+                    $this->get($path)->assertStatus(200);
+                }
+            }
+        }
+        $this->get('/how-it-works')->assertSee('href="' . url('/features') . '"', false);
+    }
+
+    public function testEveryPageHasTheSameFooter()
+    {
+        $this->resort('test-peak');
+        $paths = array_merge(...array_map('array_keys', array_values(\AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap::PAGES)));
+        // (/early-season can't render under SQLite: MySQL's LEAST().)
+        $paths = array_merge(array_diff($paths, ['/early-season']), ['/resorts', '/resorts/test-peak', '/resorts/vermont', '/alerts/manage/not-a-token']);
+        $footers = [];
+        foreach ($paths as $path) {
+            preg_match_all('#<footer class="site-footer">.*?</footer>#s', $this->get($path)->getContent(), $m);
+            $this->assertCount(1, $m[0], "$path has one footer");
+            // The same footer everywhere, apart from marking the page you're on; its links never
+            // carry the current page's address (the alerts manage page's token, a state).
+            $footers[$path] = preg_replace('/\s+aria-current="page"/', '', $m[0][0]);
+        }
+        $this->assertCount(1, array_unique($footers), 'Every page has the same footer');
+    }
+
     public function testSitemapListsEveryPublicPageAndMatchesItsPage()
     {
         $this->resort('test-peak');

@@ -913,6 +913,19 @@ html.ios-app { scroll-padding-top: 60px; }
 .how-toc { position: sticky; top: 1.5rem; padding: 0.9rem 1rem; border: 1px solid var(--chart-grid); font-size: 0.85rem; }
 .how-toc ol { margin: 0; padding-left: 1.7rem; display: grid; gap: 0.35rem; }
 .how-toc li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* /features: one card per group, its features as tiles of equal height. */
+.features { display: flex; flex-direction: column; gap: var(--stack); min-width: 0; container: features / inline-size; }
+.features__group { scroll-margin-top: 1.5rem; }
+.features__group .section-title { margin: 0 0 0.75rem; }
+.features__intro { margin: -0.35rem 0 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
+/* Three across or one: every group has 3, 6 or 9 features, so no row is left part-filled. */
+.features__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+@container features (min-width: 36rem) {
+    .features__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.features__item { padding: 0.75rem 0.9rem 0.8rem; border-radius: var(--radius-sm); background: var(--tile); }
+.features__name { margin: 0 0 0.25rem; font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+.features__item p { margin: 0; font-size: 0.85rem; color: var(--text-muted); text-wrap: pretty; }
 .how-body code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--surface); color: inherit; }
 .how-body .how-formula code { padding: 0; background: none; }
 .how-body section { scroll-margin-top: 1rem; }
