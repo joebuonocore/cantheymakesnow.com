@@ -138,12 +138,14 @@ class Plugin extends PluginBase
      * registerMarkupTags: `temp`, `snow`, `snowRange` and `speed` render a
      * value in both unit systems; the theme shows one via the
      * html[data-units] attribute. `tempSvg` does the same with <tspan>s for
-     * use inside SVG <text>. Output is numeric only.
+     * use inside SVG <text>. Output is numeric only. The second unit sits in
+     * " (" and ")" that are never shown (.u-x), so search snippets, AI
+     * assistants and copied text read "28°F (−2°C)", not "28°F−2°C".
      */
     public function registerMarkupTags()
     {
         $both = fn (callable $format) => '<span class="t"><span class="u-f">' . e($format('f')) . '</span>'
-            . '<span class="u-c">' . e($format('c')) . '</span></span>';
+            . '<span class="u-x"> (</span><span class="u-c">' . e($format('c')) . '</span><span class="u-x">)</span></span>';
 
         return [
             'functions' => [
@@ -175,7 +177,7 @@ class Plugin extends PluginBase
                     : $both(fn ($u) => Units::temp($celsius, $u, $decimals)),
                 'tempSvg' => fn ($celsius, $decimals = 0) => $celsius === null ? ''
                     : '<tspan class="u-f">' . Units::temp($celsius, 'f', $decimals) . '</tspan>'
-                        . '<tspan class="u-c">' . Units::temp($celsius, 'c', $decimals) . '</tspan>',
+                        . '<tspan class="u-x"> (</tspan><tspan class="u-c">' . Units::temp($celsius, 'c', $decimals) . '</tspan><tspan class="u-x">)</tspan>',
                 'snow' => fn ($inches) => $inches === null ? ''
                     : $both(fn ($u) => Units::snow($inches, $u)),
                 'snowText' => fn ($inches, $system = 'f') => $inches === null ? '' : Units::snow($inches, $system),

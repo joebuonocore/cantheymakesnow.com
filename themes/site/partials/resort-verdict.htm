@@ -1,6 +1,6 @@
 description = "Resort page: \"Should I go?\" Today's facts (temperature now, new snow since yesterday afternoon, gusts, lifts open), then the next three ski days rated Powder day, Good, Fair or Poor with up to three reasons each (DayVerdict). site.js marks days the visitor's saved passes are blacked out. Expects v (result.resort.verdict) and r (result.resort)."
 ==
-{% macro text(t) %}{% if t.f == t.c %}{{ t.f }}{% else %}<span class="u-f">{{ t.f }}</span><span class="u-c">{{ t.c }}</span>{% endif %}{% endmacro %}
+{% macro text(t) %}{% if t.f == t.c %}{{ t.f }}{% else %}<span class="u-f">{{ t.f }}</span><span class="u-x"> (</span><span class="u-c">{{ t.c }}</span><span class="u-x">)</span>{% endif %}{% endmacro %}
 {% import _self as m %}
 <section class="verdict" id="should-i-go" aria-labelledby="verdictTitle" data-verdict="{{ v.days[0].rating }}">
     <h2 class="section-title" id="verdictTitle">Should I go? <span>the next {{ v.days|length > 1 ? v.days|length ~ ' ski days' : 'ski day' }}</span></h2>

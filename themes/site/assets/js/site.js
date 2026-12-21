@@ -39,6 +39,18 @@
 
     // ---- Units ------------------------------------------------------------
 
+    // A value in both unit systems into parent, as the server writes it (Plugin.php): the
+    // header's °F/°C toggle shows one, and text readers get "28°F (−2°C)".
+    function appendUnits(parent, f, c) {
+        [['u-f', f], ['u-x', ' ('], ['u-c', c], ['u-x', ')']].forEach(function (part) {
+            var span = document.createElement('span');
+            span.className = part[0];
+            span.textContent = part[1];
+            parent.appendChild(span);
+        });
+        return parent;
+    }
+
     function units() {
         return document.documentElement.getAttribute('data-units') === 'c' ? 'c' : 'f';
     }
@@ -1029,12 +1041,7 @@
             if (level) {
                 pin.className = 'map-chip';
                 pin.setAttribute('data-snow', level);
-                ['f', 'c'].forEach(function (u) {
-                    var span = document.createElement('span');
-                    span.className = 'u-' + u;
-                    span.textContent = snow[u];
-                    pin.appendChild(span);
-                });
+                appendUnits(pin, snow.f, snow.c);
             } else {
                 pin.className = 'map-pin map-pin--resort map-pin--dry';
             }
@@ -2300,10 +2307,7 @@
             return node;
         }
         function both(value, className) {
-            var span = el('span', className || '');
-            span.appendChild(el('span', 'u-f', value.f));
-            span.appendChild(el('span', 'u-c', value.c));
-            return span;
+            return appendUnits(el('span', className || ''), value.f, value.c);
         }
         Promise.all(slugs.map(function (slug) {
             return fetch('/embed/' + slug + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
@@ -2381,10 +2385,7 @@
         }
         // Both unit systems, so the header's °F/°C toggle applies.
         function both(value) {
-            var span = el('span');
-            span.appendChild(el('span', 'u-f', value.f));
-            span.appendChild(el('span', 'u-c', value.c));
-            return span;
+            return appendUnits(el('span'), value.f, value.c);
         }
 
         function card(slug, removable, container) {
@@ -3099,13 +3100,7 @@
         function snowSpan(label) {
             var outer = document.createElement('span');
             outer.className = 't';
-            ['f', 'c'].forEach(function (u) {
-                var span = document.createElement('span');
-                span.className = 'u-' + u;
-                span.textContent = label[u];
-                outer.appendChild(span);
-            });
-            return outer;
+            return appendUnits(outer, label.f, label.c);
         }
         function fill(data) {
             var c = country();

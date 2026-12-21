@@ -152,6 +152,22 @@ class Locations extends ComponentBase
         return $pages;
     }
 
+    /**
+     * Lost ski areas for /sitemap (so it lists every page sitemap.xml does): 'lists', each state's
+     * own list, and 'pages', the areas with a page of their own grouped by state (US first), each
+     * group headed by its state's list (its page, or its part of the index for states with few).
+     */
+    public function sitemapLostSkiAreas(): array
+    {
+        $index = \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::index();
+        $groups = array_values(array_filter(array_merge($index['states'], $index['small']), fn ($s) => $s['pages']));
+        usort($groups, fn ($a, $b) => [$a['country'] !== 'US', $a['name']] <=> [$b['country'] !== 'US', $b['name']]);
+        return [
+            'lists' => array_map(fn ($s) => ['name' => $s['name'], 'url' => $s['url']], $index['states']),
+            'pages' => array_map(fn ($s) => ['name' => $s['name'], 'url' => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::stateListUrl($s['code'], $s['count']), 'pages' => $s['pages']], $groups),
+        ];
+    }
+
     /** /passes: the passes side by side (PassPages::overview). */
     public function passesOverview(): array
     {

@@ -8,7 +8,7 @@ description = "7-day outlook from NOAA's day/night forecast. Each day: its name,
 {% set span = lo is not null and hi is not null ? max(hi - lo, 1) : null %}
 {# Snow bars share a scale too: the week's most, but at least 6″, so a dusting never looks like a storm. #}
 {% set snowMax = max(outlook|map(d => d.snow ? d.snow.hi : 0)|merge([6])) %}
-{% macro deg(c) %}{% if c is not null %}<span class="t"><span class="u-f">{{ (c * 9 / 5 + 32)|round }}°</span><span class="u-c">{{ c|round }}°</span></span>{% endif %}{% endmacro %}
+{% macro deg(c) %}{% if c is not null %}<span class="t"><span class="u-f">{{ (c * 9 / 5 + 32)|round }}°</span><span class="u-x"> (</span><span class="u-c">{{ c|round }}°</span><span class="u-x">)</span></span>{% endif %}{% endmacro %}
 {% macro none() %}<span class="outlook__none"><span aria-hidden="true">–</span><span class="visually-hidden">no figure</span></span>{% endmacro %}
 {# Bar colours: blue when it's freezing, grey around the snowmaking line, amber when it's mild. #}
 {% macro tone(c) %}{{ c < -7 ? '#1c5cab' : (c < -2 ? '#3987e5' : (c < 2 ? '#86b6ef' : (c < 8 ? '#a9a8a1' : (c < 15 ? '#d9b45a' : '#e08a3c')))) }}{% endmacro %}
@@ -29,7 +29,7 @@ description = "7-day outlook from NOAA's day/night forecast. Each day: its name,
                     </p>
                     {# Resorts: wind holds, rain and ice for the day (DayVerdict), on daytime periods only. #}
                     {% set notes = day.highC is not null ? (result.resort.verdict.notes[day.date] ?? []) : [] %}
-                    {% if notes|length %}<p class="outlook__note">{% for n in notes %}<span>{% if n.f == n.c %}{{ n.f }}{% else %}<span class="u-f">{{ n.f }}</span><span class="u-c">{{ n.c }}</span>{% endif %}</span>{% endfor %}</p>{% endif %}
+                    {% if notes|length %}<p class="outlook__note">{% for n in notes %}<span>{% if n.f == n.c %}{{ n.f }}{% else %}<span class="u-f">{{ n.f }}</span><span class="u-x"> (</span><span class="u-c">{{ n.c }}</span><span class="u-x">)</span>{% endif %}</span>{% endfor %}</p>{% endif %}
                 </div>
                 {# Always the same three lines. A dash means there's no figure, which isn't the same as 0. #}
                 <div class="outlook__metrics">

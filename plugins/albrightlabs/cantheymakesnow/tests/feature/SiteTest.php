@@ -577,6 +577,24 @@ class SiteTest extends PluginTestCase
         $this->assertCount(1, array_unique($footers), 'Every page has the same footer');
     }
 
+    public function testTheHtmlSitemapLinksEveryPageInSitemapXml()
+    {
+        $this->resort('test-peak');
+        $path = fn ($url) => rtrim(parse_url($url, PHP_URL_PATH) ?: '/', '/') ?: '/';
+        preg_match_all('#href="([^"]+)"#', $this->get('/sitemap')->assertStatus(200)->getContent(), $m);
+        $linked = array_unique(array_map($path, $m[1]));
+        foreach (simplexml_load_string($this->get('/sitemap.xml')->getContent())->url as $url) {
+            $this->assertContains($path((string) $url->loc), $linked, (string) $url->loc . ' is in sitemap.xml but not on /sitemap');
+        }
+    }
+
+    public function testDualUnitsReadAsOneValueToSearchEngines()
+    {
+        // The second unit sits in " (" and ")" that are never shown, so snippets and AI read "28°F (−2°C)".
+        $this->get('/snowmaking-guide')->assertStatus(200)
+            ->assertSee('<span class="u-f">28°F</span><span class="u-x"> (</span><span class="u-c">−2°C</span><span class="u-x">)</span>', false);
+    }
+
     public function testSitemapListsEveryPublicPageAndMatchesItsPage()
     {
         $this->resort('test-peak');

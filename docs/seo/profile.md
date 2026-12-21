@@ -55,7 +55,8 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 ## Known exclusions
 
-- GA4 visits from Singapore, China and Vietnam (bots; 93, 42 and 27 users in the 28 days to 2026-12-13).
+- GA4 visits from Singapore, China and Vietnam (bots; 93, 42 and 27 users in the 28 days to 2026-12-13). On 2026-12-21 the bots showed as Beijing on Windows (32 users, 0 seconds, 6% engagement).
+- **Not bots: Ashburn, Newark and Alexandria on iOS.** They're real iPhone users whose traffic Apple's iCloud Private Relay routes through data-centre cities. Ashburn had 70 users on Dec 14–20, 62 of them on iOS, with 61% engagement and a 39% key-event rate. Keep them in every count.
 - Joe is near Lehighton, PA and checks Pocono resorts (Camelback, Blue Mountain, Jack Frost, Shawnee) himself; GA4 filters his devices, Search Console can't. Treat single-digit click changes on those pages with care.
 - Big-name resorts (Stowe, Breckenridge, Park City, Alta, Vail) rank at positions 35 to 50 against the resorts' own sites and big brands; tracked, not chased (rulebook §2.1, grow where competition is thin).
 
@@ -91,7 +92,12 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 | Date | Check |
 | --- | --- |
-| 2026-12-22 | /resorts/maryland indexed? (E-002; indexing requested 2026-12-15) |
+| 2026-12-22 | /resorts/maryland indexed? (E-002; indexing requested 2026-12-15). Done 2026-12-21: yes |
+| 2026-12-28 | Have favorite_saved and pass_saved shown in GA4 yet? None in the 28 days to Dec 20, though verdict_seen from the same Dec 19 release has 132; the code paths look right (site.js). If still none, test a save in GA4 DebugView |
+| 2027-01-05 | E-015: the guide's click-through rate since the revert; Google's snippets show "28°F (−2°C)" style units; the 5 weak pages at 3+ internal links |
+| 2027-01-05 | The pass pages (/passes, epic, ikon, mountain-collective) out of "Crawled, currently not indexed"? If not, that's for E-008 to solve before its Jan 15 read |
+| 2027-01-16 | After E-009's read: a third link to /lost-ski-areas/kentucky (from /resorts/southeast) and shorter lost-area titles (drop the repeated "Ski Area") |
+| 2027-01-19 | After E-011's read: "NOAA forecast" in the resort title or description pattern (Mount Bachelor's "noaa" and "snow forecast" variants: 102 impressions at 9–15; "noaa mission ridge" 20 at 8.2). Source-aware: Canadian resorts use Open-Meteo |
 | 2027-01-02 | E-003: AI referral sessions and resort click-through rate at 28 days |
 | 2027-01-12 | E-004 and E-005 at 28 days |
 | 2027-01-13 | E-006: region pages indexed and getting impressions |

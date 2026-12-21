@@ -517,6 +517,8 @@ html.ios-app { scroll-padding-top: 60px; }
 
 /* --- Units: every temperature renders in both, one is shown --- */
 .u-c { display: none; }
+/* The " (" and ")" around the second unit: never shown, read by search engines and AI (Plugin.php). */
+.u-x { display: none; }
 :root[data-units="c"] .u-c { display: inline; }
 :root[data-units="c"] .u-f { display: none; }
 .t { white-space: nowrap; }
@@ -1536,6 +1538,12 @@ html.ios-app { scroll-padding-top: 60px; }
 .directory__regions { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: baseline; margin-bottom: 0.75rem; font-size: 0.95rem; }
 .directory__regions span { color: var(--text-muted); }
 .directory .sitemap-regions { margin-bottom: 2rem; }
+/* /sitemap's flat lists (regions, lost-ski-area states, season weeks): a card like the state groups, links in columns. */
+.directory .sitemap-card { margin-bottom: 2rem; }
+.directory .sitemap-columns { display: block; columns: 4 12rem; column-gap: 1.25rem; }
+.directory .sitemap-columns li { break-inside: avoid; padding-block: 0.22rem; }
+.directory .sitemap-card:has(+ .directory__groups) { margin-bottom: var(--stack); }
+.directory .directory__groups + .sitemap-title { margin-top: var(--stack-group); }
 
 /* Region links in the forecast boards' heads. */
 .region-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.4em; margin-top: 0.6rem; font-size: 0.85rem; color: var(--text-muted); }

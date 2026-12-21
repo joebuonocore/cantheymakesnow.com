@@ -29,7 +29,7 @@ description = "Snow forecast: 24/48/72-hour totals and the 72-hour snowfall char
                     {% endfor %}
                     <line class="forecast__threshold" x1="0" x2="{{ chart.width }}" y1="{{ chart.plotBottom }}" y2="{{ chart.plotBottom }}"></line>
                     <text class="forecast__text forecast__text--strong" x="{{ max(14, min(chart.width - 14, chart.peak.x)) }}" y="{{ max(10, chart.peak.y) }}" text-anchor="middle">
-                        <tspan class="u-f">{{ chart.peak.in|snowText('f') }}</tspan><tspan class="u-c">{{ chart.peak.in|snowText('c') }}</tspan>
+                        <tspan class="u-f">{{ chart.peak.in|snowText('f') }}</tspan><tspan class="u-x"> (</tspan><tspan class="u-c">{{ chart.peak.in|snowText('c') }}</tspan><tspan class="u-x">)</tspan>
                     </text>
                     {% for bar in chart.bars %}
                         <rect class="forecast__hit" x="{{ bar.x }}" y="0" width="{{ bar.slot }}" height="{{ chart.plotBottom + 4 }}"
