@@ -1623,20 +1623,24 @@
             }
             var box = document.createElement('div');
             box.className = 'terrain-info';
-            var strong = document.createElement('strong');
-            strong.textContent = title;
-            box.appendChild(strong);
             rows.forEach(function (row) {
                 var line = document.createElement('span');
                 line.textContent = row;
                 box.appendChild(line);
             });
+            // The name sits in Google's header row, beside the close button, so the row
+            // isn't empty space above it.
+            var head = document.createElement('strong');
+            head.className = 'terrain-info__title';
+            head.textContent = title;
             if (!terrain.info) {
                 terrain.info = new libs.maps.InfoWindow();
             }
+            terrain.info.setHeaderContent(head);
             terrain.info.setContent(box);
             terrain.info.setPosition(latLng);
-            terrain.info.open({ map: map });
+            // Opening from a click on the map: don't move focus (and its ring) to the close button.
+            terrain.info.open({ map: map, shouldFocus: false });
         }
 
         function drawTerrain(data) {
