@@ -51,6 +51,36 @@
         return parent;
     }
 
+    // "Should I go?" as a bar (.rating-bar): taller and in its colour for a better day; paler for
+    // the early look. The word goes to screen readers.
+    function ratingBar(rating, early) {
+        var bar = document.createElement('span');
+        bar.className = 'rating-bar' + (early ? ' is-early' : '');
+        bar.setAttribute('data-rating', rating);
+        bar.setAttribute('aria-hidden', 'true');
+        return bar;
+    }
+    // The key to the bars: a miniature of each kind of day cell, then its name.
+    function ratingKey(early) {
+        var key = document.createElement('ul');
+        key.className = 'rating-key';
+        key.setAttribute('aria-label', 'Key to the day bars');
+        [['powder', 'Powder'], ['good', 'Good'], ['fair', 'Fair'], ['poor', 'Poor']].concat(early ? [['early', 'Early look']] : []).concat([['blacked', 'Blacked out']]).forEach(function (k) {
+            var li = document.createElement('li');
+            var cell = document.createElement('span');
+            cell.className = 'rating-key__cell' + (k[0] === 'blacked' ? ' is-hatched' : '');
+            cell.setAttribute('aria-hidden', 'true');
+            if (k[0] !== 'blacked') {
+                cell.appendChild(ratingBar(k[0] === 'early' ? 'good' : k[0], k[0] === 'early'));
+            }
+            li.appendChild(cell);
+            li.appendChild(document.createTextNode(k[1]));
+            key.appendChild(li);
+        });
+        return key;
+    }
+    CTMS.ratingBar = ratingBar;
+
     function units() {
         return document.documentElement.getAttribute('data-units') === 'c' ? 'c' : 'f';
     }
@@ -2355,7 +2385,7 @@
                 if (d.verdict) {
                     // The next three days ("Sat Good"), then the first day's reason.
                     (d.verdict.days || [{ short: '', rating: d.verdict.rating, ratingLabel: d.verdict.ratingLabel }]).slice(0, 3).forEach(function (day) {
-                        var pill = el('span', 'verdict-pill verdict-pill--sm', (day.short ? day.short + ' ' : '') + day.ratingLabel);
+                        var pill = el('span', 'verdict-pill verdict-pill--sm', (day.short ? day.short + ' ' : '') + (day.rating === 'powder' ? 'Powder' : day.ratingLabel));
                         pill.setAttribute('data-rating', day.rating);
                         verdict.appendChild(pill);
                     });
@@ -2366,7 +2396,7 @@
                     }
                     verdict.appendChild(why);
                 } else {
-                    verdict.appendChild(el('span', 'my-home__why', d.fresh ? 'No rating yet' : 'Forecast updating'));
+                    verdict.appendChild(el('span', 'my-home__why my-home__why--only', d.fresh ? 'No rating yet' : 'Forecast updating'));
                 }
                 li.appendChild(verdict);
 
@@ -2464,9 +2494,11 @@
                         li.appendChild(el('span', 'my-card__day', day.label));
                         var rated = ratings[day.date];
                         if (rated) {
-                            var tag = el('span', 'day-rating', rated.rating === 'powder' ? 'Powder' : rated.ratingLabel);
-                            tag.setAttribute('data-rating', rated.rating);
-                            li.appendChild(tag);
+                            var dayBar = el('span', 'day-bar');
+                            dayBar.appendChild(ratingBar(rated.rating, rated.early));
+                            li.appendChild(dayBar);
+                            li.appendChild(el('span', 'visually-hidden', rated.ratingLabel + (rated.early ? ', early look' : '')));
+                            li.title = rated.name + ': ' + rated.ratingLabel + (rated.early ? ' (early look)' : '');
                         }
                         li.appendChild(day.snow ? both(day.snow) : el('span', 'my-card__none', '–'));
                         li.appendChild(el('span', 'my-card__sm', day.smHours + ' h'));
@@ -3014,26 +3046,26 @@
             return group;
         }
         // A resort's days in the window: pills ("Sat Good") up to three days, a line for the week.
-        function dayStrip(days) {
-            var strip = el('span', 'pass-best__days');
+        function dayStrip(days, blackouts) {
             if (!days || !days.length) {
                 return null;
             }
-            if (myWindow() === 168) {
-                // Good days your passes can use; blacked-out ones are left out (and said so).
-                var good = days.filter(function (d) { return d.rating === 'good' || d.rating === 'powder'; });
-                var usable = good.filter(function (d) { return !d.blackedOut; });
-                strip.textContent = usable.length
-                    ? 'Good days: ' + usable.map(function (d) { return d.short + (d.rating === 'powder' ? ' (powder)' : ''); }).join(', ')
-                    : (good.length ? 'Its good days are blacked out' : 'No good days rated this week');
-                return strip;
-            }
+            var blackedTitle = 'Blacked out on your pass' + (blackouts && blackouts.length ? ': ' + blackouts.join(', ') : '');
+            // A bar a day across the card, the same for every window (1, 2, 3 or 7 days): taller for a
+            // better day (Poor, Fair, Good, Powder) in the rating's colour, paler for the early look,
+            // hatched when the visitor's passes are blacked out; the day under each.
+            var bars = el('ol', 'pass-best__week pass-best__strip');
+            bars.style.gridTemplateColumns = 'repeat(' + days.length + ', minmax(0, 1fr))';
+            bars.setAttribute('aria-label', 'Day ratings');
             days.forEach(function (d) {
-                var pill = el('span', 'verdict-pill verdict-pill--sm', d.short + ' ' + (d.blackedOut ? 'Blacked out' : d.ratingLabel));
-                pill.setAttribute('data-rating', d.blackedOut ? 'blacked' : d.rating);
-                strip.appendChild(pill);
+                var li = el('li', d.blackedOut ? 'is-hatched' : '');
+                li.title = d.name + ': ' + (d.blackedOut ? blackedTitle : d.ratingLabel + (d.early ? ' (early look)' : ''));
+                li.appendChild(d.blackedOut ? el('span') : ratingBar(d.rating, d.early));
+                li.appendChild(el('span', 'pass-best__wd', d.short));
+                li.appendChild(el('span', 'visually-hidden', d.blackedOut ? 'blacked out' : d.ratingLabel + (d.early ? ', early look' : '')));
+                bars.appendChild(li);
             });
-            return strip;
+            return bars;
         }
         var LOCATE_ICON = '<svg class="icon icon--locate" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>';
         cards.forEach(function (card) {
@@ -3260,20 +3292,19 @@
                     link.textContent = r.name;
                     left.appendChild(link);
                     var st = document.createElement('span');
-                    st.className = 'top-list__state';
+                    // On its own line under the name, the same in every card.
+                    st.className = 'top-list__state pass-best__where';
                     // A drive time stays on one line ("1 h 34 min drive").
-                    st.textContent = r.state + (typeof r.driveMinutes === 'number' ? ' · ' + (driveText(r.driveMinutes) + ' drive').replace(/ /g, '\u00a0')
-                        : (typeof r.distanceMi === 'number' ? ' · ' + distanceText(r.distanceMi) : ''));
-                    left.appendChild(document.createTextNode(' '));
+                    // State, dot and distance stay together ("PA · 1 h 50 min drive").
+                    st.textContent = (r.state + (typeof r.driveMinutes === 'number' ? ' · ' + driveText(r.driveMinutes) + ' drive'
+                        : (typeof r.distanceMi === 'number' ? ' · ' + distanceText(r.distanceMi) : ''))).replace(/ /g, '\u00a0');
                     left.appendChild(st);
                     var detail = document.createElement('span');
                     detail.className = 'top-list__detail';
                     // Live lifts first, where the resort publishes them.
                     var liftsOpen = r.lifts ? r.lifts.open + ' of ' + r.lifts.total + ' lifts open · ' : '';
-                    if (r.blackedOutSoon.length) {
-                        detail.classList.add('pass-best__blacked');
-                        detail.textContent = 'Blacked out ' + r.blackedOutSoon.join(', ');
-                    } else if (r.smHours) {
+                    // Blackouts show in the day boxes (hatched), not as a line of their own.
+                    if (r.smHours) {
                         detail.textContent = liftsOpen + r.smHours + ' h of snowmaking';
                     } else {
                         detail.textContent = liftsOpen + (r.canMakeSnow ? 'Can make snow now' : 'Too warm to make snow');
@@ -3282,15 +3313,13 @@
                     if (myPasses().length > 1 && r.on && r.on.length) {
                         var on = document.createElement('span');
                         on.className = 'pass-best__on';
-                        on.textContent = r.on.map(function (n) { return n.replace(/ Pass$/, ''); }).join(' or ');
+                        on.textContent = 'On ' + r.on.map(function (n) { return n.replace(/ Pass$/, ''); }).join(' or ');
                         detail.insertBefore(on, detail.firstChild);
                     }
                     left.appendChild(detail);
-                    var strip = dayStrip(r.days);
-                    if (strip) {
-                        left.appendChild(strip);
-                    }
+                    var strip = dayStrip(r.days, r.blackedOutSoon);
                     var amount = document.createElement('strong');
+                    amount.className = 'pass-best__amount';
                     if (r.snowLabel) {
                         // "~": the week's snow includes the weather models' outlook after day 3.
                         if (r.rough) {
@@ -3304,8 +3333,14 @@
                     } else {
                         amount.textContent = '–';
                     }
+                    // What the number is, as on the trip planner.
+                    amount.appendChild(el('small', '', 'new snow'));
                     li.appendChild(left);
                     li.appendChild(amount);
+                    // The days run under both, across the card.
+                    if (strip) {
+                        li.appendChild(strip);
+                    }
                     list.appendChild(li);
                 });
                 var empty = card.querySelector('[data-pass-best-empty]');
@@ -3331,7 +3366,7 @@
                 }
                 var notes = [];
                 if (myWindow() === 168) {
-                    notes.push("After the third day, snow adds the weather models' outlook (marked ~), and the day ratings are an early look.");
+                    notes.push("After the third day, snow adds the weather models' outlook (marked ~).");
                 } else if (rows.some(function (r) { return r.partial; })) {
                     notes.push("Marked +: NOAA's snow amounts stop before 72 hours there, so that's the total so far.");
                 }
@@ -3340,8 +3375,14 @@
                         ? "Drive times aren't available this far from a town, so this is by miles."
                         : 'Drive times assume no traffic or snow, from OpenStreetMap road data.');
                 }
-                note.textContent = notes.join(' ');
-                note.hidden = !rows.length || !notes.length;
+                note.textContent = '';
+                if (rows.some(function (r) { return r.days && r.days.length; })) {
+                    note.appendChild(ratingKey(myWindow() === 168));
+                }
+                if (notes.length) {
+                    note.appendChild(el('span', 'pass-best__notes', notes.join(' ')));
+                }
+                note.hidden = !rows.length || !note.childNodes.length;
             });
         }
         function render() {

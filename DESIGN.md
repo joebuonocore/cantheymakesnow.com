@@ -102,7 +102,13 @@ A section never changes shape because one resort has less data:
 
 ### "Should I go?" beyond resort pages
 
-The same ratings, in two small forms. **Pills** (`.verdict-pill--sm`, "Sat Good") on cards: the pass card (one per day of its window, up to three; a blacked-out day is a grey "Blacked out" pill) and the home "Your resorts" card (three days, then the first day's reason). **Day-box tags** (`.day-rating`) at the top of a day box: the trip planner, Compare and My resorts. For the pass card's 7-day window, a line instead of pills ("Good days: Sat, Sun") so cards don't grow. Days after the third are an early look, and the card says so under the list.
+The same ratings in three forms:
+
+- **Day bars** (`.rating-bar`, built by `ratingBar()` in site.js or inline in Twig): height and colour both carry the rating (Poor 22%, Fair 46%, Good 72%, Powder 100%, in the `--rate-*-bar` colours chosen for each theme, 3:1 or more on a light cell), paler for the early look (after the third day), and a hatched cell (`.is-hatched`, `li.is-blacked`) when the visitor's passes are blacked out (the dates on hover). Used on the pass card (a cell per day across the card's full width, the same for every window: one, two, three or seven equal cells), the trip planner and My resorts (a bar at the top of each day box, above the snow and hours). The key (`.rating-key`: a miniature of each kind of cell, then its name; `partials/rating-key.htm` or `ratingKey()`) always sits beside them.
+- **Pills** (`.verdict-pill--sm`, "Sat Good") on the home "Your resorts" card: three equal pills (5.4rem), then the first day's reason; the rows share one set of columns (subgrid), and below 1200px the reason goes under the pills.
+- **Rating words** (`.day-rating`) in Compare's 7-day table.
+
+On the pass card each resort reads the same way in every card: name, then state and distance on their own line (never split), then "On [pass]" (muted, with more than one pass), one detail line, then the day bars across the foot of the tile, so a row of tiles lines them up. The number on the right is new snow over the window, labelled "new snow" under it as on the trip planner. Home tiles are at least 17rem wide (two across on a tablet).
 
 The pass card's window switch (24 h · 48 h · 72 h · 7 days) is a `.seg-toggle` first on its location line; the title follows it ("next 7 days").
 

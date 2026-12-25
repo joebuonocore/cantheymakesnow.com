@@ -1,3 +1,6 @@
 description = "What the day boxes on the Trip planner and My resorts show."
 ==
-<p class="day-key">Each box is a day: its <strong>rating</strong> (Should I go?), <strong>new snow</strong> at the base, then <strong>hours</strong> cold enough to make snow at the base or summit. Shaded days have new snow.</p>
+<div class="day-key">
+    <p>Each box is a day: its <strong>rating</strong> as a bar (Should I go?; taller is better), <strong>new snow</strong> at the base, then <strong>hours</strong> cold enough to make snow at the base or summit. Shaded days have new snow.</p>
+    {% partial 'rating-key' %}
+</div>

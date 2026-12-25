@@ -965,6 +965,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .trip-results__days { max-width: 24rem; }
 .day-key { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
 .day-key strong { color: var(--bs-body-color); }
+.day-key p { margin: 0 0 0.4rem; }
 .my-resorts .day-key { margin-bottom: 1.25rem; }
 .my-resorts:not(:has(.my-resorts__group:not([hidden]))) .day-key { display: none; }
 .snow-board__amount { padding-left: 0.75rem; text-align: right; }
@@ -995,13 +996,13 @@ html.ios-app { scroll-padding-top: 60px; }
 .state-table__note { margin: -0.2rem 0 0.6rem; font-size: 0.8rem; color: var(--text-muted); }
 .top-list { list-style: none; padding: 0; margin: 0 0 1rem; counter-reset: rank; }
 .top-list:last-child { margin-bottom: 0; }
-.top-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--chart-grid); counter-increment: rank; }
-.top-list li:last-child, .snow-board__list li.snow-board__row:last-child { border-bottom: 0; }
+.top-list > li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--chart-grid); counter-increment: rank; }
+.top-list > li:last-child, .snow-board__list li.snow-board__row:last-child { border-bottom: 0; }
 /* The whole row opens the resort. */
-.top-list li, .snow-board__row { position: relative; }
+.top-list > li, .snow-board__row { position: relative; }
 :is(.top-list, .snow-board__list) a::after { content: ""; position: absolute; inset: 0; }
-.top-list li > span { padding-left: 1.6rem; }
-.top-list li > span::before { content: counter(rank) "."; position: absolute; left: 0; line-height: 1.9; color: var(--text-muted); font-size: 0.8rem; }
+.top-list > li > span { padding-left: 1.6rem; }
+.top-list > li > span::before { content: counter(rank) "."; position: absolute; left: 0; line-height: 1.9; color: var(--text-muted); font-size: 0.8rem; }
 .top-list__state { color: var(--text-muted); font-size: 0.8rem; }
 .top-list__detail, .snow-board__detail { text-wrap: balance; }
 .search .form-control { text-overflow: ellipsis; }
@@ -1747,7 +1748,9 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-best__hide { margin-left: auto; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
 .pass-best__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.5rem; }
 .pass-best__head .section-title { margin: 0; }
-.pass-best__blacked { color: var(--answer-no); font-weight: 600; }
+/* The number is new snow over the window; its label sits under it, as on the trip planner. */
+.pass-best__amount { text-align: right; }
+.pass-best__amount small { display: block; margin-top: -0.1rem; font-size: 0.72rem; font-weight: 400; color: var(--text-muted); }
 .pass-best__empty { margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--text-muted); }
 /* Where from and how far (site.js), or the form to set it. */
 .pass-best__near { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.4rem; margin: 0 0 0.85rem; font-size: 0.85rem; color: var(--text-muted); }
@@ -1758,7 +1761,42 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-best__window { margin-right: 0.6rem; }
 .pass-best__window button { padding: 0.15rem 0.55rem; font-size: 0.8rem; }
 /* A resort's days in the window: "Sat Good" pills, or the week's good days. */
-.pass-best__days { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.35rem; font-size: 0.8rem; color: var(--text-muted); }
+/* "Should I go?" as a bar: height and colour both carry the rating (taller is a better day), so
+   it's never colour alone. Used on the pass card, the trip planner and My resorts, with the key
+   (.rating-key) beside them. The bar needs a parent with a set height. */
+.rating-bar { display: block; height: 22%; border-radius: 3px; background: var(--rate-poor-bar); }
+.rating-bar[data-rating="fair"] { height: 46%; background: var(--rate-fair-bar); }
+.rating-bar[data-rating="good"] { height: 72%; background: var(--rate-good-bar); }
+.rating-bar[data-rating="powder"] { height: 100%; background: var(--rate-powder-bar); }
+.rating-bar.is-early { opacity: 0.55; }
+.is-hatched { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px); }
+/* The key: a miniature of each kind of day cell, then its name. */
+.rating-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: 0.78rem; color: var(--text-muted); }
+.rating-key li { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.rating-key__cell { display: flex; align-items: flex-end; width: 0.9rem; height: 1.1rem; padding: 2px; border-radius: 3px; background: var(--tile); }
+.rating-key__cell .rating-bar { width: 100%; border-radius: 1.5px; }
+.rating-key__cell.is-hatched { background-size: auto; background-image: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--chart-grid) 90%, transparent) 3px 6px); }
+
+/* The pass card's days, across the foot of each resort: a bar a day, the same for every window
+   (one, two, three or seven equal cells). In a list (phones, the forecast pages) they sit under
+   the text, up to 24rem wide. */
+.pass-best .top-list > li { flex-wrap: wrap; }
+.pass-best__strip { flex: 0 0 100%; margin-top: 0.5rem; padding-left: 1.6rem; max-width: calc(24rem + 1.6rem); }
+.pass-best__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; list-style: none; margin-bottom: 0; }
+.pass-best__week li { display: grid; grid-template-rows: 2.8rem auto; row-gap: 0.25rem; padding: 0.35rem 0.3rem 0.3rem; border-radius: 6px; background: var(--tile); text-align: center; }
+.pass-best__week li.is-hatched { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px); }
+.pass-best__week .rating-bar { align-self: end; }
+.pass-best__wd { font-size: 0.68rem; line-height: 1.2; color: var(--text-muted); }
+/* Under the cards: the key, then the notes, then the link. */
+.pass-best__note .rating-key { margin-bottom: 0.45rem; }
+.pass-best__notes { display: block; font-size: 0.78rem; }
+/* Trip planner and My resorts: the rating as a bar at the top of each day box. */
+.day-bar { display: flex; align-items: flex-end; height: 1.6rem; margin: 0.1rem 0.4rem 0.15rem; }
+.day-bar .rating-bar { width: 100%; }
+/* The resort's state and distance, on their own line under its name. */
+.pass-best__where.pass-best__where { display: block; margin-top: 0.1rem; }
+/* The resort's column fills the card, so its day boxes are the same width in every card. */
+.pass-best .top-list > li > span:first-child { flex: 1 1 auto; min-width: 0; }
 .pass-best__note { margin: 0 0 0.75rem; font-size: 0.8rem; color: var(--text-muted); }
 .pass-best__link { padding: 0; border: 0; background: none; color: var(--bs-link-color); font-size: inherit; text-decoration: underline; cursor: pointer; }
 .pass-best__place { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; width: 100%; }
@@ -1769,10 +1807,15 @@ html.ios-app { scroll-padding-top: 60px; }
 .section-title .pass-best__name { color: inherit; font-weight: inherit; }
 /* Home: the card spans the page, so its resorts sit side by side as tiles. */
 @media (min-width: 768px) {
-    .home .pass-best .top-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; }
-    .home .pass-best .top-list li { align-items: flex-start; margin: 0; padding: 0.75rem 0.9rem; border: 0; border-radius: var(--radius-sm); background: var(--tile); }
-    .home .pass-best .top-list li > span::before { left: 0.9rem; }
-    .home .pass-best .top-list li strong { line-height: 1.5; }
+    .home .pass-best .top-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.75rem; }
+    .home .pass-best .top-list > li { align-items: flex-start; margin: 0; padding: 0.75rem 0.9rem; border: 0; border-radius: var(--radius-sm); background: var(--tile); }
+    .home .pass-best .top-list > li > span::before { left: 0.9rem; }
+    .home .pass-best .top-list > li > strong { line-height: 1.5; }
+    /* In a tile: the days across its whole width, at its foot (so a row of tiles lines them up),
+       a step darker than the tile. */
+    .home .pass-best .top-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: 0.75rem; align-items: start; }
+    .home .pass-best .pass-best__strip { grid-column: 1 / -1; align-self: end; max-width: none; margin-top: 0.75rem; padding-left: 0; }
+    .home .pass-best .pass-best__week li:not(.is-hatched) { background: var(--surface); }
 }
 
 /* --- Season strips (Nov–Apr, blackout days shaded) and the pass page's date picker --- */
@@ -1927,7 +1970,8 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-line--off { color: var(--text-muted); }
 .pass-mine__strip-item { display: block; }
 .pass-mine__strip-name { display: block; margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted); }
-.pass-best__on { display: block; font-weight: 600; color: var(--bs-body-color); }
+/* Which of the visitor's passes gets them in: quieter than the resort's name. */
+.pass-best__on { display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
 .trip-results__pass { color: var(--bs-body-color); font-weight: 600; }
 /* "Yours" on the visitor's own products (/passes). */
 .pass-yours { display: inline-block; margin-left: 0.45rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: color-mix(in srgb, var(--answer-yes) 24%, var(--tile)); color: var(--bs-body-color); font-size: 0.7rem; font-weight: 600; vertical-align: 0.1em; }
@@ -2286,12 +2330,15 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
     --rate-good-bg: #dcefe0; --rate-good-ink: #175f2a;
     --rate-fair-bg: #f6e7bf; --rate-fair-ink: #6e4a00;
     --rate-poor-bg: #f7dad6; --rate-poor-ink: #8a2a20;
+    /* Day bars (.rating-bar): strong enough to read on a light cell (3:1 or more), in each rating's hue. */
+    --rate-powder-bar: var(--brand); --rate-good-bar: #2f8a4a; --rate-fair-bar: #a87b00; --rate-poor-bar: #c2463a;
 }
 :root[data-bs-theme="dark"] {
     --rate-powder-bg: #5b9be6; --rate-powder-ink: #0d1b2c;
     --rate-good-bg: #1f3a27; --rate-good-ink: #9fd8ac;
     --rate-fair-bg: #3d3216; --rate-fair-ink: #f0cf7a;
     --rate-poor-bg: #42221f; --rate-poor-ink: #f2aca3;
+    --rate-powder-bar: #5b9be6; --rate-good-bar: #9fd8ac; --rate-fair-bar: #f0cf7a; --rate-poor-bar: #f2aca3;
 }
 .verdict { background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.25rem 1.2rem; width: 100%; }
 .verdict__today { display: flex; flex-wrap: wrap; gap: 0.35rem 1.6rem; margin: 0 0 0.9rem; font-size: 0.85rem; }
@@ -2318,25 +2365,33 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .outlook__note > span + span::before { content: " · "; }
 /* Your resorts (home page): name, today's rating with its first reason, then the answer and new snow. */
 .verdict-pill--sm { padding: 0.1rem 0.55rem; font-size: 0.78rem; flex: none; }
-.verdict-pill[data-rating="blacked"] { background: var(--tile); color: var(--text-muted); }
 /* A day's rating inside a day box (trip planner, compare, My resorts): the pill colours, small. */
 .day-rating { display: block; width: fit-content; margin: 0.1rem auto 0.15rem; padding: 0 0.35rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; line-height: 1.5; background: var(--rate-good-bg); color: var(--rate-good-ink); }
 .day-rating[data-rating="powder"] { background: var(--rate-powder-bg); color: var(--rate-powder-ink); }
 .day-rating[data-rating="fair"] { background: var(--rate-fair-bg); color: var(--rate-fair-ink); }
 .day-rating[data-rating="poor"] { background: var(--rate-poor-bg); color: var(--rate-poor-ink); }
 .day-rating--start { margin: 0 0 0.2rem; }
-.my-home__list { list-style: none; margin: 0 0 0.75rem; padding: 0; }
-.my-home__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: 0.4rem 1rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--chart-grid); font-size: 0.9rem; }
+/* One set of columns for every row (subgrid), so the ratings and the facts line up down the list. */
+.my-home__list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; column-gap: 1rem; list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.my-home__row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 0.4rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--chart-grid); font-size: 0.9rem; }
 .my-home__row:last-child { border-bottom: 0; }
 .my-home__name a { font-weight: 600; }
-.my-home__verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.35rem; min-width: 0; }
-.my-home__verdict .my-home__why { margin-left: 0.2rem; }
+/* Three equal day pills, then the first day's reason, so each column lines up row to row. */
+.my-home__verdict { display: grid; grid-template-columns: repeat(3, 5.4rem) minmax(0, 1fr); align-items: center; gap: 0.3rem 0.35rem; min-width: 0; }
+.my-home__verdict .verdict-pill--sm { justify-self: stretch; text-align: center; }
+.my-home__verdict .my-home__why { grid-column: 4; margin-left: 0.3rem; }
+.my-home__verdict .my-home__why--only { grid-column: 1 / -1; margin-left: 0; }
+/* Narrower screens: the reason goes under the pills, so it isn't squeezed beside them. */
+@media (max-width: 1199.98px) {
+    .my-home__verdict .my-home__why { grid-column: 1 / -1; margin-left: 0; }
+}
 .my-home__why { color: var(--text-muted); font-size: 0.85rem; text-wrap: pretty; }
 .my-home__day { color: var(--bs-body-color); }
 .my-home__facts { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
-    .my-home__row { grid-template-columns: minmax(0, 1fr) auto; }
+    .my-home__list { grid-template-columns: minmax(0, 1fr) auto; }
     .my-home__verdict { grid-column: 1 / -1; grid-row: 2; }
+    .my-home__verdict .my-home__why { grid-column: 1 / -1; margin-left: 0; }
 }
 /* Good-day alerts: the tick box, then the days of the week as small toggles (Sat and Sun picked by default). */
 .alerts-good { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }

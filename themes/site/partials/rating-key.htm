@@ -1,0 +1,7 @@
+description = "The key to the \"Should I go?\" day bars (.rating-bar): a miniature of each kind of day cell, then its name. site.js builds the same key for the pass card (ratingKey)."
+==
+<ul class="rating-key" aria-label="Key to the day bars">
+    {% for key, name in { powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor', early: 'Early look', blacked: 'Blacked out' } %}
+        <li><span class="rating-key__cell{{ key == 'blacked' ? ' is-hatched' }}" aria-hidden="true">{% if key != 'blacked' %}<span class="rating-bar{{ key == 'early' ? ' is-early' }}" data-rating="{{ key == 'early' ? 'good' : key }}"></span>{% endif %}</span>{{ name }}</li>
+    {% endfor %}
+</ul>
