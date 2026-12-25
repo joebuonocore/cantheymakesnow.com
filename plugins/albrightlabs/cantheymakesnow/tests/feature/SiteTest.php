@@ -1150,6 +1150,11 @@ class SiteTest extends PluginTestCase
         $this->assertGreaterThanOrEqual(41, $times['test-peak']);
         $this->assertLessThanOrEqual(44, $times['test-peak']);
         $this->assertNull(\AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug(40.0, -100.0));
+        // For sorting saved resorts: drive minutes by slug, and each resort's place in its widget data.
+        $this->assertSame(['test-peak', 'test-ridge'], array_keys($this->getJson('/data/drive.json?lat=44.26&lon=-72.58')->assertStatus(200)->json('minutes')));
+        $this->assertNull($this->getJson('/data/drive.json?lat=40.0&lon=-100.0')->json('minutes'));
+        $this->getJson('/data/drive.json?lat=nope&lon=1')->assertStatus(422);
+        $this->getJson('/embed/test-peak.json')->assertJsonFragment(['slug' => 'test-peak', 'lat' => 44.53, 'lon' => -72.78]);
         $this->assertSame('2 h 40 min', \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::label(160));
 
         \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[

@@ -23,6 +23,11 @@ class Embed
         $hours = $resort['smHours'] ?? null;
 
         return [
+            'slug' => $resort['slug'] ?? null,
+            // Where it is, for sorting saved resorts by distance.
+            'lat' => isset($resort['lat']) ? round((float) $resort['lat'], 3) : null,
+            'lon' => isset($resort['lon']) ? round((float) $resort['lon'], 3) : null,
+            'snow48In' => $fresh && $snow !== null ? (float) $snow : null,
             'name' => $resort['name'],
             'state' => $resort['state'],
             'url' => $resort['url'],

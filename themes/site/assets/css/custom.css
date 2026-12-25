@@ -1781,6 +1781,10 @@ html.ios-app { scroll-padding-top: 60px; }
    (one, two, three or seven equal cells). In a list (phones, the forecast pages) they sit under
    the text, up to 24rem wide. */
 .pass-best .top-list > li { flex-wrap: wrap; }
+.pass-best .top-list > li[hidden] { display: none; }
+/* "View more" / "View less": a quiet full-width button under the tiles. */
+.pass-best__more { display: block; width: 100%; margin: 0.6rem 0 0.75rem; padding: 0.45rem 0.75rem; border: 0; border-radius: var(--radius-sm); background: var(--tile); color: var(--bs-link-color); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.pass-best__more:hover { background: color-mix(in srgb, var(--tile) 80%, var(--bs-link-color)); }
 .pass-best__strip { flex: 0 0 100%; margin-top: 0.5rem; padding-left: 1.6rem; max-width: calc(24rem + 1.6rem); }
 .pass-best__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; list-style: none; margin-bottom: 0; }
 .pass-best__week li { display: grid; grid-template-rows: 2.8rem auto; row-gap: 0.25rem; padding: 0.35rem 0.3rem 0.3rem; border-radius: 6px; background: var(--tile); text-align: center; }
@@ -2372,6 +2376,13 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .day-rating[data-rating="poor"] { background: var(--rate-poor-bg); color: var(--rate-poor-ink); }
 .day-rating--start { margin: 0 0 0.2rem; }
 /* One set of columns for every row (subgrid), so the ratings and the facts line up down the list. */
+/* Saved resorts' heads: the title, then "Sort by" on the right (it wraps under on phones). */
+.my-home__head, .my-resorts__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; }
+.my-home__head .section-title, .my-resorts__head .section-title { margin: 0; }
+.my-home__head { margin-bottom: 0.5rem; }
+.my-resorts__head { margin-bottom: 0.6rem; }
+.resort-sort { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
+.resort-sort .form-select { width: auto; padding-top: 0.2rem; padding-bottom: 0.2rem; font-size: 0.85rem; }
 .my-home__list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; column-gap: 1rem; list-style: none; margin: 0 0 0.75rem; padding: 0; }
 .my-home__row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 0.4rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--chart-grid); font-size: 0.9rem; }
 .my-home__row:last-child { border-bottom: 0; }

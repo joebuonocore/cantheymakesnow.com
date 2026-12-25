@@ -2340,6 +2340,121 @@
         }
     }
 
+    // ---- Sorting saved resorts (home "Your resorts" and My resorts) ---------------------
+    // One choice for both places, kept in this browser (ctms.resortSort). Rows are each
+    // resort's /embed/{slug}.json, with _order (where it was saved).
+
+    var RESORT_SORTS = [['saved', 'Your order'], ['best', 'Best conditions'], ['near', 'Nearest'], ['snow', 'Most new snow'], ['az', 'A to Z']];
+
+    function resortSort() {
+        var s = store.get('ctms.resortSort', 'saved');
+        if (s === 'near' && !myNear()) {
+            return 'saved';
+        }
+        return RESORT_SORTS.some(function (x) { return x[0] === s; }) ? s : 'saved';
+    }
+
+    // Drive minutes by slug from the saved starting point, when it's in hours (else null).
+    var driveCache = null;
+    function driveMinutes() {
+        var near = myNear();
+        if (!near || myUnit() !== 'h') {
+            return Promise.resolve(null);
+        }
+        var key = near.lat.toFixed(2) + ',' + near.lon.toFixed(2);
+        if (!driveCache || driveCache.key !== key) {
+            driveCache = { key: key, promise: fetch('/data/drive.json?lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2))
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (d) { return d && d.minutes ? d.minutes : null; })
+                .catch(function () { return null; }) };
+        }
+        return driveCache.promise;
+    }
+
+    // How far a resort is from the starting point: drive minutes (hours mode, within 6 hours) or miles.
+    function resortDistance(d, drive) {
+        var near = myNear();
+        if (!near || d.lat === null || d.lat === undefined) {
+            return null;
+        }
+        if (drive && typeof drive[d.slug] === 'number') {
+            return { minutes: drive[d.slug], sort: drive[d.slug] };
+        }
+        var miles = Math.round(milesBetween(near.lat, near.lon, d.lat, d.lon));
+        return { miles: miles, sort: drive ? 100000 + miles : miles };
+    }
+    function distanceLabel(dist) {
+        if (!dist) {
+            return '';
+        }
+        return (typeof dist.minutes === 'number' ? driveText(dist.minutes) + ' drive' : distanceText(dist.miles)).replace(/ /g, '\u00a0');
+    }
+    function milesBetween(lat1, lon1, lat2, lon2) {
+        var rad = Math.PI / 180;
+        var a = Math.pow(Math.sin((lat2 - lat1) * rad / 2), 2) + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.pow(Math.sin((lon2 - lon1) * rad / 2), 2);
+        return 3958.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // The next three days' "Should I go?" scores added up (-1 without a rating).
+    function conditionScore(d) {
+        var days = d.verdict && d.verdict.days ? d.verdict.days.slice(0, 3) : [];
+        return days.length ? days.reduce(function (sum, day) { return sum + (day.score || 0); }, 0) : -1;
+    }
+
+    function sortResorts(rows, mode, drive) {
+        var byName = function (a, b) { return a.name.localeCompare(b.name); };
+        var sorted = rows.slice();
+        sorted.sort(function (a, b) {
+            if (mode === 'best') {
+                return (conditionScore(b) - conditionScore(a)) || ((b.snow48In || 0) - (a.snow48In || 0)) || byName(a, b);
+            }
+            if (mode === 'snow') {
+                return ((b.snow48In || 0) - (a.snow48In || 0)) || (conditionScore(b) - conditionScore(a)) || byName(a, b);
+            }
+            if (mode === 'near') {
+                var da = resortDistance(a, drive), db = resortDistance(b, drive);
+                return ((da ? da.sort : Infinity) - (db ? db.sort : Infinity)) || byName(a, b);
+            }
+            if (mode === 'az') {
+                return byName(a, b);
+            }
+            return a._order - b._order;
+        });
+        return sorted;
+    }
+
+    // The menu: "Sort by [Your order]". Nearest only once a starting point is set.
+    function sortMenu(onChange) {
+        var label = document.createElement('label');
+        label.className = 'resort-sort';
+        label.appendChild(document.createTextNode('Sort by '));
+        var select = document.createElement('select');
+        select.className = 'form-select form-select-sm';
+        function options() {
+            select.textContent = '';
+            RESORT_SORTS.forEach(function (s) {
+                if (s[0] === 'near' && !myNear()) {
+                    return;
+                }
+                var option = document.createElement('option');
+                option.value = s[0];
+                option.textContent = s[1];
+                select.appendChild(option);
+            });
+            select.value = resortSort();
+        }
+        options();
+        // Setting or clearing a starting point adds or removes Nearest.
+        document.addEventListener('ctms:near', options);
+        select.addEventListener('change', function () {
+            store.set('ctms.resortSort', select.value);
+            track('resort_sort', { sort: select.value });
+            onChange(select.value);
+        });
+        label.appendChild(select);
+        return label;
+    }
+
     // ---- Your resorts (home page) ------------------------------------------------------
     // A visitor with saved resorts sees them first: today's "Should I go?" rating and its
     // first reason, new snow in the next 48 hours and the snowmaking answer now.
@@ -2349,10 +2464,12 @@
             return;
         }
         var list = card.querySelector('[data-my-home-list]');
+        // Every saved resort (up to MAX_FAVORITES), sorted, then the top SHOWN.
+        var SHOWN = 6;
         var slugs = store.get('ctms.favorites', []).map(function (f) {
             var match = /[?&]resort=([a-z0-9-]+)/.exec(f.search || '');
             return match ? match[1] : null;
-        }).filter(Boolean).slice(0, 6);
+        }).filter(Boolean).slice(0, MAX_FAVORITES);
         if (!slugs.length) {
             return;
         }
@@ -2367,18 +2484,36 @@
         }
         Promise.all(slugs.map(function (slug) {
             return fetch('/embed/' + slug + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-        })).then(function (rows) {
-            rows = rows.filter(Boolean);
+        })).then(function (fetched) {
+            var rows = fetched.map(function (d, i) { return d ? Object.assign(d, { _order: i }) : null; }).filter(Boolean);
             if (!rows.length) {
                 return;
             }
+            // The head: the title, then "Sort by" (with more than one resort).
+            var title = card.querySelector('.section-title');
+            if (rows.length > 1 && !card.querySelector('.resort-sort')) {
+                var head = el('div', 'my-home__head');
+                title.parentNode.insertBefore(head, title);
+                head.appendChild(title);
+                head.appendChild(sortMenu(function () { render(); }));
+            }
+            function render() {
+                driveMinutes().then(function (drive) { draw(sortResorts(rows, resortSort(), drive).slice(0, SHOWN), drive); });
+            }
+            render();
+            document.addEventListener('ctms:near', render);
+            document.addEventListener('ctms:units', render);
+        });
+        function draw(rows, drive) {
+            list.textContent = '';
             rows.forEach(function (d) {
                 var li = el('li', 'my-home__row');
                 var name = el('span', 'my-home__name');
                 var link = el('a', '', d.name);
                 link.href = d.url;
                 name.appendChild(link);
-                name.appendChild(el('span', 'top-list__state', ' ' + d.state));
+                var dist = distanceLabel(resortDistance(d, drive));
+                name.appendChild(el('span', 'top-list__state', ' ' + d.state + (dist ? '\u00a0·\u00a0' + dist : '')));
                 li.appendChild(name);
 
                 var verdict = el('span', 'my-home__verdict');
@@ -2416,7 +2551,7 @@
                 list.appendChild(li);
             });
             card.hidden = false;
-        });
+        }
     }
 
     // ---- My resorts (/my-resorts) -------------------------------------------------------
@@ -2447,10 +2582,22 @@
             return appendUnits(el('span'), value.f, value.c);
         }
 
+        function fetchResort(slug) {
+            return fetch('/embed/' + slug + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }
+        // A card from a resort's data (the saved ones, sorted) or fetched (the recent ones).
         function card(slug, removable, container) {
             var article = el('article', 'my-card');
             container.appendChild(article);
-            fetch('/embed/' + slug + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+            Promise.all([fetchResort(slug), driveMinutes()]).then(function (got) { fill(article, slug, removable, got[0], got[1]); });
+        }
+        function cardFrom(d, removable, container, drive) {
+            var article = el('article', 'my-card');
+            container.appendChild(article);
+            fill(article, d.slug, removable, d, drive);
+        }
+        function fill(article, slug, removable, d, drive) {
+            (function () {
                 if (!d) {
                     article.remove();
                     return;
@@ -2459,7 +2606,8 @@
                 var link = el('a', '', d.name);
                 link.href = d.url;
                 title.appendChild(link);
-                title.appendChild(el('span', 'top-list__state', ' ' + d.state));
+                var dist = distanceLabel(resortDistance(d, drive));
+                title.appendChild(el('span', 'top-list__state', ' ' + d.state + (dist ? '\u00a0·\u00a0' + dist : '')));
                 article.appendChild(title);
 
                 var answer = el('p', 'my-card__answer');
@@ -2517,14 +2665,36 @@
                     });
                     article.appendChild(remove);
                 }
-            }).catch(function () { article.remove(); });
+            })();
         }
 
-        [['saved', saved, true], ['recent', recent, false]].forEach(function (group) {
-            var section = root.querySelector('[data-group="' + group[0] + '"]');
-            section.hidden = !group[1].length;
-            group[1].forEach(function (slug) { card(slug, group[2], section.querySelector('.my-resorts__cards')); });
-        });
+        // Saved: all of them first, then in the chosen order (the same sort as the home card).
+        var savedSection = root.querySelector('[data-group="saved"]');
+        savedSection.hidden = !saved.length;
+        if (saved.length) {
+            var savedCards = savedSection.querySelector('.my-resorts__cards');
+            Promise.all(saved.map(fetchResort)).then(function (fetched) {
+                var rows = fetched.map(function (d, i) { return d ? Object.assign(d, { _order: i }) : null; }).filter(Boolean);
+                function render() {
+                    driveMinutes().then(function (drive) {
+                        savedCards.textContent = '';
+                        sortResorts(rows, resortSort(), drive).forEach(function (d) { cardFrom(d, true, savedCards, drive); });
+                    });
+                }
+                if (rows.length > 1) {
+                    var heading = savedSection.querySelector('.section-title');
+                    var head = el('div', 'my-resorts__head');
+                    heading.parentNode.insertBefore(head, heading);
+                    head.appendChild(heading);
+                    head.appendChild(sortMenu(render));
+                }
+                render();
+                document.addEventListener('ctms:units', render);
+            });
+        }
+        var recentSection = root.querySelector('[data-group="recent"]');
+        recentSection.hidden = !recent.length;
+        recent.forEach(function (slug) { card(slug, false, recentSection.querySelector('.my-resorts__cards')); });
         root.querySelector('.my-resorts__empty').hidden = !!(saved.length || recent.length);
         var all = saved.concat(recent).slice(0, 4);
         if (all.length > 1) {
@@ -3021,6 +3191,50 @@
         }
         var requests = {};
         var editing = false;
+        // Up to SHOW_MAX resorts; one row of tiles shows (three in a list) until "View more".
+        var SHOW_MAX = 12;
+        var expanded = false;
+        // How many show folded: the tiles in one row of the grid, or three in a list.
+        function foldedCount(list) {
+            var style = getComputedStyle(list);
+            return style.display === 'grid' ? Math.max(1, style.gridTemplateColumns.split(' ').filter(Boolean).length) : 3;
+        }
+        function applyMore(card) {
+            var list = card.querySelector('[data-pass-best-list]');
+            var items = Array.prototype.slice.call(list.children);
+            var n = foldedCount(list);
+            var more = card.querySelector('.pass-best__more');
+            if (!more) {
+                more = el('button', 'pass-best__more');
+                more.type = 'button';
+                list.id = list.id || 'passBestList';
+                more.setAttribute('aria-controls', list.id);
+                list.insertAdjacentElement('afterend', more);
+            }
+            items.forEach(function (li, i) { li.hidden = !expanded && i >= n; });
+            more.hidden = items.length <= n;
+            more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            more.textContent = expanded ? 'View less' : 'View more (' + (items.length - n) + ')';
+        }
+        document.addEventListener('click', function (event) {
+            var button = event.target.closest && event.target.closest('.pass-best__more');
+            if (!button) {
+                return;
+            }
+            expanded = !expanded;
+            track('pass_best_more', { expanded: expanded ? 1 : 0 });
+            cards.forEach(applyMore);
+            // Folding up: keep the card in view.
+            if (!expanded) {
+                button.closest('.pass-best').scrollIntoView({ block: 'nearest' });
+            }
+        });
+        // The tiles in a row change with the width.
+        var resizeTimer = null;
+        window.addEventListener('resize', function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () { cards.forEach(applyMore); }, 150);
+        });
         // The window, in hours (168: the next 7 days), kept in this browser.
         var WINDOWS = [[24, '24 h', 'next 24 hours'], [48, '48 h', 'next 48 hours'], [72, '72 h', 'next 72 hours'], [168, '7 days', 'next 7 days']];
         function myWindow() {
@@ -3277,7 +3491,7 @@
         }
         function fill(data) {
             var c = country();
-            var rows = data && data.rows ? data.rows.filter(function (r) { return !c || r.country === c; }).slice(0, 5) : [];
+            var rows = data && data.rows ? data.rows.filter(function (r) { return !c || r.country === c; }).slice(0, SHOW_MAX) : [];
             var near = myNear();
             var radius = myRadius();
             var word = myPasses().length > 1 ? 'passes' : 'pass';
@@ -3383,6 +3597,7 @@
                     note.appendChild(el('span', 'pass-best__notes', notes.join(' ')));
                 }
                 note.hidden = !rows.length || !note.childNodes.length;
+                applyMore(card);
             });
         }
         function render() {

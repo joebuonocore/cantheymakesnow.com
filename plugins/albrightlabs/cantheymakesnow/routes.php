@@ -153,8 +153,8 @@ Route::get('passes/best.json', function () {
         $driveUnavailable = $minutes === null;
     }
     $out = $near
-        ? \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data, round((float) $lat, 2), round((float) $lon, 2), $minutes === null ? $radius : 0, 15, $window, $minutes, $hours * 60)
-        : \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data, null, null, 0, 15, $window);
+        ? \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data, round((float) $lat, 2), round((float) $lon, 2), $minutes === null ? $radius : 0, 20, $window, $minutes, $hours * 60)
+        : \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data, null, null, 0, 20, $window);
     if ($driveUnavailable) {
         $out['driveUnavailable'] = true;
     }
@@ -180,6 +180,18 @@ Route::post('data/place.json', function () {
     }
     $place = \AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver::resolve($q, $coords ? (float) $lat : null, $coords ? (float) $lon : null);
     return response()->json($place, isset($place['error']) ? 422 : 200, $headers);
+});
+
+// Drive minutes from a visitor's point (rounded) to each resort within 6 hours, by slug
+// (DriveTimes): for sorting saved resorts by drive time. {minutes: null} far from any area.
+Route::get('data/drive.json', function () {
+    $lat = request()->query('lat');
+    $lon = request()->query('lon');
+    if (!is_numeric($lat) || !is_numeric($lon) || abs((float) $lat) > 90 || abs((float) $lon) > 180) {
+        return response()->json(['error' => 'bad_point'], 422);
+    }
+    $minutes = \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug((float) $lat, (float) $lon);
+    return response()->json(['minutes' => $minutes], 200, ['Cache-Control' => 'private, max-age=3600']);
 });
 
 // A resort's runs and lifts for the terrain map (OpenSkiMap; © OpenStreetMap contributors, ODbL).
@@ -216,6 +228,9 @@ Route::get('embed/{slug}.json', function ($slug) {
         return response()->json(['error' => 'not_found'], 404, $headers);
     }
     return response()->json(Embed::data([
+        'slug' => $resort->slug,
+        'lat' => (float) $resort->lat,
+        'lon' => (float) $resort->lon,
         'name' => $resort->name,
         'state' => $resort->state,
         'url' => $resort->url,
