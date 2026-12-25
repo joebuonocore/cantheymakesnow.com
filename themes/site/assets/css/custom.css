@@ -2355,8 +2355,19 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .verdict__today div { display: flex; align-items: baseline; gap: 0.45rem; }
 .verdict__today dt { font-weight: 400; color: var(--text-muted); }
 .verdict__today dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.verdict__days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; }
-.verdict-day { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.85rem 0.95rem 0.95rem; border-radius: var(--radius-sm); background: var(--tile); }
+.verdict__days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); grid-auto-rows: auto; gap: 0.6rem; }
+/* The three tiles share one set of rows (subgrid), so each part sits at the same height in
+   every tile whatever the number of reasons: when, rating, reasons, crowds, hour strip, night,
+   pass. Rows have no gap of their own (an empty row then takes no space); parts carry their
+   spacing as margins. */
+.verdict-day { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding: 0.85rem 0.95rem 0.95rem; border-radius: var(--radius-sm); background: var(--tile); }
+.verdict-day > .verdict-day__when { grid-row: 1; }
+.verdict-day > .verdict-pill { grid-row: 2; margin-top: 0.5rem; justify-self: start; }
+.verdict-day > .verdict-day__why { grid-row: 3; margin-top: 0.55rem; align-self: start; }
+.verdict-day > .verdict-day__crowds { grid-row: 4; margin-top: 0.55rem; align-self: end; }
+.verdict-day > .hour-strip { grid-row: 5; margin-top: 0.75rem; align-self: end; }
+.verdict-day > .verdict-day__night { grid-row: 6; margin-top: 0.65rem; align-self: start; }
+.verdict-day > .verdict-day__pass { grid-row: 7; margin-top: 0.6rem; align-self: end; }
 .verdict-day__when { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
 .verdict-day__when strong { color: var(--bs-body-color); font-size: 1rem; margin-right: 0.25rem; }
 .verdict-pill { align-self: flex-start; margin: 0; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 1rem; font-weight: 700; line-height: 1.35;
@@ -2367,7 +2378,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .verdict-day__why { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.85rem; line-height: 1.35; }
 .verdict-day__why li { position: relative; padding-left: 0.85rem; text-wrap: pretty; }
 .verdict-day__why li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); }
-.verdict-day__pass { margin: auto 0 0; padding-top: 0.45rem; border-top: 1px solid var(--chart-grid); font-size: 0.82rem; font-weight: 600; }
+.verdict-day__pass { padding-top: 0.45rem; border-top: 1px solid var(--chart-grid); font-size: 0.82rem; font-weight: 600; }
 .verdict-day.is-blacked-out .verdict-day__pass { color: var(--rate-poor-ink); }
 .verdict__note { margin: 0.8rem 0 0; font-size: 0.78rem; color: var(--text-muted); text-wrap: pretty; }
 /* The best day in a line, above the facts. */
@@ -2394,10 +2405,11 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .verdict__later-title { margin: 0 0 0.45rem; font-size: 0.9rem; font-weight: 600; }
 .verdict__later-title span { font-weight: 400; color: var(--text-muted); }
 .verdict__later-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
-.verdict__later-days li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-items: stretch; column-gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: var(--radius-sm); background: var(--tile); font-size: 0.82rem; line-height: 1.3; }
+.verdict__later-days li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); align-items: center; column-gap: 0.7rem; padding: 0.6rem 0.75rem; border-radius: var(--radius-sm); background: var(--tile); font-size: 0.82rem; line-height: 1.3; }
 .verdict__later-days li.is-hatched { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px), var(--tile); }
-.verdict__later-bar { display: flex; align-items: flex-end; min-height: 2.4rem; }
-.verdict__later-bar .rating-bar { width: 100%; }
+/* A small cell like the pass card's: the bar stands in its own track at its rating's height. */
+.verdict__later-bar { display: flex; align-items: flex-end; height: 2.3rem; padding: 3px; border-radius: 4px; background: var(--surface); }
+.verdict__later-bar .rating-bar { width: 100%; border-radius: 2px; }
 .verdict__later-text strong { margin-right: 0.2rem; }
 .verdict__later-why { display: block; color: var(--text-muted); font-size: 0.78rem; text-wrap: pretty; }
 .verdict__key { display: flex; flex-wrap: wrap; gap: 0.3rem 0.95rem; margin: 0.85rem 0 0; padding: 0; list-style: none; font-size: 0.74rem; color: var(--text-muted); }

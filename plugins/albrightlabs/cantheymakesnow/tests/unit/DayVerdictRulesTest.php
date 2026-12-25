@@ -129,6 +129,9 @@ class DayVerdictRulesTest extends TestCase
         $this->assertSame(['8″ of new snow overnight', 'Only 10 of 80 trails open'], array_slice($this->texts($v['days'][1]), 0, 2));
         $open = DayVerdict::build($this->input($this->morning(), $snowy, ['trails' => ['open' => 60, 'total' => 80]]));
         $this->assertSame('powder', $open['days'][1]['rating']);
+        // Without a powder day to stop, the trails aren't a reason.
+        $calm = DayVerdict::build($this->input($this->morning(), fn () => [], ['trails' => ['open' => 10, 'total' => 80]]));
+        $this->assertNotContains('terrain', array_column($calm['days'][1]['reasons'], 'kind'));
     }
 
     public function testHolidayCrowdsAreANoteNotARating()

@@ -364,14 +364,9 @@ class DayVerdict
             }
         }
 
-        // Little terrain open (early season): never a Powder day.
-        $kind = 'terrain';
+        // Little terrain open (early season): never a Powder day (said only when it stops one).
         $trails = $ctx['trails'] ?? null;
-        $capped = false;
-        if ($trails && ($trails['total'] ?? 0) > 0 && ($trails['open'] ?? 0) > 0 && $trails['open'] < $trails['total'] * self::FEW_TRAILS) {
-            $capped = true;
-            $info[] = $both(fn () => "Only {$trails['open']} of {$trails['total']} trails open");
-        }
+        $capped = $trails && ($trails['total'] ?? 0) > 0 && ($trails['open'] ?? 0) > 0 && $trails['open'] < $trails['total'] * self::FEW_TRAILS;
 
         // Snowmaking the night before.
         $kind = 'making';
@@ -438,6 +433,8 @@ class DayVerdict
         if ($capped && $powder) {
             $cappedSnow = $powder;
             $powder = null;
+            $kind = 'terrain';
+            $info[] = $both(fn () => "Only {$trails['open']} of {$trails['total']} trails open");
         }
         $rating = $poor ? 'poor' : ($powder ? 'powder' : ($fair ? 'fair' : 'good'));
 
