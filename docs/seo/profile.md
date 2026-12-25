@@ -44,7 +44,10 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | Event | When | Parameters | Key event |
 | --- | --- | --- | --- |
 | `lookup` | A forecast lookup | `lookup_type` (resort, location, place) | Yes (usage) |
-| `alert_signup` | An alert sign-up is accepted | `alert_type`: resort, area, weekend (weekend email only), area_weekend (both) | Yes (marked 2026-12-19) |
+| `alert_signup` | An alert sign-up is accepted | `alert_type`: resort, area, weekend (weekend email only), area_weekend (both); `good_day`: 1 when good-day alerts were ticked | Yes (marked 2026-12-19) |
+| `location_saved` | A visitor sets where they travel from (pass card) | `method`: typed or device | No |
+| `pass_best_distance` | The pass card's distance changes | `radius` (miles, or hours with `unit` h; 0 for any), `unit` (mi or h) | No |
+| `pass_best_window` | The pass card's window changes | `window` (hours: 24, 48, 72, 168) | No |
 | `favorite_saved` | A resort or place is saved | `place_type` | Yes: star it in GA4 once it first shows under Recent events |
 | `pass_saved` | A season pass is added | `pass_id`, `pass_count` | Yes: star it in GA4 once it first shows under Recent events |
 | `verdict_seen` | "Should I go?" half in view, once per resort page view | `rating` | No |

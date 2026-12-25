@@ -1754,6 +1754,12 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-best__near strong { color: var(--bs-body-color); font-weight: 600; }
 .pass-best__near .form-select { width: auto; padding-top: 0.2rem; padding-bottom: 0.2rem; font-size: 0.85rem; }
 .pass-best__then { white-space: nowrap; }
+/* How far ahead (24 h to 7 days), first on the line; the line wraps under it on phones. */
+.pass-best__window { margin-right: 0.6rem; }
+.pass-best__window button { padding: 0.15rem 0.55rem; font-size: 0.8rem; }
+/* A resort's days in the window: "Sat Good" pills, or the week's good days. */
+.pass-best__days { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.35rem; font-size: 0.8rem; color: var(--text-muted); }
+.pass-best__note { margin: 0 0 0.75rem; font-size: 0.8rem; color: var(--text-muted); }
 .pass-best__link { padding: 0; border: 0; background: none; color: var(--bs-link-color); font-size: inherit; text-decoration: underline; cursor: pointer; }
 .pass-best__place { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; width: 100%; }
 .pass-best__place .input-group { flex: 1 1 18rem; width: auto; max-width: 28rem; }
@@ -2312,11 +2318,19 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .outlook__note > span + span::before { content: " · "; }
 /* Your resorts (home page): name, today's rating with its first reason, then the answer and new snow. */
 .verdict-pill--sm { padding: 0.1rem 0.55rem; font-size: 0.78rem; flex: none; }
+.verdict-pill[data-rating="blacked"] { background: var(--tile); color: var(--text-muted); }
+/* A day's rating inside a day box (trip planner, compare, My resorts): the pill colours, small. */
+.day-rating { display: block; width: fit-content; margin: 0.1rem auto 0.15rem; padding: 0 0.35rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; line-height: 1.5; background: var(--rate-good-bg); color: var(--rate-good-ink); }
+.day-rating[data-rating="powder"] { background: var(--rate-powder-bg); color: var(--rate-powder-ink); }
+.day-rating[data-rating="fair"] { background: var(--rate-fair-bg); color: var(--rate-fair-ink); }
+.day-rating[data-rating="poor"] { background: var(--rate-poor-bg); color: var(--rate-poor-ink); }
+.day-rating--start { margin: 0 0 0.2rem; }
 .my-home__list { list-style: none; margin: 0 0 0.75rem; padding: 0; }
 .my-home__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: 0.4rem 1rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--chart-grid); font-size: 0.9rem; }
 .my-home__row:last-child { border-bottom: 0; }
 .my-home__name a { font-weight: 600; }
-.my-home__verdict { display: flex; align-items: baseline; gap: 0.55rem; min-width: 0; }
+.my-home__verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.35rem; min-width: 0; }
+.my-home__verdict .my-home__why { margin-left: 0.2rem; }
 .my-home__why { color: var(--text-muted); font-size: 0.85rem; text-wrap: pretty; }
 .my-home__day { color: var(--bs-body-color); }
 .my-home__facts { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
@@ -2324,6 +2338,15 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
     .my-home__row { grid-template-columns: minmax(0, 1fr) auto; }
     .my-home__verdict { grid-column: 1 / -1; grid-row: 2; }
 }
+/* Good-day alerts: the tick box, then the days of the week as small toggles (Sat and Sun picked by default). */
+.alerts-good { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
+.alerts-good__toggle { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
+.alerts-good__days { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+.alerts-good__day { position: relative; margin: 0; }
+.alerts-good__day input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.alerts-good__day span { display: inline-block; padding: 0.05rem 0.45rem; border: 1px solid var(--chart-grid); border-radius: 999px; font-size: 0.78rem; line-height: 1.5; cursor: pointer; }
+.alerts-good__day input:checked + span { border-color: var(--brand); background: var(--brand); color: #fff; }
+.alerts-good__day input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
 /* Area sign-up: what to send, one tick box a line (these lines wrap on phones). */
 .alerts-area-form__what { display: grid; gap: 0.15rem; margin: 0.6rem 0 0.2rem; }
 .alerts-area-form .alerts-option--check { flex-wrap: wrap; }

@@ -64,7 +64,7 @@ meta_description = "Compare up to four US and Canadian ski resorts side by side:
                 {% if compare.days|length %}
                     <section class="snow-board">
                     <h2 class="section-title">Next 7 days</h2>
-                    <p class="state-table__note">New snow, then hours cold enough to make snow (base or summit). The best resort each day is highlighted.</p>
+                    <p class="state-table__note">Each day's rating (Should I go?; after the third day, an early look), new snow, then hours cold enough to make snow (base or summit). The resort with the most snow or snowmaking each day is highlighted.</p>
                     <div class="state-table__scroll">
                         <table class="state-table compare-table compare-days">
                             <thead>
@@ -76,7 +76,7 @@ meta_description = "Compare up to four US and Canadian ski resorts side by side:
                                         <th scope="row">{{ day.date|date('D j') }}</th>
                                         {% for row in picked %}
                                             {% set cell = day.cells[row.slug] %}
-                                            <td{{ day.best == row.slug ? ' class="is-best"' }}>{% if cell %}{{ cell.snowIn is null ? '–' : cell.snowIn|snow|raw }} <span class="compare-table__note"><span class="compare-table__dot">· </span>{{ cell.smHours }} h</span>{% else %}n/a{% endif %}</td>
+                                            <td{{ day.best == row.slug ? ' class="is-best"' }}>{% if cell %}{% if cell.rating ?? null %}<span class="day-rating day-rating--start" data-rating="{{ cell.rating }}">{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor'}[cell.rating] }}</span>{% endif %}{{ cell.snowIn is null ? '–' : cell.snowIn|snow|raw }} <span class="compare-table__note"><span class="compare-table__dot">· </span>{{ cell.smHours }} h</span>{% else %}n/a{% endif %}</td>
                                         {% endfor %}
                                     </tr>
                                 {% endfor %}

@@ -30,6 +30,7 @@ description = "Area email signup: powder alerts for any resort within a distance
             <input type="checkbox" name="weekend" class="form-check-input">
             Every Thursday: where to ski this weekend
         </label>
+        {% partial 'alerts-good-days' checked=false %}
     </div>
     {# Shown by site.js when the visitor has saved passes ("your passes" live in the browser). #}
     <label class="alerts-option alerts-area-form__passes" hidden>

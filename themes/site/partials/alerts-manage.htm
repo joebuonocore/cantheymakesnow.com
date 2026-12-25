@@ -36,6 +36,7 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
                         <input type="checkbox" name="subs[{{ sub.id }}][weekend]" value="1" class="form-check-input" {{ sub.weekend ? 'checked' }}>
                         Every Thursday: where to ski this weekend
                     </label>
+                    {% partial 'alerts-good-days' prefix='subs[' ~ sub.id ~ ']' checked=(sub.goodDays()|length > 0) days=sub.goodDays() %}
                     {% if sub.passNames() %}
                         <label class="alerts-option">
                             <input type="checkbox" name="subs[{{ sub.id }}][on_passes]" value="1" class="form-check-input" checked>
@@ -89,6 +90,7 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
                             Lifts or new terrain open
                         </label>
                     {% endif %}
+                    {% partial 'alerts-good-days' prefix='subs[' ~ sub.id ~ ']' checked=(sub.goodDays()|length > 0) days=sub.goodDays() %}
                     <button type="button" class="btn btn-link btn-sm alerts-manage__remove"
                         data-request="Alerts::onRemove" data-request-data="token: '{{ subscriber.token }}', id: {{ sub.id }}">Remove {{ sub.resort.name }}</button>
                 </fieldset>

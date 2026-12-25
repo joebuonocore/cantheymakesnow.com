@@ -1023,6 +1023,204 @@ class SiteTest extends PluginTestCase
         $this->assertSame($verdict['rating'], $embed['verdict']['rating']);
     }
 
+    public function testThePassCardWindows()
+    {
+        $now = now('America/New_York')->startOfDay();
+        $date = fn ($i) => $now->copy()->addDays($i)->toDateString();
+        $peak = $this->resort('test-peak');
+        $peak->last_checked_at = now();
+        $peak->time_zone = 'America/New_York';
+        $peak->last_snow_24h_in = 1.0;
+        $peak->last_snow_48h_in = 3.0;
+        $peak->last_snow_72h_in = 4.0;
+        $peak->last_sm_hours_24 = 6;
+        $peak->last_sm_hours_48 = 20;
+        $peak->last_sm_hours_72 = 30;
+        $peak->last_daily = array_map(fn ($i) => ['date' => $date($i), 'label' => 'x', 'smHours' => 10, 'snowIn' => $i < 3 ? 1.0 : null], range(0, 6));
+        // The models: 2" on day 4 and 3" on day 6 (NOAA's 72 hours stop before them).
+        $peak->last_outlook = [$date(3) => ['low' => 1.0, 'high' => 3.0, 'median' => 2.0, 'agree' => true], $date(5) => ['low' => 2.0, 'high' => 4.0, 'median' => 3.0, 'agree' => true]];
+        $peak->last_verdict = ['date' => $date(0), 'name' => 'Today', 'rating' => 'good', 'ratingLabel' => 'Good', 'reason' => null,
+            'days' => array_map(fn ($i) => ['date' => $date($i), 'rating' => $i === 1 ? 'powder' : ($i % 2 ? 'fair' : 'good'), 'score' => 2, 'early' => $i >= 3, 'reason' => null, 'kinds' => []], range(0, 6))];
+        $peak->forceSave();
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => now()->subMonths(2)->toDateString(), 'ends' => now()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base']],
+                'resorts' => [['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/test-peak',
+                    'access' => ['ikon-base' => ['days' => 5, 'blackouts' => []]]]]]],
+        ]]);
+        try {
+            // 48 hours by default; 24 hours with one day's rating; the week with the models' snow added.
+            $row = $this->getJson('/passes/best.json?product=ikon-base')->json()['rows'][0];
+            $this->assertEquals([3.0, 20, false], [$row['snow'], $row['smHours'], $row['rough']]);
+            $this->assertCount(2, $row['days']);
+            $day = $this->getJson('/passes/best.json?product=ikon-base&window=24')->json();
+            $this->assertEquals([24, 1.0, 6], [$day['window'], $day['rows'][0]['snow'], $day['rows'][0]['smHours']]);
+            $this->assertSame([['Today', 'good']], array_map(fn ($d) => [$d['name'], $d['rating']], $day['rows'][0]['days']));
+            $week = $this->getJson('/passes/best.json?product=ikon-base&window=168')->json()['rows'][0];
+            $this->assertEquals([9.0, 70, true], [$week['snow'], $week['smHours'], $week['rough']]);
+            $this->assertCount(7, $week['days']);
+            $this->assertSame(['powder', true], [$week['days'][1]['rating'], $week['days'][4]['early']]);
+            // Anything else means 48 hours.
+            $this->assertSame(48, $this->getJson('/passes/best.json?product=ikon-base&window=5')->json()['window']);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
+    }
+
+    public function testGoodDayAlerts()
+    {
+        $tomorrow = now('America/New_York')->addDay()->toDateString();
+        $peak = $this->resort('test-peak');
+        $peak->time_zone = 'America/New_York';
+        $peak->last_checked_at = now();
+        $peak->last_verdict = ['date' => $tomorrow, 'name' => 'Tomorrow', 'rating' => 'good', 'ratingLabel' => 'Good', 'reason' => null,
+            'days' => [['date' => $tomorrow, 'rating' => 'good', 'score' => 2, 'early' => false, 'reason' => ['kind' => 'snow', 'f' => '3″ of new snow', 'c' => '8 cm of new snow'], 'kinds' => ['snow']]]];
+        $peak->forceSave();
+        $sent = [];
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($event) use (&$sent) {
+            $sent[] = $event->message;
+        });
+
+        // Sign-up: good days alone are enough, at a resort or in an area.
+        $this->post('/alerts', ['email' => 'skier@example.test', 'resort' => 'test-peak', 'snowmaking' => 0, 'powder' => 0, 'good_days' => 'sun,sat,nope'],
+            ['X-AJAX-HANDLER' => 'Alerts::onSubscribe', 'X-Requested-With' => 'XMLHttpRequest', 'REMOTE_ADDR' => '10.0.2.' . random_int(1, 250)])
+            ->assertJsonFragment(['ok' => true]);
+        $sub = Subscription::whereNotNull('resort_id')->first();
+        $this->assertSame('sat,sun', $sub->good_days);
+        $this->assertSame(['sat', 'sun'], $sub->goodDays());
+        $this->assertStringContainsString('the evening before a Good or Powder day (Sat, Sun)', $sub->describe());
+
+        // Confirmed and watching every day: tomorrow is Good, so it goes out once.
+        $sub->good_days = 'mon,tue,wed,thu,fri,sat,sun';
+        $sub->confirmed_at = now();
+        $sub->save();
+        $sub->subscriber->confirmed_at = now();
+        $sub->subscriber->save();
+        $sent = [];
+        Artisan::call('ctms:send-good-days', ['--force' => true]);
+        $this->assertCount(1, $sent);
+        $this->assertStringContainsString('looks good at Test-peak', $sent[0]->getSubject());
+        $this->assertStringContainsString('3″ of new snow', (string) $sent[0]->getHtmlBody());
+        $this->assertStringContainsString('utm_campaign=good-day', (string) $sent[0]->getHtmlBody());
+        $this->assertSame($tomorrow, (string) Subscription::find($sub->id)->good_sent_on);
+
+        // Not a picked day, or Fair: nothing.
+        $sent = [];
+        Subscription::where('id', $sub->id)->update(['good_days' => strtolower(now('America/New_York')->addDays(2)->format('D'))]);
+        Artisan::call('ctms:send-good-days', ['--force' => true]);
+        $this->assertCount(0, $sent);
+
+        // An area: resorts within its distance that are Good or better tomorrow.
+        $area = new Subscription();
+        $area->subscriber_id = $sub->subscriber_id;
+        $area->area_label = 'Stowe, VT';
+        $area->area_lat = 44.5;
+        $area->area_lon = -72.7;
+        $area->area_radius_mi = 100;
+        $area->powder = false;
+        $area->good_days = 'mon,tue,wed,thu,fri,sat,sun';
+        $area->confirmed_at = now();
+        $area->save();
+        Artisan::call('ctms:send-good-days', ['--force' => true]);
+        $this->assertCount(1, $sent);
+        $this->assertStringContainsString('looks good near Stowe, VT: Test-peak, good', $sent[0]->getSubject());
+    }
+
+    public function testDriveTimesInHours()
+    {
+        $daily = array_map(fn ($i) => ['date' => now('America/New_York')->addDays($i)->toDateString(), 'label' => 'x', 'smHours' => 5, 'snowIn' => 0.0], range(0, 6));
+        $peak = $this->resort('test-peak');                // 44.53, -72.78 (Stowe)
+        $peak->last_checked_at = now();
+        $peak->last_daily = $daily;
+        $peak->forceSave();
+        $ridge = $this->resort('test-ridge', -72.6);
+        $ridge->last_checked_at = now();
+        $ridge->last_daily = $daily;
+        $ridge->forceSave();
+        // One ZIP area near Montpelier: 40 minutes to Test-peak, 4 hours to Test-ridge.
+        \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_drive_origins')->insert(['id' => 1, 'code' => '05602', 'country' => 'US', 'lat' => 44.27, 'lon' => -72.60]);
+        \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_drive_times')->insert([
+            ['origin_id' => 1, 'resort_id' => $peak->id, 'minutes' => 40],
+            ['origin_id' => 1, 'resort_id' => $ridge->id, 'minutes' => 240],
+        ]);
+        $times = \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug(44.26, -72.58);
+        // The point is about a mile from the area's centre: a couple of minutes added.
+        $this->assertSame(['test-peak', 'test-ridge'], array_keys($times));
+        $this->assertGreaterThanOrEqual(41, $times['test-peak']);
+        $this->assertLessThanOrEqual(44, $times['test-peak']);
+        $this->assertNull(\AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug(40.0, -100.0));
+        $this->assertSame('2 h 40 min', \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::label(160));
+
+        \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
+            'season' => '2026-27', 'starts' => now()->subMonths(2)->toDateString(), 'ends' => now()->addMonths(5)->toDateString(),
+            'passes' => [['id' => 'ikon', 'name' => 'Ikon Pass', 'operator' => 'Alterra', 'url' => 'https://example.com/ikon', 'checkedOn' => '2026-12-18',
+                'products' => [['id' => 'ikon-base', 'name' => 'Ikon Base Pass', 'url' => 'https://example.com/base']],
+                'resorts' => [
+                    ['slug' => 'test-peak', 'name' => 'Test-peak', 'state' => 'VT', 'source' => 'https://example.com/a', 'access' => ['ikon-base' => ['days' => 5, 'blackouts' => []]]],
+                    ['slug' => 'test-ridge', 'name' => 'Test-ridge', 'state' => 'VT', 'source' => 'https://example.com/b', 'access' => ['ikon-base' => ['days' => 5, 'blackouts' => []]]],
+                ]]],
+        ]]);
+        try {
+            // The pass card within 2 hours' drive: Test-peak only, with its drive time.
+            $best = $this->getJson('/passes/best.json?product=ikon-base&lat=44.26&lon=-72.58&radius=200&unit=h&hours=2')->json();
+            $this->assertSame(['Test-peak'], array_column($best['rows'], 'name'));
+            $this->assertSame([1, 120], [$best['withinCount'], $best['maxMinutes']]);
+            $this->assertIsInt($best['rows'][0]['driveMinutes']);
+            // Far from any ZIP area: miles, and it says so.
+            $far = $this->getJson('/passes/best.json?product=ikon-base&lat=40.0&lon=-100.0&radius=0&unit=h&hours=2')->json();
+            $this->assertTrue($far['driveUnavailable']);
+            $this->assertArrayNotHasKey('maxMinutes', $far);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
+        }
+
+        // The trip planner within 5 hours' drive: both, with drive times instead of miles.
+        $page = $this->get('/trip-planner?lat=44.26&lon=-72.58&radius=h5')->assertStatus(200)->getContent();
+        $this->assertStringContainsString("within 5 hours&#039; drive of", $page);
+        $this->assertStringContainsString('<option value="h5" selected>', $page);
+        $this->assertStringContainsString('4 h 3 min drive', $page);
+        $this->assertStringContainsString('Drive times assume no traffic or snow', $page);
+        $this->get('/trip-planner?lat=40.0&lon=-100.0&radius=h3')->assertSee("Drive times aren&#039;t available this far from a town", false);
+
+        // Loading the shipped files: areas and trips, resorts matched by slug.
+        $dir = sys_get_temp_dir() . '/ctms-drive-' . uniqid();
+        mkdir($dir);
+        file_put_contents("compress.zlib://{$dir}/origins.csv.gz", "id,code,country,lat,lon\n7,K1A,CA,45.42,-75.70\n");
+        file_put_contents("compress.zlib://{$dir}/times.csv.gz", "resort,origin,minutes\ntest-peak,7,250\nno-such-resort,7,10\n");
+        $this->assertSame([1, 1], \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::import($dir));
+        $this->assertSame(250, (int) \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_drive_times')->where('origin_id', 7)->value('minutes'));
+        array_map('unlink', glob("{$dir}/*"));
+        rmdir($dir);
+    }
+
+    public function testTheVerdictLog()
+    {
+        \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2026-12-23 11:50', 'America/New_York'));
+        try {
+            $peak = $this->resort('test-peak');
+            $peak->time_zone = 'America/New_York';
+            $peak->last_verdict = ['date' => '2026-12-23', 'name' => 'Today', 'rating' => 'fair', 'ratingLabel' => 'Fair', 'reason' => null,
+                'days' => [['date' => '2026-12-23', 'rating' => 'fair', 'score' => 1, 'early' => false, 'reason' => null, 'kinds' => ['wind', 'making']]]];
+            $peak->forceSave();
+            \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_resort_status')->insert([
+                'resort_id' => $peak->id, 'source' => 'boyne', 'trails' => '[]', 'lifts_open' => 3, 'lifts_total' => 5,
+                'lifts' => json_encode([['n' => 'A', 's' => 'open'], ['n' => 'B', 's' => 'hold'], ['n' => 'C', 's' => 'closed']]),
+                'fetched_at' => now()->subMinutes(10), 'created_at' => now(), 'updated_at' => now(),
+            ]);
+            Artisan::call('ctms:log-verdicts');
+            $row = \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_verdict_checks')->where('resort_id', $peak->id)->first();
+            $this->assertSame(['fair', 'wind,making', 5, 3, 1], [$row->rating, $row->kinds, (int) $row->lifts_total, (int) $row->lifts_open_11, (int) $row->holds_11]);
+            // Logged once a day.
+            Artisan::call('ctms:log-verdicts');
+            $this->assertSame(1, \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_verdict_checks')->count());
+            Artisan::call('ctms:verdict-check');
+            $this->assertStringContainsString('Wind in the reasons', Artisan::output());
+        } finally {
+            \Carbon\Carbon::setTestNow();
+        }
+    }
+
     public function testTheWeekendEmail()
     {
         $dates = \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::dates(now());
@@ -1032,6 +1230,10 @@ class SiteTest extends PluginTestCase
             $r = $this->resort($slug, $lon);
             $r->last_checked_at = now();
             $r->last_daily = [$day($dates['fri'], $snow[0], 10), $day($dates['sat'], $snow[1], 8), $day($dates['sun'], $snow[2], 6)];
+            if ($slug === 'test-ridge') {
+                $r->last_verdict = ['date' => $dates['sat'], 'name' => 'Saturday', 'rating' => 'good', 'ratingLabel' => 'Good', 'reason' => null,
+                    'days' => [['date' => $dates['sat'], 'rating' => 'good', 'score' => 2, 'early' => false, 'reason' => null, 'kinds' => []]]];
+            }
             $r->forceSave();
         }
         $sent = [];
@@ -1066,6 +1268,7 @@ class SiteTest extends PluginTestCase
         $this->assertStringContainsString('2. Test-peak, VT', $body);
         $this->assertStringNotContainsString('Test-far', $body);
         $this->assertStringContainsString('Sun no amount yet', $body);
+        $this->assertStringContainsString('Should I go? Saturday Good', $body);
         $this->assertStringContainsString('utm_campaign=weekend', $body);
         $this->assertSame(now('America/New_York')->toDateString(), (string) Subscription::find($sub->id)->last_weekend_sent_on);
 

@@ -37,6 +37,19 @@ class TripPlannerTest extends TestCase
         $this->assertGreaterThan(50, $results[0]['distanceMi']);
     }
 
+    public function testHowGoodTheDaysLookComesFirst()
+    {
+        // Killington has more snow, but rain makes both days Poor; Stowe's two Good days win.
+        $killington = $this->resort('Killington', 'VT', 43.62, -72.80, [0, 2, 6], [10, 0, 20]);
+        $killington['verdict'] = [['date' => '2026-12-11', 'rating' => 'poor', 'score' => 0], ['date' => '2026-12-12', 'rating' => 'poor', 'score' => 0]];
+        $stowe = $this->resort('Stowe', 'VT', 44.53, -72.78, [5, 0, 0], [24, 24, 24]);
+        $stowe['verdict'] = [['date' => '2026-12-11', 'rating' => 'good', 'score' => 2, 'early' => false], ['date' => '2026-12-12', 'rating' => 'good', 'score' => 2, 'early' => false]];
+        $results = TripPlanner::rank([$killington, $stowe], ['lat' => 42.65, 'lon' => -73.76, 'radius' => 200], ['2026-12-11', '2026-12-12']);
+        $this->assertSame(['Stowe', 'Killington'], array_column($results, 'name'));
+        $this->assertSame([4, 0], array_column($results, 'verdictScore'));
+        $this->assertSame(['good', 'good'], array_column($results[0]['days'], 'rating'));
+    }
+
     public function testStateAreaAndNoBestDayWhenNothingHappens()
     {
         $resorts = [

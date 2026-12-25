@@ -4,6 +4,7 @@ use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
@@ -48,6 +49,7 @@ class SendWeekend extends Command
             'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon,
             'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff),
             'daily' => $r->last_daily ?: [],
+            'verdict' => is_array($r->last_verdict) ? ($r->last_verdict['days'] ?? []) : [],
         ])->all();
 
         $sent = 0;
@@ -88,6 +90,7 @@ class SendWeekend extends Command
         $day = fn (?array $d) => $d === null ? null : $d;
         $snowDay = fn (?array $d, string $name) => $name . ' ' . ($d === null ? 'n/a' : (($d['snowIn'] ?? null) === null ? 'no amount yet' : Units::snow((float) $d['snowIn'], $u)));
         $smDay = fn (?array $d, string $name) => $name . ' ' . ($d === null ? 'n/a' : $d['smHours'] . ' h');
+        $rateDay = fn (?array $d, string $name) => $d && !empty($d['rating']) ? $name . ' ' . (DayVerdict::RATINGS[$d['rating']] ?? $d['rating']) : null;
         $passNames = $sub->passNames();
         $rows = [];
         foreach ($picks as $p) {
@@ -96,6 +99,8 @@ class SendWeekend extends Command
                 'name' => $p['name'],
                 'state' => $p['state'],
                 'distanceMi' => $p['distanceMi'],
+                // "Should I go?" for Saturday and Sunday, where the resort has a rating.
+                'rateLine' => implode(' · ', array_filter([$rateDay($p['sat'], 'Saturday'), $rateDay($p['sun'], 'Sunday')])) ?: null,
                 'snowLine' => implode(' · ', [$snowDay($p['fri'], 'Fri'), $snowDay($p['sat'], 'Sat'), $snowDay($p['sun'], 'Sun')]),
                 'smLine' => implode(' · ', [$smDay($p['fri'], 'Fri'), $smDay($p['sat'], 'Sat'), $smDay($p['sun'], 'Sun')]),
                 'bestLine' => $p['best'] ? 'Best day: ' . Carbon::parse($p['best']['date'])->format('l') : null,

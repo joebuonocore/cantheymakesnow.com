@@ -3,9 +3,11 @@
 use Carbon\Carbon;
 
 /**
- * "Should I go?" for a resort page: the next three ski days, each rated Powder day,
- * Good, Fair or Poor with up to three plain reasons, and today's facts for the strip
- * above them.
+ * "Should I go?": the next seven ski days, each rated Powder day, Good, Fair or Poor
+ * with up to three plain reasons, and today's facts for the strip above them. Resort
+ * pages show the first three; the cards, planners, emails and alerts use all seven.
+ * Days past NOAA's snow amounts (about three days) are an early look: their snow comes
+ * from the weather models' outlook, as a range, and they're never a Powder day.
  *
  * Lift hours are 9 AM to 4 PM local. New snow for a day counts from 4 PM the day
  * before to 2 PM; snowmaking from 6 PM the night before to 8 AM. After 2 PM the
@@ -36,6 +38,9 @@ class DayVerdict
     const FEW_LIFTS = 0.25;
 
     const RATINGS = ['powder' => 'Powder day', 'good' => 'Good', 'fair' => 'Fair', 'poor' => 'Poor'];
+    /** For ranking days and resorts: higher is better. */
+    const SCORES = ['powder' => 3, 'good' => 2, 'fair' => 1, 'poor' => 0];
+    const DAYS = 7;
 
     /**
      * $in keys:
@@ -44,9 +49,11 @@ class DayVerdict
      *  extras, summitExtras: [unix hour => windMph, gustMph, precipPct, precipType],
      *  snowIn: [unix hour => inches] (forecast),
      *  past: [unix hour => tempC, snowIn, making] (the log, hours before now),
-     *  status: LiftStatus::forResort() or null.
-     * Returns ['days' => [date, label, name, rating, ratingLabel, reasons, blackoutable], 'today' => facts]
-     * or null when there's no forecast to go on.
+     *  status: LiftStatus::forResort() or null,
+     *  outlook: the stored model outlook, [date => low, high, median, agree] (optional).
+     * Returns ['days' => [date, label, name, rating, ratingLabel, score, early, reasons],
+     * 'today' => facts, 'notes' => outlook notes, 'summary' => best day] or null when
+     * there's no forecast to go on.
      */
     public static function build(array $in): ?array
     {
@@ -67,19 +74,19 @@ class DayVerdict
         }
         $today = $local->format('Y-m-d');
 
-        // Every day of the week ahead (for the outlook's notes); the first three from $first are the verdict.
+        // Every day of the week ahead (for the outlook's notes); the first seven from $first are the verdict.
         $days = [];
         $notes = [];
         for ($i = 0; $i < 8; $i++) {
             $date = $local->copy()->startOfDay()->addDays($i);
             $key = $date->format('Y-m-d');
-            $day = self::day($date, $hours, $tz, $nowHour, $snowUntil, $summitGusts, $key === $today ? ($in['status'] ?? null) : null, $local);
+            $day = self::day($date, $hours, $tz, $nowHour, $snowUntil, $summitGusts, $key === $today ? ($in['status'] ?? null) : null, $local, $in['outlook'][$key] ?? null);
             if ($day === null) {
                 continue;
             }
             // Wind, rain and ice, for that day's line in the 7-day outlook.
             $notes[$key] = array_values(array_filter($day['reasons'], fn ($r) => in_array($r['kind'], ['rain', 'wind', 'ice'], true)));
-            if ($date->lt($first) || count($days) >= 3) {
+            if ($date->lt($first) || count($days) >= self::DAYS) {
                 continue;
             }
             $label = $key === $today ? 'Today' : ($date->isSameDay($local->copy()->addDay()) ? 'Tomorrow' : $date->format('l'));
@@ -93,7 +100,29 @@ class DayVerdict
             'days' => $days,
             'today' => self::today($in, $hours, $tz, $nowHour, $local, $summitGusts),
             'notes' => array_filter($notes),
+            'summary' => self::summary($days),
         ];
+    }
+
+    /**
+     * The best of the days (the earliest, on a tie) in a line: "Best day: Saturday. 6″ of
+     * new snow". Null when every day is Poor.
+     */
+    public static function summary(array $days): ?array
+    {
+        $best = null;
+        foreach ($days as $day) {
+            if ($best === null || $day['score'] > $best['score']) {
+                $best = $day;
+            }
+        }
+        if (!$best || $best['score'] === 0) {
+            return null;
+        }
+        $when = in_array($best['name'], ['Today', 'Tomorrow'], true) ? strtolower($best['name']) : $best['name'];
+        $why = $best['reasons'][0] ?? null;
+        $line = fn ($u) => 'Best day: ' . $when . ($best['rating'] === 'powder' ? ', a powder day' : '') . ($why && $why['kind'] !== 'calm' ? '. ' . $why[$u] : '');
+        return ['date' => $best['date'], 'rating' => $best['rating'], 'f' => $line('f'), 'c' => $line('c')];
     }
 
     /** The first day's rating and first reason, for the home page and the embed JSON. */
@@ -101,6 +130,35 @@ class DayVerdict
     {
         $day = $verdict['days'][0] ?? null;
         return $day ? ['date' => $day['date'], 'name' => $day['name'], 'rating' => $day['rating'], 'ratingLabel' => $day['ratingLabel'], 'reason' => $day['reasons'][0] ?? null] : null;
+    }
+
+    /**
+     * What a resort keeps (Resort::conditionsFrom): the headline, as before, plus every day's
+     * date, rating, score, early flag and first reason, for the cards, planners, emails and alerts.
+     */
+    public static function stored(?array $verdict): ?array
+    {
+        $head = self::headline($verdict);
+        if (!$head) {
+            return null;
+        }
+        return $head + ['days' => array_map(fn ($d) => [
+            'date' => $d['date'],
+            'rating' => $d['rating'],
+            'score' => $d['score'],
+            'early' => $d['early'],
+            'reason' => $d['reasons'][0] ?? null,
+            // Every reason's kind (wind, rain, ice, snow...), for checking the ratings (LogVerdicts).
+            'kinds' => array_values(array_unique(array_column($d['reasons'], 'kind'))),
+        ], $verdict['days'])];
+    }
+
+    /** "Today", "Tomorrow" or the weekday, for a date as seen on $today (both Y-m-d). */
+    public static function dayName(string $date, string $today): string
+    {
+        $d = Carbon::parse($date);
+        $t = Carbon::parse($today);
+        return $d->isSameDay($t) ? 'Today' : ($d->isSameDay($t->copy()->addDay()) ? 'Tomorrow' : $d->format('l'));
     }
 
     /** One map of hours: forecast from now on, the log before. */
@@ -166,7 +224,7 @@ class DayVerdict
         return round(array_sum(array_map(fn ($h) => (float) ($h['snowIn'] ?? 0), $rows)), 1);
     }
 
-    protected static function day(Carbon $date, array $hours, string $tz, int $nowHour, ?int $snowUntil, bool $summitGusts, ?array $status, Carbon $local): ?array
+    protected static function day(Carbon $date, array $hours, string $tz, int $nowHour, ?int $snowUntil, bool $summitGusts, ?array $status, Carbon $local, ?array $model = null): ?array
     {
         $lift = self::between($hours, self::at($date, self::OPEN_HOUR, $tz), self::at($date, self::CLOSE_HOUR, $tz));
         if (!$lift || max(array_keys($lift)) < $nowHour) {
@@ -180,13 +238,17 @@ class DayVerdict
         };
         $up = $summitGusts ? ' up top' : '';
 
-        // New snow.
+        // New snow. Past NOAA's snow amounts, the models' outlook (a range; never a Powder day).
         $snow = self::newSnow($hours, $date, $tz, $nowHour, $snowUntil);
+        $early = $snow === null;
         if ($snow !== null && $snow >= self::POWDER_IN) {
             $powder = $both(fn ($u) => Units::snow($snow, $u) . ' of new snow');
         } elseif ($snow !== null && $snow >= self::SOME_SNOW_IN) {
             $good[] = $both(fn ($u) => Units::snow($snow, $u) . ' of new snow');
+        } elseif ($early && $model && ($model['median'] ?? 0) >= self::SOME_SNOW_IN) {
+            $good[] = $both(fn ($u) => (!empty($model['agree']) ? 'Snow likely: ' : 'Snow possible: ') . Units::snowRange((float) $model['low'], (float) $model['high'], $u) . ' (weather models)');
         }
+        $snowish = $snow ?? ($model['median'] ?? null);
 
         // Rain (or freezing rain, or a mix) at the base during lift hours.
         $kind = 'rain';
@@ -242,7 +304,7 @@ class DayVerdict
         $before = self::between($hours, self::at($date->copy()->subDay(), 9, $tz), self::at($date->copy()->subDay(), 17, $tz));
         $nightTemps = array_filter(array_column(self::between($hours, self::at($date->copy()->subDay(), 18, $tz), self::at($date, 9, $tz)), 'tempC'), fn ($c) => $c !== null);
         $beforeTemps = array_filter(array_column($before, 'tempC'), fn ($c) => $c !== null);
-        if ($beforeTemps && $nightTemps && max($beforeTemps) > self::THAW_C && min($nightTemps) <= self::HARD_FREEZE_C && ($snow === null || $snow < 2)) {
+        if ($beforeTemps && $nightTemps && max($beforeTemps) > self::THAW_C && min($nightTemps) <= self::HARD_FREEZE_C && ($snowish === null || $snowish < 2)) {
             $fair[] = $both(fn () => 'Firm and icy early: a thaw, then a hard freeze');
         }
 
@@ -259,7 +321,7 @@ class DayVerdict
         // No new snow or snowmaking for three nights, and above freezing: worn, hard-packed.
         $kind = 'stale';
         $span = self::between($hours, self::at($date->copy()->subDays(3), 18, $tz), self::at($date, 8, $tz));
-        if (count($span) >= 48 && $high !== null && $high > self::STALE_HIGH_C
+        if (!$early && count($span) >= 48 && $high !== null && $high > self::STALE_HIGH_C
             && !array_filter($span, fn ($h) => $h['making'])
             && array_sum(array_map(fn ($h) => (float) ($h['snowIn'] ?? 0), $span)) < self::SOME_SNOW_IN) {
             $fair[] = $both(fn () => 'No new snow or snowmaking in 3 days');
@@ -271,7 +333,7 @@ class DayVerdict
             $kind = 'calm';
             $reasons[] = $both(fn () => 'No rain, ice or strong wind in the forecast');
         }
-        return ['rating' => $rating, 'ratingLabel' => self::RATINGS[$rating], 'reasons' => $reasons];
+        return ['rating' => $rating, 'ratingLabel' => self::RATINGS[$rating], 'score' => self::SCORES[$rating], 'early' => $early, 'reasons' => $reasons];
     }
 
     /** Today's facts: temperature now, new snow since yesterday afternoon, gusts, lifts open. */

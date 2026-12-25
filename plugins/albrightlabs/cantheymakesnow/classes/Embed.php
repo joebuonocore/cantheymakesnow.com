@@ -41,10 +41,40 @@ class Embed
                 'snow' => ($day['snowIn'] ?? null) === null ? null : $both(fn ($u) => Units::snow((float) $day['snowIn'], $u)),
                 'snowIn' => $day['snowIn'],
             ], $resort['daily'] ?? []) : [],
-            // "Should I go?" for today (or tomorrow, after 2 PM): rating and the first reason.
-            'verdict' => $fresh && !empty($resort['verdict']['date'])
-                && $resort['verdict']['date'] >= $now->copy()->setTimezone($resort['timeZone'] ?: 'America/New_York')->toDateString()
-                ? $resort['verdict'] : null,
+            // "Should I go?": the first day still ahead (rating and first reason) and every day's rating.
+            'verdict' => $fresh ? self::verdict($resort['verdict'] ?? null, $now->copy()->setTimezone($resort['timeZone'] ?: 'America/New_York')->toDateString()) : null,
+        ];
+    }
+
+    /**
+     * A resort's stored verdict (DayVerdict::stored) as of $today in its time zone: days already
+     * past dropped, and each day named from today ("Today", "Tomorrow", "Saturday"), so a rating
+     * stored last night doesn't say "Tomorrow" this morning. Null when no day is left.
+     */
+    public static function verdict(?array $stored, string $today): ?array
+    {
+        if (!$stored || empty($stored['date'])) {
+            return null;
+        }
+        // Verdicts stored before the seven days were kept: the headline only.
+        $days = $stored['days'] ?? [['date' => $stored['date'], 'rating' => $stored['rating'], 'score' => DayVerdict::SCORES[$stored['rating']] ?? 0, 'early' => false, 'reason' => $stored['reason'] ?? null]];
+        $days = array_values(array_filter($days, fn ($d) => $d['date'] >= $today));
+        if (!$days) {
+            return null;
+        }
+        $days = array_map(fn ($d) => $d + [
+            'name' => DayVerdict::dayName($d['date'], $today),
+            'short' => Carbon::parse($d['date'])->format('D'),
+            'ratingLabel' => DayVerdict::RATINGS[$d['rating']] ?? $d['rating'],
+        ], $days);
+        $first = $days[0];
+        return [
+            'date' => $first['date'],
+            'name' => $first['name'],
+            'rating' => $first['rating'],
+            'ratingLabel' => $first['ratingLabel'],
+            'reason' => $first['reason'],
+            'days' => $days,
         ];
     }
 }

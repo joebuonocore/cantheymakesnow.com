@@ -7,7 +7,8 @@ The best places to ski this weekend ({{ weekend }}) within {{ radius }} miles of
 {% for r in rows %}
 ### {{ loop.index }}. {{ r.name|md }}, {{ r.state }}{% if r.distanceMi is not null %} ({{ r.distanceMi }} mi){% endif %}
 
-- New snow: {{ r.snowLine|md }}
+{% if r.rateLine %}- Should I go? {{ r.rateLine|md }}
+{% endif %}- New snow: {{ r.snowLine|md }}
 - Cold enough to make snow: {{ r.smLine|md }}
 {% if r.bestLine %}- {{ r.bestLine|md }}
 {% endif %}{% if r.blackoutLine %}- {{ r.blackoutLine|md }}

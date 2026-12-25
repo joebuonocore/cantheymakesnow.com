@@ -20,6 +20,8 @@ class Subscription extends Model
     const CONFIRM_LINK_DAYS = 7;
     const RADII = [100, 200, 300];
     const MAX_AREAS = 3;
+    /** Good-day alerts: the days of the week a subscriber can pick, Monday first. */
+    const GOOD_DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
     public $table = 'albrightlabs_cantheymakesnow_subscriptions';
 
@@ -29,7 +31,7 @@ class Subscription extends Model
         'area_radius_mi' => 'nullable|in:100,200,300',
     ];
 
-    public $fillable = ['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts'];
+    public $fillable = ['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts', 'good_days'];
 
     public $dates = [
         'confirmed_at',
@@ -49,7 +51,7 @@ class Subscription extends Model
     public function scopeActive($query)
     {
         return $query->whereNotNull('confirmed_at')
-            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true)->orWhere('weekend', true)->orWhereNotNull('pass_news'))
+            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true)->orWhere('weekend', true)->orWhereNotNull('pass_news')->orWhereNotNull('good_days'))
             ->whereHas('subscriber', fn ($q) => $q->active())
             ->where(fn ($q) => $q->whereNull('resort_id')->orWhereHas('resort', fn ($r) => $r->isEnabled()));
     }
@@ -163,6 +165,10 @@ class Subscription extends Model
         if ($this->weekend) {
             $parts[] = 'a Thursday email on where to ski this weekend';
         }
+        if ($days = $this->goodDays()) {
+            $names = array_map(fn ($d) => ucfirst($d), $days);
+            $parts[] = 'the evening before a Good or Powder day (' . implode(', ', $names) . ')';
+        }
         $text = count($parts) > 1 ? implode(', ', array_slice($parts, 0, -1)) . ' and ' . end($parts) : ($parts[0] ?? 'nothing');
         return $this->isArea() && $this->passNames() ? $text . ' at resorts on your ' . $this->passNames() : $text;
     }
@@ -178,6 +184,20 @@ class Subscription extends Model
         $subscribers = Subscriber::whereNull('unsubscribed_at')->where('created_at', '<', $cutoff)
             ->whereDoesntHave('subscriptions')->delete();
         return [$subscriptions, $subscribers];
+    }
+
+    /** Good-day alerts: the picked days of the week, as GOOD_DAYS codes (none when off). */
+    public function goodDays(): array
+    {
+        return array_values(array_intersect(self::GOOD_DAYS, explode(',', (string) $this->good_days)));
+    }
+
+    /** Days of the week from a form ("sat,sun" or ['sat', 'sun']) as stored: "sat,sun", or null for none. */
+    public static function parseGoodDays($value): ?string
+    {
+        $days = is_array($value) ? $value : explode(',', (string) $value);
+        $days = array_values(array_intersect(self::GOOD_DAYS, array_map(fn ($d) => strtolower(trim((string) $d)), $days)));
+        return $days ? implode(',', $days) : null;
     }
 
     /** Area alerts limited to passes: the product ids. */

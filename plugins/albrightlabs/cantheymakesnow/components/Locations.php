@@ -294,6 +294,8 @@ class Locations extends ComponentBase
             'near' => mb_substr($q('near'), 0, 120),
             'lat' => $q('lat'), 'lon' => $q('lon'),
             'radius' => in_array((int) $q('radius'), TripPlanner::RADII, true) ? (int) $q('radius') : TripPlanner::DEFAULT_RADIUS,
+            // Or a drive time: ?radius=h3 (hours, DriveTimes::HOURS).
+            'hours' => preg_match('/^h([1-6])$/', $q('radius'), $h) ? (int) $h[1] : 0,
             'state' => array_key_exists(strtoupper($q('state')), Resort::SUBDIVISION_NAMES) ? strtoupper($q('state')) : '',
             'from' => in_array($q('from'), $dates, true) ? $q('from') : $dates[0],
             'to' => in_array($q('to'), $dates, true) ? $q('to') : $dates[min(2, count($dates) - 1)],
@@ -323,6 +325,15 @@ class Locations extends ComponentBase
                 return ['error' => $place['error']] + $plan;
             }
             $area = ['lat' => $place['lat'], 'lon' => $place['lon'], 'radius' => $query['radius'], 'place' => $place['label'], 'label' => "within {$query['radius']} miles of {$place['label']}"];
+            if ($query['hours']) {
+                $minutes = \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug((float) $place['lat'], (float) $place['lon']);
+                if ($minutes === null) {
+                    return ['error' => "Drive times aren't available this far from a town. Pick a distance in miles instead."] + $plan;
+                }
+                $words = $query['hours'] === 1 ? "an hour's drive" : "{$query['hours']} hours' drive";
+                $area = ['lat' => $place['lat'], 'lon' => $place['lon'], 'radius' => 0, 'minutes' => $minutes, 'maxMinutes' => $query['hours'] * 60,
+                    'place' => $place['label'], 'label' => "within {$words} of {$place['label']}"];
+            }
         } else {
             return $plan;
         }
@@ -333,6 +344,7 @@ class Locations extends ComponentBase
             'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon,
             'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff),
             'daily' => $r->last_daily ?: [],
+            'verdict' => is_array($r->last_verdict) ? ($r->last_verdict['days'] ?? []) : [],
         ])->all();
 
         $results = TripPlanner::rank($resorts, $area, $chosen, $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined), $blackedOut);

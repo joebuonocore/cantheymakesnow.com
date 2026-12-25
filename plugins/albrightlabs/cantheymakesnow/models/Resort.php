@@ -94,13 +94,15 @@ class Resort extends Model
             'last_storm_end' => $storm ? $storm['end']->copy()->utc() : null,
             'time_zone' => $result['timeZone'] ?? null,
             'last_sm_hours_48' => $snowmaking['hours'],
+            'last_sm_hours_24' => $result['snowmakingHoursBy'][24] ?? null,
+            'last_sm_hours_72' => $result['snowmakingHoursBy'][72] ?? null,
             'last_sm_great_hours_48' => $snowmaking['greatHours'],
             'last_sm_coldest_wb' => $snowmaking['coldestWetBulbC'] === null ? null : round($snowmaking['coldestWetBulbC'], 2),
             'last_sm_next_start' => $snowmaking['nextStart'],
             // Saved through the query builder (not the model), so encoded here.
             'last_daily' => isset($result['daily']) ? json_encode($result['daily']) : null,
-            // "Should I go?" for the first day, for the home page and the embed JSON.
-            'last_verdict' => ($headline = DayVerdict::headline($result['resort']['verdict'] ?? null)) ? json_encode($headline) : null,
+            // "Should I go?": the first day's headline (home page, embed JSON) and every day's rating.
+            'last_verdict' => ($stored = DayVerdict::stored($result['resort']['verdict'] ?? null)) ? json_encode($stored) : null,
         ];
     }
 

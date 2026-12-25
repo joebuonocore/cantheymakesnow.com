@@ -189,8 +189,9 @@ class SnowReport
         // Day by day for the next week (either zone for snowmaking, base for snow and temperatures).
         $long = array_map(fn ($zone) => $zone['seriesLong'] ?? [], $result['zones'] ?? ['here' => $result]);
         $result['daily'] = $this->weather->dailySummary($long, $result['snowHourlyIn'], $result['timeZone'], Carbon::now('UTC'));
+        $result['snowmakingHoursBy'] = $this->weather->snowmakingHoursWithin($long, Carbon::now('UTC'), [24, 72]);
         if ($resort) {
-            // "Should I go?": the next three ski days, and today's facts.
+            // "Should I go?": the next seven ski days (resort pages show three), and today's facts.
             $result['resort']['verdict'] = DayVerdict::build([
                 'timeZone' => $result['timeZone'],
                 'now' => Carbon::now('UTC'),
@@ -201,6 +202,7 @@ class SnowReport
                 'snowIn' => $result['snowHourlyIn'],
                 'past' => ResortHour::recent($resort->id, Carbon::now('UTC')),
                 'status' => $result['resort']['status'] ?? null,
+                'outlook' => is_array($resort->last_outlook) ? $resort->last_outlook : [],
             ]);
         }
         unset($result['series'], $result['seriesLong'], $result['snowHourlyIn']);

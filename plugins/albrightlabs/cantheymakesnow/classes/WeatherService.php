@@ -406,6 +406,29 @@ class WeatherService
     }
 
     /**
+     * Hours either zone can make snow, from now, within each of $windows hours (the pass
+     * card's 24 and 72 hours, beside snowmakingStats' 48). $series: zones' long hourly series.
+     * Returns [hours => count].
+     */
+    public function snowmakingHoursWithin(array $series, Carbon $now, array $windows): array
+    {
+        $making = [];
+        foreach ($series as $points) {
+            foreach ($points as $point) {
+                if (!empty($point['snow'])) {
+                    $making[$point['time']->timestamp] = true;
+                }
+            }
+        }
+        $from = $now->copy()->startOfHour()->timestamp;
+        $out = [];
+        foreach ($windows as $hours) {
+            $out[$hours] = count(array_filter(array_keys($making), fn ($t) => $t >= $from && $t < $from + $hours * 3600));
+        }
+        return $out;
+    }
+
+    /**
      * Describe the next snowmaking window in plain words, in the location's
      * time zone. Returns ['state' => 'now'|'upcoming'|'none', 'text' => string].
      * $seriesEnd is when the forecast stops, so an open-ended window can say so.

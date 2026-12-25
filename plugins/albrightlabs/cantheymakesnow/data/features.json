@@ -35,16 +35,16 @@
    {"name": "Pass finder", "url": "/passes#finder", "text": "Add the resorts you ski and see which passes cover them."},
    {"name": "Pass pages", "url": "/passes", "text": "Every resort on a pass with its blackout dates, and a date checker to see where you can ski on a given day."},
    {"name": "Pass planner", "url": "/passes/planner", "text": "Enter the resorts and days you'll ski and see which passes cover it, cheapest first, with the cost per ski day."},
-   {"name": "Best on your passes", "url": "/", "text": "Save your passes and see where they're best in the next 48 hours, within the distance you'll travel."},
-   {"name": "Pass sale alerts", "url": "/alerts", "text": "An email when passes go on sale, before prices go up and before a sale ends."}
+   {"name": "Best on your passes", "url": "/", "text": "Where your passes are best over the next 24 hours, 48 hours, 72 hours or 7 days, with each day's rating, within the distance you'll travel."},
+   {"name": "Your passes, saved", "url": "/passes", "text": "Save your passes once: resort pages mark the days you're blacked out, and the planners and alerts can stick to your passes."}
   ]
  },
  {
   "id": "planning",
   "title": "Planning a trip",
   "items": [
-   {"name": "Trip planner", "url": "/trip-planner", "text": "Pick your days and where you're coming from, or a state, and get resorts ranked by new snow, then snowmaking."},
-   {"name": "Compare resorts", "url": "/compare", "text": "Up to four resorts side by side: right now, the next 48 hours and the week ahead."},
+   {"name": "Trip planner", "url": "/trip-planner", "text": "Pick your days and where you're coming from, or a state, and get resorts ranked by how good those days look, then new snow and snowmaking."},
+   {"name": "Compare resorts", "url": "/compare", "text": "Up to four resorts side by side: right now, the next 48 hours, and the week ahead with each day's rating."},
    {"name": "My resorts", "url": "/my-resorts", "text": "The resorts you've saved or checked, on one page. Kept in your browser, no account needed."}
   ]
  },
@@ -53,9 +53,12 @@
   "title": "Email alerts",
   "intro": "Free, confirmed by email, and one click to stop.",
   "items": [
-   {"name": "Resort alerts", "url": "/alerts", "text": "An email when a resort can make snow, when powder is forecast there, or when its lifts start running again."},
+   {"name": "Resort alerts", "url": "/alerts", "text": "An email when a resort can make snow, or when powder is forecast there."},
+   {"name": "Good ski days", "url": "/alerts", "text": "The evening before a day rated Good or Powder, at a resort or near you, on the days of the week you pick."},
    {"name": "Powder near you", "url": "/alerts", "text": "Powder at any resort within a distance of where you live, or only at resorts on your passes."},
-   {"name": "The weekend email", "url": "/alerts", "text": "Every Thursday, where to ski this weekend near you."}
+   {"name": "The weekend email", "url": "/alerts", "text": "Every Thursday, where to ski this weekend near you, with Saturday's and Sunday's ratings."},
+   {"name": "Lift alerts", "url": "/alerts", "text": "One email when lifts start running again at a resort you follow."},
+   {"name": "Pass sale alerts", "url": "/alerts", "text": "An email when passes go on sale, before prices go up and before a sale ends."}
   ]
  },
  {
@@ -83,7 +86,7 @@
   "id": "tools",
   "title": "Tools and settings",
   "items": [
-   {"name": "Your starting point", "url": "/", "text": "Set where you travel from once, and the pass card, trip planner, alerts and pass finder all start from there."},
+   {"name": "Your starting point", "url": "/", "text": "Set where you travel from once, in miles or hours of driving, and the pass card, trip planner, alerts and pass finder all start from there."},
    {"name": "Saved and recent places", "url": "/", "text": "The places you check and save sit under the search box, one tap to check again."},
    {"name": "°F or °C", "url": "/", "text": "Switch units at the top of any page. Every number follows, and the site remembers."},
    {"name": "US or Canada", "url": "/snow-forecast", "text": "Show only US or only Canadian resorts in the rankings and on the map."},

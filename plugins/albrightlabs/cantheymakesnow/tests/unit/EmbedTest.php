@@ -11,6 +11,26 @@ require_once __DIR__ . '/../../classes/Embed.php';
 
 class EmbedTest extends TestCase
 {
+    public function testTheVerdictDropsPastDaysAndNamesTheRestFromToday()
+    {
+        require_once __DIR__ . '/../../classes/DayVerdict.php';
+        // Stored last night: "Today" then was the 23rd.
+        $stored = ['date' => '2026-12-23', 'name' => 'Today', 'rating' => 'fair', 'ratingLabel' => 'Fair', 'reason' => null, 'days' => [
+            ['date' => '2026-12-23', 'rating' => 'fair', 'score' => 1, 'early' => false, 'reason' => null],
+            ['date' => '2026-12-24', 'rating' => 'good', 'score' => 2, 'early' => false, 'reason' => ['kind' => 'snow', 'f' => '2″ of new snow', 'c' => '5 cm of new snow']],
+            ['date' => '2026-12-25', 'rating' => 'powder', 'score' => 3, 'early' => false, 'reason' => null],
+        ]];
+        $v = Embed::verdict($stored, '2026-12-24');
+        $this->assertSame(['2026-12-24', 'Today', 'good', 'Good'], [$v['date'], $v['name'], $v['rating'], $v['ratingLabel']]);
+        $this->assertSame(['Today', 'Tomorrow'], array_column($v['days'], 'name'));
+        $this->assertSame(['Thu', 'Fri'], array_column($v['days'], 'short'));
+        $this->assertSame('Powder day', $v['days'][1]['ratingLabel']);
+        $this->assertNull(Embed::verdict($stored, '2026-12-26'));
+        // A headline-only verdict from before the days were kept still works.
+        $old = Embed::verdict(['date' => '2026-12-24', 'name' => 'Today', 'rating' => 'good', 'ratingLabel' => 'Good', 'reason' => null], '2026-12-24');
+        $this->assertSame(['good'], array_column($old['days'], 'rating'));
+    }
+
     private Carbon $now;
 
     protected function setUp(): void

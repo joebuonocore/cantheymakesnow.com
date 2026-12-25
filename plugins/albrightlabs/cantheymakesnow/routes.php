@@ -131,7 +131,7 @@ Route::get('passes/best.json', function () {
     sort($key);
     // Every resort on them, ranked, cached once per set of passes; ?lat=&lon=&radius= (a visitor's
     // starting point, rounded, and a distance from TripPlanner::RADII or 0 for any) is applied after.
-    $data = $ids ? Cache::remember('pass-best:all:' . implode(',', $key), 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($ids, PHP_INT_MAX)) : null;
+    $data = $ids ? Cache::remember('pass-best:v2:' . implode(',', $key), 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($ids, PHP_INT_MAX)) : null;
     if (!$data) {
         return response()->json(['error' => 'not_found'], 404);
     }
@@ -140,9 +140,24 @@ Route::get('passes/best.json', function () {
     $near = is_numeric($lat) && is_numeric($lon) && abs((float) $lat) <= 90 && abs((float) $lon) <= 180;
     $radius = (int) request()->query('radius');
     $radius = in_array($radius, \AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner::RADII, true) ? $radius : 0;
+    // The window, in hours: 24, 48 (the default), 72 or 168 (the next 7 days).
+    $window = (int) request()->query('window', 48);
+    // Drive time instead of miles: ?unit=h&hours=1..6 (0 or anything else: any distance).
+    $minutes = null;
+    $hours = 0;
+    $driveUnavailable = false;
+    if ($near && request()->query('unit') === 'h') {
+        $hours = in_array((int) request()->query('hours'), \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::HOURS, true) ? (int) request()->query('hours') : 0;
+        $minutes = \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug((float) $lat, (float) $lon);
+        // No ZIP or postal area near enough: miles it is.
+        $driveUnavailable = $minutes === null;
+    }
     $out = $near
-        ? \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data, round((float) $lat, 2), round((float) $lon, 2), $radius)
-        : \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data);
+        ? \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data, round((float) $lat, 2), round((float) $lon, 2), $minutes === null ? $radius : 0, 15, $window, $minutes, $hours * 60)
+        : \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::within($data, null, null, 0, 15, $window);
+    if ($driveUnavailable) {
+        $out['driveUnavailable'] = true;
+    }
     return response()->json($out, 200, ['Cache-Control' => ($near ? 'private' : 'public') . ', max-age=600']);
 });
 

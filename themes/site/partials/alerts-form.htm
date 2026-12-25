@@ -19,6 +19,7 @@ description = "Alert signup form for a resort result; toggled by the Get alerts 
             <option value="12">12″ (30 cm)+</option>
         </select>
     </label>
+    {% partial 'alerts-good-days' checked=false %}
     {% if result.resort.status %}
         {# Only where we read the resort's lift status feed (LiftStatus). #}
         <label class="alerts-option">

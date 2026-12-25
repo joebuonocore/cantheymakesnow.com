@@ -100,6 +100,14 @@ A section never changes shape because one resort has less data:
 
 `partials/resort-verdict.htm`, data from `DayVerdict`. A full-width card under the hero: a one-line "today" strip (`dl.verdict__today`, label muted, value bold), then three equal day tiles in a grid (`repeat(auto-fit, minmax(13rem, 1fr))`, so they stack on phones). Each tile: day name and date, the rating pill, up to three reasons as a short dotted list, and a pass line that site.js fills when the visitor's saved pass is blacked out. A muted note at the bottom says where the numbers come from and that the resort's own report wins.
 
+### "Should I go?" beyond resort pages
+
+The same ratings, in two small forms. **Pills** (`.verdict-pill--sm`, "Sat Good") on cards: the pass card (one per day of its window, up to three; a blacked-out day is a grey "Blacked out" pill) and the home "Your resorts" card (three days, then the first day's reason). **Day-box tags** (`.day-rating`) at the top of a day box: the trip planner, Compare and My resorts. For the pass card's 7-day window, a line instead of pills ("Good days: Sat, Sun") so cards don't grow. Days after the third are an early look, and the card says so under the list.
+
+The pass card's window switch (24 h · 48 h · 72 h · 7 days) is a `.seg-toggle` first on its location line; the title follows it ("next 7 days").
+
+Distance is one menu, not a second switch: "Miles" (or "Distance" in km for °C) and "Drive time" option groups, then "Any distance". The trip planner's "Within" menu uses the same two groups. In drive time, rows say "2 h 40 min drive" and the card adds "Drive times assume no traffic or snow".
+
 ## States
 
 - **Loading** (things site.js fills): the container stays hidden until it has content (`[data-my-home]`, `[data-pass-line]`), so nothing jumps or shows an empty frame.

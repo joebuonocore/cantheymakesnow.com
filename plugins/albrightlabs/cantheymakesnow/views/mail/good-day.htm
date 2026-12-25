@@ -1,0 +1,19 @@
+subject = "{{ subject|raw }}"
+layout = "albrightlabs.cantheymakesnow::mail.layout-ctms"
+description = "Good-day alert: tomorrow is rated Good or Powder at a subscriber's resort, or at resorts in their area (SendGoodDays)"
+==
+{% if area %}{{ day }} looks good for skiing within {{ radius }} miles of {{ area|md }}{% if passNames %}, on your {{ passNames|md }}{% endif %}, from this afternoon's forecast.{% else %}{{ day }} looks good for skiing at {{ rows[0].name|md }}, from this afternoon's forecast.{% endif %}
+
+{% for r in rows %}
+### {{ r.name|md }}, {{ r.state }}{% if r.distanceMi is not null %} ({{ r.distanceMi }} mi){% endif %}
+
+- Should I go? **{{ r.rating }}**{% if r.reason %}: {{ r.reason|md }}{% endif %}
+
+[See the forecast →]({{ r.link }})
+
+{% endfor %}
+---
+
+You're getting this because you asked for good-day alerts at cantheymakesnow.com, the evening before a Good or Powder day. Forecasts come from NOAA (Open-Meteo in Canada) and can change overnight; the resort's own report always wins.
+
+[Manage alerts]({{ manageUrl }}) · [Unsubscribe]({{ unsubscribeUrl }})

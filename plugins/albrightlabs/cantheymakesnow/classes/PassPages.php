@@ -152,13 +152,17 @@ class PassPages
         ];
     }
 
+    /** The pass card's windows, in hours (168: the next 7 days). */
+    const WINDOWS = [24, 48, 72, 168];
+
     /**
      * "Best on your passes" (passes/best.json): the resorts on any of the
-     * given products with a current forecast, most new snow in 48 hours
-     * first, then most snowmaking hours; with each one's country, which of
-     * the products cover it, and the blackout dates touching the next 7 days
-     * (days when every covering product is blacked out). Takes one id or a
-     * list (Passes::parseProducts); null when none is a product this season.
+     * given products with a current forecast, each with its new snow and
+     * snowmaking hours for every window (WINDOWS; within() ranks by one), its
+     * "Should I go?" days, its country, which of the products cover it, and
+     * the blackout dates touching the next 7 days (days when every covering
+     * product is blacked out). Takes one id or a list (Passes::parseProducts);
+     * null when none is a product this season.
      */
     public static function best($productIds, int $limit = 15, ?Carbon $now = null): ?array
     {
@@ -178,10 +182,16 @@ class PassPages
         $points = Resort::isEnabled()->whereIn('slug', array_keys($access))->get(['slug', 'lat', 'lon'])
             ->mapWithKeys(fn ($r) => [$r->slug => [(float) $r->lat, (float) $r->lon]])->all();
         $lifts = LiftStatus::openBySlug(array_column($rows, 'slug'), $now);
+        $extra = Resort::isEnabled()->whereIn('slug', array_column($rows, 'slug'))
+            ->get(['slug', 'time_zone', 'last_sm_hours_24', 'last_sm_hours_72', 'last_daily', 'last_outlook', 'last_verdict'])->keyBy('slug');
         usort($rows, fn ($a, $b) => [($b['totals'][48] ?? 0), ($b['snowmaking']['hours'] ?? 0), $a['name']] <=> [($a['totals'][48] ?? 0), ($a['snowmaking']['hours'] ?? 0), $b['name']]);
         $out = [];
         foreach (array_slice($rows, 0, $limit) as $row) {
             $soon = array_values(array_filter($access[$row['slug']]['blackouts'], fn ($r) => $r[1] >= $today && $r[0] <= $weekEnd));
+            // Its days, each marked when every covering product is blacked out (so not a good day for these passes).
+            $windows = self::windows($row, $extra[$row['slug']] ?? null, $now ?? Carbon::now('UTC'));
+            $windows['days'] = array_map(fn ($d) => $d + ['blackedOut' => (bool) array_filter($soon, fn ($r) => $r[0] <= $d['date'] && $d['date'] <= $r[1])], $windows['days']);
+            $windows['goodDays'] = count(array_filter($windows['days'], fn ($d) => !$d['blackedOut'] && in_array($d['rating'], ['good', 'powder'], true)));
             $out[] = [
                 'name' => $row['name'],
                 'state' => $row['state'],
@@ -196,7 +206,7 @@ class PassPages
                 // Live lift status, where the resort publishes it: {open, total}.
                 'lifts' => $lifts[$row['slug']] ?? null,
                 'slug' => $row['slug'],
-            ];
+            ] + $windows;
         }
         $first = Passes::product($ids[0], $now);
         return [
@@ -211,14 +221,74 @@ class PassPages
     }
 
     /**
-     * best() as sent to the browser: the top $limit rows, or with a starting point and a
-     * distance, the top $limit within $radiusMi of it, each with its distance in miles
-     * (rounded), and how many of the pass resorts are within it ('withinCount').
+     * A row's figures for every window: 'windows' => [hours => [snow, snowLabel, sm, rough]]
+     * (24, 48 and 72 h from NOAA; 168, the next 7 days: NOAA's 72 hours of snow plus the
+     * weather models' median for the days after, marked rough, and the week's snowmaking
+     * hours), 'days' (its "Should I go?" days still ahead) and 'goodDays' (Good or better in
+     * the next 7 days).
+     */
+    protected static function windows(array $row, ?Resort $resort, Carbon $now): array
+    {
+        $tz = ($resort ? $resort->time_zone : null) ?: 'America/New_York';
+        $today = $now->copy()->setTimezone($tz)->startOfDay();
+        $label = fn (?float $in) => $in === null ? null : ['f' => Units::snow($in, 'f'), 'c' => Units::snow($in, 'c')];
+        $sm = [24 => $resort?->last_sm_hours_24, 48 => $row['snowmaking']['hours'], 72 => $resort?->last_sm_hours_72];
+        $out = [];
+        foreach ([24, 48, 72] as $h) {
+            $snow = $row['totals'][$h];
+            // NOAA's snow amounts often stop a few hours short of 72: the 48-hour total, as "at least".
+            $partial = $snow === null && $h === 72 && $row['totals'][48] !== null;
+            $snow = $partial ? $row['totals'][48] : $snow;
+            $out[$h] = ['snow' => $snow, 'snowLabel' => $label($snow), 'sm' => $sm[$h] === null ? null : (int) $sm[$h], 'rough' => false, 'partial' => $partial];
+        }
+        // The week: NOAA's longest total, plus the models' median for each of the next 7 days
+        // NOAA gives no snow amount for (its daily snow is null there).
+        $daily = is_array($resort?->last_daily) ? $resort->last_daily : [];
+        $noaaDays = array_column(array_filter($daily, fn ($d) => ($d['snowIn'] ?? null) !== null), 'date');
+        $models = 0.0;
+        foreach ((is_array($resort?->last_outlook) ? $resort->last_outlook : []) as $date => $day) {
+            if ($date >= $today->toDateString() && $date < $today->copy()->addDays(7)->toDateString() && !in_array($date, $noaaDays, true)) {
+                $models += (float) ($day['median'] ?? 0);
+            }
+        }
+        $noaa = $row['totals'][72] ?? $row['totals'][48] ?? $row['totals'][24];
+        $week = $noaa === null && !$models ? null : round((float) $noaa + $models, 1);
+        $weekSm = array_sum(array_map(fn ($d) => (int) ($d['smHours'] ?? 0), array_filter($daily, fn ($d) => ($d['date'] ?? '') >= $today->toDateString())));
+        $out[168] = ['snow' => $week, 'snowLabel' => $label($week), 'sm' => $daily ? $weekSm : null, 'rough' => $models > 0, 'partial' => false];
+        $verdict = Embed::verdict(is_array($resort?->last_verdict) ? $resort->last_verdict : null, $today->toDateString());
+        $days = array_map(fn ($d) => ['date' => $d['date'], 'name' => $d['name'], 'short' => $d['short'], 'rating' => $d['rating'], 'ratingLabel' => $d['ratingLabel'], 'early' => $d['early']], $verdict['days'] ?? []);
+        return ['windows' => $out, 'days' => $days, 'goodDays' => count(array_filter($days, fn ($d) => in_array($d['rating'], ['good', 'powder'], true)))];
+    }
+
+    /**
+     * best() as sent to the browser, for one window (WINDOWS; 48 by default): ranked by that
+     * window's new snow, then (the week) good days, then snowmaking hours, with 'snow',
+     * 'snowLabel', 'smHours', 'rough' and the window's 'days' on each row. The top $limit, or
+     * with a starting point and a distance, the top $limit within $radiusMi of it, each with
+     * its distance in miles (rounded), and how many of the pass resorts are within it
+     * ('withinCount'). With $minutes (DriveTimes::bySlug: drive minutes by slug), each row
+     * also has its drive time, and $maxMinutes (if set) replaces the distance in miles.
      * The resorts' coordinates and slugs stay on the server.
      */
-    public static function within(array $best, ?float $lat = null, ?float $lon = null, int $radiusMi = 0, int $limit = 15): array
+    public static function within(array $best, ?float $lat = null, ?float $lon = null, int $radiusMi = 0, int $limit = 15, int $window = 48, ?array $minutes = null, int $maxMinutes = 0): array
     {
-        $rows = $best['rows'];
+        $window = in_array($window, self::WINDOWS, true) ? $window : 48;
+        $best['window'] = $window;
+        // How many of a resort's days the window covers: today (or tomorrow after 2 PM) on.
+        $dayCount = [24 => 1, 48 => 2, 72 => 3, 168 => 7][$window];
+        $rows = array_map(function ($r) use ($window, $dayCount) {
+            $w = $r['windows'][$window] ?? ['snow' => null, 'snowLabel' => null, 'sm' => null, 'rough' => false];
+            unset($r['windows']);
+            $r['snow'] = $w['snow'];
+            $r['snowLabel'] = $w['snowLabel'];
+            $r['smHours'] = $w['sm'];
+            $r['rough'] = $w['rough'];
+            $r['partial'] = $w['partial'] ?? false;
+            $r['days'] = array_slice($r['days'] ?? [], 0, $dayCount);
+            return $r;
+        }, $best['rows']);
+        usort($rows, fn ($a, $b) => [$b['snow'] ?? 0, $window === 168 ? $b['goodDays'] ?? 0 : 0, $b['smHours'] ?? 0, $a['name']]
+            <=> [$a['snow'] ?? 0, $window === 168 ? $a['goodDays'] ?? 0 : 0, $a['smHours'] ?? 0, $b['name']]);
         $points = $best['points'] ?? [];
         unset($best['points']);
         if ($lat !== null && $lon !== null) {
@@ -229,6 +299,17 @@ class PassPages
             ), fn ($r) => $r && (!$radiusMi || $r['distanceMi'] <= $radiusMi)));
             $best['radiusMi'] = $radiusMi;
             $best['withinCount'] = $radiusMi ? count(array_filter($miles, fn ($m) => $m <= $radiusMi)) : count($miles);
+            if ($minutes !== null) {
+                // Drive time: resorts more than 6 hours away have none, so they're out of any limit.
+                $rows = array_values(array_filter(
+                    array_map(fn ($r) => $r + ['driveMinutes' => $minutes[$r['slug']] ?? null], $rows),
+                    fn ($r) => !$maxMinutes || ($r['driveMinutes'] !== null && $r['driveMinutes'] <= $maxMinutes)
+                ));
+                $best['maxMinutes'] = $maxMinutes;
+                if ($maxMinutes) {
+                    $best['withinCount'] = count(array_filter(array_keys($points), fn ($s) => isset($minutes[$s]) && $minutes[$s] <= $maxMinutes));
+                }
+            }
         }
         $best['rows'] = array_map(fn ($r) => array_diff_key($r, ['slug' => 1]), array_slice($rows, 0, $limit));
         return $best;

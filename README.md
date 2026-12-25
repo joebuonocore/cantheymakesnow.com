@@ -13,7 +13,7 @@ A free project by Albright Labs. The public list of every feature, a sentence or
 - **The map**: every resort and recently checked town, coloured by snowmaking or new snow.
 
 **Resort pages** (`/resorts/{slug}`, and state pages like `/resorts/vermont`)
-- "Should I go?" verdict for the next few days, today's strip, base and summit forecast, and the snow outlook.
+- "Should I go?": the next three ski days rated Powder day, Good, Fair or Poor with plain reasons (from new snow, snowmaking, rain, wind, ice and temperature), today's strip, base and summit forecast, and the snow outlook. `DayVerdict` rates seven days; every resort keeps them (`last_verdict`) for the cards, planners, emails and alerts. Days past NOAA's snow amounts are an early look, with snow from the model outlook.
 - A runs and lifts map (difficulty, "snowmaking tonight", terrain or satellite) from OpenSkiMap.
 - About: the resort's history, trails by difficulty, snowmaking facts, lifts by exact type with names, vertical drop, and lifts through the years.
 - This season: the daily snowmaking calendar, snowmaking and snowfall charts and season bests.
@@ -24,17 +24,18 @@ A free project by Albright Labs. The public list of every feature, a sentence or
 - **Passes compared** (`/passes`): Epic, Ikon, Indy and Mountain Collective products side by side, and a pass finder for your own resorts.
 - **Pass pages** (`/passes/{pass}`): every resort a pass covers, its blackout dates, and a date checker.
 - **Pass planner** (`/passes/planner`): the resorts and days you'll ski, against every product. Passes that cover it all come first, cheapest first, with the best pair of passes when no single one does.
-- **Best on your passes**: the card on the home and forecast pages ranks your saved passes' resorts by new snow and snowmaking, within a distance you choose.
+- **Best on your passes**: the card on the home and forecast pages ranks your saved passes' resorts by new snow and snowmaking over the next 24, 48 or 72 hours or 7 days, with each day's rating, within a distance you choose, in miles or hours of driving.
 
 **Planning**
-- **Trip planner** (`/trip-planner`): pick days and an area (a town and distance, or a state), optionally your pass, and get resorts ranked for those days.
-- **Compare** (`/compare`): up to four resorts side by side.
+- **Trip planner** (`/trip-planner`): pick days and an area (a town and distance, or a state), optionally your pass, and get resorts ranked by how good those days look, then new snow and snowmaking.
+- **Compare** (`/compare`): up to four resorts side by side, with each day's rating.
 - **My resorts** (`/my-resorts`): resorts you saved or checked recently, kept in your browser.
 
 **Email**
 - **Resort alerts**: snowmaking windows and powder forecasts for one resort.
 - **Area alerts**: powder at any resort within a distance of a place, optionally only resorts on your passes.
-- **The Thursday weekend email**: where to ski this weekend near you.
+- **The Thursday weekend email**: where to ski this weekend near you, with Saturday's and Sunday's ratings.
+- **Good-day alerts**: the evening before a day rated Good or Powder, at a resort or in an area, on the days of the week you pick.
 - **Pass sale alerts**: when passes go on sale, prices are about to rise and sales are about to end.
 - **Lift alerts**: when lifts start running again at a resort you follow.
 
@@ -65,6 +66,7 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 | Live lift and trail status | The resorts' own feeds and status pages (MtnPowder, Boyne, Powdr, Aspen Snowmass and others; some recipes adapted from Liftie, BSD licence) |
 | Snowmaking facts | Resorts' own sites, press releases and news, gathered by hand with sources (`data/snowmaking.json`) |
 | Season passes | The pass companies' own sites, entered by hand per season (`data/passes/2026-27.json`) and checked weekly for changes |
+| Drive times | Computed once from OpenStreetMap (ODbL) with OSRM, from US ZIP areas (Census) and Canadian postal areas (GeoNames) to each resort within 6 hours (`docs/drive-times`, `data/drive-times`) |
 
 ## Where things live
 
@@ -101,6 +103,8 @@ The server runs Laravel's scheduler every minute (`* * * * * php artisan schedul
 | `ctms:refresh-status` | :08 and :38 | Live lift and trail status, 6 AM to 6 PM at each resort |
 | `ctms:send-alerts` | Hourly | Snowmaking, powder and lift alerts |
 | `ctms:send-weekend` | Thursdays 4 PM | The weekend email |
+| `ctms:send-good-days` | Hourly at :10 | Good-day alerts, 5 to 9 PM local the evening before |
+| `ctms:log-verdicts` | Hourly at :45 | Each resort's rating for the day, and lifts open and on hold at 11 AM and 2 PM (resorts with a lift feed). `ctms:verdict-check --days=30` reports how often the ratings matched |
 | `ctms:send-pass-news` | Daily 10 AM | Pass sale alerts |
 | `ctms:indexnow` | Daily 11 AM (server time) | Asks IndexNow search engines to recrawl changed pages |
 | `ctms:check-passes` | Mondays 9:15 AM | Checks the pass websites for changes to the pass data |

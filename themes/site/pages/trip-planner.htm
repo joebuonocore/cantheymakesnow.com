@@ -3,7 +3,7 @@ layout = "default"
 title = "Trip planner"
 description = "Trip planner: an area (town/resort/location + radius, or a state) and days in the next week; resorts ranked by new snow, then snowmaking (Locations::tripPlan, TripPlanner). Results canonicalize to /trip-planner."
 meta_title = "Ski & Snowboard Trip Planner: Best Snow This Week Near You | Can They Make Snow?"
-meta_description = "Pick your days and where you're skiing or riding from. We rank the US and Canadian ski resorts near you by new snow and snowmaking over those days, from NOAA's 7-day forecast (Open-Meteo's in Canada)."
+meta_description = "Pick your days and where you're coming from. We rank nearby US and Canadian ski resorts by how good those days look: new snow, snowmaking, rain, wind and ice."
 
 [Locations]
 ==
@@ -13,7 +13,7 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
     <section class="screen__content page-width">
         <div class="wide-page trip-page">
             <h1 class="page-title">Ski and snowboard trip planner</h1>
-            <p class="prose">Pick the days you can ski or ride and where you're coming from. We'll rank the resorts in range by new snow, then by hours cold enough to make snow, from NOAA's forecast for the week ahead.</p>
+            <p class="prose">Pick the days you can ski or ride and where you're coming from. We'll rank the resorts in range by how good your days look (Powder, Good, Fair or Poor), then by new snow and hours cold enough to make snow, from NOAA's forecast for the week ahead.</p>
 
             <form class="trip-form" id="tripForm" method="get" action="{{ 'trip-planner'|page }}">
                 <fieldset class="trip-form__where">
@@ -27,7 +27,12 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                         </label>
                         <label>Within
                             <select name="radius" class="form-select">
-                                {% for miles in [25, 50, 100, 150, 200, 300, 500] %}<option value="{{ miles }}"{{ q.radius == miles ? ' selected' }}>{{ miles }} miles</option>{% endfor %}
+                                <optgroup label="Miles">
+                                    {% for miles in [25, 50, 100, 150, 200, 300, 500] %}<option value="{{ miles }}"{{ not q.hours and q.radius == miles ? ' selected' }}>{{ miles }} miles</option>{% endfor %}
+                                </optgroup>
+                                <optgroup label="Drive time">
+                                    {% for h in [1, 2, 3, 4, 5, 6] %}<option value="h{{ h }}"{{ q.hours == h ? ' selected' }}>{{ h }} {{ h == 1 ? 'hour' : 'hours' }}' drive</option>{% endfor %}
+                                </optgroup>
                             </select>
                         </label>
                         <span class="trip-form__or">or</span>
@@ -87,11 +92,11 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                             {# A distance search follows the country switch; a state picked by hand always shows. #}
                             <li class="snow-board__row" data-cc="{{ r.state in Locations.countryCodes('CA') ? 'ca' : 'us' }}"{% if plan.area.state is defined %} data-cc-keep{% endif %}>
                                 <div class="snow-board__place">
-                                    <a href="{{ r.url }}">{{ r.name }}</a> <span class="snow-board__state">{{ r.state }}{% if r.distanceMi is not null %} · {{ r.distanceMi }} mi{% endif %}</span>
+                                    <a href="{{ r.url }}">{{ r.name }}</a> <span class="snow-board__state">{{ r.state }}{% if r.driveMinutes is not null %} · {{ r.driveMinutes >= 60 ? (r.driveMinutes // 60) ~ ' h' ~ (r.driveMinutes % 60 ? ' ' ~ (r.driveMinutes % 60) ~ ' min' : '') : r.driveMinutes ~ ' min' }} drive{% elseif r.distanceMi is not null %} · {{ r.distanceMi }} mi{% endif %}</span>
                                     {% if plan.onPasses[r.slug] is defined %}<span class="snow-board__detail trip-results__pass">On your {{ plan.onPasses[r.slug] }}</span>{% endif %}
                                     <span class="snow-board__detail">{{ r.smHours }} h of snowmaking{% if r.best %}&nbsp;· best day {{ r.best.date|date('D') }}{% if r.best.snowIn >= 0.1 %} ({{ r.best.snowIn|snow|raw }}){% endif %}{% endif %}</span>
                                     <ol class="my-card__days trip-results__days" style="grid-template-columns: repeat({{ r.days|length }}, minmax(0, 1fr));">
-                                        {% for d in r.days %}{% if d.blackedOut ?? false %}<li class="is-blacked" title="{{ plan.passes|length > 1 ? 'Blacked out on every pass you have that covers it' : 'Blacked out on your ' ~ plan.passLabel }}"><span class="my-card__day">{{ d.date|date('D') }}</span>Blacked out</li>{% else %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}</span>{{ d.snowIn is null ? '–' : d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endif %}{% endfor %}
+                                        {% for d in r.days %}{% if d.blackedOut ?? false %}<li class="is-blacked" title="{{ plan.passes|length > 1 ? 'Blacked out on every pass you have that covers it' : 'Blacked out on your ' ~ plan.passLabel }}"><span class="my-card__day">{{ d.date|date('D') }}</span>Blacked out</li>{% else %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}</span>{% if d.rating %}<span class="day-rating" data-rating="{{ d.rating }}">{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor'}[d.rating] }}</span>{% endif %}{{ d.snowIn is null ? '–' : d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endif %}{% endfor %}
                                     </ol>
                                 </div>
                                 <span class="snow-board__amount">{{ r.snowIn|snow|raw }} <small>new snow</small></span>
@@ -101,7 +106,7 @@ meta_description = "Pick your days and where you're skiing or riding from. We ra
                     {% if plan.blackedOut|length %}
                         <p class="trip-results__blacked">{{ plan.blackedOut|length }} more {{ plan.blackedOut|length == 1 ? 'resort' : 'resorts' }} on your {{ plan.passLabel }} {{ plan.blackedOut|length == 1 ? 'is' : 'are' }} blacked out on all of these days{{ plan.passes|length > 1 ? ' on every pass you have' }}: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
                     {% endif %}
-                    <p class="snow-board__meta">Ranked by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. From NOAA's forecast, which gets less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –.</p>
+                    <p class="snow-board__meta">Ranked by how good your days look ("Should I go?": Powder, Good, Fair or Poor, from new snow, snowmaking, rain, wind and ice), then by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. Ratings after the third day are an early look. From NOAA's forecast, which gets less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –.{% if q.hours %} Drive times assume no traffic or snow, from OpenStreetMap road data.{% endif %}</p>
                     </div>
                     </div>
                 {% elseif plan.pass and plan.blackedOut|length %}

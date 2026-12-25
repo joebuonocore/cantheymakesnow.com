@@ -62,7 +62,10 @@ class SnowBoard
         foreach ($slugs as $slug) {
             if ($resort = $resorts->get($slug)) {
                 $fresh = $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff;
-                $rows[] = self::row(self::attributes($resort), $now) + ['slug' => $slug, 'fresh' => $fresh, 'daily' => $fresh ? ($resort->last_daily ?: []) : []];
+                // Each day with its "Should I go?" rating, where the resort has one.
+                $ratings = array_column(is_array($resort->last_verdict) ? ($resort->last_verdict['days'] ?? []) : [], 'rating', 'date');
+                $daily = array_map(fn ($d) => $d + ['rating' => $ratings[$d['date']] ?? null], $fresh ? ($resort->last_daily ?: []) : []);
+                $rows[] = self::row(self::attributes($resort), $now) + ['slug' => $slug, 'fresh' => $fresh, 'daily' => $daily];
             }
         }
         return $rows;

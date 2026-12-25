@@ -37,6 +37,10 @@ class Plugin extends PluginBase
     {
         $this->registerConsoleCommand('ctms.send-alerts', \AlbrightLabs\CanTheyMakeSnow\Console\SendAlerts::class);
         $this->registerConsoleCommand('ctms.send-weekend', \AlbrightLabs\CanTheyMakeSnow\Console\SendWeekend::class);
+        $this->registerConsoleCommand('ctms.send-good-days', \AlbrightLabs\CanTheyMakeSnow\Console\SendGoodDays::class);
+        $this->registerConsoleCommand('ctms.log-verdicts', \AlbrightLabs\CanTheyMakeSnow\Console\LogVerdicts::class);
+        $this->registerConsoleCommand('ctms.verdict-check', \AlbrightLabs\CanTheyMakeSnow\Console\VerdictCheck::class);
+        $this->registerConsoleCommand('ctms.import-drive-times', \AlbrightLabs\CanTheyMakeSnow\Console\ImportDriveTimes::class);
         $this->registerConsoleCommand('ctms.send-pass-news', \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::class);
         $this->registerConsoleCommand('ctms.indexnow', \AlbrightLabs\CanTheyMakeSnow\Console\SubmitIndexNow::class);
         $this->registerConsoleCommand('ctms.refresh-resorts', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshResorts::class);
@@ -60,6 +64,10 @@ class Plugin extends PluginBase
         $schedule->command('ctms:send-alerts')->hourly()->withoutOverlapping(30);
         // The Thursday "where to ski this weekend" email (opt-in, area subscribers).
         $schedule->command('ctms:send-weekend')->weeklyOn(4, '16:00')->timezone('America/New_York')->withoutOverlapping(60);
+        // Good-day alerts: hourly, each subscription checked between 5 and 9 PM its local time (GoodDays).
+        $schedule->command('ctms:send-good-days')->hourlyAt(10)->withoutOverlapping(30);
+        // "Should I go?" against the lift feeds: the day's rating from 9 AM, lifts at 11 AM and 2 PM (local).
+        $schedule->command('ctms:log-verdicts')->hourlyAt(45)->withoutOverlapping(20);
         // Pass sale alerts (on sale, price rises, sales ending), from the pass data.
         $schedule->command('ctms:send-pass-news')->dailyAt('10:00')->timezone('America/New_York')->withoutOverlapping(30);
         // Just after the hour, so every resort shows this hour's answer (RefreshResorts).

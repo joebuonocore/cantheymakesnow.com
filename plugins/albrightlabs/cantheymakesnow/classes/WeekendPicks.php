@@ -21,8 +21,9 @@ class WeekendPicks
     }
 
     /**
-     * Up to TOP resorts, best first: most new snow Friday to Sunday (days the subscriber's
-     * passes are blacked out don't count), then snowmaking hours, then the nearest.
+     * Up to TOP resorts, best first: how good Saturday and Sunday look ("Should I go?"
+     * scores), then most new snow Friday to Sunday (days the subscriber's passes are
+     * blacked out don't count), then snowmaking hours, then the nearest.
      * Each adds fri, sat and sun (that day's forecast or null) and snowIn and smHours totals.
      */
     public static function pick(array $resorts, array $area, array $dates, ?array $blackouts = null): array
@@ -40,7 +41,7 @@ class WeekendPicks
             $r['smHours'] = $r['smHours'] + (int) ($fri['smHours'] ?? 0);
         }
         unset($r);
-        usort($ranked, fn ($a, $b) => [$b['snowIn'], $b['smHours'], $a['distanceMi'] ?? 0, $a['name']] <=> [$a['snowIn'], $a['smHours'], $b['distanceMi'] ?? 0, $b['name']]);
+        usort($ranked, fn ($a, $b) => [$b['verdictScore'] ?? 0, $b['snowIn'], $b['smHours'], $a['distanceMi'] ?? 0, $a['name']] <=> [$a['verdictScore'] ?? 0, $a['snowIn'], $a['smHours'], $b['distanceMi'] ?? 0, $b['name']]);
         return array_slice($ranked, 0, self::TOP);
     }
 

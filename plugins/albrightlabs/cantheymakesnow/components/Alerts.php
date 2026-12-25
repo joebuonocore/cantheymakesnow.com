@@ -85,6 +85,7 @@ class Alerts extends ComponentBase
             'powder' => (bool) post('powder'),
             'powder_threshold_in' => (int) post('powder_threshold_in', 6),
             'lifts' => (bool) post('lifts'),
+            'good_days' => Subscription::parseGoodDays(self::text('good_days')),
             'units' => post('units') === 'c' ? 'c' : 'f',
         ];
 
@@ -107,7 +108,7 @@ class Alerts extends ComponentBase
         }
         // Lift alerts only where we read a status feed.
         $data['lifts'] = $data['lifts'] && isset(LiftStatus::sources()[$resort->slug]);
-        if (!$data['snowmaking'] && !$data['powder'] && !$data['lifts']) {
+        if (!$data['snowmaking'] && !$data['powder'] && !$data['lifts'] && !$data['good_days']) {
             return $this->reply(false, 'Pick at least one kind of alert.');
         }
         if (!Throttle::attempt('subscribe')) {
@@ -141,7 +142,7 @@ class Alerts extends ComponentBase
         if (!$subscription->exists && $subscriber->subscriptions()->whereNull('confirmed_at')->count() >= self::MAX_PENDING) {
             return $this->reply(true, "Almost done. {$inbox}");
         }
-                $subscription->fill(array_intersect_key($data, array_flip(['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts'])));
+                $subscription->fill(array_intersect_key($data, array_flip(['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts', 'good_days'])));
         $subscription->confirmed_at = null;
         $subscription->save();
 
@@ -188,11 +189,12 @@ class Alerts extends ComponentBase
         if (!$data['place'] && !$hasCoords) {
             return $this->reply(false, 'Enter a town or use your location.');
         }
-        // Powder alerts (on unless unticked) and the Thursday weekend email (opt-in).
+        // Powder alerts (on unless unticked), good-day alerts and the Thursday weekend email (opt-in).
         $powder = post('powder') === null ? true : (bool) self::text('powder');
         $weekend = (bool) self::text('weekend');
-        if (!$powder && !$weekend) {
-            return $this->reply(false, 'Tick powder alerts, the weekend email, or both.');
+        $goodDays = Subscription::parseGoodDays(self::text('good_days'));
+        if (!$powder && !$weekend && !$goodDays) {
+            return $this->reply(false, 'Tick at least one: powder alerts, good ski days or the weekend email.');
         }
         if (!Throttle::attempt('subscribe')) {
             return $this->reply(false, 'Too many signups from your connection. Please try again in a minute.');
@@ -244,6 +246,7 @@ class Alerts extends ComponentBase
         $subscription->snowmaking = false;
         $subscription->powder = $powder;
         $subscription->weekend = $weekend;
+        $subscription->good_days = $goodDays;
         $subscription->powder_threshold_in = $data['powder_threshold_in'];
         // Only resorts on the visitor's saved passes, when they ask for that (sent from the browser).
         $passes = Passes::parseProducts(self::text('passes'));
@@ -378,6 +381,7 @@ class Alerts extends ComponentBase
             $subscription->powder = !empty($fields['powder']);
             $subscription->weekend = $subscription->isArea() && !empty($fields['weekend']);
             $subscription->lifts = !empty($fields['lifts']) && !$subscription->isArea() && isset(LiftStatus::sources()[$subscription->resort->slug ?? '']);
+            $subscription->good_days = !empty($fields['good']) ? Subscription::parseGoodDays((array) ($fields['good_days'] ?? [])) : null;
             if (in_array($fields['snowmaking_min_tier'] ?? null, Subscription::SNOWMAKING_TIERS, true)) {
                 $subscription->snowmaking_min_tier = $fields['snowmaking_min_tier'];
             }

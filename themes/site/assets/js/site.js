@@ -1473,15 +1473,27 @@
             var centerLat = parseFloat(el.getAttribute('data-center-lat'));
             if (!isNaN(centerLat)) {
                 var center = { lat: centerLat, lng: parseFloat(el.getAttribute('data-center-lng')) };
-                var circle = new google.maps.Circle({
-                    map: map, center: center, radius: parseFloat(el.getAttribute('data-center-radius')) * 1609.34,
-                    strokeColor: '#2a78d6', strokeOpacity: 0.8, strokeWeight: 2, fillColor: '#2a78d6', fillOpacity: 0.08, clickable: false
-                });
                 var start = document.createElement('div');
                 start.className = 'map-start';
                 start.textContent = el.getAttribute('data-center-label') || 'Start';
                 new libs.marker.AdvancedMarkerElement({ map: map, position: center, content: start, title: 'Starting point', zIndex: 3000 });
-                map.fitBounds(circle.getBounds(), 24);
+                var radiusMi = parseFloat(el.getAttribute('data-center-radius')) || 0;
+                if (radiusMi > 0) {
+                    var circle = new google.maps.Circle({
+                        map: map, center: center, radius: radiusMi * 1609.34,
+                        strokeColor: '#2a78d6', strokeOpacity: 0.8, strokeWeight: 2, fillColor: '#2a78d6', fillOpacity: 0.08, clickable: false
+                    });
+                    map.fitBounds(circle.getBounds(), 24);
+                    return;
+                }
+                // A drive time (no circle to draw): the start and the resorts in range, framed together.
+                var reach = new google.maps.LatLngBounds(center);
+                markers.forEach(function (m) {
+                    if (inRange.indexOf(m.point.slug) !== -1) {
+                        reach.extend({ lat: m.point.lat, lng: m.point.lng });
+                    }
+                });
+                map.fitBounds(reach, 24);
                 return;
             }
             var inState = points.filter(function (p) {
@@ -2104,13 +2116,21 @@
             }
 
             var area = form.classList.contains('alerts-area-form');
+            // Good-day alerts: the picked days of the week, when the box is ticked.
+            var goodDays = form.elements.good && form.elements.good.checked
+                ? Array.prototype.map.call(form.querySelectorAll('input[name="good_days[]"]:checked'), function (b) { return b.value; }).join(',')
+                : '';
+            if (form.elements.good && form.elements.good.checked && !goodDays) {
+                show('Pick at least one day for good-day alerts.', false);
+                return;
+            }
             if (area && !form.elements.place.value.trim() && !form.elements.lat.value) {
                 show('Enter a town or use your location.', false);
                 form.elements.place.focus();
                 return;
             }
-            if (area && form.elements.powder && !form.elements.powder.checked && !form.elements.weekend.checked) {
-                show('Tick powder alerts, the weekend email, or both.', false);
+            if (area && form.elements.powder && !form.elements.powder.checked && !form.elements.weekend.checked && !goodDays) {
+                show('Tick at least one: powder alerts, good ski days or the weekend email.', false);
                 return;
             }
 
@@ -2125,6 +2145,7 @@
                     powder_threshold_in: form.elements.powder_threshold_in.value,
                     powder: !form.elements.powder || form.elements.powder.checked ? 1 : 0,
                     weekend: form.elements.weekend && form.elements.weekend.checked ? 1 : 0,
+                    good_days: goodDays,
                     passes: form.elements.on_passes && form.elements.on_passes.checked ? myPasses().join(',') : '',
                     website: form.elements.website ? form.elements.website.value : '',
                     units: units()
@@ -2136,6 +2157,7 @@
                     powder: form.elements.powder.checked ? 1 : 0,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
                     lifts: form.elements.lifts && form.elements.lifts.checked ? 1 : 0,
+                    good_days: goodDays,
                     website: form.elements.website ? form.elements.website.value : '',
                     units: units()
                 },
@@ -2143,7 +2165,7 @@
                     data = data || {};
                     show(data.message || 'Check your inbox to confirm.', !!data.ok);
                     if (data.ok) {
-                        track('alert_signup', { alert_type: area ? (form.elements.weekend && form.elements.weekend.checked ? (form.elements.powder.checked ? 'area_weekend' : 'weekend') : 'area') : 'resort' });
+                        track('alert_signup', { alert_type: area ? (form.elements.weekend && form.elements.weekend.checked ? (form.elements.powder.checked ? 'area_weekend' : 'weekend') : 'area') : 'resort', good_day: goodDays ? 1 : 0 });
                         form.elements.email.value = '';
                     }
                 },
@@ -2331,9 +2353,12 @@
 
                 var verdict = el('span', 'my-home__verdict');
                 if (d.verdict) {
-                    var pill = el('span', 'verdict-pill verdict-pill--sm', d.verdict.ratingLabel);
-                    pill.setAttribute('data-rating', d.verdict.rating);
-                    verdict.appendChild(pill);
+                    // The next three days ("Sat Good"), then the first day's reason.
+                    (d.verdict.days || [{ short: '', rating: d.verdict.rating, ratingLabel: d.verdict.ratingLabel }]).slice(0, 3).forEach(function (day) {
+                        var pill = el('span', 'verdict-pill verdict-pill--sm', (day.short ? day.short + ' ' : '') + day.ratingLabel);
+                        pill.setAttribute('data-rating', day.rating);
+                        verdict.appendChild(pill);
+                    });
                     var why = el('span', 'my-home__why');
                     why.appendChild(el('span', 'my-home__day', d.verdict.name + ': '));
                     if (d.verdict.reason) {
@@ -2431,9 +2456,18 @@
 
                 if (d.daily && d.daily.length) {
                     var days = el('ol', 'my-card__days');
+                    // Each day's "Should I go?" rating, where the resort has one.
+                    var ratings = {};
+                    ((d.verdict && d.verdict.days) || []).forEach(function (v) { ratings[v.date] = v; });
                     d.daily.forEach(function (day) {
                         var li = el('li');
                         li.appendChild(el('span', 'my-card__day', day.label));
+                        var rated = ratings[day.date];
+                        if (rated) {
+                            var tag = el('span', 'day-rating', rated.rating === 'powder' ? 'Powder' : rated.ratingLabel);
+                            tag.setAttribute('data-rating', rated.rating);
+                            li.appendChild(tag);
+                        }
                         li.appendChild(day.snow ? both(day.snow) : el('span', 'my-card__none', '–'));
                         li.appendChild(el('span', 'my-card__sm', day.smHours + ' h'));
                         if (day.snowIn >= 0.1) { li.className = 'is-snowy'; }
@@ -2529,6 +2563,36 @@
         return radius === 0 || NEAR_RADII.indexOf(radius) !== -1 ? radius : NEAR_DEFAULT;
     }
 
+    // Drive time instead of miles: ctms.radiusUnit 'h', with ctms.hours (1 to 6; 0 for any).
+    function myUnit() {
+        return store.get('ctms.radiusUnit', 'mi') === 'h' ? 'h' : 'mi';
+    }
+    function myHours() {
+        var h = store.get('ctms.hours', 3);
+        return [0, 1, 2, 3, 4, 5, 6].indexOf(h) !== -1 ? h : 3;
+    }
+    function hoursText(h) {
+        return h === 1 ? "an hour's drive" : h + " hours' drive";
+    }
+    // "2 h 40 min", "45 min".
+    function driveText(minutes) {
+        var h = Math.floor(minutes / 60);
+        var m = minutes % 60;
+        return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min';
+    }
+    // Is there a limit (not "any distance"), and the limit in words: "200 miles", "3 hours' drive".
+    function hasLimit() {
+        return myUnit() === 'h' ? myHours() > 0 : myRadius() > 0;
+    }
+    function limitText() {
+        return myUnit() === 'h' ? hoursText(myHours()) : radiusText(myRadius());
+    }
+    function setDistance(unit, value) {
+        store.set('ctms.radiusUnit', unit);
+        store.set(unit === 'h' ? 'ctms.hours' : 'ctms.radius', value);
+        document.dispatchEvent(new CustomEvent('ctms:near'));
+    }
+
     function setNear(near, radius) {
         store.set('ctms.near', near ? {
             label: String(near.label).slice(0, 120),
@@ -2575,8 +2639,10 @@
         }
         var select = el.radius;
         var radius = myRadius();
-        if (select && radius) {
-            var values = Array.prototype.map.call(select.options, function (o) { return parseInt(o.value, 10); });
+        if (select && myUnit() === 'h' && myHours() && select.querySelector('option[value="h' + myHours() + '"]')) {
+            select.value = 'h' + myHours();
+        } else if (select && radius) {
+            var values = Array.prototype.map.call(select.options, function (o) { return parseInt(o.value, 10); }).filter(function (v) { return !isNaN(v); });
             var fits = values.filter(function (v) { return v <= radius; });
             select.value = String(fits.length ? fits[fits.length - 1] : values[0]);
         }
@@ -2923,10 +2989,51 @@
         }
         var requests = {};
         var editing = false;
-        // The starting point and distance as best.json takes them.
+        // The window, in hours (168: the next 7 days), kept in this browser.
+        var WINDOWS = [[24, '24 h', 'next 24 hours'], [48, '48 h', 'next 48 hours'], [72, '72 h', 'next 72 hours'], [168, '7 days', 'next 7 days']];
+        function myWindow() {
+            var w = store.get('ctms.window', 48);
+            return [24, 48, 72, 168].indexOf(w) !== -1 ? w : 48;
+        }
+        // The window, starting point and distance as best.json takes them.
         function currentWhere() {
             var near = myNear();
-            return near ? '&lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2) + '&radius=' + myRadius() : '';
+            return '&window=' + myWindow() + (near ? '&lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2) + '&radius=' + myRadius() + (myUnit() === 'h' ? '&unit=h&hours=' + myHours() : '') : '');
+        }
+        function windowSwitch() {
+            var group = el('div', 'seg-toggle pass-best__window');
+            group.setAttribute('role', 'group');
+            group.setAttribute('aria-label', 'How far ahead');
+            WINDOWS.forEach(function (w) {
+                var button = el('button', '', w[1]);
+                button.type = 'button';
+                button.setAttribute('data-pass-window', String(w[0]));
+                button.setAttribute('aria-pressed', w[0] === myWindow() ? 'true' : 'false');
+                group.appendChild(button);
+            });
+            return group;
+        }
+        // A resort's days in the window: pills ("Sat Good") up to three days, a line for the week.
+        function dayStrip(days) {
+            var strip = el('span', 'pass-best__days');
+            if (!days || !days.length) {
+                return null;
+            }
+            if (myWindow() === 168) {
+                // Good days your passes can use; blacked-out ones are left out (and said so).
+                var good = days.filter(function (d) { return d.rating === 'good' || d.rating === 'powder'; });
+                var usable = good.filter(function (d) { return !d.blackedOut; });
+                strip.textContent = usable.length
+                    ? 'Good days: ' + usable.map(function (d) { return d.short + (d.rating === 'powder' ? ' (powder)' : ''); }).join(', ')
+                    : (good.length ? 'Its good days are blacked out' : 'No good days rated this week');
+                return strip;
+            }
+            days.forEach(function (d) {
+                var pill = el('span', 'verdict-pill verdict-pill--sm', d.short + ' ' + (d.blackedOut ? 'Blacked out' : d.ratingLabel));
+                pill.setAttribute('data-rating', d.blackedOut ? 'blacked' : d.rating);
+                strip.appendChild(pill);
+            });
+            return strip;
         }
         var LOCATE_ICON = '<svg class="icon icon--locate" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>';
         cards.forEach(function (card) {
@@ -2960,6 +3067,9 @@
             }
             line.textContent = '';
             var near = myNear();
+            if (!editing) {
+                line.appendChild(windowSwitch());
+            }
             if (editing) {
                 var form = el('form', 'pass-best__place');
                 form.setAttribute('novalidate', '');
@@ -3010,18 +3120,32 @@
                 line.appendChild(anywhere);
                 return;
             }
-            var radius = myRadius();
+            // One menu: distances in miles (km for °C), or drive times.
             var select = el('select', 'form-select form-select-sm');
             select.setAttribute('aria-label', 'How far you will travel');
             select.setAttribute('data-near-radius', '');
-            NEAR_RADII.concat([0]).forEach(function (miles) {
-                var option = el('option', '', miles ? 'Within ' + radiusText(miles) : 'Any distance');
+            var byMiles = document.createElement('optgroup');
+            byMiles.label = units() === 'c' ? 'Distance' : 'Miles';
+            NEAR_RADII.forEach(function (miles) {
+                var option = el('option', '', 'Within ' + radiusText(miles));
                 option.value = String(miles);
-                option.selected = miles === radius;
-                select.appendChild(option);
+                byMiles.appendChild(option);
             });
+            var byDrive = document.createElement('optgroup');
+            byDrive.label = 'Drive time';
+            [1, 2, 3, 4, 5, 6].forEach(function (h) {
+                var option = el('option', '', 'Within ' + hoursText(h));
+                option.value = 'h' + h;
+                byDrive.appendChild(option);
+            });
+            var any = el('option', '', 'Any distance');
+            any.value = '0';
+            select.appendChild(byMiles);
+            select.appendChild(byDrive);
+            select.appendChild(any);
+            select.value = !hasLimit() ? '0' : (myUnit() === 'h' ? 'h' + myHours() : String(myRadius()));
             line.appendChild(select);
-            var from = el('span', '', radius ? 'of ' : 'from ');
+            var from = el('span', '', hasLimit() ? 'of ' : 'from ');
             from.appendChild(el('strong', '', near.label));
             from.appendChild(document.createTextNode(' '));
             from.appendChild(then('Change'));
@@ -3089,15 +3213,28 @@
                 }, { maximumAge: 600000, timeout: 10000 });
             } else if (action === 'wider') {
                 var next = parseInt(button.getAttribute('data-radius'), 10);
-                track('pass_best_distance', { radius: next });
-                setNear(myNear(), next);
+                track('pass_best_distance', { radius: next, unit: myUnit() });
+                setDistance(myUnit(), next);
             }
+        });
+        document.addEventListener('click', function (event) {
+            var button = event.target.closest && event.target.closest('.pass-best [data-pass-window]');
+            if (!button) {
+                return;
+            }
+            var w = parseInt(button.getAttribute('data-pass-window'), 10);
+            store.set('ctms.window', w);
+            track('pass_best_window', { window: w });
+            render();
         });
         document.addEventListener('change', function (event) {
             if (event.target.matches && event.target.matches('.pass-best [data-near-radius]')) {
-                var radius = parseInt(event.target.value, 10) || 0;
-                track('pass_best_distance', { radius: radius });
-                setNear(myNear(), radius);
+                var value = event.target.value;
+                var drive = value.charAt(0) === 'h';
+                var amount = parseInt(drive ? value.slice(1) : value, 10) || 0;
+                track('pass_best_distance', { radius: amount, unit: drive ? 'h' : 'mi' });
+                // "Any distance" keeps the unit it was picked from.
+                setDistance(drive ? 'h' : (amount ? 'mi' : myUnit()), amount);
             }
         });
 
@@ -3124,7 +3261,9 @@
                     left.appendChild(link);
                     var st = document.createElement('span');
                     st.className = 'top-list__state';
-                    st.textContent = r.state + (typeof r.distanceMi === 'number' ? ' · ' + distanceText(r.distanceMi) : '');
+                    // A drive time stays on one line ("1 h 34 min drive").
+                    st.textContent = r.state + (typeof r.driveMinutes === 'number' ? ' · ' + (driveText(r.driveMinutes) + ' drive').replace(/ /g, '\u00a0')
+                        : (typeof r.distanceMi === 'number' ? ' · ' + distanceText(r.distanceMi) : ''));
                     left.appendChild(document.createTextNode(' '));
                     left.appendChild(st);
                     var detail = document.createElement('span');
@@ -3147,9 +3286,21 @@
                         detail.insertBefore(on, detail.firstChild);
                     }
                     left.appendChild(detail);
+                    var strip = dayStrip(r.days);
+                    if (strip) {
+                        left.appendChild(strip);
+                    }
                     var amount = document.createElement('strong');
-                    if (r.snow48Label) {
-                        amount.appendChild(snowSpan(r.snow48Label));
+                    if (r.snowLabel) {
+                        // "~": the week's snow includes the weather models' outlook after day 3.
+                        if (r.rough) {
+                            amount.appendChild(document.createTextNode('~'));
+                        }
+                        amount.appendChild(snowSpan(r.snowLabel));
+                        // "+": NOAA's amounts stop before 72 hours; the total so far.
+                        if (r.partial) {
+                            amount.appendChild(document.createTextNode('+'));
+                        }
                     } else {
                         amount.textContent = '–';
                     }
@@ -3159,17 +3310,38 @@
                 });
                 var empty = card.querySelector('[data-pass-best-empty]');
                 empty.textContent = empty.getAttribute('data-default');
-                if (data && near && radius && !data.rows.length) {
+                if (data && near && hasLimit() && !data.rows.length) {
                     // Nothing within the distance: say so, and offer the next one out.
                     empty.textContent = data.withinCount
-                        ? 'None of the ' + data.withinCount + ' resorts on your ' + word + ' within ' + radiusText(radius) + ' of ' + near.label + ' has a current forecast right now. '
-                        : 'None of the resorts on your ' + word + ' is within ' + radiusText(radius) + ' of ' + near.label + '. ';
-                    var wider = NEAR_RADII.filter(function (m) { return m > radius; })[0] || 0;
-                    var more = linkButton(wider ? 'Show within ' + radiusText(wider) : 'Show any distance', 'wider');
+                        ? 'None of the ' + data.withinCount + ' resorts on your ' + word + ' within ' + limitText() + ' of ' + near.label + ' has a current forecast right now. '
+                        : 'None of the resorts on your ' + word + ' is within ' + limitText() + ' of ' + near.label + '. ';
+                    var steps = myUnit() === 'h' ? [1, 2, 3, 4, 5, 6] : NEAR_RADII;
+                    var now = myUnit() === 'h' ? myHours() : radius;
+                    var wider = steps.filter(function (m) { return m > now; })[0] || 0;
+                    var more = linkButton(wider ? 'Show within ' + (myUnit() === 'h' ? hoursText(wider) : radiusText(wider)) : 'Show any distance', 'wider');
                     more.setAttribute('data-radius', String(wider));
                     empty.appendChild(more);
                 }
                 empty.hidden = rows.length > 0 || !data;
+                // The week: say where its snow and later ratings come from.
+                var note = card.querySelector('.pass-best__note');
+                if (!note) {
+                    note = el('p', 'pass-best__note', "After the third day, snow adds the weather models' outlook (marked ~), and the day ratings are an early look.");
+                    list.insertAdjacentElement('afterend', note);
+                }
+                var notes = [];
+                if (myWindow() === 168) {
+                    notes.push("After the third day, snow adds the weather models' outlook (marked ~), and the day ratings are an early look.");
+                } else if (rows.some(function (r) { return r.partial; })) {
+                    notes.push("Marked +: NOAA's snow amounts stop before 72 hours there, so that's the total so far.");
+                }
+                if (near && myUnit() === 'h' && data) {
+                    notes.push(data.driveUnavailable
+                        ? "Drive times aren't available this far from a town, so this is by miles."
+                        : 'Drive times assume no traffic or snow, from OpenStreetMap road data.');
+                }
+                note.textContent = notes.join(' ');
+                note.hidden = !rows.length || !notes.length;
             });
         }
         function render() {
@@ -3178,11 +3350,13 @@
             var near = myNear();
             var radius = myRadius();
             var where = currentWhere();
+            var span = WINDOWS.filter(function (w) { return w[0] === myWindow(); })[0][2];
             cards.forEach(function (card) {
                 nearLine(card);
+                card.querySelectorAll('[data-pass-best-window]').forEach(function (t) { t.textContent = span; });
                 var trip = card.querySelector('[data-pass-best-trip]');
                 // The trip planner starts from the same place, when there's a distance to keep to.
-                var tripWhere = near && radius ? '&near=' + encodeURIComponent(near.label) + '&lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2) + '&radius=' + radius : '';
+                var tripWhere = near && hasLimit() ? '&near=' + encodeURIComponent(near.label) + '&lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2) + '&radius=' + (myUnit() === 'h' ? 'h' + myHours() : radius) : '';
                 trip.href = trip.href.split('?')[0] + (key ? '?pass=' + encodeURIComponent(key) + tripWhere : '');
                 trip.textContent = 'Plan a trip on your ' + (ids.length > 1 ? 'passes' : 'pass') + ' →';
                 card.querySelectorAll('[data-pass-best-name]').forEach(function (n) {

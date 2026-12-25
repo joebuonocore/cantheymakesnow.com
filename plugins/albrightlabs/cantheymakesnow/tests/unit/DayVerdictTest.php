@@ -48,8 +48,11 @@ class DayVerdictTest extends TestCase
     public function testACalmColdDayIsGoodAndSaysWhy()
     {
         $v = DayVerdict::build($this->input($this->morning(), fn () => []));
-        $this->assertSame(['2026-12-19', '2026-12-20', '2026-12-21'], array_column($v['days'], 'date'));
-        $this->assertSame(['Today', 'Tomorrow', 'Monday'], array_column($v['days'], 'name'));
+        // Seven days (resort pages show the first three).
+        $this->assertCount(7, $v['days']);
+        $this->assertSame(['2026-12-19', '2026-12-20', '2026-12-21'], array_column(array_slice($v['days'], 0, 3), 'date'));
+        $this->assertSame(['Today', 'Tomorrow', 'Monday'], array_column(array_slice($v['days'], 0, 3), 'name'));
+        $this->assertSame([2, false], [$v['days'][0]['score'], $v['days'][0]['early']]);
         $this->assertSame('good', $v['days'][0]['rating']);
         $this->assertSame('No rain, ice or strong wind in the forecast', $v['days'][0]['reasons'][0]['f']);
     }
@@ -91,7 +94,7 @@ class DayVerdictTest extends TestCase
             '2026-12-20' => 52,
             default => 70,
         }]));
-        $this->assertSame(['fair', 'fair', 'fair'], array_column($v['days'], 'rating'));
+        $this->assertSame(['fair', 'fair', 'fair'], array_column(array_slice($v['days'], 0, 3), 'rating'));
         $this->assertSame('Gusts to 38 mph up top: some lifts may hold', $v['days'][0]['reasons'][0]['f']);
         $this->assertSame('Gusts to 84 km/h up top: wind holds likely', $v['days'][1]['reasons'][0]['c']);
         $this->assertSame('Gusts to 70 mph up top: upper lifts likely closed', $v['days'][2]['reasons'][0]['f']);
@@ -137,9 +140,47 @@ class DayVerdictTest extends TestCase
     {
         $v = DayVerdict::build($this->input(Carbon::parse('2026-12-19 15:00', self::TZ)->utc(), fn () => []));
         $this->assertSame(['2026-12-20', 'Tomorrow'], [$v['days'][0]['date'], $v['days'][0]['name']]);
-        $this->assertCount(3, $v['days']);
+        $this->assertCount(7, $v['days']);
         $this->assertSame(['date' => '2026-12-20', 'name' => 'Tomorrow', 'rating' => 'good', 'ratingLabel' => 'Good'],
             array_intersect_key(DayVerdict::headline($v), array_flip(['date', 'name', 'rating', 'ratingLabel'])));
+    }
+
+    public function testDaysPastNoaasSnowAmountsAreAnEarlyLookFromTheModels()
+    {
+        // NOAA's snow amounts stop after 72 hours; the models see 5–12" on Wednesday the 23rd.
+        $in = $this->input($this->morning(), fn () => []);
+        $cut = $this->morning()->copy()->startOfHour()->timestamp + 72 * 3600;
+        $in['snowIn'] = array_filter($in['snowIn'], fn ($t) => $t < $cut, ARRAY_FILTER_USE_KEY);
+        $in['outlook'] = ['2026-12-23' => ['low' => 5.0, 'high' => 12.0, 'median' => 8.0, 'models' => 3, 'agree' => false]];
+        $v = DayVerdict::build($in);
+        $days = array_column($v['days'], null, 'date');
+        $this->assertFalse($days['2026-12-21']['early']);
+        $this->assertTrue($days['2026-12-23']['early']);
+        // Never a Powder day on the models alone.
+        $this->assertSame('good', $days['2026-12-23']['rating']);
+        $this->assertSame('Snow possible: 5–12″ (weather models)', $days['2026-12-23']['reasons'][0]['f']);
+        // And no "no new snow in 3 days" from hours with no snow amounts.
+        $this->assertNotContains('stale', array_column($days['2026-12-24']['reasons'], 'kind'));
+    }
+
+    public function testTheBestDayAndWhatEachResortKeeps()
+    {
+        $v = DayVerdict::build($this->input($this->morning(), fn (Carbon $l) => [
+            'snowIn' => $l->format('Y-m-d') === '2026-12-20' && $l->hour < 6 ? 1.5 : 0.0,
+        ]));
+        $this->assertSame('powder', $v['days'][1]['rating']);
+        $this->assertSame(3, $v['days'][1]['score']);
+        $this->assertSame('Best day: tomorrow, a powder day. 9″ of new snow', $v['summary']['f']);
+        $this->assertSame('2026-12-20', $v['summary']['date']);
+
+        // Kept per resort: the headline as before, and each day's rating, score, early flag and first reason.
+        $kept = DayVerdict::stored($v);
+        $this->assertSame(['2026-12-19', 'Today', 'good'], [$kept['date'], $kept['name'], $kept['rating']]);
+        $this->assertCount(7, $kept['days']);
+        $this->assertSame(['date' => '2026-12-20', 'rating' => 'powder', 'score' => 3, 'early' => false, 'kinds' => ['snow']], array_diff_key($kept['days'][1], ['reason' => 1]));
+        $this->assertSame('9″ of new snow', $kept['days'][1]['reason']['f']);
+        $this->assertSame('Tomorrow', DayVerdict::dayName('2026-12-20', '2026-12-19'));
+        $this->assertSame('Tuesday', DayVerdict::dayName('2026-12-22', '2026-12-19'));
     }
 
     public function testPrecipitationTypesFromNoaaAndOpenMeteo()

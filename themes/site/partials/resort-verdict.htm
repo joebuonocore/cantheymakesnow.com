@@ -2,8 +2,10 @@ description = "Resort page: \"Should I go?\" Today's facts (temperature now, new
 ==
 {% macro text(t) %}{% if t.f == t.c %}{{ t.f }}{% else %}<span class="u-f">{{ t.f }}</span><span class="u-x"> (</span><span class="u-c">{{ t.c }}</span><span class="u-x">)</span>{% endif %}{% endmacro %}
 {% import _self as m %}
-<section class="verdict" id="should-i-go" aria-labelledby="verdictTitle" data-verdict="{{ v.days[0].rating }}">
-    <h2 class="section-title" id="verdictTitle">Should I go? <span>the next {{ v.days|length > 1 ? v.days|length ~ ' ski days' : 'ski day' }}</span></h2>
+{# Resort pages show the first three of the seven days DayVerdict rates. #}
+{% set days = v.days|slice(0, 3) %}
+<section class="verdict" id="should-i-go" aria-labelledby="verdictTitle" data-verdict="{{ days[0].rating }}">
+    <h2 class="section-title" id="verdictTitle">Should I go? <span>the next {{ days|length > 1 ? days|length ~ ' ski days' : 'ski day' }}</span></h2>
     {% if v.today|length %}
         <dl class="verdict__today">
             {% for fact in v.today %}
@@ -12,7 +14,7 @@ description = "Resort page: \"Should I go?\" Today's facts (temperature now, new
         </dl>
     {% endif %}
     <ol class="verdict__days">
-        {% for d in v.days %}
+        {% for d in days %}
             <li class="verdict-day" data-rating="{{ d.rating }}" data-date="{{ d.date }}">
                 <p class="verdict-day__when"><strong>{{ d.name }}</strong> <span>{{ d.label }}</span></p>
                 <p class="verdict-pill" data-rating="{{ d.rating }}">{{ d.ratingLabel }}</p>

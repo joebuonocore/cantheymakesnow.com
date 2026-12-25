@@ -78,3 +78,10 @@ v1.18.0:
 v1.19.0:
     - "Pass sale alerts: subscriptions for season pass news"
     - add_pass_news.php
+v1.20.0:
+    - "Should I go? everywhere: 24 and 72 hour snowmaking, good-day alerts, verdict checks"
+    - add_good_days_and_checks.php
+v1.21.0:
+    - "Drive times: US ZIP and Canadian postal areas to each resort within 6 hours (OpenStreetMap, OSRM)"
+    - create_drive_times.php
+    - seed_drive_times.php
