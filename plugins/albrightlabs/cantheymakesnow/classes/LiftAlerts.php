@@ -25,6 +25,23 @@ class LiftAlerts
     const SEND_FROM_HOUR = 9;
     const SEND_UNTIL_HOUR = 13;
 
+    /**
+     * The most trails a resort's feed had open today or yesterday (its local days), out of
+     * its total, for "Should I go?" (few trails open: never a Powder day). Null without a
+     * live feed or a logged day.
+     */
+    public static function trailsLately(int $resortId, ?array $status, string $timeZone, Carbon $now): ?array
+    {
+        if (!$status || !empty($status['stale']) || ($status['trailsTotal'] ?? 0) <= 0) {
+            return null;
+        }
+        $today = $now->copy()->setTimezone($timeZone);
+        $open = DB::table(self::TABLE)->where('resort_id', $resortId)
+            ->whereIn('date', [$today->toDateString(), $today->copy()->subDay()->toDateString()])
+            ->max('trails_open_max');
+        return $open === null ? null : ['open' => (int) $open, 'total' => (int) $status['trailsTotal']];
+    }
+
     /** Add what's open now to the resort's log for its local day. */
     public static function record(int $resortId, string $date, array $lifts, array $trails, Carbon $now): void
     {

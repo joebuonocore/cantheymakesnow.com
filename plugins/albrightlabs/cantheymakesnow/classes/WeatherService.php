@@ -854,6 +854,31 @@ class WeatherService
     }
 
     /**
+     * More by hour for "Should I go?" (DayVerdict): sky cover (%), visibility (m), water in
+     * the precipitation (mm that hour, spread over NOAA's periods like snowfall) and the snow
+     * level (m; western NWS offices only, and Open-Meteo's freezing level less 300 m).
+     * [hour-start timestamp => ['skyPct', 'visibilityM', 'qpfMm', 'snowLevelM']], null where
+     * the grid has none.
+     */
+    public function hourlyMore(array $grid): array
+    {
+        $byField = [
+            'skyPct' => $this->expandHourly($grid['skyCover']['values'] ?? []),
+            'visibilityM' => $this->expandHourly($grid['visibility']['values'] ?? []),
+            'qpfMm' => $this->snowfallHourly($grid['quantitativePrecipitation']['values'] ?? [], $grid['quantitativePrecipitation']['uom'] ?? null),
+            'snowLevelM' => $this->expandHourly($grid['snowLevel']['values'] ?? []),
+        ];
+        $hours = [];
+        foreach ($byField as $key => $values) {
+            foreach ($values as $t => $value) {
+                $hours[$t] ??= ['skyPct' => null, 'visibilityM' => null, 'qpfMm' => null, 'snowLevelM' => null];
+                $hours[$t][$key] = round((float) $value, $key === 'qpfMm' ? 2 : 0);
+            }
+        }
+        return $hours;
+    }
+
+    /**
      * Wind, gusts and chance of precipitation by hour from a NOAA grid, for
      * the hourly log: [hour-start timestamp => ['windMph', 'gustMph',
      * 'precipPct']], whole numbers, null where NOAA has none.

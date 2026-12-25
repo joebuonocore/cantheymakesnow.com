@@ -1,11 +1,15 @@
-description = "Resort page: \"Should I go?\" Today's facts (temperature now, new snow since yesterday afternoon, gusts, lifts open), then the next three ski days rated Powder day, Good, Fair or Poor with up to three reasons each (DayVerdict). site.js marks days the visitor's saved passes are blacked out. Expects v (result.resort.verdict) and r (result.resort)."
+description = "Resort page: \"Should I go?\" The best day in a line, today's facts (temperature now, new snow since yesterday afternoon, gusts, lifts open), the next three ski days rated Powder day, Good, Fair or Poor with up to three reasons, holiday crowds, the 9-to-4 hour strip and the evening on night-skiing nights, then the four days after as an early look (DayVerdict). site.js marks days the visitor's saved passes are blacked out. Expects v (result.resort.verdict) and r (result.resort)."
 ==
 {% macro text(t) %}{% if t.f == t.c %}{{ t.f }}{% else %}<span class="u-f">{{ t.f }}</span><span class="u-x"> (</span><span class="u-c">{{ t.c }}</span><span class="u-x">)</span>{% endif %}{% endmacro %}
+{% macro deg(t) %}{% if t %}<span class="u-f">{{ t.f|replace({'°F': '°'}) }}</span><span class="u-c">{{ t.c|replace({'°C': '°'}) }}</span>{% endif %}{% endmacro %}
 {% import _self as m %}
-{# Resort pages show the first three of the seven days DayVerdict rates. #}
+{# Three days in detail, then the rest of the week as an early look. #}
 {% set days = v.days|slice(0, 3) %}
+{% set later = v.days|slice(3, 4) %}
+{% set looks = {snow: 'Snow', rain: 'Rain', freezing: 'Freezing rain', mixed: 'Mixed rain and snow', wind: 'Wind holds possible', fog: 'Fog', sun: 'Sun', partly: 'Some sun', cloud: 'Cloudy'} %}
 <section class="verdict" id="should-i-go" aria-labelledby="verdictTitle" data-verdict="{{ days[0].rating }}">
-    <h2 class="section-title" id="verdictTitle">Should I go? <span>the next {{ days|length > 1 ? days|length ~ ' ski days' : 'ski day' }}</span></h2>
+    <h2 class="section-title" id="verdictTitle">Should I go? <span>the next {{ v.days|length > 1 ? v.days|length ~ ' ski days' : 'ski day' }}</span></h2>
+    {% if v.summary %}<p class="verdict__summary" data-rating="{{ v.summary.rating }}">{{ m.text(v.summary) }}</p>{% endif %}
     {% if v.today|length %}
         <dl class="verdict__today">
             {% for fact in v.today %}
@@ -21,9 +25,44 @@ description = "Resort page: \"Should I go?\" Today's facts (temperature now, new
                 <ul class="verdict-day__why">
                     {% for reason in d.reasons %}<li data-kind="{{ reason.kind }}">{{ m.text(reason) }}</li>{% endfor %}
                 </ul>
+                {% if d.crowds ?? null %}<p class="verdict-day__crowds">{{ m.text(d.crowds) }}</p>{% endif %}
+                {% if d.hours ?? [] %}
+                    <ol class="hour-strip" aria-label="Hour by hour, 9 AM to 4 PM">
+                        {% for h in d.hours %}
+                            <li class="hour-strip__hour" data-look="{{ h.look }}" title="{{ h.hour == 12 ? 'Noon' : (h.hour > 12 ? (h.hour - 12) ~ ' PM' : h.hour ~ ' AM') }}: {{ looks[h.look] }}{{ h.temp ? ', ' ~ h.temp.f }}{{ h.gust ? ', gusts ' ~ h.gust.f }}">
+                                <span class="hour-strip__label">{{ h.label }}</span>
+                                <span class="hour-strip__cell" aria-hidden="true"></span>
+                                <span class="hour-strip__temp">{{ m.deg(h.temp) }}</span>
+                                <span class="visually-hidden">{{ h.hour == 12 ? 'noon' : (h.hour > 12 ? (h.hour - 12) ~ ' PM' : h.hour ~ ' AM') }}: {{ looks[h.look] }}</span>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% endif %}
+                {% if d.night ?? null %}
+                    <p class="verdict-day__night"><span class="verdict-day__night-when">Night skiing to {{ d.night.close }}</span> <span class="verdict-pill verdict-pill--sm" data-rating="{{ d.night.rating }}">{{ d.night.ratingLabel }}</span> <span class="verdict-day__night-why">{{ m.text(d.night.reasons[0]) }}</span></p>
+                {% endif %}
                 <p class="verdict-day__pass" data-verdict-pass hidden></p>
             </li>
         {% endfor %}
     </ol>
-    <p class="verdict__note">From the {{ result.sourceName ?? 'NOAA' }} forecast{{ r.status ? ' and the resort’s lift feed' }}. New snow counts from 4 PM the day before to 2 PM; wind and rain from 9 AM to 4 PM. The resort’s own report always wins.</p>
+    {% if later|length %}
+        <div class="verdict__later">
+            <h3 class="verdict__later-title">Later this week{% if later|filter(d => d.early)|length %} <span>early look</span>{% endif %}</h3>
+            <ol class="verdict__later-days" data-verdict-later>
+                {% for d in later %}
+                    <li data-date="{{ d.date }}" data-rating="{{ d.rating }}" title="{{ d.label }}: {{ d.ratingLabel }}{{ d.early ? ' (early look)' }}">
+                        <span class="verdict__later-bar"><span class="rating-bar{{ d.early ? ' is-early' }}" data-rating="{{ d.rating }}" aria-hidden="true"></span></span>
+                        <span class="verdict__later-text">
+                            <strong>{{ d.label|split(',')|first }}</strong> {{ d.ratingLabel }}
+                            {% if d.reasons[0] is defined and d.reasons[0].kind != 'calm' %}<span class="verdict__later-why">{{ m.text(d.reasons[0]) }}</span>{% endif %}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ol>
+        </div>
+    {% endif %}
+    <ul class="verdict__key" aria-label="Hour strip key">
+        {% for look in ['snow', 'rain', 'mixed', 'wind', 'fog', 'sun', 'partly', 'cloud'] %}<li><span class="hour-strip__cell" data-look="{{ look }}" aria-hidden="true"></span>{{ look == 'mixed' ? 'Mix or freezing rain' : looks[look] }}</li>{% endfor %}
+    </ul>
+    <p class="verdict__note">From the {{ result.sourceName ?? 'NOAA' }} forecast{{ r.status ? ' and the resort’s lift feed' }}: new snow (how much, how light and when it falls), rain and where it turns to snow, wind (at this mountain’s own limit once we’ve learned it), wind chill, fog, sun, ice and terrain open. New snow counts from 4 PM the day before to 2 PM; the rest from 9 AM to 4 PM. Days after the third are an early look from the weather models. <a href="{{ 'how-it-works'|page({}, false) }}#rating-a-day">How we rate a day</a>. The resort’s own report always wins.</p>
 </section>

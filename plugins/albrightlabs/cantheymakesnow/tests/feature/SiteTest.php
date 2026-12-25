@@ -435,6 +435,8 @@ class SiteTest extends PluginTestCase
             ->assertSee('https://skimap.org/skiareas/view/123', false);
         // An area page: its history, the breadcrumb to the hub (not to itself), the footer, its breadcrumb data.
         $this->get('/lost-ski-areas/vermont/old-hill')->assertStatus(200)
+            // "Ski" once in the title, and no brand suffix.
+            ->assertSee('<title>Old Hill (Stowe, VT): Lost Ski Area History</title>', false)
             ->assertSee('Old Hill opened in 1938 with a rope tow and closed in 1971.')
             ->assertSee('/lost-ski-areas">Lost ski areas</a>', false)
             ->assertSee('"@type":"BreadcrumbList"', false)
@@ -451,6 +453,8 @@ class SiteTest extends PluginTestCase
         $this->get('/lost-ski-areas/vermont/tiny-tow')->assertStatus(404);
         $this->get('/lost-ski-areas/narnia')->assertStatus(404);
         // The state's resort page links its list and names its area pages.
+        // A state with no resorts is linked from its region page.
+        $this->get('/resorts/northeast')->assertSee('In states with no resorts left:', false)->assertSee('Lost ski areas in Rhode Island', false);
         $this->get('/resorts/vermont')->assertSee('Lost ski areas in Vermont →', false)->assertSee('/lost-ski-areas/vermont/old-hill', false);
         $sitemap = $this->get('/sitemap.xml')->getContent();
         $this->assertStringContainsString('/lost-ski-areas/vermont/old-hill</loc>', $sitemap);
@@ -1015,7 +1019,14 @@ class SiteTest extends PluginTestCase
             ->assertSee('id="should-i-go"', false)
             ->assertSee('Should I go?')
             ->assertSee('class="verdict-pill" data-rating="', false)
-            ->assertSee('data-verdict-pass hidden', false);
+            ->assertSee('data-verdict-pass hidden', false)
+            // Hour by hour for the three detailed days, the rest of the week as an early look, the key.
+            ->assertSee('class="hour-strip"', false)
+            ->assertSee('data-verdict-later', false)
+            ->assertSee('class="verdict__key"', false)
+            ->assertSee('How we rate a day', false)
+            // US resorts name NOAA in the title.
+            ->assertSee('<title>Test-peak NOAA Snow Forecast &amp; Snow Report, VT | Can They Make Snow?</title>', false);
         // The first day's rating is kept for the home page and the embed.
         $verdict = Resort::where('slug', 'test-peak')->first()->last_verdict;
         $this->assertContains($verdict['rating'], ['powder', 'good', 'fair', 'poor']);
@@ -1188,6 +1199,13 @@ class SiteTest extends PluginTestCase
         $this->assertStringContainsString('Drive times assume no traffic or snow', $page);
         $this->get('/trip-planner?lat=40.0&lon=-100.0&radius=h3')->assertSee("Drive times aren&#039;t available this far from a town", false);
 
+        // The pass finder by drive time too: within an hour, Test-peak only.
+        $finder = $this->get('/passes?lat=44.26&lon=-72.58&radius=h1')->assertStatus(200)->getContent();
+        $this->assertStringContainsString('<option value="h1" selected>', $finder);
+        $this->assertStringNotContainsString('No resorts we track are within', $finder);
+        $this->assertStringContainsString('/passes/planner', $finder);
+        $this->assertStringContainsString('/alerts#pass-sales', $finder);
+
         // Loading the shipped files: areas and trips, resorts matched by slug.
         $dir = sys_get_temp_dir() . '/ctms-drive-' . uniqid();
         mkdir($dir);
@@ -1216,6 +1234,7 @@ class SiteTest extends PluginTestCase
             Artisan::call('ctms:log-verdicts');
             $row = \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_verdict_checks')->where('resort_id', $peak->id)->first();
             $this->assertSame(['fair', 'wind,making', 5, 3, 1], [$row->rating, $row->kinds, (int) $row->lifts_total, (int) $row->lifts_open_11, (int) $row->holds_11]);
+            $this->assertNull($row->gust_mph, 'No gust in an older stored verdict');
             // Logged once a day.
             Artisan::call('ctms:log-verdicts');
             $this->assertSame(1, \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_verdict_checks')->count());

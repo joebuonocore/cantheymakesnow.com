@@ -219,6 +219,8 @@ class WeatherData extends ComponentBase
             // NOAA for US states, Open-Meteo for Canadian provinces, both when mixed.
             'sourceName' => implode(' and ', array_unique(array_map(fn ($c) => Resort::countryOf($c) === 'CA' ? 'Open-Meteo' : 'NOAA', $codes))),
             'region' => $region ? $region['slug'] : null,
+            // Lost ski areas in the region's states without resorts (Kentucky, Rhode Island...).
+            'lostExtra' => $region ? \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::extraForRegion($region['slug']) : [],
             'parent' => $parent,
             'states' => array_map(fn ($c) => ['code' => $c, 'name' => Resort::SUBDIVISION_NAMES[$c], 'url' => Resort::stateUrl($c)], $codes),
         ];

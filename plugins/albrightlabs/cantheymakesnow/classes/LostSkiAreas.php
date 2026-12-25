@@ -23,6 +23,8 @@ class LostSkiAreas
 
     /** States with lost ski areas but no open resort we cover. */
     const EXTRA_NAMES = ['AR' => 'Arkansas', 'GA' => 'Georgia', 'KS' => 'Kansas', 'KY' => 'Kentucky', 'NE' => 'Nebraska', 'RI' => 'Rhode Island', 'TX' => 'Texas'];
+    /** States with lost ski areas but no resorts, linked from the region page they sit in. */
+    const EXTRA_REGIONS = ['KY' => 'southeast', 'GA' => 'southeast', 'RI' => 'northeast', 'KS' => 'midwest', 'NE' => 'midwest'];
 
     /** History sites, by host, for the links on each area. */
     const SITES = [
@@ -253,6 +255,18 @@ class LostSkiAreas
     }
 
     /** A state's list (its page, or its part of the index) when it has lost ski areas, else null. */
+    /** The lost-area lists for a region's states without resorts: [['name', 'url']]. */
+    public static function extraForRegion(?string $region): array
+    {
+        $out = [];
+        foreach (self::EXTRA_REGIONS as $code => $slug) {
+            if ($slug === $region && ($url = self::stateUrlIfAny($code))) {
+                $out[] = ['name' => self::EXTRA_NAMES[$code], 'url' => $url];
+            }
+        }
+        return $out;
+    }
+
     public static function stateUrlIfAny(string $code): ?string
     {
         $count = DB::table(self::TABLE)->where('state', $code)->count();

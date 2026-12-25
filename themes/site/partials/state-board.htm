@@ -67,6 +67,9 @@ description = "A state's page (/resorts/vermont), or several states together (/r
 
     </section>
     {% endfor %}
+    {% if statePage.lostExtra ?? [] %}
+        <p class="snow-board__meta">In states with no resorts left: {% for x in statePage.lostExtra %}<a href="{{ x.url }}">Lost ski areas in {{ x.name }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}</p>
+    {% endif %}
 
     {% set seasonBoards = Locations.seasonLeaders(codes, 5) %}
     {% if seasonBoards.share|length or seasonBoards.window|length %}

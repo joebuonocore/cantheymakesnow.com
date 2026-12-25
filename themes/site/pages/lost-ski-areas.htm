@@ -30,9 +30,12 @@ function onStart()
         $this['area'] = $area;
         $st = $area['state'];
         $where = $area['locality'] ? "{$area['locality']}, {$st}" : $area['stateName'];
+        // Say "ski" once (most names already have Ski Area, Ski Hill and the like), and no
+        // brand suffix, so the name and place fit in a search result.
+        $named = (bool) preg_match('/\bski\b/i', $area['displayName']);
         $this->page->meta_title = $area['history']
-            ? "{$area['displayName']} ({$where}): History of a Lost Ski Area | Can They Make Snow?"
-            : "{$area['displayName']} ({$where}): Old Runs and Lifts | Can They Make Snow?";
+            ? ($named ? "{$area['displayName']} ({$where}): History and Old Runs" : "{$area['displayName']} ({$where}): Lost Ski Area History")
+            : "{$area['displayName']} ({$where}): Old Runs and Lifts";
         $this->page->meta_description = $area['history']
             ? mb_strimwidth($area['history']['text'], 0, 155, '…')
             : "{$area['displayName']} was a ski area " . ($area['locality'] ? "near {$area['locality']}, " : 'in ') . "{$area['stateName']}. Its old lifts and runs as still mapped, and the nearest resorts making snow today.";

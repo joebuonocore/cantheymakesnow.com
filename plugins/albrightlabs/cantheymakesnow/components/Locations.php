@@ -189,19 +189,32 @@ class Locations extends ComponentBase
             $slugs[] = $q('add');
         }
         $radius = in_array((int) $q('radius'), TripPlanner::RADII, true) ? (int) $q('radius') : 100;
-        $query = ['near' => mb_substr($q('near'), 0, 120), 'radius' => $radius];
+        // Or a drive time: ?radius=h3 (hours, as on the trip planner).
+        $hours = preg_match('/^h([1-6])$/', $q('radius'), $h) ? (int) $h[1] : 0;
+        $query = ['near' => mb_substr($q('near'), 0, 120), 'radius' => $radius, 'hours' => $hours];
         $error = null;
         if ($query['near'] !== '' || (is_numeric($q('lat')) && is_numeric($q('lon')))) {
             $place = AreaResolver::resolve($query['near'], is_numeric($q('lat')) ? (float) $q('lat') : null, is_numeric($q('lon')) ? (float) $q('lon') : null);
             if (isset($place['error'])) {
                 $error = $place['error'];
             } else {
-                $nearby = Resort::isEnabled()->get(['slug', 'lat', 'lon'])
-                    ->map(fn ($r) => ['slug' => $r->slug, 'mi' => \AlbrightLabs\CanTheyMakeSnow\Classes\AreaAlerts::distanceMi($place['lat'], $place['lon'], (float) $r->lat, (float) $r->lon)])
-                    ->filter(fn ($r) => $r['mi'] <= $radius)->sortBy('mi')->pluck('slug')->all();
+                $minutes = $hours ? \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug((float) $place['lat'], (float) $place['lon']) : null;
+                if ($hours && $minutes === null) {
+                    $error = "Drive times aren't available this far from a town. Pick a distance in miles instead.";
+                    $nearby = [];
+                } elseif ($hours) {
+                    $nearby = collect($minutes)->filter(fn ($m) => $m <= $hours * 60)->sort()->keys()->all();
+                    $enabled = Resort::isEnabled()->whereIn('slug', $nearby)->pluck('slug')->all();
+                    $nearby = array_values(array_intersect($nearby, $enabled));
+                } else {
+                    $nearby = Resort::isEnabled()->get(['slug', 'lat', 'lon'])
+                        ->map(fn ($r) => ['slug' => $r->slug, 'mi' => \AlbrightLabs\CanTheyMakeSnow\Classes\AreaAlerts::distanceMi($place['lat'], $place['lon'], (float) $r->lat, (float) $r->lon)])
+                        ->filter(fn ($r) => $r['mi'] <= $radius)->sortBy('mi')->pluck('slug')->all();
+                }
                 $slugs = array_merge($slugs, $nearby);
-                if (!$nearby) {
-                    $error = "No resorts we track are within {$radius} miles of {$place['label']}. Try a wider distance.";
+                if (!$nearby && !$error) {
+                    $within = $hours ? ($hours === 1 ? "an hour's drive" : "{$hours} hours' drive") : "{$radius} miles";
+                    $error = "No resorts we track are within {$within} of {$place['label']}. Try a wider distance.";
                 }
             }
         }

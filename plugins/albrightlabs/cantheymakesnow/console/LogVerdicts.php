@@ -33,6 +33,8 @@ class LogVerdicts extends Command
                     DB::table(self::TABLE)->insert([
                         'resort_id' => $resort->id, 'date' => $date, 'rating' => $day['rating'],
                         'kinds' => implode(',', $day['kinds'] ?? []) ?: null,
+                        // The day's forecast lift-hour gust, for learning the mountain's wind limit (WindLimits).
+                        'gust_mph' => isset($day['gust']) ? (int) $day['gust'] : null,
                         'created_at' => $now, 'updated_at' => $now,
                     ]);
                     $logged++;

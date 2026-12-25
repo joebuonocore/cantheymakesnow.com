@@ -1723,6 +1723,9 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-mine__line { margin: 0; font-size: 0.9rem; }
 .pass-mine__line.is-off, .hero-answer__pass.is-off { color: var(--text-muted); }
 .pass-mine__hint { font-size: 0.8rem; color: var(--text-muted); }
+/* Pass pages: the planner and the sale alerts, under the pass picker (.pass-ahead). */
+.pass-ahead { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--text-muted); }
+.resort-about__all { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; }
 .pass-mine--page { margin: 1rem 0 0; }
 .hero-answer__pass { margin: 0; font-size: 0.92rem; text-align: center; text-wrap: balance; }
 .pass-included { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.9rem; }
@@ -2336,6 +2339,8 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
     --rate-poor-bg: #f7dad6; --rate-poor-ink: #8a2a20;
     /* Day bars (.rating-bar): strong enough to read on a light cell (3:1 or more), in each rating's hue. */
     --rate-powder-bar: var(--brand); --rate-good-bar: #2f8a4a; --rate-fair-bar: #a87b00; --rate-poor-bar: #c2463a;
+    /* The hour strip (resort "Should I go?"): what each lift hour looks like. */
+    --look-snow: #2f6fd0; --look-rain: #23875a; --look-mixed: #8a4fb8; --look-fog: #9aa3ad; --look-sun: #e0a800; --look-cloud: #b8c0c8;
 }
 :root[data-bs-theme="dark"] {
     --rate-powder-bg: #5b9be6; --rate-powder-ink: #0d1b2c;
@@ -2343,6 +2348,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
     --rate-fair-bg: #3d3216; --rate-fair-ink: #f0cf7a;
     --rate-poor-bg: #42221f; --rate-poor-ink: #f2aca3;
     --rate-powder-bar: #5b9be6; --rate-good-bar: #9fd8ac; --rate-fair-bar: #f0cf7a; --rate-poor-bar: #f2aca3;
+    --look-snow: #5b9be6; --look-rain: #3fae7a; --look-mixed: #b689d9; --look-fog: #8b95a1; --look-sun: #f2c94c; --look-cloud: #5f6873;
 }
 .verdict { background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.25rem 1.2rem; width: 100%; }
 .verdict__today { display: flex; flex-wrap: wrap; gap: 0.35rem 1.6rem; margin: 0 0 0.9rem; font-size: 0.85rem; }
@@ -2364,6 +2370,42 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .verdict-day__pass { margin: auto 0 0; padding-top: 0.45rem; border-top: 1px solid var(--chart-grid); font-size: 0.82rem; font-weight: 600; }
 .verdict-day.is-blacked-out .verdict-day__pass { color: var(--rate-poor-ink); }
 .verdict__note { margin: 0.8rem 0 0; font-size: 0.78rem; color: var(--text-muted); text-wrap: pretty; }
+/* The best day in a line, above the facts. */
+.verdict__summary { margin: -0.2rem 0 0.75rem; font-size: 1rem; font-weight: 600; }
+.verdict-day__crowds { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+/* Hour by hour, 9 AM to 4 PM: an hour label, a cell coloured by what the hour looks like, the temperature. */
+.hour-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; list-style: none; margin: 0.1rem 0 0; padding: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.hour-strip__hour { display: grid; grid-template-rows: auto 0.85rem auto; row-gap: 0.15rem; min-width: 0; }
+.hour-strip__label, .hour-strip__temp { font-size: 0.68rem; line-height: 1.1; color: var(--text-muted); }
+.hour-strip__temp { color: var(--bs-body-color); }
+.hour-strip__cell { display: block; border-radius: 3px; background: var(--look-cloud); }
+[data-look="snow"] > .hour-strip__cell, .hour-strip__cell[data-look="snow"] { background: var(--look-snow); }
+[data-look="rain"] > .hour-strip__cell, .hour-strip__cell[data-look="rain"] { background: var(--look-rain); }
+:is([data-look="mixed"], [data-look="freezing"]) > .hour-strip__cell, .hour-strip__cell:is([data-look="mixed"], [data-look="freezing"]) { background: var(--look-mixed); }
+[data-look="fog"] > .hour-strip__cell, .hour-strip__cell[data-look="fog"] { background: var(--look-fog); }
+[data-look="sun"] > .hour-strip__cell, .hour-strip__cell[data-look="sun"] { background: var(--look-sun); }
+[data-look="partly"] > .hour-strip__cell, .hour-strip__cell[data-look="partly"] { background: linear-gradient(135deg, var(--look-sun) 0 50%, var(--look-cloud) 50% 100%); }
+[data-look="wind"] > .hour-strip__cell, .hour-strip__cell[data-look="wind"] { background: repeating-linear-gradient(135deg, var(--look-cloud) 0 3px, transparent 3px 6px), var(--look-fog); }
+.verdict-day__night { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.45rem; margin: 0; font-size: 0.82rem; }
+.verdict-day__night-when { font-weight: 600; }
+.verdict-day__night-why { color: var(--text-muted); flex-basis: 100%; }
+/* Days four to seven: a bar per day, its name and rating, the first reason. */
+.verdict__later { margin-top: 0.9rem; }
+.verdict__later-title { margin: 0 0 0.45rem; font-size: 0.9rem; font-weight: 600; }
+.verdict__later-title span { font-weight: 400; color: var(--text-muted); }
+.verdict__later-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
+.verdict__later-days li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-items: stretch; column-gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: var(--radius-sm); background: var(--tile); font-size: 0.82rem; line-height: 1.3; }
+.verdict__later-days li.is-hatched { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px), var(--tile); }
+.verdict__later-bar { display: flex; align-items: flex-end; min-height: 2.4rem; }
+.verdict__later-bar .rating-bar { width: 100%; }
+.verdict__later-text strong { margin-right: 0.2rem; }
+.verdict__later-why { display: block; color: var(--text-muted); font-size: 0.78rem; text-wrap: pretty; }
+.verdict__key { display: flex; flex-wrap: wrap; gap: 0.3rem 0.95rem; margin: 0.85rem 0 0; padding: 0; list-style: none; font-size: 0.74rem; color: var(--text-muted); }
+.verdict__key li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.verdict__key .hour-strip__cell { width: 0.8rem; height: 0.8rem; }
+@media (max-width: 640px) {
+    .verdict__later-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 /* The 7-day outlook's wind, rain and ice notes. */
 .outlook__note { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; }
 .outlook__note > span + span::before { content: " · "; }

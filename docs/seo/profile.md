@@ -6,6 +6,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 - URL: https://cantheymakesnow.com
 - Owner: ours (Albright Labs side project). Joe approves every change.
+- Tests don't hold product work (Joe, 2026-12-25): features and page changes ship when they're ready, even on pages under test. Log the overlap on the affected experiment rows, and log title or description changes as their own experiments.
 - Goal: readers who come back. Search and AI answers should bring people to resort forecasts, the guides and the tools; alert sign-ups are the only real conversion.
 - Page types: home; 394 resort pages (/resorts/{slug}, 251 US + 61 Canada + 82 pass resorts); state and province hubs (/resorts/{state}); 7 region pages; /resorts index; season passes (/passes, /passes/{pass}); lost ski areas (/lost-ski-areas, state lists, 60 area pages); live rankings (/snow-forecast, /snowmaking-forecast, /early-season, /season); tools (/compare, /trip-planner, /will-it-snow, /embed widget, /alerts); guides (/snowmaking-guide, /snowmaking-science, /snowmaking-history, /how-it-works); /sitemap, /privacy.
 - Seasons or peaks: November to March. Demand follows cold snaps: "can they make snow" searches fall in warm spells.
@@ -99,13 +100,14 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | 2026-12-28 | Have favorite_saved and pass_saved shown in GA4 yet? None in the 28 days to Dec 20, though verdict_seen from the same Dec 19 release has 132; the code paths look right (site.js). If still none, test a save in GA4 DebugView |
 | 2027-01-05 | E-015: the guide's click-through rate since the revert; Google's snippets show "28°F (−2°C)" style units; the 5 weak pages at 3+ internal links |
 | 2027-01-05 | The pass pages (/passes, epic, ikon, mountain-collective) out of "Crawled, currently not indexed"? If not, that's for E-008 to solve before its Jan 15 read |
-| 2027-01-16 | After E-009's read: a third link to /lost-ski-areas/kentucky (from /resorts/southeast) and shorter lost-area titles (drop the repeated "Ski Area") |
-| 2027-01-19 | After E-011's read: "NOAA forecast" in the resort title or description pattern (Mount Bachelor's "noaa" and "snow forecast" variants: 102 impressions at 9–15; "noaa mission ridge" 20 at 8.2). Source-aware: Canadian resorts use Open-Meteo |
+| 2027-01-16 | E-009 read (overlapped: Kentucky's third link and the shorter lost-area titles shipped early, 2026-12-25, E-017) |
+| 2027-01-19 | E-011 read (confounded: NOAA in US resort titles and the bigger verdict band shipped 2026-12-25, E-017 and E-018) |
 | 2027-01-02 | E-003: AI referral sessions and resort click-through rate at 28 days |
 | 2027-01-12 | E-004 and E-005 at 28 days |
 | 2027-01-13 | E-006: region pages indexed and getting impressions |
 | 2027-01-13 | E-007: Canadian pages indexed; Canadian clicks vs the Dec 6–12 baseline |
-| 2027-01-15 | E-008 read, then add links to /passes/planner and the pass sale alerts from /passes, the pass pages, the footer and the resort pages' pass section (held back so E-008 stays clean) |
+| 2027-01-15 | E-008 read (overlapped: the planner and sale-alert links and the drive-time pass finder shipped 2026-12-25, E-018) |
+| 2027-01-22 | E-017 (titles) and E-018 ("Should I go?" and the resort band) at 28 days |
 | 2027-01-20 | E-012: /passes/planner indexed and getting impressions |
 | When it happens | Star favorite_saved and pass_saved as GA4 key events once they first show (alert_signup marked 2026-12-19) |
 | Monthly | Search Console's generative AI control and AI impression share (not shown for this property yet) |

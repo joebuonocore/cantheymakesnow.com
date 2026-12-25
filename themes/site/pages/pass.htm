@@ -44,6 +44,7 @@ function onStart()
                 {% partial 'pass-picker' label='Your passes' %}
                 <span class="pass-mine__hint">Saved in this browser (up to 4), so forecasts, the trip planner and resort pages can use them.</span>
             </div>
+            <p class="pass-ahead">Planning ahead? <a href="{{ 'pass-planner'|page({}, false) }}">See which pass pays off for your trips</a> or <a href="{{ 'alerts'|page({}, false) }}#pass-sales">get an email when passes go on sale or prices go up</a>.</p>
 
             <div class="split">
                 <section class="snow-board" id="products" aria-labelledby="passProductsTitle">

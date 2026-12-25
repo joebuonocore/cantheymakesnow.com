@@ -203,9 +203,16 @@ class SnowReport
                 'past' => ResortHour::recent($resort->id, Carbon::now('UTC')),
                 'status' => $result['resort']['status'] ?? null,
                 'outlook' => is_array($resort->last_outlook) ? $resort->last_outlook : [],
+                'more' => $result['hourlyMore'] ?? [],
+                'baseFt' => $resort->base_elev_ft ? (int) $resort->base_elev_ft : null,
+                'summitFt' => $resort->summit_elev_ft ? (int) $resort->summit_elev_ft : null,
+                'state' => $resort->state,
+                'night' => NightSkiing::forSlug($resort->slug),
+                'windLimit' => $resort->wind_limit_mph ? (int) $resort->wind_limit_mph : null,
+                'trails' => LiftAlerts::trailsLately($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')),
             ]);
         }
-        unset($result['series'], $result['seriesLong'], $result['snowHourlyIn']);
+        unset($result['series'], $result['seriesLong'], $result['snowHourlyIn'], $result['hourlyMore']);
         foreach (array_keys($result['zones'] ?? []) as $key) {
             unset($result['zones'][$key]['seriesLong'], $result['zones'][$key]['extras']);
         }
@@ -478,6 +485,7 @@ class SnowReport
             'series' => $series,
             'seriesLong' => $forecast['seriesLong'],
             'hourlyExtras' => $this->weather->hourlyExtras($gridProps),
+            'hourlyMore' => $this->weather->hourlyMore($gridProps),
             'snowHourlyIn' => array_map(fn ($mm) => $mm / WeatherService::MM_PER_INCH, $this->weather->snowfallHourly($gridProps['snowfallAmount']['values'] ?? [], $gridProps['snowfallAmount']['uom'] ?? null)),
             'elevationFt' => $forecast['elevationFt'],
             'updatedLabel' => $updated ? $updated->setTimezone($timeZone)->format('g:i A') : null,
@@ -621,7 +629,9 @@ class SnowReport
             return $this->metaTitle($result);
         }
         $r = $result['resort'];
-        return "{$r['name']} Snow Forecast & Snow Report, {$r['state']} | Can They Make Snow?";
+        // Searchers name NOAA; Canadian resorts use Open-Meteo, so they keep the plain title.
+        $noaa = ($result['source'] ?? 'noaa') === 'openmeteo' ? '' : 'NOAA ';
+        return "{$r['name']} {$noaa}Snow Forecast & Snow Report, {$r['state']} | Can They Make Snow?";
     }
 
     public function metaTitle(array $result): string

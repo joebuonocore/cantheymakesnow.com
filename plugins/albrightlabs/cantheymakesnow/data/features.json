@@ -16,7 +16,10 @@
   "title": "Resort pages",
   "intro": "On every resort page, wherever the resort's data allows. The links show Killington.",
   "items": [
-   {"name": "Should I go?", "url": "/resorts/killington-resort#verdictTitle", "text": "The next three ski days rated powder day, good, fair or poor, with the reasons in plain words."},
+   {"name": "Should I go?", "url": "/resorts/killington-resort#verdictTitle", "text": "The next three ski days rated powder day, good, fair or poor, with the reasons in plain words: how much snow and how light, rain or snow up top, wind at that mountain's own limit, wind chill, fog, sun, ice and holiday crowds."},
+   {"name": "Hour by hour", "url": "/resorts/killington-resort#verdictTitle", "text": "Each of those days from 9 AM to 4 PM as a strip: snow, rain, wind, fog or sun, with the temperature."},
+   {"name": "The week ahead", "url": "/resorts/killington-resort#verdictTitle", "text": "Days four to seven as an early look, rated from the weather models, marked when your passes are blacked out."},
+   {"name": "Night skiing", "url": "/how-it-works#rating-a-day", "text": "At resorts with night skiing, the evening rated on the nights they're open, until closing time."},
    {"name": "Long-range snow outlook", "url": "/resorts/killington-resort", "text": "New snow out to ten days from three global weather models, shown as a range, with striped bars where the models disagree."},
    {"name": "Live lifts and trails", "url": "/resorts/killington-resort#lifts", "text": "How many lifts and trails are open, from the resort's own report, checked every 30 minutes during the day."},
    {"name": "Runs and lifts map", "url": "/resorts/killington-resort", "text": "Every run by difficulty and every lift, on terrain or satellite, with which runs can make snow tonight."},
@@ -32,7 +35,7 @@
   "title": "Season passes",
   "items": [
    {"name": "Passes compared", "url": "/passes", "text": "Epic, Ikon, Indy and Mountain Collective products side by side: resorts, days, blackout dates and prices."},
-   {"name": "Pass finder", "url": "/passes#finder", "text": "Add the resorts you ski and see which passes cover them."},
+   {"name": "Pass finder", "url": "/passes#finder", "text": "Add the resorts you ski, or every resort within a distance or a drive time of you, and see which passes cover them."},
    {"name": "Pass pages", "url": "/passes", "text": "Every resort on a pass with its blackout dates, and a date checker to see where you can ski on a given day."},
    {"name": "Pass planner", "url": "/passes/planner", "text": "Enter the resorts and days you'll ski and see which passes cover it, cheapest first, with the cost per ski day."},
    {"name": "Best on your passes", "url": "/", "text": "Where your passes are best over the next 24 hours, 48 hours, 72 hours or 7 days, with each day's rating, within the distance you'll travel."},
@@ -45,7 +48,7 @@
   "items": [
    {"name": "Trip planner", "url": "/trip-planner", "text": "Pick your days and where you're coming from, or a state, and get resorts ranked by how good those days look, then new snow and snowmaking."},
    {"name": "Compare resorts", "url": "/compare", "text": "Up to four resorts side by side: right now, the next 48 hours, and the week ahead with each day's rating."},
-   {"name": "My resorts", "url": "/my-resorts", "text": "The resorts you've saved or checked, on one page. Kept in your browser, no account needed."}
+   {"name": "My resorts", "url": "/my-resorts", "text": "The resorts you've saved or checked, on one page, sorted by best conditions, nearest, most new snow or name. Kept in your browser, no account needed."}
   ]
  },
  {

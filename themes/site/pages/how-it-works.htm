@@ -24,6 +24,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
     ['data', "Where the data comes from"],
     ['summit', 'Base and summit'],
     ['snow', 'New snow'],
+    ['rating-a-day', 'How we rate a day'],
     ['tools', 'The rankings and tools'],
     ['fresh', 'Keeping it fresh'],
     ['alerts', 'Alerts'],
@@ -100,6 +101,24 @@ p      = 1013.25 · (1 − 2.25577×10⁻⁵ · z)^5.25588   standard atmosphere
                         <p>NOAA forecasts snowfall in blocks of a few hours. We spread each block evenly across its hours, then add them up into 6-hour periods for the chart and into 24-, 48- and 72-hour totals. A "storm" is a run of 6-hour periods with at least 0.1″ each; the "powder" headline is the biggest storm starting in the next 48 hours.</p>
                         <p>"Will it snow?" answers <strong>YES</strong> when at least 0.1″ is forecast in the next 72 hours, <strong>MAYBE</strong> when only the 7-day text forecast mentions snow (or sleet, flurries or a wintry mix), and <strong>NO</strong> otherwise.</p>
                         <p>NOAA gives snow amounts for about the next 3 days. Past that, the 7-day outlook shows NOAA's chance of precipitation on days its forecast mentions snow, and resort pages add a <strong>snow outlook</strong> to day 10 from three global weather models (the American GFS, the European ECMWF and Canada's GEM), via <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a>. Each day shows the range across the models at the resort's base, with the middle one marked, and says so when they disagree. It's refreshed every 6 hours and is much less certain than NOAA's first 3 days.</p>
+                    </section>
+
+                    <section id="rating-a-day">
+                        <h2>How we rate a day</h2>
+                        <p>"Should I go?" rates each of the next 7 ski days <strong>Powder day</strong>, <strong>Good</strong>, <strong>Fair</strong> or <strong>Poor</strong>, with up to three reasons. Resort pages show three days in detail and the rest of the week as an early look; the pass card, trip planner, My resorts, Compare, the Thursday email and good-day alerts all use the same ratings. Lift hours are 9 AM to 4 PM; new snow counts from 4 PM the day before to 2 PM.</p>
+                        <ul>
+                            <li><strong>New snow.</strong> 6″ or more is a powder day, unless it's heavy, wet snow (US forecasts give the water in the snow; 8 parts snow to 1 of water or less counts as heavy, 13 or more as light and dry). We say whether it fell overnight, ready for first chair, or falls during the day. After about the third day the snow comes from the weather models' range and is never called a powder day.</li>
+                            <li><strong>Rain.</strong> Two or more lift hours of likely rain, freezing rain or a mix make a day Poor. It's Fair instead when it only starts in the afternoon ("ski the morning"), or when it's snow up top: from NOAA's snow level where it gives one (western forecast offices), the summit's own forecast, or the base temperature and the mountain's height.</li>
+                            <li><strong>Wind.</strong> Gusts of 35 mph can hold some lifts, 45 mph makes holds likely and 60 mph shuts most lifts (or just the upper mountain when it's the summit's gusts). Where a resort publishes its lifts, we log the forecast gusts beside the lifts on hold each day, and once we have enough windy days we use that mountain's own limit.</li>
+                            <li><strong>Cold and wind chill.</strong> A wind chill of {{ (-31.7)|temp|raw }} or colder on the lifts (frostbite in about half an hour), or a high of {{ (-18)|temp|raw }} or colder, makes a day Fair. So does a high of {{ 7|temp|raw }} or more (soft, wet snow by afternoon).</li>
+                            <li><strong>Ice and spring snow.</strong> A thaw the day before, then a hard freeze, with little new snow, means firm, icy snow early; we say when it should soften. From March, with sun, that's spring snow and counts as Good.</li>
+                            <li><strong>Fog and sun.</strong> Visibility under 1 km for three or more lift hours is Fair. Sun after 2″ or more of overnight snow is a bluebird day.</li>
+                            <li><strong>Terrain and lifts.</strong> Where the resort publishes its trails, a day with under 30% of them open is never a powder day. Today's lifts open count too, once lifts should be turning.</li>
+                            <li><strong>Snowmaking and worn snow.</strong> A night cold enough to make snow is a plus; three days with no new snow or snowmaking, above freezing, is Fair.</li>
+                            <li><strong>Holidays.</strong> Christmas week, US Thanksgiving, MLK and Presidents' Day weekends (and the Northeast's February vacation week), Canada's February long weekend and Ontario's March break get a note that lift lines are likely. They never change the rating.</li>
+                            <li><strong>Night skiing.</strong> For resorts that publish night skiing, nights they're open get their own rating from 4 PM to closing: rain, wind and wind chill, plus any new snow.</li>
+                        </ul>
+                        <p>Each hour of the three detailed days is drawn as a strip from 9 AM to 4 PM: snow, rain, a mix or freezing rain, wind strong enough for holds, fog, sun, some sun or cloud, with the temperature. The resort's own report always wins.</p>
                     </section>
 
                     <section id="tools">

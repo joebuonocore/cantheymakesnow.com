@@ -40,6 +40,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.send-good-days', \AlbrightLabs\CanTheyMakeSnow\Console\SendGoodDays::class);
         $this->registerConsoleCommand('ctms.log-verdicts', \AlbrightLabs\CanTheyMakeSnow\Console\LogVerdicts::class);
         $this->registerConsoleCommand('ctms.verdict-check', \AlbrightLabs\CanTheyMakeSnow\Console\VerdictCheck::class);
+        $this->registerConsoleCommand('ctms.learn-wind-limits', \AlbrightLabs\CanTheyMakeSnow\Console\LearnWindLimits::class);
         $this->registerConsoleCommand('ctms.import-drive-times', \AlbrightLabs\CanTheyMakeSnow\Console\ImportDriveTimes::class);
         $this->registerConsoleCommand('ctms.send-pass-news', \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::class);
         $this->registerConsoleCommand('ctms.indexnow', \AlbrightLabs\CanTheyMakeSnow\Console\SubmitIndexNow::class);
@@ -68,6 +69,8 @@ class Plugin extends PluginBase
         $schedule->command('ctms:send-good-days')->hourlyAt(10)->withoutOverlapping(30);
         // "Should I go?" against the lift feeds: the day's rating from 9 AM, lifts at 11 AM and 2 PM (local).
         $schedule->command('ctms:log-verdicts')->hourlyAt(45)->withoutOverlapping(20);
+        // Each mountain's wind limit from the logged gusts and lift holds.
+        $schedule->command('ctms:learn-wind-limits')->weeklyOn(1, '6:30')->timezone('America/New_York');
         // Pass sale alerts (on sale, price rises, sales ending), from the pass data.
         $schedule->command('ctms:send-pass-news')->dailyAt('10:00')->timezone('America/New_York')->withoutOverlapping(30);
         // Just after the hour, so every resort shows this hour's answer (RefreshResorts).

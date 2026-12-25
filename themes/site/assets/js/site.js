@@ -3180,6 +3180,16 @@
             line.hidden = !out.length;
             line.textContent = !out.length ? '' : 'Blacked out on your ' + passList(out) + (fine.length ? '; fine on your ' + passList(fine) : '');
         });
+        // The early-look days: hatched when every saved pass that covers the resort is blacked out.
+        document.querySelectorAll('[data-verdict-later] li[data-date]').forEach(function (cell) {
+            var date = cell.getAttribute('data-date');
+            var out = on.filter(function (id) {
+                return (data[id].ranges || []).some(function (r) { return date >= r[0] && date <= r[1]; });
+            });
+            var blacked = out.length > 0 && out.length === on.length;
+            cell.classList.toggle('is-hatched', blacked);
+            cell.title = cell.title.replace(/ · Blacked out.*$/, '') + (blacked ? ' · Blacked out on your ' + passList(out) : '');
+        });
     }
 
     // "Best on your pass" (home and forecast boards): the pass's resorts with the most

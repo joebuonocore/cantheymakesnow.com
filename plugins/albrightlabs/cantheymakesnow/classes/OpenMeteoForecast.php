@@ -41,7 +41,7 @@ class OpenMeteoForecast
     {
         $query = [
             'latitude' => round($lat, 4), 'longitude' => round($lon, 4),
-            'hourly' => 'temperature_2m,relative_humidity_2m,apparent_temperature,snowfall,precipitation_probability,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m',
+            'hourly' => 'temperature_2m,relative_humidity_2m,apparent_temperature,snowfall,precipitation_probability,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,visibility,freezing_level_height',
             'daily' => 'temperature_2m_max,temperature_2m_min,snowfall_sum,weather_code,precipitation_probability_max',
             'forecast_days' => self::DAYS, 'timezone' => 'auto', 'timeformat' => 'unixtime',
         ];
@@ -111,6 +111,9 @@ class OpenMeteoForecast
             'skyCover' => ['uom' => 'wmoUnit:percent', 'values' => $series('cloud_cover')],
             'windSpeed' => ['uom' => 'wmoUnit:km_h-1', 'values' => $series('wind_speed_10m')],
             'windGust' => ['uom' => 'wmoUnit:km_h-1', 'values' => $series('wind_gusts_10m')],
+            'visibility' => ['uom' => 'wmoUnit:m', 'values' => $series('visibility')],
+            // Snow usually reaches about 300 m below the freezing level.
+            'snowLevel' => ['uom' => 'wmoUnit:m', 'values' => $series('freezing_level_height', fn ($m) => max(0, $m - 300))],
             'weather' => ['values' => $series('weather_code', fn ($code) => self::weatherItems((int) $code))],
         ];
     }

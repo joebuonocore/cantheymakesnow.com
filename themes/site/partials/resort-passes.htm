@@ -36,5 +36,5 @@ description = "Resort page: season passes this season. Leads with the visitor's 
     {% else %}
         <p class="pass-included">{{ r.name }} isn't on the Epic, Ikon, Indy or Mountain Collective passes for {{ r.passSeason }}. Many resorts sell their own season passes, so check {{ r.name }}'s website.</p>
     {% endif %}
-    <p class="resort-about__all"><a href="{{ 'passes'|page }}">Compare season passes and blackout dates →</a></p>
+    <p class="resort-about__all"><a href="{{ 'passes'|page }}">Compare season passes and blackout dates →</a> <a href="{{ 'pass-planner'|page({}, false) }}">Which pass pays off for your trips →</a> <a href="{{ 'alerts'|page({}, false) }}#pass-sales">Pass sale alerts →</a></p>
 </section>

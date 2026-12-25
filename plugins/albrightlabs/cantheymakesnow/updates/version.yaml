@@ -85,3 +85,6 @@ v1.21.0:
     - "Drive times: US ZIP and Canadian postal areas to each resort within 6 hours (OpenStreetMap, OSRM)"
     - create_drive_times.php
     - seed_drive_times.php
+v1.22.0:
+    - "Each mountain's wind limit: forecast gusts beside lift holds, and the limit learned from them"
+    - add_wind_limits.php
