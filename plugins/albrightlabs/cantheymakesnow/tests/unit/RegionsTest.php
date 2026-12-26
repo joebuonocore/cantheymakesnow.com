@@ -51,7 +51,23 @@ class RegionsTest extends TestCase
         $this->assertContains('VT', Resort::countryCodes('US'));
         $this->assertNotContains('BC', Resort::countryCodes('US'));
         $this->assertSame(array_keys(Resort::PROVINCE_NAMES), Resort::countryCodes('ca'));
-        $this->assertCount(count(Resort::SUBDIVISION_NAMES), Resort::countryCodes(null));
+        // No country chosen: North America (the switch's default); 'ALL' for everything.
+        $this->assertCount(count(Resort::STATE_NAMES) + count(Resort::PROVINCE_NAMES), Resort::countryCodes(null));
+        $this->assertNotContains('HK', Resort::countryCodes(null));
+        $this->assertCount(count(Resort::SUBDIVISION_NAMES), Resort::countryCodes('ALL'));
+        $this->assertSame(array_keys(Resort::PREFECTURE_NAMES), Resort::countryCodes('JP'));
+    }
+
+    public function testJapan()
+    {
+        // Prefecture codes clash with no state or province (nor a US state we don't list).
+        $this->assertEmpty(array_intersect_key(Resort::PREFECTURE_NAMES, Resort::STATE_NAMES + Resort::PROVINCE_NAMES));
+        $this->assertEmpty(array_intersect(array_keys(Resort::PREFECTURE_NAMES), ['AL', 'AR', 'AS', 'DC', 'DE', 'FL', 'GA', 'GU', 'HI', 'KS', 'KY', 'LA', 'MP', 'MS', 'NE', 'OK', 'PR', 'RI', 'SC', 'TX', 'VI', 'NT', 'NU', 'PE']));
+        $this->assertSame(['JP', 'CA', 'US'], [Resort::countryOf('HK'), Resort::countryOf('BC'), Resort::countryOf('VT')]);
+        $this->assertSame(['Hokkaido', 'VT'], [Resort::stateLabel('HK'), Resort::stateLabel('VT')]);
+        $this->assertSame('japan', Resort::regionOf('NA'));
+        $this->assertSame('hokkaido', Resort::stateSlug('HK'));
+        $this->assertSame([0, 1, 2], [Resort::countryRank('US'), Resort::countryRank('CA'), Resort::countryRank('jp')]);
     }
 
     public function testRegionLookups()

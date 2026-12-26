@@ -184,6 +184,10 @@ class Plugin extends PluginBase
                 'seasonWeeks' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::weeks(),
             ],
             'filters' => [
+                // A resort's state shown beside its name: "VT", "BC", or a prefecture's name ("Hokkaido").
+                'stateLabel' => fn ($code) => Resort::stateLabel($code),
+                // The country switch's code for a state, province or prefecture: "us", "ca" or "jp".
+                'cc' => fn ($code) => strtolower(Resort::countryOf($code)),
                 'temp' => fn ($celsius, $decimals = 0) => $celsius === null ? ''
                     : $both(fn ($u) => Units::temp($celsius, $u, $decimals)),
                 'tempSvg' => fn ($celsius, $decimals = 0) => $celsius === null ? ''

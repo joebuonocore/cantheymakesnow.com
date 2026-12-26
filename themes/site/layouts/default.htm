@@ -71,10 +71,10 @@ description = "Default layout"
                     }
                 } catch (e) {}
 
-                // And the country switch (browsing lists show US or Canadian resorts only).
+                // And the country switch (browsing lists show US, Canadian or Japanese resorts only).
                 try {
                     var country = localStorage.getItem('ctms.country');
-                    if (country === 'us' || country === 'ca') {
+                    if (country === 'us' || country === 'ca' || country === 'jp') {
                         document.documentElement.setAttribute('data-country', country);
                     }
                 } catch (e) {}

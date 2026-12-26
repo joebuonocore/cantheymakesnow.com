@@ -163,7 +163,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
                 </div>
             </section>
             </div>
-            {% if r.profile %}
+            {% if r.profile or r.liftHours or r.nightSkiing or r.gettingThere %}
             <div class="resort-layout__side">
                 {% partial 'resort-glance' r=r %}
                 {# A long page: the sections in the main column, from the sidebar (wide screens only). #}

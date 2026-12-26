@@ -1,7 +1,7 @@
 description = "Home page sections: the resorts with the most new snow and snowmaking beside the map, popular resorts with their live answer, and a plain-language explainer. Expects smBoard and the Locations component."
 ==
-{# The country switch: each list in three versions (data-scope), so a US- or Canada-only visitor sees a full top 5. #}
-{% set scopes = [{key: 'both', codes: null, what: 'resorts', adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US resorts', adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian resorts', adj: 'Canadian'}] %}
+{# The country switch: each list in a version per choice (data-scope), so every view gets a full top 5. #}
+{% set scopes = [{key: 'both', codes: Locations.countryCodes('NA'), what: 'resorts', adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US resorts', adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian resorts', adj: 'Canadian'}, {key: 'jp', codes: Locations.countryCodes('JP'), what: 'Japanese resorts', adj: 'Japanese'}] %}
 <div class="home">
     {# The country bar and the lists share one grid cell, so the bar sits close above them, not a section gap away. #}
     <div class="home__top">
@@ -24,7 +24,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
                         {% for row in snowRows %}
                             <li>
                                 <span>
-                                    <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
+                                    <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span>
                                     {% if row.when %}<span class="top-list__detail">{{ row.when }}</span>{% endif %}
                                 </span>
                                 <strong>{{ row.totals[48]|snow|raw }}</strong>
@@ -49,7 +49,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
                             {% set sm = row.snowmaking %}
                             <li>
                                 <span>
-                                    <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
+                                    <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span>
                                     <span class="top-list__detail">{% if sm.starts == 'now' %}Can make snow now{% elseif sm.starts %}Starts {{ sm.starts }}{% endif %}{% if sm.coldestWetBulbC is not null %}{{ sm.starts ? ' · ' }}coldest {{ sm.coldestWetBulbC|temp|raw }} wet-bulb{% endif %}</span>
                                 </span>
                                 <strong>{{ sm.hours }} h</strong>
@@ -71,7 +71,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
 
     <section aria-labelledby="homeResortsTitle">
         <div class="home__head">
-            <h2 id="homeResortsTitle">Snowmaking forecasts for US and Canadian ski resorts</h2>
+            <h2 id="homeResortsTitle">Snowmaking forecasts for popular ski resorts</h2>
             <a href="{{ 'resorts'|page }}">See all ski resorts by state →</a>
         </div>
         <p class="home__intro">YES or NO is whether they can make snow right now. Pick a resort for its live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook.</p>
@@ -81,7 +81,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
                 {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
                 <li>
                     <a href="{{ row.url }}">
-                        <span class="tiles__name">{{ row.name }} <span>{{ row.state }}</span></span>
+                        <span class="tiles__name">{{ row.name }} <span>{{ row.state|stateLabel }}</span></span>
                         {% if row.fresh %}<span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span>{% endif %}
                     </a>
                 </li>

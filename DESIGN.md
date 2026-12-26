@@ -121,6 +121,14 @@ The pass card's window switch (24 h · 48 h · 72 h · 7 days) is a `.seg-toggle
 
 Distance is one menu, not a second switch: "Miles" (or "Distance" in km for °C) and "Drive time" option groups, then "Any distance". The trip planner's "Within" menu uses the same two groups. In drive time, rows say "2 h 40 min drive" and the card adds "Drive times assume no traffic or snow".
 
+### Country switch and Japan
+
+The header switch is a `.seg-toggle`: "N. Am." (the default, US and Canada), "US", "CA", "JP"; in the phone menu and the on-page `.country-filter` it reads "N. America / US / Canada / Japan". Browsing lists render every country with `data-cc` on each row, and lists with their own top five or counts render a version per choice (`data-scope="both"`, `"us"`, `"ca"`, `"jp"`). With no choice, Japanese rows stay hidden; navigation to Japan (footer, directory, region links, pickers) carries `data-cc-nav` so it always shows. A Japanese resort shows its prefecture's name where a US resort shows its state code ("Niseko United Hokkaido"; Twig `stateLabel`, site.js `stateLabel()`).
+
+### Lift hours and night skiing (resort sidebar)
+
+Two rows at the top of the glance card's `dl.resort-facts`: "Lifts" ("8:30 AM to 4 PM", weekends when they differ) and "Night skiing" ("Wed to Sat until 9 PM", or "Nightly until 10 PM"), each with the season muted (`.resort-facts__note`) and a small "hours" link to the resort's own page (`.resort-facts__src`). Nothing shows when the resort publishes nothing; the sidebar appears for these rows even without a profile.
+
 ## States
 
 - **Loading** (things site.js fills): the container stays hidden until it has content (`[data-my-home]`, `[data-pass-line]`), so nothing jumps or shows an empty frame.

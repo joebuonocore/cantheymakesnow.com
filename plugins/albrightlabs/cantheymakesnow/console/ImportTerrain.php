@@ -119,7 +119,7 @@ class ImportTerrain extends Command
         $lines = 0;
         $kept = 0;
         while (($line = fgets($stream)) !== false) {
-            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA)"/', $line)) {
+            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP)"/', $line)) {
                 continue;
             }
             $lines++;
@@ -136,6 +136,6 @@ class ImportTerrain extends Command
             }
         }
         fclose($stream);
-        $this->line("{$file}: {$kept} of {$lines} US and Canadian features are at our resorts");
+        $this->line("{$file}: {$kept} of {$lines} US, Canadian and Japanese features are at our resorts");
     }
 }

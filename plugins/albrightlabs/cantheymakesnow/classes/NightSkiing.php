@@ -67,6 +67,63 @@ class NightSkiing
         return null;
     }
 
+    /**
+     * What a resort page says: "Wed to Sat until 9 PM, Sun until 8 PM" (or "Nightly until
+     * 10 PM"), the season, holiday nights and the source. Null without an entry or any night
+     * we'd rate.
+     */
+    public static function summary(?array $entry): ?array
+    {
+        if (!$entry) {
+            return null;
+        }
+        $order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+        $parts = [];
+        foreach ($entry['schedule'] ?? [] as $s) {
+            $time = self::time($s['close'] ?? null);
+            $days = array_values(array_intersect($order, $s['days'] ?? []));
+            if ($time && $days) {
+                $parts[] = self::days($days, $order) . ' until ' . $time['label'];
+            }
+        }
+        $extra = [];
+        foreach ($entry['extra'] ?? [] as $x) {
+            $time = self::time($x['close'] ?? null);
+            if ($time && !empty($x['from']) && !empty($x['to'])) {
+                $from = Carbon::parse($x['from']);
+                $to = Carbon::parse($x['to']);
+                $extra[] = ($x['from'] === $x['to'] ? $from->format('M j') : $from->format('M j') . ' to ' . $to->format('M j')) . ' until ' . $time['label'];
+            }
+        }
+        if (!$parts && !$extra) {
+            return null;
+        }
+        $season = $entry['season'] ?? null;
+        return [
+            'text' => $parts ? implode(', ', $parts) : 'Select nights: ' . implode('; ', array_slice($extra, 0, 3)),
+            'season' => !empty($season['from']) && !empty($season['to']) ? Carbon::parse($season['from'])->format('M j') . ' to ' . Carbon::parse($season['to'])->format('M j') : null,
+            'extra' => $parts && $extra ? 'Also ' . implode('; ', array_slice($extra, 0, 2)) : null,
+            'source' => $entry['source'] ?? null,
+        ];
+    }
+
+    /** "Nightly", "Wed to Sat", "Tue, Thu and Sat". */
+    protected static function days(array $days, array $order): string
+    {
+        if (count($days) === 7) {
+            return 'Nightly';
+        }
+        $label = fn ($d) => ucfirst($d);
+        $idx = array_map(fn ($d) => array_search($d, $order, true), $days);
+        $run = count($days) >= 3 && max($idx) - min($idx) === count($days) - 1;
+        if ($run) {
+            return $label($days[0]) . ' to ' . $label(end($days));
+        }
+        $names = array_map($label, $days);
+        $last = array_pop($names);
+        return $names ? implode(', ', $names) . ' and ' . $last : $last;
+    }
+
     /** "21:00" → ['hour' => 21, 'minute' => 0, 'label' => '9 PM'], or null for anything before 7 PM (twilight sessions). */
     protected static function time(?string $close): ?array
     {

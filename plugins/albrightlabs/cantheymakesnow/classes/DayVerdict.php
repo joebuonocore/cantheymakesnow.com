@@ -9,7 +9,8 @@ use Carbon\Carbon;
  * Days past NOAA's snow amounts (about three days) are an early look: their snow comes
  * from the weather models' outlook, as a range, and they're never a Powder day.
  *
- * Lift hours are 9 AM to 4 PM local. New snow for a day counts from 4 PM the day
+ * Lift hours are the resort's own (LiftHours), else 9 AM to 4 PM local; an 8:30 open counts
+ * from 8 and a 3:30 close through 3. New snow for a day counts from 4 PM the day
  * before to 2 PM; snowmaking from 6 PM the night before to 8 AM. After 2 PM the
  * first day is tomorrow. Hours already past come from the hourly log (the
  * shortest-range forecast for each hour); the rest from the forecast. Gusts are
@@ -28,6 +29,11 @@ class DayVerdict
     const RAIN_CHANCE_PCT = 30;
     const OPEN_HOUR = 9;
     const CLOSE_HOUR = 16;
+    /** The resort's own hours bound the day: from 8 AM at the earliest to 5 PM at the latest. */
+    const EARLIEST_HOUR = 8;
+    const LATEST_CLOSE_HOUR = 17;
+    /** Opening this late (an afternoon-and-evening day): rate the usual 9 to 4. */
+    const LATE_OPEN_HOUR = 13;
     const SWITCH_HOUR = 14;
     const THAW_C = 1.0;
     const HARD_FREEZE_C = -2.0;
@@ -65,7 +71,8 @@ class DayVerdict
      *  more: [unix hour => skyPct, visibilityM, qpfMm, snowLevelM] (WeatherService::hourlyMore, optional),
      *  baseFt, summitFt: the resort's elevations; state: its state or province (holidays);
      *  night: NightSkiing::forSlug(); windLimit: its learned wind limit (mph, WindLimits) or null;
-     *  trails: ['open', 'total'] from its feed (the most open today or yesterday), or null.
+     *  trails: ['open', 'total'] from its feed (the most open today or yesterday), or null;
+     *  liftHours: LiftHours::forSlug() (its published lift hours), or null.
      * Returns ['days' => [date, label, name, rating, ratingLabel, score, early, reasons],
      * 'today' => facts, 'notes' => outlook notes, 'summary' => best day] or null when
      * there's no forecast to go on.
@@ -88,6 +95,7 @@ class DayVerdict
             'night' => $in['night'] ?? null,
             'windLimit' => $in['windLimit'] ?? null,
             'trails' => $in['trails'] ?? null,
+            'liftHours' => $in['liftHours'] ?? null,
             'summitZone' => !empty($in['summit']),
         ];
 
@@ -122,7 +130,7 @@ class DayVerdict
         }
         return [
             'days' => $days,
-            'today' => self::today($in, $hours, $tz, $nowHour, $local, $summitGusts),
+            'today' => self::today($in, $hours, $tz, $nowHour, $local, $summitGusts, self::liftWindow($ctx, $local)),
             'notes' => array_filter($notes),
             'summary' => self::summary($days),
         ];
@@ -263,7 +271,8 @@ class DayVerdict
 
     protected static function day(Carbon $date, array $hours, string $tz, int $nowHour, ?int $snowUntil, bool $summitGusts, ?array $status, Carbon $local, ?array $model = null, array $ctx = []): ?array
     {
-        $lift = self::between($hours, self::at($date, self::OPEN_HOUR, $tz), self::at($date, self::CLOSE_HOUR, $tz));
+        [$openHour, $closeHour] = self::liftWindow($ctx, $date);
+        $lift = self::between($hours, self::at($date, $openHour, $tz), self::at($date, $closeHour, $tz));
         if (!$lift || max(array_keys($lift)) < $nowHour) {
             return null;
         }
@@ -286,8 +295,8 @@ class DayVerdict
         $overnight = 0.0;
         if ($snow !== null && $snow >= self::SOME_SNOW_IN) {
             $window = self::between($hours, self::at($date->copy()->subDay(), 16, $tz), self::at($date, 14, $tz));
-            $overnight = self::sumSnow(self::between($hours, self::at($date->copy()->subDay(), 16, $tz), self::at($date, self::OPEN_HOUR, $tz))) / $snow;
-            $daytime = self::sumSnow(self::between($hours, self::at($date, self::OPEN_HOUR, $tz), self::at($date, 14, $tz))) / $snow;
+            $overnight = self::sumSnow(self::between($hours, self::at($date->copy()->subDay(), 16, $tz), self::at($date, $openHour, $tz))) / $snow;
+            $daytime = self::sumSnow(self::between($hours, self::at($date, $openHour, $tz), self::at($date, 14, $tz))) / $snow;
             $ratio = self::snowRatio($window);
             $quality = $ratio === null ? 'new' : ($ratio >= self::LIGHT_RATIO ? 'light, dry' : ($ratio <= self::HEAVY_RATIO ? 'heavy, wet' : 'new'));
             $when = $overnight >= 0.7 ? ' overnight' : ($daytime >= 0.6 ? ', falling during the day' : '');
@@ -353,11 +362,11 @@ class DayVerdict
         // Lifts open today, from the resort's feed (only once lifts should be turning).
         $kind = 'lifts';
         if ($status && empty($status['stale']) && !empty($status['today']) && ($status['liftsTotal'] ?? 0) > 0
-            && $local->hour >= self::OPEN_HOUR - 1 && $local->hour < self::CLOSE_HOUR) {
+            && $local->hour >= $openHour - 1 && $local->hour < $closeHour) {
             $open = (int) $status['liftsOpen'];
             $total = (int) $status['liftsTotal'];
             $text = $open === 0 ? 'No lifts open today' : ($open < $total * self::FEW_LIFTS ? "Only {$open} of {$total} lifts open" : "{$open} of {$total} lifts open");
-            if ($local->hour >= self::OPEN_HOUR + 1 && $open < $total * self::FEW_LIFTS) {
+            if ($local->hour >= $openHour + 1 && $open < $total * self::FEW_LIFTS) {
                 $poor[] = $both(fn () => $text);
             } else {
                 $good[] = $both(fn () => $text);
@@ -390,7 +399,7 @@ class DayVerdict
                     break;
                 }
             }
-            if ($soft !== null && $soft <= self::OPEN_HOUR) {
+            if ($soft !== null && $soft <= $openHour) {
                 // Above freezing from the first chair: it won't stay firm for long.
             } elseif ($soft !== null && $soft <= 13 && $date->month >= 3 && $date->month <= 6 && $sky !== null && $sky <= 50) {
                 $kind = 'spring';
@@ -454,8 +463,25 @@ class DayVerdict
             'crowds' => $crowds,
             'gust' => $gust !== null ? (int) $gust : null,
             'hours' => self::strip($lift, $tz, $windSome),
-            'night' => self::night($date, $hours, $tz, $nowHour, $ctx, $windSome, $windClosed),
+            'night' => self::night($date, $hours, $tz, $nowHour, $ctx, $windSome, $windClosed, $closeHour),
         ];
+    }
+
+    /**
+     * A day's lift window as [first hour, the hour after the last]: the resort's published
+     * hours (8:30 to 3:30 is 8 to 16), no earlier than 8 and no later than 5 PM (many publish
+     * one span that runs into night skiing; the evening is rated as night skiing). Resorts
+     * that only open in the afternoon that day, or publish nothing, get 9 to 16.
+     */
+    public static function liftWindow(array $ctx, Carbon $date): array
+    {
+        $hours = LiftHours::on($ctx['liftHours'] ?? null, $date);
+        if (!$hours || $hours['open'][0] >= self::LATE_OPEN_HOUR) {
+            return [self::OPEN_HOUR, self::CLOSE_HOUR];
+        }
+        $open = max(self::EARLIEST_HOUR, $hours['open'][0]);
+        $close = min(self::LATEST_CLOSE_HOUR, $hours['close'][0] + ($hours['close'][1] > 0 ? 1 : 0));
+        return $close - $open >= 3 ? [$open, $close] : [self::OPEN_HOUR, self::CLOSE_HOUR];
     }
 
     /** "Some lifts may hold", "wind holds likely" and "on hold" gusts (mph): the learned limit, or 35 / 45 / 60. */
@@ -574,15 +600,15 @@ class DayVerdict
         return $out;
     }
 
-    /** The evening (4 PM to closing) on a night the resort runs night skiing, rated the same way without the morning's snow. */
-    protected static function night(Carbon $date, array $hours, string $tz, int $nowHour, array $ctx, int $windSome, int $windClosed): ?array
+    /** The evening (the day's lift close to night closing) on a night the resort runs night skiing, rated the same way without the morning's snow. */
+    protected static function night(Carbon $date, array $hours, string $tz, int $nowHour, array $ctx, int $windSome, int $windClosed, int $dayClose = self::CLOSE_HOUR): ?array
     {
         $close = NightSkiing::closeOn($ctx['night'] ?? null, $date);
         if (!$close) {
             return null;
         }
         $end = self::at($date, $close['hour'], $tz)->addMinutes($close['minute']);
-        $eve = self::between($hours, self::at($date, self::CLOSE_HOUR, $tz), $end);
+        $eve = self::between($hours, self::at($date, $dayClose, $tz), $end);
         if (!$eve || max(array_keys($eve)) < $nowHour) {
             return null;
         }
@@ -613,7 +639,7 @@ class DayVerdict
 
 
     /** Today's facts: temperature now, new snow since yesterday afternoon, gusts, lifts open. */
-    protected static function today(array $in, array $hours, string $tz, int $nowHour, Carbon $local, bool $summitGusts): array
+    protected static function today(array $in, array $hours, string $tz, int $nowHour, Carbon $local, bool $summitGusts, array $window = [self::OPEN_HOUR, self::CLOSE_HOUR]): array
     {
         $facts = [];
         $both = fn (callable $text) => ['f' => $text('f'), 'c' => $text('c')];
@@ -635,7 +661,7 @@ class DayVerdict
         $status = $in['status'] ?? null;
         // Only while lifts are turning: after closing, feeds report everything closed.
         if ($status && empty($status['stale']) && !empty($status['today']) && ($status['liftsTotal'] ?? 0) > 0
-            && $local->hour >= self::OPEN_HOUR - 1 && $local->hour < self::CLOSE_HOUR) {
+            && $local->hour >= $window[0] - 1 && $local->hour < $window[1]) {
             $facts[] = ['label' => 'Lifts open, ' . $status['at'], 'value' => $both(fn () => $status['liftsOpen'] . ' of ' . $status['liftsTotal'])];
         }
         return $facts;

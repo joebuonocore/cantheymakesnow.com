@@ -7,7 +7,7 @@ description = "Site footer on every page: about, forecast pages, tools and info,
                 <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="22" fill="#1c5cab"/><g stroke="#fff" stroke-width="7.5" stroke-linecap="round" fill="none"><g id="footer-mark-arm"><path d="M50 50V16M50 30.3l-8.7-8.7M50 30.3l8.7-8.7"/></g><use href="#footer-mark-arm" transform="rotate(60 50 50)"/><use href="#footer-mark-arm" transform="rotate(120 50 50)"/><use href="#footer-mark-arm" transform="rotate(180 50 50)"/><use href="#footer-mark-arm" transform="rotate(240 50 50)"/><use href="#footer-mark-arm" transform="rotate(300 50 50)"/></g></svg>
                 Can they make snow?
             </p>
-            <p>Live snow and snowmaking forecasts from NOAA (US) and Open-Meteo (Canada) for skiers and snowboarders, at US and Canadian ski resorts and any town.</p>
+            <p>Live snow and snowmaking forecasts from NOAA (US) and Open-Meteo (Canada and Japan) for skiers and snowboarders, at ski resorts in the US, Canada and Japan and any town.</p>
             <p>A free project by <a href="https://albrightlabs.com" target="_blank" rel="noopener">Albright Labs {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
         </div>
         <nav aria-labelledby="footerForecasts">
@@ -45,7 +45,7 @@ description = "Site footer on every page: about, forecast pages, tools and info,
             <h2 id="footerRegions">Ski resorts by region</h2>
             <ul>
                 {% for region in resortRegions() %}
-                    <li data-cc="{{ region.slug == 'canada' ? 'ca' : 'us' }}"><a href="{{ region.url }}">{{ region.name }}</a></li>
+                    <li data-cc="{{ region.slug == 'canada' ? 'ca' : (region.slug == 'japan' ? 'jp' : 'us') }}"{{ region.slug == 'japan' ? ' data-cc-nav' }}><a href="{{ region.url }}">{{ region.name }}</a></li>
                 {% endfor %}
             </ul>
         </nav>
@@ -63,6 +63,17 @@ description = "Site footer on every page: about, forecast pages, tools and info,
             <h2 id="footerProvinces">Ski resorts in Canada</h2>
             <ul>
                 {% for state in provinces %}
+                    <li><a href="{{ state.url }}">{{ state.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+        {% endif %}
+        {% set prefectures = resortStates()|filter(s => s.country == 'JP') %}
+        {% if prefectures|length %}
+        <nav class="site-footer__states" aria-labelledby="footerPrefectures" data-cc="jp" data-cc-nav>
+            <h2 id="footerPrefectures">Ski resorts in Japan</h2>
+            <ul>
+                {% for state in prefectures %}
                     <li><a href="{{ state.url }}">{{ state.name }}</a></li>
                 {% endfor %}
             </ul>

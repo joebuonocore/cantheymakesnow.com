@@ -30,6 +30,8 @@ class Embed
             'snow48In' => $fresh && $snow !== null ? (float) $snow : null,
             'name' => $resort['name'],
             'state' => $resort['state'],
+            // Shown beside the name: the code, or a Japanese prefecture's name.
+            'stateLabel' => $resort['stateLabel'] ?? $resort['state'],
             'url' => $resort['url'],
             'fresh' => (bool) $fresh,
             'checkedAt' => $checkedAt ? $checkedAt->copy()->utc()->toIso8601String() : null,

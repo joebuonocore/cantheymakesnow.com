@@ -8,7 +8,8 @@ description = "The app: search, saved places, result, an optional section below 
         <div class="app-page{{ guide ? ' app-page--home' }}">
             <div class="lookup{{ board ? ' lookup--head' }}">
             {% if guide %}
-                {% set smBoard = Locations.snowmakingBoard() %}
+                {# North America: the switch's default (Japan has its own version). #}
+                {% set smBoard = Locations.snowmakingBoard(Locations.countryCodes('NA')) %}
                 {% partial 'header' smBoard=smBoard %}
             {% elseif board %}
                 {% partial 'page-head' board=board %}
@@ -33,7 +34,7 @@ description = "The app: search, saved places, result, an optional section below 
                 <details class="hero-howto">
                     <summary>How this works</summary>
                     <div class="how-it-works-body">
-                        We pull NOAA's hourly forecast (Open-Meteo's in Canada) for your location and calculate the wet-bulb temperature for each hour. Snowmakers rely on wet-bulb because it accounts for both cold and dry air, the two conditions that let water droplets freeze in flight. Below {{ (-2)|temp|raw }} they can run; below {{ (-4)|temp|raw }} the snow is good quality. <a href="{{ 'snowmaking-guide'|page }}">The snowmaking guide →</a>
+                        We pull NOAA's hourly forecast (Open-Meteo's in Canada and Japan) for your location and calculate the wet-bulb temperature for each hour. Snowmakers rely on wet-bulb because it accounts for both cold and dry air, the two conditions that let water droplets freeze in flight. Below {{ (-2)|temp|raw }} they can run; below {{ (-4)|temp|raw }} the snow is good quality. <a href="{{ 'snowmaking-guide'|page }}">The snowmaking guide →</a>
                     </div>
                 </details>
                 {% endif %}

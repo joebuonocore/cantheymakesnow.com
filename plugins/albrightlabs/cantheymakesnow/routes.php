@@ -233,6 +233,7 @@ Route::get('embed/{slug}.json', function ($slug) {
         'lon' => (float) $resort->lon,
         'name' => $resort->name,
         'state' => $resort->state,
+        'stateLabel' => Resort::stateLabel($resort->state),
         'url' => $resort->url,
         'tier' => $resort->last_tier,
         'wetBulbC' => $resort->last_wet_bulb,

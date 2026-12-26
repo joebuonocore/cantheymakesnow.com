@@ -277,6 +277,48 @@ class SiteTest extends PluginTestCase
         $this->assertSame(0, $this->noaaRequests);
     }
 
+    public function testJapaneseResortsAndTheirHours()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $resort = new Resort();
+        $resort->fill(['name' => 'Test Ridge', 'slug' => 'test-ridge', 'state' => 'HK', 'lat' => 42.86, 'lon' => 140.70, 'base_elev_ft' => 843, 'summit_elev_ft' => 3881, 'summit_lat' => 42.87, 'summit_lon' => 140.66, 'time_zone' => 'Asia/Tokyo', 'is_enabled' => true]);
+        $resort->save();
+        $us = $this->resort('test-peak');
+        \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(['resorts' => ['test-ridge' => ['weekday' => ['open' => '08:30', 'close' => '16:30'], 'weekend' => null, 'season' => ['from' => '2026-11-28', 'to' => '2027-05-06'], 'source' => 'https://example.com/hours']]]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing::use(['resorts' => ['test-ridge' => ['schedule' => [['days' => ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], 'close' => '20:30']], 'extra' => [], 'season' => null, 'source' => 'https://example.com/night']]]);
+        $this->noaaRequests = 0;
+        try {
+            $page = $this->get('/resorts/test-ridge')->assertStatus(200)
+                // The prefecture's name, never its code, and no NOAA in the title (Open-Meteo forecasts Japan).
+                ->assertSee('<title>Test Ridge Snow Forecast &amp; Snow Report, Hokkaido | Can They Make Snow?</title>', false)
+                ->assertSee('Open-Meteo forecast')
+                ->assertSee('"addressCountry":"JP"', false)
+                ->assertSee('href="' . url('/resorts/japan') . '">Japan</a>', false)
+                // Lift hours and night skiing in the sidebar, each linked to its source.
+                ->assertSee('<dt>Lifts</dt><dd>8:30 AM to 4:30 PM', false)
+                ->assertSee('Nov 28 to May 6')
+                ->assertSee('<dt>Night skiing</dt><dd>Nightly until 8:30 PM', false)
+                ->assertSee('https://example.com/night', false)
+                ->getContent();
+            $this->assertStringNotContainsString(', HK', $page);
+            $this->assertSame(0, $this->noaaRequests, 'NOAA is never asked about a Japanese resort');
+            $this->assertSame('JP', Resort::find($resort->id)->country);
+
+            // The prefecture and Japan pages.
+            $this->get('/resorts/hokkaido')->assertStatus(200)->assertSee('Hokkaido ski resorts: snow and snowmaking forecast');
+            $this->get('/resorts/japan')->assertStatus(200)->assertSee('Japanese ski resorts: snow and snowmaking forecast');
+            // Browsing lists: Japan has its own version and its rows are marked; the default (North America) leaves it out.
+            $home = $this->get('/')->assertStatus(200)->getContent();
+            $this->assertStringContainsString('data-scope="jp"', $home);
+            $this->assertStringContainsString('data-country-choice="jp"', $home);
+            $this->assertStringContainsString('Ski resorts in Japan', $home);
+            $this->assertSame([$us->state], array_values(array_unique(array_column(\AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard::popular(10, null, Resort::countryCodes('NA')), 'state'))));
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(null);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing::use(null);
+        }
+    }
+
     public function testCountrySwitchVersionsOnBrowsingPagesOnly()
     {
         Resort::query()->update(['is_enabled' => false]);

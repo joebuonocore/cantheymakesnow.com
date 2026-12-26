@@ -3,7 +3,7 @@ layout = "default"
 title = "Season passes"
 description = "Season passes compared (Epic, Ikon, Indy, Mountain Collective) for the current season: one table of products with resorts, unlimited-day resorts, blackout and reservation counts, a season strip of when blackouts fall, and prices while on sale. Data: Passes / PassPages, curated from the pass websites. (Checking a date is on each pass page.)"
 meta_title = "Ski Season Passes {season}: Epic, Ikon, Indy Blackout Dates | Can They Make Snow?"
-meta_description = "Epic, Ikon, Indy and Mountain Collective compared for {season}: which US and Canadian resorts each covers, how many days, blackout dates and reservations, with each resort's live snow and snowmaking forecast."
+meta_description = "Epic, Ikon, Indy and Mountain Collective compared for {season}: which resorts in the US, Canada and Japan each covers, how many days, blackout dates and reservations, with each resort's live snow and snowmaking forecast."
 
 [Locations]
 ==
@@ -24,7 +24,7 @@ function onStart()
         <div class="wide-page pass-layout">
             <header class="pass-head">
                 <h1 class="page-title">Ski season passes compared{% if o.season %}, <span class="text-nowrap">{{ o.season }}</span>{% endif %}</h1>
-                <p>Which US and Canadian resorts each pass covers, how many days you get and when you can't use it, with every resort linked to its live snow forecast.</p>
+                <p>Which resorts in the US, Canada and Japan each pass covers, how many days you get and when you can't use it, with every resort linked to its live snow forecast.</p>
             </header>
             <div class="pass-bar pass-mine">
                 {% partial 'pass-picker' label='Your passes' %}
@@ -98,7 +98,7 @@ function onStart()
                                     </tr>
                                     {% for r in f.resorts %}
                                         <tr data-products="{{ r.all|join(' ') }}">
-                                            <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state }}</span></th>
+                                            <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state|stateLabel }}</span></th>
                                             {% for c in f.columns %}
                                                 {% set cell = c.cells[r.slug] %}
                                                 <td class="pass-finder__cell {{ cell ? (cell.unlimited ? 'is-unlimited' : 'is-limited') : 'is-none' }}"{% if cell and (cell.blackouts or cell.notes) %} title="{{ [cell.blackouts ? 'Blacked out ' ~ cell.blackouts : null, cell.notes]|filter(x => x)|join('. ') }}"{% endif %}>
@@ -119,7 +119,7 @@ function onStart()
 
             <section class="snow-board" aria-labelledby="passCompareTitle">
                 <h2 class="section-title" id="passCompareTitle">The passes side by side</h2>
-                <p class="state-table__note">US and Canadian resorts each covers, and how many of those have unlimited days, blackout dates and reservations. Choose a pass for every resort, day and date.</p>
+                <p class="state-table__note">The resorts each covers, and how many of those have unlimited days, blackout dates and reservations. Choose a pass for every resort, day and date.</p>
                 <table class="state-table pass-compare">
                     <colgroup><col><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-when"><col class="c-num c-num--wide">{% if prices %}<col class="c-price">{% endif %}</colgroup>
                     <thead>

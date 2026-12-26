@@ -1,0 +1,558 @@
+{
+ "checked": "2026-12-26",
+ "resorts": {
+  "akakura-kanko": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen and the Shinano Railway Kita-Shinano Line",
+    "station": "Myoko-Kogen",
+    "minutes": 150
+   },
+   "last": null,
+   "total": null,
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+  },
+  "akakura-onsen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen and the Shinano Railway Kita-Shinano Line",
+    "station": "Myoko-Kogen",
+    "minutes": 150
+   },
+   "last": null,
+   "total": null,
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+  },
+  "appi-kogen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Tohoku Shinkansen",
+    "station": "Morioka",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 60
+   },
+   "total": null,
+   "source": "https://www.japan.travel/en/sports/snow/top-recommendations/appi-kogen/"
+  },
+  "arai-snow-resort": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Joetsu-Myoko",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 35
+   },
+   "total": null,
+   "source": "https://app.lottehotel.com/arai-resort/en/facilities/shuttle-bus-service"
+  },
+  "asahidake": {
+   "from": "Asahikawa",
+   "rail": null,
+   "last": {
+    "mode": "local bus",
+    "minutes": 90
+   },
+   "total": 90,
+   "source": "https://www.japan-guide.com/e/e6776.html"
+  },
+  "furano-ski-resort": {
+   "from": "Sapporo",
+   "rail": {
+    "line": "JR trains via Takikawa",
+    "station": "Furano",
+    "minutes": 120
+   },
+   "last": null,
+   "total": 120,
+   "source": "https://www.snowfurano.com/en/access/"
+  },
+  "gala-yuzawa": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Gala Yuzawa",
+    "minutes": 71
+   },
+   "last": null,
+   "total": 71,
+   "source": "https://gala.co.jp/winter/en/access/"
+  },
+  "geto-kogen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Tohoku Shinkansen",
+    "station": "Kitakami",
+    "minutes": 150
+   },
+   "last": {
+    "mode": "free shuttle bus",
+    "minutes": 50
+   },
+   "total": 200,
+   "source": "https://www.japan.travel/en/experiences-in-japan/1933"
+  },
+  "grandeco": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Tohoku Shinkansen",
+    "station": "Koriyama",
+    "minutes": 80
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 100
+   },
+   "total": 180,
+   "source": "https://resort.en-hotel.com/grandeco/snow/access"
+  },
+  "hakkoda-ropeway": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Tohoku Shinkansen",
+    "station": "Shin-Aomori",
+    "minutes": null
+   },
+   "last": {
+    "mode": "JR bus",
+    "minutes": 60
+   },
+   "total": null,
+   "source": "https://www.tohokukanko.jp/en/attractions/detail_1672.html"
+  },
+  "hakuba-47": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Nagano",
+    "minutes": null
+   },
+   "last": {
+    "mode": "limited express bus",
+    "minutes": null
+   },
+   "total": 170,
+   "source": "https://www.hakubavalley.com/access/"
+  },
+  "hakuba-cortina": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Nagano",
+    "minutes": null
+   },
+   "last": {
+    "mode": "limited express bus",
+    "minutes": null
+   },
+   "total": 170,
+   "source": "https://www.hakubavalley.com/access/"
+  },
+  "hakuba-goryu": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Nagano",
+    "minutes": null
+   },
+   "last": {
+    "mode": "limited express bus",
+    "minutes": null
+   },
+   "total": 170,
+   "source": "https://www.hakubavalley.com/access/"
+  },
+  "hakuba-happo-one": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Nagano",
+    "minutes": null
+   },
+   "last": {
+    "mode": "limited express bus",
+    "minutes": null
+   },
+   "total": 170,
+   "source": "https://www.hakubavalley.com/access/"
+  },
+  "hakuba-iwatake": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Nagano",
+    "minutes": null
+   },
+   "last": {
+    "mode": "limited express bus",
+    "minutes": null
+   },
+   "total": 170,
+   "source": "https://www.hakubavalley.com/access/"
+  },
+  "hakuba-norikura": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Nagano",
+    "minutes": null
+   },
+   "last": {
+    "mode": "limited express bus",
+    "minutes": null
+   },
+   "total": 170,
+   "source": "https://www.hakubavalley.com/access/"
+  },
+  "ikenotaira-onsen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen and the Shinano Railway Kita-Shinano Line",
+    "station": "Myoko-Kogen",
+    "minutes": 150
+   },
+   "last": null,
+   "total": null,
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+  },
+  "ishiuchi-maruyama": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": 80
+   },
+   "last": {
+    "mode": "free shuttle bus",
+    "minutes": 10
+   },
+   "total": 90,
+   "source": "https://ishiuchi.or.jp/en/access"
+  },
+  "kagura": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": null
+   },
+   "last": {
+    "mode": "express bus",
+    "minutes": 30
+   },
+   "total": null,
+   "source": "https://www.japan.travel/en/spot/277/"
+  },
+  "kamui-ski-links": {
+   "from": "Asahikawa",
+   "rail": null,
+   "last": {
+    "mode": "ski bus",
+    "minutes": 40
+   },
+   "total": 40,
+   "source": "https://www.snowtomamu.jp/nwl/en/hpb/kamui_ski_links"
+  },
+  "kiroro-resort": {
+   "from": "Sapporo",
+   "rail": {
+    "line": "JR rapid train",
+    "station": "Otaru-Chikko",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 40
+   },
+   "total": null,
+   "source": "https://www.kiroro.co.jp/access-winter/"
+  },
+  "kusatsu-onsen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Limited Express Kusatsu",
+    "station": "Naganohara-Kusatsuguchi",
+    "minutes": 140
+   },
+   "last": {
+    "mode": "JR bus",
+    "minutes": 25
+   },
+   "total": 165,
+   "source": "https://www.visit-gunma.jp/en/plan-your-trip/access-guide/how-to-get-to-kusatsu/"
+  },
+  "madarao-kogen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Iiyama",
+    "minutes": 110
+   },
+   "last": {
+    "mode": "bus",
+    "minutes": 30
+   },
+   "total": 140,
+   "source": "https://www.madarao.jp/en/location-access"
+  },
+  "marunuma-kogen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Jomo-Kogen",
+    "minutes": 70
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.visit-gunma.jp/en/plan-your-trip/access-guide/how-to-get-to-mt-nikko-shirane/"
+  },
+  "myoko-suginohara": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen and the Shinano Railway Kita-Shinano Line",
+    "station": "Myoko-Kogen",
+    "minutes": 150
+   },
+   "last": null,
+   "total": null,
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+  },
+  "naeba": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 50
+   },
+   "total": null,
+   "source": "https://www.japan.travel/en/spot/1447/"
+  },
+  "nekoma-mountain": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Tohoku Shinkansen",
+    "station": "Koriyama",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 90
+   },
+   "total": 210,
+   "source": "https://en.nekoma.co.jp/access/"
+  },
+  "niseko-moiwa": {
+   "from": "New Chitose Airport",
+   "rail": null,
+   "last": {
+    "mode": "bus",
+    "minutes": 180
+   },
+   "total": 180,
+   "source": "https://niseko-moiwa.jp/access"
+  },
+  "niseko-united": {
+   "from": "New Chitose Airport",
+   "rail": null,
+   "last": {
+    "mode": "express bus",
+    "minutes": 196
+   },
+   "total": 196,
+   "source": "https://teikan.chuo-bus.co.jp/en/course/7768"
+  },
+  "nozawa-onsen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Iiyama",
+    "minutes": 100
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 25
+   },
+   "total": 125,
+   "source": "https://www.jreast.co.jp/en/jrewcc/en_nozawa/"
+  },
+  "rusutsu-resort": {
+   "from": "New Chitose Airport",
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 120
+   },
+   "total": 120,
+   "source": "https://rusutsu.com/en/access-shuttle-bus-new-chitose-airport"
+  },
+  "sahoro-resort": {
+   "from": "New Chitose Airport",
+   "rail": null,
+   "last": {
+    "mode": "express bus",
+    "minutes": 135
+   },
+   "total": 135,
+   "source": "https://www.japan.travel/en/sports/snow/top-recommendations/sahoro-resort/"
+  },
+  "sapporo-kokusai": {
+   "from": "Sapporo",
+   "rail": null,
+   "last": {
+    "mode": "ski bus",
+    "minutes": 97
+   },
+   "total": 97,
+   "source": "https://teikan.chuo-bus.co.jp/en/course/16756"
+  },
+  "sapporo-teine": {
+   "from": "Sapporo",
+   "rail": {
+    "line": "JR Hakodate Line",
+    "station": "Teine",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 12
+   },
+   "total": 40,
+   "source": "https://sapporo-teine.com/snow/lang/en/?p=23"
+  },
+  "seki-onsen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen and the Shinano Railway Kita-Shinano Line",
+    "station": "Myoko-Kogen",
+    "minutes": 150
+   },
+   "last": null,
+   "total": null,
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+  },
+  "shiga-kogen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Nagano",
+    "minutes": 90
+   },
+   "last": {
+    "mode": "express bus",
+    "minutes": 70
+   },
+   "total": 160,
+   "source": "https://www.shigakogen.gr.jp/english/access/index.html"
+  },
+  "shizukuishi": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Tohoku Shinkansen",
+    "station": "Morioka",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 50
+   },
+   "total": null,
+   "source": "https://iwatetabi.jp/en/spots/81169"
+  },
+  "tanigawadake-tenjindaira": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Jomo-Kogen",
+    "minutes": 80
+   },
+   "last": {
+    "mode": "bus",
+    "minutes": 50
+   },
+   "total": 130,
+   "source": "https://www.japan.travel/en/spot/666"
+  },
+  "tazawako": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Akita Shinkansen",
+    "station": "Tazawako",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 30
+   },
+   "total": null,
+   "source": "https://www.city.semboku.akita.jp/en/sightseeing/spot/03_skitazawako.html"
+  },
+  "togakushi": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Nagano",
+    "minutes": 105
+   },
+   "last": {
+    "mode": "Alpico bus",
+    "minutes": 60
+   },
+   "total": 165,
+   "source": "https://www.go-nagano.net/en/trip-idea/ski-resort-access-from-nagano-city"
+  },
+  "tomamu": {
+   "from": "Sapporo",
+   "rail": {
+    "line": "JR limited express (Tokachi or Ozora)",
+    "station": "Tomamu",
+    "minutes": 100
+   },
+   "last": {
+    "mode": "free hotel shuttle",
+    "minutes": 5
+   },
+   "total": 105,
+   "source": "https://www.snowtomamu.jp/winter/en/access/useful.php"
+  },
+  "tsugaike-kogen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Nagano",
+    "minutes": null
+   },
+   "last": {
+    "mode": "limited express bus",
+    "minutes": null
+   },
+   "total": 170,
+   "source": "https://www.hakubavalley.com/access/"
+  },
+  "zao-onsen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Yamagata Shinkansen",
+    "station": "Yamagata",
+    "minutes": 142
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 40
+   },
+   "total": 182,
+   "source": "https://media.jreast.co.jp/articles/5597"
+  }
+ }
+}

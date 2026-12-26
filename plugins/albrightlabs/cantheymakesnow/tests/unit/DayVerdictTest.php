@@ -11,6 +11,7 @@ require_once __DIR__ . '/../../classes/WeatherService.php';
 require_once __DIR__ . '/../../classes/OpenMeteoForecast.php';
 require_once __DIR__ . '/../../classes/Holidays.php';
 require_once __DIR__ . '/../../classes/NightSkiing.php';
+require_once __DIR__ . '/../../classes/LiftHours.php';
 require_once __DIR__ . '/../../classes/DayVerdict.php';
 
 class DayVerdictTest extends TestCase

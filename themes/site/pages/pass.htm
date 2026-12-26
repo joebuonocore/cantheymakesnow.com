@@ -1,9 +1,9 @@
 url = "/passes/:pass"
 layout = "default"
 title = "Season pass"
-description = "One season pass (/passes/ikon): its products beside a map of its resorts, then every US and Canadian resort it covers grouped by state or province with days, the blackout dates still to come and live snowmaking and new snow (switch product with ?product=, or the buttons via site.js), and blackout dates grouped by identical dates. 404 for a pass the season doesn't have. Data: PassPages::pass."
+description = "One season pass (/passes/ikon): its products beside a map of its resorts, then every resort it covers grouped by state, province or prefecture with days, the blackout dates still to come and live snowmaking and new snow (switch product with ?product=, or the buttons via site.js), and blackout dates grouped by identical dates. 404 for a pass the season doesn't have. Data: PassPages::pass."
 meta_title = "{pass} Resorts and Blackout Dates {season} | Can They Make Snow?"
-meta_description = "Every US and Canadian resort on the {pass} for {season}: days on each product, blackout dates and reservations, with each resort's live snow and snowmaking forecast."
+meta_description = "Every resort on the {pass} for {season}: days on each product, blackout dates and reservations, with each resort's live snow and snowmaking forecast."
 
 [Locations]
 ==
@@ -38,7 +38,7 @@ function onStart()
             <header class="pass-head">
                 <nav class="crumbs pass-crumbs" aria-label="Breadcrumb"><a href="{{ 'passes'|page }}">Season passes</a> <span aria-hidden="true">›</span> {{ pass.name }}</nav>
                 <h1 class="page-title">{{ pass.name }} resorts and blackout dates, <span class="text-nowrap">{{ p.season }}</span></h1>
-                <p class="prose">The {{ pass.name }} from {{ pass.operator }} covers {{ p.us }} US{% if p.ca %} and {{ p.ca }} Canadian{% endif %} resorts for <span class="text-nowrap">{{ p.season }}</span>. Here's what each product gets you at each one, the blackout dates still to come, and whether each resort can make snow right now.</p>
+                <p class="prose">The {{ pass.name }} from {{ pass.operator }} covers {{ p.us }} US{% if p.ca and p.jp %}, {{ p.ca }} Canadian and {{ p.jp }} Japanese{% elseif p.ca %} and {{ p.ca }} Canadian{% elseif p.jp %} and {{ p.jp }} Japanese{% endif %} resorts for <span class="text-nowrap">{{ p.season }}</span>. Here's what each product gets you at each one, the blackout dates still to come, and whether each resort can make snow right now.</p>
             </header>
             <div class="pass-bar pass-mine">
                 {% partial 'pass-picker' label='Your passes' %}

@@ -88,3 +88,7 @@ v1.21.0:
 v1.22.0:
     - "Each mountain's wind limit: forecast gusts beside lift holds, and the limit learned from them"
     - add_wind_limits.php
+v1.23.0:
+    - "Japan: 47 resorts in 11 prefectures, forecast by Open-Meteo, with drive times from Japan's postal areas"
+    - seed_japan_resorts.php
+    - seed_drive_times_japan.php

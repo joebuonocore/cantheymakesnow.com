@@ -33,7 +33,7 @@ class SnowReport
         'not_found' => "We couldn't find that location. Try a different city and state.",
         'over_limit' => 'Too many lookups right now. Please try again in a moment.',
         'rate_limited' => "You're checking a lot of places quickly. Please wait a minute and try again.",
-        'outside_us' => "We forecast the US and Canada so far, so we can't check that location yet.",
+        'outside_us' => "We forecast the US, Canada and Japan so far, so we can't check that location yet.",
         'weather_unavailable' => "We couldn't load the weather forecast for that location. Please try again shortly.",
     ];
 
@@ -59,6 +59,15 @@ class SnowReport
 
     /** Roughly Canada: a point NOAA doesn't cover inside this box is forecast by Open-Meteo. */
     const CANADA_BOX = ['south' => 41.6, 'north' => 83.2, 'west' => -141.1, 'east' => -52.5];
+
+    /** Japan's main islands, Kyushu to Hokkaido (map clicks and coordinates there go to Open-Meteo). */
+    const JAPAN_BOX = ['south' => 30.9, 'north' => 45.6, 'west' => 129.3, 'east' => 146.0];
+
+    public static function inJapanBox(float $lat, float $lon): bool
+    {
+        $b = self::JAPAN_BOX;
+        return $lat >= $b['south'] && $lat <= $b['north'] && $lon >= $b['west'] && $lon <= $b['east'];
+    }
 
     public static function inCanadaBox(float $lat, float $lon): bool
     {
@@ -105,7 +114,7 @@ class SnowReport
             }
             [$lat, $lon] = [$geocode['lat'], $geocode['lon']];
             $query = ['address' => $address];
-            if (($geocode['country'] ?? 'US') === 'CA') {
+            if (in_array($geocode['country'] ?? 'US', ['CA', 'JP'], true)) {
                 $source = 'openmeteo';
                 $label = $geocode['label'] ?? null;
             }
@@ -165,6 +174,11 @@ class SnowReport
                 // Lifts by year built (Wikipedia lift tables) and the resort's own webcam page.
                 'liftHistory' => LiftHistory::forSlug($resort->slug),
                 'webcams' => WebcamLinks::forSlug($resort->slug),
+                // Published lift hours and night skiing (data/lift-hours.json, data/night-skiing.json).
+                'liftHours' => LiftHours::summary(LiftHours::forSlug($resort->slug)),
+                'nightSkiing' => NightSkiing::summary(NightSkiing::forSlug($resort->slug)),
+                // Japan: the train and bus from Tokyo or Sapporo (data/getting-there.json).
+                'gettingThere' => GettingThere::summary($resort->slug),
                 // Live lift and trail status, where the resort publishes a feed we read (R5).
                 'status' => LiftStatus::forResort($resort->id, $resort->time_zone ?: ($result['timeZone'] ?? 'America/New_York')),
                 // Season passes this season (Epic, Ikon, Indy, Mountain Collective), for the passes section.
@@ -208,6 +222,7 @@ class SnowReport
                 'summitFt' => $resort->summit_elev_ft ? (int) $resort->summit_elev_ft : null,
                 'state' => $resort->state,
                 'night' => NightSkiing::forSlug($resort->slug),
+                'liftHours' => LiftHours::forSlug($resort->slug),
                 'windLimit' => $resort->wind_limit_mph ? (int) $resort->wind_limit_mph : null,
                 'trails' => LiftAlerts::trailsLately($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')),
             ]);
@@ -257,7 +272,9 @@ class SnowReport
     public function matchResortName(string $text): ?Resort
     {
         $normalized = strtolower(preg_replace('/\s+/', ' ', trim($text)));
-        $name = trim(preg_replace('/,?\s+[a-z]{2}$/', '', $normalized));
+        // "Killington Resort VT", "Killington Resort, VT" or "Niseko United, Hokkaido".
+        $prefectures = implode('|', array_map(fn ($n) => preg_quote(strtolower($n), '/'), Resort::PREFECTURE_NAMES));
+        $name = trim(preg_replace('/,?\s+(?:[a-z]{2}|' . $prefectures . ')$/', '', $normalized));
 
         return Resort::isEnabled()
             ->where(function ($q) use ($normalized, $name) {
@@ -279,7 +296,8 @@ class SnowReport
      */
     protected function gridForecast(float $lat, float $lon, Carbon $now, bool $precise = false, ?string $source = null, ?float $elevationM = null): array
     {
-        if ($source === 'openmeteo') {
+        // Japan (a map click or coordinates) is never NOAA's: straight to Open-Meteo.
+        if ($source === 'openmeteo' || self::inJapanBox($lat, $lon)) {
             return $this->openMeteoForecast($lat, $lon, $now, $elevationM);
         }
         // Resort points (a fixed, cached set) use 4 decimals: rounding to 2
@@ -631,7 +649,8 @@ class SnowReport
         $r = $result['resort'];
         // Searchers name NOAA; Canadian resorts use Open-Meteo, so they keep the plain title.
         $noaa = ($result['source'] ?? 'noaa') === 'openmeteo' ? '' : 'NOAA ';
-        return "{$r['name']} {$noaa}Snow Forecast & Snow Report, {$r['state']} | Can They Make Snow?";
+        $where = Resort::stateLabel($r['state']);
+        return "{$r['name']} {$noaa}Snow Forecast & Snow Report, {$where} | Can They Make Snow?";
     }
 
     public function metaTitle(array $result): string
@@ -679,7 +698,7 @@ class SnowReport
         }
         $none = SnowmakingFacts::forSlug($r['slug'] ?? null)['none'] ?? false;
         $parts[] = $none ? 'no snowmaking here (natural snow only)' : ($hours ? "{$hours} hours of snowmaking weather" : 'too warm to make snow');
-        return "{$r['name']}, {$r['state']} snow report, forecast and conditions: base and summit temperatures, snowmaking hours, new snow and a 7-day outlook, live from {$src}. "
+        return "{$r['name']}, " . Resort::stateLabel($r['state']) . " snow report, forecast and conditions: base and summit temperatures, snowmaking hours, new snow and a 7-day outlook, live from {$src}. "
             . 'Next 48 hours: ' . implode(', ', $parts) . '.';
     }
 
@@ -861,7 +880,7 @@ class SnowReport
                     $country = $component['short_name'] ?? null;
                 }
             }
-            $geocoded = $country && !$this->weather->isNoaaCountry($country) && $country !== 'CA'
+            $geocoded = $country && !$this->weather->isNoaaCountry($country) && !in_array($country, ['CA', 'JP'], true)
                 ? ['error' => 'outside_us']
                 : ['lat' => (float) $first['geometry']['location']['lat'], 'lon' => (float) $first['geometry']['location']['lng'], 'country' => $country ?: 'US', 'label' => $this->placeLabel($first)];
             Cache::put($cacheKey, $geocoded, self::CACHE_TTL_GEOCODE);

@@ -126,7 +126,7 @@ class Locations extends ComponentBase
         return Resort::isEnabled()->orderBy('name')->get()
             ->groupBy('state')
             ->map(fn ($resorts, $code) => ['code' => $code, 'name' => Resort::SUBDIVISION_NAMES[$code] ?? $code, 'country' => Resort::countryOf($code), 'url' => Resort::stateUrl($code), 'resorts' => $resorts])
-            ->sortBy(fn ($g) => ($g['country'] === 'US' ? '0' : '1') . $g['name'])
+            ->sortBy(fn ($g) => Resort::countryRank($g['country']) . $g['name'])
             ->values()
             ->all();
     }
@@ -161,7 +161,7 @@ class Locations extends ComponentBase
     {
         $index = \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::index();
         $groups = array_values(array_filter(array_merge($index['states'], $index['small']), fn ($s) => $s['pages']));
-        usort($groups, fn ($a, $b) => [$a['country'] !== 'US', $a['name']] <=> [$b['country'] !== 'US', $b['name']]);
+        usort($groups, fn ($a, $b) => [Resort::countryRank($a['country']), $a['name']] <=> [Resort::countryRank($b['country']), $b['name']]);
         return [
             'lists' => array_map(fn ($s) => ['name' => $s['name'], 'url' => $s['url']], $index['states']),
             'pages' => array_map(fn ($s) => ['name' => $s['name'], 'url' => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::stateListUrl($s['code'], $s['count']), 'pages' => $s['pages']], $groups),
@@ -478,7 +478,7 @@ class Locations extends ComponentBase
                 'slug' => $resort->slug,
                 'state' => $resort->state,
                 'country' => Resort::countryOf($resort->state),
-                'label' => "{$resort->name}, {$resort->state}",
+                'label' => $resort->name . ', ' . Resort::stateLabel($resort->state),
                 'lat' => (float) $resort->lat,
                 'lng' => (float) $resort->lon,
                 'tier' => $resort->last_tier,

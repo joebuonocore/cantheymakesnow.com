@@ -88,7 +88,7 @@
         brand.innerHTML = MARK;
         brand.appendChild(el('span', '', 'Can they make snow?'));
         card.appendChild(brand);
-        card.appendChild(el('p', 'name', data.name + ', ' + data.state));
+        card.appendChild(el('p', 'name', data.name + ', ' + (data.stateLabel || data.state)));
 
         var answer = el('div', 'answer');
         if (data.fresh) {

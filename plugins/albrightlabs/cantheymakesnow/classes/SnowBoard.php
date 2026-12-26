@@ -177,7 +177,7 @@ class SnowBoard
         $text .= $board['checked'] < $total ? " ({$total} tracked)." : '.';
         $snowy = array_slice(array_filter(self::rank($board['rows'], 48), fn ($row) => ($row['totals'][48] ?? 0) >= self::MIN_IN), 0, 3);
         if ($snowy) {
-            $names = array_map(fn ($row) => $row['name'] . ($oneState ? '' : ", {$row['state']}") . ' (' . Units::snow($row['totals'][48], 'f') . ')', $snowy);
+            $names = array_map(fn ($row) => $row['name'] . ($oneState ? '' : ', ' . Resort::stateLabel($row['state'])) . ' (' . Units::snow($row['totals'][48], 'f') . ')', $snowy);
             $last = array_pop($names);
             $text .= ' Most new snow in the next 48 hours: ' . ($names ? implode(', ', $names) . " and {$last}" : $last) . '.';
         } else {

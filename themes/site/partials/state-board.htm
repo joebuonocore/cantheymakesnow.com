@@ -11,7 +11,7 @@ description = "A state's page (/resorts/vermont), or several states together (/r
             {% if snowRows|length %}
                 <ol class="top-list">
                     {% for row in snowRows %}
-                        <li><span><a href="{{ row.url }}">{{ row.name }}</a>{% if multi %} <span class="top-list__state">{{ row.state }}</span>{% endif %}</span> <strong>{{ row.totals[48]|snow|raw }}</strong></li>
+                        <li><span><a href="{{ row.url }}">{{ row.name }}</a>{% if multi %} <span class="top-list__state">{{ row.state|stateLabel }}</span>{% endif %}</span> <strong>{{ row.totals[48]|snow|raw }}</strong></li>
                     {% endfor %}
                 </ol>
             {% else %}
@@ -23,7 +23,7 @@ description = "A state's page (/resorts/vermont), or several states together (/r
             {% if smRows|length %}
                 <ol class="top-list">
                     {% for row in smRows %}
-                        <li><span><a href="{{ row.url }}">{{ row.name }}</a>{% if multi %} <span class="top-list__state">{{ row.state }}</span>{% endif %}</span> <strong>{{ row.snowmaking.hours }} h</strong></li>
+                        <li><span><a href="{{ row.url }}">{{ row.name }}</a>{% if multi %} <span class="top-list__state">{{ row.state|stateLabel }}</span>{% endif %}</span> <strong>{{ row.snowmaking.hours }} h</strong></li>
                     {% endfor %}
                 </ol>
             {% else %}
@@ -78,7 +78,7 @@ description = "A state's page (/resorts/vermont), or several states together (/r
             {% if seasonBoards.share|length %}
                 <ol class="top-list">
                     {% for row in seasonBoards.share %}
-                        <li><span><a href="{{ row.url }}">{{ row.name }}</a>{% if multi %} <span class="top-list__state">{{ row.state }}</span>{% endif %} <span class="top-list__detail">{{ row.detail }} h</span></span> <strong>{{ row.value|round }}%</strong></li>
+                        <li><span><a href="{{ row.url }}">{{ row.name }}</a>{% if multi %} <span class="top-list__state">{{ row.state|stateLabel }}</span>{% endif %} <span class="top-list__detail">{{ row.detail }} h</span></span> <strong>{{ row.value|round }}%</strong></li>
                     {% endfor %}
                 </ol>
             {% endif %}

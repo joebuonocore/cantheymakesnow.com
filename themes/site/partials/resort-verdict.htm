@@ -27,7 +27,8 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
                 </ul>
                 {% if d.crowds ?? null %}<p class="verdict-day__crowds">{{ m.text(d.crowds) }}</p>{% endif %}
                 {% if d.hours ?? [] %}
-                    <ol class="hour-strip" aria-label="Hour by hour, 9 AM to 4 PM">
+                    {% set lastHour = (d.hours|last).hour + 1 %}
+                    <ol class="hour-strip" style="--hours: {{ d.hours|length }}" aria-label="Hour by hour, {{ (d.hours|first).hour > 12 ? ((d.hours|first).hour - 12) ~ ' PM' : (d.hours|first).hour ~ ' AM' }} to {{ lastHour > 12 ? (lastHour - 12) ~ ' PM' : lastHour ~ (lastHour == 12 ? ' PM' : ' AM') }}">
                         {% for h in d.hours %}
                             <li class="hour-strip__hour" data-look="{{ h.look }}" title="{{ h.hour == 12 ? 'Noon' : (h.hour > 12 ? (h.hour - 12) ~ ' PM' : h.hour ~ ' AM') }}: {{ looks[h.look] }}{{ h.temp ? ', ' ~ h.temp.f }}{{ h.gust ? ', gusts ' ~ h.gust.f }}">
                                 <span class="hour-strip__label">{{ h.label }}</span>
@@ -64,5 +65,5 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
     <ul class="verdict__key" aria-label="Hour strip key">
         {% for look in ['snow', 'rain', 'mixed', 'wind', 'fog', 'sun', 'partly', 'cloud'] %}<li><span class="hour-strip__cell" data-look="{{ look }}" aria-hidden="true"></span>{{ look == 'mixed' ? 'Mix or freezing rain' : looks[look] }}</li>{% endfor %}
     </ul>
-    <p class="verdict__note">From the {{ result.sourceName ?? 'NOAA' }} forecast{{ r.status ? ' and the resort’s lift feed' }}: new snow (how much, how light and when it falls), rain and where it turns to snow, wind (at this mountain’s own limit once we’ve learned it), wind chill, fog, sun, ice and terrain open. New snow counts from 4 PM the day before to 2 PM; the rest from 9 AM to 4 PM. Days after the third are an early look from the weather models. <a href="{{ 'how-it-works'|page({}, false) }}#rating-a-day">How we rate a day</a>. The resort’s own report always wins.</p>
+    <p class="verdict__note">From the {{ result.sourceName ?? 'NOAA' }} forecast{{ r.status ? ' and the resort’s lift feed' }}: new snow (how much, how light and when it falls), rain and where it turns to snow, wind (at this mountain’s own limit once we’ve learned it), wind chill, fog, sun, ice and terrain open. New snow counts from 4 PM the day before to 2 PM; the rest during {{ r.liftHours ? 'the resort’s lift hours, to 5 PM at the latest (later counts as night skiing)' : 'lift hours, 9 AM to 4 PM' }}. Days after the third are an early look from the weather models. <a href="{{ 'how-it-works'|page({}, false) }}#rating-a-day">How we rate a day</a>. The resort’s own report always wins.</p>
 </section>

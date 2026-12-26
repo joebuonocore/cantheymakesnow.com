@@ -18,7 +18,7 @@ class Resort extends Model
     public $rules = [
         'name' => 'required',
         'slug' => 'required|alpha_dash|unique:albrightlabs_cantheymakesnow_resorts',
-        'state' => 'required|size:2',  // a US state or Canadian province code (SUBDIVISION_NAMES)
+        'state' => 'required|size:2',  // a US state, Canadian province or Japanese prefecture code (SUBDIVISION_NAMES)
         'lat' => 'required|numeric|between:-90,90',
         'lon' => 'required|numeric|between:-180,180',
         'summit_lat' => 'nullable|numeric|between:-90,90|required_with:summit_lon',
@@ -108,7 +108,7 @@ class Resort extends Model
 
     public function getLabelAttribute(): string
     {
-        return "{$this->name}, {$this->state}";
+        return "{$this->name}, " . self::stateLabel($this->state);
     }
 
     public function getStateNameAttribute(): string
@@ -178,6 +178,7 @@ class Resort extends Model
         'pacific-southwest' => ['name' => 'Pacific Southwest', 'where' => 'the Pacific Southwest', 'codes' => ['AZ', 'CA', 'NV']],
         // One page for Canada to start; split east and west once there are enough resorts.
         'canada' => ['name' => 'Canada', 'label' => 'Canadian', 'where' => 'Canada', 'codes' => ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'QC', 'SK', 'YT']],
+        'japan' => ['name' => 'Japan', 'label' => 'Japanese', 'where' => 'Japan', 'codes' => ['HK', 'AO', 'IW', 'AT', 'YG', 'MG', 'FS', 'NI', 'NA', 'GM', 'TG', 'GF', 'TY']],
     ];
 
     /** A region by its slug, with 'slug' added; null if there's none. */
@@ -339,29 +340,58 @@ class Resort extends Model
     ];
 
     /**
-     * Every state and province a resort can be in: state pages, slugs and
-     * names work the same for both (/resorts/vermont, /resorts/quebec). No
-     * code is in both lists (a unit test guards this).
+     * Japanese prefectures with resorts we track (2026-12). The codes are our own two letters
+     * (the column is two wide), chosen to clash with no US state or territory or Canadian
+     * province; they're never shown: stateLabel() gives the prefecture's name instead.
      */
-    const SUBDIVISION_NAMES = self::STATE_NAMES + self::PROVINCE_NAMES;
+    const PREFECTURE_NAMES = [
+        'HK' => 'Hokkaido', 'AO' => 'Aomori', 'IW' => 'Iwate', 'AT' => 'Akita', 'YG' => 'Yamagata',
+        'MG' => 'Miyagi', 'FS' => 'Fukushima', 'NI' => 'Niigata', 'NA' => 'Nagano', 'GM' => 'Gunma',
+        'TG' => 'Tochigi', 'GF' => 'Gifu', 'TY' => 'Toyama',
+    ];
 
     /**
-     * The state or province codes of a country ('US' or 'CA'), for the
-     * country switch's per-country lists. Anything else: every code.
+     * Every state, province and prefecture a resort can be in: state pages, slugs and
+     * names work the same for all (/resorts/vermont, /resorts/quebec, /resorts/hokkaido).
+     * No code is in two lists (a unit test guards this).
+     */
+    const SUBDIVISION_NAMES = self::STATE_NAMES + self::PROVINCE_NAMES + self::PREFECTURE_NAMES;
+
+    /** The countries in the order they're listed: the US, Canada, then Japan. */
+    const COUNTRY_ORDER = ['US' => 0, 'CA' => 1, 'JP' => 2];
+
+    /**
+     * The codes of a country ('US', 'CA' or 'JP'), for the country switch's per-country
+     * lists; 'ALL' for every code. Anything else (no country chosen): North America, the
+     * switch's default, so Japan only shows when it's chosen.
      */
     public static function countryCodes(?string $country): array
     {
         return match (strtoupper((string) $country)) {
             'US' => array_keys(self::STATE_NAMES),
             'CA' => array_keys(self::PROVINCE_NAMES),
-            default => array_keys(self::SUBDIVISION_NAMES),
+            'JP' => array_keys(self::PREFECTURE_NAMES),
+            'ALL' => array_keys(self::SUBDIVISION_NAMES),
+            default => array_keys(self::STATE_NAMES + self::PROVINCE_NAMES),
         };
     }
 
-    /** 'CA' for a Canadian province code, otherwise 'US'. */
+    /** 'CA' for a Canadian province code, 'JP' for a Japanese prefecture, otherwise 'US'. */
     public static function countryOf(?string $code): string
     {
-        return isset(self::PROVINCE_NAMES[$code]) ? 'CA' : 'US';
+        return isset(self::PROVINCE_NAMES[$code]) ? 'CA' : (isset(self::PREFECTURE_NAMES[$code]) ? 'JP' : 'US');
+    }
+
+    /** What's shown beside a resort's name: the code ("VT", "BC"), or a Japanese prefecture's name. */
+    public static function stateLabel(?string $code): string
+    {
+        return self::PREFECTURE_NAMES[$code] ?? (string) $code;
+    }
+
+    /** For sorting groups by country (the US, Canada, Japan), then by name. */
+    public static function countryRank(?string $country): int
+    {
+        return self::COUNTRY_ORDER[strtoupper((string) $country)] ?? 9;
     }
 
     /** The resort's country, from its state or province. */

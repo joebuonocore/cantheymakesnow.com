@@ -1,4 +1,4 @@
-description = "Resort directory for /resorts: every resort grouped by state (US first, then Canadian provinces), each linking to its page. Rendered inside the app shell (board='directory')."
+description = "Resort directory for /resorts: every resort grouped by state (US first, then Canadian provinces, then Japanese prefectures), each linking to its page. Rendered inside the app shell (board='directory')."
 ==
 {% set groups = Locations.resortsByState() %}
 <section class="directory" aria-label="Ski resorts by state">
@@ -6,21 +6,23 @@ description = "Resort directory for /resorts: every resort grouped by state (US 
     <nav class="directory__regions" aria-label="Regions">
         <span>By region:</span>
         {% for region in resortRegions() %}
-            <a href="{{ region.url }}" data-cc="{{ region.slug == 'canada' ? 'ca' : 'us' }}">{{ region.name }}</a>
+            <a href="{{ region.url }}" data-cc="{{ region.slug == 'canada' ? 'ca' : (region.slug == 'japan' ? 'jp' : 'us') }}"{{ region.slug == 'japan' ? ' data-cc-nav' }}>{{ region.name }}</a>
         {% endfor %}
     </nav>
     <nav class="directory__states" aria-label="States">
         {% set firstProvince = groups|filter(g => g.country == 'CA')|first %}
+        {% set firstPrefecture = groups|filter(g => g.country == 'JP')|first %}
         {% for group in groups %}
             {% if firstProvince and group.code == firstProvince.code %}<span class="directory__country" data-cc="ca">Canada:</span>{% endif %}
-            <a href="#{{ group.code|lower }}" data-cc="{{ group.country|lower }}">{{ group.name }}</a>
+            {% if firstPrefecture and group.code == firstPrefecture.code %}<span class="directory__country" data-cc="jp" data-cc-nav>Japan:</span>{% endif %}
+            <a href="#{{ group.code|lower }}" data-cc="{{ group.country|lower }}"{{ group.country == 'JP' ? ' data-cc-nav' }}>{{ group.name }}</a>
         {% endfor %}
     </nav>
     {% partial 'states-picker' %}
 
     <div class="directory__groups">
     {% for group in groups %}
-        <section class="directory__state" id="{{ group.code|lower }}" data-cc="{{ group.country|lower }}" aria-labelledby="state-{{ group.code|lower }}">
+        <section class="directory__state" id="{{ group.code|lower }}" data-cc="{{ group.country|lower }}"{{ group.country == 'JP' ? ' data-cc-nav' }} aria-labelledby="state-{{ group.code|lower }}">
             <h2 class="section-title" id="state-{{ group.code|lower }}"><a href="{{ group.url }}">{{ group.name }}</a></h2>
             <ul class="resort-links">
                 {% for r in group.resorts %}

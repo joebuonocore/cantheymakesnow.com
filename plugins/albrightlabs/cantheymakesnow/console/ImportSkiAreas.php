@@ -37,7 +37,7 @@ class ImportSkiAreas extends Command
             return 0;
         }
         $areas = $this->skiAreas();
-        $this->info(count($areas) . ' US and Canadian downhill ski areas in OpenSkiMap');
+        $this->info(count($areas) . ' US, Canadian and Japanese downhill ski areas in OpenSkiMap');
         $overrides = $this->overrides;
         $byId = array_column($areas, null, 'id');
 
@@ -117,7 +117,7 @@ class ImportSkiAreas extends Command
         }
     }
 
-    /** OpenSkiMap's US and Canadian downhill ski areas: [id, name, shape, properties]. */
+    /** OpenSkiMap's US, Canadian and Japanese downhill ski areas: [id, name, shape, properties]. */
     protected function skiAreas(): array
     {
         $stream = fopen(ResortHub::OPENSKIMAP . 'ski_areas.geojson', 'r', false, stream_context_create(['http' => ['user_agent' => NoaaClient::USER_AGENT, 'timeout' => 120]]));
@@ -126,7 +126,7 @@ class ImportSkiAreas extends Command
         }
         $areas = [];
         while (($line = fgets($stream)) !== false) {
-            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA)"/', $line)) {
+            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP)"/', $line)) {
                 continue;
             }
             $feature = json_decode(rtrim(trim($line), ','), true);

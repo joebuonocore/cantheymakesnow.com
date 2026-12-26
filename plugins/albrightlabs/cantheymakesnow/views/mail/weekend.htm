@@ -5,7 +5,7 @@ description = "The Thursday weekend email: the best resorts near an area subscri
 The best places to ski this weekend ({{ weekend }}) within {{ radius }} miles of {{ place|md }}{% if passNames %}, on your {{ passNames|md }}{% endif %}, from this afternoon's forecast. Friday counts, since Friday's snow is what Saturday skis on.
 
 {% for r in rows %}
-### {{ loop.index }}. {{ r.name|md }}, {{ r.state }}{% if r.distanceMi is not null %} ({{ r.distanceMi }} mi){% endif %}
+### {{ loop.index }}. {{ r.name|md }}, {{ r.state|stateLabel }}{% if r.distanceMi is not null %} ({{ r.distanceMi }} mi){% endif %}
 
 {% if r.rateLine %}- Should I go? {{ r.rateLine|md }}
 {% endif %}- New snow: {{ r.snowLine|md }}

@@ -1,6 +1,6 @@
-description = "Resort page sidebar: the resort at a glance (R2): open lifts and trails now (R5), the headline figures, who runs it and its links. Sticky beside the long main column on wide screens (custom.css .resort-layout). Expects r (result.resort) with r.profile."
+description = "Resort page sidebar: the resort at a glance (R2): open lifts and trails now (R5), the headline figures, lift hours and night skiing (LiftHours, NightSkiing), who runs it and its links. Sticky beside the long main column on wide screens (custom.css .resort-layout). Expects r (result.resort) with r.profile."
 ==
-{% set p = r.profile %}
+{% set p = r.profile ?: {facts: [], links: []} %}
 {% set s = r.status %}
 {% set vertical = r.baseFt and r.summitFt and r.summitFt > r.baseFt ? r.summitFt - r.baseFt : null %}
 {% set opened = p.facts|filter(f => f[0] == 'Opened')|first %}
@@ -19,8 +19,15 @@ description = "Resort page sidebar: the resort at a glance (R2): open lifts and 
         {% if p.trails and p.trails.miles %}<div class="spec"><span class="spec__value">{{ p.trails.miles }}<small> mi</small></span><span class="spec__label">of runs</span></div>{% endif %}
         {% if opened %}<div class="spec"><span class="spec__value">{{ opened[1] }}</span><span class="spec__label">opened</span></div>{% endif %}
     </div>
-    {% if others|length %}
+    {% set lh = r.liftHours %}
+    {% set ns = r.nightSkiing %}
+    {% set gt = r.gettingThere %}
+    {% if others|length or lh or ns or gt %}
         <dl class="resort-facts">
+            {# Lift hours and night skiing as the resort publishes them, each linked to where they came from. #}
+            {% if lh %}<div><dt>Lifts</dt><dd>{{ lh.text }}{% if lh.season %} <span class="resort-facts__note">{{ lh.season }}</span>{% endif %}{% if lh.source %} <a class="resort-facts__src" href="{{ lh.source }}" target="_blank" rel="noopener nofollow">hours{% partial 'icon' name='external' %}<span class="visually-hidden"> (the resort's hours page, opens in a new tab)</span></a>{% endif %}</dd></div>{% endif %}
+            {% if ns %}<div><dt>Night skiing</dt><dd>{{ ns.text }}{% if ns.season or ns.extra %} <span class="resort-facts__note">{{ [ns.season, ns.extra]|filter(x => x)|join('. ') }}</span>{% endif %}{% if ns.source %} <a class="resort-facts__src" href="{{ ns.source }}" target="_blank" rel="noopener nofollow">hours{% partial 'icon' name='external' %}<span class="visually-hidden"> (the resort's night skiing page, opens in a new tab)</span></a>{% endif %}</dd></div>{% endif %}
+            {% if gt %}<div><dt>Getting there</dt><dd>{{ gt.text }}{% if gt.total %} <span class="resort-facts__note">{{ gt.total }}</span>{% endif %} <a class="resort-facts__src" href="{{ gt.source }}" target="_blank" rel="noopener nofollow">access{% partial 'icon' name='external' %}<span class="visually-hidden"> (the resort's access page, opens in a new tab)</span></a></dd></div>{% endif %}
             {% for f in others %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}
         </dl>
     {% endif %}

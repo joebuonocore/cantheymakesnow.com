@@ -3,8 +3,9 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
 {% set board = Locations.snowmakingBoard() %}
 {# The country switch: rows carry data-cc; the empty note comes per country (data-scope). #}
 {% set caCodes = Locations.countryCodes('CA') %}
-{% set counts = {both: board.rows|length, ca: board.rows|filter(r => r.state in caCodes)|length} %}
-{% set counts = counts|merge({us: counts.both - counts.ca}) %}
+{% set ccs = board.rows|map(r => r.state|cc) %}
+{% set counts = {us: ccs|filter(c => c == 'us')|length, ca: ccs|filter(c => c == 'ca')|length, jp: ccs|filter(c => c == 'jp')|length} %}
+{% set counts = counts|merge({both: counts.us + counts.ca}) %}
 {% partial 'pass-best' %}
 <section class="snow-board" aria-label="Resorts ranked by snowmaking hours">
     {% partial 'country-note' %}
@@ -12,9 +13,9 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
         <ol class="snow-board__list">
             {% for row in board.rows %}
                 {% set sm = row.snowmaking %}
-                <li class="snow-board__row" data-cc="{{ row.state in caCodes ? 'ca' : 'us' }}">
+                <li class="snow-board__row" data-cc="{{ row.state|cc }}">
                     <div class="snow-board__place">
-                        <a href="{{ row.url }}">{{ row.name }}</a> <span class="snow-board__state">{{ row.state }}</span>
+                        <a href="{{ row.url }}">{{ row.name }}</a> <span class="snow-board__state">{{ row.state|stateLabel }}</span>
                         <span class="snow-board__detail">
                             {% if sm.starts == 'now' %}Can make snow now · {% elseif sm.starts %}Starts {{ sm.starts }} · {% endif %}{% if sm.greatHours %}{{ sm.greatHours }} h great · {% endif %}coldest {{ sm.coldestWetBulbC|temp|raw }} wet-bulb{% set line = snowmakingLine(row.slug) %}{% if line %} · {{ line }}{% endif %}
                         </span>
@@ -24,7 +25,7 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
             {% endfor %}
         </ol>
     {% endif %}
-    {% for scope in [{key: 'both', adj: ''}, {key: 'us', adj: 'US '}, {key: 'ca', adj: 'Canadian '}] %}
+    {% for scope in [{key: 'both', adj: 'North American '}, {key: 'us', adj: 'US '}, {key: 'ca', adj: 'Canadian '}, {key: 'jp', adj: 'Japanese '}] %}
         {% if not counts[scope.key] %}
             <p class="snow-board__empty" data-scope="{{ scope.key }}">No {{ scope.adj }}resort is forecast to be cold enough to make snow in the next 48 hours. <a href="{{ 'snow-forecast'|page }}">See where it's snowing</a>.</p>
         {% endif %}

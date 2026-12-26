@@ -1581,16 +1581,22 @@ html.ios-app { scroll-padding-top: 60px; }
 .directory__country { align-self: center; color: var(--text-muted); font-size: 0.9em; margin-left: 0.5rem; }
 :root[data-country="ca"] .directory__country { margin-left: 0; }
 
-/* ---- Country switch (Both / US / Canada) -----------------------------------
-   Browsing lists render every country. Rows carry data-cc ("us"/"ca");
-   lists whose top N or counts differ by country render three versions with
-   data-scope ("both"/"us"/"ca"). <html data-country> (set before paint)
-   picks what shows. Resort, state and region pages never carry either. */
-:root[data-country="us"] [data-cc="ca"]:not([data-cc-keep]),
-:root[data-country="ca"] [data-cc="us"]:not([data-cc-keep]) { display: none !important; }
-[data-scope="us"], [data-scope="ca"] { display: none !important; }
-:root[data-country="us"] [data-scope="both"], :root[data-country="ca"] [data-scope="both"] { display: none !important; }
-:root[data-country="us"] [data-scope="us"], :root[data-country="ca"] [data-scope="ca"] { display: revert !important; }
+/* ---- Country switch (North America / US / Canada / Japan) -------------------
+   Browsing lists render every country. Rows carry data-cc ("us"/"ca"/"jp");
+   lists whose top N or counts differ by country render a version per choice with
+   data-scope ("both" = North America, "us", "ca", "jp"). <html data-country> (set
+   before paint) picks what shows. The default is North America: Japanese rows show
+   only with Japan chosen. Links that should always show (footer, directory, pickers)
+   carry data-cc-keep; navigation to Japan (footer, directory, region links) carries
+   data-cc-nav: shown by default, hidden when the US or Canada is chosen. Resort,
+   state and region pages never carry either. */
+:root[data-country="us"] :is([data-cc="ca"], [data-cc="jp"]):not([data-cc-keep]),
+:root[data-country="ca"] :is([data-cc="us"], [data-cc="jp"]):not([data-cc-keep]),
+:root[data-country="jp"] :is([data-cc="us"], [data-cc="ca"]):not([data-cc-keep]),
+:root:not([data-country]) [data-cc="jp"]:not([data-cc-keep]):not([data-cc-nav]) { display: none !important; }
+[data-scope="us"], [data-scope="ca"], [data-scope="jp"] { display: none !important; }
+:root[data-country] [data-scope="both"] { display: none !important; }
+:root[data-country="us"] [data-scope="us"], :root[data-country="ca"] [data-scope="ca"], :root[data-country="jp"] [data-scope="jp"] { display: revert !important; }
 .country-toggle button { padding-left: 0.55rem; padding-right: 0.55rem; }
 .site-header__country { align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .site-header__country > span { color: var(--text-muted); font-size: 0.9rem; }
@@ -1616,10 +1622,12 @@ html.ios-app { scroll-padding-top: 60px; }
 .country-note button { background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; cursor: pointer; font: inherit; }
 @media (max-width: 991.98px) { .site-header__nav-extra.site-header__country { display: flex; padding: 0.5rem 0; } }
 /* Region links: separators drawn by CSS (after each link, so a wrapped line never starts with one)
-   so the country switch can hide a link without leaving a stray dot. Canada is always the last
-   region: with US only, the link before it ends the list. */
+   so the country switch can hide a link without leaving a stray dot. Canada then Japan are always
+   the last regions: with US only, the link two before the end ends the list; with Canada only,
+   Canada's. */
 .region-links a:not(:last-of-type)::after, .directory__regions a:not(:last-of-type)::after { content: "·"; display: inline-block; margin: 0 0 0 0.4em; color: var(--text-muted); text-decoration: none; }
-:root[data-country="us"] .region-links a:nth-last-of-type(2)::after, :root[data-country="us"] .directory__regions a:nth-last-of-type(2)::after { content: none; }
+:root[data-country="us"] :is(.region-links, .directory__regions) a:nth-last-of-type(3)::after,
+:root[data-country="ca"] :is(.region-links, .directory__regions) a:nth-last-of-type(2)::after { content: none; }
 /* Map pins outside the chosen country (browsing pages): faded, no name. */
 .is-other-country { opacity: 0.22; }
 .is-other-country .map-label { display: none !important; }
@@ -1725,6 +1733,10 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-mine__hint { font-size: 0.8rem; color: var(--text-muted); }
 /* Pass pages: the planner and the sale alerts, under the pass picker (.pass-ahead). */
 .pass-ahead { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--text-muted); }
+/* Lift hours and night skiing in the glance card: the season muted, a small link to the source. */
+.resort-facts__note { color: var(--text-muted); font-weight: 400; }
+.resort-facts__src { font-size: 0.8rem; font-weight: 400; white-space: nowrap; }
+.resort-facts__src svg { width: 0.7em; height: 0.7em; margin-left: 0.15em; vertical-align: baseline; }
 .resort-about__all { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; }
 .pass-mine--page { margin: 1rem 0 0; }
 .hero-answer__pass { margin: 0; font-size: 0.92rem; text-align: center; text-wrap: balance; }
@@ -2385,7 +2397,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .verdict__summary { margin: -0.2rem 0 0.75rem; font-size: 1rem; font-weight: 600; }
 .verdict-day__crowds { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
 /* Hour by hour, 9 AM to 4 PM: an hour label, a cell coloured by what the hour looks like, the temperature. */
-.hour-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; list-style: none; margin: 0.1rem 0 0; padding: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.hour-strip { display: grid; grid-template-columns: repeat(var(--hours, 7), minmax(0, 1fr)); gap: 2px; list-style: none; margin: 0.1rem 0 0; padding: 0; text-align: center; font-variant-numeric: tabular-nums; }
 .hour-strip__hour { display: grid; grid-template-rows: auto 0.85rem auto; row-gap: 0.15rem; min-width: 0; }
 .hour-strip__label, .hour-strip__temp { font-size: 0.68rem; line-height: 1.1; color: var(--text-muted); }
 .hour-strip__temp { color: var(--bs-body-color); }

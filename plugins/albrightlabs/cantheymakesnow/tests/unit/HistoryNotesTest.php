@@ -12,7 +12,8 @@ class HistoryNotesTest extends PluginTestCase
         $seeds = array_column(array_merge(...array_map(fn ($f) => json_decode(file_get_contents($f), true), glob(__DIR__ . '/../../updates/seeds/resorts*.json'))), null, 'slug');
         foreach ($data['resorts'] as $slug => $h) {
             $this->assertArrayHasKey($slug, $seeds, "{$slug} is one of our resorts");
-            $this->assertMatchesRegularExpression('#^https://en\.wikipedia\.org/#', $h['source'] ?? '', "{$slug}: links its article");
+            // English Wikipedia, or Japanese Wikipedia for Japanese resorts without an English article.
+            $this->assertMatchesRegularExpression('#^https://(en|ja)\.wikipedia\.org/#', $h['source'] ?? '', "{$slug}: links its article");
             $words = str_word_count($h['text'] ?? '');
             $this->assertGreaterThanOrEqual(25, $words, "{$slug}: long enough");
             $this->assertLessThanOrEqual(85, $words, "{$slug}: short");

@@ -3,7 +3,7 @@ layout = "default"
 title = "Snowmaking season"
 description = "The season at every resort: a daily snowmaking index (share of resorts that could make snow each day, SeasonHistory::index) and leaderboards (SeasonHistory::leaders), from the daily rollup of our hourly forecast log (ctms:rollup)."
 meta_title = "Snowmaking Season {season}: Daily Index and Resort Leaderboards | Can They Make Snow?"
-meta_description = "How many US and Canadian ski resorts could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA and Open-Meteo forecasts for {resorts} resorts."
+meta_description = "How many ski resorts in the US, Canada and Japan could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA and Open-Meteo forecasts for {resorts} resorts."
 
 [Locations]
 ==
@@ -24,7 +24,7 @@ function onStart()
 <script type="application/ld+json">{{ {
     '@context': 'https://schema.org',
     '@graph': [
-        { '@type': 'CollectionPage', 'name': 'Snowmaking season ' ~ seasonLabel ~ ': daily index and leaderboards for US and Canadian ski resorts', 'url': 'https://cantheymakesnow.com/season' },
+        { '@type': 'CollectionPage', 'name': 'Snowmaking season ' ~ seasonLabel ~ ': daily index and leaderboards for US, Canadian and Japanese ski resorts', 'url': 'https://cantheymakesnow.com/season' },
         { '@type': 'BreadcrumbList', 'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
             { '@type': 'ListItem', 'position': 2, 'name': 'Snowmaking season', 'item': 'https://cantheymakesnow.com/season' }
@@ -36,17 +36,17 @@ function onStart()
     <section class="screen__content page-width">
         <div class="wide-page season-page">
             <h1 class="page-title">Snowmaking season {{ seasonLabel }}</h1>
-            <p class="prose">How many US and Canadian ski resorts could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
+            <p class="prose">How many ski resorts in the US, Canada and Japan could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
             {% partial 'country-note' %}
-            {# The country switch: the summary, index and leaderboards for every resort, US only and Canada only (data-scope). #}
-            {% for scope in [{key: 'both', codes: null, what: 'US and Canadian ski resorts'}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US ski resorts'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian ski resorts'}] %}
-            {% set index = scope.codes ? Locations.seasonIndex(scope.codes) : Locations.seasonIndex() %}
-            {% set boards = scope.codes ? Locations.seasonLeaders(scope.codes) : Locations.seasonLeaders() %}
+            {# The country switch: the summary, index and leaderboards for North America, the US, Canada and Japan (data-scope). #}
+            {% for scope in [{key: 'both', codes: Locations.countryCodes('NA'), what: 'US and Canadian ski resorts'}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US ski resorts'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian ski resorts'}, {key: 'jp', codes: Locations.countryCodes('JP'), what: 'Japanese ski resorts'}] %}
+            {% set index = Locations.seasonIndex(scope.codes) %}
+            {% set boards = Locations.seasonLeaders(scope.codes) %}
             {% set latest = index.latest %}
-            {% set sfx = scope.codes ? '-' ~ scope.key : '' %}
+            {% set sfx = scope.key == 'both' ? '' : '-' ~ scope.key %}
             <div data-scope="{{ scope.key }}">
             {% if latest %}
-                <p class="page-head__summary">On {{ latest.date|date('D, M j') }}, {{ latest.making }} of {{ latest.resorts }} {{ scope.what }} ({{ latest.pct }}%) could make snow for at least an hour, by the hourly forecasts.{% if latest.top %} The most snowmaking: <a href="{{ latest.top.url }}">{{ latest.top.name }}, {{ latest.top.state }}</a> ({{ latest.top.smHours }} h).{% endif %}</p>
+                <p class="page-head__summary">On {{ latest.date|date('D, M j') }}, {{ latest.making }} of {{ latest.resorts }} {{ scope.what }} ({{ latest.pct }}%) could make snow for at least an hour, by the hourly forecasts.{% if latest.top %} The most snowmaking: <a href="{{ latest.top.url }}">{{ latest.top.name }}, {{ latest.top.state|stateLabel }}</a> ({{ latest.top.smHours }} h).{% endif %}</p>
             {% endif %}
 
             <section class="season" aria-labelledby="indexTitle{{ sfx }}">
@@ -113,7 +113,7 @@ function onStart()
                                         {% for row in rows %}
                                             <li>
                                                 <span>
-                                                    <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>
+                                                    <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span>
                                                     {% if list.key == 'share' %}<span class="top-list__detail">{{ row.detail }} h</span>
                                                     {% elseif list.key in ['window', 'coldest'] %}<span class="top-list__detail">{{ row.detail|date('M j', 'America/New_York') }}</span>
                                                     {% elseif list.key == 'snowiest' %}<span class="top-list__detail">{{ row.detail|date('M j') }}</span>

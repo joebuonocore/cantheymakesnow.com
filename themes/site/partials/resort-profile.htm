@@ -6,7 +6,7 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
     <h2 class="section-title" id="resortProfileTitle">About {{ r.name }}</h2>
     {% if r.history %}
         {# Our own short history, from the resort's Wikipedia article. #}
-        <p class="resort-history">{{ r.history.text }} <a href="{{ r.history.source }}" target="_blank" rel="noopener" class="resort-history__source">Wikipedia{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        <p class="resort-history">{{ r.history.text }} <a href="{{ r.history.source }}" target="_blank" rel="noopener" class="resort-history__source">Wikipedia{{ 'ja.wikipedia.org' in r.history.source ? ' (Japanese)' }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     {% endif %}
 
     {# Always the same four blocks in the same places (trails | snowmaking, lifts | vertical), so the

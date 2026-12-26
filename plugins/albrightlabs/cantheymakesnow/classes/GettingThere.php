@@ -1,0 +1,74 @@
+<?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
+
+/**
+ * How visitors reach a Japanese resort by train and bus, from data/getting-there.json:
+ * the city most come from (Tokyo, Sapporo or New Chitose Airport), the train and the station
+ * to get off at, the last leg (shuttle bus, local bus, taxi, walk) and the times the
+ * resort's own access page gives, with that page as the source. Researched once a year with
+ * the other resort facts (see open work). Resorts without an entry show nothing.
+ *
+ * File: {"checked": "Y-m-d", "resorts": {slug: {from, rail: {line, station, minutes} or null,
+ * last: {mode, minutes} or null, total, source}}}
+ */
+class GettingThere
+{
+    protected static ?array $data = null;
+
+    public static function all(): array
+    {
+        if (self::$data === null) {
+            $json = json_decode((string) @file_get_contents(dirname(__DIR__) . '/data/getting-there.json'), true);
+            self::$data = is_array($json) ? $json + ['resorts' => [], 'checked' => null] : ['resorts' => [], 'checked' => null];
+        }
+        return self::$data;
+    }
+
+    /** Tests: use this data instead of the file (null goes back to the file). */
+    public static function use(?array $data): void
+    {
+        self::$data = $data === null ? null : $data + ['resorts' => [], 'checked' => null];
+    }
+
+    /**
+     * What a resort page says: "Hokuriku Shinkansen from Tokyo to Iiyama (1 h 45 min), then
+     * shuttle bus (25 min)", "about 2 h 10 min in all", and the source. Null without an entry.
+     */
+    public static function summary(?string $slug): ?array
+    {
+        $e = self::all()['resorts'][$slug ?? ''] ?? null;
+        if (!$e || empty($e['source'])) {
+            return null;
+        }
+        $from = $e['from'] ?? null;
+        $rail = $e['rail'] ?? null;
+        $last = $e['last'] ?? null;
+        $parts = [];
+        if (!empty($rail['line']) && !empty($rail['station'])) {
+            $parts[] = $rail['line'] . ($from ? " from {$from}" : '') . " to {$rail['station']}" . (!empty($rail['minutes']) ? ' (' . self::time((int) $rail['minutes']) . ')' : '');
+        }
+        if (!empty($last['mode'])) {
+            $leg = $last['mode'] . (!empty($last['minutes']) ? ' (' . self::time((int) $last['minutes']) . ')' : '');
+            $parts[] = $parts ? 'then ' . $leg : ucfirst($leg) . ($from ? " from {$from}" : '');
+        }
+        if (!$parts) {
+            return null;
+        }
+        // The total only when it says something the legs don't.
+        $legs = array_filter([(int) ($rail['minutes'] ?? 0), (int) ($last['minutes'] ?? 0)]);
+        $total = (int) ($e['total'] ?? 0);
+        $sameAsLegs = $total && (count($legs) === (int) !empty($rail['line']) + (int) !empty($last['mode'])) && array_sum($legs) === $total;
+        return [
+            'text' => implode(', ', $parts),
+            'total' => $total && !$sameAsLegs ? 'About ' . self::time($total) . ($from ? " from {$from}" : '') . ' in all' : null,
+            'source' => $e['source'],
+        ];
+    }
+
+    /** "45 min", "1 h 45 min", "2 h". */
+    public static function time(int $minutes): string
+    {
+        $h = intdiv($minutes, 60);
+        $m = $minutes % 60;
+        return $h ? $h . ' h' . ($m ? " {$m} min" : '') : "{$m} min";
+    }
+}

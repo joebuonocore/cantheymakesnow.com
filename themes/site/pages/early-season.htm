@@ -3,13 +3,14 @@ layout = "default"
 title = "Early-season snowmaking watch"
 description = "Resorts ranked by snowmaking hours so far this season (hourly log) plus the next 7 days (stored outlook), with state filter chips (SeasonHistory::watch). No opening-date claims."
 meta_title = "Early-Season Snowmaking Watch: Which Ski Resorts Can Make the Most Snow? | Can They Make Snow?"
-meta_description = "Which US and Canadian ski resorts have had the most snowmaking weather so far this season, and how much more is coming in the next 7 days? A live early-season ranking from NOAA's hourly forecasts (Open-Meteo's in Canada)."
+meta_description = "Which US, Canadian and Japanese ski resorts have had the most snowmaking weather so far this season, and how much more is coming in the next 7 days? A live early-season ranking from NOAA's hourly forecasts (Open-Meteo's in Canada and Japan)."
 
 [Locations]
 ==
 {% set rows = Locations.seasonWatch() %}
-{# Chips: US states A–Z, then Canadian provinces after a label (the country switch hides the other country's). #}
+{# Chips: US states A–Z, then Canadian provinces and Japanese prefectures after a label (the country switch hides the other countries'). #}
 {% set caCodes = Locations.countryCodes('CA') %}
+{% set jpCodes = Locations.countryCodes('JP') %}
 {% set states = Locations.resortsByState()|map(g => g.code)|sort %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
@@ -21,9 +22,11 @@ meta_description = "Which US and Canadian ski resorts have had the most snowmaki
             {% partial 'country-note' %}
             <div class="watch-filter" role="group" aria-label="Show resorts in these states (pick one or more)">
                 <button type="button" class="saved__chip" data-state="" aria-pressed="true">All states</button>
-                {% for code in states %}{% if code not in caCodes %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="us" aria-pressed="false">{{ code }}</button>{% endif %}{% endfor %}
+                {% for code in states %}{% if code not in caCodes and code not in jpCodes %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="us" aria-pressed="false">{{ code }}</button>{% endif %}{% endfor %}
                 {% set provinces = states|filter(c => c in caCodes) %}
                 {% if provinces|length %}<span class="directory__country" data-cc="ca">Canada:</span>{% for code in provinces %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="ca" aria-pressed="false">{{ code }}</button>{% endfor %}{% endif %}
+                {% set prefectures = states|filter(c => c in jpCodes)|sort((a, b) => a|stateLabel <=> b|stateLabel) %}
+                {% if prefectures|length %}<span class="directory__country" data-cc="jp">Japan:</span>{% for code in prefectures %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="jp" aria-pressed="false">{{ code|stateLabel }}</button>{% endfor %}{% endif %}
             </div>
             <p class="snow-board__meta" data-watch-count aria-live="polite"></p>
 
@@ -34,9 +37,9 @@ meta_description = "Which US and Canadian ski resorts have had the most snowmaki
                     </thead>
                     <tbody>
                         {% for r in rows %}
-                            <tr data-state="{{ r.state }}" data-cc="{{ r.state in caCodes ? 'ca' : 'us' }}">
+                            <tr data-state="{{ r.state }}" data-cc="{{ r.state|cc }}">
                                 <td class="watch-table__rank">{{ loop.index }}</td>
-                                <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state }}</span></th>
+                                <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state|stateLabel }}</span></th>
                                 <td>{{ r.soFar }} h{% if r.greatSoFar %} <span class="compare-table__note">({{ r.greatSoFar }} great)</span>{% endif %}</td>
                                 <td>{{ r.next7 }} h</td>
                                 <td><strong>{{ r.total }} h</strong></td>

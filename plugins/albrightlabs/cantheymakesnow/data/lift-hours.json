@@ -1,0 +1,3356 @@
+{
+ "checked": "2026-12-25",
+ "resorts": {
+  "49-degrees-north": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.ski49n.com/ops-calendar",
+   "note": "Open 7 days a week; Dec 25 opens 10:00"
+  },
+  "afton-alps": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.aftonalps.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Mon-Fri 10-9, Sat 9:30-9, Sun 9:30-8. Weekend shown is Saturday."
+  },
+  "akakura-kanko": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-05-05"
+   },
+   "source": "https://www.akr-ski.com/slope/",
+   "note": "Gondola 8:30-15:45; hotel quads 8:30-16:00. Opening postponed to Dec 26 planned."
+  },
+  "akakura-onsen": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-31"
+   },
+   "source": "https://akakura-ski.com/",
+   "note": "From a search result of the official top page; opening delayed for lack of snow."
+  },
+  "alta": {
+   "weekday": {
+    "open": "09:15",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "http://www.alta.com",
+   "note": "Lifts open daily 9:15-16:30."
+  },
+  "alyeska-resort": {
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.alyeskaresort.com/lift-tickets/",
+   "note": "From a search result (page could not be fetched directly): full-day ticket 10am-5pm; upper mountain lifts open 10:30."
+  },
+  "angel-fire": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.angelfireresort.com/",
+   "note": "Footer says Lift Hours 9am-4pm; opening 12/11 shown on page; no closing date"
+  },
+  "antelope-butte": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skiantelopebutte.com/operations",
+   "note": "Open Thu-Sun plus holiday Mondays; daily Dec 18-Jan 3"
+  },
+  "anthony-lakes": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.anthonylakes.com/",
+   "note": "Open Thursday to Sunday only, 9am-4pm (Winter Operation Schedule 2026-27)."
+  },
+  "apex-mountain-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://apexresort.com/",
+   "note": "From a search result: homepage says Quad, Triple, T-Bar and Magic Carpet run daily 09:30-16:00. Night skiing (Fri/Sat 16:00-21:00 on an undated page) not confirmed for 2026-27, so not recorded."
+  },
+  "appalachian-ski-mtn": {
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-17",
+    "to": "2027-03-14"
+   },
+   "source": "https://appskimtn.com/hours-of-operation",
+   "note": "Weekdays/non-holidays 9-10pm; Fri, Sat and holidays 9am-midnight (00:00 = midnight)."
+  },
+  "arapahoe-basin": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.arapahoebasin.com/operating-hours-/",
+   "note": "From a search result. Weekends/holidays open 8:30; some lifts close 3:15-3:30"
+  },
+  "arizona-snowbowl": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.snowbowl.ski/the-mountain/hours-of-operation/",
+   "note": "Open daily 2026/27 season; no season dates published."
+  },
+  "asahidake": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:40"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-31"
+   },
+   "source": "https://www.asahidake.hokkaido.jp/",
+   "note": "Ropeway first up 9:00, last down 15:40 from Dec 11 through Feb; March timetable runs later (about 16:00-17:00). Closed Nov 16-Dec 10 for maintenance."
+  },
+  "aspen-highlands": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.aspensnowmass.com/four-mountains/aspen-highlands/lift-status",
+   "note": "From a search result. Most lifts 9-3:30; a few close earlier"
+  },
+  "aspen-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.aspensnowmass.com/four-mountains/aspen-mountain/lift-status",
+   "note": "From a search result. Most lifts 9-3:30; a few close earlier"
+  },
+  "banff-sunshine-village": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skibanff.com/the-mountain/mountain-report/hours-of-operation",
+   "note": "Chairs and conveyors 09:30-16:30 daily; Jackrabbit chair to 17:00; gondola Sat-Thu 08:30-18:00, Fri to 22:30. No lift season dates published."
+  },
+  "bear-valley": {
+   "weekday": {
+    "open": "10:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.bearvalley.com/hours",
+   "note": "Daily; page doesn't state season year (footer 2026) or season dates."
+  },
+  "beaver-creek": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.beavercreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "2026/27; no lift season dates published."
+  },
+  "beaver-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skithebeav.com/tickets-and-passes/",
+   "note": "From pass descriptions (full day 9-4); no season dates"
+  },
+  "beech-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.beechmountainresort.com/hours-of-operation-winter/",
+   "note": "Mon-Thu 9-9, Fri-Sun 9-10 (Dec 4-20 and Jan 2-Mar 7); holiday period daily to 10; late season Mar 8-20 daily 9-5."
+  },
+  "belleayre-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.belleayre.com/mountain/trail-map-and-mountain-stats/",
+   "note": "From a search result; opening day through closing day 9-4"
+  },
+  "berkshire-east": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://berkshireeast.com/plan/hours-of-operation",
+   "note": "Sun and Sat open 8:30; page also lists night skiing starting 8-9pm on Wed-Sat"
+  },
+  "big-bear-mountain-resort": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.bigbearmountainresort.com/hours",
+   "note": "Bear Mountain usually 08:30 or 09:00 to 16:00. Snow Summit and Snow Valley run to 20:30 on holiday period Dec 19-Jan 3 and select night dates."
+  },
+  "big-rock-mountain": {
+   "weekday": {
+    "open": "14:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://bigrockmaine.com/plan-your-visit/hours-operations/",
+   "note": "Wed-Fri 2-8pm afternoon/night skiing; Sat-Sun 9-4; Mon-Tue closed except holidays"
+  },
+  "big-sky-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-25",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.bigskyresort.com/season-passes",
+   "note": "From a search result (official pages). Spring from Mar 14: four core lifts to 5pm."
+  },
+  "big-white": {
+   "weekday": {
+    "open": "09:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04"
+   },
+   "source": "http://www.bigwhite.com/lift-status-hours",
+   "note": "Main lifts 09:15-16:00 (some 15:30); holiday night skiing Dec 18-Jan 2 until 20:00; Lara's Gondola late hours for access."
+  },
+  "black-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "http://www.blackmt.com/",
+   "note": "Open 7 days, 9-4."
+  },
+  "black-mountain-of-maine": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skiblackmountain.org/",
+   "note": "Open Thu-Sun 9-4; some Wednesday nights 5-9pm free ski nights; holiday weeks differ"
+  },
+  "bogus-basin": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://bogusbasin.org/",
+   "note": "Lifts day and night; Fri and Sat to 10pm, Sun-Thu to 9pm"
+  },
+  "boreal-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "20:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.rideboreal.com/explore/facilities/hours-of-operation-winter/",
+   "note": "Castle Peak and Accelerator 09:00-20:00; other lifts close earlier. Season dates not published."
+  },
+  "bottineau-winter-park": {
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-03"
+   },
+   "source": "https://skibwp.com/",
+   "note": "Calendar-based; typical days 10-5 (operating hours, not lift-specific); Friday nights noon-9pm Jan 8-Apr 2. Not every day open."
+  },
+  "boyne-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.boynemountain.com/lift-tickets/daily-lift-tickets",
+   "note": "From a search result. From Dec 18: Sun-Tue 9-4:30; Wed-Sat 9-9 (night skiing). Weekend column shows Saturday"
+  },
+  "breckenridge": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.breckenridge.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Chairlifts 08:30-16:00; gondola 08:00-17:00. No season dates."
+  },
+  "bretton-woods": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.brettonwoods.com/hours/",
+   "note": "Mon-Thu 9-4; Fri-Sun and holidays 8-4."
+  },
+  "brian-head": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.brianhead.com/hours-of-operation/",
+   "note": "Lifts daily; night 16:00-20:00 listed"
+  },
+  "bridger-bowl": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-11"
+   },
+   "source": "https://bridgerbowl.com/mountain/stats",
+   "note": "From a search result (projected dates). Christmas Day 10-4."
+  },
+  "brighton": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.brightonresort.com/hours",
+   "note": "Mon and Wed-Sun 9-21 (includes night riding); Tuesday 9-16. Night riding not on Dec 24-25."
+  },
+  "bromont": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "22:30"
+   },
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.bromontmontagne.com/horaire-detaille/",
+   "note": "Regular season Jan 8-Mar 14: Mon-Thu 9:00-21:30; Fri-Sat 8:30-22:30; Sun 8:30-21:30. Runs close; lifts close 15 min earlier. Early season hours vary."
+  },
+  "brundage-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://brundage.com/grooming-report/",
+   "note": "From a search result on grooming report (Bluebird Express 9-4); no night skiing mentioned"
+  },
+  "bryce-resort": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://bryceresort.com/mountain-info/hours",
+   "note": "Daily 10-4:30; holiday extended 9-20:30 on 12/26-12/30, 1/1, 1/17, 2/14"
+  },
+  "buck-hill": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://buckhill.com/hours/",
+   "note": "Mon-Fri 10-9, Sat/Sun 9-9."
+  },
+  "buttermilk": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.aspensnowmass.com/four-mountains/buttermilk/lift-status",
+   "note": "From a search result. Most lifts 9-3:30; a few close earlier"
+  },
+  "caberfae-peaks": {
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-27"
+   },
+   "source": "https://caberfaepeaks.com/home/operating-hours/",
+   "note": "Jan 3-Mar 6: Sat 9-9, Sun-Tue 10-5, Wed/Thu 10-8, Fri 10-9; Mar 7-21 daily 10-5. Weekend shown is Saturday; Sunday is 10-5."
+  },
+  "calabogie-peaks": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://calabogie.com/contact/",
+   "note": "From a search result; general lift hours listing, not a winter-specific schedule"
+  },
+  "camelback-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.camelbackresort.com/lift-tickets-and-passes",
+   "note": "Lift ticket page says 'Daily: 9AM - 9PM'; Dec 26 special 9AM-1AM."
+  },
+  "camp-10-ski-area": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.townofharrisonwisconsin.com/pg/ski",
+   "note": "Weekends Dec-mid March; daily Dec 27-Jan 1; call or check Facebook"
+  },
+  "camp-fortune": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-12"
+   },
+   "source": "https://campfortune.com/fr/heures-douverture/",
+   "note": "Regular season Jan 2-Mar 21: Mon-Sat 9-21, Sunday 9-19. Night skiing from Dec 27 to about Mar 21."
+  },
+  "canaan-valley-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.canaanresort.com/winter-activities/mountain-rules-and-stats",
+   "note": "Ski area hours, from Dec 26 reopening, weather permitting"
+  },
+  "cannon-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.cannonmt.com/hours",
+   "note": "Mon-Fri 9-4, Sat/Sun 8:30-4 (Cannonball closes 3:45)."
+  },
+  "cascade-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://www.cascademountain.com/hours-and-rates-calendar/",
+   "note": "From a search result; Mon-Thu 10-8pm, Fri-Sat 9-10pm, Sun 9-8pm"
+  },
+  "castle-mountain-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skicastle.ca/hours/",
+   "note": "Base area lifts; Tamarack and Stagecoach 10:00-15:30. Opening date marked tentative."
+  },
+  "cataloochee-ski-area": {
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://cataloochee.com/planning/hours-of-operation/",
+   "note": "Dec 18-Mar 6 9am-10pm; early Dec/late season (to Mar 7+) 9-4:30. Weekends/holidays open 8:30."
+  },
+  "china-peak": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skichinapeak.com/hours-of-operation",
+   "note": "Open daily Dec 18-Jan 11; from Jan 14 Thu-Mon only. End date TBD."
+  },
+  "coffee-mill-ski-area": {
+   "weekday": {
+    "open": "13:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://coffeemillskiarea.com/pages/hours-of-operation",
+   "note": "Thu 4-9pm, Fri 1-9pm, Sat 10-9pm, Sun 10-7pm; Mon-Wed not listed (likely closed). Holiday Dec 26-Jan 3 daily 10-9 (Sun 10-7)."
+  },
+  "copper-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.coppercolorado.com/the-mountain/trail-lift-info/lift-hours/",
+   "note": "Base area lifts 9-4; upper lifts close 2:30-3:30"
+  },
+  "cranmore-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://cranmore.com/hours",
+   "note": "Jan-mid-Mar: Mon/Tue/Thu/Fri 9-4, Wed 9-8, Sat 8:30-8, Sun 8:30-4. Weekend shown is Sunday."
+  },
+  "crested-butte": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skicb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Open daily from Nov 25; page doesn't say lifts specifically"
+  },
+  "crystal-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.crystalmountain.com/ski/our-mountain/lift-hours",
+   "note": "Daily calendar: mostly 9-9, some Sundays/holidays 9-6, late Mar-Apr 4 9-4:30; closed Dec 24"
+  },
+  "crystal-ridge": {
+   "weekday": {
+    "open": "16:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://crystalridge.com/mountain-info/hours",
+   "note": "Mon-Thu 4-9pm, Fri 1-9pm, Sat 10-9pm, Sun 10am-8pm; holidays 10-9 daily"
+  },
+  "cuchara": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://cucharamountainpark.org",
+   "note": "Friday 10-4; Sat/Sun 9-4; Mon-Thu not listed. Night skiing exists but no schedule published"
+  },
+  "cypress-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://cypressmountain.com/hours",
+   "note": "Downhill 09:00-22:00 with night skiing from Dec 21 (Dec 24-25: 09:00-16:00). Closing day TBD, typically mid-April."
+  },
+  "dartmouth-skiway": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://dartmouthskiway.com/",
+   "note": "Lifts 9-4 per homepage; opening day update for 12/27."
+  },
+  "detroit-mountain": {
+   "weekday": {
+    "open": "12:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://detroitmountain.com/pricing-hours/",
+   "note": "Thu/Fri 12-9, Sat 10-9, Sun 10-6, Mon 4-9 (Monday Madness), Tue/Wed closed."
+  },
+  "devils-head-resort": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/lift-tickets/",
+   "note": "Mon-Wed 10-9, Thu-Fri 10-10, Sat 9-10, Sun 9-9"
+  },
+  "diamond-peak": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.diamondpeak.com/visit/faqs/",
+   "note": "Chairlifts 9-4 daily; typically early Dec to mid-April"
+  },
+  "discovery-ski-area": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skidiscovery.com/",
+   "note": "Main lifts 9:30-4, backside 10-3:45. Season 'early December through April 4' (year not stated; start date approximate)."
+  },
+  "dodge-ridge": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://dodgeridge.com/operating-hours/",
+   "note": "Opening day Nov 21; page doesn't state the year or closing date."
+  },
+  "donner-ski-ranch": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.donnerskiranch.com/",
+   "note": "Season starts Dec 18; page doesn't state a year; no closing date."
+  },
+  "dynaland": {
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "06:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://www.dynaland.co.jp/charge/",
+   "note": "Weekends, holidays and year-end open early at 6:00 (7:00 on Jan 1) from Dec 19 to Mar 14. Lifts pause 16:30-18:00 for grooming before night skiing."
+  },
+  "eaglecrest": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "source": "https://skieaglecrest.com/info/",
+   "note": "09:00-15:00 Dec 12-Feb 21, 09:00-16:00 Feb 24-Apr 11. Regular operations Wed-Sun plus holiday periods."
+  },
+  "eldora-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.eldora.com/the-mountain/questions/hours-faq/",
+   "note": "Page text looked partly stale"
+  },
+  "elk-mountain": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.elkskier.com/rates-hours/",
+   "note": "Daytime Sun-Wed 8:30-16:30; Thu-Sat lifts run 8:30-21:00 with night skiing to 9pm. Opening Dec 26."
+  },
+  "elm-creek-park-reserve": {
+   "weekday": {
+    "open": "15:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.threeriversparks.org/page/elm-creek-winter-recreation-area-hours-and-rates",
+   "note": "Not open yet as of Dec 22; hours apply once open. Beginner hill with surface lifts."
+  },
+  "fernie-alpine-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skifernie.com/hours/",
+   "note": "Season dates not published on hours page. Polar Peak chair closed."
+  },
+  "furano-ski-resort": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-05"
+   },
+   "source": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/",
+   "note": "Official text: 8:30-16:00 or sunset; spring (Mar 23 on) 9:00-16:00. Furano zone winter ops Nov 28-Mar 22 then spring skiing to May 5; North Peak zone from late December."
+  },
+  "giants-ridge": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "20:00"
+   },
+   "season": null,
+   "source": "https://www.giantsridge.com/hours-of-operation-winter/",
+   "note": "From a search result: Jan 4-Mar 22 Thu-Sat 9-8, Sun-Wed 9-4; Dec 26-Jan 3 daily 9-8. Weekend shown is Saturday."
+  },
+  "glen-eden": {
+   "weekday": {
+    "open": "08:30",
+    "close": "21:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://gleneden.on.ca/plan-your-visit/",
+   "note": "From a search result; regular hours daily; closed for now awaiting snow; Christmas Eve/NYE 8:30-4:30"
+  },
+  "gore-mountain": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://goremountain.com/the-mountain/trail-maps/",
+   "note": "From a search result; lifts open daily 8:30-4; some lifts open 9:00 and close 15:30"
+  },
+  "grand-targhee": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.grandtarghee.com/mountain/reports-hours/hours-of-operation",
+   "note": "Main lifts 9-4; Blackfoot closes 15:30; no night skiing mentioned"
+  },
+  "granite-peak": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skigranitepeak.com/mountain-info/hours-of-operation",
+   "note": "Mon/Tue 10-8pm, Wed/Thu 10-9pm, Fri-Sat 9-9pm, Sun 9-8pm; night skiing starts Dec 11; some lifts close 4pm"
+  },
+  "great-divide": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-22",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skigd.com/hours-of-operations",
+   "note": "Closed some weekdays by period (Mon/Tue closed Feb-Mar; Mon-Wed closed in early season). Friday nights to 9pm through Mar 12."
+  },
+  "grouse-mountain": {
+   "weekday": {
+    "open": "08:45",
+    "close": "22:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.grousemountain.com/hours",
+   "note": "Daily 08:45-22:00 (Dec 24-25 close 17:00). Page doesn't state the year or season dates."
+  },
+  "hakkaisan": {
+   "weekday": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.princehotels.co.jp/ski/hakkaisan/winter/coursemap/",
+   "note": "Ropeway 8:00-16:00 (last up 15:30); first chair lift 8:30-16:00. Official notice Dec 25: opening postponed for low snow, target Dec 27."
+  },
+  "hakkoda-ropeway": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:40"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://hakkoda-ropeway.jp/",
+   "note": "Winter hours 9:00-15:40 (last uphill departure 15:40); site also shows general hours to 16:20. No 2026-27 season dates stated."
+  },
+  "hakuba-47": {
+   "weekday": {
+    "open": "08:00",
+    "close": "15:40"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.hakubagoryu.jp/en/ski-en/gelande/lift-and-gondola-status/",
+   "note": "Status page snapshot Dec 25: Gondola Line-8 8:00-15:20, pairs 8:10-15:35, Line-E 8:50-15:40."
+  },
+  "hakuba-goryu": {
+   "weekday": {
+    "open": "08:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.hakubagoryu.jp/en/ski-en/gelande/lift-and-gondola-status/",
+   "note": "Status page snapshot Dec 25: Goryu Express 8:15-16:00, Alps lifts 8:30-15:30, Iimori lifts 8:15-16:30."
+  },
+  "hakuba-happo-one": {
+   "weekday": {
+    "open": "08:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.happo-one.jp/winter/en/",
+   "note": "From Dec 22 announcement: gondola 8:00-16:00 (last up 14:10), quads 8:30-15:20, Panorama Pair 8:15-15:30. Opened Nov 22, paused for snow, resumed Dec 19. Closing date not stated;"
+  },
+  "hakuba-iwatake": {
+   "weekday": {
+    "open": "08:00",
+    "close": "16:10"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://iwatake-mountain-resort.com/",
+   "note": "Village-side gondola 8:00-16:10, last up 16:00. Season opened Dec 18 2026; end date not published on the page."
+  },
+  "hatley-pointe": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://hatleypointe.com/hours/",
+   "note": "Dec 12-Mar 8 9-9 daily; Mar 9-close 9-4. Target opening Dec 12."
+  },
+  "heavenly": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skiheavenly.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "2026/27; no season dates published."
+  },
+  "hidden-valley": {
+   "weekday": {
+    "open": "16:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://www.hiddenvalleyski.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Mon-Wed 4-9pm, Thu 1-9, Fri 1-10, Sat 9-10, Sun 9-8. Not yet open; season dates not announced."
+  },
+  "hidden-valley-resort": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.hiddenvalleyresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From Jan 3: Mon-Wed 10-16, Thu-Fri 10-21 (weekday value is Mon-Wed); Sat 9-21, Sun 9-19. Daily 9-21 Dec 26-Jan 2."
+  },
+  "hilltop-ski-area": {
+   "weekday": {
+    "open": "15:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "20:00"
+   },
+   "season": null,
+   "source": "https://www.hilltopskiarea.org/hours-and-location",
+   "note": "Mon-Thu 15:00-20:00, Fri-Sat 09:00-20:00, Sun 09:00-17:00. Page doesn't state the season year."
+  },
+  "homewood-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skihomewood.com/snowreport/",
+   "note": "From the snow report's listed hours for Dec 25 2026; opening day Dec 11 2026; no season dates."
+  },
+  "horseshoe-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://horseshoeresort.com/",
+   "note": "From a search result; Dec 26-30 day hours only 9-4; full 9-9 from Dec 31 weather permitting"
+  },
+  "howelsen-hill": {
+   "weekday": {
+    "open": "11:00",
+    "close": "18:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-03-28"
+   },
+   "source": "https://steamboatsprings.net/1267/Hours-of-Operation",
+   "note": "Weekday triple chair 11-6 (Poma to 8pm); weekends 10-4"
+  },
+  "huff-hills-ski-area": {
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.huffhills.com/prices",
+   "note": "Thu-Sun and school holidays only, 10-5. Opening day Dec 26."
+  },
+  "hunter-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.huntermtn.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From a search result; page may be dated; weekends and holidays 8:30"
+  },
+  "hunter-mountain-shiobara": {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-05"
+   },
+   "source": "https://www.hunter.co.jp/winter/gelande/",
+   "note": "Gondola 9:00-15:45, Hunter Quad 8:30-15:45, No.1 Quad 8:30-16:00. Season from the ticket page."
+  },
+  "hurricane-ridge": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://hurricaneridge.com/",
+   "note": "Daily through Jan 3, then Sat/Sun and Monday holidays through March, weather permitting"
+  },
+  "hyland-hills": {
+   "weekday": {
+    "open": "09:30",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.threeriversparks.org/page/hyland-hills-ski-area-hours-rates",
+   "note": "Regular season from Dec 15."
+  },
+  "ishiuchi-maruyama": {
+   "weekday": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "source": "https://ishiuchi.or.jp/winter/ski/lift-course/",
+   "note": "Regular lifts 8:30-17:00; north exit to Mar 28. Opening depends on snow."
+  },
+  "jackson-hole": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.jacksonhole.com/mountain-stats",
+   "note": "From a search result; most lifts 9-4, some lifts open 8:30 on weekends and holidays; tram hours differ"
+  },
+  "jay-peak-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://jaypeakresort.com/trip-planning/hours-operation",
+   "note": "Upper mountain; lower mountain opens 30 min earlier; holidays Dec 25-Jan 3, Jan 16-18, Feb 13-21 open earlier"
+  },
+  "june-mountain": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.junemountain.com/mountain-information/hours-of-operation",
+   "note": "Chair J1 opens 08:00, J2/J6 08:30, J3/J4/J7 09:00; all close 16:00. Page doesn't state the season year (footer 2026)."
+  },
+  "kagura": {
+   "weekday": {
+    "open": "08:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-05-16"
+   },
+   "source": "https://www.princehotels.co.jp/ski/kagura/winter/coursemap/",
+   "note": "Kagura gondola 8:15-15:30, Mitsumata ropeway 8:00-16:00, Tashiro lifts to 16:30 (Tashiro opens later, planned Dec 28). Kagura/Mitsumata season Dec 2-May 16."
+  },
+  "kamui-ski-links": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-31"
+   },
+   "source": "https://www.kamui-skilinks.com/",
+   "note": "Site lists 9:00-15:00 daily; no night skiing mentioned."
+  },
+  "kendall-mountain-ski-area": {
+   "weekday": {
+    "open": "11:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skikendall.com/hours-events",
+   "note": "Open Fri-Sun only; 11-5 in March. Night skiing a few Saturdays (Jan 2, Jan 16, Feb 13), no times"
+  },
+  "keystone": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.keystoneresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "2026/27; no season dates published."
+  },
+  "kicking-horse-mountain-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "source": "https://kickinghorseresort.com/winter-hours/",
+   "note": "Catamount 09:30-16:30; Golden Eagle Express opens 10:00. Pioneer chair weekends only."
+  },
+  "killington-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://killington.com/mountain-report",
+   "note": "Weekends and peak dates 8:00; peak Dec 25-Jan 3, Jan 16-18, Feb 13-15"
+  },
+  "kimberley-alpine-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "source": "https://skikimberley.com/hours/",
+   "note": "North Star chair and Magic Carpet; other lifts closed or unposted."
+  },
+  "kiroro-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-05"
+   },
+   "source": "https://www.kiroro.co.jp/operating_hours/",
+   "note": "Main lifts close 16:00 from Feb 13; early season Nov 28-Dec 11 same 09:00-15:30; spring season (Apr 12 on) 08:30-15:00."
+  },
+  "lake-louise-ski-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-06",
+    "to": "2027-05-02"
+   },
+   "source": "https://www.skilouise.com/plan-your-visit/hours-of-operation/",
+   "note": null
+  },
+  "le-massif-de-charlevoix": {
+   "weekday": {
+    "open": "08:15",
+    "close": "15:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.lemassif.com/fr/montagne/hiver/horaire-de-la-montagne",
+   "note": "Main gondola 8:15-15:15 (to Jan 7), 15:30 (Jan 8-28), 16:00 (Jan 29-Apr 11). Same daily."
+  },
+  "le-relais": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.skirelais.com/hiver/horaires/",
+   "note": "Mon-Tue 8:30-16:30 (weekday value); Wed-Sat 8:30-21:00 (weekend value is Saturday); Sun 8:30-19:00. Evening skiing ends Mar 21; holidays 7 days 8:30-21:00."
+  },
+  "lee-canyon": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.leecanyonlv.com/hours/",
+   "note": "Chairlifts 9-4 daily"
+  },
+  "liberty-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://www.libertymountainresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Mon-Wed 9-20, Thu 9-21, Fri 9-22 (weekday value shown is Mon-Wed); Sat 8-22, Sun 8-20 (weekend value shown is Saturday). Opening date pending."
+  },
+  "little-switzerland": {
+   "weekday": {
+    "open": "16:00",
+    "close": "21:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:30"
+   },
+   "season": null,
+   "source": "https://www.littleswitz.com/mountain-info/hours",
+   "note": "Mon-Thu 4-9:30pm, Fri 10am-9:30pm, Sat 9-9:30, Sun 9am-8:30pm; reopening Dec 26"
+  },
+  "lookout-pass": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.skilookout.com/",
+   "note": "Chair 1 opens 9am midweek, 8:30 on weekends and holidays; close 4pm"
+  },
+  "lost-trail-powder-mountain": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-17",
+    "to": "2027-04-04"
+   },
+   "source": "https://losttrail.com/hours/",
+   "note": "Daily Dec 17-Jan 4; Thu-Mon Jan-Feb; Thu-Sun March."
+  },
+  "lost-valley": {
+   "weekday": {
+    "open": "15:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.lostvalleyski.com/winter-operating-schedule/",
+   "note": "Jan 4-Mar 28: Mon-Thu 3-8pm, Fri 3-9pm, Sat-Sun 9-4. Christmas break and Feb vacation 9-4 daily"
+  },
+  "loup-loup-ski-bowl": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:45"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skitheloup.org/",
+   "note": "Open Wed and Fri-Sun; operating schedule for 2026/27 not yet announced"
+  },
+  "loveland-ski-area": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://skiloveland.com/the-mountain/hours-of-operation/",
+   "note": "Weekends and designated holidays 8:30"
+  },
+  "lutsen-mountains": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.lutsen.com/mountain-info/hours-of-operation",
+   "note": "Main lifts 9-4 (gondola/Caribou 9:30-3:30). Family Fest night skiing Ullr to 7pm on Dec 21, Jan 15, Feb 26, Mar 12, Apr 2."
+  },
+  "mad-river-glen": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.madriverglen.com/plan-your-visit/hours/",
+   "note": "Midweek vs weekends and holidays; Birdland Double 9:30-15:00 weekends"
+  },
+  "madarao-kogen": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.madarao.jp/information/14065",
+   "note": "No.1 lift 8:30-16:30, No.2 Quad 8:30-16:15; other lifts 15:30-16:00 and open later in December."
+  },
+  "mammoth-mountain": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.mammothmountain.com/on-the-mountain/hours-of-operation",
+   "note": "Page doesn't state the season year (footer 2026) or season dates."
+  },
+  "manning-park-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://manningpark.com/hours-of-operation/",
+   "note": "Alpine lifts daily; opening day Dec 19, no closing date. Page doesn't state season year."
+  },
+  "maple-ski-ridge": {
+   "weekday": {
+    "open": "15:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "18:00"
+   },
+   "season": null,
+   "source": "https://www.mapleskiridge.com/hours-info",
+   "note": "From a search result; open Wed-Sun only (weekday = Wed-Fri 3-8pm); holiday dates differ"
+  },
+  "marmot-basin": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skimarmot.com/plan-your-visit/hours-operation/",
+   "note": "Opening day until further notice: 10:00-16:30 (Eagle Express, Schoolhouse) / 10:00-16:00 (Canadian Rockies Express). From Feb 8 2027 to close: 09:00-16:00. No season dates published."
+  },
+  "marunuma-kogen": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-05-05"
+   },
+   "source": "https://www.marunuma.jp/winter/ticket/",
+   "note": "Page says lift hours are 8:30-16:00 at most, varying by lift. Season planned Dec 3-May 5."
+  },
+  "massif-du-sud": {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.massifdusud.net/fr/calendrier-operation",
+   "note": "Lifts 8:30-15:30 for the season; opening planned Jan 2."
+  },
+  "middlebury-snow-bowl": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.middleburysnowbowl.com/",
+   "note": "Wed-Fri 9am-9pm (includes evening); Sat-Sun 9-4; Mon-Tue closed except select holidays"
+  },
+  "mission-ridge": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.missionridge.com/operating-schedule/",
+   "note": "Planned all-chairs hours Dec 20-31; night skiing 16:00-21:00 Dec 26-30"
+  },
+  "monarch-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skimonarch.com/hours-stats/",
+   "note": "Tomichi lift closes 3pm"
+  },
+  "mont-blanc": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "20:00"
+   },
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-11"
+   },
+   "source": "https://skimontblanc.com/horaire/",
+   "note": "Jan 4-Mar 20: Mon-Thu 9-16; Fri 9-20; Sat-Sun 8:30-20. Spring daily 9-16 Mar 22-Apr 4."
+  },
+  "mont-edouard": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "15:30"
+   },
+   "season": null,
+   "source": "https://www.montedouard.com/en/operating-hours",
+   "note": "Chair Chlorophylle 9:00-15:30 weekdays, 8:30 weekends; holiday period 9:00-15:30."
+  },
+  "mont-garceau": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skigarceau.com/horaires/",
+   "note": "Weekdays 9-16 from Jan 4 2027; weekend lift hours not published (holiday period Dec 19-Jan 3 is 8:30-15:45)."
+  },
+  "mont-gleason": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:30"
+   },
+   "season": null,
+   "source": "https://www.montgleason.ca/infos-pratiques/horaire/",
+   "note": "Sun-Tue 9-16 (weekday value); Wed-Sat 9-21:30 (weekend value is Saturday; Sunday is 9-16). Season dates TBD."
+  },
+  "mont-orford": {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:45"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://montorford.com/fr-ca/hiver/conditions-ski/",
+   "note": "Main gondola (Télécabine hybride) 8:30-15:45; other lifts vary (Rapido 9:30-15:30, Giroux quad 10:00-15:45). No weekday/weekend split published."
+  },
+  "mont-rigaud": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://montrigaud.com/",
+   "note": "Regular schedule 9:00-21:00, 7 days a week, from Dec 19 (weather permitting). Not specifically lift hours."
+  },
+  "mont-sainte-anne": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-18"
+   },
+   "source": "https://mont-sainte-anne.com/tarifs-et-horaires-ski-alpin/",
+   "note": "Typical day 8:30-16:00; calendar varies by date, with evening (to 21:00) on select dates. Closed Dec 25."
+  },
+  "mont-sutton": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://montsutton.com/services/horaires/",
+   "note": "Mon-Fri 9-16, Sat-Sun 8:30-16. Dec 25 and Jan 1 start later."
+  },
+  "montana-snowbowl": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://montanasnowbowl.com/sbblog/hours/",
+   "note": "Dec 11-18 Fri-Sun only, then daily except Christmas Day; closed Tuesdays in March."
+  },
+  "mount-cain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.mountcain.com/mountain-stats/",
+   "note": "Lifts run Sat, Sun and holidays only; usual season early Dec to early Apr. Page doesn't state the year."
+  },
+  "mount-kato": {
+   "weekday": {
+    "open": "09:30",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://mountkato.com/pages/public/ski-n-snowboard/hours/index.html",
+   "note": "Wed/Thu/Sat 9:30-9, Fri 9:30-10, Sun 9:30-8, Mon/Tue 4-9pm."
+  },
+  "mount-snow": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.mountsnow.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Main lifts; some lifts close 15:00-15:30"
+  },
+  "mount-washington-alpine-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.mountwashington.ca/hours/",
+   "note": "09:30-16:00 Dec 11-25; Dec 26-Jan 4 open to 20:00 with night skiing 15:30-20:00. Hours after Jan 4 not yet posted."
+  },
+  "mountain-high": {
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.mthigh.com/site/mountain/mountain-info/hours",
+   "note": "West 09:00-22:00 most days (night riding); Yeti 10:00-16:00. Calendar covers Dec 20 2026-Jan 16 2027; season dates not published."
+  },
+  "mt-abram": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.mtabram.com/winter/hours-info/",
+   "note": "Open Thu-Sun; daily Dec 26-Jan 3, Jan 18, Feb 11-21. A notice says closed Dec 26 for weather"
+  },
+  "mt-ashland": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.mtashland.com/operating-schedule/",
+   "note": "Daily 9am-4pm, weather dependent; twilight skiing to 9pm Thu, Fri and select Saturdays. Opening date TBD."
+  },
+  "mt-baldy-ski-area": {
+   "weekday": {
+    "open": "09:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://baldyresort.com/mountain/",
+   "note": "Quad and Magic Carpet 09:30-15:30; Eagle chair 09:45-15:45 until Jan 3, opens Dec 18. Season dates not published; page doesn't state year directly."
+  },
+  "mt-bohemia": {
+   "weekday": {
+    "open": "10:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "20:00"
+   },
+   "season": null,
+   "source": "https://www.mtbohemia.com/tickets-passes/",
+   "note": "Mon-Wed 10:30-4:30, Thu/Fri 10:30-8, Sat 9:30-8 (season pass only), Sun 9:30-5. Weekday shown is Mon-Wed; weekend is Saturday."
+  },
+  "mt-holly": {
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skimtholly.com/hours/",
+   "note": "Mon-Thu and Sat/Sun 9am-10pm; homepage says Sunday until 9pm; Friday ambiguous on page (only Christmas Day listed)."
+  },
+  "mt-hood-skibowl": {
+   "weekday": {
+    "open": "15:00",
+    "close": "22:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://skibowl.com/about-winter/operating-schedule/",
+   "note": "Projected: Mon-Fri 3pm-10pm; Sat, Sun and holidays 9am-10pm. Open as of Dec 21."
+  },
+  "mt-la-crosse": {
+   "weekday": {
+    "open": "12:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "20:00"
+   },
+   "season": null,
+   "source": "http://mtlacrosse.com/",
+   "note": "Mon-Thu noon-8pm; Fri-Sat 10-8; Sun 10am-7pm"
+  },
+  "mt-norquay": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://banffnorquay.com/hours-of-operation/",
+   "note": "Daytime winter operations run until 2027-04-18; Rundle carpet opens 10:30."
+  },
+  "mt-rose": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skirose.com/mountain-information/",
+   "note": "From a search result on the resort's own site; Zephyr Express 8:30 for passholders; some Fri/Sat lifts to 18:00 per older page"
+  },
+  "mt-shasta-ski-park": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "19:00"
+   },
+   "season": null,
+   "source": "https://www.skipark.com/winter/hours",
+   "note": "Sun-Thu 09:00-16:00; Fri-Sat 09:00-19:00 (weekend column is Fri-Sat). Opens Dec 22 2026, closing date not listed."
+  },
+  "mt-spokane": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.mtspokane.com/",
+   "note": "Open daily 9-4; Wed-Sat 9am-9pm with night ski through Mar 14"
+  },
+  "murray-ridge-ski-area": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.murrayridge.com/",
+   "note": "No season dates published; hill closed awaiting snow when read."
+  },
+  "myoko-suginohara": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.princehotels.co.jp/ski/myoko/winter/lift/",
+   "note": "On-season hours 8:30-16:00 (from a search result of the official lift page). Season: Prince list says Dec 19-Mar 28, top page says Dec 27 start."
+  },
+  "naeba": {
+   "weekday": {
+    "open": "08:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.princehotels.co.jp/ski/naeba/winter/",
+   "note": "Official: 8:00-17:00; to 20:30 during night period. Prince season list gives Dec 18 start (page text says Dec 22)."
+  },
+  "nakiska": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.skinakiska.com/contact-us/",
+   "note": "09:30-16:30 until Feb 7, then 09:00-16:00 from Feb 8; individual chairs vary."
+  },
+  "nekoma-mountain": {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-09"
+   },
+   "source": "https://hoshinoresorts.com/en/hotels/bandai/sp/nekomamountain/",
+   "note": "North area Nov 28-May 9; south area Dec 12-Apr 4 if snow allows."
+  },
+  "niseko-moiwa": {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://niseko-moiwa.jp/?p=260",
+   "note": "Pair lifts 8:30-15:30, quad 9:00-15:00. Page appears to be an older hours table; season dates not clearly stated."
+  },
+  "niseko-united": {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-05"
+   },
+   "source": "https://en.grand-hirafu.jp/snow/status/",
+   "note": "Scheduled hours listed per lift: Grand Hirafu main lifts 8:30-15:15; Hanazono, Niseko Village and Annupuri vary by area (some 8:30-16:15 or 17:30). Opening dates and hours subject to change."
+  },
+  "nordic-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.nordicmountain.com/",
+   "note": "Daily 9am-9:30pm; Christmas Day closed"
+  },
+  "nordic-valley": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.nordicvalley.ski/hours-of-operations/",
+   "note": "Nordic Express closes 15:00; night 15:00-20:00 on Bridger"
+  },
+  "northstar-california": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From a search result: main lifts 09:00-16:00, Martis Camp Express 08:45. Night skiing not confirmed."
+  },
+  "nozawa-onsen": {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-05"
+   },
+   "source": "https://nozawaski.com/winter/lift_price/lift_time/",
+   "note": "Winter (to Mar 28) Nagasaka Gondola 8:30-15:30; various lifts close 15:30-16:30; Kandahar Pair 16:30. Spring (Mar 29 on) 8:10-15:00."
+  },
+  "nubs-nob": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.nubsnob.com/hours/",
+   "note": "Daily 9-4:30. Night skiing start 'TBD, likely early- or mid-January' (not confirmed)."
+  },
+  "nutt-hill": {
+   "weekday": {
+    "open": "15:30",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://nutthillwinterpark.com/",
+   "note": "Normal: Thu-Fri 3:30-9pm, Sat 10-9pm, Sun 10am-6:30pm; winter break Dec 23-Jan 3 daily from 9am"
+  },
+  "oak-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://oakmountainski.com/the-mountain/hours",
+   "note": "From a search result; open Fri, Sat, Sun only, 9-4; Thursday nights from 1/7 4-7pm; tentative opening 12/11"
+  },
+  "okemo-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.okemo.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Weekends and holidays 8:00"
+  },
+  "pajarito": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.pajarito.ski/hours-of-operation/",
+   "note": "Closed Nov 30-Dec 3 and Dec 7-10; open daily from Dec 11; days before Dec 11 not specified"
+  },
+  "palisades-tahoe": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.palisadestahoe.com/mountain-information/hours-of-operation",
+   "note": "2026/27; no season dates published."
+  },
+  "panorama-mountain-resort": {
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.panoramaresort.com/panorama-today/hours-of-operation",
+   "note": null
+  },
+  "park-city-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-25",
+    "to": "2027-04-19"
+   },
+   "source": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Daily lifts 9:00-16:00."
+  },
+  "pats-peak": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://www.patspeak.com/the-mountain/mountain-info/lift-operating-hours/",
+   "note": "From a search result. January Mon-Thu 9-9, Fri 9-10, Sat 8:30-10, Sun 8:30-4; March Mon-Wed 9-4, Thu 9-9, Fri 9-10. Night skiing starts Dec 26."
+  },
+  "paul-bunyan-ski-hill": {
+   "weekday": {
+    "open": "17:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://skipaulbunyan.com/conditions",
+   "note": "Wed and Fri 5-9pm only; Sat 10-9; Sun 10-4; closed Mon, Tue, Thu"
+  },
+  "pebble-creek-ski-area": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "http://pebblecreekskiarea.com/",
+   "note": "Aspen lift 9-4 (Skyline 9:30-4); open 7 days from Dec 26; night Fri/Sat from Jan 1 to 9:30pm (not requested)"
+  },
+  "phoenix-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skiphoenix.ca/index.php/hours/",
+   "note": "Open Fri-Tue only (closed Wed and Thu) for 2026-27. No season dates."
+  },
+  "pico-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://picomountain.com/hours",
+   "note": "Open Mon, Thu, Fri weekdays; closed Tue/Wed except peak dates; peak periods open daily 8:30"
+  },
+  "pine-knob": {
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skipineknob.com/hours/",
+   "note": "Page shows Mon-Thu and Sat/Sun 9-10; Friday listed 3-9pm (possibly an error, Christmas Day is a Friday). Closes 5:30-6 for grooming weekends."
+  },
+  "plattekill-mountain": {
+   "weekday": {
+    "open": "08:45",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://plattekill.com/",
+   "note": "From a search result on the resort's site; open Fri-Sun and holidays only, 8:45-4:15; Dec 12 start tentative"
+  },
+  "poley-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://poleymountain.com/hours/",
+   "note": "Mon/Tue closed. Wed-Fri 10-4:30, Sat/Sun 9-4:30. Opening day not yet announced."
+  },
+  "powder-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://powdermountain.com/conditions",
+   "note": "Dec 25 posted lift hours; most lifts 9-4, some earlier close, Sundown Express to 20:30"
+  },
+  "powder-ridge": {
+   "weekday": {
+    "open": "11:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://powderridgepark.com/hours-directions/",
+   "note": "Table: Mon/Tue 11-9, Wed 3-9pm, Thu/Fri closed, Sat/Sun 11-9; adjusts with conditions"
+  },
+  "powder-ridge-mn": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://powderridge.com/ski-ride/hours/",
+   "note": "Wed-Fri 10-9, Sat/Sun 9:30-9, Mon/Tue 3-9pm."
+  },
+  "powderhorn-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.powderhorn.com/",
+   "note": "Flat Top Flyer 9-4 every day incl. holidays"
+  },
+  "purgatory-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.purgatory.ski/",
+   "note": "Daily winter hours"
+  },
+  "ragged-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.raggedmountainresort.com/about/",
+   "note": "Resort winter hours; holiday dates on page are from last season."
+  },
+  "red-lodge-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.redlodgemountain.com/mountain/the-mountain/",
+   "note": "Daily 9-4 planned."
+  },
+  "red-mountain-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-14",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.redresort.com/hours/",
+   "note": "From a search result: lifts daily 09:30-15:30, Paradise chair opens 10:00."
+  },
+  "red-river": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.redriverskiarea.com/winter/winter-mountain/hours-stats/",
+   "note": "Main lifts 9-4; Emerald chair closes 15:45, Silver 15:15; opens day before Thanksgiving"
+  },
+  "revelstoke-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.revelstokemountainresort.com/mountain/hours-of-operations/",
+   "note": "Mid season gondola/Stoke/Stellar 09:00-15:30; late season 09:00-16:00. Opening day Dec 11 2026; end date not published."
+  },
+  "roundtop-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Resort operating hours: Mon-Tue 9-18, Wed-Fri 9-21 (weekday value is Wed-Fri); Sat-Sun 8-21. Opening date pending."
+  },
+  "ryuoo-ski-park": {
+   "weekday": {
+    "open": "08:15",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "source": "https://ryuoo.com/winter/price_w/",
+   "note": "On days only the summit area is open, hours start 9:00."
+  },
+  "sapporo-kokusai": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-20",
+    "to": "2027-05-05"
+   },
+   "source": "https://www.sapporo-kokusai.jp/slopes/",
+   "note": "Regular period Nov 20-Mar 31 9:00-17:00 (Dec 31 and Jan 1 close 15:00); spring Apr 1-May 5 9:00-16:00. Site doesn't mention night skiing."
+  },
+  "sapporo-teine": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-22",
+    "to": "2027-05-05"
+   },
+   "source": "https://sapporo-teine.com/snow/lift-time",
+   "note": "Most lifts 9:00-16:00 (Summit Express and Panorama 15:30 until Jan 18, 15:45 Jan 19-31). Highland Zone only after Mar 29. Opening date Nov 22 from resort news."
+  },
+  "searchmont-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://searchmont.com/hours/",
+   "note": "From a search result; closed Mondays; some lifts Fri-Sun only"
+  },
+  "seven-springs": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.7springs.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Winter operations hours (not labeled lift-specific), regular from Jan 3; weekend = Sat and Sun 8am. Opening day Dec 26."
+  },
+  "shames-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://mymountaincoop.ca/",
+   "note": "10:00-16:30 Dec 12-Feb 27; 09:30-16:00 Feb 28-Apr 4."
+  },
+  "shawnee-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://shawneemt.com/hours-of-operation-trail-map/",
+   "note": "From a search result on the resort's site: Mon-Tue 9-16 (weekday value), Wed-Sun 9-21; night skiing planned through Mar 14. Page itself returned 403. Opening reported around Dec 26-31."
+  },
+  "shizukuishi": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-22"
+   },
+   "source": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
+   "note": "Official text: 8:30-16:30 or sunset. Night skiing not mentioned."
+  },
+  "showdown-montana": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.showdownmontana.com/lodge-mountain-info",
+   "note": "Daily Dec 19-Jan 3 (not Christmas Day), then Wed-Sun plus Monday holidays Jan 6-Apr 4 (dates from homepage events)."
+  },
+  "sierra-at-tahoe": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://sierraattahoe.com/hours-of-operation/",
+   "note": "Peak/holiday dates also 08:30 open. No season dates."
+  },
+  "silver-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://silvermt.com/hours-of-operation/",
+   "note": "Chairlifts 9-3:30 Mon-Fri, 9-4 Sat-Sun; gondola 8:15 open"
+  },
+  "silverstar-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skisilverstar.com/the-mountain/hours-of-operation/",
+   "note": "From a search result: 09:00-16:00 Dec 12-Jan 31, 08:30-15:30 from Feb 1."
+  },
+  "sir-sams-ski-ride": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://www.sirsams.ca/contact",
+   "note": "Weekdays are Tue-Fri; closed Mondays except Feb 15. Regular schedule Jan 6 to Mar 13; open daily 9:00-16:30 until Jan 3 and Mar 14-21."
+  },
+  "ski-apache": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skiapache.com/",
+   "note": "Site says Sunday-Saturday 9am-4pm, weather dependent; banner says open Dec 25 2026"
+  },
+  "ski-bluewood": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://bluewood.com/schedule",
+   "note": "Days: Dec 16-Jan 3 daily; Jan 6-Feb 28 Wed-Sun; Mar 3-end Thu-Sun"
+  },
+  "ski-brule": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skibrule.com/brule-mountain/snow-conditions/",
+   "note": "Daily Dec 18-Jan 3; after Jan 3 Thursday-Sunday only, 9-4."
+  },
+  "ski-cooper": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skicooper.com/contact-us/",
+   "note": "From a search result. Some lifts shorter"
+  },
+  "ski-land": {
+   "weekday": {
+    "open": "11:00",
+    "close": "14:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skilandfairbanks.com/",
+   "note": "Open Fri-Mon; first chair 11:00, last chair 14:30. Typical season early December to end of April."
+  },
+  "ski-martock": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.martock.com/mountain/hours/",
+   "note": "General day hours 9-4:30, twilight from 12:30, night 16:30-21:00; per-day table not loaded; season 'typically December to late March'"
+  },
+  "ski-santa-fe": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-04-04"
+   },
+   "source": "https://skisantafe.com/hours/daily",
+   "note": "9:30-16:30 from Mar 15 2027"
+  },
+  "ski-sundown": {
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://skisundown.com/the-mountain/operating-hours/",
+   "note": "Weekends and holidays 8am-10pm; night skiing runs 7 nights, lights to 10pm"
+  },
+  "smugglers-notch-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.smuggs.com/conditions/winter-report/",
+   "note": "From a search result; sources inconsistent; some lifts 8:30 weekdays"
+  },
+  "snow-creek": {
+   "weekday": {
+    "open": "16:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Mon-Thu 4-9pm, Fri-Sun 9-9. Not yet open; season dates not announced."
+  },
+  "snow-king-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "18:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://snowkingmountain.com/mountain/hours-of-operations/",
+   "note": "From a search result; weekday lifts run to 6:30pm (evening skiing); gondola closes 4pm"
+  },
+  "snow-trails": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.snowtrails.com/go-skiing/hours-and-lift-rates",
+   "note": "2026-27 page; weekends and peak days 9-9; not open yet, expected after Christmas"
+  },
+  "snow-valley": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.bigbearmountainresort.com/hours",
+   "note": "Regular days 09:00-16:00 (08:30 on Sundays). Official Snow Valley site was unreachable; from Big Bear Mountain Resort hours page. No season dates."
+  },
+  "snowbasin": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.snowbasin.com/the-mountain/mountain-report/",
+   "note": "Operating hours 9am-4pm (2026-27 season); some lifts close 15:30."
+  },
+  "snowmass": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.aspensnowmass.com/four-mountains/snowmass/lift-status",
+   "note": "From a search result. Most lifts 9-3:30; a few close earlier"
+  },
+  "snowriver-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.snowriver.com/mountain-info/hours-of-operation",
+   "note": "Most lifts 9-4 (some 3:30/3:45). Black River Basin Fri-Mon only, Dec 18-Mar 31."
+  },
+  "snowshoe-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-25",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.snowshoemtn.com/things-to-do/this-week-on-the-mountain",
+   "note": "From a search result; Basin lifts 9-4:30 daily (Dec 21-27 schedule); Silver Creek to 9pm; season per search result"
+  },
+  "snowy-range-ski-area": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "source": "https://snowyrangeski.com/hours-and-directions/",
+   "note": "Open 7 days a week"
+  },
+  "soldier-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-04-03"
+   },
+   "source": "https://soldiermountain.com/hours/",
+   "note": "From a search result. Thu 10-4; Fri-Sun 9-4; open daily Dec 26-Jan 3; Thu-Sun Jan 7-Mar 20; projected close Apr 3"
+  },
+  "solitude": {
+   "weekday": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.solitudemountain.com/mountain-and-village/mountain-information/hours-of-operation",
+   "note": "Earliest lifts from Dec 18: Apex, Moonbeam, Link 8-16; other lifts 9-16; Summit Express 9-15:30."
+  },
+  "song-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://www.skicny.com/song/hours-of-operation/",
+   "note": "Tue-Fri 10-9, Sat-Sun 9-4:30, closed non-holiday Mondays; page not clearly dated for 2026-27"
+  },
+  "spirit-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "20:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://spiritmt.com/hours/",
+   "note": "From Jan 4: Mon-Sat 10-8, Sunday 10-6."
+  },
+  "spring-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://springmountainadventures.com/rates-hours/hours/",
+   "note": "Mon/Thu/Fri lifts start 10:00 (Tue/Wed 16:00); Sat 9:00; Sun 9:00-20:00. Closing is doors close, not lifts specifically. Not yet open; dates TBD."
+  },
+  "steamboat": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.steamboat.com/the-mountain/hours-and-operations",
+   "note": "From a search result. Gondola/Christie Peak 8:30-4; some lifts 9-3"
+  },
+  "stevens-pass": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.stevenspass.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Night skiing Wed-Sun 3-10pm Dec 17-Mar 14"
+  },
+  "stowe-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.stowe.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Mansfield Gondola hours; some lifts open 8:00 daily, Over Easy gondola 7:30-17:00"
+  },
+  "stratton-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.stratton.com/the-mountain/hours-of-operation",
+   "note": "From a search result; summit lifts close 15:30 until Jan 15, 16:00 after"
+  },
+  "sugar-bowl": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.sugarbowl.com/hours",
+   "note": "Opening day Nov 27 2026; closing not announced (typically mid-April). Crow's Peak closes 15:00. Page footer shows an older year."
+  },
+  "sugar-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skisugar.com/tickets/",
+   "note": "Full day 9-4:30; separate night session 6-10pm."
+  },
+  "sugarbush-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.sugarbush.com/mountain/hours",
+   "note": "From a search result; Lincoln Peak 9-4 daily, Mt. Ellen 9-3 daily"
+  },
+  "sugarloaf": {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:50"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://help.sugarloaf.com/s/article/sl-What-hours-is-my-lift-ticket-valid-for",
+   "note": "From a search result: typical hours; some lifts open 9; not a specific 2026-27 schedule"
+  },
+  "sugarloaf-provincial-park": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-03-28"
+   },
+   "source": "https://parcsugarloafpark.ca/hours/",
+   "note": "Chairlift Thu-Sat 10-9, Sunday 10-4; Mon-Wed not listed. Season start 'December' (approximate)."
+  },
+  "sun-peaks-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.sunpeaksresort.com/ski-ride/the-mountain/winter-hours-of-operation",
+   "note": "Main chairs 09:30-16:00 through Jan 31, then 09:00-16:00 from Feb 1."
+  },
+  "sun-valley": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:45"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.sunvalley.com/the-mountain/mountain-report",
+   "note": "From a search result. Baldy lifts to top 9:00-3:45; Dollar 9-4"
+  },
+  "sunburst": {
+   "weekday": {
+    "open": "16:00",
+    "close": "21:30"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "21:30"
+   },
+   "season": null,
+   "source": "https://skisunburst.com/contact/",
+   "note": "Tue-Thu 4pm-9:30pm; Mon and Fri-Sat 9:30am-9:30pm; Sun 9:30am-8pm; season not stated"
+  },
+  "sundance-mountain-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.sundanceresort.com/mountain-report/",
+   "note": "Main lifts 9:00-16:30 daily; some lifts 16:00 close or weekends only; evening skiing Mon/Wed/Fri/Sat to 21:00"
+  },
+  "sunday-river": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.sundayriver.com/hours-of-operation",
+   "note": "From a search result. Weekends/holidays open 8am; early season lifts close earlier (sunset); Christmas week 8-6; twilight skiing 3-6pm select nights from Dec 19"
+  },
+  "sundown-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://sundownmtn.com/hours-of-operation/",
+   "note": "From Jan 4: Mon closed (select Mondays), Tue-Fri 10-9 (Fri to 11pm Jan 8-Feb 26), Sat 9-9, Sun 9-8"
+  },
+  "sunlight-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://sunlightmtn.com/",
+   "note": "Mountain Status shows 9am-4pm"
+  },
+  "sunridge-ski-area": {
+   "weekday": {
+    "open": "09:30",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "17:00"
+   },
+   "season": null,
+   "source": "https://www.skisunridge.com/about-us/winter",
+   "note": "Regular season from Dec 6; before that weekdays 17:00-21:00. Page doesn't state the season year. No season dates published."
+  },
+  "sunrise-park": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://sunrise.ski/winter/",
+   "note": "Open 7 days a week; season end not published."
+  },
+  "tamarack-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://tamarackidaho.com/the-mountain",
+   "note": "Main lifts 9-4; some lifts close 2:30-3:30"
+  },
+  "tanigawadake-tenjindaira": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "http://www.tanigawadake-rw.com/item/5578",
+   "note": "Ropeway company FAQ: Dec-Mar all days 8:30-16:30 (last lift 16:00). Undated general page, no 2026-27 season dates."
+  },
+  "telluride": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://tellurideskiresort.com/",
+   "note": "Base lifts 9-4"
+  },
+  "tenney-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skitenney.com/about/mountain-information/",
+   "note": "From a search result; chairlifts 9-4 daily; opening day Dec 26"
+  },
+  "terry-peak": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://terrypeak.com/",
+   "note": "Daily 9-4; half-day from 12:30. Season early Dec through early April (exact dates not published)."
+  },
+  "the-highlands": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.highlandsharborsprings.com/hours",
+   "note": "Mon-Fri 9-4:30; Sat-Sun 9-9pm"
+  },
+  "thrill-hills": {
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skithrillhills.com/",
+   "note": "Lifts Sat/Sun 10-5 plus select Fridays and holidays; closed, opening TBD."
+  },
+  "timberline-lodge": {
+   "weekday": {
+    "open": "09:00",
+    "close": "20:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://timberlinelodge.com/mountain/hours-of-operation/",
+   "note": "Timberline permit area 9am-8pm as published (includes evening operation); Summit Pass area 9am-4pm. Season dates not published."
+  },
+  "timberline-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://timberlinemountain.com/hours/",
+   "note": "Jan 3-Mar 7 Thu-Sat lifts run to 8pm; holiday week Dec 26-Jan 2 to 8pm; closed Dec 25"
+  },
+  "tomamu": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-04-05"
+   },
+   "source": "https://www.snowtomamu.jp/winter/ski/ski-slope/",
+   "note": "Per-lift hours: Unkai Gondola 9:00-15:30; Romance Chair to 16:30, Nipo Chair to 17:00, Tower Express to 18:00 from Dec 26 to Mar 31. Early season (Dec 1-25) 9:00-15:00/15:30."
+  },
+  "trollhaugen": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://trollhaugen.com/hours-and-rates/",
+   "note": "Mon-Thu and Sat 10-9pm; Fri 10am-3am; Sun 10am-8pm"
+  },
+  "tsugaike-kogen": {
+   "weekday": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.tsugaike.gr.jp/winter/wp-content/uploads/2026/12/26-27施設営業時間【1220～】.pdf",
+   "note": "Gondola Eve 8:00-16:00 (last up 15:00); Tsuga 2 Pair 9:00-15:30; Hannoki Pair 8:30-15:40. Operating from Dec 20; end date not given."
+  },
+  "tyrol-basin": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://tyrolbasin.com/hours-contact/",
+   "note": "Regular season Jan 4-Feb 28; Sun 9-5pm; other periods differ"
+  },
+  "vail": {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.vail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "2026/27; no season dates published."
+  },
+  "wachusett-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:30"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "21:30"
+   },
+   "season": null,
+   "source": "https://www.wachusett.com/the-mountain/your-visit/hours/",
+   "note": "Weekends, holidays, school-break weeks open 8am. Close 8pm early season, 9:30pm from late Dec to Mar 13, 7pm from Mar 14"
+  },
+  "waterville-valley": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "15:30"
+   },
+   "season": null,
+   "source": "https://www.waterville.com/hours-of-operation",
+   "note": "Closing times may vary by lift. Night skiing is a separate Thu-Sat 4-8pm program, per search result."
+  },
+  "welch-village": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://www.welchvillage.com/hours/",
+   "note": "Mon-Thu 10-9, Fri/Sat 9-10, Sun 9-9. Weekend shown is Fri/Sat. Homepage says night skiing every day 3pm to close."
+  },
+  "whistler-blackcomb": {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-20",
+    "to": "2027-05-16"
+   },
+   "source": "https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "09:00-15:30 Nov 20-Jan 15; 09:00-16:00 Jan 16-Feb 12; 08:30-16:00 from Feb 13. Whistler Mtn opens Nov 25, closes Apr 18; Blackcomb to May 16."
+  },
+  "white-pass": {
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skiwhitepass.com/the-mountain/hours-and-lifts",
+   "note": "Base area lifts; upper lifts close 15:15; open daily conditions permitting; night skiing 4-8pm on select dates"
+  },
+  "white-pine-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.whitepineresort.com/",
+   "note": "Open Thu-Sun and Monday holidays"
+  },
+  "whiteface-mountain": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://whiteface.com/mountain/hours-of-operation/",
+   "note": "From a search result; lower-mountain lifts 8:30-16:00, some upper lifts close 15:30"
+  },
+  "whitefish-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://skiwhitefish.com/hours-and-dates/",
+   "note": "Most chairs 9-4 daily (individual lifts vary slightly). Chairs 2, 3, 6 also run for night skiing, no schedule published."
+  },
+  "whitetail-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.skiwhitetail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Mon-Wed 9-17; Thu-Sun 9-21; holiday weeks 9-21. Labeled general hours of operation, not specifically lifts. Opening date pending."
+  },
+  "whitewater-ski-resort": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://whitewatermountainresort.com/hours-operation",
+   "note": "Silver King and Raven 09:30-16:00; Summit closes 15:30."
+  },
+  "wild-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://wildmountain.com/wild-mountain/mountain-info/hours-of-operation",
+   "note": "Sat-Thu 10-9, Fri 10-10."
+  },
+  "wilmot-mountain": {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.wilmotmountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Winter 26/27 hours; holiday periods open 9am"
+  },
+  "windham-mountain": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.windhammountainclub.com/faq/",
+   "note": "From a search result; weekends and holidays 8-4"
+  },
+  "winsport-canada-olympic-park": {
+   "weekday": {
+    "open": "11:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.winsport.ca/explore-winsport/general-information/hours-of-operation/",
+   "note": "Winter hill hours Jan 4-Apr 4 (weekdays 11-21, weekends/holidays 9-17). Dec 19-Jan 3 daily 9-17, closed Dec 25."
+  },
+  "winter-park-resort": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.winterparkresort.com/the-mountain/hours-of-operation",
+   "note": "From a search result. Weekend 8am opening starts mid-December or when gondola runs"
+  },
+  "winterplace": {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://winterplace.com/mountain/hours-of-operation",
+   "note": "Mon, Thu-Sun 9am-9pm; Tue and Wed 9am-4pm; open early Dec to early March"
+  },
+  "wolf-creek": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://wolfcreekski.com/",
+   "note": "Can open 9:00 early season or storm cycles"
+  }
+ }
+}

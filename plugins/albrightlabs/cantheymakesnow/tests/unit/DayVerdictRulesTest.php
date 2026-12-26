@@ -5,10 +5,12 @@ use PHPUnit\Framework\TestCase;
 use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Holidays;
 use AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing;
+use AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours;
 
 require_once __DIR__ . '/../../classes/Units.php';
 require_once __DIR__ . '/../../classes/Holidays.php';
 require_once __DIR__ . '/../../classes/NightSkiing.php';
+require_once __DIR__ . '/../../classes/LiftHours.php';
 require_once __DIR__ . '/../../classes/DayVerdict.php';
 
 /**
@@ -208,6 +210,45 @@ class DayVerdictRulesTest extends TestCase
         $holiday = $night + ['extra' => [['from' => '2026-12-26', 'to' => '2027-01-01', 'days' => ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], 'close' => '21:30']]];
         $this->assertSame('9:30 PM', NightSkiing::closeOn($holiday, Carbon::parse('2026-12-29'))['label']);
         $this->assertNull(NightSkiing::closeOn(['schedule' => [['days' => ['sat'], 'close' => '18:00']]], Carbon::parse('2026-12-19')), 'Twilight to 6 PM is not night skiing');
+    }
+
+    public function testTheResortsOwnLiftHours()
+    {
+        $entry = ['weekday' => ['open' => '08:30', 'close' => '15:30'], 'weekend' => ['open' => '08:00', 'close' => '16:00'], 'season' => ['from' => '2026-11-27', 'to' => '2027-04-11'], 'source' => 'https://example.com'];
+        // Saturday Dec 19 runs on weekend hours, Monday Dec 21 on weekday ones; outside the season, nothing.
+        $this->assertSame(['open' => [8, 0], 'close' => [16, 0]], LiftHours::on($entry, Carbon::parse('2026-12-19')));
+        $this->assertSame(['open' => [8, 30], 'close' => [15, 30]], LiftHours::on($entry, Carbon::parse('2026-12-21')));
+        $this->assertNull(LiftHours::on($entry, Carbon::parse('2027-04-20')));
+        $this->assertNull(LiftHours::on(['weekday' => ['open' => '16:00', 'close' => '09:00']], Carbon::parse('2026-12-21')));
+        $this->assertSame(['text' => '8:30 AM to 3:30 PM weekdays, 8 AM to 4 PM weekends', 'season' => 'Nov 27 to Apr 11', 'source' => 'https://example.com'], LiftHours::summary($entry));
+
+        // "Should I go?" uses them: Monday's strip runs 8 to 3 (8:30 counts from 8, 3:30 through 3), and
+        // its night skiing starts when the lifts close.
+        $night = ['schedule' => [['days' => ['mon'], 'close' => '21:00']]];
+        $v = DayVerdict::build($this->input($this->morning(), fn (Carbon $l) => $l->format('Y-m-d') === '2026-12-21' && $l->hour === 16 ? ['pct' => 80, 'type' => 'rain'] : [], ['liftHours' => $entry, 'night' => $night]));
+        $monday = $v['days'][2];
+        $this->assertSame([8, 9, 10, 11, 12, 13, 14, 15], array_column($monday['hours'], 'hour'));
+        $this->assertSame('good', $monday['rating'], 'Rain at 4 PM is after the lifts close');
+        $this->assertSame('9 PM', $monday['night']['close']);
+        // Saturday: 8 to 4.
+        $this->assertSame(8, $v['days'][0]['hours'][0]['hour']);
+        $this->assertSame(15, end($v['days'][0]['hours'])['hour']);
+        // A span that runs into the evening ends the day at 5 PM; an afternoon-only day gets 9 to 4.
+        $long = ['weekday' => ['open' => '10:00', 'close' => '21:00'], 'weekend' => ['open' => '06:00', 'close' => '21:00'], 'source' => 'https://example.com'];
+        $this->assertSame([10, 17], DayVerdict::liftWindow(['liftHours' => $long], Carbon::parse('2026-12-21')));
+        $this->assertSame([8, 17], DayVerdict::liftWindow(['liftHours' => $long], Carbon::parse('2026-12-19')));
+        $this->assertSame([9, 16], DayVerdict::liftWindow(['liftHours' => ['weekday' => ['open' => '16:00', 'close' => '21:00']]], Carbon::parse('2026-12-21')));
+    }
+
+    public function testTheLiftHoursFileIsWellFormed()
+    {
+        LiftHours::use(null);
+        $this->assertGreaterThan(100, count(LiftHours::all()['resorts']));
+        foreach (LiftHours::all()['resorts'] as $slug => $e) {
+            $this->assertMatchesRegularExpression('/^[a-z0-9-]+$/', $slug);
+            $this->assertStringStartsWith('http', $e['source'], $slug);
+            $this->assertNotNull(LiftHours::summary($e), $slug);
+        }
     }
 
     public function testTheNightSkiingFileIsWellFormed()

@@ -3,7 +3,7 @@ layout = "default"
 title = "Compare resorts"
 description = "Compare up to 4 resorts side by side (?r=slug,slug): now, next 48 hours and the 7-day outlook, from stored forecasts (SnowBoard::compare)."
 meta_title = "Compare Ski Resorts: Snow Forecast & Snowmaking Side by Side | Can They Make Snow?"
-meta_description = "Compare up to four US and Canadian ski resorts side by side: whether they can make snow now, new snow and snowmaking hours over the next 48 hours, and a 7-day outlook from NOAA (US) and Open-Meteo (Canada)."
+meta_description = "Compare up to four ski resorts in the US, Canada and Japan side by side: whether they can make snow now, new snow and snowmaking hours over the next 48 hours, and a 7-day outlook from NOAA (US) and Open-Meteo (Canada)."
 
 [Locations]
 ==
@@ -23,7 +23,7 @@ meta_description = "Compare up to four US and Canadian ski resorts side by side:
                             <option value="">Choose a resort</option>
                             {% for group in groups %}
                                 {# The country switch hides the other country's groups, but never the one already picked. #}
-                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{% if picked[i] is defined and picked[i].slug in group.resorts|map(r => r.slug) %} data-cc-keep{% endif %}>
+                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{{ group.country == 'JP' ? ' data-cc-nav' }}{% if picked[i] is defined and picked[i].slug in group.resorts|map(r => r.slug) %} data-cc-keep{% endif %}>
                                     {% for r in group.resorts %}
                                         <option value="{{ r.slug }}"{{ picked[i] is defined and picked[i].slug == r.slug ? ' selected' }}>{{ r.name }}</option>
                                     {% endfor %}
@@ -46,7 +46,7 @@ meta_description = "Compare up to four US and Canadian ski resorts side by side:
                 <div class="state-table__scroll">
                     <table class="state-table compare-table">
                         <thead>
-                            <tr><th scope="col"><span class="visually-hidden">Measure</span></th>{% for row in picked %}<th scope="col"><a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span></th>{% endfor %}</tr>
+                            <tr><th scope="col"><span class="visually-hidden">Measure</span></th>{% for row in picked %}<th scope="col"><a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span></th>{% endfor %}</tr>
                         </thead>
                         <tbody>
                             <tr><th scope="row">Can they make snow now?</th>{% for row in picked %}{% set yes = row.tier in ['ideal', 'great', 'marginal'] %}<td>{% if row.fresh %}<span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span>{% else %}<span class="state-table__stale">Not checked recently</span>{% endif %}</td>{% endfor %}</tr>

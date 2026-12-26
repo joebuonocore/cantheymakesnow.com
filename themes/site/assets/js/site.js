@@ -116,25 +116,40 @@
         document.dispatchEvent(new CustomEvent('ctms:units'));
     }
 
-    // ---- Country switch (Both / US / Canada) ------------------------------
+    // ---- Country switch (North America / US / Canada / Japan) ---------------
     // Browsing lists render every country; CSS shows the chosen one from
     // <html data-country> (rows: data-cc; per-country versions: data-scope).
+    // No choice is North America: Japanese resorts show only with Japan chosen.
     // Resort, state and region pages are never filtered.
 
     var PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'QC', 'SK', 'YT'];
+    // Japanese prefectures: our two-letter codes and the names shown instead (Resort::PREFECTURE_NAMES).
+    var PREFECTURES = { HK: 'Hokkaido', AO: 'Aomori', IW: 'Iwate', AT: 'Akita', YG: 'Yamagata', MG: 'Miyagi', FS: 'Fukushima', NI: 'Niigata', NA: 'Nagano', GM: 'Gunma', TG: 'Tochigi', GF: 'Gifu', TY: 'Toyama' };
 
     function country() {
         var c = document.documentElement.getAttribute('data-country');
-        return c === 'us' || c === 'ca' ? c : '';
+        return c === 'us' || c === 'ca' || c === 'jp' ? c : '';
     }
     CTMS.country = country;
 
     function countryOf(state) {
-        return PROVINCES.indexOf(String(state || '').toUpperCase()) !== -1 ? 'ca' : 'us';
+        var code = String(state || '').toUpperCase();
+        return PROVINCES.indexOf(code) !== -1 ? 'ca' : (PREFECTURES[code] ? 'jp' : 'us');
     }
+    // Whether a row of this country ("us", "ca", "jp") shows with the switch as it is
+    // (no choice: North America), as the CSS rules on data-cc decide.
+    function ccShown(cc) {
+        var c = country();
+        return c ? cc === c : cc !== 'jp';
+    }
+    // What's shown beside a resort's name: the code, or a prefecture's name.
+    function stateLabel(state) {
+        return PREFECTURES[String(state || '').toUpperCase()] || String(state || '');
+    }
+    CTMS.stateLabel = stateLabel;
 
     function setCountry(next) {
-        if (next === 'us' || next === 'ca') {
+        if (next === 'us' || next === 'ca' || next === 'jp') {
             document.documentElement.setAttribute('data-country', next);
         } else {
             document.documentElement.removeAttribute('data-country');
@@ -519,7 +534,7 @@
                     .then(function (response) { return response.ok ? response.json() : []; })
                     .then(function (list) {
                         resorts = list.map(function (r) {
-                            return { type: 'resort', slug: r.slug, label: r.name, sub: r.state, hay: (r.name + ' ' + r.state).toLowerCase() };
+                            return { type: 'resort', slug: r.slug, label: r.name, sub: r.state, hay: (r.name + ' ' + r.state + ' ' + stateLabel(r.state)).toLowerCase() };
                         });
                         if (input.value.trim() && document.activeElement === input) {
                             update();
@@ -562,10 +577,9 @@
                 .sort(function (a, b) {
                     var aStarts = a.hay.indexOf(q) === 0 ? 0 : 1;
                     var bStarts = b.hay.indexOf(q) === 0 ? 0 : 1;
-                    // The country switch puts its country's resorts first; none are hidden.
-                    var home = country();
-                    var aHome = home && countryOf(a.sub) !== home ? 1 : 0;
-                    var bHome = home && countryOf(b.sub) !== home ? 1 : 0;
+                    // The country switch puts its country's resorts first (North America by default); none are hidden.
+                    var aHome = ccShown(countryOf(a.sub)) ? 0 : 1;
+                    var bHome = ccShown(countryOf(b.sub)) ? 0 : 1;
                     return aHome - bHome || aStarts - bStarts || a.label.localeCompare(b.label);
                 })
                 .slice(0, 5);
@@ -590,7 +604,7 @@
                 main.textContent = item.label;
                 var sub = document.createElement('span');
                 sub.className = 'suggest__sub';
-                sub.textContent = item.type === 'resort' ? 'Ski resort · ' + item.sub : (item.sub || '');
+                sub.textContent = item.type === 'resort' ? 'Ski resort · ' + stateLabel(item.sub) : (item.sub || '');
 
                 li.appendChild(icon);
                 li.appendChild(main);
@@ -638,7 +652,7 @@
                 return lib.AutocompleteSuggestion.fetchAutocompleteSuggestions({
                     input: query,
                     sessionToken: sessionToken,
-                    includedRegionCodes: country() ? [country()] : ['us', 'ca']
+                    includedRegionCodes: country() ? [country()] : ['us', 'ca', 'jp']
                 });
             }).then(function (response) {
                 if (!response || mine !== seq) {
@@ -668,7 +682,7 @@
             sessionToken = null;
             input.blur(); // Dismiss the on-screen keyboard.
             if (item.type === 'resort') {
-                input.value = item.label + ', ' + item.sub;
+                input.value = item.label + ', ' + (item.type === 'resort' ? stateLabel(item.sub) : item.sub);
                 lookup({ resort: item.slug });
             } else {
                 input.value = item.query || item.label;
@@ -1424,7 +1438,7 @@
             if (fadeSlugs.length && point.type === 'resort' && fadeSlugs.indexOf(point.slug) !== -1) {
                 return true;
             }
-            return countryFilter && country() && point.type === 'resort' && point.country && point.country.toLowerCase() !== country();
+            return countryFilter && point.type === 'resort' && point.country && !ccShown(point.country.toLowerCase());
         }
         function applyCountry(m) {
             var faded = otherCountry(m.point);
@@ -1439,6 +1453,9 @@
             }
             if (countryFilter && country() === 'ca') {
                 return { north: 60, south: 42, east: -52, west: -140 };
+            }
+            if (countryFilter && country() === 'jp') {
+                return { north: 45.6, south: 34.8, east: 145.6, west: 135.6 }; // Hokkaido to central Honshu
             }
             return { north: 52, south: 31, east: -60, west: -124.5 }; // lower 48 and southern Canada
         }
@@ -2237,7 +2254,7 @@
             rows.forEach(function (row) {
                 row.hidden = amount(row, hours) < 0.1;
                 // The country switch hides other-country rows with CSS; count only the ones shown.
-                visible += row.hidden || (country() && row.getAttribute('data-cc') !== country()) ? 0 : 1;
+                visible += row.hidden || !ccShown(row.getAttribute('data-cc')) ? 0 : 1;
                 row.querySelectorAll('[data-window]').forEach(function (value) {
                     value.hidden = value.getAttribute('data-window') !== String(hours);
                 });
@@ -2257,10 +2274,8 @@
             var pressed = board.querySelector('button[data-hours][aria-pressed="true"]');
             return pressed ? parseInt(pressed.getAttribute('data-hours'), 10) : 48;
         }
-        // The server renders every country; recount the empty note for the chosen one.
-        if (country()) {
-            show(current());
-        }
+        // The server renders every country; recount the empty note for the chosen one (North America by default).
+        show(current());
         document.addEventListener('ctms:country', function () { show(current()); });
     }
 
@@ -2513,7 +2528,7 @@
                 link.href = d.url;
                 name.appendChild(link);
                 var dist = distanceLabel(resortDistance(d, drive));
-                name.appendChild(el('span', 'top-list__state', ' ' + d.state + (dist ? '\u00a0·\u00a0' + dist : '')));
+                name.appendChild(el('span', 'top-list__state', ' ' + stateLabel(d.state) + (dist ? '\u00a0·\u00a0' + dist : '')));
                 li.appendChild(name);
 
                 var verdict = el('span', 'my-home__verdict');
@@ -2607,7 +2622,7 @@
                 link.href = d.url;
                 title.appendChild(link);
                 var dist = distanceLabel(resortDistance(d, drive));
-                title.appendChild(el('span', 'top-list__state', ' ' + d.state + (dist ? '\u00a0·\u00a0' + dist : '')));
+                title.appendChild(el('span', 'top-list__state', ' ' + stateLabel(d.state) + (dist ? '\u00a0·\u00a0' + dist : '')));
                 article.appendChild(title);
 
                 var answer = el('p', 'my-card__answer');
@@ -3501,7 +3516,7 @@
         }
         function fill(data) {
             var c = country();
-            var rows = data && data.rows ? data.rows.filter(function (r) { return !c || r.country === c; }).slice(0, SHOW_MAX) : [];
+            var rows = data && data.rows ? data.rows.filter(function (r) { return c ? r.country === c : r.country !== 'jp'; }).slice(0, SHOW_MAX) : [];
             var near = myNear();
             var radius = myRadius();
             var word = myPasses().length > 1 ? 'passes' : 'pass';
@@ -3520,7 +3535,7 @@
                     st.className = 'top-list__state pass-best__where';
                     // A drive time stays on one line ("1 h 34 min drive").
                     // State, dot and distance stay together ("PA · 1 h 50 min drive").
-                    st.textContent = (r.state + (typeof r.driveMinutes === 'number' ? ' · ' + driveText(r.driveMinutes) + ' drive'
+                    st.textContent = (stateLabel(r.state) + (typeof r.driveMinutes === 'number' ? ' · ' + driveText(r.driveMinutes) + ' drive'
                         : (typeof r.distanceMi === 'number' ? ' · ' + distanceText(r.distanceMi) : ''))).replace(/ /g, '\u00a0');
                     left.appendChild(st);
                     var detail = document.createElement('span');
@@ -3580,6 +3595,10 @@
                     var more = linkButton(wider ? 'Show within ' + (myUnit() === 'h' ? hoursText(wider) : radiusText(wider)) : 'Show any distance', 'wider');
                     more.setAttribute('data-radius', String(wider));
                     empty.appendChild(more);
+                } else if (data && data.rows.length && !rows.length) {
+                    // Resorts found, but none in the country the switch shows.
+                    var where = { us: 'the US', ca: 'Canada', jp: 'Japan' }[country()] || 'North America';
+                    empty.textContent = 'None of the resorts on your ' + word + (near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '') + ' is in ' + where + '.';
                 }
                 empty.hidden = rows.length > 0 || !data;
                 // The week: say where its snow and later ratings come from.
@@ -4145,7 +4164,7 @@
                 var state = row.getAttribute('data-state');
                 row.hidden = picked.length > 0 && picked.indexOf(state) === -1;
                 row.toggleAttribute('data-cc-keep', picked.indexOf(state) !== -1);
-                var shown = !row.hidden && (picked.length > 0 || !country() || row.getAttribute('data-cc') === country());
+                var shown = !row.hidden && (picked.length > 0 || ccShown(row.getAttribute('data-cc')));
                 if (shown) {
                     row.querySelector('.watch-table__rank').textContent = ++n;
                 }
@@ -4182,9 +4201,7 @@
                 apply(true);
             });
         });
-        if (picked.length || country()) {
-            apply(false);
-        }
+        apply(false);
         document.addEventListener('ctms:country', function () { apply(false); });
     }
 

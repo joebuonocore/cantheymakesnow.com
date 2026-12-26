@@ -1,13 +1,13 @@
 # Can They Make Snow?
 
-[cantheymakesnow.com](https://cantheymakesnow.com) answers two questions for US and Canadian ski resorts and towns: can they make snow right now, and is it going to snow? It takes the hourly forecast (NOAA's National Weather Service in the US, Open-Meteo in Canada), works out the wet-bulb temperature for every hour, and turns it into a YES or NO, the next snowmaking window, new-snow totals and a 7-day outlook. Around that sit resort pages, season pass tools, trip planning, email alerts and a record of the season.
+[cantheymakesnow.com](https://cantheymakesnow.com) answers two questions for ski resorts and towns in the US, Canada and Japan: can they make snow right now, and is it going to snow? It takes the hourly forecast (NOAA's National Weather Service in the US, Open-Meteo in Canada and Japan), works out the wet-bulb temperature for every hour, and turns it into a YES or NO, the next snowmaking window, new-snow totals and a 7-day outlook. Around that sit resort pages, season pass tools, trip planning, email alerts and a record of the season.
 
 A free project by Albright Labs. The public list of every feature, a sentence or two each, is [/features](https://cantheymakesnow.com/features), kept in `plugins/albrightlabs/cantheymakesnow/data/features.json`. Add a line there when you add a feature (groups of 3, 6 or 9: a test holds it).
 
 ## What's on the site
 
 **Forecasts**
-- **Home and lookups** (`/`): search any US or Canadian town or ski resort, or use your location. A YES/NO answer at the base and the summit, the wet-bulb gauge, a 48-hour chart, the next snowmaking window, new snow, weather now and the 7-day outlook. Towns answer in place with a shareable address; resorts open their own page.
+- **Home and lookups** (`/`): search any town or ski resort in the US, Canada or Japan, or use your location. A YES/NO answer at the base and the summit, the wet-bulb gauge, a 48-hour chart, the next snowmaking window, new snow, weather now and the 7-day outlook. Towns answer in place with a shareable address; resorts open their own page.
 - **Will it snow?** (`/will-it-snow`): the same lookup, snow first.
 - **Snow forecast** (`/snow-forecast`) and **snowmaking forecast** (`/snowmaking-forecast`): resorts ranked by new snow, and by hours they can make snow, over the next 48 hours.
 - **The map**: every resort and recently checked town, coloured by snowmaking or new snow.
@@ -49,7 +49,9 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 
 **Tools and the rest**
 - **Website widget** (`/embed`): a resort's forecast card for other sites (`embed.js`).
-- Share cards for every lookup (`/share.png`), °F/°C and US/Canada switches.
+- Share cards for every lookup (`/share.png`), °F/°C and the country switch (North America by default, the US, Canada or Japan).
+- **Japan:** 47 resorts in 11 prefectures (`updates/seeds/resorts-japan.json`, lodge and top-lift points from OpenSkiMap), forecast by Open-Meteo. Prefectures use our own two-letter codes (`Resort::PREFECTURE_NAMES`), never shown: `stateLabel` prints the prefecture's name. Japanese resorts rank only with Japan chosen in the switch (`data-cc="jp"`, `data-scope="jp"`); navigation to them (footer, directory, region links) always shows (`data-cc-nav`). Japanese holidays are in `Holidays`.
+- **Lift hours and night skiing** on every resort page's sidebar (`data/lift-hours.json` with `LiftHours`, `data/night-skiing.json` with `NightSkiing`), researched from the resorts' own sites; "Should I go?" rates each day over the resort's own lift hours.
 - `/features` (every feature in a sentence or two), `/how-it-works`, `/privacy`, and `/sitemap` (the readable version of `sitemap.xml`).
 
 ## Where the data comes from
@@ -57,7 +59,7 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 | What | Source |
 | --- | --- |
 | US forecasts | NOAA National Weather Service gridpoint forecasts (`classes/NoaaClient.php`) |
-| Canadian forecasts | Open-Meteo (`classes/OpenMeteoForecast.php`; non-commercial use) |
+| Canadian and Japanese forecasts | Open-Meteo (`classes/OpenMeteoForecast.php`; non-commercial use) |
 | Search suggestions, geocoding, the map | Google Maps JavaScript API, Places API (New), Geocoding API |
 | Runs, lifts, trail and lift counts | OpenSkiMap, built on OpenStreetMap (© OpenStreetMap contributors, ODbL), imported monthly |
 | Resort facts (year opened, owner) | Wikidata |

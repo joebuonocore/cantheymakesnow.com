@@ -48,6 +48,7 @@ class PassPages
                 'resortCount' => count($pass['resorts']),
                 'us' => $countries['US'] ?? 0,
                 'ca' => $countries['CA'] ?? 0,
+                'jp' => $countries['JP'] ?? 0,
                 'pageUrl' => url('passes/' . $id),
             ];
         }
@@ -363,7 +364,7 @@ class PassPages
             $group['products'] = array_values(array_unique(array_merge(...array_map(fn ($r) => array_keys($r['access']), $group['resorts']))));
         }
         unset($group);
-        uasort($groups, fn ($a, $b) => strcmp(($a['country'] === 'US' ? '0' : '1') . $a['name'], ($b['country'] === 'US' ? '0' : '1') . $b['name']));
+        uasort($groups, fn ($a, $b) => [Resort::countryRank($a['country']), $a['name']] <=> [Resort::countryRank($b['country']), $b['name']]);
 
         // Blackout dates by product: each set of dates with its resorts (most resorts first), then how many have none.
         $blackouts = [];
@@ -407,6 +408,7 @@ class PassPages
             'resortCount' => count($pass['resorts']),
             'us' => $countries['US'] ?? 0,
             'ca' => $countries['CA'] ?? 0,
+            'jp' => $countries['JP'] ?? 0,
         ];
     }
 }

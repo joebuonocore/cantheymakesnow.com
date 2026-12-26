@@ -3,5 +3,5 @@ description = "One line of links to the region pages (/resorts/northeast …), f
 <nav class="region-links" aria-label="Ski resorts by region">
     <span>By region:</span>
     {# Separators come from CSS, so the country switch can hide a link without leaving a stray dot. #}
-    {% for region in resortRegions() %}<a href="{{ region.url }}" data-cc="{{ region.slug == 'canada' ? 'ca' : 'us' }}">{{ region.name }}</a>{% endfor %}
+    {% for region in resortRegions() %}<a href="{{ region.url }}" data-cc="{{ region.slug == 'canada' ? 'ca' : (region.slug == 'japan' ? 'jp' : 'us') }}"{{ region.slug == 'japan' ? ' data-cc-nav' }}>{{ region.name }}</a>{% endfor %}
 </nav>

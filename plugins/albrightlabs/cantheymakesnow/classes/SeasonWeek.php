@@ -154,6 +154,8 @@ class SeasonWeek
         $rows = DB::table(SeasonHistory::DAYS_TABLE . ' as d')
             ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 'd.resort_id')
             ->where('r.is_enabled', true)
+            // North America, like every earlier week (Japan has its own season on the season page).
+            ->whereIn('r.state', Resort::countryCodes('NA'))
             ->where('d.hours_logged', '>=', SeasonHistory::INDEX_MIN_HOURS)
             ->whereBetween('d.date', [$from, $to])
             ->get(['r.id', 'r.name', 'r.state', 'r.slug', 'd.date', 'd.sm_hours', 'd.great_hours', 'd.snow_in', 'd.coldest_wb']);
@@ -180,6 +182,8 @@ class SeasonWeek
         $found = DB::table(SeasonHistory::DAYS_TABLE . ' as d')
             ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 'd.resort_id')
             ->where('r.is_enabled', true)
+            // North America, like every earlier week (Japan has its own season on the season page).
+            ->whereIn('r.state', Resort::countryCodes('NA'))
             ->where('d.hours_logged', '>=', SeasonHistory::INDEX_MIN_HOURS)
             ->whereBetween('d.date', [$from, $to])
             ->selectRaw('d.date, COUNT(*) AS resorts, SUM(CASE WHEN d.sm_hours > 0 THEN 1 ELSE 0 END) AS making')

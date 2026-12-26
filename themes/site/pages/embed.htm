@@ -20,7 +20,7 @@ meta_description = "Add a live card to your website, blog or ski club page showi
                         <select name="resort" class="form-select">
                             {% for group in groups %}
                                 {# The country switch hides the other country's groups (the preselected Killington is in the US). #}
-                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}">
+                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{{ group.country == 'JP' ? ' data-cc-nav' }}>
                                     {% for r in group.resorts %}
                                         <option value="{{ r.slug }}" data-name="{{ r.name }}"{{ r.slug == 'killington-resort' ? ' selected' }}>{{ r.name }}</option>
                                     {% endfor %}

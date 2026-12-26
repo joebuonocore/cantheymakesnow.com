@@ -333,7 +333,7 @@ class SendAlerts extends Command
             $resort = $storm['resort'];
             $localNow = $now->copy()->setTimezone($resort['timeZone']);
             $local = fn (Carbon $t) => $this->weather->relativeTime($t->copy()->setTimezone($resort['timeZone']), $localNow);
-            $line = "{$resort['name']}, {$resort['state']}: " . Units::snow(round($storm['totalIn']), $u) . " of new snow, {$local($storm['start'])} – {$local($storm['end'])}.";
+            $line = "{$resort['name']}, " . \AlbrightLabs\CanTheyMakeSnow\Models\Resort::stateLabel($resort['state']) . ": " . Units::snow(round($storm['totalIn']), $u) . " of new snow, {$local($storm['start'])} – {$local($storm['end'])}.";
             // On passes: say when the day after the storm starts is blacked out on them.
             $day = $storm['start']->copy()->setTimezone($resort['timeZone'])->toDateString();
             foreach ((array) ($hit['access'][$resort['slug'] ?? '']['blackouts'] ?? []) as [$from, $to]) {

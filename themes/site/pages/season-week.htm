@@ -46,8 +46,8 @@ function onStart()
             {% set bestRegion = w.regions|first %}
             <div class="prose season-week__summary">
                 <p>In the week of {{ week.label }}, {{ w.any }} of the {{ w.logged }} US and Canadian ski resorts we log ({{ w.anyPct }}%) could make snow on at least one day{% if w.prevAny is not null %}, {{ w.any > w.prevAny ? 'up from ' ~ w.prevAny : (w.any < w.prevAny ? 'down from ' ~ w.prevAny : 'the same as') }} the week before{% endif %}. {{ w.most }} could make snow on four days or more. On an average day, {{ w.avgPct }}% of resorts could make snow{% if w.prevAvgPct is not null %} ({{ w.prevAvgPct }}% the week before){% endif %}.</p>
-                {% if top %}<p>{% if ties > 1 and top.value == 168 %}{{ ties }} resorts were cold enough to make snow every hour of the week.{% elseif ties > 1 %}{{ ties }} resorts tied for the most hours cold enough to make snow: {{ top.value }} of 168.{% else %}<a href="{{ top.url }}">{{ top.name }}, {{ top.state }}</a> had the most hours cold enough to make snow: {{ top.value }} of 168.{% endif %}{% if w.coldest %} The coldest wet-bulb was {{ w.coldest.value|temp|raw }} at <a href="{{ w.coldest.url }}">{{ w.coldest.name }}, {{ w.coldest.state }}</a> on {{ w.coldest.date|date('l, M j') }}.{% endif %}</p>{% endif %}
-                {% if snowTop or bestRegion %}<p>{% if snowTop %}The most new snow fell at <a href="{{ snowTop.url }}">{{ snowTop.name }}, {{ snowTop.state }}</a>: {{ snowTop.value|snow|raw }} at the base.{% endif %}{% if bestRegion and bestRegion.avgSmHours > 0 %} {{ bestRegion.name }} was the best region for snowmaking, averaging {{ bestRegion.avgSmHours }} hours per resort.{% endif %}</p>{% endif %}
+                {% if top %}<p>{% if ties > 1 and top.value == 168 %}{{ ties }} resorts were cold enough to make snow every hour of the week.{% elseif ties > 1 %}{{ ties }} resorts tied for the most hours cold enough to make snow: {{ top.value }} of 168.{% else %}<a href="{{ top.url }}">{{ top.name }}, {{ top.state|stateLabel }}</a> had the most hours cold enough to make snow: {{ top.value }} of 168.{% endif %}{% if w.coldest %} The coldest wet-bulb was {{ w.coldest.value|temp|raw }} at <a href="{{ w.coldest.url }}">{{ w.coldest.name }}, {{ w.coldest.state|stateLabel }}</a> on {{ w.coldest.date|date('l, M j') }}.{% endif %}</p>{% endif %}
+                {% if snowTop or bestRegion %}<p>{% if snowTop %}The most new snow fell at <a href="{{ snowTop.url }}">{{ snowTop.name }}, {{ snowTop.state|stateLabel }}</a>: {{ snowTop.value|snow|raw }} at the base.{% endif %}{% if bestRegion and bestRegion.avgSmHours > 0 %} {{ bestRegion.name }} was the best region for snowmaking, averaging {{ bestRegion.avgSmHours }} hours per resort.{% endif %}</p>{% endif %}
             </div>
 
             <section class="season" aria-labelledby="weekIndexTitle">
@@ -117,7 +117,7 @@ function onStart()
                                 <ol class="top-list">
                                     {% for row in rows %}
                                         <li>
-                                            <span><a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state }}</span>{% if tied and row.coldest is not null %}<span class="top-list__detail">coldest {{ row.coldest|temp|raw }}</span>{% endif %}</span>
+                                            <span><a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span>{% if tied and row.coldest is not null %}<span class="top-list__detail">coldest {{ row.coldest|temp|raw }}</span>{% endif %}</span>
                                             <strong>{% if list.key == 'snow' %}{{ row.value|snow|raw }}{% else %}{{ row.value }} h{% endif %}</strong>
                                         </li>
                                     {% endfor %}
