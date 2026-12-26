@@ -1756,7 +1756,11 @@ html.ios-app { scroll-padding-top: 60px; }
 /* Home: the country bar, your resorts, best on your pass and the lists, a stack apart. */
 .home__top { display: flex; flex-direction: column; gap: var(--stack); }
 .home__top > .country-filter { margin: 0; }
-@media (min-width: 992px) { :root:not([data-country]) .home__top > .country-filter { display: none; } }
+@media (min-width: 992px) {
+    :root:not([data-country]) .home__top > .country-filter { display: none; }
+    /* The note labels the cards under it: 0.75rem below it, as on other pages, not a card gap plus its own margin. */
+    :root[data-country] .home__top > .country-filter { margin: 0 0 calc(0.75rem - var(--stack)); }
+}
 .pass-best__card { display: none; }
 :root[data-pass] .pass-best__card { display: block; }
 :root[data-pass] .pass-best__prompt { display: none; }
