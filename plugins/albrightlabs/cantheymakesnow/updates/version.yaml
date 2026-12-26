@@ -92,3 +92,8 @@ v1.23.0:
     - "Japan: 47 resorts in 11 prefectures, forecast by Open-Meteo, with drive times from Japan's postal areas"
     - seed_japan_resorts.php
     - seed_drive_times_japan.php
+v1.24.0:
+    - "The rest of Japan (237 more resorts in 25 prefectures) and Australia and New Zealand (31 resorts), with drive times"
+    - seed_japan_resorts_2.php
+    - seed_anz_resorts.php
+    - seed_drive_times_more.php

@@ -28,6 +28,12 @@ class OpenMeteoForecast
 
     public bool $degraded = false;
 
+    /**
+     * How old a cached forecast may be before it's fetched again (OpenMeteoBudget sets it per
+     * resort in the hourly refresh; null: keep any saved forecast, however old).
+     */
+    public ?int $maxAge = OpenMeteoBudget::VISITOR_SECONDS;
+
     public function __construct(protected bool $staleOk = true)
     {
     }
@@ -50,14 +56,16 @@ class OpenMeteoForecast
         }
         $key = 'openmeteo:grid:' . md5(json_encode($query));
         $saved = Cache::get($key);
-        if ($saved && now()->timestamp - $saved['at'] < self::CACHE_SECONDS) {
+        if ($saved && ($this->maxAge === null || now()->timestamp - $saved['at'] < $this->maxAge)) {
             return ['ok' => true, 'error' => null, 'data' => $saved['data']];
         }
 
         $json = null;
         try {
             $response = Http::withHeaders(['User-Agent' => NoaaClient::USER_AGENT])->timeout(self::TIMEOUT)->get(self::URL, $query);
-            $this->cost += (float) ($response->header('X-RateLimit-Cost') ?: 1);
+            $cost = (float) ($response->header('X-RateLimit-Cost') ?: 1);
+            $this->cost += $cost;
+            OpenMeteoBudget::add($cost);
             $json = $response->successful() ? $response->json() : null;
         } catch (\Throwable $e) {
             $json = null;
@@ -69,7 +77,7 @@ class OpenMeteoForecast
                 'timeZone' => $json['timezone'] ?? 'UTC',
                 'periods' => self::toPeriods($json),
             ];
-            Cache::put($key, ['at' => now()->timestamp, 'data' => $data], self::CACHE_SECONDS + self::STALE_SECONDS);
+            Cache::put($key, ['at' => now()->timestamp, 'data' => $data], OpenMeteoBudget::KEEP_SECONDS);
             return ['ok' => true, 'error' => null, 'data' => $data];
         }
         $this->degraded = true;

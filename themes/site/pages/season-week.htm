@@ -1,15 +1,16 @@
-url = "/season/week/:week"
+url = "/season/week/:week/:country?"
 layout = "default"
 title = "State of the season"
-description = "State of the season, one page per completed week (SeasonWeek): a plain summary, the daily snowmaking index for the 7 days, regions ranked by snowmaking, and the week's top resorts for snowmaking, great snowmaking and new snow, with links to the weeks before and after. Unknown or unfinished weeks are 404s."
+description = "State of the season, one page per completed week and country (SeasonWeek; North America, or Japan with /japan on the end): a plain summary, the daily snowmaking index for the 7 days, regions ranked by snowmaking, and the week's top resorts for snowmaking, great snowmaking and new snow, with links to the weeks before and after. Unknown or unfinished weeks are 404s."
 meta_title = "State of the Season, Week of {week} | Can They Make Snow?"
-meta_description = "Snowmaking and new snow at US and Canadian ski resorts in the week of {week}: how many could make snow, the best regions and the top resorts, from our hourly forecast log."
+meta_description = "Snowmaking and new snow at {adjective} ski resorts in the week of {week}: how many could make snow, the best {groups} and the top resorts, from our hourly forecast log."
 ==
 <?php
 function onStart()
 {
     $start = (string) $this->param('week');
-    $data = preg_match('/^\d{4}-\d{2}-\d{2}$/', $start) ? \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::data($start) : null;
+    $country = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::countryForPath($this->param('country'));
+    $data = $country && preg_match('/^\d{4}-\d{2}-\d{2}$/', $start) ? \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::data($start, null, $country) : null;
     if (!$data) {
         $this->controller->setStatusCode(404);
         return $this->controller->run('404');
@@ -17,7 +18,10 @@ function onStart()
     $this['w'] = $data;
     $this['canonicalUrl'] = $data['week']['url'];
     $this->page->meta_title = str_replace('{week}', $data['week']['label'], $this->page->meta_title);
-    $this->page->meta_description = str_replace('{week}', $data['week']['label'], $this->page->meta_description);
+    $this->page->meta_description = str_replace(['{week}', '{adjective}', '{groups}'], [$data['week']['label'], $data['adjective'], $data['country'] === 'NA' ? 'regions' : 'prefectures'], $this->page->meta_description);
+    if ($data['country'] !== 'NA') {
+        $this->page->meta_title = str_replace('State of the Season,', 'State of the Season in Japan,', $this->page->meta_title);
+    }
 }
 ?>
 ==
@@ -39,15 +43,15 @@ function onStart()
     <section class="screen__content page-width">
         <div class="wide-page season-page season-week">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ 'season'|page({}, false) }}">Snowmaking season</a> <span aria-hidden="true">›</span> Week by week</nav>
-            <h1 class="page-title">State of the season <span class="season-week__dates">{{ week.label }}</span></h1>
+            <h1 class="page-title">State of the season{{ w.country == 'JP' ? ' in Japan' }} <span class="season-week__dates">{{ week.label }}</span></h1>
             {% set top = w.boards.smHours.rows|first %}
             {% set ties = w.boards.smHours.ties %}
             {% set snowTop = w.boards.snow.rows|first %}
             {% set bestRegion = w.regions|first %}
             <div class="prose season-week__summary">
-                <p>In the week of {{ week.label }}, {{ w.any }} of the {{ w.logged }} US and Canadian ski resorts we log ({{ w.anyPct }}%) could make snow on at least one day{% if w.prevAny is not null %}, {{ w.any > w.prevAny ? 'up from ' ~ w.prevAny : (w.any < w.prevAny ? 'down from ' ~ w.prevAny : 'the same as') }} the week before{% endif %}. {{ w.most }} could make snow on four days or more. On an average day, {{ w.avgPct }}% of resorts could make snow{% if w.prevAvgPct is not null %} ({{ w.prevAvgPct }}% the week before){% endif %}.</p>
+                <p>In the week of {{ week.label }}, {{ w.any }} of the {{ w.logged }} {{ w.adjective }} ski resorts we log ({{ w.anyPct }}%) could make snow on at least one day{% if w.prevAny is not null %}, {{ w.any > w.prevAny ? 'up from ' ~ w.prevAny : (w.any < w.prevAny ? 'down from ' ~ w.prevAny : 'the same as') }} the week before{% endif %}. {{ w.most }} could make snow on four days or more. On an average day, {{ w.avgPct }}% of resorts could make snow{% if w.prevAvgPct is not null %} ({{ w.prevAvgPct }}% the week before){% endif %}.</p>
                 {% if top %}<p>{% if ties > 1 and top.value == 168 %}{{ ties }} resorts were cold enough to make snow every hour of the week.{% elseif ties > 1 %}{{ ties }} resorts tied for the most hours cold enough to make snow: {{ top.value }} of 168.{% else %}<a href="{{ top.url }}">{{ top.name }}, {{ top.state|stateLabel }}</a> had the most hours cold enough to make snow: {{ top.value }} of 168.{% endif %}{% if w.coldest %} The coldest wet-bulb was {{ w.coldest.value|temp|raw }} at <a href="{{ w.coldest.url }}">{{ w.coldest.name }}, {{ w.coldest.state|stateLabel }}</a> on {{ w.coldest.date|date('l, M j') }}.{% endif %}</p>{% endif %}
-                {% if snowTop or bestRegion %}<p>{% if snowTop %}The most new snow fell at <a href="{{ snowTop.url }}">{{ snowTop.name }}, {{ snowTop.state|stateLabel }}</a>: {{ snowTop.value|snow|raw }} at the base.{% endif %}{% if bestRegion and bestRegion.avgSmHours > 0 %} {{ bestRegion.name }} was the best region for snowmaking, averaging {{ bestRegion.avgSmHours }} hours per resort.{% endif %}</p>{% endif %}
+                {% if snowTop or bestRegion %}<p>{% if snowTop %}The most new snow fell at <a href="{{ snowTop.url }}">{{ snowTop.name }}, {{ snowTop.state|stateLabel }}</a>: {{ snowTop.value|snow|raw }} at the base.{% endif %}{% if bestRegion and bestRegion.avgSmHours > 0 %} {{ bestRegion.name }} was the best {{ w.country == 'NA' ? 'region' : 'prefecture' }} for snowmaking, averaging {{ bestRegion.avgSmHours }} hours per resort.{% endif %}</p>{% endif %}
             </div>
 
             <section class="season" aria-labelledby="weekIndexTitle">
@@ -80,10 +84,10 @@ function onStart()
 
             {% if w.regions|length %}
             <section class="season-group" aria-labelledby="weekRegionsTitle">
-                <h2 class="section-title" id="weekRegionsTitle">By region <span>ranked by average snowmaking hours</span></h2>
+                <h2 class="section-title" id="weekRegionsTitle">By {{ w.country == 'NA' ? 'region' : 'prefecture' }} <span>ranked by average snowmaking hours</span></h2>
                 <div class="list-card">
                     <table class="state-table season-week__regions">
-                        <thead><tr><th scope="col">Region</th><th scope="col">Resorts</th><th scope="col">Avg. snowmaking</th><th scope="col">Could make snow</th><th scope="col">Most snowmaking</th></tr></thead>
+                        <thead><tr><th scope="col">{{ w.country == 'NA' ? 'Region' : 'Prefecture' }}</th><th scope="col">Resorts</th><th scope="col">Avg. snowmaking</th><th scope="col">Could make snow</th><th scope="col">Most snowmaking</th></tr></thead>
                         <tbody>
                             {% for r in w.regions %}
                                 <tr>

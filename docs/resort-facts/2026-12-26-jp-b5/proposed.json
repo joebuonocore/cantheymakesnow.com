@@ -1,0 +1,52 @@
+{
+  "made": "2026-12-26",
+  "hours": [
+    {"slug": "amihari-onsen", "weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-26", "to": "2027-03-28"}, "periods": [], "source": "https://qkamura.or.jp/iwate/ski/", "note": "Lift 1 hours; lifts 2 and 3 run 09:00-15:30 and 09:30-15:00."},
+    {"slug": "chateraise-ski-valley-koumi", "weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-23", "to": "2027-03-25"}, "periods": [], "source": "https://koumi.chateraiseski.jp/fee/", "note": "Main quad lift and cable car; some other lifts open at 09:00 or close at 16:00. The page table was partly garbled."},
+    {"slug": "chateraise-ski-valley-nobeyama", "weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-28", "to": "2027-03-28"}, "periods": [], "source": "https://nobeyama.chateraiseski.jp/fee/", "note": "Valley 1 lift, same every day. Only the Valley lift runs from March 23."},
+    {"slug": "hachimantai-tayama", "weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "periods": [], "source": "https://www.city.hachimantai.lg.jp/soshiki/shisho-a/2021.html", "note": "Courses may close for weather or events."},
+    {"slug": "hiraniwa-kogen", "weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "periods": [], "source": "https://hiraniwa.com/resort/ski/", "note": "From the ticket page; morning ticket 09:00-13:00, afternoon 12:00-16:00."},
+    {"slug": "iwate-kogen-snow-park", "weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-12", "to": "2027-03-31"}, "periods": [], "source": "https://iwatekogen.jp/", "note": "Opening, closing and hours may change with snow. Pre-opening on 12-27 with only the gondola and two lifts."},
+    {"slug": "sakae-club", "weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:00"}, "season": null, "periods": [], "source": "https://sakaeclub.jp/", "note": "Same hours weekdays and weekends."},
+    {"slug": "sendai-izumigatake", "weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "09:00", "close": "16:30"}, "season": null, "periods": [], "source": "https://izumigatake.info/", "note": "Second pair lift, from the lift schedule image. The long lift runs 09:00-15:00 weekdays and 09:00-16:00 weekends."},
+    {"slug": "shiramine-alpen-kyogijo", "weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:00", "close": "16:00"}, "season": {"from": "2027-01-03", "to": "2027-03-08"}, "periods": [], "source": "https://shiramine-ss.com/biz_guide.html", "note": "Closed Mondays except Jan 14. Opening may change with snow."},
+    {"slug": "yabuhara-kogen-snow-resort", "weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "periods": [], "source": "https://www.yabuhara-kogen.jp/", "note": "Planned hours from the opening day post; may start later in bad weather."}
+  ],
+  "night": [
+    {"slug": "chateraise-ski-valley-nobeyama", "schedule": [{"days": ["sat"], "close": "18:30"}], "extra": [{"from": "2026-12-29", "to": "2026-12-29", "close": "18:30"}, {"from": "2026-12-30", "to": "2026-12-30", "close": "18:30"}, {"from": "2027-01-10", "to": "2027-01-10", "close": "18:30"}], "season": {"from": "2027-01-02", "to": "2027-03-06"}, "source": "https://nobeyama.chateraiseski.jp/fee/", "note": "Short night sessions (Valley 1 to 18:30). No night skiing on Dec 31 or Jan 1."},
+    {"slug": "iwate-kogen-snow-park", "schedule": [{"days": ["mon","tue","wed","thu","fri","sat","sun"], "close": "21:00"}], "extra": [], "season": {"from": "2026-12-26", "to": "2027-03-07"}, "source": "https://iwatekogen.jp/", "note": "Night slope E4, 17:00-21:00 every day. Changes with snow."},
+    {"slug": "spring-valley-sendai-izumi", "schedule": [{"days": ["sun","mon","tue","wed","thu"], "close": "22:00"}, {"days": ["fri","sat"], "close": "23:00"}], "extra": [], "season": {"from": "2026-12-24", "to": "2027-03-06"}, "source": "https://www.springvalley.co.jp/", "note": "Closing times differ on some days; all-night sessions on 1/16, 2/20 and 3/6 run to 5am. Friday and Saturday 23:00 as the page states."}
+  ],
+  "noNight": [],
+  "seasons": [
+    {"slug": "amihari-onsen", "opens": "2026-12-26", "closes": "2027-03-28", "source": "https://qkamura.or.jp/iwate/ski/", "note": "Opening moved from 12-19 for lack of snow."},
+    {"slug": "asahi-prime", "opens": "2026-12-26", "closes": null, "source": "https://asahivalley.jp/", "note": "Opening confirmed in the 12-22 notice."},
+    {"slug": "chateraise-ski-valley-koumi", "opens": "2026-12-23", "closes": "2027-03-25", "source": "https://koumi.chateraiseski.jp/fee/", "note": "Opening day from the home page; the fee page still shows the old 12-19 start."},
+    {"slug": "chateraise-ski-valley-nobeyama", "opens": "2026-12-28", "closes": "2027-03-28", "source": "https://nobeyama.chateraiseski.jp/fee/", "note": "Opening 12-28 planned, from the home page; the fee page shows an older 12-19."},
+    {"slug": "hachimantai-resort-panorama", "opens": "2026-12-27", "closes": null, "source": "https://www.hachimantai.co.jp/", "note": "Postponed from 12-19; may move again."},
+    {"slug": "hachimantai-resort-shimokura", "opens": "2026-12-27", "closes": null, "source": "https://www.hachimantai.co.jp/", "note": "Postponed from 12-19; may move again."},
+    {"slug": "iwate-kogen-snow-park", "opens": "2026-12-12", "closes": "2027-03-31", "source": "https://iwatekogen.jp/", "note": "Regular season; partial pre-opening 12-27."},
+    {"slug": "okunakayama-kogen", "opens": "2026-12-27", "closes": null, "source": "https://www.okunakayamakogen.jp/", "note": "From the 12-26 opening notice headline."},
+    {"slug": "romance-no-kamisama-snow-resort", "opens": "2026-12-27", "closes": "2027-04-04", "source": "https://kijimadaira-ski.com/", "note": "Banner says 12-12 to 4-4; a 12-26 news item says it opens 12-27."},
+    {"slug": "sakae-club", "opens": "2026-12-27", "closes": null, "source": "https://sakaeclub.jp/", "note": "Some courses open 12-27, others in stages."},
+    {"slug": "shiramine-alpen-kyogijo", "opens": "2027-01-03", "closes": "2027-03-08", "source": "https://shiramine-ss.com/biz_guide.html", "note": "Opening may change with snow."},
+    {"slug": "yabuhara-kogen-snow-resort", "opens": "2026-12-25", "closes": null, "source": "https://www.yabuhara-kogen.jp/", "note": "Opening announcement on the resort's post."}
+  ],
+  "unknown": [
+    {"slug": "echo-valley", "reason": "home page has no hours, night or season dates; not found"},
+    {"slug": "hakusan-ichirino-onsen", "reason": "not yet open; no dates, hours or night skiing on the page (https://sam-hakusan.com/sam-snow/ichirino/)"},
+    {"slug": "hakusan-seymour", "reason": "opening postponed for lack of snow, no new date; half-day ticket times only (https://sam-hakusan.com/seymour/lift/)"},
+    {"slug": "iizuna-resort", "reason": "opening postponed from 12-24 with no new date; night skiing 18:00-22:00 exists but days are in a calendar image (https://iizunaresort.com/)"},
+    {"slug": "kanazawa-municipal-iozan", "reason": "opening postponed on 12-25, new date not visible (https://www.kanazawa-sports.jp/sisetu/ski/ski.htm)"},
+    {"slug": "matsurube-snowland", "reason": "page text garbled; nothing reliable found"},
+    {"slug": "miyagi-zao-eboshi-resort", "reason": "calendar unclear; night tickets from 16:00 but nights and closing time not stated (https://www.eboshi.co.jp/winter/lift/)"},
+    {"slug": "miyagi-zao-shiroishi", "reason": "opening undetermined for lack of snow; 09:00-16:00 only from an Instagram post (https://www.nposki.com/)"},
+    {"slug": "namari-onsen", "reason": "closed for now for lack of snow, no dates; hours on a separate page not read (https://www.city.hanamaki.iwate.jp/ski/)"},
+    {"slug": "onikoube", "reason": "opening postponed 12-17, no date or hours found (https://www.onikoube.com/snow/lift/)"},
+    {"slug": "spring-valley-sendai-izumi", "reason": "season dates and daytime lift hours not stated (night recorded separately)"},
+    {"slug": "tangram-ski-circus", "reason": "only 12-27 lifts listed; no regular hours, night or season dates (https://www.tangram.jp/)"},
+    {"slug": "x-jam-takaifuji", "reason": "opening postponed again, no date; hours not found (https://x-jam.jp/)"},
+    {"slug": "yomase-onsen", "reason": "opening postponed again, no date; hours not found (https://x-jam.jp/)"},
+    {"slug": "zao-sumikawa", "reason": "only a daily status board (09:00-16:00 lift 1); no regular hours or season dates (http://www.zao-sumikawa.jp/)"}
+  ]
+}

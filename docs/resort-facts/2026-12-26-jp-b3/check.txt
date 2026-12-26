@@ -1,0 +1,36 @@
+new      hours    dogoyama-kogen  {"weekday": {"open": "08:15", "close": "16:45"}, "weekend": null, "season": {"from": "2026-12-25", "to": "2027-03-07"}, "source": "https://www.dogoyamakogen.com
+new      hours    fujiwara-snow-spa-resort  {"weekday": {"open": "08:30", "close": "16:45"}, "weekend": null, "season": null, "source": "https://fujiwaraski.com/charge/", "note": "One set of lift hours, n
+new      hours    greenpia-onuma  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.gp-onuma.com/ski/ski_lift/", "note": "Lift 1 (Rainbow) 
+new      hours    hakodate-nanae-snowpark  {"weekday": {"open": "09:00", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-12", "to": "2027-03-31"}, "source": "https://hakodate-nanae.jp/", 
+new      hours    hodaigi-mountain-resort  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://hodaigi.jp/lift-price/", "note": "From a search result on t
+new      hours    hokkaido-pippu  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.town.pippu.hokkaido.jp/ski/top.html", "note": "Daytime 
+new      hours    kamoidake-kokusai  {"weekday": {"open": "09:00", "close": "15:30"}, "weekend": null, "season": null, "source": "https://kamoidake.co.jp/", "note": "One set of hours for every day.
+new      hours    karuizawa-prince-hotel  {"weekday": {"open": "08:00", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-31"}, "source": "https://www.princehotels.co.j
+new      hours    kazawa-snow-area  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:00", "close": "16:00"}, "season": null, "source": "http://www.kazawa.com/snow/eigyou.ht
+new      hours    nayoro-piyashiri  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.nayoro.co.jp/piyashiri/", "note": "Posted hours for the
+new      hours    sanlaiva  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-12", "to": "2027-03-22"}, "source": "https://www.sanlaiva.com/", "
+new      hours    utopia-saioto  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": {"open": "08:00", "close": "17:00"}, "season": null, "source": "https://www.saioto.co.jp/price/", "n
+new      hours    windsor-snow-village  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.windsor-hotels.co.jp/ja/2026winterseason/", "note": "Sk
+new      hours    yawata-highland-191-resort  {"weekday": {"open": "08:00", "close": "17:00"}, "weekend": {"open": "07:30", "close": "17:00"}, "season": null, "source": "https://yawata191.com/", "note": "We
+new      hours    yunomaru  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://yunomaru.co.jp/", "note": "One set of hours.", "checked": "
+new      night    greenpia-onuma  {"schedule": [{"days": ["sat", "sun"], "close": "20:45"}], "extra": [], "season": null, "source": "https://www.gp-onuma.com/ski/ski_lift/", "note": "Lift 1 only
+new      night    hakodate-nanae-snowpark  {"schedule": [{"days": ["fri", "sat", "sun"], "close": "21:00"}], "extra": [], "season": {"from": "2027-01-02", "to": "2027-02-28"}, "source": "https://hakodate
+new      night    megahira  {"schedule": [{"days": ["sat"], "close": "21:00"}], "extra": [], "season": {"from": "2027-01-16", "to": "2027-02-13"}, "source": "https://www.megahira.co.jp/", 
+new      noNight  fujiwara-snow-spa-resort
+new      season   canmore-ski-village  {"opens": "2026-12-19", "closes": null, "source": "https://www.canmore-ski.jp/", "note": "'12.19 OPEN' notice dated 12-17. Closing day not stated.", "checked": 
+new      season   dogoyama-kogen  {"opens": "2026-12-25", "closes": "2027-03-07", "source": "https://www.dogoyamakogen.com/", "note": "Planned; opening depends on snow.", "checked": "2026-12-26"
+new      season   fujiwara-snow-spa-resort  {"opens": "2026-12-27", "closes": null, "source": "https://fujiwaraski.com/", "note": "Notice dated 12-26: opening decided for 12-27 (earlier postponed).", "che
+new      season   hakodate-nanae-snowpark  {"opens": "2026-12-12", "closes": "2027-03-31", "source": "https://hakodate-nanae.jp/", "note": "Season period on the site; may change with snow.", "checked": "
+new      season   kamoidake-kokusai  {"opens": "2026-12-20", "closes": null, "source": "https://kamoidake.co.jp/", "note": "'12/20 opening confirmed'. Closing day not stated.", "checked": "2026-12-
+new      season   karuizawa-prince-hotel  {"opens": "2026-10-31", "closes": "2027-03-31", "source": "https://www.princehotels.co.jp/ski/karuizawa/winter/lift/", "note": "Early skiing from 10-31, main se
+new      season   kenmin-no-mori  {"opens": "2026-12-27", "closes": null, "source": "https://hiroshima-kenmori.com/archives/2262", "note": "Post dated 12-26: opens tomorrow, 12-27.", "checked": 
+new      season   megahira  {"opens": "2026-12-18", "closes": null, "source": "https://www.megahira.co.jp/", "note": "'12/18 OPEN'. Closed Tuesdays. Closing day not stated.", "checked": "2
+new      season   mizuho-highland  {"opens": "2026-12-27", "closes": null, "source": "https://www.mizuhohighland.com/", "note": "From a news headline dated 12-26 ('12月27日(日)OPENについて'); body not s
+new      season   mount-racey  {"opens": "2026-12-05", "closes": "2027-03-28", "source": "https://yubari-resort.co.jp/", "note": "Season period in the site header.", "checked": "2026-12-26"}
+new      season   sanlaiva  {"opens": "2026-12-12", "closes": "2027-03-22", "source": "https://www.sanlaiva.com/", "note": "Both planned (予定).", "checked": "2026-12-26"}
+new      season   santa-present-park  {"opens": "2026-12-23", "closes": null, "source": "https://www.asahikawasantapresentpark.com/", "note": "Opens 12-23 at 15:00 (center lift first). Closing day n
+new      season   sapporo-bankei  {"opens": "2026-12-11", "closes": null, "source": "https://www.bankei.co.jp/", "note": "Opened 12-11 with the center lift only. Closing day not stated.", "check
+new      season   snow-cruise-onze  {"opens": "2026-12-18", "closes": "2027-03-28", "source": "https://onze.jp/", "note": "'2026-12-18 to 2027-03-28 (planned)'.", "checked": "2026-12-26"}
+new      season   utopia-saioto  {"opens": "2026-12-18", "closes": null, "source": "https://www.saioto.co.jp/", "note": "'2026.12.18 OPEN'. Price page says season runs to mid-March, no day give
+new      season   yawata-highland-191-resort  {"opens": "2026-12-19", "closes": null, "source": "https://yawata191.com/", "note": "Opens 12-19 at 8:00. Closing day not stated.", "checked": "2026-12-26"}
+35 changes, 0 skipped, 29 unknown.

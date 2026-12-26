@@ -4,7 +4,7 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
 {# The country switch: rows carry data-cc; the empty note comes per country (data-scope). #}
 {% set caCodes = Locations.countryCodes('CA') %}
 {% set ccs = board.rows|map(r => r.state|cc) %}
-{% set counts = {us: ccs|filter(c => c == 'us')|length, ca: ccs|filter(c => c == 'ca')|length, jp: ccs|filter(c => c == 'jp')|length} %}
+{% set counts = {us: ccs|filter(c => c == 'us')|length, ca: ccs|filter(c => c == 'ca')|length, jp: ccs|filter(c => c == 'jp')|length, anz: ccs|filter(c => c in ['au', 'nz'])|length} %}
 {% set counts = counts|merge({both: counts.us + counts.ca}) %}
 {% partial 'pass-best' %}
 <section class="snow-board" aria-label="Resorts ranked by snowmaking hours">
@@ -25,7 +25,7 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
             {% endfor %}
         </ol>
     {% endif %}
-    {% for scope in [{key: 'both', adj: 'North American '}, {key: 'us', adj: 'US '}, {key: 'ca', adj: 'Canadian '}, {key: 'jp', adj: 'Japanese '}] %}
+    {% for scope in [{key: 'both', adj: 'North American '}, {key: 'us', adj: 'US '}, {key: 'ca', adj: 'Canadian '}, {key: 'jp', adj: 'Japanese '}, {key: 'anz', adj: 'Australian and NZ '}] %}
         {% if not counts[scope.key] %}
             <p class="snow-board__empty" data-scope="{{ scope.key }}">No {{ scope.adj }}resort is forecast to be cold enough to make snow in the next 48 hours. <a href="{{ 'snow-forecast'|page }}">See where it's snowing</a>.</p>
         {% endif %}

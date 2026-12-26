@@ -52,7 +52,7 @@ class Sitemap
     {
         $paths = array_merge(...array_map('array_keys', array_values(self::PAGES)));
         return array_merge(self::absolute([...$paths, '/resorts']), self::passUrls(), self::regionUrls(), self::stateUrls(), self::resortUrls(),
-            LostSkiAreas::stateUrls(), LostSkiAreas::pageUrls(), array_column(SeasonWeek::weeks(), 'url'));
+            LostSkiAreas::stateUrls(), LostSkiAreas::pageUrls(), array_column(SeasonWeek::allWeeks(), 'url'));
     }
 
     /**
@@ -62,8 +62,13 @@ class Sitemap
     public static function forecastUrls(): array
     {
         // A new week's State of the season page, for the two days after it's complete.
-        $latest = SeasonWeek::latest();
-        $newWeek = $latest && \Carbon\Carbon::parse($latest['end'])->addDays(3)->gte(\Carbon\Carbon::now('America/New_York')->startOfDay()) ? [$latest['url']] : [];
+        $newWeek = [];
+        foreach (array_keys(SeasonWeek::COUNTRIES) as $country) {
+            $latest = SeasonWeek::latest(null, $country);
+            if ($latest && \Carbon\Carbon::parse($latest['end'])->addDays(3)->gte(\Carbon\Carbon::now('America/New_York')->startOfDay())) {
+                $newWeek[] = $latest['url'];
+            }
+        }
         return array_merge(self::absolute(self::FORECAST_PATHS), self::regionUrls(), self::stateUrls(), self::resortUrls(), $newWeek);
     }
 
@@ -123,7 +128,7 @@ class Sitemap
             }
         }
         // A week's page is final the morning after it ends (the overnight rollup).
-        foreach (SeasonWeek::weeks() as $week) {
+        foreach (SeasonWeek::allWeeks() as $week) {
             $dates[$week['url']] = \Carbon\Carbon::parse($week['end'], 'America/New_York')->addDay()->setTime(6, 0);
         }
         return $dates;

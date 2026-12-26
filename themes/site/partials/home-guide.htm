@@ -1,7 +1,7 @@
 description = "Home page sections: the resorts with the most new snow and snowmaking beside the map, popular resorts with their live answer, and a plain-language explainer. Expects smBoard and the Locations component."
 ==
 {# The country switch: each list in a version per choice (data-scope), so every view gets a full top 5. #}
-{% set scopes = [{key: 'both', codes: Locations.countryCodes('NA'), what: 'resorts', adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US resorts', adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian resorts', adj: 'Canadian'}, {key: 'jp', codes: Locations.countryCodes('JP'), what: 'Japanese resorts', adj: 'Japanese'}] %}
+{% set scopes = [{key: 'both', codes: Locations.countryCodes('NA'), what: 'resorts', adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US resorts', adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian resorts', adj: 'Canadian'}, {key: 'jp', codes: Locations.countryCodes('JP'), what: 'Japanese resorts', adj: 'Japanese'}, {key: 'anz', codes: Locations.countryCodes('ANZ'), what: 'resorts in Australia and New Zealand', adj: 'Australian and NZ'}] %}
 <div class="home">
     {# The country bar and the lists share one grid cell, so the bar sits close above them, not a section gap away. #}
     <div class="home__top">

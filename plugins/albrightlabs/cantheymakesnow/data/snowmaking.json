@@ -163,6 +163,14 @@
                 "https://en.wikipedia.org/wiki/Belleayre_Mountain"
             ]
         },
+        "ben-lomond": {
+            "guns": 4,
+            "note": "Four TechnoAlpin guns, bought for 2023.",
+            "asOf": "2023",
+            "sources": [
+                "https://snowstash.com/news/2023/04/ben-lomond-invests-winter-expansions"
+            ]
+        },
         "berkshire-east": {
             "coveragePct": 100,
             "coverageOf": "trails",
@@ -461,6 +469,20 @@
                 "https://www.coloradoski.com/resorts/copper-mountain/"
             ]
         },
+        "coronet-peak": {
+            "guns": 232,
+            "note": "229 fixed and 3 portable guns, plus an all-weather Snow Factory from 2026.",
+            "asOf": "2026",
+            "sources": [
+                "https://www.nzski.com/media/6801/2026-winter-media-kit-coronet-peak.pdf"
+            ]
+        },
+        "craigieburn-valley": {
+            "none": true,
+            "sources": [
+                "https://www.wikiwand.com/en/Craigieburn_Valley"
+            ]
+        },
         "cranmore-mountain": {
             "coveragePct": 100,
             "note": "Over 500 energy-efficient snow guns added since 2010",
@@ -596,6 +618,16 @@
                 "https://threeriversparks.org/blog/snowmaking-supporting-winter-activities-unreliable-weather"
             ]
         },
+        "falls-creek": {
+            "acres": 272,
+            "guns": 200,
+            "note": "Snowmaking covers about 110 ha.",
+            "asOf": "2025",
+            "sources": [
+                "https://www.skifalls.com.au/whats-on/latest-news/snowmaking-at-falls-creek-behind-the-scenes-of-winter",
+                "https://www.alpineresorts.vic.gov.au/__data/assets/pdf_file/0034/782782/integrated-water-management-plan-for-falls-creek-alpine-resort.pdf"
+            ]
+        },
         "fernie-alpine-resort": {
             "coveragePct": 5,
             "note": "Snowmaking mainly on the lower mountain",
@@ -677,6 +709,14 @@
             "sources": [
                 "https://www.gunstock.com/about-us/resort-stats/",
                 "https://www.nhpr.org/nh-news/2025-10-20/to-keep-skiing-nh-through-droughts-warmer-winters-we-may-have-to-rethink-ski-season"
+            ]
+        },
+        "hakuba-goryu": {
+            "guns": 2,
+            "note": "Two machines on the base-area Toomi slope from 2026-27, the first in Hakuba Village.",
+            "asOf": "2026",
+            "sources": [
+                "https://www.haveagood-holiday.com/en/articles/hakuba-village-five-ski-resorts-2026-27-winter-opening"
             ]
         },
         "hatley-pointe": {
@@ -769,6 +809,15 @@
                 "https://news.vailresorts.com/Hunter-Mountain-Winter-Tip-Sheet-2026",
                 "https://en.wikipedia.org/wiki/Hunter_Mountain_(ski_area)",
                 "https://vedderresearchlibrary.org/gc-historians-blog/2020/5/29/the-origin-of-mountain-air"
+            ]
+        },
+        "hunter-mountain-shiobara": {
+            "guns": 57,
+            "note": "24 new automatic guns joined 33 in 2024, to open the 3 km top-to-bottom run sooner.",
+            "asOf": "2024",
+            "sources": [
+                "https://tokyu-rs.co.jp/wp/wp-content/uploads/2024/10/20241009【ハンター】人工降雪機大型追加導入.pdf",
+                "https://sp.jorudan.co.jp/ski/news/jrd_241128_2/"
             ]
         },
         "hurricane-ridge": {
@@ -1221,6 +1270,17 @@
                 "https://www.mtbrighton.com/explore-the-resort/about-the-resort/about-mt-brighton.aspx"
             ]
         },
+        "mt-buller": {
+            "coveragePct": 20,
+            "coverageOf": "terrain",
+            "acres": 138,
+            "water": "Two reservoirs (Baldy dam 70 ML, Boggy Creek 100 ML), filled from Boggy Creek",
+            "note": "About 56 ha, a fifth of the skiable terrain, plus five Snow Factories.",
+            "asOf": "2025",
+            "sources": [
+                "https://mtbuller.com.au/snow-weather/snowmaking"
+            ]
+        },
         "mt-holiday": {
             "guns": 22,
             "water": "Retention pond on the property",
@@ -1237,6 +1297,22 @@
             "sources": [
                 "https://www.klcc.org/2016-01-05/how-northwest-ski-resorts-are-adapting-to-climate-change",
                 "https://en.wikipedia.org/wiki/Mount_Hood_Skibowl"
+            ]
+        },
+        "mt-hotham": {
+            "acres": 94,
+            "guns": 112,
+            "asOf": "2025",
+            "sources": [
+                "https://www.mthotham.com.au/discover/explore/mountain-info"
+            ]
+        },
+        "mt-hutt": {
+            "acres": 69,
+            "note": "28 ha of trails covered; 15 new guns for 2026.",
+            "asOf": "2026",
+            "sources": [
+                "https://www.nzski.com/media/6802/2026-winter-media-kit-mt-hutt.pdf"
             ]
         },
         "mt-norquay": {
@@ -1303,6 +1379,13 @@
             "coveragePct": 40,
             "sources": [
                 "https://oakmountainski.com/media-kit"
+            ]
+        },
+        "ohau": {
+            "guns": 30,
+            "note": "30 TechnoAlpin guns: 23 lances and 7 fan guns.",
+            "sources": [
+                "https://www.ohau.co.nz/ohau-snow-fields"
             ]
         },
         "okemo-mountain-resort": {
@@ -1392,6 +1475,14 @@
             "water": "On-site lake, fed through a pump house",
             "sources": [
                 "https://perfectnorth.com/snowmaking-and-grooming/"
+            ]
+        },
+        "perisher": {
+            "acres": 136,
+            "guns": 286,
+            "asOf": "2026",
+            "sources": [
+                "https://www.perisher.com.au/resort-info/mountain-operations/resort-stats"
             ]
         },
         "pico-mountain": {
@@ -1517,6 +1608,13 @@
             "coverageOf": "terrain",
             "sources": [
                 "https://searchmont.com/about/"
+            ]
+        },
+        "selwyn": {
+            "guns": 14,
+            "note": "14 fan guns, put in during the rebuild.",
+            "sources": [
+                "https://www.technoalpin.com/en/success-stories/mt-selwyn/"
             ]
         },
         "seven-springs": {
@@ -1933,6 +2031,13 @@
                 "https://www.highlandsharborsprings.com/media-room/press-release-overview/new-lift-and-enhanced-resort-offerings-for-winter-2024-25"
             ]
         },
+        "the-remarkables": {
+            "guns": 158,
+            "asOf": "2025",
+            "sources": [
+                "https://www.nzski.com/media/6222/002271-nzski-2025-winter-media-kit-refresh-the-remarkables.pdf"
+            ]
+        },
         "the-summit-at-snoqualmie": {
             "water": "Bought from the local utility district (no water rights)",
             "note": "Nine tower fan guns on Big Bill at Summit West, 2025-26",
@@ -1940,6 +2045,13 @@
             "sources": [
                 "https://www.summitatsnoqualmie.com/summit/west-snowmaking-project",
                 "https://www.hcn.org/articles/recreation-ski-resorts-prepare-for-warmer-northwest-winters/"
+            ]
+        },
+        "thredbo": {
+            "guns": 337,
+            "asOf": "2025",
+            "sources": [
+                "https://www.thredbo.com.au/blog/2025/lets-hear-it-for-the-snowmakers"
             ]
         },
         "thunder-ridge": {
@@ -1987,6 +2099,15 @@
             "sources": [
                 "https://trollhaugen.com/history/",
                 "https://en.wikipedia.org/wiki/Trollhaugen"
+            ]
+        },
+        "tsugaike-kogen": {
+            "guns": 92,
+            "note": "18 new machines for 2026-27 joined 74; snowmaking runs over a continuous 4 km route.",
+            "asOf": "2026",
+            "sources": [
+                "https://www.haveagood-holiday.com/en/articles/tsugaike-mountain-resort-winter-2026-27-opening",
+                "https://www.yamakei-online.com/journal/detail.php?id=8221"
             ]
         },
         "tussey-mountain": {

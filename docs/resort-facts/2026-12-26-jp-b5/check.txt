@@ -1,0 +1,26 @@
+new      hours    amihari-onsen  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-26", "to": "2027-03-28"}, "source": "https://qkamura.or.jp/iwate/s
+new      hours    chateraise-ski-valley-koumi  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-23", "to": "2027-03-25"}, "source": "https://koumi.chateraiseski.j
+new      hours    chateraise-ski-valley-nobeyama  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-28", "to": "2027-03-28"}, "source": "https://nobeyama.chateraisesk
+new      hours    hachimantai-tayama  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.city.hachimantai.lg.jp/soshiki/shisho-a/2021.html", "no
+new      hours    hiraniwa-kogen  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://hiraniwa.com/resort/ski/", "note": "From the ticket page; m
+new      hours    iwate-kogen-snow-park  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-12", "to": "2027-03-31"}, "source": "https://iwatekogen.jp/", "not
+new      hours    sakae-club  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://sakaeclub.jp/", "note": "Same hours weekdays and weekends."
+new      hours    sendai-izumigatake  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "09:00", "close": "16:30"}, "season": null, "source": "https://izumigatake.info/", "note": 
+new      hours    shiramine-alpen-kyogijo  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:00", "close": "16:00"}, "season": {"from": "2027-01-03", "to": "2027-03-08"}, "source":
+new      hours    yabuhara-kogen-snow-resort  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.yabuhara-kogen.jp/", "note": "Planned hours from the op
+new      night    chateraise-ski-valley-nobeyama  {"schedule": [{"days": ["sat"], "close": "18:30"}], "extra": [{"from": "2026-12-29", "to": "2026-12-29", "close": "18:30"}, {"from": "2026-12-30", "to": "2026-1
+new      night    iwate-kogen-snow-park  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}], "extra": [], "season": {"from": "2026-12-26", "to": "2027-03-07"},
+new      night    spring-valley-sendai-izumi  {"schedule": [{"days": ["sun", "mon", "tue", "wed", "thu"], "close": "22:00"}, {"days": ["fri", "sat"], "close": "23:00"}], "extra": [], "season": {"from": "202
+new      season   amihari-onsen  {"opens": "2026-12-26", "closes": "2027-03-28", "source": "https://qkamura.or.jp/iwate/ski/", "note": "Opening moved from 12-19 for lack of snow.", "checked": "
+new      season   asahi-prime  {"opens": "2026-12-26", "closes": null, "source": "https://asahivalley.jp/", "note": "Opening confirmed in the 12-22 notice.", "checked": "2026-12-26"}
+new      season   chateraise-ski-valley-koumi  {"opens": "2026-12-23", "closes": "2027-03-25", "source": "https://koumi.chateraiseski.jp/fee/", "note": "Opening day from the home page; the fee page still sho
+new      season   chateraise-ski-valley-nobeyama  {"opens": "2026-12-28", "closes": "2027-03-28", "source": "https://nobeyama.chateraiseski.jp/fee/", "note": "Opening 12-28 planned, from the home page; the fee 
+new      season   hachimantai-resort-panorama  {"opens": "2026-12-27", "closes": null, "source": "https://www.hachimantai.co.jp/", "note": "Postponed from 12-19; may move again.", "checked": "2026-12-26"}
+new      season   hachimantai-resort-shimokura  {"opens": "2026-12-27", "closes": null, "source": "https://www.hachimantai.co.jp/", "note": "Postponed from 12-19; may move again.", "checked": "2026-12-26"}
+new      season   iwate-kogen-snow-park  {"opens": "2026-12-12", "closes": "2027-03-31", "source": "https://iwatekogen.jp/", "note": "Regular season; partial pre-opening 12-27.", "checked": "2026-12-26
+new      season   okunakayama-kogen  {"opens": "2026-12-27", "closes": null, "source": "https://www.okunakayamakogen.jp/", "note": "From the 12-26 opening notice headline.", "checked": "2026-12-26"
+new      season   romance-no-kamisama-snow-resort  {"opens": "2026-12-27", "closes": "2027-04-04", "source": "https://kijimadaira-ski.com/", "note": "Banner says 12-12 to 4-4; a 12-26 news item says it opens 12-
+new      season   sakae-club  {"opens": "2026-12-27", "closes": null, "source": "https://sakaeclub.jp/", "note": "Some courses open 12-27, others in stages.", "checked": "2026-12-26"}
+new      season   shiramine-alpen-kyogijo  {"opens": "2027-01-03", "closes": "2027-03-08", "source": "https://shiramine-ss.com/biz_guide.html", "note": "Opening may change with snow.", "checked": "2026-1
+new      season   yabuhara-kogen-snow-resort  {"opens": "2026-12-25", "closes": null, "source": "https://www.yabuhara-kogen.jp/", "note": "Opening announcement on the resort's post.", "checked": "2026-12-26
+25 changes, 0 skipped, 15 unknown.

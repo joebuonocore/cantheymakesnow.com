@@ -1,0 +1,515 @@
+{
+    "made": "2026-12-26",
+    "resorts": [
+        {
+            "slug": "asari",
+            "name": "Asari",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://asari-ski.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "banshu-tokura",
+            "name": "Banshu Tokura",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://banshu-tokura.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "chikusa-kogen",
+            "name": "Chikusa Kogen",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.chikusakogen.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "daisetsuzan-sounkyo-kurodake",
+            "name": "Daisetsuzan Sounkyo Kurodake",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.rinyu.co.jp/kurodake/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hachi-kita",
+            "name": "Hachi Kita",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.hachi-hachikita.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hachi-kogen",
+            "name": "Hachi Kogen",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.hachi-hachikita.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "haginoyama-shimin",
+            "name": "Haginoyama Shimin",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.haginoyama.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hidaka-kokusai",
+            "name": "Hidaka Kokusai",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.town.hidaka.hokkaido.jp/site/ski/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hokkaido-greenland-white-park",
+            "name": "Hokkaido Greenland White Park",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.h-greenland.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hyounosen-kokusai",
+            "name": "Hyounosen Kokusai",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.hyounosen.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hyperbowl-tohachi",
+            "name": "Hyperbowl Tohachi",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.tohachi.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "ishikari-heigen",
+            "name": "Ishikari Heigen",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.ishikari-heigen-ski.net/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kitanaganuma",
+            "name": "Kitanaganuma",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://ski-kitanaganuma.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kokusetsu-akankohan",
+            "name": "Kokusetsu Akankohan",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://akan-ski.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "manba",
+            "name": "Manba",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.manba-ski.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mashike-shokanbetsudake",
+            "name": "Mashike Shokanbetsudake",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.town.mashike.hokkaido.jp/menu/kanko/ski/syoski.html",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "minami-furano",
+            "name": "Minami Furano",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mineyama-kogen-resort-white-peak",
+            "name": "Mineyama Kogen Resort White Peak",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://mineyama-kogen-resort.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mombetsu-oyama",
+            "name": "Mombetsu Oyama",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://mombetsu.jp/sisetu/sports/monbetu_2.html",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "ojiro",
+            "name": "Ojiro",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.ojiro.or.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "ookuradake-kogen",
+            "name": "Ookuradake Kogen",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://komatsu-ccf.com/sports/ookuradake_kogen_ski_resort/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "otaru-tenguyama",
+            "name": "Otaru Tenguyama",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://tenguyama.ckk.chuo-bus.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sapporo-moiwa-snow-square",
+            "name": "Sapporo Moiwa Snow Square",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.sapporo-moiwa.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "shibetsu-hinata",
+            "name": "Shibetsu Hinata",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "shibetsu-kanayama",
+            "name": "Shibetsu Kanayama",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.shibetsutown.jp/administration/?content=261",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sky-valley",
+            "name": "Sky Valley",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://skyvalley.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "tajima-farm-park",
+            "name": "Tajima Farm Park",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.bokujyo.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "up-kannabe",
+            "name": "Up Kannabe",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.kannabe.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "wakasugi-kogen-oya",
+            "name": "Wakasugi Kogen Oya",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://ooyaski.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "wassamu-higashiyama",
+            "name": "Wassamu Higashiyama",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.town.wassamu.hokkaido.jp/school-board/sports-promotion/facilities/ski-resort/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        }
+    ]
+}

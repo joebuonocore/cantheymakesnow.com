@@ -24,15 +24,16 @@ class Rollup extends Command
     public function handle()
     {
         $now = Carbon::now('UTC');
-        $start = SeasonHistory::seasonStart($now);
         $withDays = DB::table(SeasonHistory::DAYS_TABLE)->distinct()->pluck('resort_id')->flip();
-        $resorts = Resort::isEnabled()->get(['id', 'slug', 'time_zone']);
+        $resorts = Resort::isEnabled()->get(['id', 'slug', 'state', 'time_zone']);
         $done = 0;
         $errors = 0;
 
         foreach ($resorts as $resort) {
             try {
                 $timeZone = $resort->time_zone ?: 'America/New_York';
+                // Each hemisphere's own season (Australia and New Zealand from April 1).
+                $start = SeasonHistory::seasonStart($now, \AlbrightLabs\CanTheyMakeSnow\Classes\Hemisphere::southern($resort->state));
                 $rows = DB::table(SeasonHistory::TABLE)
                     ->where('resort_id', $resort->id)
                     ->whereBetween('hour', [$start, $now])

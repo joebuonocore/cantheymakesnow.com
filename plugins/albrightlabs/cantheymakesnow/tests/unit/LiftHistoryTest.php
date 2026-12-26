@@ -25,7 +25,8 @@ class LiftHistoryTest extends PluginTestCase
         $seeds = $this->seeds();
         foreach ($data['resorts'] as $slug => $h) {
             $this->assertArrayHasKey($slug, $seeds, "{$slug} is one of our resorts");
-            $this->assertMatchesRegularExpression('#^https://en\.wikipedia\.org/#', $h['source'] ?? '', "{$slug}: links its article");
+            // English Wikipedia, or Japanese Wikipedia for Japanese resorts.
+            $this->assertMatchesRegularExpression('#^https://(en|ja)\.wikipedia\.org/#', $h['source'] ?? '', "{$slug}: links its article");
             $this->assertGreaterThanOrEqual(LiftHistory::MIN_LIFTS, count($h['lifts'] ?? []), "{$slug}: enough lifts");
             foreach ($h['lifts'] as $l) {
                 $this->assertNotEmpty($l['name'] ?? null, $slug);

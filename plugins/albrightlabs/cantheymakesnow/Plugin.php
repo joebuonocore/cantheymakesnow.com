@@ -182,7 +182,7 @@ class Plugin extends PluginBase
                 'lostSkiAreasUrl' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::stateUrlIfAny((string) $code),
                 'lostSkiAreaPages' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::statePages((string) $code),
                 // State of the season: every completed week, newest first (/season).
-                'seasonWeeks' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::weeks(),
+                'seasonWeeks' => fn ($country = 'NA') => \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::weeks(null, (string) $country),
             ],
             'filters' => [
                 // A resort's state shown beside its name: "VT", "BC", or a prefecture's name ("Hokkaido").

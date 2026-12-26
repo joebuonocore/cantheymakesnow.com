@@ -10,16 +10,28 @@ use Carbon\Carbon;
  * lift lines are likely, never a change to the rating. Japan has its own: the New Year
  * holidays, the Coming of Age Day and Vernal Equinox long weekends, National Foundation Day,
  * the Emperor's Birthday, and Lunar New Year week (busy with visitors from across Asia).
+ * Australia and New Zealand: the King's Birthday weekend, Matariki and school holidays.
  */
 class Holidays
 {
     const CANADA = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'];
-    /** Our Japanese prefecture codes (Resort::PREFECTURE_NAMES). */
-    const JAPAN = ['HK', 'AO', 'IW', 'AT', 'YG', 'MG', 'FS', 'NI', 'NA', 'GM', 'TG', 'GF', 'TY'];
     /** Lunar New Year's day; the week around it is busy at Japan's big resorts. */
     const LUNAR_NEW_YEAR = ['2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03', '2031-01-23'];
     /** Japan's Vernal Equinox Day. */
     const VERNAL_EQUINOX = ['2027-03-21', '2028-03-20', '2029-03-20', '2030-03-20', '2031-03-21'];
+    /**
+     * School holidays during the southern ski season (winter and spring breaks), from the
+     * education departments: NSW (education.nsw.gov.au), Victoria (vic.gov.au, from term dates),
+     * Tasmania (education.tas.gov.au) and New Zealand (education.govt.nz). Checked 2026-12-26.
+     */
+    const SOUTHERN_SCHOOL_HOLIDAYS = [
+        'NW' => [['2027-07-05', '2027-07-16'], ['2027-09-27', '2027-10-08'], ['2028-07-10', '2028-07-21'], ['2028-10-03', '2028-10-13']],
+        'VC' => [['2027-06-26', '2027-07-11'], ['2027-09-18', '2027-10-03'], ['2028-07-01', '2028-07-16'], ['2028-09-23', '2028-10-08']],
+        'TS' => [['2027-07-03', '2027-07-18'], ['2027-09-25', '2027-10-10'], ['2028-07-08', '2028-07-23'], ['2028-09-30', '2028-10-15']],
+        'NZ' => [['2027-07-03', '2027-07-18'], ['2027-09-25', '2027-10-10'], ['2028-07-08', '2028-07-23'], ['2028-09-30', '2028-10-15']],
+    ];
+    /** New Zealand's Matariki public holiday (a Friday; Te Kāhui o Matariki Public Holiday Act 2022). */
+    const MATARIKI = ['2027-06-25', '2028-07-14', '2029-07-06', '2030-06-21', '2031-07-11'];
     /** Provinces with a holiday on the third Monday of February. */
     const FEBRUARY_PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NS', 'ON', 'PE', 'SK'];
     /** States whose schools take the week of Presidents' Day off. */
@@ -31,8 +43,12 @@ class Holidays
         $d = Carbon::parse($date)->startOfDay();
         $canada = in_array($region, self::CANADA, true);
         $within = fn (Carbon $from, Carbon $to) => $d->betweenIncluded($from, $to);
-        if (in_array($region, self::JAPAN, true)) {
+        $country = \AlbrightLabs\CanTheyMakeSnow\Models\Resort::countryOf($region);
+        if ($country === 'JP') {
             return self::japan($d, $within);
+        }
+        if ($country === 'AU' || $country === 'NZ') {
+            return self::southern($d, $within, $country, $region);
         }
 
         if (($d->month === 12 && $d->day >= 24) || ($d->month === 1 && $d->day === 1)) {
@@ -104,6 +120,35 @@ class Holidays
                 if ($within($from, $to)) {
                     return 'Vernal Equinox weekend';
                 }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Australia and New Zealand: the King's Birthday long weekend that opens most seasons (the
+     * second Monday of June in Australia, the first in New Zealand), Matariki in New Zealand,
+     * and the winter and spring school holidays.
+     */
+    protected static function southern(Carbon $d, callable $within, string $country, ?string $region): ?string
+    {
+        if ($d->month === 6) {
+            $kings = self::nth($d->year, 6, Carbon::MONDAY, $country === 'NZ' ? 1 : 2);
+            if ($within($kings->copy()->subDays(2), $kings)) {
+                return 'King’s Birthday weekend';
+            }
+        }
+        if ($country === 'NZ') {
+            foreach (self::MATARIKI as $day) {
+                $friday = Carbon::parse($day);
+                if ($within($friday, $friday->copy()->addDays(2))) {
+                    return 'Matariki weekend';
+                }
+            }
+        }
+        foreach (self::SOUTHERN_SCHOOL_HOLIDAYS[$country === 'NZ' ? 'NZ' : (string) $region] ?? [] as [$from, $to]) {
+            if ($within(Carbon::parse($from), Carbon::parse($to))) {
+                return 'school holidays';
             }
         }
         return null;

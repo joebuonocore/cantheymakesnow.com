@@ -1,0 +1,515 @@
+{
+    "made": "2026-12-26",
+    "resorts": [
+        {
+            "slug": "amihari-onsen",
+            "name": "Amihari Onsen",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://qkamura.or.jp/iwate/ski/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "asahi-prime",
+            "name": "Asahi Prime",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://asahivalley.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "chateraise-ski-valley-koumi",
+            "name": "Chateraise Ski Valley Koumi",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://koumi.chateraiseski.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "chateraise-ski-valley-nobeyama",
+            "name": "Chateraise Ski Valley Nobeyama",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://nobeyama.chateraiseski.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "echo-valley",
+            "name": "Echo Valley",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://www.echovalley.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hachimantai-resort-panorama",
+            "name": "Hachimantai Resort Panorama",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://www.hachimantai.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hachimantai-resort-shimokura",
+            "name": "Hachimantai Resort Shimokura",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://www.hachimantai.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hachimantai-tayama",
+            "name": "Hachimantai Tayama",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://www.city.hachimantai.lg.jp/soshiki/shisho-a/2021.html",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hakusan-ichirino-onsen",
+            "name": "Hakusan Ichirino Onsen",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://sam-hakusan.com/sam-snow/ichirino/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hakusan-seymour",
+            "name": "Hakusan Seymour",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://sam-hakusan.com/seymour/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hiraniwa-kogen",
+            "name": "Hiraniwa Kogen",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://hiraniwa.com/resort/ski/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "iizuna-resort",
+            "name": "Iizuna Resort",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://iizunaresort.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "iwate-kogen-snow-park",
+            "name": "Iwate Kogen Snow Park",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://iwatekogen.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kanazawa-municipal-iozan",
+            "name": "Kanazawa Municipal Iozan",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://www.kanazawa-sports.jp/sisetu/ski/ski.htm",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "matsurube-snowland",
+            "name": "Matsurube Snowland",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://matsurube.web.fc2.com/snowland/ski.html",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "miyagi-zao-eboshi-resort",
+            "name": "Miyagi Zao Eboshi Resort",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://www.eboshi.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "miyagi-zao-shiroishi",
+            "name": "Miyagi Zao Shiroishi",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://www.nposki.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "namari-onsen",
+            "name": "Namari Onsen",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://www.city.hanamaki.iwate.jp/ski/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "okunakayama-kogen",
+            "name": "Okunakayama Kogen",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://www.okunakayamakogen.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "onikoube",
+            "name": "Onikoube",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://www.onikoube.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "romance-no-kamisama-snow-resort",
+            "name": "Romance no Kamisama Snow Resort",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://kijimadaira-ski.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sakae-club",
+            "name": "Sakae Club",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://sakaeclub.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sendai-izumigatake",
+            "name": "Sendai Izumigatake",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://izumigatake.info/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "shiramine-alpen-kyogijo",
+            "name": "Shiramine Alpen Kyogijo",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://shiramine-ss.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "spring-valley-sendai-izumi",
+            "name": "Spring Valley Sendai Izumi",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://www.springvalley.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "tangram-ski-circus",
+            "name": "Tangram Ski Circus",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://www.tangram.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "x-jam-takaifuji",
+            "name": "X-JAM Takaifuji",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://x-jam.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yabuhara-kogen-snow-resort",
+            "name": "Yabuhara Kogen Snow Resort",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://www.yabuhara-kogen.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yomase-onsen",
+            "name": "Yomase Onsen",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://x-jam.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "zao-sumikawa",
+            "name": "Zao Sumikawa",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "http://www.zao-sumikawa.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        }
+    ]
+}

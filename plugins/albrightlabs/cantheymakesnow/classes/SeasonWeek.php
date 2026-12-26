@@ -18,13 +18,34 @@ class SeasonWeek
     const FIRST_WEEK = '2026-11-16';
     const SEASON_MONTHS = [10, 11, 12, 1, 2, 3, 4, 5];
 
-    /** Completed weeks, newest first: start, end ('Y-m-d'), label ("Dec 14–20, 2026") and url. */
-    public static function weeks(?Carbon $now = null): array
+    /**
+     * The countries with their own weeks: North America (the default, /season/week/{date}) and
+     * Japan (/season/week/{date}/japan, from its first full logged week). Australia and New
+     * Zealand join in June, when their season starts.
+     */
+    const COUNTRIES = ['NA' => ['path' => '', 'adjective' => 'US and Canadian'], 'JP' => ['path' => 'japan', 'adjective' => 'Japanese']];
+
+    /** The country for a URL segment ('japan'), or null for one we don't have. */
+    public static function countryForPath(?string $path): ?string
     {
+        foreach (self::COUNTRIES as $code => $c) {
+            if ($c['path'] === (string) $path) {
+                return $code;
+            }
+        }
+        return null;
+    }
+
+    /** Completed weeks, newest first: start, end ('Y-m-d'), label ("Dec 14–20, 2026") and url. */
+    public static function weeks(?Carbon $now = null, string $country = 'NA'): array
+    {
+        $country = isset(self::COUNTRIES[$country]) ? $country : 'NA';
         $now = ($now ?: Carbon::now('UTC'))->copy()->setTimezone('America/New_York');
-        // Only weeks the log has every day of (a page of zeros helps nobody).
-        $logged = Cache::remember(SeasonHistory::cacheKey('week:range'), 3600, fn () => (array) DB::table(SeasonHistory::DAYS_TABLE)
-            ->where('hours_logged', '>=', SeasonHistory::INDEX_MIN_HOURS)->selectRaw('MIN(date) AS a, MAX(date) AS b')->first());
+        // Only weeks the log has every day of, for this country's resorts (a page of zeros helps nobody).
+        $logged = Cache::remember(SeasonHistory::cacheKey('week:range:' . $country), 3600, fn () => (array) DB::table(SeasonHistory::DAYS_TABLE . ' as d')
+            ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 'd.resort_id')
+            ->whereIn('r.state', Resort::countryCodes($country))
+            ->where('d.hours_logged', '>=', SeasonHistory::INDEX_MIN_HOURS)->selectRaw('MIN(d.date) AS a, MAX(d.date) AS b')->first());
         if (empty($logged['a'])) {
             return [];
         }
@@ -34,7 +55,7 @@ class SeasonWeek
         $start = Carbon::parse(self::FIRST_WEEK, 'America/New_York');
         while ($start->copy()->addDays(7)->lte($now->copy()->startOfDay())) {
             if (in_array($start->month, self::SEASON_MONTHS, true) && $start->toDateString() >= $first && $start->copy()->addDays(6)->toDateString() <= $last) {
-                $weeks[] = self::describe($start->toDateString());
+                $weeks[] = self::describe($start->toDateString(), $country);
             }
             $start->addWeek();
         }
@@ -42,26 +63,34 @@ class SeasonWeek
     }
 
     /** The newest completed week, or null. */
-    public static function latest(?Carbon $now = null): ?array
+    public static function latest(?Carbon $now = null, string $country = 'NA'): ?array
     {
-        return self::weeks($now)[0] ?? null;
+        return self::weeks($now, $country)[0] ?? null;
     }
 
-    /** start, end, label and url for a week starting $start. */
-    public static function describe(string $start): array
+    /** Every country's completed weeks, newest first within each (the sitemap and IndexNow). */
+    public static function allWeeks(?Carbon $now = null): array
     {
+        return array_merge(...array_map(fn ($c) => self::weeks($now, $c), array_keys(self::COUNTRIES)));
+    }
+
+    /** start, end, label, url and country for a week starting $start. */
+    public static function describe(string $start, string $country = 'NA'): array
+    {
+        $path = self::COUNTRIES[$country]['path'] ?? '';
         $from = Carbon::parse($start);
         $to = $from->copy()->addDays(6);
         $label = $from->month === $to->month
             ? $from->format('M j') . '–' . $to->format('j, Y')
             : ($from->year === $to->year ? $from->format('M j') . '–' . $to->format('M j, Y') : $from->format('M j, Y') . '–' . $to->format('M j, Y'));
-        return ['start' => $from->toDateString(), 'end' => $to->toDateString(), 'label' => $label, 'url' => rtrim(url('/'), '/') . '/season/week/' . $from->toDateString()];
+        return ['start' => $from->toDateString(), 'end' => $to->toDateString(), 'label' => $label, 'country' => $country,
+            'url' => rtrim(url('/'), '/') . '/season/week/' . $from->toDateString() . ($path ? '/' . $path : '')];
     }
 
     /** Is $start a completed week we have a page for? */
-    public static function exists(string $start, ?Carbon $now = null): bool
+    public static function exists(string $start, ?Carbon $now = null, string $country = 'NA'): bool
     {
-        return in_array($start, array_column(self::weeks($now), 'start'), true);
+        return in_array($start, array_column(self::weeks($now, $country), 'start'), true);
     }
 
     /**
@@ -75,25 +104,29 @@ class SeasonWeek
      *  boards: smHours, greatHours, snow (up to TOP rows: name, state, url, value),
      *  coldest: [name, state, url, value (°C), date] or null.
      */
-    public static function data(string $start, ?Carbon $now = null): ?array
+    public static function data(string $start, ?Carbon $now = null, string $country = 'NA'): ?array
     {
-        if (!self::exists($start, $now)) {
+        if (!self::exists($start, $now, $country)) {
             return null;
         }
-        return Cache::remember(SeasonHistory::cacheKey('week:' . $start), 86400, function () use ($start, $now) {
-            $week = self::describe($start);
-            $weeks = array_column(self::weeks($now), null, 'start');
+        return Cache::remember(SeasonHistory::cacheKey('week:' . $country . ':' . $start), 86400, function () use ($start, $now, $country) {
+            $week = self::describe($start, $country);
+            $weeks = array_column(self::weeks($now, $country), null, 'start');
             $prevStart = Carbon::parse($start)->subWeek()->toDateString();
             $nextStart = Carbon::parse($start)->addWeek()->toDateString();
 
-            $rows = self::resortWeek($week['start'], $week['end']);
-            $prev = isset($weeks[$prevStart]) ? self::resortWeek($prevStart, Carbon::parse($prevStart)->addDays(6)->toDateString()) : null;
-            $days = self::days($week['start'], $week['end']);
-            $prevDays = $prev !== null ? self::days($prevStart, Carbon::parse($prevStart)->addDays(6)->toDateString()) : [];
+            $rows = self::resortWeek($week['start'], $week['end'], $country);
+            $prev = isset($weeks[$prevStart]) ? self::resortWeek($prevStart, Carbon::parse($prevStart)->addDays(6)->toDateString(), $country) : null;
+            $days = self::days($week['start'], $week['end'], $country);
+            $prevDays = $prev !== null ? self::days($prevStart, Carbon::parse($prevStart)->addDays(6)->toDateString(), $country) : [];
 
             $any = count(array_filter($rows, fn ($r) => $r['making'] >= 1));
             $regions = [];
-            foreach (Resort::REGIONS as $slug => $region) {
+            // North America's regions; Japan's prefectures (one region holds all of Japan).
+            $groups = $country === 'NA'
+                ? array_map(fn ($slug, $region) => ['name' => $region['name'], 'url' => Resort::regionUrl($slug), 'codes' => $region['codes']], array_keys(Resort::REGIONS), Resort::REGIONS)
+                : array_map(fn ($code) => ['name' => Resort::SUBDIVISION_NAMES[$code], 'url' => Resort::stateUrl($code), 'codes' => [$code]], Resort::countryCodes($country));
+            foreach ($groups as $region) {
                 $in = array_values(array_filter($rows, fn ($r) => in_array($r['state'], $region['codes'], true)));
                 if (!$in) {
                     continue;
@@ -101,7 +134,7 @@ class SeasonWeek
                 usort($in, fn ($a, $b) => [$b['smHours'], $a['name']] <=> [$a['smHours'], $b['name']]);
                 $regions[] = [
                     'name' => $region['name'],
-                    'url' => Resort::regionUrl($slug),
+                    'url' => $region['url'],
                     'resorts' => count($in),
                     'avgSmHours' => (int) round(array_sum(array_column($in, 'smHours')) / count($in)),
                     'anyPct' => (int) round(count(array_filter($in, fn ($r) => $r['making'] >= 1)) / count($in) * 100),
@@ -126,6 +159,8 @@ class SeasonWeek
 
             return [
                 'week' => $week,
+                'country' => $country,
+                'adjective' => self::COUNTRIES[$country]['adjective'],
                 'prev' => $weeks[$prevStart] ?? null,
                 'next' => $weeks[$nextStart] ?? null,
                 'days' => $days,
@@ -149,13 +184,13 @@ class SeasonWeek
     }
 
     /** Per enabled resort with a day logged that week: totals and the coldest reading. */
-    protected static function resortWeek(string $from, string $to): array
+    protected static function resortWeek(string $from, string $to, string $country = 'NA'): array
     {
         $rows = DB::table(SeasonHistory::DAYS_TABLE . ' as d')
             ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 'd.resort_id')
             ->where('r.is_enabled', true)
-            // North America, like every earlier week (Japan has its own season on the season page).
-            ->whereIn('r.state', Resort::countryCodes('NA'))
+            // One country's resorts (North America by default).
+            ->whereIn('r.state', Resort::countryCodes($country))
             ->where('d.hours_logged', '>=', SeasonHistory::INDEX_MIN_HOURS)
             ->whereBetween('d.date', [$from, $to])
             ->get(['r.id', 'r.name', 'r.state', 'r.slug', 'd.date', 'd.sm_hours', 'd.great_hours', 'd.snow_in', 'd.coldest_wb']);
@@ -177,13 +212,13 @@ class SeasonWeek
     }
 
     /** The daily index for the week: how many resorts were logged and could make snow each day. */
-    protected static function days(string $from, string $to): array
+    protected static function days(string $from, string $to, string $country = 'NA'): array
     {
         $found = DB::table(SeasonHistory::DAYS_TABLE . ' as d')
             ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 'd.resort_id')
             ->where('r.is_enabled', true)
-            // North America, like every earlier week (Japan has its own season on the season page).
-            ->whereIn('r.state', Resort::countryCodes('NA'))
+            // One country's resorts (North America by default).
+            ->whereIn('r.state', Resort::countryCodes($country))
             ->where('d.hours_logged', '>=', SeasonHistory::INDEX_MIN_HOURS)
             ->whereBetween('d.date', [$from, $to])
             ->selectRaw('d.date, COUNT(*) AS resorts, SUM(CASE WHEN d.sm_hours > 0 THEN 1 ELSE 0 END) AS making')

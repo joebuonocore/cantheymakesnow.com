@@ -3,7 +3,7 @@ layout = "default"
 title = "Season passes"
 description = "Season passes compared (Epic, Ikon, Indy, Mountain Collective) for the current season: one table of products with resorts, unlimited-day resorts, blackout and reservation counts, a season strip of when blackouts fall, and prices while on sale. Data: Passes / PassPages, curated from the pass websites. (Checking a date is on each pass page.)"
 meta_title = "Ski Season Passes {season}: Epic, Ikon, Indy Blackout Dates | Can They Make Snow?"
-meta_description = "Epic, Ikon, Indy and Mountain Collective compared for {season}: which resorts in the US, Canada and Japan each covers, how many days, blackout dates and reservations, with each resort's live snow and snowmaking forecast."
+meta_description = "Epic, Ikon, Indy and Mountain Collective compared for {season}: which resorts in the US, Canada, Japan, Australia and New Zealand each covers, how many days, blackout dates and reservations, with each resort's live snow and snowmaking forecast."
 
 [Locations]
 ==
@@ -24,7 +24,7 @@ function onStart()
         <div class="wide-page pass-layout">
             <header class="pass-head">
                 <h1 class="page-title">Ski season passes compared{% if o.season %}, <span class="text-nowrap">{{ o.season }}</span>{% endif %}</h1>
-                <p>Which resorts in the US, Canada and Japan each pass covers, how many days you get and when you can't use it, with every resort linked to its live snow forecast.</p>
+                <p>Which resorts in the US, Canada, Japan, Australia and New Zealand each pass covers, how many days you get and when you can't use it, with every resort linked to its live snow forecast.</p>
             </header>
             <div class="pass-bar pass-mine">
                 {% partial 'pass-picker' label='Your passes' %}

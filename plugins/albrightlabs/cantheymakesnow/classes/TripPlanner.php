@@ -41,12 +41,15 @@ class TripPlanner
      * With $blackouts (a pass: slug => blackout ranges), only resorts on
      * the pass count; a blacked-out day is marked (blackedOut) and left out
      * of the sums and the best day; a resort blacked out on every chosen day
-     * is left out and added to $blackedOut instead.
+     * is left out and added to $blackedOut instead. A resort closed for the season on every
+     * chosen day is left out and added to $closed (name, url, state, distanceMi, south), so the
+     * page can say they're closed rather than that there are none.
      */
-    public static function rank(array $resorts, array $area, array $dates, ?array $blackouts = null, ?array &$blackedOut = null): array
+    public static function rank(array $resorts, array $area, array $dates, ?array $blackouts = null, ?array &$blackedOut = null, ?array &$closed = null): array
     {
         $results = [];
         $blackedOut = [];
+        $closed = [];
         foreach ($resorts as $resort) {
             if (empty($resort['fresh'])) {
                 continue;
@@ -93,6 +96,9 @@ class TripPlanner
             // Days it's open for the season (and not blacked out); none: left out.
             $open = array_values(array_filter($days, fn ($d) => empty($d['blackedOut']) && ($d['rating'] ?? null) !== 'closed'));
             if (!$open) {
+                if (array_filter($days, fn ($d) => ($d['rating'] ?? null) === 'closed')) {
+                    $closed[] = ['name' => $resort['name'], 'url' => $resort['url'], 'state' => $resort['state'], 'distanceMi' => $distance === null ? null : (int) round($distance), 'south' => Hemisphere::southern($resort['state'])];
+                }
                 continue;
             }
             $best = null;

@@ -12,6 +12,8 @@ require_once __DIR__ . '/../../classes/Units.php';
 require_once __DIR__ . '/../../classes/Holidays.php';
 require_once __DIR__ . '/../../classes/NightSkiing.php';
 require_once __DIR__ . '/../../classes/LiftHours.php';
+require_once __DIR__ . '/../../classes/Hemisphere.php';
+require_once __DIR__ . '/../../classes/OpenMeteoBudget.php';
 require_once __DIR__ . '/../../classes/SeasonStatus.php';
 require_once __DIR__ . '/../../classes/DayVerdict.php';
 
@@ -184,6 +186,11 @@ class DayVerdictRulesTest extends TestCase
 
         $spring = DayVerdict::build($this->input($this->morning('2027-03-20'), $thaw('2027-03-20', '2027-03-21', ['sky' => 15])));
         $this->assertSame(['good', 'Spring snow: firm early, soft by 11 AM'], [$spring['days'][1]['rating'], $spring['days'][1]['reasons'][0]['f']]);
+        // In the southern hemisphere, March is autumn and September is spring.
+        $autumn = DayVerdict::build($this->input($this->morning('2027-03-20'), $thaw('2027-03-20', '2027-03-21', ['sky' => 15]), ['state' => 'NW']));
+        $this->assertNotSame('Spring snow: firm early, soft by 11 AM', $autumn['days'][1]['reasons'][0]['f']);
+        $southSpring = DayVerdict::build($this->input($this->morning('2027-09-18'), $thaw('2027-09-18', '2027-09-19', ['sky' => 15]), ['state' => 'OT']));
+        $this->assertSame('Spring snow: firm early, soft by 11 AM', $southSpring['days'][1]['reasons'][0]['f']);
     }
 
     public function testALearnedWindLimitAndAfternoonWind()

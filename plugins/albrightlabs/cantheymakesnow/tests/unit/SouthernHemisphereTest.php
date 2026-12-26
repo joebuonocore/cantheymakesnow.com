@@ -1,0 +1,112 @@
+<?php
+
+use Carbon\Carbon;
+use PHPUnit\Framework\TestCase;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Hemisphere;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Holidays;
+use AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget;
+use AlbrightLabs\CanTheyMakeSnow\Classes\PassPages;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus;
+
+if (!class_exists('Model')) {
+    class_alias(\October\Rain\Database\Model::class, 'Model');
+}
+require_once __DIR__ . '/../../classes/WeatherService.php';
+require_once __DIR__ . '/../../models/Resort.php';
+require_once __DIR__ . '/../../classes/Hemisphere.php';
+require_once __DIR__ . '/../../classes/Holidays.php';
+require_once __DIR__ . '/../../classes/OpenMeteoBudget.php';
+require_once __DIR__ . '/../../classes/SeasonStatus.php';
+
+/**
+ * Australia and New Zealand: a June to October winter (Hemisphere), their holidays, the
+ * off-season when a resort hasn't published dates, and the Open-Meteo budget they share.
+ */
+class SouthernHemisphereTest extends TestCase
+{
+    public function testSeasonsByHemisphere()
+    {
+        $dec = Carbon::parse('2026-12-26');
+        $this->assertSame(['2026-10-01', '2027-04-01'], [Hemisphere::seasonStart($dec)->toDateString(), Hemisphere::seasonStart($dec, true)->toDateString()]);
+        $this->assertSame(['2026-27', '2027'], [Hemisphere::seasonLabel($dec), Hemisphere::seasonLabel($dec, true)]);
+        $aug = Carbon::parse('2027-08-10');
+        $this->assertSame(['2027-10-01', '2027-04-01'], [Hemisphere::seasonStart($aug)->toDateString(), Hemisphere::seasonStart($aug, true)->toDateString()]);
+        $this->assertSame(['2027-28', '2027'], [Hemisphere::seasonLabel($aug), Hemisphere::seasonLabel($aug, true)]);
+        $this->assertTrue(Hemisphere::southern('NW'));
+        $this->assertFalse(Hemisphere::southern('HK'));
+        $this->assertTrue(Hemisphere::allSouthern(['NW', 'OT']));
+        $this->assertFalse(Hemisphere::allSouthern(['NW', 'VT']));
+        $this->assertFalse(Hemisphere::allSouthern(null));
+        $this->assertTrue(Hemisphere::isSpring(Carbon::parse('2027-09-20'), true));
+        $this->assertFalse(Hemisphere::isSpring(Carbon::parse('2027-09-20'), false));
+    }
+
+    public function testHolidays()
+    {
+        // King's Birthday: the second Monday of June in Australia, the first in New Zealand.
+        $this->assertSame('King’s Birthday weekend', Holidays::on('2027-06-12', 'NW'));
+        $this->assertSame('King’s Birthday weekend', Holidays::on('2027-06-14', 'VC'));
+        $this->assertNull(Holidays::on('2027-06-07', 'NW'));
+        $this->assertSame('King’s Birthday weekend', Holidays::on('2027-06-07', 'OT'));
+        $this->assertSame('Matariki weekend', Holidays::on('2027-06-26', 'CB'));
+        $this->assertNull(Holidays::on('2027-06-26', 'NW'));
+        // School holidays by state, and New Zealand's for every region.
+        $this->assertSame('school holidays', Holidays::on('2027-07-06', 'NW'));
+        $this->assertSame('school holidays', Holidays::on('2027-06-28', 'VC'));
+        $this->assertNull(Holidays::on('2027-06-28', 'NW'));
+        $this->assertSame('school holidays', Holidays::on('2027-10-05', 'TM'));
+        // Northern holidays never apply south.
+        $this->assertNull(Holidays::on('2026-12-26', 'NW'));
+    }
+
+    public function testTheOffSeasonWithoutDates()
+    {
+        $south = ['planned' => null, 'feed' => null, 'south' => true];
+        $closed = SeasonStatus::on($south, Carbon::parse('2026-12-26'));
+        $this->assertSame(['closed', 'typical', null, 'Closed for the season: usually opens in June'], [$closed['state'], $closed['basis'], $closed['source'], $closed['text']]);
+        $this->assertSame('closed', SeasonStatus::on($south, Carbon::parse('2027-05-31'))['state']);
+        $this->assertNull(SeasonStatus::on($south, Carbon::parse('2027-07-15')), 'In season with no dates: we can\'t tell');
+        // Published dates win.
+        $planned = $south + ['planned' => ['opens' => '2027-06-05', 'closes' => '2027-10-04', 'source' => 'https://example.com']];
+        $planned['planned'] = ['opens' => '2027-06-05', 'closes' => '2027-10-04', 'source' => 'https://example.com'];
+        $this->assertSame('Not open yet: opens Jun 5 (planned)', SeasonStatus::on($planned, Carbon::parse('2026-12-26'))['text']);
+        $this->assertSame('open', SeasonStatus::on($planned, Carbon::parse('2027-07-15'))['state']);
+        // The north never gets the fallback (summer skiing exists).
+        $this->assertNull(SeasonStatus::on(['planned' => null, 'feed' => null], Carbon::parse('2027-07-15')));
+    }
+
+    public function testTheOpenMeteoBudget()
+    {
+        $this->assertSame(7200, OpenMeteoBudget::maxAge(true, false, 3, 9900.0));
+        $this->assertSame(21600, OpenMeteoBudget::maxAge(false, false, 4, 100.0));
+        $this->assertSame(21600 + 3 * 1800, OpenMeteoBudget::maxAge(false, false, 7, 100.0));
+        $this->assertSame(43200, OpenMeteoBudget::maxAge(false, true, 8, 100.0));
+        $this->assertSame(43200, OpenMeteoBudget::maxAge(false, false, 8, 8500.0));
+        $this->assertNull(OpenMeteoBudget::maxAge(false, false, 8, 9400.0));
+        $this->assertSame([6, 12, 24, null], [
+            OpenMeteoBudget::outlookHours(true, false, 0.0), OpenMeteoBudget::outlookHours(false, false, 0.0),
+            OpenMeteoBudget::outlookHours(false, true, 0.0), OpenMeteoBudget::outlookHours(false, false, 9500.0),
+        ]);
+    }
+
+    public function testThePassCardCountsResortsClosedForTheSeason()
+    {
+        $closedDays = array_map(fn ($i) => ['date' => "2026-12-2{$i}", 'rating' => 'closed'], range(6, 9));
+        $openDays = array_map(fn ($i) => ['date' => "2026-12-2{$i}", 'rating' => 'good'], range(6, 9));
+        $row = fn ($slug, $cc, $days) => ['slug' => $slug, 'name' => ucfirst($slug), 'country' => $cc, 'days' => $days, 'goodDays' => 0,
+            'windows' => [168 => ['snow' => 0.0, 'snowLabel' => null, 'sm' => 0, 'rough' => false]]];
+        $best = ['rows' => [$row('gully', 'au', $closedDays), $row('basin', 'nz', $closedDays), $row('peak', 'us', $openDays)],
+            'points' => ['gully' => [-36.5, 148.3], 'basin' => [-44.9, 168.7], 'peak' => [44.5, -72.8]]];
+        $near = PassPages::within($best, -36.4, 148.6, 300, 20, 168);
+        $this->assertSame([[], 1, true, 1], [$near['rows'], $near['closedCount'], $near['closedSouth'], $near['withinCount']]);
+        $far = PassPages::within($best, 44.4, -72.7, 100, 20, 168);
+        $this->assertSame([1, 0, false], [count($far['rows']), $far['closedCount'], $far['closedSouth']]);
+    }
+
+    public function testPassCoverageWording()
+    {
+        $this->assertSame('12 US, 3 Canadian and 8 Japanese', PassPages::coverage(['US' => 12, 'CA' => 3, 'JP' => 8]));
+        $this->assertSame('40 US and 3 Australian', PassPages::coverage(['AU' => 3, 'US' => 40]));
+        $this->assertSame('5 New Zealand', PassPages::coverage(['NZ' => 5]));
+    }
+}

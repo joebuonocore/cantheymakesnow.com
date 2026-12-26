@@ -1,0 +1,505 @@
+{
+    "made": "2026-12-26",
+    "resorts": [
+        {
+            "slug": "biwako-valley",
+            "name": "Biwako Valley",
+            "where": "Shiga",
+            "country": "JP",
+            "website": "https://www.biwako-valley.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-28",
+                    "closes": null,
+                    "source": "https://www.biwako-valley.com/winter/",
+                    "note": "Resort's winter page: ski operations start Mon 12/28. No closing day stated. Lift hours on that page are still marked in preparation.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "hakkaisan",
+            "name": "Hakkaisan",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.princehotels.co.jp/ski/hakkaisan/",
+            "need": [
+                "season-soon"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": {
+                        "from": "2026-12-19",
+                        "to": "2027-03-28"
+                    },
+                    "source": "https://www.princehotels.co.jp/ski/hakkaisan/winter/coursemap/",
+                    "note": "Ropeway 8:00-16:00 (last up 15:30); first chair lift 8:30-16:00. Official notice Dec 25: opening postponed for low snow, target Dec 27."
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-27",
+                    "closes": "2027-03-28",
+                    "source": "https://www.princehotels.co.jp/ski/hakkaisan/winter/coursemap/",
+                    "note": "Closing Mar 28 (planned) from a search result of the resort's own page. Opening Dec 27 is carried from the existing entry (resort notice Dec 25), not re-fetched; the page could not be loaded.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "asahi-shizenkan-snow-park",
+            "name": "Asahi Shizenkan Snow Park",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://www.shizenkan.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "biwako-hakodateyama",
+            "name": "Biwako Hakodateyama",
+            "where": "Shiga",
+            "country": "JP",
+            "website": "https://www.hakodateyama.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "edelweiss",
+            "name": "Edelweiss",
+            "where": "Tochigi",
+            "country": "JP",
+            "website": "https://edelsnow.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "fujiten-snow-resort",
+            "name": "Fujiten Snow Resort",
+            "where": "Yamanashi",
+            "country": "JP",
+            "website": "https://www.fujiten.net/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hagurosan",
+            "name": "Hagurosan",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://qkamura.or.jp/haguro/ski/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hanagasa-kogen",
+            "name": "Hanagasa Kogen",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://obanazawa-ski.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "iox-arosa",
+            "name": "IOX-AROSA",
+            "where": "Toyama",
+            "country": "JP",
+            "website": "https://www.iox-arosa.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kamui-misaka",
+            "name": "Kamui Misaka",
+            "where": "Yamanashi",
+            "country": "JP",
+            "website": "https://misaka.kamuisp.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kotobiki-forest-park",
+            "name": "Kotobiki Forest Park",
+            "where": "Shimane",
+            "country": "JP",
+            "website": "https://ski.kotobiki.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kurobushi-kogen-snow-park-jangle-jungle",
+            "name": "Kurobushi Kogen Snow Park Jangle Jungle",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://jxj.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kutsuki-snow-park",
+            "name": "Kutsuki Snow Park",
+            "where": "Shiga",
+            "country": "JP",
+            "website": "https://kutsuki-snowpark.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "nikko-yumoto-onsen-ski-park",
+            "name": "Nikko Yumoto Onsen Ski Park",
+            "where": "Tochigi",
+            "country": "JP",
+            "website": "https://nikkoyumoto-ski.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "ombara-kogen",
+            "name": "Ombara Kogen",
+            "where": "Okayama",
+            "country": "JP",
+            "website": "https://www.ombara-kogen.com/ski/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sun-meadows-kiyosato",
+            "name": "Sun Meadows Kiyosato",
+            "where": "Yamanashi",
+            "country": "JP",
+            "website": "https://www.sunmeadows.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "takanbo",
+            "name": "Takanbo",
+            "where": "Toyama",
+            "country": "JP",
+            "website": "https://gokayama-kankou.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "tateyama-sanroku",
+            "name": "Tateyama Sanroku",
+            "where": "Toyama",
+            "country": "JP",
+            "website": "https://www.tateyama36.co.jp/ski",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "tengendai-kogen",
+            "name": "Tengendai Kogen",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://www.tengendai.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "unazuki-snow-park",
+            "name": "Unazuki Snow Park",
+            "where": "Toyama",
+            "country": "JP",
+            "website": "https://www.unazuki-snowpark.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "ushidake-onsen",
+            "name": "Ushidake Onsen",
+            "where": "Toyama",
+            "country": "JP",
+            "website": "https://ushidake.com/ski/index.php",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "wakasa-hyonosen",
+            "name": "Wakasa Hyonosen",
+            "where": "Tottori",
+            "country": "JP",
+            "website": "https://www.hyounosen.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yamagata-akakura-onsen",
+            "name": "Yamagata Akakura Onsen",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://mogami-portal.net/?play=%E3%82%B9%E3%82%AD%E3%83%BC",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yokone",
+            "name": "Yokone",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://www.siroimori.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yonezawa-snow-world",
+            "name": "Yonezawa Snow World",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://www.yonezawa-ski.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yudonosan",
+            "name": "Yudonosan",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://yudonosan.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "zao-liza-world",
+            "name": "Zao Liza World",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://www.zaoliza.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "zao-sarukura",
+            "name": "Zao Sarukura",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "http://www.zao-sarukura.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        }
+    ]
+}

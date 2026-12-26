@@ -12,7 +12,8 @@ use Carbon\Carbon;
  * Each pass and product records the page it came from and when we
  * checked it; the site always shows that date and links to the source.
  *
- * Season file: { season, starts, ends, passes: [ { id, name, operator,
+ * Season file (its window runs on through October when the passes include Australia's and New
+ * Zealand's following winter): { season, starts, ends, passes: [ { id, name, operator,
  * url, checkedOn, products: [ { id, name, url, price, priceRisesOn,
  * onSaleUntil, onSaleNow, notes } ], variants: [string], resorts: [ {
  * slug, name, state, source, access: { productId: { days, reservations,

@@ -1,0 +1,18 @@
+new      hours    fujiten-snow-resort  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.fujiten.net/charges/", "note": "Day lifts 9:00-16:30 on
+new      hours    hagurosan  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:00"}, "season": {"from": "2026-12-19", "to": "2027-03-07"}, "source":
+new      hours    kamui-misaka  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-28"}, "source": "https://misaka.kamuisp.com/pr
+new      hours    tengendai-kogen  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:10", "close": "16:00"}, "season": null, "source": "https://winter.tengendai.jp/", "note
+new      hours    kurobushi-kogen-snow-park-jangle-jungle  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-12", "to": "2027-03-31"}, "source": "https://jxj.co.jp/", "note": 
+new      hours    zao-sarukura  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": null, "source": "http://www.zao-sarukura.co.jp/", "note": "Operating hours 8:30-17:0
+new      hours    biwako-hakodateyama  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.hakodateyama.com/", "note": "Operating hours 8:30-17:00
+new      night    fujiten-snow-resort  {"schedule": [{"days": ["sat", "sun"], "close": "21:00"}], "extra": [{"from": "2026-12-26", "to": "2026-12-30", "days": ["mon", "tue", "wed", "thu", "fri", "sat
+new      night    kurobushi-kogen-snow-park-jangle-jungle  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}], "extra": [], "season": {"from": "2026-12-19", "to": "2027-03-07"},
+new      season   hagurosan  {"opens": null, "closes": "2027-03-07", "source": "https://qkamura.or.jp/haguro/ski/", "note": "Operating period listed as Dec 19 to Mar 7. The Dec 19 opening w
+new      season   kamui-misaka  {"opens": "2026-12-19", "closes": "2027-03-28", "source": "https://misaka.kamuisp.com/price/", "note": "Season listed as 2026/12/19 to 2027/3/28; may change wit
+new      season   sun-meadows-kiyosato  {"opens": "2026-12-24", "closes": "2027-04-04", "source": "https://www.sunmeadows.co.jp/", "note": "Planned season Dec 24 to Apr 4; opened Dec 24 with the G2 co
+new      season   nikko-yumoto-onsen-ski-park  {"opens": "2026-12-25", "closes": null, "source": "https://nikkoyumoto-ski.com/", "note": "Resort says the season starts Fri Dec 25. No closing day stated.", "c
+new      season   unazuki-snow-park  {"opens": null, "closes": "2027-03-07", "source": "https://www.unazuki-snowpark.com/", "note": "Season listed Dec 25 to Mar 7, but a Dec 24 notice postponed the
+new      season   kotobiki-forest-park  {"opens": "2026-12-18", "closes": null, "source": "https://ski.kotobiki.co.jp/", "note": "Home page lists 2026-2027 season start on 12/18. An INFO item about op
+new      season   zao-sarukura  {"opens": "2026-12-27", "closes": null, "source": "http://www.zao-sarukura.co.jp/", "note": "Notice of Dec 23 says general opening is planned for Dec 27 and may
+new      season   kurobushi-kogen-snow-park-jangle-jungle  {"opens": "2026-12-12", "closes": "2027-03-31", "source": "https://jxj.co.jp/", "note": "Regular season Dec 12 to Mar 31; opening date may move with snow.", "ch
+17 changes, 0 skipped, 17 unknown.

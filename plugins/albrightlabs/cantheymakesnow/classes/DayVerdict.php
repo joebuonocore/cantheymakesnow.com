@@ -416,7 +416,7 @@ class DayVerdict
             }
             if ($soft !== null && $soft <= $openHour) {
                 // Above freezing from the first chair: it won't stay firm for long.
-            } elseif ($soft !== null && $soft <= 13 && $date->month >= 3 && $date->month <= 6 && $sky !== null && $sky <= 50) {
+            } elseif ($soft !== null && $soft <= 13 && Hemisphere::isSpring($date, Hemisphere::southern($ctx['state'] ?? null)) && $sky !== null && $sky <= 50) {
                 $kind = 'spring';
                 $good[] = $both(fn () => 'Spring snow: firm early, soft by ' . self::clock($soft));
             } elseif ($soft !== null && $soft <= 14) {

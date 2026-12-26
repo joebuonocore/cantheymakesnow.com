@@ -448,13 +448,26 @@
         }
     },
     "niseko-united": {
-        "openskimap": "7467b4b92b34f135e5a3258eee64b992f39c95f0"
+        "openskimap": "7467b4b92b34f135e5a3258eee64b992f39c95f0",
+        "status": {
+            "source": "yukiyama",
+            "id": [
+                379,
+                390,
+                393,
+                394
+            ]
+        }
     },
     "rusutsu-resort": {
         "openskimap": "24ee51415a84a991406320a88bd1bd2e7aa81030"
     },
     "kiroro-resort": {
-        "openskimap": "dc149ee3d21fe9e7835c7c46db72272c25a6c040"
+        "openskimap": "dc149ee3d21fe9e7835c7c46db72272c25a6c040",
+        "status": {
+            "source": "yukiyama",
+            "id": 392
+        }
     },
     "furano-ski-resort": {
         "openskimap": "e197429644be3ecdfd0d5ef7fb5703a1b2754a22"
@@ -463,7 +476,11 @@
         "openskimap": "081b92dc64135404311de29c6d9b87da23097e0e"
     },
     "sahoro-resort": {
-        "openskimap": "a73e229e5df646f6a8ee9cfb70d853d4dee17def"
+        "openskimap": "a73e229e5df646f6a8ee9cfb70d853d4dee17def",
+        "status": {
+            "source": "yukiyama",
+            "id": 381
+        }
     },
     "sapporo-teine": {
         "openskimap": "330b1f0a72ad873b34e8ae392d9d42181757cf8c"
@@ -481,7 +498,11 @@
         "openskimap": "574a4d588630a7ed68feb6e60b1b62fa834e7c0d"
     },
     "appi-kogen": {
-        "openskimap": "a1014f93cfa79a80399253712be268ff44b50a0e"
+        "openskimap": "a1014f93cfa79a80399253712be268ff44b50a0e",
+        "status": {
+            "source": "yukiyama",
+            "id": 20
+        }
     },
     "shizukuishi": {
         "openskimap": "31b4287d915348f556fc2dcf363fdc4cae1e77ca"
@@ -496,13 +517,21 @@
         "openskimap": "c602257d6161adbcd8f1e18ed4e3ae037ac9327b"
     },
     "zao-onsen": {
-        "openskimap": "7cfdd8ccb96dd792c0ee2357d28a9fd44c7d19c9"
+        "openskimap": "7cfdd8ccb96dd792c0ee2357d28a9fd44c7d19c9",
+        "status": {
+            "source": "yukiyama",
+            "id": 69
+        }
     },
     "nekoma-mountain": {
         "openskimap": "e8cdffc42141b9eb5c6721dc02e895c9aad3df7f"
     },
     "grandeco": {
-        "openskimap": "b2a727fbafce481ff205b09203009c53f5b41ab4"
+        "openskimap": "b2a727fbafce481ff205b09203009c53f5b41ab4",
+        "status": {
+            "source": "yukiyama",
+            "id": 87
+        }
     },
     "arai-snow-resort": {
         "openskimap": "9d8adf255be42c6d09ad8dcb5c19ff34fa0f5908"
@@ -511,7 +540,11 @@
         "openskimap": "b6c5382952620aebf1455b847b783e08c7ede07c"
     },
     "akakura-kanko": {
-        "openskimap": "b52fb4c57b8bf60807a261fbf926d460f4244598"
+        "openskimap": "b52fb4c57b8bf60807a261fbf926d460f4244598",
+        "status": {
+            "source": "yukiyama",
+            "id": 128
+        }
     },
     "ikenotaira-onsen": {
         "openskimap": "70117d575894ee68db6d7763a4c54da70f5fc4ae"
@@ -523,7 +556,11 @@
         "openskimap": "f80221da7a00e37b111e00be1d0432db5887d89f"
     },
     "naeba": {
-        "openskimap": "5426b57377f8351750f77011e858ee74328d8c3a"
+        "openskimap": "5426b57377f8351750f77011e858ee74328d8c3a",
+        "status": {
+            "source": "yukiyama",
+            "id": 132
+        }
     },
     "kagura": {
         "openskimap": "9be8e301b09a2e9a070ce29bb11255f0cc940ab6"
@@ -532,31 +569,63 @@
         "openskimap": "7a28843429d0a4a1185a15bbd3c6a98d2547e856"
     },
     "ishiuchi-maruyama": {
-        "openskimap": "d002b4726b3f4945ee1e7c8a1dd328b3a570d04c"
+        "openskimap": "d002b4726b3f4945ee1e7c8a1dd328b3a570d04c",
+        "status": {
+            "source": "yukiyama",
+            "id": 136
+        }
     },
     "hakkaisan": {
         "openskimap": "2957e49285bcb66ac4d6cc88ca2999500579fb52"
     },
     "hakuba-happo-one": {
-        "openskimap": "071cfb8584ae4280b20fce6e0f9a4cabe8e00165"
+        "openskimap": "071cfb8584ae4280b20fce6e0f9a4cabe8e00165",
+        "status": {
+            "source": "yukiyama",
+            "id": 229
+        }
     },
     "hakuba-47": {
-        "openskimap": "6d8c8a9a4114428e603d1c434b147d1217879f85"
+        "openskimap": "6d8c8a9a4114428e603d1c434b147d1217879f85",
+        "status": {
+            "source": "yukiyama",
+            "id": 252
+        }
     },
     "hakuba-goryu": {
-        "openskimap": "c841118d2b5eed99ac5e30f569bb0f2e6ba7892a"
+        "openskimap": "c841118d2b5eed99ac5e30f569bb0f2e6ba7892a",
+        "status": {
+            "source": "yukiyama",
+            "id": 230
+        }
     },
     "hakuba-iwatake": {
-        "openskimap": "18cba9125586b2701f80908d351556655f8f6c80"
+        "openskimap": "18cba9125586b2701f80908d351556655f8f6c80",
+        "status": {
+            "source": "yukiyama",
+            "id": 228
+        }
     },
     "hakuba-cortina": {
-        "openskimap": "b602362c1e045f1cdc1c5aa731c1ee2224205518"
+        "openskimap": "b602362c1e045f1cdc1c5aa731c1ee2224205518",
+        "status": {
+            "source": "yukiyama",
+            "id": 251
+        }
     },
     "tsugaike-kogen": {
-        "openskimap": "0cbcc6a3e3481cdc6750911f4cfe7c412563905f"
+        "openskimap": "0cbcc6a3e3481cdc6750911f4cfe7c412563905f",
+        "status": {
+            "source": "yukiyama",
+            "id": 227
+        }
     },
     "hakuba-norikura": {
-        "openskimap": "9e9a84ef97c366ed523b405845fa42051c9d578d"
+        "openskimap": "9e9a84ef97c366ed523b405845fa42051c9d578d",
+        "status": {
+            "source": "yukiyama",
+            "id": 226
+        }
     },
     "nozawa-onsen": {
         "openskimap": "e2843e4c8328e5ff228093a634aebb72ff958a4c"
@@ -565,13 +634,25 @@
         "openskimap": "894ab14e1896c260cde7bd239cd48a966ee62c7a"
     },
     "madarao-kogen": {
-        "openskimap": "b7e060a1861cfe2b1eadc171cebdc5d145178d5b"
+        "openskimap": "b7e060a1861cfe2b1eadc171cebdc5d145178d5b",
+        "status": {
+            "source": "yukiyama",
+            "id": 209
+        }
     },
     "togakushi": {
-        "openskimap": "ddb30131027e2ed35f6d5740bb6bdfba7074bcbd"
+        "openskimap": "ddb30131027e2ed35f6d5740bb6bdfba7074bcbd",
+        "status": {
+            "source": "yukiyama",
+            "id": 201
+        }
     },
     "ryuoo-ski-park": {
-        "openskimap": "226326faa97a5034b3355cbf182ab0b9224eff8f"
+        "openskimap": "226326faa97a5034b3355cbf182ab0b9224eff8f",
+        "status": {
+            "source": "yukiyama",
+            "id": 214
+        }
     },
     "tanigawadake-tenjindaira": {
         "openskimap": "d764592885db846086b2e701a8519bb27ca70e55"
@@ -583,7 +664,11 @@
         "openskimap": "a734ac0e819264211eb4d859c9bcc2429a8154fc"
     },
     "hunter-mountain-shiobara": {
-        "openskimap": "a66ccf2b59e034fa1a018762ff6d001e561823ab"
+        "openskimap": "a66ccf2b59e034fa1a018762ff6d001e561823ab",
+        "status": {
+            "source": "yukiyama",
+            "id": 93
+        }
     },
     "dynaland": {
         "openskimap": "37743c0eb90f720f91c5b52ca96a60ad4e6fa4f0"
@@ -593,5 +678,1110 @@
     },
     "montage-mountain": {
         "website": "https://www.montagemountainresorts.com/"
+    },
+    "awakino": {
+        "website": "https://skiawakino.com"
+    },
+    "broken-river": {
+        "website": "https://www.brokenriver.co.nz/"
+    },
+    "craigieburn-valley": {
+        "website": "https://craigieburn.co.nz/"
+    },
+    "fox-peak": {
+        "website": "https://www.foxpeak.co.nz/"
+    },
+    "hanmer-springs": {
+        "website": "https://www.skihanmer.co.nz/"
+    },
+    "mt-cheeseman": {
+        "website": "https://www.mtcheeseman.co.nz/"
+    },
+    "mt-dobson": {
+        "website": "https://mtdobson.co.nz"
+    },
+    "mt-hutt": {
+        "website": "https://www.mthutt.co.nz/"
+    },
+    "mt-olympus": {
+        "website": "https://www.mtolympus.co.nz"
+    },
+    "porters": {
+        "website": "https://portersalpineresort.com/"
+    },
+    "roundhill": {
+        "website": "https://www.roundhill.co.nz/"
+    },
+    "ohau": {
+        "website": "https://ohau.co.nz/ohau-snow-fields/snow"
+    },
+    "turoa": {
+        "website": "https://www.pureturoa.nz/"
+    },
+    "whakapapa": {
+        "website": "https://www.whakapapa.com/"
+    },
+    "mt-lyford": {
+        "website": "https://www.mtlyford.co.nz/"
+    },
+    "charlotte-pass": {
+        "website": "https://www.charlottepass.com.au/"
+    },
+    "perisher": {
+        "website": "https://www.perisher.com.au/"
+    },
+    "selwyn": {
+        "website": "https://www.selwynsnow.com.au/"
+    },
+    "thredbo": {
+        "website": "https://www.thredbo.com.au/"
+    },
+    "cardrona": {
+        "website": "https://www.cardrona.com/"
+    },
+    "coronet-peak": {
+        "website": "https://www.coronetpeak.co.nz/"
+    },
+    "the-remarkables": {
+        "website": "https://www.theremarkables.co.nz/"
+    },
+    "treble-cone": {
+        "website": "https://cardrona-treblecone.com/"
+    },
+    "manganui": {
+        "website": "https://www.skitaranaki.co.nz/"
+    },
+    "rainbow": {
+        "website": "https://www.skirainbow.co.nz/"
+    },
+    "ben-lomond": {
+        "website": "https://benlomondalpineresort.com.au/"
+    },
+    "falls-creek": {
+        "website": "https://www.skifalls.com.au/"
+    },
+    "mt-baw-baw": {
+        "website": "https://www.mountbawbaw.com.au/"
+    },
+    "mt-buller": {
+        "website": "https://www.mtbuller.com.au/"
+    },
+    "mt-hotham": {
+        "website": "https://www.mthotham.com.au/"
+    },
+    "tukino": {
+        "website": "https://www.tukino.org/"
+    },
+    "chausuyama-kogen": {
+        "openskimap": "d3e10edb75bc58fa4a6a20b55b133bd5e54cfc7a",
+        "website": "https://www.chausuyama.jp/"
+    },
+    "jeunesse-kurikoma": {
+        "openskimap": "9a0c57fc863bed8c93c71feeaae2089544f6576a",
+        "website": "https://www.jeunesse-ski.com/"
+    },
+    "kyowa-snow-park": {
+        "openskimap": "049809c3c5561ab30652ce340e87cc00e6866e6f",
+        "website": "https://kyowasnow.net/ski/"
+    },
+    "ohdai": {
+        "openskimap": "fcd2a7644b9177e59b8d0703c688cd3020b48665",
+        "website": "https://ohdai.omagari-sc.com/"
+    },
+    "ani-ski-resort-mt-moriyoshi": {
+        "openskimap": "04b3594468a4346d8b19312d82a580af3d3d95e1",
+        "website": "https://www.aniski.jp/"
+    },
+    "hanawa": {
+        "openskimap": "52d129ec10a9ddfb72744ddd4cf11802a21cefa4",
+        "website": "https://r.goope.jp/alpas/"
+    },
+    "yashima": {
+        "openskimap": "98e5c55b3329d1a0c0bd3006cac5367426cb1a80",
+        "website": "https://ski.city.yurihonjo.lg.jp/"
+    },
+    "kamafuse-mountain": {
+        "openskimap": "11687ab37665a1b331ff332fb76ba84330cc696a",
+        "website": "https://kamafuse-ski.mutsu-taikyo.jp/"
+    },
+    "moya-hills": {
+        "openskimap": "e193e19d771c2582938bca08b0bfc51c2afaf768",
+        "website": "https://www.moyahills.jp/"
+    },
+    "shichinohe": {
+        "openskimap": "777786af130227cdb3bb91584da377f8deaa41b1",
+        "website": "https://www.shichinohe-kankou.jp/kazoku/ski"
+    },
+    "hakkoda-international": {
+        "openskimap": "907e936149e134d1c0fae12dc2697f93fd45f0db",
+        "website": "https://www.hakkouda-p.com/"
+    },
+    "owani-onsen-international-area": {
+        "openskimap": "1eb7c1161a0fbf82c3fe3c3cd00c5a74debc29c1",
+        "website": "https://www.owani-ski.com/w/"
+    },
+    "oirase-keiryu-onsen": {
+        "openskimap": "37e52e9ea798d1fd88664e6f39ce60bc6bff7f75",
+        "website": "https://www.oirase.or.jp/ski/ski.htm"
+    },
+    "iwakisan-hyakuzawa": {
+        "openskimap": "95ae7d317862fe383aa64471cf827f274791407e",
+        "website": "https://www.hyakuzawa-ski.com/"
+    },
+    "soyumura-229": {
+        "openskimap": "afe7f89913cd41c7b9135562d509b30dead13be3",
+        "website": "https://www.town.takko.lg.jp/index.cfm/11,0,37,164,html"
+    },
+    "aomori-spring-resort": {
+        "openskimap": "e0494e78dbf7a68f9f2df5e72370b0797b4f282c",
+        "website": "https://aomorispring.com/"
+    },
+    "sol-fa-oda": {
+        "openskimap": "81462245917bd7c7406bba067e754408785cc129",
+        "website": "https://www.sol-fa.com/"
+    },
+    "kuma-skiland": {
+        "openskimap": "52b206a3320fa5127de38a1227c67c16c71f77cd",
+        "website": "http://kumax.co.jp/"
+    },
+    "ishizuchi": {
+        "openskimap": "362bd7e11a096212fc4c63795d32d67a86cd8c27",
+        "website": "https://www.ishizuchi.com/"
+    },
+    "jam-fukui-katsuyama-mountain-resort": {
+        "openskimap": "7a1d5a364f7478eb17c5a2d1ca2e3c25a661af4c",
+        "website": "https://jamresort.jp/",
+        "status": {
+            "source": "yukiyama",
+            "id": 179
+        }
+    },
+    "ohana-resort": {
+        "openskimap": "d5ab56b94772f735862a6cf0812cdc6c272d4ec2",
+        "website": "https://ohana-shiga.com/"
+    },
+    "kuzuryu": {
+        "openskimap": "8ec971f1a1de35b227b1c5af70fde1d010451318",
+        "website": "https://www.kuzuryu-skiland.com/"
+    },
+    "imajyo-365": {
+        "openskimap": "84355f966737ef3a9be6efdc3606b52914715f1a",
+        "website": "https://imajyo365.jp/"
+    },
+    "fukui-izumi": {
+        "openskimap": "f4a7bdb15f26d595db7a264e161895a383b927bc",
+        "website": "https://www.fukuiizumi.com/"
+    },
+    "adatara-kogen": {
+        "openskimap": "f630bc9725be6e5b8b8cd52db5e80be67ae5c120",
+        "website": "http://www.adatara-resort.com/ski/"
+    },
+    "listel-ski-fantasia": {
+        "openskimap": "7e9a621a4714ab4d751b889e42ebec8e00caa0cd",
+        "website": "https://www.listel-inawashiro.jp/ski/"
+    },
+    "aizu-kogen-takahata": {
+        "openskimap": "b21394c2e565cffa82d8a028df952a1b08b7e71b",
+        "website": "https://www.takahata-ski.net/"
+    },
+    "takatsue": {
+        "openskimap": "9e366605fe69a81d08563f9938422ec9cc9a8580",
+        "website": "https://www.takatsue.jp/"
+    },
+    "daikura": {
+        "openskimap": "d3406c7fc29eba632ce142102b7f01a6f68f262b",
+        "website": "https://daikura.net/"
+    },
+    "aizu-kogen-nango": {
+        "openskimap": "2dfb43932edeee1f9cf6099a516152d9fe397681",
+        "website": "https://www.nango-ski.com/"
+    },
+    "sannokura": {
+        "openskimap": "3f40b7a06da711381641b2618a7e8a75222fb332",
+        "website": "https://sites.google.com/view/sannokura-area/"
+    },
+    "oze-hinoemata-onsen": {
+        "openskimap": "0526060ca9203ebacc13166ee62e2a692ea95c74",
+        "website": "https://www.oze-info.jp/ozh_shop/ski/"
+    },
+    "numajiri": {
+        "openskimap": "8d5661424b80ecc2c621a53bc8dced4de08bd8ec",
+        "website": "https://www.numajiri-ski.jp/"
+    },
+    "inawashiro-snow-paradise": {
+        "openskimap": "68cdd4737546eae7847ae81dc2db65e3257d2345",
+        "website": "https://www.inawashiro-ski.com/"
+    },
+    "inawashiro-minowa": {
+        "openskimap": "297b8601e096e0795464f5f0484405a6cbd1ae4d",
+        "website": "https://www.inawashiro-minowa.com/"
+    },
+    "urabandai": {
+        "openskimap": "e02a7543016bac4329c286fdf68538b0ec16d86b",
+        "website": "https://urabandai-kougen.com/ski/"
+    },
+    "hirugano-kogen": {
+        "openskimap": "480cfebb3173d2206cd0a52595d0e76eec07ef50",
+        "website": "https://www.hiruganokogen.com/"
+    },
+    "honokidaira": {
+        "openskimap": "bbc4e9d4b8347211afa235c542a35248fbf8548a",
+        "website": "https://hounoki-daira.com/"
+    },
+    "meiho-snow-resort": {
+        "openskimap": "9bea5a39ae257c244d5a1fc721ad09f45bd13c3f",
+        "website": "https://www.meihoski.co.jp/"
+    },
+    "winghills-shiratori-resort": {
+        "openskimap": "22686f40d682855f3fbc45d228751fbb35afb857",
+        "website": "https://winghills.net/"
+    },
+    "gransnow-okuibuki": {
+        "openskimap": "ca59c4a4206b7748b4ec9f7ecce911fcc15dddb7",
+        "website": "https://www.okuibuki.co.jp/"
+    },
+    "hida-nagareha": {
+        "openskimap": "abc7e3574b5a1f70f8a534f903ba36541da669fe",
+        "website": "https://hida-nagareha.com/"
+    },
+    "snow-wave-park-shiratori-kogen": {
+        "openskimap": "a35870eb935cda330141bf018300747a5483bbe2",
+        "website": "https://siratori-k.jp/swp/"
+    },
+    "whitepia-takasu": {
+        "openskimap": "ad3bc44d99f395ecf777763169d4926de3e0b76e",
+        "website": "https://www.whitepia.jp/"
+    },
+    "mont-deus-hida-kuraiyama-snow-park": {
+        "openskimap": "67e25c186fd5788180010835cbbdd6fb2eab6fda",
+        "website": "https://www.montdeus.jp/"
+    },
+    "hirayu-onsen": {
+        "openskimap": "be889eeb4e5dcdca34bbcb3a50aa2b071ab947c7",
+        "website": "https://www.hirayunomori.com/"
+    },
+    "hida-kawai": {
+        "openskimap": "08e6a349f12939361ec39eca5ff087e67ca5dcae",
+        "website": "https://www.hidakawai.com/"
+    },
+    "hida-takayama": {
+        "openskimap": "656b983d8580c415de27c70715e1d33ec5d9e9e1",
+        "website": "https://www.hida.jp/english/touristattractions/takayamacity/outdoor/4000132.html"
+    },
+    "takasu-snow-park": {
+        "openskimap": "4ee3f352a5b853868ea8270abd9c5f9643f15b5a",
+        "website": "https://www.takasu.gr.jp/"
+    },
+    "washigatake": {
+        "openskimap": "323af836e78ff3f811fa43a5de343e67c998f576",
+        "website": "https://ski.washigatake.jp/",
+        "status": {
+            "source": "yukiyama",
+            "id": 278
+        }
+    },
+    "katashina-kogen": {
+        "openskimap": "ada291742ab77001fb27fe9bc58c4b19669cb6ab",
+        "website": "https://katashinakogen.co.jp/"
+    },
+    "tambara-ski-park": {
+        "openskimap": "35dec505c53414e3c54b6e45c522e85047ab855c",
+        "website": "https://www.tambara.co.jp/winter/"
+    },
+    "ogna-hotaka": {
+        "openskimap": "2afb8d7d7c4a94c47fd170534d61f84ddc4986f3",
+        "website": "https://k-hotaka.jp/"
+    },
+    "snow-park-oze-tokura": {
+        "openskimap": "dde3c5d0f5b311f6006de64cc3d1259b953432a0",
+        "website": "https://ozetokura.co.jp/snowpark/"
+    },
+    "norn-minakami": {
+        "openskimap": "ec6858fb3fefd0046214cc54e2e6fe1c26be6f64",
+        "website": "http://www.norn.co.jp/"
+    },
+    "palcall-tsumagoi-resort": {
+        "openskimap": "e42b445d142573e50e0a6d90d696cfe7d9fa7f33",
+        "website": "https://palcallresort.com/"
+    },
+    "karuizawa-snow-park": {
+        "openskimap": "26e78747f077d217cc68e6130b105c47d0ef6706",
+        "website": "https://karuizawa-snowpark.com/"
+    },
+    "white-world-oze-iwakura": {
+        "openskimap": "3db580dd787e5f84eaf832c7e7c212439d3f54d8",
+        "website": "https://www.oze-iwakura.co.jp/ski/"
+    },
+    "manza-onsen": {
+        "openskimap": "cdc71ede2561b70c4cc81cd3e3f2210bb3c18161",
+        "website": "https://www.princehotels.co.jp/ski/manza/"
+    },
+    "okutone-snow-park": {
+        "openskimap": "11a8ec4280ee0daafabeab3a7325f32cb8ac6fad",
+        "website": "https://okutone.jp/"
+    },
+    "hodaigi-mountain-resort": {
+        "openskimap": "e68137ff7e6ad28d28c8260d2a455171182224b1",
+        "website": "https://hodaigi.jp/"
+    },
+    "kawaba": {
+        "openskimap": "c0c5a365320ab8858876d73fe0726c00f78a7626",
+        "website": "https://www.kawaba.co.jp/snow/"
+    },
+    "minakami-kogen": {
+        "openskimap": "c39c5ee361e76a9c6d0b37fd7f2794f43ab4bb13",
+        "website": "https://www.minakami-ski.jp/"
+    },
+    "yunomaru": {
+        "openskimap": "8c1febddad508494caf747442e09a9945d6ad2a1",
+        "website": "https://yunomaru.co.jp/"
+    },
+    "fujiwara-snow-spa-resort": {
+        "openskimap": "621656ec126fecadf7785496d8da8147392fcc4c",
+        "website": "https://fujiwaraski.com/"
+    },
+    "karuizawa-prince-hotel": {
+        "openskimap": "784197e38b734c90519106bd31c6df5488aeff31",
+        "website": "https://www.princehotels.co.jp/ski/karuizawa/"
+    },
+    "takamine-mountain-park": {
+        "openskimap": "5be2b17e1c73136cd3316af8895a436f00fc5939",
+        "website": "https://www.asama2000.com/"
+    },
+    "kazawa-snow-area": {
+        "openskimap": "6fbfe7ae03d44c73a41200213b6603d571c27996",
+        "website": "http://www.kazawa.com/snow/"
+    },
+    "yawata-highland-191-resort": {
+        "openskimap": "6ead07cf2ae47e0984136f32f52cb813e023430c",
+        "website": "https://yawata191.com/"
+    },
+    "utopia-saioto": {
+        "openskimap": "b5e8040a2ad49e12ffa755851a5ef38a01108a59",
+        "website": "https://www.saioto.co.jp/"
+    },
+    "megahira": {
+        "openskimap": "df8061fee97287c701f70762d6f6334242cc6443",
+        "website": "https://www.megahira.co.jp/"
+    },
+    "osorakan-snow-park": {
+        "openskimap": "86c915020e346e0cd019a894fdd31e24acd14427",
+        "website": "https://www.osorakan.co.jp/"
+    },
+    "mizuho-highland": {
+        "openskimap": "b1d1105afb185343eef3b73ac1fa23c48257f1fa",
+        "website": "https://www.mizuhohighland.com/"
+    },
+    "kenmin-no-mori": {
+        "openskimap": "ca7a637f228a79265cb0fe499c0f9f7bcce18e77",
+        "website": "https://hiroshima-kenmori.com/"
+    },
+    "geihoku-kogen-osa": {
+        "openskimap": "77576f38a895c4a42e235215b675e3e81a044bb5",
+        "website": "https://osaski.co.jp/"
+    },
+    "dogoyama-kogen": {
+        "openskimap": "3f2f7d0c9501152f489abe7c5ec8a2ca0d1658bc",
+        "website": "https://www.dogoyamakogen.com/"
+    },
+    "kamoidake-kokusai": {
+        "openskimap": "56d69edc9dc43845631c65635dbf815de1cc3f9f",
+        "website": "https://kamoidake.co.jp/"
+    },
+    "sapporo-bankei": {
+        "openskimap": "593e76508c64080f24d01657a10f596cf986833d",
+        "website": "https://www.bankei.co.jp/",
+        "status": {
+            "source": "yukiyama",
+            "id": 404
+        }
+    },
+    "nukabira-gensenkyo": {
+        "openskimap": "180217609e3bcf785eda73f4ce62521a50148603",
+        "website": "https://www.kamishihoro.jp/place/00000005"
+    },
+    "hokkaido-pippu": {
+        "openskimap": "fe23db84534ccedbe5862c2a6b96bfb659da061c",
+        "website": "https://www.town.pippu.hokkaido.jp/ski/top.html"
+    },
+    "windsor-snow-village": {
+        "openskimap": "2211c4eda5c9f60be143d705e6ca08af724cf932",
+        "website": "https://www.windsor-hotels.co.jp"
+    },
+    "canmore-ski-village": {
+        "openskimap": "5c741ffb667ae43a6d26d369c3d276872fdeaf69",
+        "website": "https://www.canmore-ski.jp/"
+    },
+    "greenpia-onuma": {
+        "openskimap": "8d6ae001f8757dab2a5b5e3f7e78e58f6075d672",
+        "website": "https://www.gp-onuma.com/winter/"
+    },
+    "santa-present-park": {
+        "openskimap": "2a65ccec5d8bbd40814edd445ca4dac8fe247e2d",
+        "website": "https://www.asahikawasantapresentpark.com/"
+    },
+    "sanlaiva": {
+        "openskimap": "adc52355c9c3fbf0e38840aa579f5d65f607fbf8",
+        "website": "https://www.sanlaiva.com/"
+    },
+    "snow-cruise-onze": {
+        "openskimap": "15a22dde2d29ece5fad69477707108b90ae09af4",
+        "website": "https://onze.jp/"
+    },
+    "nayoro-piyashiri": {
+        "openskimap": "a3f7c06cc2a668b54ab2ad04f49467e845ffe787",
+        "website": "https://www.nayoro.co.jp/piyashiri/",
+        "status": {
+            "source": "yukiyama",
+            "id": 386
+        }
+    },
+    "fu-s-snow-area": {
+        "openskimap": "15a32771b46eab7aa1b0a8290c2312efbd7d9c42",
+        "website": "https://www.fujino-yagai-sports.jp/"
+    },
+    "mount-racey": {
+        "openskimap": "e5e2e92ad96673a731e4718706b0173baae63eca",
+        "website": "https://yubari-resort.co.jp/",
+        "status": {
+            "source": "yukiyama",
+            "id": 396
+        }
+    },
+    "hakodate-nanae-snowpark": {
+        "openskimap": "4e7f359f1bf199d9a7a031ab5493675c5b4f01ef",
+        "website": "https://hakodate-nanae.jp/"
+    },
+    "hokkaido-greenland-white-park": {
+        "openskimap": "283203865d7dcdf35d11e230c65a787ad1ffc4c7",
+        "website": "https://www.h-greenland.com/"
+    },
+    "kitanaganuma": {
+        "openskimap": "1ff2e8811b88160f00c206b1b864b430bb550b9b",
+        "website": "https://ski-kitanaganuma.com/"
+    },
+    "wassamu-higashiyama": {
+        "openskimap": "eb6a5dd32bb9e01f066e0f66d6cb7f496d6dab25",
+        "website": "https://www.town.wassamu.hokkaido.jp/school-board/sports-promotion/facilities/ski-resort/"
+    },
+    "minami-furano": {
+        "openskimap": "2906d68988ad74042a126bc1e7ef3bd45c104bc2",
+        "website": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/"
+    },
+    "kokusetsu-akankohan": {
+        "openskimap": "6bb910c4a8ea239e2e5fc62311c1e060c1f77724",
+        "website": "https://akan-ski.com/"
+    },
+    "shibetsu-hinata": {
+        "openskimap": "105cbe6f4576594982e5ae34862eaef31530b9d2",
+        "website": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html"
+    },
+    "daisetsuzan-sounkyo-kurodake": {
+        "openskimap": "31aad8639d38851e25adf9789e6fb9b1130a7b69",
+        "website": "https://www.rinyu.co.jp/kurodake/"
+    },
+    "otaru-tenguyama": {
+        "openskimap": "b5a54b98a3c7890b3068eb8b5691a6f1c354ee15",
+        "website": "https://tenguyama.ckk.chuo-bus.co.jp/"
+    },
+    "mombetsu-oyama": {
+        "openskimap": "d45fd50db72b788c3a438a1c351623355e7958b8",
+        "website": "https://mombetsu.jp/sisetu/sports/monbetu_2.html"
+    },
+    "hidaka-kokusai": {
+        "openskimap": "07bf2f0368f66a50e1aba6a742ef01948e53b929",
+        "website": "https://www.town.hidaka.hokkaido.jp/site/ski/"
+    },
+    "mashike-shokanbetsudake": {
+        "openskimap": "6b67d28450670b97e95ad559dc0d57d6ec192eaf",
+        "website": "https://www.town.mashike.hokkaido.jp/menu/kanko/ski/syoski.html"
+    },
+    "asari": {
+        "openskimap": "c8e18e39bd14c27f950ca0b55d6b275bd24520d9",
+        "website": "https://asari-ski.com/"
+    },
+    "sapporo-moiwa-snow-square": {
+        "openskimap": "8aebc53591c49b518b612752220d91ee17a6cd50",
+        "website": "https://www.sapporo-moiwa.jp/"
+    },
+    "shibetsu-kanayama": {
+        "openskimap": "94a49f162a3cf87f58623a453066d5377fb12701",
+        "website": "https://www.shibetsutown.jp/administration/?content=261"
+    },
+    "ishikari-heigen": {
+        "openskimap": "c44e4d3e07223d7d1659c1db1101aab12fc34ef7",
+        "website": "https://www.ishikari-heigen-ski.net/"
+    },
+    "haginoyama-shimin": {
+        "openskimap": "76b822034417334c37b91b2b72f7ff648186ebba",
+        "website": "https://www.haginoyama.com/"
+    },
+    "ojiro": {
+        "openskimap": "04533708c7a25d88fb89b823a846d2e36ebe4f94",
+        "website": "https://www.ojiro.or.jp/"
+    },
+    "chikusa-kogen": {
+        "openskimap": "fe6a758834828abb686a979e686051fe63aaa83b",
+        "website": "https://www.chikusakogen.com/"
+    },
+    "banshu-tokura": {
+        "openskimap": "814afb1849175524186dae5bec69ee8dfd847fe5",
+        "website": "https://banshu-tokura.com/"
+    },
+    "up-kannabe": {
+        "openskimap": "776defd8df7a13994dc62165bb5ed903d8485afd",
+        "website": "https://www.kannabe.co.jp/"
+    },
+    "sky-valley": {
+        "openskimap": "6e603305e60b3be0b43a4ec59b3502e7c0dcac33",
+        "website": "https://skyvalley.jp/"
+    },
+    "hyperbowl-tohachi": {
+        "openskimap": "29f4f90cf65f355ffd3042ececd70bfe515a6d88",
+        "website": "https://www.tohachi.jp/"
+    },
+    "hachi-kita": {
+        "openskimap": "83b57c5a3dd0b8106ee823e96dc5645378580d2d",
+        "website": "https://www.hachi-hachikita.co.jp/"
+    },
+    "hachi-kogen": {
+        "openskimap": "5df8750eb6e59ec9d20563f0342933ad3764ae6c",
+        "website": "https://www.hachi-hachikita.co.jp/"
+    },
+    "manba": {
+        "openskimap": "1732fa27ef9d3816cf847cf885716b72498375bb",
+        "website": "https://www.manba-ski.jp/"
+    },
+    "tajima-farm-park": {
+        "openskimap": "a9bb23e7c7f83da4999512f3e471d773809580f6",
+        "website": "https://www.bokujyo.com/"
+    },
+    "mineyama-kogen-resort-white-peak": {
+        "openskimap": "f9abc18ec02f94f73f00efc3302a605382f3405e",
+        "website": "https://mineyama-kogen-resort.com/"
+    },
+    "hyounosen-kokusai": {
+        "openskimap": "0be53feb5d4e0e0963affcb9f2df170bf6346fe2",
+        "website": "https://www.hyounosen.jp/"
+    },
+    "wakasugi-kogen-oya": {
+        "openskimap": "e648df4c646a96130f0736ec649043caa836f212",
+        "website": "https://ooyaski.com/"
+    },
+    "ookuradake-kogen": {
+        "openskimap": "b70bf93cca8b8ae58c36c28cc64c76e5c6852ff2",
+        "website": "https://komatsu-ccf.com/sports/ookuradake_kogen_ski_resort/"
+    },
+    "hakusan-seymour": {
+        "openskimap": "0aab3509cdc8a6783a7ea85db80b674d1c54d346",
+        "website": "https://sam-hakusan.com/seymour/"
+    },
+    "hakusan-ichirino-onsen": {
+        "openskimap": "eafdcb708843d08149292164121fff90d8553dc2",
+        "website": "https://sam-hakusan.com/sam-snow/ichirino/"
+    },
+    "shiramine-alpen-kyogijo": {
+        "openskimap": "5df77f12a11e48c55d6e15fd09febf9c2066b27a",
+        "website": "https://shiramine-ss.com/"
+    },
+    "kanazawa-municipal-iozan": {
+        "openskimap": "e97a241fccac45a6a6f610d4efcf39a3bbb00c8f",
+        "website": "https://www.kanazawa-sports.jp/sisetu/ski/ski.htm"
+    },
+    "matsurube-snowland": {
+        "openskimap": "643e1eda8e0948e6d3286d13e66ac36e2cf86349",
+        "website": "https://matsurube.web.fc2.com/snowland/ski.html"
+    },
+    "hachimantai-resort-panorama": {
+        "openskimap": "db44144dfe03acab5b43db473ed2d16ac528cd69",
+        "website": "https://www.hachimantai.co.jp/"
+    },
+    "hachimantai-resort-shimokura": {
+        "openskimap": "ea3fb66e764c2538ad01b48188a24d58a9cc3eb0",
+        "website": "https://www.hachimantai.co.jp/"
+    },
+    "hachimantai-tayama": {
+        "openskimap": "499d04c8f9c58768e6201616fcf3df3b0eeb4a8f",
+        "website": "https://www.city.hachimantai.lg.jp/soshiki/shisho-a/2021.html"
+    },
+    "okunakayama-kogen": {
+        "openskimap": "d7f20666449875a45dce67980f11db603ec062bc",
+        "website": "https://www.okunakayamakogen.jp/"
+    },
+    "iwate-kogen-snow-park": {
+        "openskimap": "e8ba98e7a6c5bf64f1ba3c45c3b5d141e7d40f76",
+        "website": "https://iwatekogen.jp/"
+    },
+    "hiraniwa-kogen": {
+        "openskimap": "6114913b98b7250c7043d7f0cc20b13715e32692",
+        "website": "https://hiraniwa.com/resort/ski/"
+    },
+    "amihari-onsen": {
+        "openskimap": "1f9e24e6c637609b0f42742006ebff26ecf75b2d",
+        "website": "https://qkamura.or.jp/iwate/ski/"
+    },
+    "namari-onsen": {
+        "openskimap": "4ceff78e3334b4b13a7d02ba7caac4b4df391737",
+        "website": "https://www.city.hanamaki.iwate.jp/ski/"
+    },
+    "miyagi-zao-eboshi-resort": {
+        "openskimap": "161f57c2aeb591549612d6391ad1adbc8de09dbc",
+        "website": "https://www.eboshi.co.jp/"
+    },
+    "zao-sumikawa": {
+        "openskimap": "366e911e8bc8299d17e87f2469a7752544fe55cb",
+        "website": "http://www.zao-sumikawa.jp/"
+    },
+    "miyagi-zao-shiroishi": {
+        "openskimap": "30195936d751bfbb6af95c3164c0d490be2a36aa",
+        "website": "https://www.nposki.com/"
+    },
+    "onikoube": {
+        "openskimap": "83a6164e59bd3fea70cb9f943c010e02cf239e85",
+        "website": "https://www.onikoube.com/"
+    },
+    "spring-valley-sendai-izumi": {
+        "openskimap": "5129f1bb0e656ae6dd2ebe1941976c060072536e",
+        "website": "https://www.springvalley.co.jp/"
+    },
+    "sendai-izumigatake": {
+        "openskimap": "785c9c0b03ecd7d039f83ef049d26c9426c36aa2",
+        "website": "https://izumigatake.info/"
+    },
+    "x-jam-takaifuji": {
+        "openskimap": "3cce588aad86324514cbc524d1a636a9fd79f197",
+        "website": "https://x-jam.jp/"
+    },
+    "asahi-prime": {
+        "openskimap": "886ed5a4a3c68de9019dfb1007aa959e104f2dfd",
+        "website": "https://asahivalley.jp/"
+    },
+    "iizuna-resort": {
+        "openskimap": "cec8ce8748af2ee2019d2048eb4570a7903ca2c3",
+        "website": "https://iizunaresort.com/"
+    },
+    "sakae-club": {
+        "openskimap": "e33a9ddbb3db656ee0b35d6384ee635f1474dffa",
+        "website": "https://sakaeclub.jp/"
+    },
+    "yabuhara-kogen-snow-resort": {
+        "openskimap": "24d16f2fe771e74cfee8cafc7791b28db92eb557",
+        "website": "https://www.yabuhara-kogen.jp/"
+    },
+    "yomase-onsen": {
+        "openskimap": "12352f587892e4f6fccbb208d5c054aacf3d1885",
+        "website": "https://x-jam.jp/"
+    },
+    "echo-valley": {
+        "openskimap": "b44d3a44811e3f08c6b638ee14e66648ba7ee1d3",
+        "website": "https://www.echovalley.co.jp/"
+    },
+    "chateraise-ski-valley-koumi": {
+        "openskimap": "88d2eeeb9c8c1a117fb464e9e3e8cc6300a1f610",
+        "website": "https://koumi.chateraiseski.jp/"
+    },
+    "chateraise-ski-valley-nobeyama": {
+        "openskimap": "7808467caadbd0f17c4c0e9e6dedb80be26fea28",
+        "website": "https://nobeyama.chateraiseski.jp/"
+    },
+    "romance-no-kamisama-snow-resort": {
+        "openskimap": "cb23e2679d722d6411b1d93cb7f64bd24b6ed669",
+        "website": "https://kijimadaira-ski.com/",
+        "status": {
+            "source": "yukiyama",
+            "id": 213
+        }
+    },
+    "tangram-ski-circus": {
+        "openskimap": "b40167efeebd592f37e43e04e3f823a650cfbc9c",
+        "website": "https://www.tangram.jp/",
+        "status": {
+            "source": "yukiyama",
+            "id": 253
+        }
+    },
+    "saku-ski-garden-parada": {
+        "openskimap": "68bed90944408d3eb15fdaed282bc09496211555",
+        "website": "https://www.saku-parada.jp/"
+    },
+    "pilatus-tateshina-snow-resort": {
+        "openskimap": "cd302f02c4b72a2766b937a15c602aaecf0c558b",
+        "website": "https://www.pilatus.jp/"
+    },
+    "blanche-takayama": {
+        "openskimap": "f957a099b3986ae31b42c4f64a5e9fad4dd3f836",
+        "website": "https://www.blanche-ski.com/"
+    },
+    "mt-norikura-snow-resort": {
+        "openskimap": "26dfaee687cec19fe935af05752abe898c2482f2",
+        "website": "https://www.brnorikura.jp/"
+    },
+    "heavens-sonohara-snow-world": {
+        "openskimap": "28103bfcd2d2bc4efe724daadcb69cbf90562517",
+        "website": "https://mt-heavens.com/"
+    },
+    "yamaboku-wild-snow-park": {
+        "openskimap": "ae9c008171fec4b40204f6aeded80319f1e52769",
+        "website": "https://yamaboku.co.jp/"
+    },
+    "chuo-do-ina": {
+        "openskimap": "98ac6c85dcdb195e6202d1a46015e6947a991413",
+        "website": "https://inaski.com/"
+    },
+    "yachiho-kogen": {
+        "openskimap": "90d3f76726e3557f56793aa26b6c0876d3bbed92",
+        "website": "http://yachiho-kogen.jp/ski/"
+    },
+    "kitashiga-komaruyama": {
+        "openskimap": "b7fe850803c3f0cdcc6ce4d863957eb79886b7f7",
+        "website": "https://www.komaruyama.jp/"
+    },
+    "fujimi-panorama": {
+        "openskimap": "cb250500dd0e32e50071ffebcaadbf212a9e8647",
+        "website": "https://www.fujimipanorama.com/"
+    },
+    "fujimi-kogen": {
+        "openskimap": "6e94d512830dae7305f36e7630c1b09c53daabec",
+        "website": "https://fujimikogen-ski.jp/"
+    },
+    "minenohara-kogen-snow-resort": {
+        "openskimap": "cd9704b0bb7823ab0f09f504fa3a55882f176624",
+        "website": "https://minenoharakogen.com/"
+    },
+    "ontake": {
+        "openskimap": "ba0ac32dc84629a1753b37e7c479db6e23bc057e",
+        "website": "https://ontakeskijo.com/"
+    },
+    "togari-onsen": {
+        "openskimap": "2d0444657597437042f88000cae4cf8468681dea",
+        "website": "https://www.togari.jp/",
+        "status": {
+            "source": "yukiyama",
+            "id": 208
+        }
+    },
+    "kisofukushima": {
+        "openskimap": "5df622817230548e15e98f63311efa9aa42cd4fa",
+        "website": "https://www.kisofukushima-ski.com/"
+    },
+    "takeshi-banshogahara": {
+        "openskimap": "c37be3e988a945292e4ace3734f63422090736d3",
+        "website": "https://www.unkeiso.com/bansyogahara/"
+    },
+    "jibuzaka-kogen": {
+        "openskimap": "07e5ec49f7ca71ccaf781d1933b59cf643c80b3e",
+        "website": "https://jibuzaka.co.jp/"
+    },
+    "jiigatake": {
+        "openskimap": "a49c1598156961b75dba1bdd98423521965cfe64",
+        "website": "https://www.jiigatake.com/",
+        "status": {
+            "source": "yukiyama",
+            "id": 234
+        }
+    },
+    "kijima-snow-park": {
+        "openskimap": "0ebf81b058d47e730773ab8385529520bd35da87",
+        "website": "https://kijima.snowpark.jp/"
+    },
+    "shirakaba-2-in-1": {
+        "openskimap": "111218a165db013357760f67d06359c964509a1a",
+        "website": "https://whitebirch.co.jp/shirakaba2in1/"
+    },
+    "shirakabako-royalhill": {
+        "openskimap": "aa58d65414b50d2a99fade24ecec2d9aac2bfbc9",
+        "website": "https://royalhill.co.jp/"
+    },
+    "shirakaba-kogen-kokusai": {
+        "openskimap": "f83d2841beb7a3aa4ebbb69ebf0f448637ebb3cc",
+        "website": "https://whitebirch.co.jp/kokusai/"
+    },
+    "hakuba-sanosaka": {
+        "openskimap": "ece5006c66d60ddde5df1f6ccf9d2f6a3e8bcb52",
+        "website": "https://sanosaka.jp/",
+        "status": {
+            "source": "yukiyama",
+            "id": 231
+        }
+    },
+    "sugadaira-kogen-davos-hill": {
+        "openskimap": "4a46b3a56bdf146a2e465407165fa2a9039c886b",
+        "website": "https://sugadaira-snowresort.com/"
+    },
+    "sugadaira-kogen-pine-beak": {
+        "openskimap": "bafe4de9b7cf784bd91d5a0218f75baf5bbe9689",
+        "website": "https://pinebeak.jp/"
+    },
+    "sugadaira-kogen-taro": {
+        "openskimap": "8b0fb3febc7118982235ec4d0e028ccb500f2a65",
+        "website": "https://sugadaira-snowresort.com/"
+    },
+    "kurumayama-kogen-skypark": {
+        "openskimap": "6cfbb266015937db41eebf19e2a492eaaef6c382",
+        "website": "https://kurumayama.com/"
+    },
+    "kaida-kogen-mia": {
+        "openskimap": "8f987f4f7bd852dfd0307cab1ca515625f712b6b",
+        "website": "https://miaski-resort.com/"
+    },
+    "kashimayari-sports-village": {
+        "openskimap": "351e73f443295e581a711c45d697a82006f24352",
+        "website": "https://www.kashimayari.net/",
+        "status": {
+            "source": "yukiyama",
+            "id": 232
+        }
+    },
+    "kurohime-kogen-snow-park": {
+        "openskimap": "e114a895c228f294696ff89fce51e35a8f976996",
+        "website": "https://www.kurohime-kogen.co.jp/ski/"
+    },
+    "uonuma-ohara": {
+        "openskimap": "6e44f38d782016a3f6e8ada0281e91bc1e41f8dc",
+        "website": "http://www.area-uonuma.jp/"
+    },
+    "budoh-snow-resort": {
+        "openskimap": "9c5660e5540965a7702cd328efc28d855e119fa8",
+        "website": "http://www.city.murakami.niigata.jp/asahi/budoh/"
+    },
+    "matsudai-family": {
+        "openskimap": "9ba68e30542fd9e3e77b4667f614bb2d63c13d5d",
+        "website": "https://ski.matsudai.jp/"
+    },
+    "cupid-valley": {
+        "openskimap": "478e51619873590eebcaf4ac02d10f75a3460524",
+        "website": "https://yukidaruma-kogen.com/"
+    },
+    "chateau-shiozawa": {
+        "openskimap": "15a05649ab34b1766b1fafbcb9ca9072a53976cc",
+        "website": "https://chateau-shiozawa.jp/"
+    },
+    "charmant-hiuchi-snow-resort": {
+        "openskimap": "7d5f3e2697876f3830b845b28ee60f20aed569a7",
+        "website": "https://charmant-hiuchi.jp/"
+    },
+    "naspa-ski-garden": {
+        "openskimap": "3efbab1611f30e4fea58b3eadc6c1aeb18ee8566",
+        "website": "https://naspa.co.jp/ski/"
+    },
+    "ninox-snow-park": {
+        "openskimap": "c682e7f389b8055c73dec35f4603f38253f56964",
+        "website": "https://www.ninox.co.jp/"
+    },
+    "new-greenpia-tsunan": {
+        "openskimap": "148416521229b2b82d1afe5d04f35276e0087b0f",
+        "website": "https://www.new-greenpia.com/"
+    },
+    "muica-snow-resort": {
+        "openskimap": "fb7f7f629b5cd983c02e33537523f4623809a6a8",
+        "website": "https://www.muikamachi.com/ski/"
+    },
+    "mikawa-onsen": {
+        "openskimap": "6bac367dc799c4924f339493a5a4240d10f39c57",
+        "website": "https://www.town.aga.niigata.jp/kanko_rekishi/mikawa_onsenski/index.html"
+    },
+    "joetsu-kokusai": {
+        "openskimap": "97d7791e163e6a3c3b6972fbacde91467e2ffaf8",
+        "website": "https://www.jkokusai.co.jp/"
+    },
+    "nakazato-snow-wood": {
+        "openskimap": "85fd0fe2d9edd9a2e6d04f399ff4026146bf701d",
+        "website": "https://www.e-yuzawa.gr.jp/yuzawa_snow/nakazato-snowwood/"
+    },
+    "kyukamura-myoko-runrun": {
+        "openskimap": "7cbc502c3b5a6f6a99387a1ae1ea5d0db52390cc",
+        "website": "https://www.qkamura.or.jp/myoukou/"
+    },
+    "hakkai-sanroku": {
+        "openskimap": "cdd4f8e29bba74182daebaf65873deb00bf213c6",
+        "website": "https://hakkai36.com/"
+    },
+    "okutadami-maruyama": {
+        "openskimap": "eb437ac8d8ac01ec8ad8fe77aca2cbce234cd002",
+        "website": "https://www.okutadami.co.jp/",
+        "status": {
+            "source": "yukiyama",
+            "id": 145
+        }
+    },
+    "koide": {
+        "openskimap": "bd5deedc9582936e33361794c64170ab8e99a095",
+        "website": "https://www.sp-koide.org/"
+    },
+    "iwappara": {
+        "openskimap": "95a6c1056f849572c1ddcb03d9be3dd2752ad5a8",
+        "website": "https://www.iwa-ppara.com/"
+    },
+    "matsunoyama-onsen": {
+        "openskimap": "d61235667b9fc3dc3b8b0046ad7c9c0afe3f0fa6",
+        "website": "https://www.matsunoyama-ski.com/"
+    },
+    "yuzawa-park": {
+        "openskimap": "c8b8609a7832092ee3693c5e699a52412ba62f67",
+        "website": "https://www.park-resort.com/"
+    },
+    "yuzawa-nakazato-snow-resort": {
+        "openskimap": "6783f692191d824dcc9adb5731488f9bbeeeb11d",
+        "website": "https://www.yuzawa-nakazato.com/winter/"
+    },
+    "yuzawa-kogen": {
+        "openskimap": "e0debe67628e6b9f62fea0bcfb51c2757e1cc717",
+        "website": "https://www.yuzawakogen.com/",
+        "status": {
+            "source": "yukiyama",
+            "id": 134
+        }
+    },
+    "kandatsu-snow-resort": {
+        "openskimap": "04c79ac88a7f8a3980dcffa7e5d1933dc2862e2f",
+        "website": "https://www.kandatsu.com/",
+        "status": {
+            "source": "yukiyama",
+            "id": 153
+        }
+    },
+    "itoigawa-seaside-valley": {
+        "openskimap": "cce542db08a0f7aacbbfa314c2a36c9dc054f7b2",
+        "website": "https://www.seasidevalley.com/"
+    },
+    "tainai": {
+        "openskimap": "0b358ae2acd74e4357a813f2d85abaedb0e2e096",
+        "website": "https://www.tainairesort.jp/"
+    },
+    "maiko-snow-resort": {
+        "openskimap": "0758851e7566cebfd9801159688e5c39562cb46e",
+        "website": "https://www.maiko-resort.com/"
+    },
+    "nagaoka-city": {
+        "openskimap": "ec59b68503be9b9f4af455d518e8621030e5b8d6",
+        "website": "https://www.shiei-ski.com/"
+    },
+    "suhara": {
+        "openskimap": "dad423758a960bf437b02a307a0695c74903cdbb",
+        "website": "https://www.suhara-ski.com/"
+    },
+    "kuju-forest-park-snow-resort": {
+        "openskimap": "0d0ca364442784b59ad5ae8cf9746bf4fe36274e",
+        "website": "https://www.kujyuski.co.jp/"
+    },
+    "ibukinosato": {
+        "openskimap": "96d7c66a757dee8edcf4ed56c12663ec55725f2f",
+        "website": "https://www.ibukinosato.co.jp/"
+    },
+    "ombara-kogen": {
+        "openskimap": "9c9e127e471d892c9f6559f6c7bc89e08ac3cdbd",
+        "website": "https://www.ombara-kogen.com/ski/"
+    },
+    "biwako-valley": {
+        "openskimap": "d893d55d8611017017f254a5a5af42f8879f38ec",
+        "website": "https://www.biwako-valley.com/",
+        "status": {
+            "source": "yukiyama",
+            "id": 301
+        }
+    },
+    "kutsuki-snow-park": {
+        "openskimap": "1c037389730ca1f3eedbc94f3ff37444b4c4796c",
+        "website": "https://kutsuki-snowpark.com/"
+    },
+    "biwako-hakodateyama": {
+        "openskimap": "49d5c091d9541a046c1bb32fe57bd6ba02edd3e1",
+        "website": "https://www.hakodateyama.com/"
+    },
+    "kotobiki-forest-park": {
+        "openskimap": "ea609b9c14389d7169e3928bd4ec31286eb3b1bd",
+        "website": "https://ski.kotobiki.co.jp/"
+    },
+    "edelweiss": {
+        "openskimap": "67f3b6c1d33e63c5d6d657413c3533f4feb88376",
+        "website": "https://edelsnow.com/"
+    },
+    "nikko-yumoto-onsen-ski-park": {
+        "openskimap": "d6e3af9b24b95bf3bb459b4c8382cf29de54c221",
+        "website": "https://nikkoyumoto-ski.com/"
+    },
+    "wakasa-hyonosen": {
+        "openskimap": "5cd429fafd053bed25d19d724222d750192c0383",
+        "website": "https://www.hyounosen.co.jp/"
+    },
+    "iox-arosa": {
+        "openskimap": "245c48e9217567b7490e5362dd82358cb93dc56b",
+        "website": "https://www.iox-arosa.jp/"
+    },
+    "takanbo": {
+        "openskimap": "a4c45f20df5802ee224e47f425a5df1dd626b3d9",
+        "website": "https://gokayama-kankou.com/"
+    },
+    "unazuki-snow-park": {
+        "openskimap": "3c4abc5bc442ad0aca1cbf5cb86bbc4230eb5fdb",
+        "website": "https://www.unazuki-snowpark.com/"
+    },
+    "ushidake-onsen": {
+        "openskimap": "c2503c428a21461205c5289befde23afa0e98783",
+        "website": "https://ushidake.com/ski/index.php"
+    },
+    "tateyama-sanroku": {
+        "openskimap": "b862b9b19fad419f80dc5ce396a8067dd5a9d6ca",
+        "website": "https://www.tateyama36.co.jp/ski"
+    },
+    "asahi-shizenkan-snow-park": {
+        "openskimap": "fd00aacea9989fddbb09bba7725801cc264d3edb",
+        "website": "https://www.shizenkan.jp/"
+    },
+    "yamagata-akakura-onsen": {
+        "openskimap": "9043ba49e16667eda4e3a4fde2178bfd8230b63f",
+        "website": "https://mogami-portal.net/?play=%E3%82%B9%E3%82%AD%E3%83%BC"
+    },
+    "tengendai-kogen": {
+        "openskimap": "a9a3a838ae0d33984bb02ee9f9ab43c7237b95a3",
+        "website": "https://www.tengendai.jp/"
+    },
+    "yokone": {
+        "openskimap": "11322dc81da1a55b4d1a72069723c7f3e55f1764",
+        "website": "https://www.siroimori.co.jp/"
+    },
+    "yudonosan": {
+        "openskimap": "e78b0633a3b72891fa61a6fadf540ae07b9c1ae8",
+        "website": "https://yudonosan.com/"
+    },
+    "yonezawa-snow-world": {
+        "openskimap": "457d77190739408b4bc873e3c604987323d63426",
+        "website": "https://www.yonezawa-ski.co.jp/"
+    },
+    "hagurosan": {
+        "openskimap": "130e29c10a2d561e68b31d368f48227df57b8122",
+        "website": "https://qkamura.or.jp/haguro/ski/"
+    },
+    "hanagasa-kogen": {
+        "openskimap": "c200f557969fa02ae6e0fc69cd3f6918bc8a202a",
+        "website": "https://obanazawa-ski.jp/"
+    },
+    "zao-liza-world": {
+        "openskimap": "17cc7a4f90174a74b4cfbb426dd2fc0bcb56ad8f",
+        "website": "https://www.zaoliza.co.jp/"
+    },
+    "zao-sarukura": {
+        "openskimap": "3dd93748851074ffd19dce544d77bf3de1347299",
+        "website": "http://www.zao-sarukura.co.jp/"
+    },
+    "kurobushi-kogen-snow-park-jangle-jungle": {
+        "openskimap": "7062505d889fc3adf50b98302376999bb79e8202",
+        "website": "https://jxj.co.jp/"
+    },
+    "fujiten-snow-resort": {
+        "openskimap": "11a0bad35a7cd3b88ec5ec604e8f4618a6e9304b",
+        "website": "https://www.fujiten.net/",
+        "status": {
+            "source": "yukiyama",
+            "id": 414
+        }
+    },
+    "kamui-misaka": {
+        "openskimap": "dd6b1f8d7c42115f18e271a7676497523f9e0c9b",
+        "website": "https://misaka.kamuisp.com/"
+    },
+    "sun-meadows-kiyosato": {
+        "openskimap": "d09ad9662fdb020e47baf870861f5af23ea314b8",
+        "website": "https://www.sunmeadows.co.jp/"
     }
 }

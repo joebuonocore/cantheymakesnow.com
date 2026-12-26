@@ -1,0 +1,31 @@
+new      hours    daisetsuzan-sounkyo-kurodake  {"weekday": {"open": "09:00", "close": "15:20"}, "weekend": null, "season": {"from": "2026-12-01", "to": "2027-05-05"}, "source": "https://www.rinyu.co.jp/kurod
+new      hours    haginoyama-shimin  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.haginoyama.com/", "note": "Current daytime hours from t
+new      hours    ishikari-heigen  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "09:00", "close": "19:00"}, "season": {"from": "2026-12-26", "to": "2027-03-07"}, "source":
+new      hours    kitanaganuma  {"weekday": {"open": "09:00", "close": "15:30"}, "weekend": null, "season": null, "source": "https://ski-kitanaganuma.com/", "note": "Listed as 営業時間 9:00 to 15:
+new      hours    kokusetsu-akankohan  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://akan-ski.com/", "note": "営業時間 9:00 to 16:00; ticket windows
+new      hours    mashike-shokanbetsudake  {"weekday": {"open": "10:00", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.town.mashike.hokkaido.jp/menu/kanko/ski/syoski.html", "
+new      hours    ojiro  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": {"open": "08:30", "close": "16:30"}, "season": null, "source": "https://www.ojiro.or.jp/charge/", "n
+new      hours    otaru-tenguyama  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-22"}, "source": "https://tenguyama.ckk.chuo-bu
+new      hours    shibetsu-kanayama  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.shibetsutown.jp/administration/?content=261", "note": "
+new      hours    tajima-farm-park  {"weekday": {"open": "09:00", "close": "16:40"}, "weekend": {"open": "08:00", "close": "16:40"}, "season": null, "source": "https://www.bokujyo.com/winter/infor
+new      hours    up-kannabe  {"weekday": {"open": "08:30", "close": "16:40"}, "weekend": null, "season": null, "source": "https://www.kannabe.co.jp/", "note": "Lift hours from the opening a
+new      hours    wakasugi-kogen-oya  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://ooyaski.com/ski/lift-tickets/", "note": "Lifts 2, 3 and the
+new      night    ishikari-heigen  {"schedule": [{"days": ["sat", "sun"], "close": "19:00"}], "extra": [{"from": "2026-12-26", "to": "2026-12-30", "days": ["mon", "tue", "wed", "thu", "fri", "sat
+new      night    mashike-shokanbetsudake  {"schedule": [{"days": ["fri", "sat"], "close": "21:00"}], "extra": [], "season": {"from": "2027-01-01", "to": "2027-02-28"}, "source": "https://www.town.mashik
+new      noNight  otaru-tenguyama
+new      season   chikusa-kogen  {"opens": "2026-12-28", "closes": null, "source": "https://www.chikusakogen.com/", "note": "Opening postponed from Dec 11; Instagram post states Dec 28. Start t
+new      season   daisetsuzan-sounkyo-kurodake  {"opens": "2026-12-01", "closes": "2027-05-05", "source": "https://www.rinyu.co.jp/kurodake/", "note": "Marked planned (予定) on the site.", "checked": "2026-12-2
+new      season   haginoyama-shimin  {"opens": "2026-12-26", "closes": null, "source": "https://www.haginoyama.com/", "note": "Opening postponed from Dec 12; notice says opens Dec 26 at 9:00.", "ch
+new      season   hyperbowl-tohachi  {"opens": "2026-12-28", "closes": null, "source": "https://www.tohachi.jp/", "note": "News item dated 12-26 says Dec 28 opening; an earlier item on 12-17 postpo
+new      season   ishikari-heigen  {"opens": "2026-12-26", "closes": "2027-03-07", "source": "https://www.ishikari-heigen-ski.net/", "note": "Main season Dec 26 to Mar 7 (trial opening Dec 19 and
+new      season   kitanaganuma  {"opens": "2026-12-24", "closes": null, "source": "https://ski-kitanaganuma.com/", "note": "News says the 26-27 season opened Dec 24.", "checked": "2026-12-26"}
+new      season   kokusetsu-akankohan  {"opens": "2026-12-25", "closes": null, "source": "https://akan-ski.com/", "note": "Opening notice dated 2026-12-25.", "checked": "2026-12-26"}
+new      season   manba  {"opens": "2026-12-27", "closes": null, "source": "https://www.manba-ski.jp/", "note": "Opening set for Dec 27 at 9:00 after the Dec 26 opening was postponed.",
+new      season   ojiro  {"opens": "2026-12-27", "closes": null, "source": "https://www.ojiro.or.jp/", "note": "Opens Dec 27 at 8:00 (earlier planned Dec 19).", "checked": "2026-12-26"}
+new      season   otaru-tenguyama  {"opens": "2026-12-19", "closes": "2027-03-22", "source": "https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/", "note": "Pair lift period. The ropeway runs No
+new      season   shibetsu-hinata  {"opens": "2026-12-18", "closes": null, "source": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.ht
+new      season   sky-valley  {"opens": "2026-12-28", "closes": null, "source": "https://skyvalley.jp/", "note": "News of 12-26 says preparing for a Dec 28 opening; not yet confirmed.", "che
+new      season   up-kannabe  {"opens": "2026-12-28", "closes": null, "source": "https://www.kannabe.co.jp/", "note": "Dec 28 partial opening (three areas); Chuo area Dec 29.", "checked": "2
+new      season   wakasugi-kogen-oya  {"opens": "2026-12-26", "closes": null, "source": "https://ooyaski.com/", "note": "Season OPEN news for Dec 26.", "checked": "2026-12-26"}
+new      season   wassamu-higashiyama  {"opens": "2026-12-26", "closes": null, "source": "https://www.town.wassamu.hokkaido.jp/school-board/sports-promotion/facilities/ski-resort/", "note": "Operatio
+30 changes, 0 skipped, 12 unknown.

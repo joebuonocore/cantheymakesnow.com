@@ -28,12 +28,18 @@ class SeasonHistory
     const LOG_STARTED = '2026-11-10';
 
     /**
-     * The season starts on 1 October (of this year from July on, else last year).
+     * The season starts on 1 October (of this year from July on, else last year); in the
+     * southern hemisphere on 1 April (Hemisphere::seasonStart).
      */
-    public static function seasonStart(Carbon $now): Carbon
+    public static function seasonStart(Carbon $now, bool $south = false): Carbon
     {
-        $year = $now->month >= 7 ? $now->year : $now->year - 1;
-        return Carbon::create($year, 10, 1, 0, 0, 0, 'UTC');
+        return Hemisphere::seasonStart($now, $south);
+    }
+
+    /** Ids of the southern-hemisphere resorts, which the northern season's lists leave out. */
+    public static function southernIds(): array
+    {
+        return Resort::whereIn('state', Hemisphere::southernCodes())->pluck('id')->all();
     }
 
     /**
@@ -74,9 +80,10 @@ class SeasonHistory
     {
         $now = $now ?: Carbon::now('UTC');
         return Cache::remember(self::cacheKey("resort:{$resort->id}"), self::CACHE_SECONDS, function () use ($resort, $now) {
+            $south = Hemisphere::southern($resort->state);
             $rows = DB::table(self::TABLE)
                 ->where('resort_id', $resort->id)
-                ->whereBetween('hour', [self::seasonStart($now), $now])
+                ->whereBetween('hour', [self::seasonStart($now, $south), $now])
                 ->orderBy('hour')
                 ->get(['hour', 'base_wet_bulb', 'summit_wet_bulb', 'snow_in'])
                 ->map(fn ($r) => [
@@ -90,7 +97,7 @@ class SeasonHistory
             $stats = $resort->season_stats ?: null;
             $days = DB::table(self::DAYS_TABLE)
                 ->where('resort_id', $resort->id)
-                ->where('date', '>=', self::seasonStart($now)->toDateString())
+                ->where('date', '>=', self::seasonStart($now, $south)->toDateString())
                 ->orderBy('date')
                 ->get(['date', 'sm_hours', 'snow_in', 'hours_logged'])
                 ->keyBy(fn ($d) => Carbon::parse($d->date)->toDateString());
@@ -138,7 +145,8 @@ class SeasonHistory
                 ->whereBetween('hour', [self::seasonStart($now), $now])
                 ->groupBy('resort_id')
                 ->get()->keyBy('resort_id');
-            $resorts = Resort::isEnabled()->get()->map(fn (Resort $r) => [
+            // The northern early season: Australia and New Zealand are in summer.
+            $resorts = Resort::isEnabled()->whereNotIn('state', Hemisphere::southernCodes())->get()->map(fn (Resort $r) => [
                 'name' => $r->name,
                 'state' => $r->state,
                 'url' => $r->url,
@@ -176,13 +184,17 @@ class SeasonHistory
         $key = $state ? 'index:' . implode(',', (array) $state) : 'index';
         return Cache::remember(self::cacheKey($key), self::CACHE_SECONDS, function () use ($now, $state) {
             $yesterday = $now->copy()->setTimezone('America/New_York')->subDay()->toDateString();
-            // One country's index (the country switch): only its resorts' days.
+            // One country's index (the country switch): only its resorts' days, from its own
+            // season's start. Every resort: the northern season's.
+            $south = Hemisphere::allSouthern($state);
             $ids = $state ? SnowBoard::inStates(Resort::query(), $state)->pluck('id')->all() : null;
+            $skip = $state ? [] : self::southernIds();
             $days = DB::table(self::DAYS_TABLE)
                 ->selectRaw('date, COUNT(*) AS resorts, SUM(CASE WHEN sm_hours > 0 THEN 1 ELSE 0 END) AS making')
                 ->when($ids !== null, fn ($q) => $q->whereIn('resort_id', $ids ?: [0]))
+                ->when($skip, fn ($q) => $q->whereNotIn('resort_id', $skip))
                 ->where('hours_logged', '>=', self::INDEX_MIN_HOURS)
-                ->whereBetween('date', [max(self::LOG_STARTED, self::seasonStart($now)->toDateString()), $yesterday])
+                ->whereBetween('date', [max(self::LOG_STARTED, self::seasonStart($now, $south)->toDateString()), $yesterday])
                 ->groupBy('date')
                 ->orderBy('date')
                 ->get()
@@ -200,6 +212,7 @@ class SeasonHistory
                     ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 'd.resort_id')
                     ->where('d.date', $latest['date'])->where('r.is_enabled', true)
                     ->when($ids !== null, fn ($q) => $q->whereIn('r.id', $ids ?: [0]))
+                    ->when($skip, fn ($q) => $q->whereNotIn('r.id', $skip))
                     ->orderByDesc('d.sm_hours')->orderByDesc('d.great_hours')->orderBy('r.name')
                     ->first(['r.name', 'r.state', 'r.slug', 'd.sm_hours']);
                 $latest['top'] = $top && $top->sm_hours > 0
@@ -224,6 +237,7 @@ class SeasonHistory
         $key = $state ? implode(',', (array) $state) : 'all';
         return Cache::remember(self::cacheKey("leaders:{$key}:{$limit}"), self::CACHE_SECONDS, function () use ($state, $limit, $now) {
             $resorts = SnowBoard::inStates(Resort::isEnabled(), $state)
+                ->when(!$state, fn ($q) => $q->whereNotIn('state', Hemisphere::southernCodes()))
                 ->get(['id', 'name', 'slug', 'state', 'season_stats'])->keyBy('id');
             $row = fn (Resort $r, $value, $detail = null) => ['name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'value' => $value, 'detail' => $detail];
 

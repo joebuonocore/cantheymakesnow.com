@@ -1,0 +1,93 @@
+{
+  "made": "2026-12-26",
+  "hours": [
+    {"slug": "fujiten-snow-resort", "weekday": {"open": "09:00", "close": "16:30"}, "weekend": null,
+     "season": null,
+     "periods": [
+       {"from": "2027-01-09", "to": "2027-01-10", "weekday": {"open": "08:30", "close": "16:30"}, "weekend": null},
+       {"from": "2027-02-11", "to": "2027-02-11", "weekday": {"open": "08:30", "close": "16:30"}, "weekend": null},
+       {"from": "2027-02-13", "to": "2027-02-13", "weekday": {"open": "08:30", "close": "16:30"}, "weekend": null},
+       {"from": "2027-02-20", "to": "2027-02-21", "weekday": {"open": "08:30", "close": "16:30"}, "weekend": null},
+       {"from": "2027-02-23", "to": "2027-02-23", "weekday": {"open": "08:30", "close": "16:30"}, "weekend": null}
+     ],
+     "source": "https://www.fujiten.net/charges/",
+     "note": "Day lifts 9:00-16:30 on weekdays, weekends and holidays; 8:30 start on Jan 9-10 and Feb 11, 13, 20, 21, 23. Hours can change with sunset and weather."},
+    {"slug": "hagurosan", "weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:00"},
+     "season": {"from": "2026-12-19", "to": "2027-03-07"},
+     "periods": [
+       {"from": "2026-12-28", "to": "2027-01-04", "weekday": {"open": "08:30", "close": "16:00"}, "weekend": null}
+     ],
+     "source": "https://qkamura.or.jp/haguro/ski/",
+     "note": "Weekends, holidays and Dec 28 to Jan 4: 8:30-16:00; other weekdays 9:00-16:00. Closed Mondays and Jan 5 (except Dec 28, Jan 4, Jan 11). Planned Dec 19 opening was postponed; no new date yet."},
+    {"slug": "kamui-misaka", "weekday": {"open": "09:00", "close": "16:30"}, "weekend": null,
+     "season": {"from": "2026-12-19", "to": "2027-03-28"},
+     "periods": [],
+     "source": "https://misaka.kamuisp.com/price/",
+     "note": "9:00-16:30 for lifts and Kids Town. Dates may change with snow."},
+    {"slug": "tengendai-kogen", "weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:10", "close": "16:00"},
+     "season": null,
+     "periods": [],
+     "source": "https://winter.tengendai.jp/",
+     "note": "Lifts 8:10-16:00, weekdays from 8:30; last Hokubodai lift 15:00. Ropeway is 8:00-17:00 (weekdays 8:20) and is not counted here. Closed for inspection on Wednesdays Jan 6, Feb 3, Mar 10, Apr 14. Weekend column assumes the earlier start applies to weekends and holidays, as the page only marks weekdays."},
+    {"slug": "kurobushi-kogen-snow-park-jangle-jungle", "weekday": {"open": "08:30", "close": "17:00"}, "weekend": null,
+     "season": {"from": "2026-12-12", "to": "2027-03-31"},
+     "periods": [],
+     "source": "https://jxj.co.jp/",
+     "note": "Daytime 8:30-17:00; the quad lift varies with sunset. Hours can change with snow."},
+    {"slug": "zao-sarukura", "weekday": {"open": "08:30", "close": "17:00"}, "weekend": null,
+     "season": null,
+     "periods": [],
+     "source": "http://www.zao-sarukura.co.jp/",
+     "note": "Operating hours 8:30-17:00 from the fee table. Whole-resort opening was postponed to a planned Dec 27."},
+    {"slug": "biwako-hakodateyama", "weekday": {"open": "08:30", "close": "17:00"}, "weekend": null,
+     "season": null,
+     "periods": [],
+     "source": "https://www.hakodateyama.com/",
+     "note": "Operating hours 8:30-17:00, last uphill ride 16:30, shown on the home page status panel."}
+  ],
+  "night": [
+    {"slug": "fujiten-snow-resort", "schedule": [{"days": ["sat", "sun"], "close": "21:00"}],
+     "extra": [
+       {"from": "2026-12-26", "to": "2026-12-30", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"},
+       {"from": "2027-01-02", "to": "2027-01-03", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}
+     ],
+     "season": {"from": "2026-12-26", "to": "2027-03-07"},
+     "source": "https://www.fujiten.net/charges/",
+     "note": "Night lifts 16:00-21:00 on weekends, holidays and Dec 26-30, Jan 2-3; none on Dec 31 or Jan 1. Public holidays are not listed here. The home page says night skiing starts on the 28th, so the first nights may slip."},
+    {"slug": "kurobushi-kogen-snow-park-jangle-jungle", "schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}],
+     "extra": [],
+     "season": {"from": "2026-12-19", "to": "2027-03-07"},
+     "source": "https://jxj.co.jp/",
+     "note": "Night skiing every day in the night season, 17:00-21:00. Dates and hours depend on snow."}
+  ],
+  "noNight": [],
+  "seasons": [
+    {"slug": "hagurosan", "opens": null, "closes": "2027-03-07", "source": "https://qkamura.or.jp/haguro/ski/", "note": "Operating period listed as Dec 19 to Mar 7. The Dec 19 opening was postponed with no new date, so opening is left out."},
+    {"slug": "kamui-misaka", "opens": "2026-12-19", "closes": "2027-03-28", "source": "https://misaka.kamuisp.com/price/", "note": "Season listed as 2026/12/19 to 2027/3/28; may change with snow."},
+    {"slug": "sun-meadows-kiyosato", "opens": "2026-12-24", "closes": "2027-04-04", "source": "https://www.sunmeadows.co.jp/", "note": "Planned season Dec 24 to Apr 4; opened Dec 24 with the G2 course."},
+    {"slug": "nikko-yumoto-onsen-ski-park", "opens": "2026-12-25", "closes": null, "source": "https://nikkoyumoto-ski.com/", "note": "Resort says the season starts Fri Dec 25. No closing day stated."},
+    {"slug": "unazuki-snow-park", "opens": null, "closes": "2027-03-07", "source": "https://www.unazuki-snowpark.com/", "note": "Season listed Dec 25 to Mar 7, but a Dec 24 notice postponed the opening with no new date seen, so opening is left out."},
+    {"slug": "kotobiki-forest-park", "opens": "2026-12-18", "closes": null, "source": "https://ski.kotobiki.co.jp/", "note": "Home page lists 2026-2027 season start on 12/18. An INFO item about operations from Dec 27 was not readable, so check it."},
+    {"slug": "zao-sarukura", "opens": "2026-12-27", "closes": null, "source": "http://www.zao-sarukura.co.jp/", "note": "Notice of Dec 23 says general opening is planned for Dec 27 and may change. Closing not stated."},
+    {"slug": "kurobushi-kogen-snow-park-jangle-jungle", "opens": "2026-12-12", "closes": "2027-03-31", "source": "https://jxj.co.jp/", "note": "Regular season Dec 12 to Mar 31; opening date may move with snow."}
+  ],
+  "unknown": [
+    {"slug": "biwako-valley", "reason": "no change to the saved season (ski opening Mon Dec 28, no closing day). Page lists only ropeway hours 9:00-16:30; ski lift hours still marked in preparation. Night skiing not mentioned. https://www.biwako-valley.com/winter/"},
+    {"slug": "hakkaisan", "reason": "the resort page loaded with only a title, so nothing was re-confirmed. Keep the existing entry (opening Dec 27 after the Dec 25 notice, closing Mar 28). Night skiing not found."},
+    {"slug": "asahi-shizenkan-snow-park", "reason": "opening postponed for low snow, no new date; no lift hours, closing day or night skiing on the page. https://www.shizenkan.jp/"},
+    {"slug": "edelweiss", "reason": "home page gives no hours, season dates or night skiing for 2026-27 (only last season's notices). https://edelsnow.com/"},
+    {"slug": "hanagasa-kogen", "reason": "home page gives no hours, season dates or night skiing; status is on a linked page not loaded. https://obanazawa-ski.jp/"},
+    {"slug": "iox-arosa", "reason": "opening postponed (notice of 2026-12-15), no new date or hours found; has a night section but no schedule. https://www.iox-arosa.jp/"},
+    {"slug": "kutsuki-snow-park", "reason": "page gives only general business hours (weekends 8:00-16:45, weekdays 9:00-16:45) and a conditional Dec 19 opening, not yet open; not recorded as lift hours. https://kutsuki-snowpark.com/"},
+    {"slug": "ombara-kogen", "reason": "opening postponed for no snow, no new date; season post not readable. https://www.ombara-kogen.com/ski/"},
+    {"slug": "takanbo", "reason": "page returned 403 Forbidden. https://gokayama-kankou.com/"},
+    {"slug": "tateyama-sanroku", "reason": "not open yet (not enough snow, Dec 26 notice); no hours or season dates on the page; night lift shown as stopped. https://www.tateyama36.co.jp/ski"},
+    {"slug": "ushidake-onsen", "reason": "Dec 26 opening postponed, Dec 30 only a tentative target; lift hours not on the page; night runs the quad lift only but no hours given. https://ushidake.com/ski/index.php"},
+    {"slug": "wakasa-hyonosen", "reason": "hours are in an image only; no season dates or night skiing in text. https://www.hyounosen.co.jp/"},
+    {"slug": "yamagata-akakura-onsen", "reason": "opening postponed (notice of 2026-12-17); listed period Dec 19 to Mar 31 is stale; no hours or night skiing. https://mogami-portal.net/"},
+    {"slug": "yokone", "reason": "home page has only a link to the Yokone page, no hours or dates. https://www.siroimori.co.jp/"},
+    {"slug": "yonezawa-snow-world", "reason": "opening postponed (notice of 2026-12-18, new date not readable); no hours or night schedule. https://www.yonezawa-ski.co.jp/"},
+    {"slug": "yudonosan", "reason": "lifts shown closed; no hours, season dates or night skiing on the page. https://yudonosan.com/"},
+    {"slug": "zao-liza-world", "reason": "no skiing yet for lack of snow (Dec 26); operations notice not readable; no hours or dates found. https://www.zaoliza.co.jp/wntr/"}
+  ]
+}

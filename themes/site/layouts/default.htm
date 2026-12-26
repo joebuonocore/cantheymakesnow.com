@@ -64,17 +64,29 @@ description = "Default layout"
                     query.addEventListener('change', apply);
                 }
 
+                // A first visit from Japan, Australia or New Zealand (by the browser's time zone, with
+                // nothing saved yet) starts on that country's resorts, in °C and cm. Saved choices win.
+                var home = '';
+                try {
+                    var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+                    home = tz === 'Asia/Tokyo' ? 'jp' : (/^Australia\//.test(tz) || tz === 'Pacific/Auckland' || tz === 'Pacific/Chatham' ? 'anz' : '');
+                } catch (e) {}
+
                 // Apply the saved °F/°C choice before first paint.
                 try {
-                    if (localStorage.getItem('ctms.units') === 'c') {
+                    var units = localStorage.getItem('ctms.units');
+                    if (units === 'c' || (units === null && home)) {
                         document.documentElement.setAttribute('data-units', 'c');
                     }
                 } catch (e) {}
 
-                // And the country switch (browsing lists show US, Canadian or Japanese resorts only).
+                // And the country switch (browsing lists show US, Canadian, Japanese or Australian and NZ resorts only).
                 try {
                     var country = localStorage.getItem('ctms.country');
-                    if (country === 'us' || country === 'ca' || country === 'jp') {
+                    if (country === null && localStorage.getItem('ctms.countryChosen') === null) {
+                        country = home;
+                    }
+                    if (country === 'us' || country === 'ca' || country === 'jp' || country === 'anz') {
                         document.documentElement.setAttribute('data-country', country);
                     }
                 } catch (e) {}

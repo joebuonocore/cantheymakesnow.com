@@ -16,6 +16,8 @@ class EmbedTest extends TestCase
         require_once __DIR__ . '/../../classes/Holidays.php';
 require_once __DIR__ . '/../../classes/NightSkiing.php';
 require_once __DIR__ . '/../../classes/LiftHours.php';
+require_once __DIR__ . '/../../classes/Hemisphere.php';
+require_once __DIR__ . '/../../classes/OpenMeteoBudget.php';
 require_once __DIR__ . '/../../classes/SeasonStatus.php';
 require_once __DIR__ . '/../../classes/DayVerdict.php';
         // Stored last night: "Today" then was the 23rd.

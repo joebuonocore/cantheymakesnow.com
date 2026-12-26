@@ -28,14 +28,14 @@ class AreaResolver
                 return ['error' => SnowReport::errorMessage($geocode['error'])];
             }
             [$lat, $lon] = [$geocode['lat'], $geocode['lon']];
-            if (in_array($geocode['country'] ?? 'US', ['CA', 'JP'], true)) {
+            if (in_array($geocode['country'] ?? 'US', SnowReport::OPEN_METEO_COUNTRIES, true)) {
                 return ['label' => $geocode['label'] ?? mb_substr($place, 0, 120), 'lat' => round($lat, 2), 'lon' => round($lon, 2)];
             }
         }
 
         // NOAA names the nearest town for free, and confirms the point is in the US. Any coordinates
         // can be sent here, so it's throttled like the forecast lookups.
-        if (SnowReport::inJapanBox($lat, $lon)) {
+        if (SnowReport::inOpenMeteoBox($lat, $lon)) {
             return ['label' => mb_substr($place ?: 'your location', 0, 120), 'lat' => round($lat, 2), 'lon' => round($lon, 2)];
         }
         if (!Throttle::attempt('lookup')) {

@@ -1,6 +1,66 @@
 {
     "checked": "2026-12-19",
     "resorts": {
+        "akakura-kanko": {
+            "source": "https://ja.wikipedia.org/wiki/赤倉観光リゾートスキー場",
+            "lifts": [
+                {
+                    "name": "Myoko Kogen Sky Cable",
+                    "type": "gondola",
+                    "year": 1984
+                },
+                {
+                    "name": "Yodel No. 1 Triple",
+                    "type": "triple chairlift",
+                    "year": 1984
+                },
+                {
+                    "name": "Yodel No. 4 Pair",
+                    "type": "double chairlift",
+                    "year": 1962
+                },
+                {
+                    "name": "Yodel No. 5 Triple",
+                    "type": "triple chairlift",
+                    "year": 1992
+                },
+                {
+                    "name": "Hotel No. 5 Triple",
+                    "type": "triple chairlift",
+                    "year": 2024
+                }
+            ]
+        },
+        "akakura-onsen": {
+            "source": "https://ja.wikipedia.org/wiki/赤倉温泉スキー場",
+            "lifts": [
+                {
+                    "name": "Myoko Kogen Sky Cable",
+                    "type": "gondola",
+                    "year": 1984
+                },
+                {
+                    "name": "Yodel No. 1 Triple",
+                    "type": "triple chairlift",
+                    "year": 1984
+                },
+                {
+                    "name": "Yodel No. 4 Pair",
+                    "type": "double chairlift",
+                    "year": 1962
+                },
+                {
+                    "name": "Yodel No. 5 Triple",
+                    "type": "triple chairlift",
+                    "year": 1992
+                },
+                {
+                    "name": "Hotel No. 5 Triple",
+                    "type": "triple chairlift",
+                    "year": 2024
+                }
+            ]
+        },
         "alta": {
             "source": "https://en.wikipedia.org/wiki/Alta_Ski_Area",
             "lifts": [
@@ -525,6 +585,26 @@
                 }
             ]
         },
+        "cardrona": {
+            "source": "https://en.wikipedia.org/wiki/Cardrona_Alpine_Resort",
+            "lifts": [
+                {
+                    "name": "McDougall's Express Chondola",
+                    "type": "chondola",
+                    "year": 2016
+                },
+                {
+                    "name": "Valley View Quad",
+                    "type": "fixed-grip quad",
+                    "year": 2010
+                },
+                {
+                    "name": "Willow's Quad",
+                    "type": "fixed-grip quad",
+                    "year": 2021
+                }
+            ]
+        },
         "catamount-mountain": {
             "source": "https://en.wikipedia.org/wiki/Catamount_Mountain_Resort",
             "lifts": [
@@ -917,6 +997,71 @@
                 }
             ]
         },
+        "falls-creek": {
+            "source": "https://en.wikipedia.org/wiki/Falls_Creek_Alpine_Resort",
+            "lifts": [
+                {
+                    "name": "Eagle Express",
+                    "type": "high-speed quad",
+                    "year": 2018
+                },
+                {
+                    "name": "Halley's Comet",
+                    "type": "high-speed quad",
+                    "year": 1986
+                },
+                {
+                    "name": "Summit",
+                    "type": "fixed-grip quad",
+                    "year": 1992
+                },
+                {
+                    "name": "Gully",
+                    "type": "triple chairlift",
+                    "year": 1982
+                },
+                {
+                    "name": "Drover's Dream",
+                    "type": "fixed-grip quad",
+                    "year": 2004
+                },
+                {
+                    "name": "Towers",
+                    "type": "fixed-grip quad",
+                    "year": 1999
+                },
+                {
+                    "name": "Boardwalk",
+                    "type": "magic carpet",
+                    "year": 2004
+                },
+                {
+                    "name": "Mouse Trap",
+                    "type": "magic carpet",
+                    "year": 2006
+                },
+                {
+                    "name": "Scotts",
+                    "type": "fixed-grip quad",
+                    "year": 1989
+                },
+                {
+                    "name": "Ruined Castle",
+                    "type": "fixed-grip quad",
+                    "year": 1995
+                },
+                {
+                    "name": "The Tube",
+                    "type": "magic carpet",
+                    "year": 2004
+                },
+                {
+                    "name": "Pete's Train",
+                    "type": "magic carpet",
+                    "year": 2018
+                }
+            ]
+        },
         "heavenly": {
             "source": "https://en.wikipedia.org/wiki/Heavenly_Mountain_Resort",
             "lifts": [
@@ -1072,6 +1217,26 @@
                 }
             ]
         },
+        "ikenotaira-onsen": {
+            "source": "https://ja.wikipedia.org/wiki/池の平温泉スキー場",
+            "lifts": [
+                {
+                    "name": "Shirakaba Capsule Pair",
+                    "type": "double chairlift",
+                    "year": 1988
+                },
+                {
+                    "name": "Karamatsu Pair",
+                    "type": "double chairlift",
+                    "year": 2012
+                },
+                {
+                    "name": "Ikenotaira Quad",
+                    "type": "high-speed quad",
+                    "year": 1997
+                }
+            ]
+        },
         "jay-peak-resort": {
             "source": "https://en.wikipedia.org/wiki/Jay_Peak_Resort",
             "lifts": [
@@ -1152,6 +1317,112 @@
                     "type": "triple chairlift",
                     "year": 1996,
                     "replaced": "the J-Bar"
+                }
+            ]
+        },
+        "kagura": {
+            "source": "https://ja.wikipedia.org/wiki/かぐらスキー場",
+            "lifts": [
+                {
+                    "name": "Mitsumata Ropeway",
+                    "type": "aerial tram",
+                    "year": 1992,
+                    "replaced": 1970
+                },
+                {
+                    "name": "Mitsumata Kogen No. 1 High-Speed Lift",
+                    "type": "high-speed quad",
+                    "year": 1987
+                },
+                {
+                    "name": "Mitsumata Kogen No. 2 High-Speed Lift",
+                    "type": "high-speed quad",
+                    "year": 1992
+                },
+                {
+                    "name": "Mitsumata No. 2 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 2010
+                },
+                {
+                    "name": "Mitsumata No. 3 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1988
+                },
+                {
+                    "name": "Kagura Gondola",
+                    "type": "gondola",
+                    "year": 1988
+                },
+                {
+                    "name": "Kagura No. 1 High-Speed Lift",
+                    "type": "high-speed quad",
+                    "year": 1992
+                },
+                {
+                    "name": "Kagura No. 1 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 2007
+                },
+                {
+                    "name": "Kagura No. 3 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1984
+                },
+                {
+                    "name": "Kagura No. 4 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1985
+                },
+                {
+                    "name": "Kagura No. 5 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1985
+                },
+                {
+                    "name": "Tashiro Ropeway",
+                    "type": "aerial tram",
+                    "year": 1983
+                },
+                {
+                    "name": "Tashiro No. 1 High-Speed Lift",
+                    "type": "high-speed quad",
+                    "year": 2000
+                },
+                {
+                    "name": "Tashiro No. 2 High-Speed Lift",
+                    "type": "high-speed quad",
+                    "year": 2001
+                },
+                {
+                    "name": "Tashiro No. 1 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1983
+                },
+                {
+                    "name": "Tashiro No. 2 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1983
+                },
+                {
+                    "name": "Tashiro No. 4 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1983
+                },
+                {
+                    "name": "Tashiro No. 6 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1984
+                },
+                {
+                    "name": "Tashiro No. 8 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1987
+                },
+                {
+                    "name": "Naeba-Tashiro Gondola (Dragondola)",
+                    "type": "gondola",
+                    "year": 2001
                 }
             ]
         },
@@ -1432,6 +1703,31 @@
                     "name": "Magic Carpet",
                     "type": "magic carpet",
                     "year": 2003
+                }
+            ]
+        },
+        "minakami-kogen": {
+            "source": "https://ja.wikipedia.org/wiki/水上高原スキーリゾート",
+            "lifts": [
+                {
+                    "name": "Minakami Quad",
+                    "type": "quad chairlift",
+                    "year": 1986
+                },
+                {
+                    "name": "No. 1 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1987
+                },
+                {
+                    "name": "No. 2 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1990
+                },
+                {
+                    "name": "No. 3 Romance Lift",
+                    "type": "double chairlift",
+                    "year": 1998
                 }
             ]
         },
@@ -1732,6 +2028,26 @@
                 }
             ]
         },
+        "ontake": {
+            "source": "https://ja.wikipedia.org/wiki/御嶽スキー場",
+            "lifts": [
+                {
+                    "name": "No. 7 Quad (hooded)",
+                    "type": "quad chairlift",
+                    "year": 1994
+                },
+                {
+                    "name": "No. 5 Quad",
+                    "type": "quad chairlift",
+                    "year": 1998
+                },
+                {
+                    "name": "Karamatsu Pair Lift",
+                    "type": "double chairlift",
+                    "year": 1989
+                }
+            ]
+        },
         "park-city-mountain": {
             "source": "https://en.wikipedia.org/wiki/Park_City_Mountain_Resort",
             "lifts": [
@@ -1962,6 +2278,101 @@
                 }
             ]
         },
+        "rusutsu-resort": {
+            "source": "https://ja.wikipedia.org/wiki/ルスツリゾート",
+            "lifts": [
+                {
+                    "name": "West No. 1 Quad",
+                    "type": "quad chairlift",
+                    "year": 1997
+                },
+                {
+                    "name": "West Tiger Pair Lift",
+                    "type": "double chairlift",
+                    "year": 2005
+                },
+                {
+                    "name": "West Gondola",
+                    "type": "gondola",
+                    "year": 1983
+                },
+                {
+                    "name": "West No. 2 Quad",
+                    "type": "quad chairlift",
+                    "year": 1994
+                },
+                {
+                    "name": "East Gondola Line 1",
+                    "type": "gondola",
+                    "year": 1987
+                },
+                {
+                    "name": "East Gondola Line 2",
+                    "type": "gondola",
+                    "year": 1987
+                },
+                {
+                    "name": "East No. 1 Pair Lift",
+                    "type": "double chairlift",
+                    "year": 1997
+                },
+                {
+                    "name": "East No. 2 Pair Lift",
+                    "type": "double chairlift",
+                    "year": 1995
+                },
+                {
+                    "name": "East Quad",
+                    "type": "quad chairlift",
+                    "year": 1987
+                },
+                {
+                    "name": "Across No. 1 Pair Lift",
+                    "type": "double chairlift",
+                    "year": 1988
+                },
+                {
+                    "name": "Across No. 2 Pair Lift",
+                    "type": "double chairlift",
+                    "year": 1989
+                },
+                {
+                    "name": "Tower Pair",
+                    "type": "double chairlift",
+                    "year": 2007
+                },
+                {
+                    "name": "Isola No. 1 Quad",
+                    "type": "quad chairlift",
+                    "year": 1989
+                },
+                {
+                    "name": "Isola No. 2 Quad",
+                    "type": "quad chairlift",
+                    "year": 1990
+                },
+                {
+                    "name": "Isola No. 3 Quad",
+                    "type": "quad chairlift",
+                    "year": 1995
+                },
+                {
+                    "name": "Isola No. 4 Quad",
+                    "type": "quad chairlift",
+                    "year": 1996
+                },
+                {
+                    "name": "Isola No. 5 Pair Lift",
+                    "type": "double chairlift",
+                    "year": 2006
+                },
+                {
+                    "name": "Isola Gondola",
+                    "type": "gondola",
+                    "year": 1988
+                }
+            ]
+        },
         "saddleback-maine": {
             "source": "https://en.wikipedia.org/wiki/Saddleback_Maine",
             "lifts": [
@@ -1994,6 +2405,32 @@
                     "name": "Molly Chunkamunk",
                     "type": "magic carpet",
                     "year": 2021
+                }
+            ]
+        },
+        "sapporo-bankei": {
+            "source": "https://ja.wikipedia.org/wiki/さっぽろばんけいスキー場",
+            "lifts": [
+                {
+                    "name": "West Pair Lift",
+                    "type": "double chairlift",
+                    "year": 1986
+                },
+                {
+                    "name": "Orange Pair Lift (2nd generation)",
+                    "type": "double chairlift",
+                    "year": 2015,
+                    "replaced": 1982
+                },
+                {
+                    "name": "Center Lift",
+                    "type": "triple chairlift",
+                    "year": 1983
+                },
+                {
+                    "name": "East Pair Lift",
+                    "type": "double chairlift",
+                    "year": 1985
                 }
             ]
         },
@@ -2428,6 +2865,61 @@
                 }
             ]
         },
+        "thredbo": {
+            "source": "https://en.wikipedia.org/wiki/Thredbo,_New_South_Wales",
+            "lifts": [
+                {
+                    "name": "Kosciuszko Express",
+                    "type": "quad chairlift",
+                    "year": 1990
+                },
+                {
+                    "name": "Gunbarrel Express",
+                    "type": "quad chairlift",
+                    "year": 1988
+                },
+                {
+                    "name": "The Cruiser",
+                    "type": "quad chairlift",
+                    "year": 1994
+                },
+                {
+                    "name": "Easy Does It",
+                    "type": "fixed-grip quad",
+                    "year": 1988
+                },
+                {
+                    "name": "Snowgums",
+                    "type": "double chairlift",
+                    "year": 1980
+                },
+                {
+                    "name": "Basin",
+                    "type": "T-bar",
+                    "year": 1963
+                },
+                {
+                    "name": "Karels",
+                    "type": "T-bar",
+                    "year": 1978
+                },
+                {
+                    "name": "Antons",
+                    "type": "T-bar",
+                    "year": 1977
+                },
+                {
+                    "name": "Sponars",
+                    "type": "T-bar",
+                    "year": 1978
+                },
+                {
+                    "name": "Merritts Gondola",
+                    "type": "gondola",
+                    "year": 2020
+                }
+            ]
+        },
         "timberline-lodge": {
             "source": "https://en.wikipedia.org/wiki/Timberline_Lodge_ski_area",
             "lifts": [
@@ -2465,6 +2957,41 @@
                     "name": "Jeff Flood Express",
                     "type": "high-speed quad",
                     "year": 2007
+                }
+            ]
+        },
+        "tomamu": {
+            "source": "https://ja.wikipedia.org/wiki/星野リゾート・トマム",
+            "lifts": [
+                {
+                    "name": "Unkai Gondola",
+                    "type": "gondola",
+                    "year": 1983
+                },
+                {
+                    "name": "Tomamu Express",
+                    "type": "quad chairlift",
+                    "year": 2013
+                },
+                {
+                    "name": "Nipochea",
+                    "type": "double chairlift",
+                    "year": 1982
+                },
+                {
+                    "name": "Powder Express",
+                    "type": "quad chairlift",
+                    "year": 2014
+                },
+                {
+                    "name": "Romance Chair",
+                    "type": "double chairlift",
+                    "year": 2013
+                },
+                {
+                    "name": "Tower Express",
+                    "type": "quad chairlift",
+                    "year": 1991
                 }
             ]
         },
@@ -2651,6 +3178,26 @@
                     "name": "Easy Rider",
                     "type": "magic carpet",
                     "year": 2003
+                }
+            ]
+        },
+        "whakapapa": {
+            "source": "https://en.wikipedia.org/wiki/Whakapapa_skifield",
+            "lifts": [
+                {
+                    "name": "Rangatira Express",
+                    "type": "high-speed quad",
+                    "year": 2016
+                },
+                {
+                    "name": "Sky Waka Gondola",
+                    "type": "gondola",
+                    "year": 2019
+                },
+                {
+                    "name": "Delta Quad",
+                    "type": "fixed-grip quad",
+                    "year": 2016
                 }
             ]
         },

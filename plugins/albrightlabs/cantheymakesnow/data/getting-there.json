@@ -1,6 +1,27 @@
 {
  "checked": "2026-12-26",
  "resorts": {
+  "adatara-kogen": {
+   "from": "Nihonmatsu",
+   "rail": null,
+   "last": {
+    "mode": "local bus, weekdays to Okudake Trailhead",
+    "minutes": 45
+   },
+   "total": null,
+   "source": "http://www.adatara-resort.com/green/access/index.html"
+  },
+  "aizu-kogen-nango": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Aizu-Kinugawa Line from Asakusa",
+    "station": "Aizu-Tajima",
+    "minutes": null
+   },
+   "last": null,
+   "total": null,
+   "source": "https://www.nango-ski.com/access/"
+  },
   "akakura-kanko": {
    "from": "Tokyo",
    "rail": {
@@ -22,6 +43,34 @@
    "last": null,
    "total": null,
    "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+  },
+  "amihari-onsen": {
+   "from": "Morioka",
+   "rail": {
+    "line": "Tohoku/Akita Shinkansen or JR Tohoku Main Line",
+    "station": "Morioka",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 60
+   },
+   "total": null,
+   "source": "https://qkamura.or.jp/iwate/ski/"
+  },
+  "ani-ski-resort-mt-moriyoshi": {
+   "from": null,
+   "rail": {
+    "line": "Akita Shinkansen to Kakunodate, then Akita Nairiku Line",
+    "station": "Ani-ai",
+    "minutes": 270
+   },
+   "last": {
+    "mode": "shared taxi, Moriyoshi shuttle",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.aniski.jp/access/"
   },
   "appi-kogen": {
    "from": "Tokyo",
@@ -60,6 +109,207 @@
    },
    "total": 90,
    "source": "https://www.japan-guide.com/e/e6776.html"
+  },
+  "asari": {
+   "from": "Otaru",
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus, Asari Snowliner",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://asari-ski.com/"
+  },
+  "biwako-hakodateyama": {
+   "from": "Kyoto",
+   "rail": {
+    "line": "JR Kosei Line",
+    "station": "Omi-Imazu",
+    "minutes": 48
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 20
+   },
+   "total": 68,
+   "source": "https://www.hakodateyama.com/winter/access/"
+  },
+  "biwako-valley": {
+   "from": "Kyoto",
+   "rail": {
+    "line": "JR Kosei Line",
+    "station": "Shiga",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 10
+   },
+   "total": null,
+   "source": "https://www.biwako-valley.com/all_season/access"
+  },
+  "blanche-takayama": {
+   "from": null,
+   "rail": {
+    "line": "JR Chuo Line",
+    "station": "Chino",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus, Alpico Kotsu",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://blanche-ski.com/winter/access/"
+  },
+  "broken-river": {
+   "text": "Carry chains even with 4WD. The 6 km road is unsealed and campervans are not allowed.",
+   "source": "https://brokenriver.co.nz/about-br/need-to-know/getting-here/"
+  },
+  "cardrona": {
+   "text": "Snow chains must be carried at all times on the mountain road. Ski buses run from Queenstown and Wānaka.",
+   "source": "https://www.cardrona.com/winter/plan/getting-here-transport-parking/"
+  },
+  "charlotte-pass": {
+   "text": "In winter there is no car access. Over-snow transport runs from the Perisher Valley Skitube terminal, about 40 to 45 minutes each way.",
+   "source": "https://www.charlottepass.com.au/"
+  },
+  "chateraise-ski-valley-koumi": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "JR Chuo Line + Koumi Line",
+    "station": "Koumi",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 20
+   },
+   "total": null,
+   "source": "https://koumi.chateraiseski.jp/access/"
+  },
+  "chateraise-ski-valley-nobeyama": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "JR Chuo Line + Koumi Line",
+    "station": "Nobeyama",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 5
+   },
+   "total": null,
+   "source": "https://nobeyama.chateraiseski.jp/access/"
+  },
+  "coronet-peak": {
+   "text": "Snow chains must be carried at all times. A ski bus runs from 9 Duke St, Queenstown, and needs booking.",
+   "source": "https://www.coronetpeak.co.nz/"
+  },
+  "cupid-valley": {
+   "from": null,
+   "rail": {
+    "line": "Joetsu Shinkansen + Hokuhoku Line",
+    "station": "Mushikawa-Osugi",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 25
+   },
+   "total": null,
+   "source": "https://www.yukidaruma-kogen.com/winter/access.html"
+  },
+  "daikura": {
+   "from": null,
+   "rail": {
+    "line": "train (line not stated)",
+    "station": "Aizu-Tajima",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 30
+   },
+   "total": null,
+   "source": "https://daikura.net/access/"
+  },
+  "daisetsuzan-sounkyo-kurodake": {
+   "from": "Kamikawa",
+   "rail": {
+    "line": "JR Sekihoku Line",
+    "station": "Kamikawa",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus, Dohoku Bus, then 5 min walk",
+    "minutes": 30
+   },
+   "total": null,
+   "source": "https://www.rinyu.co.jp/kurodake/facility/"
+  },
+  "dogoyama-kogen": {
+   "from": "Hiroshima",
+   "rail": {
+    "line": "JR Geibi Line",
+    "station": "Bingo-Ochiai",
+    "minutes": null
+   },
+   "last": {
+    "mode": "Saijo Kotsu bus",
+    "minutes": 15
+   },
+   "total": null,
+   "source": "https://www.dogoyamakogen.com/"
+  },
+  "falls-creek": {
+   "text": "All vehicles must carry diamond pattern chains at all times in the official snow season.",
+   "source": "https://www.skifalls.com.au/lessons-rentals/equipment-rental/snow-chain-hire"
+  },
+  "fox-peak": {
+   "text": "Chains must be carried. Access is usually open to all vehicles.",
+   "source": "https://www.foxpeak.co.nz/"
+  },
+  "fu-s-snow-area": {
+   "from": "Sapporo",
+   "rail": null,
+   "last": {
+    "mode": "local bus, Jotetsu Bus, then 5-15 min walk",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.fujino-yagai-sports.jp/winter/access"
+  },
+  "fujimi-panorama": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 10
+   },
+   "total": null,
+   "source": "https://www.fujimipanorama.com/snow/access/"
+  },
+  "fujiten-snow-resort": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.fujikanko-travel.jp/fujiten_bus/"
+  },
+  "fujiwara-snow-spa-resort": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "JR Joetsu Line",
+    "station": "Minakami",
+    "minutes": null
+   },
+   "last": null,
+   "total": null,
+   "source": "https://fujiwaraski.com/access/"
   },
   "furano-ski-resort": {
    "from": "Sapporo",
@@ -111,6 +361,117 @@
    "total": 180,
    "source": "https://resort.en-hotel.com/grandeco/snow/access"
   },
+  "gransnow-okuibuki": {
+   "from": "Nagoya",
+   "rail": {
+    "line": "Shinkansen",
+    "station": "Maibara",
+    "minutes": 25
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.okuibuki.co.jp/access/public_transport/"
+  },
+  "greenpia-onuma": {
+   "from": "Sapporo",
+   "rail": {
+    "line": "JR Limited Express Hokuto",
+    "station": "Onuma-Koen",
+    "minutes": 200
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 15
+   },
+   "total": 215,
+   "source": "https://www.gp-onuma.com/access/"
+  },
+  "hachi-kita": {
+   "from": "Osaka",
+   "rail": {
+    "line": "JR limited express via Fukuchiyama",
+    "station": "Yoka",
+    "minutes": 140
+   },
+   "last": {
+    "mode": "local bus, Zentan Bus, with a transfer",
+    "minutes": 60
+   },
+   "total": null,
+   "source": "https://www.hachi-hachikita.co.jp/hachikita/access_train.html"
+  },
+  "hachi-kogen": {
+   "from": "Osaka",
+   "rail": {
+    "line": "JR limited express via Fukuchiyama",
+    "station": "Yoka",
+    "minutes": 140
+   },
+   "last": {
+    "mode": "local bus, Zentan Bus",
+    "minutes": 55
+   },
+   "total": null,
+   "source": "https://www.hachi-hachikita.co.jp/hachi/access_train.html"
+  },
+  "hachimantai-resort-panorama": {
+   "from": "Morioka",
+   "rail": null,
+   "last": {
+    "mode": "local bus, Iwate Kenpoku Bus, to Hachimantai Mountain Hotel",
+    "minutes": 90
+   },
+   "total": null,
+   "source": "https://www.hachimantai.co.jp/access/"
+  },
+  "hachimantai-tayama": {
+   "from": null,
+   "rail": {
+    "line": "JR Hanawa Line",
+    "station": "Tayama",
+    "minutes": null
+   },
+   "last": {
+    "mode": "walk",
+    "minutes": 15
+   },
+   "total": null,
+   "source": "https://www.city.hachimantai.lg.jp/soshiki/shisho-a/2021.html"
+  },
+  "hagurosan": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "local bus",
+    "minutes": 50
+   },
+   "total": null,
+   "source": "https://qkamura.or.jp/haguro/ski/"
+  },
+  "hakkai-sanroku": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Urasa",
+    "minutes": 95
+   },
+   "last": null,
+   "total": 105,
+   "source": "https://hakkai36.com/access_map/"
+  },
+  "hakkoda-international": {
+   "from": "Aomori",
+   "rail": null,
+   "last": {
+    "mode": "JR bus, winter",
+    "minutes": 80
+   },
+   "total": null,
+   "source": "https://www.tohokukanko.jp/en/transport/detail_1001187.html"
+  },
   "hakkoda-ropeway": {
    "from": "Tokyo",
    "rail": {
@@ -124,6 +485,16 @@
    },
    "total": null,
    "source": "https://www.tohokukanko.jp/en/attractions/detail_1672.html"
+  },
+  "hakodate-nanae-snowpark": {
+   "from": "Hakodate",
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://hakodate-nanae.jp/"
   },
   "hakuba-47": {
    "from": "Tokyo",
@@ -209,6 +580,106 @@
    "total": 170,
    "source": "https://www.hakubavalley.com/access/"
   },
+  "hakusan-ichirino-onsen": {
+   "from": "Kanazawa",
+   "rail": null,
+   "last": {
+    "mode": "direct bus, Hokutetsu, 17 days in season",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.sam-hakusan.com/bus/"
+  },
+  "hakusan-seymour": {
+   "from": "Kanazawa",
+   "rail": null,
+   "last": {
+    "mode": "direct bus, Hokutetsu, 17 days in season",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.sam-hakusan.com/seymour/bus/"
+  },
+  "hanagasa-kogen": {
+   "from": null,
+   "rail": {
+    "line": "Yamagata Shinkansen",
+    "station": "Oishida",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 45
+   },
+   "total": null,
+   "source": "https://obanazawa-ski.jp/access2/access2.html"
+  },
+  "hanmer-springs": {
+   "text": "Carry chains at all times. Ski Gear Direct runs a shuttle from Hanmer Springs.",
+   "source": "https://www.skihanmer.co.nz/lessons-rental-shuttle"
+  },
+  "hirugano-kogen": {
+   "from": "Nagoya",
+   "rail": null,
+   "last": {
+    "mode": "direct highway bus, Gifu Bus",
+    "minutes": 149
+   },
+   "total": 149,
+   "source": "https://www.hiruganokogen.com/access/"
+  },
+  "hodaigi-mountain-resort": {
+   "from": null,
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Jomo-Kogen",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 45
+   },
+   "total": null,
+   "source": "https://hodaigi.jp/access/"
+  },
+  "hokkaido-pippu": {
+   "from": "Asahikawa",
+   "rail": {
+    "line": "JR local train",
+    "station": "Pippu",
+    "minutes": 30
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 15
+   },
+   "total": 45,
+   "source": "https://www.town.pippu.hokkaido.jp/ski/access.html"
+  },
+  "honokidaira": {
+   "from": "Takayama",
+   "rail": null,
+   "last": {
+    "mode": "local bus",
+    "minutes": 40
+   },
+   "total": null,
+   "source": "https://hounoki-daira.com/access/"
+  },
+  "hyounosen-kokusai": {
+   "from": "Osaka",
+   "rail": {
+    "line": "JR limited express",
+    "station": "Yoka",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus, Zentan Bus",
+    "minutes": 50
+   },
+   "total": 130,
+   "source": "https://www.hyounosen.jp/access/"
+  },
   "ikenotaira-onsen": {
    "from": "Tokyo",
    "rail": {
@@ -219,6 +690,44 @@
    "last": null,
    "total": null,
    "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+  },
+  "inawashiro-minowa": {
+   "from": "Fukushima",
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 55
+   },
+   "total": null,
+   "source": "https://www.inawashiro-minowa.com/access/"
+  },
+  "inawashiro-snow-paradise": {
+   "from": null,
+   "rail": {
+    "line": "Tohoku Shinkansen to Koriyama, then Ban'etsu West Line",
+    "station": "Inawashiro",
+    "minutes": 130
+   },
+   "last": {
+    "mode": "free shuttle bus",
+    "minutes": 15
+   },
+   "total": null,
+   "source": "https://www.inawashiro-ski.com/access/"
+  },
+  "iox-arosa": {
+   "from": "Osaka",
+   "rail": {
+    "line": "Thunderbird + Hokuriku Shinkansen + JR Johana Line",
+    "station": "Fukumitsu",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": null
+   },
+   "total": 240,
+   "source": "https://iox-arosa.jp/access"
   },
   "ishiuchi-maruyama": {
    "from": "Tokyo",
@@ -234,6 +743,110 @@
    "total": 90,
    "source": "https://ishiuchi.or.jp/en/access"
   },
+  "ishizuchi": {
+   "from": null,
+   "rail": {
+    "line": "JR Yosan Line",
+    "station": "Iyo-Saijo",
+    "minutes": null
+   },
+   "last": {
+    "mode": "Setouchi Bus to Ishizuchi Ropeway-mae",
+    "minutes": 54
+   },
+   "total": null,
+   "source": "https://www.ishizuchi.com/access/"
+  },
+  "itoigawa-seaside-valley": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "local bus",
+    "minutes": 48
+   },
+   "total": null,
+   "source": "https://seasidevalley.com/access/"
+  },
+  "iwakisan-hyakuzawa": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "Konan Bus Karekidaira Line from JR Hirosaki Station",
+    "minutes": 50
+   },
+   "total": 50,
+   "source": "https://www.hyakuzawa-ski.com/access.html"
+  },
+  "iwappara": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://iwa-ppara.com/access/"
+  },
+  "iwate-kogen-snow-park": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Tohoku Shinkansen",
+    "station": "Morioka",
+    "minutes": 150
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 45
+   },
+   "total": 195,
+   "source": "https://iwatekogen.jp/"
+  },
+  "jam-fukui-katsuyama-mountain-resort": {
+   "from": null,
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Fukui",
+    "minutes": null
+   },
+   "last": {
+    "mode": "free shuttle bus, hotel guests, reservation",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://jamresort.jp/"
+  },
+  "jeunesse-kurikoma": {
+   "from": "Akita",
+   "rail": {
+    "line": "JR Ou Line",
+    "station": "Jumonji",
+    "minutes": 100
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.jeunesse-ski.com/05_annai/kotuannai.html"
+  },
+  "jiigatake": {
+   "from": null,
+   "rail": {
+    "line": "JR Oito Line",
+    "station": "Shinano-Omachi",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 15
+   },
+   "total": null,
+   "source": "https://www.jiigatake.com/"
+  },
   "kagura": {
    "from": "Tokyo",
    "rail": {
@@ -248,6 +861,17 @@
    "total": null,
    "source": "https://www.japan.travel/en/spot/277/"
   },
+  "kamafuse-mountain": {
+   "from": null,
+   "rail": {
+    "line": "JR Ominato Line",
+    "station": "Ominato",
+    "minutes": null
+   },
+   "last": null,
+   "total": null,
+   "source": "https://kamafuse-ski.mutsu-taikyo.jp/"
+  },
   "kamui-ski-links": {
    "from": "Asahikawa",
    "rail": null,
@@ -257,6 +881,76 @@
    },
    "total": 40,
    "source": "https://www.snowtomamu.jp/nwl/en/hpb/kamui_ski_links"
+  },
+  "kandatsu-snow-resort": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": 69
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 7
+   },
+   "total": 76,
+   "source": "https://www.kandatsu.com/"
+  },
+  "karuizawa-snow-park": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "JR/Shinkansen",
+    "station": "Karuizawa",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 45
+   },
+   "total": 100,
+   "source": "https://karuizawa-snowpark.com/access/"
+  },
+  "katashina-kogen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Jomo-Kogen",
+    "minutes": 70
+   },
+   "last": {
+    "mode": "bus to Katashina Ski Area Entrance",
+    "minutes": 100
+   },
+   "total": 170,
+   "source": "https://katashinakogen.co.jp/access-way/"
+  },
+  "kenmin-no-mori": {
+   "from": null,
+   "rail": {
+    "line": "JR Geibi Line",
+    "station": "Bingo-Ochiai",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 20
+   },
+   "total": null,
+   "source": "https://hiroshima-kenmori.com/"
+  },
+  "kijima-snow-park": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Iiyama",
+    "minutes": 108
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://kijima.snowpark.jp/snow/access/"
   },
   "kiroro-resort": {
    "from": "Sapporo",
@@ -272,6 +966,72 @@
    "total": null,
    "source": "https://www.kiroro.co.jp/access-winter/"
   },
+  "kisofukushima": {
+   "from": null,
+   "rail": {
+    "line": "Limited Express Shinano",
+    "station": "Kiso-Fukushima",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://kisofukushima-ski.com/access/"
+  },
+  "kuju-forest-park-snow-resort": {
+   "from": "Fukuoka",
+   "rail": {
+    "line": "Limited express Yufu",
+    "station": "Bungo-Nakamura",
+    "minutes": 120
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.kujyuski.co.jp/facility/access"
+  },
+  "kurobushi-kogen-snow-park-jangle-jungle": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 25
+   },
+   "total": null,
+   "source": "https://jxj.co.jp/access/"
+  },
+  "kurohime-kogen-snow-park": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Nagano Shinkansen + Shinano Railway Kita-Shinano Line",
+    "station": "Kurohime",
+    "minutes": 120
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 10
+   },
+   "total": 130,
+   "source": "https://kurohime-kogen.co.jp/winter/access/"
+  },
+  "kurumayama-kogen-skypark": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "JR Chuo Line limited express from Shinjuku",
+    "station": "Chino",
+    "minutes": 130
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 60
+   },
+   "total": 190,
+   "source": "https://kurumayama.com/tourism/"
+  },
   "kusatsu-onsen": {
    "from": "Tokyo",
    "rail": {
@@ -285,6 +1045,20 @@
    },
    "total": 165,
    "source": "https://www.visit-gunma.jp/en/plan-your-trip/access-guide/how-to-get-to-kusatsu/"
+  },
+  "listel-ski-fantasia": {
+   "from": null,
+   "rail": {
+    "line": "Tohoku Shinkansen to Koriyama, then Ban'etsu Line",
+    "station": "Inawashiro",
+    "minutes": 111
+   },
+   "last": {
+    "mode": "free shuttle bus, booking needed",
+    "minutes": 15
+   },
+   "total": 126,
+   "source": "https://www.listel-inawashiro.jp/access/"
   },
   "madarao-kogen": {
    "from": "Tokyo",
@@ -300,6 +1074,34 @@
    "total": 140,
    "source": "https://www.madarao.jp/en/location-access"
   },
+  "maiko-snow-resort": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": 70
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 30
+   },
+   "total": 100,
+   "source": "https://www.maiko-resort.com/winter/access.html"
+  },
+  "manba": {
+   "from": "Osaka",
+   "rail": {
+    "line": "JR limited express (San'in Line)",
+    "station": "Ebara",
+    "minutes": 180
+   },
+   "last": {
+    "mode": "local bus, Zentan Bus",
+    "minutes": 28
+   },
+   "total": null,
+   "source": "https://www.manba-ski.jp/access/"
+  },
   "marunuma-kogen": {
    "from": "Tokyo",
    "rail": {
@@ -313,6 +1115,172 @@
    },
    "total": null,
    "source": "https://www.visit-gunma.jp/en/plan-your-trip/access-guide/how-to-get-to-mt-nikko-shirane/"
+  },
+  "meiho-snow-resort": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "free shuttle bus from Gujo Hachiman/Fairfield Gifu Gujo",
+    "minutes": 75
+   },
+   "total": null,
+   "source": "https://www.meihoski.co.jp/winter/access/"
+  },
+  "mikawa-onsen": {
+   "from": null,
+   "rail": {
+    "line": "Joetsu Shinkansen to Niigata, then Banetsu West Line",
+    "station": "Mikawa",
+    "minutes": 180
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 5
+   },
+   "total": 185,
+   "source": "https://www.town.aga.niigata.jp/kanko_rekishi/mikawa_onsenski/469.html"
+  },
+  "minakami-kogen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Jomo-Kogen",
+    "minutes": 62
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 70
+   },
+   "total": 132,
+   "source": "https://www.minakami-ski.jp/access/"
+  },
+  "minenohara-kogen-snow-resort": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Ueda",
+    "minutes": 80
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 35
+   },
+   "total": 115,
+   "source": "https://minenoharakogen.com/access/"
+  },
+  "mineyama-kogen-resort-white-peak": {
+   "from": "Himeji",
+   "rail": {
+    "line": "JR Bantan Line",
+    "station": "Teramae",
+    "minutes": 41
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 46
+   },
+   "total": 87,
+   "source": "https://mineyama-kogen-resort.com/access/"
+  },
+  "miyagi-zao-eboshi-resort": {
+   "from": "Sendai",
+   "rail": null,
+   "last": {
+    "mode": "direct day-trip bus, Shirokuma, reserved, 19 Dec-14 Mar",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://eboshi.co.jp/access/?season=winter"
+  },
+  "miyagi-zao-shiroishi": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus, free, reserved, some days",
+    "minutes": 50
+   },
+   "total": null,
+   "source": "https://www.nposki.com/access/"
+  },
+  "mont-deus-hida-kuraiyama-snow-park": {
+   "from": "Takayama",
+   "rail": {
+    "line": "JR Takayama Line",
+    "station": "Takayama",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 20
+   },
+   "total": null,
+   "source": "https://www.montdeus.jp/"
+  },
+  "mount-racey": {
+   "from": "Sapporo",
+   "rail": {
+    "line": "JR Sekisho Line",
+    "station": "Shin-Yubari",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus, Yutetsu Bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://yubari-resort.co.jp/access/"
+  },
+  "moya-hills": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "route bus from Aomori Station",
+    "minutes": 50
+   },
+   "total": 50,
+   "source": "https://www.moyahills.jp/acces/pg155.html"
+  },
+  "mt-baw-baw": {
+   "text": "All vehicles entering Mt Baw Baw must carry snow chains in the declared snow season.",
+   "source": "https://www.alpineresorts.vic.gov.au/the-resorts/wheel-chain-requirements"
+  },
+  "mt-buller": {
+   "text": "All vehicles must carry diamond pattern chains in the declared snow season. Mansfield Mt Buller Bus Lines runs a bus from Mansfield.",
+   "source": "https://www.mtbuller.com.au/Winter/plan-your-visit/getting-here"
+  },
+  "mt-cheeseman": {
+   "text": "Chains must be carried.",
+   "source": "https://www.mtcheeseman.co.nz/"
+  },
+  "mt-hotham": {
+   "text": "Diamond pattern chains must be carried in the declared snow season. HothamBus runs from Bright and Harrietville.",
+   "source": "https://www.mthotham.com.au/discover/getting-here/hotham-bus"
+  },
+  "mt-hutt": {
+   "text": "The access road is unsealed and snow chains may be needed.",
+   "source": "https://www.mthutt.co.nz/faqs"
+  },
+  "mt-lyford": {
+   "text": "The access road is gravel and the resort does not hire chains. Bring your own.",
+   "source": "https://www.mtlyford.co.nz/access-road-shuttle"
+  },
+  "mt-norikura-snow-resort": {
+   "from": "Matsumoto",
+   "rail": {
+    "line": "Matsumoto Dentetsu Kamikochi Line",
+    "station": "Shin-Shimashima",
+    "minutes": 30
+   },
+   "last": {
+    "mode": "local bus, Alpico Bus",
+    "minutes": 60
+   },
+   "total": 90,
+   "source": "https://www.brnorikura.jp/access/"
+  },
+  "mt-olympus": {
+   "text": "Access needs a 4WD with clearance on a 5 km unsealed road.",
+   "source": "https://www.mtolympus.co.nz"
   },
   "myoko-suginohara": {
    "from": "Tokyo",
@@ -339,6 +1307,44 @@
    "total": null,
    "source": "https://www.japan.travel/en/spot/1447/"
   },
+  "nagaoka-city": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Nagaoka",
+    "minutes": 90
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 20
+   },
+   "total": 110,
+   "source": "https://www.shiei-ski.com/access.html"
+  },
+  "naspa-ski-garden": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": 80
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 3
+   },
+   "total": 83,
+   "source": "https://www.naspa.co.jp/access/"
+  },
+  "nayoro-piyashiri": {
+   "from": "Nayoro",
+   "rail": null,
+   "last": {
+    "mode": "local bus, Nanshi Bus Piyashiri Line",
+    "minutes": 40
+   },
+   "total": null,
+   "source": "https://www.nayoro.co.jp/piyashiri/"
+  },
   "nekoma-mountain": {
    "from": "Tokyo",
    "rail": {
@@ -352,6 +1358,34 @@
    },
    "total": 210,
    "source": "https://en.nekoma.co.jp/access/"
+  },
+  "new-greenpia-tsunan": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": 73
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 50
+   },
+   "total": 123,
+   "source": "https://new-greenpia.com/access/"
+  },
+  "ninox-snow-park": {
+   "from": "Niigata",
+   "rail": {
+    "line": "JR Hakushin Line (local)",
+    "station": "Shibata",
+    "minutes": 45
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 30
+   },
+   "total": 75,
+   "source": "https://www.ninox.co.jp/access/"
   },
   "niseko-moiwa": {
    "from": "New Chitose Airport",
@@ -387,6 +1421,120 @@
    "total": 125,
    "source": "https://www.jreast.co.jp/en/jrewcc/en_nozawa/"
   },
+  "ohau": {
+   "text": "Always carry chains on the 9.6 km unsealed access road.",
+   "source": "https://www.ohau.co.nz/ohau-snow-fields/snow"
+  },
+  "ojiro": {
+   "from": "Osaka",
+   "rail": {
+    "line": "JR limited express (San'in Line)",
+    "station": "Yoka",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus, Zentan Bus",
+    "minutes": 60
+   },
+   "total": 180,
+   "source": "https://www.ojiro.or.jp/access"
+  },
+  "okunakayama-kogen": {
+   "from": "Morioka",
+   "rail": {
+    "line": "Iwate Galaxy Railway",
+    "station": "Okunakayamakogen",
+    "minutes": 40
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 10
+   },
+   "total": 50,
+   "source": "https://www.okunakayamakogen.jp/access"
+  },
+  "okutone-snow-park": {
+   "from": null,
+   "rail": {
+    "line": "JR Joetsu Line",
+    "station": "Minakami",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 15
+   },
+   "total": null,
+   "source": "https://okutone.jp/"
+  },
+  "ontake": {
+   "from": "Nagoya",
+   "rail": {
+    "line": "JR Chuo Line (limited express)",
+    "station": "Kiso-Fukushima",
+    "minutes": 80
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 60
+   },
+   "total": 140,
+   "source": "https://ontakeskijo.com/access/"
+  },
+  "otaru-tenguyama": {
+   "from": "Sapporo",
+   "rail": {
+    "line": "JR Rapid",
+    "station": "Otaru",
+    "minutes": 40
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 17
+   },
+   "total": 57,
+   "source": "https://tenguyama.ckk.chuo-bus.co.jp/access/"
+  },
+  "owani-onsen-international-area": {
+   "from": null,
+   "rail": {
+    "line": "JR Ou Main Line",
+    "station": "Owani Onsen",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 5
+   },
+   "total": null,
+   "source": "https://www.owani-ski.com/access/"
+  },
+  "perisher": {
+   "text": "The Skitube railway runs from Bullocks Flat to Perisher Valley and on to Blue Cow.",
+   "source": "https://shop.perisher.com.au/skitube"
+  },
+  "porters": {
+   "text": "Check the snow report for chain days. A free shuttle runs from the chain-fitting area on the access road.",
+   "source": "https://portersalpineresort.com/about-us/getting-here/"
+  },
+  "romance-no-kamisama-snow-resort": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Iiyama",
+    "minutes": 120
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 20
+   },
+   "total": 140,
+   "source": "https://kijimadaira-ski.com/access/"
+  },
+  "roundhill": {
+   "text": "Always carry chains. There is no public shuttle.",
+   "source": "https://www.roundhill.co.nz/plan-your-trip/getting-to-roundhill/"
+  },
   "rusutsu-resort": {
    "from": "New Chitose Airport",
    "rail": null,
@@ -407,6 +1555,26 @@
    "total": 135,
    "source": "https://www.japan.travel/en/sports/snow/top-recommendations/sahoro-resort/"
   },
+  "santa-present-park": {
+   "from": "Asahikawa",
+   "rail": null,
+   "last": {
+    "mode": "local bus, Dohoku Bus 455 Santa Links, winter",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.asahikawasantapresentpark.com/cont9/43.html"
+  },
+  "sapporo-bankei": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "taxi from Sapporo Station",
+    "minutes": 20
+   },
+   "total": 20,
+   "source": "https://www.bankei.co.jp/access"
+  },
   "sapporo-kokusai": {
    "from": "Sapporo",
    "rail": null,
@@ -416,6 +1584,20 @@
    },
    "total": 97,
    "source": "https://teikan.chuo-bus.co.jp/en/course/16756"
+  },
+  "sapporo-moiwa-snow-square": {
+   "from": "Sapporo",
+   "rail": {
+    "line": "Namboku Line subway",
+    "station": "Makomanai",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 15
+   },
+   "total": null,
+   "source": "https://www.sapporo-moiwa.jp/access"
   },
   "sapporo-teine": {
    "from": "Sapporo",
@@ -442,6 +1624,41 @@
    "total": null,
    "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
   },
+  "sendai-izumigatake": {
+   "from": "Sendai",
+   "rail": {
+    "line": "Namboku Line subway",
+    "station": "Izumi-Chuo",
+    "minutes": 16
+   },
+   "last": {
+    "mode": "local bus, City Bus No. 10",
+    "minutes": 40
+   },
+   "total": 56,
+   "source": "https://izumigatake.info/"
+  },
+  "shibetsu-hinata": {
+   "from": "Shibetsu",
+   "rail": null,
+   "last": {
+    "mode": "local bus, Nakatayose Line, 2 runs a day",
+    "minutes": 28
+   },
+   "total": null,
+   "source": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html"
+  },
+  "shichinohe": {
+   "from": null,
+   "rail": {
+    "line": "Tohoku Shinkansen",
+    "station": "Shichinohe-Towada",
+    "minutes": null
+   },
+   "last": null,
+   "total": null,
+   "source": "https://www.shichinohe-kankou.jp/kazoku/ski"
+  },
   "shiga-kogen": {
    "from": "Tokyo",
    "rail": {
@@ -456,6 +1673,30 @@
    "total": 160,
    "source": "https://www.shigakogen.gr.jp/english/access/index.html"
   },
+  "shirakabako-royalhill": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "JR train from Shinjuku (line not named)",
+    "station": "Chino",
+    "minutes": 120
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 50
+   },
+   "total": 170,
+   "source": "https://royalhill.co.jp/"
+  },
+  "shiramine-alpen-kyogijo": {
+   "from": "Kanazawa",
+   "rail": null,
+   "last": {
+    "mode": "local bus, then 15 min walk",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://shiramine-ss.com/access.html"
+  },
   "shizukuishi": {
    "from": "Tokyo",
    "rail": {
@@ -469,6 +1710,141 @@
    },
    "total": null,
    "source": "https://iwatetabi.jp/en/spots/81169"
+  },
+  "sky-valley": {
+   "from": null,
+   "rail": null,
+   "last": {
+    "mode": "direct bus, LIMON from Kyoto/Osaka/Kobe",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://skyvalley.jp/access"
+  },
+  "snow-cruise-onze": {
+   "from": "Sapporo",
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://onze.jp/bus/"
+  },
+  "snow-park-oze-tokura": {
+   "from": "Tokyo",
+   "rail": null,
+   "last": {
+    "mode": "highway bus + free shuttle",
+    "minutes": 240
+   },
+   "total": 240,
+   "source": "https://ozetokura.co.jp/snowpark/"
+  },
+  "spring-valley-sendai-izumi": {
+   "from": "Sendai",
+   "rail": {
+    "line": "Namboku Line subway",
+    "station": "Izumi-Chuo",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.springvalley.co.jp/"
+  },
+  "sugadaira-kogen-pine-beak": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Nagano (Hokuriku) Shinkansen",
+    "station": "Ueda",
+    "minutes": 70
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 55
+   },
+   "total": 125,
+   "source": "https://pinebeak.jp/access/"
+  },
+  "sugadaira-kogen-taro": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Ueda",
+    "minutes": 90
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 50
+   },
+   "total": 140,
+   "source": "https://sugadaira-snowresort.com/access/"
+  },
+  "suhara": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Urasa",
+    "minutes": 90
+   },
+   "last": null,
+   "total": null,
+   "source": "https://www.suhara-ski.com/access.html"
+  },
+  "sun-meadows-kiyosato": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "JR Chuo Line + Koumi Line",
+    "station": "Kiyosato",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 5
+   },
+   "total": null,
+   "source": "https://www.sunmeadows.co.jp/winter/access/"
+  },
+  "takasu-snow-park": {
+   "from": "Nagoya",
+   "rail": null,
+   "last": {
+    "mode": "highway bus then free shuttle",
+    "minutes": 100
+   },
+   "total": null,
+   "source": "https://www.takasu.gr.jp/access/"
+  },
+  "tambara-ski-park": {
+   "from": null,
+   "rail": {
+    "line": "JR Joetsu Line",
+    "station": "Numata",
+    "minutes": null
+   },
+   "last": {
+    "mode": "free shuttle bus, booking needed",
+    "minutes": 60
+   },
+   "total": null,
+   "source": "https://www.tambara.co.jp/winter/access/train/"
+  },
+  "tangram-ski-circus": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen (Nagano or Iiyama)",
+    "station": "Iiyama / Kurohime",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus, Tangram Madarao bus line",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.tangram.jp/access/"
   },
   "tanigawadake-tenjindaira": {
    "from": "Tokyo",
@@ -498,6 +1874,24 @@
    "total": null,
    "source": "https://www.city.semboku.akita.jp/en/sightseeing/spot/03_skitazawako.html"
   },
+  "tengendai-kogen": {
+   "from": null,
+   "rail": {
+    "line": "Yamagata Shinkansen",
+    "station": "Yonezawa",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 40
+   },
+   "total": null,
+   "source": "https://www.tengendai.jp/access"
+  },
+  "the-remarkables": {
+   "text": "Drivers must carry snow chains at all times. A ski bus runs daily from Queenstown and Frankton.",
+   "source": "https://www.theremarkables.co.nz/getting-here-guide"
+  },
   "togakushi": {
    "from": "Tokyo",
    "rail": {
@@ -511,6 +1905,20 @@
    },
    "total": 165,
    "source": "https://www.go-nagano.net/en/trip-idea/ski-resort-access-from-nagano-city"
+  },
+  "togari-onsen": {
+   "from": "Iiyama",
+   "rail": {
+    "line": "Local train from Iiyama",
+    "station": "Togari-Nozawa Onsen",
+    "minutes": 11
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 5
+   },
+   "total": null,
+   "source": "https://www.togari.jp/"
   },
   "tomamu": {
    "from": "Sapporo",
@@ -526,6 +1934,10 @@
    "total": 105,
    "source": "https://www.snowtomamu.jp/winter/en/access/useful.php"
   },
+  "treble-cone": {
+   "text": "Snow chains must be carried at all times on the mountain road. A ski bus runs daily from Wānaka.",
+   "source": "https://cardrona-treblecone.com/mountains/transport"
+  },
   "tsugaike-kogen": {
    "from": "Tokyo",
    "rail": {
@@ -540,6 +1952,258 @@
    "total": 170,
    "source": "https://www.hakubavalley.com/access/"
   },
+  "tukino": {
+   "text": "Access is by off-road 4WD only.",
+   "source": "https://www.tukino.org/"
+  },
+  "turoa": {
+   "text": "Pack snow chains. Tūroa recommends Dempsey Buses from Ohakune on days when chains are required.",
+   "source": "https://www.pureturoa.nz/discover/getting-here-and-around"
+  },
+  "unazuki-snow-park": {
+   "from": null,
+   "rail": {
+    "line": "JR Hokuriku Line + Toyama Chiho Railway",
+    "station": "Unazuki Onsen",
+    "minutes": null
+   },
+   "last": {
+    "mode": "walk",
+    "minutes": 5
+   },
+   "total": null,
+   "source": "https://www.unazuki-snowpark.com/"
+  },
+  "up-kannabe": {
+   "from": "Osaka",
+   "rail": {
+    "line": "JR Limited Express Kounotori / Kitakinki",
+    "station": "Ebara",
+    "minutes": 180
+   },
+   "last": {
+    "mode": "local bus, Zentan Bus",
+    "minutes": 30
+   },
+   "total": null,
+   "source": "https://kannabe.co.jp/access"
+  },
+  "ushidake-onsen": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen",
+    "station": "Toyama",
+    "minutes": 127
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 35
+   },
+   "total": null,
+   "source": "https://ushidake.com/ski/access/"
+  },
+  "wakasa-hyonosen": {
+   "from": "Osaka",
+   "rail": {
+    "line": "Super Hakuto",
+    "station": "Kohge or Wakasa",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 20
+   },
+   "total": 210,
+   "source": "https://www.hyounosen.co.jp/contents/access.html"
+  },
+  "washigatake": {
+   "from": "Nagoya",
+   "rail": null,
+   "last": {
+    "mode": "highway bus then free shuttle",
+    "minutes": 100
+   },
+   "total": null,
+   "source": "https://ski.washigatake.jp/access/"
+  },
+  "whakapapa": {
+   "text": "Local shuttles run daily, mostly from the Park and Ride Centre in National Park. The road can be limited to 4WD or chains.",
+   "source": "https://www.whakapapa.com/plan-ahead"
+  },
+  "white-world-oze-iwakura": {
+   "from": "Tokyo",
+   "rail": null,
+   "last": {
+    "mode": "highway bus then free shuttle",
+    "minutes": 150
+   },
+   "total": null,
+   "source": "https://www.oze-iwakura.co.jp/ski/"
+  },
+  "windsor-snow-village": {
+   "from": "New Chitose Airport",
+   "rail": {
+    "line": "Rapid Airport + Limited Express Hokuto",
+    "station": "JR Toya",
+    "minutes": 84
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 40
+   },
+   "total": 124,
+   "source": "https://www.windsor-hotels.co.jp/ja/access/"
+  },
+  "winghills-shiratori-resort": {
+   "from": "Nagoya",
+   "rail": null,
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://winghills.net/access/"
+  },
+  "x-jam-takaifuji": {
+   "from": "Nagano",
+   "rail": {
+    "line": "Nagaden line",
+    "station": "Yudanaka",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 20
+   },
+   "total": null,
+   "source": "https://x-jam.jp/access"
+  },
+  "yabuhara-kogen-snow-resort": {
+   "from": null,
+   "rail": {
+    "line": "JR Chuo Line",
+    "station": "Yabuhara",
+    "minutes": null
+   },
+   "last": {
+    "mode": "local bus, 100-yen bus, limited times",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.yabuhara-kogen.jp/access/"
+  },
+  "yamaboku-wild-snow-park": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Hokuriku Shinkansen + Nagano Electric Railway",
+    "station": "Nagano / Suzaka",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus, from Takayama Yamada Onsen",
+    "minutes": 10
+   },
+   "total": null,
+   "source": "https://yamaboku.co.jp/access/"
+  },
+  "yomase-onsen": {
+   "from": "Nagano",
+   "rail": {
+    "line": "Nagaden line",
+    "station": "Yudanaka",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 12
+   },
+   "total": null,
+   "source": "https://x-jam.jp/access"
+  },
+  "yonezawa-snow-world": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Yamagata Shinkansen",
+    "station": "Yonezawa",
+    "minutes": 150
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": null
+   },
+   "total": null,
+   "source": "http://yonezawa-ski.co.jp/access.html"
+  },
+  "yunomaru": {
+   "from": null,
+   "rail": {
+    "line": "Hokuriku Shinkansen to Ueda (75 min), then Shinano Railway",
+    "station": "Tanaka",
+    "minutes": null
+   },
+   "last": {
+    "mode": "taxi",
+    "minutes": 30
+   },
+   "total": null,
+   "source": "https://yunomaru.co.jp/access/"
+  },
+  "yuzawa-kogen": {
+   "from": null,
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": null
+   },
+   "last": {
+    "mode": "walk",
+    "minutes": 8
+   },
+   "total": null,
+   "source": "https://www.yuzawakogen.com/"
+  },
+  "yuzawa-nakazato-snow-resort": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": 70
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 15
+   },
+   "total": 85,
+   "source": "https://www.yuzawa-nakazato.com/winter/access/"
+  },
+  "yuzawa-park": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Joetsu Shinkansen",
+    "station": "Echigo-Yuzawa",
+    "minutes": 70
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 10
+   },
+   "total": 80,
+   "source": "https://www.park-resort.com/"
+  },
+  "zao-liza-world": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Yamagata Shinkansen",
+    "station": "Kaminoyama Onsen",
+    "minutes": 160
+   },
+   "last": {
+    "mode": "local bus",
+    "minutes": 30
+   },
+   "total": 190,
+   "source": "https://www.zaoliza.co.jp/wntr/access/"
+  },
   "zao-onsen": {
    "from": "Tokyo",
    "rail": {
@@ -553,6 +2217,30 @@
    },
    "total": 182,
    "source": "https://media.jreast.co.jp/articles/5597"
+  },
+  "zao-sarukura": {
+   "from": "Tokyo",
+   "rail": {
+    "line": "Yamagata Shinkansen",
+    "station": "Kaminoyama Onsen",
+    "minutes": null
+   },
+   "last": {
+    "mode": "shuttle bus",
+    "minutes": 19
+   },
+   "total": 160,
+   "source": "https://www.zao-sarukura.co.jp/access/index.html"
+  },
+  "zao-sumikawa": {
+   "from": "Sendai",
+   "rail": null,
+   "last": {
+    "mode": "direct shuttle bus, Juhyo-go, reserved, 19 Dec-22 Mar",
+    "minutes": null
+   },
+   "total": null,
+   "source": "https://www.zao-sumikawa.jp/bus"
   }
  }
 }

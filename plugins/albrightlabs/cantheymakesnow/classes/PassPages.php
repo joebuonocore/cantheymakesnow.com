@@ -49,6 +49,7 @@ class PassPages
                 'us' => $countries['US'] ?? 0,
                 'ca' => $countries['CA'] ?? 0,
                 'jp' => $countries['JP'] ?? 0,
+                'coverage' => self::coverage($countries),
                 'pageUrl' => url('passes/' . $id),
             ];
         }
@@ -288,8 +289,11 @@ class PassPages
             $r['days'] = array_slice($r['days'] ?? [], 0, $dayCount);
             return $r;
         }, $best['rows']);
-        // Closed for the season through the whole window: left out.
-        $rows = array_values(array_filter($rows, fn ($r) => !$r['days'] || array_filter($r['days'], fn ($d) => ($d['rating'] ?? null) !== 'closed')));
+        // Closed for the season through the whole window: left out (and counted, below, so the
+        // card can say they're closed rather than that none have a forecast).
+        $isOpen = fn ($r) => !$r['days'] || array_filter($r['days'], fn ($d) => ($d['rating'] ?? null) !== 'closed');
+        $closedRows = array_values(array_filter($rows, fn ($r) => !$isOpen($r)));
+        $rows = array_values(array_filter($rows, $isOpen));
         usort($rows, fn ($a, $b) => [$b['snow'] ?? 0, $window === 168 ? $b['goodDays'] ?? 0 : 0, $b['smHours'] ?? 0, $a['name']]
             <=> [$a['snow'] ?? 0, $window === 168 ? $a['goodDays'] ?? 0 : 0, $a['smHours'] ?? 0, $b['name']]);
         $points = $best['points'] ?? [];
@@ -313,6 +317,11 @@ class PassPages
                     $best['withinCount'] = count(array_filter(array_keys($points), fn ($s) => isset($minutes[$s]) && $minutes[$s] <= $maxMinutes));
                 }
             }
+            $reach = fn ($r) => isset($miles[$r['slug']]) && (!$radiusMi || $miles[$r['slug']] <= $radiusMi)
+                && ($minutes === null || !$maxMinutes || (isset($minutes[$r['slug']]) && $minutes[$r['slug']] <= $maxMinutes));
+            $closedNear = array_values(array_filter($closedRows, $reach));
+            $best['closedCount'] = count($closedNear);
+            $best['closedSouth'] = $closedNear && !array_filter($closedNear, fn ($r) => !in_array($r['country'] ?? '', ['au', 'nz'], true));
         }
         $best['rows'] = array_map(fn ($r) => array_diff_key($r, ['slug' => 1]), array_slice($rows, 0, $limit));
         return $best;
@@ -411,6 +420,21 @@ class PassPages
             'us' => $countries['US'] ?? 0,
             'ca' => $countries['CA'] ?? 0,
             'jp' => $countries['JP'] ?? 0,
+            'coverage' => self::coverage($countries),
         ];
+    }
+
+    /** "12 US, 3 Canadian and 8 Japanese" from a count per country, in the listing order. */
+    public static function coverage(array $countries): string
+    {
+        $adjectives = ['US' => 'US', 'CA' => 'Canadian', 'JP' => 'Japanese', 'AU' => 'Australian', 'NZ' => 'New Zealand'];
+        $parts = [];
+        foreach ($adjectives as $code => $adjective) {
+            if (!empty($countries[$code])) {
+                $parts[] = $countries[$code] . ' ' . $adjective;
+            }
+        }
+        $last = array_pop($parts);
+        return $parts ? implode(', ', $parts) . ' and ' . $last : (string) $last;
     }
 }

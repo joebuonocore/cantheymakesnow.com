@@ -319,6 +319,51 @@ class SiteTest extends PluginTestCase
         }
     }
 
+    public function testAustraliaAndNewZealandInTheirSummer()
+    {
+        \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2026-12-26 10:00', 'America/New_York'));
+        Resort::query()->update(['is_enabled' => false]);
+        $au = new Resort();
+        $au->fill(['name' => 'Test Gully', 'slug' => 'test-gully', 'state' => 'NW', 'lat' => -36.50, 'lon' => 148.30, 'base_elev_ft' => 4500, 'summit_elev_ft' => 6600, 'summit_lat' => -36.49, 'summit_lon' => 148.28, 'time_zone' => 'Australia/Sydney', 'is_enabled' => true]);
+        $au->save();
+        $nz = new Resort();
+        $nz->fill(['name' => 'Test Basin', 'slug' => 'test-basin', 'state' => 'OT', 'lat' => -44.94, 'lon' => 168.74, 'time_zone' => 'Pacific/Auckland', 'is_enabled' => true]);
+        $nz->save();
+        $this->resort('test-peak');
+        $this->noaaRequests = 0;
+        try {
+            // No published dates in December: their off-season, so every day is Closed, said once on top.
+            $page = $this->get('/resorts/test-gully')->assertStatus(200)
+                ->assertSee('<title>Test Gully Snow Forecast &amp; Snow Report, NSW | Can They Make Snow?</title>', false)
+                ->assertSee('Open-Meteo forecast')
+                ->assertSee('Closed for the season: usually opens in June')
+                ->assertSee('href="' . url('/resorts/australia') . '">Australia</a>', false)
+                ->getContent();
+            $this->assertSame(['closed'], array_values(array_unique(array_column(Resort::find($au->id)->last_verdict['days'], 'rating'))));
+            $this->assertStringNotContainsString('season dates', $page, 'No source link for the usual season');
+            $this->get('/resorts/test-basin')->assertStatus(200)->assertSee('Test Basin Snow Forecast &amp; Snow Report, Otago', false);
+            // The trip planner says they're closed for the season, not that there are none.
+            $this->get('/trip-planner?lat=-36.40&lon=148.60&radius=150')->assertStatus(200)
+                ->assertSee('The one resort')
+                ->assertSee('is closed for the season on these days')
+                ->assertSee("Australia's and New Zealand's resorts ski from about June to early October.", false)
+                ->assertDontSee('No resorts we track are');
+            $this->assertSame(0, $this->noaaRequests, 'NOAA is never asked about Australia or New Zealand');
+
+            // Their state and region pages, and the country switch's own version on browsing pages.
+            $this->get('/resorts/new-south-wales')->assertStatus(200);
+            $this->get('/resorts/australia')->assertStatus(200)->assertSee('Australian ski resorts');
+            $this->get('/resorts/new-zealand')->assertStatus(200)->assertSee('New Zealand ski resorts');
+            $home = $this->get('/')->assertStatus(200)->getContent();
+            $this->assertStringContainsString('data-scope="anz"', $home);
+            $this->assertStringContainsString('data-country-choice="anz"', $home);
+            $this->assertStringContainsString('Ski resorts in Australia', $home);
+            $this->assertStringContainsString('Ski resorts in New Zealand', $home);
+        } finally {
+            \Carbon\Carbon::setTestNow();
+        }
+    }
+
     public function testCountrySwitchVersionsOnBrowsingPagesOnly()
     {
         Resort::query()->update(['is_enabled' => false]);
@@ -660,7 +705,7 @@ class SiteTest extends PluginTestCase
                 continue;
             }
             // A page that only exists with a parameter (/season/week/:week) is listed by its own test.
-            if (str_contains($m[1], '/:') && !str_contains($m[1], '?')) {
+            if (preg_match('#/:\w+(/|$)#', $m[1])) {
                 continue;
             }
             $this->assertArrayHasKey($path, $dates, basename($file) . ' is missing: add it to Sitemap::PAGES');
@@ -1434,6 +1479,28 @@ class SiteTest extends PluginTestCase
             $this->get('/season/week/2026-11-23')->assertStatus(404);
             $this->get('/season')->assertStatus(200)->assertSee('Week of Dec 7–13, 2026');
             $this->assertStringContainsString('/season/week/2026-11-30</loc>', $this->get('/sitemap.xml')->getContent());
+
+            // Japan's own weeks: its resorts only, ranked by prefecture, at /season/week/{date}/japan.
+            $jp = new Resort();
+            $jp->fill(['name' => 'Test Hill', 'slug' => 'test-hill', 'state' => 'HK', 'lat' => 42.86, 'lon' => 140.70, 'time_zone' => 'Asia/Tokyo', 'is_enabled' => true]);
+            $jp->save();
+            $rows = [];
+            for ($d = \Carbon\Carbon::parse('2026-12-07'); $d->lte(\Carbon\Carbon::parse('2026-12-13')); $d->addDay()) {
+                $rows[] = ['resort_id' => $jp->id, 'date' => $d->toDateString(), 'sm_hours' => 20, 'great_hours' => 10, 'coldest_wb' => -9.0, 'snow_in' => 2.0, 'hours_logged' => 24];
+            }
+            \DB::table('albrightlabs_cantheymakesnow_resort_days')->insert($rows);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::bumpCacheVersion();
+            $this->assertSame(['2026-12-07'], array_column(\AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::weeks(null, 'JP'), 'start'));
+            $this->get('/season/week/2026-12-07/japan')->assertStatus(200)
+                ->assertSee('State of the season in Japan')
+                ->assertSee('1 of the 1 Japanese ski resorts we log', false)
+                ->assertSee('Hokkaido')
+                ->assertSee('<link rel="canonical" href="' . url('/season/week/2026-12-07/japan') . '"', false);
+            // North America's week leaves Japan out; an unknown country is a 404.
+            $this->get('/season/week/2026-12-07')->assertSee('2 of the 2 US and Canadian ski resorts we log', false);
+            $this->get('/season/week/2026-11-30/japan')->assertStatus(404);
+            $this->get('/season/week/2026-12-07/mars')->assertStatus(404);
+            $this->assertStringContainsString('/season/week/2026-12-07/japan</loc>', $this->get('/sitemap.xml')->getContent());
         } finally {
             \Carbon\Carbon::setTestNow();
         }

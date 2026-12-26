@@ -9,6 +9,8 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowOutlook;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
+use AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget;
 
 /**
  * Just after each hour: recompute every resort not yet checked this hour, so
@@ -80,6 +82,9 @@ class RefreshResorts extends Command
             if ($i > 0) {
                 usleep(self::PAUSE_MICROSECONDS);
             }
+            // Open-Meteo resorts: fetched again by priority, season and today's spend (OpenMeteoBudget).
+            $closed = (($resort->last_verdict['days'][0]['rating'] ?? null) === 'closed');
+            $report->openMeteo()->maxAge = OpenMeteoBudget::maxAge(isset($first[$resort->id]), $closed, (int) $resort->id);
             // Oldest first, so without this one bad forecast would block every run at the same resort.
             try {
                 $lookup = $report->resolve(null, null, null, $resort->slug);
@@ -98,7 +103,8 @@ class RefreshResorts extends Command
             }
         }
 
-        $outlooks = $this->option('priority') ? null : $this->refreshOutlooks($now);
+        $outlooks = $this->option('priority') ? null : $this->refreshOutlooks($now, array_flip($priority));
+        $this->logYesterday($now);
 
         $seconds = round(microtime(true) - $started);
         $summary = ($this->option('priority') ? 'Priority pass: refreshed ' : 'Refreshed ')
@@ -117,13 +123,19 @@ class RefreshResorts extends Command
      * OUTLOOK_HOURS (the models update about four times a day), store it,
      * and put the models' median beside NOAA's snow in today's snapshots.
      */
-    protected function refreshOutlooks(Carbon $now): array
+    protected function refreshOutlooks(Carbon $now, array $priority = []): array
     {
         $outlook = new SnowOutlook();
         $count = 0;
+        $spent = OpenMeteoBudget::spent();
         $due = Resort::isEnabled()
             ->where(fn ($q) => $q->whereNull('last_outlook_at')->orWhere('last_outlook_at', '<', $now->copy()->subHours(self::OUTLOOK_HOURS)))
-            ->orderBy('last_outlook_at')->get();
+            ->orderBy('last_outlook_at')->get()
+            // Quiet and closed resorts less often (OpenMeteoBudget::outlookHours).
+            ->filter(function (Resort $r) use ($now, $priority, $spent) {
+                $hours = OpenMeteoBudget::outlookHours(isset($priority[$r->id]), ($r->last_verdict['days'][0]['rating'] ?? null) === 'closed', $spent);
+                return $hours !== null && (!$r->last_outlook_at || Carbon::parse($r->last_outlook_at)->lt($now->copy()->subHours($hours)));
+            })->values();
         foreach ($due as $i => $resort) {
             if ($i > 0) {
                 usleep(self::PAUSE_MICROSECONDS);
@@ -142,5 +154,27 @@ class RefreshResorts extends Command
             $count++;
         }
         return ['count' => $count, 'cost' => round($outlook->cost, 1)];
+    }
+
+    /**
+     * Once a day: log yesterday's Open-Meteo total, and email the admin if it came near the
+     * free allowance (OpenMeteoBudget::STRETCH_AT).
+     */
+    protected function logYesterday(Carbon $now): void
+    {
+        $yesterday = $now->copy()->utc()->subDay();
+        if (!Cache::add('openmeteo:logged:' . $yesterday->format('Ymd'), 1, 259200)) {
+            return;
+        }
+        $spent = OpenMeteoBudget::spent($yesterday);
+        $line = 'Open-Meteo used ' . round($spent) . ' of ' . OpenMeteoBudget::DAILY_LIMIT . ' calls on ' . $yesterday->toDateString() . ' (UTC).';
+        Log::info($line);
+        $admin = config('services.ctms.admin_email');
+        if ($spent >= OpenMeteoBudget::STRETCH_AT && $admin) {
+            \Illuminate\Support\Facades\Mail::raw($line . "\n\nQuiet resorts were slowed to every 12 hours past " . OpenMeteoBudget::STRETCH_AT
+                . ', and only priority resorts were fetched past ' . OpenMeteoBudget::PRIORITY_ONLY_AT
+                . ". If this keeps happening, it's time for Open-Meteo's paid plan or fewer resorts (docs/international/).",
+                fn ($m) => $m->to($admin)->subject('cantheymakesnow.com: Open-Meteo calls near the free limit'));
+        }
     }
 }

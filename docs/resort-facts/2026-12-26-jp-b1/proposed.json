@@ -1,0 +1,56 @@
+{
+  "made": "2026-12-26",
+  "hours": [
+    {"slug": "adatara-kogen", "weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:30"}, "season": null, "periods": [],
+     "source": "http://www.adatara-resort.com/ski/", "note": "Weekend column also covers holidays and 12/30 to 1/5."},
+    {"slug": "imajyo-365", "weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:00"}, "season": null, "periods": [],
+     "source": "https://imajyo365.jp/", "note": "Listed as business hours on the home page; Dec 26 opening was postponed for lack of snow."},
+    {"slug": "iwakisan-hyakuzawa", "weekday": {"open": "10:00", "close": "17:00"}, "weekend": {"open": "09:00", "close": "17:00"}, "season": null,
+     "periods": [{"from": "2026-12-26", "to": "2027-01-11", "weekday": {"open": "09:00", "close": "17:00"}, "weekend": null}],
+     "source": "https://www.hyakuzawa-ski.com/", "note": "Day 10:00-17:00. Opens 9:00 every morning until 2027-01-11, then 9:00 only on weekends and holidays."},
+    {"slug": "owani-onsen-international-area", "weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-14"}, "periods": [],
+     "source": "https://www.owani-ski.com/w/", "note": "Listed as business hours, AM8:30 to PM4:30."}
+  ],
+  "night": [
+    {"slug": "iwakisan-hyakuzawa", "schedule": [{"days": ["tue","thu","fri","sat"], "close": "21:00"}], "extra": [], "season": null,
+     "source": "https://www.hyakuzawa-ski.com/", "note": "Night 17:00-21:00. The page puts 'four days a week (Tue, Thu, Fri, Sat)' on the same line as the hours, so it is likely but not certain these are the night days."},
+    {"slug": "shichinohe", "schedule": [{"days": ["tue","wed","thu","fri","sat"], "close": "21:00"}], "extra": [], "season": null,
+     "source": "https://www.shichinohe-kankou.jp/kazoku/ski", "note": "Night 17:00-21:00, closed Sundays; the facility is closed every Monday, so Tue to Sat."},
+    {"slug": "soyumura-229", "schedule": [{"days": ["mon","tue","wed","thu","fri","sat"], "close": "21:30"}], "extra": [], "season": null,
+     "source": "https://www.town.takko.lg.jp/index.cfm/11,0,37,164,html", "note": "Weekdays 17:00-21:30, Saturday 9:00-21:30. The page never says 'night skiing'; Sunday and holidays 9:00-16:00, sometimes extended into the evening before a holiday."}
+  ],
+  "noNight": [],
+  "seasons": [
+    {"slug": "adatara-kogen", "opens": null, "closes": "2027-03-07", "source": "http://www.adatara-resort.com/ski/", "note": "Closing day 2027-03-07 stated. Opening date conflicts on the page (12/24, 12/19 postponed), so left out."},
+    {"slug": "aizu-kogen-takahata", "opens": null, "closes": "2027-03-22", "source": "https://www.takahata-ski.net/", "note": "Planned season 12/19 to 3/22; opening was postponed with no new date."},
+    {"slug": "jam-fukui-katsuyama-mountain-resort", "opens": "2026-12-19", "closes": null, "source": "https://jamresort.jp/", "note": "News item says 12/19 open, and 12/22 'now open'."},
+    {"slug": "jeunesse-kurikoma", "opens": null, "closes": "2027-03-07", "source": "https://www.jeunesse-ski.com/", "note": "Listed 2026.12.26 to 2027.03.07; opening day undetermined for lack of snow."},
+    {"slug": "kamafuse-mountain", "opens": null, "closes": "2027-03-20", "source": "https://kamafuse-ski.mutsu-taikyo.jp/", "note": "Planned season 12/19 to 3/20; lifts not running yet for lack of snow."},
+    {"slug": "kuma-skiland", "opens": "2026-12-26", "closes": null, "source": "http://kumax.co.jp/", "note": "Opening day stated as 2026-12-26 (Wing course only)."},
+    {"slug": "owani-onsen-international-area", "opens": "2026-12-19", "closes": "2027-03-14", "source": "https://www.owani-ski.com/w/", "note": "Stated as Reiwa 8-12-19 to Reiwa 9-3-14."},
+    {"slug": "soyumura-229", "opens": null, "closes": "2027-03-07", "source": "https://www.town.takko.lg.jp/index.cfm/11,0,37,164,html", "note": "Closing 2027-03-07, may change with snow. Opening only 'late December'."}
+  ],
+  "unknown": [
+    {"slug": "aizu-kogen-nango", "reason": "Opening postponed for lack of snow, only a target of 12/30; no hours, closing or night info on the pages checked (https://www.nango-ski.com/information/3802/)"},
+    {"slug": "ani-ski-resort-mt-moriyoshi", "reason": "Home page gives only today's gondola hours; no season dates or night info"},
+    {"slug": "aomori-spring-resort", "reason": "Pages checked give only gondola 8:30-15:30 and no season or night info"},
+    {"slug": "chausuyama-kogen", "reason": "Opening postponed, new date not shown; no hours, closing or night info on the home page"},
+    {"slug": "daikura", "reason": "Opening notice text not readable; no hours, closing or night info"},
+    {"slug": "fukui-izumi", "reason": "Opening postponed for lack of snow, no date; hours not stated (terrain park opens 9:00 only)"},
+    {"slug": "hakkoda-international", "reason": "Home page has no hours, dates or night info; ski page not checked"},
+    {"slug": "hanawa", "reason": "Closed for the moment for lack of snow; no hours, dates or night info"},
+    {"slug": "ishizuchi", "reason": "Only a rough 'late December to early March'; no hours or night info"},
+    {"slug": "kuzuryu", "reason": "Opening pushed to a hoped-for 12/30; 8:00-17:00 is not clearly lift hours; no closing or night info"},
+    {"slug": "kyowa-snow-park", "reason": "Opening postponed with no date; no hours, closing or night info"},
+    {"slug": "listel-ski-fantasia", "reason": "Ski page returned 404; no info"},
+    {"slug": "moya-hills", "reason": "Only an unconfirmed target of 12/29; the only hours listed are ticket times, no closing or night days"},
+    {"slug": "ohana-resort", "reason": "Only an unconfirmed target of 12/29; hours are from last season"},
+    {"slug": "ohdai", "reason": "Night skiing Fri, Sat and days before holidays, but no closing time and no hours or season dates on the page"},
+    {"slug": "oirase-keiryu-onsen", "reason": "Page text carried no hours or dates (opening info is in an image)"},
+    {"slug": "sol-fa-oda", "reason": "No hours, dates or night info on the home page"},
+    {"slug": "takatsue", "reason": "Opening postponed (notice from 12/15 not readable); no hours, closing or night info"},
+    {"slug": "yashima", "reason": "Opening postponed for lack of snow, no date; hours and night show as not set"},
+    {"slug": "kuma-skiland", "reason": "Season opening recorded, but daytime lift close and night days not separable: page gives 9:00-22:00 with night 18:00-22:00, no days"},
+    {"slug": "jam-fukui-katsuyama-mountain-resort", "reason": "Opening recorded; no hours, closing or night info on the home page"}
+  ]
+}

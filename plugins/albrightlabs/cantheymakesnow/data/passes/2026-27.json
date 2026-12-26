@@ -1,7 +1,7 @@
 {
  "season": "2026-27",
  "starts": "2026-10-01",
- "ends": "2027-06-30",
+ "ends": "2027-10-31",
  "passes": [
   {
    "id": "epic",
@@ -5031,6 +5031,117 @@
     {
      "slug": "hakuba-norikura",
      "name": "Hakuba Norikura",
+     "state": "NA",
+     "source": "https://www.epicpass.com/regions/japan/hakuba-valley.aspx",
+     "access": {
+      "epic": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
+       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+      },
+      "epic-local": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
+       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+      }
+     }
+    },
+    {
+     "slug": "perisher",
+     "name": "Perisher",
+     "state": "NW",
+     "source": "https://www.epicpass.com/regions/australia.aspx",
+     "access": {
+      "epic": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Physical Epic Pass card needed (the mobile pass is not accepted); Epic Local Pass not listed for Australia",
+       "note": "Unlimited, no restricted dates, in the 2027 southern season (June to October)"
+      }
+     }
+    },
+    {
+     "slug": "falls-creek",
+     "name": "Falls Creek",
+     "state": "VC",
+     "source": "https://www.epicpass.com/regions/australia.aspx",
+     "access": {
+      "epic": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Physical Epic Pass card needed (the mobile pass is not accepted); Epic Local Pass not listed for Australia",
+       "note": "Unlimited, no restricted dates, in the 2027 southern season (June to October)"
+      }
+     }
+    },
+    {
+     "slug": "mt-hotham",
+     "name": "Mt Hotham",
+     "state": "VC",
+     "source": "https://www.epicpass.com/regions/australia.aspx",
+     "access": {
+      "epic": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Physical Epic Pass card needed (the mobile pass is not accepted); Epic Local Pass not listed for Australia",
+       "note": "Unlimited, no restricted dates, in the 2027 southern season (June to October)"
+      }
+     }
+    },
+    {
+     "slug": "jiigatake",
+     "name": "Jiigatake",
+     "state": "NA",
+     "source": "https://www.epicpass.com/regions/japan/hakuba-valley.aspx",
+     "access": {
+      "epic": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
+       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+      },
+      "epic-local": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
+       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+      }
+     }
+    },
+    {
+     "slug": "kashimayari-sports-village",
+     "name": "Kashimayari Sports Village",
+     "state": "NA",
+     "source": "https://www.epicpass.com/regions/japan/hakuba-valley.aspx",
+     "access": {
+      "epic": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
+       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+      },
+      "epic-local": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
+       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+      }
+     }
+    },
+    {
+     "slug": "hakuba-sanosaka",
+     "name": "Hakuba Sanosaka",
      "state": "NA",
      "source": "https://www.epicpass.com/regions/japan/hakuba-valley.aspx",
      "access": {
@@ -10335,6 +10446,361 @@
        "note": "5 days at this resort"
       }
      }
+    },
+    {
+     "slug": "thredbo",
+     "name": "Thredbo",
+     "state": "NW",
+     "source": "https://www.ikonpass.com/static/json/access-details.json",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "7 days at this resort in the 2027 southern season (June to October)"
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2027-07-03",
+         "2027-07-18"
+        ]
+       ],
+       "restrictions": null,
+       "note": "5 days at this resort in the 2027 southern season (June to October)"
+      }
+     }
+    },
+    {
+     "slug": "mt-buller",
+     "name": "Mt Buller",
+     "state": "VC",
+     "source": "https://www.ikonpass.com/static/json/access-details.json",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "7 days at this resort in the 2027 southern season (June to October)"
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "5 days at this resort in the 2027 southern season (June to October)"
+      },
+      "ikon-session-2": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "2 days in total across all Session Pass resorts"
+      },
+      "ikon-session-3": {
+       "days": 3,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "3 days in total across all Session Pass resorts"
+      },
+      "ikon-session-4": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days in total across all Session Pass resorts"
+      }
+     }
+    },
+    {
+     "slug": "coronet-peak",
+     "name": "Coronet Peak",
+     "state": "OT",
+     "source": "https://www.ikonpass.com/static/json/access-details.json",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "7 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "5 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+      },
+      "ikon-session-2": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "2 days in total across all Session Pass resorts"
+      },
+      "ikon-session-3": {
+       "days": 3,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "3 days in total across all Session Pass resorts"
+      },
+      "ikon-session-4": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days in total across all Session Pass resorts"
+      }
+     }
+    },
+    {
+     "slug": "the-remarkables",
+     "name": "The Remarkables",
+     "state": "OT",
+     "source": "https://www.ikonpass.com/static/json/access-details.json",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "7 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "5 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+      },
+      "ikon-session-2": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "2 days in total across all Session Pass resorts"
+      },
+      "ikon-session-3": {
+       "days": 3,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "3 days in total across all Session Pass resorts"
+      },
+      "ikon-session-4": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days in total across all Session Pass resorts"
+      }
+     }
+    },
+    {
+     "slug": "mt-hutt",
+     "name": "Mt Hutt",
+     "state": "CB",
+     "source": "https://www.ikonpass.com/static/json/access-details.json",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "7 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "5 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+      },
+      "ikon-session-2": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "2 days in total across all Session Pass resorts"
+      },
+      "ikon-session-3": {
+       "days": 3,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "3 days in total across all Session Pass resorts"
+      },
+      "ikon-session-4": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days in total across all Session Pass resorts"
+      }
+     }
     }
    ]
   },
@@ -15225,14 +15691,14 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       },
       "indy-plus": {
        "days": 2,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       }
      }
     },
@@ -15247,14 +15713,14 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       },
       "indy-plus": {
        "days": 2,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       }
      }
     },
@@ -15269,14 +15735,14 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       },
       "indy-plus": {
        "days": 2,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       }
      }
     },
@@ -15291,14 +15757,14 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       },
       "indy-plus": {
        "days": 2,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       }
      }
     },
@@ -15313,14 +15779,520 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       },
       "indy-plus": {
        "days": 2,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "No blackout dates listed. Indy is still finalizing its 2026-27 Japan partners, so check before you go."
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "amihari-onsen",
+     "name": "Amihari Onsen",
+     "state": "IW",
+     "source": "https://www.indyskipass.com/our-resorts/amihari-onsen-ski-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "aomori-spring-resort",
+     "name": "Aomori Spring Resort",
+     "state": "AO",
+     "source": "https://www.indyskipass.com/our-resorts/aomori-spring-ski-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "canmore-ski-village",
+     "name": "Canmore Ski Village",
+     "state": "HK",
+     "source": "https://www.indyskipass.com/our-resorts/canmore-ski-village",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "cupid-valley",
+     "name": "Cupid Valley",
+     "state": "NI",
+     "source": "https://www.indyskipass.com/our-resorts/cupid-valley",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "hirugano-kogen",
+     "name": "Hirugano Kogen",
+     "state": "GF",
+     "source": "https://www.indyskipass.com/our-resorts/hirugano-kogen-ski-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "kandatsu-snow-resort",
+     "name": "Kandatsu Snow Resort",
+     "state": "NI",
+     "source": "https://www.indyskipass.com/our-resorts/kandatsu-snow-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "maiko-snow-resort",
+     "name": "Maiko Snow Resort",
+     "state": "NI",
+     "source": "https://www.indyskipass.com/our-resorts/maiko-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "muica-snow-resort",
+     "name": "Muica Snow Resort",
+     "state": "NI",
+     "source": "https://www.indyskipass.com/our-resorts/muica-snow-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "nayoro-piyashiri",
+     "name": "Nayoro Piyashiri",
+     "state": "HK",
+     "source": "https://www.indyskipass.com/our-resorts/nayoro-piyashiri-ski-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "okunakayama-kogen",
+     "name": "Okunakayama Kogen",
+     "state": "IW",
+     "source": "https://www.indyskipass.com/our-resorts/okunakayama-kogen",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "onikoube",
+     "name": "Onikoube",
+     "state": "MG",
+     "source": "https://www.indyskipass.com/our-resorts/onikoube-ski-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "palcall-tsumagoi-resort",
+     "name": "Palcall Tsumagoi Resort",
+     "state": "GM",
+     "source": "https://www.indyskipass.com/our-resorts/palcall-tsumagoi-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "hokkaido-pippu",
+     "name": "Hokkaido Pippu",
+     "state": "HK",
+     "source": "https://www.indyskipass.com/our-resorts/pippu-ski-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "hachimantai-resort-shimokura",
+     "name": "Hachimantai Resort Shimokura",
+     "state": "IW",
+     "source": "https://www.indyskipass.com/our-resorts/shimokura",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "romance-no-kamisama-snow-resort",
+     "name": "Romance no Kamisama Snow Resort",
+     "state": "NA",
+     "source": "https://www.indyskipass.com/our-resorts/snow-resort-the-cupid-of-romance",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "takasu-snow-park",
+     "name": "Takasu Snow Park",
+     "state": "GF",
+     "source": "https://www.indyskipass.com/our-resorts/takasu-snow-park",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "togari-onsen",
+     "name": "Togari Onsen",
+     "state": "NA",
+     "source": "https://www.indyskipass.com/our-resorts/togari-onsen-snow-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "washigatake",
+     "name": "Washigatake",
+     "state": "GF",
+     "source": "https://www.indyskipass.com/our-resorts/washigatake-ski-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "whitepia-takasu",
+     "name": "Whitepia Takasu",
+     "state": "GF",
+     "source": "https://www.indyskipass.com/our-resorts/whitepia-takasu",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "yuzawa-nakazato-snow-resort",
+     "name": "Yuzawa Nakazato Snow Resort",
+     "state": "NI",
+     "source": "https://www.indyskipass.com/our-resorts/yuzawa-nakazato-snow-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "hodaigi-mountain-resort",
+     "name": "Hodaigi Mountain Resort",
+     "state": "GM",
+     "source": "https://www.indyskipass.com/our-resorts/hodaigi-mountain-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "mount-racey",
+     "name": "Mount Racey",
+     "state": "HK",
+     "source": "https://www.indyskipass.com/our-resorts/mount-racey-ski-resort",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      }
+     }
+    },
+    {
+     "slug": "ninox-snow-park",
+     "name": "Ninox Snow Park",
+     "state": "NI",
+     "source": "https://www.indyskipass.com/our-resorts/ninox-snow-park",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 all-day or night tickets, plus 25% off a third day. One of Indy's 28 Japan partners for 2026-27; no blackout dates listed."
       }
      }
     }
@@ -15735,6 +16707,51 @@
        "blackouts": [],
        "restrictions": null,
        "note": "2 days at each resort, 50% off additional days; pass not on sale for 26/27; day count per resort is the pass's general rule"
+      }
+     }
+    },
+    {
+     "slug": "mt-buller",
+     "name": "Mt Buller",
+     "state": "VC",
+     "source": "https://mountaincollective.com/the-society-of-down-under/",
+     "access": {
+      "mountain-collective": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, no blackout dates, in the 2027 southern season (June to October)"
+      }
+     }
+    },
+    {
+     "slug": "coronet-peak",
+     "name": "Coronet Peak",
+     "state": "OT",
+     "source": "https://mountaincollective.com/resort/coronet-peak-the-remarkables-new-zealand/",
+     "access": {
+      "mountain-collective": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days in total at Coronet Peak and The Remarkables, no blackout dates, in the 2027 southern season (June to October)"
+      }
+     }
+    },
+    {
+     "slug": "the-remarkables",
+     "name": "The Remarkables",
+     "state": "OT",
+     "source": "https://mountaincollective.com/resort/coronet-peak-the-remarkables-new-zealand/",
+     "access": {
+      "mountain-collective": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days in total at Coronet Peak and The Remarkables, no blackout dates, in the 2027 southern season (June to October)"
       }
      }
     }

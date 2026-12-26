@@ -1,0 +1,37 @@
+new      hours    blanche-takayama  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:00", "close": "16:30"}, "season": null, "source": "https://blanche-ski.com/winter/today
+new      hours    hakuba-sanosaka  {"weekday": {"open": "08:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://sanosaka.jp/", "note": "From the lift status list on the ho
+new      hours    jibuzaka-kogen  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:15", "close": "16:30"}, "season": null, "source": "https://www.jibuzaka.co.jp/hours-map
+new      hours    kashimayari-sports-village  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.kashimayari.net/snow/", "note": "Page says lift operati
+new      hours    kijima-snow-park  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://kijima.snowpark.jp/snow/information/", "note": "Listed as g
+new      hours    kisofukushima  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://kisofukushima-ski.com/2026/12/26/%e4%bb%8a%e5%be%8c%e3%81%a
+new      hours    kurohime-kogen-snow-park  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:30"}, "season": {"from": "2026-12-24", "to": "2027-03-22"}, "source":
+new      hours    ontake  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://ontakeskijo.com/season-pricing/", "note": "Karamatsu pair a
+new      hours    shirakaba-2-in-1  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-13", "to": "2027-03-29"}, "source": "https://whitebirch.co.jp/shir
+new      hours    shirakaba-kogen-kokusai  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://whitebirch.co.jp/kokusai/", "note": "Page: operating hours 
+new      hours    shirakabako-royalhill  {"weekday": {"open": "08:30", "close": "16:45"}, "weekend": null, "season": {"from": "2026-12-12", "to": "2027-03-31"}, "source": "https://royalhill.co.jp/", "n
+new      hours    sugadaira-kogen-davos-hill  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://sugadaira-snowresort.com/", "note": "Shown as today's hours
+new      hours    sugadaira-kogen-taro  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://sugadaira-snowresort.com/", "note": "Same shared-site note 
+new      hours    sugadaira-kogen-pine-beak  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://pinebeak.jp/", "note": "Listed under operating hours; ticke
+new      hours    takeshi-banshogahara  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.unkeiso.com/bansyogahara/", "note": "1st lift 8:30 to 1
+new      hours    togari-onsen  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:00", "close": "16:30"}, "season": null, "source": "https://togari.jp/winter/", "note": 
+new      hours    yamaboku-wild-snow-park  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://yamaboku.co.jp/", "note": "Daily 8:30 to 16:00. Only the 2n
+new      night    chuo-do-ina  {"schedule": [{"days": ["sun", "mon", "tue", "wed", "thu", "fri"], "close": "21:00"}, {"days": ["sat"], "close": "23:00"}], "extra": [], "season": null, "source
+new      night    fujimi-kogen  {"schedule": [{"days": ["sat"], "close": "20:20"}], "extra": [], "season": {"from": "2027-01-09", "to": "2027-02-20"}, "source": "https://fujimikogen-ski.jp/", 
+new      night    hakuba-sanosaka  {"schedule": [{"days": ["sun", "mon", "tue", "wed", "thu"], "close": "21:30"}, {"days": ["fri", "sat"], "close": "22:30"}], "extra": [], "season": {"from": "202
+new      night    shirakabako-royalhill  {"schedule": [{"days": ["fri", "sat", "sun"], "close": "21:30"}], "extra": [{"from": "2026-12-28", "to": "2027-01-03", "days": ["mon", "tue", "wed", "thu", "fri
+new      season   blanche-takayama  {"opens": "2026-12-26", "closes": null, "source": "https://blanche-ski.com/winter/accomodation/", "note": "Opening day 12/26 ('operations start this season on 1
+new      season   chuo-do-ina  {"opens": "2026-12-26", "closes": null, "source": "https://inaski.com/archives/4893", "note": "Opening confirmed for 12/26 after a delay from 12/19 (from the ne
+new      season   fujimi-kogen  {"opens": "2026-12-28", "closes": null, "source": "https://fujimikogen-ski.jp/", "note": "Planned opening 12/28 (Mon), moved twice already from 12/19 and 12/26 
+new      season   jibuzaka-kogen  {"opens": "2026-12-29", "closes": null, "source": "https://www.jibuzaka.co.jp/post/2026-2027シーズン12月29日火オープン予定", "note": "Planned opening 12/29, may change with 
+new      season   jiigatake  {"opens": "2026-12-23", "closes": null, "source": "https://jiigatake.com/news/26-27-open/", "note": "Opening notice dated for 12/23 (Wed). Partial skiing as of 
+new      season   kashimayari-sports-village  {"opens": "2026-12-24", "closes": null, "source": "https://www.kashimayari.net/snow/", "note": "News headline: 2026-27 season opens 12/24 (Thu). No closing day.
+new      season   kisofukushima  {"opens": "2026-12-26", "closes": null, "source": "https://www.kisofukushima-ski.com/", "note": "Page: this season's operations start 12/26 (Sat). Only one lift
+new      season   kurohime-kogen-snow-park  {"opens": "2026-12-24", "closes": "2027-03-22", "source": "https://www.kurohime-kogen.co.jp/ski/", "note": "Operating period 12/24 to 3/22, marked as planned.",
+new      season   minenohara-kogen-snow-resort  {"opens": "2026-12-26", "closes": null, "source": "https://minenoharakogen.com/", "note": "Season opened 12/26 ('opened today'). Open Saturdays, Sundays and hol
+new      season   ontake  {"opens": "2026-12-26", "closes": "2027-04-04", "source": "https://ontakeskijo.com/season-pricing/", "note": "Opening was postponed from 12/12, then 12/24; the 
+new      season   shirakaba-kogen-kokusai  {"opens": "2026-12-26", "closes": null, "source": "https://whitebirch.co.jp/kokusai/", "note": "Header says 12/26 open (planned after a delay, per the 12/21 not
+new      season   shirakabako-royalhill  {"opens": "2026-12-12", "closes": "2027-03-31", "source": "https://royalhill.co.jp/", "note": "Regular operation 12/12 to 3/31; dates may shift with snow.", "ch
+new      season   sugadaira-kogen-pine-beak  {"opens": "2026-12-26", "closes": null, "source": "https://pinebeak.jp/", "note": "Opens Saturday 12/26. Free skiing only for now because of low snow. No closin
+new      season   takeshi-banshogahara  {"opens": "2026-12-26", "closes": null, "source": "https://www.unkeiso.com/bansyogahara/", "note": "Opening 12/26 (Sat), start planned 8:30; delayed from 12/19 
+new      season   yamaboku-wild-snow-park  {"opens": "2026-12-27", "closes": null, "source": "https://yamaboku.co.jp/", "note": "Season 12/27 to the end of March; the closing is tentative (no day given),
+36 changes, 0 skipped, 10 unknown.

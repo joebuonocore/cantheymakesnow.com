@@ -33,7 +33,7 @@ class SnowReport
         'not_found' => "We couldn't find that location. Try a different city and state.",
         'over_limit' => 'Too many lookups right now. Please try again in a moment.',
         'rate_limited' => "You're checking a lot of places quickly. Please wait a minute and try again.",
-        'outside_us' => "We forecast the US, Canada and Japan so far, so we can't check that location yet.",
+        'outside_us' => "We forecast the US, Canada, Japan, Australia and New Zealand so far, so we can't check that location yet.",
         'weather_unavailable' => "We couldn't load the weather forecast for that location. Please try again shortly.",
     ];
 
@@ -63,10 +63,28 @@ class SnowReport
     /** Japan's main islands, Kyushu to Hokkaido (map clicks and coordinates there go to Open-Meteo). */
     const JAPAN_BOX = ['south' => 30.9, 'north' => 45.6, 'west' => 129.3, 'east' => 146.0];
 
+    /** Australia (with Tasmania) and New Zealand's main islands. */
+    const AUSTRALIA_BOX = ['south' => -44.0, 'north' => -10.0, 'west' => 112.0, 'east' => 154.0];
+    const NEW_ZEALAND_BOX = ['south' => -47.5, 'north' => -34.0, 'west' => 166.0, 'east' => 179.0];
+
+    /** Countries Open-Meteo forecasts (NOAA covers the US): geocoded places there go to it. */
+    const OPEN_METEO_COUNTRIES = ['CA', 'JP', 'AU', 'NZ'];
+
     public static function inJapanBox(float $lat, float $lon): bool
     {
         $b = self::JAPAN_BOX;
         return $lat >= $b['south'] && $lat <= $b['north'] && $lon >= $b['west'] && $lon <= $b['east'];
+    }
+
+    /** Japan, Australia or New Zealand: never NOAA's, so a point there goes straight to Open-Meteo. */
+    public static function inOpenMeteoBox(float $lat, float $lon): bool
+    {
+        foreach ([self::JAPAN_BOX, self::AUSTRALIA_BOX, self::NEW_ZEALAND_BOX] as $b) {
+            if ($lat >= $b['south'] && $lat <= $b['north'] && $lon >= $b['west'] && $lon <= $b['east']) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static function inCanadaBox(float $lat, float $lon): bool
@@ -114,7 +132,7 @@ class SnowReport
             }
             [$lat, $lon] = [$geocode['lat'], $geocode['lon']];
             $query = ['address' => $address];
-            if (in_array($geocode['country'] ?? 'US', ['CA', 'JP'], true)) {
+            if (in_array($geocode['country'] ?? 'US', self::OPEN_METEO_COUNTRIES, true)) {
                 $source = 'openmeteo';
                 $label = $geocode['label'] ?? null;
             }
@@ -223,7 +241,7 @@ class SnowReport
                 'state' => $resort->state,
                 'night' => NightSkiing::forSlug($resort->slug),
                 'liftHours' => LiftHours::forSlug($resort->slug),
-                'season' => ['planned' => SeasonStatus::planned($resort->slug), 'feed' => SeasonStatus::feedFacts($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC'))],
+                'season' => ['planned' => SeasonStatus::planned($resort->slug), 'feed' => SeasonStatus::feedFacts($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')), 'south' => Hemisphere::southern($resort->state)],
                 'windLimit' => $resort->wind_limit_mph ? (int) $resort->wind_limit_mph : null,
                 'trails' => LiftAlerts::trailsLately($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')),
             ]);
@@ -273,8 +291,8 @@ class SnowReport
     public function matchResortName(string $text): ?Resort
     {
         $normalized = strtolower(preg_replace('/\s+/', ' ', trim($text)));
-        // "Killington Resort VT", "Killington Resort, VT" or "Niseko United, Hokkaido".
-        $prefectures = implode('|', array_map(fn ($n) => preg_quote(strtolower($n), '/'), Resort::PREFECTURE_NAMES));
+        // "Killington Resort VT", "Killington Resort, VT", "Niseko United, Hokkaido" or "Thredbo, NSW".
+        $prefectures = implode('|', array_map(fn ($n) => preg_quote(strtolower($n), '/'), Resort::PREFECTURE_NAMES + Resort::AU_STATE_NAMES + Resort::NZ_REGION_NAMES + Resort::AU_STATE_LABELS));
         $name = trim(preg_replace('/,?\s+(?:[a-z]{2}|' . $prefectures . ')$/', '', $normalized));
 
         return Resort::isEnabled()
@@ -297,8 +315,8 @@ class SnowReport
      */
     protected function gridForecast(float $lat, float $lon, Carbon $now, bool $precise = false, ?string $source = null, ?float $elevationM = null): array
     {
-        // Japan (a map click or coordinates) is never NOAA's: straight to Open-Meteo.
-        if ($source === 'openmeteo' || self::inJapanBox($lat, $lon)) {
+        // Japan, Australia and New Zealand (a map click or coordinates) are never NOAA's: straight to Open-Meteo.
+        if ($source === 'openmeteo' || self::inOpenMeteoBox($lat, $lon)) {
             return $this->openMeteoForecast($lat, $lon, $now, $elevationM);
         }
         // Resort points (a fixed, cached set) use 4 decimals: rounding to 2
@@ -881,7 +899,7 @@ class SnowReport
                     $country = $component['short_name'] ?? null;
                 }
             }
-            $geocoded = $country && !$this->weather->isNoaaCountry($country) && !in_array($country, ['CA', 'JP'], true)
+            $geocoded = $country && !$this->weather->isNoaaCountry($country) && !in_array($country, self::OPEN_METEO_COUNTRIES, true)
                 ? ['error' => 'outside_us']
                 : ['lat' => (float) $first['geometry']['location']['lat'], 'lon' => (float) $first['geometry']['location']['lng'], 'country' => $country ?: 'US', 'label' => $this->placeLabel($first)];
             Cache::put($cacheKey, $geocoded, self::CACHE_TTL_GEOCODE);

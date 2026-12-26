@@ -17,6 +17,8 @@ class SeasonStatus
 {
     /** No lifts for this many days, from March on, after opening: closed for the season. */
     const CLOSED_AFTER_DAYS = 7;
+    /** Days of feed history before the feed decides the season (a new feed waits). */
+    const MIN_FEED_DAYS = 2;
     const LATE_SEASON_MONTH = 3;
 
     protected static ?array $data = null;
@@ -52,6 +54,11 @@ class SeasonStatus
         if (!$status || !empty($status['stale']) || ($status['liftsTotal'] ?? 0) <= 0) {
             return null;
         }
+        // A feed only just added has no history yet: it can't say "not open yet" until we've
+        // watched it for a couple of days (a resort can be open while its lifts are shut for the night).
+        if (DB::table(LiftAlerts::TABLE)->where('resort_id', $resortId)->count() < self::MIN_FEED_DAYS) {
+            return null;
+        }
         $local = $now->copy()->setTimezone($timeZone);
         $opened = DB::table(LiftStatus::OPENINGS)->where('resort_id', $resortId)->where('season', LiftStatus::season($local))->value('opened_on');
         $last = DB::table(LiftAlerts::TABLE)->where('resort_id', $resortId)->where('lifts_open_max', '>', 0)->max('date');
@@ -67,7 +74,8 @@ class SeasonStatus
     /**
      * The season on a day: ['state' => 'open' | 'not-yet' | 'closed', 'opens' => Y-m-d or null,
      * 'basis' => 'feed' | 'planned', 'source' => URL or null, 'text' => what to say when it isn't
-     * open], or null when we can't tell. $season: ['planned' => planned(), 'feed' => feedFacts()].
+     * open], or null when we can't tell. $season: ['planned' => planned(), 'feed' => feedFacts(),
+     * 'south' => in the southern hemisphere (basis 'typical' then covers November to May)].
      */
     public static function on(?array $season, Carbon $date): ?array
     {
@@ -118,6 +126,11 @@ class SeasonStatus
                 return $result('closed', 'planned');
             }
             return $result('open', 'planned');
+        }
+        // Australia and New Zealand with no dates yet: their winter is June to early October,
+        // so November to May is safely the off-season. (In the north, summer skiing exists.)
+        if (!empty($season['south']) && ($date->month >= 11 || $date->month <= 5)) {
+            return ['state' => 'closed', 'opens' => null, 'basis' => 'typical', 'source' => null, 'text' => 'Closed for the season: usually opens in June'];
         }
         return null;
     }

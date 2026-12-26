@@ -3,12 +3,12 @@
 How the site keeps each resort's lift hours, night skiing and season dates current:
 
 - **The data:** `data/lift-hours.json` (with dated `periods`), `data/night-skiing.json` (with `none`: resorts that publish no night skiing) and `data/seasons.json` (planned opening and closing days), all in `plugins/albrightlabs/cantheymakesnow/`. Each entry has the source page it came from.
-- **The run:** twice a month in season (the 1st and 15th, October to April; January's first on the 5th), `~/albright-outreach/launchers/resort-facts.sh`, started by `~/Library/LaunchAgents/com.albrightlabs.resort-facts.plist`.
-  1. It builds a worklist from the site's own data (`php artisan ctms:resort-facts-worklist`): planned openings or closings in the next 30 days first, then resorts with no hours, then no season dates, then entries not checked in 60 days, up to 120 resorts.
+- **The run:** twice a month all year (the 1st and 15th; January's first on the 5th), `~/albright-outreach/launchers/resort-facts.sh`, started by `~/Library/LaunchAgents/com.albrightlabs.resort-facts.plist`. Stale facts are rechecked in each hemisphere's season months; missing ones at any time.
+  1. It builds a worklist from the site's own data (`php artisan ctms:resort-facts-worklist`): planned openings or closings in the next 30 days first, then resorts with no hours, then no season dates, then entries not checked in 60 days, 40 resorts a run (runs of about 30 to 40 finish reliably; 60 stopped partway). Resorts without a website on file get little done, so the worklist uses the approved sites in `data/resort-ids.json` too.
   2. A locked-down Claude run follows `RUN.md`, checking each resort's own site. It writes `proposed.json` and `report.md` in `docs/resort-facts/YYYY-MM-DD/` and changes nothing else.
   3. The launcher checks the proposal (`apply.py` without `--write`, into `check.txt`), renders the report, opens it and sends a notification.
 - **Applying (only on Joe's OK):** `python3 -I docs/resort-facts/apply.py docs/resort-facts/YYYY-MM-DD --write` merges the valid entries into the data files and skips anything that fails a check. Then run the tests, look at the preview, commit the named files and push.
-- **Run it by hand:** `LIMIT=5 bash ~/albright-outreach/launchers/resort-facts.sh` (a small test), or with no LIMIT for a full run.
+- **Run it by hand:** `LIMIT=5 bash ~/albright-outreach/launchers/resort-facts.sh` (a small test), or with no LIMIT for a full run. `COUNTRY=JP` (or `ANZ`) or `SLUGS=a,b,c` narrows the worklist, and `DAY=2027-01-05-jp` names the folder, for checking a batch of new resorts.
 
 ## How the site uses the season dates
 

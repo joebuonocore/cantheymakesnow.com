@@ -328,7 +328,7 @@ class Locations extends ComponentBase
             'pass' => $passes[0] ?? null, 'passes' => $passes,
             'passLabel' => count($passes) > 1 ? 'passes' : ($passes[0]['name'] ?? ''),
             'onPasses' => $combined && count($passes) > 1 ? array_map(fn ($c) => implode(' or ', array_map(fn ($id) => $names[$id], $c['products'])), $combined) : [],
-            'blackedOut' => []];
+            'blackedOut' => [], 'closed' => [], 'closedSouth' => false];
 
         if ($query['state']) {
             $area = ['state' => $query['state'], 'label' => Resort::SUBDIVISION_NAMES[$query['state']]];
@@ -360,8 +360,10 @@ class Locations extends ComponentBase
             'verdict' => is_array($r->last_verdict) ? ($r->last_verdict['days'] ?? []) : [],
         ])->all();
 
-        $results = TripPlanner::rank($resorts, $area, $chosen, $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined), $blackedOut);
-        return ['area' => $area, 'results' => $results, 'blackedOut' => $blackedOut] + $plan;
+        $results = TripPlanner::rank($resorts, $area, $chosen, $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined), $blackedOut, $closed);
+        // Closed for the season on every chosen day (Australia and New Zealand in their summer): said so, not "none".
+        $closedSouth = $closed && !array_filter($closed, fn ($c) => !$c['south']);
+        return ['area' => $area, 'results' => $results, 'blackedOut' => $blackedOut, 'closed' => $closed, 'closedSouth' => $closedSouth] + $plan;
     }
 
     /**

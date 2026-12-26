@@ -1,13 +1,13 @@
 # Can They Make Snow?
 
-[cantheymakesnow.com](https://cantheymakesnow.com) answers two questions for ski resorts and towns in the US, Canada and Japan: can they make snow right now, and is it going to snow? It takes the hourly forecast (NOAA's National Weather Service in the US, Open-Meteo in Canada and Japan), works out the wet-bulb temperature for every hour, and turns it into a YES or NO, the next snowmaking window, new-snow totals and a 7-day outlook. Around that sit resort pages, season pass tools, trip planning, email alerts and a record of the season.
+[cantheymakesnow.com](https://cantheymakesnow.com) answers two questions for ski resorts and towns in the US, Canada, Japan, Australia and New Zealand: can they make snow right now, and is it going to snow? It takes the hourly forecast (NOAA's National Weather Service in the US, Open-Meteo in Canada and Japan), works out the wet-bulb temperature for every hour, and turns it into a YES or NO, the next snowmaking window, new-snow totals and a 7-day outlook. Around that sit resort pages, season pass tools, trip planning, email alerts and a record of the season.
 
 A free project by Albright Labs. The public list of every feature, a sentence or two each, is [/features](https://cantheymakesnow.com/features), kept in `plugins/albrightlabs/cantheymakesnow/data/features.json`. Add a line there when you add a feature (groups of 3, 6 or 9: a test holds it).
 
 ## What's on the site
 
 **Forecasts**
-- **Home and lookups** (`/`): search any town or ski resort in the US, Canada or Japan, or use your location. A YES/NO answer at the base and the summit, the wet-bulb gauge, a 48-hour chart, the next snowmaking window, new snow, weather now and the 7-day outlook. Towns answer in place with a shareable address; resorts open their own page.
+- **Home and lookups** (`/`): search any town or ski resort in the US, Canada, Japan, Australia or New Zealand, or use your location. A YES/NO answer at the base and the summit, the wet-bulb gauge, a 48-hour chart, the next snowmaking window, new snow, weather now and the 7-day outlook. Towns answer in place with a shareable address; resorts open their own page.
 - **Will it snow?** (`/will-it-snow`): the same lookup, snow first.
 - **Snow forecast** (`/snow-forecast`) and **snowmaking forecast** (`/snowmaking-forecast`): resorts ranked by new snow, and by hours they can make snow, over the next 48 hours.
 - **The map**: every resort and recently checked town, coloured by snowmaking or new snow.
@@ -42,15 +42,17 @@ A free project by Albright Labs. The public list of every feature, a sentence or
 Every list is double opt-in, with manage and one-click unsubscribe links (`/alerts`).
 
 **The season and history**
-- **The season** (`/season`): the daily snowmaking index across all resorts and the season leaderboards. **State of the season** (`/season/week/{week}`) is one page per completed week.
+- **The season** (`/season`): the daily snowmaking index across all resorts and the season leaderboards. **State of the season** (`/season/week/{week}`) is one page per completed week, and Japan has its own (`/season/week/{week}/japan`, by prefecture, from the week of Dec 28, 2026; Australia and New Zealand's from June).
 - **Early season** (`/early-season`): resorts ranked by snowmaking hours so far.
 - **Lost ski areas** (`/lost-ski-areas`): closed US and Canadian ski areas, by state, with pages for the ones with a history or mapped runs.
 - **Snowmaking guide** (`/snowmaking-guide`), **the science** (`/snowmaking-science`) and **the history of snowmaking** (`/snowmaking-history`).
 
 **Tools and the rest**
 - **Website widget** (`/embed`): a resort's forecast card for other sites (`embed.js`).
-- Share cards for every lookup (`/share.png`), °F/°C and the country switch (North America by default, the US, Canada or Japan).
-- **Japan:** 47 resorts in 11 prefectures (`updates/seeds/resorts-japan.json`, lodge and top-lift points from OpenSkiMap), forecast by Open-Meteo. Prefectures use our own two-letter codes (`Resort::PREFECTURE_NAMES`), never shown: `stateLabel` prints the prefecture's name. Japanese resorts rank only with Japan chosen in the switch (`data-cc="jp"`, `data-scope="jp"`); navigation to them (footer, directory, region links) always shows (`data-cc-nav`). Japanese holidays are in `Holidays`.
+- Share cards for every lookup (`/share.png`), °F/°C and the country switch (North America by default, the US, Canada, Japan, or Australia and New Zealand).
+- **Japan:** 284 resorts in 25 prefectures (`updates/seeds/resorts-japan.json`, the best-known 47, and `resorts-japan-2.json`, every other area at North America's bar of 2+ lifts and 100 m+ vertical that said it's operating this winter; lodge and top-lift points from OpenSkiMap), forecast by Open-Meteo. Prefectures use our own two-letter codes (`Resort::PREFECTURE_NAMES`), never shown: `stateLabel` prints the prefecture's name. Japanese resorts rank only with Japan chosen in the switch (`data-cc="jp"`, `data-scope="jp"`); navigation to them (footer, directory, region links) always shows (`data-cc-nav`). Japanese holidays are in `Holidays`.
+- **Australia and New Zealand:** resorts at North America's bar (`updates/seeds/resorts-anz.json`), forecast by Open-Meteo, with our own two-letter state and region codes (`Resort::AU_STATE_NAMES`, `NZ_REGION_NAMES`). Their winter is June to early October, so `Hemisphere` gives them their own season start (April 1) for the logs and stats, the spring-snow rule runs September to December, and with no published dates November to May counts as the off-season. Their holidays (King's Birthday, Matariki, school holidays) are in `Holidays`.
+- **Open-Meteo budget:** `OpenMeteoBudget` keeps us inside the free 10,000 calls a day: forecasts every 2 hours at priority resorts, 6 at the rest, 12 when closed for the season; the outlook every 6, 12 or 24; a daily total in the log, and an email past 8,000.
 - **Season status:** `SeasonStatus` decides whether a resort is open for the season (from its lift feed where it has one, else the planned days in `data/seasons.json`); days outside it are rated "Closed". A twice-monthly run keeps hours, night skiing and season dates current (`docs/resort-facts/`).
 - **Lift hours and night skiing** on every resort page's sidebar (`data/lift-hours.json` with `LiftHours`, `data/night-skiing.json` with `NightSkiing`), researched from the resorts' own sites; "Should I go?" rates each day over the resort's own lift hours.
 - `/features` (every feature in a sentence or two), `/how-it-works`, `/privacy`, and `/sitemap` (the readable version of `sitemap.xml`).
@@ -60,13 +62,13 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 | What | Source |
 | --- | --- |
 | US forecasts | NOAA National Weather Service gridpoint forecasts (`classes/NoaaClient.php`) |
-| Canadian and Japanese forecasts | Open-Meteo (`classes/OpenMeteoForecast.php`; non-commercial use) |
+| Forecasts outside the US (Canada, Japan, Australia, New Zealand) | Open-Meteo (`classes/OpenMeteoForecast.php`, `OpenMeteoBudget`; non-commercial use) |
 | Search suggestions, geocoding, the map | Google Maps JavaScript API, Places API (New), Geocoding API |
 | Runs, lifts, trail and lift counts | OpenSkiMap, built on OpenStreetMap (© OpenStreetMap contributors, ODbL), imported monthly |
 | Resort facts (year opened, owner) | Wikidata |
 | Lifts through the years, resort histories | Each resort's Wikipedia article (histories are summaries in our own words, linked) |
 | Lost ski areas | Skimap.org's list, via OpenSkiMap |
-| Live lift and trail status | The resorts' own feeds and status pages (MtnPowder, Boyne, Powdr, Aspen Snowmass and others; some recipes adapted from Liftie, BSD licence) |
+| Live lift and trail status | The resorts' own feeds and status pages (MtnPowder, Boyne, Powdr, Aspen Snowmass and others; in Japan the yukiyama service, 36 resorts, lifts only; some recipes adapted from Liftie, BSD licence) |
 | Snowmaking facts | Resorts' own sites, press releases and news, gathered by hand with sources (`data/snowmaking.json`) |
 | Season passes | The pass companies' own sites, entered by hand per season (`data/passes/2026-27.json`) and checked weekly for changes |
 | Drive times | Computed once from OpenStreetMap (ODbL) with OSRM, from US ZIP areas (Census) and Canadian postal areas (GeoNames) to each resort within 6 hours (`docs/drive-times`, `data/drive-times`) |

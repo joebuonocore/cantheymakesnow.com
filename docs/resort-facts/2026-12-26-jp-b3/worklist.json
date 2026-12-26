@@ -1,0 +1,521 @@
+{
+    "made": "2026-12-26",
+    "resorts": [
+        {
+            "slug": "canmore-ski-village",
+            "name": "Canmore Ski Village",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.canmore-ski.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "dogoyama-kogen",
+            "name": "Dogoyama Kogen",
+            "where": "Hiroshima",
+            "country": "JP",
+            "website": "https://www.dogoyamakogen.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "fu-s-snow-area",
+            "name": "Fu's Snow Area",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.fujino-yagai-sports.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "fujiwara-snow-spa-resort",
+            "name": "Fujiwara Snow&Spa Resort",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://fujiwaraski.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "geihoku-kogen-osa",
+            "name": "Geihoku Kogen Osa",
+            "where": "Hiroshima",
+            "country": "JP",
+            "website": "https://osaski.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "greenpia-onuma",
+            "name": "Greenpia Onuma",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.gp-onuma.com/winter/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hakodate-nanae-snowpark",
+            "name": "Hakodate Nanae Snowpark",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://hakodate-nanae.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hodaigi-mountain-resort",
+            "name": "Hodaigi Mountain Resort",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://hodaigi.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-25",
+                    "closes": null,
+                    "source": "https://hodaigi.jp/",
+                    "note": "News item dated 2026-12-22 on the resort's own site says it opens Friday 12/25 (an earlier notice postponed the opening). Closing day not stated.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "hokkaido-pippu",
+            "name": "Hokkaido Pippu",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.town.pippu.hokkaido.jp/ski/top.html",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kamoidake-kokusai",
+            "name": "Kamoidake Kokusai",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://kamoidake.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "karuizawa-prince-hotel",
+            "name": "Karuizawa Prince Hotel",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://www.princehotels.co.jp/ski/karuizawa/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kawaba",
+            "name": "Kawaba",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://www.kawaba.co.jp/snow/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kazawa-snow-area",
+            "name": "Kazawa Snow Area",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "http://www.kazawa.com/snow/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kenmin-no-mori",
+            "name": "Kenmin no Mori",
+            "where": "Hiroshima",
+            "country": "JP",
+            "website": "https://hiroshima-kenmori.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "megahira",
+            "name": "Megahira",
+            "where": "Hiroshima",
+            "country": "JP",
+            "website": "https://www.megahira.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "minakami-kogen",
+            "name": "Minakami Kogen",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://www.minakami-ski.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mizuho-highland",
+            "name": "Mizuho Highland",
+            "where": "Hiroshima",
+            "country": "JP",
+            "website": "https://www.mizuhohighland.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mount-racey",
+            "name": "Mount Racey",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://yubari-resort.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "nayoro-piyashiri",
+            "name": "Nayoro Piyashiri",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.nayoro.co.jp/piyashiri/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "nukabira-gensenkyo",
+            "name": "Nukabira Gensenkyo",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.kamishihoro.jp/place/00000005",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "osorakan-snow-park",
+            "name": "Osorakan Snow Park",
+            "where": "Hiroshima",
+            "country": "JP",
+            "website": "https://www.osorakan.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sanlaiva",
+            "name": "Sanlaiva",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.sanlaiva.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "santa-present-park",
+            "name": "Santa Present Park",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.asahikawasantapresentpark.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sapporo-bankei",
+            "name": "Sapporo Bankei",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.bankei.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "snow-cruise-onze",
+            "name": "Snow Cruise Onze",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://onze.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "takamine-mountain-park",
+            "name": "Takamine Mountain Park",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://www.asama2000.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "utopia-saioto",
+            "name": "Utopia Saioto",
+            "where": "Hiroshima",
+            "country": "JP",
+            "website": "https://www.saioto.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "windsor-snow-village",
+            "name": "Windsor Snow Village",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.windsor-hotels.co.jp",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yawata-highland-191-resort",
+            "name": "Yawata Highland 191 Resort",
+            "where": "Hiroshima",
+            "country": "JP",
+            "website": "https://yawata191.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yunomaru",
+            "name": "Yunomaru",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://yunomaru.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        }
+    ]
+}

@@ -3,7 +3,7 @@ layout = "default"
 title = "Snowmaking season"
 description = "The season at every resort: a daily snowmaking index (share of resorts that could make snow each day, SeasonHistory::index) and leaderboards (SeasonHistory::leaders), from the daily rollup of our hourly forecast log (ctms:rollup)."
 meta_title = "Snowmaking Season {season}: Daily Index and Resort Leaderboards | Can They Make Snow?"
-meta_description = "How many ski resorts in the US, Canada and Japan could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA and Open-Meteo forecasts for {resorts} resorts."
+meta_description = "How many ski resorts in the US, Canada, Japan, Australia and New Zealand could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA and Open-Meteo forecasts for {resorts} resorts."
 
 [Locations]
 ==
@@ -24,7 +24,7 @@ function onStart()
 <script type="application/ld+json">{{ {
     '@context': 'https://schema.org',
     '@graph': [
-        { '@type': 'CollectionPage', 'name': 'Snowmaking season ' ~ seasonLabel ~ ': daily index and leaderboards for US, Canadian and Japanese ski resorts', 'url': 'https://cantheymakesnow.com/season' },
+        { '@type': 'CollectionPage', 'name': 'Snowmaking season ' ~ seasonLabel ~ ': daily index and leaderboards for US, Canadian, Japanese, Australian and New Zealand ski resorts', 'url': 'https://cantheymakesnow.com/season' },
         { '@type': 'BreadcrumbList', 'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
             { '@type': 'ListItem', 'position': 2, 'name': 'Snowmaking season', 'item': 'https://cantheymakesnow.com/season' }
@@ -36,10 +36,10 @@ function onStart()
     <section class="screen__content page-width">
         <div class="wide-page season-page">
             <h1 class="page-title">Snowmaking season {{ seasonLabel }}</h1>
-            <p class="prose">How many ski resorts in the US, Canada and Japan could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
+            <p class="prose">How many ski resorts in the US, Canada, Japan, Australia and New Zealand could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of NOAA's forecasts at each resort's base and summit, which nobody else keeps.</p>
             {% partial 'country-note' %}
-            {# The country switch: the summary, index and leaderboards for North America, the US, Canada and Japan (data-scope). #}
-            {% for scope in [{key: 'both', codes: Locations.countryCodes('NA'), what: 'US and Canadian ski resorts'}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US ski resorts'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian ski resorts'}, {key: 'jp', codes: Locations.countryCodes('JP'), what: 'Japanese ski resorts'}] %}
+            {# The country switch: the summary, index and leaderboards for North America, the US, Canada, Japan, Australia and New Zealand (data-scope). #}
+            {% for scope in [{key: 'both', codes: Locations.countryCodes('NA'), what: 'US and Canadian ski resorts'}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US ski resorts'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian ski resorts'}, {key: 'jp', codes: Locations.countryCodes('JP'), what: 'Japanese ski resorts'}, {key: 'anz', codes: Locations.countryCodes('ANZ'), what: 'ski resorts in Australia and New Zealand'}] %}
             {% set index = Locations.seasonIndex(scope.codes) %}
             {% set boards = Locations.seasonLeaders(scope.codes) %}
             {% set latest = index.latest %}
@@ -79,7 +79,7 @@ function onStart()
                         </div>
                     </details>
                 {% else %}
-                    <p class="snowfall__none">The index starts once a full day has been logged at most resorts. Check back tomorrow.</p>
+                    <p class="snowfall__none">{% if scope.key == 'anz' %}Australia and New Zealand ski from about June to early October. Their index starts on April 1, with the early-season snowmaking.{% else %}The index starts once a full day has been logged at most resorts. Check back tomorrow.{% endif %}</p>
                 {% endif %}
             </section>
 
@@ -144,6 +144,15 @@ function onStart()
                     <h2 class="section-title" id="weeksTitle">Week by week <span>the state of the season, every completed week</span></h2>
                     <ul class="season-weeks">
                         {% for wk in weeks %}<li><a href="{{ wk.url }}">Week of {{ wk.label }}</a></li>{% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+            {% set jpWeeks = seasonWeeks('JP') %}
+            {% if jpWeeks|length %}
+                <section class="season-group" id="weeksJapan" aria-labelledby="weeksJapanTitle" data-cc="jp" data-cc-nav>
+                    <h2 class="section-title" id="weeksJapanTitle">Week by week in Japan <span>every completed week</span></h2>
+                    <ul class="season-weeks">
+                        {% for wk in jpWeeks %}<li><a href="{{ wk.url }}">Week of {{ wk.label }}</a></li>{% endfor %}
                     </ul>
                 </section>
             {% endif %}

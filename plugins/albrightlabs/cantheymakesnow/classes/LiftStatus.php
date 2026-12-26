@@ -13,7 +13,11 @@ use Illuminate\Support\Facades\Http;
  *   trails with update times; an id list merges several feeds);
  * - boyne: Boyne Resorts' feed service (lifts and trails, no times);
  * - powdr: Powdr's api.{domain}/api/v1/dor/drupal/{lifts,trails};
- * - aspen: Aspen Snowmass's lift status and grooming report (trails open).
+ * - aspen: Aspen Snowmass's lift status and grooming report (trails open);
+ * - yukiyama: Japanese ski areas' lift status from the yukiyama service (web-api.yukiyama.biz),
+ *   the feed the resorts' own sites show (Niseko, Hakuba Valley, Nozawa, Shiga Kogen and many
+ *   more); the id is the area's yukiyama id, or a list of them merged (Niseko United's four).
+ *   Lifts only: its runs carry no names.
  *
  * These feeds are public but undocumented: they can change or go. A failed
  * fetch keeps the last report, which shows as stale after STALE_HOURS.
@@ -33,6 +37,7 @@ class LiftStatus
     /** The credit line's ending: "From Mammoth Mountain's own status feed (via MtnPowder)." */
     const SOURCE_NAMES = [
         'mtnpowder' => 'status feed (via MtnPowder)', 'boyne' => 'status feed (via Boyne Resorts)', 'powdr' => 'status feed (via Powdr)', 'aspen' => 'status feed (via Aspen Snowmass)',
+        'yukiyama' => 'lift status (via yukiyama)',
         // Single resorts: their own feed or page.
         'jackson' => 'status feed', 'propsnow' => 'status feed', 'shawnee' => 'status feed', 'bridger' => 'status feed',
         'resorts-interactive' => 'trail map', 'alta' => 'status page', 'bogus' => 'status page', 'killington' => 'status page',
@@ -94,6 +99,11 @@ class LiftStatus
     {
         return match ($source['source']) {
             'mtnpowder' => self::mtnpowder(array_map(fn ($id) => self::json("https://mtnpowder.com/feed?resortId={$id}"), (array) $source['id'])),
+            // English names where the resort gives them, else its Japanese ones (as on its signs).
+            'yukiyama' => self::yukiyama(
+                array_map(fn ($id) => self::json('https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=en&skiareaId=' . (int) $id), (array) $source['id']),
+                array_map(fn ($id) => self::json('https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=' . (int) $id), (array) $source['id'])
+            ),
             'boyne' => self::boyne(
                 self::json('https://apim-marketing-001.azure-api.net/FeedService/v1/Feed/Facilities/Areas/Lifts/All?resortName=' . rawurlencode($source['id'])),
                 self::json('https://apim-marketing-001.azure-api.net/FeedService/v1/Feed/Facilities/Areas/Trails/All?resortName=' . rawurlencode($source['id']))
@@ -276,6 +286,49 @@ class LiftStatus
     }
 
     /** Jackson Hole's api/all.json (Lumiplan-style: OPEN, CLOSED, FORECAST). */
+    /**
+     * yukiyama: one {results: [{id, name, status, updateDate}]} per area id, merged; $japanese
+     * (the same feeds in Japanese) names the lifts that have no English name.
+     */
+    public static function yukiyama(array $feeds, array $japanese = []): array
+    {
+        $jaNames = [];
+        foreach ($japanese as $feed) {
+            foreach ((array) ($feed['results'] ?? []) as $l) {
+                if (is_array($l) && isset($l['id'])) {
+                    $jaNames[$l['id']] = trim((string) ($l['name'] ?? ''));
+                }
+            }
+        }
+        $lifts = [];
+        $at = null;
+        foreach ($feeds as $feed) {
+            foreach ((array) ($feed['results'] ?? []) as $l) {
+                $name = is_array($l) ? (trim((string) ($l['name'] ?? '')) ?: ($jaNames[$l['id'] ?? ''] ?? '')) : '';
+                if ($name === '') {
+                    continue;
+                }
+                $lifts[] = ['n' => $name, 's' => self::yukiyamaStatus($l['status'] ?? null), 't' => null, 'a' => null];
+                $at = self::later($at, $l['updateDate'] ?? null);
+            }
+        }
+        return ['lifts' => $lifts, 'trails' => [], 'reportedAt' => $at];
+    }
+
+    /**
+     * yukiyama's status codes as ours: OPERATING (running), OPERATION_TEMPORARILY_SUSPENDED (a
+     * hold: wind, a fault), TODAY_CLOSED (done for the day), SUSPENDED (not running: before the
+     * season or out of service). Seen on 2026-12-26 across 68 areas; anything else is closed.
+     */
+    public static function yukiyamaStatus(?string $status): string
+    {
+        return match (strtoupper((string) $status)) {
+            'OPERATING', 'OPEN' => 'open',
+            'OPERATION_TEMPORARILY_SUSPENDED' => 'hold',
+            default => 'closed',
+        };
+    }
+
     public static function jackson(array $json): array
     {
         $lifts = array_map(fn ($l) => ['n' => trim((string) ($l['name'] ?? '')), 's' => self::normalise($l['openingStatus'] ?? null), 't' => $l['liftType'] ?? null, 'a' => null], array_values((array) ($json['lifts'] ?? [])));

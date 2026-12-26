@@ -26,6 +26,9 @@ class GettingThereTest extends TestCase
         $this->assertSame(['text' => 'Express bus (3 h 16 min) from New Chitose Airport', 'total' => null, 'source' => 'https://example.com/c'], GettingThere::summary('c'));
         $this->assertNull(GettingThere::summary('d'));
         $this->assertNull(GettingThere::summary('nope'));
+        // Australia and New Zealand: a sentence or two, as the resort states it.
+        GettingThere::use(['resorts' => ['e' => ['text' => 'Snow chains must be carried at all times. A ski bus runs daily from Queenstown.', 'source' => 'https://example.com/e']]]);
+        $this->assertSame(['text' => 'Snow chains must be carried at all times. A ski bus runs daily from Queenstown.', 'total' => null, 'source' => 'https://example.com/e'], GettingThere::summary('e'));
     }
 
     public function testTheFileIsWellFormed()

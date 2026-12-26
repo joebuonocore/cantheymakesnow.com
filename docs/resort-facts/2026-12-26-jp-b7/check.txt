@@ -1,0 +1,20 @@
+new      hours    kandatsu-snow-resort  {"weekday": {"open": "08:00", "close": "16:00"}, "weekend": {"open": "07:00", "close": "16:00"}, "season": {"from": "2026-12-27", "to": "2027-04-11"}, "source":
+new      hours    kuju-forest-park-snow-resort  {"weekday": {"open": "09:00", "close": "17:00"}, "weekend": {"open": "08:30", "close": "17:30"}, "season": null, "source": "https://www.kujyuski.co.jp/", "note"
+new      hours    matsudai-family  {"weekday": {"open": "10:00", "close": "16:45"}, "weekend": {"open": "09:00", "close": "16:45"}, "season": null, "source": "https://ski.matsudai.jp/", "note": "
+new      hours    matsunoyama-onsen  {"weekday": {"open": "09:30", "close": "16:45"}, "weekend": {"open": "09:00", "close": "16:45"}, "season": {"from": "2026-12-19", "to": "2027-03-31"}, "source":
+new      hours    naspa-ski-garden  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.naspa.co.jp/ski/lift/", "note": "Lifts operate 8:30-17:
+new      hours    tainai  {"weekday": {"open": "09:00", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.tainairesort.jp/", "note": "Planned lift hours 9:00-17:
+new      night    kandatsu-snow-resort  {"schedule": [{"days": ["fri", "sat"], "close": "02:00"}], "extra": [{"from": "2026-12-29", "to": "2027-01-02", "days": ["tue", "wed", "thu", "fri", "sat"], "cl
+new      night    kuju-forest-park-snow-resort  {"schedule": [{"days": ["sat", "sun"], "close": "20:00"}], "extra": [], "season": {"from": "2027-01-01", "to": "2027-02-28"}, "source": "https://www.kujyuski.co
+new      night    maiko-snow-resort  {"schedule": [{"days": ["sat"], "close": "20:00"}, {"days": ["sun"], "close": "19:00"}], "extra": [{"from": "2026-12-29", "to": "2027-01-01", "days": ["tue", "w
+new      night    tainai  {"schedule": [{"days": ["fri", "sat"], "close": "21:00"}, {"days": ["sun"], "close": "19:00"}], "extra": [], "season": null, "source": "https://www.tainairesort
+new      season   charmant-hiuchi-snow-resort  {"opens": "2026-12-27", "closes": null, "source": "https://charmant-hiuchi.jp/", "note": "Site says it opens Sunday 2026-12-27 and warns of poor snow. No closin
+new      season   joetsu-kokusai  {"opens": "2026-12-27", "closes": "2027-04-04", "source": "https://jkokusai.co.jp/ski/news/20261226_2/", "note": "Notice of 12-26 says partial opening on 12-27.
+new      season   kandatsu-snow-resort  {"opens": "2026-12-27", "closes": "2027-04-11", "source": "https://www.kandatsu.com/", "note": "Open decision for 12-27; closing is the end of the spring season
+new      season   kuju-forest-park-snow-resort  {"opens": "2026-12-23", "closes": null, "source": "https://www.kujyuski.co.jp/", "note": "FAQ says open daily from 12/23 to around the end of March. No exact cl
+new      season   matsudai-family  {"opens": null, "closes": "2027-03-28", "source": "https://ski.matsudai.jp/", "note": "Planned season 12-19 to 03-28; opening is postponed with a decision expec
+new      season   matsunoyama-onsen  {"opens": null, "closes": "2027-03-31", "source": "https://www.matsunoyama-ski.com/", "note": "Season 12-19 to 03-31; lifts show postponed on 12-26.", "checked"
+new      season   yuzawa-nakazato-snow-resort  {"opens": "2026-12-27", "closes": null, "source": "https://www.yuzawa-nakazato.com/winter-season/2026.12.26_27689/", "note": "Notice of 12-26: opens tomorrow, 1
+new      season   ibukinosato  {"opens": "2026-12-26", "closes": null, "source": "https://www.ibukinosato.co.jp/", "note": "Opened 2026-12-26 with the No. 1 lift only. From 12-27 lifts open a
+new      season   tainai  {"opens": "2026-12-26", "closes": null, "source": "https://www.tainairesort.jp/", "note": "Season shown as 12/26 to early March (planned); no exact closing day.
+19 changes, 0 skipped, 19 unknown.

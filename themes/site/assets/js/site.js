@@ -119,37 +119,48 @@
     // ---- Country switch (North America / US / Canada / Japan) ---------------
     // Browsing lists render every country; CSS shows the chosen one from
     // <html data-country> (rows: data-cc; per-country versions: data-scope).
-    // No choice is North America: Japanese resorts show only with Japan chosen.
+    // No choice is North America: Japanese resorts show only with Japan chosen, Australian
+    // and New Zealand ones only with "AU/NZ" ("anz") chosen.
     // Resort, state and region pages are never filtered.
 
     var PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'QC', 'SK', 'YT'];
     // Japanese prefectures: our two-letter codes and the names shown instead (Resort::PREFECTURE_NAMES).
-    var PREFECTURES = { HK: 'Hokkaido', AO: 'Aomori', IW: 'Iwate', AT: 'Akita', YG: 'Yamagata', MG: 'Miyagi', FS: 'Fukushima', NI: 'Niigata', NA: 'Nagano', GM: 'Gunma', TG: 'Tochigi', GF: 'Gifu', TY: 'Toyama' };
+    var PREFECTURES = { HK: 'Hokkaido', AO: 'Aomori', IW: 'Iwate', AT: 'Akita', YG: 'Yamagata', MG: 'Miyagi', FS: 'Fukushima', NI: 'Niigata', NA: 'Nagano', GM: 'Gunma', TG: 'Tochigi', GF: 'Gifu', TY: 'Toyama',
+        HY: 'Hyogo', HS: 'Hiroshima', FU: 'Fukui', IS: 'Ishikawa', OY: 'Okayama', YN: 'Yamanashi', SH: 'Shiga', EH: 'Ehime', TT: 'Tottori', OI: 'Oita', AI: 'Aichi', SM: 'Shimane' };
+    // Australian states (shown as NSW, VIC, TAS) and New Zealand regions (Resort::AU_STATE_LABELS, NZ_REGION_NAMES).
+    var AU_STATES = { NW: 'NSW', VC: 'VIC', TS: 'TAS' };
+    var NZ_REGIONS = { CB: 'Canterbury', OT: 'Otago', MW: 'Manawatū-Whanganui', ML: 'Marlborough', WK: 'Waikato', TK: 'Taranaki', TM: 'Tasman' };
+    var CHOICES = ['us', 'ca', 'jp', 'anz'];
 
     function country() {
         var c = document.documentElement.getAttribute('data-country');
-        return c === 'us' || c === 'ca' || c === 'jp' ? c : '';
+        return CHOICES.indexOf(c) !== -1 ? c : '';
     }
     CTMS.country = country;
 
     function countryOf(state) {
         var code = String(state || '').toUpperCase();
-        return PROVINCES.indexOf(code) !== -1 ? 'ca' : (PREFECTURES[code] ? 'jp' : 'us');
+        return PROVINCES.indexOf(code) !== -1 ? 'ca' : (PREFECTURES[code] ? 'jp' : (AU_STATES[code] ? 'au' : (NZ_REGIONS[code] ? 'nz' : 'us')));
     }
-    // Whether a row of this country ("us", "ca", "jp") shows with the switch as it is
-    // (no choice: North America), as the CSS rules on data-cc decide.
+    // Whether a row of this country ("us", "ca", "jp", "au", "nz") shows with the switch as it
+    // is (no choice: North America), as the CSS rules on data-cc decide.
     function ccShown(cc) {
         var c = country();
-        return c ? cc === c : cc !== 'jp';
+        if (c === 'anz') {
+            return cc === 'au' || cc === 'nz';
+        }
+        return c ? cc === c : cc === 'us' || cc === 'ca';
     }
-    // What's shown beside a resort's name: the code, or a prefecture's name.
+    CTMS.ccShown = ccShown;
+    // What's shown beside a resort's name: the code, a prefecture's or region's name, or NSW.
     function stateLabel(state) {
-        return PREFECTURES[String(state || '').toUpperCase()] || String(state || '');
+        var code = String(state || '').toUpperCase();
+        return PREFECTURES[code] || AU_STATES[code] || NZ_REGIONS[code] || String(state || '');
     }
     CTMS.stateLabel = stateLabel;
 
     function setCountry(next) {
-        if (next === 'us' || next === 'ca' || next === 'jp') {
+        if (CHOICES.indexOf(next) !== -1) {
             document.documentElement.setAttribute('data-country', next);
         } else {
             document.documentElement.removeAttribute('data-country');
@@ -157,6 +168,8 @@
         }
         try {
             if (next) { localStorage.setItem('ctms.country', next); } else { localStorage.removeItem('ctms.country'); }
+            // Once someone picks, the first-visit default (by time zone) no longer applies.
+            localStorage.setItem('ctms.countryChosen', '1');
         } catch (e) {}
         syncCountryButtons();
         document.dispatchEvent(new CustomEvent('ctms:country'));
@@ -652,7 +665,7 @@
                 return lib.AutocompleteSuggestion.fetchAutocompleteSuggestions({
                     input: query,
                     sessionToken: sessionToken,
-                    includedRegionCodes: country() ? [country()] : ['us', 'ca', 'jp']
+                    includedRegionCodes: country() === 'anz' ? ['au', 'nz'] : (country() ? [country()] : ['us', 'ca', 'jp', 'au', 'nz'])
                 });
             }).then(function (response) {
                 if (!response || mine !== seq) {
@@ -1456,6 +1469,9 @@
             }
             if (countryFilter && country() === 'jp') {
                 return { north: 45.6, south: 34.8, east: 145.6, west: 135.6 }; // Hokkaido to central Honshu
+            }
+            if (countryFilter && country() === 'anz') {
+                return { north: -34, south: -46.5, east: 177, west: 143 }; // the Australian Alps and New Zealand
             }
             return { north: 52, south: 31, east: -60, west: -124.5 }; // lower 48 and southern Canada
         }
@@ -3516,7 +3532,7 @@
         }
         function fill(data) {
             var c = country();
-            var rows = data && data.rows ? data.rows.filter(function (r) { return c ? r.country === c : r.country !== 'jp'; }).slice(0, SHOW_MAX) : [];
+            var rows = data && data.rows ? data.rows.filter(function (r) { return ccShown(r.country); }).slice(0, SHOW_MAX) : [];
             var near = myNear();
             var radius = myRadius();
             var word = myPasses().length > 1 ? 'passes' : 'pass';
@@ -3586,7 +3602,10 @@
                 empty.textContent = empty.getAttribute('data-default');
                 if (data && near && hasLimit() && !data.rows.length) {
                     // Nothing within the distance: say so, and offer the next one out.
-                    empty.textContent = data.withinCount
+                    // Closed for the season (Australia and New Zealand in their summer): say so.
+                    empty.textContent = data.closedCount
+                        ? (data.closedCount === 1 ? 'The one resort' : 'All ' + data.closedCount + ' resorts') + ' on your ' + word + ' within ' + limitText() + ' of ' + near.label + (data.closedCount === 1 ? ' is' : ' are') + ' closed for the season. ' + (data.closedSouth ? "Australia's and New Zealand's resorts ski from about June to early October. " : '')
+                        : data.withinCount
                         ? 'None of the ' + data.withinCount + ' resorts on your ' + word + ' within ' + limitText() + ' of ' + near.label + ' has a current forecast right now. '
                         : 'None of the resorts on your ' + word + ' is within ' + limitText() + ' of ' + near.label + '. ';
                     var steps = myUnit() === 'h' ? [1, 2, 3, 4, 5, 6] : NEAR_RADII;
@@ -3597,7 +3616,7 @@
                     empty.appendChild(more);
                 } else if (data && data.rows.length && !rows.length) {
                     // Resorts found, but none in the country the switch shows.
-                    var where = { us: 'the US', ca: 'Canada', jp: 'Japan' }[country()] || 'North America';
+                    var where = { us: 'the US', ca: 'Canada', jp: 'Japan', anz: 'Australia or New Zealand' }[country()] || 'North America';
                     empty.textContent = 'None of the resorts on your ' + word + (near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '') + ' is in ' + where + '.';
                 }
                 empty.hidden = rows.length > 0 || !data;

@@ -3,7 +3,7 @@ layout = "default"
 title = "Early-season snowmaking watch"
 description = "Resorts ranked by snowmaking hours so far this season (hourly log) plus the next 7 days (stored outlook), with state filter chips (SeasonHistory::watch). No opening-date claims."
 meta_title = "Early-Season Snowmaking Watch: Which Ski Resorts Can Make the Most Snow? | Can They Make Snow?"
-meta_description = "Which US, Canadian and Japanese ski resorts have had the most snowmaking weather so far this season, and how much more is coming in the next 7 days? A live early-season ranking from NOAA's hourly forecasts (Open-Meteo's in Canada and Japan)."
+meta_description = "Which US, Canadian, Japanese, Australian and New Zealand ski resorts have had the most snowmaking weather so far this season, and how much more is coming in the next 7 days? A live early-season ranking from NOAA's hourly forecasts (Open-Meteo's everywhere else)."
 
 [Locations]
 ==
@@ -20,6 +20,7 @@ meta_description = "Which US, Canadian and Japanese ski resorts have had the mos
             <p class="prose">Resorts need cold, dry hours to build a base before natural snow arrives. This ranks every resort by how many hours it has been cold enough to make snow (wet-bulb below {{ (-2)|temp|raw }} at the base or summit) so far this season, plus how many more are forecast for the next 7 days. It says nothing about when a resort will open: that depends on water, crews and how much terrain they cover.</p>
 
             {% partial 'country-note' %}
+            <p class="snowfall__none" data-scope="anz">This watch follows the northern early season. Australia and New Zealand ski from about June to early October.</p>
             <div class="watch-filter" role="group" aria-label="Show resorts in these states (pick one or more)">
                 <button type="button" class="saved__chip" data-state="" aria-pressed="true">All states</button>
                 {% for code in states %}{% if code not in caCodes and code not in jpCodes %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="us" aria-pressed="false">{{ code }}</button>{% endif %}{% endfor %}

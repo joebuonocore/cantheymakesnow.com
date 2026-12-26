@@ -1,0 +1,16 @@
+new      hours    adatara-kogen  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:30"}, "season": null, "source": "http://www.adatara-resort.com/ski/",
+new      hours    imajyo-365  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:00"}, "season": null, "source": "https://imajyo365.jp/", "note": "Lis
+new      hours    iwakisan-hyakuzawa  {"weekday": {"open": "10:00", "close": "17:00"}, "weekend": {"open": "09:00", "close": "17:00"}, "season": null, "source": "https://www.hyakuzawa-ski.com/", "no
+new      hours    owani-onsen-international-area  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-14"}, "source": "https://www.owani-ski.com/w/"
+new      night    iwakisan-hyakuzawa  {"schedule": [{"days": ["tue", "thu", "fri", "sat"], "close": "21:00"}], "extra": [], "season": null, "source": "https://www.hyakuzawa-ski.com/", "note": "Night
+new      night    shichinohe  {"schedule": [{"days": ["tue", "wed", "thu", "fri", "sat"], "close": "21:00"}], "extra": [], "season": null, "source": "https://www.shichinohe-kankou.jp/kazoku/
+new      night    soyumura-229  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat"], "close": "21:30"}], "extra": [], "season": null, "source": "https://www.town.takko.lg.jp/inde
+new      season   adatara-kogen  {"opens": null, "closes": "2027-03-07", "source": "http://www.adatara-resort.com/ski/", "note": "Closing day 2027-03-07 stated. Opening date conflicts on the pa
+new      season   aizu-kogen-takahata  {"opens": null, "closes": "2027-03-22", "source": "https://www.takahata-ski.net/", "note": "Planned season 12/19 to 3/22; opening was postponed with no new date
+new      season   jam-fukui-katsuyama-mountain-resort  {"opens": "2026-12-19", "closes": null, "source": "https://jamresort.jp/", "note": "News item says 12/19 open, and 12/22 'now open'.", "checked": "2026-12-26"}
+new      season   jeunesse-kurikoma  {"opens": null, "closes": "2027-03-07", "source": "https://www.jeunesse-ski.com/", "note": "Listed 2026.12.26 to 2027.03.07; opening day undetermined for lack o
+new      season   kamafuse-mountain  {"opens": null, "closes": "2027-03-20", "source": "https://kamafuse-ski.mutsu-taikyo.jp/", "note": "Planned season 12/19 to 3/20; lifts not running yet for lack
+new      season   kuma-skiland  {"opens": "2026-12-26", "closes": null, "source": "http://kumax.co.jp/", "note": "Opening day stated as 2026-12-26 (Wing course only).", "checked": "2026-12-26"
+new      season   owani-onsen-international-area  {"opens": "2026-12-19", "closes": "2027-03-14", "source": "https://www.owani-ski.com/w/", "note": "Stated as Reiwa 8-12-19 to Reiwa 9-3-14.", "checked": "2026-1
+new      season   soyumura-229  {"opens": null, "closes": "2027-03-07", "source": "https://www.town.takko.lg.jp/index.cfm/11,0,37,164,html", "note": "Closing 2027-03-07, may change with snow. 
+15 changes, 0 skipped, 21 unknown.

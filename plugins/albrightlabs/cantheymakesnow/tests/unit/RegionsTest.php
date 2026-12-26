@@ -68,6 +68,23 @@ class RegionsTest extends TestCase
         $this->assertSame('japan', Resort::regionOf('NA'));
         $this->assertSame('hokkaido', Resort::stateSlug('HK'));
         $this->assertSame([0, 1, 2], [Resort::countryRank('US'), Resort::countryRank('CA'), Resort::countryRank('jp')]);
+        $this->assertSame(['Hyogo', 'JP', 'japan'], [Resort::stateLabel('HY'), Resort::countryOf('HY'), Resort::regionOf('HY')]);
+    }
+
+    public function testAustraliaAndNewZealand()
+    {
+        // Every code belongs to one country only, and none is a US or Canadian code we don't list.
+        $all = array_merge(...array_map('array_keys', array_values(Resort::COUNTRY_SUBDIVISIONS)));
+        $this->assertSame(count($all), count(array_unique($all)));
+        $this->assertCount(count(Resort::SUBDIVISION_NAMES), $all);
+        $this->assertEmpty(array_intersect(array_keys(Resort::AU_STATE_NAMES + Resort::NZ_REGION_NAMES), ['AL', 'AR', 'AS', 'DC', 'DE', 'FL', 'GA', 'GU', 'HI', 'KS', 'KY', 'LA', 'MP', 'MS', 'NE', 'OK', 'PR', 'RI', 'SC', 'TX', 'VI', 'NT', 'NU', 'PE']));
+        $this->assertSame(['AU', 'NZ', 'US'], [Resort::countryOf('NW'), Resort::countryOf('OT'), Resort::countryOf('XX')]);
+        $this->assertSame(['NSW', 'Otago', 'New South Wales'], [Resort::stateLabel('NW'), Resort::stateLabel('OT'), Resort::SUBDIVISION_NAMES['NW']]);
+        $this->assertSame(['australia', 'new-zealand'], [Resort::regionOf('VC'), Resort::regionOf('CB')]);
+        $this->assertSame(array_keys(Resort::AU_STATE_NAMES + Resort::NZ_REGION_NAMES), Resort::countryCodes('anz'));
+        $this->assertNotContains('NW', Resort::countryCodes(null));
+        $this->assertSame([3, 4], [Resort::countryRank('AU'), Resort::countryRank('NZ')]);
+        $this->assertSame('new-south-wales', Resort::stateSlug('NW'));
     }
 
     public function testRegionLookups()

@@ -8,6 +8,20 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "adatara-kogen": {
+   "opens": null,
+   "closes": "2027-03-07",
+   "source": "http://www.adatara-resort.com/ski/",
+   "note": "Closing day 2027-03-07 stated. Opening date conflicts on the page (12/24, 12/19 postponed), so left out.",
+   "checked": "2026-12-26"
+  },
+  "aizu-kogen-takahata": {
+   "opens": null,
+   "closes": "2027-03-22",
+   "source": "https://www.takahata-ski.net/",
+   "note": "Planned season 12/19 to 3/22; opening was postponed with no new date.",
+   "checked": "2026-12-26"
+  },
   "akakura-kanko": {
    "opens": "2026-12-19",
    "closes": null,
@@ -22,6 +36,13 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "amihari-onsen": {
+   "opens": "2026-12-26",
+   "closes": "2027-03-28",
+   "source": "https://qkamura.or.jp/iwate/ski/",
+   "note": "Opening moved from 12-19 for lack of snow.",
+   "checked": "2026-12-26"
+  },
   "antelope-butte": {
    "opens": "2026-12-18",
    "closes": null,
@@ -35,6 +56,13 @@
    "source": "https://appskimtn.com/hours-of-operation",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "asahi-prime": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://asahivalley.jp/",
+   "note": "Opening confirmed in the 12-22 notice.",
+   "checked": "2026-12-26"
   },
   "asahidake": {
    "opens": "2026-12-11",
@@ -78,6 +106,20 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "biwako-valley": {
+   "opens": "2026-12-28",
+   "closes": null,
+   "source": "https://www.biwako-valley.com/winter/",
+   "note": "Resort's winter page: ski operations start Mon 12/28. No closing day stated. Lift hours on that page are still marked in preparation.",
+   "checked": "2026-12-26"
+  },
+  "blanche-takayama": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://blanche-ski.com/winter/accomodation/",
+   "note": "Opening day 12/26 ('operations start this season on 12/26'). A postponement notice dated 12/16 exists; the status page shows the 1st quad running on 12/26 to 27. No closing day.",
+   "checked": "2026-12-26"
+  },
   "bottineau-winter-park": {
    "opens": "2026-12-18",
    "closes": null,
@@ -120,12 +162,61 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "canmore-ski-village": {
+   "opens": "2026-12-19",
+   "closes": null,
+   "source": "https://www.canmore-ski.jp/",
+   "note": "'12.19 OPEN' notice dated 12-17. Closing day not stated.",
+   "checked": "2026-12-26"
+  },
+  "cardrona": {
+   "opens": "2027-06-12",
+   "closes": "2027-10-10",
+   "source": "https://cardrona-treblecone.com/mountains/opening-hours",
+   "note": "Page says 'The tentative season dates for Winter 2027 are June 12 - October 10.'",
+   "checked": "2026-12-26"
+  },
   "castle-mountain-resort": {
    "opens": "2026-12-11",
    "closes": null,
    "source": "https://www.skicastle.ca/hours/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "charmant-hiuchi-snow-resort": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://charmant-hiuchi.jp/",
+   "note": "Site says it opens Sunday 2026-12-27 and warns of poor snow. No closing day stated.",
+   "checked": "2026-12-26"
+  },
+  "chateraise-ski-valley-koumi": {
+   "opens": "2026-12-23",
+   "closes": "2027-03-25",
+   "source": "https://koumi.chateraiseski.jp/fee/",
+   "note": "Opening day from the home page; the fee page still shows the old 12-19 start.",
+   "checked": "2026-12-26"
+  },
+  "chateraise-ski-valley-nobeyama": {
+   "opens": "2026-12-28",
+   "closes": "2027-03-28",
+   "source": "https://nobeyama.chateraiseski.jp/fee/",
+   "note": "Opening 12-28 planned, from the home page; the fee page shows an older 12-19.",
+   "checked": "2026-12-26"
+  },
+  "chikusa-kogen": {
+   "opens": "2026-12-28",
+   "closes": null,
+   "source": "https://www.chikusakogen.com/",
+   "note": "Opening postponed from Dec 11; Instagram post states Dec 28. Start time not yet announced. Night ('ヨルチクサ') runs up to 23:00 but days are not given.",
+   "checked": "2026-12-26"
+  },
+  "chuo-do-ina": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://inaski.com/archives/4893",
+   "note": "Opening confirmed for 12/26 after a delay from 12/19 (from the news archive). No closing day.",
+   "checked": "2026-12-26"
   },
   "crystal-mountain": {
    "opens": "2026-12-20",
@@ -134,6 +225,13 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "daisetsuzan-sounkyo-kurodake": {
+   "opens": "2026-12-01",
+   "closes": "2027-05-05",
+   "source": "https://www.rinyu.co.jp/kurodake/",
+   "note": "Marked planned (予定) on the site.",
+   "checked": "2026-12-26"
+  },
   "discovery-ski-area": {
    "opens": "2026-12-01",
    "closes": null,
@@ -141,12 +239,40 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "dogoyama-kogen": {
+   "opens": "2026-12-25",
+   "closes": "2027-03-07",
+   "source": "https://www.dogoyamakogen.com/",
+   "note": "Planned; opening depends on snow.",
+   "checked": "2026-12-26"
+  },
   "eaglecrest": {
    "opens": "2026-12-12",
    "closes": null,
    "source": "https://skieaglecrest.com/info/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "fujimi-kogen": {
+   "opens": "2026-12-28",
+   "closes": null,
+   "source": "https://fujimikogen-ski.jp/",
+   "note": "Planned opening 12/28 (Mon), moved twice already from 12/19 and 12/26 by weather. Not yet open.",
+   "checked": "2026-12-26"
+  },
+  "fujimi-panorama": {
+   "opens": "2026-12-26",
+   "closes": "2027-04-04",
+   "source": "https://www.fujimipanorama.com/snow/ticket/",
+   "note": "Opening was delayed from 12/12 by lack of snow; the resort's news page confirms the 12/26 opening. Closing day from the season dates on the ticket page.",
+   "checked": "2026-12-26"
+  },
+  "fujiwara-snow-spa-resort": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://fujiwaraski.com/",
+   "note": "Notice dated 12-26: opening decided for 12-27 (earlier postponed).",
+   "checked": "2026-12-26"
   },
   "furano-ski-resort": {
    "opens": "2026-11-28",
@@ -162,6 +288,13 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "gransnow-okuibuki": {
+   "opens": "2026-11-13",
+   "closes": "2027-04-11",
+   "source": "https://www.okuibuki.co.jp/news/8552/",
+   "note": "Announced season; some lifts open in stages (more on Dec 27).",
+   "checked": "2026-12-26"
+  },
   "great-divide": {
    "opens": "2026-11-22",
    "closes": null,
@@ -169,11 +302,81 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "hachimantai-resort-panorama": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://www.hachimantai.co.jp/",
+   "note": "Postponed from 12-19; may move again.",
+   "checked": "2026-12-26"
+  },
+  "hachimantai-resort-shimokura": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://www.hachimantai.co.jp/",
+   "note": "Postponed from 12-19; may move again.",
+   "checked": "2026-12-26"
+  },
+  "haginoyama-shimin": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://www.haginoyama.com/",
+   "note": "Opening postponed from Dec 12; notice says opens Dec 26 at 9:00.",
+   "checked": "2026-12-26"
+  },
+  "hagurosan": {
+   "opens": null,
+   "closes": "2027-03-07",
+   "source": "https://qkamura.or.jp/haguro/ski/",
+   "note": "Operating period listed as Dec 19 to Mar 7. The Dec 19 opening was postponed with no new date, so opening is left out.",
+   "checked": "2026-12-26"
+  },
   "hakkaisan": {
    "opens": "2026-12-27",
    "closes": "2027-03-28",
    "source": "https://www.princehotels.co.jp/ski/hakkaisan/winter/coursemap/",
    "note": "Closing Mar 28 (planned) from a search result of the resort's own page. Opening Dec 27 is carried from the existing entry (resort notice Dec 25), not re-fetched; the page could not be loaded.",
+   "checked": "2026-12-26"
+  },
+  "hakodate-nanae-snowpark": {
+   "opens": "2026-12-12",
+   "closes": "2027-03-31",
+   "source": "https://hakodate-nanae.jp/",
+   "note": "Season period on the site; may change with snow.",
+   "checked": "2026-12-26"
+  },
+  "hida-kawai": {
+   "opens": "2026-12-29",
+   "closes": null,
+   "source": "https://hidakawai.com/charge/",
+   "note": "Charge page says Dec 29 to mid-March; the top page has not announced an opening. No exact closing day.",
+   "checked": "2026-12-26"
+  },
+  "hida-nagareha": {
+   "opens": "2026-12-29",
+   "closes": null,
+   "source": "https://hida-nagareha.com/news/postponed-reopening/",
+   "note": "Opening postponed for lack of snow, now Dec 29 (from the top page banner).",
+   "checked": "2026-12-26"
+  },
+  "hirayu-onsen": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://www.hirayunomori.com/",
+   "note": "Opening notice headline: Dec 27 (Sun).",
+   "checked": "2026-12-26"
+  },
+  "hodaigi-mountain-resort": {
+   "opens": "2026-12-25",
+   "closes": null,
+   "source": "https://hodaigi.jp/",
+   "note": "News item dated 2026-12-22 on the resort's own site says it opens Friday 12/25 (an earlier notice postponed the opening). Closing day not stated.",
+   "checked": "2026-12-26"
+  },
+  "honokidaira": {
+   "opens": "2026-12-12",
+   "closes": "2027-03-28",
+   "source": "https://hounoki-daira.com/",
+   "note": "Planned operating period; may change with snow.",
    "checked": "2026-12-26"
   },
   "howelsen-hill": {
@@ -190,6 +393,41 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "hyperbowl-tohachi": {
+   "opens": "2026-12-28",
+   "closes": null,
+   "source": "https://www.tohachi.jp/",
+   "note": "News item dated 12-26 says Dec 28 opening; an earlier item on 12-17 postponed it, so it may change.",
+   "checked": "2026-12-26"
+  },
+  "ibukinosato": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://www.ibukinosato.co.jp/",
+   "note": "Opened 2026-12-26 with the No. 1 lift only. From 12-27 lifts open at 8:00. No closing day.",
+   "checked": "2026-12-26"
+  },
+  "inawashiro-minowa": {
+   "opens": "2026-12-26",
+   "closes": "2027-03-22",
+   "source": "https://www.inawashiro-minowa.com/information/12/",
+   "note": "Opening notice says Dec 26; planned close Mar 22 from the business page (which listed Dec 10 as the plan before the opening notice).",
+   "checked": "2026-12-26"
+  },
+  "inawashiro-snow-paradise": {
+   "opens": null,
+   "closes": "2027-03-22",
+   "source": "https://www.inawashiro-ski.com/business/",
+   "note": "Opening was set for Dec 18 and postponed with no new date.",
+   "checked": "2026-12-26"
+  },
+  "ishikari-heigen": {
+   "opens": "2026-12-26",
+   "closes": "2027-03-07",
+   "source": "https://www.ishikari-heigen-ski.net/",
+   "note": "Main season Dec 26 to Mar 7 (trial opening Dec 19 and 20).",
+   "checked": "2026-12-26"
+  },
   "ishiuchi-maruyama": {
    "opens": "2026-12-18",
    "closes": null,
@@ -197,11 +435,53 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "iwate-kogen-snow-park": {
+   "opens": "2026-12-12",
+   "closes": "2027-03-31",
+   "source": "https://iwatekogen.jp/",
+   "note": "Regular season; partial pre-opening 12-27.",
+   "checked": "2026-12-26"
+  },
   "jack-frost": {
    "opens": "2026-12-26",
    "closes": null,
    "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
    "note": "Opening day Saturday, December 26 at 8:30am. No closing date listed.",
+   "checked": "2026-12-26"
+  },
+  "jam-fukui-katsuyama-mountain-resort": {
+   "opens": "2026-12-19",
+   "closes": null,
+   "source": "https://jamresort.jp/",
+   "note": "News item says 12/19 open, and 12/22 'now open'.",
+   "checked": "2026-12-26"
+  },
+  "jeunesse-kurikoma": {
+   "opens": null,
+   "closes": "2027-03-07",
+   "source": "https://www.jeunesse-ski.com/",
+   "note": "Listed 2026.12.26 to 2027.03.07; opening day undetermined for lack of snow.",
+   "checked": "2026-12-26"
+  },
+  "jibuzaka-kogen": {
+   "opens": "2026-12-29",
+   "closes": null,
+   "source": "https://www.jibuzaka.co.jp/post/2026-2027シーズン12月29日火オープン予定",
+   "note": "Planned opening 12/29, may change with weather and snow. Season given only as December to March.",
+   "checked": "2026-12-26"
+  },
+  "jiigatake": {
+   "opens": "2026-12-23",
+   "closes": null,
+   "source": "https://jiigatake.com/news/26-27-open/",
+   "note": "Opening notice dated for 12/23 (Wed). Partial skiing as of 12/26. No closing day.",
+   "checked": "2026-12-26"
+  },
+  "joetsu-kokusai": {
+   "opens": "2026-12-27",
+   "closes": "2027-04-04",
+   "source": "https://jkokusai.co.jp/ski/news/20261226_2/",
+   "note": "Notice of 12-26 says partial opening on 12-27. Closing 2027-04-04 is the planned end in the season guide https://jkokusai.co.jp/news/20260901/ (which had planned 12-12 opening).",
    "checked": "2026-12-26"
   },
   "kagura": {
@@ -211,6 +491,27 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "kamafuse-mountain": {
+   "opens": null,
+   "closes": "2027-03-20",
+   "source": "https://kamafuse-ski.mutsu-taikyo.jp/",
+   "note": "Planned season 12/19 to 3/20; lifts not running yet for lack of snow.",
+   "checked": "2026-12-26"
+  },
+  "kamoidake-kokusai": {
+   "opens": "2026-12-20",
+   "closes": null,
+   "source": "https://kamoidake.co.jp/",
+   "note": "'12/20 opening confirmed'. Closing day not stated.",
+   "checked": "2026-12-26"
+  },
+  "kamui-misaka": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-28",
+   "source": "https://misaka.kamuisp.com/price/",
+   "note": "Season listed as 2026/12/19 to 2027/3/28; may change with snow.",
+   "checked": "2026-12-26"
+  },
   "kamui-ski-links": {
    "opens": "2026-12-12",
    "closes": null,
@@ -218,12 +519,54 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "kandatsu-snow-resort": {
+   "opens": "2026-12-27",
+   "closes": "2027-04-11",
+   "source": "https://www.kandatsu.com/",
+   "note": "Open decision for 12-27; closing is the end of the spring season on the price page.",
+   "checked": "2026-12-26"
+  },
+  "karuizawa-prince-hotel": {
+   "opens": "2026-10-31",
+   "closes": "2027-03-31",
+   "source": "https://www.princehotels.co.jp/ski/karuizawa/winter/lift/",
+   "note": "Early skiing from 10-31, main season 12-19 to 03-22, spring skiing to 03-31.",
+   "checked": "2026-12-26"
+  },
+  "karuizawa-snow-park": {
+   "opens": "2026-12-24",
+   "closes": null,
+   "source": "https://karuizawa-snowpark.com/news/",
+   "note": "Opening notice for Dec 24.",
+   "checked": "2026-12-26"
+  },
+  "kashimayari-sports-village": {
+   "opens": "2026-12-24",
+   "closes": null,
+   "source": "https://www.kashimayari.net/snow/",
+   "note": "News headline: 2026-27 season opens 12/24 (Thu). No closing day.",
+   "checked": "2026-12-26"
+  },
+  "katashina-kogen": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://katashinakogen.co.jp/20261221topics/",
+   "note": "Moved from Dec 24 for lack of snow.",
+   "checked": "2026-12-26"
+  },
   "kendall-mountain-ski-area": {
    "opens": "2026-12-12",
    "closes": null,
    "source": "https://www.skikendall.com/hours-events",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "kenmin-no-mori": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://hiroshima-kenmori.com/archives/2262",
+   "note": "Post dated 12-26: opens tomorrow, 12-27.",
+   "checked": "2026-12-26"
   },
   "kicking-horse-mountain-resort": {
    "opens": "2026-12-19",
@@ -245,6 +588,62 @@
    "source": "https://www.kiroro.co.jp/operating_hours/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "kisofukushima": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://www.kisofukushima-ski.com/",
+   "note": "Page: this season's operations start 12/26 (Sat). Only one lift ran at first. No closing day.",
+   "checked": "2026-12-26"
+  },
+  "kitanaganuma": {
+   "opens": "2026-12-24",
+   "closes": null,
+   "source": "https://ski-kitanaganuma.com/",
+   "note": "News says the 26-27 season opened Dec 24.",
+   "checked": "2026-12-26"
+  },
+  "kokusetsu-akankohan": {
+   "opens": "2026-12-25",
+   "closes": null,
+   "source": "https://akan-ski.com/",
+   "note": "Opening notice dated 2026-12-25.",
+   "checked": "2026-12-26"
+  },
+  "kotobiki-forest-park": {
+   "opens": "2026-12-18",
+   "closes": null,
+   "source": "https://ski.kotobiki.co.jp/",
+   "note": "Home page lists 2026-2027 season start on 12/18. An INFO item about operations from Dec 27 was not readable, so check it.",
+   "checked": "2026-12-26"
+  },
+  "kuju-forest-park-snow-resort": {
+   "opens": "2026-12-23",
+   "closes": null,
+   "source": "https://www.kujyuski.co.jp/",
+   "note": "FAQ says open daily from 12/23 to around the end of March. No exact closing day.",
+   "checked": "2026-12-26"
+  },
+  "kuma-skiland": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "http://kumax.co.jp/",
+   "note": "Opening day stated as 2026-12-26 (Wing course only).",
+   "checked": "2026-12-26"
+  },
+  "kurobushi-kogen-snow-park-jangle-jungle": {
+   "opens": "2026-12-12",
+   "closes": "2027-03-31",
+   "source": "https://jxj.co.jp/",
+   "note": "Regular season Dec 12 to Mar 31; opening date may move with snow.",
+   "checked": "2026-12-26"
+  },
+  "kurohime-kogen-snow-park": {
+   "opens": "2026-12-24",
+   "closes": "2027-03-22",
+   "source": "https://www.kurohime-kogen.co.jp/ski/",
+   "note": "Operating period 12/24 to 3/22, marked as planned.",
+   "checked": "2026-12-26"
   },
   "lake-louise-ski-resort": {
    "opens": "2026-11-06",
@@ -281,12 +680,61 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "manba": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://www.manba-ski.jp/",
+   "note": "Opening set for Dec 27 at 9:00 after the Dec 26 opening was postponed.",
+   "checked": "2026-12-26"
+  },
   "marunuma-kogen": {
    "opens": "2026-12-03",
    "closes": null,
    "source": "https://www.marunuma.jp/winter/ticket/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "matsudai-family": {
+   "opens": null,
+   "closes": "2027-03-28",
+   "source": "https://ski.matsudai.jp/",
+   "note": "Planned season 12-19 to 03-28; opening is postponed with a decision expected 12-27 morning.",
+   "checked": "2026-12-26"
+  },
+  "matsunoyama-onsen": {
+   "opens": null,
+   "closes": "2027-03-31",
+   "source": "https://www.matsunoyama-ski.com/",
+   "note": "Season 12-19 to 03-31; lifts show postponed on 12-26.",
+   "checked": "2026-12-26"
+  },
+  "megahira": {
+   "opens": "2026-12-18",
+   "closes": null,
+   "source": "https://www.megahira.co.jp/",
+   "note": "'12/18 OPEN'. Closed Tuesdays. Closing day not stated.",
+   "checked": "2026-12-26"
+  },
+  "meiho-snow-resort": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://www.meihoski.co.jp/winter/info/1571/",
+   "note": "Upper area only at first.",
+   "checked": "2026-12-26"
+  },
+  "minenohara-kogen-snow-resort": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://minenoharakogen.com/",
+   "note": "Season opened 12/26 ('opened today'). Open Saturdays, Sundays and holidays only, closed on weekdays; calendar images not readable. No closing day.",
+   "checked": "2026-12-26"
+  },
+  "mizuho-highland": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://www.mizuhohighland.com/",
+   "note": "From a news headline dated 12-26 ('12月27日(日)OPENについて'); body not shown. An earlier 12-24 opening was postponed.",
+   "checked": "2026-12-26"
   },
   "mont-blanc": {
    "opens": "2026-12-11",
@@ -301,6 +749,13 @@
    "source": "https://mont-sainte-anne.com/tarifs-et-horaires-ski-alpin/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "mount-racey": {
+   "opens": "2026-12-05",
+   "closes": "2027-03-28",
+   "source": "https://yubari-resort.co.jp/",
+   "note": "Season period in the site header.",
+   "checked": "2026-12-26"
   },
   "naeba": {
    "opens": "2026-12-18",
@@ -323,6 +778,13 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "nikko-yumoto-onsen-ski-park": {
+   "opens": "2026-12-25",
+   "closes": null,
+   "source": "https://nikkoyumoto-ski.com/",
+   "note": "Resort says the season starts Fri Dec 25. No closing day stated.",
+   "checked": "2026-12-26"
+  },
   "niseko-united": {
    "opens": "2026-11-28",
    "closes": null,
@@ -336,6 +798,55 @@
    "source": "https://nozawaski.com/winter/lift_price/lift_time/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "ojiro": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://www.ojiro.or.jp/",
+   "note": "Opens Dec 27 at 8:00 (earlier planned Dec 19).",
+   "checked": "2026-12-26"
+  },
+  "okunakayama-kogen": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://www.okunakayamakogen.jp/",
+   "note": "From the 12-26 opening notice headline.",
+   "checked": "2026-12-26"
+  },
+  "ontake": {
+   "opens": "2026-12-26",
+   "closes": "2027-04-04",
+   "source": "https://ontakeskijo.com/season-pricing/",
+   "note": "Opening was postponed from 12/12, then 12/24; the home page says all lifts run from 12/26. Closing 4/4 is the planned date on the pricing page, which still shows a 12/24 start.",
+   "checked": "2026-12-26"
+  },
+  "otaru-tenguyama": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-22",
+   "source": "https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/",
+   "note": "Pair lift period. The ropeway runs Nov 28 to Mar 28.",
+   "checked": "2026-12-26"
+  },
+  "owani-onsen-international-area": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "source": "https://www.owani-ski.com/w/",
+   "note": "Stated as Reiwa 8-12-19 to Reiwa 9-3-14.",
+   "checked": "2026-12-26"
+  },
+  "oze-hinoemata-onsen": {
+   "opens": null,
+   "closes": "2027-03-22",
+   "source": "https://www.oze-info.jp/ozh_shop/ski/",
+   "note": "Planned close, subject to snow. Opening (Dec 19) postponed, no new date.",
+   "checked": "2026-12-26"
+  },
+  "palcall-tsumagoi-resort": {
+   "opens": "2026-12-23",
+   "closes": null,
+   "source": "https://palcallresort.com/",
+   "note": "Opened Dec 23 with a few runs.",
+   "checked": "2026-12-26"
   },
   "panorama-mountain-resort": {
    "opens": "2026-12-04",
@@ -372,12 +883,47 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "romance-no-kamisama-snow-resort": {
+   "opens": "2026-12-27",
+   "closes": "2027-04-04",
+   "source": "https://kijimadaira-ski.com/",
+   "note": "Banner says 12-12 to 4-4; a 12-26 news item says it opens 12-27.",
+   "checked": "2026-12-26"
+  },
   "ryuoo-ski-park": {
    "opens": "2026-12-05",
    "closes": null,
    "source": "https://ryuoo.com/winter/price_w/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "sakae-club": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://sakaeclub.jp/",
+   "note": "Some courses open 12-27, others in stages.",
+   "checked": "2026-12-26"
+  },
+  "sanlaiva": {
+   "opens": "2026-12-12",
+   "closes": "2027-03-22",
+   "source": "https://www.sanlaiva.com/",
+   "note": "Both planned (予定).",
+   "checked": "2026-12-26"
+  },
+  "santa-present-park": {
+   "opens": "2026-12-23",
+   "closes": null,
+   "source": "https://www.asahikawasantapresentpark.com/",
+   "note": "Opens 12-23 at 15:00 (center lift first). Closing day not stated.",
+   "checked": "2026-12-26"
+  },
+  "sapporo-bankei": {
+   "opens": "2026-12-11",
+   "closes": null,
+   "source": "https://www.bankei.co.jp/",
+   "note": "Opened 12-11 with the center lift only. Closing day not stated.",
+   "checked": "2026-12-26"
   },
   "sapporo-kokusai": {
    "opens": "2026-11-20",
@@ -399,6 +945,34 @@
    "source": "https://mymountaincoop.ca/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "shibetsu-hinata": {
+   "opens": "2026-12-18",
+   "closes": null,
+   "source": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html",
+   "note": "Opens Dec 18 at 10:00. Closing only 'late March'.",
+   "checked": "2026-12-26"
+  },
+  "shirakaba-kogen-kokusai": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://whitebirch.co.jp/kokusai/",
+   "note": "Header says 12/26 open (planned after a delay, per the 12/21 notice). Quad lift and one course only at first. No closing day.",
+   "checked": "2026-12-26"
+  },
+  "shirakabako-royalhill": {
+   "opens": "2026-12-12",
+   "closes": "2027-03-31",
+   "source": "https://royalhill.co.jp/",
+   "note": "Regular operation 12/12 to 3/31; dates may shift with snow.",
+   "checked": "2026-12-26"
+  },
+  "shiramine-alpen-kyogijo": {
+   "opens": "2027-01-03",
+   "closes": "2027-03-08",
+   "source": "https://shiramine-ss.com/biz_guide.html",
+   "note": "Opening may change with snow.",
+   "checked": "2026-12-26"
   },
   "shizukuishi": {
    "opens": "2026-12-19",
@@ -427,6 +1001,27 @@
    "source": "https://skisantafe.com/hours/daily",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "sky-valley": {
+   "opens": "2026-12-28",
+   "closes": null,
+   "source": "https://skyvalley.jp/",
+   "note": "News of 12-26 says preparing for a Dec 28 opening; not yet confirmed.",
+   "checked": "2026-12-26"
+  },
+  "snow-cruise-onze": {
+   "opens": "2026-12-18",
+   "closes": "2027-03-28",
+   "source": "https://onze.jp/",
+   "note": "'2026-12-18 to 2027-03-28 (planned)'.",
+   "checked": "2026-12-26"
+  },
+  "snow-park-oze-tokura": {
+   "opens": "2026-12-24",
+   "closes": null,
+   "source": "https://ozetokura.co.jp/snowpark/",
+   "note": "Opened Dec 24 after a Dec 21 postponement.",
+   "checked": "2026-12-26"
   },
   "snowmass": {
    "opens": "2026-11-26",
@@ -463,12 +1058,26 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "soyumura-229": {
+   "opens": null,
+   "closes": "2027-03-07",
+   "source": "https://www.town.takko.lg.jp/index.cfm/11,0,37,164,html",
+   "note": "Closing 2027-03-07, may change with snow. Opening only 'late December'.",
+   "checked": "2026-12-26"
+  },
   "stevens-pass": {
    "opens": "2026-12-13",
    "closes": null,
    "source": "https://www.stevenspass.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "sugadaira-kogen-pine-beak": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://pinebeak.jp/",
+   "note": "Opens Saturday 12/26. Free skiing only for now because of low snow. No closing day.",
+   "checked": "2026-12-26"
   },
   "sugarloaf-provincial-park": {
    "opens": "2026-12-01",
@@ -477,12 +1086,47 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "sun-meadows-kiyosato": {
+   "opens": "2026-12-24",
+   "closes": "2027-04-04",
+   "source": "https://www.sunmeadows.co.jp/",
+   "note": "Planned season Dec 24 to Apr 4; opened Dec 24 with the G2 course.",
+   "checked": "2026-12-26"
+  },
   "sun-peaks-resort": {
    "opens": "2026-11-26",
    "closes": null,
    "source": "https://www.sunpeaksresort.com/ski-ride/the-mountain/winter-hours-of-operation",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "tainai": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://www.tainairesort.jp/",
+   "note": "Season shown as 12/26 to early March (planned); no exact closing day.",
+   "checked": "2026-12-26"
+  },
+  "takasu-snow-park": {
+   "opens": "2026-12-29",
+   "closes": null,
+   "source": "https://www.takasu.gr.jp/news/2026/12/26/10667/",
+   "note": "Planned open Dec 29.",
+   "checked": "2026-12-26"
+  },
+  "takeshi-banshogahara": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://www.unkeiso.com/bansyogahara/",
+   "note": "Opening 12/26 (Sat), start planned 8:30; delayed from 12/19 by low snow. No closing day.",
+   "checked": "2026-12-26"
+  },
+  "tambara-ski-park": {
+   "opens": "2026-11-28",
+   "closes": "2027-05-05",
+   "source": "https://www.tambara.co.jp/winter/information/",
+   "note": "Dates may vary with snow.",
+   "checked": "2026-12-26"
   },
   "telluride": {
    "opens": "2026-12-11",
@@ -498,6 +1142,48 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "treble-cone": {
+   "opens": "2027-06-26",
+   "closes": "2027-09-26",
+   "source": "https://cardrona-treblecone.com/mountains/opening-hours",
+   "note": "Page says 'The tentative season dates for Winter 2027 are June 26 - September 26.'",
+   "checked": "2026-12-26"
+  },
+  "unazuki-snow-park": {
+   "opens": null,
+   "closes": "2027-03-07",
+   "source": "https://www.unazuki-snowpark.com/",
+   "note": "Season listed Dec 25 to Mar 7, but a Dec 24 notice postponed the opening with no new date seen, so opening is left out.",
+   "checked": "2026-12-26"
+  },
+  "up-kannabe": {
+   "opens": "2026-12-28",
+   "closes": null,
+   "source": "https://www.kannabe.co.jp/",
+   "note": "Dec 28 partial opening (three areas); Chuo area Dec 29.",
+   "checked": "2026-12-26"
+  },
+  "utopia-saioto": {
+   "opens": "2026-12-18",
+   "closes": null,
+   "source": "https://www.saioto.co.jp/",
+   "note": "'2026.12.18 OPEN'. Price page says season runs to mid-March, no day given.",
+   "checked": "2026-12-26"
+  },
+  "wakasugi-kogen-oya": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://ooyaski.com/",
+   "note": "Season OPEN news for Dec 26.",
+   "checked": "2026-12-26"
+  },
+  "wassamu-higashiyama": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://www.town.wassamu.hokkaido.jp/school-board/sports-promotion/facilities/ski-resort/",
+   "note": "Operations start Dec 26; some runs wait for snow cover.",
+   "checked": "2026-12-26"
+  },
   "whistler-blackcomb": {
    "opens": "2026-11-20",
    "closes": null,
@@ -512,12 +1198,26 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "white-world-oze-iwakura": {
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "source": "https://www.oze-iwakura.co.jp/ski/price/hours/",
+   "note": "Early and spring periods set by snow. Site also posted an opening notice on Dec 24.",
+   "checked": "2026-12-26"
+  },
   "whitefish-mountain": {
    "opens": "2026-12-04",
    "closes": null,
    "source": "https://skiwhitefish.com/hours-and-dates/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "whitepia-takasu": {
+   "opens": null,
+   "closes": "2027-03-28",
+   "source": "https://whitepia.jp/calendar/",
+   "note": "Calendar shows season end Mar 28; opening was postponed (Instagram said Dec 5, year not stated).",
+   "checked": "2026-12-26"
   },
   "whitewater-ski-resort": {
    "opens": "2026-12-11",
@@ -539,6 +1239,41 @@
    "source": "https://www.winterparkresort.com/the-mountain/hours-of-operation",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "yabuhara-kogen-snow-resort": {
+   "opens": "2026-12-25",
+   "closes": null,
+   "source": "https://www.yabuhara-kogen.jp/",
+   "note": "Opening announcement on the resort's post.",
+   "checked": "2026-12-26"
+  },
+  "yamaboku-wild-snow-park": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://yamaboku.co.jp/",
+   "note": "Season 12/27 to the end of March; the closing is tentative (no day given), so it is left out.",
+   "checked": "2026-12-26"
+  },
+  "yawata-highland-191-resort": {
+   "opens": "2026-12-19",
+   "closes": null,
+   "source": "https://yawata191.com/",
+   "note": "Opens 12-19 at 8:00. Closing day not stated.",
+   "checked": "2026-12-26"
+  },
+  "yuzawa-nakazato-snow-resort": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "https://www.yuzawa-nakazato.com/winter-season/2026.12.26_27689/",
+   "note": "Notice of 12-26: opens tomorrow, 12-27.",
+   "checked": "2026-12-26"
+  },
+  "zao-sarukura": {
+   "opens": "2026-12-27",
+   "closes": null,
+   "source": "http://www.zao-sarukura.co.jp/",
+   "note": "Notice of Dec 23 says general opening is planned for Dec 27 and may change. Closing not stated.",
+   "checked": "2026-12-26"
   }
  }
 }

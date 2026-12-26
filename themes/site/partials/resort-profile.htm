@@ -147,7 +147,7 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
                     {% if not loop.first %}</details>{% endif %}
                 {% endif %}
             {% endfor %}
-            <p class="resort-profile__source">Years built from the lift table in <a href="{{ lh.source }}" target="_blank" rel="noopener">its Wikipedia article</a>.</p>
+            <p class="resort-profile__source">Years built from the lift table in <a href="{{ lh.source }}" target="_blank" rel="noopener">its Wikipedia{{ 'ja.wikipedia.org' in lh.source ? ' (Japanese)' }} article</a>.</p>
         </div>
     {% endif %}
     {% if p.sources %}<p class="resort-profile__source">From {{ p.sources }}{% if p.checked %}, checked {{ p.checked|date('M j, Y') }}{% endif %}. Trail and lift counts are as mapped in OpenStreetMap, so they can be off.</p>{% endif %}

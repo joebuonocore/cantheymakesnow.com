@@ -2,6 +2,7 @@
 
 use Carbon\Carbon;
 use Illuminate\Console\Command;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Hemisphere;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours;
 use AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus;
@@ -20,7 +21,10 @@ class ResortFactsWorklist extends Command
 
     protected $signature = 'ctms:resort-facts-worklist
         {--out= : Write the worklist here (JSON); otherwise print it}
-        {--limit=120 : Most resorts in one run}';
+        {--limit=40 : Most resorts in one run (runs of about 30 to 40 finish reliably)}
+        {--country= : Only this country\'s resorts (US, CA, JP, AU, NZ, or ANZ for both)}
+        {--slugs= : Only these resorts (comma-separated slugs), whatever they need}
+        {--all-seasons : Include resorts out of season (by default each hemisphere\'s resorts are checked in its season months, unless facts are missing)}';
 
     protected $description = 'List the resorts the resort-facts run should check, most urgent first';
 
@@ -30,9 +34,16 @@ class ResortFactsWorklist extends Command
         $soon = $today->copy()->addDays(self::SOON_DAYS)->toDateString();
         $stale = $today->copy()->subDays(self::STALE_DAYS)->toDateString();
         $hoursChecked = LiftHours::all()['checked'] ?? null;
+        $codes = $this->option('country') ? Resort::countryCodes($this->option('country')) : null;
+        $only = $this->option('slugs') ? array_flip(array_filter(array_map('trim', explode(',', $this->option('slugs'))))) : null;
         $noNight = NightSkiing::all()['none'] ?? [];
+        // Approved official sites (data/resort-ids.json), for resorts whose profile has none yet.
+        $sites = json_decode((string) @file_get_contents(dirname(__DIR__) . '/data/resort-ids.json'), true) ?: [];
         $rows = [];
-        foreach (Resort::isEnabled()->orderBy('name')->get(['slug', 'name', 'state', 'profile']) as $r) {
+        $query = Resort::isEnabled()->orderBy('name')
+            ->when($codes, fn ($q) => $q->whereIn('state', $codes))
+            ->when($only, fn ($q) => $q->whereIn('slug', array_keys($only)));
+        foreach ($query->get(['slug', 'name', 'state', 'profile']) as $r) {
             $hours = LiftHours::forSlug($r->slug);
             $night = NightSkiing::forSlug($r->slug);
             $season = SeasonStatus::planned($r->slug);
@@ -48,8 +59,13 @@ class ResortFactsWorklist extends Command
                 $need[] = 'season';
             }
             $checked = $season['checked'] ?? $hoursChecked;
-            if (!$need && $checked && $checked < $stale) {
+            // Stale facts are rechecked in the resort's own season months (Hemisphere).
+            $inSeason = $this->option('all-seasons') || in_array($today->month, Hemisphere::months(Hemisphere::southern($r->state)), true);
+            if (!$need && $checked && $checked < $stale && $inSeason) {
                 $need[] = 'stale';
+            }
+            if ($only && !$need) {
+                $need[] = 'asked';
             }
             if (!$need) {
                 continue;
@@ -60,14 +76,14 @@ class ResortFactsWorklist extends Command
                 'name' => $r->name,
                 'where' => Resort::SUBDIVISION_NAMES[$r->state] ?? $r->state,
                 'country' => Resort::countryOf($r->state),
-                'website' => $profile['wikidata']['website'] ?? $profile['website'] ?? null,
+                'website' => $profile['wikidata']['website'] ?? $profile['website'] ?? $sites[$r->slug]['website'] ?? null,
                 'need' => $need,
                 // Night skiing: unless it's known, or known not to run (night-skiing.json "none").
                 'checkNight' => $night === null && !isset($noNight[$r->slug]),
                 'current' => ['hours' => $hours, 'night' => $night, 'season' => $season],
             ];
         }
-        $rank = ['season-soon' => 0, 'hours' => 1, 'season' => 2, 'stale' => 3];
+        $rank = ['season-soon' => 0, 'hours' => 1, 'season' => 2, 'stale' => 3, 'asked' => 4];
         usort($rows, fn ($a, $b) => [$rank[$a['need'][0]], $a['name']] <=> [$rank[$b['need'][0]], $b['name']]);
         $rows = array_slice($rows, 0, max(1, (int) $this->option('limit')));
         $json = json_encode(['made' => $today->toDateString(), 'resorts' => $rows], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

@@ -1,7 +1,7 @@
 description = "Snow forecast page: resorts ranked by new snow at the base in the next 24/48/72 hours (SnowBoard). Every resort with snow in any window is rendered; site.js re-sorts and hides rows when the window changes."
 ==
 {# The country switch: rows carry data-cc; the top 5, counts and the empty note come per country (data-scope). #}
-{% set scopes = [{key: 'both', codes: Locations.countryCodes('NA'), adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), adj: 'Canadian'}, {key: 'jp', codes: Locations.countryCodes('JP'), adj: 'Japanese'}] %}
+{% set scopes = [{key: 'both', codes: Locations.countryCodes('NA'), adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), adj: 'Canadian'}, {key: 'jp', codes: Locations.countryCodes('JP'), adj: 'Japanese'}, {key: 'anz', codes: Locations.countryCodes('ANZ'), adj: 'Australian and NZ'}] %}
 {% set caCodes = Locations.countryCodes('CA') %}
 {% set board = Locations.snowBoard() %}
 {% set hours = board.hours %}
@@ -46,7 +46,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
             {% endfor %}
         </div>
     </div>
-    <p class="snow-board__intro">Ski resorts ranked by new snow in the forecast (NOAA in the US, Open-Meteo in Canada and Japan) for the next <span data-hours-label>{{ hours }}</span> hours, at the base. Summits often get more.</p>
+    <p class="snow-board__intro">Ski resorts ranked by new snow in the forecast (NOAA in the US, Open-Meteo everywhere else) for the next <span data-hours-label>{{ hours }}</span> hours, at the base. Summits often get more.</p>
 
     <ol class="snow-board__list">
         {% for row in board.rows %}

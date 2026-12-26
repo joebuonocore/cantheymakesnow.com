@@ -122,9 +122,9 @@ The pass card's window switch (24 h · 48 h · 72 h · 7 days) is a `.seg-toggle
 
 Distance is one menu, not a second switch: "Miles" (or "Distance" in km for °C) and "Drive time" option groups, then "Any distance". The trip planner's "Within" menu uses the same two groups. In drive time, rows say "2 h 40 min drive" and the card adds "Drive times assume no traffic or snow".
 
-### Country switch and Japan
+### Country switch, Japan, Australia and New Zealand
 
-The header switch is a `.seg-toggle`: "N. Am." (the default, US and Canada), "US", "CA", "JP"; in the phone menu and the on-page `.country-filter` it reads "N. America / US / Canada / Japan". Browsing lists render every country with `data-cc` on each row, and lists with their own top five or counts render a version per choice (`data-scope="both"`, `"us"`, `"ca"`, `"jp"`). With no choice, Japanese rows stay hidden; navigation to Japan (footer, directory, region links, pickers) carries `data-cc-nav` so it always shows. A Japanese resort shows its prefecture's name where a US resort shows its state code ("Niseko United Hokkaido"; Twig `stateLabel`, site.js `stateLabel()`).
+The header switch is a `.seg-toggle`: "N. Am." (the default, US and Canada), "US", "CA", "JP", "AU/NZ"; in the phone menu and the on-page `.country-filter` it reads "N. America / US / Canada / Japan / Aus & NZ". Browsing lists render every country with `data-cc` on each row ("au" and "nz" both belong to the "anz" choice), and lists with their own top five or counts render a version per choice (`data-scope="both"`, `"us"`, `"ca"`, `"jp"`, `"anz"`). With no choice, Japanese, Australian and New Zealand rows stay hidden; navigation to them (footer, directory, region links, pickers) carries `data-cc-nav` so it always shows. A Japanese resort shows its prefecture's name where a US resort shows its state code ("Niseko United Hokkaido"), a New Zealand one its region ("Coronet Peak Otago") and an Australian one its state's short form ("Thredbo NSW"; Twig `stateLabel`, site.js `stateLabel()`). A first visit with a Japanese, Australian or New Zealand time zone, and nothing saved, opens on that choice in °C (inline script in `layouts/default.htm`); any pick is saved and wins from then on.
 
 ### Lift hours and night skiing (resort sidebar)
 

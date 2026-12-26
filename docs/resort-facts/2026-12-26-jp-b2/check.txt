@@ -1,0 +1,34 @@
+new      hours    gransnow-okuibuki  {"weekday": {"open": "08:00", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.okuibuki.co.jp/charge/", "note": "Site says lift hours 
+new      hours    hida-kawai  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://hidakawai.com/charge/", "note": "Lifts 3 and 4 (lift 2 susp
+new      hours    hida-nagareha  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:00", "close": "16:30"}, "season": null, "source": "https://hida-nagareha.com/charge/", 
+new      hours    hirugano-kogen  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:00", "close": "16:30"}, "season": null, "source": "https://www.hiruganokogen.com/price/
+new      hours    honokidaira  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:00", "close": "16:30"}, "season": null, "source": "https://hounoki-daira.com/price/", "
+new      hours    oze-hinoemata-onsen  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.oze-info.jp/ozh_shop/ski/", "note": "Runs only weekends
+new      hours    sannokura  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://sites.google.com/view/sannokura-area/", "note": "Daytime 9:
+new      hours    takasu-snow-park  {"weekday": {"open": "08:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.takasu.gr.jp/charge/", "note": "Same hours every day; m
+new      hours    tambara-ski-park  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:00", "close": "16:00"}, "season": {"from": "2026-11-28", "to": "2027-05-05"}, "source":
+new      hours    white-world-oze-iwakura  {"weekday": {"open": "08:30", "close": "16:45"}, "weekend": null, "season": {"from": "2026-12-12", "to": "2027-04-04"}, "source": "https://www.oze-iwakura.co.jp
+new      hours    whitepia-takasu  {"weekday": {"open": "08:00", "close": "16:30"}, "weekend": null, "season": {"from": "2026-11-28", "to": "2027-03-28"}, "source": "https://whitepia.jp/calendar/
+new      night    inawashiro-snow-paradise  {"schedule": [{"days": ["sat"], "close": "22:00"}], "extra": [{"from": "2026-12-30", "to": "2026-12-30", "days": ["wed"], "close": "22:00"}, {"from": "2026-12-3
+new      night    norn-minakami  {"schedule": [{"days": ["fri", "sat", "sun"], "close": "22:00"}], "extra": [], "season": null, "source": "http://www.norn.co.jp/winter/", "note": "From the top 
+new      night    okutone-snow-park  {"schedule": [{"days": ["mon", "tue", "wed", "thu"], "close": "21:00"}, {"days": ["fri", "sat"], "close": "23:00"}], "extra": [], "season": {"from": "2026-12-26
+new      night    white-world-oze-iwakura  {"schedule": [], "extra": [{"from": "2026-12-31", "to": "2026-12-31", "days": ["thu"], "close": "19:45"}, {"from": "2027-01-02", "to": "2027-01-02", "days": ["s
+new      noNight  inawashiro-minowa
+new      season   gransnow-okuibuki  {"opens": "2026-11-13", "closes": "2027-04-11", "source": "https://www.okuibuki.co.jp/news/8552/", "note": "Announced season; some lifts open in stages (more on
+new      season   hida-kawai  {"opens": "2026-12-29", "closes": null, "source": "https://hidakawai.com/charge/", "note": "Charge page says Dec 29 to mid-March; the top page has not announced
+new      season   hida-nagareha  {"opens": "2026-12-29", "closes": null, "source": "https://hida-nagareha.com/news/postponed-reopening/", "note": "Opening postponed for lack of snow, now Dec 29
+new      season   hirayu-onsen  {"opens": "2026-12-27", "closes": null, "source": "https://www.hirayunomori.com/", "note": "Opening notice headline: Dec 27 (Sun).", "checked": "2026-12-26"}
+new      season   honokidaira  {"opens": "2026-12-12", "closes": "2027-03-28", "source": "https://hounoki-daira.com/", "note": "Planned operating period; may change with snow.", "checked": "2
+new      season   inawashiro-minowa  {"opens": "2026-12-26", "closes": "2027-03-22", "source": "https://www.inawashiro-minowa.com/information/12/", "note": "Opening notice says Dec 26; planned clos
+new      season   inawashiro-snow-paradise  {"opens": null, "closes": "2027-03-22", "source": "https://www.inawashiro-ski.com/business/", "note": "Opening was set for Dec 18 and postponed with no new date
+new      season   karuizawa-snow-park  {"opens": "2026-12-24", "closes": null, "source": "https://karuizawa-snowpark.com/news/", "note": "Opening notice for Dec 24.", "checked": "2026-12-26"}
+new      season   katashina-kogen  {"opens": "2026-12-26", "closes": null, "source": "https://katashinakogen.co.jp/20261221topics/", "note": "Moved from Dec 24 for lack of snow.", "checked": "202
+new      season   meiho-snow-resort  {"opens": "2026-12-27", "closes": null, "source": "https://www.meihoski.co.jp/winter/info/1571/", "note": "Upper area only at first.", "checked": "2026-12-26"}
+new      season   oze-hinoemata-onsen  {"opens": null, "closes": "2027-03-22", "source": "https://www.oze-info.jp/ozh_shop/ski/", "note": "Planned close, subject to snow. Opening (Dec 19) postponed, 
+new      season   palcall-tsumagoi-resort  {"opens": "2026-12-23", "closes": null, "source": "https://palcallresort.com/", "note": "Opened Dec 23 with a few runs.", "checked": "2026-12-26"}
+new      season   snow-park-oze-tokura  {"opens": "2026-12-24", "closes": null, "source": "https://ozetokura.co.jp/snowpark/", "note": "Opened Dec 24 after a Dec 21 postponement.", "checked": "2026-12
+new      season   takasu-snow-park  {"opens": "2026-12-29", "closes": null, "source": "https://www.takasu.gr.jp/news/2026/12/26/10667/", "note": "Planned open Dec 29.", "checked": "2026-12-26"}
+new      season   tambara-ski-park  {"opens": "2026-11-28", "closes": "2027-05-05", "source": "https://www.tambara.co.jp/winter/information/", "note": "Dates may vary with snow.", "checked": "2026
+new      season   white-world-oze-iwakura  {"opens": "2026-12-12", "closes": "2027-04-04", "source": "https://www.oze-iwakura.co.jp/ski/price/hours/", "note": "Early and spring periods set by snow. Site 
+new      season   whitepia-takasu  {"opens": null, "closes": "2027-03-28", "source": "https://whitepia.jp/calendar/", "note": "Calendar shows season end Mar 28; opening was postponed (Instagram s
+33 changes, 0 skipped, 27 unknown.

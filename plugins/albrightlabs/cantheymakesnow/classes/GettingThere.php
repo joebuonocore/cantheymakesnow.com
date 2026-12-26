@@ -1,14 +1,17 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
 
 /**
- * How visitors reach a Japanese resort by train and bus, from data/getting-there.json:
+ * How visitors reach a resort, from data/getting-there.json. In Japan, by train and bus:
  * the city most come from (Tokyo, Sapporo or New Chitose Airport), the train and the station
  * to get off at, the last leg (shuttle bus, local bus, taxi, walk) and the times the
  * resort's own access page gives, with that page as the source. Researched once a year with
  * the other resort facts (see open work). Resorts without an entry show nothing.
  *
+ * Elsewhere (Australia and New Zealand) a sentence or two in 'text': the ski bus or train, and
+ * the chain rule or 4WD-only road, as the resort states them.
+ *
  * File: {"checked": "Y-m-d", "resorts": {slug: {from, rail: {line, station, minutes} or null,
- * last: {mode, minutes} or null, total, source}}}
+ * last: {mode, minutes} or null, total, source} or {text, source}}}
  */
 class GettingThere
 {
@@ -38,6 +41,9 @@ class GettingThere
         $e = self::all()['resorts'][$slug ?? ''] ?? null;
         if (!$e || empty($e['source'])) {
             return null;
+        }
+        if (!empty($e['text'])) {
+            return ['text' => $e['text'], 'total' => null, 'source' => $e['source']];
         }
         $from = $e['from'] ?? null;
         $rail = $e['rail'] ?? null;

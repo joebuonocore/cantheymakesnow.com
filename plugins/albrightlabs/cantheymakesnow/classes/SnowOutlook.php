@@ -50,7 +50,9 @@ class SnowOutlook
         } catch (\Throwable $e) {
             return null;
         }
-        $this->cost += (float) ($response->header('X-RateLimit-Cost') ?: 1);
+        $cost = (float) ($response->header('X-RateLimit-Cost') ?: 1);
+        $this->cost += $cost;
+        OpenMeteoBudget::add($cost);
         if (!$response->successful() || !is_array($response->json())) {
             return null;
         }

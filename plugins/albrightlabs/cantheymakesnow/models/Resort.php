@@ -178,7 +178,10 @@ class Resort extends Model
         'pacific-southwest' => ['name' => 'Pacific Southwest', 'where' => 'the Pacific Southwest', 'codes' => ['AZ', 'CA', 'NV']],
         // One page for Canada to start; split east and west once there are enough resorts.
         'canada' => ['name' => 'Canada', 'label' => 'Canadian', 'where' => 'Canada', 'codes' => ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'QC', 'SK', 'YT']],
-        'japan' => ['name' => 'Japan', 'label' => 'Japanese', 'where' => 'Japan', 'codes' => ['HK', 'AO', 'IW', 'AT', 'YG', 'MG', 'FS', 'NI', 'NA', 'GM', 'TG', 'GF', 'TY']],
+        'japan' => ['name' => 'Japan', 'label' => 'Japanese', 'where' => 'Japan', 'codes' => ['HK', 'AO', 'IW', 'AT', 'YG', 'MG', 'FS', 'NI', 'NA', 'GM', 'TG', 'GF', 'TY',
+            'HY', 'HS', 'FU', 'IS', 'OY', 'YN', 'SH', 'EH', 'TT', 'OI', 'AI', 'SM']],
+        'australia' => ['name' => 'Australia', 'label' => 'Australian', 'where' => 'Australia', 'codes' => ['NW', 'VC', 'TS']],
+        'new-zealand' => ['name' => 'New Zealand', 'where' => 'New Zealand', 'codes' => ['CB', 'OT', 'MW', 'ML', 'WK', 'TK', 'TM']],
     ];
 
     /** A region by its slug, with 'slug' added; null if there's none. */
@@ -213,7 +216,10 @@ class Resort extends Model
         $regions = [];
         foreach (self::REGIONS as $slug => $region) {
             if (array_intersect($region['codes'], $states)) {
-                $regions[] = ['slug' => $slug, 'name' => $region['name'], 'url' => self::regionUrl($slug)];
+                $country = self::countryOf($region['codes'][0]);
+                // 'cc' for the country switch; 'nav': a link to another country's region, shown by
+                // default and hidden when the US or Canada is chosen (data-cc-nav).
+                $regions[] = ['slug' => $slug, 'name' => $region['name'], 'url' => self::regionUrl($slug), 'cc' => strtolower($country), 'nav' => !in_array($country, ['US', 'CA'], true)];
             }
         }
         return $regions;
@@ -347,7 +353,28 @@ class Resort extends Model
     const PREFECTURE_NAMES = [
         'HK' => 'Hokkaido', 'AO' => 'Aomori', 'IW' => 'Iwate', 'AT' => 'Akita', 'YG' => 'Yamagata',
         'MG' => 'Miyagi', 'FS' => 'Fukushima', 'NI' => 'Niigata', 'NA' => 'Nagano', 'GM' => 'Gunma',
-        'TG' => 'Tochigi', 'GF' => 'Gifu', 'TY' => 'Toyama',
+        'TG' => 'Tochigi', 'GF' => 'Gifu', 'TY' => 'Toyama', 'HY' => 'Hyogo', 'HS' => 'Hiroshima',
+        'FU' => 'Fukui', 'IS' => 'Ishikawa', 'OY' => 'Okayama', 'YN' => 'Yamanashi', 'SH' => 'Shiga',
+        'EH' => 'Ehime', 'TT' => 'Tottori', 'OI' => 'Oita', 'AI' => 'Aichi', 'SM' => 'Shimane',
+    ];
+
+    /**
+     * Australian states with resorts (2026-12), our own two-letter codes as for Japan; shown as
+     * Australians write them (AU_STATE_LABELS).
+     */
+    const AU_STATE_NAMES = ['NW' => 'New South Wales', 'VC' => 'Victoria', 'TS' => 'Tasmania'];
+    const AU_STATE_LABELS = ['NW' => 'NSW', 'VC' => 'VIC', 'TS' => 'TAS'];
+
+    /** New Zealand regions with ski areas (2026-12), our own two-letter codes; shown by name. */
+    const NZ_REGION_NAMES = [
+        'CB' => 'Canterbury', 'OT' => 'Otago', 'MW' => 'Manawatū-Whanganui', 'ML' => 'Marlborough',
+        'WK' => 'Waikato', 'TK' => 'Taranaki', 'TM' => 'Tasman',
+    ];
+
+    /** Each country's subdivisions, in the countries' listing order. */
+    const COUNTRY_SUBDIVISIONS = [
+        'US' => self::STATE_NAMES, 'CA' => self::PROVINCE_NAMES, 'JP' => self::PREFECTURE_NAMES,
+        'AU' => self::AU_STATE_NAMES, 'NZ' => self::NZ_REGION_NAMES,
     ];
 
     /**
@@ -355,37 +382,51 @@ class Resort extends Model
      * names work the same for all (/resorts/vermont, /resorts/quebec, /resorts/hokkaido).
      * No code is in two lists (a unit test guards this).
      */
-    const SUBDIVISION_NAMES = self::STATE_NAMES + self::PROVINCE_NAMES + self::PREFECTURE_NAMES;
+    const SUBDIVISION_NAMES = self::STATE_NAMES + self::PROVINCE_NAMES + self::PREFECTURE_NAMES + self::AU_STATE_NAMES + self::NZ_REGION_NAMES;
 
-    /** The countries in the order they're listed: the US, Canada, then Japan. */
-    const COUNTRY_ORDER = ['US' => 0, 'CA' => 1, 'JP' => 2];
+    /** The countries in the order they're listed: the US, Canada, Japan, Australia, New Zealand. */
+    const COUNTRY_ORDER = ['US' => 0, 'CA' => 1, 'JP' => 2, 'AU' => 3, 'NZ' => 4];
+
+    /** The southern hemisphere's countries: their winter is June to October (Hemisphere). */
+    const SOUTHERN = ['AU', 'NZ'];
 
     /**
-     * The codes of a country ('US', 'CA' or 'JP'), for the country switch's per-country
-     * lists; 'ALL' for every code. Anything else (no country chosen): North America, the
-     * switch's default, so Japan only shows when it's chosen.
+     * The codes of a country ('US', 'CA', 'JP', 'AU' or 'NZ'; 'ANZ' for Australia and New
+     * Zealand together), for the country switch's per-country lists; 'ALL' for every code.
+     * Anything else (no country chosen): North America, the switch's default, so the other
+     * countries only show when they're chosen.
      */
     public static function countryCodes(?string $country): array
     {
-        return match (strtoupper((string) $country)) {
-            'US' => array_keys(self::STATE_NAMES),
-            'CA' => array_keys(self::PROVINCE_NAMES),
-            'JP' => array_keys(self::PREFECTURE_NAMES),
-            'ALL' => array_keys(self::SUBDIVISION_NAMES),
+        $country = strtoupper((string) $country);
+        return match (true) {
+            isset(self::COUNTRY_SUBDIVISIONS[$country]) => array_keys(self::COUNTRY_SUBDIVISIONS[$country]),
+            $country === 'ANZ' => array_keys(self::AU_STATE_NAMES + self::NZ_REGION_NAMES),
+            $country === 'ALL' => array_keys(self::SUBDIVISION_NAMES),
             default => array_keys(self::STATE_NAMES + self::PROVINCE_NAMES),
         };
     }
 
-    /** 'CA' for a Canadian province code, 'JP' for a Japanese prefecture, otherwise 'US'. */
+    /** The country of a state, province, prefecture or region code ('US' when unknown). */
     public static function countryOf(?string $code): string
     {
-        return isset(self::PROVINCE_NAMES[$code]) ? 'CA' : (isset(self::PREFECTURE_NAMES[$code]) ? 'JP' : 'US');
+        static $of = null;
+        if ($of === null) {
+            $of = [];
+            foreach (self::COUNTRY_SUBDIVISIONS as $country => $names) {
+                $of += array_fill_keys(array_keys($names), $country);
+            }
+        }
+        return $of[$code] ?? 'US';
     }
 
-    /** What's shown beside a resort's name: the code ("VT", "BC"), or a Japanese prefecture's name. */
+    /**
+     * What's shown beside a resort's name: the code for the US and Canada ("VT", "BC"), the
+     * usual short form in Australia ("NSW"), the name in Japan and New Zealand ("Hokkaido").
+     */
     public static function stateLabel(?string $code): string
     {
-        return self::PREFECTURE_NAMES[$code] ?? (string) $code;
+        return self::AU_STATE_LABELS[$code] ?? self::PREFECTURE_NAMES[$code] ?? self::NZ_REGION_NAMES[$code] ?? (string) $code;
     }
 
     /** For sorting groups by country (the US, Canada, Japan), then by name. */
