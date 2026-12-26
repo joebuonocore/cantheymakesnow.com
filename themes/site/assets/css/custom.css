@@ -1563,7 +1563,7 @@ html.ios-app { scroll-padding-top: 60px; }
 /* Snow outlook (days past NOAA's snow amounts): model range bar with a median tick. */
 .snow-outlook__note { color: var(--text-muted); font-size: 0.9rem; margin: 0.25rem 0 0.75rem; }
 .snow-outlook__days { list-style: none; margin: 0; padding: 0; }
-.snow-outlook__day { display: grid; grid-template-columns: 6.5rem 1fr 6rem; grid-template-areas: "date meter amount"; align-items: center; gap: 0.15rem 0.75rem; padding: 0.4rem 0; border-top: 1px solid var(--chart-grid); }
+.snow-outlook__day { display: grid; grid-template-columns: 6.5rem 1fr 6.5rem; grid-template-areas: "date meter amount"; align-items: center; gap: 0.15rem 0.75rem; padding: 0.4rem 0; border-top: 1px solid var(--chart-grid); }
 .snow-outlook__day:first-child { border-top: 0; }
 .snow-outlook__days + .snow-board__meta { margin-top: 0.75rem; }
 .snow-outlook__date { grid-area: date; font-size: 0.9rem; }
@@ -1573,8 +1573,11 @@ html.ios-app { scroll-padding-top: 60px; }
 .snow-outlook__meter b { position: absolute; top: -4px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: var(--bs-body-color); box-shadow: 0 0 0 2px var(--surface); }
 /* Models far apart: the range is striped (the note says so; screen readers get the words). */
 .snow-outlook__day.is-split .snow-outlook__meter i { background: repeating-linear-gradient(-45deg, var(--new-snow, var(--tier-great)) 0 4px, color-mix(in srgb, var(--new-snow, var(--tier-great)) 30%, transparent) 4px 7px); }
-.snow-outlook__day strong { grid-area: amount; text-align: right; font-size: 0.9rem; white-space: nowrap; }
-.snow-outlook__day.is-snowy strong { color: var(--new-snow, inherit); }
+/* The middle model's figure (what the tick marks) over the range, muted. */
+.snow-outlook__amount { grid-area: amount; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; white-space: nowrap; }
+.snow-outlook__amount strong { font-size: 0.95rem; }
+.snow-outlook__amount small { font-size: 0.75rem; color: var(--text-muted); }
+.snow-outlook__day.is-snowy .snow-outlook__amount strong { color: var(--new-snow, inherit); }
 
 
 /* The directory's state list: Canadian provinces after a label. */
