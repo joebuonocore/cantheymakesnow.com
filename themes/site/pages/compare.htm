@@ -76,7 +76,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada and Japan s
                                         <th scope="row">{{ day.date|date('D j') }}</th>
                                         {% for row in picked %}
                                             {% set cell = day.cells[row.slug] %}
-                                            <td{{ day.best == row.slug ? ' class="is-best"' }}>{% if cell %}{% if cell.rating ?? null %}<span class="day-rating day-rating--start" data-rating="{{ cell.rating }}">{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor'}[cell.rating] }}</span>{% endif %}{{ cell.snowIn is null ? '–' : cell.snowIn|snow|raw }} <span class="compare-table__note"><span class="compare-table__dot">· </span>{{ cell.smHours }} h</span>{% else %}n/a{% endif %}</td>
+                                            <td{{ day.best == row.slug ? ' class="is-best"' }}>{% if cell %}{% if cell.rating ?? null %}<span class="day-rating day-rating--start" data-rating="{{ cell.rating }}">{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[cell.rating] }}</span>{% endif %}{{ cell.snowIn is null ? '–' : cell.snowIn|snow|raw }} <span class="compare-table__note"><span class="compare-table__dot">· </span>{{ cell.smHours }} h</span>{% else %}n/a{% endif %}</td>
                                         {% endfor %}
                                     </tr>
                                 {% endfor %}

@@ -1,0 +1,294 @@
+{
+    "made": "2026-12-26",
+    "resorts": [
+        {
+            "slug": "caberfae-peaks",
+            "name": "Caberfae Peaks",
+            "where": "Michigan",
+            "country": "US",
+            "website": "https://caberfaepeaks.com",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "17:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "21:00"
+                    },
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": "2027-03-27"
+                    },
+                    "source": "https://caberfaepeaks.com/home/operating-hours/",
+                    "note": "Jan 3-Mar 6: Sat 9-9, Sun-Tue 10-5, Wed/Thu 10-8, Fri 10-9; Mar 7-21 daily 10-5. Weekend shown is Saturday; Sunday is 10-5."
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-02",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-17",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-14",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": "2027-03-06"
+                    },
+                    "source": "https://caberfaepeaks.com/home/operating-hours/",
+                    "note": "Page doesn't say 'night skiing'; evening lift hours Jan 3-Mar 6"
+                },
+                "season": {
+                    "opens": "2026-12-26",
+                    "closes": null,
+                    "source": "https://caberfaepeaks.com/home/operating-hours/",
+                    "note": "Opening day from the resort's hours page.",
+                    "checked": "2026-12-25"
+                }
+            }
+        },
+        {
+            "slug": "hakkaisan",
+            "name": "Hakkaisan",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.princehotels.co.jp/ski/hakkaisan/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": {
+                        "from": "2026-12-19",
+                        "to": "2027-03-28"
+                    },
+                    "source": "https://www.princehotels.co.jp/ski/hakkaisan/winter/coursemap/",
+                    "note": "Ropeway 8:00-16:00 (last up 15:30); first chair lift 8:30-16:00. Official notice Dec 25: opening postponed for low snow, target Dec 27."
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-27",
+                    "closes": null,
+                    "source": "https://www.princehotels.co.jp/ski/hakkaisan/winter/coursemap/",
+                    "note": "Opening postponed for low snow; target Dec 27 (resort notice, Dec 25).",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "jack-frost",
+            "name": "Jack Frost",
+            "where": "Pennsylvania",
+            "country": "US",
+            "website": "https://jfbb.com",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": null,
+                    "season": null,
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ],
+                    "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "Holiday week hours only so far; regular season hours to come."
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-26",
+                    "closes": null,
+                    "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "Opening day Saturday, December 26.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "lost-valley",
+            "name": "Lost Valley",
+            "where": "Maine",
+            "country": "US",
+            "website": "http://lostvalleyski.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "15:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": "2027-03-28"
+                    },
+                    "source": "https://www.lostvalleyski.com/winter-operating-schedule/",
+                    "note": "Jan 4-Mar 28: Mon-Thu 3-8pm, Fri 3-9pm, Sat-Sun 9-4. Christmas break and Feb vacation 9-4 daily"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "fri"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2027-01-04",
+                        "to": "2027-03-28"
+                    },
+                    "source": "https://www.lostvalleyski.com/winter-operating-schedule/",
+                    "note": "Lifts run from 3pm weekday afternoons/evenings (page doesn't use the term night skiing); Sat-Sun are daytime only"
+                },
+                "season": {
+                    "opens": "2026-12-26",
+                    "closes": null,
+                    "source": "https://www.lostvalleyski.com/winter-operating-schedule/",
+                    "note": "Opening day from the resort's hours page.",
+                    "checked": "2026-12-25"
+                }
+            }
+        },
+        {
+            "slug": "winsport-canada-olympic-park",
+            "name": "WinSport (Canada Olympic Park)",
+            "where": "Alberta",
+            "country": "CA",
+            "website": "https://www.winsport.ca/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "11:00",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "17:00"
+                    },
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": "2027-04-04"
+                    },
+                    "source": "https://www.winsport.ca/explore-winsport/general-information/hours-of-operation/",
+                    "note": "Winter hill hours Jan 4-Apr 4 (weekdays 11-21, weekends/holidays 9-17). Dec 19-Jan 3 daily 9-17, closed Dec 25."
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2027-01-04",
+                        "to": "2027-04-04"
+                    },
+                    "source": "https://www.winsport.ca/explore-winsport/general-information/hours-of-operation/",
+                    "note": "Weekdays 11 AM to 9 PM from Jan 4; daily to 5 PM before that (page doesn't call it night skiing)"
+                },
+                "season": {
+                    "opens": "2026-12-26",
+                    "closes": null,
+                    "source": "https://www.winsport.ca/explore-winsport/general-information/hours-of-operation/",
+                    "note": "Opening day from the resort's hours page.",
+                    "checked": "2026-12-25"
+                }
+            }
+        }
+    ]
+}

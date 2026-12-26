@@ -41,6 +41,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.log-verdicts', \AlbrightLabs\CanTheyMakeSnow\Console\LogVerdicts::class);
         $this->registerConsoleCommand('ctms.verdict-check', \AlbrightLabs\CanTheyMakeSnow\Console\VerdictCheck::class);
         $this->registerConsoleCommand('ctms.learn-wind-limits', \AlbrightLabs\CanTheyMakeSnow\Console\LearnWindLimits::class);
+        $this->registerConsoleCommand('ctms.resort-facts-worklist', \AlbrightLabs\CanTheyMakeSnow\Console\ResortFactsWorklist::class);
         $this->registerConsoleCommand('ctms.import-drive-times', \AlbrightLabs\CanTheyMakeSnow\Console\ImportDriveTimes::class);
         $this->registerConsoleCommand('ctms.send-pass-news', \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::class);
         $this->registerConsoleCommand('ctms.indexnow', \AlbrightLabs\CanTheyMakeSnow\Console\SubmitIndexNow::class);

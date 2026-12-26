@@ -9,6 +9,10 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
 {% set looks = {snow: 'Snow', rain: 'Rain', freezing: 'Freezing rain', mixed: 'Mixed rain and snow', wind: 'Wind holds possible', fog: 'Fog', sun: 'Sun', partly: 'Some sun', cloud: 'Cloudy'} %}
 <section class="verdict" id="should-i-go" aria-labelledby="verdictTitle" data-verdict="{{ days[0].rating }}">
     <h2 class="section-title" id="verdictTitle">Should I go? <span>the next {{ v.days|length > 1 ? v.days|length ~ ' ski days' : 'ski day' }}</span></h2>
+    {% if v.season ?? null %}
+        {# Not open for the season today: said first; closed days below are rated Closed. #}
+        <p class="verdict__season">{{ v.season.text }}{% if v.season.basis == 'feed' %} <span>(from {{ r.name }}’s lift report)</span>{% elseif v.season.source %} <a href="{{ v.season.source }}" target="_blank" rel="noopener nofollow">season dates{% partial 'icon' name='external' %}<span class="visually-hidden"> (the resort's page, opens in a new tab)</span></a>{% endif %}</p>
+    {% endif %}
     {% if v.summary %}<p class="verdict__summary" data-rating="{{ v.summary.rating }}">{{ m.text(v.summary) }}</p>{% endif %}
     {% if v.today|length %}
         <dl class="verdict__today">

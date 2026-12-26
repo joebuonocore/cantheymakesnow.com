@@ -1787,6 +1787,8 @@ html.ios-app { scroll-padding-top: 60px; }
 .rating-bar[data-rating="good"] { height: 72%; background: var(--rate-good-bar); }
 .rating-bar[data-rating="powder"] { height: 100%; background: var(--rate-powder-bar); }
 .rating-bar.is-early { opacity: 0.55; }
+/* Closed for the season: an empty hatched cell, like a blacked-out day. */
+.rating-bar[data-rating="closed"] { height: 100%; opacity: 1; background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--chart-grid) 80%, transparent) 4px 8px); }
 .is-hatched { background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px); }
 /* The key: a miniature of each kind of day cell, then its name. */
 .rating-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: 0.78rem; color: var(--text-muted); }
@@ -2390,6 +2392,8 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .verdict-pill[data-rating="powder"] { background: var(--rate-powder-bg); color: var(--rate-powder-ink); }
 .verdict-pill[data-rating="fair"] { background: var(--rate-fair-bg); color: var(--rate-fair-ink); }
 .verdict-pill[data-rating="poor"] { background: var(--rate-poor-bg); color: var(--rate-poor-ink); }
+/* Outside the resort's season: plain grey, no rating colour. */
+.verdict-pill[data-rating="closed"] { background: var(--tile); color: var(--text-muted); }
 .verdict-day__why { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.85rem; line-height: 1.35; }
 .verdict-day__why li { position: relative; padding-left: 0.85rem; text-wrap: pretty; }
 .verdict-day__why li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); }
@@ -2398,6 +2402,10 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .verdict__note { margin: 0.8rem 0 0; font-size: 0.78rem; color: var(--text-muted); text-wrap: pretty; }
 /* The best day in a line, above the facts. */
 .verdict__summary { margin: -0.2rem 0 0.75rem; font-size: 1rem; font-weight: 600; }
+/* Not open for the season: a plain line on top, the source after it. */
+.verdict__season { margin: -0.2rem 0 0.75rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); background: var(--tile); font-weight: 600; }
+.verdict__season span, .verdict__season a { font-weight: 400; font-size: 0.85rem; }
+.verdict__season span { color: var(--text-muted); }
 .verdict-day__crowds { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
 /* Hour by hour, 9 AM to 4 PM: an hour label, a cell coloured by what the hour looks like, the temperature. */
 .hour-strip { display: grid; grid-template-columns: repeat(var(--hours, 7), minmax(0, 1fr)); gap: 2px; list-style: none; margin: 0.1rem 0 0; padding: 0; text-align: center; font-variant-numeric: tabular-nums; }
@@ -2443,6 +2451,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .day-rating[data-rating="powder"] { background: var(--rate-powder-bg); color: var(--rate-powder-ink); }
 .day-rating[data-rating="fair"] { background: var(--rate-fair-bg); color: var(--rate-fair-ink); }
 .day-rating[data-rating="poor"] { background: var(--rate-poor-bg); color: var(--rate-poor-ink); }
+.day-rating[data-rating="closed"] { background: var(--tile); color: var(--text-muted); }
 .day-rating--start { margin: 0 0 0.2rem; }
 /* One set of columns for every row (subgrid), so the ratings and the facts line up down the list. */
 /* Saved resorts' heads: the title, then "Sort by" on the right (it wraps under on phones). */

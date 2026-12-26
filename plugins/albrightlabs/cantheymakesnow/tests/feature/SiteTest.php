@@ -1259,6 +1259,47 @@ class SiteTest extends PluginTestCase
         rmdir($dir);
     }
 
+    public function testResortsNotOpenForTheSeason()
+    {
+        $tomorrow = now('America/New_York')->addDays(30)->toDateString();
+        \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(['resorts' => ['test-peak' => ['opens' => $tomorrow, 'closes' => null, 'source' => 'https://example.com/season']]]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(['resorts' => ['test-peak' => ['weekday' => null, 'weekend' => null, 'season' => null, 'source' => 'https://example.com/hours',
+            'periods' => [['from' => now()->toDateString(), 'to' => now()->addDays(5)->toDateString(), 'weekday' => ['open' => '08:30', 'close' => '16:00'], 'weekend' => null]]]]]);
+        try {
+            $this->resort('test-peak');
+            // The band says so on top, with the source, and its days are Closed.
+            $page = $this->get('/resorts/test-peak')->assertStatus(200)
+                ->assertSee('class="verdict__season"', false)
+                ->assertSee('Not open yet: opens ' . \Carbon\Carbon::parse($tomorrow)->format('M j') . ' (planned)')
+                ->assertSee('https://example.com/season', false)
+                ->assertSee('class="verdict-pill" data-rating="closed"', false)
+                // Dated lift hours in the sidebar.
+                ->assertSee('<dt>Lifts</dt><dd>8:30 AM to 4 PM, ', false)
+                ->getContent();
+            $kept = Resort::where('slug', 'test-peak')->first()->last_verdict;
+            $this->assertSame('closed', $kept['days'][0]['rating']);
+            $this->assertSame(-1, $kept['days'][0]['score']);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(null);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(null);
+        }
+
+        // The trip planner leaves out a resort closed on every chosen day.
+        $daily = array_map(fn ($i) => ['date' => now('America/New_York')->addDays($i)->toDateString(), 'label' => 'x', 'smHours' => 5, 'snowIn' => 1.0], range(0, 6));
+        $closedDays = array_map(fn ($d) => ['date' => $d['date'], 'rating' => 'closed', 'score' => -1, 'early' => false, 'reason' => null, 'kinds' => ['season']], $daily);
+        $openDays = array_map(fn ($d) => ['date' => $d['date'], 'rating' => 'good', 'score' => 2, 'early' => false, 'reason' => null, 'kinds' => ['calm']], $daily);
+        foreach ([['test-peak', -72.78, $openDays], ['test-ridge', -72.6, $closedDays]] as [$slug, $lon, $days]) {
+            $r = Resort::where('slug', $slug)->first() ?? $this->resort($slug, $lon);
+            $r->last_checked_at = now();
+            $r->last_daily = $daily;
+            $r->last_verdict = ['date' => $days[0]['date'], 'name' => 'Today', 'rating' => $days[0]['rating'], 'ratingLabel' => 'x', 'reason' => null, 'days' => $days];
+            $r->forceSave();
+        }
+        $plan = $this->get('/trip-planner?lat=44.26&lon=-72.58&radius=150')->assertStatus(200)->getContent();
+        $this->assertStringContainsString('/resorts/test-peak', $plan);
+        $this->assertStringNotContainsString('/resorts/test-ridge"', $plan);
+    }
+
     public function testTheVerdictLog()
     {
         \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2026-12-23 11:50', 'America/New_York'));

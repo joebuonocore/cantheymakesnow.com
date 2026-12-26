@@ -9,8 +9,9 @@ use Carbon\Carbon;
  * skiing; see open work). Resorts that publish nothing have no entry, and "Should I go?"
  * assumes 9 AM to 4 PM for them.
  *
- * File: {"checked": "Y-m-d", "resorts": {slug: {weekday: {open: "09:00", close: "16:00"},
- * weekend: {open, close} or null, season: {from, to} or null, source, note}}}
+ * File: {"checked": "Y-m-d", "resorts": {slug: {weekday: {open: "09:00", close: "16:00"} or null,
+ * weekend: {open, close} or null, season: {from, to} or null, periods: [{from, to, weekday,
+ * weekend}] (dated hours: a holiday week, early or late season; these come first), source, note}}}
  */
 class LiftHours
 {
@@ -48,6 +49,13 @@ class LiftHours
             return null;
         }
         $ymd = $date->format('Y-m-d');
+        // Dated hours first (a holiday week, early or late season), then the regular ones.
+        foreach ($entry['periods'] ?? [] as $period) {
+            if (($period['from'] ?? '') <= $ymd && $ymd <= ($period['to'] ?? '')) {
+                $entry = $period + ['season' => null];
+                break;
+            }
+        }
         $season = $entry['season'] ?? null;
         if ($season && ((!empty($season['from']) && $ymd < $season['from']) || (!empty($season['to']) && $ymd > $season['to']))) {
             return null;
@@ -74,7 +82,7 @@ class LiftHours
      * What a resort page says: "8:30 AM to 4 PM" and, where weekends differ, "weekends 8 AM to
      * 4 PM"; the season and the source. Null without an entry.
      */
-    public static function summary(?array $entry): ?array
+    public static function summary(?array $entry, ?Carbon $today = null): ?array
     {
         if (!$entry) {
             return null;
@@ -84,14 +92,26 @@ class LiftHours
             $close = self::time($t['close'] ?? null);
             return $open && $close ? self::label($open) . ' to ' . self::label($close) : null;
         };
-        $weekday = $span($entry['weekday'] ?? []);
-        if (!$weekday) {
+        $hours = function (array $e) use ($span) {
+            $weekday = $span($e['weekday'] ?? []);
+            $weekend = !empty($e['weekend']) ? $span($e['weekend']) : null;
+            if (!$weekday) {
+                return $weekend ? "{$weekend} weekends" : null;
+            }
+            return $weekend && $weekend !== $weekday ? "{$weekday} weekdays, {$weekend} weekends" : $weekday;
+        };
+        // The dated hours that apply now or come next (past ones are left out).
+        $ymd = ($today ?? Carbon::now())->format('Y-m-d');
+        $period = collect($entry['periods'] ?? [])->filter(fn ($p) => ($p['to'] ?? '') >= $ymd && $hours($p))->sortBy('from')->first();
+        $periodText = $period ? $hours($period) . ', ' . self::seasonText(['from' => $period['from'], 'to' => $period['to']]) : null;
+        $regular = $hours($entry);
+        if (!$regular && !$periodText) {
             return null;
         }
-        $weekend = !empty($entry['weekend']) ? $span($entry['weekend']) : null;
         return [
-            'text' => $weekend && $weekend !== $weekday ? "{$weekday} weekdays, {$weekend} weekends" : $weekday,
-            'season' => self::seasonText($entry['season'] ?? null),
+            'text' => $regular ?? $periodText,
+            'season' => $regular ? self::seasonText($entry['season'] ?? null) : null,
+            'period' => $regular ? $periodText : null,
             'source' => $entry['source'] ?? null,
         ];
     }

@@ -6,11 +6,13 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Holidays;
 use AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus;
 
 require_once __DIR__ . '/../../classes/Units.php';
 require_once __DIR__ . '/../../classes/Holidays.php';
 require_once __DIR__ . '/../../classes/NightSkiing.php';
 require_once __DIR__ . '/../../classes/LiftHours.php';
+require_once __DIR__ . '/../../classes/SeasonStatus.php';
 require_once __DIR__ . '/../../classes/DayVerdict.php';
 
 /**
@@ -220,7 +222,16 @@ class DayVerdictRulesTest extends TestCase
         $this->assertSame(['open' => [8, 30], 'close' => [15, 30]], LiftHours::on($entry, Carbon::parse('2026-12-21')));
         $this->assertNull(LiftHours::on($entry, Carbon::parse('2027-04-20')));
         $this->assertNull(LiftHours::on(['weekday' => ['open' => '16:00', 'close' => '09:00']], Carbon::parse('2026-12-21')));
-        $this->assertSame(['text' => '8:30 AM to 3:30 PM weekdays, 8 AM to 4 PM weekends', 'season' => 'Nov 27 to Apr 11', 'source' => 'https://example.com'], LiftHours::summary($entry));
+        $this->assertSame(['text' => '8:30 AM to 3:30 PM weekdays, 8 AM to 4 PM weekends', 'season' => 'Nov 27 to Apr 11', 'period' => null, 'source' => 'https://example.com'], LiftHours::summary($entry, Carbon::parse('2026-12-21')));
+        // Dated hours: used on their dates, shown while current or to come.
+        $holiday = ['periods' => [['from' => '2026-12-26', 'to' => '2027-01-03', 'weekday' => ['open' => '08:30', 'close' => '16:00'], 'weekend' => null]], 'source' => 'https://example.com'];
+        $this->assertSame(['open' => [8, 30], 'close' => [16, 0]], LiftHours::on($holiday, Carbon::parse('2026-12-27')));
+        $this->assertNull(LiftHours::on($holiday, Carbon::parse('2027-01-10')));
+        $this->assertSame('8:30 AM to 4 PM, Dec 26 to Jan 3', LiftHours::summary($holiday, Carbon::parse('2026-12-26'))['text']);
+        $this->assertNull(LiftHours::summary($holiday, Carbon::parse('2027-01-10')));
+        $both = $entry + ['periods' => [['from' => '2026-12-26', 'to' => '2027-01-03', 'weekday' => ['open' => '08:00', 'close' => '16:30']]]];
+        $this->assertSame(['open' => [8, 0], 'close' => [16, 30]], LiftHours::on($both, Carbon::parse('2026-12-28')));
+        $this->assertSame('8 AM to 4:30 PM, Dec 26 to Jan 3', LiftHours::summary($both, Carbon::parse('2026-12-20'))['period']);
 
         // "Should I go?" uses them: Monday's strip runs 8 to 3 (8:30 counts from 8, 3:30 through 3), and
         // its night skiing starts when the lifts close.
@@ -240,6 +251,53 @@ class DayVerdictRulesTest extends TestCase
         $this->assertSame([9, 16], DayVerdict::liftWindow(['liftHours' => ['weekday' => ['open' => '16:00', 'close' => '21:00']]], Carbon::parse('2026-12-21')));
     }
 
+    public function testSeasonStatusFromTheFeedAndPlannedDates()
+    {
+        $day = Carbon::parse('2026-12-28');
+        $planned = ['opens' => '2027-01-09', 'closes' => '2027-03-28', 'source' => 'https://example.com/season'];
+        // Planned dates only.
+        $this->assertSame(['not-yet', 'planned', 'Not open yet: opens Jan 9 (planned)'], array_values(array_intersect_key(SeasonStatus::on(['planned' => $planned], $day), array_flip(['state', 'basis', 'text']))));
+        $this->assertSame('open', SeasonStatus::on(['planned' => $planned], Carbon::parse('2027-02-01'))['state']);
+        $this->assertSame(['closed', 'Closed for the season'], [SeasonStatus::on(['planned' => $planned], Carbon::parse('2027-04-02'))['state'], SeasonStatus::on(['planned' => $planned], Carbon::parse('2027-04-02'))['text']]);
+        $this->assertNull(SeasonStatus::on(['planned' => null, 'feed' => null], $day), 'No feed, no dates: we can\'t tell');
+        // The feed: running now beats a planned opening day still to come.
+        $running = ['today' => '2026-12-28', 'openedOn' => '2026-12-12', 'lastOpen' => '2026-12-28', 'allSeason' => false];
+        $this->assertSame(['open', 'feed'], array_values(array_intersect_key(SeasonStatus::on(['planned' => $planned, 'feed' => $running], $day), array_flip(['state', 'basis']))));
+        // Opened, closed a few days midweek: still in season. Every lift closed for the season: closed.
+        $this->assertSame('open', SeasonStatus::on(['feed' => ['today' => '2026-12-28', 'openedOn' => '2026-12-12', 'lastOpen' => '2026-12-24', 'allSeason' => false]], $day)['state']);
+        $this->assertSame('closed', SeasonStatus::on(['feed' => ['today' => '2027-04-05', 'openedOn' => '2026-12-12', 'lastOpen' => '2027-03-27', 'allSeason' => false]], Carbon::parse('2027-04-05'))['state']);
+        $this->assertSame('closed', SeasonStatus::on(['feed' => ['today' => '2027-03-02', 'openedOn' => '2026-12-12', 'lastOpen' => '2027-02-27', 'allSeason' => true]], Carbon::parse('2027-03-02'))['state']);
+        // Not opened yet this season: not yet, until the planned opening day.
+        $waiting = ['today' => '2026-12-28', 'openedOn' => null, 'lastOpen' => null, 'allSeason' => true];
+        $this->assertSame(['not-yet', 'Not open yet for the season'], [SeasonStatus::on(['feed' => $waiting], $day)['state'], SeasonStatus::on(['feed' => $waiting], $day)['text']]);
+        $this->assertSame('open', SeasonStatus::on(['feed' => $waiting, 'planned' => $planned], Carbon::parse('2027-01-10'))['state']);
+    }
+
+    public function testClosedDaysAreRatedClosed()
+    {
+        $season = ['planned' => ['opens' => '2026-12-21', 'closes' => null, 'source' => 'https://example.com/season']];
+        $v = DayVerdict::build($this->input($this->morning(), fn () => [], ['season' => $season]));
+        // Saturday and Sunday before the opening day: Closed, said once on top; Monday on: rated as usual.
+        $this->assertSame(['closed', 'closed', 'good'], array_column(array_slice($v['days'], 0, 3), 'rating'));
+        $this->assertSame([-1, 'Not open yet: opens Dec 21 (planned)'], [$v['days'][0]['score'], $v['days'][0]['reasons'][0]['f']]);
+        $this->assertSame([], $v['days'][0]['hours']);
+        $this->assertSame(['not-yet', 'https://example.com/season'], [$v['season']['state'], $v['season']['source']]);
+        // The best day skips closed ones.
+        $this->assertSame('2026-12-21', $v['summary']['date']);
+        // Open: no season line.
+        $this->assertNull(DayVerdict::build($this->input($this->morning(), fn () => []))['season']);
+    }
+
+    public function testTheSeasonsFileIsWellFormed()
+    {
+        SeasonStatus::use(null);
+        foreach (SeasonStatus::all()['resorts'] as $slug => $e) {
+            $this->assertMatchesRegularExpression('/^[a-z0-9-]+$/', $slug);
+            $this->assertStringStartsWith('http', $e['source'], $slug);
+            $this->assertTrue(!empty($e['opens']) || !empty($e['closes']), $slug);
+        }
+    }
+
     public function testTheLiftHoursFileIsWellFormed()
     {
         LiftHours::use(null);
@@ -247,7 +305,7 @@ class DayVerdictRulesTest extends TestCase
         foreach (LiftHours::all()['resorts'] as $slug => $e) {
             $this->assertMatchesRegularExpression('/^[a-z0-9-]+$/', $slug);
             $this->assertStringStartsWith('http', $e['source'], $slug);
-            $this->assertNotNull(LiftHours::summary($e), $slug);
+            $this->assertNotNull(LiftHours::summary($e, Carbon::parse('2026-12-26')), $slug);
         }
     }
 

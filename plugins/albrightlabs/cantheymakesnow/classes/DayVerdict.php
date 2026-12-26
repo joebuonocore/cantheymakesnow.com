@@ -54,9 +54,10 @@ class DayVerdict
     /** A typical lapse rate, for the summit's temperature when it has no forecast of its own. */
     const LAPSE_C_PER_KM = 6.5;
 
-    const RATINGS = ['powder' => 'Powder day', 'good' => 'Good', 'fair' => 'Fair', 'poor' => 'Poor'];
+    const RATINGS = ['powder' => 'Powder day', 'good' => 'Good', 'fair' => 'Fair', 'poor' => 'Poor', 'closed' => 'Closed'];
     /** For ranking days and resorts: higher is better. */
-    const SCORES = ['powder' => 3, 'good' => 2, 'fair' => 1, 'poor' => 0];
+    /** Closed (outside the resort's season) scores below Poor; lists leave those days out. */
+    const SCORES = ['powder' => 3, 'good' => 2, 'fair' => 1, 'poor' => 0, 'closed' => -1];
     const DAYS = 7;
 
     /**
@@ -72,7 +73,8 @@ class DayVerdict
      *  baseFt, summitFt: the resort's elevations; state: its state or province (holidays);
      *  night: NightSkiing::forSlug(); windLimit: its learned wind limit (mph, WindLimits) or null;
      *  trails: ['open', 'total'] from its feed (the most open today or yesterday), or null;
-     *  liftHours: LiftHours::forSlug() (its published lift hours), or null.
+     *  liftHours: LiftHours::forSlug() (its published lift hours), or null;
+     *  season: ['planned' => SeasonStatus::planned(), 'feed' => SeasonStatus::feedFacts()], or null.
      * Returns ['days' => [date, label, name, rating, ratingLabel, score, early, reasons],
      * 'today' => facts, 'notes' => outlook notes, 'summary' => best day] or null when
      * there's no forecast to go on.
@@ -96,6 +98,7 @@ class DayVerdict
             'windLimit' => $in['windLimit'] ?? null,
             'trails' => $in['trails'] ?? null,
             'liftHours' => $in['liftHours'] ?? null,
+            'season' => $in['season'] ?? null,
             'summitZone' => !empty($in['summit']),
         ];
 
@@ -131,6 +134,8 @@ class DayVerdict
         return [
             'days' => $days,
             'today' => self::today($in, $hours, $tz, $nowHour, $local, $summitGusts, self::liftWindow($ctx, $local)),
+            // Today, when the resort isn't open for the season (the band says so on top).
+            'season' => ($season = SeasonStatus::on($ctx['season'], $local->copy()->startOfDay())) && $season['state'] !== 'open' ? $season : null,
             'notes' => array_filter($notes),
             'summary' => self::summary($days),
         ];
@@ -148,7 +153,7 @@ class DayVerdict
                 $best = $day;
             }
         }
-        if (!$best || $best['score'] === 0) {
+        if (!$best || $best['score'] <= 0) {
             return null;
         }
         $when = in_array($best['name'], ['Today', 'Tomorrow'], true) ? strtolower($best['name']) : $best['name'];
@@ -275,6 +280,16 @@ class DayVerdict
         $lift = self::between($hours, self::at($date, $openHour, $tz), self::at($date, $closeHour, $tz));
         if (!$lift || max(array_keys($lift)) < $nowHour) {
             return null;
+        }
+        // Outside the resort's season: closed, whatever the weather.
+        $season = SeasonStatus::on($ctx['season'] ?? null, $date);
+        if ($season && $season['state'] !== 'open') {
+            return [
+                'rating' => 'closed', 'ratingLabel' => self::RATINGS['closed'], 'score' => self::SCORES['closed'],
+                'early' => self::newSnow($hours, $date, $tz, $nowHour, $snowUntil) === null,
+                'reasons' => [['kind' => 'season', 'f' => $season['text'], 'c' => $season['text']]],
+                'crowds' => null, 'gust' => null, 'hours' => [], 'night' => null,
+            ];
         }
         $poor = $fair = $good = $info = [];
         $powder = $cappedSnow = null;

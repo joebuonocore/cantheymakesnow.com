@@ -223,6 +223,7 @@ class SnowReport
                 'state' => $resort->state,
                 'night' => NightSkiing::forSlug($resort->slug),
                 'liftHours' => LiftHours::forSlug($resort->slug),
+                'season' => ['planned' => SeasonStatus::planned($resort->slug), 'feed' => SeasonStatus::feedFacts($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC'))],
                 'windLimit' => $resort->wind_limit_mph ? (int) $resort->wind_limit_mph : null,
                 'trails' => LiftAlerts::trailsLately($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')),
             ]);

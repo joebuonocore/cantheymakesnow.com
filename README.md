@@ -51,6 +51,7 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 - **Website widget** (`/embed`): a resort's forecast card for other sites (`embed.js`).
 - Share cards for every lookup (`/share.png`), °F/°C and the country switch (North America by default, the US, Canada or Japan).
 - **Japan:** 47 resorts in 11 prefectures (`updates/seeds/resorts-japan.json`, lodge and top-lift points from OpenSkiMap), forecast by Open-Meteo. Prefectures use our own two-letter codes (`Resort::PREFECTURE_NAMES`), never shown: `stateLabel` prints the prefecture's name. Japanese resorts rank only with Japan chosen in the switch (`data-cc="jp"`, `data-scope="jp"`); navigation to them (footer, directory, region links) always shows (`data-cc-nav`). Japanese holidays are in `Holidays`.
+- **Season status:** `SeasonStatus` decides whether a resort is open for the season (from its lift feed where it has one, else the planned days in `data/seasons.json`); days outside it are rated "Closed". A twice-monthly run keeps hours, night skiing and season dates current (`docs/resort-facts/`).
 - **Lift hours and night skiing** on every resort page's sidebar (`data/lift-hours.json` with `LiftHours`, `data/night-skiing.json` with `NightSkiing`), researched from the resorts' own sites; "Should I go?" rates each day over the resort's own lift hours.
 - `/features` (every feature in a sentence or two), `/how-it-works`, `/privacy`, and `/sitemap` (the readable version of `sitemap.xml`).
 

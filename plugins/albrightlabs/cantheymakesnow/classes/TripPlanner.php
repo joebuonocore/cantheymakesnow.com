@@ -90,7 +90,11 @@ class TripPlanner
                     continue;
                 }
             }
-            $open = array_values(array_filter($days, fn ($d) => empty($d['blackedOut'])));
+            // Days it's open for the season (and not blacked out); none: left out.
+            $open = array_values(array_filter($days, fn ($d) => empty($d['blackedOut']) && ($d['rating'] ?? null) !== 'closed'));
+            if (!$open) {
+                continue;
+            }
             $best = null;
             foreach ($open as $day) {
                 if (($day['snowIn'] >= 0.1 || $day['smHours'] > 0) && (!$best || [$day['snowIn'], $day['smHours']] > [$best['snowIn'], $best['smHours']])) {

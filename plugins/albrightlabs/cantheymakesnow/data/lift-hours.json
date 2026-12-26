@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "resorts": {
   "49-degrees-north": {
    "weekday": {
@@ -1210,6 +1210,24 @@
    },
    "source": "https://ishiuchi.or.jp/winter/ski/lift-course/",
    "note": "Regular lifts 8:30-17:00; north exit to Mar 28. Opening depends on snow."
+  },
+  "jack-frost": {
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Holiday week hours only so far; regular season hours to come."
   },
   "jackson-hole": {
    "weekday": {

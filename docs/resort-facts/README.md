@@ -1,0 +1,20 @@
+# Resort facts
+
+How the site keeps each resort's lift hours, night skiing and season dates current:
+
+- **The data:** `data/lift-hours.json` (with dated `periods`), `data/night-skiing.json` (with `none`: resorts that publish no night skiing) and `data/seasons.json` (planned opening and closing days), all in `plugins/albrightlabs/cantheymakesnow/`. Each entry has the source page it came from.
+- **The run:** twice a month in season (the 1st and 15th, October to April; January's first on the 5th), `~/albright-outreach/launchers/resort-facts.sh`, started by `~/Library/LaunchAgents/com.albrightlabs.resort-facts.plist`.
+  1. It builds a worklist from the site's own data (`php artisan ctms:resort-facts-worklist`): planned openings or closings in the next 30 days first, then resorts with no hours, then no season dates, then entries not checked in 60 days, up to 120 resorts.
+  2. A locked-down Claude run follows `RUN.md`, checking each resort's own site. It writes `proposed.json` and `report.md` in `docs/resort-facts/YYYY-MM-DD/` and changes nothing else.
+  3. The launcher checks the proposal (`apply.py` without `--write`, into `check.txt`), renders the report, opens it and sends a notification.
+- **Applying (only on Joe's OK):** `python3 -I docs/resort-facts/apply.py docs/resort-facts/YYYY-MM-DD --write` merges the valid entries into the data files and skips anything that fails a check. Then run the tests, look at the preview, commit the named files and push.
+- **Run it by hand:** `LIMIT=5 bash ~/albright-outreach/launchers/resort-facts.sh` (a small test), or with no LIMIT for a full run.
+
+## How the site uses the season dates
+
+`SeasonStatus` decides whether a resort is open for the season on a day:
+
+- **From its lift feed, where it has one (74 resorts):** lifts turning means open; every lift marked closed for the season, or no lifts for 7 days from March on after opening, means closed; no opening logged this season means not yet.
+- **Otherwise, from the planned days here.**
+
+Days outside the season are rated "Closed" in "Should I go?". The pass card, trip planner and Thursday email leave a resort out when it's closed on every day they cover.

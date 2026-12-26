@@ -288,6 +288,8 @@ class PassPages
             $r['days'] = array_slice($r['days'] ?? [], 0, $dayCount);
             return $r;
         }, $best['rows']);
+        // Closed for the season through the whole window: left out.
+        $rows = array_values(array_filter($rows, fn ($r) => !$r['days'] || array_filter($r['days'], fn ($d) => ($d['rating'] ?? null) !== 'closed')));
         usort($rows, fn ($a, $b) => [$b['snow'] ?? 0, $window === 168 ? $b['goodDays'] ?? 0 : 0, $b['smHours'] ?? 0, $a['name']]
             <=> [$a['snow'] ?? 0, $window === 168 ? $a['goodDays'] ?? 0 : 0, $a['smHours'] ?? 0, $b['name']]);
         $points = $best['points'] ?? [];
