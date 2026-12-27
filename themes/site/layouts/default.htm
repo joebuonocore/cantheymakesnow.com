@@ -11,12 +11,40 @@ description = "Default layout"
             // Analytics only on the live site, so local copies and test runs don't count as visits.
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
-            // Visitors in the EU/EEA, the UK and Switzerland get no analytics cookies: Google's consent
-            // mode, denied by default there, so Analytics only sends anonymous, cookieless counts.
-            // Everywhere else is unchanged. (Google decides the region from the visitor's IP address.)
+            // Privacy choices (docs/privacy.md). Visitors whose clock says Europe, or Ontario or Quebec
+            // (which share one), are asked first: Analytics isn't loaded until they choose Allow. Everyone
+            // else gets it unless they turn it off or their browser sends Global Privacy Control.
+            // The card is partials/privacy-choice.htm, driven by site.js.
+            var ctmsPrivacy = (function () {
+                var zone = '', choice = null;
+                try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+                try {
+                    // {v: 'yes'|'no', at: time chosen}: asked again after a year.
+                    var saved = JSON.parse(localStorage.getItem('ctms.analytics') || 'null');
+                    if (saved && (saved.v === 'yes' || saved.v === 'no') && Date.now() - saved.at < 365 * 864e5) {
+                        choice = saved.v;
+                    }
+                } catch (e) {}
+                var europe = /^(Europe|Arctic)\//.test(zone)
+                    || /^(Atlantic\/(Azores|Canary|Faeroe|Faroe|Madeira|Reykjavik)|Asia\/(Famagusta|Nicosia)|America\/(Cayenne|Guadeloupe|Marigot|Martinique|St_Barthelemy)|Indian\/(Mayotte|Reunion))$/.test(zone);
+                var quebec = /^(America\/(Toronto|Montreal|Blanc-Sablon)|Canada\/Eastern)$/.test(zone);
+                var signal = navigator.globalPrivacyControl === true;
+                return {
+                    europe: europe,
+                    choice: choice,
+                    on: false, // Analytics is running on this page
+                    ask: !choice && !signal && (europe || quebec),
+                    allowed: function () { return this.choice ? this.choice === 'yes' : !(signal || europe || quebec); }
+                };
+            })();
+            if (ctmsPrivacy.ask) {
+                document.documentElement.setAttribute('data-privacy-ask', '');
+            }
+            // A second safeguard for a clock set elsewhere: where Google places the visitor in the EU/EEA,
+            // the UK, Switzerland or Quebec, Analytics sets no cookies unless they chose Allow.
             gtag('consent', 'default', {
                 analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-                region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH']
+                region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH', 'CA-QC']
             });
             // A page's address without the place that was looked up.
             function publicUrl(href) {
@@ -35,14 +63,40 @@ description = "Default layout"
                     gaConfig.traffic_type = 'internal';
                 }
             } catch (e) {}
-            if (location.hostname === 'cantheymakesnow.com') {
-                var ga = document.createElement('script');
-                ga.async = true;
-                ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-2QX58NHYF6';
-                document.head.appendChild(ga);
-                gtag('js', new Date());
-                gtag('config', 'G-2QX58NHYF6', gaConfig);
-            }
+            // Start Analytics if it's allowed: now, or when the visitor chooses Allow (site.js).
+            ctmsPrivacy.start = function () {
+                if (this.on || !this.allowed()) {
+                    return;
+                }
+                this.on = true;
+                window['ga-disable-G-2QX58NHYF6'] = false;
+                if (this.choice === 'yes') {
+                    gtag('consent', 'update', { analytics_storage: 'granted' });
+                }
+                if (location.hostname === 'cantheymakesnow.com' && !this.loaded) {
+                    this.loaded = true;
+                    var ga = document.createElement('script');
+                    ga.async = true;
+                    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-2QX58NHYF6';
+                    document.head.appendChild(ga);
+                    gtag('js', new Date());
+                    gtag('config', 'G-2QX58NHYF6', gaConfig);
+                }
+            };
+            // Stop it, and remove its cookies.
+            ctmsPrivacy.stop = function () {
+                this.on = false;
+                window['ga-disable-G-2QX58NHYF6'] = true;
+                document.cookie.split('; ').forEach(function (cookie) {
+                    var name = cookie.split('=')[0];
+                    if (/^_ga(_|$)/.test(name)) {
+                        ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (domain) {
+                            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + domain;
+                        });
+                    }
+                });
+            };
+            ctmsPrivacy.allowed() ? ctmsPrivacy.start() : ctmsPrivacy.stop();
         </script>
         {% endif %}
         <script>
@@ -189,6 +243,9 @@ description = "Default layout"
         {% placeholder header %}
 
         {% partial 'site-header' %}
+
+        {# Not on the emailed links, which have no analytics to ask about. #}
+        {% if not this.param.action %}{% partial 'privacy-choice' %}{% endif %}
 
         {% page %}
 

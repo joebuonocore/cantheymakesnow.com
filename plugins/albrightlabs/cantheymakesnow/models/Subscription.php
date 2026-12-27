@@ -18,6 +18,9 @@ class Subscription extends Model
     const POWDER_THRESHOLDS = [3, 6, 12];
     const SNOWMAKING_TIERS = ['marginal', 'great'];
     const CONFIRM_LINK_DAYS = 7;
+
+    /** Days an unsubscribed address is kept, so "undo" on the manage page works; then it is deleted. */
+    const UNSUBSCRIBED_DAYS = 30;
     const RADII = [100, 200, 300];
     const MAX_AREAS = 3;
     /** Good-day alerts: the days of the week a subscriber can pick, Monday first. */
@@ -175,7 +178,9 @@ class Subscription extends Model
 
     /**
      * Sign-ups never confirmed, once their link has expired (plus a day), and subscribers left with
-     * no alerts and never unsubscribed: we don't keep addresses nobody confirmed. Returns the counts.
+     * no alerts and never unsubscribed: we don't keep addresses nobody confirmed. And everyone who
+     * unsubscribed over UNSUBSCRIBED_DAYS ago, with their alerts, unless they've just signed up again
+     * and still have a link to confirm. Returns the counts.
      */
     public static function prunePending(?\Carbon\Carbon $now = null): array
     {
@@ -183,7 +188,9 @@ class Subscription extends Model
         $subscriptions = static::whereNull('confirmed_at')->where('created_at', '<', $cutoff)->delete();
         $subscribers = Subscriber::whereNull('unsubscribed_at')->where('created_at', '<', $cutoff)
             ->whereDoesntHave('subscriptions')->delete();
-        return [$subscriptions, $subscribers];
+        $unsubscribed = Subscriber::where('unsubscribed_at', '<', ($now ?? \Carbon\Carbon::now())->copy()->subDays(self::UNSUBSCRIBED_DAYS))
+            ->whereDoesntHave('subscriptions', fn ($q) => $q->where('updated_at', '>=', $cutoff))->delete();
+        return [$subscriptions, $subscribers, $unsubscribed];
     }
 
     /** Good-day alerts: the picked days of the week, as GOOD_DAYS codes (none when off). */

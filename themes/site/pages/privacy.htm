@@ -7,12 +7,17 @@ meta_description = "What Can They Make Snow? stores about you, and how to remove
 ==
 {% set sections = [
     ['short', 'In short'],
+    ['choices', 'Your choices'],
     ['lookups', 'Lookups'],
     ['settings', 'Saved places and settings'],
     ['alerts', 'Email alerts'],
+    ['corrections', 'Corrections you send'],
     ['widget', 'Our widget on other sites'],
-    ['analytics', 'Analytics and maps'],
-    ['contact', 'Questions and deletion'],
+    ['analytics', 'Google Analytics and Google Maps'],
+    ['services', 'Who else gets data'],
+    ['keep', 'How long we keep it'],
+    ['rights', 'Your rights'],
+    ['contact', 'Who to ask'],
 ] %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
@@ -30,7 +35,21 @@ meta_description = "What Can They Make Snow? stores about you, and how to remove
                 <div class="prose how-body">
                     <section id="short">
                         <h2>In short</h2>
-                        <p>Can They Make Snow? is run by Albright Labs LLC. We keep as little as we can.</p>
+                        <p>Can They Make Snow? is run by Albright Labs LLC, in the United States. We keep as little as we can, show no ads and never sell your data. You don't need an account.</p>
+                        <p>Last updated December 27, 2026.</p>
+                    </section>
+
+                    <section id="choices">
+                        <h2>Your choices</h2>
+                        <p>You can turn Google Analytics on or off here at any time, for this browser. Off also removes its cookies.</p>
+                        <div class="privacy-switch">
+                            <div class="seg-toggle" role="group" aria-label="Google Analytics">
+                                <button type="button" data-privacy-choice="yes" aria-pressed="false">On</button>
+                                <button type="button" data-privacy-choice="no" aria-pressed="false">Off</button>
+                            </div>
+                            <span data-privacy-now aria-live="polite" hidden></span>
+                        </div>
+                        <p>If your browser's clock is set to Europe, Ontario or Quebec, we ask first, and Analytics stays off until you allow it. (Ontario is included because it shares a clock with Quebec.) Elsewhere it's on unless you turn it off, or your browser sends the Global Privacy Control signal. We remember your answer for a year.</p>
                     </section>
 
                     <section id="lookups">
@@ -46,7 +65,12 @@ meta_description = "What Can They Make Snow? stores about you, and how to remove
 
                     <section id="alerts">
                         <h2>Email alerts</h2>
-                        <p>If you sign up for alerts we store your email address, the resorts and alert types you chose, your units, and when we last emailed you. For powder alerts near you, we also store the place you picked (or your location, if you share it) rounded to about a mile, with the nearest town's name. Emails are sent through <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>. We never sell or share your address, and we only email you after you confirm. Every email has a link to change or stop alerts; unsubscribing stops all emails right away. To have your address deleted entirely, email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
+                        <p>If you sign up for alerts we store your email address, the resorts and alert types you chose, your units, and when we last emailed you. For powder alerts near you, we also store the place you picked (or your location, if you share it) rounded to about a mile, with the nearest town's name. Emails are sent through <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">Brevo {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>. We never sell or share your address, and we only email you after you confirm. Every email has a link to change or stop alerts; unsubscribing stops all emails right away, and we delete your address and alerts 30 days later. To have them deleted sooner, email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>. A sign-up you never confirm is deleted after about a week.</p>
+                    </section>
+
+                    <section id="corrections">
+                        <h2>Corrections you send</h2>
+                        <p>If you tell us something on a resort's page is wrong, we store your message, your email address if you give one (only so we can reply), and a scrambled form of your IP address that stops one person flooding the form.</p>
                     </section>
 
                     <section id="widget">
@@ -55,13 +79,45 @@ meta_description = "What Can They Make Snow? stores about you, and how to remove
                     </section>
 
                     <section id="analytics">
-                        <h2>Analytics and maps</h2>
-                        <p>We use Google Analytics to count visits. It sets cookies (named <code>_ga</code>) to tell one visit from another, except for visitors in the EU, the UK and Switzerland: there it sets none and sends only anonymous counts. It gets page titles, which can name the town or resort you checked, but not your location or what you typed, and it doesn't run on the private links in our emails. We use Google Maps for the map and place search; Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> applies to those. Forecasts come from NOAA's National Weather Service.</p>
+                        <h2>Google Analytics and Google Maps</h2>
+                        <p><strong>Google Analytics</strong> counts visits and shows us which pages people use. It sets cookies (named <code>_ga</code>, lasting up to two years) to tell one visit from another. It gets page titles, which can name the town or resort you checked, what you use on the page, and what your browser sends to any site, such as your IP address and screen size. It doesn't get your location or what you typed, and it doesn't run on the private links in our emails.</p>
+                        <p><strong>Google Maps</strong> draws the map and suggests places as you type in the search box, so Google gets your IP address and what you type there. When you look up a place, our server also asks Google where it is, without saying who asked. If your browser's clock is set to Europe, the map waits until you choose "Show the map", and place suggestions load only when you type.</p>
+                        <p>Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy {% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> applies to both.</p>
+                    </section>
+
+                    <section id="services">
+                        <h2>Who else gets data</h2>
+                        <ul>
+                            <li><strong>Google</strong> (Analytics and Maps, United States and other countries): as above.</li>
+                            <li><strong>Brevo</strong> (France): your email address and the emails we send you, if you sign up for alerts.</li>
+                            <li><strong>DigitalOcean</strong> (New York): hosts our server, where everything we store is kept.</li>
+                            <li><strong>jsDelivr</strong>: serves one of the site's style files, so it gets your IP address when that file loads.</li>
+                            <li><strong>NOAA, Open-Meteo and MET Norway</strong>: map coordinates only, sent by our server. Nothing about you.</li>
+                        </ul>
+                        <p>So if you're outside the United States, your data is handled in the United States.</p>
+                    </section>
+
+                    <section id="keep">
+                        <h2>How long we keep it</h2>
+                        <ul>
+                            <li><strong>Alerts:</strong> until you unsubscribe, then 30 days.</li>
+                            <li><strong>Corrections:</strong> until you ask us to delete yours.</li>
+                            <li><strong>Our web server's logs</strong> (IP address, page address, browser): about two months.</li>
+                            <li><strong>Google Analytics:</strong> 2 months for what happened on a visit, 14 months after the last visit for the visitor number in its cookie.</li>
+                            <li><strong>Our own cookie:</strong> two hours. <strong>Settings in your browser:</strong> until you clear them.</li>
+                        </ul>
+                    </section>
+
+                    <section id="rights">
+                        <h2>Your rights</h2>
+                        <p>Wherever you live, you can ask us what we hold about you, have it corrected or deleted, get a copy, or object to how we use it. Email us and we'll answer within 30 days, free. We may ask you to write from the address you signed up with, so we don't hand your data to someone else.</p>
+                        <p>We rely on your permission for alerts, and for Analytics where we ask first. You can take it back at any time, with the links in our emails or the switch above. For the rest (running the site, keeping it secure and counting visits) we rely on our interest in having a site that works.</p>
+                        <p>If we don't sort it out, you can complain to the privacy regulator where you live, such as Quebec's Commission d'accès à l'information, the UK's Information Commissioner's Office or your country's data protection authority in the EU.</p>
                     </section>
 
                     <section id="contact">
-                        <h2>Questions and deletion</h2>
-                        <p>Questions about your data, or want your email address deleted? Email <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
+                        <h2>Who to ask</h2>
+                        <p>The person in charge of privacy here is the owner of Albright Labs LLC: <a href="mailto:support@albrightlabs.com">support@albrightlabs.com</a>.</p>
                         <p class="privacy-back"><a href="{{ 'home'|page }}" class="btn btn-primary">Back to the snow check</a></p>
                     </section>
                 </div>

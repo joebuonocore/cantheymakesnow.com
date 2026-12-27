@@ -37,6 +37,8 @@ description = "Site footer on every page: about, forecast pages, tools and info,
                 <li><a href="{{ 'lost-ski-areas'|page({}, false) }}">Lost ski areas</a></li>
                 <li><a href="{{ 'how-it-works'|page({}, false) }}">How it works</a></li>
                 <li><a href="{{ 'privacy'|page({}, false) }}">Privacy</a></li>
+                {# Opens the card (site.js); a plain link where there's none, as on the emailed links. #}
+                <li><a href="{{ 'privacy'|page({}, false) }}#choices" data-privacy-open>Privacy choices</a></li>
                 <li><a href="{{ 'sitemap'|page({}, false) }}">Sitemap</a></li>
                 <li><a href="https://albrightlabs.com/contact" target="_blank" rel="noopener">Contact {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a></li>
             </ul>

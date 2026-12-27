@@ -695,8 +695,50 @@ class SiteTest extends PluginTestCase
     {
         $token = $this->subscriber(['confirmed_at' => now()])->token;
         $this->get("/alerts/manage/{$token}")->assertStatus(200)
-            ->assertDontSee('googletagmanager')->assertSee('content="strict-origin"', false);
-        $this->get('/alerts')->assertSee('googletagmanager')->assertSee('content="strict-origin"', false);
+            ->assertDontSee('googletagmanager')->assertSee('content="strict-origin"', false)
+            // No analytics, so no question about it either.
+            ->assertDontSee('data-privacy-card', false);
+        $this->get('/alerts')->assertSee('googletagmanager')->assertSee('content="strict-origin"', false)
+            ->assertSee('data-privacy-card', false)->assertSee('data-privacy-open', false);
+    }
+
+    public function testPrivacyChoicesAreOnEveryPageAndExplained()
+    {
+        $home = $this->get('/')->assertStatus(200)->getContent();
+        // Google's own region list, as a second safeguard: Europe and Quebec.
+        $this->assertMatchesRegularExpression("/analytics_storage: 'denied'.*region: \\[[^\\]]*'FR'[^\\]]*'GB'[^\\]]*'CA-QC'\\]/s", $home);
+        // Two equal answers, neither chosen for the visitor.
+        $this->assertSame(1, preg_match('/<section class="privacy-card".*?<\/section>/s', $home, $card));
+        preg_match_all('/<button type="button" class="([^"]+)" data-privacy-choice="(\w+)"/', $card[0], $buttons);
+        $this->assertSame([['no', 'yes'], 1], [$buttons[2], count(array_unique($buttons[1]))]);
+
+        $page = $this->get('/privacy')->assertStatus(200)->getContent();
+        foreach (['choices', 'corrections', 'analytics', 'services', 'keep', 'rights', 'contact'] as $id) {
+            $this->assertStringContainsString("<section id=\"{$id}\">", $page);
+            $this->assertStringContainsString("href=\"#{$id}\"", $page);
+        }
+        $this->assertStringContainsString('class="privacy-switch"', $page);
+        $this->assertStringContainsString('30 days later', $page);
+        $this->assertSame(30, Subscription::UNSUBSCRIBED_DAYS, 'The page says 30 days');
+    }
+
+    public function testUnsubscribedAddressesAreDeletedAfterThirtyDays()
+    {
+        $kept = $this->subscriber(['email' => 'kept@example.test', 'confirmed_at' => now()->subYear(), 'unsubscribed_at' => now()->subDays(29)]);
+        $back = $this->subscriber(['email' => 'back@example.test', 'confirmed_at' => now()->subYear(), 'unsubscribed_at' => now()->subDays(31)]);
+        $gone = $this->subscriber(['email' => 'gone@example.test', 'confirmed_at' => now()->subYear(), 'unsubscribed_at' => now()->subDays(31)]);
+        $on = $this->subscriber(['email' => 'on@example.test', 'confirmed_at' => now()->subYear()]);
+        $peak = $this->resort('old-peak');
+        foreach ([$kept, $gone, $on] as $s) {
+            $this->subscribe($s, $peak, now()->subYear());
+        }
+        Subscription::query()->update(['updated_at' => now()->subMonths(2)]);
+        // Just signed up again, with a link still to confirm: stays.
+        $this->subscribe($back, $peak);
+
+        $this->assertSame([0, 0, 1], Subscription::prunePending());
+        $this->assertSame(['back@example.test', 'kept@example.test', 'on@example.test'], \AlbrightLabs\CanTheyMakeSnow\Models\Subscriber::orderBy('email')->pluck('email')->all());
+        $this->assertSame(0, Subscription::where('subscriber_id', $gone->id)->count(), 'Its alerts go too');
     }
 
     public function testTheFeaturesPageListsEveryFeatureWithAWorkingLink()

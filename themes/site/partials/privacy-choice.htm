@@ -1,0 +1,13 @@
+description = "The analytics question: a card at the bottom of the screen that doesn't block the page. Shown before paint to visitors we ask first (html[data-privacy-ask], set in the layout: Europe, Ontario and Quebec) and to anyone from 'Privacy choices' in the footer. Driven by initPrivacy in site.js."
+==
+<section class="privacy-card" aria-labelledby="privacyCardTitle" tabindex="-1" data-privacy-card>
+    <div class="privacy-card__text">
+        <h2 class="privacy-card__title" id="privacyCardTitle">Can we count your visit?</h2>
+        <p>Google Analytics sets cookies to tell us which pages people use. We show no ads and sell nothing. <a href="{{ 'privacy'|page({}, false) }}#analytics">What it gets</a></p>
+        <p class="privacy-card__now" data-privacy-now hidden></p>
+    </div>
+    <div class="privacy-card__actions">
+        <button type="button" class="btn btn-outline-secondary" data-privacy-choice="no">No thanks</button>
+        <button type="button" class="btn btn-outline-secondary" data-privacy-choice="yes">Allow</button>
+    </div>
+</section>

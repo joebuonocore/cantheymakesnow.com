@@ -10,9 +10,13 @@
 
     var CTMS = window.CTMS = window.CTMS || {};
 
+    // The visitor's analytics choice (see the layout); absent on the emailed links, which have none.
+    var privacy = window.ctmsPrivacy || null;
+
     // Google Analytics event (see the layout). Never pass a typed address or coordinates.
+    // Nothing is sent or kept for later while Analytics is off.
     function track(name, params) {
-        if (typeof window.gtag === 'function') {
+        if (privacy && privacy.on && typeof window.gtag === 'function') {
             window.gtag('event', name, params || {});
         }
     }
@@ -512,6 +516,34 @@
         return mapsPromise;
     }
     CTMS.loadMaps = loadMaps;
+
+    /**
+     * A map that would load by itself. In Europe it waits for a click (Google then gets the
+     * visitor's IP address), remembered in this browser; everywhere else it just starts.
+     */
+    function whenMapAllowed(el, start) {
+        if (!privacy || !privacy.europe || store.get('ctms.map', null) === 'yes') {
+            start();
+            return;
+        }
+        var ask = document.createElement('div');
+        ask.className = 'map-ask';
+        var text = document.createElement('p');
+        text.textContent = 'The map comes from Google, which gets your IP address when it loads.';
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-primary';
+        button.textContent = 'Show the map';
+        button.addEventListener('click', function () {
+            store.set('ctms.map', 'yes');
+            ask.remove();
+            start();
+        });
+        ask.appendChild(text);
+        ask.appendChild(button);
+        // The whole map card, over the map's own buttons too.
+        (el.closest('.screen__map') || el).appendChild(ask);
+    }
     CTMS.meta = meta;
 
     function readJson(id) {
@@ -710,7 +742,10 @@
         });
         input.addEventListener('focus', function () {
             loadResorts();
-            ensurePlaces();
+            // In Europe, Google's place search loads once they type, not before.
+            if (!privacy || !privacy.europe) {
+                ensurePlaces();
+            }
         });
         input.addEventListener('keydown', function (event) {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -1988,12 +2023,12 @@
             var observer = new IntersectionObserver(function (entries) {
                 if (entries.some(function (e) { return e.isIntersecting; })) {
                     observer.disconnect();
-                    afterPaint(start);
+                    whenMapAllowed(el, function () { afterPaint(start); });
                 }
             });
             observer.observe(el);
         } else {
-            afterPaint(start);
+            whenMapAllowed(el, function () { afterPaint(start); });
         }
 
         document.addEventListener('ctms:result', function (event) {
@@ -3833,6 +3868,9 @@
                 return;
             }
             observer.disconnect();
+            whenMapAllowed(el, draw);
+        });
+        function draw() {
             loadMaps()
                 .then(function (maps) { return Promise.all([maps.importLibrary('maps'), maps.importLibrary('marker')]); })
                 .then(function (libs) {
@@ -3887,8 +3925,66 @@
                     el.textContent = 'The map is unavailable right now.';
                     console.info(e.message);
                 });
-        });
+        }
         observer.observe(el);
+    }
+
+    // The analytics choice: the card (partials/privacy-choice.htm), "Privacy choices" in the footer
+    // and the same two buttons on /privacy. The rules and the start and stop are in the layout.
+    function initPrivacy() {
+        var card = document.querySelector('[data-privacy-card]');
+        if (!privacy || !card) {
+            return;
+        }
+        var root = document.documentElement;
+        var opener = null;
+        function sync() {
+            var on = privacy.allowed();
+            var set = privacy.choice || !privacy.ask;
+            document.querySelectorAll('[data-privacy-choice]').forEach(function (button) {
+                button.setAttribute('aria-pressed', set && (button.getAttribute('data-privacy-choice') === 'yes') === on ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-privacy-now]').forEach(function (line) {
+                line.textContent = 'Analytics is ' + (on ? 'on' : 'off') + ' in this browser now.';
+                line.hidden = false;
+            });
+        }
+        function close() {
+            root.removeAttribute('data-privacy-ask');
+            if (opener) {
+                opener.focus();
+                opener = null;
+            }
+        }
+        document.addEventListener('click', function (event) {
+            var target = event.target.closest ? event.target : null;
+            var open = target && target.closest('[data-privacy-open]');
+            var choice = target && target.closest('[data-privacy-choice]');
+            if (open) {
+                event.preventDefault();
+                opener = open;
+                sync();
+                root.setAttribute('data-privacy-ask', '');
+                card.focus();
+            } else if (choice) {
+                privacy.choice = choice.getAttribute('data-privacy-choice');
+                privacy.ask = false;
+                store.set('ctms.analytics', { v: privacy.choice, at: Date.now() });
+                privacy.choice === 'yes' ? privacy.start() : privacy.stop();
+                sync();
+                close();
+            }
+        });
+        document.addEventListener('keydown', function (event) {
+            // Escape closes it only when they opened it: a first question stays until it's answered.
+            if (event.key === 'Escape' && opener) {
+                close();
+            }
+        });
+        if (document.querySelector('.privacy-switch')) {
+            sync();
+            card.querySelector('[data-privacy-now]').hidden = privacy.ask;
+        }
     }
 
     function initCorrections() {
@@ -4467,6 +4563,7 @@
         initPassTools();
         initPassFinder();
         initStripTips();
+        initPrivacy();
         initCorrections();
         initLostMap();
         initSnowBoard();

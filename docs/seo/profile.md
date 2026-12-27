@@ -59,6 +59,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 ## Known exclusions
 
+- **Ontario, Quebec and Europe count low from the day the privacy card shipped (built 2026-12-27; see `docs/privacy.md` for the reasons).** Visitors there are in GA4 only if they choose Allow, and visitors anywhere who turn it off or send Global Privacy Control aren't in it at all. For Canada, trust Search Console clicks over GA4 users.
 - GA4 visits from Singapore, China and Vietnam (bots; 93, 42 and 27 users in the 28 days to 2026-12-13). On 2026-12-21 the bots showed as Beijing on Windows (32 users, 0 seconds, 6% engagement).
 - **Not bots: Ashburn, Newark and Alexandria on iOS.** They're real iPhone users whose traffic Apple's iCloud Private Relay routes through data-centre cities. Ashburn had 70 users on Dec 14–20, 62 of them on iOS, with 61% engagement and a 39% key-event rate. Keep them in every count.
 - Joe is near Lehighton, PA and checks Pocono resorts (Camelback, Blue Mountain, Jack Frost, Shawnee) himself; GA4 filters his devices, Search Console can't. Treat single-digit click changes on those pages with care.

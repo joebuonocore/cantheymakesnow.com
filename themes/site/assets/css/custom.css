@@ -2597,3 +2597,27 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .lift-types__more { padding: 0; border: 0; background: none; font: inherit; color: var(--brand); cursor: pointer; white-space: nowrap; }
 .lift-types__more:hover { text-decoration: underline; }
 .lift-icon .lift-icon__seats { stroke-width: 1; opacity: 0.6; }
+
+/* --- Privacy choices: the analytics question (partials/privacy-choice.htm) and the switch on /privacy.
+   Over the page's edge, never blocking it; above the header's layer so nothing covers the buttons. --- */
+.privacy-card { display: none; position: fixed; z-index: 1055; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(44rem, calc(100vw - 1.5rem)); padding: 1rem 1.25rem; align-items: center; gap: 0.9rem 1.5rem; background: var(--surface-raised); border: 1px solid var(--chart-grid); border-radius: var(--radius); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28); }
+:root[data-privacy-ask] .privacy-card { display: flex; }
+.privacy-card:focus { outline: none; }
+.privacy-card__text { flex: 1 1 auto; min-width: 0; }
+.privacy-card__title { margin: 0 0 0.2rem; font-size: 1rem; font-weight: 600; }
+.privacy-card p { margin: 0; font-size: 0.875rem; line-height: 1.45; text-wrap: pretty; }
+.privacy-card p.privacy-card__now { margin-top: 0.35rem; color: var(--text-muted); }
+/* The same button twice: neither answer is the easy one. */
+.privacy-card__actions { display: flex; flex: 0 0 auto; gap: 0.6rem; }
+.privacy-card__actions .btn { --bs-btn-bg: var(--surface); --bs-btn-border-color: var(--chart-grid); min-width: 6.75rem; min-height: 2.75rem; font-weight: 600; }
+.privacy-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin: 0 0 1rem; }
+.privacy-switch .seg-toggle button { min-width: 3.5rem; min-height: 2.25rem; }
+.privacy-switch [data-privacy-now] { color: var(--text-muted); font-size: 0.9rem; }
+@media (max-width: 575.98px) {
+    .privacy-card { flex-direction: column; align-items: stretch; padding: 0.9rem 1rem 1rem; }
+    .privacy-card__actions .btn { flex: 1 1 0; }
+}
+/* In Europe the map waits for a click: the question fills the map's box, over its buttons. */
+.map-ask { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; padding: 1.25rem; background: var(--surface-raised); text-align: center; }
+.lost-map { position: relative; }
+.map-ask p { margin: 0; font-size: 0.9rem; text-wrap: balance; }

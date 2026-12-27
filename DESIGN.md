@@ -80,6 +80,9 @@ The site is a tool (Operate mode): people come to answer a question ("can they m
 | Notice | tinted background, no side stripe | e.g. the alerts notice |
 | Map legend | `.map-key` | Tier swatches with words; the snow mode uses `--snow-*` |
 
+### Privacy card
+`.privacy-card` (`partials/privacy-choice.htm`): one question at the bottom edge, `--surface-raised` with a border and shadow, never a full-width bar or an overlay that blocks the page. Its two answers are the same button at the same size: don't make Allow blue. It shows before paint from `html[data-privacy-ask]`. `.map-ask` fills a map's box with one line and one button where the map waits for a click.
+
 ### Same layout on every resort
 
 A section never changes shape because one resort has less data:
