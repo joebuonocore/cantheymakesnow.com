@@ -2476,26 +2476,35 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .my-resorts__head { margin-bottom: 0.6rem; }
 .resort-sort { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
 .resort-sort .form-select { width: auto; padding-top: 0.2rem; padding-bottom: 0.2rem; font-size: 0.85rem; }
-.my-home__list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; column-gap: 1rem; list-style: none; margin: 0 0 0.75rem; padding: 0; }
+/* Columns shared by every row (subgrid): the name; the three days' bars; the first day's
+   reason; the answer now; the 48-hour snow. */
+.my-home__list { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.6fr) auto auto; column-gap: 1rem; list-style: none; margin: 0 0 0.75rem; padding: 0; }
 .my-home__row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 0.4rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--chart-grid); font-size: 0.9rem; }
 .my-home__row:last-child { border-bottom: 0; }
 .my-home__name a { font-weight: 600; }
-/* Three equal day pills, then the first day's reason, so each column lines up row to row. */
-.my-home__verdict { display: grid; grid-template-columns: repeat(3, 5.4rem) minmax(0, 1fr); align-items: center; gap: 0.3rem 0.35rem; min-width: 0; }
-.my-home__verdict .verdict-pill--sm { justify-self: stretch; text-align: center; }
-.my-home__verdict .my-home__why { grid-column: 4; margin-left: 0.3rem; }
-.my-home__verdict .my-home__why--only { grid-column: 1 / -1; margin-left: 0; }
-/* Narrower screens: the reason goes under the pills, so it isn't squeezed beside them. */
+.my-home__verdict { grid-column: 2 / 4; display: grid; grid-template-columns: subgrid; align-items: center; row-gap: 0.35rem; min-width: 0; }
+/* The days as the pass card draws them: a cell a day, the bar's height and colour the rating,
+   the day under it. */
+.my-home__strip { display: grid; grid-template-columns: repeat(3, 2.6rem); gap: 3px; margin: 0; padding: 0; list-style: none; }
+.my-home__strip li { display: grid; grid-template-rows: 1.7rem auto; row-gap: 0.2rem; padding: 0.3rem 0.3rem 0.25rem; border-radius: 6px; background: var(--tile); text-align: center; }
+.my-home__strip .rating-bar { align-self: end; }
+.my-home__wd { font-size: 0.68rem; line-height: 1.2; color: var(--text-muted); }
+.my-home__verdict .my-home__why { grid-column: 2; }
+.my-home__verdict .my-home__why--only { grid-column: 1 / -1; }
+.my-home__key { margin: 0 0 0.6rem; }
+/* Narrower screens: the reason goes under the days, so it isn't squeezed beside them. */
 @media (max-width: 1199.98px) {
-    .my-home__verdict .my-home__why { grid-column: 1 / -1; margin-left: 0; }
+    .my-home__verdict .my-home__why { grid-column: 1 / -1; }
 }
 .my-home__why { color: var(--text-muted); font-size: 0.85rem; text-wrap: pretty; }
 .my-home__day { color: var(--bs-body-color); }
-.my-home__facts { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.my-home__facts { grid-column: 4 / 6; display: grid; grid-template-columns: subgrid; column-gap: 0.6rem; align-items: baseline; font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.my-home__facts .state-table__answer { justify-self: start; }
+.my-home__snow { justify-self: end; text-align: right; }
 @media (max-width: 640px) {
     .my-home__list { grid-template-columns: minmax(0, 1fr) auto; }
-    .my-home__verdict { grid-column: 1 / -1; grid-row: 2; }
-    .my-home__verdict .my-home__why { grid-column: 1 / -1; margin-left: 0; }
+    .my-home__verdict { grid-column: 1 / -1; grid-row: 2; grid-template-columns: max-content minmax(0, 1fr); column-gap: 0.75rem; }
+    .my-home__facts { grid-column: 2; display: flex; gap: 0.5rem; }
 }
 /* Good-day alerts: the tick box, then the days of the week as small toggles (Sat and Sun picked by default). */
 .alerts-good { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }

@@ -2549,12 +2549,20 @@
 
                 var verdict = el('span', 'my-home__verdict');
                 if (d.verdict) {
-                    // The next three days ("Sat Good"), then the first day's reason.
-                    (d.verdict.days || [{ short: '', rating: d.verdict.rating, ratingLabel: d.verdict.ratingLabel }]).slice(0, 3).forEach(function (day) {
-                        var pill = el('span', 'verdict-pill verdict-pill--sm', (day.short ? day.short + ' ' : '') + (day.rating === 'powder' ? 'Powder' : day.ratingLabel));
-                        pill.setAttribute('data-rating', day.rating);
-                        verdict.appendChild(pill);
+                    // The next three days as the pass card's bars (taller for a better day, in the
+                    // rating's colour, the day under each), then the first day's reason.
+                    var strip = el('ol', 'my-home__strip');
+                    strip.setAttribute('aria-label', 'Day ratings');
+                    (d.verdict.days || [{ short: d.verdict.name || '', rating: d.verdict.rating, ratingLabel: d.verdict.ratingLabel }]).slice(0, 3).forEach(function (day) {
+                        var label = day.rating === 'powder' ? 'Powder' : day.ratingLabel;
+                        var cell = el('li');
+                        cell.title = (day.short ? day.short + ': ' : '') + label + (day.early ? ' (early look)' : '');
+                        cell.appendChild(ratingBar(day.rating, day.early));
+                        cell.appendChild(el('span', 'my-home__wd', day.short || ''));
+                        cell.appendChild(el('span', 'visually-hidden', ' ' + label));
+                        strip.appendChild(cell);
                     });
+                    verdict.appendChild(strip);
                     var why = el('span', 'my-home__why');
                     why.appendChild(el('span', 'my-home__day', d.verdict.name + ': '));
                     if (d.verdict.reason) {
@@ -2566,18 +2574,20 @@
                 }
                 li.appendChild(verdict);
 
+                // The answer and the 48-hour snow as two columns, so both line up down the list.
                 var facts = el('span', 'my-home__facts');
+                var snow = el('span', 'my-home__snow');
                 if (d.fresh) {
                     var answer = el('strong', 'state-table__answer', d.answer.toUpperCase());
                     answer.setAttribute('data-answer', d.answer);
                     answer.title = d.answer === 'yes' ? 'Cold enough to make snow now' : 'Too warm to make snow now';
                     facts.appendChild(answer);
                     if (d.snow48) {
-                        facts.appendChild(document.createTextNode(' · '));
-                        facts.appendChild(both(d.snow48));
-                        facts.appendChild(document.createTextNode(' in 48 h'));
+                        snow.appendChild(both(d.snow48));
+                        snow.appendChild(document.createTextNode(' in 48 h'));
                     }
                 }
+                facts.appendChild(snow);
                 li.appendChild(facts);
                 list.appendChild(li);
             });

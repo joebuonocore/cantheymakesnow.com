@@ -10,6 +10,12 @@ description = "Home page sections: the resorts with the most new snow and snowma
     <section class="list-card my-home" aria-labelledby="myHomeTitle" data-my-home hidden>
         <h2 class="section-title" id="myHomeTitle">Your resorts <span>should you go?</span></h2>
         <ol class="my-home__list" data-my-home-list aria-live="polite"></ol>
+        {# The key to the day bars, as under the pass card. #}
+        <ul class="rating-key my-home__key" aria-label="Key to the day bars">
+            {% for k in [{r: 'powder', l: 'Powder'}, {r: 'good', l: 'Good'}, {r: 'fair', l: 'Fair'}, {r: 'poor', l: 'Poor'}, {r: 'closed', l: 'Closed'}] %}
+                <li><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ k.r }}"></span></span>{{ k.l }}</li>
+            {% endfor %}
+        </ul>
         <p class="home__more"><a href="/my-resorts">All your saved resorts →</a></p>
     </section>
     {% partial 'pass-best' %}
