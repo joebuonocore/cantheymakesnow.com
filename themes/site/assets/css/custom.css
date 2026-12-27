@@ -282,6 +282,11 @@ body.screen-root { display: flex; flex-direction: column; }
 .site-header__menu[aria-expanded="true"] .site-header__menu-mid { opacity: 0; }
 .site-header__menu[aria-expanded="true"] .site-header__menu-bot { transform: rotate(-45deg) translateY(-5px); }
 @media (hover: hover) { .site-header__menu:hover { background: var(--chart-grid); } }
+/* Seven links, five countries and °F/°C: a little tighter here, or °C runs off the edge. */
+@media (min-width: 1240px) and (max-width: 1339.98px) {
+    .site-header__inner { gap: 1rem; }
+    .site-header__nav a { padding-inline: 0.45rem; }
+}
 @media (prefers-reduced-motion: reduce) { .site-header__menu path { transition: none; } }
 /* Small laptops and landscape tablets: all seven links, the country switch and the units
    toggle fit on one line. Below 1150px the name gives way to the logo (it keeps its name
@@ -2597,6 +2602,11 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .lift-types__more { padding: 0; border: 0; background: none; font: inherit; color: var(--brand); cursor: pointer; white-space: nowrap; }
 .lift-types__more:hover { text-decoration: underline; }
 .lift-icon .lift-icon__seats { stroke-width: 1; opacity: 0.6; }
+
+/* The smallest phones: five country choices beside their label, without widening the page. */
+@media (max-width: 374.98px) {
+    .country-filter .country-toggle button { padding-inline: 0.4rem; font-size: 0.82rem; }
+}
 
 /* --- Privacy choices: the analytics question (partials/privacy-choice.htm) and the switch on /privacy.
    Over the page's edge, never blocking it; above the header's layer so nothing covers the buttons. --- */
