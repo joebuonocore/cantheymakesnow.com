@@ -13,9 +13,10 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
     <section class="screen__content page-width">
         <div class="wide-page trip-page">
             <h1 class="page-title">Ski and snowboard trip planner</h1>
-            <p class="prose">Pick the days you can ski or ride and where you're coming from. We'll rank the resorts in range by how good your days look (Powder, Good, Fair or Poor), then by new snow and hours cold enough to make snow, from NOAA's forecast for the week ahead.</p>
+            <p class="prose">Pick the days you can ski or ride and where you're coming from. We'll rank the resorts in range by how good your days look (Powder, Good, Fair or Poor), then by new snow and hours cold enough to make snow, from NOAA's forecast for the week ahead (Open-Meteo's outside the US).</p>
 
-            <form class="trip-form" id="tripForm" method="get" action="{{ 'trip-planner'|page }}">
+            {# data-own-days: no place picked, so site.js starts the days from the visitor's own today. #}
+            <form class="trip-form" id="tripForm" method="get" action="{{ 'trip-planner'|page }}"{{ plan.area ? '' : ' data-own-days' }}>
                 <fieldset class="trip-form__where">
                     <legend>Where</legend>
                     <div class="trip-form__row">
@@ -39,7 +40,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                         <label>A whole state
                             <select name="state" class="form-select">
                                 <option value="">Any</option>
-                                {% for country in [{code: 'US', name: 'United States'}, {code: 'CA', name: 'Canada'}, {code: 'JP', name: 'Japan'}] %}
+                                {% for country in [{code: 'US', name: 'United States'}, {code: 'CA', name: 'Canada'}, {code: 'JP', name: 'Japan'}, {code: 'AU', name: 'Australia'}, {code: 'NZ', name: 'New Zealand'}] %}
                                     <optgroup label="{{ country.name }}">
                                         {% for g in plan.states|filter(g => g.country == country.code) %}<option value="{{ g.code }}"{{ q.state == g.code ? ' selected' }}>{{ g.name }}</option>{% endfor %}
                                     </optgroup>
@@ -106,7 +107,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                     {% if plan.blackedOut|length %}
                         <p class="trip-results__blacked">{{ plan.blackedOut|length }} more {{ plan.blackedOut|length == 1 ? 'resort' : 'resorts' }} on your {{ plan.passLabel }} {{ plan.blackedOut|length == 1 ? 'is' : 'are' }} blacked out on all of these days{{ plan.passes|length > 1 ? ' on every pass you have' }}: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
                     {% endif %}
-                    <p class="snow-board__meta">Ranked by how good your days look ("Should I go?": Powder, Good, Fair or Poor, from new snow, snowmaking, rain, wind and ice), then by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. Ratings after the third day are an early look. From NOAA's forecast, which gets less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –.{% if q.hours %} Drive times assume no traffic or snow, from OpenStreetMap road data.{% endif %}</p>
+                    <p class="snow-board__meta">Ranked by how good your days look ("Should I go?": Powder, Good, Fair or Poor, from new snow, snowmaking, rain, wind and ice), then by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. Ratings after the third day are an early look. From NOAA's forecast in the US and Open-Meteo's everywhere else, which get less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –.{% if q.hours %} Drive times assume no traffic or snow, from OpenStreetMap road data.{% endif %}</p>
                     </div>
                     </div>
                 {% elseif plan.closed|length %}

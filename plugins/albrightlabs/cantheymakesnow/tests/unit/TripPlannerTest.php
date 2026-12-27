@@ -85,7 +85,49 @@ class TripPlannerTest extends TestCase
         $this->assertSame(['Stratton'], array_column($blackedOut, 'name'));
     }
 
-    public function testDaysStartTodayInEasternTime()
+    public function testAClosedResortStaysClosedOnceTodayIsOver()
+    {
+        // In the evening the ratings start tomorrow: closed then means closed today too, an open one keeps no rating.
+        $closed = $this->resort('Coronet', 'OT', -44.92, 168.73, [0, 0, 0], [0, 0, 0]);
+        $closed['verdict'] = [['date' => '2026-12-11', 'rating' => 'closed', 'score' => null], ['date' => '2026-12-12', 'rating' => 'closed', 'score' => null]];
+        $open = $this->resort('Open', 'OT', -44.90, 168.70, [0, 0, 0], [0, 0, 0]);
+        $open['verdict'] = [['date' => '2026-12-11', 'rating' => 'good', 'score' => 2]];
+        $results = TripPlanner::rank([$closed, $open], ['state' => 'OT'], ['2026-12-10', '2026-12-11'], null, $blackedOut, $left);
+        $this->assertSame(['Open'], array_column($results, 'name'));
+        $this->assertSame([null, 'good'], array_column($results[0]['days'], 'rating'));
+        $this->assertSame(['Coronet'], array_column($left, 'name'));
+    }
+
+    public function testDaysStartTodayWhereTheAreaIs()
+    {
+        $sunday = Carbon::parse('2026-12-26T23:30:00Z'); // Sunday 8:30 AM in Tokyo, Saturday evening in New York
+        $this->assertSame(['date' => '2026-12-27', 'label' => 'Today'], TripPlanner::days($sunday, 'Asia/Tokyo')[0]);
+
+        $resorts = [
+            ['timeZone' => 'Asia/Tokyo'] + $this->resort('Niseko', 'HK', 42.86, 140.70, [], []),
+            ['timeZone' => 'America/Boise'] + $this->resort('Bogus', 'ID', 43.76, -116.10, [], []),
+            ['timeZone' => 'America/Boise'] + $this->resort('Brundage', 'ID', 45.00, -116.15, [], []),
+            ['timeZone' => 'America/Los_Angeles'] + $this->resort('Silver', 'ID', 47.54, -116.13, [], []),
+        ];
+        $this->assertSame('Asia/Tokyo', TripPlanner::timeZone($resorts, ['lat' => 35.68, 'lon' => 139.69, 'radius' => 200]));
+        // A state in two zones uses its most common one; a point, its nearest resort's.
+        $this->assertSame('America/Boise', TripPlanner::timeZone($resorts, ['state' => 'ID']));
+        $this->assertSame('America/Los_Angeles', TripPlanner::timeZone($resorts, ['lat' => 47.66, 'lon' => -117.43, 'radius' => 200]));
+        $this->assertSame('America/New_York', TripPlanner::timeZone($resorts, ['state' => 'VT']));
+    }
+
+    public function testAChosenDayAcrossTheDateLine()
+    {
+        $days = TripPlanner::days(Carbon::parse('2026-12-26T23:30:00Z'), 'Asia/Tokyo'); // Dec 27 to Jan 2
+        $this->assertSame('2026-12-29', TripPlanner::pickDay('2026-12-29', $days, 0));
+        // New York's "Today" (still the 26th) means today there; a day past the end is the last one.
+        $this->assertSame('2026-12-27', TripPlanner::pickDay('2026-12-26', $days, 2));
+        $this->assertSame('2027-01-02', TripPlanner::pickDay('2027-01-03', $days, 0));
+        // An old link, or nothing: the default day.
+        $this->assertSame(['2026-12-29', '2026-12-27'], [TripPlanner::pickDay('2026-11-01', $days, 2), TripPlanner::pickDay('', $days, 0)]);
+    }
+
+    public function testDaysStartTodayInEasternTimeUntilAPlaceIsPicked()
     {
         $days = TripPlanner::days(Carbon::parse('2026-12-11T03:00:00Z')); // 10 PM on the 10th in New York
         $this->assertCount(7, $days);

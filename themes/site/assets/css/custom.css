@@ -908,6 +908,8 @@ html.ios-app { scroll-padding-top: 60px; }
 }
 
 /* --- Early-season watch --- */
+/* Early season has nothing for Australia and New Zealand (only the note), unless a link picked states. */
+:root[data-country="anz"] .watch-page:not(:has([data-cc-keep])) :is(.watch-filter, .state-table__scroll) { display: none; }
 .watch-filter { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 1rem 0; }
 .watch-filter [aria-pressed="true"] { background: var(--chart-grid); font-weight: 600; }
 .watch-table__rank { color: var(--text-muted); width: 2.5rem; }

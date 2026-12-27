@@ -12,20 +12,63 @@ class TripPlanner
     const RADII = [25, 50, 100, 150, 200, 300, 500];
     const DEFAULT_RADIUS = 100;
 
+    /** The days' time zone until a place is picked (site.js then starts them from the visitor's own today). */
+    const TIME_ZONE = 'America/New_York';
+
     /**
-     * The next 7 days as ['date' => 'Y-m-d', 'label' => 'Today' | 'Sat 21'].
-     * Dates are Eastern time, which matches every US resort's date for all
-     * but the last hours of the day.
+     * The next 7 days as ['date' => 'Y-m-d', 'label' => 'Today' | 'Sat 21'], starting from
+     * today in $timeZone (the area's own, timeZone()): on Sunday morning in Japan it's still
+     * Saturday in New York.
      */
-    public static function days(Carbon $now): array
+    public static function days(Carbon $now, string $timeZone = self::TIME_ZONE): array
     {
-        $local = $now->copy()->setTimezone('America/New_York')->startOfDay();
+        $local = $now->copy()->setTimezone($timeZone)->startOfDay();
         $days = [];
         for ($i = 0; $i < 7; $i++) {
             $d = $local->copy()->addDays($i);
             $days[] = ['date' => $d->format('Y-m-d'), 'label' => $i === 0 ? 'Today' : ($i === 1 ? 'Tomorrow' : $d->format('D j'))];
         }
         return $days;
+    }
+
+    /**
+     * The time zone of an area (as rank() takes it) from $resorts (state, lat, lon, timeZone):
+     * a state's most common one, or the nearest resort's to a point.
+     */
+    public static function timeZone(array $resorts, array $area): string
+    {
+        $resorts = array_filter($resorts, fn ($r) => !empty($r['timeZone']));
+        if (isset($area['state'])) {
+            $zones = array_count_values(array_column(array_filter($resorts, fn ($r) => $r['state'] === $area['state']), 'timeZone'));
+            arsort($zones);
+            return array_key_first($zones) ?? self::TIME_ZONE;
+        }
+        $nearest = null;
+        foreach ($resorts as $r) {
+            $miles = AreaAlerts::distanceMi($area['lat'], $area['lon'], (float) $r['lat'], (float) $r['lon']);
+            if ($nearest === null || $miles < $nearest[0]) {
+                $nearest = [$miles, $r['timeZone']];
+            }
+        }
+        return $nearest[1] ?? self::TIME_ZONE;
+    }
+
+    /**
+     * A chosen date among days(), or the $default'th day. A date one day outside the list
+     * is the visitor's own today (or last day) across the date line, so it becomes the
+     * first (or last) day.
+     */
+    public static function pickDay(string $date, array $days, int $default): string
+    {
+        $dates = array_column($days, 'date');
+        if (in_array($date, $dates, true)) {
+            return $date;
+        }
+        return match ($date) {
+            Carbon::parse($dates[0])->subDay()->toDateString() => $dates[0],
+            Carbon::parse(end($dates))->addDay()->toDateString() => end($dates),
+            default => $dates[min($default, count($dates) - 1)],
+        };
     }
 
     /**
@@ -80,8 +123,11 @@ class TripPlanner
             }
             // Each day's "Should I go?" rating, where the resort has one for it.
             $ratings = array_column($resort['verdict'] ?? [], null, 'date');
+            // Once today's lifts are done its rating is gone; a resort closed tomorrow is closed today too.
+            $next = $resort['verdict'][0] ?? null;
+            $over = fn ($date) => $next && ($next['rating'] ?? null) === 'closed' && $date < $next['date'] ? 'closed' : null;
             $days = array_map(fn ($d) => $d + [
-                'rating' => $ratings[$d['date']]['rating'] ?? null,
+                'rating' => $ratings[$d['date']]['rating'] ?? $over($d['date']),
                 'score' => $ratings[$d['date']]['score'] ?? null,
                 'early' => $ratings[$d['date']]['early'] ?? null,
             ], $days);

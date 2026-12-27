@@ -2747,10 +2747,26 @@
     // The location button fills in the visitor's location (rounded to about a kilometre);
     // typing a place or picking a state clears it.
 
+    // A list of days (Today, Tomorrow, Tue 29…) moved to start from the visitor's own today:
+    // before a place is picked, the server only knows the date in New York.
+    function startFromToday(select) {
+        Array.prototype.forEach.call(select.options, function (option, i) {
+            var d = new Date();
+            d.setHours(12, 0, 0, 0);
+            d.setDate(d.getDate() + i);
+            var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+            option.value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+            option.textContent = i === 0 ? 'Today' : (i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + d.getDate());
+        });
+    }
+
     function initTripPlanner() {
         var form = document.getElementById('tripForm');
         if (!form) {
             return;
+        }
+        if (form.hasAttribute('data-own-days')) {
+            [form.elements.from, form.elements.to].forEach(startFromToday);
         }
         var clearPoint = function () { form.elements.lat.value = ''; form.elements.lon.value = ''; };
         form.querySelector('[data-trip-locate]').addEventListener('click', function () {

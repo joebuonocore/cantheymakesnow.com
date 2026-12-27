@@ -74,7 +74,10 @@ class SiteTest extends PluginTestCase
             $daily = ['time' => array_map(fn ($d) => $t0 + $d * 86400, range(0, 8)), 'temperature_2m_max' => array_fill(0, 9, -5.0), 'temperature_2m_min' => array_fill(0, 9, -12.0),
                       'snowfall_sum' => array_fill(0, 9, 2.0), 'weather_code' => array_fill(0, 9, 71), 'precipitation_probability_max' => array_fill(0, 9, 60)];
             $elevation = preg_match('/elevation=(\d+)/', $url, $m) ? (float) $m[1] : 500.0;
-            return Http::response(['timezone' => 'America/Vancouver', 'utc_offset_seconds' => 0, 'elevation' => $elevation, 'hourly' => $hourly, 'daily' => $daily], 200, ['X-RateLimit-Cost' => '3.2']);
+            // The zone of the point asked about, as Open-Meteo answers: Canada, Japan, Australia or New Zealand.
+            preg_match('/longitude=(-?[\d.]+)/', $url, $lon);
+            $zone = match (true) { ($lon[1] ?? 0) > 165 => 'Pacific/Auckland', ($lon[1] ?? 0) > 145 => 'Australia/Sydney', ($lon[1] ?? 0) > 0 => 'Asia/Tokyo', default => 'America/Vancouver' };
+            return Http::response(['timezone' => $zone, 'utc_offset_seconds' => 0, 'elevation' => $elevation, 'hourly' => $hourly, 'daily' => $daily], 200, ['X-RateLimit-Cost' => '3.2']);
         }
         $this->noaaRequests++;
         if (!$this->noaaUp) {
@@ -347,8 +350,23 @@ class SiteTest extends PluginTestCase
                 ->assertSee('The one resort')
                 ->assertSee('is closed for the season on these days')
                 ->assertSee("Australia's and New Zealand's resorts ski from about June to early October.", false)
-                ->assertDontSee('No resorts we track are');
+                ->assertDontSee('No resorts we track are')
+                // It's already the 27th in Sydney, so that's Today there; New York's 26th isn't offered.
+                ->assertSee('<option value="2026-12-27" selected>Today</option>', false)
+                ->assertDontSee('value="2026-12-26"', false);
+            $this->get('/trip-planner?state=NW')->assertStatus(200)->assertSee('<option value="2026-12-27" selected>Today</option>', false);
+            // Before a place is picked, the days are marked for site.js to start from the visitor's own today.
+            $form = $this->get('/trip-planner')->assertStatus(200)->assertSee('data-own-days', false)->getContent();
             $this->assertSame(0, $this->noaaRequests, 'NOAA is never asked about Australia or New Zealand');
+
+            // Every place to pick a state or a resort lists them, in the default view too.
+            $this->assertMatchesRegularExpression('#<optgroup label="Australia">\s*<option value="NW">New South Wales</option>\s*</optgroup>\s*<optgroup label="New Zealand">\s*<option value="OT">Otago</option>#', $form);
+            foreach (['/compare', '/embed'] as $path) {
+                $this->get($path)->assertStatus(200)
+                    ->assertSee('<optgroup label="New South Wales" data-cc="au" data-cc-nav>', false)
+                    ->assertSee('<optgroup label="Otago" data-cc="nz" data-cc-nav>', false);
+            }
+            $this->get('/resorts')->assertStatus(200)->assertSee('<label class="states-picker__state" data-cc="nz" data-cc-nav>', false);
 
             // Their state and region pages, and the country switch's own version on browsing pages.
             $this->get('/resorts/new-south-wales')->assertStatus(200);
@@ -362,6 +380,14 @@ class SiteTest extends PluginTestCase
         } finally {
             \Carbon\Carbon::setTestNow();
         }
+    }
+
+    public function testTheOpenMeteoCountSurvivesADeploy()
+    {
+        \AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget::add(2.5);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget::add(1.0);
+        \Illuminate\Support\Facades\Cache::flush(); // what a deploy's cache:clear does
+        $this->assertSame(3.5, \AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget::spent());
     }
 
     public function testCountrySwitchVersionsOnBrowsingPagesOnly()

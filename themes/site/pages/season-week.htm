@@ -140,7 +140,7 @@ function onStart()
                 {% if w.next %}<a href="{{ w.next.url }}" rel="next">Week of {{ w.next.label }} →</a>{% else %}<span></span>{% endif %}
             </nav>
             <p class="snow-board__meta">
-                Snowmaking means a wet-bulb below {{ (-2)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>). Each hour holds the closest-to-real-time forecast for it from NOAA (Open-Meteo in Canada), so these are forecasts, not measurements. Days count once at least 20 hours are logged. <a href="{{ 'how-it-works'|page }}#fresh">How the log works</a>.
+                Snowmaking means a wet-bulb below {{ (-2)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>). Each hour holds the closest-to-real-time forecast for it from NOAA (Open-Meteo outside the US), so these are forecasts, not measurements. Days count once at least 20 hours are logged. <a href="{{ 'how-it-works'|page }}#fresh">How the log works</a>.
             </p>
         </div>
     </section>

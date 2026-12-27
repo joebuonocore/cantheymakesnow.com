@@ -12,7 +12,7 @@ meta_description = "Add a live card to your website, blog or ski club page showi
     <section class="screen__content page-width">
         <div class="wide-page embed-page">
             <h1 class="page-title">Add a snowmaking widget to your site</h1>
-            <p class="prose">Show a live card for any resort on your website, blog or ski club page: can they make snow right now, how many of the next 48 hours they can, and how much new snow is coming. It follows NOAA's forecast, refreshed every couple of hours. Free, with no sign-up, no cookies and no tracking.</p>
+            <p class="prose">Show a live card for any resort on your website, blog or ski club page: can they make snow right now, how many of the next 48 hours they can, and how much new snow is coming. It follows NOAA's forecast (Open-Meteo's outside the US), refreshed every couple of hours. Free, with no sign-up, no cookies and no tracking.</p>
 
             <div class="embed-layout">
                 <form class="embed-builder embed-layout__settings" id="embedBuilder">
@@ -20,7 +20,7 @@ meta_description = "Add a live card to your website, blog or ski club page showi
                         <select name="resort" class="form-select">
                             {% for group in groups %}
                                 {# The country switch hides the other country's groups (the preselected Killington is in the US). #}
-                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{{ group.country == 'JP' ? ' data-cc-nav' }}>
+                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{{ group.country in ['JP', 'AU', 'NZ'] ? ' data-cc-nav' }}>
                                     {% for r in group.resorts %}
                                         <option value="{{ r.slug }}" data-name="{{ r.name }}"{{ r.slug == 'killington-resort' ? ' selected' }}>{{ r.name }}</option>
                                     {% endfor %}

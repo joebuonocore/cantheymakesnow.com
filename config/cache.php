@@ -51,6 +51,13 @@ return [
             'lock_path' => storage_path('framework/cache/data'),
         ],
 
+        // Kept through cache:clear, which every deploy runs: today's Open-Meteo call count
+        // (OpenMeteoBudget). In memory under the tests, like the default store.
+        'kept' => [
+            'driver' => env('CACHE_STORE') === 'array' ? 'array' : 'file',
+            'path' => storage_path('framework/kept'),
+        ],
+
         'memcached' => [
             'driver' => 'memcached',
             'persistent_id' => env('MEMCACHED_PERSISTENT_ID'),

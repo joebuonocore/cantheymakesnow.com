@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\Cache;
  *   priority resorts are fetched and the rest keep their last forecast.
  *
  * Quiet resorts' times are staggered by id, so they don't all come due in the same hour.
+ *
+ * The count is in its own cache store ('kept', config/cache.php): a deploy clears the default
+ * one, which would start the day's count again from 0.
  */
 class OpenMeteoBudget
 {
@@ -33,6 +36,12 @@ class OpenMeteoBudget
     /** A visitor looking at a resort gets the priority age: someone's interested. */
     const VISITOR_SECONDS = self::PRIORITY_SECONDS;
 
+    /** Where the counts are kept, through deploys. */
+    public static function store(): \Illuminate\Contracts\Cache\Repository
+    {
+        return Cache::store('kept');
+    }
+
     protected static function key(Carbon $day): string
     {
         return 'openmeteo:spent:' . $day->copy()->utc()->format('Ymd');
@@ -41,15 +50,15 @@ class OpenMeteoBudget
     /** Calls spent on a UTC day (default today). */
     public static function spent(?Carbon $day = null): float
     {
-        return ((int) Cache::get(self::key($day ?: Carbon::now('UTC')), 0)) / 10;
+        return ((int) self::store()->get(self::key($day ?: Carbon::now('UTC')), 0)) / 10;
     }
 
     /** Count a request's cost (its X-RateLimit-Cost) against today. */
     public static function add(float $cost): void
     {
         $key = self::key(Carbon::now('UTC'));
-        Cache::add($key, 0, 259200);
-        Cache::increment($key, (int) round($cost * 10));
+        self::store()->add($key, 0, 259200);
+        self::store()->increment($key, (int) round($cost * 10));
     }
 
     /**

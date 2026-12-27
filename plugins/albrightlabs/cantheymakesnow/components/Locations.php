@@ -296,12 +296,11 @@ class Locations extends ComponentBase
      * The trip planner (/trip-planner): the form's choices, and when the
      * query names an area (?near= town, or lat/lon, with radius; or
      * ?state=VT) and days (?from=&to=), the ranked resorts.
+     * The days start from today where the area is (TripPlanner::timeZone).
      * Returns ['days', 'states', 'query', 'area', 'results', 'error'].
      */
     public function tripPlan(): array
     {
-        $days = TripPlanner::days(Carbon::now('UTC'));
-        $dates = array_column($days, 'date');
         $q = fn ($key) => is_string(request()->query($key)) ? trim(request()->query($key)) : '';
         $query = [
             'near' => mb_substr($q('near'), 0, 120),
@@ -310,20 +309,21 @@ class Locations extends ComponentBase
             // Or a drive time: ?radius=h3 (hours, DriveTimes::HOURS).
             'hours' => preg_match('/^h([1-6])$/', $q('radius'), $h) ? (int) $h[1] : 0,
             'state' => array_key_exists(strtoupper($q('state')), Resort::SUBDIVISION_NAMES) ? strtoupper($q('state')) : '',
-            'from' => in_array($q('from'), $dates, true) ? $q('from') : $dates[0],
-            'to' => in_array($q('to'), $dates, true) ? $q('to') : $dates[min(2, count($dates) - 1)],
             // Season pass products (?pass=ikon-base, or a visitor's passes ?pass=ikon,indy-base):
             // only their resorts, with the days every covering pass is blacked out marked.
             'pass' => implode(',', Passes::parseProducts($q('pass'))),
         ];
-        if ($query['to'] < $query['from']) {
-            $query['to'] = $query['from'];
-        }
+        $withDays = function (array $query, string $timeZone = TripPlanner::TIME_ZONE) use ($q): array {
+            $days = TripPlanner::days(Carbon::now('UTC'), $timeZone);
+            $query['from'] = TripPlanner::pickDay($q('from'), $days, 0);
+            $query['to'] = max($query['from'], TripPlanner::pickDay($q('to'), $days, 2));
+            return ['days' => $days, 'query' => $query];
+        };
         $passIds = $query['pass'] === '' ? [] : explode(',', $query['pass']);
         $passes = array_map(fn ($id) => ['id' => $id, 'name' => Passes::product($id)['product']['name']], $passIds);
         $combined = $passIds ? Passes::combinedAccess($passIds) : null;
         $names = array_column($passes, 'name', 'id');
-        $plan = ['days' => $days, 'states' => $this->resortsByState(), 'query' => $query, 'area' => null, 'results' => [], 'error' => null,
+        $plan = $withDays($query) + ['states' => $this->resortsByState(), 'area' => null, 'results' => [], 'error' => null,
             // The first pass (as before), all of them, how to name them in a sentence, and which cover each resort.
             'pass' => $passes[0] ?? null, 'passes' => $passes,
             'passLabel' => count($passes) > 1 ? 'passes' : ($passes[0]['name'] ?? ''),
@@ -351,14 +351,15 @@ class Locations extends ComponentBase
             return $plan;
         }
 
-        $chosen = array_values(array_filter($dates, fn ($d) => $d >= $query['from'] && $d <= $query['to']));
         $cutoff = Carbon::now()->subHours(SnowBoard::FRESH_HOURS);
         $resorts = Resort::isEnabled()->get()->map(fn (Resort $r) => [
-            'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon,
+            'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon, 'timeZone' => $r->time_zone,
             'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff),
             'daily' => $r->last_daily ?: [],
             'verdict' => is_array($r->last_verdict) ? ($r->last_verdict['days'] ?? []) : [],
         ])->all();
+        $plan = $withDays($query, TripPlanner::timeZone($resorts, $area)) + $plan;
+        $chosen = array_values(array_filter(array_column($plan['days'], 'date'), fn ($d) => $d >= $plan['query']['from'] && $d <= $plan['query']['to']));
 
         $results = TripPlanner::rank($resorts, $area, $chosen, $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined), $blackedOut, $closed);
         // Closed for the season on every chosen day (Australia and New Zealand in their summer): said so, not "none".

@@ -9,7 +9,6 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowOutlook;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Cache;
 use AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget;
 
 /**
@@ -163,7 +162,7 @@ class RefreshResorts extends Command
     protected function logYesterday(Carbon $now): void
     {
         $yesterday = $now->copy()->utc()->subDay();
-        if (!Cache::add('openmeteo:logged:' . $yesterday->format('Ymd'), 1, 259200)) {
+        if (!OpenMeteoBudget::store()->add('openmeteo:logged:' . $yesterday->format('Ymd'), 1, 259200)) {
             return;
         }
         $spent = OpenMeteoBudget::spent($yesterday);
