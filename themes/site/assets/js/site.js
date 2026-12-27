@@ -2549,20 +2549,18 @@
 
                 var verdict = el('span', 'my-home__verdict');
                 if (d.verdict) {
-                    // The next three days as the pass card's bars (taller for a better day, in the
-                    // rating's colour, the day under each), then the first day's reason.
-                    var strip = el('ol', 'my-home__strip');
-                    strip.setAttribute('aria-label', 'Day ratings');
-                    (d.verdict.days || [{ short: d.verdict.name || '', rating: d.verdict.rating, ratingLabel: d.verdict.ratingLabel }]).slice(0, 3).forEach(function (day) {
-                        var label = day.rating === 'powder' ? 'Powder' : day.ratingLabel;
-                        var cell = el('li');
-                        cell.title = (day.short ? day.short + ': ' : '') + label + (day.early ? ' (early look)' : '');
-                        cell.appendChild(ratingBar(day.rating, day.early));
-                        cell.appendChild(el('span', 'my-home__wd', day.short || ''));
-                        cell.appendChild(el('span', 'visually-hidden', ' ' + label));
-                        strip.appendChild(cell);
+                    // The next three days ("Sat Good"), each with the key's swatch (the pass card's
+                    // bar in miniature: its colour and height), then the first day's reason.
+                    (d.verdict.days || [{ short: '', rating: d.verdict.rating, ratingLabel: d.verdict.ratingLabel }]).slice(0, 3).forEach(function (day) {
+                        var pill = el('span', 'verdict-pill verdict-pill--sm my-home__pill');
+                        pill.setAttribute('data-rating', day.rating);
+                        var swatch = el('span', 'rating-key__cell');
+                        swatch.setAttribute('aria-hidden', 'true');
+                        swatch.appendChild(ratingBar(day.rating, day.early));
+                        pill.appendChild(swatch);
+                        pill.appendChild(document.createTextNode((day.short ? day.short + ' ' : '') + (day.rating === 'powder' ? 'Powder' : day.ratingLabel)));
+                        verdict.appendChild(pill);
                     });
-                    verdict.appendChild(strip);
                     var why = el('span', 'my-home__why');
                     why.appendChild(el('span', 'my-home__day', d.verdict.name + ': '));
                     if (d.verdict.reason) {

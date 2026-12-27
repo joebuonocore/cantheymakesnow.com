@@ -31,16 +31,7 @@ The site is a tool (Operate mode): people come to answer a question ("can they m
 
 **New snow on the map** (one hue, 4 steps with their own label ink): `--snow-1` to `--snow-4`, `--snow-ink-1` to `--snow-ink-4`.
 
-**"Should I go?" ratings** (pills: the word is always written):
-
-| Rating | Light bg / ink | Dark bg / ink |
-| --- | --- | --- |
-| Powder day | `--brand` / white (solid) | `#5b9be6` / `#0d1b2c` |
-| Good | `#dcefe0` / `#175f2a` | `#1f3a27` / `#9fd8ac` |
-| Fair | `#f6e7bf` / `#6e4a00` | `#3d3216` / `#f0cf7a` |
-| Poor | `#f7dad6` / `#8a2a20` | `#42221f` / `#f2aca3` |
-
-Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status colours; don't reuse them for series in charts.
+**"Should I go?" ratings** are drawn one way everywhere: the day bar (`.rating-bar`), whose height and colour both carry the rating (`--rate-{powder,good,fair,poor}-bar`, Poor 22%, Fair 46%, Good 72%, Powder 100%; Closed hatched). Badges with the word (`.verdict-pill`, `--sm`, and Compare's `.day-rating`) are neutral pills tinted from the text colour, each led by the bar in miniature (`.rating-key__cell`, the same swatch as the key), so a badge, a bar and the key always match and no rating shouts. The older tinted pairs (`--rate-*-bg`, `--rate-*-ink`) are kept only for a few text accents (a blacked-out pass line, the planner's part-covered dot). These are the only status colours; don't reuse them for series in charts. The pass planner's "Covers N of M days" badge uses the swatch as a small meter (filled to the share covered).
 
 **Trail ratings** follow the North American signs: `--r-easy` (green), `--r-intermediate` (blue), `--r-advanced` (grey stands in for black on dark), `--r-expert`, `--r-freeride`, `--r-park`, each with its symbol (● ■ ◆ ◆◆). `--open` (green) is for lifts and trails open.
 
@@ -55,7 +46,7 @@ Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status col
 
 ### Shape and space
 
-- `--radius: 12px` for cards, `--radius-sm: 8px` for tiles, inputs and buttons; pills are fully round.
+- `--radius: 12px` for cards, `--radius-sm: 8px` for tiles, inputs and buttons; filter and toggle pills are fully round, but rating badges use 4px corners, the same as the day-bar swatch boxes.
 - Card padding `1.1rem 1.25rem 1.2rem`; tiles `0.6rem` apart.
 - **Stacking rhythm:** stacked cards are `--stack` (1.25rem, 20px) apart, on every page and at every width. A group heading that introduces cards sits `--stack-group` (2rem) below the card above it and 0.6rem above its own cards. Cards and maps carry **no outer margins**: the parent spaces its children with `gap: var(--stack)` (flex or grid), or, in plain block flow, the second of two adjacent cards gets `margin-top: var(--stack)`. A margin on a card adds to its parent's gap, which is how the uneven gaps crept in before.
 - To check: paste `docs/design/spacing-audit.js` into the console on any local page and run `await spacingAudit([...pages], 390)` (then 768). Every gap between two cards with nothing between them should be 20; the report lists any that aren't, and the gaps that have a heading or text in between.
@@ -82,7 +73,7 @@ Tokens: `--rate-{powder,good,fair,poor}-{bg,ink}`. These are the only status col
 | Folded table | `details.forecast__table` | The table view behind every chart ("Index table", "Snowfall table") |
 | Meter | `.open-meter`, `.outlook__meter`, `.rating-open__meter` | 6px track; a 6px dot is the smallest non-zero bar |
 | Bar chart | `.season-bars` / `.season-bar` | Values on top, labels below, the best bar marked `.is-best` |
-| Pill | `.verdict-pill` (`--sm` for lists) | Rating word in the rating's colours |
+| Pill | `.verdict-pill` (`--sm` for lists) | The rating's swatch, then the word, on a neutral pill |
 | Link chip | `.link-chip` | Outbound links (webcams, website, Wikipedia) with the external icon and "(opens in a new tab)" for screen readers |
 | Segmented toggle | `.seg-toggle`, `.units-toggle` | Pressed button on `--tile` with a soft shadow |
 | Info tip | `.info-tip` in `.heading-tip` | Never inside an `h1`/`h2`; sits after the heading |
@@ -110,7 +101,7 @@ A section never changes shape because one resort has less data:
 The same ratings in three forms:
 
 - **Day bars** (`.rating-bar`, built by `ratingBar()` in site.js or inline in Twig): height and colour both carry the rating (Poor 22%, Fair 46%, Good 72%, Powder 100%, in the `--rate-*-bar` colours chosen for each theme, 3:1 or more on a light cell), paler for the early look (after the third day), and a hatched cell (`.is-hatched`, `li.is-blacked`) when the visitor's passes are blacked out (the dates on hover). Used on the pass card (a cell per day across the card's full width, the same for every window: one, two, three or seven equal cells), the trip planner and My resorts (a bar at the top of each day box, above the snow and hours). The key (`.rating-key`: a miniature of each kind of cell, then its name; `partials/rating-key.htm` or `ratingKey()`) always sits beside them.
-- **Day bars on the home "Your resorts" card** (`.my-home__strip`): the next three days drawn like the pass card's strip (a tile a day, the bar's height and colour the rating, the day under it), then the first day's reason, then the answer now and the 48-hour snow in two columns of their own. The rows share one set of columns (subgrid), the key (`.rating-key`) sits under the list, and below 1200px the reason goes under the days.
+- **Day pills on the home "Your resorts" card** (`.my-home__pill`, "Sat Good"): neutral pills, each led by the key's swatch (`.rating-key__cell`: the pass card's bar in miniature, so the rating's colour and height match the bars), then the first day's reason, then the answer now and the 48-hour snow in two columns of their own. The rows share one set of columns (subgrid), each pill column as wide as its widest pill; below 1200px the reason goes under the pills.
 
 Saved resorts sort the same way on the home card and My resorts ("Saved"): a small "Sort by" menu at the right of the heading (`.resort-sort`, wrapping under it on phones), with Your order, Best conditions (the next three days' scores, then snow), Nearest (only once a starting point is set; drive time in hours mode, else miles), Most new snow and A to Z, kept in `ctms.resortSort`. With a starting point each resort shows its distance after the state, kept on one line with it. The home card shows the top six by the chosen sort.
 - **Rating words** (`.day-rating`) in Compare's 7-day table.

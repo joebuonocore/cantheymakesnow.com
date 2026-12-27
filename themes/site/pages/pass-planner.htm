@@ -129,7 +129,7 @@ function onStart()
                                 <li class="list-card planner-card">
                                     <div class="planner-card__head">
                                         <h3 class="planner-card__name"><span class="planner-card__rank">{{ loop.index }}.</span> <a href="{{ ('passes/' ~ p.passId)|app }}?product={{ p.id }}#resorts">{{ p.name }}</a></h3>
-                                        <span class="verdict-pill verdict-pill--sm" data-rating="{{ p.coversAll ? 'good' : (share >= 0.5 ? 'fair' : 'poor') }}">{{ p.coversAll ? (plan.coverableDays == plan.plannedDays ? 'Covers all ' ~ plan.plannedDays ~ ' days' : 'Covers ' ~ p.covered ~ ' of ' ~ plan.plannedDays ~ ' days') : 'Covers ' ~ p.covered ~ ' of ' ~ plan.plannedDays ~ ' days' }}</span>
+                                        {% set coverRating = p.coversAll ? 'good' : (share >= 0.5 ? 'fair' : 'poor') %}{# The swatch as a small meter: filled to the share of the days covered. #}<span class="verdict-pill verdict-pill--sm" data-rating="{{ coverRating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ coverRating }}" style="height: {{ max(15, (share * 100)|round) }}%"></span></span>{{ p.coversAll ? (plan.coverableDays == plan.plannedDays ? 'Covers all ' ~ plan.plannedDays ~ ' days' : 'Covers ' ~ p.covered ~ ' of ' ~ plan.plannedDays ~ ' days') : 'Covers ' ~ p.covered ~ ' of ' ~ plan.plannedDays ~ ' days' }}</span>
                                     </div>
                                     <p class="planner-card__price">
                                         {% if p.price %}

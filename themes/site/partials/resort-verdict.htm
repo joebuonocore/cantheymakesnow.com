@@ -25,7 +25,7 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
         {% for d in days %}
             <li class="verdict-day" data-rating="{{ d.rating }}" data-date="{{ d.date }}">
                 <p class="verdict-day__when"><strong>{{ d.name }}</strong> <span>{{ d.label }}</span></p>
-                <p class="verdict-pill" data-rating="{{ d.rating }}">{{ d.ratingLabel }}</p>
+                <p class="verdict-pill" data-rating="{{ d.rating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ d.rating }}"></span></span>{{ d.ratingLabel }}</p>
                 <ul class="verdict-day__why">
                     {% for reason in d.reasons %}<li data-kind="{{ reason.kind }}">{{ m.text(reason) }}</li>{% endfor %}
                 </ul>
@@ -44,7 +44,7 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
                     </ol>
                 {% endif %}
                 {% if d.night ?? null %}
-                    <p class="verdict-day__night"><span class="verdict-day__night-when">Night skiing to {{ d.night.close }}</span> <span class="verdict-pill verdict-pill--sm" data-rating="{{ d.night.rating }}">{{ d.night.ratingLabel }}</span> <span class="verdict-day__night-why">{{ m.text(d.night.reasons[0]) }}</span></p>
+                    <p class="verdict-day__night"><span class="verdict-day__night-when">Night skiing to {{ d.night.close }}</span> <span class="verdict-pill verdict-pill--sm" data-rating="{{ d.night.rating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ d.night.rating }}"></span></span>{{ d.night.ratingLabel }}</span> <span class="verdict-day__night-why">{{ m.text(d.night.reasons[0]) }}</span></p>
                 {% endif %}
                 <p class="verdict-day__pass" data-verdict-pass hidden></p>
             </li>
