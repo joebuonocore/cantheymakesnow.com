@@ -37,7 +37,7 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
 
     {% set sm = r.snowmakingFacts %}
     {% if sm %}
-        {# Published snowmaking facts (R8, SnowmakingFacts): coverage as a meter, then acres, guns and water. #}
+        {# Published snowmaking facts (R8, SnowmakingFacts): the share covered as a meter, then the area, guns and water. #}
         <div class="hub-block">
             <h3 class="hub-subtitle">Snowmaking</h3>
             {% if sm.none %}
@@ -53,26 +53,26 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
                 </div>
                 <span class="open-meter sm-meter" role="img" aria-label="{{ sm.coverage }} with snowmaking"><span style="width: {{ min(sm.pct, 100) }}%;"></span></span>
             {% elseif sm.acres %}
-                {# No percentage published: the acreage is the headline figure. #}
+                {# No share published, and no total to work one out from: the area is the headline figure. #}
                 <div class="sm-coverage">
-                    <span class="sm-coverage__value">{{ sm.acres|number_format }}</span>
-                    <span class="sm-coverage__label">acres with snowmaking</span>
+                    <span class="sm-coverage__value">{{ sm.acres|area|raw }}</span>
+                    <span class="sm-coverage__label">with snowmaking</span>
                 </div>
             {% endif %}
             {% if (sm.acres and sm.pct is not null) or sm.guns or sm.water %}
                 <ul class="hub-tile__list sm-facts">
-                    {% if sm.acres and sm.pct is not null %}<li><strong>{{ sm.acres|number_format }}</strong> acres covered</li>{% endif %}
+                    {% if sm.acres and sm.pct is not null %}<li><strong>{{ sm.acres|area(sm.skiable)|raw }}</strong> covered</li>{% endif %}
                     {% if sm.guns %}<li><strong>{{ sm.guns|number_format }}</strong> snow guns</li>{% endif %}
                     {% if sm.water %}<li>Water source: <strong>{{ sm.water }}</strong></li>{% endif %}
                 </ul>
             {% endif %}
             {% if sm.note %}<p class="sm-note">{{ sm.note }}.</p>{% endif %}
-            <p class="resort-profile__source">Published by {% for src in sm.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.host }}</a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}{% if sm.asOf %} ({{ sm.asOf }}){% endif %}.</p>
+            <p class="resort-profile__source">Published by {% for src in sm.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.host }}</a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}{% if sm.asOf %} ({{ sm.asOf }}){% endif %}.{% if sm.about %} The share is worked out from the area covered and the skiable area.{% endif %}</p>
         </div>
     {% else %}
         <div class="hub-block">
             <h3 class="hub-subtitle">Snowmaking</h3>
-            <p class="hub-empty">{{ r.name }} doesn't publish its snowmaking figures (acres covered, snow guns), as far as we can find.</p>
+            <p class="hub-empty">{{ r.name }} doesn't publish its snowmaking figures (how much is covered, snow guns), as far as we can find.</p>
         </div>
     {% endif %}
 
@@ -101,21 +101,21 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
             <h3 class="hub-subtitle">Vertical</h3>
             {# A mountain drawn to the base and summit, with the drop between them marked. It fills the
                column at the same proportions; the labels are text at their usual size on top of it. #}
-            <div class="vertical-figure" role="img" aria-label="Summit {{ r.summitFt|number_format }} ft, base {{ r.baseFt|number_format }} ft: {{ vertical|number_format }} ft of vertical">
+            <div class="vertical-figure" role="img" aria-label="Summit {{ r.summitFt|heightText }}, base {{ r.baseFt|heightText }}: {{ vertical|heightText }} of vertical">
                 <svg viewBox="0 0 240 104" aria-hidden="true">
                     <path class="vertical-figure__ground" d="M0 92 L38 74 L62 80 L104 16 L128 40 L146 30 L176 92 Z"/>
                     <path class="vertical-figure__level" d="M104 16 H200 M176 92 H200"/>
                     <path class="vertical-figure__drop" d="M196 20 V88 M192 20 H200 M192 88 H200"/>
                 </svg>
-                <span class="vertical-figure__summit">{{ r.summitFt|number_format }} ft</span>
-                <span class="vertical-figure__value">{{ vertical|number_format }} ft</span>
-                <span class="vertical-figure__base">Base {{ r.baseFt|number_format }} ft</span>
+                <span class="vertical-figure__summit">{{ r.summitFt|height|raw }}</span>
+                <span class="vertical-figure__value">{{ vertical|height|raw }}</span>
+                <span class="vertical-figure__base">Base {{ r.baseFt|height|raw }}</span>
             </div>
         </div>
     {% else %}
         <div class="hub-block">
             <h3 class="hub-subtitle">Vertical</h3>
-            <p class="hub-empty">{{ r.summitFt and not r.baseFt ? 'Summit ' ~ r.summitFt|number_format ~ ' ft; the base elevation isn\'t published.' : (r.baseFt and not r.summitFt ? 'Base ' ~ r.baseFt|number_format ~ ' ft; the summit elevation isn\'t published.' : 'The base and summit elevations aren\'t published.') }}</p>
+            <p class="hub-empty">{% if r.summitFt and not r.baseFt %}Summit {{ r.summitFt|height|raw }}; the base elevation isn't published.{% elseif r.baseFt and not r.summitFt %}Base {{ r.baseFt|height|raw }}; the summit elevation isn't published.{% else %}The base and summit elevations aren't published.{% endif %}</p>
         </div>
     {% endif %}
     </div>

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Mail;
 use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
+use AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
@@ -15,22 +16,21 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
 /**
  * The Thursday "where to ski this weekend" email, for area subscribers who ticked it:
  * the best resorts within their distance (on their passes, if they chose that) for
- * Friday to Sunday. Runs Thursdays at 4 PM Eastern; each subscription gets it once a day.
+ * Friday to Sunday. Runs hourly on Thursdays (and Friday UTC, for the Americas' west); each
+ * subscription gets it once, from 4 PM Thursday where it is (WeekendPicks::due).
  */
 class SendWeekend extends Command
 {
     protected $signature = 'ctms:send-weekend
         {--dry-run : List what would be sent, without sending or recording it}
         {--email= : Only this subscriber}
-        {--force : Send even if it already went out today}';
+        {--force : Send now, whatever the day, even if it already went out}';
 
     protected $description = 'Email the Thursday "where to ski this weekend" picks to area subscribers who asked for them';
 
     public function handle()
     {
         $now = Carbon::now('UTC');
-        $today = $now->copy()->setTimezone('America/New_York')->toDateString();
-        $dates = WeekendPicks::dates($now);
         $dryRun = (bool) $this->option('dry-run');
         $force = (bool) $this->option('force');
 
@@ -46,7 +46,7 @@ class SendWeekend extends Command
 
         $cutoff = Carbon::now()->subHours(SnowBoard::FRESH_HOURS);
         $resorts = Resort::isEnabled()->get()->map(fn (Resort $r) => [
-            'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon,
+            'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon, 'timeZone' => $r->time_zone,
             'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff),
             'daily' => $r->last_daily ?: [],
             'verdict' => is_array($r->last_verdict) ? ($r->last_verdict['days'] ?? []) : [],
@@ -54,12 +54,16 @@ class SendWeekend extends Command
 
         $sent = 0;
         foreach ($subs as $sub) {
-            if (!$force && (string) $sub->last_weekend_sent_on === $today) {
+            $area = ['lat' => (float) $sub->area_lat, 'lon' => (float) $sub->area_lon, 'radius' => (int) $sub->area_radius_mi];
+            // Thursday at 4 PM where they are: the nearest resort's time zone.
+            $timeZone = TripPlanner::timeZone($resorts, $area);
+            $today = $now->copy()->setTimezone($timeZone)->toDateString();
+            if (!$force && (!WeekendPicks::due($now, $timeZone) || (string) $sub->last_weekend_sent_on === $today)) {
                 continue;
             }
+            $dates = WeekendPicks::dates($now, $timeZone);
             try {
                 $combined = $sub->passIds() ? Passes::combinedAccess($sub->passIds(), $now) : null;
-                $area = ['lat' => (float) $sub->area_lat, 'lon' => (float) $sub->area_lon, 'radius' => (int) $sub->area_radius_mi];
                 $picks = WeekendPicks::pick($resorts, $area, $dates, $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined));
                 if (!$picks) {
                     $this->line("{$sub->subscriber->email}: no resorts with a current forecast near {$sub->area_label}");

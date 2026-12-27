@@ -116,7 +116,7 @@ meta_description = "What temperature do ski resorts need to make snow? A wet-bul
                             <li data-tier="too_warm"><span class="guide-tiers__key" aria-hidden="true"></span>Too warm</li>
                             <li data-tier="no_chance"><span class="guide-tiers__key" aria-hidden="true"></span>Wet-bulb above freezing</li>
                         </ul>
-                        <p class="guide-note">Worked out with the <a href="{{ 'how-it-works'|page }}#math">same formula</a> as every forecast here, for air pressure at {{ chart.elevationFt|number_format }} ft, a typical base elevation in the East. Higher up, the thinner air makes the wet-bulb slightly colder: about half a degree Celsius colder at 10,000 ft. At sea level it's a few tenths warmer.</p>
+                        <p class="guide-note">Worked out with the <a href="{{ 'how-it-works'|page }}#math">same formula</a> as every forecast here, for air pressure at {{ chart.elevationFt|height|raw }}, a typical base elevation in the East. Higher up, the thinner air makes the wet-bulb slightly colder: about half a degree Celsius colder at {{ 10000|height|raw }}. At sea level it's a few tenths warmer.</p>
                     </section>
 
                     <section id="above-freezing">

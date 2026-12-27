@@ -909,7 +909,7 @@ html.ios-app { scroll-padding-top: 60px; }
 
 /* --- Early-season watch --- */
 /* Early season has nothing for Australia and New Zealand (only the note), unless a link picked states. */
-:root[data-country="anz"] .watch-page:not(:has([data-cc-keep])) :is(.watch-filter, .state-table__scroll) { display: none; }
+:root[data-country="anz"] .watch-page:not(:has([data-cc-keep], .watch-table [data-cc="nz"], .watch-table [data-cc="au"])) :is(.watch-filter, .state-table__scroll) { display: none; }
 .watch-filter { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 1rem 0; }
 .watch-filter [aria-pressed="true"] { background: var(--chart-grid); font-weight: 600; }
 .watch-table__rank { color: var(--text-muted); width: 2.5rem; }
@@ -986,6 +986,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .compare-table thead th:first-child, .compare-table tbody th { width: 11rem; }
 .compare-table th[scope="col"] { white-space: normal; }
 .compare-table tbody th { white-space: nowrap; }
+.compare-table td { white-space: normal; }
 .compare-table__from { display: block; white-space: normal; }
 .compare-table__note { color: var(--text-muted); font-size: 0.8rem; }
 .compare-table td, .compare-table thead th:not(:first-child) { padding-left: 0.65rem; padding-right: 0.65rem; }
@@ -1637,13 +1638,10 @@ html.ios-app { scroll-padding-top: 60px; }
 .country-note button { background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; cursor: pointer; font: inherit; }
 @media (max-width: 991.98px) { .site-header__nav-extra.site-header__country { display: flex; padding: 0.5rem 0; } }
 /* Region links: separators drawn by CSS (after each link, so a wrapped line never starts with one)
-   so the country switch can hide a link without leaving a stray dot. Canada, Japan, Australia and
-   New Zealand are always the last regions: with US only, the link four before Canada's ends the
-   list; with Canada or Japan only, its own. */
+   so the country switch can hide a link without leaving a stray dot: with one country chosen, its
+   last link (data-cc-last) ends the list. */
 .region-links a:not(:last-of-type)::after, .directory__regions a:not(:last-of-type)::after { content: "·"; display: inline-block; margin: 0 0 0 0.4em; color: var(--text-muted); text-decoration: none; }
-:root[data-country="us"] :is(.region-links, .directory__regions) a:nth-last-of-type(5)::after,
-:root[data-country="ca"] :is(.region-links, .directory__regions) a:nth-last-of-type(4)::after,
-:root[data-country="jp"] :is(.region-links, .directory__regions) a:nth-last-of-type(3)::after { content: none; }
+:root:is([data-country="us"], [data-country="ca"], [data-country="jp"]) :is(.region-links, .directory__regions) a[data-cc-last]::after { content: none; }
 /* Map pins outside the chosen country (browsing pages): faded, no name. */
 .is-other-country { opacity: 0.22; }
 .is-other-country .map-label { display: none !important; }

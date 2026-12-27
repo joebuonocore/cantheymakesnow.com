@@ -33,13 +33,13 @@ class TripPlanner
 
     /**
      * The time zone of an area (as rank() takes it) from $resorts (state, lat, lon, timeZone):
-     * a state's most common one, or the nearest resort's to a point.
+     * a state's most common one, or the nearest resort's to a point. TIME_ZONE when that
+     * resort hasn't been checked yet.
      */
     public static function timeZone(array $resorts, array $area): string
     {
-        $resorts = array_filter($resorts, fn ($r) => !empty($r['timeZone']));
         if (isset($area['state'])) {
-            $zones = array_count_values(array_column(array_filter($resorts, fn ($r) => $r['state'] === $area['state']), 'timeZone'));
+            $zones = array_count_values(array_filter(array_column(array_filter($resorts, fn ($r) => $r['state'] === $area['state']), 'timeZone')));
             arsort($zones);
             return array_key_first($zones) ?? self::TIME_ZONE;
         }
@@ -47,10 +47,10 @@ class TripPlanner
         foreach ($resorts as $r) {
             $miles = AreaAlerts::distanceMi($area['lat'], $area['lon'], (float) $r['lat'], (float) $r['lon']);
             if ($nearest === null || $miles < $nearest[0]) {
-                $nearest = [$miles, $r['timeZone']];
+                $nearest = [$miles, $r['timeZone'] ?? null];
             }
         }
-        return $nearest[1] ?? self::TIME_ZONE;
+        return ($nearest[1] ?? null) ?: self::TIME_ZONE;
     }
 
     /**

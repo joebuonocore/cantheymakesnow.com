@@ -12,10 +12,20 @@ class WeekendPicks
 {
     const TOP = 5;
 
-    /** The coming Friday, Saturday and Sunday (Eastern), as 'Y-m-d'. */
-    public static function dates(Carbon $now): array
+    /** When it goes out, where the subscriber is: Thursday from this hour, in the next few if a run was missed. */
+    const HOUR = 16;
+    const LAST_HOUR = 20;
+
+    public static function due(Carbon $now, string $timeZone): bool
     {
-        $local = $now->copy()->setTimezone('America/New_York')->startOfDay();
+        $local = $now->copy()->setTimezone($timeZone);
+        return $local->isThursday() && $local->hour >= self::HOUR && $local->hour < self::LAST_HOUR;
+    }
+
+    /** The coming Friday, Saturday and Sunday in $timeZone, as 'Y-m-d'. */
+    public static function dates(Carbon $now, string $timeZone = TripPlanner::TIME_ZONE): array
+    {
+        $local = $now->copy()->setTimezone($timeZone)->startOfDay();
         $sat = $local->isSaturday() ? $local->copy() : $local->copy()->next(Carbon::SATURDAY);
         return ['fri' => $sat->copy()->subDay()->toDateString(), 'sat' => $sat->toDateString(), 'sun' => $sat->copy()->addDay()->toDateString()];
     }

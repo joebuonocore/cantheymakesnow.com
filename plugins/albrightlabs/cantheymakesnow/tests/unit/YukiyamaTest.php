@@ -1,5 +1,6 @@
 <?php
 
+use Carbon\Carbon;
 use PHPUnit\Framework\TestCase;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus;
 
@@ -32,6 +33,18 @@ class YukiyamaTest extends TestCase
         ], array_map(fn ($l) => ['n' => $l['n'], 's' => $l['s']], $s['lifts']), 'A lift with no name in either language is left out');
         $this->assertSame([], $s['trails']);
         $this->assertSame('2026-12-26 06:21:26', $s['reportedAt']->format('Y-m-d H:i:s'));
+    }
+
+    public function testRunsWithTheirNamesUnlessNobodyUpdatesThem()
+    {
+        $run = fn (int $id, string $name, string $status, string $at) => ['id' => $id, 'name' => $name, 'status' => $status, 'updateDate' => $at];
+        $runs = [['results' => [$run(8, "Colly's Folly", 'OPEN', '2026-12-26T00:54:04.000000Z'), $run(9, '', 'HOLD', '2026-12-18T22:54:13.000000Z'), $run(10, '', 'CLOSED', '2026-12-26T00:54:04.000000Z')]]];
+        $names = [['results' => [['id' => 9, 'name' => 'スーパーコース']]]];
+        $s = LiftStatus::yukiyama([['results' => []]], [], $runs, $names, Carbon::parse('2026-12-27'));
+        $this->assertSame([["Colly's Folly", 'open'], ['スーパーコース', 'hold']], array_map(fn ($t) => [$t['n'], $t['s']], $s['trails']));
+        // Last touched in April: last season's.
+        $old = [['results' => [$run(8, 'Gold Course', 'OPEN', '2026-04-08T23:00:38.000000Z')]]];
+        $this->assertSame([], LiftStatus::yukiyama([['results' => []]], [], $old, [], Carbon::parse('2026-12-27'))['trails']);
     }
 
     public function testStatusCodes()

@@ -15,8 +15,8 @@ description = "Resort page sidebar: the resort at a glance (R2): open lifts and 
     <div class="spec-strip">
         {% if p.trails %}<div class="spec"><span class="spec__value">{{ p.trails.total }}</span><span class="spec__label">trails</span></div>{% endif %}
         {% if p.lifts %}<div class="spec"><span class="spec__value">{{ p.lifts.total }}</span><span class="spec__label">lifts</span></div>{% endif %}
-        {% if vertical %}<div class="spec"><span class="spec__value">{{ vertical|number_format }}<small> ft</small></span><span class="spec__label">vertical</span></div>{% endif %}
-        {% if p.trails and p.trails.miles %}<div class="spec"><span class="spec__value">{{ p.trails.miles }}<small> mi</small></span><span class="spec__label">of runs</span></div>{% endif %}
+        {% if vertical %}<div class="spec"><span class="spec__value">{{ vertical|height|unitSmall|raw }}</span><span class="spec__label">vertical</span></div>{% endif %}
+        {% if p.trails and p.trails.miles %}<div class="spec"><span class="spec__value">{{ p.trails.miles|distance|unitSmall|raw }}</span><span class="spec__label">of runs</span></div>{% endif %}
         {% if opened %}<div class="spec"><span class="spec__value">{{ opened[1] }}</span><span class="spec__label">opened</span></div>{% endif %}
     </div>
     {% set lh = r.liftHours %}

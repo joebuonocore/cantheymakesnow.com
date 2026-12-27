@@ -1,8 +1,8 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
 
 /**
- * Text formatting for one unit system: 'f' (°F, inches, mph) or 'c'
- * (°C, cm, km/h). Used by the theme's markup filters, which render both
+ * Text formatting for one unit system: 'f' (°F, inches, mph, feet, miles, acres) or 'c'
+ * (°C, cm, km/h, metres, kilometres, hectares). Used by the theme's markup filters, which render both
  * systems and let CSS show one, and by emails, which use the
  * subscriber's choice. Negative numbers use a true minus sign.
  */
@@ -47,6 +47,27 @@ class Units
         return $system === 'f'
             ? self::number($mph, 0) . ' mph'
             : self::number($mph * 1.609344, 0) . ' km/h';
+    }
+
+    /** A height or a vertical drop: "3,882 ft" / "1,183 m". */
+    public static function height(float $feet, string $system): string
+    {
+        return $system === 'f' ? self::number($feet, 0) . ' ft' : self::number($feet / 3.28084, 0) . ' m';
+    }
+
+    /** A distance: "124 mi" / "200 km". */
+    public static function distance(float $miles, string $system): string
+    {
+        return $system === 'f' ? self::number($miles, 0) . ' mi' : self::number($miles * 1.609344, 0) . ' km';
+    }
+
+    /** An area, or part of a larger one: "600 acres", "600 of 1,509 acres" / "243 of 611 ha". */
+    public static function area(float $acres, string $system, ?float $of = null): string
+    {
+        $factor = $system === 'f' ? 1 : 0.404686;
+        $text = fn (float $a) => self::number($a * $factor, $a * $factor < 10 ? 1 : 0);
+        $unit = $system === 'c' ? ' ha' : ($of === null && $acres == 1 ? ' acre' : ' acres');
+        return preg_replace('/\.0\b/', '', $text($acres) . ($of === null ? '' : ' of ' . $text($of))) . $unit;
     }
 
     protected static function number(float $value, int $decimals): string

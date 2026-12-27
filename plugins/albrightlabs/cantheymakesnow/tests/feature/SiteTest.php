@@ -27,6 +27,7 @@ class SiteTest extends PluginTestCase
 
     private int $openMeteoRequests = 0;
     private int $openMeteoForecasts = 0;
+    private int $metNorwayRequests = 0;
 
     public function createApplication()
     {
@@ -51,6 +52,16 @@ class SiteTest extends PluginTestCase
     /** Points at longitude -100 get a grid whose data is malformed. */
     private function noaa(string $url, ?string $ifModifiedSince = null)
     {
+        // MET Norway, the backup outside the US: hourly for two days, then every 6 hours; no snow amounts.
+        if (str_contains($url, 'api.met.no')) {
+            $this->metNorwayRequests++;
+            $t0 = now()->startOfHour()->timestamp;
+            $steps = array_map(fn ($h) => ['time' => gmdate('Y-m-d\TH:i:s\Z', $t0 + $h * 3600), 'data' => [
+                'instant' => ['details' => ['air_temperature' => -8.0, 'relative_humidity' => 60.0, 'cloud_area_fraction' => 90.0, 'wind_speed' => 4.0]],
+                $h < 48 ? 'next_1_hours' : 'next_6_hours' => ['summary' => ['symbol_code' => 'snow']],
+            ]], array_merge(range(0, 47), range(48, 192, 6)));
+            return Http::response(['geometry' => ['coordinates' => [0, 0, 700]], 'properties' => ['timeseries' => $steps]]);
+        }
         // Open-Meteo (the model snow outlook): 2 inches a day from every model, unless NOAA is "down" too.
         if (str_contains($url, 'api.open-meteo.com')) {
             $this->openMeteoRequests++;
@@ -266,7 +277,7 @@ class SiteTest extends PluginTestCase
         // Its province and Canada pages, and the hourly job.
         $this->get('/resorts/british-columbia')->assertStatus(200)->assertSee('British Columbia ski resorts: snow and snowmaking forecast')->assertSee("Open-Meteo's hourly forecast", false);
         $this->get('/resorts/canada')->assertStatus(200)->assertSee('Canadian ski resorts: snow and snowmaking forecast');
-        // An hour on: rechecked from the cached forecast (kept 2 hours), moved on to the new hour.
+        // An hour on: rechecked from the cached forecast (kept 3 hours), moved on to the new hour.
         $this->openMeteoForecasts = 0;
         $this->travel(1)->hours();
         $this->assertSame(0, Artisan::call('ctms:refresh-resorts'));
@@ -380,6 +391,43 @@ class SiteTest extends PluginTestCase
         } finally {
             \Carbon\Carbon::setTestNow();
         }
+    }
+
+    public function testOutsideTheUsForecastsOutliveADeployAndAnOutage()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        $resort = new Resort();
+        $resort->fill(['name' => 'Test Ridge', 'slug' => 'test-ridge', 'state' => 'BC', 'lat' => 50.11, 'lon' => -122.95, 'is_enabled' => true]);
+        $resort->save();
+        $this->get('/resorts/test-ridge')->assertStatus(200)->assertSee('Open-Meteo forecast');
+
+        // A deploy clears the default cache; the resort's forecast is still there.
+        \Illuminate\Support\Facades\Cache::flush();
+        $this->openMeteoForecasts = 0;
+        $this->get('/resorts/test-ridge')->assertStatus(200)->assertSee('Open-Meteo forecast');
+        $this->assertSame(0, $this->openMeteoForecasts);
+
+        // Open-Meteo down for a few hours: its last forecast. For more than twelve: MET Norway, with no snow amounts.
+        $this->noaaUp = false;
+        $this->travel(6)->hours();
+        $this->get('/resorts/test-ridge')->assertStatus(200)->assertSee('Open-Meteo forecast');
+        $this->assertSame(0, $this->metNorwayRequests);
+        $this->travel(7)->hours();
+        $page = $this->get('/resorts/test-ridge')->assertStatus(200)->assertSee('MET Norway forecast')->getContent();
+        $this->assertStringNotContainsString('NOAA grid updated', $page);
+        $this->assertSame(1, $this->metNorwayRequests);
+        $this->get('/resorts/test-ridge')->assertStatus(200);
+        $this->assertSame(1, $this->metNorwayRequests, 'Not asked again on every page view');
+        // The hourly job saves it too, with the snow amounts missing, not 0.
+        Artisan::call('ctms:refresh-resorts');
+        $saved = Resort::find($resort->id);
+        $this->assertTrue($saved->last_checked_at->greaterThanOrEqualTo(now()->startOfHour()));
+        $this->assertNull($saved->last_snow_48h_in);
+        $this->assertGreaterThan(0, $saved->last_sm_hours_48);
+
+        // Back up: Open-Meteo again.
+        $this->noaaUp = true;
+        $this->get('/resorts/test-ridge')->assertStatus(200)->assertSee('Open-Meteo forecast');
     }
 
     public function testTheOpenMeteoCountSurvivesADeploy()
@@ -801,6 +849,20 @@ class SiteTest extends PluginTestCase
         // Every page's footer links every state with a resort.
         $footer = explode('<footer', $this->get('/privacy')->getContent())[1];
         $this->assertStringContainsString('href="' . url('/resorts/north-dakota') . '"', $footer);
+    }
+
+    public function testGroupsForARanking()
+    {
+        $names = fn ($country) => array_column(Resort::groupsFor($country), 'name');
+        $this->assertSame(['Northeast', 'Southeast', 'Midwest', 'Rocky Mountains', 'Pacific Northwest', 'Pacific Southwest', 'Western Canada', 'Eastern Canada'],
+            array_values(array_intersect(array_column(Resort::REGIONS, 'name'), $names('NA'))));
+        $this->assertCount(8, $names('NA'));
+        $this->assertEqualsCanonicalizing(['Hokkaido', 'Tohoku', 'Kanto', 'Chubu', 'Western Japan'], $names('JP'));
+        $this->assertCount(count(Resort::AU_STATE_NAMES) + count(Resort::NZ_REGION_NAMES), $names('ANZ'), 'Small countries rank their states');
+        // Every code once.
+        foreach (['NA', 'JP', 'ANZ'] as $country) {
+            $this->assertEqualsCanonicalizing(Resort::countryCodes($country), array_merge(...array_column(Resort::groupsFor($country), 'codes')));
+        }
     }
 
     public function testRegionAndCombinedStatePages()
@@ -1401,6 +1463,8 @@ class SiteTest extends PluginTestCase
 
     public function testTheWeekendEmail()
     {
+        // Thursday, 4:05 PM in Vermont.
+        $this->travelTo(\Carbon\Carbon::parse('2026-12-17 16:05', 'America/New_York'));
         $dates = \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::dates(now());
         $day = fn ($date, $snow, $sm) => ['date' => $date, 'label' => 'x', 'smHours' => $sm, 'greatHours' => 0, 'coldestWb' => -3.0, 'snowIn' => $snow, 'snowCovered' => $snow !== null, 'highC' => -2.0, 'lowC' => -9.0];
         // Peak: on the pass, blacked out Saturday; Ridge: more snow, but not on the pass; Far: out of range.
@@ -1454,6 +1518,14 @@ class SiteTest extends PluginTestCase
         Artisan::call('ctms:send-weekend');
         $this->assertCount(1, $sent);
 
+        // Only at 4 PM on Thursday where they are: in Japan that's 2 AM in New York.
+        $due = fn (string $utc, string $zone) => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::due(\Carbon\Carbon::parse($utc, 'UTC'), $zone);
+        $this->assertSame([true, false, true, false, true], [
+            $due('2026-12-17 07:05', 'Asia/Tokyo'), $due('2026-12-17 21:05', 'Asia/Tokyo'), $due('2026-12-18 00:05', 'America/Los_Angeles'),
+            $due('2026-12-17 20:05', 'America/New_York'), $due('2026-12-17 03:05', 'Pacific/Auckland'),
+        ]);
+        $this->assertSame('2026-12-18', \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::dates(\Carbon\Carbon::parse('2026-12-17 07:05', 'UTC'), 'Asia/Tokyo')['fri']);
+
         // Limited to a pass: only its resorts, with the blacked-out day named.
         \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons([[
             'season' => '2026-27', 'starts' => now()->subMonths(2)->toDateString(), 'ends' => now()->addMonths(5)->toDateString(),
@@ -1506,7 +1578,7 @@ class SiteTest extends PluginTestCase
             $this->get('/season')->assertStatus(200)->assertSee('Week of Dec 7–13, 2026');
             $this->assertStringContainsString('/season/week/2026-11-30</loc>', $this->get('/sitemap.xml')->getContent());
 
-            // Japan's own weeks: its resorts only, ranked by prefecture, at /season/week/{date}/japan.
+            // Japan's own weeks: its resorts only, ranked by region, at /season/week/{date}/japan.
             $jp = new Resort();
             $jp->fill(['name' => 'Test Hill', 'slug' => 'test-hill', 'state' => 'HK', 'lat' => 42.86, 'lon' => 140.70, 'time_zone' => 'Asia/Tokyo', 'is_enabled' => true]);
             $jp->save();
@@ -1521,12 +1593,31 @@ class SiteTest extends PluginTestCase
                 ->assertSee('State of the season in Japan')
                 ->assertSee('1 of the 1 Japanese ski resorts we log', false)
                 ->assertSee('Hokkaido')
+                ->assertSee('By region')
+                ->assertSee('<title>State of the Season in Japan, Week of', false)
                 ->assertSee('<link rel="canonical" href="' . url('/season/week/2026-12-07/japan') . '"', false);
             // North America's week leaves Japan out; an unknown country is a 404.
             $this->get('/season/week/2026-12-07')->assertSee('2 of the 2 US and Canadian ski resorts we log', false);
             $this->get('/season/week/2026-11-30/japan')->assertStatus(404);
             $this->get('/season/week/2026-12-07/mars')->assertStatus(404);
             $this->assertStringContainsString('/season/week/2026-12-07/japan</loc>', $this->get('/sitemap.xml')->getContent());
+
+            // Australia and New Zealand's, once their season starts: ranked by state and region.
+            $au = new Resort();
+            $au->fill(['name' => 'Test Gully', 'slug' => 'test-gully', 'state' => 'NW', 'lat' => -36.50, 'lon' => 148.30, 'time_zone' => 'Australia/Sydney', 'is_enabled' => true]);
+            $au->save();
+            \DB::table('albrightlabs_cantheymakesnow_resort_days')->insert(array_map(fn ($i) => ['resort_id' => $au->id, 'date' => \Carbon\Carbon::parse('2027-05-03')->addDays($i)->toDateString(), 'sm_hours' => 6, 'great_hours' => 1, 'coldest_wb' => -4.0, 'snow_in' => 0.5, 'hours_logged' => 24], range(0, 6)));
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::bumpCacheVersion();
+            // Sunday in Sydney: the week isn't over there yet; on Monday it is (still Sunday in New York).
+            \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2027-05-09 20:00', 'Australia/Sydney'));
+            $this->assertSame([], \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::weeks(null, 'ANZ'));
+            \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2027-05-10 09:00', 'Australia/Sydney'));
+            $this->get('/season/week/2027-05-03/australia-new-zealand')->assertStatus(200)
+                ->assertSee('State of the season in Australia and New Zealand')
+                ->assertSee('1 of the 1 Australian and New Zealand ski resorts we log', false)
+                ->assertSee('By state or region')
+                ->assertSee('New South Wales');
+            $this->assertStringContainsString('/season/week/2027-05-03/australia-new-zealand</loc>', $this->get('/sitemap.xml')->getContent());
         } finally {
             \Carbon\Carbon::setTestNow();
         }

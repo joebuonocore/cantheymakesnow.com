@@ -51,6 +51,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.import-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportSkiAreas::class);
         $this->registerConsoleCommand('ctms.import-terrain', \AlbrightLabs\CanTheyMakeSnow\Console\ImportTerrain::class);
         $this->registerConsoleCommand('ctms.import-lost-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportLostSkiAreas::class);
+        $this->registerConsoleCommand('ctms.refresh-stations', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStations::class);
         $this->registerConsoleCommand('ctms.refresh-status', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStatus::class);
     }
 
@@ -65,7 +66,7 @@ class Plugin extends PluginBase
     {
         $schedule->command('ctms:send-alerts')->hourly()->withoutOverlapping(30);
         // The Thursday "where to ski this weekend" email (opt-in, area subscribers).
-        $schedule->command('ctms:send-weekend')->weeklyOn(4, '16:00')->timezone('America/New_York')->withoutOverlapping(60);
+        $schedule->command('ctms:send-weekend')->hourlyAt(5)->days([4, 5])->timezone('UTC')->withoutOverlapping(30);
         // Good-day alerts: hourly, each subscription checked between 5 and 9 PM its local time (GoodDays).
         $schedule->command('ctms:send-good-days')->hourlyAt(10)->withoutOverlapping(30);
         // "Should I go?" against the lift feeds: the day's rating from 9 AM, lifts at 11 AM and 2 PM (local).
@@ -81,6 +82,8 @@ class Plugin extends PluginBase
         $schedule->command('ctms:refresh-resorts --priority')->cron('17,32,47 * * * *')->withoutOverlapping(14);
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
+        // The latest weather station readings in Japan and Canada (StationReadings).
+        $schedule->command('ctms:refresh-stations')->cron('12,42 * * * *')->withoutOverlapping(20);
         // Live lift and trail status (only 6 AM to 6 PM at each resort; RefreshStatus).
         $schedule->command('ctms:refresh-status')->cron('8,38 * * * *')->withoutOverlapping(25);
         // Monthly: resort profiles (OpenSkiMap ski areas, Wikidata), then their runs and lifts.
@@ -147,8 +150,8 @@ class Plugin extends PluginBase
     }
 
     /**
-     * registerMarkupTags: `temp`, `snow`, `snowRange` and `speed` render a
-     * value in both unit systems; the theme shows one via the
+     * registerMarkupTags: `temp`, `snow`, `snowRange`, `speed`,
+     * `height`, `distance` and `area` render a value in both unit systems; the theme shows one via the
      * html[data-units] attribute. `tempSvg` does the same with <tspan>s for
      * use inside SVG <text>. Output is numeric only. The second unit sits in
      * " (" and ")" that are never shown (.u-x), so search snippets, AI
@@ -201,6 +204,14 @@ class Plugin extends PluginBase
                     : $both(fn ($u) => Units::snowRange($range['lo'], $range['hi'], $u)),
                 'speed' => fn ($mph) => $mph === null ? ''
                     : $both(fn ($u) => Units::speed($mph, $u)),
+                // Heights (feet stored), distances (miles) and areas (acres; `area(total)` for "600 of 1,509 acres").
+                'height' => fn ($feet) => $feet === null ? '' : $both(fn ($u) => Units::height($feet, $u)),
+                'distance' => fn ($miles) => $miles === null ? '' : $both(fn ($u) => Units::distance($miles, $u)),
+                'area' => fn ($acres, $of = null) => $acres === null ? '' : $both(fn ($u) => Units::area($acres, $u, $of)),
+                // The unit of a rendered height, distance or area set small, for headline figures.
+                'unitSmall' => fn ($html) => preg_replace('#([\d.,]+) (ft|m|mi|km|acres?|ha)</span>#', '$1<small> $2</small></span>', (string) $html),
+                // Both at once, for attributes and other plain text: "3,882 ft (1,183 m)".
+                'heightText' => fn ($feet) => $feet === null ? '' : Units::height($feet, 'f') . ' (' . Units::height($feet, 'c') . ')',
                 // Text from outside (lift names, a typed place) in Markdown emails: no URLs, and the
                 // characters that make links and images escaped, so it can't become a link or a picture.
                 'md' => fn ($text) => preg_replace('/([\\\\`\[\]!])/', '\\\\$1', trim(preg_replace('#\b(?:https?://|www\.)\S+#i', '', (string) $text))),

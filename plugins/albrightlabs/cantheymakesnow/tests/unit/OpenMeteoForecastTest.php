@@ -2,11 +2,15 @@
 
 use Carbon\Carbon;
 use PHPUnit\Framework\TestCase;
+use AlbrightLabs\CanTheyMakeSnow\Classes\MetNorwayForecast;
 use AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoForecast;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 
 require_once __DIR__ . '/../../classes/NoaaClient.php';
+require_once __DIR__ . '/../../classes/OpenMeteoBudget.php';
 require_once __DIR__ . '/../../classes/OpenMeteoForecast.php';
+require_once __DIR__ . '/../../classes/MetNorwayForecast.php';
+require_once __DIR__ . '/../../classes/DayVerdict.php';
 require_once __DIR__ . '/../../classes/WeatherService.php';
 
 /**
@@ -25,21 +29,12 @@ class OpenMeteoForecastTest extends TestCase
                 'time' => array_map(fn ($h) => $t0 + $h * 3600, $hours),
                 'temperature_2m' => array_fill(0, 48, -6.0),
                 'relative_humidity_2m' => array_fill(0, 48, 70),
-                'apparent_temperature' => array_fill(0, 48, -11.0),
                 'snowfall' => array_map(fn ($h) => $h < 6 ? 1.0 : 0.0, $hours), // cm per hour
                 'precipitation_probability' => array_fill(0, 48, 80),
                 'weather_code' => array_fill(0, 48, 73),
                 'cloud_cover' => array_fill(0, 48, 100),
                 'wind_speed_10m' => array_fill(0, 48, 20.0),
                 'wind_gusts_10m' => array_fill(0, 48, 40.0),
-            ],
-            'daily' => [
-                'time' => [$t0 + 28800, $t0 + 28800 + 86400],
-                'temperature_2m_max' => [-4.0, -2.0],
-                'temperature_2m_min' => [-9.0, -8.0],
-                'snowfall_sum' => [15.24, 0.5],
-                'weather_code' => [73, 3],
-                'precipitation_probability_max' => [90, 20],
             ],
         ];
     }
@@ -75,20 +70,53 @@ class OpenMeteoForecastTest extends TestCase
         $this->assertSame(80, $conditions['precipChance']);
     }
 
-    public function testDailyValuesBecomeOutlookPeriodsWithNoaasSnowWording()
+    public function testEachDayComesFromItsHoursInNoaasSnowWording()
     {
-        $periods = OpenMeteoForecast::toPeriods($this->json());
-        $this->assertSame(['Today', 'Tonight'], [$periods[0]['name'], $periods[1]['name']]);
-        $this->assertSame('2026-12-16', substr($periods[0]['startTime'], 0, 10), 'Local date');
-        $this->assertSame('New snow accumulation of around 6 inches possible.', $periods[0]['detailedForecast']);
-        $this->assertSame('New snow accumulation of less than one inch possible.', $periods[2]['detailedForecast']);
+        // Local days in Vancouver: Dec 15 (8 hours of it), Dec 16 (all day) and the start of Dec 17.
+        $json = $this->json();
+        $json['hourly']['temperature_2m'][8] = -9.0;   // midnight on the 16th
+        $json['hourly']['temperature_2m'][20] = -4.0;  // noon
+        $json['hourly']['snowfall'][10] = 15.24;
+        $json['hourly']['precipitation_probability'][12] = 90;
+        $json['hourly']['weather_code'] = array_map(fn ($h) => $h === 15 ? 75 : 3, range(0, 47));
+        $daily = OpenMeteoForecast::daily($json);
+        $this->assertSame(['2026-12-15', '2026-12-16', '2026-12-17'], array_keys($daily));
+        $this->assertSame(['max' => -4.0, 'min' => -9.0, 'snow' => 15.24, 'code' => 75, 'pop' => 90], $daily['2026-12-16']);
 
+        $periods = OpenMeteoForecast::toPeriods($json);
+        $this->assertSame(['Today', 'Tonight'], [$periods[0]['name'], $periods[1]['name']]);
+        $this->assertSame('2026-12-16', substr($periods[2]['startTime'], 0, 10), 'Local date');
+        $this->assertSame('New snow accumulation of around 6 inches possible.', $periods[2]['detailedForecast']);
         $days = (new WeatherService())->parseOutlook(['properties' => ['periods' => $periods]]);
-        $this->assertSame(['lo' => 6.0, 'hi' => 6.0], $days[0]['snow']);
-        $this->assertEqualsWithDelta(-4.0, $days[0]['highC'], 0.01);
-        $this->assertEqualsWithDelta(-9.0, $days[0]['lowC'], 0.01);
-        $this->assertSame('snow', $days[0]['icon']);
-        $this->assertSame([90, true], [$days[0]['precipPct'], $days[0]['snowWord']]);
+        $this->assertSame(['lo' => 6.0, 'hi' => 6.0], $days[1]['snow']);
+        $this->assertEqualsWithDelta(-4.0, $days[1]['highC'], 0.01);
+        $this->assertEqualsWithDelta(-9.0, $days[1]['lowC'], 0.01);
+        $this->assertSame([90, true], [$days[1]['precipPct'], $days[1]['snowWord']]);
+    }
+
+    public function testARequestIsOneCallAndFeelsLikeIsTheWindChill()
+    {
+        $this->assertLessThanOrEqual(10, count(OpenMeteoForecast::HOURLY), 'More than ten fields costs more than one call');
+        $props = OpenMeteoForecast::toGridProps($this->json(), Carbon::parse('2026-12-16T01:00:00Z'));
+        // -6 °C in a 20 km/h wind feels like about -13 °C.
+        $this->assertEqualsWithDelta(-13.0, (new WeatherService())->conditionsAt($props, Carbon::parse('2026-12-16T01:00:00Z'))['feelsLikeC'], 0.6);
+    }
+
+    public function testMetNorwayFillsItsSixHourStepsAndLeavesOutWhatItLacks()
+    {
+        $step = fn (string $time, float $c, string $symbol, string $next = 'next_1_hours') => ['time' => $time, 'data' => ['instant' => ['details' => ['air_temperature' => $c, 'relative_humidity' => 80.0, 'cloud_area_fraction' => 100.0, 'wind_speed' => 5.0]], $next => ['summary' => ['symbol_code' => $symbol]]]];
+        $hourly = MetNorwayForecast::hourly([
+            $step('2026-12-27T00:00:00Z', -5.0, 'lightsnowshowers_night'), $step('2026-12-27T01:00:00Z', -6.0, 'heavysnow'),
+            $step('2026-12-27T02:00:00Z', -7.0, 'sleet', 'next_6_hours'), $step('2026-12-27T08:00:00Z', -8.0, 'clearsky_day', 'next_6_hours'),
+        ]);
+        $this->assertCount(9, $hourly['time'], 'An hour, an hour, six hours and the last step');
+        $this->assertSame([85, 75, 68, 68, 68, 68, 68, 68, 0], $hourly['weather_code']);
+        $this->assertEqualsWithDelta(18.0, $hourly['wind_speed_10m'][0], 0.01, 'Metres a second to km/h');
+        $props = OpenMeteoForecast::toGridProps(['hourly' => $hourly, 'elevation' => 300.0], Carbon::parse('2026-12-27T00:00:00Z'));
+        $this->assertSame([[], [], []], [$props['snowfallAmount']['values'], $props['windGust']['values'], $props['probabilityOfPrecipitation']['values']]);
+        $periods = OpenMeteoForecast::toPeriods(['hourly' => $hourly, 'utc_offset_seconds' => 32400]);
+        $this->assertSame(['', null], [$periods[0]['detailedForecast'], $periods[0]['probabilityOfPrecipitation']]);
+        $this->assertNull(MetNorwayForecast::weatherCode(null));
     }
 
     public function testWeatherCodes()

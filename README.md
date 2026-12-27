@@ -1,6 +1,6 @@
 # Can They Make Snow?
 
-[cantheymakesnow.com](https://cantheymakesnow.com) answers two questions for ski resorts and towns in the US, Canada, Japan, Australia and New Zealand: can they make snow right now, and is it going to snow? It takes the hourly forecast (NOAA's National Weather Service in the US, Open-Meteo in Canada and Japan), works out the wet-bulb temperature for every hour, and turns it into a YES or NO, the next snowmaking window, new-snow totals and a 7-day outlook. Around that sit resort pages, season pass tools, trip planning, email alerts and a record of the season.
+[cantheymakesnow.com](https://cantheymakesnow.com) answers two questions for ski resorts and towns in the US, Canada, Japan, Australia and New Zealand: can they make snow right now, and is it going to snow? It takes the hourly forecast (NOAA's National Weather Service in the US, Open-Meteo everywhere else), works out the wet-bulb temperature for every hour, and turns it into a YES or NO, the next snowmaking window, new-snow totals and a 7-day outlook. Around that sit resort pages, season pass tools, trip planning, email alerts and a record of the season.
 
 A free project by Albright Labs. The public list of every feature, a sentence or two each, is [/features](https://cantheymakesnow.com/features), kept in `plugins/albrightlabs/cantheymakesnow/data/features.json`. Add a line there when you add a feature (groups of 3, 6 or 9: a test holds it).
 
@@ -42,7 +42,7 @@ A free project by Albright Labs. The public list of every feature, a sentence or
 Every list is double opt-in, with manage and one-click unsubscribe links (`/alerts`).
 
 **The season and history**
-- **The season** (`/season`): the daily snowmaking index across all resorts and the season leaderboards. **State of the season** (`/season/week/{week}`) is one page per completed week, and Japan has its own (`/season/week/{week}/japan`, by prefecture, from the week of Dec 28, 2026; Australia and New Zealand's from June).
+- **The season** (`/season`): the daily snowmaking index across all resorts and the season leaderboards. **State of the season** (`/season/week/{week}`) is one page per completed week, ranked by region. Japan has its own (`/season/week/{week}/japan`, from the week of Dec 28, 2026), and so do Australia and New Zealand (`/australia-new-zealand`, from April), each in its own time zone.
 - **Early season** (`/early-season`): resorts ranked by snowmaking hours so far.
 - **Lost ski areas** (`/lost-ski-areas`): closed US and Canadian ski areas, by state, with pages for the ones with a history or mapped runs.
 - **Snowmaking guide** (`/snowmaking-guide`), **the science** (`/snowmaking-science`) and **the history of snowmaking** (`/snowmaking-history`).
@@ -52,7 +52,7 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 - Share cards for every lookup (`/share.png`), °F/°C and the country switch (North America by default, the US, Canada, Japan, or Australia and New Zealand).
 - **Japan:** 284 resorts in 25 prefectures (`updates/seeds/resorts-japan.json`, the best-known 47, and `resorts-japan-2.json`, every other area at North America's bar of 2+ lifts and 100 m+ vertical that said it's operating this winter; lodge and top-lift points from OpenSkiMap), forecast by Open-Meteo. Prefectures use our own two-letter codes (`Resort::PREFECTURE_NAMES`), never shown: `stateLabel` prints the prefecture's name. Japanese resorts rank only with Japan chosen in the switch (`data-cc="jp"`, `data-scope="jp"`); navigation to them (footer, directory, region links) always shows (`data-cc-nav`). Japanese holidays are in `Holidays`.
 - **Australia and New Zealand:** resorts at North America's bar (`updates/seeds/resorts-anz.json`), forecast by Open-Meteo, with our own two-letter state and region codes (`Resort::AU_STATE_NAMES`, `NZ_REGION_NAMES`). Their winter is June to early October, so `Hemisphere` gives them their own season start (April 1) for the logs and stats, the spring-snow rule runs September to December, and with no published dates November to May counts as the off-season. Their holidays (King's Birthday, Matariki, school holidays) are in `Holidays`.
-- **Open-Meteo budget:** `OpenMeteoBudget` keeps us inside the free 10,000 calls a day: forecasts every 2 hours at priority resorts, 6 at the rest, 12 when closed for the season; the outlook every 6, 12 or 24; a daily total in the log, and an email past 8,000. The day's count is in its own cache store (`kept`, `config/cache.php`), so a deploy's `cache:clear` doesn't reset it.
+- **Open-Meteo budget:** `OpenMeteoBudget` keeps us inside the free 10,000 calls a day: forecasts every 3 hours at priority resorts, 4 at the rest, 12 when closed for the season; the outlook every 12 or 24; a daily total in the log, and an email past 8,000. Each request asks for ten fields, which counts as one call. The day's count and the resorts' saved forecasts are in their own cache store (`kept`, `config/cache.php`), so a deploy's `cache:clear` doesn't reset them. When Open-Meteo has been down for 12 hours, `MetNorwayForecast` fills in, without snow amounts.
 - **Season status:** `SeasonStatus` decides whether a resort is open for the season (from its lift feed where it has one, else the planned days in `data/seasons.json`); days outside it are rated "Closed". A twice-monthly run keeps hours, night skiing and season dates current (`docs/resort-facts/`).
 - **Lift hours and night skiing** on every resort page's sidebar (`data/lift-hours.json` with `LiftHours`, `data/night-skiing.json` with `NightSkiing`), researched from the resorts' own sites; "Should I go?" rates each day over the resort's own lift hours.
 - `/features` (every feature in a sentence or two), `/how-it-works`, `/privacy`, and `/sitemap` (the readable version of `sitemap.xml`).
@@ -68,7 +68,9 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 | Resort facts (year opened, owner) | Wikidata |
 | Lifts through the years, resort histories | Each resort's Wikipedia article (histories are summaries in our own words, linked) |
 | Lost ski areas | Skimap.org's list, via OpenSkiMap |
-| Live lift and trail status | The resorts' own feeds and status pages (MtnPowder, Boyne, Powdr, Aspen Snowmass and others; in Japan the yukiyama service, 36 resorts, lifts only; some recipes adapted from Liftie, BSD licence) |
+| Live lift and trail status | The resorts' own feeds and status pages (MtnPowder, Boyne, Powdr, Aspen Snowmass and others; in Japan the yukiyama service, 41 resorts, and seven resorts' own pages; five in Australia and New Zealand, read April to November; some recipes adapted from Liftie, BSD licence). Sites whose terms forbid reuse are left out (docs/international/consistency.md) |
+| Station readings and snow on the ground, Japan and Canada | Japan Meteorological Agency (Public Data License 1.0) and Environment and Climate Change Canada (`classes/StationReadings.php`) |
+| Backup forecast outside the US | MET Norway (`classes/MetNorwayForecast.php`; NLOD and CC BY 4.0) |
 | Snowmaking facts | Resorts' own sites, press releases and news, gathered by hand with sources (`data/snowmaking.json`) |
 | Season passes | The pass companies' own sites, entered by hand per season (`data/passes/2026-27.json`) and checked weekly for changes |
 | Drive times | Computed once from OpenStreetMap (ODbL) with OSRM, from US ZIP areas (Census) and Canadian postal areas (GeoNames) to each resort within 6 hours (`docs/drive-times`, `data/drive-times`) |
@@ -105,9 +107,10 @@ The server runs Laravel's scheduler every minute (`* * * * * php artisan schedul
 | --- | --- | --- |
 | `ctms:refresh-resorts` | Hourly at :02, plus `--priority` at :17, :32 and :47 | Refreshes every resort's stored forecast; the extra runs cover resorts near the snowmaking line, with snow due, or most viewed |
 | `ctms:rollup` | Hourly at :50 | Rolls the hourly log up into daily totals and season bests |
-| `ctms:refresh-status` | :08 and :38 | Live lift and trail status, 6 AM to 6 PM at each resort |
+| `ctms:refresh-status` | :08 and :38 | Live lift and trail status, 6 AM to 6 PM at each resort (Australia and New Zealand April to November) |
+| `ctms:refresh-stations` | :12 and :42 | The latest weather station readings in Japan and Canada |
 | `ctms:send-alerts` | Hourly | Snowmaking, powder and lift alerts |
-| `ctms:send-weekend` | Thursdays 4 PM | The weekend email |
+| `ctms:send-weekend` | Hourly on Thursday and Friday UTC | The weekend email, at 4 PM Thursday where each subscriber is |
 | `ctms:send-good-days` | Hourly at :10 | Good-day alerts, 5 to 9 PM local the evening before |
 | `ctms:log-verdicts` | Hourly at :45 | Each resort's rating for the day, and lifts open and on hold at 11 AM and 2 PM (resorts with a lift feed). `ctms:verdict-check --days=30` reports how often the ratings matched |
 | `ctms:send-pass-news` | Daily 10 AM | Pass sale alerts |

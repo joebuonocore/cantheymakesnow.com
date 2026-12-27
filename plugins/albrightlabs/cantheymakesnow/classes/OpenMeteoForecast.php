@@ -17,9 +17,13 @@ use Illuminate\Support\Facades\Http;
 class OpenMeteoForecast
 {
     const URL = 'https://api.open-meteo.com/v1/forecast';
-    /** The models update every 1–6 hours; the hourly recompute moves a cached series on to the new hour. */
-    const CACHE_SECONDS = 7200;
-    const STALE_SECONDS = 21600;
+    /** Ten fields: Open-Meteo counts a request with up to ten as one call, and more as a share more. */
+    const HOURLY = ['temperature_2m', 'relative_humidity_2m', 'snowfall', 'precipitation_probability', 'weather_code',
+        'cloud_cover', 'wind_speed_10m', 'wind_gusts_10m', 'visibility', 'freezing_level_height'];
+    /** Part of the saved forecasts' keys: raise it when the saved shape changes (they outlive a deploy). */
+    const VERSION = 2;
+    /** When Open-Meteo fails, a saved forecast this old still serves; past it, MET Norway is asked. */
+    const BACKUP_SECONDS = 43200;
     const TIMEOUT = 10;
     const DAYS = 8;
 
@@ -34,6 +38,9 @@ class OpenMeteoForecast
      */
     public ?int $maxAge = OpenMeteoBudget::VISITOR_SECONDS;
 
+    /** Save forecasts in the store a deploy doesn't clear: on for resorts (SnowReport), a fixed set. */
+    public bool $keep = false;
+
     public function __construct(protected bool $staleOk = true)
     {
     }
@@ -41,21 +48,22 @@ class OpenMeteoForecast
     /**
      * The forecast for a point at an elevation (null: Open-Meteo's own
      * terrain height) as ['ok', 'error', 'data' => ['properties' => NOAA-style
-     * gridpoint properties, 'timeZone', 'periods' => NOAA-style /forecast periods]].
+     * gridpoint properties, 'timeZone', 'periods' => NOAA-style /forecast periods,
+     * and 'sourceName' when it's the backup's (MetNorwayForecast)]].
      */
     public function grid(float $lat, float $lon, ?float $elevationM = null): array
     {
         $query = [
             'latitude' => round($lat, 4), 'longitude' => round($lon, 4),
-            'hourly' => 'temperature_2m,relative_humidity_2m,apparent_temperature,snowfall,precipitation_probability,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,visibility,freezing_level_height',
-            'daily' => 'temperature_2m_max,temperature_2m_min,snowfall_sum,weather_code,precipitation_probability_max',
+            'hourly' => implode(',', self::HOURLY),
             'forecast_days' => self::DAYS, 'timezone' => 'auto', 'timeformat' => 'unixtime',
         ];
         if ($elevationM !== null) {
             $query['elevation'] = round($elevationM);
         }
-        $key = 'openmeteo:grid:' . md5(json_encode($query));
-        $saved = Cache::get($key);
+        $key = 'openmeteo:grid:' . self::VERSION . ':' . md5(json_encode($query));
+        $store = $this->keep ? OpenMeteoBudget::store() : Cache::store();
+        $saved = $store->get($key);
         if ($saved && ($this->maxAge === null || now()->timestamp - $saved['at'] < $this->maxAge)) {
             return ['ok' => true, 'error' => null, 'data' => $saved['data']];
         }
@@ -77,14 +85,41 @@ class OpenMeteoForecast
                 'timeZone' => $json['timezone'] ?? 'UTC',
                 'periods' => self::toPeriods($json),
             ];
-            Cache::put($key, ['at' => now()->timestamp, 'data' => $data], OpenMeteoBudget::KEEP_SECONDS);
+            $store->put($key, ['at' => now()->timestamp, 'data' => $data], OpenMeteoBudget::KEEP_SECONDS);
             return ['ok' => true, 'error' => null, 'data' => $data];
         }
         $this->degraded = true;
+        $age = $saved ? now()->timestamp - $saved['at'] : null;
+        if ($saved && $this->staleOk && $age < self::BACKUP_SECONDS) {
+            return ['ok' => true, 'error' => null, 'data' => $saved['data']];
+        }
+        // Down for half a day (or nothing saved): the backup, without snow amounts.
+        if (!$saved || $age >= self::BACKUP_SECONDS) {
+            $data = $this->backup($lat, $lon, $elevationM ?? ($saved['data']['properties']['elevation']['value'] ?? null), $saved['data']['timeZone'] ?? null);
+            if ($data) {
+                return ['ok' => true, 'error' => null, 'data' => $data];
+            }
+        }
         if ($this->staleOk && $saved) {
             return ['ok' => true, 'error' => null, 'data' => $saved['data']];
         }
         return ['ok' => false, 'error' => 'unavailable', 'data' => null];
+    }
+
+    /** MET Norway's forecast, saved for half an hour so an outage doesn't ask it on every page view. */
+    protected function backup(float $lat, float $lon, ?float $elevationM, ?string $timeZone): ?array
+    {
+        $timeZone ??= (string) \AlbrightLabs\CanTheyMakeSnow\Models\Resort::isEnabled()->whereNotNull('time_zone')
+            ->orderByRaw('ABS(lat - ?) + ABS(lon - ?)', [$lat, $lon])->value('time_zone') ?: 'UTC';
+        $key = 'metno:grid:' . md5(json_encode([round($lat, 4), round($lon, 4), $elevationM]));
+        if ($data = Cache::get($key)) {
+            return $data;
+        }
+        $data = MetNorwayForecast::grid($lat, $lon, $elevationM, $timeZone);
+        if ($data) {
+            Cache::put($key, $data, 1800);
+        }
+        return $data;
     }
 
     /**
@@ -112,7 +147,8 @@ class OpenMeteoForecast
             'elevation' => ['unitCode' => 'wmoUnit:m', 'value' => isset($json['elevation']) ? (float) $json['elevation'] : null],
             'temperature' => ['uom' => 'wmoUnit:degC', 'values' => $series('temperature_2m')],
             'relativeHumidity' => ['uom' => 'wmoUnit:percent', 'values' => $series('relative_humidity_2m')],
-            'apparentTemperature' => ['uom' => 'wmoUnit:degC', 'values' => $series('apparent_temperature')],
+            // Feels like: the wind chill from its temperature and wind, as in "Should I go?".
+            'windChill' => ['uom' => 'wmoUnit:degC', 'values' => self::windChill($h)],
             // Open-Meteo snowfall is centimetres per hour; NOAA's snowfallAmount is millimetres.
             'snowfallAmount' => ['uom' => 'wmoUnit:mm', 'values' => $series('snowfall', fn ($cm) => $cm * 10)],
             'probabilityOfPrecipitation' => ['uom' => 'wmoUnit:percent', 'values' => $series('precipitation_probability')],
@@ -126,37 +162,73 @@ class OpenMeteoForecast
         ];
     }
 
+    /** Hourly wind chill (°C) as gridpoint values. */
+    protected static function windChill(array $h): array
+    {
+        $values = [];
+        foreach ($h['time'] as $i => $t) {
+            if (isset($h['temperature_2m'][$i], $h['wind_speed_10m'][$i])) {
+                $values[] = ['validTime' => gmdate('Y-m-d\TH:i:s', (int) $t) . '+00:00/PT1H',
+                    'value' => round(DayVerdict::windChill((float) $h['temperature_2m'][$i], (float) $h['wind_speed_10m'][$i] / 1.609344), 1)];
+            }
+        }
+        return $values;
+    }
+
     /**
-     * Open-Meteo's daily values → NOAA-style /forecast periods (a day and its
-     * night), for WeatherService::parseOutlook(). Snow is written the way NOAA
-     * words it ("New snow accumulation of around 3 inches possible").
+     * Each local day's high, low, snow (cm), most severe weather code and highest chance of
+     * precipitation, from the hours. Open-Meteo's own daily fields would take the request past
+     * ten; its snow, code and chance are the same as these, and its highs and lows are within
+     * about a degree (it reads them between the hours). ['Y-m-d' => [max, min, snow, code, pop]].
+     */
+    public static function daily(array $json): array
+    {
+        $h = $json['hourly'] ?? [];
+        $offset = (int) ($json['utc_offset_seconds'] ?? 0);
+        $days = [];
+        foreach ($h['time'] ?? [] as $i => $t) {
+            $days[gmdate('Y-m-d', (int) $t + $offset)][] = $i;
+        }
+        $pick = fn (string $field, array $hours) => array_values(array_filter(array_map(fn ($i) => $h[$field][$i] ?? null, $hours), fn ($v) => $v !== null));
+        return array_map(function ($hours) use ($pick) {
+            $of = fn (string $field, callable $f) => ($v = $pick($field, $hours)) ? $f($v) : null;
+            return [
+                'max' => $of('temperature_2m', 'max'), 'min' => $of('temperature_2m', 'min'),
+                'snow' => $of('snowfall', fn ($v) => round(array_sum($v), 2)),
+                'code' => $of('weather_code', 'max'), 'pop' => $of('precipitation_probability', 'max'),
+            ];
+        }, $days);
+    }
+
+    /**
+     * Each day → NOAA-style /forecast periods (a day and its night), for
+     * WeatherService::parseOutlook(). Snow is written the way NOAA words it
+     * ("New snow accumulation of around 3 inches possible").
      */
     public static function toPeriods(array $json): array
     {
-        $d = $json['daily'] ?? [];
-        $offset = (int) ($json['utc_offset_seconds'] ?? 0);
         $periods = [];
-        foreach ($d['time'] ?? [] as $i => $t) {
-            $local = Carbon::createFromTimestampUTC((int) $t + $offset);
-            $date = $local->format('Y-m-d');
+        foreach (self::daily($json) as $date => $d) {
+            $local = Carbon::parse($date, 'UTC');
+            $i = intdiv(count($periods), 2);
             $name = $i === 0 ? 'Today' : $local->format('l');
-            $code = isset($d['weather_code'][$i]) ? (int) $d['weather_code'][$i] : null;
-            $snowIn = isset($d['snowfall_sum'][$i]) ? $d['snowfall_sum'][$i] / 2.54 : 0.0;
+            $code = $d['code'] === null ? null : (int) $d['code'];
+            $snowIn = ($d['snow'] ?? 0) / 2.54;
             $detail = '';
             if ($snowIn >= 0.1) {
                 $detail = $snowIn < 1 ? 'New snow accumulation of less than one inch possible.'
                     : 'New snow accumulation of around ' . (int) round($snowIn) . ' inches possible.';
             }
-            $pop = isset($d['precipitation_probability_max'][$i]) ? ['unitCode' => 'wmoUnit:percent', 'value' => (int) $d['precipitation_probability_max'][$i]] : null;
+            $pop = $d['pop'] === null ? null : ['unitCode' => 'wmoUnit:percent', 'value' => (int) $d['pop']];
             $periods[] = [
                 'name' => $name, 'startTime' => "{$date}T06:00:00", 'isDaytime' => true,
-                'temperature' => $d['temperature_2m_max'][$i] ?? null, 'temperatureUnit' => 'C',
+                'temperature' => $d['max'], 'temperatureUnit' => 'C',
                 'shortForecast' => self::weatherText($code), 'detailedForecast' => $detail,
                 'probabilityOfPrecipitation' => $pop,
             ];
             $periods[] = [
                 'name' => ($i === 0 ? 'Tonight' : $local->format('l') . ' Night'), 'startTime' => "{$date}T18:00:00", 'isDaytime' => false,
-                'temperature' => $d['temperature_2m_min'][$i] ?? null, 'temperatureUnit' => 'C',
+                'temperature' => $d['min'], 'temperatureUnit' => 'C',
                 'shortForecast' => self::weatherText($code), 'detailedForecast' => '',
                 'probabilityOfPrecipitation' => null,
             ];
@@ -177,6 +249,7 @@ class OpenMeteoForecast
             in_array($code, [56, 57], true) => ['freezing_drizzle', null],
             in_array($code, [61, 63, 65], true) => ['rain', [61 => 'light', 63 => 'moderate', 65 => 'heavy'][$code]],
             in_array($code, [66, 67], true) => ['freezing_rain', null],
+            in_array($code, [68, 69], true) => ['sleet', null],
             in_array($code, [71, 73, 75, 77], true) => ['snow', [71 => 'light', 73 => 'moderate', 75 => 'heavy', 77 => 'light'][$code]],
             in_array($code, [80, 81, 82], true) => ['rain_showers', null],
             in_array($code, [85, 86], true) => ['snow_showers', $code === 86 ? 'heavy' : null],
@@ -202,6 +275,7 @@ class OpenMeteoForecast
             in_array($code, [63, 65], true) => 'Rain',
             in_array($code, [71, 77], true) => 'Light Snow',
             in_array($code, [73, 75], true) => 'Snow',
+            in_array($code, [68, 69], true) => 'Rain And Snow',
             in_array($code, [80, 81, 82], true) => 'Rain Showers',
             in_array($code, [85, 86], true) => 'Snow Showers',
             in_array($code, [95, 96, 99], true) => 'Thunderstorms',

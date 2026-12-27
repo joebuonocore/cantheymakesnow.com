@@ -14,10 +14,11 @@ use Illuminate\Support\Facades\Http;
  * - boyne: Boyne Resorts' feed service (lifts and trails, no times);
  * - powdr: Powdr's api.{domain}/api/v1/dor/drupal/{lifts,trails};
  * - aspen: Aspen Snowmass's lift status and grooming report (trails open);
- * - yukiyama: Japanese ski areas' lift status from the yukiyama service (web-api.yukiyama.biz),
- *   the feed the resorts' own sites show (Niseko, Hakuba Valley, Nozawa, Shiga Kogen and many
+ * - yukiyama: Japanese ski areas' lift and run status from the yukiyama service
+ *   (web-api.yukiyama.biz), the feed the resorts' own sites show (Niseko, Hakuba Valley and many
  *   more); the id is the area's yukiyama id, or a list of them merged (Niseko United's four).
- *   Lifts only: its runs carry no names.
+ *   Names are English where the resort gives them, else Japanese. Runs nobody has updated for
+ *   YUKIYAMA_RUN_DAYS are left out.
  *
  * These feeds are public but undocumented: they can change or go. A failed
  * fetch keeps the last report, which shows as stale after STALE_HOURS.
@@ -33,15 +34,17 @@ class LiftStatus
     const MAX_NAME = 80;
     const MAX_ITEMS = 500;
     const MAX_BYTES = 8 * 1024 * 1024;
+    const YUKIYAMA_RUN_DAYS = 10;
 
     /** The credit line's ending: "From Mammoth Mountain's own status feed (via MtnPowder)." */
     const SOURCE_NAMES = [
         'mtnpowder' => 'status feed (via MtnPowder)', 'boyne' => 'status feed (via Boyne Resorts)', 'powdr' => 'status feed (via Powdr)', 'aspen' => 'status feed (via Aspen Snowmass)',
-        'yukiyama' => 'lift status (via yukiyama)',
+        'yukiyama' => 'status feed (via yukiyama)',
         // Single resorts: their own feed or page.
         'jackson' => 'status feed', 'propsnow' => 'status feed', 'shawnee' => 'status feed', 'bridger' => 'status feed',
         'resorts-interactive' => 'trail map', 'alta' => 'status page', 'bogus' => 'status page', 'killington' => 'status page',
         'red' => 'mountain report', 'whistler' => 'lift feed', 'liftie' => 'status page',
+        'shiga' => 'status feed', 'rusutsu' => 'status feed', 'cardrona' => 'snow report', 'charlotte-pass' => 'status page',
     ];
 
     /** Slug => ['source', 'id'] from data/resort-ids.json. */
@@ -101,9 +104,16 @@ class LiftStatus
             'mtnpowder' => self::mtnpowder(array_map(fn ($id) => self::json("https://mtnpowder.com/feed?resortId={$id}"), (array) $source['id'])),
             // English names where the resort gives them, else its Japanese ones (as on its signs).
             'yukiyama' => self::yukiyama(
-                array_map(fn ($id) => self::json('https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=en&skiareaId=' . (int) $id), (array) $source['id']),
-                array_map(fn ($id) => self::json('https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=ja&skiareaId=' . (int) $id), (array) $source['id'])
+                array_map(fn ($id) => self::json(self::yukiyamaUrl('lift', 'en', (int) $id)), (array) $source['id']),
+                self::yukiyamaNames('lift', (array) $source['id']),
+                array_map(fn ($id) => self::json(self::yukiyamaUrl('slope', 'en', (int) $id)), (array) $source['id']),
+                self::yukiyamaNames('slope', (array) $source['id'])
             ),
+            'shiga' => self::shiga(self::json('https://system.shigakogen.gr.jp/api/lift')),
+            'rusutsu' => self::rusutsu(self::json('https://rusutsu.com/assets/partial/ajax/trail-and-lift/get-front.php')),
+            // Cardrona and Treble Cone share a report; "id" is which of the two.
+            'cardrona' => self::cardrona(self::postJson('https://cardrona-treblecone.com/api/snowreport/get-snow-report', ['contentId' => '4E93afTKIKb69sHrooX8AM']), (string) $source['id']),
+            'charlotte-pass' => self::charlottePass(self::text($source['id'])),
             'boyne' => self::boyne(
                 self::json('https://apim-marketing-001.azure-api.net/FeedService/v1/Feed/Facilities/Areas/Lifts/All?resortName=' . rawurlencode($source['id'])),
                 self::json('https://apim-marketing-001.azure-api.net/FeedService/v1/Feed/Facilities/Areas/Trails/All?resortName=' . rawurlencode($source['id']))
@@ -127,8 +137,8 @@ class LiftStatus
             'red' => self::red(self::json($source['id'])),
             'whistler' => self::whistler(self::text($source['id'])),
             'bridger' => self::bridger(self::postJson($source['id'], ['query' => 'query Query { lift_status { display_name status } }'])),
-            // Status pages read with recipes ported from Liftie (lifts only); "id" is our slug.
-            'liftie' => ['lifts' => LiftieScrape::parse($source['id'], self::text(LiftieScrape::RECIPES[$source['id']]['url'] ?? '')), 'trails' => [], 'reportedAt' => null],
+            // Status pages read with recipes (most ported from Liftie); "id" is our slug.
+            'liftie' => LiftieScrape::status($source['id'], self::text(LiftieScrape::RECIPES[$source['id']]['url'] ?? '')),
             default => throw new \InvalidArgumentException("Unknown status source {$source['source']}"),
         };
     }
@@ -191,6 +201,20 @@ class LiftStatus
         return $json;
     }
 
+    protected static function yukiyamaUrl(string $type, string $lang, int $id): string
+    {
+        return "https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType={$type}&lang={$lang}&skiareaId={$id}";
+    }
+
+    /** The Japanese names, which don't change: asked once a day per area, so runs cost no extra requests. */
+    protected static function yukiyamaNames(string $type, array $ids): array
+    {
+        return array_map(fn ($id) => OpenMeteoBudget::store()->remember("yukiyama:names:{$type}:" . (int) $id, 86400, fn () => ['results' => array_map(
+            fn ($i) => ['id' => $i['id'] ?? null, 'name' => $i['name'] ?? ''],
+            array_values(array_filter((array) (self::json(self::yukiyamaUrl($type, 'ja', (int) $id))['results'] ?? []), 'is_array'))
+        )]), $ids);
+    }
+
     /** A status as one of open, closed, hold, scheduled, season. */
     public static function normalise(?string $status): string
     {
@@ -210,6 +234,10 @@ class LiftStatus
         $v = strtolower((string) $value);
         return match (true) {
             $v === '' || $v === 'n/a' => null,
+            str_contains($v, '最上級') || str_contains($v, '超上級') => 'expert',
+            str_contains($v, '上級') => 'advanced',
+            str_contains($v, '中級') => 'intermediate',
+            str_contains($v, '初級') => 'easy',
             str_contains($v, 'park') => 'park',
             (str_contains($v, 'double') && str_contains($v, 'black')) || str_contains($v, 'expert') || str_contains($v, 'extreme') || str_contains($v, 'exposure') => 'expert',
             str_contains($v, 'blueblack') || str_contains($v, 'blue_black') || str_contains($v, 'double_blue') || str_contains($v, 'double blue') || str_contains($v, 'advanced-intermediate') || str_contains($v, 'advanced intermediate') => 'advanced',
@@ -288,43 +316,58 @@ class LiftStatus
     /** Jackson Hole's api/all.json (Lumiplan-style: OPEN, CLOSED, FORECAST). */
     /**
      * yukiyama: one {results: [{id, name, status, updateDate}]} per area id, merged; $japanese
-     * (the same feeds in Japanese) names the lifts that have no English name.
+     * (the same feeds in Japanese) names the lifts that have no English name. $runs and
+     * $runNames: the same for its runs.
      */
-    public static function yukiyama(array $feeds, array $japanese = []): array
+    public static function yukiyama(array $feeds, array $japanese = [], array $runs = [], array $runNames = [], ?Carbon $now = null): array
+    {
+        [$lifts, $at] = self::yukiyamaItems($feeds, $japanese);
+        [$trails, $runsAt] = self::yukiyamaItems($runs, $runNames);
+        $current = $runsAt && $runsAt->gte(($now ?? Carbon::now())->copy()->subDays(self::YUKIYAMA_RUN_DAYS));
+        return [
+            'lifts' => array_map(fn ($i) => $i + ['t' => null, 'a' => null], $lifts),
+            'trails' => $current ? array_map(fn ($i) => $i + ['d' => null, 'a' => null], $trails) : [],
+            'reportedAt' => $at,
+        ];
+    }
+
+    /** The named items of some feeds as [['n', 's'], ...], and their newest update. */
+    protected static function yukiyamaItems(array $feeds, array $japanese): array
     {
         $jaNames = [];
         foreach ($japanese as $feed) {
-            foreach ((array) ($feed['results'] ?? []) as $l) {
-                if (is_array($l) && isset($l['id'])) {
-                    $jaNames[$l['id']] = trim((string) ($l['name'] ?? ''));
+            foreach ((array) ($feed['results'] ?? []) as $i) {
+                if (is_array($i) && isset($i['id'])) {
+                    $jaNames[$i['id']] = trim((string) ($i['name'] ?? ''));
                 }
             }
         }
-        $lifts = [];
+        $items = [];
         $at = null;
         foreach ($feeds as $feed) {
-            foreach ((array) ($feed['results'] ?? []) as $l) {
-                $name = is_array($l) ? (trim((string) ($l['name'] ?? '')) ?: ($jaNames[$l['id'] ?? ''] ?? '')) : '';
+            foreach ((array) ($feed['results'] ?? []) as $i) {
+                $name = is_array($i) ? (trim((string) ($i['name'] ?? '')) ?: ($jaNames[$i['id'] ?? ''] ?? '')) : '';
                 if ($name === '') {
                     continue;
                 }
-                $lifts[] = ['n' => $name, 's' => self::yukiyamaStatus($l['status'] ?? null), 't' => null, 'a' => null];
-                $at = self::later($at, $l['updateDate'] ?? null);
+                $items[] = ['n' => $name, 's' => self::yukiyamaStatus($i['status'] ?? null)];
+                $at = self::later($at, $i['updateDate'] ?? null);
             }
         }
-        return ['lifts' => $lifts, 'trails' => [], 'reportedAt' => $at];
+        return [$items, $at];
     }
 
     /**
      * yukiyama's status codes as ours: OPERATING (running), OPERATION_TEMPORARILY_SUSPENDED (a
      * hold: wind, a fault), TODAY_CLOSED (done for the day), SUSPENDED (not running: before the
-     * season or out of service). Seen on 2026-12-26 across 68 areas; anything else is closed.
+     * season or out of service). Runs: OPEN, HOLD, CLOSED. Seen on 2026-12-26 across 68 areas;
+     * anything else is closed.
      */
     public static function yukiyamaStatus(?string $status): string
     {
         return match (strtoupper((string) $status)) {
             'OPERATING', 'OPEN' => 'open',
-            'OPERATION_TEMPORARILY_SUSPENDED' => 'hold',
+            'OPERATION_TEMPORARILY_SUSPENDED', 'HOLD' => 'hold',
             default => 'closed',
         };
     }
@@ -473,6 +516,104 @@ class LiftStatus
         return ['lifts' => $lifts, 'trails' => [], 'reportedAt' => $at];
     }
 
+    /**
+     * Shiga Kogen's own feed: 18 linked ski areas, each with its lifts and courses, named in
+     * English. Its number codes, from its status page: lifts 1 operating, 2 not operating,
+     * 3 opening soon, 4 closed, 5 waiting on the weather; courses 1 open, 2 partly open,
+     * 3 waiting on the weather, 4 not open, 5 opening soon, 6 closed.
+     */
+    public static function shiga(array $areas): array
+    {
+        $lift = [1 => 'open', 3 => 'scheduled', 5 => 'hold'];
+        $course = [1 => 'open', 2 => 'open', 3 => 'hold', 5 => 'scheduled'];
+        $level = [1 => 'easy', 2 => 'intermediate', 3 => 'advanced'];
+        $name = fn ($i) => trim((string) (($i['name']['en'] ?? '') ?: ($i['name']['ja'] ?? '')));
+        $lifts = $trails = [];
+        foreach (array_filter($areas, 'is_array') as $area) {
+            $place = ucwords(strtolower(trim(preg_replace('/\s+SKI AREA$/i', '', $name($area)))));
+            foreach (array_filter((array) ($area['lift'] ?? []), 'is_array') as $l) {
+                if ($l['is_show'] ?? true) {
+                    // Areas share lift names ("No. 1 Pair Lift"), so each carries its area's.
+                    $lifts[] = ['n' => "{$name($l)} ({$place})", 's' => $lift[(int) ($l['status'] ?? 0)] ?? 'closed', 't' => $l['type']['en'] ?? null, 'a' => $place];
+                }
+            }
+            foreach (array_filter((array) ($area['course'] ?? []), 'is_array') as $c) {
+                $trails[] = ['n' => $name($c), 's' => $course[(int) ($c['status'] ?? 0)] ?? 'closed', 'd' => $level[(int) ($c['lv'] ?? 0)] ?? null, 'a' => $place];
+            }
+        }
+        return ['lifts' => $lifts, 'trails' => $trails, 'reportedAt' => null];
+    }
+
+    /** Rusutsu's own feed (Japanese names): lifts, and trails by mountain. */
+    public static function rusutsu(array $json): array
+    {
+        // 運行中 running, 運行待ち waiting to start, 運休/本日営業終了 not running or done for the day; オープン open, 一部規制あり partly open.
+        $status = fn ($s) => match (true) {
+            str_contains((string) $s, '運行中') || str_contains((string) $s, 'オープン') || str_contains((string) $s, '一部') => 'open',
+            str_contains((string) $s, '待ち') || str_contains((string) $s, '準備') => 'scheduled',
+            str_contains((string) $s, '見合') || str_contains((string) $s, '一時') => 'hold',
+            default => 'closed',
+        };
+        $areas = ['west' => 'West Mountain', 'east' => 'East Mountain', 'isola' => 'Mt. Isola', 'spark' => 'park', 'trail' => null];
+        $trails = [];
+        foreach ($areas as $key => $area) {
+            foreach (array_filter((array) ($json['trail'][$key] ?? []), 'is_array') as $t) {
+                $trails[] = ['n' => trim((string) ($t['nm'] ?? '')), 's' => $status($t['stat'] ?? ''), 'd' => $area === 'park' ? 'park' : self::difficulty($t['lv'] ?? null), 'a' => $area === 'park' ? null : $area];
+            }
+        }
+        $updated = (int) ($json['other']['update'] ?? 0);
+        return [
+            'lifts' => array_map(fn ($l) => ['n' => trim((string) ($l['nm'] ?? '')), 's' => $status($l['stat'] ?? ''), 't' => null, 'a' => null], array_values(array_filter((array) ($json['lift'] ?? []), 'is_array'))),
+            'trails' => $trails,
+            'reportedAt' => $updated > 1700000000 ? Carbon::createFromTimestampUTC($updated) : null,
+        ];
+    }
+
+    /** Cardrona and Treble Cone's shared snow report: one mountain's lifts (firstTitle/firstStatus, secondTitle...). */
+    public static function cardrona(array $json, string $mountain): array
+    {
+        $lifts = [];
+        foreach (array_filter((array) ($json['mountainInformation'] ?? []), 'is_array') as $m) {
+            if (($m['mountainId'] ?? null) !== $mountain) {
+                continue;
+            }
+            foreach ((array) ($m['liftStatuses'] ?? []) as $key => $title) {
+                if (is_string($title) && preg_match('/^(\w+)Title$/', $key, $k)) {
+                    $lifts[] = ['n' => trim($title), 's' => self::normalise(str_replace(' ', '_', trim((string) ($m['liftStatuses'][$k[1] . 'Status'] ?? '')))), 't' => null, 'a' => null];
+                }
+            }
+        }
+        return ['lifts' => $lifts, 'trails' => [], 'reportedAt' => null];
+    }
+
+    /** Charlotte Pass's on-mountain page: a tab per lift ("Lift Status: OPEN"), each with a table of its runs. */
+    public static function charlottePass(string $html): array
+    {
+        $text = fn (string $h) => trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($h), ENT_QUOTES | ENT_HTML5)));
+        $first = strpos($html, 'Lift Status:');
+        $tabs = $first === false ? '' : substr($html, 0, $first);
+        $tabs = substr($tabs, (int) strrpos($tabs, 'et_pb_tabs_controls'));
+        preg_match_all('/<li class="et_pb_tab_\d+[^"]*"><a[^>]*>(.*?)<\/a>/s', $tabs, $names);
+        $panels = array_slice(explode('Lift Status:', $html), 1);
+        $lifts = $trails = [];
+        foreach ($panels as $i => $panel) {
+            $name = $text($names[1][$i] ?? '');
+            $lifts[] = ['n' => $name, 's' => self::normalise(str_replace(' ', '_', $text(strtok($panel, '<')))), 't' => null, 'a' => null];
+            preg_match_all('/dvmd_tm_tcell[^"]*dvmd_tm_col_(\d+) dvmd_tm_row_(\d+)[^"]*"[^>]*>(.*?)(?=<div[^>]*dvmd_tm_tcell|$)/s', $panel, $cells, PREG_SET_ORDER);
+            $rows = [];
+            foreach ($cells as [, $col, $row, $cell]) {
+                $rows[$row][$col] = $text($cell);
+            }
+            foreach ($rows as $row) {
+                // Name, rating, groomed, condition, status; the first row is the headings.
+                if (($row[0] ?? '') !== '' && isset($row[4]) && preg_match('/^(open|closed?|hold|on hold)/i', $row[4])) {
+                    $trails[$row[0]] ??= ['n' => $row[0], 's' => self::normalise(str_replace(' ', '_', $row[4])), 'd' => self::difficulty($row[1] ?? null), 'a' => $name ?: null];
+                }
+            }
+        }
+        return ['lifts' => $lifts, 'trails' => array_values($trails), 'reportedAt' => null];
+    }
+
     /** Bridger Bowl's GraphQL lift status (lifts only). */
     public static function bridger(array $json): array
     {
@@ -503,11 +644,16 @@ class LiftStatus
         return [count(array_filter($named, fn ($i) => $i['s'] === 'open')), count($named)];
     }
 
-    /** The season a date falls in ("2026-27"; seasons turn over on July 1). */
+    /** The season a date falls in: "2026-27" (turning over on July 1), or "2027" in Australia and New Zealand. */
     public static function season(Carbon $local): string
     {
-        $start = $local->month >= 7 ? $local->year : $local->year - 1;
-        return $start . '-' . substr((string) ($start + 1), 2);
+        return Hemisphere::seasonLabel($local, self::south($local));
+    }
+
+    /** Whether a local time is an Australian or New Zealand one, by its time zone. */
+    public static function south(Carbon $local): bool
+    {
+        return (bool) preg_match('#^(Australia/|Pacific/Auckland)#', $local->getTimezone()->getName());
     }
 
     /**

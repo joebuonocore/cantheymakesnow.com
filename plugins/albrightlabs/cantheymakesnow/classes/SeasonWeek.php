@@ -16,14 +16,18 @@ class SeasonWeek
     const TOP = 10;
     /** The first full week of the log (it began Tuesday, Nov 10, 2026). */
     const FIRST_WEEK = '2026-11-16';
-    const SEASON_MONTHS = [10, 11, 12, 1, 2, 3, 4, 5];
 
     /**
-     * The countries with their own weeks: North America (the default, /season/week/{date}) and
-     * Japan (/season/week/{date}/japan, from its first full logged week). Australia and New
-     * Zealand join in June, when their season starts.
+     * The countries with their own weeks: North America (the default, /season/week/{date}), Japan
+     * (/season/week/{date}/japan) and Australia and New Zealand (from their first full logged
+     * week in April), each in its own season months (Hemisphere) and time zone. 'in' for
+     * headings, 'group' for what the page ranks (Resort::groupsFor).
      */
-    const COUNTRIES = ['NA' => ['path' => '', 'adjective' => 'US and Canadian'], 'JP' => ['path' => 'japan', 'adjective' => 'Japanese']];
+    const COUNTRIES = [
+        'NA' => ['path' => '', 'adjective' => 'US and Canadian', 'in' => '', 'group' => 'region', 'groups' => 'regions', 'south' => false, 'timeZone' => 'America/New_York'],
+        'JP' => ['path' => 'japan', 'adjective' => 'Japanese', 'in' => ' in Japan', 'group' => 'region', 'groups' => 'regions', 'south' => false, 'timeZone' => 'Asia/Tokyo'],
+        'ANZ' => ['path' => 'australia-new-zealand', 'adjective' => 'Australian and New Zealand', 'in' => ' in Australia and New Zealand', 'group' => 'state or region', 'groups' => 'states and regions', 'south' => true, 'timeZone' => 'Australia/Sydney'],
+    ];
 
     /** The country for a URL segment ('japan'), or null for one we don't have. */
     public static function countryForPath(?string $path): ?string
@@ -40,7 +44,9 @@ class SeasonWeek
     public static function weeks(?Carbon $now = null, string $country = 'NA'): array
     {
         $country = isset(self::COUNTRIES[$country]) ? $country : 'NA';
-        $now = ($now ?: Carbon::now('UTC'))->copy()->setTimezone('America/New_York');
+        $c = self::COUNTRIES[$country];
+        $now = ($now ?: Carbon::now('UTC'))->copy()->setTimezone($c['timeZone']);
+        $months = Hemisphere::months($c['south']);
         // Only weeks the log has every day of, for this country's resorts (a page of zeros helps nobody).
         $logged = Cache::remember(SeasonHistory::cacheKey('week:range:' . $country), 3600, fn () => (array) DB::table(SeasonHistory::DAYS_TABLE . ' as d')
             ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 'd.resort_id')
@@ -52,9 +58,9 @@ class SeasonWeek
         $first = Carbon::parse($logged['a'])->toDateString();
         $last = Carbon::parse($logged['b'])->toDateString();
         $weeks = [];
-        $start = Carbon::parse(self::FIRST_WEEK, 'America/New_York');
+        $start = Carbon::parse(self::FIRST_WEEK, $c['timeZone']);
         while ($start->copy()->addDays(7)->lte($now->copy()->startOfDay())) {
-            if (in_array($start->month, self::SEASON_MONTHS, true) && $start->toDateString() >= $first && $start->copy()->addDays(6)->toDateString() <= $last) {
+            if (in_array($start->month, $months, true) && $start->toDateString() >= $first && $start->copy()->addDays(6)->toDateString() <= $last) {
                 $weeks[] = self::describe($start->toDateString(), $country);
             }
             $start->addWeek();
@@ -83,7 +89,7 @@ class SeasonWeek
         $label = $from->month === $to->month
             ? $from->format('M j') . '–' . $to->format('j, Y')
             : ($from->year === $to->year ? $from->format('M j') . '–' . $to->format('M j, Y') : $from->format('M j, Y') . '–' . $to->format('M j, Y'));
-        return ['start' => $from->toDateString(), 'end' => $to->toDateString(), 'label' => $label, 'country' => $country,
+        return ['start' => $from->toDateString(), 'end' => $to->toDateString(), 'label' => $label, 'country' => $country, 'in' => self::COUNTRIES[$country]['in'] ?? '',
             'url' => rtrim(url('/'), '/') . '/season/week/' . $from->toDateString() . ($path ? '/' . $path : '')];
     }
 
@@ -122,11 +128,7 @@ class SeasonWeek
 
             $any = count(array_filter($rows, fn ($r) => $r['making'] >= 1));
             $regions = [];
-            // North America's regions; Japan's prefectures (one region holds all of Japan).
-            $groups = $country === 'NA'
-                ? array_map(fn ($slug, $region) => ['name' => $region['name'], 'url' => Resort::regionUrl($slug), 'codes' => $region['codes']], array_keys(Resort::REGIONS), Resort::REGIONS)
-                : array_map(fn ($code) => ['name' => Resort::SUBDIVISION_NAMES[$code], 'url' => Resort::stateUrl($code), 'codes' => [$code]], Resort::countryCodes($country));
-            foreach ($groups as $region) {
+            foreach (Resort::groupsFor($country) as $region) {
                 $in = array_values(array_filter($rows, fn ($r) => in_array($r['state'], $region['codes'], true)));
                 if (!$in) {
                     continue;
@@ -161,6 +163,8 @@ class SeasonWeek
                 'week' => $week,
                 'country' => $country,
                 'adjective' => self::COUNTRIES[$country]['adjective'],
+                'in' => self::COUNTRIES[$country]['in'],
+                'group' => self::COUNTRIES[$country]['group'],
                 'prev' => $weeks[$prevStart] ?? null,
                 'next' => $weeks[$nextStart] ?? null,
                 'days' => $days,

@@ -4,6 +4,7 @@ use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Hemisphere;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
@@ -36,7 +37,10 @@ class RefreshStatus extends Command
                 continue;
             }
             $local = $now->copy()->setTimezone($resort->time_zone ?: 'America/New_York');
-            if (!$this->option('all') && ($local->hour < 6 || $local->hour >= 18)) {
+            // Daytime only, and in Australia and New Zealand only in their season (April to November):
+            // their summer pages list bike lifts, or nothing.
+            $south = LiftStatus::south($local);
+            if (!$this->option('all') && ($local->hour < 6 || $local->hour >= 18 || ($south && !in_array($local->month, Hemisphere::SOUTH_MONTHS, true)))) {
                 $skipped++;
                 continue;
             }
@@ -64,8 +68,8 @@ class RefreshStatus extends Command
                     'created_at' => $row->created_at ?? $now,
                 ]);
                 // An opening day only counts when we were already watching before the season began
-                // (July 1); started mid-season, the first open day we see isn't the real one.
-                $seasonStart = Carbon::parse(substr(LiftStatus::season($local), 0, 4) . '-07-01', $local->getTimezone());
+                // (July 1; in the south June 1); started mid-season, the first open day we see isn't the real one.
+                $seasonStart = Carbon::parse(substr(LiftStatus::season($local), 0, 4) . ($south ? '-06-01' : '-07-01'), $local->getTimezone());
                 if ($liftsOpen > 0 && $row && Carbon::parse($row->created_at)->lt($seasonStart)) {
                     DB::table(LiftStatus::OPENINGS)->insertOrIgnore([
                         'resort_id' => $resort->id, 'season' => LiftStatus::season($local), 'opened_on' => $local->toDateString(),

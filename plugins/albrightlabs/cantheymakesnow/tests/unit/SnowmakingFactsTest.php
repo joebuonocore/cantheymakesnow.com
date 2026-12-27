@@ -35,6 +35,10 @@ class SnowmakingFactsTest extends PluginTestCase
                 $this->assertGreaterThan(0, $f['acres'], $slug);
                 $this->assertLessThan(5000, $f['acres'], $slug);
             }
+            if (isset($f['skiableAcres'])) {
+                $this->assertGreaterThanOrEqual($f['acres'] ?? 0, $f['skiableAcres'], "{$slug}: the whole mountain is at least what's covered");
+                $this->assertLessThan(10000, $f['skiableAcres'], $slug);
+            }
             if (isset($f['guns'])) {
                 $this->assertGreaterThan(0, $f['guns'], $slug);
                 $this->assertLessThan(6000, $f['guns'], $slug);
@@ -57,6 +61,8 @@ class SnowmakingFactsTest extends PluginTestCase
     {
         SnowmakingFacts::use(['checked' => '2026-12-19', 'resorts' => [
             'big-peak' => ['coveragePct' => 90, 'coverageOf' => 'trails', 'acres' => 620, 'guns' => 1200, 'water' => 'the Big River and Upper Pond', 'asOf' => '2025', 'sources' => ['https://www.bigpeak.example/snowmaking']],
+            'acre-peak' => ['acres' => 600, 'skiableAcres' => 1509, 'sources' => ['https://www.acrepeak.example/stats']],
+            'odd-peak' => ['acres' => 600, 'skiableAcres' => 400, 'sources' => ['https://odd.example']],
             'small-hill' => ['acres' => 40, 'sources' => ['https://smallhill.example/about']],
             'all-hill' => ['coveragePct' => 100, 'coverageOf' => 'terrain', 'sources' => ['https://allhill.example']],
             'empty-hill' => ['note' => 'something', 'sources' => ['https://empty.example']],
@@ -77,13 +83,20 @@ class SnowmakingFactsTest extends PluginTestCase
         $this->assertSame('90% of trails have snowmaking', SnowmakingFacts::shortLine('big-peak'));
         $this->assertSame('40 acres of snowmaking', SnowmakingFacts::shortLine('small-hill'));
         $this->assertSame('Snowmaking on all terrain', SnowmakingFacts::shortLine('all-hill'));
+        // Only acres published: the share of the skiable acres, marked as worked out.
+        $f = SnowmakingFacts::forSlug('acre-peak');
+        $this->assertSame([40, 'terrain', true, 'About 40% of terrain', 600, 1509], [$f['pct'], $f['of'], $f['about'], $f['coverage'], $f['acres'], $f['skiable']]);
+        $this->assertSame('About 40% of terrain has snowmaking', SnowmakingFacts::shortLine('acre-peak'));
+        $this->assertStringStartsWith('Yes. Acre Peak has snowmaking on about 40% of its terrain and 600 of 1,509 acres (243 of 611 ha) covered.', SnowmakingFacts::sentence('acre-peak', 'Acre Peak'));
+        // More acres of snowmaking than the mountain has: one figure is wrong, so no share.
+        $this->assertSame([null, null, 600], [SnowmakingFacts::forSlug('odd-peak')['pct'], SnowmakingFacts::forSlug('odd-peak')['skiable'], SnowmakingFacts::forSlug('odd-peak')['acres']]);
         $this->assertNull(SnowmakingFacts::forSlug('empty-hill'), 'A note alone is not enough to show');
         // A percentage whose source doesn't say trails or terrain says neither.
         $this->assertSame('90% coverage', SnowmakingFacts::forSlug('bare-hill')['coverage']);
         $this->assertSame('90% snowmaking coverage', SnowmakingFacts::shortLine('bare-hill'));
         $this->assertNull(SnowmakingFacts::forSlug('no-such'));
         $this->assertSame(
-            'Yes. Big Peak has snowmaking on 90% of its trails, 620 acres covered and 1,200 snow guns. Water source: The Big River and Upper Pond. (Published figures as of 2025.) Whether it can make snow right now depends on the wet-bulb temperature, which this page forecasts hour by hour.',
+            'Yes. Big Peak has snowmaking on 90% of its trails, 620 acres (251 ha) covered and 1,200 snow guns. Water source: The Big River and Upper Pond. (Published figures as of 2025.) Whether it can make snow right now depends on the wet-bulb temperature, which this page forecasts hour by hour.',
             SnowmakingFacts::sentence('big-peak', 'Big Peak')
         );
     }

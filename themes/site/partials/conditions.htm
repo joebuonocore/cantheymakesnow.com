@@ -27,10 +27,15 @@ description = "Right now: weather summary, temperature, feels-like, wind, humidi
     </dl>
     {% if result.observation %}
         {% set obs = result.observation %}
+        {# Japan and Canada (StationReadings): the station's name and height, snow on the ground, and the agency credited. #}
+        {% if obs.snow ?? null %}<p class="hero-answer__source">Snow on the ground: <strong>{{ obs.snow.in|snow|raw }}</strong> measured at {{ obs.snow.stationName }} ({{ obs.snow.heightFt|height|raw }}).</p>{% endif %}
+        {% if obs.tempC is defined %}
         <p class="hero-answer__source">
-            Nearest station <abbr title="{{ obs.stationName }}">{{ obs.stationId }}</abbr> at {{ obs.timeLabel }}:
+            Nearest station{% if obs.stationId %} <abbr title="{{ obs.stationName }}">{{ obs.stationId }}</abbr>{% else %} {{ obs.stationName }} ({{ obs.heightFt|height|raw }}){% endif %} at {{ obs.timeLabel }}:
             {% if obs.text %}{{ obs.text|lower|capitalize }}, {% endif %}{{ obs.tempC|temp|raw }}, {{ obs.rh|round }}% humidity
             ({{ obs.wetBulbC|temp|raw }} wet-bulb){% if obs.windMph is not null %}, wind {{ obs.windMph|speed|raw }}{% endif %}.
         </p>
+        {% endif %}
+        {% if obs.credit ?? null %}<p class="hero-answer__source">Station data: <a href="{{ obs.credit.url }}" target="_blank" rel="noopener">{{ obs.credit.name }}</a>.</p>{% endif %}
     {% endif %}
 </section>

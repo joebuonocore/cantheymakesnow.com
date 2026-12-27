@@ -25,14 +25,16 @@ description = "Title and introduction for the pages with a search (forecast boar
         <nav class="crumbs" aria-label="Breadcrumb">
             <a href="{{ 'resorts'|page }}">Ski resorts</a> <span aria-hidden="true">›</span>
             {% if statePage.region %}
+                {% for parent in statePage.parents %}<a href="{{ parent.url }}">{{ parent.name }}</a> <span aria-hidden="true">›</span> {% endfor %}
                 {{ statePage.name }}
             {% elseif statePage.multi %}
                 {% for state in statePage.states %}<a href="{{ state.url }}">{{ state.name }}</a>{{ loop.last ? '' : (loop.revindex == 2 ? ' and ' : ', ') }}{% endfor %}
             {% else %}
-                {% if statePage.parent %}<a href="{{ statePage.parent.url }}">{{ statePage.parent.name }}</a> <span aria-hidden="true">›</span>{% endif %}
+                {% for parent in statePage.parents %}<a href="{{ parent.url }}">{{ parent.name }}</a> <span aria-hidden="true">›</span> {% endfor %}
                 {{ statePage.name }}
             {% endif %}
         </nav>
+        {% if statePage.regions|length %}<p>By region: {% for region in statePage.regions %}<a href="{{ region.url }}">{{ region.name }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}</p>{% endif %}
         {% if statePage.multi and not statePage.region %}{% partial 'states-picker' picked=statePage.codes %}{% endif %}
     {% elseif board == 'willsnow' %}
         <h1 class="page-title">Will it snow in your town?</h1>
@@ -42,7 +44,7 @@ description = "Title and introduction for the pages with a search (forecast boar
                 <a href="{{ 'will-it-snow'|page }}?{{ {address: town}|url_encode }}" rel="nofollow">{{ town }}</a>{{ not loop.last ? ' ·' }}
             {% endfor %}
         </p>
-        <p>Skiing or snowboarding? See <a href="{{ 'snow-forecast'|page }}">where it's snowing</a> and <a href="{{ 'snowmaking-forecast'|page }}">where they can make snow</a> at US and Canadian ski resorts.</p>
+        <p>Skiing or snowboarding? See <a href="{{ 'snow-forecast'|page }}">where it's snowing</a> and <a href="{{ 'snowmaking-forecast'|page }}">where they can make snow</a> at ski resorts in all five countries.</p>
     {% elseif board == 'directory' %}
         <h1 class="page-title">Can they make snow? Ski resorts by state</h1>
         <p>Each resort has its own page with a live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook, all from NOAA's hourly forecast (Open-Meteo's everywhere else).</p>

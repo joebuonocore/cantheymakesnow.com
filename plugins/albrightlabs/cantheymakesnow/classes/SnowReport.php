@@ -149,6 +149,7 @@ class SnowReport
             $query = ['lat' => $lat, 'lon' => $lon];
         }
 
+        $this->openMeteo->keep = (bool) $resort;
         // Forecast at the lodge point's own terrain height, as NOAA's grid does for
         // US resorts; the published base elevation is shown, not forecast at.
         $result = $this->build((float) $lat, (float) $lon, (bool) $resort, $source);
@@ -168,9 +169,8 @@ class SnowReport
                 'country' => $resort->country,
                 'stateName' => $resort->state_name,
                 'stateUrl' => $resort->state_url,
-                // The region hub above the state (/resorts/northeast), for the breadcrumb.
-                'regionName' => ($region = Resort::regionOf($resort->state)) ? Resort::REGIONS[$region]['name'] : null,
-                'regionUrl' => $region ? Resort::regionUrl($region) : null,
+                // The region pages above the state (Japan, then Tohoku), for the breadcrumb.
+                'regions' => Resort::regionSteps(Resort::regionsOf($resort->state)),
                 'url' => $resort->url,
                 'baseFt' => $resort->base_elev_ft,
                 'summitFt' => $resort->summit_elev_ft,
@@ -252,8 +252,6 @@ class SnowReport
         }
 
         $result['degraded'] = $result['source'] === 'openmeteo' ? $this->openMeteo->degraded : $this->noaa->degraded;
-        // Named on the page: NOAA (US) or Open-Meteo (Canada).
-        $result['sourceName'] = $result['source'] === 'openmeteo' ? 'Open-Meteo' : 'NOAA';
         $result['query'] = $query;
         $result['shareUrl'] = $resort ? $resort->url : rtrim(url('/'), '/') . '/?' . http_build_query($query);
 
@@ -411,6 +409,7 @@ class SnowReport
             'gridProps' => $gridProps,
             'periods' => $grid['data']['periods'],
             'timeZone' => $grid['data']['timeZone'],
+            'sourceName' => $grid['data']['sourceName'] ?? 'Open-Meteo',
             'elevationFt' => $gridM !== null ? (int) round($gridM * 3.28084) : null,
             'series' => $series,
             'seriesLong' => $make(self::DAILY_HOURS),
@@ -527,11 +526,15 @@ class SnowReport
             'elevationFt' => $forecast['elevationFt'],
             'updatedLabel' => $updated ? $updated->setTimezone($timeZone)->format('g:i A') : null,
             // Open-Meteo has no stations, and its daily forecast is reshaped into NOAA's periods.
-            'observation' => $gridId ? $this->observation($gridId, $gridX, $gridY, $timeZone, $now) : null,
+            // In Japan and Canada, their own weather agencies' stations (StationReadings).
+            'observation' => $gridId ? $this->observation($gridId, $gridX, $gridY, $timeZone, $now)
+                : StationReadings::near($lat, $lon, $forecast['elevationFt'] === null ? null : $forecast['elevationFt'] / 3.28084, $timeZone, $now),
             'conditions' => $this->weather->conditionsAt($gridProps, $now) + ['night' => $this->isNight($now, $lat, $lon)],
             'snow' => $this->snowForecast($gridProps, $now, $timeZone, $lat, $lon),
             'outlook' => $gridId ? $this->outlook($gridId, $gridX, $gridY) : $this->weather->parseOutlook(['properties' => ['periods' => $forecast['periods'] ?? []]]),
             'source' => $forecast['source'],
+            // Named on the page: NOAA in the US, Open-Meteo elsewhere, or its backup (MET Norway).
+            'sourceName' => $forecast['sourceName'] ?? 'NOAA',
         ] + $zone;
     }
 

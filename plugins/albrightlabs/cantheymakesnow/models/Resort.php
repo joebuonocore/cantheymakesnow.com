@@ -166,8 +166,10 @@ class Resort extends Model
      * Region pages (/resorts/northeast): the ski industry's usual regions.
      * 'label' (when set) is the form used before "ski resorts" in titles:
      * "Rocky Mountain ski resorts", while links say "Rocky Mountains".
-     * Every state and province in SUBDIVISION_NAMES belongs to exactly one (a unit test guards
-     * this, and that no slug clashes with a state or resort).
+     * Canada and Japan are pages of their own with regions under them ('parent'). Every state,
+     * province and prefecture belongs to exactly one region at the bottom level, except Hokkaido,
+     * which is a region by itself and sits right under Japan (a unit test guards this, and that
+     * no slug clashes with a state or resort).
      */
     const REGIONS = [
         'northeast' => ['name' => 'Northeast', 'where' => 'the Northeast', 'codes' => ['CT', 'MA', 'ME', 'NH', 'NJ', 'NY', 'PA', 'VT']],
@@ -176,10 +178,16 @@ class Resort extends Model
         'rocky-mountains' => ['name' => 'Rocky Mountains', 'label' => 'Rocky Mountain', 'where' => 'the Rocky Mountains', 'codes' => ['CO', 'ID', 'MT', 'NM', 'SD', 'UT', 'WY']],
         'pacific-northwest' => ['name' => 'Pacific Northwest', 'where' => 'the Pacific Northwest', 'codes' => ['AK', 'OR', 'WA']],
         'pacific-southwest' => ['name' => 'Pacific Southwest', 'where' => 'the Pacific Southwest', 'codes' => ['AZ', 'CA', 'NV']],
-        // One page for Canada to start; split east and west once there are enough resorts.
         'canada' => ['name' => 'Canada', 'label' => 'Canadian', 'where' => 'Canada', 'codes' => ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'ON', 'QC', 'SK', 'YT']],
+        'western-canada' => ['name' => 'Western Canada', 'label' => 'Western Canadian', 'where' => 'western Canada', 'parent' => 'canada', 'codes' => ['AB', 'BC', 'MB', 'SK', 'YT']],
+        'eastern-canada' => ['name' => 'Eastern Canada', 'label' => 'Eastern Canadian', 'where' => 'eastern Canada', 'parent' => 'canada', 'codes' => ['NB', 'NL', 'NS', 'ON', 'QC']],
         'japan' => ['name' => 'Japan', 'label' => 'Japanese', 'where' => 'Japan', 'codes' => ['HK', 'AO', 'IW', 'AT', 'YG', 'MG', 'FS', 'NI', 'NA', 'GM', 'TG', 'GF', 'TY',
             'HY', 'HS', 'FU', 'IS', 'OY', 'YN', 'SH', 'EH', 'TT', 'OI', 'AI', 'SM']],
+        // Japan's own regions; Western Japan is Kansai, Chugoku, Shikoku and Kyushu.
+        'tohoku' => ['name' => 'Tohoku', 'where' => 'Tohoku', 'parent' => 'japan', 'codes' => ['AO', 'IW', 'AT', 'YG', 'MG', 'FS']],
+        'kanto' => ['name' => 'Kanto', 'where' => 'Kanto', 'parent' => 'japan', 'codes' => ['GM', 'TG']],
+        'chubu' => ['name' => 'Chubu', 'where' => 'Chubu, central Japan', 'parent' => 'japan', 'codes' => ['NI', 'NA', 'GF', 'TY', 'IS', 'FU', 'YN', 'AI']],
+        'western-japan' => ['name' => 'Western Japan', 'where' => 'western Japan', 'parent' => 'japan', 'codes' => ['SH', 'HY', 'OY', 'HS', 'SM', 'TT', 'EH', 'OI']],
         'australia' => ['name' => 'Australia', 'label' => 'Australian', 'where' => 'Australia', 'codes' => ['NW', 'VC', 'TS']],
         'new-zealand' => ['name' => 'New Zealand', 'where' => 'New Zealand', 'codes' => ['CB', 'OT', 'MW', 'ML', 'WK', 'TK', 'TM']],
     ];
@@ -190,15 +198,43 @@ class Resort extends Model
         return isset(self::REGIONS[$slug]) ? self::REGIONS[$slug] + ['slug' => $slug] : null;
     }
 
-    /** The slug of the region a state belongs to. */
+    /** The slugs of the regions a state sits in, from the country down: QC is ['canada', 'eastern-canada']. */
+    public static function regionsOf(string $code): array
+    {
+        return array_keys(array_filter(self::REGIONS, fn ($region) => in_array($code, $region['codes'], true)));
+    }
+
+    /** The slug of the region a state belongs to: the smallest one. */
     public static function regionOf(string $code): ?string
     {
-        foreach (self::REGIONS as $slug => $region) {
-            if (in_array($code, $region['codes'], true)) {
-                return $slug;
-            }
+        $slugs = self::regionsOf($code);
+        return end($slugs) ?: null;
+    }
+
+    /** Regions as breadcrumb steps, from their slugs: [['name', 'url']]. */
+    public static function regionSteps(array $slugs): array
+    {
+        return array_map(fn ($slug) => ['name' => self::REGIONS[$slug]['name'], 'url' => self::regionUrl($slug)], $slugs);
+    }
+
+    /**
+     * A country's groups for a ranking, none inside another: its regions, with a state or
+     * prefecture that has no smaller region standing by itself (Hokkaido). A country without
+     * regions of its own (Australia, New Zealand) gives its states. [['name', 'url', 'codes']].
+     */
+    public static function groupsFor(?string $country): array
+    {
+        $groups = [];
+        foreach (self::countryCodes($country) as $code) {
+            $slug = self::regionOf($code);
+            $region = $slug ? self::REGIONS[$slug] : null;
+            $whole = !$region || (empty($region['parent']) && self::countryOf($code) !== 'US');
+            $key = $whole ? $code : $slug;
+            $groups[$key] ??= $whole
+                ? ['name' => self::SUBDIVISION_NAMES[$code], 'url' => self::stateUrl($code), 'codes' => [$code]]
+                : ['name' => $region['name'], 'url' => self::regionUrl($slug), 'codes' => $region['codes']];
         }
-        return null;
+        return array_values($groups);
     }
 
     public static function regionUrl(string $slug): string
@@ -208,7 +244,10 @@ class Resort extends Model
 
     /**
      * Regions with at least one enabled resort, in REGIONS order, as
-     * ['slug', 'name', 'url'], for the footer, directory and sitemap.
+     * ['slug', 'name', 'url'], for the footer, directory and sitemap. For the country switch:
+     * 'cc'; 'nav', shown by default although it's another country's (data-cc-nav: Japan, but not
+     * its regions, which show once Japan is chosen); 'last', the country's last link, which has
+     * no separator after it when only that country shows.
      */
     public static function activeRegions(): array
     {
@@ -217,12 +256,12 @@ class Resort extends Model
         foreach (self::REGIONS as $slug => $region) {
             if (array_intersect($region['codes'], $states)) {
                 $country = self::countryOf($region['codes'][0]);
-                // 'cc' for the country switch; 'nav': a link to another country's region, shown by
-                // default and hidden when the US or Canada is chosen (data-cc-nav).
-                $regions[] = ['slug' => $slug, 'name' => $region['name'], 'url' => self::regionUrl($slug), 'cc' => strtolower($country), 'nav' => !in_array($country, ['US', 'CA'], true)];
+                $regions[] = ['slug' => $slug, 'name' => $region['name'], 'url' => self::regionUrl($slug), 'cc' => strtolower($country),
+                    'nav' => !in_array($country, ['US', 'CA'], true) && empty($region['parent'])];
             }
         }
-        return $regions;
+        $last = array_column($regions, 'slug', 'cc');
+        return array_map(fn ($r) => $r + ['last' => $last[$r['cc']] === $r['slug']], $regions);
     }
 
     /** Resorts the 15-minute refresh pass watches (isPriority), by these rules. */

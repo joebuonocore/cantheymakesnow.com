@@ -122,8 +122,8 @@ class Sitemap
         $shared = self::absolute(self::FORECAST_PATHS);
         $dates = [];
         foreach (Resort::isEnabled()->whereNotNull('last_checked_at')->get(['slug', 'state', 'last_checked_at']) as $resort) {
-            $region = Resort::regionOf($resort->state);
-            foreach ([$resort->url, $resort->state_url, ...($region ? [Resort::regionUrl($region)] : []), ...$shared] as $url) {
+            $regions = array_map([Resort::class, 'regionUrl'], Resort::regionsOf($resort->state));
+            foreach ([$resort->url, $resort->state_url, ...$regions, ...$shared] as $url) {
                 $dates[$url] = max($dates[$url] ?? null, $resort->last_checked_at);
             }
         }

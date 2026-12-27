@@ -61,7 +61,7 @@ function onStart()
                     <label>Within
                         <select name="radius" class="form-select">
                             <optgroup label="Miles">
-                                {% for miles in [25, 50, 100, 150, 200] %}<option value="{{ miles }}"{{ not pf.query.hours and pf.query.radius == miles ? ' selected' }}>{{ miles }} miles</option>{% endfor %}
+                                {% for miles in [25, 50, 100, 150, 200] %}<option value="{{ miles }}" data-mi="{{ miles }}"{{ not pf.query.hours and pf.query.radius == miles ? ' selected' }}>{{ miles }} miles</option>{% endfor %}
                             </optgroup>
                             <optgroup label="Drive time">
                                 {% for h in [1, 2, 3, 4, 5, 6] %}<option value="h{{ h }}"{{ pf.query.hours == h ? ' selected' }}>{{ h }} {{ h == 1 ? 'hour' : 'hours' }}' drive</option>{% endfor %}

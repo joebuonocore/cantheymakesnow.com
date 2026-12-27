@@ -2871,6 +2871,18 @@
         return units() === 'c' ? Math.round(miles * 0.1609344) * 10 + ' km' : miles + ' miles';
     }
 
+    // Distance choices in lists (<option data-mi="100">) in the visitor's units.
+    function initDistanceOptions() {
+        var show = function () {
+            document.querySelectorAll('option[data-mi]').forEach(function (option) { option.textContent = radiusText(Number(option.getAttribute('data-mi'))); });
+        };
+        show();
+        if (!initDistanceOptions.bound) {
+            initDistanceOptions.bound = true;
+            document.addEventListener('ctms:units', show);
+        }
+    }
+
     // Look up a typed place, or name the point from the browser's location. Resolves to
     // {label, lat, lon} or {error}.
     function findPlace(params) {
@@ -4445,6 +4457,7 @@
         initMeasure();
         initPlanner();
         initTripPlanner();
+        initDistanceOptions();
         initSeasonWatch();
         initHistoryFilter();
         initStatesPicker();

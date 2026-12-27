@@ -1,5 +1,6 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
 
+use Carbon\Carbon;
 use DOMDocument;
 use DOMElement;
 use DOMNode;
@@ -7,9 +8,9 @@ use DOMXPath;
 use Symfony\Component\CssSelector\CssSelectorConverter;
 
 /**
- * Lift status read from resorts' own status pages (lifts only, no trails).
+ * Lift status read from resorts' own status pages, and run status where a recipe has 'trails'.
  *
- * The recipes are ported from Liftie (https://github.com/pirxpilot/liftie),
+ * Most recipes are ported from Liftie (https://github.com/pirxpilot/liftie),
  * copyright (c) 2012 Damian Krzeminski, under the BSD 3-Clause licence; see
  * NOTICE-liftie.txt in this plugin. Each recipe picks one element per lift
  * ("css", or "xpath" where Liftie used selector extensions CSS doesn't have),
@@ -25,7 +26,30 @@ use Symfony\Component\CssSelector\CssSelectorConverter;
  */
 class LiftieScrape
 {
+    /** Japanese status marks: a circle is open, a cross closed, a triangle waiting (or, for a run, partly open). */
+    const MARKS = ['/^[◯○〇]$/u' => 'open', '/^[×✕]$/u' => 'closed', '/^△$/u' => 'hold'];
+    const RUN_MARKS = ['/^△$/u' => 'open'] + self::MARKS;
+
     const RECIPES = [
+        // Japan and Australia/New Zealand (2026-12-27), each checked against its live page. 'trails' is a
+        // recipe for the runs on the same page; 'words' reads the page's own status words first.
+        'nozawa-onsen' => ['url' => 'https://en.nozawaski.com/the-mountain/moutain-info/slopes-lifts/', 'css' => 'table.tb_lift tr', 'name' => '1', 'status' => '3', 'words' => self::MARKS, 'skip' => '/\broad\b/i',
+            'trails' => ['css' => 'table.table_course tr', 'name' => '1', 'status' => '2', 'words' => self::RUN_MARKS, 'skip' => '/snow park|half pipe/i'],
+            'updated' => ['/Latest update[^<]*?(\d{1,2}\/[A-Z][a-z]{2}\/\d{4} \d{1,2}:\d{2})/', 'd/M/Y H:i', 'Asia/Tokyo']],
+        'tomamu' => ['url' => 'https://www.snowtomamu.jp/winter/ski/ski-slope/condition/', 'css' => 'div.lift-name', 'name' => '.', 'status' => ['attribute' => 'class', 'regex' => '/is-(\w+)/'],
+            'words' => ['/^running$/' => 'open', '/^schedule$/' => 'scheduled', '/^(survey|tempstop)$/' => 'hold', '/^stopped$/' => 'closed'],
+            'trails' => ['css' => 'div.course-condition-item[data-course]', 'name' => '1', 'status' => ['attribute' => 'class', 'has' => 'is-running']],
+            'updated' => ['/js-lift-updated">(\d{4}\.\d{2}\.\d{2} \d{2}:\d{2})/', 'Y.m.d H:i', 'Asia/Tokyo']],
+        'sapporo-teine' => ['url' => 'https://sapporo-teine.com/snow/gelande-report-en', 'css' => '#LiftTab li.list-label__item', 'name' => '0', 'status' => '2', 'skip' => '/escal/i',
+            'words' => ['/^operating/i' => 'open', '/stand-?by/i' => 'scheduled', '/weather|tempor/i' => 'hold', '/^suspended/i' => 'closed'],
+            'trails' => ['css' => '#CourseTab li.list-label__item--zone', 'name' => '0', 'status' => '1', 'words' => ['/partial/i' => 'open']]],
+        'kusatsu-onsen' => ['url' => 'https://www.932-onsen.com/winter/', 'css' => '.lift-body li.top-gelande-status_item', 'name' => '0', 'status' => ['child' => '1', 'attribute' => 'class', 'regex' => '/is-(\w+)/'], 'skip' => '/BanZip|SWING|エスカレーター/iu',
+            'words' => ['/^suspend$/' => 'hold'],
+            'trails' => ['css' => '.course-body li.top-gelande-status_item, .gelande-body li.top-gelande-status_item', 'name' => '0', 'status' => ['child' => '1', 'attribute' => 'class', 'regex' => '/is-(\w+)/'], 'words' => ['/^suspend$/' => 'hold'], 'skip' => '/キッズ|スノーシュー/u']],
+        'marunuma-kogen' => ['url' => 'https://www.marunuma.jp/winter/status/', 'xpath' => "//th[normalize-space()='リフト名']/ancestor::table[1]//tr", 'name' => '0', 'status' => '1', 'words' => self::MARKS,
+            'trails' => ['xpath' => "//th[normalize-space()='コース名']/ancestor::table[1]//tr", 'name' => '0', 'difficulty' => '1', 'status' => '2', 'words' => self::RUN_MARKS, 'skip' => '/キッズ/u']],
+        'mt-hotham' => ['url' => 'https://www.mthotham.com.au/mountain/conditions/lifts-terrain', 'xpath' => "//div[contains(concat(' ', normalize-space(@class), ' '), ' lift--item ')][following::span[contains(., 'Big D Terrain Park')]]", 'name' => '1/1', 'status' => '2/0'],
+        'turoa' => ['url' => 'https://www.pureturoa.nz/snow-report', 'xpath' => "//div[contains(@class, 'snow-report-column')][.//h6[normalize-space()='Lifts']]//div[contains(concat(' ', normalize-space(@class), ' '), ' lift-grid ')]", 'name' => '0/0/0', 'status' => '1/0'],
         'angel-fire' => ['url' => 'https://www.angelfireresort.com/trail-and-lift-status/', 'css' => '.lift-report tr', 'name' => 0, 'status' => '1/0'],
         'berkshire-east' => ['url' => 'https://berkshireeast.com/winter/mountain-conditions', 'css' => '#collapse1 .col-03', 'name' => '1', 'status' => ['child' => '0', 'attribute' => 'class', 'regex' => '/fa-(check|remove)/']],
         'big-white' => ['url' => 'https://www.bigwhite.com/mountain-info/mountain-reports/lift-status', 'css' => '.row.panel > .small-12', 'name' => 0, 'status' => 3],
@@ -62,6 +86,32 @@ class LiftieScrape
     /** Rows that are headings, not lifts. */
     const HEADINGS = ['lift', 'lifts', 'name', 'chair', 'chairs', 'status', 'lift name', 'lift status', 'hours'];
 
+    /** A page that says it was last updated longer ago than this isn't today's: its own time is shown, so it reads as old. */
+    const OLD_HOURS = 18;
+
+    /** A resort's lifts and, where its recipe has them, runs: ['lifts', 'trails', 'reportedAt']. */
+    public static function status(string $slug, string $body, ?Carbon $now = null): array
+    {
+        $recipe = self::RECIPES[$slug] ?? null;
+        $lifts = self::parse($slug, $body);
+        $at = null;
+        // The newest of the page's update times (Nozawa's map, courses and lifts each have one).
+        preg_match_all($recipe['updated'][0] ?? '/(?!)/', $body, $m);
+        foreach ($m[1] ?? [] as $time) {
+            try {
+                $t = Carbon::createFromFormat($recipe['updated'][1], $time, $recipe['updated'][2])->utc();
+                $at = !$at || $t->gt($at) ? $t : $at;
+            } catch (\Throwable $e) {
+                continue;
+            }
+        }
+        return [
+            'lifts' => $lifts,
+            'trails' => isset($recipe['trails']) ? self::items($recipe['trails'], self::document($body, false), true) : [],
+            'reportedAt' => $at && $at->lt(($now ?? Carbon::now())->copy()->subHours(self::OLD_HOURS)) ? $at : null,
+        ];
+    }
+
     /** A resort's lifts from its page: [['n', 's', 't' => null, 'a' => null], ...]. */
     public static function parse(string $slug, string $body): array
     {
@@ -69,37 +119,61 @@ class LiftieScrape
         if (!$recipe) {
             throw new \InvalidArgumentException("No status recipe for {$slug}");
         }
+        return self::items($recipe, self::document($body, !empty($recipe['xml'])));
+    }
+
+    protected static function document(string $body, bool $xml): DOMXPath
+    {
         $doc = new DOMDocument();
         $previous = libxml_use_internal_errors(true);
-        if (!empty($recipe['xml'])) {
+        if ($xml) {
             $doc->loadXML($body, LIBXML_NONET);
         } else {
-            $doc->loadHTML('<?xml encoding="utf-8"?>' . $body, LIBXML_NONET);
+            // Dead rows are often left in comments.
+            $doc->loadHTML('<?xml encoding="utf-8"?>' . preg_replace('/<!--.*?-->/s', '', $body), LIBXML_NONET);
         }
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
-        $xpath = new DOMXPath($doc);
+        return new DOMXPath($doc);
+    }
+
+    /** What a recipe finds: lifts, or runs (with 'd', their rating, instead of a type). */
+    protected static function items(array $recipe, DOMXPath $xpath, bool $runs = false): array
+    {
         $query = $recipe['xpath'] ?? (new CssSelectorConverter())->toXPath($recipe['css']);
-        $lifts = [];
+        $items = [];
         foreach ($xpath->query($query) ?: [] as $node) {
             if (!$node instanceof DOMElement) {
                 continue;
             }
             $name = self::value($node, $recipe['name']);
             $name = $name === null ? '' : trim(preg_replace('/\s+/u', ' ', $name), " \t\n\r\0\x0B\u{200B}:");
-            if ($name === '' || in_array(strtolower($name), self::HEADINGS, true) || mb_strlen($name) > 60) {
+            if ($name === '' || in_array(strtolower($name), self::HEADINGS, true) || mb_strlen($name) > 60 || (isset($recipe['skip']) && preg_match($recipe['skip'], $name))) {
                 continue;
             }
-            $status = self::coerce(self::value($node, $recipe['status']));
+            $status = self::word(self::value($node, $recipe['status']), $recipe['words'] ?? []);
             if ($status === null) {
                 continue;
             }
-            $lifts[$name] = ['n' => $name, 's' => $status, 't' => null, 'a' => null];
+            $items[$name] = ['n' => $name, 's' => $status] + ($runs
+                ? ['d' => isset($recipe['difficulty']) ? LiftStatus::difficulty(self::value($node, $recipe['difficulty'])) : null, 'a' => null]
+                : ['t' => null, 'a' => null]);
         }
-        return array_values($lifts);
+        return array_values($items);
     }
 
-    /** A name or status from a node, by path or by ['child', 'attribute', 'regex', 'fn']. */
+    /** A status by the page's own words, else by coerce(). */
+    protected static function word(?string $raw, array $words): ?string
+    {
+        foreach ($words as $pattern => $status) {
+            if ($raw !== null && preg_match($pattern, trim($raw))) {
+                return $status;
+            }
+        }
+        return self::coerce($raw);
+    }
+
+    /** A name or status from a node, by path or by ['child', 'attribute', 'regex', 'fn'], or 'has' (open when it's there). */
     protected static function value(DOMElement $node, $spec): ?string
     {
         if (!is_array($spec)) {
@@ -118,6 +192,9 @@ class LiftieScrape
             : self::text($target);
         if ($value === null) {
             return null;
+        }
+        if (isset($spec['has'])) {
+            return str_contains($value, $spec['has']) ? 'open' : 'closed';
         }
         if (isset($spec['regex'])) {
             if (!preg_match($spec['regex'], $value, $m)) {

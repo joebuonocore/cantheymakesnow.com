@@ -210,8 +210,8 @@ class WeatherData extends ComponentBase
         // Before "ski resorts": "Rocky Mountain ski resorts".
         $label = $region['label'] ?? $name;
         $url = $region ? Resort::regionUrl($region['slug']) : ($multi ? Resort::statesUrl($codes) : Resort::stateUrl($code));
-        $parentSlug = !$region && !$multi ? Resort::regionOf($code) : null;
-        $parent = $parentSlug ? ['name' => Resort::REGIONS[$parentSlug]['name'], 'url' => Resort::regionUrl($parentSlug)] : null;
+        // The regions above it: Japan, then Tohoku, above Iwate; Japan above Tohoku.
+        $parents = Resort::regionSteps($region ? array_filter([$region['parent'] ?? null]) : ($multi ? [] : Resort::regionsOf($code)));
         $this->page['resortPage'] = false;
         $this->page['statePage'] = [
             'code' => $code, 'codes' => $codes, 'multi' => $multi, 'name' => $name, 'label' => $label, 'url' => $url, 'count' => $count,
@@ -221,7 +221,10 @@ class WeatherData extends ComponentBase
             'region' => $region ? $region['slug'] : null,
             // Lost ski areas in the region's states without resorts (Kentucky, Rhode Island...).
             'lostExtra' => $region ? \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::extraForRegion($region['slug']) : [],
-            'parent' => $parent,
+            'parents' => $parents,
+            // A country's regions, on its page (Japan's links Hokkaido, Tohoku, Kanto...).
+            'regions' => $region && in_array($region['slug'], array_column(Resort::REGIONS, 'parent'), true)
+                ? array_values(array_filter(Resort::groupsFor(Resort::countryOf($code)), fn ($g) => array_intersect($g['codes'], $codes))) : [],
             'states' => array_map(fn ($c) => ['code' => $c, 'name' => Resort::SUBDIVISION_NAMES[$c], 'url' => Resort::stateUrl($c)], $codes),
         ];
         if ($region) {
@@ -246,9 +249,9 @@ class WeatherData extends ComponentBase
             return;
         }
         $home = rtrim(url('/'), '/') . '/';
-        // Ski resorts › (Region ›) State: each state page sits under its region.
+        // Ski resorts › (Regions ›) State: each state page sits under its regions.
         $trail = [['name' => 'Can They Make Snow?', 'item' => $home], ['name' => 'Ski resorts', 'item' => $home . 'resorts']];
-        if ($parent) {
+        foreach ($parents as $parent) {
             $trail[] = ['name' => $parent['name'], 'item' => $parent['url']];
         }
         $trail[] = ['name' => $name, 'item' => $url];
@@ -287,16 +290,16 @@ class WeatherData extends ComponentBase
                 ],
                 [
                     '@type' => 'BreadcrumbList',
-                    // Ski resorts › (Region ›) State › Resort.
+                    // Ski resorts › (Regions ›) State › Resort.
                     'itemListElement' => array_map(
                         fn ($step, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $step[0], 'item' => $step[1]],
-                        $trail = array_values(array_filter([
+                        $trail = [
                             ['Can They Make Snow?', $home],
                             ['Ski resorts', $home . 'resorts'],
-                            !empty($r['regionUrl']) ? [$r['regionName'], $r['regionUrl']] : null,
+                            ...array_map(fn ($region) => [$region['name'], $region['url']], $r['regions'] ?? []),
                             [$r['stateName'], $r['stateUrl']],
                             [$r['name'], $r['url']],
-                        ])),
+                        ],
                         array_keys($trail)
                     ),
                 ],

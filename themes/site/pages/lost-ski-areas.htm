@@ -88,7 +88,7 @@ function notFound()
                     <h1 class="page-title">{{ area.displayName }}</h1>
                     <span class="lost-tag">Closed</span>
                 </div>
-                <p class="prose">A lost ski area {% if area.locality %}near {{ area.locality }}, {% else %}in {% endif %}{{ area.stateName }}{% if area.name != area.displayName and area.name != area.displayName|replace({' Ski Area': ''}) %}, listed as {{ area.name }}{% endif %}.{% if f.verticalFt %} Its mapped lifts and runs span {{ f.verticalFt|number_format }} ft of vertical, from {{ f.bottom|number_format }} to {{ f.top|number_format }} ft.{% endif %}</p>
+                <p class="prose">A lost ski area {% if area.locality %}near {{ area.locality }}, {% else %}in {% endif %}{{ area.stateName }}{% if area.name != area.displayName and area.name != area.displayName|replace({' Ski Area': ''}) %}, listed as {{ area.name }}{% endif %}.{% if f.verticalFt %} Its mapped lifts and runs span {{ f.verticalFt|height|raw }} of vertical, from {{ f.bottom|height|raw }} to {{ f.top|height|raw }}.{% endif %}</p>
             </header>
             {# Main column: the history and what's left; sidebar: open resorts and other lost areas nearby. #}
             <div class="resort-layout lost-layout">
@@ -102,7 +102,7 @@ function notFound()
                         {% if area.lifts or area.runs %}
                             <p class="lost-facts">
                                 OpenStreetMap still shows {{ area.lifts }} {{ area.lifts == 1 ? 'lift' : 'lifts' }}{% if f.liftTypes|length %} ({% for t, n in f.liftTypes %}{{ n }} {{ t }}{{ n == 1 ? '' : 's' }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}
-                                and {{ area.runs }} {{ area.runs == 1 ? 'run' : 'runs' }}{% if f.runsByRating|length %} ({% for r in f.runsByRating %}{{ r.n }} {{ r.label|lower }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}{% if f.top %}, between {{ f.bottom|number_format }} and {{ f.top|number_format }} ft{% endif %}.
+                                and {{ area.runs }} {{ area.runs == 1 ? 'run' : 'runs' }}{% if f.runsByRating|length %} ({% for r in f.runsByRating %}{{ r.n }} {{ r.label|lower }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}{% if f.top %}, between {{ f.bottom|number_format }} and {{ f.top|height|raw }}{% endif %}.
                             </p>
                             {% if f.lifts|length %}
                                 <ul class="lost-lifts" role="list">
@@ -124,7 +124,7 @@ function notFound()
                         <h2 class="section-title">Open resorts nearby</h2>
                         <ul class="lost-nearby" role="list">
                             {% for n in area.nearby %}
-                                <li><a href="{{ n.url }}">{{ n.name }}</a> <span class="lost-muted">{{ n.state }} · {{ n.mi }} mi</span>{% if n.yes is not null %}<span class="state-table__answer" data-answer="{{ n.yes ? 'yes' : 'no' }}">{{ n.yes ? 'YES' : 'NO' }}</span>{% endif %}</li>
+                                <li><a href="{{ n.url }}">{{ n.name }}</a> <span class="lost-muted">{{ n.state }} · {{ n.mi|distance|raw }}</span>{% if n.yes is not null %}<span class="state-table__answer" data-answer="{{ n.yes ? 'yes' : 'no' }}">{{ n.yes ? 'YES' : 'NO' }}</span>{% endif %}</li>
                             {% endfor %}
                         </ul>
                         <p class="resort-profile__source">YES or NO: whether it's cold enough to make snow there now.</p>
@@ -133,7 +133,7 @@ function notFound()
                         <section class="resort-about">
                             <h2 class="section-title">Other lost ski areas nearby</h2>
                             <ul class="lost-nearby" role="list">
-                                {% for n in area.nearbyLost %}<li><a href="{{ n.url }}">{{ n.name }}</a> <span class="lost-muted">{{ n.state }} · {{ n.mi }} mi</span></li>{% endfor %}
+                                {% for n in area.nearbyLost %}<li><a href="{{ n.url }}">{{ n.name }}</a> <span class="lost-muted">{{ n.state }} · {{ n.mi|distance|raw }}</span></li>{% endfor %}
                             </ul>
                             <p class="resort-profile__source"><a href="{{ area.stateUrl }}">Every lost ski area in {{ area.stateName }} →</a></p>
                         </section>
@@ -160,7 +160,7 @@ function notFound()
                         {% for a in list.areas %}
                             <tr>
                                 <th scope="row" class="lost-table__name">{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.locality %}<span class="lost-muted lost-place">{{ a.locality }}</span>{% endif %}</th>
-                                <td class="lost-table__nearest" data-label="Nearest open resort">{% if a.nearest %}<a href="{{ a.nearest.url }}">{{ a.nearest.name }}</a> <span class="lost-muted">{{ a.nearest.mi }} mi</span>{% endif %}</td>
+                                <td class="lost-table__nearest" data-label="Nearest open resort">{% if a.nearest %}<a href="{{ a.nearest.url }}">{{ a.nearest.name }}</a> <span class="lost-muted">{{ a.nearest.mi|distance|raw }}</span>{% endif %}</td>
                                 <td class="lost-table__now">{% if a.nearest and a.nearest.yes is not null %}<span class="state-table__answer" data-answer="{{ a.nearest.yes ? 'yes' : 'no' }}">{{ a.nearest.yes ? 'YES' : 'NO' }}</span>{% else %}<span class="state-table__stale">Not checked recently</span>{% endif %}</td>
                                 <td class="lost-links">{% for l in a.links %}<a href="{{ l[1] }}" target="_blank" rel="noopener">{{ l[0] }}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
                             </tr>

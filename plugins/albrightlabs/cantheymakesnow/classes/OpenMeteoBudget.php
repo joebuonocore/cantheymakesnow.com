@@ -9,16 +9,17 @@ use Illuminate\Support\Facades\Cache;
  * day, and how often each resort is fetched again.
  *
  * - Priority resorts (Resort::priorityIds: most looked up this week, subscribed, or about to
- *   change): every 2 hours, the outlook every 6.
- * - The rest: every 6 hours, the outlook every 12. The models only update every 3 to 6 hours.
+ *   change): every 3 hours. The rest: every 4. The models only update every 3 to 6 hours.
+ * - The outlook past day 3: every 12 hours.
  * - Closed for the season: every 12 hours, the outlook every 24.
  * - Past STRETCH_AT in a day, quiet resorts wait 12 hours; past PRIORITY_ONLY_AT, only
  *   priority resorts are fetched and the rest keep their last forecast.
  *
- * Quiet resorts' times are staggered by id, so they don't all come due in the same hour.
+ * The rest's times are staggered by id, so they don't all come due in the same hour.
  *
- * The count is in its own cache store ('kept', config/cache.php): a deploy clears the default
- * one, which would start the day's count again from 0.
+ * The count and the resorts' saved forecasts are in their own cache store ('kept',
+ * config/cache.php): a deploy clears the default one, which would start the count again from 0
+ * and fetch every resort again.
  */
 class OpenMeteoBudget
 {
@@ -26,8 +27,8 @@ class OpenMeteoBudget
     const STRETCH_AT = 8000;
     const PRIORITY_ONLY_AT = 9300;
 
-    const PRIORITY_SECONDS = 7200;
-    const QUIET_SECONDS = 21600;
+    const PRIORITY_SECONDS = 10800;
+    const QUIET_SECONDS = 14400;
     const CLOSED_SECONDS = 43200;
 
     /** Forecasts are kept this long, so a quiet resort's last one is there to fall back on. */
@@ -36,7 +37,7 @@ class OpenMeteoBudget
     /** A visitor looking at a resort gets the priority age: someone's interested. */
     const VISITOR_SECONDS = self::PRIORITY_SECONDS;
 
-    /** Where the counts are kept, through deploys. */
+    /** What's kept through deploys: the counts and the resorts' forecasts. */
     public static function store(): \Illuminate\Contracts\Cache\Repository
     {
         return Cache::store('kept');
@@ -75,14 +76,14 @@ class OpenMeteoBudget
             return null;
         }
         $base = $closed || $spent >= self::STRETCH_AT ? self::CLOSED_SECONDS : self::QUIET_SECONDS;
-        return $base + ($id % 4) * 1800;
+        return $base + ($id % 4) * 900;
     }
 
     /** How many hours between outlooks for a resort; null means not today. */
     public static function outlookHours(bool $priority, bool $closed, ?float $spent = null): ?int
     {
         if ($priority) {
-            return 6;
+            return 12;
         }
         $spent ??= self::spent();
         if ($spent >= self::PRIORITY_ONLY_AT) {

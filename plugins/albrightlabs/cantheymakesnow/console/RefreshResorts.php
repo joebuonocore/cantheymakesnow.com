@@ -39,7 +39,7 @@ class RefreshResorts extends Command
     const PRIORITY_MINUTES = 14;
 
     /** The model snow outlook (SnowOutlook) is fetched again after this long. */
-    const OUTLOOK_HOURS = 6;
+    const OUTLOOK_HOURS = 12;
 
     /**
      * Pause between resorts, to keep the burst of NOAA requests polite.

@@ -460,7 +460,11 @@
         }
     },
     "rusutsu-resort": {
-        "openskimap": "24ee51415a84a991406320a88bd1bd2e7aa81030"
+        "openskimap": "24ee51415a84a991406320a88bd1bd2e7aa81030",
+        "status": {
+            "source": "rusutsu",
+            "id": "rusutsu-resort"
+        }
     },
     "kiroro-resort": {
         "openskimap": "dc149ee3d21fe9e7835c7c46db72272c25a6c040",
@@ -473,7 +477,11 @@
         "openskimap": "e197429644be3ecdfd0d5ef7fb5703a1b2754a22"
     },
     "tomamu": {
-        "openskimap": "081b92dc64135404311de29c6d9b87da23097e0e"
+        "openskimap": "081b92dc64135404311de29c6d9b87da23097e0e",
+        "status": {
+            "source": "liftie",
+            "id": "tomamu"
+        }
     },
     "sahoro-resort": {
         "openskimap": "a73e229e5df646f6a8ee9cfb70d853d4dee17def",
@@ -483,7 +491,11 @@
         }
     },
     "sapporo-teine": {
-        "openskimap": "330b1f0a72ad873b34e8ae392d9d42181757cf8c"
+        "openskimap": "330b1f0a72ad873b34e8ae392d9d42181757cf8c",
+        "status": {
+            "source": "liftie",
+            "id": "sapporo-teine"
+        }
     },
     "sapporo-kokusai": {
         "openskimap": "66f718e6fcc754c77dd64cb9392123d73e9e8753"
@@ -524,7 +536,11 @@
         }
     },
     "nekoma-mountain": {
-        "openskimap": "e8cdffc42141b9eb5c6721dc02e895c9aad3df7f"
+        "openskimap": "e8cdffc42141b9eb5c6721dc02e895c9aad3df7f",
+        "status": {
+            "source": "yukiyama",
+            "id": 88
+        }
     },
     "grandeco": {
         "openskimap": "b2a727fbafce481ff205b09203009c53f5b41ab4",
@@ -534,7 +550,11 @@
         }
     },
     "arai-snow-resort": {
-        "openskimap": "9d8adf255be42c6d09ad8dcb5c19ff34fa0f5908"
+        "openskimap": "9d8adf255be42c6d09ad8dcb5c19ff34fa0f5908",
+        "status": {
+            "source": "yukiyama",
+            "id": 449
+        }
     },
     "akakura-onsen": {
         "openskimap": "b6c5382952620aebf1455b847b783e08c7ede07c"
@@ -566,7 +586,11 @@
         "openskimap": "9be8e301b09a2e9a070ce29bb11255f0cc940ab6"
     },
     "gala-yuzawa": {
-        "openskimap": "7a28843429d0a4a1185a15bbd3c6a98d2547e856"
+        "openskimap": "7a28843429d0a4a1185a15bbd3c6a98d2547e856",
+        "status": {
+            "source": "yukiyama",
+            "id": 156
+        }
     },
     "ishiuchi-maruyama": {
         "openskimap": "d002b4726b3f4945ee1e7c8a1dd328b3a570d04c",
@@ -628,10 +652,18 @@
         }
     },
     "nozawa-onsen": {
-        "openskimap": "e2843e4c8328e5ff228093a634aebb72ff958a4c"
+        "openskimap": "e2843e4c8328e5ff228093a634aebb72ff958a4c",
+        "status": {
+            "source": "liftie",
+            "id": "nozawa-onsen"
+        }
     },
     "shiga-kogen": {
-        "openskimap": "894ab14e1896c260cde7bd239cd48a966ee62c7a"
+        "openskimap": "894ab14e1896c260cde7bd239cd48a966ee62c7a",
+        "status": {
+            "source": "shiga",
+            "id": "shiga-kogen"
+        }
     },
     "madarao-kogen": {
         "openskimap": "b7e060a1861cfe2b1eadc171cebdc5d145178d5b",
@@ -658,10 +690,18 @@
         "openskimap": "d764592885db846086b2e701a8519bb27ca70e55"
     },
     "kusatsu-onsen": {
-        "openskimap": "3c0111a3f1d1b1c200c86170cc64ae463677eb14"
+        "openskimap": "3c0111a3f1d1b1c200c86170cc64ae463677eb14",
+        "status": {
+            "source": "liftie",
+            "id": "kusatsu-onsen"
+        }
     },
     "marunuma-kogen": {
-        "openskimap": "a734ac0e819264211eb4d859c9bcc2429a8154fc"
+        "openskimap": "a734ac0e819264211eb4d859c9bcc2429a8154fc",
+        "status": {
+            "source": "liftie",
+            "id": "marunuma-kogen"
+        }
     },
     "hunter-mountain-shiobara": {
         "openskimap": "a66ccf2b59e034fa1a018762ff6d001e561823ab",
@@ -716,7 +756,11 @@
         "website": "https://ohau.co.nz/ohau-snow-fields/snow"
     },
     "turoa": {
-        "website": "https://www.pureturoa.nz/"
+        "website": "https://www.pureturoa.nz/",
+        "status": {
+            "source": "liftie",
+            "id": "turoa"
+        }
     },
     "whakapapa": {
         "website": "https://www.whakapapa.com/"
@@ -725,7 +769,11 @@
         "website": "https://www.mtlyford.co.nz/"
     },
     "charlotte-pass": {
-        "website": "https://www.charlottepass.com.au/"
+        "website": "https://www.charlottepass.com.au/",
+        "status": {
+            "source": "charlotte-pass",
+            "id": "https://www.charlottepass.com.au/on-mountain/"
+        }
     },
     "perisher": {
         "website": "https://www.perisher.com.au/"
@@ -737,7 +785,11 @@
         "website": "https://www.thredbo.com.au/"
     },
     "cardrona": {
-        "website": "https://www.cardrona.com/"
+        "website": "https://www.cardrona.com/",
+        "status": {
+            "source": "cardrona",
+            "id": "cardrona"
+        }
     },
     "coronet-peak": {
         "website": "https://www.coronetpeak.co.nz/"
@@ -746,7 +798,11 @@
         "website": "https://www.theremarkables.co.nz/"
     },
     "treble-cone": {
-        "website": "https://cardrona-treblecone.com/"
+        "website": "https://cardrona-treblecone.com/",
+        "status": {
+            "source": "cardrona",
+            "id": "treblecone"
+        }
     },
     "manganui": {
         "website": "https://www.skitaranaki.co.nz/"
@@ -767,7 +823,11 @@
         "website": "https://www.mtbuller.com.au/"
     },
     "mt-hotham": {
-        "website": "https://www.mthotham.com.au/"
+        "website": "https://www.mthotham.com.au/",
+        "status": {
+            "source": "liftie",
+            "id": "mt-hotham"
+        }
     },
     "tukino": {
         "website": "https://www.tukino.org/"
@@ -1014,7 +1074,11 @@
     },
     "manza-onsen": {
         "openskimap": "cdc71ede2561b70c4cc81cd3e3f2210bb3c18161",
-        "website": "https://www.princehotels.co.jp/ski/manza/"
+        "website": "https://www.princehotels.co.jp/ski/manza/",
+        "status": {
+            "source": "yukiyama",
+            "id": 98
+        }
     },
     "okutone-snow-park": {
         "openskimap": "11a8ec4280ee0daafabeab3a7325f32cb8ac6fad",
@@ -1042,7 +1106,11 @@
     },
     "karuizawa-prince-hotel": {
         "openskimap": "784197e38b734c90519106bd31c6df5488aeff31",
-        "website": "https://www.princehotels.co.jp/ski/karuizawa/"
+        "website": "https://www.princehotels.co.jp/ski/karuizawa/",
+        "status": {
+            "source": "yukiyama",
+            "id": 199
+        }
     },
     "takamine-mountain-park": {
         "openskimap": "5be2b17e1c73136cd3316af8895a436f00fc5939",

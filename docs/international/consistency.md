@@ -118,8 +118,14 @@ Homepage counts come from one request to each resort's own homepage; a mention i
   - Falls Creek: `fallscreek.com.au/wp-content/uploads/FCSnowReport_2021.json`.
   - Cardrona and Treble Cone: JSON from `cardrona-treblecone.com/api/snowreport/get-snow-report`.
   - Thredbo, Perisher, Mt Hotham, Charlotte Pass, Turoa (HTML). Mt Dobson: trails only.
-- **Can't be read:** Coronet Peak, The Remarkables and Mt Hutt (NZSki refuses automated reads; we don't work around that). Roundhill and Ohau give only an area status.
-- **Before building:** read each site's terms of use; nobody has yet.
+- **Checked 2026-12-27 (robots.txt, terms, a saved copy of each page):**
+  - **Built:** Shiga Kogen, Rusutsu, Nozawa Onsen, Tomamu, Sapporo Teine, Kusatsu, Marunuma, and five more through yukiyama (GALA Yuzawa, Karuizawa Prince, Lotte Arai, Nekoma, Manza Onsen). That makes 48 Japanese resorts with live lifts, most with runs too. In the south: Cardrona, Treble Cone, Turoa, Mt Hotham (lifts only) and Charlotte Pass.
+  - **Terms forbid reuse, left out:** Mt Buller, Falls Creek, Perisher, Kawaba. Each could be asked for permission.
+  - **Challenges automated visitors, left out:** the Prince Hotels resorts (Furano, Kagura, Myoko Suginohara, Naeba) and NZSki (Coronet Peak, The Remarkables, Mt Hutt).
+  - **Not live or out of date:** Sapporo Kokusai (a daily schedule), Meiho (last updated in April), Yachiho Kogen.
+  - **Thredbo:** its page is in summer mode (bike lifts); read it again in June.
+  - **yukiyama's terms** are written for its app's users and forbid copying the service; they don't mention the feed. Its feed is what the resorts' own sites show.
+- **In June:** check the southern readers against "open" and "hold", which nobody has seen yet.
 
 ## 4. Snowmaking: percent or acres
 

@@ -17,10 +17,21 @@ class RegionsTest extends TestCase
 {
     public function testEveryStateIsInExactlyOneRegion()
     {
-        $counts = array_count_values(array_merge(...array_column(Resort::REGIONS, 'codes')));
+        // Canada and Japan hold smaller regions; those, and the rest, share no state.
+        $parents = array_unique(array_filter(array_column(Resort::REGIONS, 'parent')));
+        $this->assertEqualsCanonicalizing(['canada', 'japan'], $parents);
+        $bottom = array_diff_key(Resort::REGIONS, array_flip($parents));
+        $counts = array_count_values(array_merge(...array_column($bottom, 'codes')));
         foreach (array_keys(Resort::SUBDIVISION_NAMES) as $code) {
-            $this->assertSame(1, $counts[$code] ?? 0, "{$code} must be in exactly one region");
+            // Hokkaido is a region by itself, right under Japan.
+            $this->assertSame($code === 'HK' ? 0 : 1, $counts[$code] ?? 0, "{$code} must be in exactly one region");
         }
+        foreach ($bottom as $slug => $region) {
+            if (isset($region['parent'])) {
+                $this->assertSame([], array_values(array_diff($region['codes'], Resort::REGIONS[$region['parent']]['codes'])), "{$slug} is inside its parent");
+            }
+        }
+        $counts = array_count_values(array_merge(...array_column(Resort::REGIONS, 'codes')));
         // And regions name only states the site knows.
         $this->assertSame([], array_values(array_diff(array_keys($counts), array_keys(Resort::SUBDIVISION_NAMES))));
     }
@@ -40,7 +51,8 @@ class RegionsTest extends TestCase
         $this->assertSame([], array_values(array_intersect(array_keys(Resort::STATE_NAMES), array_keys(Resort::PROVINCE_NAMES))));
         $this->assertSame('CA', Resort::countryOf('BC'));
         $this->assertSame('US', Resort::countryOf('VT'));
-        $this->assertSame('canada', Resort::regionOf('QC'));
+        $this->assertSame('eastern-canada', Resort::regionOf('QC'));
+        $this->assertSame(['canada', 'eastern-canada'], Resort::regionsOf('QC'));
         $this->assertSame('british-columbia', Resort::stateSlug('BC'));
         $this->assertSame('QC', Resort::stateCodeForSlug('quebec'));
         $this->assertSame('Newfoundland and Labrador', Resort::statesName(['NL']));
@@ -65,10 +77,11 @@ class RegionsTest extends TestCase
         $this->assertEmpty(array_intersect(array_keys(Resort::PREFECTURE_NAMES), ['AL', 'AR', 'AS', 'DC', 'DE', 'FL', 'GA', 'GU', 'HI', 'KS', 'KY', 'LA', 'MP', 'MS', 'NE', 'OK', 'PR', 'RI', 'SC', 'TX', 'VI', 'NT', 'NU', 'PE']));
         $this->assertSame(['JP', 'CA', 'US'], [Resort::countryOf('HK'), Resort::countryOf('BC'), Resort::countryOf('VT')]);
         $this->assertSame(['Hokkaido', 'VT'], [Resort::stateLabel('HK'), Resort::stateLabel('VT')]);
-        $this->assertSame('japan', Resort::regionOf('NA'));
+        $this->assertSame(['japan', 'chubu'], Resort::regionsOf('NA'));
+        $this->assertSame(['japan'], Resort::regionsOf('HK'), 'Hokkaido sits right under Japan');
         $this->assertSame('hokkaido', Resort::stateSlug('HK'));
         $this->assertSame([0, 1, 2], [Resort::countryRank('US'), Resort::countryRank('CA'), Resort::countryRank('jp')]);
-        $this->assertSame(['Hyogo', 'JP', 'japan'], [Resort::stateLabel('HY'), Resort::countryOf('HY'), Resort::regionOf('HY')]);
+        $this->assertSame(['Hyogo', 'JP', 'western-japan'], [Resort::stateLabel('HY'), Resort::countryOf('HY'), Resort::regionOf('HY')]);
     }
 
     public function testAustraliaAndNewZealand()

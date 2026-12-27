@@ -2,15 +2,17 @@
 
 /**
  * Each resort's published snowmaking facts (R8): how much of the mountain
- * has snowmaking (as a share of trails or of terrain, and in acres), how
- * many snow guns, where the water comes from, and one short note. Curated
+ * has snowmaking (always led by a share, labelled with what it's a share of,
+ * with the area under it, so resorts can be compared), how many snow guns, where the water comes from, and one short note. Curated
  * in data/snowmaking.json from the resorts' own sites, press and news, every
  * value with its source; checked once a year (see open work). Resorts that
  * publish nothing have no entry. Resorts that say they make no snow at all
  * (natural snow only) have {"none": true} with the source that says so.
  *
  * File: {"checked": "Y-m-d", "resorts": {slug: {coveragePct, coverageOf
- * ("trails" | "terrain", or absent when the source doesn't say), acres,
+ * ("trails" | "terrain", or absent when the source doesn't say), acres (with
+ * snowmaking), skiableAcres (the whole mountain, to work out the share when only
+ * acres are published: shown as "about"),
  * guns, water, note, asOf, sources: [url]} or {none: true, note, asOf, sources}}}
  */
 class SnowmakingFacts
@@ -47,12 +49,21 @@ class SnowmakingFacts
         $pct = isset($f['coveragePct']) && $f['coveragePct'] > 0 ? (int) $f['coveragePct'] : null;
         // Only what the source says: "of trails", "of terrain", or neither.
         $of = in_array($f['coverageOf'] ?? null, ['trails', 'terrain'], true) ? $f['coverageOf'] : null;
+        $acres = isset($f['acres']) && $f['acres'] > 0 ? (int) $f['acres'] : null;
+        $skiable = $acres && isset($f['skiableAcres']) && $f['skiableAcres'] >= $acres ? (int) $f['skiableAcres'] : null;
+        // Only acres published: the share of the skiable acres, worked out.
+        if ($about = $pct === null && $skiable) {
+            $pct = max(1, (int) round($acres / $skiable * 100));
+            $of = 'terrain';
+        }
         return [
             'none' => $none,
             'pct' => $pct,
             'of' => $of,
-            'coverage' => $pct !== null ? ($of ? "{$pct}% of {$of}" : "{$pct}% coverage") : null,
-            'acres' => isset($f['acres']) && $f['acres'] > 0 ? (int) $f['acres'] : null,
+            'about' => $about,
+            'coverage' => $pct !== null ? ($about ? 'About ' : '') . ($of ? "{$pct}% of {$of}" : "{$pct}% coverage") : null,
+            'acres' => $acres,
+            'skiable' => $skiable,
             'guns' => isset($f['guns']) && $f['guns'] > 0 ? (int) $f['guns'] : null,
             // Shown after "Water source:", so it starts with a capital.
             'water' => isset($f['water']) && $f['water'] !== '' ? ucfirst(rtrim($f['water'], '.')) : null,
@@ -77,9 +88,9 @@ class SnowmakingFacts
             if (!$f['of']) {
                 return "{$f['pct']}% snowmaking coverage";
             }
-            return $f['pct'] >= 100 ? "Snowmaking on all {$f['of']}" : "{$f['pct']}% of {$f['of']} have snowmaking";
+            return $f['pct'] >= 100 && !$f['about'] ? "Snowmaking on all {$f['of']}" : "{$f['coverage']} " . ($f['of'] === 'trails' ? 'have' : 'has') . ' snowmaking';
         }
-        return $f['acres'] ? number_format($f['acres']) . ' acres of snowmaking' : null;
+        return $f['acres'] ? Units::area($f['acres'], 'f') . ' of snowmaking' : null;
     }
 
     /** The FAQ answer: dated and quotable, or null. */
@@ -97,8 +108,8 @@ class SnowmakingFacts
                 . ' This page still forecasts the wet-bulb temperature there, so you can compare it with resorts nearby that do make snow.';
         }
         $parts = array_filter([
-            $f['pct'] !== null ? (!$f['of'] ? "{$f['pct']}% snowmaking coverage" : ($f['pct'] >= 100 ? "snowmaking on all its {$f['of']}" : "snowmaking on {$f['pct']}% of its {$f['of']}")) : null,
-            $f['acres'] ? number_format($f['acres']) . ' acres covered' : null,
+            $f['pct'] !== null ? (!$f['of'] ? "{$f['pct']}% snowmaking coverage" : ($f['pct'] >= 100 ? "snowmaking on all its {$f['of']}" : 'snowmaking on ' . ($f['about'] ? 'about ' : '') . "{$f['pct']}% of its {$f['of']}")) : null,
+            $f['acres'] ? Units::area($f['acres'], 'f', $f['skiable']) . ' (' . Units::area($f['acres'], 'c', $f['skiable']) . ') covered' : null,
             $f['guns'] ? number_format($f['guns']) . ' snow guns' : null,
         ]);
         $text = "Yes. {$name} " . ($parts ? 'has ' . ResortHub::listWords(array_values($parts)) : 'makes snow');

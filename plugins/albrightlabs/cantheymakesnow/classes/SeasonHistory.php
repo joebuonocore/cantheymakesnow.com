@@ -137,16 +137,19 @@ class SeasonHistory
     {
         $now = $now ?: Carbon::now('UTC');
         return Cache::remember(self::cacheKey('watch'), self::CACHE_SECONDS, function () use ($now) {
-            $logged = DB::table(self::TABLE)
+            // Each hemisphere from its own season start; the south only in its season (April to November).
+            $south = in_array($now->month, Hemisphere::SOUTH_MONTHS, true);
+            $logged = fn (bool $s) => DB::table(self::TABLE)
                 ->selectRaw('resort_id,
                     SUM(CASE WHEN LEAST(base_wet_bulb, COALESCE(summit_wet_bulb, base_wet_bulb)) < ? THEN 1 ELSE 0 END) AS sm_hours,
                     SUM(CASE WHEN LEAST(base_wet_bulb, COALESCE(summit_wet_bulb, base_wet_bulb)) < ? THEN 1 ELSE 0 END) AS great_hours,
                     COALESCE(SUM(snow_in), 0) AS snow_in', [WeatherService::SNOWMAKING_THRESHOLD_C, self::GREAT_C])
-                ->whereBetween('hour', [self::seasonStart($now), $now])
+                ->whereBetween('hour', [self::seasonStart($now, $s), $now])
+                ->whereIn('resort_id', Resort::isEnabled()->{$s ? 'whereIn' : 'whereNotIn'}('state', Hemisphere::southernCodes())->pluck('id'))
                 ->groupBy('resort_id')
-                ->get()->keyBy('resort_id');
-            // The northern early season: Australia and New Zealand are in summer.
-            $resorts = Resort::isEnabled()->whereNotIn('state', Hemisphere::southernCodes())->get()->map(fn (Resort $r) => [
+                ->get()->keyBy('resort_id')->all();
+            $logged = $logged(false) + ($south ? $logged(true) : []);
+            $resorts = Resort::isEnabled()->when(!$south, fn ($q) => $q->whereNotIn('state', Hemisphere::southernCodes()))->get()->map(fn (Resort $r) => [
                 'name' => $r->name,
                 'state' => $r->state,
                 'url' => $r->url,

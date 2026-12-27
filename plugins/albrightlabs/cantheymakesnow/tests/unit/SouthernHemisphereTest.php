@@ -77,13 +77,13 @@ class SouthernHemisphereTest extends TestCase
 
     public function testTheOpenMeteoBudget()
     {
-        $this->assertSame(7200, OpenMeteoBudget::maxAge(true, false, 3, 9900.0));
-        $this->assertSame(21600, OpenMeteoBudget::maxAge(false, false, 4, 100.0));
-        $this->assertSame(21600 + 3 * 1800, OpenMeteoBudget::maxAge(false, false, 7, 100.0));
+        $this->assertSame(10800, OpenMeteoBudget::maxAge(true, false, 3, 9900.0));
+        $this->assertSame(14400, OpenMeteoBudget::maxAge(false, false, 4, 100.0));
+        $this->assertSame(14400 + 3 * 900, OpenMeteoBudget::maxAge(false, false, 7, 100.0));
         $this->assertSame(43200, OpenMeteoBudget::maxAge(false, true, 8, 100.0));
         $this->assertSame(43200, OpenMeteoBudget::maxAge(false, false, 8, 8500.0));
         $this->assertNull(OpenMeteoBudget::maxAge(false, false, 8, 9400.0));
-        $this->assertSame([6, 12, 24, null], [
+        $this->assertSame([12, 12, 24, null], [
             OpenMeteoBudget::outlookHours(true, false, 0.0), OpenMeteoBudget::outlookHours(false, false, 0.0),
             OpenMeteoBudget::outlookHours(false, true, 0.0), OpenMeteoBudget::outlookHours(false, false, 9500.0),
         ]);
