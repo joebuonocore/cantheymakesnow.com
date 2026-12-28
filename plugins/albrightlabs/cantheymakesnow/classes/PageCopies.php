@@ -68,7 +68,9 @@ class PageCopies
             return null;
         }
         $path = '/' . trim($request->getPathInfo(), '/');
-        return $request->getQueryString() === null && preg_match(self::PATHS, $path) ? 'page-copy:' . md5($request->getHost() . $path) : null;
+        // ("cc=fr" is the country menu's version of a page, the same for everyone too.)
+        $query = (string) $request->getQueryString();
+        return preg_match('/^(cc=[a-z]{2,4})?$/', $query) && preg_match(self::PATHS, $path) ? 'page-copy:' . md5($request->getHost() . $path . '?' . $query) : null;
     }
 
     /** Processes running or waiting for each core, this second; the last minute's average where that can't be read. */
