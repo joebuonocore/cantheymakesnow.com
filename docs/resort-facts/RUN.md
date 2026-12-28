@@ -81,3 +81,7 @@ Rules:
 Plain words, no em dashes.
 
 Before finishing, check that `proposed.json` parses: the launcher rejects the run if it doesn't.
+
+## Sites that ask AI crawlers to stay away
+
+Check a site's robots.txt before reading more than one page of it. If it disallows ClaudeBot, Claude-Web or anthropic-ai, don't read it or cite it. Known ones (2026-12-28): skiresort.com, skiresort.info, remontees-mecaniques.net. Skiinfo's undated snowmaking kilometers and its season dates are unreliable: never use them alone.
