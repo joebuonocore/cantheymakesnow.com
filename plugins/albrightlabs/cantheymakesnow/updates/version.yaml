@@ -119,3 +119,6 @@ v1.25.5:
 v1.25.6:
     - "Lift feeds of RED Mountain and Sasquatch dropped: they read as closed on open days"
     - drop_dead_lift_feeds.php
+v1.25.7:
+    - "Base and summit points of four Japanese resorts moved off lifts that have closed"
+    - correct_points_of_closed_lifts.php
