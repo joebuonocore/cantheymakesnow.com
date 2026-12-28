@@ -5582,14 +5582,14 @@
      "slug": "silvretta-montafon",
      "name": "Silvretta Montafon",
      "state": "AT-8",
-     "source": "https://www.epicpass.com/regions/europe/austria/silvretta-montafon.aspx",
+     "source": "https://www.silvretta-montafon.at/epicpass/en",
      "access": {
       "epic": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
-       "restrictions": null,
-       "note": "5 days; no lodging requirement. Epic Local and Epic Day Passes are not included.",
+       "restrictions": "Consecutive days; collect lift tickets at a Silvretta Montafon ticket office with the pass and photo ID",
+       "note": "5 consecutive days; no lodging requirement. Epic Local and Epic Day Passes are not included.",
        "blackoutsUnstated": true
       }
      }
@@ -34165,6 +34165,283 @@
      "source": "https://www.wildpass.at/en/wildpass/season-pass",
      "access": {
       "wildpass-winter-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sunnycard",
+   "name": "SunnyCard",
+   "operator": "Hinterstoder-Wurzeralm Bergbahnen",
+   "url": "https://skisport.com/de/sunnycard",
+   "checkedOn": "2026-12-28",
+   "products": [
+    {
+     "id": "sunnycard-season",
+     "name": "SunnyCard Season Pass",
+     "url": "https://skisport.com/de/sunnycard",
+     "price": {
+      "adult": 743,
+      "currency": "EUR"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "Valid every day the lifts run in winter 2026–27. €594 until October 31.",
+     "lastPrice": {
+      "adult": 743,
+      "currency": "EUR",
+      "from": false,
+      "asOf": "2026-12-28",
+      "source": "https://skisport.com/de/sunnycard"
+     }
+    }
+   ],
+   "variants": [
+    "Monday to Friday €542.",
+    "Under 25 (born 2001 to 2007) €632; youth €594; child €372."
+   ],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "heiligenblut",
+     "name": "Heiligenblut",
+     "state": "AT-2",
+     "source": "https://skisport.com/de/sunnycard",
+     "access": {
+      "sunnycard-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hochkar",
+     "name": "Hochkar",
+     "state": "AT-3",
+     "source": "https://skisport.com/de/sunnycard",
+     "access": {
+      "sunnycard-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "lackenhof-am-otscher",
+     "name": "Lackenhof am Ötscher",
+     "state": "AT-3",
+     "source": "https://skisport.com/de/sunnycard",
+     "access": {
+      "sunnycard-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hinterstoder",
+     "name": "Hinterstoder",
+     "state": "AT-4",
+     "source": "https://skisport.com/de/sunnycard",
+     "access": {
+      "sunnycard-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hochficht",
+     "name": "Hochficht",
+     "state": "AT-4",
+     "source": "https://skisport.com/de/sunnycard",
+     "access": {
+      "sunnycard-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "wurzeralm",
+     "name": "Wurzeralm",
+     "state": "AT-4",
+     "source": "https://skisport.com/de/sunnycard",
+     "access": {
+      "sunnycard-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hochkossen",
+     "name": "Hochkössen",
+     "state": "AT-7",
+     "source": "https://skisport.com/de/sunnycard",
+     "access": {
+      "sunnycard-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "val-senales",
+     "name": "Val Senales",
+     "state": "IT-BZ",
+     "source": "https://skisport.com/de/sunnycard",
+     "access": {
+      "sunnycard-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "espace-diamant",
+   "name": "Espace Diamant",
+   "operator": "Espace Diamant",
+   "url": "https://www.espacediamant.com/",
+   "checkedOn": "2026-12-28",
+   "products": [
+    {
+     "id": "espace-diamant-season",
+     "name": "Espace Diamant Season Pass",
+     "url": "https://www.espacediamant.com/",
+     "price": {
+      "adult": 846,
+      "currency": "EUR"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "The price at the ticket office.",
+     "lastPrice": {
+      "adult": 846,
+      "currency": "EUR",
+      "from": false,
+      "asOf": "2026-12-28",
+      "source": "https://www.alti-mag.com/domaines-skiables/espace-diamant"
+     }
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "crest-voland",
+     "name": "Crest-Voland",
+     "state": "FR-73",
+     "source": "https://www.espacediamant.com/",
+     "access": {
+      "espace-diamant-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "flumet",
+     "name": "Flumet",
+     "state": "FR-73",
+     "source": "https://www.espacediamant.com/",
+     "access": {
+      "espace-diamant-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "les-saisies",
+     "name": "Les Saisies",
+     "state": "FR-73",
+     "source": "https://www.espacediamant.com/",
+     "access": {
+      "espace-diamant-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "notre-dame-de-bellecombe",
+     "name": "Notre-Dame-de-Bellecombe",
+     "state": "FR-73",
+     "source": "https://www.espacediamant.com/",
+     "access": {
+      "espace-diamant-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "praz-sur-arly",
+     "name": "Praz-sur-Arly",
+     "state": "FR-74",
+     "source": "https://www.espacediamant.com/",
+     "access": {
+      "espace-diamant-season": {
        "days": "unlimited",
        "reservations": false,
        "blackouts": [],

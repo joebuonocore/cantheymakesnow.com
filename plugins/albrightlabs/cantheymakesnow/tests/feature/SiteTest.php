@@ -1027,6 +1027,11 @@ class SiteTest extends PluginTestCase
             }
         }
         $this->get('/how-it-works')->assertSee('href="' . url('/features') . '"', false);
+        // The counts it gives are the real ones.
+        $text = json_encode($groups, JSON_UNESCAPED_UNICODE);
+        $data = dirname(__DIR__, 2);
+        $this->assertStringContainsString(count(json_decode(file_get_contents($data . '/updates/seeds/resorts-europe.json'), true)) . ' resorts in Austria', $text);
+        $this->assertStringContainsString((count(json_decode(file_get_contents($data . '/data/passes/2026-27.json'), true)['passes']) - 4) . ' regional passes', $text);
     }
 
     public function testEveryPageHasTheSameFooter()

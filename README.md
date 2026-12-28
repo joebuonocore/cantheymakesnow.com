@@ -74,14 +74,17 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 | Station readings, and snow on the ground except in Switzerland | Japan Meteorological Agency (Public Data License 1.0), Environment and Climate Change Canada, GeoSphere Austria and MeteoSwiss (both CC BY 4.0) (`classes/StationReadings.php`) |
 | Backup forecast outside the US | MET Norway (`classes/MetNorwayForecast.php`; NLOD and CC BY 4.0) |
 | Snowmaking facts | Resorts' own sites, press releases, news and Wikipedia, gathered by hand with sources (`data/snowmaking.json`) |
-| Season passes | The pass companies' own sites, entered by hand per season (`data/passes/2026-27.json`). Ikon, Indy and Mountain Collective are checked weekly for changes; Epic and the regional passes by hand |
+| Lift hours, season dates, night skiing | Resorts' own sites, then tourist offices, ski report sites and local news, each with its link (`data/lift-hours.json`, `data/seasons.json`, `data/night-skiing.json`; how they're gathered and rechecked: `docs/resort-facts`). Sites whose robots.txt bars Claude are never read or cited |
+| Webcams | Links to each resort's own webcam page (`data/webcams.json`) |
+| Trains and buses | The resort's, tourist office's or transit agency's page, linked (`data/getting-there.json`) |
+| Season passes | The pass companies' own sites, or a member resort's or ski guide's where the pass's can't be read, entered by hand per season (`data/passes/2026-27.json`). Ikon, Indy and Mountain Collective are checked weekly for changes; Epic and the regional passes by hand |
 | Drive times | Computed once from OpenStreetMap (ODbL) with OSRM, from US ZIP areas (Census) and Canadian postal areas, Japanese, Australian and New Zealand towns, and the larger towns around the Alps and Pyrenees (GeoNames) to each resort within 6 hours (`docs/drive-times`, `data/drive-times`) |
 
 ## Where things live
 
 - `plugins/albrightlabs/cantheymakesnow`: everything the site knows and does.
   - `classes/`: the logic, one class per job.
-    - Forecasts: `WeatherService` (wet-bulb math, tiers, windows), `NoaaClient`, `OpenMeteoForecast`, `SnowReport` (the full report for a lookup), `SnowBoard` (rankings), `SnowOutlook`, `DayVerdict` ("Should I go?").
+    - Forecasts: `WeatherService` (wet-bulb math, tiers, windows), `NoaaClient`, `OpenMeteoForecast`, `SnowReport` (the full report for a lookup), `SnowBoard` (rankings, worked out once a request and shared for a minute), `SnowOutlook`, `DayVerdict` ("Should I go?").
     - Resorts: `ResortHub` (the About section), `Terrain`, `LiftCensus`, `LiftHistory`, `ResortHistory`, `LiftStatus` and `LiftieScrape`, `SnowmakingFacts`, `WebcamLinks`.
     - Passes: `Passes`, `PassPages`, `PassPlanner`, `PassCheck`.
     - Planning and email: `TripPlanner`, `AreaResolver`, `AreaAlerts`, `AlertRules`, `LiftAlerts`, `WeekendPicks`.
@@ -211,6 +214,7 @@ LINK_POLICY=force
 ## How things behave
 
 - **Rate limits.** Per visitor (an IPv6 connection's /64) per minute: 20 geocodes, 60 coordinate lookups and 5 sign-ups. All are also capped per visitor per hour or day and for the whole site per day (`classes/Throttle.php`): coordinate lookups at 120 and 6,000, since each is a paid Open-Meteo call outside the US.
+- **When the server is swamped.** `PageCopies` keeps a copy of each public page it sees built and serves it while more than two processes per core are waiting; past four, a page without a copy gets a quick 503 that retries. A scraper took the site down for nine minutes on 2026-12-28. The live cache is files, which are never cleared when they expire, so cache names must be fixed or bounded, never one per minute or per visitor's input.
 - **When NOAA is down.** Pages use the last saved forecast for up to 6 hours past its normal life. With nothing saved, resort pages answer 503 (never 404, which would drop them from search). Scheduled jobs skip a resort that fails.
 - **robots.txt and favicon.ico** are static files in the web root. `sitemap.xml` and `/sitemap` both come from `classes/Sitemap.php`. Add new pages to `Sitemap::PAGES`; a test fails if one is missing.
 - **Privacy.** Saved resorts, recent places, passes, the place you travel from and the °F/°C choice live in the visitor's browser. Analytics never gets a typed place or coordinates (looked-up pages send a plain title), and the pass card posts passes and starting points, so they stay out of the request logs (the trip planner and pass finder keep them in their shareable address). Visitors in Europe, Ontario and Quebec are asked before it loads, and anyone can turn it off ("Privacy choices" in the footer); in Europe the map waits for a click. Unsubscribed addresses are deleted after 30 days. The details are on `/privacy`; the reasons, and when to look again, are in `docs/privacy.md`.

@@ -84,4 +84,4 @@ Before finishing, check that `proposed.json` parses: the launcher rejects the ru
 
 ## Sites that ask AI crawlers to stay away
 
-Check a site's robots.txt before reading more than one page of it. If it disallows ClaudeBot, Claude-Web or anthropic-ai, don't read it or cite it. Known ones (2026-12-28): skiresort.com, .info, .de, .at, .ch, .fr and .it, remontees-mecaniques.net and bergfex (every country). Skiinfo's undated snowmaking kilometers and its season dates are unreliable: never use them alone.
+Check a site's robots.txt before reading more than one page of it. If it disallows ClaudeBot, Claude-Web or anthropic-ai, don't read it or cite it. Known ones (2026-12-28): skiresort.com, .info, .de, .at, .ch, .fr and .it, remontees-mecaniques.net and bergfex (every country). Skiinfo's undated snowmaking kilometers and its season dates are unreliable: never use them alone. Before citing a new host, run `python3 -I docs/resort-facts/check-sources.py host...`; with no hosts it checks every page the site's facts cite, which each run does at the end.

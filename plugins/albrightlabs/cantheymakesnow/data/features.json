@@ -3,15 +3,18 @@
   "id": "forecasts",
   "title": "Forecasts",
   "items": [
-   {"name": "Can they make snow?", "url": "/", "text": "A YES or NO on whether snow guns can run right now at any town or ski resort in the US, Canada, Japan, Australia or New Zealand, at the base and the summit, and when they next can."},
+   {"name": "Can they make snow?", "url": "/", "text": "A YES or NO on whether snow guns can run right now at any town or ski resort in the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia or New Zealand, at the base and the summit, and when they next can."},
    {"name": "Will it snow?", "url": "/will-it-snow", "text": "New snow for the next 24, 48 and 72 hours anywhere we cover, with a day-by-day outlook for the week."},
    {"name": "Snow forecast", "url": "/snow-forecast", "text": "Resorts ranked by how much new snow is coming in the next two days."},
    {"name": "Snowmaking forecast", "url": "/snowmaking-forecast", "text": "Resorts ranked by how many hours they can make snow in the next two days."},
    {"name": "The map", "url": "/snowmaking-forecast", "text": "Every resort, and US towns people have checked, on one map, colored by whether they can make snow or how much is on the way."},
-   {"name": "Resorts by state", "url": "/resorts", "text": "Every resort we check, by state, province and prefecture, with pages that rank them."},
+   {"name": "Resorts by state", "url": "/resorts", "text": "Every resort we check, by state, province, canton, department, region or prefecture, with pages that rank them."},
+   {"name": "Best conditions right now", "url": "/snow-forecast#bestTitle", "text": "The best resorts at this moment in one short list: the most new snow due in the next 24 hours, then the best snowmaking."},
+   {"name": "Measured, not just forecast", "url": "/resorts/st-anton", "text": "The latest reading from the nearest weather station beside the forecast, in the US, Canada, Japan, Austria and Switzerland, with the snow on the ground where the station measures it."},
+   {"name": "The Alps and more of Europe", "url": "/resorts/alps", "text": "778 resorts in Austria, Switzerland, France and Italy, from Kitzbühel, St. Anton, Zermatt and Verbier to Chamonix, Val Thorens, Cortina and the small village hills, and in the Pyrenees, the Jura and the Apennines too. Any town in the four countries works as well."},
    {"name": "Japan", "url": "/resorts/japan", "text": "299 Japanese resorts in 25 prefectures, from Niseko, Rusutsu and Furano to Hakuba, Myoko, Nozawa and Shiga Kogen and the small local hills, with a page for each prefecture, the train and bus from the big cities, and their Epic, Ikon, Indy and Mountain Collective days. Any town in Japan works too."},
    {"name": "Australia and New Zealand", "url": "/resorts/australia", "text": "Australia's and New Zealand's ski areas, from Thredbo, Perisher and Mt Buller to Coronet Peak, The Remarkables, Mt Hutt and the club fields, rated on their own June to October winter, and any town there too."},
-   {"name": "Holiday crowds", "url": "/how-it-works#rating-a-day", "text": "Days in the busy holiday weeks are marked so you expect lift lines: Christmas week and the big US and Canadian long weekends; New Year and Lunar New Year in Japan; the King's Birthday weekend, Matariki and school holidays in Australia and New Zealand."}
+   {"name": "Holiday crowds", "url": "/how-it-works#rating-a-day", "text": "Days in the busy holiday weeks are marked so you expect lift lines: Christmas week and the big US and Canadian long weekends; New Year and Lunar New Year in Japan; Christmas and New Year, the February school holidays and Easter in the Alps; the King's Birthday weekend, Matariki and school holidays in Australia and New Zealand."}
   ]
  },
  {
@@ -37,7 +40,7 @@
   "id": "passes",
   "title": "Season passes",
   "items": [
-   {"name": "Passes compared", "url": "/passes", "text": "Epic, Ikon, Indy and Mountain Collective, and 16 regional passes in Japan, Australia, New Zealand and North America, side by side: resorts, days, blackout dates and prices in their own currency."},
+   {"name": "Passes compared", "url": "/passes", "text": "Epic, Ikon, Indy and Mountain Collective, and 47 regional passes in the Alps, Japan, Australia, New Zealand and North America, side by side: resorts, days, blackout dates and prices in their own currency."},
    {"name": "Pass finder", "url": "/passes#finder", "text": "Add the resorts you ski, or every resort within a distance or a drive time of you, and see which passes cover them."},
    {"name": "Pass pages", "url": "/passes", "text": "The resorts we track on a pass with their blackout dates, and a date checker to see where you can ski on a given day."},
    {"name": "Pass planner", "url": "/passes/planner", "text": "Enter the resorts and days you'll ski and see which passes cover it, cheapest first, with the cost per ski day."},
@@ -72,10 +75,10 @@
   "title": "The season and history",
   "items": [
    {"name": "The season", "url": "/season", "text": "How many resorts could make snow each day this season, and which resorts lead."},
-   {"name": "State of the season", "url": "/season", "text": "A short write-up of each week: snowmaking, new snow and which regions did best, for North America, Japan (from the first week of January) and Australia and New Zealand (from April)."},
+   {"name": "State of the season", "url": "/season", "text": "A short write-up of each week: snowmaking, new snow and which regions did best, for North America, Japan (from the first week of January), Europe (from its first full week) and Australia and New Zealand (from April)."},
    {"name": "Early season", "url": "/early-season", "text": "Resorts ranked by hours of snowmaking so far, plus the week ahead."},
    {"name": "Resort histories", "url": "/resorts/killington-resort#resortProfileTitle", "text": "A short history of the resort in our own words, linked to where it comes from, wherever we've found a good source."},
-   {"name": "Lost ski areas", "url": "/lost-ski-areas", "text": "Closed ski areas in the US, Canada, Japan, Australia and New Zealand, some with their old runs and lifts still on the map."},
+   {"name": "Lost ski areas", "url": "/lost-ski-areas", "text": "Closed ski areas in every country we cover, some with their old runs and lifts still on the map."},
    {"name": "History of snowmaking", "url": "/snowmaking-history", "text": "From the first snow guns to today, with sources."}
   ]
  },
@@ -92,10 +95,10 @@
   "id": "tools",
   "title": "Tools and settings",
   "items": [
-   {"name": "Your starting point", "url": "/", "text": "Set where you travel from once, in miles or hours of driving (in the US, Canada, Japan, Australia and New Zealand), and the pass card, trip planner, alerts and pass finder all start from there."},
+   {"name": "Your starting point", "url": "/", "text": "Set where you travel from once, in miles or hours of driving (in every country we cover), and the pass card, trip planner, alerts and pass finder all start from there."},
    {"name": "Saved and recent places", "url": "/", "text": "The places you check and save sit under the search box, one tap to check again."},
    {"name": "°F or °C", "url": "/", "text": "Switch units at the top of any page. Every number follows, and the site remembers."},
-   {"name": "Pick a country", "url": "/snow-forecast", "text": "Rank North American resorts (the default), only US or only Canadian ones, Japan's, or Australia's and New Zealand's, in the lists and on the map. A first visit from Japan, Australia or New Zealand starts there, in °C."},
+   {"name": "Pick a country", "url": "/snow-forecast", "text": "Rank North American resorts (the default), only US or only Canadian ones, all of Europe's or one country's, Japan's, or Australia's and New Zealand's, in the lists and on the map. A first visit from Europe, Japan, Australia or New Zealand starts there, in °C."},
    {"name": "Share any answer", "url": "/", "text": "Every answer has its own link and preview card, so you can send it to your group."},
    {"name": "Website widget", "url": "/embed", "text": "Put a resort's live forecast on your own site with a short snippet."}
   ]
