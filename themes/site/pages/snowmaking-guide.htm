@@ -18,7 +18,7 @@ meta_description = "What temperature do ski resorts need to make snow? A wet-bul
             { '@type': 'Question', 'name': 'What temperature do ski resorts need to make snow?',
               'acceptedAnswer': { '@type': 'Answer', 'text': 'Snow guns can run once the wet-bulb temperature drops below about 28°F (−2°C). Snow quality is good below 25°F (−4°C) and best below 19°F (−7°C). The wet-bulb temperature accounts for humidity, so the air temperature needed depends on how dry the air is.' } },
             { '@type': 'Question', 'name': 'Can ski resorts make snow above freezing?',
-              'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes, when the air is dry. At 34°F (1°C) the wet-bulb is cold enough at about 50% humidity or lower, and at 36°F (2°C) at about 40% or lower. In humid air, resorts need the thermometer several degrees below freezing instead.' } },
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes, when the air is dry. At 34°F (1°C) the wet-bulb is cold enough at about 50% humidity or lower, and at 36°F (2°C) below about 40%. In humid air, resorts need the thermometer several degrees below freezing instead.' } },
             { '@type': 'Question', 'name': 'When do ski resorts start making snow?',
               'acceptedAnswer': { '@type': 'Answer', 'text': 'As soon as nights get cold enough: often mid-October at the highest resorts in Colorado, October or November in New England and the Rockies, and November into December in the Midwest, Mid-Atlantic and Southeast. Most resorts aim to open around Thanksgiving and keep making snow through the holidays.' } },
             { '@type': 'Question', 'name': 'Why do ski resorts make snow at night?',
@@ -71,7 +71,7 @@ meta_description = "What temperature do ski resorts need to make snow? A wet-bul
                         <h2>What temperature do ski resorts need to make snow?</h2>
                         <p>Snowmaking crews go by the wet-bulb temperature. These are the usual lines, and every forecast on this site uses them:</p>
                         <ul class="guide-tiers">
-                            <li data-tier="ideal"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Ideal</strong>, below {{ (-7)|temp|raw }} wet-bulb: dry snow, and the guns run at full output.</li>
+                            <li data-tier="ideal"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Ideal</strong>, below {{ (-7)|temp|raw }} wet-bulb: dry snow and high output.</li>
                             <li data-tier="great"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Great</strong>, below {{ (-4)|temp|raw }}: good snow at a useful rate.</li>
                             <li data-tier="marginal"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Marginal</strong>, below {{ (-2)|temp|raw }}: the guns can run, but the snow is wet and output is low.</li>
                             <li data-tier="too_warm"><span class="guide-tiers__key" aria-hidden="true"></span><strong>Too warm</strong>, {{ (-2)|temp|raw }} or warmer: even below freezing, the droplets won't freeze before they land.</li>
@@ -121,7 +121,7 @@ meta_description = "What temperature do ski resorts need to make snow? A wet-bul
 
                     <section id="above-freezing">
                         <h2>Can resorts make snow above freezing?</h2>
-                        <p>Yes, if the air is dry enough. From the chart: at {{ (1.11)|temp|raw }}, the wet-bulb gets below {{ (-2)|temp|raw }} at about 50% humidity or lower. At {{ (2.22)|temp|raw }} it takes about 40% or lower, and by {{ (3.33)|temp|raw }} only very dry air (around 25%) will do.</p>
+                        <p>Yes, if the air is dry enough. From the chart: at {{ (1.11)|temp|raw }}, the wet-bulb gets below {{ (-2)|temp|raw }} at about 50% humidity or lower. At {{ (2.22)|temp|raw }} it takes a little under 40%, and by {{ (3.33)|temp|raw }} only very dry air (around 25%) will do.</p>
                         <p>In fog or light rain the humidity is near 100%, the wet-bulb is about the same as the air temperature, and resorts need it below {{ (-2)|temp|raw }} on the thermometer itself.</p>
                     </section>
 

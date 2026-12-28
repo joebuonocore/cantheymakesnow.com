@@ -32,7 +32,7 @@ class LiftAlerts
      */
     public static function trailsLately(int $resortId, ?array $status, string $timeZone, Carbon $now): ?array
     {
-        if (!$status || !empty($status['stale']) || ($status['trailsTotal'] ?? 0) <= 0) {
+        if (!$status || !empty($status['old']) || ($status['trailsTotal'] ?? 0) <= 0) {
             return null;
         }
         $today = $now->copy()->setTimezone($timeZone);

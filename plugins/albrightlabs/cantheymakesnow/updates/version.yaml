@@ -97,3 +97,25 @@ v1.24.0:
     - seed_japan_resorts_2.php
     - seed_anz_resorts.php
     - seed_drive_times_more.php
+v1.25.0:
+    - "The resorts we were missing: 38 in the US, 51 in Canada and 17 in Japan, with drive times"
+    - seed_resorts_2027.php
+    - seed_drive_times_2027.php
+v1.25.1:
+    - "Echo Valley in Nagano, closed since 2020-21, is no longer listed"
+    - retire_echo_valley.php
+v1.25.2:
+    - "Pass sale alerts: room for every pass we compare"
+    - widen_pass_news.php
+v1.25.3:
+    - "Shawnee Peak in Maine is Pleasant Mountain"
+    - rename_pleasant_mountain.php
+v1.25.4:
+    - "Six Japanese resorts moved to the right prefecture"
+    - correct_prefectures.php
+v1.25.5:
+    - "Uonuma Ohara in Niigata, closed since 2019, is no longer listed"
+    - retire_uonuma_ohara.php
+v1.25.6:
+    - "Lift feeds of RED Mountain and Sasquatch dropped: they read as closed on open days"
+    - drop_dead_lift_feeds.php

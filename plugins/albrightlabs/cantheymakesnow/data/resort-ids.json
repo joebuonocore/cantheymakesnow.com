@@ -4,7 +4,10 @@
         "status": {
             "source": "boyne",
             "id": "ss"
-        }
+        },
+        "openskimapAlso": [
+            "012af6135e558d614d71a2af51f3b2a0f8fcf158"
+        ]
     },
     "arapahoe-basin": {
         "status": {
@@ -31,7 +34,10 @@
                 57,
                 58
             ]
-        }
+        },
+        "openskimapAlso": [
+            "553e5c0881466894501e5f56ab41ba951300fc75"
+        ]
     },
     "big-sky-resort": {
         "status": {
@@ -49,13 +55,15 @@
         "status": {
             "source": "powdr",
             "id": "api.rideboreal.com"
-        }
+        },
+        "website": "https://www.rideboreal.com/"
     },
     "boyne-mountain": {
         "status": {
             "source": "boyne",
             "id": "bm"
-        }
+        },
+        "website": "https://www.boynemountain.com/"
     },
     "brighton": {
         "status": {
@@ -133,7 +141,10 @@
         "status": {
             "source": "mtnpowder",
             "id": 61
-        }
+        },
+        "openskimapAlso": [
+            "01fc91766cf1ba8156fdc3d233e90205b0dd3001"
+        ]
     },
     "schweitzer": {
         "status": {
@@ -261,12 +272,6 @@
             "id": "https://killington.com/lifts-and-trails-status"
         }
     },
-    "red-mountain-resort": {
-        "status": {
-            "source": "red",
-            "id": "https://api.redresort.com/report/full"
-        }
-    },
     "whistler-blackcomb": {
         "status": {
             "source": "whistler",
@@ -301,7 +306,8 @@
         "status": {
             "source": "liftie",
             "id": "bretton-woods"
-        }
+        },
+        "website": "https://www.brettonwoods.com/"
     },
     "brian-head": {
         "status": {
@@ -361,7 +367,10 @@
         "status": {
             "source": "liftie",
             "id": "loveland-ski-area"
-        }
+        },
+        "openskimapAlso": [
+            "e0538ef0f9aa7a9d8b5f5efbb289419018cb0ebc"
+        ]
     },
     "mad-river-glen": {
         "status": {
@@ -391,7 +400,8 @@
         "status": {
             "source": "liftie",
             "id": "mt-rose"
-        }
+        },
+        "website": "https://skirose.com/"
     },
     "powderhorn-mountain-resort": {
         "status": {
@@ -403,12 +413,6 @@
         "status": {
             "source": "liftie",
             "id": "red-lodge-mountain"
-        }
-    },
-    "sasquatch-mountain-resort": {
-        "status": {
-            "source": "liftie",
-            "id": "sasquatch-mountain-resort"
         }
     },
     "sierra-at-tahoe": {
@@ -433,7 +437,10 @@
         "status": {
             "source": "liftie",
             "id": "sun-valley"
-        }
+        },
+        "openskimapAlso": [
+            "1c76331ece5818c80d76890bc674c6687e89474d"
+        ]
     },
     "swain": {
         "status": {
@@ -564,7 +571,8 @@
         "status": {
             "source": "yukiyama",
             "id": 128
-        }
+        },
+        "website": "https://akr-ski.com/"
     },
     "ikenotaira-onsen": {
         "openskimap": "70117d575894ee68db6d7763a4c54da70f5fc4ae"
@@ -583,7 +591,11 @@
         }
     },
     "kagura": {
-        "openskimap": "9be8e301b09a2e9a070ce29bb11255f0cc940ab6"
+        "openskimap": "9be8e301b09a2e9a070ce29bb11255f0cc940ab6",
+        "openskimapAlso": [
+            "597dbaa740f972dc33479c59f94f0df5c8710f74",
+            "7d458cc0942ef5cacbbfd10ad78043dc40258452"
+        ]
     },
     "gala-yuzawa": {
         "openskimap": "7a28843429d0a4a1185a15bbd3c6a98d2547e856",
@@ -663,7 +675,26 @@
         "status": {
             "source": "shiga",
             "id": "shiga-kogen"
-        }
+        },
+        "openskimapAlso": [
+            "0b454312d4e0b89d39497313ba74c9a39587b6b3",
+            "302846b0be3ec72b7c818f64720065e8adb00ef6",
+            "30e931eaf450495b756ea63f7518a2d9951e4e65",
+            "46dace158e39e52c5689e9898b2ac36db18cd95a",
+            "490be64d20f03ec50f2f274129ae0509349213bf",
+            "4b7aa57ab66d16dd861cf2cee0cfad6d2a53d300",
+            "6da2b2a987966fa1d46460469cc1bd0c446c6c86",
+            "87b83d283c0beea90439513eba3cdcd2d4915dab",
+            "8e31aee75b110393623f8eadd647738177f144fe",
+            "956c33e76089572ee7dfbfb95182522955b97b2e",
+            "973e1ccde21c849f93f2019d4c62499cc22bbcc6",
+            "9bb5e653c4902a84ee6d9050fdf22a806f0c4547",
+            "bf9a13164e4fbfd165bf8e040bce0cdd1d1d3c48",
+            "ea53f7cb40be5c60de1b243daaa40b47e198a894",
+            "f62b32b55ca87616e0acb32bb104c5488578cf52",
+            "f7ad90ac41f7cdabfae6fb4bbd0653e4fb4390f3",
+            "fed642dff38044b0620cc442015a1bd7c5ea68a9"
+        ]
     },
     "madarao-kogen": {
         "openskimap": "b7e060a1861cfe2b1eadc171cebdc5d145178d5b",
@@ -687,14 +718,16 @@
         }
     },
     "tanigawadake-tenjindaira": {
-        "openskimap": "d764592885db846086b2e701a8519bb27ca70e55"
+        "openskimap": "d764592885db846086b2e701a8519bb27ca70e55",
+        "website": "https://tanigawadake-joch.com/"
     },
     "kusatsu-onsen": {
         "openskimap": "3c0111a3f1d1b1c200c86170cc64ae463677eb14",
         "status": {
             "source": "liftie",
             "id": "kusatsu-onsen"
-        }
+        },
+        "website": "https://www.932-onsen.com/"
     },
     "marunuma-kogen": {
         "openskimap": "a734ac0e819264211eb4d859c9bcc2429a8154fc",
@@ -711,7 +744,8 @@
         }
     },
     "dynaland": {
-        "openskimap": "37743c0eb90f720f91c5b52ca96a60ad4e6fa4f0"
+        "openskimap": "37743c0eb90f720f91c5b52ca96a60ad4e6fa4f0",
+        "website": "https://www.dynaland.co.jp/"
     },
     "roundtop-mountain-resort": {
         "website": "https://www.skiroundtop.com/"
@@ -854,7 +888,8 @@
     },
     "hanawa": {
         "openskimap": "52d129ec10a9ddfb72744ddd4cf11802a21cefa4",
-        "website": "https://r.goope.jp/alpas/"
+        "website": "https://r.goope.jp/alpas/",
+        "opened": 1954
     },
     "yashima": {
         "openskimap": "98e5c55b3329d1a0c0bd3006cac5367426cb1a80",
@@ -938,7 +973,7 @@
     },
     "listel-ski-fantasia": {
         "openskimap": "7e9a621a4714ab4d751b889e42ebec8e00caa0cd",
-        "website": "https://www.listel-inawashiro.jp/ski/"
+        "website": "https://www.listel-inawashiro.jp/snow_season/"
     },
     "aizu-kogen-takahata": {
         "openskimap": "b21394c2e565cffa82d8a028df952a1b08b7e71b",
@@ -978,7 +1013,7 @@
     },
     "urabandai": {
         "openskimap": "e02a7543016bac4329c286fdf68538b0ec16d86b",
-        "website": "https://urabandai-kougen.com/ski/"
+        "website": "https://www.urabandai-ski.jp/"
     },
     "hirugano-kogen": {
         "openskimap": "480cfebb3173d2206cd0a52595d0e76eec07ef50",
@@ -1094,7 +1129,8 @@
     },
     "minakami-kogen": {
         "openskimap": "c39c5ee361e76a9c6d0b37fd7f2794f43ab4bb13",
-        "website": "https://www.minakami-ski.jp/"
+        "website": "https://www.minakami-ski.jp/",
+        "opened": 1986
     },
     "yunomaru": {
         "openskimap": "8c1febddad508494caf747442e09a9945d6ad2a1",
@@ -1439,10 +1475,6 @@
     "yomase-onsen": {
         "openskimap": "12352f587892e4f6fccbb208d5c054aacf3d1885",
         "website": "https://x-jam.jp/"
-    },
-    "echo-valley": {
-        "openskimap": "b44d3a44811e3f08c6b638ee14e66648ba7ee1d3",
-        "website": "https://www.echovalley.co.jp/"
     },
     "chateraise-ski-valley-koumi": {
         "openskimap": "88d2eeeb9c8c1a117fb464e9e3e8cc6300a1f610",
@@ -1851,5 +1883,407 @@
     "sun-meadows-kiyosato": {
         "openskimap": "d09ad9662fdb020e47baf870861f5af23ea314b8",
         "website": "https://www.sunmeadows.co.jp/"
+    },
+    "snowriver-mountain-resort": {
+        "openskimapAlso": [
+            "459353fc5b6623087d5b8d3b7025fbbf270644f9"
+        ]
+    },
+    "alta-sierra": {
+        "openskimap": "b5e378babe1efff5c4f56d24fa07e390c8d7459f",
+        "website": "https://altasierra.com/"
+    },
+    "antoine-mountain": {
+        "openskimap": "20fb73569121820581158d68ceac2a576efe37d9"
+    },
+    "ascutney-outdoors": {
+        "openskimap": "f2d3f1e215f7e54f0062dd044b5e0fa0764bb13b"
+    },
+    "awasuno": {
+        "openskimap": "98e88745d22e00f439e537f989f6040b4ebf6ce4",
+        "website": "https://awasuno.com/winter"
+    },
+    "badger-mountain": {
+        "openskimap": "0c213510d4691f4c4d303db106722691d77363ec"
+    },
+    "badger-pass": {
+        "openskimap": "45bb6eeb6fcbe9bbb973eab11c2c9b099c2d22a5",
+        "website": "https://www.travelyosemite.com/activities/winter/badger-pass-ski-area"
+    },
+    "bald-mountain-idaho": {
+        "openskimap": "7d1dba4d8460fa1c5966c31bac3bb1fc4e8fa91d"
+    },
+    "bear-paw-ski-bowl": {
+        "openskimap": "6e611c839c94619d832671d8b88039776fae533f"
+    },
+    "belle-neige": {
+        "openskimap": "33802bf489d7fa59096dcde101307d682fd6b1ec",
+        "website": "https://belleneige.com/"
+    },
+    "blacktail-mountain": {
+        "openskimap": "09a69f4760c28437f6df8cb4d69eb6dea8452fc4"
+    },
+    "canyon-ski-resort": {
+        "openskimap": "325910c720614b83bb52a7c378f878a99e3a5292"
+    },
+    "cape-smokey": {
+        "openskimap": "092ffda88d607e8757fbf4493f1a37189bbe3f34"
+    },
+    "coppervale": {
+        "openskimap": "f3b278ed1d57096cf05d75ae00fc052d9bce1ffc"
+    },
+    "daisen-mountain-resort": {
+        "openskimap": "7d9fbf98ae623fc3419aac6666fc8c4dbd5c69a1"
+    },
+    "echo-valley-washington": {
+        "openskimap": "480e1aed7a14ccdd8c7fe6e2c798d499b8976165"
+    },
+    "fairview-ski-hill": {
+        "openskimap": "c2cf32c86a8ac02d2c47e6f9c5406a4c02f39be7"
+    },
+    "fairy-land-kaneyama": {
+        "openskimap": "6e4808dcad5d822630516614c05551ca9b0d0aec"
+    },
+    "ferguson-ridge": {
+        "openskimap": "d5a9fbafd533c7397530ca9951dedad7fee33d46"
+    },
+    "harper-mountain": {
+        "openskimap": "68f4ae00702202f5b8aa14acb6f074e4878c9074"
+    },
+    "hidden-valley-alberta": {
+        "openskimap": "c7910e40be7b2effcbe597364d134a535c045042"
+    },
+    "hidden-valley-highlands": {
+        "openskimap": "8b869941b8a5773b1c7effe058eea475fd621518"
+    },
+    "hiruzen-bear-valley": {
+        "openskimap": "faf2135fc04f308f990ad1b9f2cb4d6690429f75",
+        "website": "https://sites.google.com/view/hiruzen-bearvalleyski/"
+    },
+    "hogadon-basin": {
+        "openskimap": "853ab7e9a8375e348bf26136f22f051abe58639c"
+    },
+    "holiday-mountain": {
+        "openskimap": "b899c8adf8c77b1dd1f0b52482a1c933c62c3a5b"
+    },
+    "kagamiganaru": {
+        "openskimap": "51b87fd2fd0cb585929c822b449932b6a1b033a6"
+    },
+    "kitami-wakamatsu": {
+        "openskimap": "2b3cc6a06a83cb12716f7b93afa9f5ecec0b32bf",
+        "website": "https://www.city.kitami.lg.jp/administration/town/detail.php?content=7589"
+    },
+    "komagane-kogen": {
+        "openskimap": "0c59947d2ee0f6fb1b014dd09a804c1f46619edd",
+        "website": "https://komaganeski.com/"
+    },
+    "le-valinouet": {
+        "openskimap": "d07ab9fcb782b80a88c895a9aa3d8f1e803af18f"
+    },
+    "lonesome-pine-trails": {
+        "openskimap": "91604b5bd1a440e66148432dca35dd2e723d8552"
+    },
+    "lyndon-outing-club": {
+        "openskimap": "b43bf93ce975155351dff3e60c15cdc11422ea59"
+    },
+    "meadowlark-ski-lodge": {
+        "openskimap": "99cb1ebd6da21495764a3023a901f938666f96fb"
+    },
+    "meany-lodge": {
+        "openskimap": "d0299b945474ee14281920b43040ba08c0321b53"
+    },
+    "memuro": {
+        "openskimap": "05bd878cd5d266f19193853883ca22b0c9ecb712",
+        "website": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html"
+    },
+    "misery-mountain": {
+        "openskimap": "3dad964a795f59e697a487357314009f51b48fa2",
+        "website": "https://miserymountain.ca/"
+    },
+    "miyagi-zao-shichikashuku": {
+        "openskimap": "f82fc2272cf0d77f9a589101bfbdeb2ead1c7065",
+        "website": "https://zao-7kashuku.jp/ski/"
+    },
+    "mont-bechervaise": {
+        "openskimap": "508011c1e4ce53f35bade0d9899fd6d9e43df766"
+    },
+    "mont-belu": {
+        "openskimap": "3d91f3360ae2ac9d4285f71a864b2bc5b08d6aec"
+    },
+    "mont-biencourt": {
+        "openskimap": "9875e84a7051d0f30a5c8f41a7ac5f8922e059d4"
+    },
+    "mont-cascades": {
+        "openskimap": "63b75cce88cfc42d7c7c6f6e7244b89144a395a6"
+    },
+    "mont-castor": {
+        "openskimap": "2825ade21c262b345790c509ee6dea69e880611f",
+        "opened": 1947
+    },
+    "mont-comi": {
+        "openskimap": "e51c914940658334ecf006a31a8c1a65386f0b0d"
+    },
+    "mont-farlagne": {
+        "openskimap": "b03ad962c13a115d0bb263dc274af88448521f37"
+    },
+    "mont-grand-fonds": {
+        "openskimap": "25caa6e00f5875fc204f0d762e63632589e0fcb0"
+    },
+    "mont-habitant": {
+        "openskimap": "3a2b2195eb8c807db46ac3726b21c09efce6c2e7"
+    },
+    "mont-lac-vert": {
+        "openskimap": "42ad645f11ed44c9338166ea34f8ef92aa20a3b3"
+    },
+    "mont-orignal": {
+        "openskimap": "6dde52204783a077fa2f29b345bfe67c104ee3d1"
+    },
+    "mont-ripley": {
+        "openskimap": "af975d2da6cc5807757e938661e9894ae228718d",
+        "website": "https://www.mtu.edu/mont-ripley/"
+    },
+    "mont-saint-mathieu": {
+        "openskimap": "9682b2bf306da260eb285916335d88040d3493b3"
+    },
+    "mont-ste-marie": {
+        "openskimap": "d24745dc804b0fcdeb509d24a353f5f7a7947d63"
+    },
+    "mont-ti-basse": {
+        "openskimap": "b8c26e882bd2f5562daf3cfb3a412082169cc511"
+    },
+    "mount-dufour": {
+        "openskimap": "5b716b7e030bfc0901da4b14ddb66aa7076cc53e"
+    },
+    "mount-jamieson": {
+        "openskimap": "96c84b264a2ce5bc7030399ba773185df3def0ec",
+        "website": "https://www.mountjamieson.ca/"
+    },
+    "mount-pleasant-of-edinboro": {
+        "openskimap": "799d4b137a1bf1c3453a52674289932850537347"
+    },
+    "mount-sima": {
+        "openskimap": "1e88ea35f5d7c0805ba3cca2e14bd4b738bde074"
+    },
+    "mount-timothy": {
+        "openskimap": "0d6d1ab701d3a295c8a59d930767df551da1af54"
+    },
+    "mt-baldy-resort": {
+        "openskimap": "28801b4bb30ac1a06eeee73b0e8e632423fb34c2",
+        "website": "https://mtbaldyresort.com/"
+    },
+    "mt-lemmon-ski-valley": {
+        "openskimap": "c42b27b8728aaa69e62c939ac600f888db80bf13"
+    },
+    "nihonmatsu-shiozawa": {
+        "openskimap": "e377e029e0f37ca549fb0e963f1c909386d298dc"
+    },
+    "nitehawk": {
+        "openskimap": "8bec2cdc6f7c1f12a148a58b8a305a78e99c2f32"
+    },
+    "nomugitoge": {
+        "openskimap": "20368184c46adce31437237ec16fcc18b9f42acf"
+    },
+    "northeast-slopes": {
+        "openskimap": "417415bae14bee212558f569ef31a58f65dea81a"
+    },
+    "northern-arc-resort": {
+        "openskimap": "822c302c5f3a7f0b3309e1db0864404447c00089"
+    },
+    "oku-kannabe": {
+        "openskimap": "5b6f74147f2a6f58ff56983d1188921873b4aae8",
+        "website": "https://okukan.com/"
+    },
+    "petit-chamonix": {
+        "openskimap": "c7d0453683e10a9aa39677a560fc1454093471a1"
+    },
+    "pin-rouge": {
+        "openskimap": "ea606308332a4b01a65298c7ada0574a6b33203e"
+    },
+    "pine-creek": {
+        "openskimap": "0cb939de762ae0e936108f5fe5cb560c97ed46d8"
+    },
+    "porcupine-mountains": {
+        "openskimap": "588eea659f4d1c63d749d838123291bc83243433"
+    },
+    "powder-king": {
+        "openskimap": "2590cb9009e40060615034cbff5ba91f68d79b1c"
+    },
+    "purden-ski-village": {
+        "openskimap": "8e3f8734ad744aaeedf8b71fa19ec1c1b4cf2aaf"
+    },
+    "quechee-ski-hill": {
+        "openskimap": "322b5dcbed64160e4c4126c4d02ce26e5c7ab21f"
+    },
+    "rotarun": {
+        "openskimap": "2792a004ac45b56cbcf6a595681e8a08e5e9b511"
+    },
+    "royal-mountain": {
+        "openskimap": "7febf8c5794cbcb07b3ae029566c5d265eb6e1b9"
+    },
+    "salmo-ski-hill": {
+        "openskimap": "3932e64de9c4ebfc8a4a700d631d26148cfba00a"
+    },
+    "sandia-peak": {
+        "openskimap": "c3bdf2365be8731aa6cb20ce76de31e246dfab57"
+    },
+    "ski-chantecler": {
+        "openskimap": "a32b10cbc755d832546615d19b1875d1f3b15639"
+    },
+    "ski-cloudcroft": {
+        "openskimap": "a731d297cbee8a1b4e62104607a441bfedc4e268"
+    },
+    "ski-la-reserve": {
+        "openskimap": "7a7ac5152d0bb3575cbe2589326d3bfd577bca88"
+    },
+    "ski-la-tuque": {
+        "openskimap": "84c596d8f923fb8981e46034320bed205e76190c"
+    },
+    "ski-montcalm": {
+        "openskimap": "e78367f7b4ea224123ad43adc096689d9199c5c7"
+    },
+    "sky-tavern": {
+        "openskimap": "75be6088a4f644a9086c61b972b7e9c9607f890f"
+    },
+    "snowhaven": {
+        "openskimap": "96aa0ca6e23735ee3321a49f8d56ca8f9e8f4e70"
+    },
+    "soda-springs": {
+        "openskimap": "6c22ad41817da4397f9cc134df75dbacff4058f3",
+        "status": {
+            "source": "powdr",
+            "id": "api.skisodasprings.com"
+        }
+    },
+    "sommet-edelweiss": {
+        "openskimap": "312924ceb645651355c1878cf67501d12fa91a1f",
+        "website": "https://www.sommets.com/en/ski-mountains/sommet-edelweiss/"
+    },
+    "sommet-gabriel": {
+        "openskimap": "c4d3dbb8aa677d8c162bf57c68049fbf17b4051e",
+        "website": "https://www.sommets.com/en/discover-les-sommets/sommet-gabriel/"
+    },
+    "sommet-morin-heights": {
+        "openskimap": "443dd2dabb95a0b9fa2ee43fd1d407d1fe9a4c4c"
+    },
+    "sommet-olympia": {
+        "openskimap": "8707cfba777ce41e7e7d47fa8013786a604c62e4",
+        "website": "https://www.sommets.com/en/discover-les-sommets/sommet-olympia/"
+    },
+    "station-gallix": {
+        "openskimap": "06dcb7befe77ca8dbe2a6e610e50403fb1d23ad5"
+    },
+    "summit-lake": {
+        "openskimap": "55619694d0331fc1952b0b806ddc1993907a01d0"
+    },
+    "table-mountain": {
+        "openskimap": "bbd0783d1d5768642a8e0b55662f195ce6f7fd41"
+    },
+    "tahoe-donner": {
+        "openskimap": "56b34c711784c9925910bc1cbc710d08eff8c152",
+        "website": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/",
+        "status": {
+            "source": "liftie",
+            "id": "tahoe-donner"
+        }
+    },
+    "taiheizan-opas": {
+        "openskimap": "caa7ff8a4a84dc75965a6e186ed4c048792f02a6"
+    },
+    "taira": {
+        "openskimap": "a9431571f643e35a08d989eeff8bbef5f6322960",
+        "website": "https://gokayama-taira.com/"
+    },
+    "tengamori": {
+        "openskimap": "a979ef78bba30eaf069af736536a7717dac2863c",
+        "website": "https://tengamori.com/ski/"
+    },
+    "teton-pass-ski-area": {
+        "openskimap": "84582c65d504fffbe98f87bb7be74beb9b853bd0"
+    },
+    "the-homestead": {
+        "openskimap": "254bfb8ce6a791198d840b5c37bd5299e3a79b55"
+    },
+    "thunderhill": {
+        "openskimap": "21073b5e0d0599cf8d04226a96be7d33d8fb4c94"
+    },
+    "troll-ski-resort": {
+        "openskimap": "0a4e9dd3525b95cb5f22823bec3bc6794bb22ba2"
+    },
+    "vallee-du-parc": {
+        "openskimap": "a721fb015778a4abcca08eeb80ea1ec6a194725d"
+    },
+    "victor-constant-ski-area": {
+        "openskimap": "9ee72c96d65e73542ad4a5f177454aa86d409755",
+        "website": "https://westpoint.armymwr.com/programs/victor-constant-ski-area"
+    },
+    "vista-ridge": {
+        "openskimap": "f5ef42f6a06107e1c92a7a3b4fc4bb4e45f49113"
+    },
+    "whispering-pines": {
+        "openskimap": "82839ac9df1bfcdab623490c0e213ad09057df0c"
+    },
+    "white-hills": {
+        "openskimap": "12fac582d8fc0619fff0cf24aa9f41c2184ffbba"
+    },
+    "willard-mountain": {
+        "openskimap": "6aeaad7444d0083f4afa4c516f1528e676e0a256"
+    },
+    "woods-valley": {
+        "openskimap": "94b56a0c23e9d4ff76a42c933017a15ec1e67e5e"
+    },
+    "woodward-park-city": {
+        "openskimap": "98b38e9df8cb2b9c612ec17532df4a71b93a788d",
+        "status": {
+            "source": "powdr",
+            "id": "api.woodwardparkcity.com"
+        }
+    },
+    "yogo-kogen-resort-yap": {
+        "openskimap": "f802bc260a05b407ef30348f8bee5b562748d185"
+    },
+    "norway-mountain": {
+        "website": false
+    },
+    "echo-mountain": {
+        "website": "https://echomtn.com/"
+    },
+    "labrador-mountain": {
+        "website": "https://www.skicny.com/labrador/"
+    },
+    "mount-seymour": {
+        "website": "https://mtseymour.ca/"
+    },
+    "mt-pisgah": {
+        "website": "https://saranaclakeny.gov/mt-pisgah/"
+    },
+    "stoneham": {
+        "website": "https://ski-stoneham.com/"
+    },
+    "great-bear-ski-valley": {
+        "website": "https://www.greatbearpark.com/"
+    },
+    "frost-fire-park": {
+        "website": "https://frostfirepark.org/"
+    },
+    "mount-st-louis-moonstone": {
+        "website": "https://www.mountstlouis.com/"
+    },
+    "granite-gorge-mountain-park": {
+        "website": "https://granitegorge.com/"
+    },
+    "bottineau-winter-park": {
+        "website": "https://skibwp.com/"
+    },
+    "sunrise-park": {
+        "website": "https://sunrise.ski/"
+    },
+    "whitefish-mountain": {
+        "website": "https://skiwhitefish.com/"
+    },
+    "caberfae-peaks": {
+        "opened": 1937
+    },
+    "willamette-pass": {
+        "website": "https://www.willamettepass.ski/"
     }
 }

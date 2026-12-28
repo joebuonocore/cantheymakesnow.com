@@ -1,6 +1,7 @@
 <?php
 
 use PHPUnit\Framework\TestCase;
+use AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use Carbon\Carbon;
 
@@ -47,14 +48,24 @@ class PassesTest extends TestCase
             $season = json_decode(file_get_contents($file), true);
             $this->assertIsArray($season, basename($file) . ' parses');
             $this->assertMatchesRegularExpression('/^\d{4}-\d{2}$/', $season['season']);
+            $productIds = [];
+            $this->assertSame(array_unique(array_column($season['passes'], 'id')), array_column($season['passes'], 'id'));
             foreach ($season['passes'] as $pass) {
-                $this->assertContains($pass['id'], Passes::ORDER, "{$pass['id']} is a pass the site knows");
+                $this->assertMatchesRegularExpression('/^[a-z0-9-]{1,60}$/', $pass['id']);
+                $this->assertNotEmpty($pass['resorts'], "{$pass['id']} covers a resort we track");
                 $this->assertNotEmpty($pass['url']);
                 $this->assertNotFalse(strtotime($pass['checkedOn']));
                 $products = array_column($pass['products'], null, 'id');
                 foreach ($products as $id => $product) {
                     $this->assertNotEmpty($product['url'], "{$id} has a source page");
                     $this->assertNotEmpty($product['name']);
+                    $this->assertNotContains($id, $productIds, "{$id} is one product, in one pass");
+                    $productIds[] = $id;
+                    foreach (['price', 'lastPrice'] as $kind) {
+                        if (!empty($product[$kind]['adult'])) {
+                            $this->assertContains($product[$kind]['currency'] ?? null, ['USD', 'CAD', 'JPY', 'AUD', 'NZD'], "{$id} has a currency");
+                        }
+                    }
                 }
                 $slugs = [];
                 foreach ($pass['resorts'] as $resort) {
@@ -111,11 +122,55 @@ class PassesTest extends TestCase
         Passes::useSeasons([$this->fixture()]);
         $now = Carbon::parse('2026-12-18');
         // Grouped by pass in display order, named by family.
-        $this->assertSame([['id' => 'ikon', 'name' => 'Ikon', 'products' => [['id' => 'ikon', 'name' => 'Ikon Pass'], ['id' => 'ikon-base', 'name' => 'Ikon Base Pass']]],
-            ['id' => 'indy', 'name' => 'Indy', 'products' => [['id' => 'indy', 'name' => 'Indy Pass']]]], Passes::choices($now));
+        $this->assertSame([['id' => 'ikon', 'name' => 'Ikon', 'in' => 'us', 'products' => [['id' => 'ikon', 'name' => 'Ikon Pass'], ['id' => 'ikon-base', 'name' => 'Ikon Base Pass']]],
+            ['id' => 'indy', 'name' => 'Indy', 'in' => 'us', 'products' => [['id' => 'indy', 'name' => 'Indy Pass']]]], Passes::choices($now));
         $this->assertSame('Ikon Base Pass', Passes::product('ikon-base', $now)['product']['name']);
         $this->assertNull(Passes::product('nope', $now));
         $this->assertSame(['big-peak' => [['2027-01-16', '2027-01-17'], ['2026-12-26', '2026-12-31']]], Passes::productAccess('ikon-base', $now));
+    }
+
+    public function testWeekdaysAPassLeavesOut()
+    {
+        $access = ['offDays' => ['sat', 'sun']];
+        $this->assertSame(['2027-01-09', '2027-01-10'], Passes::offDates($access, '2027-01-05', '2027-01-12'));
+        $this->assertSame([], Passes::offDates([], '2027-01-05', '2027-01-12'));
+        // In the real file: whatever says weekdays or evenings only carries the flag the planner reads.
+        Passes::useSeasons(null);
+        $flagged = 0;
+        foreach (Passes::seasons() as $season) {
+            foreach ($season['passes'] as $pass) {
+                foreach ($pass['resorts'] as $slug => $resort) {
+                    foreach ($resort['access'] as $pid => $a) {
+                        $this->assertEmpty(array_diff($a['offDays'] ?? [], NightSkiing::DAYS), "{$pid} {$slug}");
+                        if (preg_match('/midweek only|monday to friday|weekdays|no saturdays|^from \d|evenings from/i', $a['restrictions'] ?? '')) {
+                            $this->assertTrue(!empty($a['offDays']) || !empty($a['partDay']), "{$pid} {$slug}: {$a['restrictions']}");
+                            $flagged++;
+                        }
+                    }
+                }
+            }
+        }
+        $this->assertGreaterThan(30, $flagged);
+        // A visitor's midweek pass: this weekend is blacked out, unless another of their passes covers it.
+        $now = Carbon::parse('2027-01-05', 'America/New_York');
+        $this->assertContains(['2027-01-09', '2027-01-10'], Passes::combinedAccess(['nep-bronze'], $now)['sunday-river']['blackouts']);
+        $this->assertNotContains(['2027-01-09', '2027-01-10'], Passes::combinedAccess(['nep-bronze', 'nep-gold'], $now)['sunday-river']['blackouts']);
+        // Those are days it isn't valid, not blackout dates.
+        $this->assertContains('2027-01-09', Passes::combinedAccess(['nep-bronze'], $now)['sunday-river']['notValid']);
+        $this->assertNotContains('2027-01-11', Passes::combinedAccess(['nep-bronze'], $now)['sunday-river']['notValid']);
+    }
+
+    public function testBlackoutsAPassDoesNotStateAreNotCalledNone()
+    {
+        $season = ['season' => '2026-27', 'starts' => '2026-10-01', 'ends' => '2027-10-31', 'passes' => [['id' => 'south', 'name' => 'South Pass', 'operator' => 'S', 'url' => 'x', 'checkedOn' => '2026-12-27', 'season' => '2027',
+            'products' => [['id' => 'south', 'name' => 'South Pass', 'url' => 'x']],
+            'resorts' => [['slug' => 'big-peak', 'name' => 'Big Peak', 'state' => 'OT', 'access' => ['south' => ['days' => 'unlimited', 'blackouts' => [], 'blackoutsUnstated' => true]]]]]]];
+        Passes::useSeasons([$season]);
+        $now = Carbon::parse('2026-12-28');
+        $a = Passes::forResort('big-peak', $now)[0]['products'][0]['access'];
+        $this->assertSame([true, false], [$a['unstated'], $a['hadBlackouts']]);
+        $this->assertStringStartsWith('For the 2027 season, Big Peak is on the South Pass (unlimited days).', Passes::sentence('big-peak', 'Big Peak', $now, 'OT'));
+        $this->assertSame(['2027', '2027', '2026–27'], [Passes::seasonText($season, 'OT'), Passes::seasonText($season, null, $season['passes'][0]), Passes::seasonText($season, 'VT')]);
     }
 
     public function testBlackoutsAndSaleDates()
@@ -161,6 +216,10 @@ class PassesTest extends TestCase
         $this->assertSame('Blackout dates: Nov 27–28 and Dec 26–31', $strip['label']);
         $this->assertNull(Passes::strip([], $season, '2027-06-10')['today']);
 
+        // A southern pass: every date from June on, so the strip shows June to October.
+        $south = Passes::strip([['2027-07-05', '2027-07-16']], $season, '2026-12-27');
+        $this->assertSame(['2027-06-01', ['Jun', 'Jul', 'Aug', 'Sep', 'Oct'], 1, null], [$south['from'], array_column($south['months'], 'label'), count($south['segments']), $south['today']]);
+
         // A whole product: runs of days with the same share of resorts blacked out.
         Passes::useSeasons([$this->fixture()]);
         $weights = Passes::productWeights('ikon-base', Carbon::parse('2026-12-18'));
@@ -183,7 +242,7 @@ class PassesTest extends TestCase
         $both = Passes::combinedAccess(['ikon-base', 'indy'], $now);
         $this->assertSame(['ikon-base', 'indy'], $both['big-peak']['products']);
         $this->assertSame([['2026-12-28', '2026-12-31']], $both['big-peak']['blackouts']);
-        $this->assertSame(['products' => ['indy'], 'blackouts' => [['2027-02-13', '2027-02-14']]], $both['small-hill']);
+        $this->assertSame(['products' => ['indy'], 'blackouts' => [['2027-02-13', '2027-02-14']], 'notValid' => []], $both['small-hill']);
         // A covering pass with no blackouts leaves none.
         $this->assertSame([], Passes::combinedAccess(['ikon-base', 'ikon'], $now)['big-peak']['blackouts']);
         // One pass is the same as its own access.
@@ -208,9 +267,9 @@ class PassesTest extends TestCase
         Passes::useSeasons([$this->fixture()]);
         $now = Carbon::parse('2026-12-18 12:00', 'America/New_York');
         $this->assertSame(
-            'For the 2026–27 season, Big Peak is on the Ikon Pass (unlimited days and no blackout dates) and the Ikon Base Pass (unlimited days; blackout dates Dec 26–31 and Jan 16–17 and reservations required). Check the pass websites before you buy; we last checked them on Dec 17, 2026.',
+            'For the 2026–27 season, Big Peak is on the Ikon Pass (unlimited days; no blackout dates) and the Ikon Base Pass (unlimited days; blackout dates Dec 26–31 and Jan 16–17; reservations required). Check the pass websites before you buy; we last checked them on Dec 17, 2026.',
             Passes::sentence('big-peak', 'Big Peak', $now)
         );
-        $this->assertSame("For the 2026–27 season, Other Hill isn't on the Epic, Ikon, Indy or Mountain Collective passes.", Passes::sentence('other-hill', 'Other Hill', $now));
+        $this->assertSame("For the 2026–27 season, Other Hill isn't on any of the season passes we compare (Epic, Ikon, Indy, Mountain Collective and regional passes).", Passes::sentence('other-hill', 'Other Hill', $now));
     }
 }

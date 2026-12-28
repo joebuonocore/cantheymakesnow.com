@@ -25,7 +25,12 @@
         get: function (key, fallback) {
             try {
                 var value = localStorage.getItem(key);
-                return value === null ? fallback : JSON.parse(value);
+                value = value === null ? fallback : JSON.parse(value);
+                // Damaged: a list that isn't one.
+                if (Array.isArray(fallback)) {
+                    return Array.isArray(value) ? value.filter(function (v) { return v !== null; }) : fallback;
+                }
+                return value;
             } catch (e) {
                 return fallback;
             }
@@ -40,6 +45,50 @@
         }
     };
     CTMS.store = store;
+
+    // Back can bring a page out of the browser's memory with the settings it had: load it again
+    // when the visitor has since saved a resort or changed their passes, place, units or country.
+    (function () {
+        var keys = ['ctms.favorites', 'ctms.passes', 'ctms.near', 'ctms.radius', 'ctms.radiusUnit', 'ctms.hours', 'ctms.units', 'ctms.country', 'ctms.passPrompt'];
+        var left = null;
+        function settings() {
+            try {
+                return keys.map(function (key) { return localStorage.getItem(key); }).join('\n');
+            } catch (e) {
+                return '';
+            }
+        }
+        window.addEventListener('pagehide', function () { left = settings(); });
+        window.addEventListener('pageshow', function (event) {
+            if (!event.persisted) {
+                return;
+            }
+            if (left !== null && settings() !== left) {
+                window.location.reload();
+                return;
+            }
+            // Another place's answer, swapped in just before leaving for that resort's own page.
+            var answer = document.querySelector('#result .hero-answer[data-share-url]');
+            if (answer && /^\/resorts\//.test(new URL(answer.getAttribute('data-share-url'), window.location.href).pathname)
+                && new URL(answer.getAttribute('data-share-url'), window.location.href).pathname !== window.location.pathname) {
+                window.location.reload();
+                return;
+            }
+            // The pickers that go to a new address: back to what this page shows.
+            document.querySelectorAll('#comparePicker, #tripForm, [data-planner-form], [data-finder-form]').forEach(function (form) {
+                form.reset();
+                // Hidden fields keep what scripts gave them: the point the page came with, else the saved place.
+                if (form.elements.lat && form.elements.near) {
+                    form.elements.lat.value = form.getAttribute('data-lat') || '';
+                    form.elements.lon.value = form.getAttribute('data-lon') || '';
+                    prefillNear(form, 'near');
+                }
+            });
+        });
+    })();
+
+    // A day marked "?": a holiday on a day the resort is usually shut.
+    var CHECK_OPEN = "Usually shut that day: check it's open";
 
     // ---- Units ------------------------------------------------------------
 
@@ -69,7 +118,7 @@
         var key = document.createElement('ul');
         key.className = 'rating-key';
         key.setAttribute('aria-label', 'Key to the day bars');
-        [['powder', 'Powder'], ['good', 'Good'], ['fair', 'Fair'], ['poor', 'Poor']].concat(early ? [['early', 'Early look']] : []).concat([['blacked', 'Blacked out']]).forEach(function (k) {
+        [['powder', 'Powder'], ['good', 'Good'], ['fair', 'Fair'], ['poor', 'Poor']].concat(early ? [['early', 'Early look']] : []).concat([['blacked', 'Not covered or closed']]).forEach(function (k) {
             var li = document.createElement('li');
             var cell = document.createElement('span');
             cell.className = 'rating-key__cell' + (k[0] === 'blacked' ? ' is-hatched' : '');
@@ -207,6 +256,7 @@
     // ---- Lookup -----------------------------------------------------------
 
     var busy = false;
+    var pending = null;
 
     function paramsFromSearch(search) {
         var query = new URLSearchParams(search);
@@ -251,6 +301,9 @@
                 return;
             }
         }
+        if (busy && options.fromHistory) {
+            pending = params; // Back again before the last answer came: that place next
+        }
         if (busy || !window.oc) {
             return;
         }
@@ -274,6 +327,11 @@
             },
             completeFunc: function () {
                 setBusy(false);
+                if (pending) {
+                    var next = pending;
+                    pending = null;
+                    lookup(next, { fromHistory: true });
+                }
             }
         });
     }
@@ -284,10 +342,16 @@
     function keepPlaceFromAnalytics(nextUrl) {
         if (/[?&](lat|lon|address|near)=/.test(window.location.href + ' ' + nextUrl)) {
             window['ga-disable-G-2QX58NHYF6'] = true;
+            if (privacy) {
+                privacy.place = true;
+            }
         }
     }
 
     function afterLookup(data, options) {
+        if (pending) {
+            return; // Back was pressed meanwhile: this answer isn't for the place it went to
+        }
         var answer = document.querySelector('#result .hero-answer');
         var input = document.getElementById('address');
 
@@ -302,8 +366,8 @@
                 return;
             }
         }
-        if (data.pageTitle) {
-            document.title = data.pageTitle;
+        if (options.title || data.pageTitle) {
+            document.title = options.title || data.pageTitle; // back on the page's own address: its own title
         }
         if (!options.fromHistory && data.ok && data.shareUrl && data.shareUrl !== window.location.href) {
             keepPlaceFromAnalytics(data.shareUrl);
@@ -370,6 +434,12 @@
         }
 
         history.replaceState({ ctms: true }, '', window.location.href);
+        // The page's own title, to go back to after a lookup.
+        // (An address can have a query of its own: ?states=NY,VT, or a newsletter's ?utm_source.)
+        var looked = /[?&](address|lat|resort)=/;
+        var ownTitle = looked.test(window.location.search) ? '' : document.title;
+        var ownPage = pageOf(window.location.href);
+        var ownResort = !!document.querySelector('#result .hero-answer[data-slug]');
         window.addEventListener('popstate', function () {
             // In-page links (#lifts, #seasonTitle) also fire popstate. Only the hash changed, and
             // the browser has already scrolled there: nothing to look up.
@@ -378,7 +448,20 @@
                 return;
             }
             shownPage = page;
-            lookup(paramsFromSearch(searchOf(window.location.href)), { fromHistory: true });
+            // A page with no lookup in its address that isn't the one we loaded (the forecast list, after
+            // a reload on a town): only the server has it.
+            if (!looked.test(window.location.search) && (page !== ownPage || !ownTitle)) {
+                window.location.reload();
+                return;
+            }
+            if (ownTitle && !looked.test(window.location.search)) {
+                document.title = ownTitle;
+            }
+            var params = paramsFromSearch(searchOf(window.location.href));
+            if (params.resort && !ownResort) {
+                params = {}; // /resorts/vermont is a state's page, not a resort's
+            }
+            lookup(params, { fromHistory: true, title: looked.test(window.location.search) ? '' : ownTitle });
         });
     }
 
@@ -534,15 +617,23 @@
         button.type = 'button';
         button.className = 'btn btn-primary';
         button.textContent = 'Show the map';
+        // The whole map card, over the map's own buttons too, which can't be reached until it's answered.
+        var box = el.closest('.screen__map') || el;
+        var behind = Array.prototype.slice.call(box.children);
+        behind.forEach(function (child) { child.inert = true; });
         button.addEventListener('click', function () {
             store.set('ctms.map', 'yes');
             ask.remove();
+            behind.forEach(function (child) { child.inert = false; });
+            if (!el.hasAttribute('tabindex')) {
+                el.setAttribute('tabindex', '-1');
+            }
+            el.focus({ preventScroll: true });
             start();
         });
         ask.appendChild(text);
         ask.appendChild(button);
-        // The whole map card, over the map's own buttons too.
-        (el.closest('.screen__map') || el).appendChild(ask);
+        box.appendChild(ask);
     }
     CTMS.meta = meta;
 
@@ -572,6 +663,14 @@
         var attribution = box.querySelector('.suggest__attribution');
         // The resort list comes from /data/resorts.json the first time the box is used.
         var resorts = [];
+        // How names are matched: "turoa" finds Tūroa, "mount baker" Mt. Baker, "st sauveur" Saint-Sauveur
+        // (the server's matchResortName does the same).
+        function plain(text) {
+            return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019]/g, '').replace(/-/g, ' ');
+        }
+        function fold(text) {
+            return plain(text).replace(/\bmount\b|\bmt\b\.?/g, 'mt').replace(/\bsaint\b|\bst\b\.?/g, 'st').replace(/\bsainte\b|\bste\b\.?/g, 'ste');
+        }
         var resortsLoading = null;
         function loadResorts() {
             if (!resortsLoading) {
@@ -579,7 +678,8 @@
                     .then(function (response) { return response.ok ? response.json() : []; })
                     .then(function (list) {
                         resorts = list.map(function (r) {
-                            return { type: 'resort', slug: r.slug, label: r.name, sub: r.state, hay: (r.name + ' ' + r.state + ' ' + stateLabel(r.state)).toLowerCase() };
+                            var all = r.name + ' ' + r.state + ' ' + stateLabel(r.state);
+                            return { type: 'resort', slug: r.slug, label: r.name, sub: r.state, plain: plain(all), hay: ' ' + fold(all) + ' ' };
                         });
                         if (input.value.trim() && document.activeElement === input) {
                             update();
@@ -613,15 +713,19 @@
         }
 
         function matchResorts(query) {
-            var tokens = query.toLowerCase().split(/[\s,]+/).filter(Boolean);
-            var q = query.toLowerCase();
+            var tokens = plain(query).split(/[\s,]+/).filter(Boolean);
+            var q = fold(query).trim();
+            if (!tokens.length) {
+                return [];
+            }
             return resorts
                 .filter(function (r) {
-                    return tokens.every(function (t) { return r.hay.indexOf(t) !== -1; });
+                    // As typed anywhere in the name, or as a whole word once Mount is Mt and Saint is St.
+                    return tokens.every(function (t) { return r.plain.indexOf(t) !== -1 || r.hay.indexOf(' ' + fold(t) + ' ') !== -1; });
                 })
                 .sort(function (a, b) {
-                    var aStarts = a.hay.indexOf(q) === 0 ? 0 : 1;
-                    var bStarts = b.hay.indexOf(q) === 0 ? 0 : 1;
+                    var aStarts = a.hay.indexOf(' ' + q) === 0 ? 0 : 1;
+                    var bStarts = b.hay.indexOf(' ' + q) === 0 ? 0 : 1;
                     // The country switch puts its country's resorts first (North America by default); none are hidden.
                     var aHome = ccShown(countryOf(a.sub)) ? 0 : 1;
                     var bHome = ccShown(countryOf(b.sub)) ? 0 : 1;
@@ -1149,7 +1253,7 @@
                 var snow = point.snow48;
                 return point.label + ' · ' + (snow && snowLevel(snow.in) ? snow[units()] + ' new snow' : 'No new snow') + ' in the next 48 h' + (fresh ? '' : ' when last checked');
             }
-            return point.label + (point.tier ? ' · ' + TIER_NAMES[point.tier] + (fresh ? '' : ' when last checked') : '');
+            return point.label + (point.natural ? ' · No snowmaking' : point.tier ? ' · ' + TIER_NAMES[point.tier] + (fresh ? '' : ' when last checked') : '');
         }
 
         /**
@@ -1369,6 +1473,8 @@
             if (mode === 'snow' && resort) {
                 var snow = point.snow48;
                 status.textContent = (snow && snowLevel(snow.in) ? snow[units()] + ' of new snow' : 'No new snow') + ' in the next 48 hours' + (fresh ? '' : ', when last checked');
+            } else if (point.natural) {
+                status.textContent = 'No snowmaking: natural snow only';
             } else if (point.tier) {
                 var dot = document.createElement('i');
                 dot.className = 'map-pin';
@@ -1495,7 +1601,29 @@
             }
             m.marker.gmpClickable = !faded;
         }
+        /**
+         * A pass page's map frames the pass's resorts in the country chosen (all of them when it
+         * has none there: a Japanese pass seen with North America chosen). Null when they're
+         * spread across a continent, which the default view shows better.
+         */
+        function passBounds() {
+            var on = points.filter(function (p) { return p.type === 'resort' && onlySlugs.indexOf(p.slug) !== -1; });
+            var here = on.filter(function (p) { return p.country && ccShown(p.country.toLowerCase()); });
+            var use = here.length ? here : on;
+            if (!use.length) {
+                return null;
+            }
+            var lats = use.map(function (p) { return p.lat; });
+            var lngs = use.map(function (p) { return p.lng; });
+            var pad = 0.25; // so a pass for one resort isn't framed at street level
+            var box = { north: Math.max.apply(null, lats) + pad, south: Math.min.apply(null, lats) - pad, east: Math.max.apply(null, lngs) + pad, west: Math.min.apply(null, lngs) - pad };
+            return box.east - box.west > 40 ? null : box;
+        }
         function defaultBounds() {
+            var pass = onlySlugs.length ? passBounds() : null;
+            if (pass) {
+                return pass;
+            }
             if (countryFilter && country() === 'us') {
                 return { north: 49.5, south: 31, east: -67, west: -124.5 };
             }
@@ -1518,7 +1646,7 @@
             }
         });
         document.addEventListener('ctms:country', function () {
-            if (!map || !countryFilter) {
+            if (!map || (!countryFilter && !onlySlugs.length)) {
                 return;
             }
             markers.forEach(applyCountry);
@@ -2186,7 +2314,9 @@
 
             // Pass sale alerts: their own handler and fields.
             if (form.classList.contains('pass-news-form')) {
-                var picked = Array.prototype.slice.call(form.querySelectorAll('input[name="pass_news"]:checked')).map(function (box) { return box.value; });
+                var picked = Array.prototype.slice.call(form.querySelectorAll('input[name="pass_news"]:checked')).filter(function (box) {
+                    return box.offsetParent; // not one the country switch has since hidden
+                }).map(function (box) { return box.value; });
                 if (!picked.length) {
                     show('Pick at least one pass.', false);
                     return;
@@ -2250,8 +2380,9 @@
                 } : {
                     resort: form.getAttribute('data-resort'),
                     email: email,
-                    snowmaking: form.elements.snowmaking.checked ? 1 : 0,
-                    snowmaking_min_tier: form.elements.snowmaking_min_tier.value,
+                    // Not offered where there are no snow guns.
+                    snowmaking: form.elements.snowmaking && form.elements.snowmaking.checked ? 1 : 0,
+                    snowmaking_min_tier: form.elements.snowmaking_min_tier ? form.elements.snowmaking_min_tier.value : '',
                     powder: form.elements.powder.checked ? 1 : 0,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
                     lifts: form.elements.lifts && form.elements.lifts.checked ? 1 : 0,
@@ -2429,7 +2560,7 @@
         }
         var key = near.lat.toFixed(2) + ',' + near.lon.toFixed(2);
         if (!driveCache || driveCache.key !== key) {
-            driveCache = { key: key, promise: fetch('/data/drive.json?lat=' + near.lat.toFixed(2) + '&lon=' + near.lon.toFixed(2))
+            driveCache = { key: key, promise: fetch('/data/drive.json', { method: 'POST', body: new URLSearchParams({ lat: near.lat.toFixed(2), lon: near.lon.toFixed(2) }) })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .then(function (d) { return d && d.minutes ? d.minutes : null; })
                 .catch(function () { return null; }) };
@@ -2593,7 +2724,10 @@
                         swatch.setAttribute('aria-hidden', 'true');
                         swatch.appendChild(ratingBar(day.rating, day.early));
                         pill.appendChild(swatch);
-                        pill.appendChild(document.createTextNode((day.short ? day.short + ' ' : '') + (day.rating === 'powder' ? 'Powder' : day.ratingLabel)));
+                        pill.appendChild(document.createTextNode((day.short ? day.short + ' ' : '') + (day.rating === 'powder' ? 'Powder' : day.ratingLabel) + (day.check ? '?' : '')));
+                        if (day.check) {
+                            pill.title = CHECK_OPEN;
+                        }
                         verdict.appendChild(pill);
                     });
                     var why = el('span', 'my-home__why');
@@ -2613,7 +2747,7 @@
                 if (d.fresh) {
                     var answer = el('strong', 'state-table__answer', d.answer.toUpperCase());
                     answer.setAttribute('data-answer', d.answer);
-                    answer.title = d.answer === 'yes' ? 'Cold enough to make snow now' : 'Too warm to make snow now';
+                    answer.title = d.natural ? 'No snowmaking here: natural snow only' : (d.answer === 'yes' ? 'Cold enough to make snow now' : 'Too warm to make snow now');
                     facts.appendChild(answer);
                     if (d.snow48) {
                         snow.appendChild(both(d.snow48));
@@ -2702,8 +2836,10 @@
                     stats.appendChild(both(d.snow48));
                     stats.appendChild(document.createTextNode(' new snow · '));
                 }
-                stats.appendChild(document.createTextNode((d.snowmakingHours48 === null ? 'n/a' : d.snowmakingHours48 + ' h') + ' snowmaking'));
-                stats.appendChild(el('span', 'my-card__when', 'in the next 48 hours'));
+                stats.appendChild(document.createTextNode(d.natural ? 'natural snow only' : (d.snowmakingHours48 === null ? 'n/a' : d.snowmakingHours48 + ' h') + ' snowmaking'));
+                if (!d.natural || d.snow48) {
+                    stats.appendChild(el('span', 'my-card__when', 'in the next 48 hours'));
+                }
                 article.appendChild(stats);
 
                 if (d.daily && d.daily.length) {
@@ -2719,8 +2855,11 @@
                             var dayBar = el('span', 'day-bar');
                             dayBar.appendChild(ratingBar(rated.rating, rated.early));
                             li.appendChild(dayBar);
-                            li.appendChild(el('span', 'visually-hidden', rated.ratingLabel + (rated.early ? ', early look' : '')));
-                            li.title = rated.name + ': ' + rated.ratingLabel + (rated.early ? ' (early look)' : '');
+                            li.appendChild(el('span', 'visually-hidden', rated.ratingLabel + (rated.early ? ', early look' : '') + (rated.check ? '. ' + CHECK_OPEN : '')));
+                            li.title = rated.name + ': ' + rated.ratingLabel + (rated.early ? ' (early look)' : '') + (rated.check ? '. ' + CHECK_OPEN : '');
+                            if (rated.check) {
+                                li.firstChild.textContent += '?';
+                            }
                         }
                         li.appendChild(day.snow ? both(day.snow) : el('span', 'my-card__none', '–'));
                         li.appendChild(el('span', 'my-card__sm', day.smHours + ' h'));
@@ -2733,9 +2872,18 @@
                 if (removable) {
                     var remove = el('button', 'btn btn-link btn-sm my-card__remove', 'Remove');
                     remove.type = 'button';
+                    remove.setAttribute('aria-label', 'Remove ' + d.name);
                     remove.addEventListener('click', function () {
                         store.set('ctms.favorites', store.get('ctms.favorites', []).filter(function (f) { return slugOf(f.search) !== slug; }));
+                        saved = saved.filter(function (s) { return s !== slug; });
+                        var near = article.nextElementSibling || article.previousElementSibling;
                         article.remove();
+                        tidy();
+                        // A keyboard carries on from the next card, not from the top of the page.
+                        near = near && near.querySelector('.my-card__remove');
+                        if (near) {
+                            near.focus();
+                        }
                     });
                     article.appendChild(remove);
                 }
@@ -2749,9 +2897,15 @@
             var savedCards = savedSection.querySelector('.my-resorts__cards');
             Promise.all(saved.map(fetchResort)).then(function (fetched) {
                 var rows = fetched.map(function (d, i) { return d ? Object.assign(d, { _order: i }) : null; }).filter(Boolean);
+                if (!rows.length) {
+                    savedCards.appendChild(el('p', 'my-resorts__failed', "We couldn't load your resorts just now. Try again in a minute."));
+                    return;
+                }
                 function render() {
                     driveMinutes().then(function (drive) {
                         savedCards.textContent = '';
+                        // Not the ones removed since.
+                        rows = rows.filter(function (d) { return saved.indexOf(d.slug) !== -1; });
                         sortResorts(rows, resortSort(), drive).forEach(function (d) { cardFrom(d, true, savedCards, drive); });
                     });
                 }
@@ -2769,13 +2923,18 @@
         var recentSection = root.querySelector('[data-group="recent"]');
         recentSection.hidden = !recent.length;
         recent.forEach(function (slug) { card(slug, false, recentSection.querySelector('.my-resorts__cards')); });
-        root.querySelector('.my-resorts__empty').hidden = !!(saved.length || recent.length);
-        var all = saved.concat(recent).slice(0, 4);
-        if (all.length > 1) {
+        // The empty note and the Compare link, now and after a resort is removed.
+        function tidy() {
+            savedSection.hidden = !saved.length;
+            root.querySelector('.my-resorts__empty').hidden = !!(saved.length || recent.length);
+            var all = saved.concat(recent).slice(0, 4);
             var compare = root.querySelector('.my-resorts__compare');
-            compare.hidden = false;
-            compare.querySelector('a').href = root.getAttribute('data-compare') + '?r=' + all.join(',');
+            compare.hidden = all.length < 2;
+            if (all.length > 1) {
+                compare.querySelector('a').href = root.getAttribute('data-compare') + '?r=' + all.join(',');
+            }
         }
+        tidy();
     }
 
     // ---- Trip planner (/trip-planner) ----------------------------------------------
@@ -2803,6 +2962,25 @@
         if (form.hasAttribute('data-own-days')) {
             [form.elements.from, form.elements.to].forEach(startFromToday);
         }
+        // The results follow the country switch, unless that would leave none: a first visit from
+        // Sydney planning around Vancouver still sees Vancouver's resorts.
+        var found = Array.prototype.slice.call(document.querySelectorAll('.trip-results > li[data-cc]'));
+        var kept = found.filter(function (li) { return li.hasAttribute('data-cc-keep'); });
+        function showFound() {
+            var any = kept.length > 0 || found.some(function (li) { return ccShown(li.getAttribute('data-cc')); });
+            found.forEach(function (li) {
+                if (kept.indexOf(li) === -1) {
+                    li.toggleAttribute('data-cc-keep', !any);
+                }
+            });
+            // "Showing resorts in Japan" only when the switch is keeping some off the list.
+            var hiding = found.some(function (li) { return !li.hasAttribute('data-cc-keep') && !ccShown(li.getAttribute('data-cc')); });
+            document.querySelectorAll('.trip-page .country-note').forEach(function (note) { note.hidden = !hiding; });
+        }
+        if (found.length) {
+            showFound();
+            document.addEventListener('ctms:country', showFound);
+        }
         var clearPoint = function () { form.elements.lat.value = ''; form.elements.lon.value = ''; };
         form.querySelector('[data-trip-locate]').addEventListener('click', function () {
             if (!navigator.geolocation) {
@@ -2822,8 +3000,16 @@
         });
         // "My location" isn't a place name to look up; the coordinates carry it.
         form.addEventListener('submit', function () {
-            if (form.elements.lat.value) { form.elements.near.value = ''; }
-            [form.elements.lat, form.elements.lon, form.elements.near, form.elements.state].forEach(function (f) { f.disabled = !f.value; });
+            var near = form.elements.near;
+            var typed = near.value;
+            var fields = [form.elements.lat, form.elements.lon, near, form.elements.state];
+            if (form.elements.lat.value) { near.value = ''; }
+            fields.forEach(function (f) { f.disabled = !f.value; });
+            // Usable again once the address is made: Back can bring this page out of memory as it is.
+            setTimeout(function () {
+                fields.forEach(function (f) { f.disabled = false; });
+                near.value = typed;
+            }, 0);
         });
     }
 
@@ -2933,6 +3119,10 @@
         var near = myNear();
         var input = form && form.elements[field];
         var el = form && form.elements;
+        if (el && el.lat && !form.hasAttribute('data-lat')) {
+            form.setAttribute('data-lat', el.lat.value); // as the page came, for Back
+            form.setAttribute('data-lon', el.lon.value);
+        }
         if (!near || !input || input.value || (el.lat && el.lat.value) || (el.state && el.state.value)) {
             return false;
         }
@@ -3042,12 +3232,22 @@
     }
     CTMS.setPasses = setPasses;
 
+    // The saved list, which another tab may have added to since this page loaded.
+    function savedPasses() {
+        try {
+            var ids = JSON.parse(localStorage.getItem('ctms.passes'));
+            return Array.isArray(ids) ? ids : [];
+        } catch (e) {
+            return myPasses();
+        }
+    }
+
     function addPass(id) {
-        setPasses(myPasses().concat([id]));
+        setPasses(savedPasses().concat([id]));
     }
 
     function removePass(id) {
-        setPasses(myPasses().filter(function (p) { return p !== id; }));
+        setPasses(savedPasses().filter(function (p) { return p !== id; }));
     }
 
     // Older callers: one pass replaces the list.
@@ -3249,7 +3449,7 @@
                 lead.textContent = 'On your ' + a.name;
                 item.appendChild(lead);
                 var bits = [a.days || 'Included'];
-                bits.push(a.blackouts ? 'Blacked out ' + a.blackouts : (a.hadBlackouts ? 'No blackout dates left' : 'No blackout dates'));
+                bits.push(a.blackouts ? 'Blacked out ' + a.blackouts : (a.hadBlackouts ? 'No blackout dates left' : (a.unstated ? 'Blackout dates not stated' : 'No blackout dates')));
                 if (a.notes) {
                     bits.push(a.notes.replace(/\.$/, ''));
                 }
@@ -3270,6 +3470,13 @@
                 line.appendChild(rest);
             }
         });
+        // Why a day is out on some passes: blacked out, or not valid (a midweek pass at the weekend).
+        function whyOut(ids, date) {
+            var off = ids.filter(function (id) {
+                return (data[id].ranges || []).every(function (r) { return date < r[0] || date > r[1] || r[2]; });
+            });
+            return (off.length === ids.length ? 'Not valid on your ' : (off.length ? 'Not covered by your ' : 'Blacked out on your ')) + passList(ids);
+        }
         // "Should I go?": the days every saved pass that covers the resort is blacked out.
         document.querySelectorAll('[data-verdict-pass]').forEach(function (line) {
             var tile = line.closest('.verdict-day');
@@ -3280,7 +3487,7 @@
             var fine = on.filter(function (id) { return out.indexOf(id) === -1; });
             tile.classList.toggle('is-blacked-out', out.length > 0 && !fine.length);
             line.hidden = !out.length;
-            line.textContent = !out.length ? '' : 'Blacked out on your ' + passList(out) + (fine.length ? '; fine on your ' + passList(fine) : '');
+            line.textContent = !out.length ? '' : whyOut(out, date) + (fine.length ? '; fine on your ' + passList(fine) : '');
         });
         // The early-look days: hatched when every saved pass that covers the resort is blacked out.
         document.querySelectorAll('[data-verdict-later] li[data-date]').forEach(function (cell) {
@@ -3290,7 +3497,18 @@
             });
             var blacked = out.length > 0 && out.length === on.length;
             cell.classList.toggle('is-hatched', blacked);
-            cell.title = cell.title.replace(/ · Blacked out.*$/, '') + (blacked ? ' · Blacked out on your ' + passList(out) : '');
+            cell.title = cell.title.replace(/ · (Blacked out|Not valid|Not covered) .*$/, '') + (blacked ? ' · ' + whyOut(out, date) : '');
+            // In words too: phones have no hover, and screen readers may skip it.
+            var words = cell.querySelector('.verdict__later-pass');
+            if (blacked && !words) {
+                words = document.createElement('span');
+                words.className = 'verdict__later-why verdict__later-pass';
+                (cell.querySelector('.verdict__later-text') || cell).appendChild(words);
+            }
+            if (words) {
+                words.textContent = blacked ? whyOut(out, date) : '';
+                words.hidden = !blacked;
+            }
         });
     }
 
@@ -3385,10 +3603,10 @@
             bars.setAttribute('aria-label', 'Day ratings');
             days.forEach(function (d) {
                 var li = el('li', d.blackedOut ? 'is-hatched' : '');
-                li.title = d.name + ': ' + (d.blackedOut ? blackedTitle : d.ratingLabel + (d.early ? ' (early look)' : ''));
+                li.title = d.name + ': ' + (d.blackedOut ? (d.notValid ? 'Not valid on your pass that day' : blackedTitle) : d.ratingLabel + (d.early ? ' (early look)' : '') + (d.check ? '. ' + CHECK_OPEN : ''));
                 li.appendChild(d.blackedOut ? el('span') : ratingBar(d.rating, d.early));
-                li.appendChild(el('span', 'pass-best__wd', d.short));
-                li.appendChild(el('span', 'visually-hidden', d.blackedOut ? 'blacked out' : d.ratingLabel + (d.early ? ', early look' : '')));
+                li.appendChild(el('span', 'pass-best__wd', d.short + (d.check && !d.blackedOut ? '?' : '')));
+                li.appendChild(el('span', 'visually-hidden', d.blackedOut ? (d.notValid ? 'not valid on your pass' : 'blacked out') : d.ratingLabel + (d.early ? ', early look' : '') + (d.check ? '. ' + CHECK_OPEN : '')));
                 bars.appendChild(li);
             });
             return bars;
@@ -3633,7 +3851,7 @@
                     if (r.smHours) {
                         detail.textContent = liftsOpen + r.smHours + ' h of snowmaking';
                     } else {
-                        detail.textContent = liftsOpen + (r.canMakeSnow ? 'Can make snow now' : 'Too warm to make snow');
+                        detail.textContent = liftsOpen + (r.natural ? 'Natural snow only' : (r.canMakeSnow ? 'Can make snow now' : 'Too warm to make snow'));
                     }
                     // With more than one pass, which of them gets you in.
                     if (myPasses().length > 1 && r.on && r.on.length) {
@@ -3671,26 +3889,32 @@
                 });
                 var empty = card.querySelector('[data-pass-best-empty]');
                 empty.textContent = empty.getAttribute('data-default');
-                if (data && near && hasLimit() && !data.rows.length) {
-                    // Nothing within the distance: say so, and offer the next one out.
-                    // Closed for the season (Australia and New Zealand in their summer): say so.
+                var reach = near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '';
+                if (data && (reach || data.closedCount) && !data.rows.length) {
+                    // Closed (for the season, in Australia's and New Zealand's summer): say so.
                     empty.textContent = data.closedCount
-                        ? (data.closedCount === 1 ? 'The one resort' : 'All ' + data.closedCount + ' resorts') + ' on your ' + word + ' within ' + limitText() + ' of ' + near.label + (data.closedCount === 1 ? ' is' : ' are') + ' closed for the season. ' + (data.closedSouth ? "Australia's and New Zealand's resorts ski from about June to early October. " : '')
+                        ? (data.closedCount < data.closedOf ? data.closedCount + ' of the ' + data.closedOf + ' resorts' : (data.closedCount === 1 ? 'The one resort' : (data.closedCount === 2 ? 'Both' : 'All ' + data.closedCount) + ' resorts')) + ' on your ' + word + reach + (data.closedCount === 1 ? ' is' : ' are') + (data.closedSouth ? ' closed for the season. ' : ' closed on those days. ') + (data.closedSouth ? "Australia's and New Zealand's resorts ski from about June to early October. " : '')
                         : data.withinCount
                         ? 'None of the ' + data.withinCount + ' resorts on your ' + word + ' within ' + limitText() + ' of ' + near.label + ' has a current forecast right now. '
                         : 'None of the resorts on your ' + word + ' is within ' + limitText() + ' of ' + near.label + '. ';
-                    var steps = myUnit() === 'h' ? [1, 2, 3, 4, 5, 6] : NEAR_RADII;
-                    var now = myUnit() === 'h' ? myHours() : radius;
-                    var wider = steps.filter(function (m) { return m > now; })[0] || 0;
-                    var more = linkButton(wider ? 'Show within ' + (myUnit() === 'h' ? hoursText(wider) : radiusText(wider)) : 'Show any distance', 'wider');
-                    more.setAttribute('data-radius', String(wider));
-                    empty.appendChild(more);
+                    // Nothing within the distance: offer the next one out.
+                    if (reach) {
+                        var steps = myUnit() === 'h' ? [1, 2, 3, 4, 5, 6] : NEAR_RADII;
+                        var now = myUnit() === 'h' ? myHours() : radius;
+                        var wider = steps.filter(function (m) { return m > now; })[0] || 0;
+                        var more = linkButton(wider ? 'Show within ' + (myUnit() === 'h' ? hoursText(wider) : radiusText(wider)) : 'Show any distance', 'wider');
+                        more.setAttribute('data-radius', String(wider));
+                        empty.appendChild(more);
+                    }
                 } else if (data && data.rows.length && !rows.length) {
                     // Resorts found, but none in the country the switch shows.
                     var where = { us: 'the US', ca: 'Canada', jp: 'Japan', anz: 'Australia or New Zealand' }[country()] || 'North America';
-                    empty.textContent = 'None of the resorts on your ' + word + (near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '') + ' is in ' + where + '.';
+                    empty.textContent = 'No resort on your ' + word + ' in ' + where + (near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '') + ' is open right now.'; // or there's none there
                 }
-                empty.hidden = rows.length > 0 || !data;
+                if (!data) {
+                    empty.textContent = "We couldn't load your " + word + " just now. Try again in a minute.";
+                }
+                empty.hidden = rows.length > 0;
                 // The week: say where its snow and later ratings come from.
                 var note = card.querySelector('.pass-best__note');
                 if (!note) {
@@ -3741,11 +3965,15 @@
             if (!key) {
                 return;
             }
-            var url = '/passes/best.json?product=' + encodeURIComponent(key) + where;
-            requests[url] = requests[url] || fetch(url)
+            // Posted, so the passes and the starting point stay out of the server's request logs.
+            var url = 'product=' + encodeURIComponent(key) + where;
+            requests[url] = requests[url] || fetch('/passes/best.json', { method: 'POST', body: new URLSearchParams(url) })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .catch(function () { return null; });
             requests[url].then(function (data) {
+                if (!data) {
+                    delete requests[url]; // so the next choice asks again
+                }
                 if (myPasses().join(',') === key && where === currentWhere()) {
                     fill(data);
                 }
@@ -3787,6 +4015,12 @@
     }
 
     function initPasses() {
+        // A saved pass that's no longer one of ours (last season's): forgotten.
+        var held = myPasses();
+        var known = held.filter(passName);
+        if (known.length !== held.length && document.querySelector('[data-pass-choice] option[value]:not([value=""])')) {
+            setPasses(known);
+        }
         syncPassPickers();
         renderPassLines();
         renderYours();
@@ -3832,6 +4066,9 @@
         }
         if (trip && ids.length && !params.has('pass') && !params.has('near') && !params.has('state') && !params.has('lat')) {
             trip.value = ids.join(',');
+            if (trip.selectedOptions[0]) {
+                trip.selectedOptions[0].defaultSelected = true; // what the form goes back to
+            }
         }
         initPassBest();
     }
@@ -3887,9 +4124,20 @@
                         fullscreenControl: true
                     });
                     var bounds = new google.maps.LatLngBounds();
+                    // The page for every country (its pins say theirs) frames the one chosen in the switch.
+                    var shown = function () { return pins.filter(function (p) { return p.c && ccShown(p.c); }); };
+                    var here = shown();
+                    (here.length ? here : pins).forEach(function (p) { bounds.extend({ lat: p.lat, lng: p.lon }); });
+                    document.addEventListener('ctms:country', function () {
+                        var chosen = shown();
+                        if (chosen.length) {
+                            var box = new google.maps.LatLngBounds();
+                            chosen.forEach(function (p) { box.extend({ lat: p.lat, lng: p.lon }); });
+                            map.fitBounds(box, 24);
+                        }
+                    });
                     pins.forEach(function (p) {
                         var position = { lat: p.lat, lng: p.lon };
-                        bounds.extend(position);
                         if (terrainData) {
                             return;
                         }
@@ -3985,6 +4233,29 @@
             sync();
             card.querySelector('[data-privacy-now]').hidden = privacy.ask;
         }
+        // Answered in another tab, or on a later page before coming Back to this one: follow that answer.
+        function reread() {
+            var choice = privacy.read();
+            if (choice && choice !== privacy.choice) {
+                privacy.choice = choice;
+                privacy.ask = false;
+                choice === 'yes' ? privacy.start() : privacy.stop();
+                sync();
+                close();
+            }
+        }
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                reread();
+                // Again in a moment: an answer given just before Back may still be on its way here.
+                setTimeout(reread, 1000);
+            }
+        });
+        window.addEventListener('storage', function (event) {
+            if (event.key === 'ctms.analytics') {
+                reread();
+            }
+        });
     }
 
     function initCorrections() {
@@ -4164,7 +4435,7 @@
         if (add) {
             add.addEventListener('change', function () {
                 if (add.value) {
-                    if (prefilled) {
+                    if (form.elements.lat.value) {
                         form.elements.near.value = form.elements.lat.value = form.elements.lon.value = '';
                     }
                     form.submit();
@@ -4198,6 +4469,7 @@
         var slugs = root.getAttribute('data-slugs');
         var params = new URLSearchParams(window.location.search);
         if (slugs && (params.has('add') || params.has('near') || params.has('lat'))) {
+            keepPlaceFromAnalytics('');
             history.replaceState(history.state, '', '/passes?r=' + slugs + '#finder');
             shownPage = pageOf(window.location.href);
         }
@@ -4216,6 +4488,8 @@
             return;
         }
         var map = readJson('passBlackouts') || {};
+        // Resorts whose dates the pass's website doesn't state, and weekdays a product leaves out, by product.
+        var rules = readJson('passDateRules') || {};
         var rows = Array.prototype.slice.call(table.querySelectorAll('tr[data-products]'));
         var homes = rows.map(function (row) { return { row: row, parent: row.parentNode }; });
         var sorted = null;
@@ -4224,33 +4498,59 @@
             return table.getAttribute('data-product');
         }
         function applyDate() {
-            var date = dateInput.value;
+            // Another year's date (typed by hand): we have no blackouts for it, so say which dates we do.
+            var typed = dateInput.value;
+            // (A year half typed comes as 0202: not a date to answer yet.)
+            if (typed && typed < '1900') {
+                typed = '';
+            }
+            var outside = !!typed && (typed < dateInput.min || typed > dateInput.max);
+            var date = outside ? '' : typed;
             var ranges = map[product()] || {};
+            var off = (rules.off || {})[product()] || {};
+            var beyond = (rules.out || {})[product()] || {}; // dates it isn't valid there
+            var within = function (list) { return (list || []).some(function (r) { return r[0] <= date && date <= r[1]; }); };
+            var invalid = 0;
+            var unstated = (rules.unstated || {})[product()] || [];
+            var weekday = date ? ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][new Date(date + 'T12:00:00').getDay()] : '';
             var out = [];
             var shown = 0;
+            var unsaid = 0;
             rows.forEach(function (row) {
                 var slug = row.getAttribute('data-slug');
-                var hit = !!date && (ranges[slug] || []).some(function (r) { return r[0] <= date && date <= r[1]; });
+                var not = !!date && ((off[slug] || []).indexOf(weekday) !== -1 || within(beyond[slug]));
+                var hit = not || (!!date && within(ranges[slug]));
                 row.classList.toggle('is-blacked', hit);
                 row.querySelector('.pass-flag').hidden = !hit;
+                row.querySelector('.pass-flag').textContent = not ? 'Not valid that day' : 'Blacked out that day';
                 if (!row.hidden) {
                     shown++;
                     if (hit) {
+                        invalid += not ? 1 : 0;
                         out.push(slug);
+                    } else if (unstated.indexOf(slug) !== -1) {
+                        unsaid++;
                     }
                 }
             });
             if (summary) {
-                summary.hidden = !date;
+                summary.hidden = !typed;
+                if (outside) {
+                    var day = function (s) { return new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
+                    summary.textContent = 'Pick a date from ' + day(dateInput.min) + ' to ' + day(dateInput.max) + '.';
+                }
                 if (date) {
                     var d = new Date(date + 'T12:00:00');
                     var label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
                     var name = table.getAttribute('data-pass-name');
                     var current = document.querySelector('[data-pass-product="' + product() + '"]') || document.querySelector('[data-pass-select] option[value="' + product() + '"]');
                     var productName = current ? current.textContent.replace(/\s*\(\d+\)$/, '') : name;
-                    summary.textContent = out.length
-                        ? label + ': the ' + productName + ' is blacked out at ' + out.length + ' of its ' + shown + ' resorts (faded below and on the map).'
-                        : label + ': no blackout dates on the ' + productName + ' at any of its ' + shown + ' resorts.';
+                    var site = "its website doesn't say whether it has blackout dates";
+                    summary.textContent = label + ': ' + (out.length
+                        ? 'the ' + productName + (invalid === out.length ? " isn't valid at " : (invalid ? ' is blacked out or not valid at ' : ' is blacked out at ')) + (shown === 1 ? 'its one resort' : (out.length === shown ? (invalid === shown ? 'any of its ' : 'all ' + shown + ' of its ') + (invalid === shown ? shown + ' ' : '') : out.length + ' of its ' + shown + ' ') + 'resorts') + ' (faded below and on the map).' + (unsaid ? ' For ' + unsaid + ' more, ' + site + '.' : '')
+                        : (unsaid === shown
+                            ? "the " + productName + "'s website doesn't say whether it has blackout dates, so check before you go."
+                            : 'no blackout dates on the ' + productName + ' at ' + (shown === 1 ? 'its one resort' : (unsaid ? shown - unsaid + ' of its ' + shown : 'any of its ' + shown) + ' resorts') + '.' + (unsaid ? ' For the rest, ' + site + '.' : '')));
                 }
             }
             document.dispatchEvent(new CustomEvent('ctms:map-fade', { detail: { slugs: out } }));
@@ -4439,8 +4739,15 @@
             header.classList.toggle('is-open', open);
             button.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
-        button.addEventListener('click', function () {
+        button.addEventListener('click', function (event) {
             set(!header.classList.contains('is-open'));
+            // Opened from the keyboard: into the links, which come before the button.
+            if (event.detail === 0 && header.classList.contains('is-open')) {
+                var first = header.querySelector('nav a');
+                if (first) {
+                    first.focus();
+                }
+            }
         });
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && header.classList.contains('is-open')) {

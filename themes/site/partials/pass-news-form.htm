@@ -4,7 +4,7 @@ description = "Pass sale alerts sign-up: tick passes, enter an email; site.js po
     <p class="alerts-form__title">{% partial 'icon' name='bell' %}Email me when these passes go on sale</p>
     <div class="pass-news-form__passes">
         {% for p in passChoices() %}
-            <label class="alerts-option pass-news-form__pass"><input type="checkbox" name="pass_news" value="{{ p.id }}" class="form-check-input"> <span>{{ p.name }}</span></label>
+            <label class="alerts-option pass-news-form__pass" data-in="{{ p.in }}"><input type="checkbox" name="pass_news" value="{{ p.id }}" class="form-check-input"> <span>{{ p.name }}</span></label>
         {% endfor %}
     </div>
     <div class="alerts-form__row">

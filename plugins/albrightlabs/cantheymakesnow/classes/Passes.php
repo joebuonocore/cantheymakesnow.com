@@ -3,8 +3,10 @@
 use Carbon\Carbon;
 
 /**
- * Season passes (Epic, Ikon, Indy, Mountain Collective): which products
- * cover each resort, for how many days, and the blackout dates.
+ * Season passes (Epic, Ikon, Indy, Mountain Collective, and the regional ones
+ * sold in Japan, Australia, New Zealand and North America): which products
+ * cover each resort, for how many days, and the blackout dates. A pass shows
+ * wherever it covers a resort (countries()), so the country switch needs no list.
  *
  * The data is curated by hand from the pass websites, one file per
  * season in data/passes/ (e.g. 2026-27.json), refreshed each spring when
@@ -18,11 +20,19 @@ use Carbon\Carbon;
  * onSaleUntil, onSaleNow, notes } ], variants: [string], resorts: [ {
  * slug, name, state, source, access: { productId: { days, reservations,
  * blackouts: [[start, end]], restrictions, note } } } ] } ] }. A resort's
- * slug is ours (every pass resort in the US and Canada is tracked).
+ * slug is ours; the names of resorts on a pass that we don't track are in the pass's
+ * "untracked". Prices are in the pass's own currency (USD, CAD, JPY, AUD, NZD).
+ * "season" on a pass sold for the southern winter is its year ("2027"). An access entry with
+ * "blackoutsUnstated" comes from a page that doesn't say whether there are blackout dates;
+ * "sharedDays" on a product is one allowance across all its resorts with a day limit.
+ * "offDays" (["sat", "sun"]) are weekdays it doesn't cover there, "partDay" means only part of
+ * the day (afternoons, evenings); both also say so in "restrictions". "usable" ([from, to]) are
+ * the only dates it works there; "minDays", the fewest days of a day-count pass that include it. "pool": its days are
+ * shared with the product's other resorts of the same pool (the planner counts them once).
  */
 class Passes
 {
-    /** Display order. */
+    /** Display order: these four, then the regional passes as the file lists them. */
     const ORDER = ['epic', 'ikon', 'indy', 'mountain-collective'];
 
     /** Dates are calendar days at the resorts; Eastern time decides "today" on the site. */
@@ -114,6 +124,16 @@ class Passes
         return $seasons ? end($seasons) : null;
     }
 
+    /** "2026–27", or "2027" for a pass sold for the southern winter and at an Australian or New Zealand resort. */
+    public static function seasonText(?array $season, ?string $state = null, ?array $pass = null): ?string
+    {
+        if (!$season) {
+            return null;
+        }
+        $south = $state && in_array(\AlbrightLabs\CanTheyMakeSnow\Models\Resort::countryOf($state), ['AU', 'NZ'], true);
+        return $pass['season'] ?? ($south ? '20' . substr($season['season'], -2) : str_replace('-', '–', $season['season']));
+    }
+
     /** The newest season with a product on sale now, for prices (null when none is on sale). */
     public static function onSale(?Carbon $now = null): ?array
     {
@@ -178,10 +198,18 @@ class Passes
         return $season['passes'][$id] ?? null;
     }
 
+    /** The countries whose resorts a pass covers, or one of its products, as the country switch has them ("us jp"). */
+    public static function countries(array $pass, ?string $product = null): string
+    {
+        $resorts = array_filter($pass['resorts'] ?? [], fn ($r) => $product === null || isset($r['access'][$product]));
+        $codes = array_unique(array_map(fn ($r) => strtolower(\AlbrightLabs\CanTheyMakeSnow\Models\Resort::countryOf($r['state'] ?? null)), array_values($resorts)));
+        return implode(' ', array_values(array_intersect(['us', 'ca', 'jp', 'au', 'nz'], $codes)));
+    }
+
     /**
      * Every product of this season for a "your pass" picker, grouped by
-     * pass in display order: [ ['id', 'name' (family, "Ikon"), 'products'
-     * => [ ['id', 'name'] ] ] ].
+     * pass in display order: [ ['id', 'name' (family, "Ikon"), 'in' (countries()),
+     * 'products' => [ ['id', 'name'] ] ] ].
      */
     public static function choices(?Carbon $now = null): array
     {
@@ -190,6 +218,7 @@ class Passes
             $out[] = [
                 'id' => $pass['id'],
                 'name' => preg_replace('/ Pass$/', '', $pass['name']),
+                'in' => self::countries($pass),
                 'products' => array_values(array_map(fn ($p) => ['id' => $p['id'], 'name' => $p['name']], $pass['products'])),
             ];
         }
@@ -242,15 +271,20 @@ class Passes
     /**
      * Several products together (a visitor's passes): slug => ['products' =>
      * the ids covering that resort, 'blackouts' => the ranges when every one
-     * of them is blacked out there]. One covering product with no blackouts
-     * leaves none, since that pass still gets you in.
+     * of them is blacked out or not valid there, 'notValid' => the dates among
+     * them that no blackout is behind (a midweek pass's weekends)]. One covering
+     * product with no blackouts leaves none, since that pass still gets you in.
      */
     public static function combinedAccess(array $productIds, ?Carbon $now = null): array
     {
         $covering = [];
+        // The weekdays a midweek pass leaves out count too, as far ahead as our forecasts go.
+        $today = self::today($now);
+        $ahead = Carbon::parse($today)->addDays(21)->toDateString();
         foreach ($productIds as $id) {
+            $resorts = self::product($id, $now)['pass']['resorts'] ?? [];
             foreach (self::productAccess($id, $now) as $slug => $ranges) {
-                $covering[$slug][$id] = $ranges;
+                $covering[$slug][$id] = array_merge($ranges, array_map(fn ($d) => [$d, $d, 1], self::offDates($resorts[$slug]['access'][$id], $today, $ahead)));
             }
         }
         $out = [];
@@ -258,14 +292,34 @@ class Passes
             $days = null;
             foreach ($byProduct as $ranges) {
                 $set = [];
-                foreach ($ranges as [$a, $b]) {
-                    for ($d = Carbon::parse($a); $d->lte(Carbon::parse($b)); $d->addDay()) {
-                        $set[$d->toDateString()] = true;
+                foreach ($ranges as $r) {
+                    for ($d = Carbon::parse($r[0]); $d->lte(Carbon::parse($r[1])); $d->addDay()) {
+                        // True when it's only a day the pass isn't valid.
+                        $set[$d->toDateString()] = ($set[$d->toDateString()] ?? true) && !empty($r[2]);
                     }
                 }
-                $days = $days === null ? $set : array_intersect_key($days, $set);
+                $days = $days === null ? $set : array_combine($both = array_keys(array_intersect_key($days, $set)), array_map(fn ($d) => $days[$d] && $set[$d], $both));
             }
-            $out[$slug] = ['products' => array_keys($byProduct), 'blackouts' => self::packDays(array_keys($days ?? []))];
+            $out[$slug] = ['products' => array_keys($byProduct), 'blackouts' => self::packDays(array_keys($days ?? [])), 'notValid' => array_keys(array_filter($days ?? []))];
+        }
+        return $out;
+    }
+
+    /** The dates (Y-m-d) from one day to another an access entry doesn't cover: weekdays ("offDays"), outside its "usable" dates, or (with $state) out of season there. */
+    public static function offDates(array $access, string $from, string $to, ?string $state = null): array
+    {
+        $out = [];
+        [$first, $last] = $access['usable'] ?? [null, null];
+        // Winter there: June to October in the south, October to June in the north.
+        $south = Hemisphere::southern($state);
+        $summer = fn (Carbon $d) => $state !== null && ($south ? $d->month < 6 || $d->month > 10 : $d->month >= 7 && $d->month <= 9);
+        if (!empty($access['offDays']) || $first || $state !== null) {
+            for ($d = Carbon::parse($from); $d->toDateString() <= $to; $d->addDay()) {
+                $date = $d->toDateString();
+                if (in_array(NightSkiing::DAYS[$d->dayOfWeek], $access['offDays'] ?? [], true) || ($first && ($date < $first || $date > $last)) || $summer($d)) {
+                    $out[] = $date;
+                }
+            }
         }
         return $out;
     }
@@ -361,7 +415,8 @@ class Passes
      * An access entry with labels for the page: 'daysLabel' ('Unlimited',
      * '7 days'); 'upcoming', the blackout dates still to come as display
      * chunks (runs of weekends shortened, see chunks()), each with 'now' and
-     * 'next'; and 'hadBlackouts' for a product whose dates have all passed.
+     * 'next'; 'hadBlackouts' for a product whose dates have all passed; and 'unstated' when
+     * the pass's website doesn't say whether there are any.
      */
     public static function describe(array $access, string $today): array
     {
@@ -373,6 +428,7 @@ class Passes
         $access['blackouts'] = $ranges;
         $access['upcoming'] = self::chunks(array_values(array_filter($ranges, fn ($r) => $r[1] >= $today)), $today);
         $access['hadBlackouts'] = (bool) $ranges;
+        $access['unstated'] = !$ranges && !empty($access['blackoutsUnstated']);
         return $access;
     }
 
@@ -426,11 +482,15 @@ class Passes
 
     /**
      * The window a season strip shows: Nov 1 to Apr 30 of the season
-     * ("2026-27" → 2026-11-01 to 2027-04-30), when nearly every blackout falls.
+     * ("2026-27" → 2026-11-01 to 2027-04-30), when nearly every blackout falls; or Jun 1 to
+     * Oct 31 when every date is in the southern winter that follows ($dates: Y-m-d).
      */
-    public static function stripWindow(array $season): array
+    public static function stripWindow(array $season, array $dates = []): array
     {
         $year = (int) substr($season['season'], 0, 4);
+        if ($dates && min($dates) >= sprintf('%d-06-01', $year + 1)) {
+            return [sprintf('%d-06-01', $year + 1), sprintf('%d-10-31', $year + 1)];
+        }
         return [sprintf('%d-11-01', $year), sprintf('%d-04-30', $year + 1)];
     }
 
@@ -443,7 +503,7 @@ class Passes
      */
     public static function strip(array $ranges, array $season, ?string $today = null, ?array $weights = null, ?int $of = null): array
     {
-        [$from, $to] = self::stripWindow($season);
+        [$from, $to] = self::stripWindow($season, $weights !== null ? array_keys($weights) : array_column($ranges, 0));
         $start = Carbon::parse($from);
         $days = $start->diffInDays(Carbon::parse($to)) + 1;
         $pos = fn (string $date) => round(max(0, min($days, $start->diffInDays(Carbon::parse($date), false))) / $days * 100, 3);
@@ -558,16 +618,16 @@ class Passes
      * which passes include it this season, days and blackout dates. Null
      * when there's no pass data at all.
      */
-    public static function sentence(string $slug, string $name, ?Carbon $now = null): ?string
+    public static function sentence(string $slug, string $name, ?Carbon $now = null, ?string $state = null): ?string
     {
         $season = self::current($now);
         if (!$season) {
             return null;
         }
         $entries = self::forResort($slug, $now, $season);
-        $label = str_replace('-', '–', $season['season']);
+        $label = self::seasonText($season, $state);
         if (!$entries) {
-            return "For the {$label} season, {$name} isn't on the Epic, Ikon, Indy or Mountain Collective passes.";
+            return "For the {$label} season, {$name} isn't on any of the season passes we compare (Epic, Ikon, Indy, Mountain Collective and regional passes).";
         }
         $parts = [];
         foreach ($entries as $entry) {
@@ -575,15 +635,15 @@ class Passes
                 $a = $p['access'];
                 $bits = array_values(array_filter([
                     $a['daysLabel'] ? strtolower($a['daysLabel']) . ($a['daysLabel'] === 'Unlimited' ? ' days' : '') : null,
-                    !empty($a['restrictions']) ? lcfirst($a['restrictions']) : null,
-                    $a['blackouts'] ? 'blackout dates ' . self::rangesText($a['blackouts']) : 'no blackout dates',
+                    !empty($a['restrictions']) ? preg_replace_callback('/^(?:Daytime|Exchange|From|Midweek|Night|No|Only|Physical|Semi-private|Skiers|Valid)\b/', fn ($m) => lcfirst($m[0]), rtrim($a['restrictions'], '.')) : null,
+                    $a['blackouts'] ? 'blackout dates ' . self::rangesText($a['blackouts']) : ($a['unstated'] ? null : 'no blackout dates'),
                     !empty($a['reservations']) ? 'reservations required' : null,
                 ]));
-                $parts[] = 'the ' . $p['product']['name'] . ' (' . self::listText($bits, '; ') . ')';
+                $parts[] = 'the ' . $p['product']['name'] . ' (' . implode('; ', $bits) . ')';
             }
         }
         return "For the {$label} season, {$name} is on " . self::listText($parts, ', ') . '. Check the pass websites before you buy; we last checked them on '
-            . Carbon::parse(max(array_map(fn ($e) => $e['pass']['checkedOn'], $entries)))->format('M j, Y') . '.';
+            . Carbon::parse(min(array_map(fn ($e) => $e['pass']['checkedOn'], $entries)))->format('M j, Y') . '.';
     }
 
     /** "a, b and c" (or with another separator: "a; b and c"). */

@@ -72,7 +72,7 @@ class SeasonHistory
     /**
      * The resort's season so far: ['weeks' => weekly(), 'totals' =>
      * [smHours, greatHours, snowIn, hoursLogged], 'since' => 'Y-m-d' (its
-     * first logged hour, local), 'stats' => seasonStats() as stored by
+     * first logged hour, local), 'starts' => when the log begins if it hasn't, 'stats' => seasonStats() as stored by
      * ctms:rollup, 'days' => its rolled-up days (date, smHours, snowIn,
      * hoursLogged) for the calendar].
      */
@@ -109,7 +109,8 @@ class SeasonHistory
                     $calendar[] = ['date' => $date->toDateString(), 'smHours' => (int) ($d->sm_hours ?? 0), 'snowIn' => (float) ($d->snow_in ?? 0), 'hoursLogged' => (int) ($d->hours_logged ?? 0)];
                 }
             }
-            $max = fn ($key) => max([1] + array_column($weeks, $key));
+            // array_merge, not +: on lists that would drop the first week, and its bar would run off the chart.
+            $max = fn ($key) => max(array_merge([1], array_column($weeks, $key)));
             return [
                 'weeks' => array_map(fn ($w) => $w + [
                     'smPct' => round($w['smHours'] / $max('smHours') * 100),
@@ -121,6 +122,8 @@ class SeasonHistory
                     'snowIn' => round(array_sum(array_column($weeks, 'snowIn')), 1),
                     'hoursLogged' => array_sum(array_column($weeks, 'hoursLogged')),
                 ],
+                // When the season's log begins, if that's still to come (the south's, from December).
+                'starts' => ($start = self::seasonStart($now, $south))->gt($now) ? $start->toDateString() : null,
                 'since' => $stats ? Carbon::parse($stats['since'])->setTimezone($timeZone)->toDateString() : ($rows ? $rows[0]['hour']->copy()->setTimezone($timeZone)->toDateString() : self::LOG_STARTED),
                 'stats' => $stats,
                 'days' => $calendar,
@@ -149,7 +152,7 @@ class SeasonHistory
                 ->groupBy('resort_id')
                 ->get()->keyBy('resort_id')->all();
             $logged = $logged(false) + ($south ? $logged(true) : []);
-            $resorts = Resort::isEnabled()->when(!$south, fn ($q) => $q->whereNotIn('state', Hemisphere::southernCodes()))->get()->map(fn (Resort $r) => [
+            $resorts = Resort::isEnabled()->whereNotIn('slug', SnowmakingFacts::naturalSlugs() ?: [''])->when(!$south, fn ($q) => $q->whereNotIn('state', Hemisphere::southernCodes()))->get()->map(fn (Resort $r) => [
                 'name' => $r->name,
                 'state' => $r->state,
                 'url' => $r->url,
@@ -192,8 +195,10 @@ class SeasonHistory
             $south = Hemisphere::allSouthern($state);
             $ids = $state ? SnowBoard::inStates(Resort::query(), $state)->pluck('id')->all() : null;
             $skip = $state ? [] : self::southernIds();
+            // Resorts with no snow guns count among the resorts, never among those that could make snow.
+            $natural = Resort::whereIn('slug', SnowmakingFacts::naturalSlugs() ?: [''])->pluck('id')->map(fn ($id) => (int) $id)->all() ?: [0];
             $days = DB::table(self::DAYS_TABLE)
-                ->selectRaw('date, COUNT(*) AS resorts, SUM(CASE WHEN sm_hours > 0 THEN 1 ELSE 0 END) AS making')
+                ->selectRaw('date, COUNT(*) AS resorts, SUM(CASE WHEN sm_hours > 0 AND resort_id NOT IN (' . implode(',', $natural) . ') THEN 1 ELSE 0 END) AS making')
                 ->when($ids !== null, fn ($q) => $q->whereIn('resort_id', $ids ?: [0]))
                 ->when($skip, fn ($q) => $q->whereNotIn('resort_id', $skip))
                 ->where('hours_logged', '>=', self::INDEX_MIN_HOURS)
@@ -216,6 +221,7 @@ class SeasonHistory
                     ->where('d.date', $latest['date'])->where('r.is_enabled', true)
                     ->when($ids !== null, fn ($q) => $q->whereIn('r.id', $ids ?: [0]))
                     ->when($skip, fn ($q) => $q->whereNotIn('r.id', $skip))
+                    ->whereNotIn('r.id', $natural)
                     ->orderByDesc('d.sm_hours')->orderByDesc('d.great_hours')->orderBy('r.name')
                     ->first(['r.name', 'r.state', 'r.slug', 'd.sm_hours']);
                 $latest['top'] = $top && $top->sm_hours > 0
@@ -246,10 +252,12 @@ class SeasonHistory
 
             $local = $now->copy()->setTimezone('America/New_York');
             // Snowmaking hours or new snow (inches) per resort since a date, most first.
-            $sumSince = function (string $column, string $from, float $min) use ($resorts, $row, $limit) {
+            $natural = SnowmakingFacts::naturalSlugs();
+            $guns = $resorts->reject(fn (Resort $r) => in_array($r->slug, $natural, true));
+            $sumSince = function (string $column, string $from, float $min) use ($resorts, $guns, $row, $limit) {
                 return DB::table(self::DAYS_TABLE)
                     ->selectRaw("resort_id, SUM({$column}) AS total")
-                    ->whereIn('resort_id', $resorts->keys())
+                    ->whereIn('resort_id', ($column === 'sm_hours' ? $guns : $resorts)->keys())
                     ->where('date', '>=', $from)
                     ->groupBy('resort_id')->havingRaw("SUM({$column}) >= " . (float) $min) // a literal: SQLite won't compare a sum with a bound string
                     ->orderByDesc('total')->limit($limit)->get()
@@ -277,12 +285,12 @@ class SeasonHistory
                     fn ($r) => $row($r, $r->season_stats['snowIn'], Carbon::parse($r->season_stats['since'])->toDateString() > self::LOG_STARTED ? $r->season_stats['since'] : null)
                 ),
                 'share' => $top(
-                    $stats->filter(fn ($r) => $r->season_stats['hoursLogged'] >= self::SHARE_MIN_HOURS && $r->season_stats['smHours'] > 0),
+                    $stats->filter(fn ($r) => $guns->has($r->id) && $r->season_stats['hoursLogged'] >= self::SHARE_MIN_HOURS && $r->season_stats['smHours'] > 0),
                     fn ($s) => $s['smShare'], true,
                     fn ($r) => $row($r, $r->season_stats['smShare'], $r->season_stats['smHours'])
                 ),
                 'window' => $top(
-                    $stats->filter(fn ($r) => $r->season_stats['longestWindow']),
+                    $stats->filter(fn ($r) => $guns->has($r->id) && $r->season_stats['longestWindow']),
                     fn ($s) => $s['longestWindow']['hours'], true,
                     fn ($r) => $row($r, $r->season_stats['longestWindow']['hours'], $r->season_stats['longestWindow']['start'])
                 ),

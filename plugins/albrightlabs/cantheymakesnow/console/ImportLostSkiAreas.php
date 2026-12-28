@@ -9,10 +9,11 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas;
 use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Terrain;
+use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
 /**
- * Lost ski areas (R10), monthly: the closed downhill ski areas in the US and
- * Canada from OpenSkiMap (abandoned or disused; the list comes from
+ * Lost ski areas (R10), monthly: the closed downhill ski areas in the US,
+ * Canada, Japan, Australia and New Zealand from OpenSkiMap (abandoned or disused; the list comes from
  * Skimap.org), with any runs and lifts mapped in OpenStreetMap and the short
  * histories in data/lost-histories.json (keyed by OpenSkiMap ID).
  */
@@ -21,7 +22,7 @@ class ImportLostSkiAreas extends Command
     protected $signature = 'ctms:import-lost-ski-areas
         {--skip-terrain : Only the list (not the runs and lifts files)}';
 
-    protected $description = 'Import closed US and Canadian ski areas from OpenSkiMap';
+    protected $description = 'Import closed ski areas in the US, Canada, Japan, Australia and New Zealand from OpenSkiMap';
 
     public function handle()
     {
@@ -48,7 +49,7 @@ class ImportLostSkiAreas extends Command
                 $base = LostSkiAreas::slugFor($a['name']) ?: 'ski-area';
                 $slug = $base;
                 for ($n = 2; in_array($slug, $slugs, true) || (in_array($slug, $existing, true) && array_search($slug, $existing, true) !== $id); $n++) {
-                    $slug = $n === 2 ? $base . '-' . strtolower($a['state']) : "{$base}-{$n}";
+                    $slug = $n === 2 ? $base . '-' . (strlen($a['state']) === 2 && in_array(LostSkiAreas::country($a['state']), ['US', 'CA'], true) ? strtolower($a['state']) : LostSkiAreas::slug($a['state'])) : "{$base}-{$n}";
                 }
             }
             $slugs[] = $slug;
@@ -83,7 +84,7 @@ class ImportLostSkiAreas extends Command
         return 0;
     }
 
-    /** OpenSkiMap's closed downhill ski areas in the US and Canada, by ID. */
+    /** OpenSkiMap's closed downhill ski areas in the five countries, by ID. */
     protected function areas(): array
     {
         $stream = fopen(ResortHub::OPENSKIMAP . 'ski_areas.geojson', 'r', false, stream_context_create(['http' => ['user_agent' => NoaaClient::USER_AGENT, 'timeout' => 120]]));
@@ -91,8 +92,9 @@ class ImportLostSkiAreas extends Command
             throw new \RuntimeException("Couldn't download OpenSkiMap's ski areas");
         }
         $areas = [];
+        $names = LostSkiAreas::names();
         while (($line = fgets($stream)) !== false) {
-            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA)"/', $line)) {
+            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ)"/', $line)) {
                 continue;
             }
             $feature = json_decode(rtrim(trim($line), ','), true);
@@ -101,14 +103,14 @@ class ImportLostSkiAreas extends Command
                 continue;
             }
             $place = $p['places'][0] ?? [];
-            $state = strtoupper((string) last(explode('-', (string) ($place['iso3166_2'] ?? ''))));
+            $state = Resort::codeFromIso((string) ($place['iso3166_2'] ?? ''));
             [$lon, $lat] = $this->centre($feature) ?? [null, null];
             if (!$state || $lat === null) {
                 continue;
             }
             $areas[$p['id']] = [
                 // Skimap.org's list carries notes like "(Not Arctic Valley)"; they aren't part of the name.
-                'name' => trim(preg_replace('/\s*\((not|formerly not|not to be confused)\b[^)]*\)\s*$/i', '', $p['name'])),
+                'name' => $names[$p['id']] ?? LostSkiAreas::readableName(trim(preg_replace('/\s*\((not|formerly not|not to be confused)\b[^)]*\)\s*$/i', '', $p['name']))),
                 'state' => $state,
                 'locality' => $place['localized']['en']['locality'] ?? null,
                 'lat' => round($lat, 6),
@@ -149,7 +151,7 @@ class ImportLostSkiAreas extends Command
                 throw new \RuntimeException("Couldn't download OpenSkiMap's {$file}");
             }
             while (($line = fgets($stream)) !== false) {
-                if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA)"/', $line)) {
+                if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ)"/', $line)) {
                     continue;
                 }
                 $feature = json_decode(rtrim(trim($line), ','), true);

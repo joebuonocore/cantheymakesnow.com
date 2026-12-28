@@ -122,11 +122,12 @@ Route::get('embed.js', function () {
 /**
  * "Best on your pass": a product's resorts by new snow, then snowmaking,
  * with blackout dates in the next week (PassPages::best). The visitor's
- * pass lives in their browser, so the page asks for it here. Cached 10 minutes.
+ * pass lives in their browser, so the page asks for it here: posted, which keeps passes and
+ * starting points out of the server's request logs. Cached 10 minutes.
  */
-Route::get('passes/best.json', function () {
+Route::match(['get', 'post'], 'passes/best.json', function () {
     // One product or a comma list (a visitor's passes, up to Passes::MAX_SAVED).
-    $ids = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts(request()->query('product'));
+    $ids = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts(request()->input('product'));
     $key = $ids;
     sort($key);
     // Every resort on them, ranked, cached once per set of passes; ?lat=&lon=&radius= (a visitor's
@@ -135,19 +136,22 @@ Route::get('passes/best.json', function () {
     if (!$data) {
         return response()->json(['error' => 'not_found'], 404);
     }
-    $lat = request()->query('lat');
-    $lon = request()->query('lon');
+    $lat = request()->input('lat');
+    $lon = request()->input('lon');
     $near = is_numeric($lat) && is_numeric($lon) && abs((float) $lat) <= 90 && abs((float) $lon) <= 180;
-    $radius = (int) request()->query('radius');
+    $radius = (int) request()->input('radius');
     $radius = in_array($radius, \AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner::RADII, true) ? $radius : 0;
     // The window, in hours: 24, 48 (the default), 72 or 168 (the next 7 days).
-    $window = (int) request()->query('window', 48);
+    $window = (int) request()->input('window', 48);
     // Drive time instead of miles: ?unit=h&hours=1..6 (0 or anything else: any distance).
     $minutes = null;
     $hours = 0;
     $driveUnavailable = false;
-    if ($near && request()->query('unit') === 'h') {
-        $hours = in_array((int) request()->query('hours'), \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::HOURS, true) ? (int) request()->query('hours') : 0;
+    if ($near && request()->input('unit') === 'h') {
+        if (!Throttle::attempt('lookup')) {
+            return response()->json(['error' => 'rate_limited'], 429);
+        }
+        $hours = in_array((int) request()->input('hours'), \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::HOURS, true) ? (int) request()->input('hours') : 0;
         $minutes = \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug((float) $lat, (float) $lon);
         // No ZIP or postal area near enough: miles it is.
         $driveUnavailable = $minutes === null;
@@ -184,11 +188,14 @@ Route::post('data/place.json', function () {
 
 // Drive minutes from a visitor's point (rounded) to each resort within 6 hours, by slug
 // (DriveTimes): for sorting saved resorts by drive time. {minutes: null} far from any area.
-Route::get('data/drive.json', function () {
-    $lat = request()->query('lat');
-    $lon = request()->query('lon');
+Route::match(['get', 'post'], 'data/drive.json', function () {
+    $lat = request()->input('lat');
+    $lon = request()->input('lon');
     if (!is_numeric($lat) || !is_numeric($lon) || abs((float) $lat) > 90 || abs((float) $lon) > 180) {
         return response()->json(['error' => 'bad_point'], 422);
+    }
+    if (!Throttle::attempt('lookup')) {
+        return response()->json(['error' => 'rate_limited'], 429);
     }
     $minutes = \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug((float) $lat, (float) $lon);
     return response()->json(['minutes' => $minutes], 200, ['Cache-Control' => 'private, max-age=3600']);

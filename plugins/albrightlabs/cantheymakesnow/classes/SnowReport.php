@@ -32,7 +32,7 @@ class SnowReport
         'geocode_unavailable' => 'Location lookup is temporarily unavailable. Please try again later.',
         'not_found' => "We couldn't find that location. Try a different city and state.",
         'over_limit' => 'Too many lookups right now. Please try again in a moment.',
-        'rate_limited' => "You're checking a lot of places quickly. Please wait a minute and try again.",
+        'rate_limited' => "You're checking a lot of places quickly. Please try again later.",
         'outside_us' => "We forecast the US, Canada, Japan, Australia and New Zealand so far, so we can't check that location yet.",
         'weather_unavailable' => "We couldn't load the weather forecast for that location. Please try again shortly.",
     ];
@@ -130,7 +130,8 @@ class SnowReport
             if (isset($geocode['error'])) {
                 return $geocode;
             }
-            [$lat, $lon] = [$geocode['lat'], $geocode['lon']];
+            // Two decimals (about a mile), as below: the weather services never get the exact address.
+            [$lat, $lon] = [round((float) $geocode['lat'], 2), round((float) $geocode['lon'], 2)];
             $query = ['address' => $address];
             if (in_array($geocode['country'] ?? 'US', self::OPEN_METEO_COUNTRIES, true)) {
                 $source = 'openmeteo';
@@ -141,7 +142,7 @@ class SnowReport
                 return ['error' => 'bad_coords'];
             }
             // Resorts are a fixed, cached set; arbitrary points are where uncached NOAA calls come from.
-            if (!Throttle::attempt('lookup')) {
+            if (!Throttle::lookup()) {
                 return ['error' => 'rate_limited'];
             }
             // Two decimals (about a mile): the forecast already uses that, and the URL shouldn't pinpoint anyone.
@@ -183,7 +184,7 @@ class SnowReport
                     ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'url' => $r->url])
                     ->all(),
                 // The hub: facts and links from OpenSkiMap and Wikidata, and whether there's a terrain map.
-                'profile' => ResortHub::profileFor((array) $resort->ids, (array) $resort->profile, LiftCensus::forResort($resort->id, $resort->slug)),
+                'profile' => ResortHub::profileFor((array) $resort->ids, (array) $resort->profile, LiftCensus::forResort($resort->id, $resort->slug), ResortHub::overrides($resort->slug)),
                 'hasTerrain' => $hasTerrain = Terrain::has($resort->id),
                 // Published snowmaking facts (coverage, acres, guns, water), where the resort publishes them.
                 'snowmakingFacts' => SnowmakingFacts::forSlug($resort->slug),
@@ -192,10 +193,11 @@ class SnowReport
                 // Lifts by year built (Wikipedia lift tables) and the resort's own webcam page.
                 'liftHistory' => LiftHistory::forSlug($resort->slug),
                 'webcams' => WebcamLinks::forSlug($resort->slug),
-                // Published lift hours and night skiing (data/lift-hours.json, data/night-skiing.json).
-                'liftHours' => LiftHours::summary(LiftHours::forSlug($resort->slug)),
-                'nightSkiing' => NightSkiing::summary(NightSkiing::forSlug($resort->slug)),
-                // Japan: the train and bus from Tokyo or Sapporo (data/getting-there.json).
+                // Published lift hours and night skiing (data/lift-hours.json, data/night-skiing.json)
+                // (filled in below, as of today at the resort).
+                'liftHours' => null,
+                'nightSkiing' => null,
+                // The train or bus there, where one runs (data/getting-there.json).
                 'gettingThere' => GettingThere::summary($resort->slug),
                 // Live lift and trail status, where the resort publishes a feed we read (R5).
                 'status' => LiftStatus::forResort($resort->id, $resort->time_zone ?: ($result['timeZone'] ?? 'America/New_York')),
@@ -203,8 +205,8 @@ class SnowReport
                 'passes' => $passes = Passes::forResort($resort->slug),
                 // Product id => a short summary, for the "your pass" line (filled in the browser).
                 'passAccess' => self::passAccess($passes),
-                'passSeason' => PassPages::seasonLabel(Passes::current()),
-                'passChecked' => ($checked = array_map(fn ($e) => $e['pass']['checkedOn'], Passes::forResort($resort->slug))) ? Carbon::parse(max($checked))->format('M j, Y') : null,
+                'passSeason' => Passes::seasonText(Passes::current(), $resort->state),
+                'passChecked' => ($checked = array_map(fn ($e) => $e['pass']['checkedOn'], Passes::forResort($resort->slug))) ? Carbon::parse(min($checked))->format('M j, Y') : null,
                 // The two closest resorts in any state, for "Compare with nearby resorts".
                 'closest' => Resort::isEnabled()->where('id', '!=', $resort->id)->get(['slug', 'lat', 'lon'])
                     ->sortBy(fn ($r) => AreaAlerts::distanceMi((float) $resort->lat, (float) $resort->lon, (float) $r->lat, (float) $r->lon))
@@ -221,8 +223,35 @@ class SnowReport
         // Day by day for the next week (either zone for snowmaking, base for snow and temperatures).
         $long = array_map(fn ($zone) => $zone['seriesLong'] ?? [], $result['zones'] ?? ['here' => $result]);
         $result['daily'] = $this->weather->dailySummary($long, $result['snowHourlyIn'], $result['timeZone'], Carbon::now('UTC'));
+        if ($resort && SnowmakingFacts::natural($resort->slug)) {
+            $result['daily'] = array_map(fn ($d) => ['smHours' => 0] + $d, $result['daily']); // no snow guns
+        }
         $result['snowmakingHoursBy'] = $this->weather->snowmakingHoursWithin($long, Carbon::now('UTC'), [24, 72]);
         if ($resort) {
+            // Open for the season today, there? And what the page says about its lifts and nights, as of that date.
+            $here = Carbon::now($resort->time_zone ?: $result['timeZone']);
+            $season = ['planned' => SeasonStatus::planned($resort->slug), 'feed' => SeasonStatus::feedFacts($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')), 'south' => Hemisphere::southern($resort->state)];
+            $seasonNow = SeasonStatus::on($season + ['now' => $here->toDateString()], $here->copy()->startOfDay());
+            $state = $seasonNow['state'] ?? 'open';
+            $hours = LiftHours::forSlug($resort->slug);
+            $result['resort']['liftHours'] = LiftHours::summary($hours, $here, $state, $resort->state, SeasonStatus::recorded($resort->slug)['opens'] ?? null);
+            // Its lift feed shows it running after all.
+            $feed = $result['resort']['status'] ?? null;
+            if ($feed && empty($feed['stale']) && !empty($feed['today']) && ($feed['liftsOpen'] ?? 0) > 0 && preg_match('/^(Closed|May open)/', (string) ($result['resort']['liftHours']['now'] ?? ''))) {
+                $result['resort']['liftHours']['now'] = null;
+            }
+            $result['resort']['nightSkiing'] = NightSkiing::summary(NightSkiing::forSlug($resort->slug), $here, $state, $hours, $resort->state);
+            if (($result['resort']['liftHours']['now'] ?? null) === 'Closed today' && NightSkiing::closeFor(NightSkiing::forSlug($resort->slug), $hours, $here, $resort->state)) {
+                $result['resort']['liftHours']['now'] = 'Evening only today';
+            }
+            // Put off with no new day: the planned dates beside it would say otherwise.
+            if ($state === 'not-yet' && empty($seasonNow['opens'])) {
+                foreach (['liftHours', 'nightSkiing'] as $key) {
+                    if ($result['resort'][$key]) {
+                        $result['resort'][$key]['season'] = null;
+                    }
+                }
+            }
             // "Should I go?": the next seven ski days (resort pages show three), and today's facts.
             $result['resort']['verdict'] = DayVerdict::build([
                 'timeZone' => $result['timeZone'],
@@ -239,9 +268,12 @@ class SnowReport
                 'baseFt' => $resort->base_elev_ft ? (int) $resort->base_elev_ft : null,
                 'summitFt' => $resort->summit_elev_ft ? (int) $resort->summit_elev_ft : null,
                 'state' => $resort->state,
+                'lat' => (float) $resort->lat,
+                'lon' => (float) $resort->lon,
                 'night' => NightSkiing::forSlug($resort->slug),
                 'liftHours' => LiftHours::forSlug($resort->slug),
-                'season' => ['planned' => SeasonStatus::planned($resort->slug), 'feed' => SeasonStatus::feedFacts($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')), 'south' => Hemisphere::southern($resort->state)],
+                'season' => $season,
+                'natural' => SnowmakingFacts::natural($resort->slug),
                 'windLimit' => $resort->wind_limit_mph ? (int) $resort->wind_limit_mph : null,
                 'trails' => LiftAlerts::trailsLately($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')),
             ]);
@@ -284,22 +316,52 @@ class SnowReport
     }
 
     /**
-     * Find an enabled resort whose name (optionally followed by its state) matches exactly.
+     * Find an enabled resort by its name, optionally followed by its state: "Killington Resort VT",
+     * "Niseko United, Hokkaido", "Thredbo, NSW". Two resorts can share a name (Crystal Mountain is in
+     * Washington and in Michigan), so the state decides; a name we only have elsewhere isn't a match.
      */
     public function matchResortName(string $text): ?Resort
     {
-        $normalized = strtolower(preg_replace('/\s+/', ' ', trim($text)));
-        // "Killington Resort VT", "Killington Resort, VT", "Niseko United, Hokkaido" or "Thredbo, NSW".
-        $prefectures = implode('|', array_map(fn ($n) => preg_quote(strtolower($n), '/'), Resort::PREFECTURE_NAMES + Resort::AU_STATE_NAMES + Resort::NZ_REGION_NAMES + Resort::AU_STATE_LABELS));
-        $name = trim(preg_replace('/,?\s+(?:[a-z]{2}|' . $prefectures . ')$/', '', $normalized));
-
-        return Resort::isEnabled()
-            ->where(function ($q) use ($normalized, $name) {
-                $q->whereRaw('LOWER(name) = ?', [$normalized])->orWhereRaw('LOWER(name) = ?', [$name]);
-            })
-            ->orderByRaw('LOWER(name) = ? DESC', [$normalized])
-            ->first();
+        // Compared without accents, hyphens or apostrophes, and with Mount as Mt and Saint as St.
+        $plain = fn (?string $s) => trim(preg_replace(
+            ['/[\'’]/u', '/[-\s]+/', '/\bmount\b|\bmt\b\.?/', '/\bsaint\b|\bst\b\.?/', '/\bsainte\b|\bste\b\.?/'],
+            ['', ' ', 'mt', 'st', 'ste'],
+            strtolower(\Illuminate\Support\Str::ascii((string) $s))
+        ));
+        $typed = trim($plain($text), ', ');
+        if ($typed === '') {
+            return null;
+        }
+        $one = fn (array $words) => implode('|', array_map(fn ($n) => preg_quote($n, '/'), $words));
+        $labels = array_unique(array_map($plain, array_merge(array_values(Resort::SUBDIVISION_NAMES), array_values(Resort::AU_STATE_LABELS))));
+        $countries = ['us' => 'US', 'usa' => 'US', 'united states' => 'US', 'ca' => 'CA', 'canada' => 'CA', 'jp' => 'JP', 'japan' => 'JP', 'au' => 'AU', 'australia' => 'AU', 'nz' => 'NZ', 'new zealand' => 'NZ'];
+        // The ways to read it: a name; a name and its state (and country); a name and its country.
+        $place = '/^(.+?)(?:\s*,\s*|\s+)([a-z]{2}|' . $one($labels) . ')\.?';
+        // Both readings of "X, CA": the state last ("Northstar California, CA"), or a country after it ("Whistler, BC, CA").
+        $states = [];
+        foreach (['$/', '\s*,?\s+(?:' . $one(array_keys($countries)) . ')$/'] as $end) {
+            if (preg_match($place . $end, $typed, $m)) {
+                $states[] = $m;
+            }
+        }
+        $country = preg_match('/^(.+?)(?:\s*,\s*|\s+)(' . $one(array_keys($countries)) . ')$/', $typed, $c) ? $c : null;
+        $names = array_filter([$typed, ...array_column($states, 1), $country[1] ?? null]);
+        // Two of a name with nothing to tell them apart: the one people look up more.
+        $found = Resort::isEnabled()->orderByDesc('lookups')->orderBy('id')->get(['id', 'name', 'state'])
+            ->filter(fn (Resort $r) => in_array($plain($r->name), $names, true));
+        $named = fn (string $name) => $found->filter(fn (Resort $r) => $plain($r->name) === $name);
+        // As typed first: Mount Baldy Ski Area is in Ontario, Mt. Baldy Ski Area in British Columbia.
+        $match = $found->first(fn (Resort $r) => mb_strtolower($r->name) === mb_strtolower(trim($text))) ?? $named($typed)->first();
+        foreach ($match ? [] : $states as $state) {
+            // Another state than the resort's own (Breckenridge, TX) is a town, for the geocoder.
+            $match = $match ?? $named($state[1])->first(fn (Resort $r) => in_array($state[2], array_map($plain, [$r->state, Resort::stateLabel($r->state), $r->state_name]), true));
+        }
+        if (!$match && $country) {
+            $match = $named($country[1])->first(fn (Resort $r) => Resort::countryOf($r->state) === $countries[$country[2]]);
+        }
+        return $match ? Resort::find($match->id) : null;
     }
+
     public function isValidCoordinate($lat, $lon): bool
     {
         return is_numeric($lat) && is_numeric($lon)
@@ -529,9 +591,9 @@ class SnowReport
             // In Japan and Canada, their own weather agencies' stations (StationReadings).
             'observation' => $gridId ? $this->observation($gridId, $gridX, $gridY, $timeZone, $now)
                 : StationReadings::near($lat, $lon, $forecast['elevationFt'] === null ? null : $forecast['elevationFt'] / 3.28084, $timeZone, $now),
-            'conditions' => $this->weather->conditionsAt($gridProps, $now) + ['night' => $this->isNight($now, $lat, $lon)],
+            'conditions' => $this->weather->conditionsAt($gridProps, $now) + ['night' => $this->isNight($now->copy()->setTimezone($timeZone), $lat, $lon)],
             'snow' => $this->snowForecast($gridProps, $now, $timeZone, $lat, $lon),
-            'outlook' => $gridId ? $this->outlook($gridId, $gridX, $gridY) : $this->weather->parseOutlook(['properties' => ['periods' => $forecast['periods'] ?? []]]),
+            'outlook' => $gridId ? $this->outlook($gridId, $gridX, $gridY) : $this->weather->parseOutlook(['properties' => ['periods' => OpenMeteoForecast::fromToday($forecast['periods'] ?? [], $now->copy()->setTimezone($timeZone)->toDateString())]]),
             'source' => $forecast['source'],
             // Named on the page: NOAA in the US, Open-Meteo elsewhere, or its backup (MET Norway).
             'sourceName' => $forecast['sourceName'] ?? 'NOAA',
@@ -586,9 +648,10 @@ class SnowReport
         return $response['ok'] ? $this->weather->parseOutlook($response['data']) : [];
     }
 
+    /** Whether the sun's down at $at, a time in the place's own time zone. */
     protected function isNight(Carbon $at, float $lat, float $lon): bool
     {
-        $sun = date_sun_info($at->timestamp, $lat, $lon);
+        $sun = ForecastChart::sun($at, $lat, $lon);
         if (!is_int($sun['sunrise']) || !is_int($sun['sunset'])) {
             return $sun['sunrise'] === false;
         }
@@ -716,18 +779,18 @@ class SnowReport
         $hours = $this->weather->snowmakingStats($result['zones'] ?? ['here' => $result])['hours'];
         $parts = [];
         if ($snow !== null) {
-            $parts[] = ($snow >= 0.1 ? Units::snow($snow, 'f') . ' (' . Units::snow($snow, 'c') . ')' : 'no') . ' new snow';
+            $parts[] = (round($snow, 1) >= 0.1 ? Units::snow($snow, 'f') . ' (' . Units::snow($snow, 'c') . ')' : 'no') . ' new snow';
         }
         $none = SnowmakingFacts::forSlug($r['slug'] ?? null)['none'] ?? false;
-        $parts[] = $none ? 'no snowmaking here (natural snow only)' : ($hours ? "{$hours} hours of snowmaking weather" : 'too warm to make snow');
-        return "{$r['name']}, " . Resort::stateLabel($r['state']) . " snow report, forecast and conditions: base and summit temperatures, snowmaking hours, new snow and a 7-day outlook, live from {$src}. "
+        $parts[] = $none ? 'no snowmaking here (natural snow only)' : ($hours ? "{$hours} " . ($hours === 1 ? 'hour' : 'hours') . ' of snowmaking weather' : 'too warm to make snow');
+        return "{$r['name']}, " . Resort::stateLabel($r['state']) . " snow report, forecast and conditions: " . (count($result['zones'] ?? []) > 1 ? 'base and summit ' : '') . "temperatures, snowmaking hours, new snow and a 7-day outlook, live from {$src}. "
             . 'Next 48 hours: ' . implode(', ', $parts) . '.';
     }
 
     /**
      * Each product covering a resort, for the "your pass" line: product id =>
      * ['name', 'days', 'blackouts' (dates still to come, "Dec 26–30, Jan
-     * 16–17"), 'hadBlackouts', 'notes'].
+     * 16–17"), 'hadBlackouts', 'unstated', 'notes'].
      */
     public static function passAccess(array $passes): array
     {
@@ -739,9 +802,15 @@ class SnowReport
                     'name' => $p['product']['name'],
                     'days' => $a['daysLabel'],
                     'blackouts' => implode(', ', array_column($a['upcoming'], 'label')),
-                    // Blackout ranges still to come, for marking days in "Should I go?".
-                    'ranges' => array_values(array_filter($a['blackouts'] ?? [], fn ($r) => $r[1] >= Passes::today())),
+                    // Blackout ranges still to come, for marking days in "Should I go?", and the weekdays
+                    // a midweek pass leaves out (marked with a third value: not valid, rather than blacked
+                    // out), as far ahead as the forecast goes.
+                    'ranges' => array_merge(
+                        array_values(array_filter($a['blackouts'] ?? [], fn ($r) => $r[1] >= Passes::today())),
+                        array_map(fn ($d) => [$d, $d, 1], Passes::offDates($a, Passes::today(), Carbon::parse(Passes::today())->addDays(21)->toDateString()))
+                    ),
                     'hadBlackouts' => $a['hadBlackouts'],
+                    'unstated' => $a['unstated'],
                     'notes' => implode(' ', array_filter([$a['restrictions'] ?? null, !empty($a['reservations']) ? 'Reservations needed.' : null])),
                     // The season strip for the line (site.js draws it).
                     'strip' => $a['blackouts'] && ($season = Passes::current()) ? Passes::strip($a['blackouts'], $season, Passes::today()) : null,
@@ -785,7 +854,7 @@ class SnowReport
         $faq = [[
             'q' => "Can {$name} make snow right now?",
             'a' => $noSnowmaking
-                ? "No. {$name} has no snowmaking; it relies on natural snow. {$asOf}, it " . ($answer['snow'] ? 'is cold enough that snow guns could run there' : 'is too warm for snow guns there anyway') . ": {$readings}."
+                ? "No. {$name} has no snowmaking; it relies on natural snow. {$asOf}, it " . ($answer['snow'] ? 'is cold enough for snow guns ' . self::whereText(array_map(fn ($k) => $k === 'here' ? 'base' : $k, $answer['where'])) : 'is too warm for snow guns there anyway') . ": {$readings}."
                 : ($answer['snow']
                 ? "Yes. {$asOf}, it's cold enough to make snow " . self::whereText(array_map(fn ($k) => $k === 'here' ? 'base' : $k, $answer['where'])) . ": {$readings}. Snow guns can run below {$threshold} wet-bulb."
                 : "No. {$asOf}, it's too warm to make snow: {$readings}. Snow guns need a wet-bulb temperature below {$threshold}."),
@@ -793,14 +862,18 @@ class SnowReport
 
         $stats = $this->weather->snowmakingStats($zones);
         $window = $zones[$answer['zone']]['windows']['text'] ?? null;
-        $faq[] = [
+        $next = [
             'q' => "When can {$name} make snow next?",
             'a' => ($stats['hours']
-                ? "{$src}'s hourly forecast has {$stats['hours']} hours of snowmaking weather at {$name} in the next 48 hours"
-                    . ($stats['greatHours'] ? ", including {$stats['greatHours']} great hours with a wet-bulb below " . $temp(-4.0) : '') . '. '
+                ? "{$src}'s hourly forecast has {$stats['hours']} " . ($stats['hours'] === 1 ? 'hour' : 'hours') . " of snowmaking weather at {$name} in the next 48 hours"
+                    . ($stats['greatHours'] ? ($stats['greatHours'] === $stats['hours'] ? ($stats['hours'] === 1 ? ', a great one,' : ', all of them great,') : ", including {$stats['greatHours']} great " . ($stats['greatHours'] === 1 ? 'hour' : 'hours')) . ' with a wet-bulb below ' . $temp(-4.0) : '') . '. '
                 : "{$src}'s hourly forecast has no snowmaking weather at {$name} in the next 48 hours. ")
                 . ($stats['hours'] && $window ? $window . ' ' : '') . "({$asOf}.)",
         ];
+        // Not a question for a resort with no snow guns.
+        if (!$noSnowmaking) {
+            $faq[] = $next;
+        }
 
         $totals = $result['snow']['totals'] ?? null;
         if ($totals) {
@@ -813,7 +886,7 @@ class SnowReport
             }
             $faq[] = [
                 'q' => "How much new snow is {$name} getting?",
-                'a' => (max(array_map('floatval', $totals)) >= 0.1
+                'a' => (round(max(array_map('floatval', $totals)), 1) >= 0.1
                     ? "{$src} forecasts " . implode(', ', $parts) . " at {$name}'s base."
                         . ($storm && $storm['totalIn'] >= 1 ? ' The biggest storm brings ' . $snowText((float) $storm['totalIn']) . ", starting {$storm['startLabel']}." : '')
                     : "{$src} forecasts no measurable new snow at {$name} in the next 72 hours.")
@@ -824,8 +897,10 @@ class SnowReport
         if (!empty($result['resort']['slug']) && ($facts = SnowmakingFacts::sentence($result['resort']['slug'], $name))) {
             $faq[] = ['q' => "Does {$name} have snowmaking?", 'a' => $facts];
         }
-        if (!empty($result['resort']['slug']) && ($passes = Passes::sentence($result['resort']['slug'], $name, $now))) {
-            $faq[] = ['q' => "Is {$name} on the Epic, Ikon, Indy or Mountain Collective pass?", 'a' => $passes];
+        if (!empty($result['resort']['slug']) && ($passes = Passes::sentence($result['resort']['slug'], $name, $now, $result['resort']['state'] ?? null))) {
+            // In the US and Canada, the question people search for, unless it's only on a regional pass.
+            $on = array_column(array_column(Passes::forResort($result['resort']['slug'], $now), 'pass'), 'id');
+            $faq[] = ['q' => in_array($result['resort']['country'] ?? 'US', ['US', 'CA'], true) && (!$on || array_intersect($on, Passes::ORDER)) ? "Is {$name} on the Epic, Ikon, Indy or Mountain Collective pass?" : "Which season passes include {$name}?", 'a' => $passes];
         }
         return $faq;
     }
@@ -882,7 +957,7 @@ class SnowReport
                     'key' => $apiKey,
                 ]);
         } catch (\Throwable $e) {
-            Log::warning('Geocode network error', ['address' => substr(sha1($address), 0, 10), 'error' => $e->getMessage()]);
+            Log::warning('Geocode network error', ['address' => substr(sha1($address), 0, 10), 'error' => get_class($e)]); // its message holds the address and our key
             return ['error' => 'geocode_unreachable'];
         }
 

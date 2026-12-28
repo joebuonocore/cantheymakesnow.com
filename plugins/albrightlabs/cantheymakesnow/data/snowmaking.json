@@ -129,6 +129,12 @@
                 "https://vermontbiz.com/news/2023/november/22/cold-keeps-snowmaking-brisk-vails-northeast-ski-resorts"
             ]
         },
+        "badger-pass": {
+            "none": true,
+            "sources": [
+                "https://www.nps.gov/places/000/badger-pass-ski-area.htm"
+            ]
+        },
         "bear-creek-mountain-resort": {
             "coveragePct": 100,
             "coverageOf": "terrain",
@@ -215,6 +221,14 @@
                 "https://en.wikipedia.org/wiki/Big_Sky_Resort"
             ]
         },
+        "biwako-valley": {
+            "guns": 58,
+            "note": "14 snow guns added for 2025-26, with fully automated operation",
+            "asOf": "2025-12",
+            "sources": [
+                "https://resemom.jp/release/prtimes/20251219/166667.html"
+            ]
+        },
         "black-mountain": {
             "coveragePct": 98,
             "coverageOf": "terrain",
@@ -229,6 +243,19 @@
             "sources": [
                 "https://en.wikipedia.org/wiki/Black_Mountain_of_Maine",
                 "https://www.skiblackmountain.org/snowmaking-expansion"
+            ]
+        },
+        "blacktail-mountain": {
+            "none": true,
+            "sources": [
+                "https://flatheadbeacon.com/2022/12/08/a-family-legacy-at-blacktail-mountain-ski-area/"
+            ]
+        },
+        "blanche-takayama": {
+            "note": "Makes its own snow, which it calls Solid Snow, with modern snow guns",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.blanche-ski.com/"
             ]
         },
         "blue-mountain-ontario": {
@@ -435,6 +462,13 @@
                 "https://cannonmt.com/mountain/mountain-stats"
             ]
         },
+        "canyon-ski-resort": {
+            "coveragePct": 95,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://canyonski.ca/"
+            ]
+        },
         "cascade-mountain": {
             "coveragePct": 100,
             "coverageOf": "trails",
@@ -467,6 +501,13 @@
                 "https://catamountski.com/the-resort/catamount-resort/about-catamount-resort"
             ]
         },
+        "chikusa-kogen": {
+            "note": "Snow guns cover courses that stay open all season, including the Dynamic course",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.chikusakogen.com/gelande/"
+            ]
+        },
         "china-peak": {
             "coveragePct": 40,
             "coverageOf": "terrain",
@@ -476,6 +517,13 @@
             "sources": [
                 "https://en.wikipedia.org/wiki/China_Peak",
                 "https://abc30.com/post/massive-new-snowmaking-system-lengthens-season-at-china-peak/5718873/"
+            ]
+        },
+        "chuo-do-ina": {
+            "note": "Relies on snowmaking to open; the 2026-27 opening was postponed because warm weather held it back",
+            "asOf": "2026-12",
+            "sources": [
+                "https://inaski.com/2024/news"
             ]
         },
         "coffee-mill-ski-area": {
@@ -557,7 +605,7 @@
             "acres": 67,
             "skiableAcres": 600,
             "guns": 84,
-            "water": "Mountain reservoir (25 million litres) filled from an intake pump house",
+            "water": "Mountain reservoir (25 million liters) filled from an intake pump house",
             "note": "System built for 2010 Olympic snowboard and freestyle events",
             "asOf": "2023",
             "sources": [
@@ -616,6 +664,12 @@
                 "https://www.coloradoski.com/resorts/echo-mountain/"
             ]
         },
+        "edelweiss": {
+            "note": "The resort uses snow guns",
+            "sources": [
+                "https://edelsnow.com/"
+            ]
+        },
         "eldora-mountain": {
             "acres": 612,
             "skiableAcres": 680,
@@ -662,6 +716,20 @@
             "sources": [
                 "https://skifernie.com/?p=7904",
                 "https://www.snowseekers.ca/britishcolumbia/fernie/stats"
+            ]
+        },
+        "fujimi-kogen": {
+            "note": "Both slopes described on the course page have snow guns",
+            "asOf": "2026-12",
+            "sources": [
+                "https://fujimikogen-ski.jp/skislope.html"
+            ]
+        },
+        "fujiten-snow-resort": {
+            "note": "Makes snow before opening; early-season snow is mostly machine-made",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.fujiten.net/news/20261205observation/"
             ]
         },
         "giants-ridge": {
@@ -714,6 +782,14 @@
                 "https://www.skigranitepeak.com/discover/our-history"
             ]
         },
+        "gransnow-okuibuki": {
+            "note": "55 snowmaking machines, including 8 that can make snow regardless of temperature; 10 new snow guns on the Paradise slope for 2026-27",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.okuibuki.co.jp/news/article1228/"
+            ],
+            "guns": 55
+        },
         "greek-peak": {
             "coveragePct": 95,
             "water": "Pond fed by a creek",
@@ -749,6 +825,13 @@
                 "https://www.haveagood-holiday.com/en/articles/hakuba-village-five-ski-resorts-2026-27-winter-opening"
             ]
         },
+        "hakuba-happo-one": {
+            "note": "The resort says it has invested in snow guns against low-snow seasons",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.happo-one.jp/news/36257/"
+            ]
+        },
         "hatley-pointe": {
             "coveragePct": 100,
             "note": "Snowmaking first used here in 1976",
@@ -775,11 +858,31 @@
                 "https://en.wikipedia.org/wiki/Hidden_Valley_Ski_Area"
             ]
         },
+        "hidden-valley-alberta": {
+            "coveragePct": 95,
+            "coverageOf": "trails",
+            "sources": [
+                "https://www.snowseekers.ca/story/then-and-now-hidden-valley"
+            ]
+        },
+        "hidden-valley-highlands": {
+            "coveragePct": 90,
+            "coverageOf": "trails",
+            "sources": [
+                "https://skihiddenvalley.ca/explore/discover-our-past/"
+            ]
+        },
         "hilltop-ski-area": {
             "coveragePct": 100,
             "coverageOf": "trails",
             "sources": [
                 "https://www.hilltopskiarea.org/the-mountain"
+            ]
+        },
+        "holiday-mountain": {
+            "coveragePct": 100,
+            "sources": [
+                "https://skiholidaymtn.com/about-us-history/"
             ]
         },
         "holiday-valley": {
@@ -873,6 +976,13 @@
                 "https://www.jacksonhole.com/mountain-stats"
             ]
         },
+        "jam-fukui-katsuyama-mountain-resort": {
+            "note": "The resort's snow report lists machine-made snow",
+            "asOf": "2026-12",
+            "sources": [
+                "https://jamresort.jp/"
+            ]
+        },
         "jay-peak-resort": {
             "coveragePct": 80,
             "sources": [
@@ -885,6 +995,13 @@
             "asOf": "2016",
             "sources": [
                 "https://www.firsttracksonline.com/?p=34825"
+            ]
+        },
+        "katashina-kogen": {
+            "note": "The resort uses machine-made snow",
+            "asOf": "2026-12",
+            "sources": [
+                "https://katashinakogen.co.jp/"
             ]
         },
         "kelly-canyon": {
@@ -941,6 +1058,34 @@
                 "https://news.vailresorts.com/Kirkwood-Mountain-Resort-2024-25-Winter-Tip-Sheet"
             ]
         },
+        "kisofukushima": {
+            "note": "Has snow guns, with more added on the Secret A course in 2023",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.kisofukushima-ski.com/event-news/"
+            ]
+        },
+        "kotobiki-forest-park": {
+            "note": "Has both snow guns and a machine that makes snow regardless of temperature",
+            "asOf": "2026-12",
+            "sources": [
+                "https://ski.kotobiki.co.jp/"
+            ]
+        },
+        "kuju-forest-park-snow-resort": {
+            "note": "Runs on machine-made snow from more than 50 snow guns and three Ice Crusher systems",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.kujyuski.co.jp/about/appeal1"
+            ]
+        },
+        "kuma-skiland": {
+            "note": "The resort says it has the largest snowmaking machines in Shikoku",
+            "asOf": "2026-12",
+            "sources": [
+                "http://kumax.co.jp/"
+            ]
+        },
         "lake-louise-ski-resort": {
             "water": "Pipestone River and Corral Creek",
             "note": "New snowmaking system added at Richardson's Ridge for 2026-27",
@@ -968,6 +1113,13 @@
                 "https://www.skirelais.com/hiver/pistes-conditions-de-neige/"
             ]
         },
+        "le-valinouet": {
+            "none": true,
+            "sources": [
+                "https://valinouet.qc.ca/activites/ski-snow/",
+                "https://fr.wikipedia.org/wiki/Le_Valinou%C3%ABt"
+            ]
+        },
         "lee-canyon": {
             "coveragePct": 35,
             "sources": [
@@ -978,12 +1130,6 @@
             "coveragePct": 100,
             "sources": [
                 "https://www.libertymountainresort.com/the-mountain/about-the-mountain/mountain-info.aspx"
-            ]
-        },
-        "little-ski-hill": {
-            "none": true,
-            "sources": [
-                "https://en.wikipedia.org/wiki/Little_Ski_Hill"
             ]
         },
         "lookout-pass": {
@@ -1098,6 +1244,34 @@
                 "https://en.wikipedia.org/wiki/McIntyre_Ski_Area"
             ]
         },
+        "meany-lodge": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Meany_Lodge"
+            ]
+        },
+        "megahira": {
+            "note": "20 snowmaking machines and snow guns",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.megahira.co.jp/"
+            ],
+            "guns": 20
+        },
+        "meiho-snow-resort": {
+            "note": "Snow guns run on the courses, including during opening hours",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.meihoski.co.jp/"
+            ]
+        },
+        "mineyama-kogen-resort-white-peak": {
+            "note": "The resort's snow report lists machine-made snow",
+            "asOf": "2026-12",
+            "sources": [
+                "https://mineyama-kogen-resort.com/"
+            ]
+        },
         "mission-ridge": {
             "acres": 75,
             "guns": 20,
@@ -1112,6 +1286,13 @@
             "coveragePct": 100,
             "sources": [
                 "https://en.wikipedia.org/wiki/Mission_Ridge_Winter_Park"
+            ]
+        },
+        "miyagi-zao-shiroishi": {
+            "note": "Snow guns are used to build the slopes when natural snow is short",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.nposki.com/"
             ]
         },
         "mohawk-mountain": {
@@ -1138,6 +1319,15 @@
                 "https://skimontblanc.com/info-montagne/"
             ]
         },
+        "mont-cascades": {
+            "coveragePct": 75,
+            "coverageOf": "terrain",
+            "guns": 64,
+            "note": "60 HKD snow guns and 4 fan guns",
+            "sources": [
+                "https://montcascades.ca/fr/ski/la-montagne/snow-making/"
+            ]
+        },
         "mont-garceau": {
             "coveragePct": 63,
             "coverageOf": "terrain",
@@ -1152,6 +1342,14 @@
             "sources": [
                 "https://www.montgleason.ca/montagne/montagne/carte-pistes-fiche-technique/",
                 "https://www.montgleason.ca/propos/histoire/"
+            ]
+        },
+        "mont-grand-fonds": {
+            "coveragePct": 40,
+            "coverageOf": "terrain",
+            "acres": 60,
+            "sources": [
+                "https://montgrandfonds.com/fr/ski-alpin"
             ]
         },
         "mont-orford": {
@@ -1171,12 +1369,26 @@
                 "https://montrigaud.com/developpement-durable/"
             ]
         },
+        "mont-ripley": {
+            "water": "The Portage Canal",
+            "sources": [
+                "https://www.mininggazette.com/news/local-news/2024/01/mont-ripley-reopens-after-warm-weather-closure"
+            ]
+        },
         "mont-sainte-anne": {
             "coveragePct": 80,
             "coverageOf": "terrain",
             "acres": 340,
             "sources": [
                 "https://mont-sainte-anne.com/en/mont-sainte-anne-mountain-statistics/"
+            ]
+        },
+        "mont-ste-marie": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "guns": 200,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Mont_Ste._Marie"
             ]
         },
         "mont-tremblant": {
@@ -1194,6 +1406,12 @@
             "water": "A snowmaking reservoir topped up by rain",
             "sources": [
                 "https://www.montagemountainresorts.com/trails/"
+            ]
+        },
+        "mount-dufour": {
+            "coveragePct": 100,
+            "sources": [
+                "https://www.mountdufour.com/index.php/the-mountain/about-us"
             ]
         },
         "mount-kato": {
@@ -1216,6 +1434,14 @@
             "coveragePct": 100,
             "sources": [
                 "https://mtpeter.com/mountain-info/"
+            ]
+        },
+        "mount-pleasant-of-edinboro": {
+            "guns": 35,
+            "water": "A summit reservoir of nearly 3 million gallons, built in 2017, and a pond at the base",
+            "sources": [
+                "https://snowbrains.com/mount-pleasant-of-edinboro-pa-reaches-new-milestone-in-midst-of-multi-year-snowmaking-expansion/",
+                "https://www.erienewsnow.com/story/48492151/familyowned-mount-pleasant-of-edinboro-is-a-winter-playground-community-gems"
             ]
         },
         "mount-snow": {
@@ -1291,7 +1517,6 @@
         },
         "mt-baker": {
             "none": true,
-            "note": "it's the only ski area in the Washington Cascades without snowmaking",
             "asOf": "2017",
             "sources": [
                 "https://www.hcn.org/articles/recreation-ski-resorts-prepare-for-warmer-northwest-winters/"
@@ -1361,6 +1586,13 @@
                 "https://www.nzski.com/media/6802/2026-winter-media-kit-mt-hutt.pdf"
             ]
         },
+        "mt-lemmon-ski-valley": {
+            "none": true,
+            "sources": [
+                "https://www.kold.com/2026/12/03/mount-lemmon-gets-first-snow-season/",
+                "https://www.kold.com/2024/11/05/despite-early-snow-mount-lemmon-ski-valley-may-not-open-until-christmas/"
+            ]
+        },
         "mt-norquay": {
             "coveragePct": 85,
             "coverageOf": "terrain",
@@ -1399,6 +1631,13 @@
             "coveragePct": 100,
             "sources": [
                 "https://skinashoba.com/trail-map/"
+            ]
+        },
+        "nekoma-mountain": {
+            "note": "The resort's snow updates note that some runs include machine-made snow",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.nekoma.co.jp/"
             ]
         },
         "northstar-california": {
@@ -1442,6 +1681,13 @@
             "sources": [
                 "https://www.okemo.com/the-mountain/about-the-mountain/mountain-info.aspx",
                 "https://en.wikipedia.org/wiki/Okemo_Mountain"
+            ]
+        },
+        "okutone-snow-park": {
+            "note": "The resort says it has added many new French-made snow guns",
+            "asOf": "2026-12",
+            "sources": [
+                "https://okutone.jp/"
             ]
         },
         "owls-head": {
@@ -1587,6 +1833,13 @@
                 "https://www.coloradoski.com/resorts/purgatory-resort/"
             ]
         },
+        "quechee-ski-hill": {
+            "acres": 100,
+            "skiableAcres": 100,
+            "sources": [
+                "https://quecheeclub.com/ski-conditions-weather-station"
+            ]
+        },
         "ragged-mountain": {
             "coveragePct": 85,
             "coverageOf": "trails",
@@ -1622,6 +1875,14 @@
                 "https://www.skiroundtop.com/the-mountain/about-the-mountain/mountain-info.aspx"
             ]
         },
+        "royal-mountain": {
+            "coveragePct": 100,
+            "guns": 40,
+            "sources": [
+                "https://www.royalmountain.com/trail-map/stats",
+                "https://www.royalmountain.com/"
+            ]
+        },
         "saddleback-maine": {
             "coveragePct": 85,
             "coverageOf": "trails",
@@ -1630,6 +1891,13 @@
             "sources": [
                 "https://www.saddlebackmaine.com/wp-content/uploads/2023/12/Saddleback-MediaKit-2023.pdf",
                 "https://www.saddlebackmaine.com/the-stats/"
+            ]
+        },
+        "sandia-peak": {
+            "acres": 30,
+            "skiableAcres": 300,
+            "sources": [
+                "https://sandia.ski/mountain-stats/"
             ]
         },
         "sapphire-valley": {
@@ -1695,6 +1963,20 @@
             "coveragePct": 99,
             "sources": [
                 "https://en.wikipedia.org/wiki/Pleasant_Mountain_Ski_Area"
+            ]
+        },
+        "shiga-kogen": {
+            "note": "Automated snow guns at the Yakebitaiyama area of Shiga Kogen, with the equipped area expanded for 2024-25",
+            "asOf": "2026-12",
+            "sources": [
+                "https://sp.jorudan.co.jp/ski/news/jrd_241121_2/"
+            ]
+        },
+        "shirakabako-royalhill": {
+            "note": "Added 21 snow guns in 2016-17 and another later; most of the slopes can open from the first day",
+            "asOf": "2026-12",
+            "sources": [
+                "https://royalhill.co.jp/"
             ]
         },
         "showdown-montana": {
@@ -1763,6 +2045,13 @@
                 "https://skibutternut.com/the-mountain/trails-conditions/the-art-of-great-snow"
             ]
         },
+        "ski-chantecler": {
+            "coveragePct": 85,
+            "coverageOf": "terrain",
+            "sources": [
+                "https://en.wikipedia.org/wiki/Ski_Chantecler"
+            ]
+        },
         "ski-cooper": {
             "none": true,
             "sources": [
@@ -1780,7 +2069,7 @@
             "coveragePct": 100,
             "coverageOf": "trails",
             "guns": 61,
-            "water": "Retention pond, plus water from the neighbouring DJL quarry",
+            "water": "Retention pond, plus water from the neighboring DJL quarry",
             "note": "39 mobile guns and 22 tower guns",
             "sources": [
                 "https://skisaintbruno.ca/la-montagne/",
@@ -1863,6 +2152,12 @@
                 "https://www.skiutah.com/resorts/snowbasin"
             ]
         },
+        "snowhaven": {
+            "none": true,
+            "sources": [
+                "https://en.wikipedia.org/wiki/Snowhaven"
+            ]
+        },
         "snowmass": {
             "acres": 312,
             "skiableAcres": 3342,
@@ -1891,6 +2186,12 @@
                 "https://www.wyomingpublicmedia.org/open-spaces/2023-12-22/small-ski-resorts-struggle-to-open-in-the-early-season-with-a-lack-of-snow-whats-their-future"
             ]
         },
+        "soda-springs": {
+            "water": "Recycled water, through a partnership with the local public utility district",
+            "sources": [
+                "https://snowbrains.com/still-thinking-about-soda-springs-mountain-resort-ca/"
+            ]
+        },
         "soldier-mountain": {
             "guns": 30,
             "asOf": "2023",
@@ -1909,6 +2210,13 @@
             "note": "Dedicated snow guns also serve the Lower Nordic Center",
             "sources": [
                 "https://spiritmt.com/winter/snow-report/"
+            ]
+        },
+        "spring-valley-sendai-izumi": {
+            "note": "Newer snow guns line the main Clipper A course",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.springvalley.co.jp/"
             ]
         },
         "steamboat": {
@@ -1941,6 +2249,13 @@
             "sources": [
                 "https://blog.stratton.com/2020/02/the-science-of-snowmaking/",
                 "https://blog.stratton.com/2021/11/snowmaking-questions-youve-always-wanted-to-know/"
+            ]
+        },
+        "sugadaira-kogen-pine-beak": {
+            "note": "Uses many snow guns to prepare its courses",
+            "asOf": "2026-12",
+            "sources": [
+                "https://pinebeak.jp/info-2/"
             ]
         },
         "sugar-bowl": {
@@ -2054,6 +2369,14 @@
                 "https://swain.com/mountain/"
             ]
         },
+        "table-mountain": {
+            "coveragePct": 99,
+            "guns": 48,
+            "sources": [
+                "https://www.tablemountain.ca/find-us/",
+                "https://saskatoon.ctvnews.ca/sask-table-mountain-opens-for-the-season-1.7146560"
+            ]
+        },
         "tamarack-resort": {
             "acres": 306,
             "skiableAcres": 1610,
@@ -2150,6 +2473,12 @@
                 "https://glenarborsun.com/chasing-snow-northern-michigan-ski-resorts-adapt-to-a-warmer-world/"
             ]
         },
+        "troll-ski-resort": {
+            "none": true,
+            "sources": [
+                "https://www.snowseekers.ca/story/then-and-now-troll-ski-resort"
+            ]
+        },
         "trollhaugen": {
             "coveragePct": 100,
             "coverageOf": "terrain",
@@ -2185,6 +2514,13 @@
                 "https://www.wisbusiness.com/2013/wisconsins-weather-makes-snowmaking-crucial-to-tyrol-basins-success/"
             ]
         },
+        "utopia-saioto": {
+            "note": "The snow report lists a mix of machine-made and natural snow",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.saioto.co.jp/"
+            ]
+        },
         "vail": {
             "acres": 620,
             "skiableAcres": 5317,
@@ -2211,10 +2547,30 @@
                 "https://fr.wikipedia.org/wiki/Val_Saint-C%C3%B4me"
             ]
         },
+        "victor-constant-ski-area": {
+            "coveragePct": 100,
+            "sources": [
+                "https://westpoint.armymwr.com/application/files/9316/7025/7190/VCSA_Brochure_2022_2023.pdf"
+            ]
+        },
         "wachusett-mountain": {
             "coveragePct": 100,
             "sources": [
                 "https://en.wikipedia.org/wiki/Wachusett_Mountain_(ski_area)"
+            ]
+        },
+        "wakasugi-kogen-oya": {
+            "note": "Snowmaking machines are run before the season opens",
+            "asOf": "2026-12",
+            "sources": [
+                "https://ooyaski.com/"
+            ]
+        },
+        "washigatake": {
+            "note": "Ice Crusher snowmaking machines let it open in late November",
+            "asOf": "2026-12",
+            "sources": [
+                "https://ski.washigatake.jp/column/artificial-snow/"
             ]
         },
         "waterville-valley": {
@@ -2246,6 +2602,19 @@
             "coverageOf": "terrain",
             "sources": [
                 "https://en.wikipedia.org/wiki/Whaleback_(ski_area)"
+            ]
+        },
+        "whispering-pines": {
+            "none": true,
+            "sources": [
+                "https://www.snowseekers.ca/destination/whispering-pines-ski-hill"
+            ]
+        },
+        "white-hills": {
+            "acres": 28,
+            "skiableAcres": 55,
+            "sources": [
+                "https://www.whitehillsresort.com/maps-and-stats"
             ]
         },
         "whiteface-mountain": {
@@ -2342,6 +2711,27 @@
             "coveragePct": 90,
             "sources": [
                 "https://en.wikipedia.org/wiki/Wisp_Ski_Resort"
+            ]
+        },
+        "yabuhara-kogen-snow-resort": {
+            "note": "Snow guns are used to open courses",
+            "asOf": "2026-12",
+            "sources": [
+                "https://www.yabuhara-kogen.jp/"
+            ]
+        },
+        "yawata-highland-191-resort": {
+            "note": "The daily course report lists the G course as machine-made snow",
+            "asOf": "2026-12",
+            "sources": [
+                "https://yawata191.com/"
+            ]
+        },
+        "zao-sarukura": {
+            "note": "Snow guns are used to build up the slopes at the start of the season",
+            "asOf": "2026-12",
+            "sources": [
+                "http://www.zao-sarukura.co.jp/"
             ]
         }
     }

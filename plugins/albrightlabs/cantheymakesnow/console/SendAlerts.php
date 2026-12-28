@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AlertRules;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaAlerts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftAlerts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\NoaaClient;
@@ -157,7 +158,9 @@ class SendAlerts extends Command
         }
         $stats['subscriptions'] += $areas->count();
 
-        $resorts = Resort::isEnabled()->whereNotNull('last_storm_in')->get()->map(fn (Resort $r) => [
+        // Open for the season: a storm at a closed hill isn't a powder day.
+        $resorts = Resort::isEnabled()->whereNotNull('last_storm_in')->get()
+            ->reject(fn (Resort $r) => \AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict::seasonClosed(is_array($r->last_verdict) ? $r->last_verdict : null))->values()->map(fn (Resort $r) => [
             'slug' => $r->slug,
             'name' => $r->name,
             'state' => $r->state,
@@ -215,7 +218,7 @@ class SendAlerts extends Command
     {
         $hit = [];
 
-        if ($sub->snowmaking) {
+        if ($sub->snowmaking && !SnowmakingFacts::natural($sub->resort->slug ?? null)) {
             // Base and summit each get a say; the earliest qualifying window wins.
             $zones = $result['zones'] ?? ['here' => $result];
             foreach ($zones as $key => $zone) {
@@ -314,9 +317,10 @@ class SendAlerts extends Command
             ];
         }
 
+        $places = array_values(array_unique(array_map(fn ($h) => isset($h['area']) ? $h['subscription']->area_label : $h['resort']->name, $hits)));
         $subject = count($subjects) <= 2
             ? implode(' · ', $subjects)
-            : 'Snow alerts for ' . implode(', ', array_slice(array_unique(array_map(fn ($h) => isset($h['area']) ? $h['subscription']->area_label : $h['resort']->name, $hits)), 0, 2)) . ' and more';
+            : 'Snow alerts for ' . implode(count($places) > 2 ? ', ' : ' and ', array_slice($places, 0, 2)) . (count($places) > 2 ? ' and more' : '');
 
         return ['subject' => $subject, 'items' => $items];
     }
@@ -338,7 +342,7 @@ class SendAlerts extends Command
             $day = $storm['start']->copy()->setTimezone($resort['timeZone'])->toDateString();
             foreach ((array) ($hit['access'][$resort['slug'] ?? '']['blackouts'] ?? []) as [$from, $to]) {
                 if ($day >= $from && $day <= $to) {
-                    $line .= ' Blacked out on your pass that day.';
+                    $line .= in_array($day, $hit['access'][$resort['slug'] ?? '']['notValid'] ?? [], true) ? ' Not valid on your pass that day.' : ' Blacked out on your pass that day.';
                     break;
                 }
             }
@@ -352,7 +356,7 @@ class SendAlerts extends Command
             : "\u{2744} Powder near {$sub->area_label}: {$amount} at {$top['resort']['name']}";
 
         return [[
-            'resort' => "Within {$sub->area_radius_mi} miles of {$sub->area_label}" . ($sub->passNames() ? " on your {$sub->passNames()}" : ''),
+            'resort' => 'Within ' . Subscription::radius((int) $sub->area_radius_mi, $u) . " of {$sub->area_label}" . ($sub->passNames() ? " on your {$sub->passNames()}" : ''),
             'lines' => $lines,
             'url' => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::tag(url('snow-forecast'), 'alert'),
         ], $subject];

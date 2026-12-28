@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Session;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ShareImage;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
 use AlbrightLabs\CanTheyMakeSnow\Models\Location;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
@@ -75,6 +76,11 @@ class WeatherData extends ComponentBase
             return $this->runStatePage([$state]);
         }
 
+        // A resort that has closed for good: its state's or prefecture's page instead.
+        if ($slug && isset(Resort::RETIRED[$slug])) {
+            return Redirect::to(Resort::stateUrl(Resort::RETIRED[$slug]), 301);
+        }
+
         // /resorts/northeast is a region: its states together, as one page.
         if ($slug && ($region = Resort::regionForSlug($slug))) {
             return $this->runStatePage($region['codes'], $region);
@@ -99,7 +105,7 @@ class WeatherData extends ComponentBase
         $result = $this->runLookup(get('address'), get('lat'), get('lon'), $slug ?: get('resort'));
 
         if ($slug && !$result) {
-            if ($this->page['lookupError']['code'] === 'resort_not_found') {
+            if (($this->page['lookupError']['code'] ?? 'resort_not_found') === 'resort_not_found') {
                 $this->controller->setStatusCode(404);
                 return $this->controller->run('404');
             }
@@ -124,7 +130,7 @@ class WeatherData extends ComponentBase
             'ok' => (bool) $result,
             'shareUrl' => $result['shareUrl'] ?? null,
             'pageTitle' => $result ? ($this->snowFirst() ? $this->report->snowMetaTitle($result) : $this->report->metaTitle($result)) : null,
-            'pin' => $result ? ['lat' => $result['pinLat'], 'lng' => $result['pinLon'], 'tier' => $result['answer']['tier'], 'resort' => $result['resort']['name'] ?? null] : null,
+            'pin' => $result ? ['lat' => $result['pinLat'], 'lng' => $result['pinLon'], 'tier' => SnowmakingFacts::natural($result['resort']['slug'] ?? null) ? null : $result['answer']['tier'], 'resort' => $result['resort']['name'] ?? null] : null,
         ];
     }
 
@@ -243,7 +249,7 @@ class WeatherData extends ComponentBase
         }
         $last = array_pop($names);
         $listed = $names ? implode(', ', $names) . " and {$last}" : $last;
-        $this->page->meta_description = "{$label} ski resort snow report and forecast for {$listed}: which can make snow right now, snowmaking hours and new snow over the next 48 hours, live from " . implode(' and ', array_unique(array_map(fn ($c) => Resort::countryOf($c) === 'US' ? 'NOAA' : 'Open-Meteo', $codes))) . ".";
+        $this->page->meta_description = "{$label} ski resort snow report and forecast for {$listed}: " . ($count === 1 ? 'whether it' : 'which') . " can make snow right now, snowmaking hours and new snow over the next 48 hours, live from " . implode(' and ', array_unique(array_map(fn ($c) => Resort::countryOf($c) === 'US' ? 'NOAA' : 'Open-Meteo', $codes))) . ".";
 
         if ($multi && !$region) {
             return;
@@ -285,7 +291,7 @@ class WeatherData extends ComponentBase
                     '@type' => 'SkiResort',
                     'name' => $r['name'],
                     'url' => $r['url'],
-                    'address' => ['@type' => 'PostalAddress', 'addressRegion' => $r['state'], 'addressCountry' => $r['country'] ?? 'US'],
+                    'address' => ['@type' => 'PostalAddress', 'addressRegion' => Resort::stateLabel($r['state']), 'addressCountry' => $r['country'] ?? 'US'],
                     'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $result['pinLat'], 'longitude' => $result['pinLon']],
                 ],
                 [

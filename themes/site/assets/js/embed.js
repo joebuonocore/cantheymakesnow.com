@@ -113,7 +113,11 @@
         }
         var hours = data.snowmakingHours48;
         var starts = data.snowmakingStarts;
-        stat('Snowmaking, next 48 h', hours === null ? 'n/a' : hours + ' h', starts ? (starts === 'now' ? 'running now' : 'from ' + starts) : null);
+        if (data.natural) {
+            stat('Snowmaking', 'None', 'natural snow only');
+        } else {
+            stat('Snowmaking, next 48 h', hours === null ? 'n/a' : hours + ' h', starts ? (starts === 'now' ? 'cold enough now' : 'from ' + starts) : null);
+        }
         stat('New snow, next 48 h', data.snow48 ? data.snow48[units] : 'n/a');
         card.appendChild(stats);
 

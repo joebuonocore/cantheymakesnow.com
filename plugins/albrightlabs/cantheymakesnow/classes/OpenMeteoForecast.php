@@ -2,7 +2,6 @@
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 
 /**
  * Forecasts outside NOAA's coverage (Canada first) from Open-Meteo, reshaped
@@ -16,7 +15,6 @@ use Illuminate\Support\Facades\Http;
  */
 class OpenMeteoForecast
 {
-    const URL = 'https://api.open-meteo.com/v1/forecast';
     /** Ten fields: Open-Meteo counts a request with up to ten as one call, and more as a share more. */
     const HOURLY = ['temperature_2m', 'relative_humidity_2m', 'snowfall', 'precipitation_probability', 'weather_code',
         'cloud_cover', 'wind_speed_10m', 'wind_gusts_10m', 'visibility', 'freezing_level_height'];
@@ -32,11 +30,14 @@ class OpenMeteoForecast
 
     public bool $degraded = false;
 
+    /** How many forecasts this instance took from the backup (MetNorwayForecast). */
+    public int $backups = 0;
+
     /**
      * How old a cached forecast may be before it's fetched again (OpenMeteoBudget sets it per
-     * resort in the hourly refresh; null: keep any saved forecast, however old).
+     * resort in the hourly refresh; null: keep any saved forecast, however old; false: a visitor's).
      */
-    public ?int $maxAge = OpenMeteoBudget::VISITOR_SECONDS;
+    public int|false|null $maxAge = false;
 
     /** Save forecasts in the store a deploy doesn't clear: on for resorts (SnowReport), a fixed set. */
     public bool $keep = false;
@@ -64,22 +65,16 @@ class OpenMeteoForecast
         $key = 'openmeteo:grid:' . self::VERSION . ':' . md5(json_encode($query));
         $store = $this->keep ? OpenMeteoBudget::store() : Cache::store();
         $saved = $store->get($key);
-        if ($saved && ($this->maxAge === null || now()->timestamp - $saved['at'] < $this->maxAge)) {
+        $maxAge = $this->maxAge === false ? OpenMeteoBudget::visitorAge() : $this->maxAge;
+        if ($saved && ($maxAge === null || now()->timestamp - $saved['at'] < $maxAge)) {
             return ['ok' => true, 'error' => null, 'data' => $saved['data']];
         }
 
-        $json = null;
-        try {
-            $response = Http::withHeaders(['User-Agent' => NoaaClient::USER_AGENT])->timeout(self::TIMEOUT)->get(self::URL, $query);
-            $cost = (float) ($response->header('X-RateLimit-Cost') ?: 1);
-            $this->cost += $cost;
-            OpenMeteoBudget::add($cost);
-            $json = $response->successful() ? $response->json() : null;
-        } catch (\Throwable $e) {
-            $json = null;
-        }
+        $response = OpenMeteoBudget::ask($query, self::TIMEOUT, $this->cost);
+        $json = $response?->successful() ? $response->json() : null;
 
-        if (is_array($json) && !empty($json['hourly']['time'])) {
+        // (An answer without a single temperature is no forecast: it mustn't replace a saved one.)
+        if (is_array($json) && !empty($json['hourly']['time']) && array_filter($json['hourly']['temperature_2m'] ?? [], fn ($t) => $t !== null)) {
             $data = [
                 'properties' => self::toGridProps($json, Carbon::now('UTC')),
                 'timeZone' => $json['timezone'] ?? 'UTC',
@@ -97,6 +92,7 @@ class OpenMeteoForecast
         if (!$saved || $age >= self::BACKUP_SECONDS) {
             $data = $this->backup($lat, $lon, $elevationM ?? ($saved['data']['properties']['elevation']['value'] ?? null), $saved['data']['timeZone'] ?? null);
             if ($data) {
+                $this->backups++;
                 return ['ok' => true, 'error' => null, 'data' => $data];
             }
         }
@@ -232,6 +228,22 @@ class OpenMeteoForecast
                 'shortForecast' => self::weatherText($code), 'detailedForecast' => '',
                 'probabilityOfPrecipitation' => null,
             ];
+        }
+        return $periods;
+    }
+
+    /**
+     * toPeriods() from today on: a forecast kept past midnight still starts with yesterday, named
+     * "Today" when it was fetched.
+     */
+    public static function fromToday(array $periods, string $today): array
+    {
+        // Seven days, as the outlook's title says: the days after are the snow outlook's.
+        $periods = array_slice(array_values(array_filter($periods, fn ($p) => substr($p['startTime'] ?? '', 0, 10) >= $today)), 0, 14);
+        foreach ($periods as $i => $p) {
+            if (substr($p['startTime'], 0, 10) === $today) {
+                $periods[$i]['name'] = $p['isDaytime'] ? 'Today' : 'Tonight';
+            }
         }
         return $periods;
     }

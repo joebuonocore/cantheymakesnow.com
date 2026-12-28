@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-28",
  "resorts": {
   "afton-alps": {
    "schedule": [
@@ -39,7 +39,8 @@
    ],
    "season": null,
    "source": "https://www.aftonalps.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Regular hours run to 9 PM (Sun 8 PM); Dec 27 closes 8 PM"
+   "note": "From its own hours page. To 9 PM, Sundays to 8 PM; to 9 PM every day Dec 28 to Jan 2.",
+   "checked": "2026-12-28"
   },
   "akakura-onsen": {
    "schedule": [
@@ -75,13 +76,110 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-18",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-12",
+     "to": "2027-03-20",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
    "season": {
     "from": "2026-12-18",
     "to": "2027-03-20"
    },
    "source": "https://www.alyeskaresort.com/night-skiing-riding/",
-   "note": "From a search result: night skiing Thu-Sat until 8pm, Dec 18 2026 to Mar 20 2027; extra nights over holiday break, 1/17, 2/14, and daily during Mar 12-20 spring break."
+   "note": "From search results of its own pages: Thursday to Saturday to 8 PM, every day in the holiday break (to Jan 3) and Mar 12 to 20, plus Jan 17 and Feb 14. No night skiing on New Year's Eve: the mountain closes at 5 PM.",
+   "checked": "2026-12-28"
+  },
+  "apex-mountain-resort": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": null,
+   "source": "https://apexresort.com/night-activities/",
+   "note": "From search results of its own pages (the site refuses our visits): T-Bar and Magic Carpet, Friday and Saturday evenings to 9 PM, and nightly Dec 26 to Jan 2 except Dec 31.",
+   "checked": "2026-12-28"
   },
   "appalachian-ski-mtn": {
    "schedule": [
@@ -106,7 +204,7 @@
    "extra": [
     {
      "from": "2026-12-26",
-     "to": "2026-12-31",
+     "to": "2027-01-01",
      "days": [
       "mon",
       "tue",
@@ -117,18 +215,187 @@
       "sun"
      ],
      "close": "00:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "sun"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-02-07",
+     "to": "2027-02-07",
+     "days": [
+      "sun"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-03-07",
+     "to": "2027-03-07",
+     "days": [
+      "sun"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-17",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "00:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-15",
+     "days": [
+      "sat",
+      "sun",
+      "mon"
+     ],
+     "close": "00:00"
     }
    ],
    "season": {
     "from": "2026-12-17",
-    "to": "2027-03-14"
+    "to": "2027-03-13"
    },
-   "source": "https://www.appskimtn.com/hours-of-operation",
-   "note": "Midnight Blast Nights; holiday nights to midnight Dec 26-31"
+   "source": "https://appskimtn.com/hours-of-operation",
+   "note": "To midnight on Fridays, Saturdays and listed holidays; first Sunday of the month to 11 PM. Closing day, Mar 14, ends at 5 PM.",
+   "checked": "2026-12-28"
+  },
+  "appi-kogen": {
+   "schedule": [
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "19:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-24",
+     "to": "2026-12-30",
+     "close": "19:30"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "days": [
+      "fri"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-12",
+     "days": [
+      "thu",
+      "fri"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-02-23",
+     "days": [
+      "mon",
+      "tue"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-03-22",
+     "to": "2027-03-22",
+     "days": [
+      "mon"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2027-02-05",
+     "to": "2027-02-05",
+     "days": [
+      "fri"
+     ],
+     "close": "19:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.appi.co.jp/snow-mountain-resort/course/",
+   "note": "From its night calendar: Saturdays, Sundays, holidays, Dec 24 to 30, Feb 5, 12 and 22, last ride 19:30. Dec 31 runs late, last ride 22:30.",
+   "checked": "2026-12-28"
+  },
+  "arai-snow-resort": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-map",
+   "note": "From a search result that quotes the resort's slope map: 17:30 to 22:00 on Fridays and Saturdays, every night Dec 25 to Jan 3. The Niigata tourism page says 18:00 to 21:00.",
+   "checked": "2026-12-28"
   },
   "asessippi-ski-area": {
    "schedule": [],
    "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "00:00"
+    },
     {
      "from": "2027-01-29",
      "to": "2027-01-29",
@@ -156,7 +423,8 @@
    ],
    "season": null,
    "source": "https://asessippi.com/night-skiing/",
-   "note": "Only three late-night Fridays published; late lift tickets 5-10 PM"
+   "note": "Three late Fridays to 10 PM, from its night skiing page, and New Year's Eve, when the Squirrel Chair runs to midnight (https://asessippi.com/event/nye-at-asessippi/).",
+   "checked": "2026-12-28"
   },
   "beaver-mountain": {
    "schedule": [],
@@ -291,9 +559,77 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-26",
+    "2026-12-30",
+    "2026-12-31"
+   ],
    "season": null,
    "source": "https://berkshireeast.com/plan/hours-of-operation",
-   "note": "Wednesday nights typically start early January; no night skiing Dec 26"
+   "note": "Holiday table: no night skiing before Jan 1. Then Wed to 8 PM, Thu to Sat to 9 PM.",
+   "checked": "2026-12-28"
+  },
+  "big-bear-mountain-resort": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "except": [
+    "2027-03-05",
+    "2027-03-12"
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.bigbearmountainresort.com/hours",
+   "note": "At Snow Summit only, on its own night ticket after 6 PM. Fridays and Saturdays to Feb 27, then Saturdays Mar 6 and 13, plus the holiday nights on its calendar.",
+   "checked": "2026-12-28"
   },
   "big-rock-mountain": {
    "schedule": [
@@ -307,9 +643,18 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-19"
+   ],
    "season": null,
    "source": "https://bigrockmaine.com/plan-your-visit/hours-operations/",
-   "note": "Evening session 2-8 PM Wed-Fri, conditions permitting (read via search summary of the official page)"
+   "note": "Evening session 2-8 PM Wed-Fri, conditions permitting (read via search summary of the official page)",
+   "checked": "2026-12-27"
   },
   "big-white": {
    "schedule": [
@@ -348,26 +693,90 @@
      "close": "20:00"
     }
    ],
+   "except": [
+    "2026-12-24",
+    "2026-12-31"
+   ],
    "season": {
     "from": "2026-12-18",
     "to": "2027-03-27"
    },
    "source": "https://www.bigwhite.com/events-activities/winter-activities/night-skiing",
-   "note": "Regular schedule starts Jan 3 (TELUS Park Fri-Sat only). Holiday nightly sessions Dec 18-Jan 2, none Dec 24 and 31 (TELUS Park from Dec 25). Hours 3:30-8 PM."
+   "note": "Regular schedule starts Jan 3 (TELUS Park Fri-Sat only). Holiday nightly sessions Dec 18-Jan 2, none Dec 24 and 31 (TELUS Park from Dec 25). Hours 3:30-8 PM.",
+   "checked": "2026-12-28"
   },
   "black-mountain-of-maine": {
-   "schedule": [
+   "schedule": [],
+   "extra": [
     {
+     "from": "2027-01-13",
+     "to": "2027-01-13",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-20",
+     "to": "2027-01-20",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-27",
+     "to": "2027-01-27",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-03",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-24",
+     "to": "2027-02-24",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-03",
+     "to": "2027-03-03",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-17",
+     "to": "2027-03-17",
      "days": [
       "wed"
      ],
      "close": "21:00"
     }
    ],
-   "extra": [],
    "season": null,
-   "source": "https://www.skiblackmountain.org/hours",
-   "note": "Free Ski Nights on selected Wednesdays 5-9 PM; specific dates not yet published"
+   "source": "https://skiblackmountain.org/list-of-events",
+   "note": "Free Ski Nights on selected Wednesdays, 5 to 9 PM; more dates may follow.",
+   "checked": "2026-12-28"
   },
   "blue-knob": {
    "schedule": [
@@ -413,11 +822,68 @@
       "sun"
      ],
      "close": "21:30"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
     }
    ],
    "season": null,
-   "source": "https://www.blueknob.com/hours/",
-   "note": "Evening closings from posted ski hours"
+   "source": "https://blueknob.com/hours/",
+   "note": "From a search result quoting its own hours page (the site refuses us). Evening closings from the posted ski hours.",
+   "checked": "2026-12-28"
   },
   "blue-mountain-ontario": {
    "schedule": [
@@ -441,6 +907,24 @@
    },
    "source": "https://www.bluemountain.ca/terms-and-conditions/winter-season-pass-terms",
    "note": "From a search result; night tickets valid 3:30-9pm; 30 night trails"
+  },
+  "blue-mountain-resort": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.skibluemt.com/",
+   "note": "Opening day only so far. Night tickets run from 4 PM to close.",
+   "checked": "2026-12-28",
+   "partial": true
   },
   "bogus-basin": {
    "schedule": [
@@ -545,6 +1029,20 @@
       "thu"
      ],
      "close": "23:59"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
     }
    ],
    "season": {
@@ -553,6 +1051,27 @@
    },
    "source": "https://skibwp.com/",
    "note": "Friday night skiing Jan 1-Apr 2 noon-9pm; Dec 31 open to midnight."
+  },
+  "bousquet-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://bousquetmountain.com/lift-tickets/",
+   "note": "Twilight tickets 3 to 8 PM any day this winter. Not open yet.",
+   "checked": "2026-12-28"
   },
   "boyne-mountain": {
    "schedule": [
@@ -566,10 +1085,78 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-17",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-22",
+     "to": "2027-01-22",
+     "days": [
+      "fri"
+     ],
+     "close": "00:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-14",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-19",
+     "to": "2027-02-19",
+     "days": [
+      "fri"
+     ],
+     "close": "00:00"
+    },
+    {
+     "from": "2027-03-12",
+     "to": "2027-03-12",
+     "days": [
+      "fri"
+     ],
+     "close": "00:00"
+    }
+   ],
    "season": null,
    "source": "https://www.boynemountain.com/lift-tickets/daily-lift-tickets",
-   "note": "From a search result. Night tickets 5-9pm; 'Mountain til Midnight' Fridays Jan 22, Feb 19, Mar 12 (lifts to midnight)"
+   "note": "5 to 9 PM. Mountain 'til Midnight on Jan 22, Feb 19 and Mar 12: https://www.boynemountain.com/upcoming-events/mountain-til-midnight",
+   "checked": "2026-12-28"
   },
   "brian-head": {
    "schedule": [
@@ -657,10 +1244,23 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
    "season": null,
    "source": "https://brightonresort.com/winter-operations/night-riding",
-   "note": "4-9 PM, closed Tuesdays; no night riding Dec 24, 25 and 31"
+   "note": "4-9 PM, closed Tuesdays; no night riding Dec 24, 25 and 31",
+   "checked": "2026-12-27"
   },
   "bromont": {
    "schedule": [
@@ -780,6 +1380,46 @@
       "sun"
      ],
      "close": "21:30"
+    },
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-09",
+     "days": [
+      "sat"
+     ],
+     "close": "01:00"
+    },
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-23",
+     "days": [
+      "sat"
+     ],
+     "close": "01:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-06",
+     "days": [
+      "sat"
+     ],
+     "close": "01:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "sat"
+     ],
+     "close": "01:00"
+    },
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "01:00"
     }
    ],
    "season": {
@@ -787,7 +1427,8 @@
     "to": "2027-03-14"
    },
    "source": "https://www.bromontmontagne.com/horaire-detaille/",
-   "note": "70 lit runs; Nuits Blanches run to 1 AM; no night skiing Dec 24-25; some sectors close earlier"
+   "note": "70 lit runs. Nuits Blanches to 1 AM (Village side): Jan 2, 9 and 23, Feb 6, 20 and 27, from its event pages. Some sectors close earlier.",
+   "checked": "2026-12-28"
   },
   "buck-hill": {
    "schedule": [
@@ -874,6 +1515,23 @@
    "source": "https://caberfaepeaks.com/home/operating-hours/",
    "note": "Page doesn't say 'night skiing'; evening lift hours Jan 3-Mar 6"
   },
+  "camden-snow-bowl": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://camdensnowbowl.com/lift-ticket/",
+   "note": "Night ski ticket 3 to 7 PM, Wednesday to Friday, except vacation weeks.",
+   "checked": "2026-12-28"
+  },
   "camelback-resort": {
    "schedule": [
     {
@@ -889,10 +1547,28 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-16",
+     "days": [
+      "sat"
+     ],
+     "close": "01:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "sat"
+     ],
+     "close": "01:00"
+    }
+   ],
    "season": null,
    "source": "https://www.camelbackresort.com/lift-tickets-and-passes",
-   "note": "Ticket page lists 'Daily: 9AM - 9PM' and Twilight sessions; no explicit night skiing wording."
+   "note": "Daily to 9 PM. Club Camelback on Jan 16 and Feb 13, a lift to 1 AM: https://www.camelbackresort.com/our-events/winter-happenings",
+   "checked": "2026-12-28"
   },
   "camp-fortune": {
    "schedule": [
@@ -944,12 +1620,17 @@
      "close": "21:00"
     }
    ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
    "season": {
     "from": "2026-12-27",
     "to": "2027-03-21"
    },
    "source": "https://campfortune.com/heures-douverture",
-   "note": "Regular schedule from Jan 2"
+   "note": "Regular schedule from Jan 2",
+   "checked": "2026-12-27"
   },
   "campgaw-mountain": {
    "schedule": [
@@ -976,6 +1657,56 @@
    "source": "https://www.skicampgaw.com/hours-of-operation",
    "note": "From a search result; evening skiing every day, 80% lit; aims to open mid-December"
   },
+  "canmore-ski-village": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": null
+   },
+   "source": "https://www.canmore-ski.jp/guide/",
+   "note": "Started Dec 26. None on Dec 31 and Jan 1.",
+   "checked": "2026-12-28"
+  },
+  "canyon-ski-resort": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://canyonski.ca/hours",
+   "note": "The calendar shows skiing until 21:00 Wed to Fri through January; the tickets page sells a Thursday 17:00 to 21:00 night ticket.",
+   "checked": "2026-12-27"
+  },
   "cascade-mountain": {
    "schedule": [
     {
@@ -996,10 +1727,49 @@
      "close": "22:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "00:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "except": [
+    "2027-03-21"
+   ],
    "season": null,
    "source": "https://www.cascademountain.com/hours-and-rates-calendar/",
-   "note": "From a search result; regular hours run into the evening every day"
+   "note": "From a search result; regular hours run into the evening every day",
+   "checked": "2026-12-27"
   },
   "cataloochee-ski-area": {
    "schedule": [
@@ -1066,7 +1836,24 @@
    ],
    "season": null,
    "source": "https://centrevorlage.ca/winter/maps-and-conditions/",
-   "note": "Night skiing starts Dec 28, 4-9 PM; later schedule not published"
+   "note": "Night skiing starts Dec 28, 4-9 PM; later schedule not published",
+   "partial": true
+  },
+  "charlotte-pass": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://charlottepass.com.au/things-to-do/",
+   "note": "6 to 8 PM every Wednesday and Saturday through the season, with a day pass.",
+   "checked": "2026-12-28"
   },
   "chateraise-ski-valley-nobeyama": {
    "schedule": [
@@ -1102,6 +1889,214 @@
    "note": "Short night sessions (Valley 1 to 18:30). No night skiing on Dec 31 or Jan 1.",
    "checked": "2026-12-26"
   },
+  "cherry-peak": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-01",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.skicpr.com/hours-rates",
+   "note": "Holiday hours only: Monday to Saturday to 8. No night skiing on Sundays. Nights after Jan 1 are not posted.",
+   "checked": "2026-12-28",
+   "partial": true
+  },
+  "chestnut-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-31",
+     "to": "2027-01-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-28",
+     "to": "2027-02-28",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-03-02",
+     "to": "2027-03-04",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.chestnutmtn.com/hours-of-operation/",
+   "note": "From its colored calendar. Mar 7 to 14 are still to be announced; closed from Mar 15.",
+   "checked": "2026-12-28"
+  },
+  "chikusa-kogen": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:30"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.chikusakogen.com/charge/",
+   "note": "From its calendar images, starting 17:30. Fridays, Saturdays and Jan 10 to 22:30, other Sundays from Jan 17 to 21:00. Depends on snow.",
+   "checked": "2026-12-28"
+  },
   "christie-mountain": {
    "schedule": [
     {
@@ -1112,7 +2107,22 @@
      "close": "22:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
    "season": null,
    "source": "https://www.christiemountain.com/tickets-passes",
    "note": "Hours pages inconsistent; Sat night 6-10pm ticket; homepage showed Mon-Wed 10pm during holiday week."
@@ -1137,11 +2147,57 @@
      "close": "23:00"
     }
    ],
-   "extra": [],
-   "season": null,
+   "extra": [
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-03-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-28",
+    "to": "2027-03-21"
+   },
    "source": "https://inaski.com/night",
-   "note": "Night skiing every day, planned to start 12/28 (snow permitting, per the resort's Instagram). A schedule closes 21:00, B schedule 23:00, and the page says Saturdays run to 23:00. Which dates use B is on a calendar image that could not be read, so other days may close at 23:00.",
-   "checked": "2026-12-26"
+   "note": "From its calendar images: 18:00 to 21:00 every night, to 23:00 on Saturdays from Jan 9, Jan 10 and Mar 21. Last night Mar 21.",
+   "checked": "2026-12-28"
   },
   "coffee-mill-ski-area": {
    "schedule": [
@@ -1162,7 +2218,7 @@
    ],
    "extra": [
     {
-     "from": "2026-12-26",
+     "from": "2026-12-27",
      "to": "2027-01-03",
      "days": [
       "mon",
@@ -1173,11 +2229,28 @@
       "sat"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
     }
    ],
    "season": null,
    "source": "https://coffeemillskiarea.com/pages/hours-of-operation",
-   "note": "Page doesn't use the term night skiing; Sunday closes 7pm."
+   "note": "Page lists evening hours without calling them night skiing. Sunday, MLK Day and Presidents Day close at 7 PM.",
+   "checked": "2026-12-27"
   },
   "cooper-spur-ski-area": {
    "schedule": [
@@ -1195,6 +2268,64 @@
    },
    "source": "https://cooperspur.com/downhill-riding/",
    "note": "Friday nights 4-8pm, snow permitting"
+  },
+  "coronet-peak": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-07-10",
+     "to": "2027-07-10",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-07-17",
+     "to": "2027-07-17",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-06-30",
+    "to": "2027-09-03"
+   },
+   "source": "https://www.coronetpeak.co.nz/night-ski",
+   "note": "From search results of its own pages (the site refuses our visits): 4 to 9 PM. Its pages differ on the first night (Jun 25 or 30) and on Saturday, Jul 3.",
+   "checked": "2026-12-28"
+  },
+  "crabbe-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-03-26"
+   ],
+   "season": null,
+   "source": "https://www.crabbemountain.com/lift-tickets/",
+   "note": "Night skiing Thursday to Saturday, 4 to 9 PM. Its calendar has Dec 31, Jan 1 and Mar 26 closing at 4:30.",
+   "checked": "2026-12-28"
   },
   "cranmore-mountain": {
    "schedule": [
@@ -1239,12 +2370,16 @@
      "close": "20:00"
     }
    ],
+   "except": [
+    "2027-01-02"
+   ],
    "season": {
     "from": "2027-01-01",
     "to": "2027-03-13"
    },
    "source": "https://cranmore.com/hours",
-   "note": "Night skiing Wed and Sat Jan-mid March; last night Mar 13"
+   "note": "Night skiing Wed and Sat Jan-mid March; last night Mar 13",
+   "checked": "2026-12-27"
   },
   "crystal-mountain": {
    "schedule": [
@@ -1378,6 +2513,71 @@
    "source": "https://crystalridge.com/mountain-info/hours",
    "note": "Mon-Thu 4-9pm, Fri 1-9pm, Sat 10-9, Sun 10-8. Closed Dec 24-25."
   },
+  "cuchara": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "season": null,
+   "source": "https://cucharamountainpark.org/",
+   "note": "New Year's Eve only. It sells night tickets, but no regular nights were on the pages we could read.",
+   "checked": "2026-12-27",
+   "partial": true
+  },
+  "cupid-valley": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-16",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-06",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.yukidaruma-kogen.com/winter/course.html",
+   "note": "Four nights only, 16:00 to 20:00.",
+   "checked": "2026-12-27"
+  },
   "cypress-mountain": {
    "schedule": [
     {
@@ -1414,9 +2614,15 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-28",
+    "2027-01-18",
+    "2027-02-15"
+   ],
    "season": null,
    "source": "https://detroitmountain.com/pricing-hours/",
-   "note": "Night tickets after 6pm; Sunday closes 6pm; Dec 26, 31, Jan 1, 2 to 9pm."
+   "note": "Night tickets from 18:00. Closes at 18:00 on Dec 27 to 30, Jan 18 and Feb 15.",
+   "checked": "2026-12-27"
   },
   "devils-head-resort": {
    "schedule": [
@@ -1438,15 +2644,32 @@
      "close": "22:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-01",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
    "season": null,
    "source": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/lift-tickets/",
-   "note": "Night tickets valid from 4pm, open 7 days"
+   "note": "Night tickets from 4 PM. Holidays to 10 PM; it names no dates, but its Dec 27 snow report shows them in use.",
+   "checked": "2026-12-28"
   },
   "dry-hill-ski-area": {
    "schedule": [
     {
      "days": [
+      "wed",
       "thu"
      ],
      "close": "20:00"
@@ -1460,9 +2683,17 @@
     }
    ],
    "extra": [],
-   "season": null,
-   "source": "https://www.skidryhill.com/hours-1",
-   "note": "From a search result; lit night trails Thu-Sat; hours page may not be dated for 2026-27"
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-30",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.skidryhill.com/winter/tickets",
+   "note": "From the dated ticket sessions it sells, Dec 30 to Mar 14; none for Dec 31 or Jan 1. Not open yet.",
+   "checked": "2026-12-28"
   },
   "dynaland": {
    "schedule": [
@@ -1480,12 +2711,17 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
    "season": {
     "from": "2026-12-26",
     "to": "2027-03-21"
    },
    "source": "https://dynaland.co.jp/",
-   "note": "Night skiing ('Yoru Dyna') until 23:00 (last lift 22:30) Dec 26-Mar 21 except Dec 31 and Jan 1; FAQ gives Dec 27-Mar 28, so dates differ between pages."
+   "note": "Night skiing ('Yoru Dyna') until 23:00 (last lift 22:30) Dec 26-Mar 21 except Dec 31 and Jan 1; FAQ gives Dec 27-Mar 28, so dates differ between pages.",
+   "checked": "2026-12-27"
   },
   "elk-mountain": {
    "schedule": [
@@ -1499,9 +2735,15 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+   ],
    "season": null,
    "source": "https://www.elkskier.com/",
-   "note": "Lights on until 9 PM Thu-Sat; opening Dec 26 tentative"
+   "note": "Lights on until 9 PM Thu-Sat; opening Dec 26 tentative",
+   "checked": "2026-12-27"
   },
   "elm-creek-park-reserve": {
    "schedule": [
@@ -1520,23 +2762,18 @@
    ],
    "extra": [
     {
-     "from": "2026-12-26",
-     "to": "2027-01-03",
+     "from": "2026-12-31",
+     "to": "2026-12-31",
      "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
+      "thu"
      ],
-     "close": "21:00"
+     "close": "22:00"
     }
    ],
    "season": null,
    "source": "https://www.threeriversparks.org/page/elm-creek-winter-recreation-area-hours-and-rates",
-   "note": "Not open yet as of Dec 22; hours once open: Mon-Fri 3-9pm, Sat-Sun 9am-9pm."
+   "note": "Nightly to 9 PM, to 10 PM on New Year's Eve.",
+   "checked": "2026-12-28"
   },
   "fujimi-kogen": {
    "schedule": [
@@ -1594,6 +2831,48 @@
       "sun"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
     }
    ],
    "season": {
@@ -1601,8 +2880,8 @@
     "to": "2027-03-07"
    },
    "source": "https://www.fujiten.net/charges/",
-   "note": "Night lifts 16:00-21:00 on weekends, holidays and Dec 26-30, Jan 2-3; none on Dec 31 or Jan 1. Public holidays are not listed here. The home page says night skiing starts on the 28th, so the first nights may slip.",
-   "checked": "2026-12-26"
+   "note": "Night lifts 16:00 to 21:00 on weekends, holidays, Dec 26 to 30 and Jan 2 to 3; none on Dec 31 or Jan 1.",
+   "checked": "2026-12-28"
   },
   "furano-ski-resort": {
    "schedule": [
@@ -1624,13 +2903,148 @@
      "close": "19:30"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "tue"
+     ],
+     "close": "19:30"
+    }
+   ],
    "season": {
     "from": "2026-12-15",
     "to": "2027-03-21"
    },
    "source": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/",
-   "note": "Night skiing 16:00-18:00, to 19:30 on Dec 26-Jan 3 and on weekends and holidays; mid-December to Mar 21."
+   "note": "Night skiing 16:00-18:00, to 19:30 on Dec 26-Jan 3 and on weekends and holidays; mid-December to Mar 21.",
+   "checked": "2026-12-28"
+  },
+  "geihoku-kogen-osa": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-30",
+     "to": "2027-01-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://weathernews.jp/ski/spot/36703/",
+   "note": "Two nights only, if there is enough snow.",
+   "checked": "2026-12-28"
+  },
+  "geto-kogen": {
+   "schedule": [
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.getokogen.com/winter/02service/index.html",
+   "note": "Weekends, holidays and 12/26 to 1/3, 16:00 to 20:00. Holiday dates are the Japanese public holidays in the period.",
+   "checked": "2026-12-27"
   },
   "giants-ridge": {
    "schedule": [
@@ -1643,13 +3057,23 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
    "season": {
     "from": "2027-01-04",
     "to": "2027-03-22"
    },
    "source": "https://www.giantsridge.com/hours-of-operation-winter/",
-   "note": "From a search result: Thu-Sat lifts to 8 pm; Thursday Night Lights series"
+   "note": "From search results quoting its own hours page: Thu to Sat lifts to 8 PM; Thursday Night Lights series; also Sunday, Jan 17.",
+   "checked": "2026-12-28"
   },
   "glen-eden": {
    "schedule": [
@@ -1667,9 +3091,13 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
    "season": null,
    "source": "https://gleneden.on.ca/plan-your-visit/",
-   "note": "From a search result; evenings 4:30-9:30pm; core season mid-Dec to end of March Break"
+   "note": "To 9:30 PM daily; none on New Year's Eve, when it closes at 4:30 PM.",
+   "checked": "2026-12-28"
   },
   "gore-mountain": {
    "schedule": [
@@ -1686,6 +3114,51 @@
    "season": null,
    "source": "https://goremountain.com/the-mountain/about-the-ski-bowl/",
    "note": "Twilight on the North Creek Ski Bowl Village slopes; 'typical' schedule, varies"
+  },
+  "granby-ranch": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-06"
+   },
+   "source": "https://granbyranch.com/events-activities/night-ski-2/",
+   "note": "Saturdays 3:30 to 7 PM, plus bonus nights. New Year's Eve to 5:30 PM.",
+   "checked": "2026-12-28"
   },
   "granite-gorge-mountain-park": {
    "schedule": [
@@ -1766,7 +3239,24 @@
    "note": "Dec 24-25 close 4 PM. Night skiing starts Dec 11; some terrain closes 4-5 PM"
   },
   "great-bear-ski-valley": {
-   "schedule": [],
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
    "extra": [
     {
      "from": "2026-12-28",
@@ -1774,7 +3264,11 @@
      "days": [
       "mon",
       "tue",
-      "wed"
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
      ],
      "close": "21:00"
     },
@@ -1782,7 +3276,13 @@
      "from": "2026-12-31",
      "to": "2026-12-31",
      "days": [
-      "thu"
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
      ],
      "close": "23:30"
     },
@@ -1790,7 +3290,13 @@
      "from": "2027-01-01",
      "to": "2027-01-01",
      "days": [
-      "fri"
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
      ],
      "close": "22:00"
     },
@@ -1798,18 +3304,49 @@
      "from": "2027-01-02",
      "to": "2027-01-03",
      "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
       "sat",
       "sun"
      ],
      "close": "21:00"
     }
    ],
-   "season": {
-    "from": "2026-12-28",
-    "to": null
-   },
-   "source": "https://www.greatbearpark.com/hours-events/",
-   "note": "Holiday-period hours only; regular schedule not published. Monday Madness Jan 4 3-9pm."
+   "season": null,
+   "source": "https://www.greatbearpark.com/events/month/2027-01/?shortcode=56ca65ac",
+   "note": "From its calendar, posted through Mar 7. Late Night in the Park, Jan 9 and 23, Feb 6 and 20: only the terrain park after 9 PM. On some Saturdays the terrain park alone runs to 11 PM.",
+   "checked": "2026-12-28"
   },
   "great-divide": {
    "schedule": [
@@ -1832,34 +3369,57 @@
    "schedule": [
     {
      "days": [
-      "mon"
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
      ],
      "close": "21:00"
     }
    ],
-   "extra": [],
-   "season": {
-    "from": "2027-01-04",
-    "to": "2027-03-08"
-   },
-   "source": "https://www.greekpeak.net/ski-ride/",
-   "note": "College Night Mondays 3:30-9 PM; Family Night evenings also Jan 5-Mar 9"
+   "extra": [
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-24",
+     "to": "2027-01-24",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.greekpeak.net/hours-of-operation/",
+   "note": "From its hours page and the dated lift hours behind it, posted through Jan 24.",
+   "checked": "2026-12-28"
   },
   "greenpia-onuma": {
    "schedule": [
     {
      "days": [
-      "sat",
-      "sun"
+      "fri",
+      "sat"
      ],
      "close": "20:45"
     }
    ],
    "extra": [],
-   "season": null,
-   "source": "https://www.gp-onuma.com/ski/ski_lift/",
-   "note": "Lift 1 only, on weekends (週末), 17:00 to 20:45. The page does not name the days; sat and sun assumed from 'weekend'.",
-   "checked": "2026-12-26"
+   "season": {
+    "from": "2026-12-29",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.gp-onuma.com/ski/",
+   "note": "Fridays and Saturdays, 17:00 to 21:00; last lift 20:45. Lift 1 only.",
+   "checked": "2026-12-28"
   },
   "grouse-mountain": {
    "schedule": [
@@ -1922,6 +3482,53 @@
    "note": "Planned (予定), 17:00 to 21:00.",
    "checked": "2026-12-26"
   },
+  "hakuba-cortina": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-02-28"
+   },
+   "source": "https://surfsnow.jp/guide/htm/r0033s.htm",
+   "note": "17:00 to 21:00: Dec 26 to Jan 2, Jan 10, and Saturdays in January and February.",
+   "checked": "2026-12-28"
+  },
   "hakuba-goryu": {
    "schedule": [
     {
@@ -1938,12 +3545,16 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2027-03-03"
+   ],
    "season": {
     "from": "2026-12-19",
     "to": "2027-03-20"
    },
    "source": "https://www.hakubagoryu.jp/en/ski-en/gelande/night-skiing/",
-   "note": "Night skiing 18:00-21:30 (Iimori to 21:20) every day from Dec 19 to mid/late March; Mar 3 closed for private event."
+   "note": "Night skiing 18:00-21:30 (Iimori to 21:20) every day from Dec 19 to mid/late March; Mar 3 closed for private event.",
+   "checked": "2026-12-28"
   },
   "hakuba-sanosaka": {
    "schedule": [
@@ -1974,6 +3585,96 @@
    "note": "17:30 to 21:30, Fridays and Saturdays to 22:30. The page does not list which weekdays, so it reads as every night in the period. May be cancelled for weather or snow.",
    "checked": "2026-12-26"
   },
+  "hakusan-ichirino-onsen": {
+   "schedule": [
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "20:50"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:50"
+    }
+   ],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-02-21"
+   },
+   "source": "https://www.sam-hakusan.com/ichirino/course/",
+   "note": "16:45 to 20:50 on Saturdays, Sundays and holidays, Jan 2 to Feb 21.",
+   "checked": "2026-12-28"
+  },
+  "hanagasa-kogen": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:45"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://obanazawa-ski.jp/News/news.html",
+   "note": "17:30 to 21:00 every night, lifts to 20:45; none on Dec 31 or Jan 1. From the 2026-27 brochure.",
+   "checked": "2026-12-28"
+  },
+  "harper-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://harpermountain.com/night-skiing/",
+   "note": "5 to 9 pm.",
+   "checked": "2026-12-27"
+  },
   "hatley-pointe": {
    "schedule": [
     {
@@ -1996,6 +3697,30 @@
    },
    "source": "https://hatleypointe.com/hours/",
    "note": "Open to 9 PM daily Dec 12-Mar 8; target opening Dec 12"
+  },
+  "hidaka-kokusai": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "18:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://weathernews.jp/ski/spot/32201/",
+   "note": "From 16:00. None on Sundays and Mondays. Two winters ago it started a week after opening day.",
+   "checked": "2026-12-28"
   },
   "hidden-valley": {
    "schedule": [
@@ -2024,15 +3749,6 @@
    ],
    "extra": [
     {
-     "from": "2026-12-31",
-     "to": "2027-01-01",
-     "days": [
-      "thu",
-      "fri"
-     ],
-     "close": "21:00"
-    },
-    {
      "from": "2027-01-15",
      "to": "2027-01-15",
      "days": [
@@ -2041,17 +3757,95 @@
      "close": "00:00"
     },
     {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
      "from": "2027-02-12",
      "to": "2027-02-12",
      "days": [
       "fri"
      ],
      "close": "00:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
     }
+   ],
+   "except": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
    ],
    "season": null,
    "source": "https://www.hiddenvalleyski.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Not yet open for 2026-27; hours apply once open. Midnight Madness Jan 15 and Feb 12"
+   "note": "From a search result quoting its own hours page (the site refuses us). Paused Dec 28 to Jan 1; Jan 2 depends on weather. Midnight Madness Jan 15 and Feb 12.",
+   "checked": "2026-12-28"
+  },
+  "hidden-valley-highlands": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-13"
+   },
+   "source": "https://skihiddenvalley.ca/explore/hours-of-operation/",
+   "note": "Night skiing starts 4 pm. Last night is Mar 13. The page has some wrong years in its headings.",
+   "checked": "2026-12-27"
   },
   "hidden-valley-resort": {
    "schedule": [
@@ -2084,11 +3878,68 @@
       "sun"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
     }
    ],
    "season": null,
    "source": "https://www.hiddenvalleyresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "From Jan 3; opens Dec 26"
+   "note": "From a search result quoting its own hours page (the site refuses us).",
+   "checked": "2026-12-28"
   },
   "hilltop-ski-area": {
    "schedule": [
@@ -2105,9 +3956,160 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
    "season": null,
    "source": "https://www.hilltopskiarea.org/hours-and-location",
-   "note": "Lifts run until 20:00 Mon-Sat per hours page (lit evening skiing not named explicitly)."
+   "note": "Lifts run until 20:00 Mon-Sat per hours page (lit evening skiing not named explicitly).",
+   "checked": "2026-12-27"
+  },
+  "hiruzen-bear-valley": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://sites.google.com/view/hiruzen-bearvalleyski",
+   "note": "New Year evenings from 5:30 PM, first lift only. No nights posted after Jan 3.",
+   "checked": "2026-12-27",
+   "partial": true
+  },
+  "hogadon-basin": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/index.php",
+   "note": "Season schedule. The Dec 2 release said night skiing waits for more terrain and the Prospector chair; check that it has started.",
+   "checked": "2026-12-27"
+  },
+  "hokkaido-pippu": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.town.pippu.hokkaido.jp/ski/top.html",
+   "note": "16:00 to 20:30 until the end of February; Dec 31 stops at 16:00. The page does not name the year or its first night.",
+   "checked": "2026-12-28"
+  },
+  "holiday-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": null,
+   "source": "https://skiholidaymtn.com/hours-of-operation/",
+   "note": "Taken from the evening lift hours. Not open yet.",
+   "checked": "2026-12-28"
   },
   "holiday-valley": {
    "schedule": [
@@ -2115,7 +4117,8 @@
      "days": [
       "mon",
       "tue",
-      "wed"
+      "wed",
+      "sun"
      ],
      "close": "21:00"
     },
@@ -2123,16 +4126,52 @@
      "days": [
       "thu",
       "fri",
-      "sat",
-      "sun"
+      "sat"
      ],
      "close": "22:00"
     }
    ],
-   "extra": [],
-   "season": null,
-   "source": "https://www.holidayvalley.com/season-passes/classic-pass/",
-   "note": "From Classic Night Pass hours; night skiing/lessons start Dec 19"
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-01",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-18",
+     "days": [
+      "sun",
+      "mon"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-15",
+     "days": [
+      "sun",
+      "mon"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.holidayvalley.com/hours/",
+   "note": "Sundays to 9 PM except holiday weekends. Last night Mar 13.",
+   "checked": "2026-12-28"
   },
   "hoodoo": {
    "schedule": [
@@ -2172,7 +4211,7 @@
    ],
    "season": null,
    "source": "https://hoodoo.com/things-to-do/night-skiing/",
-   "note": "Homepage says temporarily closed until more snow, reopening Feb 19; no nights during winter break"
+   "note": "Nights listed on its calendar."
   },
   "horseshoe-resort": {
    "schedule": [
@@ -2249,12 +4288,35 @@
     }
    ],
    "extra": [],
-   "season": {
-    "from": "2026-12-15",
-    "to": null
-   },
+   "except": [
+    "2026-12-31"
+   ],
+   "season": null,
    "source": "https://www.threeriversparks.org/page/hyland-hills-ski-area-hours-rates",
-   "note": "From a search result. Nights Under the Lights tickets weeknights 7pm, weekends 6pm. Dec 31 closes 6pm; Dec 25 closed."
+   "note": "From a search result. Nights Under the Lights tickets weeknights 7pm, weekends 6pm. Dec 31 closes 6pm; Dec 25 closed.",
+   "checked": "2026-12-27"
+  },
+  "iizuna-resort": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-03-06"
+   },
+   "source": "https://iizunaresort.com/",
+   "note": "18:00 to 22:00, Tuesday to Saturday, from the calendar on its home page. The first night has been put off for lack of snow and is not set yet (notice of Dec 28).",
+   "checked": "2026-12-28"
   },
   "inawashiro-snow-paradise": {
    "schedule": [
@@ -2307,6 +4369,55 @@
    "note": "Base Area No. 1 Quad only, 16:00 to 22:00. Opening was postponed for snow, so the start may slip.",
    "checked": "2026-12-26"
   },
+  "iox-arosa": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-02-28"
+   },
+   "source": "https://iox-arosa.jp/archives/83",
+   "note": "17:30 to 21:00 on the dates marked in its calendar: Dec 29 and 30, Jan 2 and 3, then Friday to Sunday to Feb 28, and Mar 6. Only when the whole area is open.",
+   "checked": "2026-12-28"
+  },
   "ishikari-heigen": {
    "schedule": [
     {
@@ -2345,6 +4456,22 @@
       "sun"
      ],
      "close": "19:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
     }
    ],
    "season": {
@@ -2352,8 +4479,8 @@
     "to": "2027-03-07"
    },
    "source": "https://www.ishikari-heigen-ski.net/",
-   "note": "Night is 16:00 to 19:00. Daily Dec 26 to 30 and Jan 2 to 11; Jan 16 to Mar 7 Sat, Sun and holidays only. Holidays are not listed here.",
-   "checked": "2026-12-26"
+   "note": "Night is 16:00 to 19:00. Daily Dec 26 to 30 and Jan 2 to 11; Jan 16 to Mar 7 Sat, Sun and holidays (Feb 11 and 23) only.",
+   "checked": "2026-12-28"
   },
   "ishiuchi-maruyama": {
    "schedule": [
@@ -2370,13 +4497,39 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-03-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "waiting": "2026-12-28",
    "season": {
     "from": "2026-12-26",
     "to": "2027-02-27"
    },
-   "source": "https://ishiuchi.or.jp/winter/ski/night-ski/",
-   "note": "Night skiing 16:00-20:00 daily Dec 26-Feb 27; in March only Fridays, Saturdays and holiday eves. Hacchakuishi area Saturdays only. Kanko No.3 Express to 19:50."
+   "source": "https://ishiuchi.or.jp/winter/news/8900/",
+   "note": "The start of night skiing is put off (its notice for Dec 29, posted Dec 28), no date yet. Planned 16:00 to 20:00 daily to Feb 27, then Fridays, Saturdays and the day before a holiday in March.",
+   "checked": "2026-12-28"
   },
   "iwakisan-hyakuzawa": {
    "schedule": [
@@ -2396,6 +4549,47 @@
    "note": "Night 17:00-21:00. The page puts 'four days a week (Tue, Thu, Fri, Sat)' on the same line as the hours, so it is likely but not certain these are the night days.",
    "checked": "2026-12-26"
   },
+  "iwappara": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2026-12-28"
+   ],
+   "season": {
+    "from": "2026-12-28",
+    "to": "2027-03-27"
+   },
+   "source": "https://iwa-ppara.com/gelandecond/20261228/",
+   "note": "The last day of a holiday weekend closes 19:00 (price page). None on Dec 28 for lack of snow; its notice that evening has Dec 29 open to 20:00 on the middle of the mountain.",
+   "checked": "2026-12-28"
+  },
   "iwate-kogen-snow-park": {
    "schedule": [
     {
@@ -2412,13 +4606,84 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03"
+   ],
    "season": {
     "from": "2026-12-26",
     "to": "2027-03-07"
    },
    "source": "https://iwatekogen.jp/",
-   "note": "Night slope E4, 17:00-21:00 every day. Changes with snow.",
-   "checked": "2026-12-26"
+   "note": "Night slope E4, 17:00-21:00 every day in season. Its notice of Dec 28 says night skiing starts once the slope is safe, with no date; check it again. Its Dec 28 notice says nights start once safe, with no date.",
+   "checked": "2026-12-28"
+  },
+  "jiigatake": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-02-22",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": null,
+    "to": "2027-03-14"
+   },
+   "source": "https://www.jiigatake.com/",
+   "note": "Fridays, Saturdays and the day before a holiday. Times (17:30 to 21:00) and the closing day are from Weathernews. The resort says to check its notices for the dates; Jan 23 is confirmed.",
+   "checked": "2026-12-28"
   },
   "jiminy-peak": {
    "schedule": [
@@ -2439,6 +4704,54 @@
    "season": null,
    "source": "https://www.jiminypeak.com/the-mountain/activities-things-to-do/night-skiing/",
    "note": "Twilight 3-10 PM, 7 nights; 25 lit trails; early-season hours vary"
+  },
+  "joetsu-kokusai": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-28"
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-22"
+   },
+   "source": "https://jkokusai.co.jp/news/20261227/",
+   "note": "Every day 17:00 to 21:00, planned. The operating notice for Dec 28 says no night skiing; check the daily notice while snow is thin.",
+   "checked": "2026-12-28"
+  },
+  "kamafuse-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://weathernews.jp/ski/spot/33108/",
+   "note": "The resort's own page says tickets are good until 21:00.",
+   "checked": "2026-12-28"
   },
   "kandatsu-snow-resort": {
    "schedule": [
@@ -2462,6 +4775,62 @@
       "sat"
      ],
      "close": "02:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "02:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "02:00"
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-02-22",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "02:00"
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-03-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "02:00"
     }
    ],
    "season": {
@@ -2469,8 +4838,28 @@
     "to": "2027-03-27"
    },
    "source": "https://www.kandatsu.com/price/",
-   "note": "Lifts run 18:00 to 02:00 on Fridays, Saturdays and the day before holidays (holiday eves not added here). Five straight nights Dec 29 to Jan 2. Only some lifts and gates open.",
-   "checked": "2026-12-26"
+   "note": "18:00 to 02:00 on Fridays, Saturdays and the day before a holiday, and five nights in a row Dec 29 to Jan 2. Only some lifts run.",
+   "checked": "2026-12-28"
+  },
+  "kelly-canyon": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://kellycanyonresort.com/",
+   "note": "Regular week from a search result quoting its hours page; its home page now shows only the holiday hours, and says night skiing runs Mon to Sat to 9 PM.",
+   "checked": "2026-12-28"
   },
   "keystone": {
    "schedule": [
@@ -2482,13 +4871,57 @@
      "close": "19:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-15",
+     "to": "2027-01-18",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-15",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
    "season": {
     "from": "2026-11-26",
     "to": "2027-03-27"
    },
    "source": "https://www.keystoneresort.com/the-mountain/about-the-mountain/night-skiing-and-riding.aspx",
-   "note": "From a search result: night skiing Fri and Sat Jan-Mar (through Mar 27), 19:00 close; one other page showed 20:00 (looked like an older season)."
+   "note": "From a search result quoting its night skiing page (the site refuses us): Dec 19 to Jan 2, Fri and Sat in Jan to Mar, Jan 15 to 18, Feb 12 to 15. River Run, to 7 PM. Last night Mar 27.",
+   "checked": "2026-12-28"
   },
   "kimberley-alpine-resort": {
    "schedule": [
@@ -2501,13 +4934,51 @@
      "close": "20:30"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
    "season": {
-    "from": null,
+    "from": "2026-12-26",
     "to": "2027-03-12"
    },
    "source": "https://www.skikimberley.com/",
-   "note": "5:30 to 8:30 PM on the Quad; start date not stated"
+   "note": "5:30 to 8:30 PM on the Quad. Every night Dec 26 to Jan 1 (https://skikimberley.com/tickets/); New Year's Eve ends early, at 8 PM, for the torchlight parade.",
+   "checked": "2026-12-28"
   },
   "king-pine": {
    "schedule": [
@@ -2519,12 +4990,16 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2027-02-16"
+   ],
    "season": {
     "from": "2027-01-05",
-    "to": null
+    "to": "2027-03-28"
    },
    "source": "https://www.kingpine.com/tickets-passes/ticket-rates/",
-   "note": "Non-holiday Tuesday nights until 8 PM starting Jan 5"
+   "note": "Non-holiday Tuesdays to 8 PM from Jan 5.",
+   "checked": "2026-12-28"
   },
   "kiroro-resort": {
    "schedule": [
@@ -2573,10 +5048,120 @@
      "close": "01:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-15",
+     "to": "2027-01-15",
+     "days": [
+      "fri"
+     ],
+     "close": "01:00"
+    }
+   ],
    "season": null,
    "source": "https://www.kissingbridge.com/hours",
-   "note": "Hours page; Saturday open until 1 AM; weather dependent"
+   "note": "Holiday hours from its home page and Dec 26 slope report (9 AM to 10 PM daily; no end date given, taken as Jan 3). Late Night Great Night Jan 15, to 1 AM.",
+   "checked": "2026-12-28"
+  },
+  "kitanaganuma": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-01",
+    "to": null
+   },
+   "source": "https://ski-kitanaganuma.com/facility/",
+   "note": "15:00 to 20:30 in its regular hours. None before the end of the year; check its home page for the first night.",
+   "checked": "2026-12-28"
+  },
+  "kitashiga-komaruyama": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.komaruyama.jp/komaruyama/",
+   "note": "17:00 to 20:00 on the first pair lift, last ride 19:45, from its daily lift table. It names no days off; it says to ask before you go.",
+   "checked": "2026-12-28"
+  },
+  "koide": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-06",
+     "days": [
+      "sat"
+     ],
+     "close": "19:45"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "sat"
+     ],
+     "close": "19:45"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "sat"
+     ],
+     "close": "19:45"
+    },
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "19:45"
+    }
+   ],
+   "season": null,
+   "source": "https://www.sp-koide.org/ski/lift_info",
+   "note": "Lifts 1 and 2, 17:00-19:45. The guide page says night business to 20:00.",
+   "checked": "2026-12-27"
   },
   "kuju-forest-park-snow-resort": {
    "schedule": [
@@ -2588,14 +5173,77 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-03",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
    "season": {
     "from": "2027-01-01",
     "to": "2027-02-28"
    },
-   "source": "https://www.kujyuski.co.jp/",
-   "note": "Night skiing in January and February on weekends and holidays, closing 20:00.",
-   "checked": "2026-12-26"
+   "source": "https://www.kujyuski.co.jp/media-contents/165",
+   "note": "Weekends and holidays in January and February, to 20:00. Jan 1 to 3 are named in its New Year notice.",
+   "checked": "2026-12-28"
+  },
+  "kuma-skiland": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-07"
+   },
+   "source": "https://kumax.co.jp/page/information.html",
+   "note": "18:00 to 22:00. The year-end table shows 9:00 to 17:00 on 12/31 and 1/1, so there appears to be no night skiing those two days.",
+   "checked": "2026-12-27"
   },
   "kurobushi-kogen-snow-park-jangle-jungle": {
    "schedule": [
@@ -2613,13 +5261,90 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-28"
+   ],
    "season": {
     "from": "2026-12-19",
     "to": "2027-03-07"
    },
    "source": "https://jxj.co.jp/",
-   "note": "Night skiing every day in the night season, 17:00-21:00. Dates and hours depend on snow.",
-   "checked": "2026-12-26"
+   "note": "Planned every day in the night season, 17:00 to 21:00. In the pre-opening the one lift stops at 16:00, so no night skiing on Dec 28; check the daily notice.",
+   "checked": "2026-12-28"
+  },
+  "kurumayama-kogen-skypark": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://winter.kurumayama-skypark.com/ticket",
+   "note": "Night skiing only on 12/31 and 2/20, 18:00 to 21:00.",
+   "checked": "2026-12-27"
+  },
+  "kusatsu-onsen": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-03-21",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-29",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.932-onsen.com/winter/news/858.php",
+   "note": "16:30 to 20:00. Starts Dec 29 as planned (notice of Dec 28).",
+   "checked": "2026-12-28"
   },
   "lakeridge-resort": {
    "schedule": [
@@ -2637,9 +5362,13 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
    "season": null,
-   "source": "https://ski-lakeridge.com/",
-   "note": "Night pass valid 4:30-9:30 PM; night dates released two weeks at a time"
+   "source": "https://ski-lakeridge.com/skiing-snowboarding/hours-ticket-prices/",
+   "note": "Lifts to 9:30 PM; Dec 31 closes at 6 PM.",
+   "checked": "2026-12-28"
   },
   "le-relais": {
    "schedule": [
@@ -2651,6 +5380,12 @@
       "sat"
      ],
      "close": "21:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
     }
    ],
    "extra": [
@@ -2711,12 +5446,17 @@
      "close": "21:00"
     }
    ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
    "season": {
     "from": "2026-12-18",
     "to": "2027-03-21"
    },
    "source": "https://www.skirelais.com/hiver/horaires/",
-   "note": "Holiday and winter break open 7 days; Dec 24/31 close 4:30 PM, Dec 25/Jan 1 closed"
+   "note": "Sundays to 7 PM. Every day to 9 PM in the holidays and winter break; Dec 31 closes 4:30 PM, Jan 1 closed. Last night Mar 21.",
+   "checked": "2026-12-28"
   },
   "leavenworth-winter-sports-club": {
    "schedule": [
@@ -2776,11 +5516,28 @@
       "sun"
      ],
      "close": "22:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "22:00"
     }
    ],
    "season": null,
    "source": "https://www.libertymountainresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Opening day not announced yet"
+   "note": "From a search result quoting its own hours page (the site refuses us). Opening day not announced yet.",
+   "checked": "2026-12-28"
   },
   "little-ski-hill": {
    "schedule": [
@@ -2798,12 +5555,14 @@
     }
    ],
    "extra": [],
-   "season": {
-    "from": "2026-12-18",
-    "to": null
-   },
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
    "source": "https://payettelakesskiclub.org/pages/little-ski-hill",
-   "note": "4-8pm daily; closed Dec 24, 25, Jan 1; projected opening Dec 18."
+   "note": "4-8pm daily; closed Dec 24, 25, Jan 1; projected opening Dec 18.",
+   "checked": "2026-12-27"
   },
   "little-switzerland": {
    "schedule": [
@@ -2845,6 +5604,27 @@
    "source": "https://www.littleswitz.com/mountain-info/hours",
    "note": "Closed Dec 24-25."
   },
+  "lonesome-pine-trails": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-30",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://www.lonesomepines.org/rentals",
+   "note": "Three lit trails. None in school vacation (10 to 4). Its events page lists a 'Midnight Ski' on Jan 2 with no hours.",
+   "checked": "2026-12-28"
+  },
   "lost-valley": {
    "schedule": [
     {
@@ -2864,12 +5644,20 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2027-02-15",
+    "2027-02-16",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-19"
+   ],
    "season": {
     "from": "2027-01-04",
     "to": "2027-03-28"
    },
    "source": "https://www.lostvalleyski.com/winter-operating-schedule/",
-   "note": "Lifts run from 3pm weekday afternoons/evenings (page doesn't use the term night skiing); Sat-Sun are daytime only"
+   "note": "Lifts run from 3pm weekday afternoons/evenings (page doesn't use the term night skiing); Sat-Sun are daytime only",
+   "checked": "2026-12-27"
   },
   "lutsen-mountains": {
    "schedule": [],
@@ -2911,9 +5699,43 @@
    "source": "https://www.lutsen.com/mountain-info/hours-of-operation",
    "note": "Only Family Fest night skiing on Ullr, to 7pm, on listed dates (Dec 21 already past). No regular nights."
   },
-  "madarao-kogen": {
+  "lyndon-outing-club": {
    "schedule": [
     {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.skilyndon.com/?page_id=348",
+   "note": "Conditions permitting.",
+   "checked": "2026-12-27"
+  },
+  "madarao-kogen": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-10",
      "days": [
       "mon",
       "tue",
@@ -2926,13 +5748,13 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
-   "season": {
-    "from": "2026-12-26",
-    "to": "2027-01-02"
-   },
-   "source": "https://www.madarao.jp/information/14065",
-   "note": "Night skiing 16:30-21:00 on No.1 (No.2 Quad to 20:30), Dec 26-Jan 2 and Jan 9-10 only."
+   "except": [
+    "2026-12-28"
+   ],
+   "season": null,
+   "source": "https://www.madarao.jp/information",
+   "note": "Night skiing 16:30-21:00 on No.1 (No.2 Quad to 20:30), Dec 26-Jan 2 and Jan 9-10 only. Canceled on Dec 28 for lack of snow.",
+   "checked": "2026-12-28"
   },
   "magic-mountain": {
    "schedule": [
@@ -2975,15 +5797,26 @@
       "fri"
      ],
      "close": "19:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
     }
+   ],
+   "except": [
+    "2026-12-29"
    ],
    "season": {
     "from": "2026-12-29",
     "to": "2027-03-13"
    },
    "source": "https://www.maiko-resort.com/winter/lift.html",
-   "note": "Maiko de Night 15:30 start. Saturdays to 20:00, Sundays to 19:00, Dec 29 to Jan 1 to 19:00. No weekday or holiday night skiing otherwise. Jan 10 also runs to 20:00 per the page.",
-   "checked": "2026-12-26"
+   "note": "15:30 start. Saturdays and Jan 10 to 20:00, Sundays to 19:00, Dec 30 to Jan 1 to 19:00. Canceled on Dec 29 for slope work (notice of Dec 28).",
+   "checked": "2026-12-28"
   },
   "maple-ski-ridge": {
    "schedule": [
@@ -2997,9 +5830,18 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-19"
+   ],
    "season": null,
    "source": "https://www.mapleskiridge.com/hours-info",
-   "note": "Lifts 3-8pm Wed-Fri; weekends 9-6; Mon Nordic Nights no lifts; not yet open as of page."
+   "note": "Lifts 3-8pm Wed-Fri; weekends 9-6; Mon Nordic Nights no lifts; not yet open as of page.",
+   "checked": "2026-12-27"
   },
   "marquette-mountain": {
    "schedule": [
@@ -3044,14 +5886,55 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2027-01-01"
+   ],
    "season": {
     "from": "2027-01-01",
     "to": "2027-02-28"
    },
    "source": "https://www.town.mashike.hokkaido.jp/menu/kanko/ski/syoski.html",
    "note": "Night 17:00 to 21:00, Fridays and Saturdays in January and February. In March it runs weekdays and Saturdays (weekdays from 13:00). The page is not dated for this season.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-27"
+  },
+  "matsudai-family": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:45"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-04",
+    "to": "2027-03-27"
+   },
+   "source": "https://ski.matsudai.jp/",
+   "note": "18:00 to 20:45, planned Jan 4 to Mar 27.",
+   "checked": "2026-12-28"
   },
   "megahira": {
    "schedule": [
@@ -3083,12 +5966,89 @@
     }
    ],
    "extra": [],
-   "season": null,
+   "season": {
+    "from": "2026-12-30",
+    "to": "2027-03-19"
+   },
    "source": "https://middleburysnowbowl.com/hours-of-operation/",
-   "note": "Hours run to 9 PM Wed-Fri; page does not use the words night skiing"
+   "note": "Hours run to 9 PM Wed to Fri, Dec 30 to Mar 19, on its hours calendar; the page does not use the words night skiing.",
+   "checked": "2026-12-28"
+  },
+  "minami-furano": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-11",
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/",
+   "note": "Also the Sunday before a Monday holiday, and the holiday itself. Opening postponed, no new date.",
+   "checked": "2026-12-27"
+  },
+  "mineyama-kogen-resort-white-peak": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-02-28"
+   },
+   "source": "https://mineyama-kogen-resort.com/price/",
+   "note": "From the resort's calendar on that page.",
+   "checked": "2026-12-28"
   },
   "mission-ridge": {
-   "schedule": [],
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
    "extra": [
     {
      "from": "2026-12-26",
@@ -3103,11 +6063,111 @@
       "sun"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
     }
    ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.missionridge.com/night/",
+   "note": "4 to 9 PM, Wed to Sat through the end of February, plus every day to Jan 2, and Jan 17 and Feb 14. Chair 2 closes at 8:30.",
+   "checked": "2026-12-28"
+  },
+  "miyagi-zao-eboshi-resort": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-22",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "except": [
+    "2027-01-02",
+    "2027-01-03"
+   ],
    "season": null,
-   "source": "https://www.missionridge.com/operating-schedule/",
-   "note": "Night skiing 4-9pm Dec 18, 19 and Dec 26-Jan 2 only (published so far); not Dec 20-25"
+   "source": "https://eboshi.co.jp/winter/",
+   "note": "Off for now: waits until those slopes open (notice of Dec 28). Planned nights from the calendar on that page.",
+   "checked": "2026-12-28"
+  },
+  "mohawk-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.mohawkmtn.com/night-skiing/",
+   "note": "From 4 PM.",
+   "checked": "2026-12-28"
   },
   "mont-blanc": {
    "schedule": [
@@ -3178,12 +6238,120 @@
      "close": "20:00"
     }
    ],
+   "except": [
+    "2027-01-01"
+   ],
    "season": {
     "from": "2026-12-12",
     "to": "2027-03-20"
    },
    "source": "https://skimontblanc.com/horaire/",
-   "note": "Night skiing 3-8 PM on days the mountain closes at 8 PM; Dec 31 and Jan 1 close at 4 PM"
+   "note": "Night skiing 3-8 PM on days the mountain closes at 8 PM; Dec 31 and Jan 1 close at 4 PM",
+   "checked": "2026-12-27"
+  },
+  "mont-cascades": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-30",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-23",
+     "days": [
+      "sat"
+     ],
+     "close": "00:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "sat"
+     ],
+     "close": "00:00"
+    },
+    {
+     "from": "2027-02-28",
+     "to": "2027-03-01",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-15",
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-28",
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-20"
+   },
+   "source": "https://montcascades.ca/wp-content/uploads/2025/12/Calendrier-saison-2026-2027-36-x-24-in-1-scaled.png",
+   "note": "From the season calendar. Dec 28 is days only (notice on its site). Nuit étoilée to midnight Jan 23 and Feb 20: https://montcascades.ca/events/",
+   "checked": "2026-12-28"
+  },
+  "mont-castor": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-13",
+    "to": "2027-03-17"
+   },
+   "source": "https://www.montcastor.ca/",
+   "note": "Wednesday 18:30 to 21:30; dates from the opening calendar. Calendar also stars Jan 15, Jan 29, Feb 12 and Mar 12 with no closing time stated.",
+   "checked": "2026-12-27"
+  },
+  "mont-farlagne": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://republiknature.com/planifiez/",
+   "note": "Open to 20:00 these days; the trail table marks lit trails.",
+   "checked": "2026-12-27"
   },
   "mont-gleason": {
    "schedule": [
@@ -3283,9 +6451,99 @@
      "close": "21:30"
     }
    ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
    "season": null,
    "source": "https://www.montgleason.ca/infos-pratiques/horaire/",
-   "note": "Night skiing 4-9:30 PM; 75% of terrain open at night"
+   "note": "Night skiing 4-9:30 PM; 75% of terrain open at night",
+   "checked": "2026-12-27"
+  },
+  "mont-habitant": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-03",
+     "close": "22:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.monthabitant.com/heures-ouverture",
+   "note": "Closing times from the hours page; evening tickets are listed at https://www.monthabitant.com/station-de-ski/tarifs.",
+   "checked": "2026-12-27"
+  },
+  "mont-lac-vert": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "22:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.montlacvert.com/fr/horaire-tarifs-billets-hiver-2026-2027",
+   "note": "Wed and Fri 7 to 10 PM; Saturdays the lifts run to 7 PM.",
+   "checked": "2026-12-28"
+  },
+  "mont-orignal": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-16",
+     "days": [
+      "sat"
+     ],
+     "close": "00:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "sat"
+     ],
+     "close": "00:00"
+    }
+   ],
+   "except": [
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.montorignal.com/horaire/",
+   "note": "Nuit étoilée to midnight Jan 16 and Feb 20. Last night Mar 13.",
+   "checked": "2026-12-28"
   },
   "mont-rigaud": {
    "schedule": [
@@ -3303,12 +6561,61 @@
     }
    ],
    "extra": [],
-   "season": {
-    "from": "2026-12-19",
-    "to": null
-   },
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
    "source": "https://montrigaud.com/horaire/",
-   "note": "Ski runs and lifts run to 9 PM daily; Soirée pass sold; site does not use term night skiing"
+   "note": "Runs and lifts to 9 PM every day; Dec 31 closes at 4 PM and Jan 1 is closed.",
+   "checked": "2026-12-28"
+  },
+  "mont-ripley": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "days": [
+      "fri"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-04",
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-04",
+    "to": "2027-03-05"
+   },
+   "source": "https://www.mtu.edu/mont-ripley/contact/hours/",
+   "note": "Page lists evening hours without calling them night skiing.",
+   "checked": "2026-12-27"
   },
   "mont-sainte-anne": {
    "schedule": [
@@ -3367,12 +6674,116 @@
      "close": "21:00"
     }
    ],
+   "except": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+   ],
    "season": {
     "from": "2026-12-26",
     "to": "2027-03-13"
    },
-   "source": "https://mont-sainte-anne.com/en/alpine-skiing-rates-and-schedules/",
-   "note": "Night ticket 4-9 PM; derived from 9 PM closings on the schedule"
+   "source": "https://mont-sainte-anne.com/tarifs-et-horaires-ski-alpin/",
+   "note": "4 to 9 PM on the calendar's dates. A notice on its site on Dec 28 says night skiing isn't available for now, with no date; check before Jan 2.",
+   "checked": "2026-12-28"
+  },
+  "mont-ti-basse": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "21:15"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-06",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.monttibasse.com/calendrier",
+   "note": "Wed and Fri evenings, Jan 6 to Mar 12, from the calendar images.",
+   "checked": "2026-12-27"
+  },
+  "montage-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.montagemountainresorts.com/dailyrates/",
+   "note": "Night ticket 4 to 9 PM. Not open yet.",
+   "checked": "2026-12-28"
+  },
+  "mount-baldy-ski-area": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "season": null,
+   "source": "https://www.skimountbaldy.ca/tickets-and-passes",
+   "note": "Friday 5 to 9 PM and Saturday 5 to 8 PM. Not on Jan 1 and 2, when holiday hours end earlier.",
+   "checked": "2026-12-28"
+  },
+  "mount-kato": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://mountkato.com/pages/public/ski-n-snowboard/hours/index.html",
+   "note": "Lift hours run into the evening every day; the page does not use the words night skiing.",
+   "checked": "2026-12-27"
   },
   "mount-pakenham": {
    "schedule": [],
@@ -3419,12 +6830,35 @@
    "source": "https://mtpeter.com/mountain-info/",
    "note": "Night skiing Tue-Sat, 80% lit; Friday 9 PM through February"
   },
-  "mount-seymour": {
-   "schedule": [],
-   "extra": [
+  "mount-pleasant-of-edinboro": {
+   "schedule": [
     {
-     "from": "2026-12-26",
-     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.skimountpleasant.com/pricing",
+   "note": "Most trails are lit. The Monday to Thursday close comes from the rental hours.",
+   "checked": "2026-12-27"
+  },
+  "mount-seymour": {
+   "schedule": [
+    {
      "days": [
       "mon",
       "tue",
@@ -3437,12 +6871,14 @@
      "close": "21:30"
     }
    ],
+   "extra": [],
    "season": {
     "from": "2026-12-19",
     "to": "2027-04-11"
    },
-   "source": "https://mtseymour.ca/the-mountain/hours-of-operation",
-   "note": "Regular weekly night schedule not published; lifts/ski hours listed to 9:30pm Dec 23 and Dec 26-Jan 3; Dec 24-25 close 4pm"
+   "source": "https://mtseymour.ca/the-mountain/todays-conditions-hours",
+   "note": "\"We're open till 9.30pm every night\" (conditions page, Dec 27). Its pass pages say weekend evenings run from 4:30 PM to close, but weekends may end at 4 PM early and late in the season.",
+   "checked": "2026-12-28"
   },
   "mount-southington": {
    "schedule": [
@@ -3469,13 +6905,52 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-18",
+     "days": [
+      "sun",
+      "mon"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-15",
+     "days": [
+      "sun",
+      "mon"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "except": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+   ],
    "season": null,
    "source": "https://mountsouthington.com/night-skiing",
-   "note": "Holiday-period Sundays close 10 PM"
+   "note": "Its hours page says closed for skiing Dec 23 to Jan 2 (the same table also lists Jan 1 to 10 PM). Holiday weekends run to 10 PM, Sundays included; the hours page's dates for them look like last season's.",
+   "checked": "2026-12-28"
   },
   "mount-st-louis-moonstone": {
-   "schedule": [],
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
    "extra": [
     {
      "from": "2026-12-26",
@@ -3490,11 +6965,23 @@
       "sun"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
     }
    ],
-   "season": null,
-   "source": "https://www.mountstlouis.com/faqs/what-are-the-hours-of-operation-for-mount-st-louis-moonstone/",
-   "note": "Holiday hours 9am-9pm Dec 26-Jan 3 and Feb 15; terms say night lift operation 4-9pm in core season; regular weekly nights not published."
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-21"
+   },
+   "source": "https://shop.mountstlouis.com/lift-tickets/night-400-900pm/",
+   "note": "Night tickets Wednesday to Sunday, 4 to 9 PM. Night operations end Sunday, Mar 21 (its 5x5 pass page).",
+   "checked": "2026-12-28"
   },
   "mount-washington-alpine-resort": {
    "schedule": [
@@ -3551,6 +7038,20 @@
     {
      "days": [
       "mon",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-11",
+     "days": [
+      "mon",
       "tue",
       "wed",
       "thu",
@@ -3561,25 +7062,70 @@
      "close": "22:00"
     }
    ],
-   "extra": [],
    "season": null,
    "source": "https://www.mthigh.com/site/mountain/mountain-info/hours",
-   "note": "West lit nightly to 10pm; closes 4pm on Dec 24, Jan 12, Jan 13"
+   "note": "West resort. No night skiing on Tuesdays and Wednesdays from Jan 12.",
+   "checked": "2026-12-28"
+  },
+  "moya-hills": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-30",
+     "to": "2027-01-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "00:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.moyahills.jp/winter/winter.html",
+   "note": "16:30 to 21:00. The site names no nights; the city page for the hill gives 9:00 to 21:00 for the whole ski season, so it reads as every night. Jan 30 runs to midnight.",
+   "checked": "2026-12-28"
   },
   "mt-ashland": {
    "schedule": [
     {
      "days": [
       "thu",
-      "fri"
+      "fri",
+      "sat"
      ],
      "close": "21:00"
     }
    ],
    "extra": [],
-   "season": null,
+   "except": [
+    "2027-03-06",
+    "2027-03-13"
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-19"
+   },
    "source": "https://www.mtashland.com/operating-schedule/",
-   "note": "Twilight skiing to 9pm Thu/Fri plus select Saturdays; opening date TBD"
+   "note": "Twilight skiing to 9 PM, from the colored operating calendar: Thursdays to Saturdays Jan 7 to Feb 27, then Thursdays and Fridays to Mar 19. None over the holidays.",
+   "checked": "2026-12-28"
   },
   "mt-bohemia": {
    "schedule": [
@@ -3599,36 +7145,38 @@
    "note": "Thursday Night Skiing under the lights until 8 pm"
   },
   "mt-brighton": {
-   "schedule": [],
-   "extra": [
+   "schedule": [
     {
-     "from": "2026-12-25",
-     "to": "2026-12-25",
      "days": [
-      "fri"
-     ],
-     "close": "21:00"
-    },
-    {
-     "from": "2026-12-26",
-     "to": "2026-12-26",
-     "days": [
+      "fri",
       "sat"
      ],
      "close": "22:00"
     },
     {
-     "from": "2026-12-27",
-     "to": "2026-12-27",
      "days": [
       "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
      ],
      "close": "21:00"
     }
    ],
    "season": null,
    "source": "https://www.mtbrighton.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Hours published only through Dec 27; 12/28 onward 'announced soon'"
+   "note": "From a search result quoting its hours page. Monday to Thursday after Jan 3 not seen.",
+   "checked": "2026-12-28"
   },
   "mt-holly": {
    "schedule": [
@@ -3677,13 +7225,47 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    }
+   ],
    "season": {
     "from": "2026-12-19",
     "to": "2027-03-07"
    },
    "source": "https://www.skihood.com/explore/Schedule",
-   "note": "From a search result (resort site): nights 4-9pm Wed-Sun; peak/holiday days extended hours (Dec 26-Jan 3, weekends, MLK/Presidents Mondays) not clearly nightly so not recorded"
+   "note": "From its day-by-day calendar. Also on Monday, Dec 28, Jan 18 and Feb 15; to 10 PM on New Year's Eve.",
+   "checked": "2026-12-28"
   },
   "mt-hood-skibowl": {
    "schedule": [
@@ -3700,10 +7282,60 @@
      "close": "22:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-03-20",
+     "to": "2027-03-26",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-04-18",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2027-04-05",
+    "2027-04-06",
+    "2027-04-07",
+    "2027-04-08",
+    "2027-04-09",
+    "2027-04-12",
+    "2027-04-13",
+    "2027-04-14",
+    "2027-04-15",
+    "2027-04-16"
+   ],
    "season": null,
    "source": "https://skibowl.com/about-winter/operating-schedule/",
-   "note": "Projected: Mon-Fri 3-10pm, weekends/holidays 9am-10pm; open since Dec 21"
+   "note": "From the projected calendar picture.",
+   "checked": "2026-12-28"
   },
   "mt-la-crosse": {
    "schedule": [
@@ -3726,9 +7358,13 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
    "season": null,
-   "source": "http://mtlacrosse.com/hours/",
-   "note": "Lift hours listed to 8pm (7pm Sun); page doesn't use the term night skiing; lift hours past dark."
+   "source": "https://mtlacrosse.com/",
+   "note": "Lifts run to 8 PM, 7 PM on Sundays; closes at 4 PM on New Year's Eve. The page doesn't use the words night skiing.",
+   "checked": "2026-12-28"
   },
   "mt-norquay": {
    "schedule": [
@@ -3809,6 +7445,66 @@
    "source": "https://www.princehotels.co.jp/ski/naeba/winter/",
    "note": "Night skiing every day until 20:30, Dec 18 to Mar 21 (from a search result of the official site)."
   },
+  "naspa-ski-garden": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.naspa.co.jp/ski/events/",
+   "note": "Night First Track, 18:00 to 19:30 (Feb 20: 17:30 to 20:00). Separate ticket.",
+   "checked": "2026-12-28"
+  },
+  "nayoro-piyashiri": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-17",
+    "to": "2027-02-26"
+   },
+   "source": "https://www.nayoro.co.jp/piyashiri/season/",
+   "note": "Thursdays and Fridays, 16:30 to 20:30, Dec 17 to Feb 26; not Dec 31 or Jan 1.",
+   "checked": "2026-12-28"
+  },
   "nekoma-mountain": {
    "schedule": [
     {
@@ -3818,13 +7514,91 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
    "season": {
     "from": "2027-01-09",
     "to": "2027-03-06"
    },
-   "source": "https://hoshinoresorts.com/en/hotels/bandai/sp/nekomamountain/",
-   "note": "Night course (about 2 km) 16:30-20:00 on Saturdays Jan 9-Mar 6 plus Sunday Jan 10."
+   "source": "https://www.nekoma.co.jp/feature/nightski/",
+   "note": "16:30 to 20:00 on Saturdays Jan 9 to Mar 6 and Sunday Jan 10. South area only.",
+   "checked": "2026-12-28"
+  },
+  "ninox-snow-park": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-30",
+     "days": [
+      "tue",
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-02-23",
+     "days": [
+      "mon",
+      "tue"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.ninox.co.jp/sales/",
+   "note": "Planned. Opening was postponed to Dec 29 or later. Holiday dates filled in from the Japanese calendar.",
+   "checked": "2026-12-27"
   },
   "niseko-united": {
    "schedule": [
@@ -3848,6 +7622,23 @@
    },
    "source": "https://en.grand-hirafu.jp/snow/status/",
    "note": "Grand Hirafu night lifts (Ace/King gondolas, King Holiday Pair, Ace Family Quad) list 19:00 close; Hanazono gondola 20:00. Night skiing Dec 12 2026 to Mar 22 2027 across the four areas (niseko.ne.jp/en/lift)."
+  },
+  "nitehawk": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://gonitehawk.com/winter/frequently-asked-questions/",
+   "note": "Listed as winter season ski hill hours; the page does not use the words night skiing.",
+   "checked": "2026-12-27"
   },
   "nordic-mountain": {
    "schedule": [
@@ -3911,10 +7702,75 @@
     }
    ],
    "extra": [],
-   "season": null,
-   "source": "http://www.norn.co.jp/winter/",
-   "note": "From the top of the winter page: Fri, Sat, Sun night skiing until 22:00. Start time and end date not stated.",
-   "checked": "2026-12-26"
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-03-21"
+   },
+   "source": "https://norn.co.jp/winter/lift/",
+   "note": "Its hours table: closes 16:30 every day to Jan 7; Friday to Sunday to 22:00 from Jan 8 to Mar 21.",
+   "checked": "2026-12-28"
+  },
+  "northern-arc-resort": {
+   "schedule": [
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-09",
+    "to": "2027-02-28"
+   },
+   "source": "http://www.northernarcresort.co.jp/contents/golfski/ski.html",
+   "note": "Weekends and holidays, Jan 9 to Feb 28.",
+   "checked": "2026-12-27"
   },
   "nozawa-onsen": {
    "schedule": [
@@ -3925,13 +7781,64 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-03-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
    "season": {
     "from": "2026-12-26",
     "to": "2027-03-21"
    },
    "source": "https://nozawaski.com/winter/lift_price/lift_time/",
-   "note": "Night skiing 16:30-20:00 on Nagasaka Four Lift: Dec 26-Jan 2, every Saturday Jan 9-Mar 20, plus Sun Jan 10 and Sun Mar 21."
+   "note": "Night skiing 16:30-20:00 on Nagasaka Four Lift: Dec 26-Jan 2, every Saturday Jan 9-Mar 20, plus Sun Jan 10 and Sun Mar 21. Suspended for now, as of Dec 28: the Nagasaka slope is closed.",
+   "except": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02"
+   ]
   },
   "nutt-hill": {
    "schedule": [
@@ -3973,9 +7880,253 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
    "season": null,
    "source": "https://oakmountainski.com/the-mountain/hours",
-   "note": "Thursday nights 4-7 PM starting Jan 7; starts 2027-01-07"
+   "note": "Thursdays 16:00 to 19:00, from Jan 7.",
+   "checked": "2026-12-27"
+  },
+  "ober-gatlinburg": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.obergatlinburg.com/operating-hours",
+   "note": "Night tickets cover the last four hours, sold at the slopes only.",
+   "checked": "2026-12-28"
+  },
+  "ohdai": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-04",
+     "days": [
+      "sat",
+      "sun",
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-08",
+     "to": "2027-01-10",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-15",
+     "to": "2027-01-16",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-22",
+     "to": "2027-01-23",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-29",
+     "to": "2027-01-30",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-05",
+     "to": "2027-02-06",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-13",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-19",
+     "to": "2027-02-20",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-02-22",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-26",
+     "to": "2027-02-27",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-05",
+     "to": "2027-03-06",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://ohdai.omagari-sc.com/annai.html",
+   "note": "18:00 to 21:00 on the listed dates (Fridays, Saturdays, days before holidays).",
+   "checked": "2026-12-27"
+  },
+  "okunakayama-kogen": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-03",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-09",
+     "to": "2027-02-28",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-20",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.okunakayamakogen.jp/winter-season/%e5%96%b6%e6%a5%ad%e6%99%82%e9%96%93-2/",
+   "note": "16:30-20:00. No night skiing 12-31 or 1-1.",
+   "checked": "2026-12-27"
   },
   "okutone-snow-park": {
    "schedule": [
@@ -4005,6 +8156,85 @@
    "note": "16:00 start. Page says weekdays 21:00 and Fri, Sat and days before holidays 23:00. Sunday not recorded (page is unclear). Day before a holiday not modelled.",
    "checked": "2026-12-26"
   },
+  "ookuradake-kogen": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2027-01-05",
+    "2027-01-12"
+   ],
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-03-20"
+   },
+   "source": "https://komatsu-ccf.com/data_file/2026111311555319b0file01.pdf",
+   "note": "From the winter calendar.",
+   "checked": "2026-12-27"
+  },
+  "panorama-mountain-resort": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.panoramaresort.com/explore/night-skiing",
+   "note": "6 to 9 PM on Showoff, from the Mile 1 Express. Every night Dec 26 to Jan 2, then Fridays and Saturdays to Mar 13, plus Feb 14.",
+   "checked": "2026-12-28"
+  },
   "pass-powderkeg": {
    "schedule": [],
    "extra": [
@@ -4031,11 +8261,36 @@
       "sat"
      ],
      "close": "20:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-06",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-20",
+     "to": "2027-03-20",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
     }
    ],
    "season": null,
-   "source": "https://www.passpowderkeg.com/",
-   "note": "Three Saturday night sessions, 6-8 PM"
+   "source": "https://www.passpowderkeg.com/home/calendar/",
+   "note": "From the hill's own calendar: Saturday evenings to 8 PM on six dates. Its Wednesday to Friday hours also run to 8 PM, to Mar 26.",
+   "checked": "2026-12-28"
   },
   "pats-peak": {
    "schedule": [
@@ -4049,30 +8304,17 @@
    ],
    "extra": [
     {
-     "from": "2026-12-27",
+     "from": "2026-12-29",
      "to": "2026-12-31",
      "days": [
-      "mon",
       "tue",
       "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
+      "thu"
      ],
      "close": "21:00"
     },
     {
-     "from": "2027-01-01",
-     "to": "2027-01-02",
-     "days": [
-      "fri",
-      "sat"
-     ],
-     "close": "22:00"
-    },
-    {
-     "from": "2027-02-01",
+     "from": "2027-01-04",
      "to": "2027-02-28",
      "days": [
       "mon",
@@ -4083,17 +8325,37 @@
      "close": "21:00"
     },
     {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
      "from": "2027-03-01",
-     "to": "2027-03-31",
+     "to": "2027-03-28",
      "days": [
       "thu"
      ],
      "close": "21:00"
     }
    ],
+   "except": [
+    "2026-12-28"
+   ],
    "season": null,
    "source": "https://www.patspeak.com/the-mountain/mountain-info/lift-operating-hours/",
-   "note": "Read via search summary (page blocked to fetch); January weekday closes not confirmed"
+   "note": "From its lift hours page. Its home page says 8:45 PM on New Year's Eve.",
+   "checked": "2026-12-28"
   },
   "paul-bunyan-ski-hill": {
    "schedule": [
@@ -4136,15 +8398,23 @@
       "mon",
       "tue",
       "wed",
-      "thu"
+      "thu",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sat"
      ],
      "close": "22:00"
     }
    ],
    "extra": [],
    "season": null,
-   "source": "https://www.pknpk.com/winter-adventures/winter-rates/",
-   "note": "Night tickets 4 PM-close; Mon-Thu 4-10 PM; Fri/Sat close not confirmed"
+   "source": "https://www.skicentral.com/peeknpeak-skireport.html",
+   "note": "From SkiCentral, Dec 27; Friday is not listed. Night tickets start at 4 PM. The 10 PM we had for Monday to Thursday is its restaurant's hours.",
+   "checked": "2026-12-28"
   },
   "perfect-north-slopes": {
    "schedule": [
@@ -4194,27 +8464,6 @@
       "tue",
       "wed",
       "thu",
-      "sat",
-      "sun"
-     ],
-     "close": "22:00"
-    },
-    {
-     "days": [
-      "fri"
-     ],
-     "close": "21:00"
-    }
-   ],
-   "extra": [
-    {
-     "from": "2026-12-26",
-     "to": "2027-01-01",
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
       "fri",
       "sat",
       "sun"
@@ -4222,9 +8471,50 @@
      "close": "22:00"
     }
    ],
+   "extra": [],
    "season": null,
-   "source": "https://www.skipineknob.com/hours/",
-   "note": "Fridays 3-9 PM; weekends/holidays pause 5:30-6 PM for grooming"
+   "source": "https://skipineknob.com/hours/",
+   "note": "The hill closes 5:30 to 6 PM on weekends and holidays for grooming. Friday hours are not listed apart from Christmas Day.",
+   "checked": "2026-12-28"
+  },
+  "pine-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.pinemountainresort.com/skiing/",
+   "note": "The hours table marks Thursday, Friday and Saturday \"Night Ski\".",
+   "checked": "2026-12-28"
+  },
+  "pomerelle-mountain-resort": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-26",
+    "to": null
+   },
+   "source": "https://www.indyskipass.com/our-resorts/pomerelle-mountain-resort",
+   "note": "From its Indy Pass page and Ski Idaho's Dec 22 news. Its own site says night skiing starts Dec 26.",
+   "checked": "2026-12-28"
   },
   "powder-mountain": {
    "schedule": [
@@ -4265,11 +8555,8 @@
    "note": "Hours listed to 9 PM; closed Thu/Fri; site says night skiing on lit terrain; hours adjust with conditions"
   },
   "powder-ridge-mn": {
-   "schedule": [],
-   "extra": [
+   "schedule": [
     {
-     "from": "2026-12-26",
-     "to": "2026-12-29",
      "days": [
       "mon",
       "tue",
@@ -4282,9 +8569,28 @@
      "close": "21:00"
     }
    ],
+   "extra": [
+    {
+     "from": "2027-01-30",
+     "to": "2027-01-30",
+     "days": [
+      "sat"
+     ],
+     "close": "01:00"
+    },
+    {
+     "from": "2027-02-26",
+     "to": "2027-02-26",
+     "days": [
+      "fri"
+     ],
+     "close": "01:00"
+    }
+   ],
    "season": null,
-   "source": "https://powderridge.com/",
-   "note": "Only holiday hours to 9pm published; regular schedule not found."
+   "source": "https://powderridge.com/late-night/",
+   "note": "Every evening to 9 PM. Late nights to 1 AM on Jan 30 and Feb 26.",
+   "checked": "2026-12-28"
   },
   "red-mountain-resort": {
    "schedule": [
@@ -4297,10 +8603,45 @@
      "close": "20:00"
     }
    ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-27",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.redresort.com/hours/",
+   "note": "T-Bar and carpet to 8 PM: nightly Dec 27 to Jan 2, then Thursday to Saturday to Mar 20.",
+   "checked": "2026-12-28"
+  },
+  "rotarun": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
    "extra": [],
    "season": null,
-   "source": "https://www.redresort.com/hours/",
-   "note": "From a search result: T-Bar and carpet run Thu-Sat until 20:00 (entry carries an unseen asterisk)."
+   "source": "https://rotarun.org/calendar-2/",
+   "note": "From a search result. Wednesday is listed as a free community night starting Jan 7, which is a Thursday in 2027.",
+   "checked": "2026-12-27"
   },
   "roundtop-mountain-resort": {
    "schedule": [
@@ -4322,10 +8663,31 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    }
+   ],
    "season": null,
    "source": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Opening day not announced yet"
+   "note": "From a search result quoting its hours page. Opening day not announced yet.",
+   "checked": "2026-12-28"
   },
   "rusutsu-resort": {
    "schedule": [
@@ -4363,13 +8725,180 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-03-21",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
    "season": {
-    "from": "2026-12-22",
+    "from": "2026-12-29",
     "to": "2027-03-21"
    },
-   "source": "https://ryuoo.com/winter/price_w/",
-   "note": "Night skiing 17:00-20:00 Dec 22-Mar 21; nightly Dec 22-Jan 3; closed Sundays, Mondays and the last day of a holiday weekend. Jan 10 and Mar 21 special openings."
+   "source": "https://ryuoo.com/post-12119/",
+   "note": "Night skiing starts Dec 29 (notice of Dec 26), later than the planned Dec 22. Nightly to Jan 3, then no Sundays, Mondays or last days of holiday weekends; Jan 10 and Mar 21 are special openings (https://ryuoo.com/winter/price_w/).",
+   "checked": "2026-12-28"
+  },
+  "sahoro-resort": {
+   "schedule": [
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "18:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "18:00"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon"
+     ],
+     "close": "18:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "18:00"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "tue"
+     ],
+     "close": "18:00"
+    },
+    {
+     "from": "2027-03-22",
+     "to": "2027-03-22",
+     "days": [
+      "mon"
+     ],
+     "close": "18:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-22"
+   },
+   "source": "https://sahoro-resort.com/winter/ski",
+   "note": "Weekends and holidays to 18:00, and every day Dec 27 to Jan 3 (schedule on its home page).",
+   "checked": "2026-12-28"
+  },
+  "salmo-ski-hill": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-26",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-02"
+   ],
+   "season": null,
+   "source": "https://www.skisalmo.com",
+   "note": "Regular night hours start Jan 4.",
+   "checked": "2026-12-27"
+  },
+  "sannokura": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-15",
+     "to": "2027-02-19",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://sites.google.com/view/sannokura-area/",
+   "note": "17:00 to 21:00. These Fridays are named for its night tours; its other nights are only in a calendar image we could not read.",
+   "checked": "2026-12-28",
+   "partial": true
+  },
+  "santa-present-park": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": null,
+   "source": "https://www.asahikawasantapresentpark.com/cont1/main.html",
+   "note": "None on Dec 31.",
+   "checked": "2026-12-28"
   },
   "sapphire-valley": {
    "schedule": [
@@ -4380,10 +8909,109 @@
      "close": "21:00"
     }
    ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-16",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-02-13"
+   },
+   "source": "https://skisapphirevalley.com/hours-ski-sapphire-valley-nc.html",
+   "note": "Friday Night Lights to 9 PM through Feb 12; the calendar also runs to 9 PM Dec 26 to 30, Jan 2, Jan 16 and Feb 13.",
+   "checked": "2026-12-28"
+  },
+  "sapporo-bankei": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
    "extra": [],
-   "season": null,
-   "source": "https://skisapphirevalley.com/Friday-Night-Lights.html",
-   "note": "Friday Night Lights 6-9pm every Friday (themed events listed to Feb 12)"
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "source": "https://www.bankei.co.jp/2026/12/19/%E3%83%8A%E3%82%A4%E3%82%BF%E3%83%BC%E5%96%B6%E6%A5%AD%E9%96%8B%E5%A7%8B-2/",
+   "note": "Since Dec 19, 16:00 to 21:00 on the Center and Orange lifts. None on Dec 31 and Jan 1, when it closes at 15:00. Last night not given.",
+   "checked": "2026-12-28"
+  },
+  "sapporo-moiwa-snow-square": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-03-14"
+   },
+   "source": "https://sapporo-moiwa.jp/skiareainformation",
+   "note": "16:00 to 21:00. No night skiing Dec 31 or Jan 1 (the data format cannot exclude those dates).",
+   "checked": "2026-12-27"
   },
   "sapporo-teine": {
    "schedule": [
@@ -4400,13 +9028,44 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "18:00"
+    }
+   ],
    "season": {
     "from": "2026-12-05",
     "to": "2027-03-28"
    },
    "source": "https://sapporo-teine.com/snow/lift-fee/night-skiing",
    "note": "Night skiing Olympia Zone (Shirakaba lifts) 16:00-20:00, last ride 19:40, Dec 5 2026 to Mar 28 2027; Dec 31 closes 18:00."
+  },
+  "sasquatch-mountain-resort": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://sasquatchmountain.ca/hours/",
+   "note": "From a search result quoting its own hours page. SkiCentral had it closing at 4 PM on Dec 27, so check that night skiing has started.",
+   "checked": "2026-12-28"
   },
   "schuss-mountain-at-shanty-creek": {
    "schedule": [
@@ -4420,10 +9079,42 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
    "season": null,
-   "source": "https://www.shantycreek.com/ski/hours-of-operation/",
-   "note": "From a search result: hours page shows 9am-9pm Wed-Sat but projected night skiing start is TBD; FAQ said night skiing starts Dec 26."
+   "source": "https://www.shantycreek.com/ski/conditions-cams/",
+   "note": "Holiday week: 9 AM to 9 PM Dec 29 to Jan 2.",
+   "checked": "2026-12-28"
   },
   "schweitzer": {
    "schedule": [
@@ -4435,13 +9126,45 @@
      "close": "19:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
    "season": {
     "from": "2026-12-26",
     "to": "2027-03-06"
    },
    "source": "https://www.schweitzer.com/things-to-do/activities/twilight-skiing",
-   "note": "Twilight skiing from a search result: Fri, Sat and select holidays, about 3-7pm on three lifts, from 12/26 through Mar 6; extra nights Jan 17 and Feb 14"
+   "note": "Twilight skiing 3 to 7 PM on Fridays and Saturdays, and the dates on its calendar pictures: Dec 26 to 31, Jan 17 and Feb 14.",
+   "checked": "2026-12-28"
   },
   "searchmont-resort": {
    "schedule": [
@@ -4453,13 +9176,31 @@
      "close": "20:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    }
+   ],
    "season": {
     "from": "2026-12-26",
     "to": "2027-03-20"
    },
    "source": "https://searchmont.com/hours/",
-   "note": "Night skiing 3-8 PM Fri/Sat, also on holidays"
+   "note": "3 to 8 PM on Fridays, Saturdays and holidays. Dec 28 is from its snow report (open 9 to 8).",
+   "checked": "2026-12-28"
   },
   "seven-springs": {
    "schedule": [
@@ -4499,8 +9240,84 @@
    ],
    "extra": [
     {
-     "from": "2026-12-26",
+     "from": "2026-12-31",
      "to": "2027-01-02",
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-19",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-31",
+    "to": "2027-03-14"
+   },
+   "source": "https://shawneemt.com/tickets-rentals/lift-tickets/",
+   "note": "From a search result on the resort's site. Its home page expects to open Dec 31. Night skiing planned through Mar 14.",
+   "checked": "2026-12-28"
+  },
+  "shawnee-peak": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-02",
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.pleasantmountain.com/hours",
+   "note": "This week only. Its night page says Monday to Saturday and holiday Sundays from 3:30 to close, with no closing time but Monday's, 9 PM.",
+   "checked": "2026-12-28",
+   "partial": true
+  },
+  "shibetsu-hinata": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
      "days": [
       "mon",
       "tue",
@@ -4510,15 +9327,37 @@
       "sat",
       "sun"
      ],
-     "close": "21:00"
+     "close": "20:30"
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-03-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
     }
    ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-11",
+    "2027-02-11",
+    "2027-02-23"
+   ],
    "season": {
-    "from": "2026-12-31",
-    "to": "2027-03-14"
+    "from": "2026-12-18",
+    "to": "2027-03-20"
    },
-   "source": "https://shawneemt.com/hours-of-operation-trail-map/",
-   "note": "From a search result (site blocked direct fetch). Night skiing planned through Mar 14; opening day Dec 31."
+   "source": "https://www.city.shibetsu.lg.jp/material/files/group/35/hinatanitteihyou.pdf",
+   "note": "16:00 to 20:30, Monday to Saturday, from its calendar; not on holidays, but on Sundays Jan 10 and Mar 21.",
+   "checked": "2026-12-28"
   },
   "shichinohe": {
    "schedule": [
@@ -4538,6 +9377,70 @@
    "source": "https://www.shichinohe-kankou.jp/kazoku/ski",
    "note": "Night 17:00-21:00, closed Sundays; the facility is closed every Monday, so Tue to Sat.",
    "checked": "2026-12-26"
+  },
+  "shiga-kogen": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-03-27",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-20"
+   },
+   "source": "https://shigakogen-ski.or.jp/nighter/",
+   "note": "From the calendars of its five night areas. Ichinose Family Wednesday to Saturday 18:30 to 21:00; Kumanoyu Saturdays 18:30 to 21:00; Yakebitaiyama Saturdays to 20:00. More on Dec 26 to Jan 2 and Jan 10.",
+   "checked": "2026-12-28"
   },
   "shirakabako-royalhill": {
    "schedule": [
@@ -4590,6 +9493,23 @@
    "note": "Night lifts 17:30 to 21:30 Fri, Sat and Sun, plus 12/28 to 1/3, 2/11 and 2/22.",
    "checked": "2026-12-26"
   },
+  "silver-mountain": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://silvermt.com/events/cupids-night-ski/",
+   "note": "Cupid's Night Ski to 7 PM. New Year's Eve lifts stop at 6 PM. The calendar also marks a night ski on Mar 6, no hours given.",
+   "checked": "2026-12-28"
+  },
   "silverstar-mountain-resort": {
    "schedule": [
     {
@@ -4600,10 +9520,98 @@
      "close": "20:30"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
    "season": null,
    "source": "https://www.skisilverstar.com/the-mountain/hours-of-operation/",
    "note": "From a search result: night skiing Fri and Sat from Dec 11 until 20:30; bonus nights Dec 27-30; none Dec 25."
+  },
+  "skeetawk": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "fri"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-28",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-03-05",
+    "2027-03-08",
+    "2027-03-12"
+   ],
+   "season": null,
+   "source": "https://skeetawk.com/hours-events",
+   "note": "4 to 8 PM on Mondays and Fridays; none on school holidays or Mar 5.",
+   "checked": "2026-12-28"
+  },
+  "ski-big-bear-at-masthope": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.ski-bigbear.com/hours",
+   "note": "Not open yet.",
+   "checked": "2026-12-28"
   },
   "ski-brule": {
    "schedule": [
@@ -4618,10 +9626,54 @@
    "extra": [],
    "season": {
     "from": "2027-01-02",
-    "to": null
+    "to": "2027-03-27"
    },
-   "source": "http://skibrule.com/brule-mountain/snow-conditions/",
-   "note": "Night session 4:30-7:30 PM Fri/Sat starting about Jan 2, as snowmaking permits (text garbled; confirm)"
+   "source": "https://skibrule.com/brule-mountain/snow-conditions/",
+   "note": "Fri and Sat 4:30 to 7:30 PM on the tows, once snowmaking allows. Not running yet on Dec 27.",
+   "checked": "2026-12-27"
+  },
+  "ski-la-tuque": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-02-28",
+     "to": "2027-03-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-31",
+     "days": [
+      "mon",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/horaires-et-tarifications",
+   "note": "9 of 18 runs are lit. Lifts run to 8 PM, and to 7 PM from Mar 14. Closing day not set.",
+   "checked": "2026-12-27"
   },
   "ski-martock": {
    "schedule": [
@@ -4643,19 +9695,86 @@
    "source": "https://www.martock.com/mountain/hours/",
    "note": "Night skiing 4:30-9 PM on operating days, every trail lit; days not listed"
   },
+  "ski-montcalm": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-27",
+     "close": "20:00"
+    },
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-03",
+     "to": "2027-03-03",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-12",
+     "to": "2027-03-13",
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-07"
+   },
+   "source": "https://skimontcalm.com/horaires",
+   "note": "From the month by month calendar.",
+   "checked": "2026-12-27"
+  },
   "ski-saint-bruno": {
    "schedule": [
     {
      "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
       "sun"
      ],
      "close": "22:00"
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
    "season": null,
-   "source": "https://skisaintbruno.ca/",
-   "note": "Sunday nights 5-10 PM; dates not published"
+   "source": "https://skisaintbruno.ca/la-montagne/",
+   "note": "Every night to 10 PM, all runs lit; closes at 5 PM on New Year's Eve.",
+   "checked": "2026-12-28"
   },
   "ski-sundown": {
    "schedule": [
@@ -4686,12 +9805,19 @@
       "sat"
      ],
      "close": "20:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
     }
    ],
    "extra": [],
    "season": null,
    "source": "https://skiwentworth.ca/hours-of-operation",
-   "note": "Lifts run to 8 PM Thu-Sat; site does not label it night skiing; opening date not announced"
+   "note": "Lifts run to 8 PM Thursday to Saturday and 7 PM on Sundays; the site doesn't call it night skiing. Opening date not announced.",
+   "checked": "2026-12-28"
   },
   "smokey-mountain-ski-club": {
    "schedule": [
@@ -4755,9 +9881,13 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
    "season": null,
-   "source": "https://snowridge.com",
-   "note": "Peak season only, 4-9 PM"
+   "source": "https://snowridge.com/",
+   "note": "Thursdays and Fridays in peak season, 4 to 9 PM. Opening day is planned for Jan 1.",
+   "checked": "2026-12-28"
   },
   "snow-trails": {
    "schedule": [
@@ -4779,6 +9909,60 @@
    "source": "https://www.snowtrails.com/go-skiing/hours-and-lift-rates",
    "note": "All trails lit; runs during regular hours until 9pm"
   },
+  "snow-valley": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "except": [
+    "2027-03-05",
+    "2027-03-12"
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.bigbearmountainresort.com/hours",
+   "note": "Fridays, Saturdays and holiday dates; Saturdays only in March, the last on Mar 13. Needs a separate night ticket.",
+   "checked": "2026-12-28"
+  },
   "snowshoe-mountain": {
    "schedule": [
     {
@@ -4795,30 +9979,107 @@
     }
    ],
    "extra": [],
-   "season": null,
-   "source": "https://www.snowshoemtn.com/things-to-do/this-week-on-the-mountain",
-   "note": "Silver Creek night session 4:30-9pm when available, from a search result"
+   "season": {
+    "from": null,
+    "to": "2027-03-07"
+   },
+   "source": "https://www.snowshoemtn.com/mountain-info/hours-of-operation",
+   "note": "Silver Creek, to 9 PM daily (from noon Mon to Thu, from 9 AM Fri to Sun). Silver Creek closes for the season Mar 7, weather permitting.",
+   "checked": "2026-12-28"
   },
-  "sommet-saint-sauveur": {
-   "schedule": [],
-   "extra": [
+  "sommet-edelweiss": {
+   "schedule": [
     {
-     "from": "2026-12-25",
-     "to": "2026-12-25",
      "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
+      "sun",
+      "mon"
      ],
      "close": "21:00"
     },
     {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
      "from": "2026-12-26",
-     "to": "2026-12-26",
+     "to": "2027-01-03",
+     "days": [
+      "sun",
+      "mon",
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-21",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-03-09"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "Evening pass starts at 4 PM.",
+   "checked": "2026-12-27"
+  },
+  "sommet-morin-heights": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "No evenings Sunday to Thursday.",
+   "checked": "2026-12-27"
+  },
+  "sommet-olympia": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "No evenings Sunday to Thursday.",
+   "checked": "2026-12-27"
+  },
+  "sommet-saint-sauveur": {
+   "schedule": [
+    {
      "days": [
       "mon",
       "tue",
@@ -4831,9 +10092,47 @@
      "close": "22:00"
     }
    ],
-   "season": null,
-   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/",
-   "note": "Evening ticket from 4 PM on lit trails; full schedule not captured"
+   "extra": [
+    {
+     "from": "2027-03-22",
+     "to": "2027-03-28",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-29",
+     "to": "2027-03-29",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-04-02",
+     "to": "2027-04-04",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "Nightly to 10 PM to Mar 21, New Year's Eve included; to 9 PM Mar 22 to 28 and 7 PM on the last few evenings.",
+   "checked": "2026-12-28"
   },
   "song-mountain": {
    "schedule": [
@@ -4848,9 +10147,13 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
    "season": null,
    "source": "https://www.skicny.com/song/hours-of-operation/",
-   "note": "Lifts run to 9pm Tue-Fri; night ticket starts 4pm; Friday Night Freakouts (midnight) had only 2025-26 dates"
+   "note": "Lifts run to 9 PM Tuesday to Friday; 4:30 PM on New Year's Eve. Friday Night Freakouts (midnight) had only 2025-26 dates.",
+   "checked": "2026-12-28"
   },
   "soyumura-229": {
    "schedule": [
@@ -4867,10 +10170,23 @@
     }
    ],
    "extra": [],
-   "season": null,
+   "except": [
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-11",
+    "2027-02-11",
+    "2027-02-23"
+   ],
+   "season": {
+    "from": "2026-12-28",
+    "to": "2027-03-07"
+   },
    "source": "https://www.town.takko.lg.jp/index.cfm/11,0,37,164,html",
-   "note": "Weekdays 17:00-21:30, Saturday 9:00-21:30. The page never says 'night skiing'; Sunday and holidays 9:00-16:00, sometimes extended into the evening before a holiday.",
-   "checked": "2026-12-26"
+   "note": "Weekdays 17:00 to 21:30, Saturdays 9:00 to 21:30; none on Sundays and holidays, except sometimes the day before a holiday. New Year hours not posted.",
+   "checked": "2026-12-28"
   },
   "spirit-mountain": {
    "schedule": [
@@ -4892,10 +10208,28 @@
      "close": "18:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
    "season": null,
    "source": "https://spiritmt.com/hours/",
-   "note": "Hill hours from Jan 4; Dec 28-Jan 3 daily 8pm except Sun 6pm. Page doesn't say 'night skiing'. Closed Dec 25."
+   "note": "Hill hours; the page doesn't say night skiing. Sundays close at 6 PM, except Jan 17 and Feb 14.",
+   "checked": "2026-12-28"
   },
   "spring-mountain": {
    "schedule": [
@@ -4942,14 +10276,64 @@
      "close": "23:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
    "season": {
     "from": "2026-12-24",
     "to": "2027-03-06"
    },
-   "source": "https://www.springvalley.co.jp/",
-   "note": "Closing times differ on some days; all-night sessions on 1/16, 2/20 and 3/6 run to 5am. Friday and Saturday 23:00 as the page states.",
-   "checked": "2026-12-26"
+   "source": "https://www.springvalley.co.jp/winter/gelande/nighter",
+   "note": "Nightly to 22:00, Fridays and Saturdays to 23:00, Dec 31 to 21:00. All night, to 5:00, on Jan 16, Feb 20 and Mar 6.",
+   "checked": "2026-12-28"
+  },
+  "station-gallix": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-09",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-23",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.skigallix.com/calendrier",
+   "note": "Its 2026-27 calendar marks four evenings, all Saturdays; every other open day ends at 15:30.",
+   "checked": "2026-12-28"
   },
   "steamboat": {
    "schedule": [
@@ -4979,12 +10363,16 @@
      "close": "20:30"
     }
    ],
+   "except": [
+    "2027-02-14"
+   ],
    "season": {
     "from": "2026-12-17",
     "to": "2027-03-21"
    },
    "source": "https://www.steamboat.com/plan-your-trip/pre-arrival-guide",
-   "note": "From a search result: night skiing 5:30-8:30pm Dec 17-20 and Jan 7-Mar 21 Thu-Sun, daily Dec 25-Jan 3; closed Christmas Eve and Super Bowl Sunday"
+   "note": "From a search result: 5:30 to 8:30 PM Dec 17 to 20 and Jan 7 to Mar 21, Thursday to Sunday, daily Dec 25 to Jan 3; none on Super Bowl Sunday, Feb 14.",
+   "checked": "2026-12-28"
   },
   "stevens-pass": {
    "schedule": [
@@ -5006,6 +10394,96 @@
    },
    "source": "https://www.stevenspass.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
    "note": "From a search result: night skiing Wed-Sun 3-10pm; another page says targeted Dec 14-Mar 12"
+  },
+  "stoneham": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-04-04",
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-02-28"
+   ],
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-13"
+   },
+   "source": "https://ski-stoneham.com/tarifs-et-horaires/",
+   "note": "From its day-by-day calendar: nightly to 9:30 PM until Mar 13, then Thu to Sat to 7 PM.",
+   "checked": "2026-12-28"
+  },
+  "sugadaira-kogen-taro": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-20",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-02-27"
+   },
+   "source": "https://ski-house.jp/skislope2/",
+   "note": "Hinode slope, 18:00 to 21:00: nightly Dec 26 to 31, Fridays and Saturdays Jan 1 to Feb 27, Saturdays Mar 6 to 20.",
+   "checked": "2026-12-28"
   },
   "sugar-mountain": {
    "schedule": [
@@ -5038,10 +10516,51 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
    "season": null,
    "source": "https://parcsugarloafpark.ca/hours/",
-   "note": "Lift runs to 9pm Thu-Sat; site doesn't use the words night skiing but has 14 night runs"
+   "note": "Lift runs to 9 PM Thu to Sat, and Mon to Sat Mar 1 to 6. On Dec 26 none of the 14 night runs were open yet.",
+   "checked": "2026-12-27"
+  },
+  "sunburst": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://skisunburst.com/contact/",
+   "note": "Page lists evening ski hours without calling them night skiing. Sunday closes at 8 PM.",
+   "checked": "2026-12-27"
   },
   "sundance-mountain-resort": {
    "schedule": [
@@ -5063,6 +10582,14 @@
   "sunday-river": {
    "schedule": [],
    "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    },
     {
      "from": "2026-12-19",
      "to": "2027-01-02",
@@ -5170,10 +10697,33 @@
     "to": "2027-03-13"
    },
    "source": "https://www.sundayriver.com/hours-of-operation",
-   "note": "Twilight skiing 3-6 PM on listed dates only (lights not confirmed)"
+   "note": "Twilight skiing 3-6 PM on listed dates only (lights not confirmed)",
+   "checked": "2026-12-28"
   },
   "sundown-mountain": {
-   "schedule": [],
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "23:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
    "extra": [
     {
      "from": "2026-12-26",
@@ -5188,11 +10738,61 @@
       "sun"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-18",
+     "days": [
+      "sun",
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-15",
+     "days": [
+      "sun",
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
     }
    ],
-   "season": null,
-   "source": "https://sundownmtn.com/",
-   "note": "Only the Dec 26-Jan 3 holiday hours (to 9 PM) were published on the homepage; regular-season night schedule not read"
+   "season": {
+    "from": "2027-01-04",
+    "to": "2027-02-28"
+   },
+   "source": "https://sundownmtn.com/hours-of-operation/",
+   "note": "Fridays to 11 PM Jan 8 to Feb 26.",
+   "checked": "2026-12-27"
   },
   "sunridge-ski-area": {
    "schedule": [
@@ -5208,9 +10808,15 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-02-15"
+   ],
    "season": null,
    "source": "https://www.skisunridge.com/about-us/winter",
-   "note": "Weekday hours run to 9 PM (page doesn't call it night skiing); weekends close 5 PM; closed Dec 25"
+   "note": "Weekdays to 9 PM (the page doesn't call it night skiing); weekends and holidays close by 5 PM.",
+   "checked": "2026-12-28"
   },
   "sunrise-park": {
    "schedule": [],
@@ -5254,6 +10860,45 @@
    "source": "https://sunrise.ski/events/night-skiing-4/",
    "note": "Night skiing only on listed event dates 4:30-8pm, snow and weather permitting"
   },
+  "table-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.tablemountain.ca/lifts-rentals/",
+   "note": "Friday 18:30 to 21:30. Hill was not open before Dec 29.",
+   "checked": "2026-12-27"
+  },
+  "taiheizan-opas": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-03-21"
+   },
+   "source": "http://www.theboon.net/opas/information/index.html",
+   "note": "17:00 to 21:00 on the quad lift. No days are named, so it reads as every night. May stop for weather or snow.",
+   "checked": "2026-12-28"
+  },
   "tainai": {
    "schedule": [
     {
@@ -5270,34 +10915,137 @@
      "close": "19:00"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
    "season": null,
    "source": "https://www.tainairesort.jp/",
    "note": "Night 17:00-21:00 Fri and Sat, 17:00-19:00 Sundays and public holidays. Starts only once slope conditions are fully ready.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-28"
+  },
+  "tamarack-resort": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://tamarackidaho.com/events/new-years-eve-at-tamarack-resort-2026",
+   "note": "Two event nights on the Discovery chair: New Year's Eve 5 to 9 PM and Disco on Disco, Feb 13, 5 to 8 PM.",
+   "checked": "2026-12-28"
+  },
+  "tengamori": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-02-22",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-03-07"
+   },
+   "source": "https://tengamori.com/ski/",
+   "note": "18:00 to 21:00.",
+   "checked": "2026-12-27"
   },
   "the-highlands": {
    "schedule": [
     {
      "days": [
-      "sat",
-      "sun"
+      "wed",
+      "thu",
+      "fri",
+      "sat"
      ],
      "close": "21:00"
     }
    ],
-   "extra": [],
-   "season": null,
-   "source": "https://www.highlandsharborsprings.com/hours",
-   "note": "Weekdays close 4:30 PM; page doesn't use the term night skiing but site shows 'Night skiing at The Highlands'"
-  },
-  "the-summit-at-snoqualmie": {
-   "schedule": [],
    "extra": [
     {
-     "from": "2026-12-25",
-     "to": "2026-12-27",
+     "from": "2026-12-26",
+     "to": "2027-01-02",
      "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
       "fri",
       "sat",
       "sun"
@@ -5305,18 +11053,92 @@
      "close": "21:00"
     },
     {
-     "from": "2026-12-30",
-     "to": "2026-12-31",
+     "from": "2027-01-17",
+     "to": "2027-01-17",
      "days": [
-      "wed",
-      "thu"
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-16",
+     "days": [
+      "sun",
+      "mon",
+      "tue"
      ],
      "close": "21:00"
     }
    ],
-   "season": null,
+   "season": {
+    "from": "2027-01-06",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.highlandsharborsprings.com/resort-services-and-policies/lift-ticket-faq",
+   "note": "From its list of dates: nightly Dec 26 to Jan 2, then Wednesday to Saturday to Mar 13, plus Jan 17 and Feb 14 to 16.",
+   "checked": "2026-12-28"
+  },
+  "the-summit-at-snoqualmie": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-10",
+     "to": "2027-03-13",
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-19",
+     "to": "2027-03-20",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2027-01-25"
+   ],
+   "season": {
+    "from": "2027-01-04",
+    "to": "2027-03-06"
+   },
    "source": "https://www.summitatsnoqualmie.com/hours",
-   "note": "From a search result: hours page lists 9pm close Dec 25-27, Dec 30, Dec 31; regular weekly night pattern not confirmed (night page possibly last season); night ops depend on snow"
+   "note": "From the calendar of each area, Dec 28. Summit Central nightly to Jan 3, then every night but Tuesday; Summit West Wednesday to Sunday; Alpental Thursday to Saturday.",
+   "checked": "2026-12-28"
   },
   "thunder-ridge": {
    "schedule": [
@@ -5333,9 +11155,78 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
    "season": null,
    "source": "https://thunderridgeski.com/the-mountain/hours-of-operation/",
-   "note": "Twilight 3-9 PM Mon-Sat; none Sunday"
+   "note": "Twilight 3 to 9 PM Monday to Saturday; none on Sundays or New Year's Eve.",
+   "checked": "2026-12-28"
+  },
+  "thunderhill": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://skithunderhill.myshopify.com/",
+   "note": "Friday 6:30 to 9:30 PM, weather permitting. No opening date yet.",
+   "checked": "2026-12-27"
+  },
+  "timberline-lodge": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-02-27"
+   },
+   "source": "https://timberlinelodge.com/guest-information-guide/",
+   "note": "4 to 8 PM. Nightly Dec 25 to Jan 2, then Fridays and Saturdays, plus Jan 17 and Feb 14, to Feb 27. Bruno's and Pucci lifts.",
+   "checked": "2026-12-28"
   },
   "timberline-mountain": {
    "schedule": [
@@ -5349,6 +11240,14 @@
     }
    ],
    "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "22:45"
+    },
     {
      "from": "2026-12-26",
      "to": "2027-01-02",
@@ -5364,18 +11263,20 @@
      "close": "20:00"
     },
     {
-     "from": "2026-12-31",
-     "to": "2026-12-31",
+     "from": "2027-01-17",
+     "to": "2027-01-17",
      "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
       "sun"
      ],
-     "close": "22:45"
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
     }
    ],
    "season": {
@@ -5383,7 +11284,8 @@
     "to": "2027-03-07"
    },
    "source": "https://timberlinemountain.com/hours/",
-   "note": "Jan 3-Mar 7; summit closes 4:30 PM"
+   "note": "Thursday to Saturday Jan 3 to Mar 7, plus Jan 17 and Feb 14. The summit closes at 4:30 PM.",
+   "checked": "2026-12-28"
   },
   "titus-mountain": {
    "schedule": [
@@ -5399,6 +11301,39 @@
    "season": null,
    "source": "https://www.titusmountain.com/night-skiing",
    "note": "4:30-9 PM; hours page shows 10 PM, night page says 9"
+  },
+  "togari-onsen": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2027-01-01",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-03-27"
+   },
+   "source": "https://togari.jp/winter/price/",
+   "note": "18:00 to 20:00 on Dec 31, Jan 1, and Saturdays Jan 2 to Mar 27.",
+   "checked": "2026-12-28"
   },
   "trollhaugen": {
    "schedule": [
@@ -5461,17 +11396,123 @@
      "close": "21:00"
     }
    ],
-   "extra": [],
-   "season": null,
-   "source": "https://www.tyrolbasin.com/",
-   "note": "Listed as holiday-period hours; regular-season hours not published. Sundays close 5 PM"
+   "extra": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-04-30",
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-27",
+    "to": "2027-02-28"
+   },
+   "source": "https://tyrolbasin.com/hours-contact/",
+   "note": "Monday to Saturday to Feb 28, then Tuesday and Friday. Sundays close at 5 PM.",
+   "checked": "2026-12-27"
+  },
+  "up-kannabe": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-02-27"
+   },
+   "source": "https://www.kannabe.co.jp/charge",
+   "note": "18:00 to 21:30, from its night calendar: Dec 29 and 30, Fridays and Saturdays Jan 2 to Feb 27, and Jan 10.",
+   "checked": "2026-12-28"
+  },
+  "ushidake-onsen": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-02-22",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-02-27"
+   },
+   "source": "https://ushidake.com/ski/eigyou/",
+   "note": "16:30 to 21:00, quad lift only. Extra dates are the days before holidays.",
+   "checked": "2026-12-27"
   },
   "val-saint-come": {
    "schedule": [],
    "extra": [
     {
      "from": "2026-12-26",
-     "to": "2026-12-26",
+     "to": "2026-12-30",
      "days": [
       "mon",
       "tue",
@@ -5482,11 +11523,66 @@
       "sun"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
     }
    ],
    "season": null,
    "source": "https://www.valsaintcome.com/en/conditions-and-schedule",
-   "note": "12-16 lit trails; Nuit Blanche Feb 13 and Mar 6; regular night days not published"
+   "note": "The page gives one week at a time; read through Jan 2. 16 lit trails. Nuit Blanche Feb 13 and Mar 6, closing times not given.",
+   "checked": "2026-12-28",
+   "partial": true
+  },
+  "vallee-du-parc": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-29",
+     "days": [
+      "sun",
+      "mon",
+      "tue"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-02-28",
+     "to": "2027-03-02",
+     "days": [
+      "sun",
+      "mon",
+      "tue"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "except": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://www.valleeduparc.com/horaires",
+   "note": "Extra nights over the holidays and spring break.",
+   "checked": "2026-12-27"
   },
   "veterans-memorial-recreation-area": {
    "schedule": [
@@ -5505,6 +11601,72 @@
    "source": "https://www.skithevets.org/skiing-and-snowboarding",
    "note": "Thursday evenings 5-8 PM; expected opening Jan 2"
   },
+  "victor-constant-ski-area": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-26",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15"
+   ],
+   "season": null,
+   "source": "https://westpoint.armymwr.com/programs/victor-constant-ski-area",
+   "note": "Page gives evening lift hours but does not use the words night skiing. Holidays close at 17:00.",
+   "checked": "2026-12-27"
+  },
+  "vista-ridge": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-27",
+    "2026-12-30",
+    "2027-01-01",
+    "2027-01-03",
+    "2027-01-06",
+    "2027-01-10",
+    "2027-01-13",
+    "2027-01-17",
+    "2027-01-20",
+    "2027-01-24",
+    "2027-01-27"
+   ],
+   "season": null,
+   "source": "https://vistaridge.ab.ca/rates-hours/",
+   "note": "Wednesday and Sunday evenings start Jan 31.",
+   "checked": "2026-12-27"
+  },
   "wachusett-mountain": {
    "schedule": [
     {
@@ -5520,13 +11682,83 @@
      "close": "21:30"
     }
    ],
-   "extra": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "00:00"
+    }
+   ],
    "season": {
     "from": "2026-12-25",
     "to": "2027-03-13"
    },
    "source": "https://www.wachusett.com/the-mountain/your-visit/hours/",
-   "note": "9:30 PM close 12/25/26-3/13/27; 8 PM earlier; 7 PM from 3/14/27"
+   "note": "To 9:30 PM Dec 25 to Mar 13, midnight on New Year's Eve; lifts close at 7 PM from Mar 14.",
+   "checked": "2026-12-28"
+  },
+  "washigatake": {
+   "schedule": [
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-30",
+     "days": [
+      "tue",
+      "wed"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-14"
+   },
+   "source": "https://ski.washigatake.jp/charge/#calendar",
+   "note": "From its calendar: Saturdays and Sundays 16:00 to 22:30, Dec 26 to Mar 14, plus Dec 29 and 30. First quad only. Saturdays in February run on through the night after a break from 22:30 to midnight.",
+   "checked": "2026-12-28"
+  },
+  "wassamu-higashiyama": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2027-01-12"
+   ],
+   "season": {
+    "from": "2027-01-05",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.town.wassamu.hokkaido.jp/school-board/files/2026/11/dd5e02e2b188e72a1518ff3503676408.pdf",
+   "note": "No. 1 lift. The town says no nights before the new year.",
+   "checked": "2026-12-27"
   },
   "waterville-valley": {
    "schedule": [
@@ -5541,11 +11773,12 @@
    ],
    "extra": [],
    "season": {
-    "from": "2027-01-16",
+    "from": "2027-01-21",
     "to": "2027-03-13"
    },
-   "source": "https://www.waterville.com/event-calendar",
-   "note": "4-8 PM, Exhibition T-Bar"
+   "source": "https://www.waterville.com/night-skiing",
+   "note": "4 to 8 PM, Exhibition T-Bar. Its night skiing page says it starts Jan 21; the last night is on its event calendar.",
+   "checked": "2026-12-28"
   },
   "welch-village": {
    "schedule": [
@@ -5595,6 +11828,29 @@
    "source": "https://www.welchvillage.com/hours/",
    "note": "Lights on every night open."
   },
+  "whaleback": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "19:00"
+    },
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.whaleback.com/night-skiing",
+   "note": "Tuesday to Friday. Closing times from its hours page, which still carries last winter's notice.",
+   "checked": "2026-12-28"
+  },
   "white-pass": {
    "schedule": [
     {
@@ -5612,6 +11868,14 @@
       "thu"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
     }
    ],
    "season": {
@@ -5619,7 +11883,8 @@
     "to": "2027-03-06"
    },
    "source": "https://skiwhitepass.com/events/sat-nightski",
-   "note": "From a search result: Saturdays 2-8pm; Dec 31 party skiing to 9pm; some Sundays (Jan 17)"
+   "note": "Saturdays to 8 PM, plus Sunday Jan 17; New Year's Eve to 9 PM.",
+   "checked": "2026-12-28"
   },
   "white-world-oze-iwakura": {
    "schedule": [],
@@ -5771,14 +12036,6 @@
       "sun"
      ],
      "close": "21:00"
-    },
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed"
-     ],
-     "close": "17:00"
     }
    ],
    "extra": [
@@ -5795,11 +12052,28 @@
       "sun"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
     }
    ],
    "season": null,
    "source": "https://www.skiwhitetail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Opening day not announced yet"
+   "note": "From a search result quoting its hours page. Opening day not announced yet.",
+   "checked": "2026-12-28"
   },
   "wild-mountain": {
    "schedule": [
@@ -5825,6 +12099,30 @@
    "season": null,
    "source": "https://wildmountain.com/wild-mountain/mountain-info/hours-of-operation",
    "note": "Closed Dec 25."
+  },
+  "willard-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://www.willardmountain.com/day-night-tickets",
+   "note": "Night tickets are not valid in holiday weeks. Trails were all marked closed when checked.",
+   "checked": "2026-12-27"
   },
   "wilmot-mountain": {
    "schedule": [
@@ -5868,7 +12166,16 @@
    "note": "Weekdays 11 AM to 9 PM from Jan 4; daily to 5 PM before that (page doesn't call it night skiing)"
   },
   "wintergreen-resort": {
-   "schedule": [],
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
    "extra": [
     {
      "from": "2026-12-26",
@@ -5883,11 +12190,28 @@
       "sun"
      ],
      "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
     }
    ],
    "season": null,
-   "source": "https://www.wintergreenresort.com/",
-   "note": "Only Dec 26-Jan 2 to 9 PM posted; Dec 24-25 suspended"
+   "source": "https://www.wintergreenresort.com/lift-tickets/",
+   "note": "4 PM to close, Thursday to Saturday and on the holiday nights it lists.",
+   "checked": "2026-12-28"
   },
   "winterplace": {
    "schedule": [
@@ -5906,6 +12230,260 @@
    "season": null,
    "source": "https://www.winterplace.com/mountain/hours-of-operation",
    "note": "No night skiing Tue/Wed; typically early Dec to early Mar"
+  },
+  "woods-valley": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-28",
+    "to": "2027-03-13"
+   },
+   "source": "https://woodsvalleyskiarea.com/google-calendar/",
+   "note": "Wednesday to Saturday to Mar 13, plus Dec 28 and 29; New Year's Eve closes at 4 PM.",
+   "checked": "2026-12-28"
+  },
+  "yashima": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-02",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-10",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-16",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-23",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-01-30",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-06",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-02-22",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-06",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-03-13",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-20",
+     "to": "2027-03-20",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://ski.city.yurihonjo.lg.jp/usage/",
+   "note": "17:30-21:00, last ride 20:45.",
+   "checked": "2026-12-27"
+  },
+  "yogo-kogen-resort-yap": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-26",
+    "2027-01-02",
+    "2027-01-09",
+    "2027-01-16"
+   ],
+   "season": null,
+   "source": "http://yogo45.co.jp/gelande-map/",
+   "note": "Saturdays 18:00 to 22:00, starting Jan 23.",
+   "checked": "2026-12-28"
+  },
+  "yokone": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-02-15",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-11",
+    "2027-02-11"
+   ],
+   "season": null,
+   "source": "https://www.siroimori.co.jp/yokone-ski/ryokin.html",
+   "note": "17:00 to 21:00 except Sundays and holidays; Fridays and Saturdays only from Feb 16. None over the New Year. When it starts depends on the opening.",
+   "checked": "2026-12-28"
+  },
+  "zao-onsen": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-07",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-02-28"
+   },
+   "source": "https://zaomountainresort.com/chrage/",
+   "note": "Uenodai slope, 17:00 to 21:00.",
+   "checked": "2026-12-27"
   }
  },
  "none": {
@@ -5924,6 +12502,186 @@
   "otaru-tenguyama": {
    "source": "https://tenguyama.ckk.chuo-bus.co.jp/hours-and-fees/",
    "checked": "2026-12-26"
+  },
+  "ohana-resort": {
+   "source": "https://ohana-shiga.com/guide/",
+   "checked": "2026-12-27"
+  },
+  "x-jam-takaifuji": {
+   "source": "https://x-jam.jp/liftpass/",
+   "checked": "2026-12-27"
+  },
+  "kawaba": {
+   "source": "https://www.kawaba.co.jp/faq/",
+   "checked": "2026-12-27"
+  },
+  "kotobiki-forest-park": {
+   "source": "https://ski.kotobiki.co.jp/time-price/",
+   "checked": "2026-12-27"
+  },
+  "yomase-onsen": {
+   "source": "https://x-jam.jp/liftpass/",
+   "checked": "2026-12-27"
+  },
+  "yonezawa-snow-world": {
+   "source": "https://www.yonezawa-ski.co.jp/price.html",
+   "checked": "2026-12-27"
+  },
+  "karuizawa-snow-park": {
+   "source": "https://karuizawa-snowpark.com/qa/%E3%83%8A%E3%82%A4%E3%82%BF%E3%83%BC%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+   "checked": "2026-12-27"
+  },
+  "daisen-mountain-resort": {
+   "source": "https://daisen-mountain.jp/faq",
+   "checked": "2026-12-27"
+  },
+  "memuro": {
+   "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html",
+   "checked": "2026-12-27"
+  },
+  "oku-kannabe": {
+   "source": "https://okukan.com/gelande/",
+   "checked": "2026-12-27"
+  },
+  "quechee-ski-hill": {
+   "source": "https://quecheeclub.com/ski-conditions-weather-station",
+   "checked": "2026-12-27"
+  },
+  "sommet-gabriel": {
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/members-benefits/",
+   "checked": "2026-12-27"
+  },
+  "white-hills": {
+   "source": "https://www.whitehillsresort.com/contact",
+   "checked": "2026-12-27"
+  },
+  "ski-cloudcroft": {
+   "source": "https://skicloudcroft.net/faqs/",
+   "checked": "2026-12-27"
+  },
+  "hidden-valley-alberta": {
+   "source": "https://www.albertaparks.ca/parks/south/cypress-hills-pp/information-facilities/special-facilities/hidden-valley-ski-resort/about-hidden-valley/",
+   "checked": "2026-12-27"
+  },
+  "nihonmatsu-shiozawa": {
+   "source": "http://tohoku-safaripark.co.jp/ski/",
+   "checked": "2026-12-27"
+  },
+  "taira": {
+   "source": "https://gokayama-taira.com/ski/charge",
+   "checked": "2026-12-27"
+  },
+  "tsugaike-kogen": {
+   "source": "https://www.tsugaike.gr.jp/snow/price/",
+   "checked": "2026-12-28"
+  },
+  "aomori-spring-resort": {
+   "source": "https://aomorispring.com/ja/ski/lift-passes",
+   "checked": "2026-12-28"
+  },
+  "chateau-shiozawa": {
+   "source": "https://niigata-kankou.or.jp/ski/detail_10699.html",
+   "checked": "2026-12-28"
+  },
+  "hachi-kita": {
+   "source": "https://www.hachi-hachikita.co.jp/qa/index.html",
+   "checked": "2026-12-28"
+  },
+  "hachi-kogen": {
+   "source": "https://www.hachi-hachikita.co.jp/qa/index.html",
+   "checked": "2026-12-28"
+  },
+  "hachimantai-resort-panorama": {
+   "source": "https://weathernews.jp/ski/spot/33311/",
+   "checked": "2026-12-28"
+  },
+  "hachimantai-resort-shimokura": {
+   "source": "https://weathernews.jp/ski/spot/33316/",
+   "checked": "2026-12-28"
+  },
+  "hakuba-norikura": {
+   "source": "https://weathernews.jp/ski/spot/34841/",
+   "checked": "2026-12-28"
+  },
+  "hyperbowl-tohachi": {
+   "source": "https://weathernews.jp/ski/spot/36307/",
+   "checked": "2026-12-28"
+  },
+  "itoigawa-seaside-valley": {
+   "source": "https://niigata-kankou.or.jp/ski/detail_10678.html",
+   "checked": "2026-12-28"
+  },
+  "jeunesse-kurikoma": {
+   "source": "https://weathernews.jp/ski/spot/33209/",
+   "checked": "2026-12-28"
+  },
+  "kuzuryu": {
+   "source": "https://kuzuryu-skiland.com/faq",
+   "checked": "2026-12-28"
+  },
+  "kyowa-snow-park": {
+   "source": "https://kyowasnow.net/ski/rift.html",
+   "checked": "2026-12-28"
+  },
+  "kyukamura-myoko-runrun": {
+   "source": "https://niigata-kankou.or.jp/ski/detail_10672.html",
+   "checked": "2026-12-28"
+  },
+  "minakami-kogen": {
+   "source": "https://weathernews.jp/ski/spot/34205/",
+   "checked": "2026-12-28"
+  },
+  "mizuho-highland": {
+   "source": "https://weathernews.jp/ski/spot/36801/",
+   "checked": "2026-12-28"
+  },
+  "nakazato-snow-wood": {
+   "source": "https://niigata-kankou.or.jp/ski/detail_10684.html",
+   "checked": "2026-12-28"
+  },
+  "nukabira-gensenkyo": {
+   "source": "https://weathernews.jp/ski/spot/32002/",
+   "checked": "2026-12-28"
+  },
+  "okutadami-maruyama": {
+   "source": "https://niigata-kankou.or.jp/ski/detail_10717.html",
+   "checked": "2026-12-28"
+  },
+  "palcall-tsumagoi-resort": {
+   "source": "https://weathernews.jp/ski/spot/34213/",
+   "checked": "2026-12-28"
+  },
+  "pilatus-tateshina-snow-resort": {
+   "source": "https://weathernews.jp/ski/spot/34835/",
+   "checked": "2026-12-28"
+  },
+  "romance-no-kamisama-snow-resort": {
+   "source": "https://weathernews.jp/ski/spot/34858/",
+   "checked": "2026-12-28"
+  },
+  "snow-park-oze-tokura": {
+   "source": "https://weathernews.jp/ski/spot/34208/",
+   "checked": "2026-12-28"
+  },
+  "takatsue": {
+   "source": "https://weathernews.jp/ski/spot/33601/",
+   "checked": "2026-12-28"
+  },
+  "urabandai": {
+   "source": "https://weathernews.jp/ski/spot/33626/",
+   "checked": "2026-12-28"
+  },
+  "wakasa-hyonosen": {
+   "source": "https://weathernews.jp/ski/spot/36805/",
+   "checked": "2026-12-28"
+  },
+  "yuzawa-park": {
+   "source": "https://niigata-kankou.or.jp/ski/detail_10685.html",
+   "checked": "2026-12-28"
+  },
+  "zao-liza-world": {
+   "source": "https://weathernews.jp/ski/spot/33504/",
+   "checked": "2026-12-28"
   }
  }
 }

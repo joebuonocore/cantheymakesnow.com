@@ -21,4 +21,10 @@ class LiftStatusCleanTest extends TestCase
             array_map(fn ($l) => [$l['n'], $l['s']], $status['lifts'])
         );
     }
+
+    public function testNamesAreDecodedThenMadeSafe()
+    {
+        $clean = \AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus::clean(['lifts' => [], 'trails' => [['n' => 'Sherman&#039;s Pass', 's' => 'open'], ['n' => '&lt;b&gt;Bold&lt;/b&gt; Run', 's' => 'open']]]);
+        $this->assertSame(["Sherman's Pass", 'Bold Run'], array_column($clean['trails'], 'n'));
+    }
 }

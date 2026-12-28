@@ -33,8 +33,9 @@ class ImportTerrain extends Command
         }
         $areaToResort = [];
         foreach ($query->get(['id', 'ids']) as $resort) {
-            if (!empty($resort->ids['openskimap'])) {
-                $areaToResort[$resort->ids['openskimap']] = $resort->id;
+            // A resort the map has in parts gets every part's runs and lifts (openskimapAlso).
+            foreach (array_filter(array_merge([$resort->ids['openskimap'] ?? null], (array) ($resort->ids['openskimapAlso'] ?? []))) as $area) {
+                $areaToResort[$area] = $resort->id;
             }
         }
         if (!$areaToResort) {

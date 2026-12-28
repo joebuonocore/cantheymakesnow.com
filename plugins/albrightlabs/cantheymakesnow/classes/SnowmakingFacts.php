@@ -56,6 +56,7 @@ class SnowmakingFacts
             $pct = max(1, (int) round($acres / $skiable * 100));
             $of = 'terrain';
         }
+        $sources = array_values(array_map(fn ($url) => ['url' => $url, 'host' => preg_replace('/^www\./', '', (string) parse_url($url, PHP_URL_HOST))], array_filter((array) ($f['sources'] ?? []), fn ($u) => is_string($u) && preg_match('#^https?://#', $u))));
         return [
             'none' => $none,
             'pct' => $pct,
@@ -69,9 +70,23 @@ class SnowmakingFacts
             'water' => isset($f['water']) && $f['water'] !== '' ? ucfirst(rtrim($f['water'], '.')) : null,
             'note' => isset($f['note']) && $f['note'] !== '' ? ucfirst(rtrim($f['note'], '.')) : null,
             'asOf' => $f['asOf'] ?? null,
-            'sources' => array_values(array_map(fn ($url) => ['url' => $url, 'host' => preg_replace('/^www\./', '', (string) parse_url($url, PHP_URL_HOST))], array_filter((array) ($f['sources'] ?? []), fn ($u) => is_string($u) && preg_match('#^https?://#', $u)))),
+            'sources' => $sources,
+            // For the page: each website once, by its first link.
+            'sites' => array_values(array_column(array_reverse($sources), null, 'host')),
             'checked' => self::all()['checked'],
         ];
+    }
+
+    /** Whether a resort has no snowmaking at all: natural snow only, so never "yes", whatever the weather. */
+    public static function natural(?string $slug): bool
+    {
+        return !empty(self::all()['resorts'][$slug ?? '']['none']);
+    }
+
+    /** The resorts with no snowmaking at all (slugs), for the snowmaking rankings to leave out. */
+    public static function naturalSlugs(): array
+    {
+        return array_keys(array_filter(self::all()['resorts'], fn ($f) => !empty($f['none'])));
     }
 
     /** One line for lists: "90% of trails have snowmaking", "620 acres of snowmaking", or null. */

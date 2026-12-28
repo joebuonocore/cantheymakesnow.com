@@ -24,22 +24,49 @@ class Throttle
      */
     public static function attempt(string $name): bool
     {
-        return RateLimiter::attempt('ctms:' . $name . ':' . self::clientIp(), self::LIMITS[$name], fn () => true, 60);
+        return RateLimiter::attempt('ctms:' . $name . ':' . self::visitor(), self::LIMITS[$name], fn () => true, 60);
     }
 
     /**
-     * Longer limits on top of the per-minute ones: per visitor per hour, and for the whole
-     * site per day (so one visitor, or many, can't use up a daily quota such as Google's).
+     * Longer limits on top of the per-minute ones: per visitor per hour and per day, and for the whole
+     * site per day (so one visitor, or many, can't use up a quota such as Google's or Open-Meteo's).
      */
-    const HOURLY = ['geocode' => 60];
-    const DAILY_SITE = ['geocode' => 800, 'correction' => 50];
+    const HOURLY = ['geocode' => 60, 'lookup' => 120, 'subscribe' => 10];
+    const DAILY = ['lookup' => 600, 'geocode' => 200, 'correction' => 10, 'subscribe' => 20];
+    const DAILY_SITE = ['geocode' => 800, 'correction' => 50, 'lookup' => 6000, 'subscribe' => 500];
 
     public static function attemptLong(string $name): bool
     {
-        if (isset(self::HOURLY[$name]) && !RateLimiter::attempt('ctms:' . $name . ':hour:' . self::clientIp(), self::HOURLY[$name], fn () => true, 3600)) {
+        if (isset(self::HOURLY[$name]) && !RateLimiter::attempt('ctms:' . $name . ':hour:' . self::visitor(), self::HOURLY[$name], fn () => true, 3600)) {
+            return false;
+        }
+        if (isset(self::DAILY[$name]) && !RateLimiter::attempt('ctms:' . $name . ':day:' . self::visitor(), self::DAILY[$name], fn () => true, 86400)) {
             return false;
         }
         return !isset(self::DAILY_SITE[$name]) || RateLimiter::attempt('ctms:' . $name . ':day:site', self::DAILY_SITE[$name], fn () => true, 86400);
+    }
+
+    /** A forecast for coordinates we haven't kept: every limit at once. */
+    public static function lookup(): bool
+    {
+        return self::attempt('lookup') && self::attemptLong('lookup');
+    }
+
+    /** Every limit on sign-ups at once: each one sends an email to an address nobody has confirmed. */
+    public static function subscribe(): bool
+    {
+        return self::attempt('subscribe') && self::attemptLong('subscribe');
+    }
+
+    /** Who a limit counts: an IPv4 address, or an IPv6 connection's whole /64 (it can use any address in it). */
+    public static function visitor(): string
+    {
+        $ip = self::clientIp();
+        $packed = str_contains($ip, ':') ? @inet_pton($ip) : false;
+        if ($packed && str_starts_with($packed, str_repeat("\0", 10) . "\xff\xff")) {
+            return inet_ntop(substr($packed, 12)); // an IPv4 address, written as IPv6
+        }
+        return $packed && strlen($packed) === 16 ? bin2hex(substr($packed, 0, 8)) : $ip;
     }
 
     public static function clientIp(): string

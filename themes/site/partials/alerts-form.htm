@@ -2,6 +2,7 @@ description = "Alert signup form for a resort result; toggled by the Get alerts 
 ==
 <form class="alerts-form" id="alertsForm" data-resort="{{ result.resort.slug }}" hidden novalidate>
     <p class="alerts-form__title">Email me about {{ result.resort.name }} when…</p>
+    {% if not (result.resort.snowmakingFacts.none ?? false) %}
     <label class="alerts-option">
         <input type="checkbox" name="snowmaking" value="1" checked>
         they can make snow:
@@ -10,6 +11,7 @@ description = "Alert signup form for a resort result; toggled by the Get alerts 
             <option value="great">great or better</option>
         </select>
     </label>
+    {% endif %}
     <label class="alerts-option">
         <input type="checkbox" name="powder" value="1" checked>
         a powder day is coming:

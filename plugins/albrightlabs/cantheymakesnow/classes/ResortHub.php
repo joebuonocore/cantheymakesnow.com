@@ -41,14 +41,28 @@ class ResortHub
         return count(array_intersect($wa, $wb)) / min(count($wa), count($wb));
     }
 
-    /** Great-circle distance in km. */
+    /**
+     * What's been settled by hand for a resort (data/resort-ids.json): 'website' (a link, or false
+     * when it has none of its own any more) and 'opened' (the year, where Wikidata's is wrong).
+     */
+    public static function overrides(?string $slug): array
+    {
+        static $all = null;
+        $all ??= json_decode((string) @file_get_contents(dirname(__DIR__) . '/data/resort-ids.json'), true) ?: [];
+        return array_intersect_key($all[$slug ?? ''] ?? [], ['website' => 1, 'opened' => 1]);
+    }
+
     /**
      * Official-website links come from OpenStreetMap and Wikidata, which anyone can edit. A new
      * link on the same site replaces the old one; one on a different site waits (the old one stays)
-     * until it's approved with a "website" override in data/resort-ids.json. Returns [url, held].
+     * until it's approved with a "website" override in data/resort-ids.json; an override of false
+     * means none of its links are its own any more (the domain lapsed). Returns [url, held].
      */
-    public static function reviewWebsite(?string $old, ?string $new, ?string $approved = null): array
+    public static function reviewWebsite(?string $old, ?string $new, string|false|null $approved = null): array
     {
+        if ($approved === false) {
+            return [null, false];
+        }
         if ($approved) {
             return [$approved, false];
         }
@@ -59,6 +73,7 @@ class ResortHub
         return [$old, true];
     }
 
+    /** Great-circle distance in km. */
     public static function km(float $lat1, float $lon1, float $lat2, float $lon2): float
     {
         $r = 6371.0;
@@ -191,6 +206,26 @@ class ResortHub
         ];
     }
 
+    /**
+     * Two areas' stats as one, for a resort mapped as several (Shiga Kogen's 18, Palisades Tahoe's
+     * two): counts and lengths added, the highest top and the lowest bottom.
+     */
+    public static function mergeStats(array $a, array $b): array
+    {
+        $add = function (string $key) use ($a, $b) {
+            $out = $a[$key] ?? [];
+            foreach ($b[$key] ?? [] as $k => $n) {
+                $out[$k] = ($out[$k] ?? 0) + $n;
+            }
+            return $out ?: null;
+        };
+        $of = fn (string $key, callable $f) => ($v = array_filter([$a[$key] ?? null, $b[$key] ?? null], fn ($x) => $x !== null)) ? $f($v) : null;
+        return array_filter([
+            'runs' => $add('runs'), 'runCount' => $of('runCount', 'array_sum'), 'runKm' => $of('runKm', fn ($v) => round(array_sum($v), 1)),
+            'lifts' => $add('lifts'), 'liftCount' => $of('liftCount', 'array_sum'), 'topFt' => $of('topFt', 'max'), 'bottomFt' => $of('bottomFt', 'min'),
+        ], fn ($v) => $v !== null);
+    }
+
     /** Lift types, as people say them. */
     const LIFT_GROUPS = [
         'chair_lift' => 'chairlift',
@@ -215,15 +250,15 @@ class ResortHub
      * A resort's profile for its page: trails (total, miles, by rating with
      * shares for the bar), lifts (total, by type), facts from Wikidata
      * (label, value), links (label, url) and where they're from; null
-     * without any.
+     * without any. $overrides: overrides().
      */
-    public static function profileFor(array $ids, array $profile, ?array $liftCensus = null): ?array
+    public static function profileFor(array $ids, array $profile, ?array $liftCensus = null, array $overrides = []): ?array
     {
         $wd = $profile['wikidata'] ?? [];
         $stats = $profile['stats'] ?? [];
         $facts = [];
-        if (!empty($wd['opened'])) {
-            $facts[] = ['Opened', (string) $wd['opened']];
+        if ($opened = $overrides['opened'] ?? $wd['opened'] ?? null) {
+            $facts[] = ['Opened', (string) $opened];
         }
         $operator = $wd['operator'] ?? [];
         $owner = array_values(array_diff($wd['owner'] ?? [], $operator));
@@ -265,7 +300,9 @@ class ResortHub
             $lifts = ['total' => (int) $stats['liftCount'], 'byType' => array_map(fn ($w, $n) => ['key' => $icons[$w] ?? 'other', 'label' => $w . ($n === 1 ? '' : 's'), 'n' => $n], array_keys($groups), $groups)];
         }
         $links = [];
-        $website = $wd['website'] ?? $profile['website'] ?? null;
+        // Approved by hand first: it's right even before the next import.
+        $approved = $overrides['website'] ?? null;
+        $website = $approved === false ? null : ($approved ?: ($wd['website'] ?? $profile['website'] ?? null));
         if ($website && preg_match('#^https?://#', $website)) {
             $links[] = ['Official website', $website];
         }

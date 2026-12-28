@@ -12,9 +12,9 @@
    "source": "http://www.adatara-resort.com/green/access/index.html"
   },
   "aizu-kogen-nango": {
-   "from": "Tokyo",
+   "from": "Tokyo (Asakusa)",
    "rail": {
-    "line": "Aizu-Kinugawa Line from Asakusa",
+    "line": "Aizu-Kinugawa Line",
     "station": "Aizu-Tajima",
     "minutes": null
    },
@@ -44,13 +44,13 @@
    "total": null,
    "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
   },
+  "alta": {
+   "text": "UTA ski bus 994 runs from the Salt Lake Valley to Snowbird and Alta every day of the ski season.",
+   "source": "https://rideuta.com/Rider-Info/Ski-Service"
+  },
   "amihari-onsen": {
    "from": "Morioka",
-   "rail": {
-    "line": "Tohoku/Akita Shinkansen or JR Tohoku Main Line",
-    "station": "Morioka",
-    "minutes": null
-   },
+   "rail": null,
    "last": {
     "mode": "shuttle bus",
     "minutes": 60
@@ -100,6 +100,14 @@
    "total": null,
    "source": "https://app.lottehotel.com/arai-resort/en/facilities/shuttle-bus-service"
   },
+  "arapahoe-basin": {
+   "text": "Snowstang bus from Denver Union Station on weekends and holiday Mondays (book ahead), or free Summit Stage buses from around Summit County.",
+   "source": "https://codot.gov/news/2026/december2026news/snowstang-service-begins-dec12"
+  },
+  "arizona-snowbowl": {
+   "text": "Free Mountain Express buses run from downtown Flagstaff over the holidays and on some winter weekends; check the days.",
+   "source": "https://mountainline.az.gov/mountainexpress"
+  },
   "asahidake": {
    "from": "Asahikawa",
    "rail": null,
@@ -119,6 +127,38 @@
    },
    "total": null,
    "source": "https://asari-ski.com/"
+  },
+  "aspen-highlands": {
+   "text": "RFTA buses serve Aspen Highlands from Aspen, with free travel between the four Aspen Snowmass mountains.",
+   "source": "https://www.aspensnowmass.com/discover/experiences/guides/bus-guide"
+  },
+  "aspen-mountain": {
+   "text": "RFTA buses run up the valley from Glenwood Springs to Aspen, where the gondola starts downtown.",
+   "source": "https://www.aspensnowmass.com/discover/experiences/guides/bus-guide"
+  },
+  "badger-pass": {
+   "text": "A free daily shuttle runs from Yosemite Valley, which YARTS buses reach from Merced, to Badger Pass when conditions allow.",
+   "source": "https://www.travelyosemite.com/activities/winter/badger-pass-ski-area"
+  },
+  "banff-sunshine-village": {
+   "text": "Free SkiBig3 ski buses from Banff hotels, included with SkiBig3 tickets and passes, Ikon and Mountain Collective.",
+   "source": "https://www.skibig3.com/ski/ski-shuttle/"
+  },
+  "beaver-creek": {
+   "text": "Bustang buses from Denver stop in Avon, where free town and resort shuttles connect up to Beaver Creek Village.",
+   "source": "https://www.beavercreek.com/explore-the-resort/about-the-resort/getting-around.aspx"
+  },
+  "big-bear-mountain-resort": {
+   "text": "The Big Bear Trolley's Red Line runs from around Big Bear Lake to Snow Summit and Bear Mountain.",
+   "source": "https://www.bigbearmountainresort.com/transportation/shuttles"
+  },
+  "big-sky-resort": {
+   "text": "Skyline's low-fare bus links Bozeman with Big Sky, and free Skyline buses run around Big Sky all winter.",
+   "source": "https://skylinebus.com/"
+  },
+  "big-white": {
+   "text": "Public ski shuttles run from Kelowna and West Kelowna on Fridays, Saturdays and Sundays.",
+   "source": "https://www.bigwhite.com/plan-your-trip/get-big-white/airport-shuttles-transportation"
   },
   "biwako-hakodateyama": {
    "from": "Kyoto",
@@ -162,9 +202,29 @@
    "total": null,
    "source": "https://blanche-ski.com/winter/access/"
   },
+  "bogus-basin": {
+   "text": "Public bus from Boise, Eagle, Meridian and Nampa on Saturdays, Sundays and holidays; first come, first served.",
+   "source": "https://bogusbasin.org/your-mountain/getting-here/"
+  },
+  "breckenridge": {
+   "text": "Snowstang bus from Denver on weekends and holiday Mondays (book ahead), or free Summit Stage buses from around Summit County.",
+   "source": "https://codot.gov/news/2026/december2026news/snowstang-service-begins-dec12"
+  },
+  "bridger-bowl": {
+   "text": "Bridger Bowl runs a free winter ski bus from Bozeman, including a stop at Montana State University.",
+   "source": "https://bridgerbowl.com/mountain/getting-here"
+  },
+  "brighton": {
+   "text": "UTA ski bus 972 runs up Big Cottonwood Canyon from the Salt Lake Valley to Brighton and Solitude daily in season.",
+   "source": "https://rideuta.com/Rider-Info/Ski-Service"
+  },
   "broken-river": {
    "text": "Carry chains even with 4WD. The 6 km road is unsealed and campervans are not allowed.",
    "source": "https://brokenriver.co.nz/about-br/need-to-know/getting-here/"
+  },
+  "buttermilk": {
+   "text": "RFTA buses serve Buttermilk from Aspen and down valley, with free travel between the four Aspen Snowmass mountains.",
+   "source": "https://www.aspensnowmass.com/discover/experiences/guides/bus-guide"
   },
   "cardrona": {
    "text": "Snow chains must be carried at all times on the mountain road. Ski buses run from Queenstown and Wānaka.",
@@ -202,9 +262,17 @@
    "total": null,
    "source": "https://nobeyama.chateraiseski.jp/access/"
   },
+  "copper-mountain": {
+   "text": "Snowstang bus from Denver on weekends and holiday Mondays (book ahead), or the free Summit Stage bus from Frisco.",
+   "source": "https://codot.gov/news/2026/december2026news/snowstang-service-begins-dec12"
+  },
   "coronet-peak": {
    "text": "Snow chains must be carried at all times. A ski bus runs from 9 Duke St, Queenstown, and needs booking.",
    "source": "https://www.coronetpeak.co.nz/"
+  },
+  "crested-butte": {
+   "text": "The free RTA bus runs from Gunnison up to Crested Butte and Mt. Crested Butte.",
+   "source": "https://www.gunnisonvalleyrta.com/gunnison---crested-butte-bus-information"
   },
   "cupid-valley": {
    "from": null,
@@ -220,10 +288,14 @@
    "total": null,
    "source": "https://www.yukidaruma-kogen.com/winter/access.html"
   },
+  "cypress-mountain": {
+   "text": "Cypress Coach Lines' shuttle bus runs from stops in Vancouver; reach them by SkyTrain, SeaBus or bus.",
+   "source": "https://www.cypressmountain.com/getting-here"
+  },
   "daikura": {
    "from": null,
    "rail": {
-    "line": "train (line not stated)",
+    "line": "Train",
     "station": "Aizu-Tajima",
     "minutes": null
    },
@@ -236,17 +308,17 @@
   },
   "daisetsuzan-sounkyo-kurodake": {
    "from": "Kamikawa",
-   "rail": {
-    "line": "JR Sekihoku Line",
-    "station": "Kamikawa",
-    "minutes": null
-   },
+   "rail": null,
    "last": {
-    "mode": "local bus, Dohoku Bus, then 5 min walk",
+    "mode": "local bus (Dohoku Bus), then a 5 min walk",
     "minutes": 30
    },
    "total": null,
    "source": "https://www.rinyu.co.jp/kurodake/facility/"
+  },
+  "deer-valley": {
+   "text": "Park City's free buses serve Deer Valley, with a direct 8 Express from Richardson Flat to Snow Park Lodge from December 6.",
+   "source": "https://www.deervalley.com/plan-your-trip/getting-here"
   },
   "dogoyama-kogen": {
    "from": "Hiroshima",
@@ -262,9 +334,25 @@
    "total": null,
    "source": "https://www.dogoyamakogen.com/"
   },
+  "donner-ski-ranch": {
+   "text": "A free public shuttle runs daily from Truckee to Donner Ski Ranch and Sugar Bowl, December 7 to April 18.",
+   "source": "https://tahoetruckeetransit.com/sugar-bowl-donner-summit-shuttle"
+  },
+  "eaglecrest": {
+   "text": "Eaglecrest's Snow Bus runs from Juneau on Saturdays and Sundays.",
+   "source": "https://skieaglecrest.com/snow-bus/"
+  },
+  "eldora-mountain": {
+   "text": "RTD's NB ski bus runs hourly from Downtown Boulder Station to the Eldora base every day of the ski season.",
+   "source": "https://www.rtd-denver.com/routes-services/other-services/ski-n-ride"
+  },
   "falls-creek": {
    "text": "All vehicles must carry diamond pattern chains at all times in the official snow season.",
    "source": "https://www.skifalls.com.au/lessons-rentals/equipment-rental/snow-chain-hire"
+  },
+  "fernie-alpine-resort": {
+   "text": "Fernie Stoke Shuttle runs daily from downtown to the resort, $5 one way, December 14 to April 11; book and pay in its app.",
+   "source": "https://skifernie.com/discover-fernie/getting-to-fernie/"
   },
   "fox-peak": {
    "text": "Chains must be carried. Access is usually open to all vehicles.",
@@ -347,6 +435,10 @@
    "total": 200,
    "source": "https://www.japan.travel/en/experiences-in-japan/1933"
   },
+  "grand-targhee": {
+   "text": "Grand Targhee's daily shuttle runs up from Driggs and Victor, Idaho.",
+   "source": "https://www.grandtarghee.com/stay/getting-here/teton-valley-shuttle-service"
+  },
   "grandeco": {
    "from": "Tokyo",
    "rail": {
@@ -388,6 +480,10 @@
    },
    "total": 215,
    "source": "https://www.gp-onuma.com/access/"
+  },
+  "grouse-mountain": {
+   "text": "TransLink bus 236 runs from Lonsdale Quay, across from downtown by SeaBus; a free holiday shuttle also leaves Canada Place.",
+   "source": "https://www.grousemountain.com/shuttle"
   },
   "hachi-kita": {
    "from": "Osaka",
@@ -618,6 +714,10 @@
    "text": "Carry chains at all times. Ski Gear Direct runs a shuttle from Hanmer Springs.",
    "source": "https://www.skihanmer.co.nz/lessons-rental-shuttle"
   },
+  "heavenly": {
+   "text": "Free resort shuttles link South Lake Tahoe lodging and Heavenly Village, where the gondola starts, with the resort bases.",
+   "source": "https://www.skiheavenly.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx"
+  },
   "hirugano-kogen": {
    "from": "Nagoya",
    "rail": null,
@@ -665,6 +765,10 @@
    },
    "total": null,
    "source": "https://hounoki-daira.com/access/"
+  },
+  "howelsen-hill": {
+   "text": "Howelsen Hill is in downtown Steamboat Springs, served by the town's free winter buses.",
+   "source": "https://steamboatsprings.net/166/Transit"
   },
   "hyounosen-kokusai": {
    "from": "Osaka",
@@ -805,6 +909,10 @@
    "total": 195,
    "source": "https://iwatekogen.jp/"
   },
+  "jackson-hole": {
+   "text": "START buses run frequently from the town of Jackson to the base of the mountain at Teton Village.",
+   "source": "https://www.jacksonhole.com/getting-around"
+  },
   "jam-fukui-katsuyama-mountain-resort": {
    "from": null,
    "rail": {
@@ -938,6 +1046,14 @@
    "total": null,
    "source": "https://hiroshima-kenmori.com/"
   },
+  "keystone": {
+   "text": "Free Summit Stage buses run to Keystone from Frisco, Breckenridge and Silverthorne.",
+   "source": "https://www.summitcountyco.gov/services/transit_summit_stage/bus_to_ski.php"
+  },
+  "kicking-horse-mountain-resort": {
+   "text": "The Golden Kicking Horse Connector runs between the town of Golden and the resort; buy tickets in its app.",
+   "source": "https://www.tourismgolden.com/winter-shuttle-bus-services"
+  },
   "kijima-snow-park": {
    "from": "Tokyo",
    "rail": {
@@ -951,6 +1067,14 @@
    },
    "total": null,
    "source": "https://kijima.snowpark.jp/snow/access/"
+  },
+  "killington-resort": {
+   "text": "Amtrak's Ethan Allen Express reaches Rutland, where The Bus runs to Killington seven days a week.",
+   "source": "https://thebus.com/routes/rutland-killington-commuter/"
+  },
+  "kimberley-alpine-resort": {
+   "text": "Free city shuttle between downtown Kimberley and the resort base, December 27, 2026 to April 4, 2027.",
+   "source": "https://www.kimberley.ca/freewintershuttle"
   },
   "kiroro-resort": {
    "from": "Sapporo",
@@ -1019,9 +1143,9 @@
    "source": "https://kurohime-kogen.co.jp/winter/access/"
   },
   "kurumayama-kogen-skypark": {
-   "from": "Tokyo",
+   "from": "Tokyo (Shinjuku)",
    "rail": {
-    "line": "JR Chuo Line limited express from Shinjuku",
+    "line": "JR Chuo Line limited express",
     "station": "Chino",
     "minutes": 130
    },
@@ -1046,6 +1170,10 @@
    "total": 165,
    "source": "https://www.visit-gunma.jp/en/plan-your-trip/access-guide/how-to-get-to-kusatsu/"
   },
+  "lake-louise-ski-resort": {
+   "text": "Free SkiBig3 ski buses from Banff hotels, included with SkiBig3 tickets and passes, Ikon and Mountain Collective.",
+   "source": "https://www.skibig3.com/ski/ski-shuttle/"
+  },
   "listel-ski-fantasia": {
    "from": null,
    "rail": {
@@ -1059,6 +1187,10 @@
    },
    "total": 126,
    "source": "https://www.listel-inawashiro.jp/access/"
+  },
+  "loveland-ski-area": {
+   "text": "CDOT's Snowstang bus runs from Denver Union Station on Saturdays, Sundays and holiday Mondays; buy tickets ahead at RideBustang.com.",
+   "source": "https://codot.gov/news/2026/december2026news/snowstang-service-begins-dec12"
   },
   "madarao-kogen": {
    "from": "Tokyo",
@@ -1088,6 +1220,10 @@
    "total": 100,
    "source": "https://www.maiko-resort.com/winter/access.html"
   },
+  "mammoth-mountain": {
+   "text": "The free Red Line bus runs from town to Mammoth's Main Lodge, every 20 minutes, seven days a week.",
+   "source": "https://www.estransit.com/red-line"
+  },
   "manba": {
    "from": "Osaka",
    "rail": {
@@ -1101,6 +1237,10 @@
    },
    "total": null,
    "source": "https://www.manba-ski.jp/access/"
+  },
+  "marmot-basin": {
+   "text": "Marmot Basin's ski shuttle runs from Jasper townsite three times a day, from December 19.",
+   "source": "https://www.skimarmot.com/plan-your-visit/getting-here/"
   },
   "marunuma-kogen": {
    "from": "Tokyo",
@@ -1202,19 +1342,23 @@
    "total": null,
    "source": "https://www.nposki.com/access/"
   },
+  "monarch-mountain": {
+   "text": "Bustang's daily Outrider bus on the Crested Butte to Denver route stops at Monarch all ski season; book ahead.",
+   "source": "https://skimonarch.com/parking/"
+  },
   "mont-deus-hida-kuraiyama-snow-park": {
    "from": "Takayama",
-   "rail": {
-    "line": "JR Takayama Line",
-    "station": "Takayama",
-    "minutes": null
-   },
+   "rail": null,
    "last": {
     "mode": "taxi",
     "minutes": 20
    },
    "total": null,
    "source": "https://www.montdeus.jp/"
+  },
+  "mont-tremblant": {
+   "text": "A coach runs from Montreal-Trudeau airport to Mont-Tremblant on select days from December 17 to April 4; book ahead.",
+   "source": "https://www.tremblant.ca/plan/getting-here/ground-transportation-montreal-airport/luxury-coach-transportation-montreal-airport"
   },
   "mount-racey": {
    "from": "Sapporo",
@@ -1230,6 +1374,18 @@
    "total": null,
    "source": "https://yubari-resort.co.jp/access/"
   },
+  "mount-seymour": {
+   "text": "Mt Seymour's winter shuttle runs from Parkgate in North Vancouver and near Rupert SkyTrain station; buy tickets ahead.",
+   "source": "https://mtseymour.ca/the-mountain/getting-here"
+  },
+  "mount-snow": {
+   "text": "Free MOOver buses run from Wilmington up to Mount Snow.",
+   "source": "https://www.moover.com/faqs/"
+  },
+  "mount-washington-alpine-resort": {
+   "text": "The Ski and Ride Shuttle runs daily from Cumberland and Courtenay from December 11 to April 4, $20 round trip, no booking needed.",
+   "source": "https://www.mountwashington.ca/plan-your-trip/getting-here/"
+  },
   "moya-hills": {
    "from": null,
    "rail": null,
@@ -1239,6 +1395,10 @@
    },
    "total": 50,
    "source": "https://www.moyahills.jp/acces/pg155.html"
+  },
+  "mt-bachelor": {
+   "text": "Cascades East Transit's ski bus runs daily from Bend, $12 round trip.",
+   "source": "https://cascadeseasttransit.com/ride/mt-bachelor-winter/"
   },
   "mt-baw-baw": {
    "text": "All vehicles entering Mt Baw Baw must carry snow chains in the declared snow season.",
@@ -1251,6 +1411,14 @@
   "mt-cheeseman": {
    "text": "Chains must be carried.",
    "source": "https://www.mtcheeseman.co.nz/"
+  },
+  "mt-hood-meadows": {
+   "text": "Weekend public bus from Hood River to Mt. Hood Meadows, starting January 2, 2027.",
+   "source": "https://www.ridecatbus.org/gorge-to-mountain-express/"
+  },
+  "mt-hood-skibowl": {
+   "text": "The Mt. Hood Express public bus runs seven days a week from Sandy along Highway 26 to Government Camp, beside Skibowl.",
+   "source": "https://www.clackamas.us/mthoodexpress"
   },
   "mt-hotham": {
    "text": "Diamond pattern chains must be carried in the declared snow season. HothamBus runs from Bright and Harrietville.",
@@ -1277,6 +1445,10 @@
    },
    "total": 90,
    "source": "https://www.brnorikura.jp/access/"
+  },
+  "mt-norquay": {
+   "text": "Free SkiBig3 ski buses from Banff hotels, included with SkiBig3 tickets and passes, Ikon and Mountain Collective.",
+   "source": "https://www.skibig3.com/ski/ski-shuttle/"
   },
   "mt-olympus": {
    "text": "Access needs a 4WD with clearance on a 5 km unsealed road.",
@@ -1407,6 +1579,10 @@
    "total": 196,
    "source": "https://teikan.chuo-bus.co.jp/en/course/7768"
   },
+  "northstar-california": {
+   "text": "Free TART buses on Highway 267 run between Truckee and Crystal Bay, with stops near Northstar Village.",
+   "source": "https://tahoetruckeetransit.com/routes/route-hwy267/"
+  },
   "nozawa-onsen": {
    "from": "Tokyo",
    "rail": {
@@ -1438,6 +1614,10 @@
    },
    "total": 180,
    "source": "https://www.ojiro.or.jp/access"
+  },
+  "okemo-mountain-resort": {
+   "text": "Free MOOver Route 61 runs from the Ludlow area to Okemo on weekends and holidays, late December to late March.",
+   "source": "https://www.moover.com/faqs/"
   },
   "okunakayama-kogen": {
    "from": "Morioka",
@@ -1509,13 +1689,45 @@
    "total": null,
    "source": "https://www.owani-ski.com/access/"
   },
+  "palisades-tahoe": {
+   "text": "Free TART buses on Highway 89 run from Truckee and Tahoe City to Olympic Valley.",
+   "source": "https://tahoetruckeetransit.com/routes/route-hwy89/"
+  },
+  "panorama-mountain-resort": {
+   "text": "Free daily Mountain Valley Shuttle from Invermere, about 30 minutes, December 4 to April 11.",
+   "source": "https://invermerepanorama.com/shuttle/"
+  },
+  "park-city-mountain": {
+   "text": "Park City's free town buses run all winter, including express routes to the Mountain Village base.",
+   "source": "https://www.parkcitytransit.org/"
+  },
   "perisher": {
    "text": "The Skitube railway runs from Bullocks Flat to Perisher Valley and on to Blue Cow.",
    "source": "https://shop.perisher.com.au/skitube"
   },
+  "pico-mountain": {
+   "text": "The Bus's Rutland to Killington route runs seven days a week and passes Pico, from Rutland's Amtrak train.",
+   "source": "https://thebus.com/routes/rutland-killington-commuter/"
+  },
   "porters": {
    "text": "Check the snow report for chain days. A free shuttle runs from the chain-fitting area on the access road.",
    "source": "https://portersalpineresort.com/about-us/getting-here/"
+  },
+  "powder-mountain": {
+   "text": "UTA ski bus 674 runs to Powder Mountain daily in season.",
+   "source": "https://rideuta.com/Rider-Info/Ski-Service"
+  },
+  "red-mountain-resort": {
+   "text": "BC Transit's Route 48 ski bus runs once a day on weekends and school holidays, December 12 to April 4.",
+   "source": "https://www.bctransit.com/red-mountain-ski-shuttle-returns-2026-12-03/"
+  },
+  "red-river": {
+   "text": "The free NCRTD Blue Bus route 310 runs from Questa into the town of Red River and its ski area.",
+   "source": "https://www.ncrtd.org/ski-bus/"
+  },
+  "revelstoke-mountain-resort": {
+   "text": "The Resort Shuttle runs daily between downtown Revelstoke and the mountain, $2 a ride.",
+   "source": "https://www.revelstokemountainresort.com/discover/getting-here/resort-shuttle/"
   },
   "romance-no-kamisama-snow-resort": {
    "from": "Tokyo",
@@ -1613,6 +1825,10 @@
    "total": 40,
    "source": "https://sapporo-teine.com/snow/lang/en/?p=23"
   },
+  "schweitzer": {
+   "text": "The free SPOT bus runs every half hour, daily, from the Red Barn lot at the foot of the mountain road to Schweitzer village.",
+   "source": "https://www.schweitzer.com/mountain-info/shuttles-parking"
+  },
   "seki-onsen": {
    "from": "Tokyo",
    "rail": {
@@ -1674,9 +1890,9 @@
    "source": "https://www.shigakogen.gr.jp/english/access/index.html"
   },
   "shirakabako-royalhill": {
-   "from": "Tokyo",
+   "from": "Tokyo (Shinjuku)",
    "rail": {
-    "line": "JR train from Shinjuku (line not named)",
+    "line": "JR train",
     "station": "Chino",
     "minutes": 120
    },
@@ -1711,6 +1927,18 @@
    "total": null,
    "source": "https://iwatetabi.jp/en/spots/81169"
   },
+  "silver-mountain": {
+   "text": "Greyhound buses stop in Kellogg across the street from the gondola village; book ahead.",
+   "source": "https://silvermt.com/getting-here/"
+  },
+  "silverstar-mountain-resort": {
+   "text": "A $10 public shuttle runs between downtown Vernon and SilverStar this winter, a new pilot service.",
+   "source": "https://www.castanet.net/edition/news-story-640488-2-.htm"
+  },
+  "ski-santa-fe": {
+   "text": "Free NCRTD Blue Bus route 255 runs daily from Santa Fe's South Capitol rail station up to Ski Santa Fe.",
+   "source": "https://www.ncrtd.org/ski-bus/"
+  },
   "sky-valley": {
    "from": null,
    "rail": null,
@@ -1741,6 +1969,22 @@
    "total": 240,
    "source": "https://ozetokura.co.jp/snowpark/"
   },
+  "snowbasin": {
+   "text": "UTA ski buses 675 and 677 run to Snowbasin daily in season.",
+   "source": "https://rideuta.com/Rider-Info/Ski-Service"
+  },
+  "snowbird": {
+   "text": "UTA ski bus 994 runs from the Salt Lake Valley to Snowbird and Alta every day of the ski season.",
+   "source": "https://rideuta.com/Rider-Info/Ski-Service"
+  },
+  "snowmass": {
+   "text": "RFTA buses run from Aspen and down valley to Snowmass, with free travel between the four Aspen Snowmass mountains.",
+   "source": "https://www.aspensnowmass.com/discover/experiences/guides/bus-guide"
+  },
+  "solitude": {
+   "text": "UTA ski bus 972 runs up Big Cottonwood Canyon from the Salt Lake Valley to Brighton and Solitude daily in season.",
+   "source": "https://rideuta.com/Rider-Info/Ski-Service"
+  },
   "spring-valley-sendai-izumi": {
    "from": "Sendai",
    "rail": {
@@ -1754,6 +1998,18 @@
    },
    "total": null,
    "source": "https://www.springvalley.co.jp/"
+  },
+  "steamboat": {
+   "text": "Free Steamboat Springs Transit buses link town with the resort base all winter.",
+   "source": "https://steamboatsprings.net/166/Transit"
+  },
+  "stowe-mountain-resort": {
+   "text": "The free Mountain Road Shuttle runs from Stowe village to the lifts and Spruce Peak, November 27 to April 4.",
+   "source": "https://gostowe.com/plan-your-visit/winter-shuttle"
+  },
+  "stratton-mountain": {
+   "text": "Free MOOver buses link Manchester and Stratton from early November to early April.",
+   "source": "https://www.moover.com/faqs/"
   },
   "sugadaira-kogen-pine-beak": {
    "from": "Tokyo",
@@ -1783,6 +2039,14 @@
    "total": 140,
    "source": "https://sugadaira-snowresort.com/access/"
   },
+  "sugar-bowl": {
+   "text": "A free public shuttle runs daily from Truckee to Donner Ski Ranch and Sugar Bowl, December 7 to April 18.",
+   "source": "https://tahoetruckeetransit.com/sugar-bowl-donner-summit-shuttle"
+  },
+  "sugarbush-resort": {
+   "text": "The free Mad Bus serves Lincoln Peak and Mt. Ellen around the Mad River Valley, mid December to late March.",
+   "source": "https://www.trivalleytransit.org/washington_routes/mad-river-valley/"
+  },
   "suhara": {
    "from": "Tokyo",
    "rail": {
@@ -1808,6 +2072,18 @@
    "total": null,
    "source": "https://www.sunmeadows.co.jp/winter/access/"
   },
+  "sun-valley": {
+   "text": "Free Mountain Rides buses link Ketchum and Sun Valley with the Bald and Dollar Mountain bases.",
+   "source": "https://www.sunvalley.com/About/Getting-Around"
+  },
+  "sundance-mountain-resort": {
+   "text": "UTA ski bus 880 runs to Sundance in season, though not every day of the week.",
+   "source": "https://rideuta.com/Rider-Info/Ski-Service"
+  },
+  "sunlight-mountain": {
+   "text": "Sunlight's own shuttle runs from Glenwood Springs hotels Friday to Monday, $12 round trip.",
+   "source": "https://sunlightmtn.com/explore/parking-shuttles/"
+  },
   "takasu-snow-park": {
    "from": "Nagoya",
    "rail": null,
@@ -1817,6 +2093,10 @@
    },
    "total": null,
    "source": "https://www.takasu.gr.jp/access/"
+  },
+  "tamarack-resort": {
+   "text": "Saturday ski bus from Boise and Eagle, about three hours, $25 round trip; you must book ahead.",
+   "source": "https://tamarackidaho.com/getting-here/ski-bus"
   },
   "tambara-ski-park": {
    "from": null,
@@ -1892,6 +2172,10 @@
    "text": "Drivers must carry snow chains at all times. A ski bus runs daily from Queenstown and Frankton.",
    "source": "https://www.theremarkables.co.nz/getting-here-guide"
   },
+  "timberline-lodge": {
+   "text": "The Mt. Hood Express public bus runs from Sandy through Government Camp to Timberline, $2 each way.",
+   "source": "https://timberlinelodge.com/plan-your-trip/getting-to-timberline/"
+  },
   "togakushi": {
    "from": "Tokyo",
    "rail": {
@@ -1909,7 +2193,7 @@
   "togari-onsen": {
    "from": "Iiyama",
    "rail": {
-    "line": "Local train from Iiyama",
+    "line": "Local train",
     "station": "Togari-Nozawa Onsen",
     "minutes": 11
    },
@@ -2002,6 +2286,14 @@
    "total": null,
    "source": "https://ushidake.com/ski/access/"
   },
+  "vail": {
+   "text": "Bustang's West Line bus from Denver stops at Vail Transportation Center, where Vail's free town buses serve the lifts.",
+   "source": "https://ridebustang.com/routes/west-line/"
+  },
+  "wachusett-mountain": {
+   "text": "MBTA commuter trains from Boston's North Station meet Wachusett's ski train shuttle at Wachusett station on weekends and select days.",
+   "source": "https://www.wachusett.com/the-mountain/your-visit/skitrain/"
+  },
   "wakasa-hyonosen": {
    "from": "Osaka",
    "rail": {
@@ -2030,6 +2322,10 @@
    "text": "Local shuttles run daily, mostly from the Park and Ride Centre in National Park. The road can be limited to 4WD or chains.",
    "source": "https://www.whakapapa.com/plan-ahead"
   },
+  "whistler-blackcomb": {
+   "text": "YVR Skylynx buses run from Vancouver airport and downtown to Whistler Village, a walk from the lifts, all winter; book ahead.",
+   "source": "https://yvrskylynx.com/timetable/"
+  },
   "white-world-oze-iwakura": {
    "from": "Tokyo",
    "rail": null,
@@ -2039,6 +2335,14 @@
    },
    "total": null,
    "source": "https://www.oze-iwakura.co.jp/ski/"
+  },
+  "whiteface-mountain": {
+   "text": "Free Essex County ski shuttle from Lake Placid through Wilmington to Whiteface, December 14 to March 14.",
+   "source": "https://essexcountyny.gov/transportation/"
+  },
+  "whitefish-mountain": {
+   "text": "The free SNOW Bus runs from Whitefish town to the mountain, December 4 to April 4.",
+   "source": "https://www.bigmtncommercial.org/snow-bus-schedule"
   },
   "windsor-snow-village": {
    "from": "New Chitose Airport",
@@ -2063,6 +2367,10 @@
    },
    "total": null,
    "source": "https://winghills.net/access/"
+  },
+  "winter-park-resort": {
+   "text": "Amtrak's Winter Park Express train runs from Denver Union Station Thursdays to Sundays, about two and a quarter hours; book ahead.",
+   "source": "https://www.codot.gov/news/2026/december2026news/winter-park-express-train-departs-dec10"
   },
   "x-jam-takaifuji": {
    "from": "Nagano",

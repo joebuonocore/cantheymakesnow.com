@@ -19,6 +19,15 @@ class ForecastChart
     const MIN_BAR = 2;
 
     /**
+     * date_sun_info() for the calendar date of $day in its own time zone: asked at noon UTC on that
+     * date, since local noon in New Zealand's summer is still the day before in UTC.
+     */
+    public static function sun(Carbon $day, float $lat, float $lon): array
+    {
+        return date_sun_info(gmmktime(12, 0, 0, $day->month, $day->day, $day->year), $lat, $lon);
+    }
+
+    /**
      * @param array $series WeatherService::hourlySeries() output
      */
     public function build(array $series, string $timeZone, float $lat, float $lon): array
@@ -132,7 +141,7 @@ class ForecastChart
             }
 
             // Polar day/night: date_sun_info returns true/false instead of timestamps.
-            $sun = date_sun_info($day->copy()->setTime(12, 0)->timestamp, $lat, $lon);
+            $sun = self::sun($day, $lat, $lon);
             if (is_int($sun['sunrise']) && is_int($sun['sunset'])) {
                 $dark = [[$day->timestamp, $sun['sunrise']], [$sun['sunset'], $next->timestamp]];
             } else {

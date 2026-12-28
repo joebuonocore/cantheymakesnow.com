@@ -7,8 +7,10 @@
  * resort's own access page gives, with that page as the source. Researched once a year with
  * the other resort facts (see open work). Resorts without an entry show nothing.
  *
- * Elsewhere (Australia and New Zealand) a sentence or two in 'text': the ski bus or train, and
- * the chain rule or 4WD-only road, as the resort states them.
+ * Elsewhere a sentence or two in 'text'. In the US and Canada, the scheduled train or bus the
+ * public can take there this winter (no entry where there's none), from the resort's or the
+ * transit agency's page. In Australia and New Zealand, the ski bus or train, and the chain rule
+ * or 4WD-only road, as the resort states them.
  *
  * File: {"checked": "Y-m-d", "resorts": {slug: {from, rail: {line, station, minutes} or null,
  * last: {mode, minutes} or null, total, source} or {text, source}}}

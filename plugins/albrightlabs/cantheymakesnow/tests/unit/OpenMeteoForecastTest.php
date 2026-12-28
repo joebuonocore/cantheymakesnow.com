@@ -126,4 +126,24 @@ class OpenMeteoForecastTest extends TestCase
         $this->assertSame('Snow Showers', OpenMeteoForecast::weatherText(85));
         $this->assertSame('', OpenMeteoForecast::weatherText(null));
     }
+
+    public function testAForecastKeptPastMidnightStartsToday()
+    {
+        $p = fn (string $date, string $name, bool $day) => ['name' => $name, 'startTime' => $date . ($day ? 'T06:00:00' : 'T18:00:00'), 'isDaytime' => $day];
+        $kept = [$p('2027-01-10', 'Today', true), $p('2027-01-10', 'Tonight', false), $p('2027-01-11', 'Monday', true), $p('2027-01-11', 'Monday Night', false), $p('2027-01-12', 'Tuesday', true)];
+        $this->assertSame(['Today', 'Tonight', 'Tuesday'], array_column(\AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoForecast::fromToday($kept, '2027-01-11'), 'name'));
+        $this->assertSame(array_column($kept, 'name'), array_column(\AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoForecast::fromToday($kept, '2027-01-10'), 'name'));
+    }
+
+    public function testTheSevenDayOutlookIsSevenDays()
+    {
+        $periods = [];
+        for ($i = 0; $i < 8; $i++) {
+            $date = \Carbon\Carbon::parse('2027-01-10')->addDays($i)->toDateString();
+            $periods[] = ['name' => 'x', 'startTime' => $date . 'T06:00:00', 'isDaytime' => true];
+            $periods[] = ['name' => 'x', 'startTime' => $date . 'T18:00:00', 'isDaytime' => false];
+        }
+        $kept = \AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoForecast::fromToday($periods, '2027-01-10');
+        $this->assertSame([14, '2027-01-16T18:00:00'], [count($kept), end($kept)['startTime']]);
+    }
 }

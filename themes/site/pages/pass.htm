@@ -3,7 +3,7 @@ layout = "default"
 title = "Season pass"
 description = "One season pass (/passes/ikon): its products beside a map of its resorts, then every resort it covers grouped by state, province or prefecture with days, the blackout dates still to come and live snowmaking and new snow (switch product with ?product=, or the buttons via site.js), and blackout dates grouped by identical dates. 404 for a pass the season doesn't have. Data: PassPages::pass."
 meta_title = "{pass} Resorts and Blackout Dates {season} | Can They Make Snow?"
-meta_description = "Every resort on the {pass} for {season}: days on each product, blackout dates and reservations, with each resort's live snow and snowmaking forecast."
+meta_description = "The resorts we track on the {pass} for {season}: days on each product, blackout dates and reservations, with each resort's live snow and snowmaking forecast."
 
 [Locations]
 ==
@@ -38,10 +38,10 @@ function onStart()
             <header class="pass-head">
                 <nav class="crumbs pass-crumbs" aria-label="Breadcrumb"><a href="{{ 'passes'|page }}">Season passes</a> <span aria-hidden="true">›</span> {{ pass.name }}</nav>
                 <h1 class="page-title">{{ pass.name }} resorts and blackout dates, <span class="text-nowrap">{{ p.season }}</span></h1>
-                <p class="prose">The {{ pass.name }} from {{ pass.operator }} covers {{ p.coverage }} resorts for <span class="text-nowrap">{{ p.season }}</span>. Here's what each product gets you at each one, the blackout dates still to come, and whether each resort can make snow right now.</p>
+                <p class="prose">The {{ pass.name }}{% if pass.operator != family %} from {{ pass.operator }}{% endif %} covers {{ p.coverage }} {{ p.resortCount == 1 ? 'resort' : 'resorts' }} for <span class="text-nowrap">{{ p.season }}</span>. Here's what each product gets you at each one, the blackout dates still to come, and whether each resort can make snow right now.{% if pass.untracked %} It's also good at {{ pass.untracked|join(', ') }}, which we don't track.{% endif %}</p>
             </header>
             <div class="pass-bar pass-mine">
-                {% partial 'pass-picker' label='Your passes' %}
+                {% partial 'pass-picker' label='Your passes' keep=[pass.id] %}
                 <span class="pass-mine__hint">Saved in this browser (up to 4), so forecasts, the trip planner and resort pages can use them.</span>
             </div>
             <p class="pass-ahead">Planning ahead? <a href="{{ 'pass-planner'|page({}, false) }}">See which pass pays off for your trips</a> or <a href="{{ 'alerts'|page({}, false) }}#pass-sales">get an email when passes go on sale or prices go up</a>.</p>
@@ -52,7 +52,7 @@ function onStart()
                     {% if pass.saleNote %}<p class="state-table__note">{{ pass.saleNote }}</p>{% endif %}
                     {% for list in [p.products|filter(x => x.main), p.products|filter(x => not x.main)] %}
                         {% if list|length %}
-                        {% if not loop.first %}<details class="pass-variants"><summary>{{ list|length }} more {{ family }} {{ list|length == 1 ? 'pass' : 'passes' }} for one or a few resorts</summary>{% endif %}
+                        {% if not loop.first %}<details class="pass-variants"><summary>{{ list|length }} more {{ family }} {{ list|length == 1 ? 'pass' : 'passes' }}</summary>{% endif %}
                         <ul class="pass-products">
                             {% for product in list %}
                                 <li>
@@ -60,7 +60,7 @@ function onStart()
                                     <span class="pass-products__count">{{ product.resorts }} {{ product.resorts == 1 ? 'resort' : 'resorts' }}</span>
                                     {% if product.notes %}<span class="pass-note">{{ product.notes }}</span>{% endif %}
                                     {% set ps = productStrip(product.id) %}{% if ps and ps.segments|length %}{% partial 'pass-strip' strip=ps label=('When it\'s blacked out (darker: at more of its resorts). ' ~ ps.label) %}{% endif %}
-                                    {% if product.onSaleNow and product.price and (product.onSaleUntil is empty or product.onSaleUntil >= 'now'|date('Y-m-d', 'America/New_York')) %}<span class="pass-products__price">{{ product.price.currency == 'USD' ? '$' : product.price.currency ~ ' ' }}{{ product.price.adult|number_format }} adult{% if product.onSaleUntil %}, on sale until {{ product.onSaleUntil|date('M j') }}{% endif %}{% if product.priceRisesOn %}, price rises {{ product.priceRisesOn|date('M j') }}{% endif %}</span>{% endif %}
+                                    {% if product.onSaleNow and product.price and (product.onSaleUntil is empty or product.onSaleUntil >= 'now'|date('Y-m-d', 'America/New_York')) %}<span class="pass-products__price">{{ product.price.from ?? false ? 'From ' }}{{ product.price.adult|money(product.price.currency) }} adult{% if product.onSaleUntil %}, on sale until {{ product.onSaleUntil|date('M j') }}{% endif %}{% if product.priceRisesOn %}, price rises {{ product.priceRisesOn|date('M j') }}{% endif %}</span>{% endif %}
                                 </li>
                             {% endfor %}
                         </ul>
@@ -99,10 +99,10 @@ function onStart()
                 {% endif %}
                 <div class="pass-tools">
                     <label class="pass-tools__field">Blacked out on
-                        <input type="date" class="form-control form-control-sm" data-pass-date min="{{ p.starts }}" max="{{ p.ends }}">
+                        <input type="date" autocomplete="off" class="form-control form-control-sm" data-pass-date min="{{ p.starts }}" max="{{ p.ends }}">
                     </label>
                     <label class="pass-tools__field">Sort
-                        <select class="form-select form-select-sm" data-pass-sort>
+                        <select class="form-select form-select-sm" data-pass-sort autocomplete="off">
                             <option value="state">By state</option>
                             <option value="snow">Most new snow</option>
                             <option value="yes">Can make snow now</option>
@@ -111,7 +111,8 @@ function onStart()
                 </div>
                 <p class="pass-tools__summary" data-pass-date-summary aria-live="polite" hidden></p>
                 <script type="application/json" id="passBlackouts">{{ p.blackoutMap|jsonScript|raw }}</script>
-                <table class="state-table pass-table" data-pass-table data-product="{{ p.selected }}" data-pass-name="{{ pass.name }}">
+                <script type="application/json" id="passDateRules">{{ p.dateRules|jsonScript|raw }}</script>
+                <div class="state-table__scroll"><table class="state-table pass-table" data-pass-table data-product="{{ p.selected }}" data-pass-name="{{ pass.name }}">
                     <colgroup><col><col class="c-days"><col class="c-dates"><col class="c-now"><col class="c-snow"></colgroup>
                     <thead>
                         <tr><th scope="col">Resort</th><th scope="col">Days</th><th scope="col">Blackout dates left</th><th scope="col">Snowmaking now</th><th scope="col" class="is-num">New snow, 48 h</th></tr>
@@ -136,7 +137,7 @@ function onStart()
                             {% endfor %}
                         </tbody>
                     {% endfor %}
-                </table>
+                </table></div>
             </section>
 
             {% if p.blackouts|length %}
@@ -152,6 +153,7 @@ function onStart()
                                     <tr><th scope="row">{{ set.text }}{% partial 'pass-strip' strip=passStrip(set.ranges) %}</th><td>{% for r in set.resorts %}{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
                                 {% endfor %}
                                 {% if b.none %}<tr><th scope="row"><span class="pass-none">None</span></th><td>The other {{ b.none }} {{ b.none == 1 ? 'resort' : 'resorts' }}</td></tr>{% endif %}
+                                {% if b.unstated %}<tr><th scope="row"><span class="pass-none">Not stated</span></th><td>{{ b.unstated }} {{ b.unstated == 1 ? 'resort' : 'resorts' }} with unlimited days: the website doesn't say whether these dates apply there</td></tr>{% endif %}
                             </tbody>
                         </table>
                     {% endfor %}

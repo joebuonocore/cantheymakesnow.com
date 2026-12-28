@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Mail;
 use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks;
@@ -69,6 +70,14 @@ class SendWeekend extends Command
                     $this->line("{$sub->subscriber->email}: no resorts with a current forecast near {$sub->area_label}");
                     continue;
                 }
+                // A midweek pass isn't blacked out at the weekend: it isn't valid then.
+                foreach ($picks as $i => $p) {
+                    foreach (['sat', 'sun'] as $k) {
+                        if ($p[$k]) {
+                            $picks[$i][$k]['notValid'] = in_array($p[$k]['date'] ?? null, $combined[$p['slug'] ?? '']['notValid'] ?? [], true);
+                        }
+                    }
+                }
                 $email = $this->compose($sub, $picks, $dates);
                 $this->line("{$sub->subscriber->email}: {$email['subject']}");
                 if ($dryRun) {
@@ -99,30 +108,34 @@ class SendWeekend extends Command
         $rows = [];
         foreach ($picks as $p) {
             $out = array_values(array_filter([$p['sat'], $p['sun']], fn ($d) => $d && !empty($d['blackedOut'])));
+            $off = count(array_filter($out, fn ($d) => !empty($d['notValid'])));
             $rows[] = [
                 'name' => $p['name'],
                 'state' => $p['state'],
-                'distanceMi' => $p['distanceMi'],
+                'distance' => $p['distanceMi'] === null ? null : Units::distance($p['distanceMi'], $u),
                 // "Should I go?" for Saturday and Sunday, where the resort has a rating.
                 'rateLine' => implode(' · ', array_filter([$rateDay($p['sat'], 'Saturday'), $rateDay($p['sun'], 'Sunday')])) ?: null,
                 'snowLine' => implode(' · ', [$snowDay($p['fri'], 'Fri'), $snowDay($p['sat'], 'Sat'), $snowDay($p['sun'], 'Sun')]),
-                'smLine' => implode(' · ', [$smDay($p['fri'], 'Fri'), $smDay($p['sat'], 'Sat'), $smDay($p['sun'], 'Sun')]),
+                'smLine' => SnowmakingFacts::natural($p['slug'] ?? null) ? null : implode(' · ', [$smDay($p['fri'], 'Fri'), $smDay($p['sat'], 'Sat'), $smDay($p['sun'], 'Sun')]),
                 'bestLine' => $p['best'] ? 'Best day: ' . Carbon::parse($p['best']['date'])->format('l') : null,
-                'blackoutLine' => $out ? 'Blacked out ' . implode(' and ', array_map(fn ($d) => Carbon::parse($d['date'])->format('l'), $out)) . ' on your ' . $passNames : null,
+                'blackoutLine' => $out ? ($off === count($out) ? 'Not valid ' : ($off ? 'Not covered ' : 'Blacked out ')) . implode(' and ', array_map(fn ($d) => Carbon::parse($d['date'])->format('l'), $out)) . ' on your ' . $passNames : null,
                 'link' => WeekendPicks::tag($p['url'], 'weekend'),
             ];
         }
         $top = $picks[0];
-        $lead = $top['snowIn'] >= 0.1 ? Units::snow($top['snowIn'], $u) . ' of new snow' : $top['smHours'] . ' h of snowmaking';
+        // Its new snow; else its cold hours; else how the better day is rated.
+        $rated = collect([$top['sat'], $top['sun']])->filter(fn ($d) => !empty($d['rating']) && empty($d['blackedOut']))->sortByDesc(fn ($d) => DayVerdict::SCORES[$d['rating']] ?? 0)->first();
+        $lead = $top['snowIn'] >= 0.1 ? Units::snow($top['snowIn'], $u) . ' of new snow' : ($top['smHours'] ? $top['smHours'] . ' h cold enough to make snow'
+            : ($rated ? 'rated ' . (DayVerdict::RATINGS[$rated['rating']] ?? $rated['rating']) : null));
         $plan = url('trip-planner') . '?' . http_build_query(array_filter([
             'lat' => (float) $sub->area_lat, 'lon' => (float) $sub->area_lon, 'radius' => (int) $sub->area_radius_mi,
             'from' => $dates['sat'], 'to' => $dates['sun'], 'pass' => $sub->passes,
         ]));
         return [
-            'subject' => "Where to ski this weekend near {$sub->area_label}: {$top['name']}, {$lead}",
+            'subject' => "Where to ski this weekend near {$sub->area_label}: {$top['name']}" . ($lead ? ", {$lead}" : ''),
             'rows' => $rows,
             'place' => $sub->area_label,
-            'radius' => (int) $sub->area_radius_mi,
+            'radius' => Subscription::radius((int) $sub->area_radius_mi, $u),
             'passNames' => $passNames,
             'weekend' => Carbon::parse($dates['sat'])->format('M j') . ' and ' . Carbon::parse($dates['sun'])->format(Carbon::parse($dates['sat'])->month === Carbon::parse($dates['sun'])->month ? 'j' : 'M j'),
             'planUrl' => WeekendPicks::tag($plan, 'weekend'),

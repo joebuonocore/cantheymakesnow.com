@@ -4,22 +4,30 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Whether a resort is open for the season on a day: from its lift feed where it has one (74
+ * Whether a resort is open for the season on a day: from its lift feed where it has one (128
  * resorts: lifts turning, its first opening logged in LiftStatus::OPENINGS, lifts marked closed
  * for the season), else from the opening and closing days it publishes (data/seasons.json,
  * kept current by the resort-facts run). The feed wins when it's fresh. No feed and no dates:
  * null, and everything behaves as before.
  *
  * File: {"checked": "Y-m-d", "resorts": {slug: {opens: "Y-m-d" or null, closes: "Y-m-d" or null,
- * source, note, checked}}}
+ * source, note, checked, waiting: "Y-m-d"}}}. "waiting" is the day its site said it wasn't open
+ * yet and gave no opening day (postponed for lack of snow); it counts for WAITING_DAYS.
  */
 class SeasonStatus
 {
-    /** No lifts for this many days, from March on, after opening: closed for the season. */
+    /** No lifts for this many days, late in the season (Hemisphere::lateMonth), after opening: closed for the season. */
     const CLOSED_AFTER_DAYS = 7;
+    /** How long lifts can run on past the published closing day before they're summer rides. */
+    const RUN_ON_DAYS = 28;
+    /** How long before its planned opening a hill can really have opened early. */
+    const EARLY_DAYS = 21;
     /** Days of feed history before the feed decides the season (a new feed waits). */
     const MIN_FEED_DAYS = 2;
-    const LATE_SEASON_MONTH = 3;
+    /** Days of history without a lift turning before a feed alone can say "not open yet". */
+    const SURE_FEED_DAYS = 7;
+    /** "Not open yet, no date given" is believed for this long; the resort-facts run puts these first. */
+    const WAITING_DAYS = 10;
 
     protected static ?array $data = null;
 
@@ -38,8 +46,21 @@ class SeasonStatus
         self::$data = $data === null ? null : $data + ['resorts' => [], 'checked' => null];
     }
 
-    /** A resort's published opening and closing days, or null. */
+    /** A resort's published opening and closing days, or null; with no closing day here, the end of its lift hours' season. */
     public static function planned(?string $slug): ?array
+    {
+        $entry = self::recorded($slug);
+        $hours = empty($entry['closes']) ? LiftHours::forSlug($slug) : null;
+        // Its hours can say when they start, too, unless it's waiting to open.
+        if (empty($entry['opens']) && empty($entry['waiting']) && ($from = LiftHours::forSlug($slug)['season']['from'] ?? null)) {
+            $entry = ['opens' => $from] + ($entry ?? ['closes' => null, 'source' => LiftHours::forSlug($slug)['source'] ?? null]);
+        }
+        // (Last winter's end, still on file next autumn, isn't this one's.)
+        return !empty($hours['season']['to']) && $hours['season']['to'] > ($entry['opens'] ?? '') ? ['closes' => $hours['season']['to']] + ($entry ?? ['opens' => null, 'source' => $hours['source'] ?? null]) : $entry;
+    }
+
+    /** What data/seasons.json itself has, for the resort-facts run. */
+    public static function recorded(?string $slug): ?array
     {
         return self::all()['resorts'][$slug ?? ''] ?? null;
     }
@@ -47,16 +68,18 @@ class SeasonStatus
     /**
      * What the lift feed says, for on(): ['today' => local Y-m-d, 'openedOn' => this season's
      * first opening or null, 'lastOpen' => the last day lifts turned or null, 'allSeason' =>
-     * every lift marked closed for the season in the latest report]. Null without a live feed.
+     * every lift marked closed for the season in the latest report, 'days' => days of history].
+     * Null without a feed read lately (not "stale": nothing is read overnight).
      */
     public static function feedFacts(int $resortId, ?array $status, string $timeZone, Carbon $now): ?array
     {
-        if (!$status || !empty($status['stale']) || ($status['liftsTotal'] ?? 0) <= 0) {
+        if (!$status || !empty($status['old']) || ($status['liftsTotal'] ?? 0) <= 0) {
             return null;
         }
         // A feed only just added has no history yet: it can't say "not open yet" until we've
         // watched it for a couple of days (a resort can be open while its lifts are shut for the night).
-        if (DB::table(LiftAlerts::TABLE)->where('resort_id', $resortId)->count() < self::MIN_FEED_DAYS) {
+        $days = DB::table(LiftAlerts::TABLE)->where('resort_id', $resortId)->count();
+        if ($days < self::MIN_FEED_DAYS) {
             return null;
         }
         $local = $now->copy()->setTimezone($timeZone);
@@ -65,25 +88,48 @@ class SeasonStatus
         $lifts = $status['lifts'] ?? [];
         return [
             'today' => $local->toDateString(),
+            'days' => $days,
             'openedOn' => $opened ? Carbon::parse($opened)->toDateString() : null,
             'lastOpen' => $last ? Carbon::parse($last)->toDateString() : null,
             'allSeason' => $lifts && !array_filter($lifts, fn ($l) => ($l['s'] ?? null) !== 'season'),
         ];
     }
 
+    /** A resort's dates as they apply on a day: once a new winter has begun (Hemisphere::seasonStart), last winter's say nothing. */
+    public static function thisWinter(?array $planned, Carbon $date, bool $south = false): ?array
+    {
+        $start = Hemisphere::seasonStart($date, $south)->toDateString();
+        foreach ($date->format('Y-m-d') >= $start ? ['opens', 'closes'] : [] as $key) {
+            if (!empty($planned[$key]) && $planned[$key] < $start) {
+                $planned[$key] = null;
+            }
+        }
+        return $planned;
+    }
+
+    /** The first day (Y-m-d) lifts turning mean this winter's opening: before it, or weeks before the planned opening, they're sightseeing rides. */
+    public static function liftsCountFrom(?string $opens, Carbon $today, bool $south = false): string
+    {
+        $start = Hemisphere::seasonStart($today, $south)->toDateString();
+        return $opens && $opens > $today->toDateString() && $opens >= $start ? max($start, Carbon::parse($opens)->subDays(self::EARLY_DAYS)->toDateString()) : $start;
+    }
+
     /**
      * The season on a day: ['state' => 'open' | 'not-yet' | 'closed', 'opens' => Y-m-d or null,
      * 'basis' => 'feed' | 'planned', 'source' => URL or null, 'text' => what to say when it isn't
      * open], or null when we can't tell. $season: ['planned' => planned(), 'feed' => feedFacts(),
-     * 'south' => in the southern hemisphere (basis 'typical' then covers November to May)].
+     * 'south' => in the southern hemisphere (basis 'typical' then covers November to May), 'now' =>
+     * today there, Y-m-d (the day itself when left out)].
      */
     public static function on(?array $season, Carbon $date): ?array
     {
-        $planned = $season['planned'] ?? null;
+        $south = !empty($season['south']);
+        $planned = self::thisWinter($season['planned'] ?? null, $date, $south);
         $feed = $season['feed'] ?? null;
         $day = $date->format('Y-m-d');
         $opens = $planned['opens'] ?? null;
         $closes = $planned['closes'] ?? null;
+        $lastWinter = !$opens && !$closes && (!empty($season['planned']['opens']) || !empty($season['planned']['closes']));
         $source = $planned['source'] ?? null;
         $result = function (string $state, string $basis) use ($opens, $source, $day) {
             $text = null;
@@ -97,27 +143,52 @@ class SeasonStatus
 
         if ($feed) {
             $today = $feed['today'];
-            $recent = $feed['lastOpen'] && $feed['lastOpen'] >= Carbon::parse($today)->subDay()->toDateString();
-            $openedThisSeason = (bool) $feed['openedOn'];
+            // Its first opening is logged only where we were watching the feed before the season; lifts that
+            // have turned since the season began say it too.
+            $start = self::liftsCountFrom($opens, Carbon::parse($today), $south);
+            $yesterday = Carbon::parse($today)->subDay()->toDateString();
+            // Between winters (from July in the north) the start is the next one's: a hill still
+            // skiing before its closing day is open, and past it closed.
+            if ($closes && $closes < $start && $today < $start && !($opens && $opens > $today)) {
+                if ($day > $closes) {
+                    return $result('closed', 'planned');
+                }
+                if ($feed['lastOpen'] >= $yesterday && !$feed['allSeason']) {
+                    return $result('open', 'feed');
+                }
+            }
+            $recent = $feed['lastOpen'] && $feed['lastOpen'] >= max($start, $yesterday);
+            $openedThisSeason = ($feed['openedOn'] && $feed['openedOn'] >= $start) || ($feed['lastOpen'] && $feed['lastOpen'] >= $start);
+            if ($closes && $day > $closes
+                && (!($feed['lastOpen'] > $closes) || $day > Carbon::parse($closes)->addDays(self::RUN_ON_DAYS)->toDateString())) {
+                return $result('closed', 'planned'); // past its published closing day, and not running on
+            }
             if ($recent && !$feed['allSeason']) {
-                // Running now: open, until a published closing day.
-                return $closes && $day > $closes ? $result('closed', 'planned') : $result('open', 'feed');
+                return $result('open', 'feed');
             }
             if ($openedThisSeason) {
                 $quiet = !$feed['lastOpen'] || $feed['lastOpen'] < Carbon::parse($today)->subDays(self::CLOSED_AFTER_DAYS)->toDateString();
-                if ($feed['allSeason'] || ($quiet && (int) Carbon::parse($today)->month >= self::LATE_SEASON_MONTH && (int) Carbon::parse($today)->month <= 7)) {
+                $month = (int) Carbon::parse($today)->month;
+                $late = Hemisphere::lateMonth($south);
+                if ($feed['allSeason'] || ($quiet && $month >= $late && $month <= $late + 4)) {
                     return $result('closed', 'feed');
                 }
                 // Opened, and only closed a few days (midweek, weather): still in season.
                 return $result('open', 'feed');
             }
-            // Not opened yet this season: until the published opening day, if there is one.
-            if ($opens && $day >= $opens) {
+            // Not opened yet this season: until the published opening day, if there is one (this season's).
+            if ($opens && $day >= $opens && $opens >= Hemisphere::seasonStart(Carbon::parse($today), $south)->toDateString()) {
                 return $result('open', 'planned');
             }
-            return $result('not-yet', $opens ? 'planned' : 'feed');
+            // A new feed's first days can all be days it's shut.
+            return !$opens && ($feed['days'] ?? self::SURE_FEED_DAYS) < self::SURE_FEED_DAYS ? null : $result('not-yet', $opens ? 'planned' : 'feed');
         }
 
+        // Postponed with no new date, as of a recent notice (recent today, whichever day ahead is asked about).
+        $waiting = $planned['waiting'] ?? null;
+        if ($waiting && !($opens && $opens > $waiting) && $day >= $waiting && ($season['now'] ?? $day) <= Carbon::parse($waiting)->addDays(self::WAITING_DAYS)->toDateString()) {
+            return ['state' => 'not-yet', 'opens' => null, 'basis' => 'planned', 'source' => $source, 'text' => 'Not open yet: no opening day given as of ' . Carbon::parse($waiting)->format('M j')];
+        }
         if ($opens || $closes) {
             if ($opens && $day < $opens) {
                 return $result('not-yet', 'planned');
@@ -127,10 +198,14 @@ class SeasonStatus
             }
             return $result('open', 'planned');
         }
+        // Last winter's dates and none for this one yet: few hills open before mid-November.
+        if ($lastWinter && !$south && ($date->month === 10 || ($date->month === 11 && $date->day < 15))) {
+            return ['state' => 'not-yet', 'opens' => null, 'basis' => 'typical', 'source' => null, 'text' => 'Not open yet for the season'];
+        }
         // Australia and New Zealand with no dates yet: their winter is June to early October,
         // so November to May is safely the off-season. (In the north, summer skiing exists.)
         if (!empty($season['south']) && ($date->month >= 11 || $date->month <= 5)) {
-            return ['state' => 'closed', 'opens' => null, 'basis' => 'typical', 'source' => null, 'text' => 'Closed for the season: usually opens in June'];
+            return ['state' => 'closed', 'opens' => null, 'basis' => 'typical', 'source' => null, 'text' => 'Closed for the season: usually opens in June or July'];
         }
         return null;
     }

@@ -13,7 +13,8 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
  * sources, run and lift statistics), then look up its Wikidata facts (year
  * opened, operator, owner, website, Wikipedia article). Saved on the resort
  * as `ids` and `profile`. data/resort-ids.json overrides a match
- * ("slug": {"openskimap": "id"}, or false for "no ski area").
+ * ("slug": {"openskimap": "id"}, or false for "no ski area"), and "openskimapAlso" lists the
+ * other areas of a resort the map has in parts (one ticket, one resort).
  */
 class ImportSkiAreas extends Command
 {
@@ -53,7 +54,7 @@ class ImportSkiAreas extends Command
             } else {
                 $area = ResortHub::pick($resort->only(['name', 'lat', 'lon', 'summit_lat', 'summit_lon']), $areas);
             }
-            $ids = array_diff_key((array) $resort->ids, array_flip(['openskimap', 'skimap', 'osm']));
+            $ids = array_diff_key((array) $resort->ids, array_flip(['openskimap', 'openskimapAlso', 'skimap', 'osm']));
             $profile = (array) $resort->profile;
             $oldWebsite = $profile['website'] ?? null;
             unset($profile['skiArea'], $profile['stats'], $profile['website']);
@@ -63,7 +64,11 @@ class ImportSkiAreas extends Command
                 $facts = ResortHub::skiAreaFacts($area['properties']);
                 $ids = $facts['ids'] + $ids;
                 $profile['skiArea'] = ['id' => $area['id'], 'name' => $area['name'], 'km' => $area['km'], 'checked' => $today];
-                $profile['stats'] = $facts['stats'];
+                $also = array_values(array_filter((array) ($overrides[$resort->slug]['openskimapAlso'] ?? []), fn ($id) => isset($byId[$id])));
+                $profile['stats'] = array_reduce($also, fn ($stats, $id) => ResortHub::mergeStats($stats, ResortHub::skiAreaFacts($byId[$id]['properties'])['stats']), $facts['stats']);
+                if ($also) {
+                    $ids['openskimapAlso'] = $also;
+                }
                 [$profile['website'], $held] = ResortHub::reviewWebsite($oldWebsite, $facts['website'], $overrides[$resort->slug]['website'] ?? null);
                 if ($held) {
                     $this->heldWebsites[] = "{$resort->name}: OpenStreetMap now says {$facts['website']} (showing {$oldWebsite})";
@@ -75,7 +80,7 @@ class ImportSkiAreas extends Command
                 $unmatched[] = "{$resort->name} ({$resort->state})";
             }
             // Overrides for other sources (mtnpowder and the like) always win.
-            $ids = array_merge($ids, array_filter((array) ($overrides[$resort->slug] ?? []), fn ($v, $k) => !in_array($k, ['openskimap', 'website'], true) && $v, ARRAY_FILTER_USE_BOTH));
+            $ids = array_merge($ids, array_filter((array) ($overrides[$resort->slug] ?? []), fn ($v, $k) => !in_array($k, ['openskimap', 'openskimapAlso', 'website'], true) && $v, ARRAY_FILTER_USE_BOTH));
             $resort->ids = array_filter($ids) ?: null;
             $resort->profile = array_filter($profile) ?: null;
             if (!$this->option('dry-run')) {

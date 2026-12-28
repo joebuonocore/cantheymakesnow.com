@@ -133,12 +133,13 @@ class SeasonWeek
                 if (!$in) {
                     continue;
                 }
+                $guns = array_filter($in, fn ($r) => !$r['natural']); // the average is of the resorts that make snow
                 usort($in, fn ($a, $b) => [$b['smHours'], $a['name']] <=> [$a['smHours'], $b['name']]);
                 $regions[] = [
                     'name' => $region['name'],
                     'url' => $region['url'],
                     'resorts' => count($in),
-                    'avgSmHours' => (int) round(array_sum(array_column($in, 'smHours')) / count($in)),
+                    'avgSmHours' => $guns ? (int) round(array_sum(array_column($guns, 'smHours')) / count($guns)) : 0,
                     'anyPct' => (int) round(count(array_filter($in, fn ($r) => $r['making'] >= 1)) / count($in) * 100),
                     'top' => $in[0]['smHours'] > 0 ? $in[0] : null,
                 ];
@@ -199,9 +200,15 @@ class SeasonWeek
             ->whereBetween('d.date', [$from, $to])
             ->get(['r.id', 'r.name', 'r.state', 'r.slug', 'd.date', 'd.sm_hours', 'd.great_hours', 'd.snow_in', 'd.coldest_wb']);
         $out = [];
+        $natural = SnowmakingFacts::naturalSlugs();
         foreach ($rows as $row) {
+            // No snow guns there: cold hours, but no snowmaking.
+            if (in_array($row->slug, $natural, true)) {
+                $row->sm_hours = $row->great_hours = 0;
+            }
             $r = &$out[$row->id];
             $r ??= ['name' => $row->name, 'state' => $row->state, 'url' => Resort::urlFor($row->slug), 'smHours' => 0, 'greatHours' => 0, 'snowIn' => 0.0, 'making' => 0, 'coldest' => null, 'coldestDate' => null];
+            $r['natural'] = in_array($row->slug, $natural, true);
             $r['smHours'] += (int) $row->sm_hours;
             $r['greatHours'] += (int) $row->great_hours;
             $r['snowIn'] = round($r['snowIn'] + (float) $row->snow_in, 1);
@@ -218,6 +225,8 @@ class SeasonWeek
     /** The daily index for the week: how many resorts were logged and could make snow each day. */
     protected static function days(string $from, string $to, string $country = 'NA'): array
     {
+        // Resorts with no snow guns count among the resorts, never among those that could make snow.
+        $natural = SnowmakingFacts::naturalSlugs() ?: [''];
         $found = DB::table(SeasonHistory::DAYS_TABLE . ' as d')
             ->join('albrightlabs_cantheymakesnow_resorts as r', 'r.id', '=', 'd.resort_id')
             ->where('r.is_enabled', true)
@@ -225,7 +234,7 @@ class SeasonWeek
             ->whereIn('r.state', Resort::countryCodes($country))
             ->where('d.hours_logged', '>=', SeasonHistory::INDEX_MIN_HOURS)
             ->whereBetween('d.date', [$from, $to])
-            ->selectRaw('d.date, COUNT(*) AS resorts, SUM(CASE WHEN d.sm_hours > 0 THEN 1 ELSE 0 END) AS making')
+            ->selectRaw('d.date, COUNT(*) AS resorts, SUM(CASE WHEN d.sm_hours > 0 AND r.slug NOT IN (' . implode(',', array_fill(0, count($natural), '?')) . ') THEN 1 ELSE 0 END) AS making', $natural)
             ->groupBy('d.date')
             ->get()
             ->keyBy(fn ($d) => Carbon::parse($d->date)->toDateString());

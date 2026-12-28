@@ -8,6 +8,7 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\GoodDays;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
@@ -98,7 +99,9 @@ class SendGoodDays extends Command
         if (!$date) {
             return null;
         }
-        $onPasses = $sub->passIds() ? array_keys(Passes::combinedAccess($sub->passIds(), $now)) : null;
+        // Resorts on their passes that aren't blacked out that day.
+        $onPasses = $sub->passIds() ? array_keys(array_filter(Passes::combinedAccess($sub->passIds(), $now),
+            fn ($a) => !array_filter($a['blackouts'], fn ($r) => $r[0] <= $date && $date <= $r[1]))) : null;
         $rows = GoodDays::inArea(array_values($resorts), $area, $date, $onPasses);
         return $rows ? [$date, $rows] : null;
     }
@@ -123,15 +126,15 @@ class SendGoodDays extends Command
         return [
             'subject' => count($rows) > 1 || $sub->isArea()
                 ? "{$day} looks good {$where}: {$top['name']}, " . strtolower($label($top))
-                : "{$day} looks " . strtolower($label($top)) . " at {$top['name']}",
+                : "{$day} looks " . ($top['day']['rating'] === 'powder' ? 'like a powder day' : strtolower($label($top))) . " at {$top['name']}",
             'day' => $day,
             'area' => $sub->isArea() ? $sub->area_label : null,
-            'radius' => $sub->isArea() ? (int) $sub->area_radius_mi : null,
+            'radius' => $sub->isArea() ? Subscription::radius((int) $sub->area_radius_mi, $u) : null,
             'passNames' => $sub->isArea() ? $sub->passNames() : null,
             'rows' => array_map(fn ($r) => [
                 'name' => $r['name'],
                 'state' => $r['state'],
-                'distanceMi' => $r['distanceMi'],
+                'distance' => $r['distanceMi'] === null ? null : Units::distance($r['distanceMi'], $u),
                 'rating' => $label($r),
                 'reason' => $r['day']['reason'][$u] ?? null,
                 'link' => WeekendPicks::tag($r['url'] . '#should-i-go', 'good-day'),

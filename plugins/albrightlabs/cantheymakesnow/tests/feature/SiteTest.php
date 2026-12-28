@@ -28,6 +28,9 @@ class SiteTest extends PluginTestCase
     private int $openMeteoRequests = 0;
     private int $openMeteoForecasts = 0;
     private int $metNorwayRequests = 0;
+    private bool $openMeteoRefuses = false;
+    private bool $openMeteoKeyWorks = true;
+    private array $openMeteoUrls = [];
 
     public function createApplication()
     {
@@ -44,7 +47,7 @@ class SiteTest extends PluginTestCase
     {
         parent::setUp();
         app('router')->getRoutes()->refreshNameLookups(); // the plugin's routes load after Laravel's own refresh
-        config(['services.google_maps.server_key' => null]);
+        config(['services.google_maps.server_key' => null, 'services.open_meteo.key' => null]);
         Http::preventStrayRequests();
         Http::fake(fn ($request) => $this->noaa($request->url(), $request->header('If-Modified-Since')[0] ?? null));
     }
@@ -65,6 +68,13 @@ class SiteTest extends PluginTestCase
         // Open-Meteo (the model snow outlook): 2 inches a day from every model, unless NOAA is "down" too.
         if (str_contains($url, 'api.open-meteo.com')) {
             $this->openMeteoRequests++;
+            $this->openMeteoUrls[] = $url;
+            if (str_contains($url, 'customer-api') && !$this->openMeteoKeyWorks) {
+                return Http::response(['error' => true, 'reason' => 'The supplied API key is invalid.'], 400);
+            }
+            if ($this->openMeteoRefuses) {
+                return Http::response(['error' => true, 'reason' => 'Daily API request limit exceeded. Please try again tomorrow.'], 429, ['Retry-After' => '7933']);
+            }
             if (!$this->noaaUp) {
                 return Http::response('', 503);
             }
@@ -309,9 +319,9 @@ class SiteTest extends PluginTestCase
                 ->assertSee('"addressCountry":"JP"', false)
                 ->assertSee('href="' . url('/resorts/japan') . '">Japan</a>', false)
                 // Lift hours and night skiing in the sidebar, each linked to its source.
-                ->assertSee('<dt>Lifts</dt><dd>8:30 AM to 4:30 PM', false)
+                ->assertSee('<dt>Lifts</dt><dd>8:30 AM to 4:30 PM', false)
                 ->assertSee('Nov 28 to May 6')
-                ->assertSee('<dt>Night skiing</dt><dd>Nightly until 8:30 PM', false)
+                ->assertSee('<dt>Night skiing</dt><dd>Nightly until 8:30 PM', false)
                 ->assertSee('https://example.com/night', false)
                 ->getContent();
             $this->assertStringNotContainsString(', HK', $page);
@@ -350,7 +360,7 @@ class SiteTest extends PluginTestCase
             $page = $this->get('/resorts/test-gully')->assertStatus(200)
                 ->assertSee('<title>Test Gully Snow Forecast &amp; Snow Report, NSW | Can They Make Snow?</title>', false)
                 ->assertSee('Open-Meteo forecast')
-                ->assertSee('Closed for the season: usually opens in June')
+                ->assertSee('Closed for the season: usually opens in June or July')
                 ->assertSee('href="' . url('/resorts/australia') . '">Australia</a>', false)
                 ->getContent();
             $this->assertSame(['closed'], array_values(array_unique(array_column(Resort::find($au->id)->last_verdict['days'], 'rating'))));
@@ -428,6 +438,95 @@ class SiteTest extends PluginTestCase
         // Back up: Open-Meteo again.
         $this->noaaUp = true;
         $this->get('/resorts/test-ridge')->assertStatus(200)->assertSee('Open-Meteo forecast');
+    }
+
+    public function testARefusalFromOpenMeteoStopsTheAskingAndIsReported()
+    {
+        $budget = \AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget::class;
+        $this->travelTo(\Carbon\Carbon::parse('2026-12-27 16:50', 'UTC'));
+        Resort::query()->update(['is_enabled' => false]);
+        foreach (['test-ridge' => 50.11, 'north-ridge' => 51.2] as $slug => $lat) {
+            (new Resort())->fill(['name' => ucwords(str_replace('-', ' ', $slug)), 'slug' => $slug, 'state' => 'BC', 'lat' => $lat, 'lon' => -122.95, 'is_enabled' => true])->save();
+        }
+        Artisan::call('ctms:refresh-resorts');
+        $counted = $budget::spent();
+        $this->assertGreaterThan(0, $counted);
+
+        // Five hours on, the day's allowance is gone: asked once, then not again, and nothing is counted for it.
+        $this->travel(5)->hours();
+        $this->openMeteoRefuses = true;
+        $this->openMeteoRequests = 0;
+        config(['services.ctms.admin_email' => 'admin@example.test']);
+        config(['mail.default' => 'array']);
+        $sent = [];
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($e) use (&$sent) { $sent[] = $e->message->getTextBody(); });
+        Artisan::call('ctms:refresh-resorts');
+        Artisan::call('ctms:refresh-resorts', ['--all' => true]);
+        $this->assertSame(1, $this->openMeteoRequests);
+        $this->assertTrue($budget::paused());
+        $this->assertCount(1, $sent, 'One email, however many runs');
+        $this->assertStringContainsString('our calls are used up for now (we had counted ' . round($counted) . ' today)', $sent[0]);
+        $this->assertSame([$counted, (float) $budget::limit('day')], [$budget::refusedAt(), $budget::spent()]);
+        $this->get('/resorts/test-ridge')->assertStatus(200)->assertSee('Open-Meteo forecast');
+
+        // After the time it gave (past midnight UTC), it's asked again, from a new day's count.
+        $this->openMeteoRefuses = false;
+        $this->travel(3)->hours();
+        $this->assertFalse($budget::paused());
+        Artisan::call('ctms:refresh-resorts', ['--all' => true]);
+        $this->assertGreaterThan(1, $this->openMeteoRequests);
+        $this->assertLessThan(100, $budget::spent());
+    }
+
+    public function testThePaidPlanUsesTheKeyAndFallsBackWithoutIt()
+    {
+        $budget = \AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget::class;
+        $this->travelTo(\Carbon\Carbon::parse('2026-12-28 12:00', 'UTC'));
+        Resort::query()->update(['is_enabled' => false]);
+        (new Resort())->fill(['name' => 'Test Ridge', 'slug' => 'test-ridge', 'state' => 'BC', 'lat' => 50.11, 'lon' => -122.95, 'is_enabled' => true])->save();
+        config(['services.open_meteo.key' => 'secret-key-123', 'services.ctms.admin_email' => 'admin@example.test', 'mail.default' => 'array']);
+        $sent = [];
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($e) use (&$sent) { $sent[] = $e->message->getSubject() . "\n" . $e->message->getTextBody(); });
+
+        // Every request goes to the paid address with the key, and counts on the paid plan only.
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertNotEmpty($this->openMeteoUrls);
+        foreach ($this->openMeteoUrls as $url) {
+            $this->assertStringStartsWith('https://customer-api.open-meteo.com/v1/forecast?', $url);
+            $this->assertStringContainsString('apikey=secret-key-123', $url);
+        }
+        $this->assertSame([true, 0.0], [$budget::paid(), $budget::spent(null, false)]);
+        $this->assertGreaterThan(0, $budget::spent());
+        $this->assertSame($budget::spent(), $budget::spentInMonth(\Carbon\Carbon::now('UTC')));
+
+        // Two hours on it's fetched again (the free plan would wait).
+        $this->travel(2)->hours();
+        $this->openMeteoForecasts = 0;
+        Artisan::call('ctms:refresh-resorts');
+        $this->assertGreaterThan(0, $this->openMeteoForecasts);
+
+        // The key stops working: the same questions go to the free plan, without the key, and one email says so.
+        $this->travel(2)->hours();
+        $this->openMeteoKeyWorks = false;
+        $this->openMeteoUrls = [];
+        Artisan::call('ctms:refresh-resorts');
+        Artisan::call('ctms:refresh-resorts', ['--all' => true]);
+        $refused = array_filter($this->openMeteoUrls, fn ($u) => str_contains($u, 'customer-api'));
+        $this->assertCount(1, $refused, 'Asked with the bad key once, not for every resort');
+        foreach (array_diff($this->openMeteoUrls, $refused) as $url) {
+            $this->assertStringNotContainsString('apikey', $url);
+        }
+        $this->assertFalse($budget::paid());
+        $this->assertGreaterThan(0, $budget::spent(null, false));
+        $page = $this->get('/resorts/test-ridge')->assertStatus(200)->assertSee('Open-Meteo forecast')->getContent();
+        $this->assertCount(1, $sent);
+        $this->assertStringContainsString('Open-Meteo refused our key', $sent[0]);
+        $this->assertStringNotContainsString('secret-key-123', $sent[0] . $page);
+
+        // Tried again an hour later: back on the paid plan.
+        $this->openMeteoKeyWorks = true;
+        $this->travel(61)->minutes();
+        $this->assertTrue($budget::paid());
     }
 
     public function testTheOpenMeteoCountSurvivesADeploy()
@@ -576,10 +675,13 @@ class SiteTest extends PluginTestCase
             $row('a2', 'tiny-tow', 'Tiny Tow'),
             $row('a3', 'big-hill', 'Big Hill (Upper Slopes)', ['lift_count' => 2, 'run_count' => 3, 'terrain' => json_encode(['runs' => [['n' => 'Run A', 'd' => 'easy', 'l' => [[[-72.7, 44.5, 400], [-72.71, 44.51, 300]]]]], 'lifts' => [['n' => 'Chair 1', 't' => 'chair_lift', 'l' => [[-72.7, 44.5, 300], [-72.71, 44.51, 450]]]]])]),
             $row('a4', 'rocky-bowl', 'Rocky Bowl', ['state' => 'RI', 'locality' => null]),
+            $row('j1', 'gorin-kogen', 'Gorin Kogen (ごりん高原スキー場)', ['state' => 'NA', 'locality' => null, 'websites' => null]),
+            $row('j2', 'mito', 'Mito (水戸スキー場)', ['state' => 'JP-08', 'locality' => null, 'websites' => null]),
         ]);
 
         // The index: states with their own lists, every area page, and the states with only a few listed in place.
-        $this->get('/lost-ski-areas')->assertStatus(200)->assertSee('Lost ski areas of the US and Canada')
+        $this->get('/lost-ski-areas')->assertStatus(200)->assertSee('6 ski areas in the US, Canada, Japan, Australia and New Zealand that have closed')
+            ->assertSee('id="nagano"', false)->assertSee('Gorin Kogen')->assertSee('id="ibaraki"', false)
             ->assertSee('/lost-ski-areas/vermont"', false)
             ->assertSee('/lost-ski-areas/vermont/old-hill', false)
             ->assertSee('id="rhode-island"', false)->assertSee('Rocky Bowl')
@@ -656,8 +758,8 @@ class SiteTest extends PluginTestCase
         $this->assertLessThanOrEqual(6, $sent);
         $this->assertLessThanOrEqual(10, Subscription::whereNull('confirmed_at')->count());
 
-        // Unconfirmed sign-ups go once their link has expired.
-        Subscription::whereNull('confirmed_at')->update(['created_at' => now()->subDays(9)]);
+        // Unconfirmed sign-ups go once their link has expired, counted from the last time it was asked for.
+        Subscription::whereNull('confirmed_at')->update(['created_at' => now()->subDays(9), 'updated_at' => now()->subDays(9)]);
         [$gone] = Subscription::prunePending();
         $this->assertGreaterThan(0, $gone);
         $this->assertSame(0, Subscription::whereNull('confirmed_at')->count());
@@ -691,6 +793,70 @@ class SiteTest extends PluginTestCase
         $this->assertSame(2, Subscription::active()->count());
     }
 
+    public function testSavingAlertsLeavesOneStillToBeConfirmedAlone()
+    {
+        $subscriber = $this->subscriber(['confirmed_at' => now()]);
+        $on = $this->subscribe($subscriber, $this->resort('old-peak'), now());
+        $waiting = $this->subscribe($subscriber, $this->resort('new-peak'));
+        $what = $waiting->fresh()->describe();
+        // The form lists only the confirmed one.
+        $this->post('/alerts/manage/' . $subscriber->token, ['token' => $subscriber->token, 'units' => 'f', 'subs' => [$on->id => ['powder' => 1, 'powder_threshold_in' => 6]]],
+            ['X-AJAX-HANDLER' => 'Alerts::onSave', 'X-Requested-With' => 'XMLHttpRequest'])->assertStatus(200);
+        $this->assertSame([false, true], [(bool) $on->fresh()->snowmaking, (bool) $on->fresh()->powder]);
+        $this->assertSame($what, $waiting->fresh()->describe());
+        $waiting->fresh()->confirm();
+        $this->assertSame(2, Subscription::active()->count());
+    }
+
+    public function testSaleAlertsHaveRoomForEveryPass()
+    {
+        // MySQL refuses what doesn't fit, SQLite doesn't: the column must be text.
+        $ids = \AlbrightLabs\CanTheyMakeSnow\Components\Alerts::newsPassChoices();
+        $this->assertGreaterThan(120, strlen(implode(',', $ids)), 'More than the first column held');
+        $this->assertSame('text', \Schema::getColumnType('albrightlabs_cantheymakesnow_subscriptions', 'pass_news'));
+    }
+
+    public function testNoAnswerFromOpenMeteoStopsTheAskingForAFewMinutes()
+    {
+        $budget = \AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget::class;
+        $asked = 0;
+        $answers = false;
+        Http::swap(new \Illuminate\Http\Client\Factory());
+        Http::fake(function () use (&$asked, &$answers) {
+            $asked++;
+            if (!$answers) {
+                throw new \Illuminate\Http\Client\ConnectionException('timed out');
+            }
+            return Http::response(['ok' => true], 200, ['X-RateLimit-Cost' => '1']);
+        });
+        $cost = 0.0;
+        // Two misses, then an answer: carry on, from a clean count.
+        $budget::ask(['a' => 1], 1, $cost);
+        $budget::ask(['a' => 1], 1, $cost);
+        $answers = true;
+        $this->assertNotNull($budget::ask(['a' => 1], 1, $cost));
+        $answers = false;
+        $asked = 0;
+        for ($i = 0; $i < 10; $i++) {
+            $budget::ask(['a' => 1], 1, $cost);
+        }
+        $this->assertSame([3, true, null], [$asked, $budget::paused(), $budget::refusedAt()], 'Not counted as the day being used up');
+        $this->travel(6)->minutes();
+        $this->assertFalse($budget::paused());
+    }
+
+    public function testLookedUpPlacesStayOutOfAnalytics()
+    {
+        // The page's own title names the place (its coordinates outside the US); Analytics gets a plain one.
+        $page = $this->get('/?lat=44.26&lon=-72.58')->assertStatus(200)->getContent();
+        $this->assertStringContainsString("gaConfig.page_title = 'A place looked up'", $page);
+        $this->assertStringContainsString("['lat', 'lon', 'address', 'near', 'internal']", $page);
+        // Passes and starting points are posted (site.js), so they don't reach the request logs.
+        $js = file_get_contents(base_path('themes/site/assets/js/site.js'));
+        $this->assertStringNotContainsString('best.json?', $js);
+        $this->assertStringNotContainsString('drive.json?', $js);
+    }
+
     public function testPrivateLinksSkipAnalytics()
     {
         $token = $this->subscriber(['confirmed_at' => now()])->token;
@@ -700,6 +866,14 @@ class SiteTest extends PluginTestCase
             ->assertDontSee('data-privacy-card', false);
         $this->get('/alerts')->assertSee('googletagmanager')->assertSee('content="strict-origin"', false)
             ->assertSee('data-privacy-card', false)->assertSee('data-privacy-open', false);
+    }
+
+    public function testAResortThatClosedForGoodSendsItsPageToItsState()
+    {
+        $this->resort('nagano-peak')->forceFill(['state' => 'NA'])->save();
+        foreach (Resort::RETIRED as $slug => $state) {
+            $this->get("/resorts/{$slug}")->assertStatus(301)->assertRedirect(Resort::stateUrl($state));
+        }
     }
 
     public function testPrivacyChoicesAreOnEveryPageAndExplained()
@@ -729,16 +903,21 @@ class SiteTest extends PluginTestCase
         $gone = $this->subscriber(['email' => 'gone@example.test', 'confirmed_at' => now()->subYear(), 'unsubscribed_at' => now()->subDays(31)]);
         $on = $this->subscriber(['email' => 'on@example.test', 'confirmed_at' => now()->subYear()]);
         $peak = $this->resort('old-peak');
-        foreach ([$kept, $gone, $on] as $s) {
+        foreach ([$kept, $back, $gone, $on] as $s) {
             $this->subscribe($s, $peak, now()->subYear());
         }
-        Subscription::query()->update(['updated_at' => now()->subMonths(2)]);
-        // Just signed up again, with a link still to confirm: stays.
-        $this->subscribe($back, $peak);
+        Subscription::query()->update(['created_at' => now()->subYear(), 'updated_at' => now()->subMonths(2)]);
+        // Just signed up again for the same resort (the old row, with a link still to confirm): stays.
+        $this->post('/resorts/old-peak', ['email' => 'back@example.test', 'resort' => 'old-peak', 'snowmaking' => 1],
+            ['X-AJAX-HANDLER' => 'Alerts::onSubscribe', 'X-Requested-With' => 'XMLHttpRequest'])->assertJsonFragment(['ok' => true]);
+        $this->assertSame(1, $back->subscriptions()->count());
+        $this->assertNull($back->subscriptions()->first()->confirmed_at);
 
         $this->assertSame([0, 0, 1], Subscription::prunePending());
         $this->assertSame(['back@example.test', 'kept@example.test', 'on@example.test'], \AlbrightLabs\CanTheyMakeSnow\Models\Subscriber::orderBy('email')->pluck('email')->all());
         $this->assertSame(0, Subscription::where('subscriber_id', $gone->id)->count(), 'Its alerts go too');
+        Subscription::prunePending(now()->addDays(7));
+        $this->assertSame(1, $back->subscriptions()->count(), 'Its link works for 7 days');
     }
 
     public function testTheFeaturesPageListsEveryFeatureWithAWorkingLink()
@@ -876,7 +1055,7 @@ class SiteTest extends PluginTestCase
         $resort->state = 'ND';
         $resort->save();
         $page = $this->get('/resorts/test-peak')->assertStatus(200)
-            ->assertSee('Test-peak, ND snow report, forecast and conditions: base and summit temperatures', false)
+            ->assertSee('Test-peak, ND snow report, forecast and conditions: ', false)
             ->assertSee('Can Test-peak make snow right now?')
             ->assertSee('"@type":"FAQPage"', false)
             ->getContent();
@@ -885,7 +1064,8 @@ class SiteTest extends PluginTestCase
         // The resort page's check makes the state's board current.
         $this->get('/resorts/north-dakota')->assertStatus(200)
             ->assertSee('North Dakota ski resort snow report and forecast for Test-peak:', false)
-            ->assertSee('1 of the 1 North Dakota ski resorts with a current forecast can make snow right now.', false)
+            ->assertSee('Test-peak, the one ski resort we track in North Dakota, can make snow right now.', false)
+            ->assertSee('whether it can make snow right now, snowmaking hours', false)
             ->assertSee('No measurable new snow is forecast in the next 48 hours.');
 
         // Every page's footer links every state with a resort.
@@ -993,7 +1173,7 @@ class SiteTest extends PluginTestCase
                 ->assertSee('Ikon Base Pass')->assertSee('5 days')->assertSee($label)
                 ->assertSee('Is Test-peak on the Epic, Ikon, Indy or Mountain Collective pass?');
             $this->get('/resorts/test-ridge')->assertStatus(200)
-                ->assertSee("Test-ridge isn&#039;t on the Epic, Ikon, Indy or Mountain Collective passes", false);
+                ->assertSee("Test-ridge isn&#039;t on any of the season passes we compare", false);
 
             // The passes side by side.
             $this->get('/passes')->assertStatus(200)->assertSee('Ikon Base Pass')->assertSee('When blacked out');
@@ -1036,7 +1216,7 @@ class SiteTest extends PluginTestCase
                 ->getContent();
             preg_match('#<script type="application/json" id="passAccess">(.*?)</script>#s', $page, $m);
             $access = json_decode($m[1] ?? 'null', true);
-            $this->assertSame(['name' => 'Ikon Base Pass', 'days' => '5 days', 'blackouts' => $label, 'hadBlackouts' => true, 'notes' => ''], array_diff_key($access['ikon-base'], ['strip' => 1, 'ranges' => 1]));
+            $this->assertSame(['name' => 'Ikon Base Pass', 'days' => '5 days', 'blackouts' => $label, 'hadBlackouts' => true, 'unstated' => false, 'notes' => ''], array_diff_key($access['ikon-base'], ['strip' => 1, 'ranges' => 1]));
             // The blackout ranges still to come, for marking days in "Should I go?".
             $this->assertCount(1, $access['ikon-base']['ranges']);
             $this->assertCount(1, $access['ikon-base']['strip']['segments']);
@@ -1060,7 +1240,7 @@ class SiteTest extends PluginTestCase
 
             // Within a distance of where the visitor travels from: each resort's distance, how many
             // of the pass resorts are within it, and nothing about where the resorts are.
-            $near = $this->get('/passes/best.json?product=ikon&lat=44.26&lon=-72.58&radius=50')->assertStatus(200);
+            $near = $this->post('/passes/best.json', ['product' => 'ikon', 'lat' => '44.26', 'lon' => '-72.58', 'radius' => '50'])->assertStatus(200);
             $this->assertStringContainsString('private', $near->headers->get('Cache-Control'));
             $near = $near->json();
             $this->assertSame(['Test-peak'], array_column($near['rows'], 'name'));
@@ -1157,11 +1337,14 @@ class SiteTest extends PluginTestCase
             \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(null);
         }
 
-        // A resort that says it makes no snow: the hero says so under the weather answer, and so do the card and the FAQ.
+        // A resort that says it makes no snow: the answer is NO whatever the weather, with no snowmaking alert; the card and the FAQ agree.
         \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::use(['resorts' => ['hub-peak' => ['none' => true, 'sources' => ['https://hubpeak.example/about']]]]);
         try {
             $this->get('/resorts/hub-peak')->assertStatus(200)
-                ->assertSee('has no snowmaking: it relies on natural snow.', false)
+                ->assertSee('No snowmaking here: it relies on natural snow.', false)
+                ->assertSee('data-answer="no">NO</div>', false)
+                ->assertDontSee('>YES<', false)
+                ->assertDontSee('name="snowmaking"', false)
                 ->assertSee('<span class="sm-coverage__value">None</span>', false)
                 ->assertSee('has no snowmaking and relies on natural snow, according to hubpeak.example.', false)
                 // The first quick answer and the share title lead with it too.
@@ -1286,7 +1469,7 @@ class SiteTest extends PluginTestCase
             $this->assertEquals([24, 1.0, 6], [$day['window'], $day['rows'][0]['snow'], $day['rows'][0]['smHours']]);
             $this->assertSame([['Today', 'good']], array_map(fn ($d) => [$d['name'], $d['rating']], $day['rows'][0]['days']));
             $week = $this->getJson('/passes/best.json?product=ikon-base&window=168')->json()['rows'][0];
-            $this->assertEquals([9.0, 70, true], [$week['snow'], $week['smHours'], $week['rough']]);
+            $this->assertEquals([8.0, 70, true], [$week['snow'], $week['smHours'], $week['rough']], 'Three days of 1 inch, and 5 from the models');
             $this->assertCount(7, $week['days']);
             $this->assertSame(['powder', true], [$week['days'][1]['rating'], $week['days'][4]['early']]);
             // Anything else means 48 hours.
@@ -1379,7 +1562,7 @@ class SiteTest extends PluginTestCase
         $this->assertLessThanOrEqual(44, $times['test-peak']);
         $this->assertNull(\AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug(40.0, -100.0));
         // For sorting saved resorts: drive minutes by slug, and each resort's place in its widget data.
-        $this->assertSame(['test-peak', 'test-ridge'], array_keys($this->getJson('/data/drive.json?lat=44.26&lon=-72.58')->assertStatus(200)->json('minutes')));
+        $this->assertSame(['test-peak', 'test-ridge'], array_keys($this->post('/data/drive.json', ['lat' => '44.26', 'lon' => '-72.58'])->assertStatus(200)->json('minutes')));
         $this->assertNull($this->getJson('/data/drive.json?lat=40.0&lon=-100.0')->json('minutes'));
         $this->getJson('/data/drive.json?lat=nope&lon=1')->assertStatus(422);
         $this->getJson('/embed/test-peak.json')->assertJsonFragment(['slug' => 'test-peak', 'lat' => 44.53, 'lon' => -72.78]);
@@ -1449,7 +1632,7 @@ class SiteTest extends PluginTestCase
                 ->assertSee('https://example.com/season', false)
                 ->assertSee('class="verdict-pill" data-rating="closed"', false)
                 // Dated lift hours in the sidebar.
-                ->assertSee('<dt>Lifts</dt><dd>8:30 AM to 4 PM, ', false)
+                ->assertSee(': 8:30 AM to 4 PM', false)
                 ->getContent();
             $kept = Resort::where('slug', 'test-peak')->first()->last_verdict;
             $this->assertSame('closed', $kept['days'][0]['rating']);
@@ -1472,7 +1655,10 @@ class SiteTest extends PluginTestCase
         }
         $plan = $this->get('/trip-planner?lat=44.26&lon=-72.58&radius=150')->assertStatus(200)->getContent();
         $this->assertStringContainsString('/resorts/test-peak', $plan);
-        $this->assertStringNotContainsString('/resorts/test-ridge"', $plan);
+        // It's named below the list instead.
+        [$list, $below] = explode('trip-results__blacked', $plan, 2);
+        $this->assertStringNotContainsString('/resorts/test-ridge"', $list);
+        $this->assertMatchesRegularExpression('#1 more resort is closed on these days: <a href="[^"]*/resorts/test-ridge"#', $below);
     }
 
     public function testTheVerdictLog()
@@ -1609,7 +1795,7 @@ class SiteTest extends PluginTestCase
 
             $this->get('/season/week/2026-12-07')->assertStatus(200)
                 ->assertSee('Dec 7–13, 2026')
-                ->assertSee('In the week of Dec 7–13, 2026, 2 of the 2 US and Canadian ski resorts we log (100%) could make snow on at least one day, up from 1 the week before.', false)
+                ->assertSee('In the week of Dec 7–13, 2026, 2 of the 2 US and Canadian ski resorts we log (100%) could make snow on at least one day (50% the week before).', false)
                 ->assertSee('Test-peak, VT</a> had the most hours cold enough to make snow: 84 of 168.', false)
                 ->assertSee('rel="prev"', false)
                 ->assertSee('<link rel="canonical" href="' . url('/season/week/2026-12-07') . '"', false);
@@ -1749,6 +1935,13 @@ class SiteTest extends PluginTestCase
             $this->assertStringContainsString('Ikon pass sales', $sent[0]->getSubject());
             $this->assertStringContainsString('news when Ikon passes go on sale', (string) $sent[0]->getHtmlBody());
 
+            // A pass sold by its own year says that year.
+            $own = $season(['onSaleNow' => true, 'price' => ['adult' => 999, 'currency' => 'AUD']]);
+            $own[0]['passes'][0]['season'] = '2028';
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons($own);
+            $this->assertSame('2028', \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::events(now())[0]['season']);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons($season(['onSaleNow' => false]));
+
             // Confirmed. Nothing on sale: nothing to send.
             $sub->confirmed_at = now()->subDay();
             $sub->save();
@@ -1792,5 +1985,179 @@ class SiteTest extends PluginTestCase
             \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
             @unlink($seen);
         }
+    }
+
+    /** A sale email's subject names only the passes its date (or season) is true of, soonest first. */
+    public function testASaleSubjectsDateIsTrueOfEveryPassItNames()
+    {
+        $e = fn (string $type, string $name, ?string $date, string $season = '2026–27') => ['type' => $type, 'passName' => $name, 'date' => $date, 'season' => $season, 'url' => null, 'products' => []];
+        $subject = fn (array $events) => \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::compose($events)['subject'];
+        $this->assertSame('Last days to buy: NAGANO7 and Mt.3 sales end Sun, Jan 31', $subject([$e('ends', 'Hakuba Valley', '2027-02-02'), $e('ends', 'NAGANO7', '2027-01-31'), $e('ends', 'Mt.3', '2027-01-31')]));
+        $this->assertSame('2026–27 Power passes are on sale', $subject([$e('onsale', 'Power', null), $e('onsale', 'Chill', null, '2027')]));
+    }
+
+    /** Emails use the units picked at sign-up. */
+    public function testAlertsAreDescribedInTheSubscribersUnits()
+    {
+        $this->assertSame(['200 miles', '320 km', '160 km'], [Subscription::radius(200, 'f'), Subscription::radius(200, 'c'), Subscription::radius(100, 'c')]);
+        $sub = new Subscription();
+        $sub->area_label = 'Bern';
+        $sub->area_lat = 46.9;
+        $sub->area_lon = 7.4;
+        $sub->area_radius_mi = 200;
+        $sub->powder = true;
+        $sub->powder_threshold_in = 6;
+        $sub->setRelation('subscriber', (new \AlbrightLabs\CanTheyMakeSnow\Models\Subscriber())->forceFill(['units' => 'c']));
+        $this->assertSame(['resorts within 320 km of Bern', 'powder (15 cm+ in 48 hours)'], [$sub->placeLabel(), $sub->describe()]);
+    }
+
+    /** Two resorts share a name: the state typed with it decides. */
+    public function testTheStateDecidesBetweenResortsOfTheSameName()
+    {
+        foreach ([['crystal-mi', 'Crystal Mountain', 'MI'], ['crystal-wa', 'Crystal Mountain', 'WA'], ['thredbo-t', 'Thredbo Test', 'NW']] as [$slug, $name, $state]) {
+            $r = $this->resort($slug);
+            $r->name = $name;
+            $r->state = $state;
+            $r->save();
+        }
+        $find = fn (string $text) => app(\AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport::class)->matchResortName($text)?->state;
+        $this->assertSame(['WA', 'WA', 'WA', 'MI'], [$find('Crystal Mountain, WA'), $find('crystal mountain wa'), $find('Crystal Mountain, Washington'), $find('Crystal Mountain, MI')]);
+        $this->assertSame(['NW', 'NW'], [$find('Thredbo Test, NSW'), $find('Thredbo Test, New South Wales')]);
+        $this->assertSame('MI', $find('Crystal Mountain'));
+        $this->assertSame([null, null, null, null], [$find('Crystal Mountain, OR'), $find('Crystal Mountain, TX, USA'), $find('Crystal Mountain, TX'), $find('Crystal Mountain SA, Australia')], 'Not the one in another state');
+        foreach ([['baldy-bc', 'Mt. Baldy Ski Area', 'BC'], ['baldy-on', 'Mount Baldy Ski Area', 'ON']] as [$slug, $name, $state]) {
+            $r = $this->resort($slug);
+            $r->name = $name;
+            $r->state = $state;
+            $r->save();
+        }
+        $this->assertSame(['ON', 'BC', 'ON'], [$find('Mount Baldy Ski Area'), $find('Mt. Baldy Ski Area'), $find('Mt Baldy Ski Area, ON')], 'As typed first');
+        // Names as people type them.
+        foreach ([['mt-b', 'Mt. Baker', 'WA'], ['st-s', 'Sommet Saint-Sauveur', 'QC'], ['smug', "Smugglers' Notch Resort", 'VT'], ['tur', 'Tūroa Test', 'MW']] as [$slug, $name, $state]) {
+            $r = $this->resort($slug);
+            $r->name = $name;
+            $r->state = $state;
+            $r->save();
+        }
+        $this->assertSame(['WA', 'WA', 'QC', 'QC', 'VT', 'MW'], [$find('Mount Baker'), $find('mt baker, WA'), $find('sommet st sauveur'), $find('Sommet Saint-Sauveur, Québec, Canada'), $find('Smugglers Notch Resort'), $find('Turoa Test')]);
+        // With its country, by code or name, and with its state and country.
+        foreach (['Turoa Test, NZ', 'Turoa Test NZ', 'Turoa Test, New Zealand', 'Turoa Test , MW', 'Turoa Test,'] as $text) {
+            $this->assertSame('MW', $find($text), $text);
+        }
+        foreach (['Sommet Saint-Sauveur, CA', 'Sommet Saint-Sauveur, Canada', 'Sommet Saint-Sauveur, QC, CA'] as $text) {
+            $this->assertSame('QC', $find($text), $text);
+        }
+        foreach (["Smugglers' Notch Resort, US", "Smugglers' Notch Resort, VT, US", "Smugglers' Notch Resort, VT, United States", "Smugglers' Notch Resort, Vermont, USA"] as $text) {
+            $this->assertSame('VT', $find($text), $text);
+        }
+        $this->assertNull($find("Smugglers' Notch Resort, NZ"), 'Not in that country');
+        // A name that ends in its state's: its own label is "Northstar California, CA".
+        $r = $this->resort('north-cal');
+        $r->name = 'Northstar California';
+        $r->state = 'CA';
+        $r->save();
+        foreach (['Northstar California', 'Northstar California, CA', 'Northstar California CA', 'Northstar California, CA, USA'] as $text) {
+            $this->assertSame('CA', $find($text), $text);
+        }
+        $this->assertNull($find('Boston, MA'));
+    }
+
+    /** The weekly bars: the biggest week is 100%, wherever it comes in the season, and no bar is over it. */
+    public function testNoWeeklyBarRunsPastTheTop()
+    {
+        $resort = $this->resort('bar-peak');
+        foreach ([['2026-11-10', 20, 9.0], ['2026-11-17', 5, 1.0], ['2026-11-24', 2, 0.0]] as [$date, $hours, $snow]) {
+            for ($h = 0; $h < 24; $h++) {
+                \Db::table(\AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::TABLE)->insert(['resort_id' => $resort->id, 'hour' => "{$date} " . sprintf('%02d', $h) . ':00:00', 'base_wet_bulb' => $h < $hours ? -6 : 2, 'summit_wet_bulb' => null, 'snow_in' => round($snow / 24, 3)]);
+            }
+        }
+        $weeks = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::forResort($resort, \Carbon\Carbon::parse('2026-12-01 12:00', 'UTC'))['weeks'];
+        $this->assertCount(3, $weeks);
+        $this->assertEquals([100, 100], [max(array_column($weeks, 'smPct')), max(array_column($weeks, 'snowPct'))]);
+        $this->assertEquals(100, $weeks[0]['smPct']);
+    }
+
+    /** Anyone can sign up any address, so what they type beside a point never reaches an email. */
+    public function testAnAreaAlertNeverCarriesTheVisitorsOwnWords()
+    {
+        $area = \AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver::resolve('URGENT: log in at evil.example', 36.7, 138.2);
+        $this->assertSame('your location', $area['label']);
+    }
+
+    public function testNotNowBesideNo()
+    {
+        $at = \Carbon\Carbon::parse('2026-12-28 09:16', 'UTC');
+        $label = fn (?string $tier, string $start) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard::startLabel(\Carbon\Carbon::parse($start, 'UTC'), 'America/New_York', $at, $tier);
+        $this->assertSame([null, 'now', 'today 7 AM'], [$label('too_warm', '2026-12-28 09:00'), $label('great', '2026-12-28 09:00'), $label('too_warm', '2026-12-28 12:00')]);
+    }
+
+    public function testAGoodDaySubjectReadsLikeEnglish()
+    {
+        $sub = new Subscription();
+        $sub->resort_id = 1;
+        $sub->setRelation('subscriber', (new \AlbrightLabs\CanTheyMakeSnow\Models\Subscriber())->forceFill(['units' => 'f']));
+        $subject = fn (string $rating) => (new \AlbrightLabs\CanTheyMakeSnow\Console\SendGoodDays())->compose($sub, '2027-01-09', [['name' => 'Kirkwood', 'state' => 'CA', 'url' => '/x', 'distanceMi' => null, 'day' => ['rating' => $rating, 'reason' => null]]])['subject'];
+        $this->assertSame(['Saturday looks like a powder day at Kirkwood', 'Saturday looks good at Kirkwood'], [$subject('powder'), $subject('good')]);
+    }
+
+    public function testLookupsHaveAnHourlyLimitToo()
+    {
+        $limits = \AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::HOURLY + ['lookup' => 0];
+        $this->assertGreaterThan(0, $limits['lookup']);
+        \Illuminate\Support\Facades\RateLimiter::clear('ctms:lookup:hour:127.0.0.1');
+        $ok = 0;
+        for ($i = 0; $i < $limits['lookup'] + 5; $i++) {
+            \Illuminate\Support\Facades\RateLimiter::clear('ctms:lookup:127.0.0.1');
+            $ok += \AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::lookup() ? 1 : 0;
+        }
+        \Illuminate\Support\Facades\RateLimiter::clear('ctms:lookup:hour:127.0.0.1');
+        \Illuminate\Support\Facades\RateLimiter::clear('ctms:lookup:127.0.0.1');
+        $this->assertSame($limits['lookup'], $ok);
+    }
+
+    /** Each sign-up emails an address nobody has confirmed, so one connection gets only a few. */
+    public function testOneConnectionCantEmailTheWorld()
+    {
+        $throttle = \AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::class;
+        $sent = 0;
+        for ($i = 0; $i < 40; $i++) {
+            \Illuminate\Support\Facades\RateLimiter::clear('ctms:subscribe:127.0.0.1');
+            $sent += $throttle::subscribe() ? 1 : 0;
+        }
+        foreach (['', ':hour', ':day'] as $part) {
+            \Illuminate\Support\Facades\RateLimiter::clear("ctms:subscribe{$part}:127.0.0.1");
+        }
+        $this->assertSame($throttle::HOURLY['subscribe'], $sent);
+        // Any address of one IPv6 connection counts as one visitor.
+        config(['services.ctms.client_ip_header' => 'X-Test-Ip']);
+        $who = function (string $ip) use ($throttle) {
+            request()->headers->set('X-Test-Ip', $ip);
+            return $throttle::visitor();
+        };
+        $this->assertSame($who('2001:db8:1:2::1'), $who('2001:db8:1:2:ffff::9'));
+        $this->assertNotSame($who('2001:db8:1:2::1'), $who('2001:db8:1:3::1'));
+        $this->assertSame('203.0.113.9', $who('203.0.113.9'));
+        config(['services.ctms.client_ip_header' => null]);
+    }
+
+    /** Feeds are read from 6 AM to 6 PM there: what they said must hold through the night. */
+    public function testALiftFeedDecidesTheSeasonOvernightToo()
+    {
+        $resort = $this->resort('night-watch');
+        $table = \AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus::TABLE;
+        $days = \AlbrightLabs\CanTheyMakeSnow\Classes\LiftAlerts::TABLE;
+        $tz = 'America/New_York';
+        $read = \Carbon\Carbon::parse('2026-12-20 17:40', $tz);
+        \Illuminate\Support\Facades\DB::table($table)->insert(['resort_id' => $resort->id, 'source' => 'x', 'lifts' => json_encode([['n' => 'A', 's' => 'closed']]), 'trails' => '[]',
+            'lifts_open' => 0, 'lifts_total' => 1, 'fetched_at' => $read->copy()->utc(), 'failures' => 0, 'created_at' => $read->copy()->utc(), 'updated_at' => $read->copy()->utc()]);
+        foreach (range(11, 20) as $d) {
+            \Illuminate\Support\Facades\DB::table($days)->insert(['resort_id' => $resort->id, 'date' => "2026-12-{$d}", 'open_lifts' => '[]', 'open_trails' => '[]', 'lifts_open_max' => 0, 'trails_open_max' => 0, 'created_at' => now(), 'updated_at' => now()]);
+        }
+        $state = function (string $at) use ($resort, $tz) {
+            $now = \Carbon\Carbon::parse($at, $tz);
+            $facts = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::feedFacts($resort->id, \AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus::forResort($resort->id, $tz, $now), $tz, $now);
+            return \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::on(['feed' => $facts], $now->copy()->startOfDay())['state'] ?? null;
+        };
+        $this->assertSame(['not-yet', 'not-yet', 'not-yet', null], [$state('2026-12-20 18:00'), $state('2026-12-21 02:00'), $state('2026-12-21 06:05'), $state('2026-12-23 09:00')], 'Two days without a report: the feed says nothing');
     }
 }

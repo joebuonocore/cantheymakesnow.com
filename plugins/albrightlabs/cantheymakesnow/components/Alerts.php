@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Throttle;
@@ -106,13 +107,14 @@ class Alerts extends ComponentBase
         if (!$resort) {
             return $this->reply(false, 'Alerts are only available for ski resorts.');
         }
-        // Lift alerts only where we read a status feed.
+        // No snowmaking alerts where there are no snow guns; lift alerts only where we read a status feed.
+        $data['snowmaking'] = $data['snowmaking'] && !SnowmakingFacts::natural($resort->slug);
         $data['lifts'] = $data['lifts'] && isset(LiftStatus::sources()[$resort->slug]);
         if (!$data['snowmaking'] && !$data['powder'] && !$data['lifts'] && !$data['good_days']) {
             return $this->reply(false, 'Pick at least one kind of alert.');
         }
-        if (!Throttle::attempt('subscribe')) {
-            return $this->reply(false, 'Too many signups from your connection. Please try again in a minute.');
+        if (!Throttle::subscribe()) {
+            return $this->reply(false, 'Too many signups from your connection. Please try again later.');
         }
 
         $subscriber = Subscriber::firstOrNew(['email' => strtolower($data['email'])]);
@@ -144,6 +146,7 @@ class Alerts extends ComponentBase
         }
                 $subscription->fill(array_intersect_key($data, array_flip(['snowmaking', 'snowmaking_min_tier', 'powder', 'powder_threshold_in', 'lifts', 'good_days'])));
         $subscription->confirmed_at = null;
+        $subscription->updated_at = now();
         $subscription->save();
 
         $sent = $this->sendOnce("confirm:{$subscription->id}", 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
@@ -196,8 +199,8 @@ class Alerts extends ComponentBase
         if (!$powder && !$weekend && !$goodDays) {
             return $this->reply(false, 'Tick at least one: powder alerts, good ski days or the weekend email.');
         }
-        if (!Throttle::attempt('subscribe')) {
-            return $this->reply(false, 'Too many signups from your connection. Please try again in a minute.');
+        if (!Throttle::subscribe()) {
+            return $this->reply(false, 'Too many signups from your connection. Please try again later.');
         }
 
         $area = AreaResolver::resolve($data['place'], $hasCoords ? (float) post('lat') : null, $hasCoords ? (float) post('lon') : null);
@@ -252,6 +255,7 @@ class Alerts extends ComponentBase
         $passes = Passes::parseProducts(self::text('passes'));
         $subscription->passes = $passes ? implode(',', $passes) : null;
         $subscription->confirmed_at = null;
+        $subscription->updated_at = now();
         $subscription->save();
 
         $sent = $this->sendOnce("confirm:{$subscription->id}", 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
@@ -285,8 +289,8 @@ class Alerts extends ComponentBase
         if (!$ids) {
             return $this->reply(false, 'Pick at least one pass.');
         }
-        if (!Throttle::attempt('subscribe')) {
-            return $this->reply(false, 'Too many signups from your connection. Please try again in a minute.');
+        if (!Throttle::subscribe()) {
+            return $this->reply(false, 'Too many signups from your connection. Please try again later.');
         }
 
         $subscriber = Subscriber::firstOrNew(['email' => strtolower($email)]);
@@ -318,6 +322,7 @@ class Alerts extends ComponentBase
         $subscription->powder = false;
         $subscription->pass_news = implode(',', $ids);
         $subscription->confirmed_at = null;
+        $subscription->updated_at = now();
         $subscription->save();
 
         $sent = $this->sendOnce("confirm:{$subscription->id}", 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
@@ -366,8 +371,12 @@ class Alerts extends ComponentBase
         $subscriber->units = post('units') === 'c' ? 'c' : 'f';
         $subscriber->save();
 
-        foreach ($subscriber->subscriptions as $subscription) {
+        // Only what the form shows: an alert still waiting to be confirmed keeps its choices.
+        foreach ($subscriber->subscriptions()->whereNotNull('confirmed_at')->get() as $subscription) {
             $fields = (array) post("subs.{$subscription->id}", []);
+            if (!$fields) {
+                continue; // confirmed in another tab since this form was drawn (the rows it shows post their choices; pass sales with none ticked are kept as they are)
+            }
             if ($subscription->isPassNews()) {
                 // Pass sale alerts: which passes (unticking them all keeps the row; Remove drops it).
                 $ids = array_values(array_intersect(array_keys(array_filter((array) ($fields['passes'] ?? []))), self::newsPassChoices()));
@@ -377,7 +386,7 @@ class Alerts extends ComponentBase
                 }
                 continue;
             }
-            $subscription->snowmaking = !empty($fields['snowmaking']);
+            $subscription->snowmaking = !empty($fields['snowmaking']) && !SnowmakingFacts::natural($subscription->resort->slug ?? null);
             $subscription->powder = !empty($fields['powder']);
             $subscription->weekend = $subscription->isArea() && !empty($fields['weekend']);
             $subscription->lifts = !empty($fields['lifts']) && !$subscription->isArea() && isset(LiftStatus::sources()[$subscription->resort->slug ?? '']);

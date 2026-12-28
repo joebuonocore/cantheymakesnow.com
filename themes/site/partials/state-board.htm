@@ -68,7 +68,7 @@ description = "A state's page (/resorts/vermont), or several states together (/r
     </section>
     {% endfor %}
     {% if statePage.lostExtra ?? [] %}
-        <p class="snow-board__meta">In states with no resorts left: {% for x in statePage.lostExtra %}<a href="{{ x.url }}">Lost ski areas in {{ x.name }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}</p>
+        <p class="snow-board__meta">{{ statePage.region in ['australia', 'new-zealand'] ? 'In regions' : 'In states' }} with no resorts left: {% for x in statePage.lostExtra %}<a href="{{ x.url }}">Lost ski areas in {{ x.name }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}</p>
     {% endif %}
 
     {% set seasonBoards = Locations.seasonLeaders(codes, 5) %}
@@ -83,7 +83,7 @@ description = "A state's page (/resorts/vermont), or several states together (/r
                 </ol>
             {% endif %}
             {% set longest = seasonBoards.window|first %}
-            {% if longest %}<p class="snow-board__meta">Longest snowmaking window in {{ statePage.name }}: <a href="{{ longest.url }}">{{ longest.name }}</a>, {{ longest.value }} hours from {{ longest.detail|date('M j', 'America/New_York') }}.</p>{% endif %}
+            {% if longest %}<p class="snow-board__meta">Longest snowmaking window in {{ statePage.name }}: <a href="{{ longest.url }}">{{ longest.name }}</a>, {{ longest.value }} {{ longest.value == 1 ? 'hour' : 'hours' }} from {{ longest.detail|date('M j', 'America/New_York') }}.</p>{% endif %}
             <p class="snow-board__meta"><a href="{{ 'season'|page }}">Every resort this season →</a></p>
         </section>
     {% endif %}

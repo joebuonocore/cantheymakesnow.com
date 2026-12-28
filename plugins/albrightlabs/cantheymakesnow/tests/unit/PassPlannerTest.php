@@ -55,6 +55,69 @@ class PassPlannerTest extends TestCase
         return array_map(fn ($r) => $r + ['name' => ucfirst($r['slug']), 'state' => 'VT', 'url' => '/resorts/' . $r['slug']], PassPlanner::parse($plan));
     }
 
+    public function testPricesCompareOnlyInTheirOwnCurrency()
+    {
+        $product = fn (string $id, float $adult, string $currency) => ['id' => $id, 'name' => ucfirst($id), 'url' => 'https://example.com/' . $id, 'lastPrice' => ['adult' => $adult, 'currency' => $currency, 'from' => false, 'asOf' => '2026-12-01', 'source' => 'https://example.com']];
+        $pass = fn (array $product, array $slugs) => ['id' => $product['id'], 'name' => $product['name'], 'operator' => 'x', 'url' => 'https://example.com', 'checkedOn' => '2026-12-27', 'products' => [$product],
+            'resorts' => array_map(fn ($s) => ['slug' => $s, 'name' => $s, 'state' => 'NA', 'source' => 'x', 'access' => [$product['id'] => ['days' => 'unlimited', 'blackouts' => []]]], $slugs)];
+        $season = ['season' => '2026-27', 'starts' => '2026-10-01', 'ends' => '2027-06-30'];
+        $rows = array_map(fn ($r) => ['state' => 'NA'] + $r, $this->rows('yama:3,kawa:2'));
+        // ¥77,800 isn't "more" than $1,500: the yen pass, sold there, comes first.
+        Passes::useSeasons([$season + ['passes' => [$pass($product('world', 1500, 'USD'), ['yama', 'kawa']), $pass($product('valley', 77800, 'JPY'), ['yama', 'kawa'])]]]);
+        $plan = PassPlanner::evaluate($rows, $this->now);
+        $this->assertSame(['valley', 'world'], array_column($plan['results'], 'id'));
+        $this->assertSame([2, 'JPY', 'JPY'], [$plan['currencies'], PassPlanner::homeCurrency($rows), $plan['results'][0]['price']['currency']]);
+        // Two passes together: both in yen, never a yen price added to a dollar one.
+        Passes::useSeasons([$season + ['passes' => [$pass($product('one', 40000, 'JPY'), ['yama']), $pass($product('two', 30000, 'JPY'), ['kawa']), $pass($product('three', 100, 'USD'), ['kawa'])]]]);
+        $pair = PassPlanner::evaluate($rows, $this->now)['pair'];
+        $this->assertSame([['one', 'two'], 70000.0, 'JPY'], [array_column($pair['products'], 'id'), $pair['cost'], $pair['currency']]);
+    }
+
+    public function testAfternoonAndMidweekPassesAreNeverTheCheapestForWholeDays()
+    {
+        $product = fn (string $id, float $adult) => ['id' => $id, 'name' => $id, 'url' => 'x', 'lastPrice' => ['adult' => $adult, 'currency' => 'USD', 'from' => false, 'asOf' => '2026-12-01', 'source' => 'x']];
+        $access = fn (array $more = []) => ['days' => 'unlimited', 'blackouts' => []] + $more;
+        Passes::useSeasons([['season' => '2026-27', 'starts' => '2026-10-01', 'ends' => '2027-06-30', 'passes' => [['id' => 'p', 'name' => 'P', 'operator' => 'P', 'url' => 'x', 'checkedOn' => '2026-12-27',
+            'products' => [$product('whole', 900), $product('afternoon', 300), $product('midweek', 500)],
+            'resorts' => [['slug' => 'alpha', 'name' => 'Alpha', 'state' => 'VT', 'source' => 'x', 'access' => ['whole' => $access(),
+                'afternoon' => $access(['partDay' => true, 'restrictions' => 'From noon']), 'midweek' => $access(['offDays' => ['sat', 'sun'], 'restrictions' => 'Monday to Friday'])]]]]]]]);
+        $by = fn (string $plan) => array_map(fn ($r) => [$r['id'], $r['covered'], $r['limited']], PassPlanner::evaluate($this->rows($plan), $this->now)['results']);
+        // No dates: each covers the days, but only the whole-day pass can lead.
+        $this->assertSame([['whole', 3, false], ['afternoon', 3, true], ['midweek', 3, true]], $by('alpha:3'));
+        // Friday to Sunday: the midweek pass covers Friday, and says why not the rest.
+        $this->assertSame([['whole', 3, false], ['afternoon', 3, true], ['midweek', 1, false]], $by('alpha:3@2027-01-08..2027-01-10'));
+        $rows = PassPlanner::evaluate($this->rows('alpha:3@2027-01-08..2027-01-10'), $this->now)['results'];
+        $this->assertSame('Jan 9–10', $rows[2]['rows']['alpha']['notValid']);
+        // Tuesday to Thursday: it covers them all, at the best price.
+        $this->assertSame('midweek', $by('alpha:3@2027-01-05..2027-01-07')[0][0]);
+    }
+
+    public function testAPairNeverCountsMoreThanAProductsDayTotal()
+    {
+        // Session: 2 days in all at Alpha and Bravo; the other pass has only Charlie.
+        $product = fn (string $id, array $more = []) => ['id' => $id, 'name' => $id, 'url' => 'x', 'lastPrice' => ['adult' => 100, 'currency' => 'USD', 'from' => false, 'asOf' => '2026-12-01', 'source' => 'x']] + $more;
+        $resort = fn (string $slug, string $id) => ['slug' => $slug, 'name' => $slug, 'state' => 'VT', 'source' => 'x', 'access' => [$id => ['days' => 2, 'blackouts' => []]]];
+        $pass = fn (array $product, array $resorts) => ['id' => $product['id'], 'name' => $product['id'], 'operator' => 'x', 'url' => 'x', 'checkedOn' => '2026-12-27', 'products' => [$product], 'resorts' => $resorts];
+        Passes::useSeasons([['season' => '2026-27', 'starts' => '2026-10-01', 'ends' => '2027-06-30', 'passes' => [
+            $pass($product('session', ['totalDays' => 2]), [$resort('alpha', 'session'), $resort('bravo', 'session')]),
+            $pass($product('other'), [$resort('charlie', 'other')]),
+        ]]]);
+        $this->assertNull(PassPlanner::evaluate($this->rows('alpha:2,bravo:2,charlie:1'), $this->now)['pair'], '3 of 5 days');
+        $this->assertNotNull(PassPlanner::evaluate($this->rows('alpha:2,charlie:1'), $this->now)['pair'], 'All 3 days');
+    }
+
+    public function testDaysSharedAcrossResortsCountOnce()
+    {
+        // 4 days in all at Alpha and Bravo, unlimited at Charlie (Power Pass Core).
+        $access = fn ($days) => ['core' => ['days' => $days, 'blackouts' => [], 'blackoutsUnstated' => true]];
+        Passes::useSeasons([['season' => '2026-27', 'starts' => '2026-10-01', 'ends' => '2027-06-30', 'passes' => [['id' => 'p', 'name' => 'P', 'operator' => 'P', 'url' => 'x', 'checkedOn' => '2026-12-27',
+            'products' => [['id' => 'core', 'name' => 'Core', 'url' => 'x', 'sharedDays' => 4]],
+            'resorts' => [['slug' => 'alpha', 'name' => 'A', 'state' => 'CO', 'access' => $access(4)], ['slug' => 'bravo', 'name' => 'B', 'state' => 'CO', 'access' => $access(4)], ['slug' => 'charlie', 'name' => 'C', 'state' => 'CO', 'access' => $access('unlimited')]]]]]]);
+        $core = PassPlanner::evaluate($this->rows('alpha:3@2026-12-27..2026-12-29,bravo:3,charlie:5'), $this->now)['results'][0];
+        $this->assertSame([9, 3, 1, 5], [$core['covered'], $core['rows']['alpha']['covered'], $core['rows']['bravo']['covered'], $core['rows']['charlie']['covered']]);
+        $this->assertSame(["Its website doesn't say whether it has blackout dates", '4 days in total across its resorts with a day limit'], $core['caveats']);
+    }
+
     public function testParsesThePlanAndDropsBadParts()
     {
         $rows = PassPlanner::parse('alpha:3@2026-12-27..2026-12-29,bravo:2,bad slug:3,alpha:9,charlie:0,delta:4@2026-02-30..2026-03-01,echo:2@2027-08-01..2027-08-02');
@@ -153,5 +216,175 @@ class PassPlannerTest extends TestCase
         $plan = PassPlanner::evaluate($this->rows('alpha:3'), $this->now);
         $this->assertSame(['exact', 'cheap-floor'], array_column($plan['results'], 'id'));
         $this->assertNull($plan['results'][1]['perDay']);
+    }
+
+    public function testDaysSharedByAGroupOfResortsCountOnce()
+    {
+        $access = fn ($days, $pool = null) => ['days' => $days, 'blackouts' => [], 'reservations' => false, 'restrictions' => null, 'note' => null] + ($pool ? ['pool' => $pool] : []);
+        Passes::useSeasons([['season' => '2026-27', 'starts' => '2026-10-01', 'ends' => '2027-06-30', 'passes' => [
+            ['id' => 'p', 'name' => 'P Pass', 'operator' => 'P', 'url' => 'https://example.com', 'checkedOn' => '2026-12-18',
+                'products' => [['id' => 'p', 'name' => 'P', 'url' => 'https://example.com', 'lastPrice' => ['adult' => 900, 'currency' => 'USD', 'from' => false, 'asOf' => '2026-12-01', 'source' => 'x']]],
+                'resorts' => [
+                    ['slug' => 'alpha', 'name' => 'Alpha', 'state' => 'CO', 'source' => 'x', 'access' => ['p' => $access(7, 'ab')]],
+                    ['slug' => 'bravo', 'name' => 'Bravo', 'state' => 'CO', 'source' => 'x', 'access' => ['p' => $access(7, 'ab')]],
+                    ['slug' => 'charlie', 'name' => 'Charlie', 'state' => 'CO', 'source' => 'x', 'access' => ['p' => $access(7)]],
+                ]],
+        ]]]);
+        $p = PassPlanner::evaluate($this->rows('alpha:4,bravo:5,charlie:2'), $this->now)['results'][0];
+        $this->assertSame([9, false, '7 days in total at Alpha and Bravo'], [$p['covered'], $p['coversAll'], $p['caveatText']]);
+        $this->assertTrue(PassPlanner::evaluate($this->rows('alpha:4,bravo:3'), $this->now)['results'][0]['coversAll']);
+    }
+
+    /** Every limit the notes call shared or combined is one the planner counts. */
+    public function testSharedLimitsInTheNotesAreInTheData()
+    {
+        Passes::useSeasons(null);
+        foreach (Passes::seasons() as $season) {
+            foreach ($season['passes'] as $pass) {
+                foreach ($pass['resorts'] as $slug => $r) {
+                    foreach ($r['access'] as $pid => $a) {
+                        $product = $pass['products'][$pid];
+                        if (is_int($a['days'] ?? null) && empty($product['totalDays']) && empty($product['sharedDays'])
+                            && preg_match('/days (total|combined|shared)|total days combined|good at all \d+/', $a['note'] ?? '')) {
+                            $this->assertNotEmpty($a['pool'] ?? null, "{$pid} at {$slug}: {$a['note']}");
+                        }
+                    }
+                }
+            }
+        }
+        $session = Passes::seasons();
+        $niseko = reset($session)['passes']['ikon']['resorts']['niseko-united']['access'];
+        $this->assertSame([2, 3, 4], [$niseko['ikon-session-2']['days'], $niseko['ikon-session-3']['days'], $niseko['ikon-session-4']['days']]);
+    }
+
+    /** A small season: products with prices, and access by resort. */
+    private function season(array $products, array $resorts): void
+    {
+        $price = fn ($p) => $p === null ? [] : ['lastPrice' => (is_array($p) ? $p : ['adult' => $p]) + ['currency' => 'USD', 'from' => false, 'asOf' => '2026-12-01', 'source' => 'x']];
+        Passes::useSeasons([['season' => '2026-27', 'starts' => '2026-10-01', 'ends' => '2027-10-31', 'passes' => array_map(fn ($id) => ['id' => $id, 'name' => ucfirst($id), 'operator' => $id, 'url' => 'https://example.com', 'checkedOn' => '2026-12-18',
+            'products' => [['id' => $id, 'name' => ucfirst($id), 'url' => 'https://example.com'] + $price($products[$id]['price'] ?? null) + array_diff_key($products[$id], ['price' => 1])],
+            'resorts' => array_values(array_filter(array_map(fn ($slug) => isset($resorts[$slug][$id]) ? ['slug' => $slug, 'name' => ucfirst($slug), 'state' => 'CO', 'source' => 'x',
+                'access' => [$id => $resorts[$slug][$id] + ['blackouts' => [], 'reservations' => false, 'restrictions' => null, 'note' => null]]] : null, array_keys($resorts)))),
+        ], array_keys($products))]]);
+    }
+
+    public function testTwoPassesShareOutTheirSharedDays()
+    {
+        $this->season(['big' => ['price' => 1500], 'small' => ['price' => 700]], [
+            'alpha' => ['big' => ['days' => 7, 'pool' => 'ab'], 'small' => ['days' => 2, 'pool' => 'ab']],
+            'bravo' => ['big' => ['days' => 7, 'pool' => 'ab'], 'small' => ['days' => 2, 'pool' => 'ab']],
+        ]);
+        foreach (['alpha:5,bravo:4', 'alpha:4,bravo:5', 'alpha:8,bravo:1'] as $plan) {
+            $pair = PassPlanner::evaluate($this->rows($plan), $this->now)['pair'];
+            $this->assertSame([9, 2200.0], [$pair['covered'], (float) $pair['cost']], $plan);
+        }
+        $this->assertNull(PassPlanner::evaluate($this->rows('alpha:5,bravo:5'), $this->now)['pair'], '10 days, and they have 9');
+    }
+
+    public function testALowerStartingPriceIsMentioned()
+    {
+        $this->season(['set' => ['price' => 720], 'day' => ['price' => ['adult' => 115, 'from' => true, 'floor' => true]]], ['alpha' => ['set' => ['days' => 'unlimited'], 'day' => ['days' => 7]]]);
+        $plan = PassPlanner::evaluate($this->rows('alpha:1'), $this->now);
+        $this->assertSame(['set', 'day'], [$plan['results'][0]['id'], $plan['maybe']['id']]);
+    }
+
+    public function testADayPassIsPricedForTheFewestDaysThatIncludeTheResort()
+    {
+        $this->season(['day' => ['totalDays' => 7, 'price' => ['adult' => 147, 'from' => true, 'byDays' => ['1' => 147, '2' => 274, '4' => 481]]]], ['alpha' => ['day' => ['days' => 7, 'minDays' => 4]], 'bravo' => ['day' => ['days' => 7]]]);
+        $p = PassPlanner::evaluate($this->rows('alpha:2'), $this->now)['results'][0];
+        $this->assertEquals([481, 'Priced for 4 days, the shortest that includes Alpha'], [$p['price']['amount'], $p['caveatText']]);
+        $this->assertEquals(274, PassPlanner::evaluate($this->rows('bravo:2'), $this->now)['results'][0]['price']['amount']);
+    }
+
+    public function testDatesOutsideAPassesOwnAreNotCovered()
+    {
+        $this->season(['p' => ['price' => 900]], ['alpha' => ['p' => ['days' => 'unlimited', 'usable' => ['2026-12-12', '2027-03-28']]]]);
+        $covered = fn (string $plan) => PassPlanner::evaluate($this->rows($plan), $this->now)['results'][0]['covered'] ?? 0;
+        $this->assertSame([0, 1, 2], [$covered('alpha:2@2027-04-03..2027-04-04'), $covered('alpha:2@2027-03-28..2027-03-29'), $covered('alpha:2@2027-03-20..2027-03-21')]);
+    }
+
+    public function testOnAPassButNotOnThoseDatesIsSaid()
+    {
+        $this->season(['p' => ['price' => 900]], ['alpha' => ['p' => ['days' => 'unlimited', 'usable' => ['2026-12-12', '2027-03-28']]]]);
+        $plan = PassPlanner::evaluate($this->rows('alpha:2@2027-04-03..2027-04-04,bravo:1'), $this->now);
+        $this->assertSame([['alpha'], ['bravo']], [array_column($plan['offDates'], 'slug'), array_column($plan['uncovered'], 'slug')]);
+    }
+
+    public function testNoPassCoversAResortInItsSummer()
+    {
+        $this->season(['p' => ['price' => 900]], ['alpha' => ['p' => ['days' => 7]]]);
+        $days = function (string $state, string $plan) {
+            $rows = array_map(fn ($r) => ['state' => $state] + $r, $this->rows($plan));
+            return PassPlanner::evaluate($rows, $this->now)['results'][0]['covered'] ?? 0;
+        };
+        $this->assertSame([0, 3], [$days('NW', 'alpha:3@2027-01-10..2027-01-12'), $days('NW', 'alpha:3@2027-07-10..2027-07-12')], 'New South Wales');
+        $this->assertSame([3, 0], [$days('VT', 'alpha:3@2027-01-10..2027-01-12'), $days('VT', 'alpha:3@2027-07-10..2027-07-12')], 'Vermont');
+    }
+
+    public function testNoPassCoversDaysTheResortIsClosed()
+    {
+        $this->season(['p' => ['price' => 900]], ['alpha' => ['p' => ['days' => 'unlimited']]]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(['resorts' => ['alpha' => ['opens' => '2026-12-12', 'closes' => '2027-04-11', 'source' => 'x']]]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(['resorts' => ['alpha' => ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'except' => ['2027-01-01'], 'source' => 'x']]]);
+        try {
+            $p = PassPlanner::evaluate($this->rows('alpha:4@2027-04-10..2027-04-13'), $this->now);
+            $this->assertSame([2, 'Apr 12–13'], [$p['results'][0]['covered'], $p['results'][0]['rows']['alpha']['shut']]);
+            $this->assertTrue($p['results'][0]['coversAll'], 'Every day a pass can');
+            $gone = PassPlanner::evaluate($this->rows('alpha:2@2027-04-20..2027-04-21'), $this->now);
+            $this->assertSame([[], [], [], ['alpha']], [$gone['results'], $gone['uncovered'], $gone['offDates'], array_column($gone['shut'], 'slug')]);
+            $this->assertSame(1, PassPlanner::evaluate($this->rows('alpha:2@2026-12-31..2027-01-01'), $this->now)['results'][0]['covered']);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(null);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(null);
+        }
+    }
+
+    public function testNoPassCoversADayOfTheWeekTheResortIsShut()
+    {
+        $this->season(['p' => ['price' => 900]], ['alpha' => ['p' => ['days' => 'unlimited']]]);
+        $hours = ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'days' => ['mon', 'thu', 'fri', 'sat', 'sun'], 'source' => 'x'];
+        $plan = fn (string $dates) => PassPlanner::evaluate($this->rows($dates), $this->now);
+        try {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(['resorts' => ['alpha' => ['opens' => null, 'closes' => null, 'waiting' => $this->now->toDateString(), 'source' => 'x']]]);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(['resorts' => ['alpha' => $hours]]);
+            // Feb 2 and 3 are a Tuesday and a Wednesday.
+            $this->assertSame([[], ['alpha'], []], [$plan('alpha:2@2027-02-02..2027-02-03')['results'], array_column($plan('alpha:2@2027-02-02..2027-02-03')['shut'], 'slug'), $plan('alpha:2@2027-02-02..2027-02-03')['uncovered']]);
+            $this->assertSame(2, $plan('alpha:4@2027-02-01..2027-02-04')['results'][0]['covered']);
+            // On a private club's members' days, the pass's own rules decide.
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(['resorts' => ['alpha' => ['members' => true] + $hours]]);
+            $this->assertSame(2, $plan('alpha:2@2027-02-02..2027-02-03')['results'][0]['covered']);
+            // Waiting for snow: said for a trip within days, not for one in February.
+            $soon = $this->now->copy()->addDay()->toDateString();
+            $this->assertSame([['alpha'], []], [array_column($plan("alpha:1@{$soon}..{$soon}")['waiting'], 'slug'), $plan('alpha:1@2027-02-04..2027-02-04')['waiting']]);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(null);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(null);
+        }
+    }
+
+    public function testAPrivateClubsMembersDaysNeedNoLiftTickets()
+    {
+        $this->season(['p' => ['price' => 900]], ['alpha' => ['p' => ['days' => 2, 'blackouts' => [], 'offDays' => ['sat', 'sun']]]]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(['resorts' => ['alpha' => ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'days' => ['mon', 'tue', 'wed', 'thu', 'fri'], 'members' => true, 'source' => 'x']]]);
+        try {
+            $off = fn (string $plan) => array_column(PassPlanner::evaluate($this->rows($plan), $this->now)['offDates'], 'membersOnly', 'slug');
+            $this->assertSame(['alpha' => true], $off('alpha:2@2027-01-23..2027-01-24'));
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(null);
+        }
+    }
+
+    public function testAnEveningOnlyDayIsAnOpenDay()
+    {
+        $this->season(['p' => ['price' => 900]], ['alpha' => ['p' => ['days' => 'unlimited']]]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(['resorts' => ['alpha' => ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'days' => ['fri', 'sat', 'sun'], 'source' => 'x']]]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing::use(['resorts' => ['alpha' => ['schedule' => [], 'extra' => [['from' => '2027-01-13', 'to' => '2027-01-13', 'close' => '21:00']], 'source' => 'x']]]);
+        try {
+            $shut = fn (string $day) => array_column(PassPlanner::evaluate($this->rows("alpha:1@{$day}..{$day}"), $this->now)['shut'], 'slug');
+            $this->assertSame([[], ['alpha']], [$shut('2027-01-13'), $shut('2027-01-14')]);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(null);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing::use(null);
+        }
     }
 }

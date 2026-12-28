@@ -135,4 +135,52 @@ class TripPlannerTest extends TestCase
         $this->assertSame('Tomorrow', $days[1]['label']);
         $this->assertSame('Sat 12', $days[2]['label']);
     }
+
+    public function testTodayAfterClosingIsClosedOnlyWhenTheSeasonIs()
+    {
+        // Sunday afternoon: today's rating is gone, and Monday is closed.
+        $hill = fn (string $kind) => ['verdict' => [['date' => '2026-12-11', 'rating' => 'closed', 'score' => null, 'kinds' => [$kind]]]] + $this->resort('Hill', 'VT', 43.62, -72.80, [3, 0, 0], [5, 0, 0]);
+        $closed = [];
+        $this->assertCount(1, TripPlanner::rank([$hill('day')], ['state' => 'VT'], ['2026-12-10']), 'Just not open on Mondays');
+        $this->assertCount(0, TripPlanner::rank([$hill('season')], ['state' => 'VT'], ['2026-12-10']));
+    }
+
+    public function testADayAHillMayNotOpenDoesNotLiftItUpTheList()
+    {
+        $day = fn (string $date, string $kind) => ['date' => $date, 'rating' => 'powder', 'score' => 3, 'kinds' => [$kind, 'snow']];
+        $sure = ['verdict' => [$day('2026-12-11', 'snow')]] + $this->resort('Sure', 'VT', 43.62, -72.80, [0, 6, 0], [0, 5, 0]);
+        $maybe = ['verdict' => [$day('2026-12-11', 'check')]] + $this->resort('Maybe', 'VT', 43.70, -72.80, [0, 12, 0], [0, 5, 0]);
+        $results = TripPlanner::rank([$maybe, $sure], ['state' => 'VT'], ['2026-12-11']);
+        $this->assertSame(['Sure', 'Maybe'], array_column($results, 'name'));
+        $this->assertSame([true, null], [$results[1]['days'][0]['check'], $results[1]['best']]);
+    }
+
+    public function testTheBestDayGoesByItsRatingFirst()
+    {
+        $day = fn (string $date, string $rating, int $score) => ['date' => $date, 'rating' => $rating, 'score' => $score, 'kinds' => []];
+        $gale = ['verdict' => [$day('2026-12-10', 'poor', 0), $day('2026-12-11', 'good', 2), $day('2026-12-12', 'good', 2)]] + $this->resort('Gale', 'VT', 43.62, -72.80, [12, 0, 1], [0, 2, 0]);
+        $best = fn (array $resort) => TripPlanner::rank([$resort], ['state' => 'VT'], ['2026-12-10', '2026-12-11', '2026-12-12'])[0]['best']['date'] ?? null;
+        $this->assertSame('2026-12-12', $best($gale), 'Not the poor day with 12 inches; the snowier of the two good ones');
+        $gale['verdict'] = [$day('2026-12-10', 'poor', 0), $day('2026-12-11', 'poor', 0), $day('2026-12-12', 'poor', 0)];
+        $this->assertNull($best($gale), 'No best day when they are all Poor');
+    }
+
+    public function testTodayIsNeverTheBestDayOnceItsLiftsAreDone()
+    {
+        $day = fn (string $date, string $rating, array $kinds = []) => ['date' => $date, 'rating' => $rating, 'score' => ['poor' => 0, 'closed' => -1][$rating], 'kinds' => $kinds];
+        $dates = ['2026-12-10', '2026-12-11', '2026-12-12'];
+        $poor = ['verdict' => [$day('2026-12-11', 'poor'), $day('2026-12-12', 'poor')]] + $this->resort('Poor', 'VT', 43.62, -72.80, [6, 0, 0], [0, 2, 0]);
+        $this->assertNull(TripPlanner::rank([$poor], ['state' => 'VT'], $dates)[0]['best']);
+        // Shut on the next two days (Tuesday and Wednesday): nothing left to go for.
+        $shut = ['verdict' => [$day('2026-12-11', 'closed', ['day']), $day('2026-12-12', 'closed', ['day'])]] + $this->resort('Shut', 'VT', 43.62, -72.80, [4, 0, 0], [0, 2, 0]);
+        $this->assertSame([], TripPlanner::rank([$shut], ['state' => 'VT'], $dates, null, $out, $closed));
+        $this->assertSame(['Shut'], array_column($closed, 'name'));
+    }
+
+    public function testARatedDayNeedsNoSnowToBeTheBest()
+    {
+        $day = fn (string $date, string $rating, int $score) => ['date' => $date, 'rating' => $rating, 'score' => $score, 'kinds' => []];
+        $r = ['verdict' => [$day('2026-12-10', 'fair', 1), $day('2026-12-11', 'good', 2), $day('2026-12-12', 'good', 2)]] + $this->resort('Dry', 'VT', 43.62, -72.80, [0, 0, 0], [20, 0, 9]);
+        $this->assertSame('2026-12-11', TripPlanner::rank([$r], ['state' => 'VT'], ['2026-12-10', '2026-12-11', '2026-12-12'])[0]['best']['date'], 'The first of the two good days, as its own page says');
+    }
 }

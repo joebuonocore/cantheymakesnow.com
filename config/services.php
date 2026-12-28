@@ -22,6 +22,11 @@ return [
         'map_id' => env('GOOGLE_MAPS_MAP_ID') ?: 'DEMO_MAP_ID',
     ],
 
+    // Open-Meteo's paid plan (OpenMeteoBudget). Empty: the free, non-commercial one. Server only, never in a page.
+    'open_meteo' => [
+        'key' => env('OPEN_METEO_KEY'),
+    ],
+
     'ctms' => [
         'client_ip_header' => env('CLIENT_IP_HEADER'),
         'og_font_path' => env('OG_FONT_PATH'),

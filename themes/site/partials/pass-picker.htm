@@ -1,4 +1,4 @@
-description = "'Your passes' picker: the visitor's saved passes as chips with an x (site.js draws them into data-pass-chips), and a list of every pass product this season (passChoices()), grouped by pass, to add one (up to 4). Adding or removing saves the list in this browser (site.js setPasses) and updates every picker and pass-aware part of the page. Pass label (default 'Your passes') and id for the label."
+description = "'Your passes' picker: the visitor's saved passes as chips with an x (site.js draws them into data-pass-chips), and a list of every pass product this season (passChoices()), grouped by pass, to add one (up to 4). Adding or removing saves the list in this browser (site.js setPasses) and updates every picker and pass-aware part of the page. Pass label (default 'Your passes'), id for the label, and keep: pass ids to offer whatever the country switch says (the page's own pass, or the passes a resort is on)."
 ==
 {% set pickerId = id ?: 'passPicker' ~ random(1000, 9999) %}
 <span class="pass-picker">
@@ -7,7 +7,7 @@ description = "'Your passes' picker: the visitor's saved passes as chips with an
     <select id="{{ pickerId }}" class="form-select form-select-sm" data-pass-choice>
         <option value="">Choose your pass</option>
         {% for group in passChoices() %}
-            <optgroup label="{{ group.name }}">
+            <optgroup label="{{ group.name }}" data-in="{{ group.in }}"{{ group.id in (keep ?: []) ? ' data-cc-keep' }}>
                 {% for p in group.products %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
             </optgroup>
         {% endfor %}

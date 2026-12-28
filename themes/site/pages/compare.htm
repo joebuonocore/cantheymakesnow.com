@@ -16,7 +16,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, Japan, Aus
             <h1 class="page-title">Compare ski resorts</h1>
             <p class="prose">Pick up to four resorts to see them side by side: whether they can make snow now, the next 48 hours, and the week ahead day by day. The page link updates as you pick, so you can share the comparison.</p>
 
-            <form class="compare-picker" id="comparePicker" method="get" action="{{ 'compare'|page }}">
+            <form class="compare-picker" id="comparePicker" autocomplete="off" method="get" action="{{ 'compare'|page }}">
                 {% for i in 0..3 %}
                     <label>Resort {{ i + 1 }}
                         <select name="r[]" class="form-select">
@@ -64,7 +64,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, Japan, Aus
                 {% if compare.days|length %}
                     <section class="snow-board">
                     <h2 class="section-title">Next 7 days</h2>
-                    <p class="state-table__note">Each day's rating (Should I go?; after the third day, an early look), new snow, then hours cold enough to make snow (base or summit). The resort with the most snow or snowmaking each day is highlighted.</p>
+                    <p class="state-table__note">Each day's rating (Should I go?; later days are less certain; a "?" is a holiday on a day the hill is usually shut, so check it's open), new snow, then hours cold enough to make snow (base or summit). Of those open, the one with the most snow or snowmaking each day is highlighted.</p>
                     <div class="state-table__scroll">
                         <table class="state-table compare-table compare-days">
                             <thead>
@@ -76,7 +76,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, Japan, Aus
                                         <th scope="row">{{ day.date|date('D j') }}</th>
                                         {% for row in picked %}
                                             {% set cell = day.cells[row.slug] %}
-                                            <td{{ day.best == row.slug ? ' class="is-best"' }}>{% if cell %}{% if cell.rating ?? null %}<span class="day-rating day-rating--start" data-rating="{{ cell.rating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ cell.rating }}"></span></span>{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[cell.rating] }}</span>{% endif %}{{ cell.snowIn is null ? '–' : cell.snowIn|snow|raw }} <span class="compare-table__note"><span class="compare-table__dot">· </span>{{ cell.smHours }} h</span>{% else %}n/a{% endif %}</td>
+                                            <td{{ day.best == row.slug ? ' class="is-best"' }}>{% if cell %}{% if cell.rating ?? null %}<span class="day-rating day-rating--start" data-rating="{{ cell.rating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ cell.rating }}"></span></span>{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[cell.rating] }}{% if cell.check ?? false %}?<span class="visually-hidden"> (usually shut that day: check it's open)</span>{% endif %}</span>{% endif %}{{ cell.snowIn is null ? '–' : cell.snowIn|snow|raw }} <span class="compare-table__note"><span class="compare-table__dot">· </span>{{ cell.smHours }} h</span>{% else %}n/a{% endif %}</td>
                                         {% endfor %}
                                     </tr>
                                 {% endfor %}

@@ -2,10 +2,10 @@ subject = "{{ subject|raw }}"
 layout = "albrightlabs.cantheymakesnow::mail.layout-ctms"
 description = "Good-day alert: tomorrow is rated Good or Powder at a subscriber's resort, or at resorts in their area (SendGoodDays)"
 ==
-{% if area %}{{ day }} looks good for skiing within {{ radius }} miles of {{ area|md }}{% if passNames %}, on your {{ passNames|md }}{% endif %}, from this afternoon's forecast.{% else %}{{ day }} looks good for skiing at {{ rows[0].name|md }}, from this afternoon's forecast.{% endif %}
+{% if area %}{{ day }} looks good for skiing within {{ radius }} of {{ area|md }}{% if passNames %}, on your {{ passNames|md }}{% endif %}, from this afternoon's forecast.{% else %}{{ day }} looks good for skiing at {{ rows[0].name|md }}, from this afternoon's forecast.{% endif %}
 
 {% for r in rows %}
-### {{ r.name|md }}, {{ r.state|stateLabel }}{% if r.distanceMi is not null %} ({{ r.distanceMi }} mi){% endif %}
+### {{ r.name|md }}, {{ r.state|stateLabel }}{% if r.distance %} ({{ r.distance }}){% endif %}
 
 - Should I go? **{{ r.rating }}**{% if r.reason %}: {{ r.reason|md }}{% endif %}
 

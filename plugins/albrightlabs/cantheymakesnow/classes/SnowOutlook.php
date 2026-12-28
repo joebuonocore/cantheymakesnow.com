@@ -2,7 +2,6 @@
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 
 /**
  * The snow outlook past NOAA's snowfall amounts (about 3 days): daily new
@@ -10,12 +9,10 @@ use Illuminate\Support\Facades\Http;
  * Open-Meteo, shown as a range with the median, because by days 4–10 the
  * models often disagree. Less certain than NOAA's forecast, and labelled so.
  *
- * Open-Meteo's free API is for non-commercial use (see the memory note
- * international-and-outlook); data CC BY 4.0, credited on the page.
+ * On Open-Meteo's paid plan where a key is set (OpenMeteoBudget); data CC BY 4.0, credited on the page.
  */
 class SnowOutlook
 {
-    const URL = 'https://api.open-meteo.com/v1/forecast';
     const MODELS = ['gfs_seamless', 'ecmwf_ifs025', 'gem_seamless'];
     const DAYS = 10;
     const CACHE_SECONDS = 10800;   // the models update about four times a day
@@ -44,16 +41,8 @@ class SnowOutlook
         if ($cached = Cache::get($key)) {
             return $cached;
         }
-        try {
-            $response = Http::withHeaders(['User-Agent' => NoaaClient::USER_AGENT])
-                ->timeout(self::TIMEOUT)->get(self::URL, $query);
-        } catch (\Throwable $e) {
-            return null;
-        }
-        $cost = (float) ($response->header('X-RateLimit-Cost') ?: 1);
-        $this->cost += $cost;
-        OpenMeteoBudget::add($cost);
-        if (!$response->successful() || !is_array($response->json())) {
+        $response = OpenMeteoBudget::ask($query, self::TIMEOUT, $this->cost);
+        if (!$response?->successful() || !is_array($response->json())) {
             return null;
         }
         $outlook = self::parse($response->json());

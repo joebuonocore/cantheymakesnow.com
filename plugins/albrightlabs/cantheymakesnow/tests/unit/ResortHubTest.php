@@ -174,4 +174,32 @@ class ResortHubTest extends PluginTestCase
         $this->assertSame([0, 1], LiftStatus::counts(LiftStatus::red(['MountainReport' => ['Lifts' => [['Name' => 'Grey Quad', 'Status' => '']]]])['lifts']));
         $this->assertSame([1, 1], LiftStatus::counts(LiftStatus::resortsInteractive(['lifts' => [['name' => 'Bear Rug Carpet', 'status' => 'Open']], 'trails' => []])['lifts']));
     }
+
+    public function testPartsOfOneResortAddUp()
+    {
+        $a = ['runs' => ['easy' => 10, 'advanced' => 3], 'runCount' => 13, 'runKm' => 12.4, 'lifts' => ['chair_lift' => 5], 'liftCount' => 5, 'topFt' => 6500, 'bottomFt' => 5000];
+        $b = ['runs' => ['easy' => 2, 'expert' => 1], 'runCount' => 3, 'runKm' => 1.5, 'lifts' => ['gondola' => 1, 'chair_lift' => 2], 'liftCount' => 3, 'topFt' => 7500, 'bottomFt' => 5200];
+        $this->assertSame(['runs' => ['easy' => 12, 'advanced' => 3, 'expert' => 1], 'runCount' => 16, 'runKm' => 13.9, 'lifts' => ['chair_lift' => 7, 'gondola' => 1], 'liftCount' => 8, 'topFt' => 7500, 'bottomFt' => 5000], ResortHub::mergeStats($a, $b));
+        $this->assertSame($a, ResortHub::mergeStats($a, []));
+    }
+
+    public function testAWebsiteLinkIsReplacedOnlyWhenItsSafe()
+    {
+        $this->assertSame(['https://www.hill.com/ski', false], ResortHub::reviewWebsite('https://hill.com/', 'https://www.hill.com/ski'));
+        $this->assertSame(['https://hill.com/', true], ResortHub::reviewWebsite('https://hill.com/', 'https://loans.example/'), 'A different site waits for approval');
+        $this->assertSame(['https://new.example/', false], ResortHub::reviewWebsite('https://hill.com/', null, 'https://new.example/'));
+        // The domain lapsed and belongs to someone else now: no link at all.
+        $this->assertSame([null, false], ResortHub::reviewWebsite('https://hill.com/', 'https://hill.com/', false));
+    }
+
+    public function testAnApprovedWebsiteBeatsWikidatas()
+    {
+        $link = fn ($approved) => array_column(ResortHub::profileFor(['skimap' => '1'], ['wikidata' => ['website' => 'http://old.example/'], 'website' => 'https://osm.example/'], null, $approved === null ? [] : ['website' => $approved])['links'], 1, 0)['Official website'] ?? null;
+        $this->assertSame(['http://old.example/', 'https://new.example/', null], [$link(null), $link('https://new.example/'), $link(false)]);
+        $this->assertFalse(ResortHub::overrides('norway-mountain')['website']);
+        $this->assertSame('https://frostfirepark.org/', ResortHub::overrides('frost-fire-park')['website']);
+        $this->assertArrayNotHasKey('website', ResortHub::overrides('killington-resort'));
+        $opened = fn ($o) => array_column(ResortHub::profileFor([], ['wikidata' => ['opened' => 1998]], null, $o)['facts'], 1, 0)['Opened'];
+        $this->assertSame(['1998', '1954'], [$opened([]), $opened(ResortHub::overrides('hanawa'))]);
+    }
 }

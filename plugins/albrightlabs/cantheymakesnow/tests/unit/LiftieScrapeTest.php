@@ -72,6 +72,29 @@ class LiftieScrapeTest extends PluginTestCase
         $this->assertSame('intermediate', LiftieScrape::status('marunuma-kogen', $html)['trails'][0]['d']);
     }
 
+    public function testTahoeDonnerReadsTheIconInTheLastCell()
+    {
+        // As on the page: a stray <p> around a commented-out column, and icons for the status.
+        $icon = fn ($i) => "<i class=\"fa fa-{$i}\" aria-hidden=\"true\"></i>";
+        $html = "<h2>LIFT STATUS</h2> <table><tr><th>Name</th><p><!-- <th>Type</th> --></p><th>Status</th></tr>
+            <tr><td>Eagle Rock Chairlift</td><p><!-- <td>Fixed</td> --></p><td> {$icon('check-circle')} </td></tr>
+            <tr><td>Snowbird Chairlift</td><p></p><td> {$icon('clock-o')} </td></tr>
+            <tr><td>Magic Carpet</td><p></p><td> {$icon('times-circle')} </td></tr></table>
+            <h2>TRAIL STATUS</h2> <table><tr><th>Name</th><th>Level</th><th>Groomed</th><th>Status</th></tr>
+            <tr><td> Gully </td><td>{$icon('square')}&nbsp;Intermediate</td><td>{$icon('times-circle')}</td><td> {$icon('check-circle')} </td></tr></table>";
+        $s = LiftieScrape::status('tahoe-donner', $html, \Carbon\Carbon::parse('2026-12-27 10:00', 'America/Los_Angeles'));
+        $this->assertSame(['Eagle Rock Chairlift' => 'open', 'Snowbird Chairlift' => 'scheduled', 'Magic Carpet' => 'closed'], array_column($s['lifts'], 's', 'n'));
+        // Open, not "closed" from the grooming column.
+        $this->assertSame([['Gully', 'open', 'intermediate']], array_map(fn ($t) => [$t['n'], $t['s'], $t['d']], $s['trails']));
+    }
+
+    public function testTubingAndRidesAreNotLifts()
+    {
+        $lift = fn ($n) => ['name' => $n, 'status' => 'open', 'type' => 'carpet'];
+        $s = \AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus::powdr(array_map($lift, ["Lion's Head", 'Tube Town - Tube Express Carpet', 'Lower Tubing Carpet', 'Planet Kids - Carousel']), []);
+        $this->assertSame(["Lion's Head"], array_column($s['lifts'], 'n'));
+    }
+
     public function testShigaAndRusutsuFeeds()
     {
         $item = fn (string $en, int $status, array $more = []) => ['name' => ['en' => $en, 'ja' => '名'], 'status' => $status] + $more;

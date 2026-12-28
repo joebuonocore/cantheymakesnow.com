@@ -5,6 +5,7 @@ use Illuminate\Console\Command;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Hemisphere;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours;
 use AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing;
+use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
@@ -37,8 +38,6 @@ class ResortFactsWorklist extends Command
         $codes = $this->option('country') ? Resort::countryCodes($this->option('country')) : null;
         $only = $this->option('slugs') ? array_flip(array_filter(array_map('trim', explode(',', $this->option('slugs'))))) : null;
         $noNight = NightSkiing::all()['none'] ?? [];
-        // Approved official sites (data/resort-ids.json), for resorts whose profile has none yet.
-        $sites = json_decode((string) @file_get_contents(dirname(__DIR__) . '/data/resort-ids.json'), true) ?: [];
         $rows = [];
         $query = Resort::isEnabled()->orderBy('name')
             ->when($codes, fn ($q) => $q->whereIn('state', $codes))
@@ -46,10 +45,11 @@ class ResortFactsWorklist extends Command
         foreach ($query->get(['slug', 'name', 'state', 'profile']) as $r) {
             $hours = LiftHours::forSlug($r->slug);
             $night = NightSkiing::forSlug($r->slug);
-            $season = SeasonStatus::planned($r->slug);
+            $season = SeasonStatus::recorded($r->slug);
             $need = [];
-            $dates = array_filter([$season['opens'] ?? null, $season['closes'] ?? null]);
-            if (array_filter($dates, fn ($d) => $d >= $today->toDateString() && $d <= $soon)) {
+            $dates = array_filter([$season['opens'] ?? null, SeasonStatus::planned($r->slug)['closes'] ?? null]);
+            // (A notice a month old says nothing any more.)
+            if (($season['waiting'] ?? '') >= $today->copy()->subDays(30)->toDateString() || array_filter($dates, fn ($d) => $d >= $today->toDateString() && $d <= $soon)) {
                 $need[] = 'season-soon';
             }
             if (!$hours) {
@@ -76,7 +76,8 @@ class ResortFactsWorklist extends Command
                 'name' => $r->name,
                 'where' => Resort::SUBDIVISION_NAMES[$r->state] ?? $r->state,
                 'country' => Resort::countryOf($r->state),
-                'website' => $profile['wikidata']['website'] ?? $profile['website'] ?? $sites[$r->slug]['website'] ?? null,
+                // Approved by hand first (false: it has none of its own any more).
+                'website' => (ResortHub::overrides($r->slug)['website'] ?? $profile['wikidata']['website'] ?? $profile['website'] ?? null) ?: null,
                 'need' => $need,
                 // Night skiing: unless it's known, or known not to run (night-skiing.json "none").
                 'checkNight' => $night === null && !isset($noNight[$r->slug]),

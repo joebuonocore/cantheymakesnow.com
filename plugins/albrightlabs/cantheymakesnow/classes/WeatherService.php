@@ -44,7 +44,7 @@ class WeatherService
             return ['snow' => true, 'tier' => 'marginal', 'label' => 'Marginal: snowmakers can just barely run'];
         }
         if ($wetBulbC < 0.0) {
-            return ['snow' => false, 'tier' => 'too_warm', 'label' => 'Too warm: below freezing, but droplets won\'t freeze in flight'];
+            return ['snow' => false, 'tier' => 'too_warm', 'label' => 'Too warm: the wet-bulb is just below freezing, but droplets won\'t freeze in flight'];
         }
         return ['snow' => false, 'tier' => 'no_chance', 'label' => 'Too warm for snowmaking'];
     }
@@ -267,7 +267,7 @@ class WeatherService
     public function snowAnswer(?array $snow, array $outlook): array
     {
         $total = $snow['totals'][72] ?? $snow['totals'][48] ?? $snow['totals'][24] ?? null;
-        if ($total !== null && $total >= 0.1) {
+        if ($total !== null && round($total, 1) >= 0.1) { // as the page shows it
             $storm = null;
             foreach ($snow['storms'] ?? [] as $candidate) {
                 if (!$storm || $candidate['totalIn'] > $storm['totalIn']) {
@@ -392,6 +392,8 @@ class WeatherService
             }
         }
         ksort($byHour);
+        // Base and summit read either side of the hour span 49: the next 48 are what we say.
+        $byHour = array_slice($byHour, 0, 48, true);
 
         $stats = ['hours' => 0, 'greatHours' => 0, 'coldestWetBulbC' => null, 'nextStart' => null];
         foreach ($byHour as $t => $hour) {
@@ -459,14 +461,17 @@ class WeatherService
             return ['state' => 'now', 'text' => $text];
         }
 
-        $text = 'Next snowmaking window: ' . $this->relativeTime($start, $localNow)
-            . ($openEnded ? ' onward' : ' – ' . $this->relativeTime($end, $start, true));
+        // The end as a clock time when that's clear from the start; else named from today, like the start.
+        $until = $this->relativeTime($end, $start, true);
+        $until = preg_match('/^\d/', $until) ? $until : $this->relativeTime($end, $localNow);
+        $text = 'Next snowmaking window: ' . $this->relativeTime($start, $localNow) . ($openEnded ? ' onward' : ' – ' . $until);
         return ['state' => 'upcoming', 'text' => $text . '.'];
     }
 
     /**
      * "9 PM", "tonight 9 PM", "tomorrow 6 AM", "Wed 3 PM" relative to $reference.
-     * With $compact, the day is omitted when it is the same day or the next morning.
+     * With $compact, the day is omitted when it is the same day or the next morning (but not a full
+     * day on or more: "today 7 AM – tomorrow 7 AM").
      */
     public function relativeTime(Carbon $time, Carbon $reference, bool $compact = false): string
     {
@@ -474,7 +479,7 @@ class WeatherService
         // Carbon 3 returns a float here; compare whole calendar days.
         $days = (int) round($reference->copy()->startOfDay()->diffInDays($time->copy()->startOfDay(), false));
 
-        if ($compact && ($days === 0 || ($days === 1 && $time->hour < 12))) {
+        if ($compact && ($days === 0 || ($days === 1 && $time->hour < 12 && $time->format('Hi') < $reference->format('Hi')))) {
             return $clock;
         }
         if ($days === 0) {

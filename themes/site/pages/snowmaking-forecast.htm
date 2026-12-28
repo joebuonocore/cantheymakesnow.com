@@ -3,7 +3,7 @@ layout = "default"
 title = "Snowmaking forecast"
 description = "Where can they make snow? Resorts ranked by hours they can make snow (base or summit) in the next 48 hours, inside the app."
 meta_title = "Where Can They Make Snow? Snowmaking Forecast: US, Canada, Japan, Australia & NZ"
-meta_description = "Which US, Canadian, Japanese, Australian and New Zealand ski resorts can make snow in the next 48 hours, and for how long? A live ranking of {resorts} resorts by snowmaking hours at the base or summit, from NOAA's hourly forecast and the wet-bulb temperature."
+meta_description = "Which US, Canadian, Japanese, Australian and New Zealand ski resorts can make snow in the next 48 hours, and for how long? A live ranking of {resorts} resorts by snowmaking hours at the base or summit, from hourly forecasts (NOAA's in the US, Open-Meteo's elsewhere) and the wet-bulb temperature."
 
 [WeatherData]
 
@@ -15,7 +15,7 @@ meta_description = "Which US, Canadian, Japanese, Australian and New Zealand ski
 // The description counts the resorts we check, so it stays right as resorts are added.
 function onStart()
 {
-    $count = \AlbrightLabs\CanTheyMakeSnow\Models\Resort::isEnabled()->count();
+    $count = \AlbrightLabs\CanTheyMakeSnow\Models\Resort::isEnabled()->whereNotIn('slug', \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::naturalSlugs())->count();
     $this->page->meta_description = str_replace('{resorts}', $count, $this->page->meta_description);
 }
 ?>

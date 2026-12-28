@@ -5,6 +5,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
 
@@ -99,8 +100,8 @@ class SendPassNews extends Command
             if ($season['ends'] < $today) {
                 continue;
             }
-            $label = str_replace('-', "\u{2013}", $season['season']);
             foreach ($season['passes'] as $passId => $pass) {
+                $label = Passes::seasonText($season, null, $pass);
                 $onSale = array_filter($pass['products'], fn ($p) => Passes::isOnSale($p, $now));
                 if (!$onSale) {
                     continue;
@@ -131,7 +132,7 @@ class SendPassNews extends Command
         if (!$price) {
             return 'price on the pass website';
         }
-        $amount = ($price['currency'] === 'USD' ? '$' : $price['currency'] . ' ') . number_format($price['amount']);
+        $amount = Units::money($price['amount'], $price['currency']);
         return ($price['from'] ? 'from ' : '') . $amount . ' (adult)';
     }
 
@@ -139,16 +140,18 @@ class SendPassNews extends Command
     public static function compose(array $events): array
     {
         $day = fn ($date) => Carbon::parse($date)->format('D, M j');
-        $names = fn ($type) => array_values(array_unique(array_column(array_filter($events, fn ($e) => $e['type'] === $type), 'passName')));
+        // The subject names only the passes its date (or season) is true of: the soonest event's.
+        $names = fn ($first) => array_values(array_unique(array_column(array_filter($events, fn ($e) => $e['type'] === $first['type']
+            && $e['date'] === $first['date'] && ($first['type'] !== 'onsale' || $e['season'] === $first['season'])), 'passName')));
         $list = fn (array $words) => count($words) > 1 ? implode(', ', array_slice($words, 0, -1)) . ' and ' . end($words) : ($words[0] ?? '');
-        $first = fn ($type) => array_values(array_filter($events, fn ($e) => $e['type'] === $type))[0] ?? null;
+        $first = fn ($type) => collect($events)->where('type', $type)->sortBy('date')->first();
         if ($e = $first('onsale')) {
-            $subject = "{$e['season']} {$list($names('onsale'))} passes are on sale";
+            $subject = "{$e['season']} {$list($names($e))} passes are on sale";
         } elseif ($e = $first('rise')) {
-            $subject = "{$list($names('rise'))} prices go up {$day($e['date'])}";
+            $subject = "{$list($names($e))} prices go up {$day($e['date'])}";
         } else {
             $e = $first('ends');
-            $subject = "Last days to buy: {$list($names('ends'))} sales end {$day($e['date'])}";
+            $subject = "Last days to buy: {$list($names($e))} sales end {$day($e['date'])}";
         }
         $sections = array_map(fn ($e) => [
             'title' => match ($e['type']) {

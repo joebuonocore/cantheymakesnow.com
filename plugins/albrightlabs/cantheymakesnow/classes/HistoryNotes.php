@@ -2,9 +2,10 @@
 
 /**
  * A short history of each resort (2 or 3 sentences), written in our own words
- * from its Wikipedia article and linked to it, for the About card. Curated in
+ * and linked to its source, for the About card: mostly its Wikipedia article,
+ * else its own history page, a ski museum or local news. Curated in
  * data/histories.json: {"checked": "Y-m-d", "resorts": {slug: {text, source}}}.
- * Resorts without an article have none.
+ * Resorts without a reliable source have none.
  */
 class HistoryNotes
 {
@@ -25,13 +26,24 @@ class HistoryNotes
         self::$data = $data === null ? null : $data + ['resorts' => [], 'checked' => null];
     }
 
-    /** ['text', 'source'] for a resort, or null. */
+    /** ['text', 'source', 'credit'] for a resort, or null. */
     public static function forSlug(?string $slug): ?array
     {
         $h = self::all()['resorts'][$slug ?? ''] ?? null;
         if (!$h || empty($h['text']) || empty($h['source']) || !preg_match('#^https?://#', $h['source'])) {
             return null;
         }
-        return ['text' => $h['text'], 'source' => $h['source']];
+        return ['text' => $h['text'], 'source' => $h['source'], 'credit' => self::credit($h['source'])];
+    }
+
+    /** Who to credit: "Wikipedia", "Wikipedia (Japanese)", or the site's name ("skimuseum.ca"). */
+    public static function credit(string $source): string
+    {
+        $host = preg_replace('/^www\./', '', (string) parse_url($source, PHP_URL_HOST));
+        if (preg_match('/^(\w+)\.wikipedia\.org$/', $host, $m)) {
+            $language = ['ja' => ' (Japanese)', 'fr' => ' (French)'][$m[1]] ?? '';
+            return 'Wikipedia' . $language;
+        }
+        return $host;
     }
 }

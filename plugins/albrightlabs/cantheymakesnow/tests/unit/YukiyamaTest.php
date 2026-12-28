@@ -39,7 +39,8 @@ class YukiyamaTest extends TestCase
     {
         $run = fn (int $id, string $name, string $status, string $at) => ['id' => $id, 'name' => $name, 'status' => $status, 'updateDate' => $at];
         $runs = [['results' => [$run(8, "Colly's Folly", 'OPEN', '2026-12-26T00:54:04.000000Z'), $run(9, '', 'HOLD', '2026-12-18T22:54:13.000000Z'), $run(10, '', 'CLOSED', '2026-12-26T00:54:04.000000Z')]]];
-        $names = [['results' => [['id' => 9, 'name' => 'スーパーコース']]]];
+        $names = [['results' => [['id' => 9, 'name' => 'スーパーコース'], ['id' => 11, 'name' => '6壁（非表示）']]]];
+        $runs[0]['results'][] = $run(11, 'Wall 6', 'CLOSED', '2026-12-26T00:54:04.000000Z'); // kept off the resort's own list
         $s = LiftStatus::yukiyama([['results' => []]], [], $runs, $names, Carbon::parse('2026-12-27'));
         $this->assertSame([["Colly's Folly", 'open'], ['スーパーコース', 'hold']], array_map(fn ($t) => [$t['n'], $t['s']], $s['trails']));
         // Last touched in April: last season's.

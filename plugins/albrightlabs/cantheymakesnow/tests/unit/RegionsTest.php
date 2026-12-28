@@ -100,6 +100,16 @@ class RegionsTest extends TestCase
         $this->assertSame('new-south-wales', Resort::stateSlug('NW'));
     }
 
+    public function testCodesFromOpenSkiMap()
+    {
+        $this->assertSame(['VT', 'QC', 'NA', 'TS', 'TM', 'JP-08'], array_map([Resort::class, 'codeFromIso'], ['US-VT', 'CA-QC', 'JP-20', 'AU-TAS', 'NZ-TAS', 'JP-08']));
+        foreach (Resort::ISO_CODES as $iso => $code) {
+            $this->assertSame(substr($iso, 0, 2), Resort::countryOf($code), $iso);
+        }
+        // Every prefecture, Australian state and New Zealand region we have is there once.
+        $this->assertEqualsCanonicalizing(array_merge(Resort::countryCodes('JP'), Resort::countryCodes('ANZ')), array_values(Resort::ISO_CODES));
+    }
+
     public function testRegionLookups()
     {
         $this->assertSame('northeast', Resort::regionOf('VT'));

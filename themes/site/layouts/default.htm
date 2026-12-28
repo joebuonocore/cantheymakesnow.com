@@ -16,25 +16,31 @@ description = "Default layout"
             // else gets it unless they turn it off or their browser sends Global Privacy Control.
             // The card is partials/privacy-choice.htm, driven by site.js.
             var ctmsPrivacy = (function () {
-                var zone = '', choice = null;
+                var zone = '', choice = null, blocked = false;
                 try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-                try {
-                    // {v: 'yes'|'no', at: time chosen}: asked again after a year.
-                    var saved = JSON.parse(localStorage.getItem('ctms.analytics') || 'null');
-                    if (saved && (saved.v === 'yes' || saved.v === 'no') && Date.now() - saved.at < 365 * 864e5) {
-                        choice = saved.v;
+                // {v: 'yes'|'no', at: time chosen}: asked again after a year.
+                function read() {
+                    try {
+                        var saved = JSON.parse(localStorage.getItem('ctms.analytics') || 'null');
+                        return saved && (saved.v === 'yes' || saved.v === 'no') && Date.now() - saved.at < 365 * 864e5 ? saved.v : null;
+                    } catch (e) {
+                        return null;
                     }
-                } catch (e) {}
+                }
+                choice = read();
+                // A browser that keeps nothing can't remember an answer: no question, and no Analytics.
+                try { localStorage.getItem('ctms.analytics'); } catch (e) { blocked = true; }
                 var europe = /^(Europe|Arctic)\//.test(zone)
-                    || /^(Atlantic\/(Azores|Canary|Faeroe|Faroe|Madeira|Reykjavik)|Asia\/(Famagusta|Nicosia)|America\/(Cayenne|Guadeloupe|Marigot|Martinique|St_Barthelemy)|Indian\/(Mayotte|Reunion))$/.test(zone);
+                    || /^(Africa\/Ceuta|Atlantic\/(Azores|Canary|Faeroe|Faroe|Madeira|Reykjavik)|Asia\/(Famagusta|Nicosia)|America\/(Cayenne|Guadeloupe|Marigot|Martinique|St_Barthelemy)|Indian\/(Mayotte|Reunion))$/.test(zone);
                 var quebec = /^(America\/(Toronto|Montreal|Blanc-Sablon)|Canada\/Eastern)$/.test(zone);
                 var signal = navigator.globalPrivacyControl === true;
                 return {
                     europe: europe,
                     choice: choice,
                     on: false, // Analytics is running on this page
-                    ask: !choice && !signal && (europe || quebec),
-                    allowed: function () { return this.choice ? this.choice === 'yes' : !(signal || europe || quebec); }
+                    ask: !choice && !signal && !blocked && (europe || quebec),
+                    read: read,
+                    allowed: function () { return this.choice ? this.choice === 'yes' : !(signal || blocked || europe || quebec); }
                 };
             })();
             if (ctmsPrivacy.ask) {
@@ -54,6 +60,10 @@ description = "Default layout"
             }
             // ?internal=on marks this browser as the site owner's (GA4's "Internal traffic" filter drops it), ?internal=off undoes it.
             var gaConfig = { page_location: publicUrl(location.href) };
+            // Nor the title, which names the place (outside the US, its coordinates).
+            if (/[?&](lat|lon|address|near)=/.test(location.search)) {
+                gaConfig.page_title = 'A place looked up';
+            }
             try {
                 var internal = /[?&]internal=(on|off)\b/.exec(location.search);
                 if (internal) {
@@ -65,7 +75,8 @@ description = "Default layout"
             } catch (e) {}
             // Start Analytics if it's allowed: now, or when the visitor chooses Allow (site.js).
             ctmsPrivacy.start = function () {
-                if (this.on || !this.allowed()) {
+                // Not on a page that has shown a looked-up place: its title names it. The next page starts it.
+                if (this.on || this.place || !this.allowed()) {
                     return;
                 }
                 this.on = true;

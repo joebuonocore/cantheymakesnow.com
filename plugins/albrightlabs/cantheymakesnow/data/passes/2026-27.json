@@ -184,7 +184,7 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited at most of its 21 resorts; holiday blackouts at Okemo, Mount Snow and Hunter; 10 days at Stowe.",
+     "notes": "Unlimited at most of its 21 resorts; 10 days at Stowe; holiday blackouts at Okemo, Mount Snow, Hunter and Stowe.",
      "lastPrice": {
       "adult": 720,
       "currency": "USD",
@@ -387,9 +387,9 @@
     "Child passes: the Epic Local Pass child (ages 5–12) is the child pass for single-resort passes such as Wilmot, Afton Alps and Stevens Pass; Stevens Pass Premium Teen Pass (ages 13–18); the Ohio Pass and Northeast Value Pass pages link to child versions (age 6 and under, and 12 and under).",
     "Senior pricing is offered on the Tahoe Value, Northeast Value, Northeast Midweek, Kirkwood, Afton Alps, Mt Brighton, Ohio, Paoli Peaks, Snow Creek, Hidden Valley and both Stevens Pass passes.",
     "Adaptive passes (permanent disabilities): Epic Adaptive Pass (unlimited), Adaptive 5 Day (37 resorts), Adaptive 5 Day Limited (32 resorts), Adaptive Tahoe, Adaptive Northeast Value and Adaptive Midwest (10 Midwest resorts); still sold by phone or at resorts.",
-    "Epic SchoolKids (children): Colorado, Utah and Whistler Blackcomb packs; restricted 2026-11-27–28 (not Whistler), 2026-12-26–31, 2027-01-16 and 2027-02-13–14 at the pack's resorts.",
+    "Epic SchoolKids (children): Colorado, Utah and Whistler Blackcomb packs; restricted Nov 27–28 (not Whistler), Dec 26–31, Jan 16 and Feb 13–14 at the pack's resorts.",
     "New Hampshire-only versions of some passes (no sales tax), valid only at Attitash, Wildcat, Mount Sunapee and Crotched.",
-    "Epic Australia Pass (sold in Australia): North American access with restricted dates 2026-11-26–27, 2026-12-19–31, 2027-01-16, 2027-02-13–14, 2027-03-06, 03-13 and 03-20 at Whistler Blackcomb, Vail, Beaver Creek, Breckenridge, Keystone, Park City, Heavenly, Northstar, Kirkwood and Stowe."
+    "Epic Australia Pass (sold in Australia): North American access with restricted dates Nov 26–27, Dec 19–31, Jan 16, Feb 13–14, Mar 6, 13 and 20 at Whistler Blackcomb, Vail, Beaver Creek, Breckenridge, Keystone, Park City, Heavenly, Northstar, Kirkwood and Stowe."
    ],
    "saleNote": "2026–27 Epic passes are no longer on sale.",
    "resorts": [
@@ -604,7 +604,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       },
       "epic-ohio": {
        "days": "unlimited",
@@ -722,7 +726,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -761,7 +769,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "10 days combined across Vail, Beaver Creek and Whistler Blackcomb."
+       "note": "10 days combined across Vail, Beaver Creek and Whistler Blackcomb.",
+       "pool": "vail-beaver-creek-whistler"
       },
       "epic-day": {
        "days": 7,
@@ -810,7 +819,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City."
+       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City.",
+       "pool": "colorado-utah"
       }
      }
     },
@@ -921,7 +931,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -1032,7 +1046,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       },
       "epic-ohio": {
        "days": "unlimited",
@@ -1150,7 +1168,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       },
       "epic-ohio": {
        "days": "unlimited",
@@ -1228,12 +1250,18 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City."
+       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City.",
+       "pool": "colorado-utah"
       },
       "epic-keystone-plus": {
        "days": "unlimited",
        "reservations": false,
-       "blackouts": [],
+       "blackouts": [
+        [
+         "2026-11-01",
+         "2027-03-31"
+        ]
+       ],
        "restrictions": null,
        "note": "Unlimited spring access starting April 1, 2027; no access before then."
       },
@@ -1355,7 +1383,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City."
+       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City.",
+       "pool": "colorado-utah"
       },
       "epic-keystone-plus": {
        "days": 5,
@@ -1514,7 +1543,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -1529,7 +1562,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required."
+       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required.",
+       "pool": "canadian-rockies"
       },
       "epic-day": {
        "days": 7,
@@ -1554,7 +1588,8 @@
        ],
        "restrictions": null,
        "note": "Only 4- to 7-day passes with All Resorts access include partner resorts; days come out of the pass's total. Physical pass card required.",
-       "daysText": "1 to 7 days"
+       "daysText": "1 to 7 days",
+       "minDays": 4
       }
      }
     },
@@ -1906,7 +1941,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -2018,7 +2057,11 @@
         ]
        ],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Epic's restricted peak dates page also lists Dec 25 for this pass."
+       "note": "Epic's restricted peak dates page also lists Dec 25 for this pass.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -2129,7 +2172,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -2225,7 +2272,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City."
+       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City.",
+       "pool": "colorado-utah"
       },
       "epic-keystone-plus": {
        "days": "unlimited",
@@ -2295,7 +2343,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required."
+       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required.",
+       "pool": "canadian-rockies"
       },
       "epic-day": {
        "days": 7,
@@ -2320,7 +2369,8 @@
        ],
        "restrictions": null,
        "note": "Only 4- to 7-day passes with All Resorts access include partner resorts; days come out of the pass's total. Physical pass card required.",
-       "daysText": "1 to 7 days"
+       "daysText": "1 to 7 days",
+       "minDays": 4
       }
      }
     },
@@ -2335,7 +2385,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required."
+       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required.",
+       "pool": "canadian-rockies"
       },
       "epic-day": {
        "days": 7,
@@ -2360,7 +2411,8 @@
        ],
        "restrictions": null,
        "note": "Only 4- to 7-day passes with All Resorts access include partner resorts; days come out of the pass's total. Physical pass card required.",
-       "daysText": "1 to 7 days"
+       "daysText": "1 to 7 days",
+       "minDays": 4
       }
      }
     },
@@ -2497,7 +2549,10 @@
         ]
        ],
        "restrictions": "No Saturdays",
-       "note": null
+       "note": null,
+       "offDays": [
+        "sat"
+       ]
       },
       "epic-kirkwood": {
        "days": "unlimited",
@@ -2615,7 +2670,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -2726,7 +2785,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -2837,7 +2900,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       },
       "epic-ohio": {
        "days": "unlimited",
@@ -2859,7 +2926,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required."
+       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required.",
+       "pool": "canadian-rockies"
       },
       "epic-day": {
        "days": 7,
@@ -2884,7 +2952,8 @@
        ],
        "restrictions": null,
        "note": "Only 4- to 7-day passes with All Resorts access include partner resorts; days come out of the pass's total. Physical pass card required.",
-       "daysText": "1 to 7 days"
+       "daysText": "1 to 7 days",
+       "minDays": 4
       }
      }
     },
@@ -2996,7 +3065,11 @@
         ]
        ],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Epic's restricted peak dates page also lists Dec 25 for this pass."
+       "note": "Epic's restricted peak dates page also lists Dec 25 for this pass.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -3107,7 +3180,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -3218,7 +3295,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       },
       "epic-mt-brighton": {
        "days": "unlimited",
@@ -3240,7 +3321,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required."
+       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required.",
+       "pool": "canadian-rockies"
       },
       "epic-day": {
        "days": 7,
@@ -3265,7 +3347,8 @@
        ],
        "restrictions": null,
        "note": "Only 4- to 7-day passes with All Resorts access include partner resorts; days come out of the pass's total. Physical pass card required.",
-       "daysText": "1 to 7 days"
+       "daysText": "1 to 7 days",
+       "minDays": 4
       }
      }
     },
@@ -3402,7 +3485,10 @@
         ]
        ],
        "restrictions": "No Saturdays",
-       "note": null
+       "note": null,
+       "offDays": [
+        "sat"
+       ]
       }
      }
     },
@@ -3514,7 +3600,11 @@
         ]
        ],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Epic's restricted peak dates page also lists Dec 25 for this pass."
+       "note": "Epic's restricted peak dates page also lists Dec 25 for this pass.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -3706,7 +3796,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City."
+       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City.",
+       "pool": "colorado-utah"
       }
      }
     },
@@ -3817,7 +3908,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -3928,7 +4023,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -4198,7 +4297,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required."
+       "note": "7 total days combined across the six Resorts of the Canadian Rockies (Fernie, Kicking Horse, Kimberley, Nakiska, Mont-Sainte-Anne, Stoneham); 50% off lift tickets after. Physical pass card required.",
+       "pool": "canadian-rockies"
       },
       "epic-day": {
        "days": 7,
@@ -4223,7 +4323,8 @@
        ],
        "restrictions": null,
        "note": "Only 4- to 7-day passes with All Resorts access include partner resorts; days come out of the pass's total. Physical pass card required.",
-       "daysText": "1 to 7 days"
+       "daysText": "1 to 7 days",
+       "minDays": 4
       }
      }
     },
@@ -4352,7 +4453,11 @@
         ]
        ],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Epic's restricted peak dates page also lists Dec 25 for this pass."
+       "note": "Epic's restricted peak dates page also lists Dec 25 for this pass.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -4392,7 +4497,8 @@
        ],
        "restrictions": null,
        "note": "Only 4- to 7-day passes with All Resorts access include partner resorts; days come out of the pass's total. Physical pass card required.",
-       "daysText": "1 to 7 days"
+       "daysText": "1 to 7 days",
+       "minDays": 4
       }
      }
     },
@@ -4431,7 +4537,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "10 days combined across Vail, Beaver Creek and Whistler Blackcomb."
+       "note": "10 days combined across Vail, Beaver Creek and Whistler Blackcomb.",
+       "pool": "vail-beaver-creek-whistler"
       },
       "epic-day": {
        "days": 7,
@@ -4480,7 +4587,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City."
+       "note": "5 days combined across Vail, Beaver Creek, Breckenridge, Keystone, Crested Butte and Park City.",
+       "pool": "colorado-utah"
       }
      }
     },
@@ -4519,7 +4627,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "10 days combined across Vail, Beaver Creek and Whistler Blackcomb."
+       "note": "10 days combined across Vail, Beaver Creek and Whistler Blackcomb.",
+       "pool": "vail-beaver-creek-whistler"
       },
       "epic-day": {
        "days": 7,
@@ -4655,7 +4764,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -4766,7 +4879,11 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Midweek only (Mon–Fri)",
-       "note": "Weekdays including peak dates."
+       "note": "Weekdays including peak dates.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -4907,14 +5024,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     },
@@ -4929,14 +5048,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     },
@@ -4951,14 +5072,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     },
@@ -4973,14 +5096,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     },
@@ -4995,14 +5120,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     },
@@ -5017,14 +5144,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     },
@@ -5039,14 +5168,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     },
@@ -5106,14 +5237,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     },
@@ -5128,14 +5261,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     },
@@ -5150,14 +5285,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       },
       "epic-local": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Physical Epic Pass card plus photo ID needed at the ticket window; Mobile Pass cannot be used for lift access",
-       "note": "Hakuba Valley: 5 days shared across all 10 valley resorts, no restricted dates; Epic Day Passes not included"
+       "note": "Hakuba Valley: one ticket for 5 consecutive days from first use, good at all 10 valley resorts; no restricted dates; not valid for night skiing; Epic Day Passes not included",
+       "pool": "hakuba-valley"
       }
      }
     }
@@ -5178,7 +5315,7 @@
      "priceRisesOn": null,
      "onSaleUntil": null,
      "onSaleNow": false,
-     "notes": "Unlimited at 18 destinations and up to 7 days at the rest, with no blackout dates, plus 2 days at each of 14 Bonus Mountains.",
+     "notes": "Unlimited at 18 destinations and up to 7 days at the rest, with no blackout dates there, plus 2 days at each of 14 Bonus Mountains, which have holiday blackouts.",
      "lastPrice": {
       "adult": 1529,
       "currency": "USD",
@@ -5283,7 +5420,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days combined with Snowbird. Skiers only, no snowboarding."
+       "note": "7 days combined with Snowbird. Skiers only, no snowboarding.",
+       "pool": "alta-snowbird"
       }
      }
     },
@@ -5462,7 +5600,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days total across Aspen Mountain, Snowmass, Aspen Highlands and Buttermilk."
+       "note": "7 days total across Aspen Mountain, Snowmass, Aspen Highlands and Buttermilk.",
+       "pool": "aspen-snowmass"
       }
      }
     },
@@ -5477,7 +5616,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days total across Aspen Mountain, Snowmass, Aspen Highlands and Buttermilk."
+       "note": "7 days total across Aspen Mountain, Snowmass, Aspen Highlands and Buttermilk.",
+       "pool": "aspen-snowmass"
       }
      }
     },
@@ -5492,7 +5632,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3)."
+       "note": "7 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3).",
+       "pool": "skibig3"
       },
       "ikon-base": {
        "days": 5,
@@ -5512,7 +5653,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3)."
+       "note": "5 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3).",
+       "pool": "skibig3"
       },
       "ikon-session-2": {
        "days": 2,
@@ -6159,7 +6301,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days total across Aspen Mountain, Snowmass, Aspen Highlands and Buttermilk."
+       "note": "7 days total across Aspen Mountain, Snowmass, Aspen Highlands and Buttermilk.",
+       "pool": "aspen-snowmass"
       }
      }
     },
@@ -7059,7 +7202,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days total across Killington and Pico Mountain."
+       "note": "7 days total across Killington and Pico Mountain.",
+       "pool": "killington-pico"
       },
       "ikon-base": {
        "days": 5,
@@ -7079,7 +7223,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days total across Killington and Pico Mountain."
+       "note": "5 days total across Killington and Pico Mountain.",
+       "pool": "killington-pico"
       },
       "ikon-session-2": {
        "days": 2,
@@ -7154,7 +7299,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3)."
+       "note": "7 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3).",
+       "pool": "skibig3"
       },
       "ikon-base": {
        "days": 5,
@@ -7174,7 +7320,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3)."
+       "note": "5 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3).",
+       "pool": "skibig3"
       },
       "ikon-session-2": {
        "days": 2,
@@ -7834,7 +7981,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3)."
+       "note": "7 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3).",
+       "pool": "skibig3"
       },
       "ikon-base": {
        "days": 5,
@@ -7854,7 +8002,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3)."
+       "note": "5 days total across Banff Sunshine, Lake Louise and Mt. Norquay (SkiBig3).",
+       "pool": "skibig3"
       },
       "ikon-session-2": {
        "days": 2,
@@ -8147,7 +8296,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days total across Killington and Pico Mountain."
+       "note": "7 days total across Killington and Pico Mountain.",
+       "pool": "killington-pico"
       },
       "ikon-base": {
        "days": 5,
@@ -8167,7 +8317,8 @@
         ]
        ],
        "restrictions": null,
-       "note": "5 days total across Killington and Pico Mountain."
+       "note": "5 days total across Killington and Pico Mountain.",
+       "pool": "killington-pico"
       },
       "ikon-session-2": {
        "days": 2,
@@ -8842,7 +8993,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days combined with Alta Ski Area."
+       "note": "7 days combined with Alta Ski Area.",
+       "pool": "alta-snowbird"
       },
       "ikon-base": {
        "days": 5,
@@ -8877,7 +9029,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days total across Aspen Mountain, Snowmass, Aspen Highlands and Buttermilk."
+       "note": "7 days total across Aspen Mountain, Snowmass, Aspen Highlands and Buttermilk.",
+       "pool": "aspen-snowmass"
       },
       "ikon-base": {
        "days": 5,
@@ -10249,6 +10402,26 @@
        "restrictions": null,
        "note": "2 days in total across all Session Pass resorts"
       },
+      "ikon-session-3": {
+       "days": 3,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-30"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "3 days in total across all Session Pass resorts"
+      },
       "ikon-session-4": {
        "days": 4,
        "reservations": false,
@@ -10567,14 +10740,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+       "note": "7 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)",
+       "pool": "new-zealand"
       },
       "ikon-base": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "5 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+       "note": "5 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)",
+       "pool": "new-zealand"
       },
       "ikon-session-2": {
        "days": 2,
@@ -10649,14 +10824,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+       "note": "7 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)",
+       "pool": "new-zealand"
       },
       "ikon-base": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "5 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+       "note": "5 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)",
+       "pool": "new-zealand"
       },
       "ikon-session-2": {
        "days": 2,
@@ -10731,14 +10908,16 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "7 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+       "note": "7 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)",
+       "pool": "new-zealand"
       },
       "ikon-base": {
        "days": 5,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "5 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)"
+       "note": "5 days shared by Coronet Peak, The Remarkables and Mt Hutt in the 2027 southern season (June to October)",
+       "pool": "new-zealand"
       },
       "ikon-session-2": {
        "days": 2,
@@ -12528,14 +12707,22 @@
         ]
        ],
        "restrictions": "Semi-private club: non-members welcome midweek; weekends reserved for members.",
-       "note": null
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       },
       "indy-plus": {
        "days": 2,
        "reservations": false,
        "blackouts": [],
        "restrictions": "Semi-private club: non-members welcome midweek; weekends reserved for members.",
-       "note": null
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
       }
      }
     },
@@ -16301,7 +16488,7 @@
   {
    "id": "mountain-collective",
    "name": "Mountain Collective",
-   "operator": "The Mountain Collective",
+   "operator": "Mountain Collective",
    "url": "https://mountaincollective.com/",
    "checkedOn": "2026-12-18",
    "products": [
@@ -16331,7 +16518,7 @@
     "Mountain Collective Teen (ages 13–18): same access, $624 USD.",
     "Mountain Collective Child (ages 6–12): same access, $334 USD; children 5 and under get a free pass (no Friends & Family discount).",
     "Canadian-resident pricing in CAD: adult $1,049, teen $863, child $462.",
-    "Spring-sale bonus day: eligible passes bought in the spring 2026 sale include a 3rd day at one chosen destination (changes allowed until 2027-03-01); not offered on passes bought now."
+    "Spring-sale bonus day: eligible passes bought in the spring 2026 sale include a 3rd day at one chosen destination (changes allowed until Mar 1, 2027); not offered on passes bought now."
    ],
    "saleNote": null,
    "resorts": [
@@ -16361,7 +16548,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "2 days shared across the four Aspen Snowmass mountains."
+       "note": "2 days shared across the four Aspen Snowmass mountains.",
+       "pool": "aspen-snowmass"
       }
      }
     },
@@ -16376,7 +16564,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "2 days shared across the four Aspen Snowmass mountains."
+       "note": "2 days shared across the four Aspen Snowmass mountains.",
+       "pool": "aspen-snowmass"
       }
      }
     },
@@ -16436,7 +16625,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "2 days shared across the four Aspen Snowmass mountains."
+       "note": "2 days shared across the four Aspen Snowmass mountains.",
+       "pool": "aspen-snowmass"
       }
      }
     },
@@ -16586,7 +16776,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "2 days shared across the four Aspen Snowmass mountains."
+       "note": "2 days shared across the four Aspen Snowmass mountains.",
+       "pool": "aspen-snowmass"
       }
      }
     },
@@ -16706,7 +16897,7 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "2 days at each resort, 50% off additional days; pass not on sale for 26/27; day count per resort is the pass's general rule"
+       "note": "2 days at this resort, then 50% off more days."
       }
      }
     },
@@ -16736,7 +16927,8 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "2 days in total at Coronet Peak and The Remarkables, no blackout dates, in the 2027 southern season (June to October)"
+       "note": "2 days in total at Coronet Peak and The Remarkables, no blackout dates, in the 2027 southern season (June to October)",
+       "pool": "new-zealand"
       }
      }
     },
@@ -16751,7 +16943,3265 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "2 days in total at Coronet Peak and The Remarkables, no blackout dates, in the 2027 southern season (June to October)"
+       "note": "2 days in total at Coronet Peak and The Remarkables, no blackout dates, in the 2027 southern season (June to October)",
+       "pool": "new-zealand"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "power-pass",
+   "name": "Power Pass",
+   "operator": "Mountain Capital Partners",
+   "url": "https://www.thepowerpass.ski/",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "power-pass",
+     "name": "Power Pass",
+     "url": "https://www.thepowerpass.ski/all-passes",
+     "price": {
+      "adult": 1349,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": null,
+     "lastPrice": {
+      "adult": 1349,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.thepowerpass.ski/all-passes"
+     }
+    },
+    {
+     "id": "power-pass-select",
+     "name": "Power Pass Select",
+     "url": "https://www.thepowerpass.ski/all-passes",
+     "price": {
+      "adult": 999,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "12 days in all at Purgatory, Snowbowl and Lee Canyon; unlimited at the others.",
+     "lastPrice": {
+      "adult": 999,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.thepowerpass.ski/all-passes"
+     },
+     "sharedDays": 12
+    },
+    {
+     "id": "power-pass-core",
+     "name": "Power Pass Core (4 days)",
+     "url": "https://www.thepowerpass.ski/all-passes",
+     "price": {
+      "adult": 699,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "4 days in all at the resorts with a day limit.",
+     "lastPrice": {
+      "adult": 699,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.thepowerpass.ski/all-passes"
+     },
+     "sharedDays": 4
+    },
+    {
+     "id": "weekday-power-pass",
+     "name": "Weekday Power Pass",
+     "url": "https://www.thepowerpass.ski/all-passes",
+     "price": {
+      "adult": 499,
+      "currency": "USD",
+      "from": true
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "Choose 1 to 5 weekdays when you buy.",
+     "lastPrice": {
+      "adult": 499,
+      "currency": "USD",
+      "from": true,
+      "asOf": "2026-12-27",
+      "source": "https://www.thepowerpass.ski/all-passes"
+     }
+    }
+   ],
+   "variants": [
+    "Also includes days at partner mountains."
+   ],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "arizona-snowbowl",
+     "name": "Arizona Snowbowl",
+     "state": "AZ",
+     "source": "https://www.thepowerpass.ski/all-passes",
+     "access": {
+      "power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "power-pass-select": {
+       "days": 12,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "12 days shared across Purgatory, Snowbowl and Lee Canyon"
+      },
+      "power-pass-core": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days shared (also with Spider Mountain bike park)"
+      },
+      "weekday-power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ]
+       ],
+       "restrictions": "Only the 1-5 weekdays chosen at purchase; no Saturdays or Sundays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "brian-head",
+     "name": "Brian Head",
+     "state": "UT",
+     "source": "https://www.thepowerpass.ski/all-passes",
+     "access": {
+      "power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "power-pass-select": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "power-pass-core": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days shared (also with Spider Mountain bike park)"
+      },
+      "weekday-power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ]
+       ],
+       "restrictions": "Only the 1-5 weekdays chosen at purchase; no Saturdays or Sundays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "lee-canyon",
+     "name": "Lee Canyon",
+     "state": "NV",
+     "source": "https://www.thepowerpass.ski/all-passes",
+     "access": {
+      "power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "power-pass-select": {
+       "days": 12,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "12 days shared across Purgatory, Snowbowl and Lee Canyon"
+      },
+      "power-pass-core": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days shared (also with Spider Mountain bike park)"
+      },
+      "weekday-power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ]
+       ],
+       "restrictions": "Only the 1-5 weekdays chosen at purchase; no Saturdays or Sundays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "nordic-valley",
+     "name": "Nordic Valley",
+     "state": "UT",
+     "source": "https://www.thepowerpass.ski/all-passes",
+     "access": {
+      "power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "power-pass-select": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "power-pass-core": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "Restricted skiing, blackout dates apply"
+      },
+      "weekday-power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ]
+       ],
+       "restrictions": "Only the 1-5 weekdays chosen at purchase; no Saturdays or Sundays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "pajarito",
+     "name": "Pajarito",
+     "state": "NM",
+     "source": "https://www.thepowerpass.ski/all-passes",
+     "access": {
+      "power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "power-pass-select": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "power-pass-core": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "weekday-power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ]
+       ],
+       "restrictions": "Only the 1-5 weekdays chosen at purchase; no Saturdays or Sundays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "purgatory-resort",
+     "name": "Purgatory",
+     "state": "CO",
+     "source": "https://www.thepowerpass.ski/all-passes",
+     "access": {
+      "power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "power-pass-select": {
+       "days": 12,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "12 days shared across Purgatory, Snowbowl and Lee Canyon"
+      },
+      "power-pass-core": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days shared (also with Spider Mountain bike park)"
+      },
+      "weekday-power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ]
+       ],
+       "restrictions": "Only the 1-5 weekdays chosen at purchase; no Saturdays or Sundays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "sandia-peak",
+     "name": "Sandia Peak",
+     "state": "NM",
+     "source": "https://www.thepowerpass.ski/all-passes",
+     "access": {
+      "power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "power-pass-select": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "power-pass-core": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "weekday-power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ]
+       ],
+       "restrictions": "Only the 1-5 weekdays chosen at purchase; no Saturdays or Sundays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "sipapu",
+     "name": "Sipapu",
+     "state": "NM",
+     "source": "https://www.thepowerpass.ski/all-passes",
+     "access": {
+      "power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "power-pass-select": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "power-pass-core": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "weekday-power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ]
+       ],
+       "restrictions": "Only the 1-5 weekdays chosen at purchase; no Saturdays or Sundays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "willamette-pass",
+     "name": "Willamette Pass",
+     "state": "OR",
+     "source": "https://www.thepowerpass.ski/all-passes",
+     "access": {
+      "power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "power-pass-select": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "power-pass-core": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "Restricted skiing, blackout dates apply"
+      },
+      "weekday-power-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ]
+       ],
+       "restrictions": "Only the 1-5 weekdays chosen at purchase; no Saturdays or Sundays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "new-england-pass",
+   "name": "New England Pass",
+   "operator": "Boyne Resorts",
+   "url": "https://www.newenglandpass.com/new-england-pass",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "nep-gold",
+     "name": "New England Gold Pass",
+     "url": "https://www.newenglandpass.com/new-england-pass",
+     "price": {
+      "adult": 1689,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": null,
+     "lastPrice": {
+      "adult": 1689,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.newenglandpass.com/new-england-pass"
+     }
+    },
+    {
+     "id": "nep-silver",
+     "name": "New England Silver Pass",
+     "url": "https://www.newenglandpass.com/new-england-pass",
+     "price": {
+      "adult": 1149,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": null,
+     "lastPrice": {
+      "adult": 1149,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.newenglandpass.com/new-england-pass"
+     }
+    },
+    {
+     "id": "nep-bronze",
+     "name": "New England Bronze Pass",
+     "url": "https://www.newenglandpass.com/new-england-pass",
+     "price": {
+      "adult": 799,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "Monday to Friday.",
+     "lastPrice": {
+      "adult": 799,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.newenglandpass.com/new-england-pass"
+     }
+    },
+    {
+     "id": "nep-afternoon",
+     "name": "New England Afternoon Pass",
+     "url": "https://www.newenglandpass.com/new-england-pass",
+     "price": {
+      "adult": 699,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "From noon.",
+     "lastPrice": {
+      "adult": 699,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.newenglandpass.com/new-england-pass"
+     }
+    }
+   ],
+   "variants": [
+    "Cheaper versions for ages 19 to 29, college students, youth and seniors."
+   ],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "loon-mountain",
+     "name": "Loon",
+     "state": "NH",
+     "source": "https://www.newenglandpass.com/new-england-pass",
+     "access": {
+      "nep-gold": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "nep-afternoon": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "From noon",
+       "note": null,
+       "partDay": true
+      },
+      "nep-silver": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ],
+        [
+         "2027-02-15",
+         "2027-02-15"
+        ],
+        [
+         "2027-02-20",
+         "2027-02-20"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      },
+      "nep-bronze": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ],
+        [
+         "2027-02-15",
+         "2027-02-19"
+        ],
+        [
+         "2027-01-18",
+         "2027-01-18"
+        ]
+       ],
+       "restrictions": "Monday to Friday only, apart from early and late season access dates",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "sugarloaf",
+     "name": "Sugarloaf",
+     "state": "ME",
+     "source": "https://www.newenglandpass.com/new-england-pass",
+     "access": {
+      "nep-gold": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "nep-afternoon": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "From noon",
+       "note": null,
+       "partDay": true
+      },
+      "nep-silver": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      },
+      "nep-bronze": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ],
+        [
+         "2027-02-15",
+         "2027-02-19"
+        ]
+       ],
+       "restrictions": "Monday to Friday only, apart from early and late season access dates",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "sunday-river",
+     "name": "Sunday River",
+     "state": "ME",
+     "source": "https://www.newenglandpass.com/new-england-pass",
+     "access": {
+      "nep-gold": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "nep-afternoon": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "From noon",
+       "note": null,
+       "partDay": true
+      },
+      "nep-silver": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-27",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      },
+      "nep-bronze": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-28",
+         "2026-12-31"
+        ],
+        [
+         "2027-02-15",
+         "2027-02-19"
+        ]
+       ],
+       "restrictions": "Monday to Friday only, apart from early and late season access dates",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "shawnee-peak",
+     "name": "Pleasant Mountain",
+     "state": "ME",
+     "source": "https://www.pleasantmountain.com/season-passes/new-england-pass",
+     "access": {
+      "nep-gold": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "nep-afternoon": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "From noon",
+       "note": null,
+       "partDay": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "white-mountain-superpass",
+   "name": "White Mountain Superpass",
+   "operator": "Bretton Woods, Cannon, Cranmore and Waterville Valley",
+   "url": "https://www.waterville.com/top-season-passes",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "white-mountain-superpass",
+     "name": "White Mountain Superpass",
+     "url": "https://www.waterville.com/top-season-passes",
+     "price": {
+      "adult": 1709,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": null,
+     "lastPrice": {
+      "adult": 1709,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.waterville.com/top-season-passes"
+     }
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "bretton-woods",
+     "name": "Bretton Woods",
+     "state": "NH",
+     "source": "https://www.waterville.com/top-season-passes",
+     "access": {
+      "white-mountain-superpass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "cannon-mountain",
+     "name": "Cannon Mountain",
+     "state": "NH",
+     "source": "https://www.waterville.com/top-season-passes",
+     "access": {
+      "white-mountain-superpass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "cranmore-mountain",
+     "name": "Cranmore",
+     "state": "NH",
+     "source": "https://www.waterville.com/top-season-passes",
+     "access": {
+      "white-mountain-superpass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "waterville-valley",
+     "name": "Waterville Valley",
+     "state": "NH",
+     "source": "https://www.waterville.com/top-season-passes",
+     "access": {
+      "white-mountain-superpass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "les-sommets",
+   "name": "Les Sommets Pass",
+   "operator": "Les Sommets",
+   "url": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "sommets-unlimited",
+     "name": "Les Sommets Unlimited Pass",
+     "url": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/",
+     "price": {
+      "adult": 1059,
+      "currency": "CAD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": null,
+     "lastPrice": {
+      "adult": 1059,
+      "currency": "CAD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/"
+     }
+    },
+    {
+     "id": "sommets-combined",
+     "name": "Les Sommets Combined Pass",
+     "url": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/",
+     "price": {
+      "adult": 759,
+      "currency": "CAD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": null,
+     "lastPrice": {
+      "adult": 759,
+      "currency": "CAD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/"
+     }
+    },
+    {
+     "id": "sommets-perfect",
+     "name": "Les Sommets Perfect Pass",
+     "url": "https://www.sommets.com/en/online-store/sommet-saint-sauveur-ski-pass/perfectpass--4404292",
+     "price": {
+      "adult": 459,
+      "currency": "CAD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": null,
+     "lastPrice": {
+      "adult": 459,
+      "currency": "CAD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/"
+     }
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "untracked": [
+    "Versant Avila"
+   ],
+   "resorts": [
+    {
+     "slug": "sommet-edelweiss",
+     "name": "Sommet Edelweiss",
+     "state": "QC",
+     "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/",
+     "access": {
+      "sommets-unlimited": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "sommets-perfect": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Valid all day Monday to Friday and every evening from 3 PM; evenings only in the holidays and school break; any time at the start and end of the season",
+       "note": null,
+       "blackoutsUnstated": true,
+       "partDay": true
+      },
+      "sommets-combined": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "sommet-gabriel",
+     "name": "Sommet Gabriel",
+     "state": "QC",
+     "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/",
+     "access": {
+      "sommets-unlimited": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "sommets-perfect": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Valid all day Monday to Friday and every evening from 3 PM; evenings only in the holidays and school break; any time at the start and end of the season",
+       "note": null,
+       "blackoutsUnstated": true,
+       "partDay": true
+      },
+      "sommets-combined": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "sommet-morin-heights",
+     "name": "Sommet Morin Heights",
+     "state": "QC",
+     "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/",
+     "access": {
+      "sommets-unlimited": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "sommets-perfect": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Valid all day Monday to Friday and every evening from 3 PM; evenings only in the holidays and school break; any time at the start and end of the season",
+       "note": null,
+       "blackoutsUnstated": true,
+       "partDay": true
+      },
+      "sommets-combined": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "sommet-olympia",
+     "name": "Sommet Olympia",
+     "state": "QC",
+     "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/",
+     "access": {
+      "sommets-unlimited": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "sommets-perfect": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Valid all day Monday to Friday and every evening from 3 PM; evenings only in the holidays and school break; any time at the start and end of the season",
+       "note": null,
+       "blackoutsUnstated": true,
+       "partDay": true
+      },
+      "sommets-combined": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "sommet-saint-sauveur",
+     "name": "Sommet Saint-Sauveur",
+     "state": "QC",
+     "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/rates/",
+     "access": {
+      "sommets-unlimited": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      },
+      "sommets-perfect": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Valid all day Monday to Friday and every evening from 3 PM; evenings only in the holidays and school break; any time at the start and end of the season",
+       "note": null,
+       "blackoutsUnstated": true,
+       "partDay": true
+      },
+      "sommets-combined": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Valid evenings from 4 PM, at the start and end of the season, and daytime Monday to Wednesday after the holidays",
+       "note": null,
+       "blackoutsUnstated": true,
+       "partDay": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "macearth-japan",
+   "name": "MacEarth Japan Pass",
+   "operator": "MacEarth and Chubu Snow Alliance",
+   "url": "https://seasonpass.chubu-snow.com/mej/",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "macearth-japan",
+     "name": "MacEarth Japan Season Pass",
+     "url": "https://seasonpass.chubu-snow.com/mej/",
+     "price": null,
+     "priceRisesOn": null,
+     "onSaleUntil": "2026-10-15",
+     "onSaleNow": false,
+     "notes": "Sales for this winter ended Oct 15.",
+     "lastPrice": {
+      "adult": 77800,
+      "currency": "JPY",
+      "from": false,
+      "asOf": "2026-10-15",
+      "source": "https://prtimes.jp/main/html/rd/p/000000030.000038757.html"
+     }
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "untracked": [
+    "Horotachi (Horokanai)"
+   ],
+   "resorts": [
+    {
+     "slug": "aomori-spring-resort",
+     "name": "Aomori Spring Resort",
+     "state": "AO",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "canmore-ski-village",
+     "name": "Canmore Ski Village",
+     "state": "HK",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "chikusa-kogen",
+     "name": "Chikusa Kogen",
+     "state": "HY",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Night skiing needs a paid night option",
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "dynaland",
+     "name": "Dynaland",
+     "state": "GF",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Night skiing needs a paid night option",
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "biwako-hakodateyama",
+     "name": "Hakodateyama",
+     "state": "SH",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "hakuba-sanosaka",
+     "name": "Hakuba Sanosaka",
+     "state": "NA",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "hyounosen-kokusai",
+     "name": "Hyounosen Kokusai",
+     "state": "HY",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "iizuna-resort",
+     "name": "Iizuna Resort",
+     "state": "NA",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "No night skiing",
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "kandatsu-snow-resort",
+     "name": "Kandatsu Snow Resort",
+     "state": "NI",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "No night skiing",
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "manba",
+     "name": "Kannabe Kogen Manba",
+     "state": "HY",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "kurohime-kogen-snow-park",
+     "name": "Kurohime Kogen Snow Park",
+     "state": "NA",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "mineyama-kogen-resort-white-peak",
+     "name": "Mineyama Kogen White Peak",
+     "state": "HY",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Night skiing needs a paid night option",
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "nayoro-piyashiri",
+     "name": "Nayoro Piyashiri",
+     "state": "HK",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "ojiro",
+     "name": "Ojiro",
+     "state": "HY",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "shibetsu-hinata",
+     "name": "Shibetsu Hinata",
+     "state": "HK",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "sugadaira-kogen-pine-beak",
+     "name": "Sugadaira Kogen Pine Beak",
+     "state": "NA",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "takasu-snow-park",
+     "name": "Takasu Snow Park",
+     "state": "GF",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "kijima-snow-park",
+     "name": "The Kijima Snow Park",
+     "state": "NA",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "ushidake-onsen",
+     "name": "Ushidake Onsen",
+     "state": "TY",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "utopia-saioto",
+     "name": "Utopia Saioto",
+     "state": "HS",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "washigatake",
+     "name": "Washigatake",
+     "state": "GF",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "wassamu-higashiyama",
+     "name": "Wassamu Higashiyama",
+     "state": "HK",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "whitepia-takasu",
+     "name": "Whitepia Takasu",
+     "state": "GF",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "x-jam-takaifuji",
+     "name": "X-JAM Takaifuji",
+     "state": "NA",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "yomase-onsen",
+     "name": "Yomase Onsen",
+     "state": "NA",
+     "source": "https://seasonpass.chubu-snow.com/mej/",
+     "access": {
+      "macearth-japan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "snow-resort-club-16",
+   "name": "Snow Resort Club Pass",
+   "operator": "JTB",
+   "url": "https://www.jtb.co.jp/cvstkt/ski/season/",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "snow-resort-club-16",
+     "name": "16-Resort Common Season Pass",
+     "url": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "price": {
+      "adult": 75000,
+      "currency": "JPY"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": "2027-03-15",
+     "onSaleNow": true,
+     "notes": "Swap it for a day ticket at the resort, once a day. Each resort's own season dates apply.",
+     "lastPrice": {
+      "adult": 75000,
+      "currency": "JPY",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.jtb.co.jp/cvstkt/ski/season/"
+     }
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "daikura",
+     "name": "Aizu Kogen Daikura",
+     "state": "FS",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "aizu-kogen-nango",
+     "name": "Aizu Kogen Nango",
+     "state": "FS",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "akakura-onsen",
+     "name": "Akakura Onsen",
+     "state": "NI",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "chateraise-ski-valley-koumi",
+     "name": "Chateraise Koumi",
+     "state": "NA",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "chateraise-ski-valley-nobeyama",
+     "name": "Chateraise Nobeyama",
+     "state": "NA",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hakodate-nanae-snowpark",
+     "name": "Hakodate Nanae Snowpark",
+     "state": "HK",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "iizuna-resort",
+     "name": "Iizuna Resort",
+     "state": "NA",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "iwate-kogen-snow-park",
+     "name": "Iwate Kogen Snow Park",
+     "state": "IW",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kurobushi-kogen-snow-park-jangle-jungle",
+     "name": "Kurobushi Kogen Jangle Jungle",
+     "state": "YG",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kurohime-kogen-snow-park",
+     "name": "Kurohime Kogen",
+     "state": "NA",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kurumayama-kogen-skypark",
+     "name": "Kurumayama Kogen SKYPARK",
+     "state": "NA",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "okutone-snow-park",
+     "name": "Okutone Snow Park",
+     "state": "GM",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "ryuoo-ski-park",
+     "name": "Ryuoo Ski Park",
+     "state": "NA",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "shirakabako-royalhill",
+     "name": "Shirakabako Royal Hill",
+     "state": "NA",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "tangram-ski-circus",
+     "name": "Tangram Ski Circus",
+     "state": "NA",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "yachiho-kogen",
+     "name": "Yachiho Kogen",
+     "state": "NA",
+     "source": "https://www.jtb.co.jp/cvstkt/ski/season/",
+     "access": {
+      "snow-resort-club-16": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hakuba-valley",
+   "name": "Hakuba Valley Pass",
+   "operator": "Hakuba Valley",
+   "url": "https://www.hakubavalley.com/en/seasonpass/",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "hakuba-valley-all-mountain",
+     "name": "Hakuba Valley Season Pass",
+     "url": "https://www.hakubavalley.com/en/seasonpass/",
+     "price": {
+      "adult": 188900,
+      "currency": "JPY"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": "2027-02-02",
+     "onSaleNow": true,
+     "notes": "Day skiing only: night skiing costs extra. At Jigatake, swap the pass for a day pass each time.",
+     "lastPrice": {
+      "adult": 188900,
+      "currency": "JPY",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.hakubavalley.com/en/seasonpass/"
+     }
+    }
+   ],
+   "variants": [
+    "Adult is 19 and over. Residents of Japan can buy cheaper early tiers."
+   ],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "hakuba-cortina",
+     "name": "Cortina",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hakuba-goryu",
+     "name": "Hakuba Goryu",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hakuba-sanosaka",
+     "name": "Hakuba Sanosaka",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hakuba-47",
+     "name": "Hakuba47",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hakuba-happo-one",
+     "name": "Happo-One",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hakuba-iwatake",
+     "name": "Iwatake",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "jiigatake",
+     "name": "Jigatake",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Exchange the pass for a day ticket at the ticket center each visit",
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kashimayari-sports-village",
+     "name": "Kashimayari",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hakuba-norikura",
+     "name": "Norikura",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "tsugaike-kogen",
+     "name": "Tsugaike",
+     "state": "NA",
+     "source": "https://www.hakubavalley.com/en/seasonpass/",
+     "access": {
+      "hakuba-valley-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "nagano7",
+   "name": "NAGANO7 Powder Dream Pass",
+   "operator": "Shinshu Iiyama Tourism Bureau",
+   "url": "https://powderdreampass.com/",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "nagano7",
+     "name": "NAGANO7 Powder Dream Pass",
+     "url": "https://powderdreampass.com/",
+     "price": {
+      "adult": 160000,
+      "currency": "JPY"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": "2027-01-31",
+     "onSaleNow": true,
+     "notes": "Daytime only: no night or early-morning sessions.",
+     "lastPrice": {
+      "adult": 160000,
+      "currency": "JPY",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://powderdreampass.com/"
+     }
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "madarao-kogen",
+     "name": "Madarao Kogen",
+     "state": "NA",
+     "source": "https://powderdreampass.com/",
+     "access": {
+      "nagano7": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Daytime only: no night or early-morning sessions",
+       "note": "Usable Dec 12 to Mar 28",
+       "blackoutsUnstated": true,
+       "usable": [
+        "2026-12-12",
+        "2027-03-28"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "nozawa-onsen",
+     "name": "Nozawa Onsen",
+     "state": "NA",
+     "source": "https://powderdreampass.com/",
+     "access": {
+      "nagano7": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Daytime only: no night or early-morning sessions",
+       "note": "Usable Nov 28 to May 5",
+       "blackoutsUnstated": true,
+       "usable": [
+        "2026-11-28",
+        "2027-05-05"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "romance-no-kamisama-snow-resort",
+     "name": "Romance no Kamisama",
+     "state": "NA",
+     "source": "https://powderdreampass.com/",
+     "access": {
+      "nagano7": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Daytime only: no night or early-morning sessions",
+       "note": "Usable Dec 12 to Apr 4",
+       "blackoutsUnstated": true,
+       "usable": [
+        "2026-12-12",
+        "2027-04-04"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "ryuoo-ski-park",
+     "name": "Ryuoo",
+     "state": "NA",
+     "source": "https://powderdreampass.com/",
+     "access": {
+      "nagano7": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Daytime only: no night or early-morning sessions",
+       "note": "Usable Dec 5 to Mar 28",
+       "blackoutsUnstated": true,
+       "usable": [
+        "2026-12-05",
+        "2027-03-28"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "shiga-kogen",
+     "name": "Shiga Kogen",
+     "state": "NA",
+     "source": "https://powderdreampass.com/",
+     "access": {
+      "nagano7": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Daytime only: no night or early-morning sessions",
+       "note": "Usable Dec 1 to May 5",
+       "blackoutsUnstated": true,
+       "usable": [
+        "2026-12-01",
+        "2027-05-05"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "tangram-ski-circus",
+     "name": "Tangram",
+     "state": "NA",
+     "source": "https://powderdreampass.com/",
+     "access": {
+      "nagano7": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Daytime only: no night or early-morning sessions",
+       "note": "Usable Dec 19 to Mar 28",
+       "blackoutsUnstated": true,
+       "usable": [
+        "2026-12-19",
+        "2027-03-28"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "togakushi",
+     "name": "Togakushi",
+     "state": "NA",
+     "source": "https://powderdreampass.com/",
+     "access": {
+      "nagano7": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Daytime only: no night or early-morning sessions",
+       "note": "Usable Dec 12 to Mar 31",
+       "blackoutsUnstated": true,
+       "usable": [
+        "2026-12-12",
+        "2027-03-31"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "takasu-mountains",
+   "name": "Takasu Mountains Pass",
+   "operator": "Chubu Snow Alliance",
+   "url": "https://seasonpass.chubu-snow.com/tms/",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "takasu-mountains",
+     "name": "Takasu Mountains Season Pass",
+     "url": "https://seasonpass.chubu-snow.com/tms/",
+     "price": null,
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": false,
+     "notes": "The advance sale has ended; still sold at the resorts' ticket windows.",
+     "lastPrice": {
+      "adult": 77000,
+      "currency": "JPY",
+      "from": false,
+      "asOf": "2026-10-15",
+      "source": "https://prtimes.jp/main/html/rd/p/000000030.000038757.html"
+     }
+    }
+   ],
+   "variants": [
+    "Weekday pass ¥48,000 (no weekends, holidays or New Year)."
+   ],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "dynaland",
+     "name": "Dynaland",
+     "state": "GF",
+     "source": "https://seasonpass.chubu-snow.com/tms/",
+     "access": {
+      "takasu-mountains": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Some night sessions need a separate option."
+      }
+     }
+    },
+    {
+     "slug": "hirugano-kogen",
+     "name": "Hirugano Kogen",
+     "state": "GF",
+     "source": "https://seasonpass.chubu-snow.com/tms/",
+     "access": {
+      "takasu-mountains": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Some night sessions need a separate option."
+      }
+     }
+    },
+    {
+     "slug": "takasu-snow-park",
+     "name": "Takasu Snow Park",
+     "state": "GF",
+     "source": "https://seasonpass.chubu-snow.com/tms/",
+     "access": {
+      "takasu-mountains": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Some night sessions need a separate option."
+      }
+     }
+    },
+    {
+     "slug": "washigatake",
+     "name": "Washigatake",
+     "state": "GF",
+     "source": "https://seasonpass.chubu-snow.com/tms/",
+     "access": {
+      "takasu-mountains": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Some night sessions need a separate option."
+      }
+     }
+    },
+    {
+     "slug": "whitepia-takasu",
+     "name": "Whitepia Takasu",
+     "state": "GF",
+     "source": "https://seasonpass.chubu-snow.com/tms/",
+     "access": {
+      "takasu-mountains": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Some night sessions need a separate option."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mt-myoko-super",
+   "name": "Mt. Myoko Super Pass",
+   "operator": "Myoko Tourism",
+   "url": "https://myokotourism.com/season-passes/",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "mt-myoko-super",
+     "name": "Mt. Myoko Super Season Pass",
+     "url": "https://myokotourism.com/season-passes/",
+     "price": {
+      "adult": 130000,
+      "currency": "JPY"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": "2027-03-31",
+     "onSaleNow": true,
+     "notes": null,
+     "lastPrice": {
+      "adult": 130000,
+      "currency": "JPY",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://myokotourism.com/season-passes/"
+     }
+    }
+   ],
+   "variants": [
+    "Shuttle add-on ¥20,000."
+   ],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "akakura-kanko",
+     "name": "Akakura Kanko",
+     "state": "NI",
+     "source": "https://myokotourism.com/season-passes/",
+     "access": {
+      "mt-myoko-super": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "akakura-onsen",
+     "name": "Akakura Onsen",
+     "state": "NI",
+     "source": "https://myokotourism.com/season-passes/",
+     "access": {
+      "mt-myoko-super": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "ikenotaira-onsen",
+     "name": "Ikenotaira Onsen",
+     "state": "NI",
+     "source": "https://myokotourism.com/season-passes/",
+     "access": {
+      "mt-myoko-super": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "myoko-suginohara",
+     "name": "Myoko Suginohara",
+     "state": "NI",
+     "source": "https://myokotourism.com/season-passes/",
+     "access": {
+      "mt-myoko-super": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mt3-pass",
+   "name": "Mt.3 Pass",
+   "operator": "Prince Hotels, Okushiga Kogen and Madarao",
+   "url": "https://www.princehotels.co.jp/ski/shiga/winter/mt-3pass/",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "mt3-pass",
+     "name": "Mt.3 Season Pass",
+     "url": "https://www.princehotels.co.jp/ski/shiga/winter/mt-3pass/",
+     "price": {
+      "adult": 95000,
+      "currency": "JPY"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": "2027-01-31",
+     "onSaleNow": true,
+     "notes": "In Shiga Kogen, only Yakebitaiyama and Okushiga.",
+     "lastPrice": {
+      "adult": 95000,
+      "currency": "JPY",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.princehotels.co.jp/ski/shiga/informations/mt3pass/"
+     }
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "madarao-kogen",
+     "name": "Madarao Kogen",
+     "state": "NA",
+     "source": "https://www.princehotels.co.jp/ski/shiga/winter/mt-3pass/",
+     "access": {
+      "mt3-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "shiga-kogen",
+     "name": "Shiga Kogen Yakebitaiyama",
+     "state": "NA",
+     "source": "https://www.princehotels.co.jp/ski/shiga/winter/mt-3pass/",
+     "access": {
+      "mt3-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Yakebitaiyama and Okushiga areas only",
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "tangram-ski-circus",
+     "name": "Tangram Ski Circus",
+     "state": "NA",
+     "source": "https://www.princehotels.co.jp/ski/shiga/winter/mt-3pass/",
+     "access": {
+      "mt3-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "naeba-kagura-hakkaisan",
+   "name": "Naeba, Kagura and Hakkaisan Pass",
+   "operator": "Prince Hotels",
+   "url": "https://www.princehotels.co.jp/ski/naeba/informations/seasonticket",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "naeba-kagura-hakkaisan",
+     "name": "Naeba, Kagura and Hakkaisan Season Pass",
+     "url": "https://www.princehotels.co.jp/ski/naeba/informations/seasonticket",
+     "price": null,
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "The price is in the Prince Hotels online store."
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "kagura",
+     "name": "Kagura",
+     "state": "NI",
+     "source": "https://www.princehotels.co.jp/ski/naeba/informations/seasonticket",
+     "access": {
+      "naeba-kagura-hakkaisan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hakkaisan",
+     "name": "Muikamachi Hakkaisan",
+     "state": "NI",
+     "source": "https://www.princehotels.co.jp/ski/naeba/informations/seasonticket",
+     "access": {
+      "naeba-kagura-hakkaisan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "naeba",
+     "name": "Naeba",
+     "state": "NI",
+     "source": "https://www.princehotels.co.jp/ski/naeba/informations/seasonticket",
+     "access": {
+      "naeba-kagura-hakkaisan": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "niseko-united",
+   "name": "Niseko United Pass",
+   "operator": "Niseko United",
+   "url": "https://www.niseko.ne.jp/en/all-mountain-season-pass",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "niseko-united-all-mountain",
+     "name": "Niseko All Mountain Season Pass",
+     "url": "https://www.niseko.ne.jp/en/all-mountain-season-pass",
+     "price": {
+      "adult": 184400,
+      "currency": "JPY"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "Annupuri, Niseko Village, Grand Hirafu and Hanazono. ¥1,000 card deposit.",
+     "lastPrice": {
+      "adult": 184400,
+      "currency": "JPY",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.niseko.ne.jp/en/all-mountain-season-pass"
+     }
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "resorts": [
+    {
+     "slug": "niseko-united",
+     "name": "Niseko United",
+     "state": "HK",
+     "source": "https://www.niseko.ne.jp/en/all-mountain-season-pass",
+     "access": {
+      "niseko-united-all-mountain": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "epic-australia",
+   "name": "Epic Australia Pass",
+   "operator": "Vail Resorts",
+   "url": "https://www.epicaustraliapass.com.au/passes/epic-australia-pass",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "epic-australia",
+     "name": "Epic Australia Pass",
+     "url": "https://www.epicaustraliapass.com.au/passes/epic-australia-pass",
+     "price": {
+      "adult": 1169,
+      "currency": "AUD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "Also gives access to Vail Resorts' northern resorts in 2027–28.",
+     "lastPrice": {
+      "adult": 1169,
+      "currency": "AUD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.epicaustraliapass.com.au/passes/epic-australia-pass"
+     }
+    },
+    {
+     "id": "epic-australia-4-day-peak",
+     "name": "Epic Australia 4-Day Pass, peak dates included",
+     "url": "https://www.epicaustraliapass.com.au/passes/epic-australia-4-day-pass",
+     "price": {
+      "adult": 669,
+      "currency": "AUD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "4 days in all across the three resorts.",
+     "lastPrice": {
+      "adult": 669,
+      "currency": "AUD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.epicaustraliapass.com.au/passes/epic-australia-4-day-pass"
+     },
+     "totalDays": 4
+    },
+    {
+     "id": "epic-australia-4-day-off-peak",
+     "name": "Epic Australia 4-Day Pass, peak dates excluded",
+     "url": "https://www.epicaustraliapass.com.au/passes/epic-australia-4-day-pass",
+     "price": {
+      "adult": 639,
+      "currency": "AUD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "4 days in all across the three resorts.",
+     "lastPrice": {
+      "adult": 639,
+      "currency": "AUD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://www.epicaustraliapass.com.au/passes/epic-australia-4-day-pass"
+     },
+     "totalDays": 4
+    }
+   ],
+   "variants": [],
+   "saleNote": null,
+   "season": "2027",
+   "resorts": [
+    {
+     "slug": "falls-creek",
+     "name": "Falls Creek",
+     "state": "VC",
+     "source": "https://www.epicaustraliapass.com.au/passes/epic-australia-pass",
+     "access": {
+      "epic-australia": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "epic-australia-4-day-peak": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "4 days shared across the three resorts"
+      },
+      "epic-australia-4-day-off-peak": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2027-07-03",
+         "2027-07-18"
+        ],
+        [
+         "2027-08-07",
+         "2027-08-07"
+        ],
+        [
+         "2027-08-14",
+         "2027-08-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days shared across the three resorts"
+      }
+     }
+    },
+    {
+     "slug": "mt-hotham",
+     "name": "Hotham",
+     "state": "VC",
+     "source": "https://www.epicaustraliapass.com.au/passes/epic-australia-pass",
+     "access": {
+      "epic-australia": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "epic-australia-4-day-peak": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "4 days shared across the three resorts"
+      },
+      "epic-australia-4-day-off-peak": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2027-07-03",
+         "2027-07-18"
+        ],
+        [
+         "2027-08-07",
+         "2027-08-07"
+        ],
+        [
+         "2027-08-14",
+         "2027-08-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days shared across the three resorts"
+      }
+     }
+    },
+    {
+     "slug": "perisher",
+     "name": "Perisher",
+     "state": "NW",
+     "source": "https://www.epicaustraliapass.com.au/passes/epic-australia-pass",
+     "access": {
+      "epic-australia": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "epic-australia-4-day-peak": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "4 days shared across the three resorts"
+      },
+      "epic-australia-4-day-off-peak": {
+       "days": 4,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2027-07-03",
+         "2027-07-18"
+        ],
+        [
+         "2027-08-07",
+         "2027-08-07"
+        ],
+        [
+         "2027-08-14",
+         "2027-08-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": "4 days shared across the three resorts"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chill",
+   "name": "Chill Pass",
+   "operator": "Chill Explore",
+   "url": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "chill-season",
+     "name": "Chill Season Pass",
+     "url": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "price": null,
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "Prices are on the pass website. Craigieburn Valley isn't on it in 2027."
+    }
+   ],
+   "variants": [
+    "5 and 7 day travel passes go on sale in autumn 2027 (March to May)."
+   ],
+   "saleNote": null,
+   "untracked": [
+    "Temple Basin"
+   ],
+   "season": "2027",
+   "resorts": [
+    {
+     "slug": "awakino",
+     "name": "Awakino",
+     "state": "CB",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "broken-river",
+     "name": "Broken River",
+     "state": "CB",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "fox-peak",
+     "name": "Fox Peak",
+     "state": "CB",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hanmer-springs",
+     "name": "Hanmer Springs",
+     "state": "CB",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "mt-cheeseman",
+     "name": "Mt Cheeseman",
+     "state": "CB",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "mt-dobson",
+     "name": "Mt Dobson",
+     "state": "CB",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "mt-lyford",
+     "name": "Mt Lyford",
+     "state": "ML",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "mt-olympus",
+     "name": "Mt Olympus",
+     "state": "CB",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "porters",
+     "name": "Porters",
+     "state": "CB",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "rainbow",
+     "name": "Rainbow",
+     "state": "TM",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "tukino",
+     "name": "Tukino",
+     "state": "WK",
+     "source": "https://www.chillout.co.nz/pages/chill-2027-season-pass-prices",
+     "access": {
+      "chill-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cardrona-treble-cone",
+   "name": "Cardrona and Treble Cone Pass",
+   "operator": "RealNZ",
+   "url": "https://cardrona-treblecone.com/passes/season-passes",
+   "checkedOn": "2026-12-27",
+   "products": [
+    {
+     "id": "ctc-unlimited",
+     "name": "Cardrona and Treble Cone Unlimited Pass",
+     "url": "https://cardrona-treblecone.com/passes/season-passes",
+     "price": {
+      "adult": 1579,
+      "currency": "NZD"
+     },
+     "priceRisesOn": "2027-04-01",
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": null,
+     "lastPrice": {
+      "adult": 1579,
+      "currency": "NZD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://cardrona-treblecone.com/passes/season-passes"
+     }
+    },
+    {
+     "id": "ctc-saver",
+     "name": "Cardrona Saver Pass",
+     "url": "https://cardrona-treblecone.com/passes/season-passes",
+     "price": {
+      "adult": 1119,
+      "currency": "NZD"
+     },
+     "priceRisesOn": "2027-04-01",
+     "onSaleUntil": "2027-04-30",
+     "onSaleNow": true,
+     "notes": "Cardrona only.",
+     "lastPrice": {
+      "adult": 1119,
+      "currency": "NZD",
+      "from": false,
+      "asOf": "2026-12-27",
+      "source": "https://cardrona-treblecone.com/passes/season-passes"
+     }
+    }
+   ],
+   "variants": [
+    "Adult is 18 to 64. The season dates are tentative: Cardrona Jun 12 to Oct 10, Treble Cone Jun 26 to Sep 26."
+   ],
+   "saleNote": null,
+   "season": "2027",
+   "resorts": [
+    {
+     "slug": "cardrona",
+     "name": "Cardrona",
+     "state": "OT",
+     "source": "https://cardrona-treblecone.com/passes/season-passes",
+     "access": {
+      "ctc-unlimited": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "ctc-saver": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [
+        [
+         "2027-07-05",
+         "2027-07-16"
+        ]
+       ],
+       "restrictions": null,
+       "note": "Blackout dates tentative"
+      }
+     }
+    },
+    {
+     "slug": "treble-cone",
+     "name": "Treble Cone",
+     "state": "OT",
+     "source": "https://cardrona-treblecone.com/passes/season-passes",
+     "access": {
+      "ctc-unlimited": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
       }
      }
     }

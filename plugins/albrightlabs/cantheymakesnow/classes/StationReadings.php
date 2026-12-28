@@ -30,7 +30,7 @@ class StationReadings
 
     const CREDITS = [
         'JP' => ['name' => 'Japan Meteorological Agency', 'url' => 'https://www.jma.go.jp/bosai/amedas/'],
-        'CA' => ['name' => 'Environment and Climate Change Canada', 'url' => 'https://eccc-msc.github.io/open-data/licence/readme_en/'],
+        'CA' => ['name' => 'Environment and Climate Change Canada', 'url' => 'https://eccc-msc.github.io/open-data/en/licence/'],
     ];
 
     /** Fetch and save a country's stations; returns how many. Throws when the agency can't be read. */

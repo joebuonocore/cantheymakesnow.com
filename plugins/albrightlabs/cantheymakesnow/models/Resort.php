@@ -4,6 +4,7 @@ use Model;
 use Carbon\Carbon;
 use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts;
 
 /**
  * Resort Model: a curated ski area, searchable by name and shown on the map.
@@ -64,6 +65,9 @@ class Resort extends Model
         }
     }
 
+    /** Resorts we stopped listing because they've closed: slug => the state or prefecture their page now goes to. */
+    const RETIRED = ['echo-valley' => 'NA', 'uonuma-ohara' => 'NI'];
+
     public function scopeIsEnabled($query)
     {
         return $query->where('is_enabled', true);
@@ -82,10 +86,12 @@ class Resort extends Model
         $storm = $snow['powder'] ?? null;
         $tenths = fn ($inches) => $inches === null ? null : round((float) $inches, 1);
         $snowmaking = (new WeatherService())->snowmakingStats($result['zones'] ?? ['here' => $result]);
+        // No snow guns there: cold enough is still no snowmaking, in every list, count and card.
+        $natural = SnowmakingFacts::natural($result['resort']['slug'] ?? null);
 
         return [
             'last_wet_bulb' => round($result['answer']['wetBulbC'], 2),
-            'last_tier' => $result['answer']['tier'],
+            'last_tier' => $natural ? null : $result['answer']['tier'],
             'last_snow_24h_in' => $tenths($totals[24] ?? null),
             'last_snow_48h_in' => $tenths($totals[48] ?? null),
             'last_snow_72h_in' => $tenths($totals[72] ?? null),
@@ -93,12 +99,12 @@ class Resort extends Model
             'last_storm_start' => $storm ? $storm['start']->copy()->utc() : null,
             'last_storm_end' => $storm ? $storm['end']->copy()->utc() : null,
             'time_zone' => $result['timeZone'] ?? null,
-            'last_sm_hours_48' => $snowmaking['hours'],
-            'last_sm_hours_24' => $result['snowmakingHoursBy'][24] ?? null,
-            'last_sm_hours_72' => $result['snowmakingHoursBy'][72] ?? null,
-            'last_sm_great_hours_48' => $snowmaking['greatHours'],
+            'last_sm_hours_48' => $natural ? 0 : $snowmaking['hours'],
+            'last_sm_hours_24' => $natural ? 0 : ($result['snowmakingHoursBy'][24] ?? null),
+            'last_sm_hours_72' => $natural ? 0 : ($result['snowmakingHoursBy'][72] ?? null),
+            'last_sm_great_hours_48' => $natural ? 0 : $snowmaking['greatHours'],
             'last_sm_coldest_wb' => $snowmaking['coldestWetBulbC'] === null ? null : round($snowmaking['coldestWetBulbC'], 2),
-            'last_sm_next_start' => $snowmaking['nextStart'],
+            'last_sm_next_start' => $natural ? null : $snowmaking['nextStart'],
             // Saved through the query builder (not the model), so encoded here.
             'last_daily' => isset($result['daily']) ? json_encode($result['daily']) : null,
             // "Should I go?": the first day's headline (home page, embed JSON) and every day's rating.
@@ -444,6 +450,25 @@ class Resort extends Model
             $country === 'ALL' => array_keys(self::SUBDIVISION_NAMES),
             default => array_keys(self::STATE_NAMES + self::PROVINCE_NAMES),
         };
+    }
+
+    /**
+     * ISO 3166-2 codes, as OpenSkiMap has them, to ours: prefectures are numbers there ("JP-20"),
+     * and Tasmania and Tasman are both "TAS". US and Canadian codes are the same as ours.
+     */
+    const ISO_CODES = [
+        'JP-01' => 'HK', 'JP-02' => 'AO', 'JP-03' => 'IW', 'JP-04' => 'MG', 'JP-05' => 'AT', 'JP-06' => 'YG', 'JP-07' => 'FS', 'JP-09' => 'TG',
+        'JP-10' => 'GM', 'JP-15' => 'NI', 'JP-16' => 'TY', 'JP-17' => 'IS', 'JP-18' => 'FU', 'JP-19' => 'YN', 'JP-20' => 'NA', 'JP-21' => 'GF',
+        'JP-23' => 'AI', 'JP-25' => 'SH', 'JP-28' => 'HY', 'JP-31' => 'TT', 'JP-32' => 'SM', 'JP-33' => 'OY', 'JP-34' => 'HS', 'JP-38' => 'EH', 'JP-44' => 'OI',
+        'AU-NSW' => 'NW', 'AU-VIC' => 'VC', 'AU-TAS' => 'TS',
+        'NZ-CAN' => 'CB', 'NZ-OTA' => 'OT', 'NZ-MWT' => 'MW', 'NZ-MBH' => 'ML', 'NZ-WKO' => 'WK', 'NZ-TKI' => 'TK', 'NZ-TAS' => 'TM',
+    ];
+
+    /** Our code for an ISO 3166-2 one: "US-VT" is VT, "JP-20" is NA; one with no resorts of ours stays as it is ("JP-08"). */
+    public static function codeFromIso(string $iso): string
+    {
+        $iso = strtoupper(trim($iso));
+        return self::ISO_CODES[$iso] ?? (preg_match('/^(US|CA)-(\w+)$/', $iso, $m) ? $m[2] : $iso);
     }
 
     /** The country of a state, province, prefecture or region code ('US' when unknown). */

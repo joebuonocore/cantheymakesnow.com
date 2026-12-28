@@ -1,7 +1,7 @@
 description = "Interactive map: resorts and looked-up cities coloured by last known snowmaking tier, or resorts labelled with new snow in the next 48 hours. Resort names show from about state zoom (overlaps hidden); choosing a pin opens a small card; pointing at a resort link elsewhere on the page highlights its pin. Pass mapMode='snow' to start in snow mode, fitState='VT' to zoom to one state's resorts, or fitSlugs=[…] to frame and label chosen resorts (Compare), plus inRange=[…] and center={lat, lon, radius, place} for the trip planner (start marker, radius circle, highlighted resorts). Pass countryFilter=true on browsing pages so the country switch fades the other country's pins and frames the chosen one, or onlySlugs=[…] (season pass pages) to fade every resort not in the list. Driven by site.js."
 ==
 {% set mode = mapMode == 'snow' ? 'snow' : 'tiers' %}
-<div id="map" class="screen__map-canvas" data-mode="{{ mode }}"{% if fitState %} data-fit-state="{{ fitState }}"{% endif %}{% if fitSlugs %} data-fit-slugs="{{ fitSlugs|join(',') }}"{% endif %}{% if inRange %} data-in-range="{{ inRange|join(',') }}"{% endif %}{% if numbered %} data-numbered{% endif %}{% if countryFilter %} data-country-filter{% endif %}{% if onlySlugs %} data-only-slugs="{{ onlySlugs|join(',') }}"{% endif %}{% if center %} data-center-lat="{{ center.lat }}" data-center-lng="{{ center.lon }}" data-center-radius="{{ center.radius }}" data-center-label="{{ center.place }}"{% endif %} aria-label="Map of resorts and recently checked places. Choose any spot to check it."></div>
+<div id="map" role="region" class="screen__map-canvas" data-mode="{{ mode }}"{% if fitState %} data-fit-state="{{ fitState }}"{% endif %}{% if fitSlugs %} data-fit-slugs="{{ fitSlugs|join(',') }}"{% endif %}{% if inRange %} data-in-range="{{ inRange|join(',') }}"{% endif %}{% if numbered %} data-numbered{% endif %}{% if countryFilter %} data-country-filter{% endif %}{% if onlySlugs %} data-only-slugs="{{ onlySlugs|join(',') }}"{% endif %}{% if center %} data-center-lat="{{ center.lat }}" data-center-lng="{{ center.lon }}" data-center-radius="{{ center.radius }}" data-center-label="{{ center.place }}"{% endif %} aria-label="Map of resorts and recently checked places. Choose any spot to check it."></div>
 
 <div class="map-panel">
     <div class="seg-toggle map-mode" role="group" aria-label="Map shows">
@@ -11,7 +11,7 @@ description = "Interactive map: resorts and looked-up cities coloured by last kn
         <button type="button" data-map-mode="terrain" aria-pressed="false" hidden>Runs &amp; lifts</button>
     </div>
     <div class="map-terrain-controls" data-terrain-controls hidden>
-        <div class="seg-toggle" role="group" aria-label="Colour runs by">
+        <div class="seg-toggle" role="group" aria-label="Color runs by">
             <button type="button" data-terrain-colour="difficulty" aria-pressed="true">Difficulty</button>
             <button type="button" data-terrain-colour="snowmaking" aria-pressed="false" hidden>Snowmaking tonight</button>
         </div>

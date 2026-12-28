@@ -36,7 +36,7 @@ function onStart()
     <section class="screen__content page-width">
         <div class="wide-page season-page">
             <h1 class="page-title">Snowmaking season {{ seasonLabel }}</h1>
-            <p class="prose">How many ski resorts in the US, Canada, Japan, Australia and New Zealand could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of the forecasts at each resort's base and summit, which nobody else keeps.</p>
+            <p class="prose">How many ski resorts in the US, Canada, Japan, Australia and New Zealand could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of the forecasts at each resort's base and summit.</p>
             {% partial 'country-note' %}
             {# The country switch: the summary, index and leaderboards for North America, the US, Canada, Japan, Australia and New Zealand (data-scope). #}
             {% for scope in [{key: 'both', codes: Locations.countryCodes('NA'), what: 'US and Canadian ski resorts'}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US ski resorts'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian ski resorts'}, {key: 'jp', codes: Locations.countryCodes('JP'), what: 'Japanese ski resorts'}, {key: 'anz', codes: Locations.countryCodes('ANZ'), what: 'ski resorts in Australia and New Zealand'}] %}

@@ -65,7 +65,7 @@ class SnowBoardTest extends TestCase
         $start = Carbon::parse('2026-12-11T02:00:00Z');
         $end = Carbon::parse('2026-12-11T11:00:00Z');
 
-        $this->assertSame('Tonight 9 PM – 6 AM', SnowBoard::when($start, $end, 'America/New_York', $this->now));
+        $this->assertSame('Tonight 9 PM – 6 AM', SnowBoard::when($start, $end, 'America/New_York', $this->now, 'great'));
     }
 
     public function testWhenAStormStartsAndEndsTheSameDay()
@@ -74,7 +74,7 @@ class SnowBoardTest extends TestCase
         $start = Carbon::parse('2026-12-12T05:00:00Z');
         $end = Carbon::parse('2026-12-12T17:00:00Z');
 
-        $this->assertSame('Sat 12 AM – 12 PM', SnowBoard::when($start, $end, 'America/New_York', $this->now));
+        $this->assertSame('Sat 12 AM – 12 PM', SnowBoard::when($start, $end, 'America/New_York', $this->now, 'great'));
     }
 
     public function testWhenAStormHasStarted()
@@ -82,7 +82,7 @@ class SnowBoardTest extends TestCase
         $start = Carbon::parse('2026-12-10T15:00:00Z');
         $end = Carbon::parse('2026-12-11T23:00:00Z'); // 6 PM tomorrow in New York
 
-        $this->assertSame('Now until tomorrow night 6 PM', SnowBoard::when($start, $end, 'America/New_York', $this->now));
+        $this->assertSame('Now until tomorrow night 6 PM', SnowBoard::when($start, $end, 'America/New_York', $this->now, 'great'));
     }
 
     private function smRow(string $name, ?int $hours, int $great = 0, ?float $coldest = null): array
@@ -113,8 +113,8 @@ class SnowBoardTest extends TestCase
         ], $this->now);
 
         $this->assertSame(['hours' => 14, 'greatHours' => 6, 'coldestWetBulbC' => -7.25, 'starts' => 'tonight 9 PM'], $row['snowmaking']);
-        $this->assertSame('now', SnowBoard::startLabel(Carbon::parse('2026-12-10T17:00:00Z'), 'America/New_York', $this->now));
-        $this->assertNull(SnowBoard::startLabel(null, 'America/New_York', $this->now));
+        $this->assertSame('now', SnowBoard::startLabel(Carbon::parse('2026-12-10T17:00:00Z'), 'America/New_York', $this->now, 'great'));
+        $this->assertNull(SnowBoard::startLabel(null, 'America/New_York', $this->now, 'great'));
     }
 
     public function testBestRanksNewSnowThenSnowmakingNow()
@@ -130,6 +130,7 @@ class SnowBoardTest extends TestCase
         ]);
 
         $this->assertSame(['Powder', 'Dusting', 'Ideal', 'Great', 'Marginal'], array_column($rows, 'name'));
+        $this->assertSame(['Open'], array_column(SnowBoard::rankBest([$row('Not open yet', 9.0, 'ideal') + ['closed' => true], $row('Open', 1.0, 'great')]), 'name'));
     }
 
     public function testCompareDaysMarksTheBestResortEachDay()
@@ -145,11 +146,16 @@ class SnowBoardTest extends TestCase
         $this->assertSame('stowe', $days[1]['best']); // more snow wins
         $this->assertNull($days[2]['best']);          // nothing anywhere
         $this->assertNull($days[2]['cells']['stowe']);
+        // Never a hill that's closed that day, or may not open.
+        $cell = fn (?string $rating, float $snow, bool $check = false) => [['date' => '2026-12-28', 'label' => 'Mon', 'snowIn' => $snow, 'smHours' => 0, 'rating' => $rating, 'check' => $check]];
+        $this->assertSame('open', SnowBoard::compareDays([
+            ['slug' => 'shut', 'daily' => $cell('closed', 12)], ['slug' => 'maybe', 'daily' => $cell('good', 9, true)], ['slug' => 'open', 'daily' => $cell('fair', 2)],
+        ])[0]['best']);
     }
 
     public function testNoWhenForAFinishedStormOrMissingTimeZone()
     {
-        $this->assertNull(SnowBoard::when(Carbon::parse('2026-12-10T06:00:00Z'), Carbon::parse('2026-12-10T12:00:00Z'), 'America/New_York', $this->now));
+        $this->assertNull(SnowBoard::when(Carbon::parse('2026-12-10T06:00:00Z'), Carbon::parse('2026-12-10T12:00:00Z'), 'America/New_York', $this->now, 'great'));
         $this->assertNull(SnowBoard::when(Carbon::parse('2026-12-11T02:00:00Z'), Carbon::parse('2026-12-11T11:00:00Z'), null, $this->now));
     }
 }

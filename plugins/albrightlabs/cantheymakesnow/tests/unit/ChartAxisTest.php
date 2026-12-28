@@ -77,4 +77,18 @@ class ChartAxisTest extends TestCase
         $sky = $this->snowAxis('2026-12-20T12:00:00-09:00', ['America/Anchorage', 71.29, -156.79])['sky'];
         $this->assertSame([['left' => 0.0, 'width' => 100.0, 'night' => true]], $sky);
     }
+
+    public function testTheSunOnTheRightDayInEveryTimeZone()
+    {
+        // Local noon in New Zealand's summer is the day before in UTC.
+        foreach ([['Pacific/Auckland', -45.0, 168.7], ['Australia/Sydney', -36.5, 148.3], ['Asia/Tokyo', 42.9, 140.7], ['America/New_York', 43.6, -72.8], ['America/Los_Angeles', 39.2, -120.2], ['America/Anchorage', 61.0, -149.1]] as [$tz, $lat, $lon]) {
+            foreach (['2026-12-28', '2027-03-20', '2027-07-10', '2027-10-05'] as $date) {
+                $noon = \Carbon\Carbon::parse($date . ' 12:00', $tz);
+                $sun = \AlbrightLabs\CanTheyMakeSnow\Classes\ForecastChart::sun($noon->copy()->startOfDay(), $lat, $lon);
+                $this->assertSame($date, \Carbon\Carbon::createFromTimestamp($sun['sunrise'], $tz)->toDateString(), "{$tz} sunrise");
+                $this->assertSame($date, \Carbon\Carbon::createFromTimestamp($sun['sunset'], $tz)->toDateString(), "{$tz} sunset");
+                $this->assertTrue($sun['sunrise'] < $noon->timestamp && $noon->timestamp < $sun['sunset'], "{$tz} noon is daytime on {$date}");
+            }
+        }
+    }
 }

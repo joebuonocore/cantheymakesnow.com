@@ -20,7 +20,8 @@ class Embed
         $wetBulb = $resort['wetBulbC'] ?? null;
         $snow = $resort['snow48In'] ?? null;
         $both = fn (callable $format) => ['f' => $format('f'), 'c' => $format('c')];
-        $hours = $resort['smHours'] ?? null;
+        $natural = SnowmakingFacts::natural($resort['slug'] ?? null);
+        $hours = $natural ? null : ($resort['smHours'] ?? null);
 
         return [
             'slug' => $resort['slug'] ?? null,
@@ -35,16 +36,18 @@ class Embed
             'url' => $resort['url'],
             'fresh' => (bool) $fresh,
             'checkedAt' => $checkedAt ? $checkedAt->copy()->utc()->toIso8601String() : null,
-            'answer' => in_array($resort['tier'] ?? null, ['ideal', 'great', 'marginal'], true) ? 'yes' : 'no',
-            'tier' => $resort['tier'] ?? null,
+            // Never yes where there are no snow guns.
+            'answer' => in_array($resort['tier'] ?? null, ['ideal', 'great', 'marginal'], true) && !$natural ? 'yes' : 'no',
+            'natural' => $natural,
+            'tier' => $natural ? null : ($resort['tier'] ?? null),
             'wetBulb' => $wetBulb === null ? null : $both(fn ($u) => Units::temp((float) $wetBulb, $u)),
             'snow48' => $snow === null ? null : $both(fn ($u) => Units::snow((float) $snow, $u)),
             'snowmakingHours48' => $hours === null ? null : (int) $hours,
-            'snowmakingStarts' => $hours ? SnowBoard::startLabel($resort['smNextStart'] ?? null, $resort['timeZone'] ?? null, $now) : null,
+            'snowmakingStarts' => $hours ? SnowBoard::startLabel($resort['smNextStart'] ?? null, $resort['timeZone'] ?? null, $now, $resort['tier'] ?? null) : null,
             'daily' => $fresh ? array_map(fn ($day) => [
                 'date' => $day['date'],
                 'label' => $day['label'],
-                'smHours' => $day['smHours'],
+                'smHours' => $natural ? 0 : $day['smHours'],
                 'snow' => ($day['snowIn'] ?? null) === null ? null : $both(fn ($u) => Units::snow((float) $day['snowIn'], $u)),
                 'snowIn' => $day['snowIn'],
             ], $resort['daily'] ?? []) : [],
@@ -73,6 +76,7 @@ class Embed
             'name' => DayVerdict::dayName($d['date'], $today),
             'short' => Carbon::parse($d['date'])->format('D'),
             'ratingLabel' => DayVerdict::RATINGS[$d['rating']] ?? $d['rating'],
+            'check' => DayVerdict::unsure($d),
         ], $days);
         $first = $days[0];
         return [

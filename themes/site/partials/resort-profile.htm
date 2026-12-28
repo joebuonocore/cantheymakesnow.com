@@ -5,8 +5,8 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
 <section class="resort-about resort-profile" aria-labelledby="resortProfileTitle">
     <h2 class="section-title" id="resortProfileTitle">About {{ r.name }}</h2>
     {% if r.history %}
-        {# Our own short history, from the resort's Wikipedia article. #}
-        <p class="resort-history">{{ r.history.text }} <a href="{{ r.history.source }}" target="_blank" rel="noopener" class="resort-history__source">Wikipedia{{ 'ja.wikipedia.org' in r.history.source ? ' (Japanese)' }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        {# Our own short history, linked to where it's from (HistoryNotes::credit). #}
+        <p class="resort-history">{{ r.history.text }} <a href="{{ r.history.source }}" target="_blank" rel="noopener" class="resort-history__source">{{ r.history.credit }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     {% endif %}
 
     {# Always the same four blocks in the same places (trails | snowmaking, lifts | vertical), so the
@@ -67,7 +67,7 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
                 </ul>
             {% endif %}
             {% if sm.note %}<p class="sm-note">{{ sm.note }}.</p>{% endif %}
-            <p class="resort-profile__source">Published by {% for src in sm.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.host }}</a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}{% if sm.asOf %} ({{ sm.asOf }}){% endif %}.{% if sm.about %} The share is worked out from the area covered and the skiable area.{% endif %}</p>
+            <p class="resort-profile__source">Published by {% for src in sm.sites %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.host }}</a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %}{% if sm.asOf %} ({{ sm.asOf }}){% endif %}.{% if sm.about %} The share is worked out from the area covered and the skiable area.{% endif %}</p>
         </div>
     {% else %}
         <div class="hub-block">

@@ -6,6 +6,8 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
 {% set ccs = board.rows|map(r => r.state|cc) %}
 {% set counts = {us: ccs|filter(c => c == 'us')|length, ca: ccs|filter(c => c == 'ca')|length, jp: ccs|filter(c => c == 'jp')|length, anz: ccs|filter(c => c in ['au', 'nz'])|length} %}
 {% set counts = counts|merge({both: counts.us + counts.ca}) %}
+{# One column of the page's split; the map is the other. #}
+<div class="split__col">
 {% partial 'pass-best' %}
 <section class="snow-board" aria-label="Resorts ranked by snowmaking hours">
     {% partial 'country-note' %}
@@ -33,3 +35,4 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
 
     {% if board.updatedLabel %}<p class="snow-board__meta">From NOAA and Open-Meteo forecasts for {{ board.checked }} resorts, updated {{ board.updatedLabel }}. Look up a resort and tap {% partial 'icon' name='bell' %}Get alerts to hear when its next window opens.</p>{% endif %}
 </section>
+</div>

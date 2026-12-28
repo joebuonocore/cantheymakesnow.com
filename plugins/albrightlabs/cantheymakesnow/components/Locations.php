@@ -75,7 +75,7 @@ class Locations extends ComponentBase
             return $reply(false, 'That email address doesn\'t look right. It\'s optional, so you can leave it out.');
         }
         if (!\AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::attempt('correction') || !\AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::attemptLong('correction')) {
-            return $reply(false, 'Too many corrections from your connection. Please try again in a minute.');
+            return $reply(false, 'Too many corrections from your connection. Please try again later.');
         }
         \Illuminate\Support\Facades\DB::table('albrightlabs_cantheymakesnow_corrections')->insert([
             'resort_id' => $resort->id, 'field' => $field, 'message' => $message, 'email' => $email ?: null,
@@ -484,7 +484,9 @@ class Locations extends ComponentBase
                 'label' => $resort->name . ', ' . Resort::stateLabel($resort->state),
                 'lat' => (float) $resort->lat,
                 'lng' => (float) $resort->lon,
-                'tier' => $resort->last_tier,
+                'tier' => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::natural($resort->slug) ? null : $resort->last_tier,
+                // No snow guns: no colour for them, and its card says so.
+                'natural' => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::natural($resort->slug),
                 'checkedAt' => $resort->last_checked_at ? $resort->last_checked_at->toIso8601String() : null,
                 'snow48' => $resort->last_snow_48h_in === null ? null : [
                     'in' => (float) $resort->last_snow_48h_in,

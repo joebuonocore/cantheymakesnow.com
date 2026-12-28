@@ -3,7 +3,7 @@ layout = "default"
 title = "Widget"
 description = "Widget builder: pick a resort, theme and units, preview the card and copy the snippet (embed.js + /embed/{slug}.json)."
 meta_title = "Free Snowmaking Widget for Your Website | Can They Make Snow?"
-meta_description = "Add a live card to your website, blog or ski club page showing whether a US or Canadian ski resort can make snow, its snowmaking hours and new snow in the next 48 hours. Free, no sign-up, no tracking."
+meta_description = "Add a live card to your website, blog or ski club page showing whether a ski resort can make snow, its snowmaking hours and new snow in the next 48 hours. Free, no sign-up, no tracking."
 
 [Locations]
 ==
@@ -15,7 +15,7 @@ meta_description = "Add a live card to your website, blog or ski club page showi
             <p class="prose">Show a live card for any resort on your website, blog or ski club page: can they make snow right now, how many of the next 48 hours they can, and how much new snow is coming. It follows NOAA's forecast (Open-Meteo's outside the US), refreshed every couple of hours. Free, with no sign-up, no cookies and no tracking.</p>
 
             <div class="embed-layout">
-                <form class="embed-builder embed-layout__settings" id="embedBuilder">
+                <form class="embed-builder embed-layout__settings" id="embedBuilder" autocomplete="off">
                     <label>Resort
                         <select name="resort" class="form-select">
                             {% for group in groups %}

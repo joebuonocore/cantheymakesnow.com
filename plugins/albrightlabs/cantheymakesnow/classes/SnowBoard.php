@@ -63,8 +63,9 @@ class SnowBoard
             if ($resort = $resorts->get($slug)) {
                 $fresh = $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff;
                 // Each day with its "Should I go?" rating, where the resort has one.
-                $ratings = array_column(is_array($resort->last_verdict) ? ($resort->last_verdict['days'] ?? []) : [], 'rating', 'date');
-                $daily = array_map(fn ($d) => $d + ['rating' => $ratings[$d['date']] ?? null], $fresh ? ($resort->last_daily ?: []) : []);
+                $kept = is_array($resort->last_verdict) ? $resort->last_verdict : null;
+                $ratings = array_column($kept['days'] ?? [], null, 'date');
+                $daily = array_map(fn ($d) => $d + ['rating' => DayVerdict::ratingOn($kept, $d['date']), 'check' => DayVerdict::unsure($ratings[$d['date']] ?? null)], $fresh ? ($resort->last_daily ?: []) : []);
                 $rows[] = self::row(self::attributes($resort), $now) + ['slug' => $slug, 'fresh' => $fresh, 'daily' => $daily];
             }
         }
@@ -73,8 +74,9 @@ class SnowBoard
 
     /**
      * The compare table's days: each date any resort has, with each
-     * resort's day (or null) and the slug of the best one that day (most
-     * new snow, then most snowmaking hours; null when none has either).
+     * resort's day (or null) and the slug of the one to highlight that
+     * day (most new snow, then most snowmaking hours; null when none has
+     * either). Never one that's closed that day, or may not open.
      */
     public static function compareDays(array $rows): array
     {
@@ -89,7 +91,7 @@ class SnowBoard
         foreach ($days as &$day) {
             $best = null;
             foreach ($day['cells'] as $slug => $cell) {
-                if (!$cell || ($cell['snowIn'] < self::MIN_IN && !$cell['smHours'])) {
+                if (!$cell || ($cell['snowIn'] < self::MIN_IN && !$cell['smHours']) || ($cell['rating'] ?? null) === 'closed' || ($cell['check'] ?? false)) {
                     continue;
                 }
                 if (!$best || [$cell['snowIn'], $cell['smHours']] > [$day['cells'][$best]['snowIn'], $day['cells'][$best]['smHours']]) {
@@ -170,16 +172,19 @@ class SnowBoard
             ->value('time_zone') ?: 'America/New_York') : 'America/New_York';
         $local = $now->copy()->setTimezone($zone);
         // A region names itself ("Northeast ski resorts") rather than listing its states.
-        $where = ($label ?: ($codes ? Resort::statesName($codes) : 'US and Canadian')) . ' ski resorts';
+        $where = trim(($label ?: ($codes ? Resort::statesName($codes) : '')) . ' ski resorts');
         $making = count(array_filter($board['rows'], fn ($row) => in_array($row['tier'], ['ideal', 'great', 'marginal'], true)));
 
         $text = 'As of ' . $local->format('g:i A T') . ' on ' . $local->format('M j, Y') . ", {$making} of the {$board['checked']} {$where} with a current forecast can make snow right now";
         $text .= $board['checked'] < $total ? " ({$total} tracked)." : '.';
+        if ($total === 1 && $oneState) {
+            $text = 'As of ' . $local->format('g:i A T') . ' on ' . $local->format('M j, Y') . ", {$board['rows'][0]['name']}, the one ski resort we track in " . Resort::statesName($codes) . ', ' . ($making ? 'can' : "can't") . ' make snow right now.';
+        }
         $snowy = array_slice(array_filter(self::rank($board['rows'], 48), fn ($row) => ($row['totals'][48] ?? 0) >= self::MIN_IN), 0, 3);
         if ($snowy) {
-            $names = array_map(fn ($row) => $row['name'] . ($oneState ? '' : ', ' . Resort::stateLabel($row['state'])) . ' (' . Units::snow($row['totals'][48], 'f') . ')', $snowy);
+            $names = array_map(fn ($row) => $row['name'] . ($oneState ? '' : ', ' . Resort::stateLabel($row['state'])) . ' (' . Units::snow($row['totals'][48], 'f') . ', ' . Units::snow($row['totals'][48], 'c') . ')', $snowy);
             $last = array_pop($names);
-            $text .= ' Most new snow in the next 48 hours: ' . ($names ? implode(', ', $names) . " and {$last}" : $last) . '.';
+            $text .= $total === 1 && $oneState ? ' New snow in the next 48 hours: ' . Units::snow($snowy[0]['totals'][48], 'f') . ' (' . Units::snow($snowy[0]['totals'][48], 'c') . ').' : ' Most new snow in the next 48 hours: ' . ($names ? implode(', ', $names) . " and {$last}" : $last) . '.';
         } else {
             $text .= ' No measurable new snow is forecast in the next 48 hours.';
         }
@@ -217,20 +222,22 @@ class SnowBoard
 
     protected static function attributes(Resort $resort): array
     {
+        $natural = SnowmakingFacts::natural($resort->slug);
         return [
             'name' => $resort->name,
             'slug' => $resort->slug,
             'state' => $resort->state,
             'url' => $resort->url,
-            'tier' => $resort->last_tier,
+            'tier' => $natural ? null : $resort->last_tier,
             'totals' => [24 => $resort->last_snow_24h_in, 48 => $resort->last_snow_48h_in, 72 => $resort->last_snow_72h_in],
             'stormStart' => $resort->last_storm_start,
             'stormEnd' => $resort->last_storm_end,
             'timeZone' => $resort->time_zone,
-            'smHours' => $resort->last_sm_hours_48,
+            'smHours' => $natural ? 0 : $resort->last_sm_hours_48,
             'smGreatHours' => $resort->last_sm_great_hours_48,
             'smColdest' => $resort->last_sm_coldest_wb,
-            'smNextStart' => $resort->last_sm_next_start,
+            'smNextStart' => $natural ? null : $resort->last_sm_next_start,
+            'closed' => DayVerdict::seasonClosed(is_array($resort->last_verdict) ? $resort->last_verdict : null),
         ];
     }
 
@@ -253,13 +260,15 @@ class SnowBoard
             'state' => $resort['state'],
             'url' => $resort['url'],
             'tier' => $resort['tier'] ?? null,
+            // Closed for the season, or not open yet.
+            'closed' => $resort['closed'] ?? false,
             'totals' => $totals,
             'when' => self::when($resort['stormStart'] ?? null, $resort['stormEnd'] ?? null, $resort['timeZone'] ?? null, $now),
             'snowmaking' => [
                 'hours' => $hours === null ? null : (int) $hours,
                 'greatHours' => (int) ($resort['smGreatHours'] ?? 0),
                 'coldestWetBulbC' => isset($resort['smColdest']) ? (float) $resort['smColdest'] : null,
-                'starts' => $hours ? self::startLabel($resort['smNextStart'] ?? null, $resort['timeZone'] ?? null, $now) : null,
+                'starts' => $hours ? self::startLabel($resort['smNextStart'] ?? null, $resort['timeZone'] ?? null, $now, $resort['tier'] ?? null) : null,
             ],
         ];
     }
@@ -277,7 +286,8 @@ class SnowBoard
     public static function rankBest(array $rows): array
     {
         $tierScore = fn ($row) => ['ideal' => 3, 'great' => 2, 'marginal' => 1][$row['tier'] ?? ''] ?? 0;
-        $rows = array_values(array_filter($rows, fn ($row) => ($row['totals'][24] ?? 0) >= self::MIN_IN || $tierScore($row) > 0));
+        // Conditions to ski on: only resorts open for the season.
+        $rows = array_values(array_filter($rows, fn ($row) => empty($row['closed']) && (($row['totals'][24] ?? 0) >= self::MIN_IN || $tierScore($row) > 0)));
         usort($rows, fn ($a, $b) => [$b['totals'][24] ?? 0, $tierScore($b), $b['snowmaking']['hours'] ?? 0, $a['name']]
             <=> [$a['totals'][24] ?? 0, $tierScore($a), $a['snowmaking']['hours'] ?? 0, $b['name']]);
         return $rows;
@@ -299,15 +309,16 @@ class SnowBoard
 
     /**
      * When snowmaking starts, in local time, to follow "Starts": "tonight
-     * 9 PM", "Wed 3 PM". 'now' when it already can.
+     * 9 PM", "Wed 3 PM". 'now' when it already can, by the answer shown beside it ($tier, from
+     * the last check): between a window's start and the next check, nothing.
      */
-    public static function startLabel(?Carbon $start, ?string $timeZone, Carbon $now): ?string
+    public static function startLabel(?Carbon $start, ?string $timeZone, Carbon $now, ?string $tier): ?string
     {
         if (!$start || !$timeZone) {
             return null;
         }
         if ($start->timestamp <= $now->timestamp) {
-            return 'now';
+            return in_array($tier, ['ideal', 'great', 'marginal'], true) ? 'now' : null;
         }
         return (new WeatherService())->relativeTime($start->copy()->setTimezone($timeZone), $now->copy()->setTimezone($timeZone));
     }
@@ -338,7 +349,8 @@ class SnowBoard
         $localStart = $start->copy()->setTimezone($timeZone);
         $localEnd = $end->copy()->setTimezone($timeZone);
         if ($start->timestamp <= $now->timestamp) {
-            return 'Now until ' . $weather->relativeTime($localEnd, $local, true);
+            // In the morning, "8 AM" alone would read as today's: tomorrow's is named.
+            return 'Now until ' . $weather->relativeTime($localEnd, $local, $localEnd->isSameDay($local) || $local->hour >= 12);
         }
         // Ending the same day it starts: the day is already in the start label.
         $endLabel = $localEnd->isSameDay($localStart) ? $localEnd->format('g A') : $weather->relativeTime($localEnd, $local, true);

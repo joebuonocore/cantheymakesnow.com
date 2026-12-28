@@ -60,7 +60,7 @@ class DayVerdictTest extends TestCase
         $this->assertSame(['Today', 'Tomorrow', 'Monday'], array_column(array_slice($v['days'], 0, 3), 'name'));
         $this->assertSame([2, false], [$v['days'][0]['score'], $v['days'][0]['early']]);
         $this->assertSame('good', $v['days'][0]['rating']);
-        $this->assertSame('No rain, ice or strong wind in the forecast', $v['days'][0]['reasons'][0]['f']);
+        $this->assertSame('No rain, ice or strong wind likely while the lifts run', $v['days'][0]['reasons'][0]['f']);
     }
 
     public function testSixInchesOvernightIsAPowderDay()
@@ -183,7 +183,7 @@ class DayVerdictTest extends TestCase
         $kept = DayVerdict::stored($v);
         $this->assertSame(['2026-12-19', 'Today', 'good'], [$kept['date'], $kept['name'], $kept['rating']]);
         $this->assertCount(7, $kept['days']);
-        $this->assertSame(['date' => '2026-12-20', 'rating' => 'powder', 'score' => 3, 'early' => false, 'kinds' => ['snow'], 'gust' => 10], array_diff_key($kept['days'][1], ['reason' => 1]));
+        $this->assertSame(['date' => '2026-12-20', 'rating' => 'powder', 'score' => 3, 'early' => false, 'new' => 9.0, 'kinds' => ['snow'], 'gust' => 10], array_diff_key($kept['days'][1], ['reason' => 1]));
         $this->assertSame('9″ of new snow overnight', $kept['days'][1]['reason']['f']);
         $this->assertSame('Tomorrow', DayVerdict::dayName('2026-12-20', '2026-12-19'));
         $this->assertSame('Tuesday', DayVerdict::dayName('2026-12-22', '2026-12-19'));

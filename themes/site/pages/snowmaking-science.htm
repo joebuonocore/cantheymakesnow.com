@@ -25,13 +25,13 @@ meta_description = "How snow guns really work, with sources: why wet-bulb below 
           ] },
         { '@type': 'FAQPage', 'mainEntity': [
             { '@type': 'Question', 'name': 'Do snow guns make cold?',
-              'acceptedAnswer': { '@type': 'Answer', 'text': 'No. They spray water into cold air and the air does the freezing. Freezing a cubic metre of water means getting rid of about 96 kWh of heat, many times the electricity the pumps, compressors and fans use. That is why conventional snow guns only work when the wet-bulb temperature is below about 28°F (−2°C).' } },
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'No. They spray water into cold air and the air does the freezing. Freezing a cubic meter of water means getting rid of about 96 kWh of heat, many times the electricity the pumps, compressors and fans use. That is why conventional snow guns only work when the wet-bulb temperature is below about 28°F (−2°C).' } },
             { '@type': 'Question', 'name': 'Is machine-made snow made with chemicals?',
               'acceptedAnswer': { '@type': 'Answer', 'text': 'Usually not. Most machine-made snow is just water and air. Some resorts add a protein made from dead bacteria that helps droplets freeze; a French health-risk assessment rated the risk to skiers and staff as negligible to low.' } },
             { '@type': 'Question', 'name': 'Does most of the water used for snowmaking evaporate?',
               'acceptedAnswer': { '@type': 'Answer', 'text': 'No. Field tests near Davos lost 7 to 35% of the water (21% on average), and only about 10% goes to evaporation and sublimation. The rest is mostly blown off the trail by wind or drains away.' } },
             { '@type': 'Question', 'name': 'How is machine-made snow different from natural snow?',
-              'acceptedAnswer': { '@type': 'Answer', 'text': 'It is made of small rounded ice grains, about 0.1 to 1 mm across, instead of branching crystals. It lands at roughly 410 to 500 kg per cubic metre, several times denser than fresh natural snow, so it packs hard and lasts longer: trails with machine-made snow melt out about two to three weeks later in spring.' } }
+              'acceptedAnswer': { '@type': 'Answer', 'text': 'It is made of small rounded ice grains, about 0.1 to 1 mm across, instead of branching crystals. It lands at roughly 410 to 500 kg per cubic meter, several times denser than fresh natural snow, so it packs hard and lasts longer: trails with machine-made snow melt out about two to three weeks later in spring.' } }
         ] },
         { '@type': 'BreadcrumbList', 'itemListElement': [
             { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
@@ -85,7 +85,7 @@ meta_description = "How snow guns really work, with sources: why wet-bulb below 
                     <section id="heat">
                         <h2>Snow guns don't make cold</h2>
                         <p>Freezing water gives off a surprising amount of heat. Turning 1 kg of water at {{ 0|temp|raw }} into ice releases 334 kJ, enough to warm 80 kg of water by 1 °C. Every droplet has to hand that heat to the surrounding air before it lands.</p>
-                        <p>For a cubic metre of water (264 gallons) that goes in at {{ 2|temp|raw }} and comes out as ice at {{ (-2)|temp|raw }}, that's about <strong>96 kWh of heat</strong>. The electricity a resort pays for only pumps, compresses and blows the water: studies put it at roughly 1.5 to 9 kWh per cubic metre of snow.{{ c.cite(15) }} The cold air does the freezing for free, which is why ordinary snow guns can't work in warm weather, however much power they have.</p>
+                        <p>For a cubic meter of water (264 gallons) that goes in at {{ 2|temp|raw }} and comes out as ice at {{ (-2)|temp|raw }}, that's about <strong>96 kWh of heat</strong>. The electricity a resort pays for only pumps, compresses and blows the water: studies put it at roughly 1.5 to 9 kWh per cubic meter of snow.{{ c.cite(15) }} The cold air does the freezing for free, which is why ordinary snow guns can't work in warm weather, however much power they have.</p>
                     </section>
 
                     <section id="wet-bulb">
@@ -118,7 +118,7 @@ meta_description = "How snow guns really work, with sources: why wet-bulb below 
 
                     <section id="droplets">
                         <h2>A few seconds in the air</h2>
-                        <p>Snow gun droplets are about 0.1 to 1 mm across.{{ c.cite(16) }} The time a droplet needs to freeze grows with the square of its size, so a drop twice as big takes about four times as long. A rough calculation using only contact with air {{ 6|temp|raw }} colder than the drop:</p>
+                        <p>Snow gun droplets are about 0.1 to 1 mm across.{{ c.cite(16) }} The time a droplet needs to freeze grows with the square of its size, so a drop twice as big takes about four times as long. A rough calculation using only contact with air about 11°F (6°C) colder than the drop:</p>
                         <div class="state-table__scroll">
                             <table class="state-table">
                                 <thead><tr><th scope="col">Droplet</th><th scope="col">Time to freeze (approx.)</th></tr></thead>
@@ -135,7 +135,7 @@ meta_description = "How snow guns really work, with sources: why wet-bulb below 
                     <section id="guns">
                         <h2>Lances and fan guns</h2>
                         <ul>
-                            <li><strong>Lances</strong> are tall poles, often 6 to 12 m high, that mix water with compressed air at the tip. The height gives droplets more time to fall. They usually use less energy per cubic metre of snow.</li>
+                            <li><strong>Lances</strong> are tall poles, often 6 to 12 m high, that mix water with compressed air at the tip. The height gives droplets more time to fall. They usually use less energy per cubic meter of snow.</li>
                             <li><strong>Fan guns</strong> have a ring of water nozzles, their own nucleators and a big fan. The fan throws snow farther and keeps cold air moving past the droplets. They cost more energy but can be moved and aimed.</li>
                         </ul>
                         <p>Either way, most of a resort's snowmaking power goes to pumping water uphill at high pressure. Modern systems switch guns on and off and adjust the flow automatically from measured wet-bulb and wind, so they don't waste water on hours that are too warm.</p>
@@ -148,7 +148,7 @@ meta_description = "How snow guns really work, with sources: why wet-bulb below 
                                 <thead><tr><th scope="col"></th><th scope="col">Machine-made</th><th scope="col">Fresh natural</th></tr></thead>
                                 <tbody>
                                     <tr><th scope="row">Grains</th><td>Small, rounded ice grains</td><td>Branching crystals, plates, needles</td></tr>
-                                    <tr><th scope="row">Size</th><td>About 0.1–1 mm</td><td>Millimetres</td></tr>
+                                    <tr><th scope="row">Size</th><td>About 0.1–1 mm</td><td>Millimeters</td></tr>
                                     <tr><th scope="row">Density when it lands</th><td>410–500 kg/m³ (26–31 lb/ft³)</td><td>Roughly 50–100 kg/m³</td></tr>
                                 </tbody>
                             </table>
@@ -158,16 +158,16 @@ meta_description = "How snow guns really work, with sources: why wet-bulb below 
 
                     <section id="water">
                         <h2>Water and energy</h2>
-                        <p><strong>Water.</strong> At two Swiss resorts, a season's snowmaking used 0.14 to 0.2 m³ of water per square metre of trail, about 5½ to 8 inches of water spread over every snowmade trail. That was about 22% and 36% of what each town used for drinking water.{{ c.cite(15) }}</p>
+                        <p><strong>Water.</strong> At two Swiss resorts, a season's snowmaking used 0.14 to 0.2 m³ of water per square meter of trail, about 5½ to 8 inches of water spread over every snowmade trail. That was about 22% and 36% of what each town used for drinking water.{{ c.cite(15) }}</p>
                         <p><strong>Losses.</strong> In 12 field tests near Davos, 7 to 35% of the water (21% on average) didn't end up as snow on the trail, and more was lost in warmer weather.{{ c.cite(4) }} Only about 10% goes to evaporation and sublimation.{{ c.cite(5) }} The physics backs that up: even if all the freezing heat left by evaporation, only about 14% of the water could evaporate. The rest of the loss is mostly wind drift and drainage.</p>
-                        <p><strong>From water to snow.</strong> A system pumping 100 litres a second (about 1,585 gallons a minute) moves 360 m³ of water an hour. At 450 kg/m³ and the average 21% loss, that's about 630 m³ (22,000 cubic feet) of snow an hour. Covering an acre a foot deep takes about two hours.</p>
-                        <p><strong>Energy.</strong> Published figures run from about 1.5 to 9 kWh per cubic metre of snow, depending on the system.{{ c.cite(15) }} That's small next to the 96 kWh of heat the air removes from each cubic metre of water.</p>
+                        <p><strong>From water to snow.</strong> A system pumping 100 liters a second (about 1,585 gallons a minute) moves 360 m³ of water an hour. At 450 kg/m³ and the average 21% loss, that's about 630 m³ (22,000 cubic feet) of snow an hour. Covering an acre a foot deep takes about two hours.</p>
+                        <p><strong>Energy.</strong> Published figures run from about 1.5 to 9 kWh per cubic meter of snow, depending on the system.{{ c.cite(15) }} That's small next to the 96 kWh of heat the air removes from each cubic meter of water.</p>
                     </section>
 
                     <section id="environment">
                         <h2>Effects on the mountain</h2>
                         <ul>
-                            <li><strong>Plants.</strong> A study of 12 Swiss ski areas found fewer plant species on groomed trails. Artificial snow favoured plants that like moisture and nutrients and cut back early-flowering ones.{{ c.cite(13) }}</li>
+                            <li><strong>Plants.</strong> A study of 12 Swiss ski areas found fewer plant species on groomed trails. Artificial snow favored plants that like moisture and nutrients and cut back early-flowering ones.{{ c.cite(13) }}</li>
                             <li><strong>Minerals.</strong> Snowmaking water carries the chemistry of its stream, lake or pond onto the slope. Meltwater from artificial snow brought several times the minerals and nutrients of natural snow.{{ c.cite(14) }}</li>
                             <li><strong>Water timing.</strong> Water is taken mostly in early winter. A model of one French resort found only modest effects on yearly water flows, about 1 to 2%.{{ c.cite(5) }}</li>
                         </ul>
@@ -186,13 +186,13 @@ meta_description = "How snow guns really work, with sources: why wet-bulb below 
 
                     <section id="warm">
                         <h2>Snow without the cold</h2>
-                        <p>A few machines can make snow in any weather, because they bring their own refrigeration. Vacuum ice makers freeze water by evaporating part of it at very low pressure. Others freeze water on a chilled surface and break it into flakes. Manufacturers report roughly 5 to 50 kWh per cubic metre of snow, several times what snow guns use, and at most a few hundred to about 1,700 m³ a day per unit.{{ c.cite(19) }}{{ c.cite(20) }} They suit a race course or an early start, not a whole mountain.</p>
+                        <p>A few machines can make snow in any weather, because they bring their own refrigeration. Vacuum ice makers freeze water by evaporating part of it at very low pressure. Others freeze water on a chilled surface and break it into flakes. Manufacturers report roughly 5 to 50 kWh per cubic meter of snow, several times what snow guns use, and at most a few hundred to about 1,700 m³ a day per unit.{{ c.cite(19) }}{{ c.cite(20) }} They suit a race course or an early start, not a whole mountain.</p>
                         <p>Saving last winter's snow works surprisingly well. Piles covered with 40 cm of sawdust kept 74% (Davos) and 63% (Martell, Italy) of their volume through the summer of 2015, and the thickness of the cover mattered most.{{ c.cite(21) }}</p>
                     </section>
 
                     <section id="forecasts">
                         <h2>What it means for our forecasts</h2>
-                        <p>Every forecast here uses the {{ (-2)|temp|raw }} line above. We work out wet-bulb from NOAA's temperature and humidity with the full psychrometric equation, at the air pressure for the forecast's elevation, so thinner air up the mountain counts. Until December 2026 we used Stull's quicker formula, which assumes sea-level pressure;{{ c.cite(3) }} near freezing in humid air it read about half a degree too cold, enough to show a few too many marginal hours at lower resorts.</p>
+                        <p>Every forecast here uses the {{ (-2)|temp|raw }} line above. We work out wet-bulb from the forecast's temperature and humidity (NOAA's in the US, Open-Meteo's elsewhere) with the full psychrometric equation, at the air pressure for the forecast's elevation, so thinner air up the mountain counts. Until December 2026 we used Stull's quicker formula, which assumes sea-level pressure;{{ c.cite(3) }} near freezing in humid air it read about half a degree too cold, enough to show a few too many marginal hours at lower resorts.</p>
                         <p>The forecast itself is now the bigger uncertainty: a forecast a degree off moves an hour across the line, and humidity is hardest to forecast and measure when the air is nearly saturated. A "marginal" hour really is marginal, and a resort can be making snow when we say it's just too warm, or the other way around. <a href="{{ 'how-it-works'|page }}">How it works</a> has the formula and the data.</p>
                     </section>
 

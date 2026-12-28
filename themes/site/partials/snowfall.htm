@@ -15,7 +15,7 @@ description = "Snow forecast: 24/48/72-hour totals and the 72-hour snowfall char
     {% set chart = snow.chart %}
     {% set snowy = chart.bars|filter(b => b.in > 0.05)|length %}
     {% if not snowy %}
-        <p class="snowfall__none">No new snow in the forecast for the next {{ chart.bars|length * 6 }} hours.</p>
+        <p class="snowfall__none">{% if snow.totals|filter(t => t is not null and t >= 0.05)|length %}Only a trace in the next {{ chart.bars|length * 6 }} hours: less than {{ 0.1|snow|raw }} in any six of them.{% else %}No new snow in the forecast for the next {{ chart.bars|length * 6 }} hours.{% endif %}</p>
     {% else %}
         <figure class="forecast forecast--snow">
             <figcaption class="forecast__title">Next {{ chart.bars|length * 6 }} hours <span>each bar is 6 hours</span></figcaption>

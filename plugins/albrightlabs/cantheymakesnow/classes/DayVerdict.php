@@ -32,8 +32,11 @@ class DayVerdict
     /** The resort's own hours bound the day: from 8 AM at the earliest to 5 PM at the latest. */
     const EARLIEST_HOUR = 8;
     const LATEST_CLOSE_HOUR = 17;
-    /** Opening this late (an afternoon-and-evening day): rate the usual 9 to 4. */
+    /** Opening this late is an afternoon-and-evening day, rated over its whole session. */
     const LATE_OPEN_HOUR = 13;
+    /** Opening from here on is an evening hill; its hours count to 10 PM. */
+    const EVENING_OPEN_HOUR = 15;
+    const LATEST_EVENING_HOUR = 22;
     const SWITCH_HOUR = 14;
     const THAW_C = 1.0;
     const HARD_FREEZE_C = -2.0;
@@ -74,6 +77,7 @@ class DayVerdict
      *  night: NightSkiing::forSlug(); windLimit: its learned wind limit (mph, WindLimits) or null;
      *  trails: ['open', 'total'] from its feed (the most open today or yesterday), or null;
      *  liftHours: LiftHours::forSlug() (its published lift hours), or null;
+     *  natural: whether it has no snowmaking at all (SnowmakingFacts::natural());
      *  season: ['planned' => SeasonStatus::planned(), 'feed' => SeasonStatus::feedFacts()], or null.
      * Returns ['days' => [date, label, name, rating, ratingLabel, score, early, reasons],
      * 'today' => facts, 'notes' => outlook notes, 'summary' => best day] or null when
@@ -94,20 +98,29 @@ class DayVerdict
             'baseFt' => $in['baseFt'] ?? null,
             'summitFt' => $in['summitFt'] ?? null,
             'state' => $in['state'] ?? null,
+            'lat' => $in['lat'] ?? null,
+            'lon' => $in['lon'] ?? null,
             'night' => $in['night'] ?? null,
             'windLimit' => $in['windLimit'] ?? null,
             'trails' => $in['trails'] ?? null,
             'liftHours' => $in['liftHours'] ?? null,
+            'natural' => $in['natural'] ?? false,
             'season' => $in['season'] ?? null,
             'summitZone' => !empty($in['summit']),
         ];
 
         $local = $now->copy()->setTimezone($tz);
         $first = $local->copy()->startOfDay();
-        if ($local->hour >= self::SWITCH_HOUR) {
+        // From 2 PM the day ahead is tomorrow; at a hill that opens late, once an hour of its evening is left.
+        [$opens, $closes] = self::liftWindow($ctx, $local);
+        $lateToday = $opens >= self::LATE_OPEN_HOUR && LiftHours::runsOn($ctx['liftHours'], $local, $ctx['state']) !== false;
+        if ($local->hour >= ($lateToday ? $closes - 1 : self::SWITCH_HOUR)) {
             $first->addDay();
         }
         $today = $local->format('Y-m-d');
+        if ($ctx['season']) {
+            $ctx['season']['now'] = $today;
+        }
 
         // Every day of the week ahead (for the outlook's notes); the first seven from $first are the verdict.
         $days = [];
@@ -149,24 +162,49 @@ class DayVerdict
     {
         $best = null;
         foreach ($days as $day) {
-            if ($best === null || $day['score'] > $best['score']) {
-                $best = $day;
+            if (in_array('check', array_column($day['reasons'], 'kind'), true)) {
+                continue; // it may not open
+            }
+            $rank = self::rank($day['score'], array_column($day['reasons'], 'kind'), $day['new'] ?? null);
+            if ($best === null || $rank > $top) {
+                [$best, $top] = [$day, $rank];
             }
         }
         if (!$best || $best['score'] <= 0) {
             return null;
         }
         $when = in_array($best['name'], ['Today', 'Tomorrow'], true) ? strtolower($best['name']) : $best['name'];
-        $why = $best['reasons'][0] ?? null;
+        $why = self::lead($best['reasons']);
         $line = fn ($u) => 'Best day: ' . $when . ($best['rating'] === 'powder' ? ', a powder day' : '') . ($why && $why['kind'] !== 'calm' ? '. ' . $why[$u] : '');
         return ['date' => $best['date'], 'rating' => $best['rating'], 'f' => $line('f'), 'c' => $line('c')];
+    }
+
+    /**
+     * What makes one day better than another, for "Best day" and the trip planner alike: its
+     * rating (an evening only doesn't beat a full day with the same one), then its new snow, from
+     * the inch that's worth a reason: a trace doesn't make a day better.
+     */
+    public static function rank(?int $score, array $kinds, ?float $new): array
+    {
+        return [(int) $score - (in_array('evening', $kinds, true) ? 0.5 : 0), $new >= self::SOME_SNOW_IN ? (float) $new : 0.0];
+    }
+
+    /** The reason to give when there's room for one: at an evening hill, its hours and then the weather. */
+    protected static function lead(array $reasons): ?array
+    {
+        $first = $reasons[0] ?? null;
+        $next = $reasons[1] ?? null;
+        if (!$first || $first['kind'] !== 'evening' || !$next || $next['kind'] === 'calm') {
+            return $first;
+        }
+        return ['kind' => 'evening', 'f' => "{$first['f']}. {$next['f']}", 'c' => "{$first['c']}. {$next['c']}"];
     }
 
     /** The first day's rating and first reason, for the home page and the embed JSON. */
     public static function headline(?array $verdict): ?array
     {
         $day = $verdict['days'][0] ?? null;
-        return $day ? ['date' => $day['date'], 'name' => $day['name'], 'rating' => $day['rating'], 'ratingLabel' => $day['ratingLabel'], 'reason' => $day['reasons'][0] ?? null] : null;
+        return $day ? ['date' => $day['date'], 'name' => $day['name'], 'rating' => $day['rating'], 'ratingLabel' => $day['ratingLabel'], 'reason' => self::lead($day['reasons'])] : null;
     }
 
     /**
@@ -184,12 +222,42 @@ class DayVerdict
             'rating' => $d['rating'],
             'score' => $d['score'],
             'early' => $d['early'],
-            'reason' => $d['reasons'][0] ?? null,
+            'reason' => self::lead($d['reasons']),
+            // New snow (inches), as rated: which of two equal days is the better one.
+            'new' => $d['new'] ?? null,
             // Every reason's kind (wind, rain, ice, snow...), for checking the ratings (LogVerdicts).
             'kinds' => array_values(array_unique(array_column($d['reasons'], 'kind'))),
             // The day's strongest lift-hour gust, for learning each mountain's wind limit (LogVerdicts).
             'gust' => $d['gust'] ?? null,
         ], $verdict['days'])];
+    }
+
+    /** Whether that day's lifts are done: its rating is gone, and the kept days start after it. */
+    public static function over(?array $kept, string $date): bool
+    {
+        return isset($kept['days'][0]['date']) && $date < $kept['days'][0]['date'];
+    }
+
+    /**
+     * A kept verdict's rating for a date, or null. Once today's lifts are done its rating is
+     * gone; a resort closed for the season tomorrow is closed today too.
+     */
+    public static function ratingOn(?array $kept, string $date): ?string
+    {
+        return array_column($kept['days'] ?? [], 'rating', 'date')[$date] ?? (self::over($kept, $date) && self::seasonClosed($kept) ? 'closed' : null);
+    }
+
+    /** Whether a kept day is a holiday on a day the resort's usually shut: rated, but it may not open. */
+    public static function unsure(?array $day): bool
+    {
+        return in_array('check', $day['kinds'] ?? [], true);
+    }
+
+    /** Whether a kept verdict's first day is closed for the season (not just a day of the week it doesn't open). */
+    public static function seasonClosed(?array $kept): bool
+    {
+        $day = $kept['days'][0] ?? null;
+        return ($day['rating'] ?? null) === 'closed' && !in_array('day', $day['kinds'] ?? [], true);
     }
 
     /** "Today", "Tomorrow" or the weekday, for a date as seen on $today (both Y-m-d). */
@@ -248,7 +316,8 @@ class DayVerdict
     protected static function between(array $hours, Carbon $from, Carbon $to): array
     {
         $rows = [];
-        for ($t = $from->copy()->utc()->timestamp; $t < $to->copy()->utc()->timestamp; $t += 3600) {
+        // The forecast is by UTC hour, so start on one: Newfoundland is half an hour off.
+        for ($t = intdiv($from->copy()->utc()->timestamp + 3599, 3600) * 3600; $t < $to->copy()->utc()->timestamp; $t += 3600) {
             if (isset($hours[$t])) {
                 $rows[$t] = $hours[$t];
             }
@@ -277,6 +346,7 @@ class DayVerdict
     protected static function day(Carbon $date, array $hours, string $tz, int $nowHour, ?int $snowUntil, bool $summitGusts, ?array $status, Carbon $local, ?array $model = null, array $ctx = []): ?array
     {
         [$openHour, $closeHour] = self::liftWindow($ctx, $date);
+        $late = $openHour >= self::LATE_OPEN_HOUR;
         $lift = self::between($hours, self::at($date, $openHour, $tz), self::at($date, $closeHour, $tz));
         if (!$lift || max(array_keys($lift)) < $nowHour) {
             return null;
@@ -288,6 +358,20 @@ class DayVerdict
                 'rating' => 'closed', 'ratingLabel' => self::RATINGS['closed'], 'score' => self::SCORES['closed'],
                 'early' => self::newSnow($hours, $date, $tz, $nowHour, $snowUntil) === null,
                 'reasons' => [['kind' => 'season', 'f' => $season['text'], 'c' => $season['text']]],
+                'crowds' => null, 'gust' => null, 'hours' => [], 'night' => null,
+            ];
+        }
+        // A day the resort doesn't open, unless its lift feed shows it running today. Night skiing means it's open
+        // that evening, except on a date its lifts don't run at all.
+        $running = $status && empty($status['stale']) && !empty($status['today']) && ($status['liftsOpen'] ?? 0) > 0;
+        $shut = in_array($date->format('Y-m-d'), $ctx['liftHours']['except'] ?? [], true);
+        if (!$running && ($shut || !NightSkiing::closeOn($ctx['night'] ?? null, $date))
+            && LiftHours::runsOn($ctx['liftHours'] ?? null, $date, $ctx['state'] ?? null) === false) {
+            $text = LiftHours::closedText($ctx['liftHours'], $date);
+            return [
+                'rating' => 'closed', 'ratingLabel' => self::RATINGS['closed'], 'score' => self::SCORES['closed'],
+                'early' => self::newSnow($hours, $date, $tz, $nowHour, $snowUntil) === null,
+                'reasons' => [['kind' => 'day', 'f' => $text, 'c' => $text]],
                 'crowds' => null, 'gust' => null, 'hours' => [], 'night' => null,
             ];
         }
@@ -314,9 +398,9 @@ class DayVerdict
             $daytime = self::sumSnow(self::between($hours, self::at($date, $openHour, $tz), self::at($date, 14, $tz))) / $snow;
             $ratio = self::snowRatio($window);
             $quality = $ratio === null ? 'new' : ($ratio >= self::LIGHT_RATIO ? 'light, dry' : ($ratio <= self::HEAVY_RATIO ? 'heavy, wet' : 'new'));
-            $when = $overnight >= 0.7 ? ' overnight' : ($daytime >= 0.6 ? ', falling during the day' : '');
+            $when = $late ? '' : ($overnight >= 0.7 ? ' overnight' : ($daytime >= 0.6 ? ', falling during the day' : ''));
             $text = $both(fn ($u) => Units::snow($snow, $u) . " of {$quality} snow{$when}");
-            if ($snow >= self::POWDER_IN && $quality !== 'heavy, wet') {
+            if (round($snow) >= self::POWDER_IN && $quality !== 'heavy, wet') {
                 $powder = $text;
             } else {
                 $good[] = $text;
@@ -326,11 +410,20 @@ class DayVerdict
         }
         $snowish = $snow ?? ($model['median'] ?? null);
 
+        // At an evening hill, what falls between 2 PM and closing too.
+        $evening = 0.0;
+        if ($late && ($evening = round(self::sumSnow(self::between($hours, self::at($date, 14, $tz), self::at($date, $closeHour, $tz))), 1)) >= self::SOME_SNOW_IN) {
+            $good[] = $both(fn ($u) => Units::snow($evening, $u) . ' of new snow in the evening');
+        }
+
         // Sun after a storm.
         $kind = 'sky';
-        if ($snow !== null && $snow >= 2 && $overnight >= 0.7 && $sky !== null && $sky <= 30) {
+        if (!$late && $snow !== null && $snow >= 2 && $overnight >= 0.7 && $sky !== null && $sky <= 30) {
             $good[] = $both(fn () => 'Bluebird: sun after fresh snow');
         }
+
+        // Today, the hour it is now: the forecast starts there, whenever the weather did.
+        $gone = $date->format('Y-m-d') === $local->format('Y-m-d') ? $local->hour : -1;
 
         // Rain (or freezing rain, or a mix) at the base during lift hours: only in the
         // afternoon, only low down, or all the way up.
@@ -342,8 +435,11 @@ class DayVerdict
             $first = $hourOf(min(array_keys($likely)));
             $above = array_values(array_filter(array_map(fn ($h) => self::snowAbove($h, $ctx), $likely), fn ($a) => $a !== null));
             $snowTop = $above && count(array_filter($above)) * 2 > count($above);
-            if ($first >= 12) {
-                $fair[] = $both(fn () => $what . ' from ' . self::clock($first) . ': ski the morning');
+            // Hills that open late have no morning to ski.
+            $opens = LiftHours::on($ctx['liftHours'] ?? null, $date)['open'][0] ?? LiftHours::earliest($ctx['liftHours'] ?? null) ?? $openHour;
+            // Already raining now: the hours before are gone from the forecast, so it isn't an afternoon that turns.
+            if ($first >= 12 && $first > $opens && $first > $gone) {
+                $fair[] = $both(fn () => $what . ' from ' . self::clock($first) . ($opens < 11 && $gone < 11 ? ': ski the morning' : ''));
             } elseif ($snowTop) {
                 $fair[] = $both(fn () => $what . ' at the base, snow up top');
             } elseif ($above) {
@@ -351,6 +447,9 @@ class DayVerdict
             } else {
                 $poor[] = $both(fn () => $what . ' likely at the base');
             }
+        } elseif ($likely) {
+            $t = array_key_first($likely);
+            $fair[] = $both(fn () => $what . ' likely' . (self::snowAbove($likely[$t], $ctx) ? ' at the base' : '') . ' around ' . self::clock($hourOf($t)));
         } elseif ($wet && max(array_column($wet, 'pct')) >= self::RAIN_CHANCE_PCT) {
             $pct = max(array_column($wet, 'pct'));
             $fair[] = $both(fn () => 'A chance of ' . strtolower($what) . ' (' . $pct . '%)');
@@ -362,7 +461,7 @@ class DayVerdict
         $gustsByHour = array_filter(array_map(fn ($h) => $h['gust'], $lift), fn ($g) => $g !== null);
         $gust = $gusts ? max($gusts) : null;
         $windy = array_keys(array_filter($gustsByHour, fn ($g) => $g >= $windSome));
-        $from = $windy && $hourOf(min($windy)) >= 12 ? ' from ' . self::clock($hourOf(min($windy))) : '';
+        $from = $windy && $hourOf(min($windy)) >= 12 && $hourOf(min($windy)) > max($gone, $openHour) ? ' from ' . self::clock($hourOf(min($windy))) : '';
         if ($gust !== null && $gust >= $windClosed && $summitGusts) {
             // Summit gusts this strong close the upper mountain; lower lifts often still run.
             $fair[] = $both(fn ($u) => 'Gusts to ' . Units::speed($gust, $u) . ' up top' . $from . ': upper lifts likely closed');
@@ -383,9 +482,9 @@ class DayVerdict
             $text = $open === 0 ? 'No lifts open today' : ($open < $total * self::FEW_LIFTS ? "Only {$open} of {$total} lifts open" : "{$open} of {$total} lifts open");
             if ($local->hour >= $openHour + 1 && $open < $total * self::FEW_LIFTS) {
                 $poor[] = $both(fn () => $text);
-            } else {
+            } elseif ($open >= $total * self::FEW_LIFTS) {
                 $good[] = $both(fn () => $text);
-            }
+            } // few open and it's early: they may just not have started, so nothing to say yet
         }
 
         // Little terrain open (early season): never a Powder day (said only when it stops one).
@@ -396,13 +495,26 @@ class DayVerdict
         $kind = 'making';
         $night = self::between($hours, self::at($date->copy()->subDay(), 18, $tz), self::at($date, 8, $tz));
         $making = count(array_filter($night, fn ($h) => $h['making']));
-        if ($making >= self::MAKING_HOURS) {
+        if ($making >= self::MAKING_HOURS && empty($ctx['natural'])) {
             $good[] = $both(fn () => $making >= count($night) ? 'Cold enough to make snow all night' : "Cold enough to make snow for {$making} h overnight");
         }
 
         // Ice: a thaw the day before, then a hard freeze, and little new snow on top; when it
         // softens, and in spring with sun, corn snow by late morning.
         $kind = 'ice';
+        // An evening hill skis on what the day before it did: rain or a thaw, then the freeze.
+        $earlier = $late ? self::between($hours, self::at($date, self::EARLIEST_HOUR, $tz), self::at($date, $openHour, $tz)) : [];
+        $rained = count(array_filter($earlier, fn ($h) => in_array($h['type'], ['rain', 'freezing', 'mixed'], true) && $h['pct'] >= self::RAIN_LIKELY_PCT)) >= 2;
+        $cold = fn (array $rows) => array_filter(array_column($rows, 'tempC'), fn ($c) => $c !== null);
+        $thawed = $cold($earlier) && max($cold($earlier)) > self::THAW_C;
+        $froze = $cold($lift) && min($cold($lift)) <= self::HARD_FREEZE_C;
+        if ($rained || ($thawed && $froze)) {
+            $fair[] = $both(fn () => $froze ? 'Firm and icy: ' . ($rained ? 'rain' : 'a thaw') . ', then a hard freeze' : 'Wet snow: rain earlier in the day');
+            if ($powder) {
+                array_unshift($good, $powder);
+                $powder = null;
+            }
+        }
         $before = self::between($hours, self::at($date->copy()->subDay(), 9, $tz), self::at($date->copy()->subDay(), 17, $tz));
         $nightTemps = array_filter(array_column(self::between($hours, self::at($date->copy()->subDay(), 18, $tz), self::at($date, 9, $tz)), 'tempC'), fn ($c) => $c !== null);
         $beforeTemps = array_filter(array_column($before, 'tempC'), fn ($c) => $c !== null);
@@ -414,7 +526,11 @@ class DayVerdict
                     break;
                 }
             }
-            if ($soft !== null && $soft <= $openHour) {
+            if ($late) {
+                if ($soft === null && !$rained && !$thawed) {
+                    $fair[] = $both(fn () => 'Firm and icy: a thaw, then a hard freeze');
+                }
+            } elseif ($soft !== null && $soft <= $openHour) {
                 // Above freezing from the first chair: it won't stay firm for long.
             } elseif ($soft !== null && $soft <= 13 && Hemisphere::isSpring($date, Hemisphere::southern($ctx['state'] ?? null)) && $sky !== null && $sky <= 50) {
                 $kind = 'spring';
@@ -432,7 +548,7 @@ class DayVerdict
         $high = $temps ? max($temps) : null;
         $chill = self::chillLow($lift, !empty($ctx['summitZone']));
         if ($high !== null && $high >= self::MILD_C) {
-            $fair[] = $both(fn ($u) => 'Soft, wet snow by afternoon (high of ' . Units::temp($high, $u) . ')');
+            $fair[] = $both(fn ($u) => 'Soft, wet snow' . ($late ? '' : ' by afternoon') . ' (high of ' . Units::temp($high, $u) . ')');
         } elseif ($chill !== null && $chill <= self::CHILL_C) {
             $fair[] = $both(fn ($u) => 'Wind chill to ' . Units::temp($chill, $u) . ' on the lifts');
         } elseif ($high !== null && $high <= self::BITTER_C) {
@@ -449,9 +565,9 @@ class DayVerdict
         $kind = 'stale';
         $span = self::between($hours, self::at($date->copy()->subDays(3), 18, $tz), self::at($date, 8, $tz));
         if (!$early && count($span) >= 48 && $high !== null && $high > self::STALE_HIGH_C
-            && !array_filter($span, fn ($h) => $h['making'])
+            && (!empty($ctx['natural']) || !array_filter($span, fn ($h) => $h['making']))
             && array_sum(array_map(fn ($h) => (float) ($h['snowIn'] ?? 0), $span)) < self::SOME_SNOW_IN) {
-            $fair[] = $both(fn () => 'No new snow or snowmaking in 3 days');
+            $fair[] = $both(fn () => empty($ctx['natural']) ? 'No new snow or snowmaking in 3 days' : 'No new snow in 3 days');
         }
 
         if ($capped && $powder) {
@@ -465,38 +581,63 @@ class DayVerdict
         // Holiday crowds: a line of its own, never a reason or a change to the rating.
         $kind = 'crowds';
         $holiday = Holidays::on($date->format('Y-m-d'), $ctx['state'] ?? null);
-        $crowds = $holiday ? $both(fn () => $rating === 'powder' ? "Holiday powder day ({$holiday}): get there early" : "Holiday crowds likely ({$holiday})") : null;
+        $crowds = $holiday ? $both(fn () => $rating === 'powder' && !$late ? "Holiday powder day ({$holiday}): get there early" : "Holiday crowds likely ({$holiday})") : null;
 
         $main = array_merge($poor, $powder ? [$powder] : [], $cappedSnow ? [$cappedSnow] : [], $fair);
         if (!$main && !$good) {
             $kind = 'calm';
-            $main[] = $both(fn () => 'No rain, ice or strong wind in the forecast');
+            $main[] = $both(fn () => 'No rain, ice or strong wind likely while the lifts run');
         }
         $reasons = array_merge($main, $info, $good);
+        // Afternoon and evening hills: when they run, first.
+        if ($late && $rating !== 'closed') {
+            $kind = 'evening';
+            $on = LiftHours::on($ctx['liftHours'], $date);
+            array_unshift($reasons, $both(fn () => $openHour >= self::EVENING_OPEN_HOUR ? 'Evening only: ' . LiftHours::label($on['open']) . ' to ' . LiftHours::label($on['close']) : 'Opens at ' . LiftHours::label($on['open'])));
+        }
+        // A holiday on a day it's usually shut: say so first (and it's never the best day, or worth an email).
+        if (!$running && LiftHours::mayOpen($ctx['liftHours'] ?? null, $date, $ctx['state'] ?? null)) {
+            $kind = 'check';
+            array_unshift($reasons, $both(fn () => LiftHours::checkText($ctx['liftHours'], $date)));
+        }
+        // A late opening's rating already covers its evening.
+        $night = $late ? null : self::night($date, $hours, $tz, $nowHour, $ctx, $windSome, $windClosed, $closeHour);
+        // Only the evening that day: the evening is what there is to rate.
+        if (!$running && $night && LiftHours::runsOn($ctx['liftHours'] ?? null, $date, $ctx['state'] ?? null) === false) {
+            $rating = $night['rating'];
+            $kind = 'evening';
+            $reasons = array_merge([$both(fn () => "Evening only: night skiing until {$night['close']}")], $night['reasons']);
+        }
         return [
             'rating' => $rating, 'ratingLabel' => self::RATINGS[$rating], 'score' => self::SCORES[$rating], 'early' => $early, 'reasons' => $reasons,
             'crowds' => $crowds,
             'gust' => $gust !== null ? (int) $gust : null,
-            'hours' => self::strip($lift, $tz, $windSome),
-            'night' => self::night($date, $hours, $tz, $nowHour, $ctx, $windSome, $windClosed, $closeHour),
+            'hours' => self::strip($lift, $tz, $windSome, self::sunset($date, $ctx, $tz)),
+            'new' => $late && $evening ? (float) $snowish + $evening : $snowish,
+            // One reason, where there's room for one.
+            'lead' => self::lead($reasons),
+            'night' => $night,
         ];
     }
 
     /**
      * A day's lift window as [first hour, the hour after the last]: the resort's published
      * hours (8:30 to 3:30 is 8 to 16), no earlier than 8 and no later than 5 PM (many publish
-     * one span that runs into night skiing; the evening is rated as night skiing). Resorts
-     * that only open in the afternoon that day, or publish nothing, get 9 to 16.
+     * one span that runs into night skiing; the evening is rated as night skiing). A day that
+     * starts at 1 PM or later is rated over its whole session, to 10 PM. With nothing
+     * published, 9 to 16.
      */
     public static function liftWindow(array $ctx, Carbon $date): array
     {
         $hours = LiftHours::on($ctx['liftHours'] ?? null, $date);
-        if (!$hours || $hours['open'][0] >= self::LATE_OPEN_HOUR) {
+        if (!$hours) {
             return [self::OPEN_HOUR, self::CLOSE_HOUR];
         }
         $open = max(self::EARLIEST_HOUR, $hours['open'][0]);
-        $close = min(self::LATEST_CLOSE_HOUR, $hours['close'][0] + ($hours['close'][1] > 0 ? 1 : 0));
-        return $close - $open >= 3 ? [$open, $close] : [self::OPEN_HOUR, self::CLOSE_HOUR];
+        $late = $open >= self::LATE_OPEN_HOUR;
+        $close = $hours['close'][0] + ($hours['close'][1] > 0 ? 1 : 0);
+        $close = min($late ? self::LATEST_EVENING_HOUR : self::LATEST_CLOSE_HOUR, $close);
+        return $close - $open >= ($late ? 2 : 3) ? [$open, $close] : [self::OPEN_HOUR, self::CLOSE_HOUR];
     }
 
     /** "Some lifts may hold", "wind holds likely" and "on hold" gusts (mph): the learned limit, or 35 / 45 / 60. */
@@ -585,11 +726,18 @@ class DayVerdict
     /** "11 AM", "noon", "2 PM". */
     protected static function clock(int $hour): string
     {
-        return $hour === 12 ? 'noon' : ($hour > 12 ? ($hour - 12) . ' PM' : $hour . ' AM');
+        return $hour % 24 === 0 ? 'midnight' : ($hour === 12 ? 'noon' : ($hour > 12 ? ($hour - 12) . ' PM' : $hour . ' AM'));
+    }
+
+    /** The day's sunset there (a timestamp), for evening hours; 6 PM without coordinates. */
+    protected static function sunset(Carbon $date, array $ctx, string $tz): int
+    {
+        $sun = isset($ctx['lat'], $ctx['lon']) ? ForecastChart::sun($date, (float) $ctx['lat'], (float) $ctx['lon']) : [];
+        return is_int($sun['sunset'] ?? null) ? $sun['sunset'] : self::at($date, 18, $tz)->timestamp;
     }
 
     /** Lift hours one by one for the resort page's strip: what the hour looks like, the temperature and gusts. */
-    protected static function strip(array $lift, string $tz, int $windSome): array
+    protected static function strip(array $lift, string $tz, int $windSome, int $sunset): array
     {
         $out = [];
         foreach ($lift as $t => $h) {
@@ -600,6 +748,7 @@ class DayVerdict
                 ($h['snowIn'] ?? 0) >= 0.1 || ($h['type'] === 'snow' && ($h['pct'] ?? 0) >= self::RAIN_LIKELY_PCT) => 'snow',
                 $h['gust'] !== null && $h['gust'] >= $windSome => 'wind',
                 $h['vis'] !== null && $h['vis'] < self::FOG_M => 'fog',
+                $t >= $sunset => 'dark',
                 $h['sky'] !== null && $h['sky'] <= 30 => 'sun',
                 $h['sky'] !== null && $h['sky'] < 70 => 'partly',
                 default => 'cloud',
@@ -618,7 +767,7 @@ class DayVerdict
     /** The evening (the day's lift close to night closing) on a night the resort runs night skiing, rated the same way without the morning's snow. */
     protected static function night(Carbon $date, array $hours, string $tz, int $nowHour, array $ctx, int $windSome, int $windClosed, int $dayClose = self::CLOSE_HOUR): ?array
     {
-        $close = NightSkiing::closeOn($ctx['night'] ?? null, $date);
+        $close = NightSkiing::closeFor($ctx['night'] ?? null, $ctx['liftHours'] ?? null, $date, $ctx['state'] ?? null);
         if (!$close) {
             return null;
         }
@@ -629,8 +778,17 @@ class DayVerdict
         }
         $poor = $fair = $good = [];
         $both = fn (string $kind, callable $text) => ['kind' => $kind, 'f' => $text('f'), 'c' => $text('c')];
-        if (count(array_filter($eve, fn ($h) => in_array($h['type'], ['rain', 'freezing', 'mixed'], true) && ($h['pct'] ?? 0) >= self::RAIN_LIKELY_PCT)) >= 2) {
-            $poor[] = $both('rain', fn () => 'Rain likely this evening');
+        // The same steps as by day: likely for hours, likely for one, a chance.
+        $wet = array_filter($eve, fn ($h) => in_array($h['type'], ['rain', 'freezing', 'mixed'], true) && ($h['pct'] ?? 0) >= self::RAIN_CHANCE_PCT);
+        $likely = array_filter($wet, fn ($h) => $h['pct'] >= self::RAIN_LIKELY_PCT);
+        $types = array_column($likely ?: $wet, 'type');
+        $what = in_array('freezing', $types, true) ? 'Freezing rain' : (in_array('rain', $types, true) ? 'Rain' : 'Mixed rain and snow');
+        if (count($likely) >= 2) {
+            $poor[] = $both('rain', fn () => "{$what} likely in the evening");
+        } elseif ($likely) {
+            $fair[] = $both('rain', fn () => "{$what} likely around " . self::clock(Carbon::createFromTimestamp(array_key_first($likely), $tz)->hour));
+        } elseif ($wet) {
+            $fair[] = $both('rain', fn () => 'A chance of ' . strtolower($what) . ' in the evening (' . max(array_column($wet, 'pct')) . '%)');
         }
         $gusts = array_filter(array_column($eve, 'gust'), fn ($g) => $g !== null);
         $gust = $gusts ? max($gusts) : null;
@@ -645,10 +803,10 @@ class DayVerdict
         }
         $fresh = round(self::sumSnow($eve), 1);
         if ($fresh >= self::SOME_SNOW_IN) {
-            $good[] = $both('snow', fn ($u) => Units::snow($fresh, $u) . ' of new snow this evening');
+            $good[] = $both('snow', fn ($u) => Units::snow($fresh, $u) . ' of new snow in the evening');
         }
         $rating = $poor ? 'poor' : ($fair ? 'fair' : 'good');
-        $reasons = array_merge($poor, $fair, $good) ?: [$both('calm', fn () => 'No rain or strong wind this evening')];
+        $reasons = array_merge($poor, $fair, $good) ?: [$both('calm', fn () => 'No rain or strong wind in the evening')];
         return ['close' => $close['label'], 'rating' => $rating, 'ratingLabel' => self::RATINGS[$rating], 'reasons' => array_slice($reasons, 0, 2)];
     }
 

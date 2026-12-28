@@ -32,7 +32,8 @@ class GoodDays
     {
         foreach ($verdict['days'] ?? [] as $day) {
             if ($day['date'] === $date) {
-                return in_array($day['rating'], self::GOOD, true) ? $day : null;
+                // Not a holiday on a day it's usually shut: it may not open.
+                return in_array($day['rating'], self::GOOD, true) && !DayVerdict::unsure($day) ? $day : null;
             }
         }
         return null;

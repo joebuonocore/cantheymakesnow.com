@@ -108,6 +108,18 @@ class Subscription extends Model
         return json_decode((string) $this->pass_news_sent, true) ?: [];
     }
 
+    /** The subscriber's units: 'f' (°F, inches, miles) or 'c' (°C, cm, km). */
+    public function units(): string
+    {
+        return $this->subscriber?->units === 'c' ? 'c' : 'f';
+    }
+
+    /** "200 miles" or "320 km", as the sign-up form says it. */
+    public static function radius(int $miles, string $units): string
+    {
+        return $units === 'c' ? (int) (round($miles * 1.609344 / 10) * 10) . ' km' : "{$miles} miles";
+    }
+
     /**
      * "Killington Resort, VT" or "resorts within 200 miles of Albany, NY".
      */
@@ -117,7 +129,7 @@ class Subscription extends Model
             return $this->newsPassNames() . ' pass sales';
         }
         return $this->isArea()
-            ? "resorts within {$this->area_radius_mi} miles of {$this->area_label}"
+            ? 'resorts within ' . self::radius((int) $this->area_radius_mi, $this->units()) . " of {$this->area_label}"
             : (string) $this->resort?->label;
     }
 
@@ -160,7 +172,7 @@ class Subscription extends Model
             $parts[] = $this->snowmaking_min_tier === 'great' ? 'great snowmaking windows' : 'snowmaking windows';
         }
         if ($this->powder) {
-            $parts[] = "powder ({$this->powder_threshold_in}\u{2033}+ in 48 hours)";
+            $parts[] = 'powder (' . ($this->units() === 'c' ? (int) round($this->powder_threshold_in * 2.54) . ' cm' : "{$this->powder_threshold_in}\u{2033}") . '+ in 48 hours)';
         }
         if ($this->lifts) {
             $parts[] = 'lifts or new terrain opening';
@@ -185,7 +197,8 @@ class Subscription extends Model
     public static function prunePending(?\Carbon\Carbon $now = null): array
     {
         $cutoff = ($now ?? \Carbon\Carbon::now())->copy()->subDays(self::CONFIRM_LINK_DAYS + 1);
-        $subscriptions = static::whereNull('confirmed_at')->where('created_at', '<', $cutoff)->delete();
+        // By when it was last asked for: signing up again reuses the row (Alerts touches it).
+        $subscriptions = static::whereNull('confirmed_at')->where('updated_at', '<', $cutoff)->delete();
         $subscribers = Subscriber::whereNull('unsubscribed_at')->where('created_at', '<', $cutoff)
             ->whereDoesntHave('subscriptions')->delete();
         $unsubscribed = Subscriber::where('unsubscribed_at', '<', ($now ?? \Carbon\Carbon::now())->copy()->subDays(self::UNSUBSCRIBED_DAYS))

@@ -41,4 +41,12 @@ class GettingThereTest extends TestCase
             $this->assertNotNull(GettingThere::summary($slug), $slug);
         }
     }
+
+    public function testNoDirectionGoesFromAPlaceToItself()
+    {
+        foreach (array_keys(GettingThere::all()['resorts']) as $slug) {
+            $text = GettingThere::summary($slug)['text'] ?? '';
+            $this->assertDoesNotMatchRegularExpression('/ from ([\w-]+) (to|from) \1\b| Line[^,]* from [^,]* from |not (named|stated)/u', $text, $slug);
+        }
+    }
 }

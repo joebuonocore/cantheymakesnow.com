@@ -100,4 +100,15 @@ class SnowmakingFactsTest extends PluginTestCase
             SnowmakingFacts::sentence('big-peak', 'Big Peak')
         );
     }
+
+    public function testANaturalSnowHillNeverCountsAsMakingSnow()
+    {
+        SnowmakingFacts::use(['resorts' => ['natural-hill' => ['none' => true, 'sources' => ['https://natural.example']], 'guns' => ['coveragePct' => 50]]]);
+        $this->assertSame([true, false, false], [SnowmakingFacts::natural('natural-hill'), SnowmakingFacts::natural('guns'), SnowmakingFacts::natural(null)]);
+        $this->assertSame(['natural-hill'], SnowmakingFacts::naturalSlugs());
+        $card = \AlbrightLabs\CanTheyMakeSnow\Classes\Embed::data(['slug' => 'natural-hill', 'name' => 'Natural Hill', 'state' => 'VT', 'url' => '/x', 'tier' => 'ideal', 'smHours' => 48,
+            'smNextStart' => null, 'timeZone' => 'America/New_York', 'checkedAt' => \Carbon\Carbon::parse('2026-12-28 12:00')], \Carbon\Carbon::parse('2026-12-28 12:30'));
+        $this->assertSame(['no', true, null, null], [$card['answer'], $card['natural'], $card['snowmakingHours48'], $card['tier']]);
+        SnowmakingFacts::use(null);
+    }
 }

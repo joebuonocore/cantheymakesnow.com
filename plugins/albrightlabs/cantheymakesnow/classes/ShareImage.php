@@ -49,7 +49,9 @@ class ShareImage
 
         [$img, $c, $font] = $this->canvas();
         $answer = $result['answer'];
-        $snow = $answer['snow'];
+        // Natural snow only: whatever the temperature, no.
+        $none = SnowmakingFacts::forSlug($result['resort']['slug'] ?? null)['none'] ?? false;
+        $snow = $answer['snow'] && !$none;
         $zones = $result['zones'] ?? [];
         // The zone that's closest to snowmaking drives the window text and bars.
         $zone = count($zones) > 1 ? $zones[$answer['zone']] : $result;
@@ -64,18 +66,18 @@ class ShareImage
             $parts = [];
             foreach ($zones as $z) {
                 $ok = in_array($z['now']['tier'], ['ideal', 'great', 'marginal'], true);
-                $parts[] = $z['label'] . ' ' . ($ok ? 'YES' : 'NO') . ' ' . $temps($z['now']['wetBulbC']);
+                $parts[] = $z['label'] . ' ' . ($none ? '' : ($ok ? 'YES ' : 'NO ')) . $temps($z['now']['wetBulbC']);
             }
             $line = implode(' · ', $parts) . ' wet-bulb';
         } else {
-            $line = $temps($answer['wetBulbC']) . ' wet-bulb · ' . $answer['label'];
+            $line = $temps($answer['wetBulbC']) . ' wet-bulb' . ($none ? '' : ' · ' . $answer['label']);
         }
         $this->fitText($img, 26, self::PAD, 384, $contentWidth, $c['line'], $font, $line);
-        $this->fitText($img, 26, self::PAD, 432, $contentWidth, $c['text'], $font, $zone['windows']['text']);
+        $this->fitText($img, 26, self::PAD, 432, $contentWidth, $c['text'], $font, $none ? 'No snowmaking here: natural snow only.' : $zone['windows']['text']);
 
         $this->bars($img, $c, $zone['hourly'] ?? [], 470, 590);
         $chartLabel = count($zones) > 1 ? 'Next 48 hours at the ' . strtolower($zone['label']) : 'Next 48 hours';
-        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, $chartLabel . ' · bars below the line can make snow · ' . ($result['sourceName'] ?? 'NOAA') . ' forecast');
+        imagettftext($img, 16, 0, self::PAD, 616, $c['muted'], $font, $chartLabel . ($none ? ' · bars below the line are cold enough for snow guns · ' : ' · bars below the line can make snow · ') . ($result['sourceName'] ?? 'NOAA') . ' forecast');
 
         return $this->png($img);
     }
@@ -145,7 +147,7 @@ class ShareImage
         $contentWidth = self::WIDTH - self::PAD * 2;
 
         $this->fitText($img, 76, self::PAD, 220, $contentWidth, $c['text'], $font, 'Can they make snow?');
-        $this->fitText($img, 30, self::PAD, 290, $contentWidth, $c['line'], $font, 'A live snowmaking check for any US or Canadian town or ski resort.');
+        $this->fitText($img, 30, self::PAD, 290, $contentWidth, $c['line'], $font, 'Live snowmaking checks for ski resorts and towns in five countries.');
         $this->fitText($img, 26, self::PAD, 340, $contentWidth, $c['muted'], $font, 'Wet-bulb temperature, the next 48 hours and the next snowmaking window.');
 
         // An illustrative night of cooling, drawn like the result chart.

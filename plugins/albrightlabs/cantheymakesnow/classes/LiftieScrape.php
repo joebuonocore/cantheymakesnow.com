@@ -50,6 +50,9 @@ class LiftieScrape
             'trails' => ['xpath' => "//th[normalize-space()='コース名']/ancestor::table[1]//tr", 'name' => '0', 'difficulty' => '1', 'status' => '2', 'words' => self::RUN_MARKS, 'skip' => '/キッズ/u']],
         'mt-hotham' => ['url' => 'https://www.mthotham.com.au/mountain/conditions/lifts-terrain', 'xpath' => "//div[contains(concat(' ', normalize-space(@class), ' '), ' lift--item ')][following::span[contains(., 'Big D Terrain Park')]]", 'name' => '1/1', 'status' => '2/0'],
         'turoa' => ['url' => 'https://www.pureturoa.nz/snow-report', 'xpath' => "//div[contains(@class, 'snow-report-column')][.//h6[normalize-space()='Lifts']]//div[contains(concat(' ', normalize-space(@class), ' '), ' lift-grid ')]", 'name' => '0/0/0', 'status' => '1/0'],
+        // The status is an icon in the row's last cell.
+        'tahoe-donner' => ['url' => 'https://www.tahoedonner.com/amenities/amenities/downhill-ski/trails-conditions/conditions/', 'xpath' => "//h2[normalize-space()='LIFT STATUS']/following-sibling::table[1]//td[last()]/i", 'name' => '../../0', 'status' => ['attribute' => 'class', 'regex' => '/fa-([a-z]+)-/'], 'words' => ['/^clock$/' => 'scheduled'],
+            'trails' => ['xpath' => "//h2[normalize-space()='TRAIL STATUS']/following-sibling::table[1]//td[4]/i", 'name' => '../../0', 'difficulty' => '../../1', 'status' => ['attribute' => 'class', 'regex' => '/fa-([a-z]+)-/']]],
         'angel-fire' => ['url' => 'https://www.angelfireresort.com/trail-and-lift-status/', 'css' => '.lift-report tr', 'name' => 0, 'status' => '1/0'],
         'berkshire-east' => ['url' => 'https://berkshireeast.com/winter/mountain-conditions', 'css' => '#collapse1 .col-03', 'name' => '1', 'status' => ['child' => '0', 'attribute' => 'class', 'regex' => '/fa-(check|remove)/']],
         'big-white' => ['url' => 'https://www.bigwhite.com/mountain-info/mountain-reports/lift-status', 'css' => '.row.panel > .small-12', 'name' => 0, 'status' => 3],
@@ -71,7 +74,6 @@ class LiftieScrape
         'mt-rose' => ['url' => 'https://skirose.com/snow-report/', 'css' => '#lift-status .rose-name', 'name' => '.', 'status' => '../../+/0'],
         'powderhorn-mountain-resort' => ['url' => 'https://www.powderhorn.com/conditions/', 'css' => '.pgri-clist--lifts .pgri-clist__row', 'name' => '0', 'status' => ['child' => '1', 'attribute' => 'class', 'regex' => '/pill--(\w+)/']],
         'red-lodge-mountain' => ['url' => 'https://www.redlodgemountain.com/mountain/snow-report/', 'css' => '.chair-header.row', 'name' => '1/0', 'status' => ['child' => '0/0/1/0', 'attribute' => 'alt']],
-        'sasquatch-mountain-resort' => ['url' => 'https://skiron.intermaps.com/get_data.asp?link=http://sdds4.intermaps.com/sdds4_db_xml/default.aspx?region_id=3990', 'xml' => true, 'xpath' => "//ELEMENTGROUP[@NAME='LIFT']/ELEMENT", 'name' => 2, 'status' => ['child' => '4', 'fn' => 'intermaps']],
         'sierra-at-tahoe' => ['url' => 'https://sierraattahoe.com/lifts-trails-grooming/', 'css' => '[data-panel="lift-status"] h4', 'name' => '.', 'status' => '../+'],
         'smugglers-notch-resort' => ['url' => 'https://www.smuggs.com/conditions/winter-report/', 'xpath' => "//caption[contains(., 'Lifts')]/following-sibling::*[contains(concat(' ', normalize-space(@class), ' '), ' facility-report_item ')]", 'name' => '0/0', 'status' => '1/0'],
         'sugar-bowl' => ['url' => 'https://www.sugarbowl.com/conditions', 'css' => '.lift_status_top', 'name' => '0/0', 'status' => '1/0'],

@@ -78,7 +78,7 @@ class TripPlanner
      * ['state' => 'VT']. $dates: 'Y-m-d' strings.
      * Each result adds snowIn and smHours (summed over the chosen days),
      * verdictScore (the days' "Should I go?" scores summed), days (those days
-     * only, each with its rating), best (the best day) and distanceMi.
+     * only, each with its rating), best (the best day: its rating, then its snow) and distanceMi.
      * Ranked by verdictScore, then new snow, then snowmaking hours.
      *
      * With $blackouts (a pass: slug => blackout ranges), only resorts on
@@ -123,13 +123,15 @@ class TripPlanner
             }
             // Each day's "Should I go?" rating, where the resort has one for it.
             $ratings = array_column($resort['verdict'] ?? [], null, 'date');
-            // Once today's lifts are done its rating is gone; a resort closed tomorrow is closed today too.
-            $next = $resort['verdict'][0] ?? null;
-            $over = fn ($date) => $next && ($next['rating'] ?? null) === 'closed' && $date < $next['date'] ? 'closed' : null;
+            $kept = ['days' => $resort['verdict'] ?? []];
             $days = array_map(fn ($d) => $d + [
-                'rating' => $ratings[$d['date']]['rating'] ?? $over($d['date']),
+                'rating' => DayVerdict::ratingOn($kept, $d['date']),
+                'over' => DayVerdict::over($kept, $d['date']),
                 'score' => $ratings[$d['date']]['score'] ?? null,
+                'kinds' => $ratings[$d['date']]['kinds'] ?? [],
+                'new' => $ratings[$d['date']]['new'] ?? null,
                 'early' => $ratings[$d['date']]['early'] ?? null,
+                'check' => DayVerdict::unsure($ratings[$d['date']] ?? null),
             ], $days);
             if ($blackouts !== null) {
                 $ranges = $blackouts[$resort['slug']];
@@ -141,15 +143,24 @@ class TripPlanner
             }
             // Days it's open for the season (and not blacked out); none: left out.
             $open = array_values(array_filter($days, fn ($d) => empty($d['blackedOut']) && ($d['rating'] ?? null) !== 'closed'));
+            // Only today left, and its lifts are done: closed on every day there's still time for.
+            if (!array_filter($open, fn ($d) => !$d['over']) && array_filter($days, fn ($d) => ($d['rating'] ?? null) === 'closed')) {
+                $open = [];
+            }
             if (!$open) {
                 if (array_filter($days, fn ($d) => ($d['rating'] ?? null) === 'closed')) {
                     $closed[] = ['name' => $resort['name'], 'url' => $resort['url'], 'state' => $resort['state'], 'distanceMi' => $distance === null ? null : (int) round($distance), 'south' => Hemisphere::southern($resort['state'])];
                 }
                 continue;
             }
+            // The best day by its rating, then its snow (DayVerdict::rank): 12 inches in a gale isn't the day to go.
+            // None when every rated day is Poor or over, or no day has anything to offer.
             $best = null;
+            $rank = fn ($d) => [...DayVerdict::rank($d['score'], $d['kinds'], $d['new'] ?? $d['snowIn']), $d['score'] === null ? (int) $d['smHours'] : 0];
             foreach ($open as $day) {
-                if (($day['snowIn'] >= 0.1 || $day['smHours'] > 0) && (!$best || [$day['snowIn'], $day['smHours']] > [$best['snowIn'], $best['smHours']])) {
+                // A rated day counts as it is; one we couldn't rate, by its snow or cold hours.
+                $offers = ($day['rating'] ?? null) !== null || $day['snowIn'] >= 0.1 || $day['smHours'] > 0;
+                if ($offers && !$day['check'] && !$day['over'] && ($day['rating'] ?? null) !== 'poor' && (!$best || $rank($day) > $rank($best))) {
                     $best = $day;
                 }
             }
@@ -158,7 +169,8 @@ class TripPlanner
                 'snowIn' => round(array_sum(array_map(fn ($d) => (float) ($d['snowIn'] ?? 0), $open)), 1),
                 'snowPartial' => (bool) array_filter($open, fn ($d) => ($d['snowIn'] ?? null) === null),
                 'smHours' => array_sum(array_column($open, 'smHours')),
-                'verdictScore' => array_sum(array_map(fn ($d) => (int) ($d['score'] ?? 0), $open)),
+                // A day it may not open (a holiday on a day it's usually shut) doesn't lift it up the list.
+                'verdictScore' => array_sum(array_map(fn ($d) => $d['check'] ? 0 : (int) ($d['score'] ?? 0), $open)),
                 'days' => $days,
                 'best' => $best,
                 'distanceMi' => $distance === null ? null : (int) round($distance),

@@ -19,7 +19,7 @@ description = "Title and introduction for the pages with a search (forecast boar
         {% partial 'region-links' %}
     {% elseif board == 'state' %}
         <h1 class="page-title">{{ statePage.label }} ski resorts: snow and snowmaking forecast</h1>
-        <p>Live from {{ statePage.sourceName ?? 'NOAA' }}'s hourly forecast for {{ statePage.count == 1 ? 'the resort' : 'all ' ~ statePage.count ~ ' resorts' }} we track in {{ statePage.where }}, at the base and the summit.</p>
+        <p>Live from {{ statePage.sourceName ?? 'NOAA' }}'s hourly forecast for {{ statePage.count == 1 ? 'the resort' : (statePage.count == 2 ? 'both resorts' : 'all ' ~ statePage.count ~ ' resorts') }} we track in {{ statePage.where }}, at the base and the summit.</p>
         {% set summary = Locations.boardSummary(statePage.codes, statePage.region ? statePage.label : null) %}
         {% if summary %}<p class="page-head__summary">{{ summary }}</p>{% endif %}
         <nav class="crumbs" aria-label="Breadcrumb">

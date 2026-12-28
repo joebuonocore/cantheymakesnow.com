@@ -208,6 +208,8 @@ class Plugin extends PluginBase
                 'height' => fn ($feet) => $feet === null ? '' : $both(fn ($u) => Units::height($feet, $u)),
                 'distance' => fn ($miles) => $miles === null ? '' : $both(fn ($u) => Units::distance($miles, $u)),
                 'area' => fn ($acres, $of = null) => $acres === null ? '' : $both(fn ($u) => Units::area($acres, $u, $of)),
+                // A price in its own currency: {{ 77800|money('JPY') }} is ¥77,800.
+                'money' => fn ($amount, $currency = 'USD') => $amount === null ? '' : Units::money((float) $amount, $currency),
                 // The unit of a rendered height, distance or area set small, for headline figures.
                 'unitSmall' => fn ($html) => preg_replace('#([\d.,]+) (ft|m|mi|km|acres?|ha)</span>#', '$1<small> $2</small></span>', (string) $html),
                 // Both at once, for attributes and other plain text: "3,882 ft (1,183 m)".

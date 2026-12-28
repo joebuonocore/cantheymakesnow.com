@@ -382,6 +382,19 @@ class WeatherServiceTest extends TestCase
         $this->assertSame('tomorrow 6 AM', $this->service->relativeTime($at('2026-12-11 06:00'), $ref));
         $this->assertSame('tomorrow night 8 PM', $this->service->relativeTime($at('2026-12-11 20:00'), $ref));
         $this->assertSame('Sat 10 AM', $this->service->relativeTime($at('2026-12-12 10:00'), $ref));
+        // A range's end: a full day on names its day, the next morning needn't.
+        $this->assertSame('tomorrow 7 AM', $this->service->relativeTime($at('2026-12-11 07:00'), $at('2026-12-10 07:00'), true));
+        $this->assertSame('7 AM', $this->service->relativeTime($at('2026-12-11 07:00'), $at('2026-12-10 21:00'), true));
         $this->assertSame('8 AM', $this->service->relativeTime($at('2026-12-11 08:00'), $ref, true));
+    }
+
+    public function testAWindowNeverSeemsToEndBeforeItStarts()
+    {
+        $at = fn (string $t) => \Carbon\Carbon::parse($t, 'America/New_York')->utc();
+        $say = fn (string $start, string $end) => $this->service->describeWindows([['start' => $at($start), 'end' => $at($end)]], $at('2026-12-14 16:00'), 'America/New_York')['text'];
+        $this->assertSame('Next snowmaking window: tomorrow 4 PM – Wed 12 PM.', $say('2026-12-15 16:00', '2026-12-16 12:00'));
+        $this->assertSame('Next snowmaking window: tomorrow 7 AM – Wed 7 AM.', $say('2026-12-15 07:00', '2026-12-16 07:00'));
+        $this->assertSame('Next snowmaking window: tonight 9 PM – 8 AM.', $say('2026-12-14 21:00', '2026-12-15 08:00'));
+        $this->assertSame('Next snowmaking window: tomorrow night 6 PM – 11 PM.', $say('2026-12-15 18:00', '2026-12-15 23:00'));
     }
 }

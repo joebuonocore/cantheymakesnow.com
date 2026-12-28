@@ -31,6 +31,7 @@ class LiftStatus
     const OPENINGS = 'albrightlabs_cantheymakesnow_resort_openings';
     const TIMEOUT = 20;
     const STALE_HOURS = 6;
+    const OLD_HOURS = 36;
     const MAX_NAME = 80;
     const MAX_ITEMS = 500;
     const MAX_BYTES = 8 * 1024 * 1024;
@@ -71,7 +72,7 @@ class LiftStatus
             foreach ($items as &$item) {
                 foreach (['n', 'a'] as $key) {
                     if (isset($item[$key]) && is_string($item[$key])) {
-                        $name = preg_replace('#\b(?:https?://|www\.)\S+#i', '', strip_tags($item[$key]));
+                        $name = preg_replace('#\b(?:https?://|www\.)\S+#i', '', strip_tags(html_entity_decode($item[$key], ENT_QUOTES | ENT_HTML5, 'UTF-8')));
                         $item[$key] = mb_substr(trim(preg_replace('/\s+/u', ' ', $name)), 0, self::MAX_NAME);
                     }
                 }
@@ -282,7 +283,8 @@ class LiftStatus
         $latest = null;
         $outLifts = [];
         foreach ($lifts as $l) {
-            if (!is_array($l)) {
+            // Tubing carpets and children's rides (Woodward, Soda Springs) aren't ski lifts.
+            if (!is_array($l) || preg_match('/\btub(e|ing)\b|carousel|sleigh/i', (string) ($l['name'] ?? ''))) {
                 continue;
             }
             $outLifts[] = ['n' => trim((string) ($l['name'] ?? '')), 's' => self::normalise($l['status'] ?? null), 't' => $l['type'] ?? null, 'a' => $l['sector']['name'] ?? null];
@@ -347,7 +349,8 @@ class LiftStatus
         foreach ($feeds as $feed) {
             foreach ((array) ($feed['results'] ?? []) as $i) {
                 $name = is_array($i) ? (trim((string) ($i['name'] ?? '')) ?: ($jaNames[$i['id'] ?? ''] ?? '')) : '';
-                if ($name === '') {
+                // "（非表示）" (not displayed): the resort keeps it off its own list.
+                if ($name === '' || str_contains($name . ($jaNames[$i['id'] ?? ''] ?? ''), '非表示')) {
                     continue;
                 }
                 $items[] = ['n' => $name, 's' => self::yukiyamaStatus($i['status'] ?? null)];
@@ -697,6 +700,8 @@ class LiftStatus
             'at' => $at->isSameDay($now->copy()->setTimezone($timeZone)) ? $at->format('g:i A') : $at->format('M j, g:i A'),
             'reported' => $row->reported_at !== null,
             'stale' => $at->lt($now->copy()->subHours(self::STALE_HOURS)),
+            // Too old to say anything about the season (SeasonStatus). Overnight nothing is read, so "stale" is normal then.
+            'old' => $at->lt($now->copy()->subHours(self::OLD_HOURS)),
             'today' => $at->isSameDay($now->copy()->setTimezone($timeZone)),
             'openedOn' => $opened ? Carbon::parse($opened)->format('M j') : null,
             // Name => open, for colouring lifts on the terrain map.

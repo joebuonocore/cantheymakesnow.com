@@ -11,7 +11,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
 {% partial 'pass-best' %}
 <section class="list-card" aria-labelledby="bestTitle">
     <h2 class="section-title" id="bestTitle">Best snow conditions for skiing and snowboarding right now</h2>
-    <p class="snow-board__intro">Ranked by new snow due in the next 24 hours, then whether they can make snow right now.</p>
+    <p class="snow-board__intro">Resorts open for the season, ranked by new snow due in the next 24 hours, then whether they can make snow right now.</p>
     {% for scope in scopes %}
     {% set best = Locations.bestBoard(scope.codes).rows|slice(0, 5) %}
     <div data-scope="{{ scope.key }}">
@@ -23,14 +23,14 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
                     <li>
                         <span>
                             <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span>
-                            <span class="top-list__detail">{{ row.when }}{% if row.when and making %} · {% endif %}{% if making %}{{ row.when ? 's' : 'S' }}nowmaking now{% endif %}</span>
+                            <span class="top-list__detail">{{ row.when|replace({' AM': ' AM', ' PM': ' PM'}) }}{% if row.when and making %} · {% endif %}{% if making %}{{ row.when ? 'c' : 'C' }}an make snow now{% endif %}</span>
                         </span>
-                        <strong>{{ snowNow >= 0.1 ? snowNow|snow|raw : 'Making snow' }}</strong>
+                        <strong>{{ snowNow >= 0.1 ? snowNow|snow|raw : 'Can make snow' }}</strong>
                     </li>
                 {% endfor %}
             </ol>
         {% else %}
-            <p class="top-list__empty">No {{ scope.adj ? scope.adj ~ ' ' }}resort has new snow due in the next 24 hours or can make snow right now.</p>
+            <p class="top-list__empty">No {{ scope.adj ? scope.adj ~ ' ' }}resort open for the season has new snow due in the next 24 hours or can make snow right now.</p>
         {% endif %}
     </div>
     {% endfor %}
@@ -50,25 +50,25 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
 
     <ol class="snow-board__list">
         {% for row in board.rows %}
-            <li class="snow-board__row" data-cc="{{ row.state|cc }}" data-name="{{ row.name }}"{% for h in [24, 48, 72] %} data-in-{{ h }}="{{ row.totals[h] ?? 0 }}"{% endfor %}{{ (row.totals[hours] ?? 0) < 0.1 ? ' hidden' }}>
+            <li class="snow-board__row" data-cc="{{ row.state|cc }}" data-name="{{ row.name }}"{% for h in [24, 48, 72] %} data-in-{{ h }}="{{ h == 72 ? (row.totals[72] ?? row.totals[48] ?? 0) : (row.totals[h] ?? 0) }}"{% endfor %}{{ (row.totals[hours] ?? 0) < 0.1 ? ' hidden' }}>
                 <div class="snow-board__place">
                     <a href="{{ row.url }}">{{ row.name }}</a> <span class="snow-board__state">{{ row.state|stateLabel }}</span>
                     {% if row.when or row.tier in ['ideal', 'great', 'marginal'] %}
                         <span class="snow-board__detail">
-                            {{ row.when }}{% if row.when and row.tier in ['ideal', 'great', 'marginal'] %} · {% endif %}{% if row.tier in ['ideal', 'great', 'marginal'] %}{{ row.when ? 's' : 'S' }}nowmaking now{% endif %}
+                            {{ row.when|replace({' AM': ' AM', ' PM': ' PM'}) }}{% if row.when and row.tier in ['ideal', 'great', 'marginal'] %} · {% endif %}{% if row.tier in ['ideal', 'great', 'marginal'] %}{{ row.when ? 'c' : 'C' }}an make snow now{% endif %}
                         </span>
                     {% endif %}
                 </div>
                 <span class="snow-board__amount">
                     {% for h in [24, 48, 72] %}
-                        <span data-window="{{ h }}"{{ h != hours ? ' hidden' }}>{{ row.totals[h] is null ? 'n/a' : row.totals[h]|snow|raw }}</span>
+                        <span data-window="{{ h }}"{{ h != hours ? ' hidden' }}>{% if row.totals[h] is not null %}{{ row.totals[h]|snow|raw }}{% elseif h == 72 and row.totals[48] is not null %}{# NOAA's amounts often stop a few hours short of 72: at least the 48-hour total. #}<span title="At least: the forecast's amounts stop before 72 hours">{{ row.totals[48]|snow|raw }}+</span>{% else %}n/a{% endif %}</span>
                     {% endfor %}
                 </span>
             </li>
         {% endfor %}
     </ol>
     <p class="snow-board__empty"{{ visible ? ' hidden' }}>
-        No measurable snow is forecast at any of our <span data-scope="us">US </span><span data-scope="ca">Canadian </span>resorts in the next <span data-hours-label>{{ hours }}</span> hours.
+        No measurable snow is forecast at any of our <span data-scope="us">US </span><span data-scope="ca">Canadian </span><span data-scope="jp">Japanese </span><span data-scope="anz">Australian or New Zealand </span>resorts in the next <span data-hours-label>{{ hours }}</span> hours.
         <a href="{{ 'resorts'|page }}">See every resort's snowmaking forecast</a>.
     </p>
 

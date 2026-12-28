@@ -13,7 +13,7 @@ class PassPages
     /** "2026-27" → "2026–27". */
     public static function seasonLabel(?array $season): ?string
     {
-        return $season ? str_replace('-', '–', $season['season']) : null;
+        return Passes::seasonText($season);
     }
 
     /**
@@ -34,10 +34,13 @@ class PassPages
                 $covered = array_filter($pass['resorts'], fn ($r) => isset($r['access'][$pid]));
                 $unlimited = count(array_filter($covered, fn ($r) => ($r['access'][$pid]['days'] ?? null) === 'unlimited'));
                 $products[] = ['onSale' => Passes::isOnSale($product, $now)] + $product + [
+                    // Where this one is good: a family can cover Japan while its day pass doesn't.
+                    'in' => Passes::countries($pass, $pid),
                     'resorts' => count($covered),
                     'unlimited' => $unlimited,
                     'limited' => count($covered) - $unlimited,
                     'withBlackouts' => count(array_filter($covered, fn ($r) => !empty($r['access'][$pid]['blackouts']))),
+                    'unstated' => count(array_filter($covered, fn ($r) => !empty($r['access'][$pid]['blackoutsUnstated']))),
                     'withReservations' => count(array_filter($covered, fn ($r) => !empty($r['access'][$pid]['reservations']))),
                 ];
             }
@@ -50,6 +53,7 @@ class PassPages
                 'ca' => $countries['CA'] ?? 0,
                 'jp' => $countries['JP'] ?? 0,
                 'coverage' => self::coverage($countries),
+                'in' => Passes::countries($pass),
                 'pageUrl' => url('passes/' . $id),
             ];
         }
@@ -101,8 +105,8 @@ class PassPages
         foreach ($season['passes'] ?? [] as $pass) {
             foreach ($pass['products'] as $pid => $product) {
                 $order++;
-                $cells = [];
-                $covered = $unlimited = $withBlackouts = 0;
+                $cells = $off = [];
+                $covered = $unlimited = $withBlackouts = $unstated = 0;
                 foreach ($resorts as $r) {
                     $access = $pass['resorts'][$r['slug']]['access'][$pid] ?? null;
                     if (!$access) {
@@ -114,6 +118,8 @@ class PassPages
                     $isUnlimited = ($access['days'] ?? null) === 'unlimited';
                     $unlimited += $isUnlimited ? 1 : 0;
                     $withBlackouts += $a['upcoming'] ? 1 : 0;
+                    $unstated += $a['unstated'] ? 1 : 0;
+                    $off = array_unique(array_merge($off, $access['offDays'] ?? []));
                     $cells[$r['slug']] = [
                         'days' => $a['daysLabel'] ?? 'Included',
                         'unlimited' => $isUnlimited,
@@ -131,6 +137,9 @@ class PassPages
                     'covered' => $covered,
                     'unlimited' => $unlimited,
                     'withBlackouts' => $withBlackouts,
+                    'unstated' => $unstated,
+                    // A pass for some days of the week isn't one with "no blackouts".
+                    'weekdays' => !$off ? null : (count($off) === 2 && !array_diff($off, ['sat', 'sun']) ? 'weekdays only' : 'not every day of the week'),
                     'price' => Passes::isOnSale($product, $now) && !empty($product['price']) ? $product['price'] : null,
                     'onSaleUntil' => Passes::isOnSale($product, $now) ? ($product['onSaleUntil'] ?? null) : null,
                     'order' => $order,
@@ -189,16 +198,25 @@ class PassPages
         usort($rows, fn ($a, $b) => [($b['totals'][48] ?? 0), ($b['snowmaking']['hours'] ?? 0), $a['name']] <=> [($a['totals'][48] ?? 0), ($a['snowmaking']['hours'] ?? 0), $b['name']]);
         $out = [];
         foreach (array_slice($rows, 0, $limit) as $row) {
-            $soon = array_values(array_filter($access[$row['slug']]['blackouts'], fn ($r) => $r[1] >= $today && $r[0] <= $weekEnd));
+            $off = $access[$row['slug']]['notValid'];
+            // (Without the days the pass simply isn't valid: a midweek pass's weekend isn't a blackout.)
+            $dates = [];
+            foreach ($access[$row['slug']]['blackouts'] as [$a, $b]) {
+                for ($d = Carbon::parse(max($a, $today)); $d->toDateString() <= $b && $off; $d->addDay()) {
+                    $dates[] = $d->toDateString();
+                }
+            }
+            $soon = array_values(array_filter($off ? Passes::packDays(array_diff($dates, $off)) : $access[$row['slug']]['blackouts'], fn ($r) => $r[1] >= $today && $r[0] <= $weekEnd));
             // Its days, each marked when every covering product is blacked out (so not a good day for these passes).
             $windows = self::windows($row, $extra[$row['slug']] ?? null, $now ?? Carbon::now('UTC'));
-            $windows['days'] = array_map(fn ($d) => $d + ['blackedOut' => (bool) array_filter($soon, fn ($r) => $r[0] <= $d['date'] && $d['date'] <= $r[1])], $windows['days']);
-            $windows['goodDays'] = count(array_filter($windows['days'], fn ($d) => !$d['blackedOut'] && in_array($d['rating'], ['good', 'powder'], true)));
+            $windows['days'] = array_map(fn ($d) => $d + ['blackedOut' => (bool) array_filter($access[$row['slug']]['blackouts'], fn ($r) => $r[0] <= $d['date'] && $d['date'] <= $r[1]), 'notValid' => in_array($d['date'], $off, true)], $windows['days']);
+            $windows['goodDays'] = count(array_filter($windows['days'], fn ($d) => !$d['blackedOut'] && !$d['check'] && in_array($d['rating'], ['good', 'powder'], true)));
             $out[] = [
                 'name' => $row['name'],
                 'state' => $row['state'],
                 'country' => strtolower(Resort::countryOf($row['state'])),
                 'url' => $row['url'],
+                'natural' => SnowmakingFacts::natural($row['slug']),
                 'canMakeSnow' => in_array($row['tier'], ['ideal', 'great', 'marginal'], true),
                 'snow48' => $row['totals'][48],
                 'snow48Label' => $row['totals'][48] === null ? null : ['f' => Units::snow($row['totals'][48], 'f'), 'c' => Units::snow($row['totals'][48], 'c')],
@@ -224,8 +242,8 @@ class PassPages
 
     /**
      * A row's figures for every window: 'windows' => [hours => [snow, snowLabel, sm, rough]]
-     * (24, 48 and 72 h from NOAA; 168, the next 7 days: NOAA's 72 hours of snow plus the
-     * weather models' median for the days after, marked rough, and the week's snowmaking
+     * (24, 48 and 72 h; 168, the next 7 days: the forecast's daily snow, with the weather
+     * models' median for days it gives no amount, marked rough, and the week's snowmaking
      * hours), 'days' (its "Should I go?" days still ahead) and 'goodDays' (Good or better in
      * the next 7 days).
      */
@@ -243,23 +261,25 @@ class PassPages
             $snow = $partial ? $row['totals'][48] : $snow;
             $out[$h] = ['snow' => $snow, 'snowLabel' => $label($snow), 'sm' => $sm[$h] === null ? null : (int) $sm[$h], 'rough' => false, 'partial' => $partial];
         }
-        // The week: NOAA's longest total, plus the models' median for each of the next 7 days
-        // NOAA gives no snow amount for (its daily snow is null there).
+        // The week: the forecast's own amount for each of the next 7 days, and the models' median
+        // where it gives none (NOAA's often stop after about 3 days: null there).
         $daily = is_array($resort?->last_daily) ? $resort->last_daily : [];
-        $noaaDays = array_column(array_filter($daily, fn ($d) => ($d['snowIn'] ?? null) !== null), 'date');
+        $given = array_column(array_filter($daily, fn ($d) => ($d['snowIn'] ?? null) !== null && $d['date'] >= $today->toDateString() && $d['date'] < $today->copy()->addDays(7)->toDateString()), 'snowIn', 'date');
+        $later = array_filter($given, fn ($in, $date) => $in > 0 && $date >= $today->copy()->addDays(3)->toDateString(), ARRAY_FILTER_USE_BOTH);
         $models = 0.0;
         foreach ((is_array($resort?->last_outlook) ? $resort->last_outlook : []) as $date => $day) {
-            if ($date >= $today->toDateString() && $date < $today->copy()->addDays(7)->toDateString() && !in_array($date, $noaaDays, true)) {
+            if ($date >= $today->toDateString() && $date < $today->copy()->addDays(7)->toDateString() && !isset($given[$date])) {
                 $models += (float) ($day['median'] ?? 0);
             }
         }
-        $noaa = $row['totals'][72] ?? $row['totals'][48] ?? $row['totals'][24];
-        $week = $noaa === null && !$models ? null : round((float) $noaa + $models, 1);
+        $sum = $given ? array_sum($given) : ($row['totals'][72] ?? $row['totals'][48] ?? $row['totals'][24]);
+        // Never less than the 72 hours, whose last hours can fall on a day with no total of its own.
+        $week = $sum === null && !$models ? null : round(max((float) $sum + $models, (float) ($row['totals'][72] ?? 0)), 1);
         $weekSm = array_sum(array_map(fn ($d) => (int) ($d['smHours'] ?? 0), array_filter($daily, fn ($d) => ($d['date'] ?? '') >= $today->toDateString())));
-        $out[168] = ['snow' => $week, 'snowLabel' => $label($week), 'sm' => $daily ? $weekSm : null, 'rough' => $models > 0, 'partial' => false];
+        $out[168] = ['snow' => $week, 'snowLabel' => $label($week), 'sm' => $daily ? $weekSm : null, 'rough' => $models > 0 || $later, 'partial' => false];
         $verdict = Embed::verdict(is_array($resort?->last_verdict) ? $resort->last_verdict : null, $today->toDateString());
-        $days = array_map(fn ($d) => ['date' => $d['date'], 'name' => $d['name'], 'short' => $d['short'], 'rating' => $d['rating'], 'ratingLabel' => $d['ratingLabel'], 'early' => $d['early']], $verdict['days'] ?? []);
-        return ['windows' => $out, 'days' => $days, 'goodDays' => count(array_filter($days, fn ($d) => in_array($d['rating'], ['good', 'powder'], true)))];
+        $days = array_map(fn ($d) => ['date' => $d['date'], 'name' => $d['name'], 'short' => $d['short'], 'rating' => $d['rating'], 'ratingLabel' => $d['ratingLabel'], 'early' => $d['early'], 'check' => $d['check']], $verdict['days'] ?? []);
+        return ['windows' => $out, 'days' => $days, 'goodDays' => count(array_filter($days, fn ($d) => in_array($d['rating'], ['good', 'powder'], true) && !$d['check']))];
     }
 
     /**
@@ -294,8 +314,10 @@ class PassPages
         $isOpen = fn ($r) => !$r['days'] || array_filter($r['days'], fn ($d) => ($d['rating'] ?? null) !== 'closed');
         $closedRows = array_values(array_filter($rows, fn ($r) => !$isOpen($r)));
         $rows = array_values(array_filter($rows, $isOpen));
-        usort($rows, fn ($a, $b) => [$b['snow'] ?? 0, $window === 168 ? $b['goodDays'] ?? 0 : 0, $b['smHours'] ?? 0, $a['name']]
-            <=> [$a['snow'] ?? 0, $window === 168 ? $a['goodDays'] ?? 0 : 0, $a['smHours'] ?? 0, $b['name']]);
+        // One that's blacked out on every day shown goes last: it isn't the best on their pass, whatever falls.
+        $usable = fn ($r) => !$r['days'] || (bool) array_filter($r['days'], fn ($d) => empty($d['blackedOut']));
+        usort($rows, fn ($a, $b) => [$usable($b), $b['snow'] ?? 0, $window === 168 ? $b['goodDays'] ?? 0 : 0, $b['smHours'] ?? 0, $a['name']]
+            <=> [$usable($a), $a['snow'] ?? 0, $window === 168 ? $a['goodDays'] ?? 0 : 0, $a['smHours'] ?? 0, $b['name']]);
         $points = $best['points'] ?? [];
         unset($best['points']);
         if ($lat !== null && $lon !== null) {
@@ -319,11 +341,19 @@ class PassPages
             }
             $reach = fn ($r) => isset($miles[$r['slug']]) && (!$radiusMi || $miles[$r['slug']] <= $radiusMi)
                 && ($minutes === null || !$maxMinutes || (isset($minutes[$r['slug']]) && $minutes[$r['slug']] <= $maxMinutes));
-            $closedNear = array_values(array_filter($closedRows, $reach));
-            $best['closedCount'] = count($closedNear);
-            $best['closedSouth'] = $closedNear && !array_filter($closedNear, fn ($r) => !in_array($r['country'] ?? '', ['au', 'nz'], true));
+            $closedRows = array_values(array_filter($closedRows, $reach));
         }
-        $best['rows'] = array_map(fn ($r) => array_diff_key($r, ['slug' => 1]), array_slice($rows, 0, $limit));
+        $best['closedCount'] = count($closedRows);
+        $best['closedOf'] = $best['withinCount'] ?? count($points);
+        $best['closedSouth'] = $closedRows && !array_filter($closedRows, fn ($r) => !in_array($r['country'] ?? '', ['au', 'nz'], true));
+        // The top ones for each choice of the country switch, which the browser applies: a busy storm
+        // elsewhere mustn't push a whole country off the card.
+        $kept = [];
+        $rows = array_filter($rows, function ($r) use (&$kept, $limit) {
+            $choice = in_array($r['country'] ?? '', ['au', 'nz'], true) ? 'anz' : ($r['country'] ?? '');
+            return ($kept[$choice] = ($kept[$choice] ?? 0) + 1) <= $limit;
+        });
+        $best['rows'] = array_values(array_map(fn ($r) => array_diff_key($r, ['slug' => 1]), $rows));
         return $best;
     }
 
@@ -351,8 +381,8 @@ class PassPages
                 if (isset($resort['access'][$pid])) {
                     $access[$pid] = Passes::describe($resort['access'][$pid], $today);
                     $ranges = $access[$pid]['blackouts'];
-                    $key = $pid . '|' . json_encode($ranges);
-                    $sets[$key] ??= ['product' => $pid, 'ranges' => $ranges, 'text' => $ranges ? ucfirst(Passes::rangesText($ranges)) : null, 'resorts' => []];
+                    $key = $pid . '|' . ($access[$pid]['unstated'] ? 'unstated' : json_encode($ranges));
+                    $sets[$key] ??= ['product' => $pid, 'ranges' => $ranges, 'text' => $ranges ? ucfirst(Passes::rangesText($ranges)) : null, 'unstated' => $access[$pid]['unstated'], 'resorts' => []];
                     $sets[$key]['resorts'][] = ['name' => $resort['name'], 'url' => isset($rows[$slug]) ? $rows[$slug]['url'] : null];
                 }
             }
@@ -385,8 +415,9 @@ class PassPages
                 continue;
             }
             usort($withDates, fn ($a, $b) => count($b['resorts']) <=> count($a['resorts']) ?: strcmp($a['ranges'][0][0], $b['ranges'][0][0]));
-            $none = array_values(array_filter($sets, fn ($s) => $s['product'] === $pid && !$s['ranges']));
-            $blackouts[] = ['product' => $product, 'sets' => $withDates, 'none' => $none ? count($none[0]['resorts']) : 0];
+            $none = array_values(array_filter($sets, fn ($s) => $s['product'] === $pid && !$s['ranges'] && !$s['unstated']));
+            $unstated = array_values(array_filter($sets, fn ($s) => $s['product'] === $pid && $s['unstated']));
+            $blackouts[] = ['product' => $product, 'sets' => $withDates, 'none' => $none ? count($none[0]['resorts']) : 0, 'unstated' => $unstated ? count($unstated[0]['resorts']) : 0];
         }
 
         $selected = is_string($query['product'] ?? null) && isset($pass['products'][$query['product']]) ? $query['product'] : array_key_first($pass['products']);
@@ -398,18 +429,30 @@ class PassPages
         $countries = array_count_values(array_map(fn ($r) => Resort::countryOf($r['state']), $pass['resorts']));
         // Product => slug => blackout ranges, for the date picker (site.js).
         $blackoutMap = [];
+        $dateRules = ['unstated' => [], 'off' => [], 'out' => []];
         foreach ($pass['resorts'] as $slug => $resort) {
             foreach ($resort['access'] as $pid => $access) {
+                if (empty($access['blackouts']) && !empty($access['blackoutsUnstated'])) {
+                    $dateRules['unstated'][$pid][] = $slug;
+                }
+                if (!empty($access['offDays'])) {
+                    $dateRules['off'][$pid][$slug] = $access['offDays'];
+                }
+                if ($usable = $access['usable'] ?? null) {
+                    $dateRules['out'][$pid][$slug] = [[$season['starts'], Carbon::parse($usable[0])->subDay()->toDateString()], [Carbon::parse($usable[1])->addDay()->toDateString(), $season['ends']]];
+                }
                 if (!empty($access['blackouts'])) {
                     $blackoutMap[$pid][$slug] = $access['blackouts'];
                 }
             }
         }
         return [
-            'season' => self::seasonLabel($season),
+            'season' => Passes::seasonText($season, null, $pass),
             'starts' => $season['starts'],
             'ends' => $season['ends'],
             'blackoutMap' => $blackoutMap,
+            // For the date picker too: slugs whose dates aren't stated, weekdays left out, and dates it isn't valid.
+            'dateRules' => $dateRules,
             'pass' => array_diff_key($pass, ['resorts' => 1, 'products' => 1]),
             'products' => $products,
             'selected' => $selected,

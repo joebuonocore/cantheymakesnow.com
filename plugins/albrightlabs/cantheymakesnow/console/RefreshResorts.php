@@ -10,6 +10,7 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowOutlook;
 use Illuminate\Support\Facades\DB;
 use AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget;
+use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 
 /**
  * Just after each hour: recompute every resort not yet checked this hour, so
@@ -37,9 +38,6 @@ class RefreshResorts extends Command
 
     /** With --priority: resorts checked within this many minutes are skipped. */
     const PRIORITY_MINUTES = 14;
-
-    /** The model snow outlook (SnowOutlook) is fetched again after this long. */
-    const OUTLOOK_HOURS = 12;
 
     /**
      * Pause between resorts, to keep the burst of NOAA requests polite.
@@ -82,7 +80,7 @@ class RefreshResorts extends Command
                 usleep(self::PAUSE_MICROSECONDS);
             }
             // Open-Meteo resorts: fetched again by priority, season and today's spend (OpenMeteoBudget).
-            $closed = (($resort->last_verdict['days'][0]['rating'] ?? null) === 'closed');
+            $closed = DayVerdict::seasonClosed(is_array($resort->last_verdict) ? $resort->last_verdict : null);
             $report->openMeteo()->maxAge = OpenMeteoBudget::maxAge(isset($first[$resort->id]), $closed, (int) $resort->id);
             // Oldest first, so without this one bad forecast would block every run at the same resort.
             try {
@@ -104,22 +102,24 @@ class RefreshResorts extends Command
 
         $outlooks = $this->option('priority') ? null : $this->refreshOutlooks($now, array_flip($priority));
         $this->logYesterday($now);
+        $this->reportRefusal();
 
         $seconds = round(microtime(true) - $started);
         $summary = ($this->option('priority') ? 'Priority pass: refreshed ' : 'Refreshed ')
             . "{$refreshed} resorts ({$noaa->downloads} new NOAA forecasts, {$noaa->notModified} unchanged"
-            . ($report->openMeteo()->cost ? ", Open-Meteo forecasts cost " . round($report->openMeteo()->cost, 1) : '') . "), {$errors} errors"
+            . ($report->openMeteo()->cost ? ", Open-Meteo forecasts cost " . round($report->openMeteo()->cost, 1) : '')
+            . ($report->openMeteo()->backups ? ", {$report->openMeteo()->backups} from the MET Norway backup" : '') . "), {$errors} errors"
             . ($outlooks ? ", {$outlooks['count']} snow outlooks (Open-Meteo cost {$outlooks['cost']})" : '')
             . ", {$seconds}s";
         $this->info($summary);
         // Logged every run for now, to watch the timing; errors always.
-        $errors ? Log::warning($summary) : Log::info($summary);
+        $errors || $report->openMeteo()->backups ? Log::warning($summary) : Log::info($summary);
         return 0;
     }
 
     /**
      * Fetch the model snow outlook for resorts whose copy is older than
-     * OUTLOOK_HOURS (the models update about four times a day), store it,
+     * OpenMeteoBudget::outlookHours (the models update about four times a day), store it,
      * and put the models' median beside NOAA's snow in today's snapshots.
      */
     protected function refreshOutlooks(Carbon $now, array $priority = []): array
@@ -128,14 +128,17 @@ class RefreshResorts extends Command
         $count = 0;
         $spent = OpenMeteoBudget::spent();
         $due = Resort::isEnabled()
-            ->where(fn ($q) => $q->whereNull('last_outlook_at')->orWhere('last_outlook_at', '<', $now->copy()->subHours(self::OUTLOOK_HOURS)))
+            ->where(fn ($q) => $q->whereNull('last_outlook_at')->orWhere('last_outlook_at', '<', $now->copy()->subHours(OpenMeteoBudget::outlookHours(true, false))))
             ->orderBy('last_outlook_at')->get()
             // Quiet and closed resorts less often (OpenMeteoBudget::outlookHours).
             ->filter(function (Resort $r) use ($now, $priority, $spent) {
-                $hours = OpenMeteoBudget::outlookHours(isset($priority[$r->id]), ($r->last_verdict['days'][0]['rating'] ?? null) === 'closed', $spent);
+                $hours = OpenMeteoBudget::outlookHours(isset($priority[$r->id]), DayVerdict::seasonClosed(is_array($r->last_verdict) ? $r->last_verdict : null), $spent);
                 return $hours !== null && (!$r->last_outlook_at || Carbon::parse($r->last_outlook_at)->lt($now->copy()->subHours($hours)));
             })->values();
         foreach ($due as $i => $resort) {
+            if (OpenMeteoBudget::paused()) {
+                break;
+            }
             if ($i > 0) {
                 usleep(self::PAUSE_MICROSECONDS);
             }
@@ -155,9 +158,41 @@ class RefreshResorts extends Command
         return ['count' => $count, 'cost' => round($outlook->cost, 1)];
     }
 
+    /** Once a day each: say so, in the log and by email, when Open-Meteo says our calls are gone or refuses our key. */
+    protected function reportRefusal(): void
+    {
+        $today = Carbon::now('UTC')->format('Ymd');
+        $once = fn (string $what) => OpenMeteoBudget::store()->add("openmeteo:{$what}-reported:{$today}", 1, 259200);
+        if (OpenMeteoBudget::keyRefusedOn() && $once('key')) {
+            $this->tell('Open-Meteo refused our API key, so forecasts are on the free plan for now.',
+                "Check the subscription at open-meteo.com and OPEN_METEO_KEY in the site's environment settings. The key is tried again every hour.",
+                'Open-Meteo refused our key');
+        }
+        $counted = OpenMeteoBudget::refusedAt();
+        if ($counted !== null && $once('refusal')) {
+            $this->tell('Open-Meteo says our calls are used up for now (we had counted ' . number_format(round($counted)) . ' today).',
+                "Until it takes requests again (midnight UTC on the free plan), resorts outside the US keep their last forecast for up to 12 hours, then show MET Norway's, which has no snow amounts."
+                . "\n\nIf our own count was well under the limit, something else on the server's address is using Open-Meteo, or deploys cleared the saved forecasts.",
+                'Open-Meteo\'s limit is reached');
+        }
+    }
+
+    /** A warning in the log, and an email to the admin with what to do about it. */
+    protected function tell(string $line, string $more, string $subject): void
+    {
+        Log::warning($line);
+        if ($admin = config('services.ctms.admin_email')) {
+            try {
+                \Illuminate\Support\Facades\Mail::raw($line . "\n\n" . $more, fn ($m) => $m->to($admin)->subject('cantheymakesnow.com: ' . $subject));
+            } catch (\Throwable $e) {
+                Log::warning('Could not email that warning: ' . get_class($e)); // it's in the log either way
+            }
+        }
+    }
+
     /**
-     * Once a day: log yesterday's Open-Meteo total, and email the admin if it came near the
-     * free allowance (OpenMeteoBudget::STRETCH_AT).
+     * Once a day: log yesterday's Open-Meteo total for each plan used, and email the admin if one
+     * went past the point where quiet resorts slow down.
      */
     protected function logYesterday(Carbon $now): void
     {
@@ -165,15 +200,21 @@ class RefreshResorts extends Command
         if (!OpenMeteoBudget::store()->add('openmeteo:logged:' . $yesterday->format('Ymd'), 1, 259200)) {
             return;
         }
-        $spent = OpenMeteoBudget::spent($yesterday);
-        $line = 'Open-Meteo used ' . round($spent) . ' of ' . OpenMeteoBudget::DAILY_LIMIT . ' calls on ' . $yesterday->toDateString() . ' (UTC).';
-        Log::info($line);
-        $admin = config('services.ctms.admin_email');
-        if ($spent >= OpenMeteoBudget::STRETCH_AT && $admin) {
-            \Illuminate\Support\Facades\Mail::raw($line . "\n\nQuiet resorts were slowed to every 12 hours past " . OpenMeteoBudget::STRETCH_AT
-                . ', and only priority resorts were fetched past ' . OpenMeteoBudget::PRIORITY_ONLY_AT
-                . ". If this keeps happening, it's time for Open-Meteo's paid plan or fewer resorts (docs/international/).",
-                fn ($m) => $m->to($admin)->subject('cantheymakesnow.com: Open-Meteo calls near the free limit'));
+        foreach ([false, true] as $paid) {
+            $spent = OpenMeteoBudget::spent($yesterday, $paid);
+            if ($spent <= 0) {
+                continue;
+            }
+            $line = 'Open-Meteo used ' . round($spent) . ($paid ? '' : ' of ' . OpenMeteoBudget::limit('day', false)) . ' calls on ' . $yesterday->toDateString() . ' (UTC)'
+                . ($paid ? ', on the paid plan: ' . number_format(round(OpenMeteoBudget::spentInMonth($yesterday))) . ' of ' . number_format(OpenMeteoBudget::MONTHLY_PAID) . ' so far this month' : '') . '.';
+            if ($spent < OpenMeteoBudget::limit('stretch', $paid)) {
+                Log::info($line);
+                continue;
+            }
+            $this->tell($line, 'Quiet resorts were slowed to every 12 hours past ' . number_format(OpenMeteoBudget::limit('stretch', $paid))
+                . ', and only priority resorts were fetched past ' . number_format(OpenMeteoBudget::limit('priorityOnly', $paid))
+                . '. If this keeps happening, ' . ($paid ? "it's time for a bigger plan or fewer resorts" : "it's time for Open-Meteo's paid plan or fewer resorts") . ' (docs/international/).',
+                'Open-Meteo calls near the limit');
         }
     }
 }

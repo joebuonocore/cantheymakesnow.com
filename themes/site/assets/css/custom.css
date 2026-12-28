@@ -116,9 +116,11 @@ body {
 .form-control:focus {
     box-shadow: none !important;
 }
-/* Keyboard focus stays visible even though Bootstrap's focus glow is removed. */
-.btn:focus-visible,
-.form-control:focus-visible,
+/* Keyboard focus stays visible even though Bootstrap's focus glow is removed. (Bootstrap loads after
+   this file, so its own rules need outranking.) */
+body .btn:focus-visible,
+body .form-control:focus-visible,
+body .form-select:focus-visible,
 .units-toggle button:focus-visible,
 .saved__chip:focus-visible,
 .saved__clear:focus-visible,
@@ -309,6 +311,8 @@ body.screen-root { display: flex; flex-direction: column; }
    In a normal browser tab the header scrolls away as usual. */
 html.ios-app .site-header { position: sticky; top: 0; }
 html.ios-app { scroll-padding-top: 60px; }
+/* There the header is pinned, so a menu taller than the screen (a phone on its side) scrolls by itself. */
+html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 60px); overflow-y: auto; }
 
 /* --- Footer --- */
 .site-footer { border-top: 1px solid var(--chart-grid); font-size: 0.85rem; }
@@ -612,7 +616,7 @@ html.ios-app { scroll-padding-top: 60px; }
 @container chart (max-width: 500px) { .chart-axis .is-near-10 { display: none; } }
 @container chart (max-width: 360px) { .chart-axis .is-near-14 { display: none; } }
 @container chart (max-width: 300px) { .chart-axis .is-minor { display: none; } }
-@container chart (max-width: 470px) { .chart-axis[data-span="72"] .is-minor { display: none; } }
+@container chart (max-width: 470px) { .chart-axis:not([data-span="48"]) .is-minor { display: none; } }
 .forecast__cursor { stroke: var(--chart-line); stroke-width: 1; }
 /* Text scales with the chart (480 units wide), so each size of chart sets its own: about 11 to 13px on screen. */
 .forecast__chart { container-type: inline-size; }
@@ -844,8 +848,8 @@ html.ios-app { scroll-padding-top: 60px; }
 .season-chart figcaption span { font-weight: 400; color: var(--text-muted); }
 .season-bars { display: flex; align-items: flex-end; gap: clamp(1px, 1%, 4px); height: 120px; padding-inline: 8px; border-bottom: 1px solid var(--chart-grid); }
 .season-bar { flex: 1 1 0; min-width: 0; height: 100%; container: season-bar / inline-size; }
-.season-bar__inner { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
-.season-bar__fill { width: 100%; max-width: 36px; border-radius: 4px 4px 0 0; background: var(--tier-great); }
+.season-bar__inner { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; padding-top: 1.2rem; } /* room for the number, so it doesn't squeeze the bar */
+.season-bar__fill { flex-shrink: 0; max-height: 100%; width: 100%; max-width: 36px; border-radius: 4px 4px 0 0; background: var(--tier-great); }
 .season-chart--snow .season-bar__fill { background: var(--new-snow); }
 .season-bar__value { font-size: 0.7rem; font-variant-numeric: tabular-nums; margin-bottom: 2px; white-space: nowrap; }
 .season-bar__label { position: absolute; top: 100%; margin-top: 3px; font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; }
@@ -861,7 +865,7 @@ html.ios-app { scroll-padding-top: 60px; }
 /* Day by day: a tile like the weekly charts beside it. */
 .season-calendar { margin: 0.75rem 0 1rem; padding: 0.75rem 0.85rem 0.9rem; border-radius: var(--radius-sm); background: var(--tile); }
 .season-calendar figcaption { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.6rem; }
-.season-calendar__grid { display: grid; grid-template-columns: auto repeat(var(--weeks), minmax(0, 24px)); grid-template-rows: auto repeat(7, auto); gap: 3px; align-items: center; justify-content: start; }
+.season-calendar__grid { display: grid; grid-template-columns: auto repeat(var(--weeks), minmax(0, 24px)); grid-template-rows: auto repeat(7, minmax(0.7rem, auto)); gap: 3px; align-items: center; justify-content: start; }
 .season-calendar__weekday, .season-calendar__month { font-size: 0.7rem; color: var(--text-muted); line-height: 1; white-space: nowrap; }
 .season-calendar__weekday { grid-column: 1; padding-right: 0.3rem; }
 .season-calendar__month { grid-row: 1; padding-bottom: 2px; overflow: visible; }
@@ -972,6 +976,11 @@ html.ios-app { scroll-padding-top: 60px; }
 .trip-form__or { padding-bottom: 0.45rem; color: var(--text-muted); }
 .trip-results__title { margin: 1.5rem 0 0.75rem; }
 .trip-results__days { max-width: 24rem; }
+@media (max-width: 575.98px) {
+    .trip-results__days { margin-right: -3.4rem; } /* the space under the snow figure: seven days need it on a phone */
+}
+/* The map's own numbers, which the country switch doesn't change. */
+.trip-results .snow-board__row[data-rank]::before { content: attr(data-rank) "."; }
 .day-key { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
 .day-key strong { color: var(--bs-body-color); }
 .day-key p { margin: 0 0 0.4rem; }
@@ -992,7 +1001,8 @@ html.ios-app { scroll-padding-top: 60px; }
 .compare-table th[scope="col"] { white-space: normal; }
 .compare-table tbody th { white-space: nowrap; }
 .compare-table td { white-space: normal; }
-.compare-table__from { display: block; white-space: normal; }
+.compare-table__from, .compare-table__from .t { white-space: normal; }
+.compare-table__from { display: block; }
 .compare-table__note { color: var(--text-muted); font-size: 0.8rem; }
 .compare-table td, .compare-table thead th:not(:first-child) { padding-left: 0.65rem; padding-right: 0.65rem; }
 .compare-map { height: 340px; margin: 0; border: 1px solid var(--chart-grid); }
@@ -1171,6 +1181,9 @@ html.ios-app { scroll-padding-top: 60px; }
     pointer-events: none;
     z-index: 2;
 }
+@media (min-width: 992px) {
+    .map-hint { max-width: calc(100% - 230px); } /* wraps rather than cover the legend beside it on a narrow map */
+}
 @media (max-width: 991.98px) {
     .map-panel { z-index: 3; } /* an open key covers the hint */
     .map-key > summary { display: block; }
@@ -1253,6 +1266,8 @@ html.ios-app { scroll-padding-top: 60px; }
     --bs-btn-hover-color: #fff;
     --bs-btn-active-color: #fff;
 }
+/* Dark mode's blue is light, so what sits on it is dark. */
+:root[data-bs-theme="dark"] :is(.watch-filter .saved__chip[aria-pressed="true"], .alerts-good__day input:checked + span) { color: #0e1b2c; }
 :root[data-bs-theme="dark"] .btn.btn-primary { --bs-btn-color: #0e1b2c; --bs-btn-hover-color: #0e1b2c; --bs-btn-active-color: #0e1b2c; }
 /* Secondary buttons (location, Save, Share, alerts, everywhere else): soft filled, no outline. */
 .btn.btn-outline-secondary, .hero-answer__actions .btn {
@@ -1403,7 +1418,7 @@ html.ios-app { scroll-padding-top: 60px; }
 .my-card__days li { background: var(--surface); }
 :is(.my-card, .snow-board) .my-card__days li:not(.is-snowy) { background: var(--tile); }
 /* A table inside a card is part of it, not a card of its own. */
-:is(.snow-board, .snowmaking-more, .directory, .resort-about) .state-table__scroll { background: none; padding: 0; border-radius: 0; }
+:is(.snow-board, .list-card, .snowmaking-more, .directory, .resort-about) .state-table__scroll { background: none; padding: 0; border-radius: 0; }
 
 /* "How this works" note: solid, like the other pop-ups (ⓘ notes, chart tooltips, suggestions). */
 .hero-howto[open] .how-it-works-body {
@@ -1609,9 +1624,17 @@ html.ios-app { scroll-padding-top: 60px; }
 :root[data-country="jp"] :is([data-cc="us"], [data-cc="ca"], [data-cc="au"], [data-cc="nz"]):not([data-cc-keep]),
 :root[data-country="anz"] :is([data-cc="us"], [data-cc="ca"], [data-cc="jp"]):not([data-cc-keep]),
 :root:not([data-country]) :is([data-cc="jp"], [data-cc="au"], [data-cc="nz"]):not([data-cc-keep]):not([data-cc-nav]) { display: none !important; }
-[data-scope="us"], [data-scope="ca"], [data-scope="jp"], [data-scope="anz"] { display: none !important; }
-:root[data-country] [data-scope="both"] { display: none !important; }
-:root[data-country="us"] [data-scope="us"], :root[data-country="ca"] [data-scope="ca"], :root[data-country="jp"] [data-scope="jp"], :root[data-country="anz"] [data-scope="anz"] { display: revert !important; }
+/* What spans several countries (a season pass): data-in lists them ("us ca jp"); it shows where any is chosen. */
+:root[data-country="us"] [data-in]:not([data-in~="us"], [data-cc-keep]),
+:root[data-country="ca"] [data-in]:not([data-in~="ca"], [data-cc-keep]),
+:root[data-country="jp"] [data-in]:not([data-in~="jp"], [data-cc-keep]),
+:root[data-country="anz"] [data-in]:not([data-in~="au"], [data-in~="nz"], [data-cc-keep]),
+:root:not([data-country]) [data-in]:not([data-in~="us"], [data-in~="ca"], [data-cc-keep]) { display: none !important; }
+:root[data-country] [data-scope="both"],
+:root:not([data-country="us"]) [data-scope="us"],
+:root:not([data-country="ca"]) [data-scope="ca"],
+:root:not([data-country="jp"]) [data-scope="jp"],
+:root:not([data-country="anz"]) [data-scope="anz"] { display: none !important; }
 .country-toggle button { padding-left: 0.55rem; padding-right: 0.55rem; }
 /* Five choices: short labels on narrow phones (N. Am. / US / CA / JP / AU/NZ), full names read out. */
 .country-toggle .cc-abbr { display: none; }
@@ -1655,7 +1678,8 @@ html.ios-app { scroll-padding-top: 60px; }
    One vocabulary for the three tables: products or resorts as rows, a muted
    note under a name, blackout ranges that never break across lines. */
 .pass-layout { display: flex; flex-direction: column; gap: 1.25rem; }
-.pass-layout > .split { margin: 0; }
+/* A short list of products ends level with the map beside it. */
+.pass-layout > .split { margin: 0; align-items: stretch; }
 .pass-head .page-title { margin-bottom: 0.5rem; }
 .pass-head .prose { margin: 0; }
 .pass-crumbs { text-align: left; margin: 0 0 0.6rem; }
@@ -1679,6 +1703,9 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-table, .pass-mini, .pass-compare, .pass-blackouts { table-layout: auto; }
 :is(.pass-table, .pass-mini, .pass-compare, .pass-blackouts) th, :is(.pass-table, .pass-mini, .pass-compare, .pass-blackouts) td { padding: 0.55rem 1rem 0.55rem 0; vertical-align: top; }
 :is(.pass-table, .pass-mini, .pass-compare, .pass-blackouts) :is(th, td):last-child { padding-right: 0; }
+@media (max-width: 819.98px) {
+    .pass-table:is(.pass-table) :is(th, td):not(:last-child) { padding-right: 0.6rem; } /* a tablet's width holds the last column whole */
+}
 :is(.pass-table, .pass-mini, .pass-compare) .pt-name { min-width: 11rem; font-weight: 500; }
 :is(.pass-table, .pass-mini) td.pt-dates { white-space: normal; min-width: 10rem; }
 .pass-table td.pt-days, .pass-mini td.pt-days { min-width: 6rem; }
@@ -1754,6 +1781,8 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-ahead { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--text-muted); }
 /* Lift hours and night skiing in the glance card: the season muted, a small link to the source. */
 .resort-facts__note { color: var(--text-muted); font-weight: 400; }
+.resort-facts dd > strong { display: block; font-weight: 600; text-wrap: balance; }
+.resort-facts__line { display: block; margin-top: 0.1rem; color: var(--text-muted); font-size: 0.85rem; text-wrap: pretty; }
 .resort-facts__src { font-size: 0.8rem; font-weight: 400; white-space: nowrap; }
 .resort-facts__src svg { width: 0.7em; height: 0.7em; margin-left: 0.15em; vertical-align: baseline; }
 .resort-about__all { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; }
@@ -1840,14 +1869,14 @@ html.ios-app { scroll-padding-top: 60px; }
 /* The resort's state and distance, on their own line under its name. */
 .pass-best__where.pass-best__where { display: block; margin-top: 0.1rem; }
 /* The resort's column fills the card, so its day boxes are the same width in every card. */
-.pass-best .top-list > li > span:first-child { flex: 1 1 auto; min-width: 0; }
+.pass-best .top-list > li > span:first-child { flex: 1 1 calc(100% - 6rem); min-width: 0; } /* wide enough that the day bars always take the next line */
 .pass-best__note { margin: 0 0 0.75rem; font-size: 0.8rem; color: var(--text-muted); }
 .pass-best__link { padding: 0; border: 0; background: none; color: var(--bs-link-color); font-size: inherit; text-decoration: underline; cursor: pointer; }
 .pass-best__place { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; width: 100%; }
 .pass-best__place .input-group { flex: 1 1 18rem; width: auto; max-width: 28rem; }
 .pass-best__place-error { flex-basis: 100%; margin: 0; color: var(--answer-no); }
 .trip-results__blacked { margin: 0.75rem 0 0.5rem; font-size: 0.9rem; color: var(--text-muted); }
-.my-card__days li.is-blacked { justify-content: center; color: var(--text-muted); font-size: 0.7rem; line-height: 1.2; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px); }
+.my-card__days li.is-blacked { color: var(--text-muted); }
 .section-title .pass-best__name { color: inherit; font-weight: inherit; }
 /* Home: the card spans the page, so its resorts sit side by side as tiles. */
 @media (min-width: 768px) {
@@ -1870,6 +1899,10 @@ html.ios-app { scroll-padding-top: 60px; }
 .pass-strip__today { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--bs-body-color); }
 .pass-strip__months { position: relative; display: block; height: 0.95rem; margin-top: 0.15rem; font-size: 0.65rem; line-height: 1; color: var(--text-muted); }
 .pass-strip__months > span { position: absolute; top: 0.15rem; }
+.season-week__regions :is(th, td):last-child { min-width: 9rem; } /* a scrolling table: names needn't wrap to one word a line */
+@media (max-width: 399.98px) {
+    .pass-strip__months > span:nth-child(even) { visibility: hidden; } /* they'd run together */
+}
 .pass-mine__strip { display: block; margin-top: 0.15rem; }
 .pass-mine__strip[hidden] { display: none; }
 .pass-compare .pt-when { min-width: 13rem; }
@@ -2377,7 +2410,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
     /* Day bars (.rating-bar): strong enough to read on a light cell (3:1 or more), in each rating's hue. */
     --rate-powder-bar: var(--brand); --rate-good-bar: #2f8a4a; --rate-fair-bar: #a87b00; --rate-poor-bar: #c2463a;
     /* The hour strip (resort "Should I go?"): what each lift hour looks like. */
-    --look-snow: #2f6fd0; --look-rain: #23875a; --look-mixed: #8a4fb8; --look-fog: #9aa3ad; --look-sun: #e0a800; --look-cloud: #b8c0c8;
+    --look-snow: #2f6fd0; --look-rain: #23875a; --look-mixed: #8a4fb8; --look-fog: #9aa3ad; --look-sun: #e0a800; --look-cloud: #b8c0c8; --look-dark: #46506b;
 }
 :root[data-bs-theme="dark"] {
     --rate-powder-bg: #5b9be6; --rate-powder-ink: #0d1b2c;
@@ -2385,7 +2418,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
     --rate-fair-bg: #3d3216; --rate-fair-ink: #f0cf7a;
     --rate-poor-bg: #42221f; --rate-poor-ink: #f2aca3;
     --rate-powder-bar: #5b9be6; --rate-good-bar: #9fd8ac; --rate-fair-bar: #f0cf7a; --rate-poor-bar: #f2aca3;
-    --look-snow: #5b9be6; --look-rain: #3fae7a; --look-mixed: #b689d9; --look-fog: #8b95a1; --look-sun: #f2c94c; --look-cloud: #5f6873;
+    --look-snow: #5b9be6; --look-rain: #3fae7a; --look-mixed: #b689d9; --look-fog: #8b95a1; --look-sun: #f2c94c; --look-cloud: #5f6873; --look-dark: #46507a;
 }
 .verdict { background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.25rem 1.2rem; width: 100%; }
 .verdict__today { display: flex; flex-wrap: wrap; gap: 0.35rem 1.6rem; margin: 0 0 0.9rem; font-size: 0.85rem; }
@@ -2440,6 +2473,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 :is([data-look="mixed"], [data-look="freezing"]) > .hour-strip__cell, .hour-strip__cell:is([data-look="mixed"], [data-look="freezing"]) { background: var(--look-mixed); }
 [data-look="fog"] > .hour-strip__cell, .hour-strip__cell[data-look="fog"] { background: var(--look-fog); }
 [data-look="sun"] > .hour-strip__cell, .hour-strip__cell[data-look="sun"] { background: var(--look-sun); }
+[data-look="dark"] > .hour-strip__cell, .hour-strip__cell[data-look="dark"] { background: var(--look-dark); }
 [data-look="partly"] > .hour-strip__cell, .hour-strip__cell[data-look="partly"] { background: linear-gradient(135deg, var(--look-sun) 0 50%, var(--look-cloud) 50% 100%); }
 [data-look="wind"] > .hour-strip__cell, .hour-strip__cell[data-look="wind"] { background: repeating-linear-gradient(135deg, var(--look-cloud) 0 3px, transparent 3px 6px), var(--look-fog); }
 .verdict-day__night { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.45rem; margin: 0; font-size: 0.82rem; }
@@ -2503,10 +2537,10 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .my-home__facts { grid-column: 6 / 8; display: grid; grid-template-columns: subgrid; column-gap: 0.6rem; align-items: baseline; font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .my-home__facts .state-table__answer { justify-self: start; }
 .my-home__snow { justify-self: end; text-align: right; }
-@media (max-width: 640px) {
+@media (max-width: 899.98px) {
     .my-home__list { grid-template-columns: minmax(0, 1fr) auto; }
-    .my-home__verdict { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, max-content) minmax(0, 1fr); }
-    .my-home__verdict .my-home__why { grid-column: 1 / -1; margin-left: 0; }
+    .my-home__verdict { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; } /* three pills can be wider than a phone */
+    .my-home__verdict .my-home__why { flex: 0 0 100%; margin-left: 0; }
     .my-home__facts { grid-column: 2; display: flex; gap: 0.5rem; }
 }
 /* Good-day alerts: the tick box, then the days of the week as small toggles (Sat and Sun picked by default). */
@@ -2544,14 +2578,24 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .planner-side, .planner-main { display: flex; flex-direction: column; gap: var(--stack); min-width: 0; }
 @media (min-width: 992px) {
     .planner-layout { grid-template-columns: minmax(0, 1fr) 23rem; align-items: start; }
-    .planner-side { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; }
+    .planner-side { grid-column: 2; grid-row: 1; }
     .planner-main { grid-column: 1; grid-row: 1; }
+}
+/* Sticky only where the whole of it fits, or the end of the form sits below the window. */
+@media (min-width: 992px) and (min-height: 1050px) {
+    .planner-layout:not(:has(.planner-row:nth-of-type(4))) .planner-side { position: sticky; top: 1rem; }
 }
 .planner-form { display: grid; gap: 0.6rem; font-size: 0.9rem; }
 .planner-row { min-width: 0; margin: 0; padding: 0.6rem 0 0; border: 0; border-top: 1px solid var(--chart-grid); }
 .planner-row:first-child { border-top: 0; padding-top: 0; }
 .planner-row legend { float: none; margin: 0 0 0.35rem; font-size: 0.95rem; font-weight: 600; }
 .planner-row__fields { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) minmax(0, 1fr); gap: 0.4rem 0.5rem; align-items: end; }
+/* Phones: the days on their own row, so both dates show in full. */
+@media (max-width: 430px) {
+    .planner-row__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .planner-row__fields .planner-row__days { grid-column: 1 / -1; }
+    .planner-row__fields .planner-row__days input { width: 5rem; }
+}
 .planner-row__remove.planner-row__remove { grid-column: 1 / -1; justify-self: start; padding: 0; font-size: 0.8rem; }
 :is(.planner-row, .planner-add) label { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; font-size: 0.78rem; color: var(--text-muted); }
 :is(.planner-row, .planner-add) .form-control, .planner-add .form-select { color: var(--bs-body-color); }
@@ -2560,7 +2604,6 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .planner-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .planner-form__saved { margin: 0; font-size: 0.85rem; }
 .planner-summary p, .planner-pair p { margin: 0; text-wrap: pretty; }
-.planner-pair { background: var(--tile); }
 .planner-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--stack); }
 .planner-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem; }
 .planner-card__name { margin: 0; font-size: 1.05rem; font-weight: 600; }
@@ -2594,8 +2637,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .lift-types li:has(.lift-types__names) { align-items: flex-start; }
 .lift-types li:has(.lift-types__names) .lift-icon { margin-top: 0.15rem; }
 .lift-types__text { min-width: 0; }
-/* Each name stays whole; the line breaks between names (the hidden rest wraps like the rest). */
-.lift-types__names > span:not(.lift-types__extra), .lift-types__extra > span { white-space: nowrap; }
+/* Names wrap like any text: some are longer than the column. */
 .lift-types { grid-template-columns: minmax(0, 1fr); }
 .lift-types__names { display: block; margin-top: 0.1rem; font-size: 0.8rem; line-height: 1.35; color: var(--text-muted); text-wrap: pretty; }
 /* "+ 9 more" sits after the fourth name; the rest open in the same line of text. */
@@ -2603,6 +2645,11 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .lift-types__more:hover { text-decoration: underline; }
 .lift-icon .lift-icon__seats { stroke-width: 1; opacity: 0.6; }
 
+/* Inside a padded card on phones, the label goes above the five choices so they fit. */
+@media (max-width: 430px) {
+    .snow-board .country-filter__control { flex-wrap: wrap; gap: 0.35rem; }
+    .snow-board .country-filter .country-toggle button { padding-inline: 0.55rem; }
+}
 /* The smallest phones: five country choices beside their label, without widening the page. */
 @media (max-width: 374.98px) {
     .country-filter .country-toggle button { padding-inline: 0.4rem; font-size: 0.82rem; }
@@ -2612,6 +2659,14 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
    Over the page's edge, never blocking it; above the header's layer so nothing covers the buttons. --- */
 .privacy-card { display: none; position: fixed; z-index: 1055; left: 50%; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(44rem, calc(100vw - 1.5rem)); padding: 1rem 1.25rem; align-items: center; gap: 0.9rem 1.5rem; background: var(--surface-raised); border: 1px solid var(--chart-grid); border-radius: var(--radius); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28); }
 :root[data-privacy-ask] .privacy-card { display: flex; }
+/* Room for the card, so the end of the page and whatever has the keyboard's focus stay in view above it.
+   The page scrolls inside .screen on wide screens, and as a whole on phones; the footer ends both. */
+:root[data-privacy-ask], :root[data-privacy-ask] .screen { scroll-padding-bottom: 11rem; }
+:root[data-privacy-ask] .site-footer { padding-bottom: 10rem; }
+@media (max-width: 575.98px) {
+    :root[data-privacy-ask], :root[data-privacy-ask] .screen { scroll-padding-bottom: 15rem; }
+    :root[data-privacy-ask] .site-footer { padding-bottom: 14rem; }
+}
 .privacy-card:focus { outline: none; }
 .privacy-card__text { flex: 1 1 auto; min-width: 0; }
 .privacy-card__title { margin: 0 0 0.2rem; font-size: 1rem; font-weight: 600; }
@@ -2628,6 +2683,6 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
     .privacy-card__actions .btn { flex: 1 1 0; }
 }
 /* In Europe the map waits for a click: the question fills the map's box, over its buttons. */
-.map-ask { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; padding: 1.25rem; background: var(--surface-raised); text-align: center; }
+.map-ask { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; padding: 1.25rem; background: var(--surface); text-align: center; }
 .lost-map { position: relative; }
 .map-ask p { margin: 0; font-size: 0.9rem; text-wrap: balance; }

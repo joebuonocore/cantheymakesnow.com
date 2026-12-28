@@ -12,8 +12,8 @@ description = "Resort page: live lift and trail status (R5, LiftStatus via ctms:
             {# Lifts-only feeds: the lifts running now beside the count, rather than an empty row. #}
             {% set running = s.lifts|filter(l => l.s == 'open')|map(l => l.n) %}
             <div class="hub-tile hub-tile--wide status-running">
-                <span class="hub-tile__label">Running now</span>
-                <span class="status-running__names">{{ running|length ? running|join(' · ') : 'No lifts are running right now.' }}</span>
+                <span class="hub-tile__label">{{ s.stale ? 'Running at the last report' : 'Running now' }}</span>
+                <span class="status-running__names">{{ running|length ? running|join(' · ') : (s.stale ? 'No lifts were running.' : 'No lifts are running right now.') }}</span>
             </div>
         {% endif %}
         {% if s.trailsTotal %}

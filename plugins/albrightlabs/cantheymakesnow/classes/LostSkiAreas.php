@@ -5,8 +5,8 @@ use Illuminate\Support\Str;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
 /**
- * Lost ski areas (R10): closed US and Canadian ski areas (from Skimap.org's
- * list via OpenSkiMap, imported by ctms:import-lost-ski-areas).
+ * Lost ski areas (R10): closed ski areas in the US, Canada, Japan, Australia and New Zealand
+ * (from Skimap.org's list via OpenSkiMap, imported by ctms:import-lost-ski-areas).
  *  - /lost-ski-areas: a map, every state's count, every area with a page, and
  *    the areas of states with fewer than MIN_STATE (listed there, not on a page
  *    of their own).
@@ -21,10 +21,15 @@ class LostSkiAreas
     const MIN_MAPPED = 3;
     const MIN_STATE = 3;
 
-    /** States with lost ski areas but no open resort we cover. */
-    const EXTRA_NAMES = ['AR' => 'Arkansas', 'GA' => 'Georgia', 'KS' => 'Kansas', 'KY' => 'Kentucky', 'NE' => 'Nebraska', 'RI' => 'Rhode Island', 'TX' => 'Texas'];
+    /** States, prefectures and regions with lost ski areas but no open resort we cover (Japan's and New Zealand's by ISO code). */
+    const EXTRA_NAMES = ['AR' => 'Arkansas', 'GA' => 'Georgia', 'KS' => 'Kansas', 'KY' => 'Kentucky', 'NE' => 'Nebraska', 'RI' => 'Rhode Island', 'TX' => 'Texas',
+        'JP-08' => 'Ibaraki', 'JP-11' => 'Saitama', 'JP-14' => 'Kanagawa', 'JP-22' => 'Shizuoka', 'JP-24' => 'Mie', 'JP-26' => 'Kyoto', 'JP-29' => 'Nara',
+        'JP-35' => 'Yamaguchi', 'JP-36' => 'Tokushima', 'JP-37' => 'Kagawa', 'JP-40' => 'Fukuoka', 'NZ-WTC' => 'West Coast'];
+    const COUNTRY_NAMES = ['US' => 'United States', 'CA' => 'Canada', 'JP' => 'Japan', 'AU' => 'Australia', 'NZ' => 'New Zealand'];
     /** States with lost ski areas but no resorts, linked from the region page they sit in. */
-    const EXTRA_REGIONS = ['KY' => 'southeast', 'GA' => 'southeast', 'RI' => 'northeast', 'KS' => 'midwest', 'NE' => 'midwest'];
+    const EXTRA_REGIONS = ['KY' => 'southeast', 'GA' => 'southeast', 'RI' => 'northeast', 'KS' => 'midwest', 'NE' => 'midwest',
+        'JP-08' => 'kanto', 'JP-11' => 'kanto', 'JP-14' => 'kanto', 'JP-22' => 'chubu', 'JP-24' => 'western-japan', 'JP-26' => 'western-japan', 'JP-29' => 'western-japan',
+        'JP-35' => 'western-japan', 'JP-36' => 'western-japan', 'JP-37' => 'western-japan', 'JP-40' => 'western-japan', 'NZ-WTC' => 'new-zealand'];
 
     /** History sites, by host, for the links on each area. */
     const SITES = [
@@ -47,6 +52,34 @@ class LostSkiAreas
     public static function name(string $code): string
     {
         return Resort::SUBDIVISION_NAMES[$code] ?? self::EXTRA_NAMES[$code] ?? $code;
+    }
+
+    /** Beside a name: the code for a US state or Canadian province ("VT"), else as resorts there show it ("Nagano"). */
+    public static function label(string $code): string
+    {
+        return isset(self::EXTRA_NAMES[$code]) && str_contains($code, '-') ? self::EXTRA_NAMES[$code] : Resort::stateLabel($code);
+    }
+
+    /** A code's country: from the extras' own prefix, else as for resorts. */
+    public static function country(string $code): string
+    {
+        return preg_match('/^(JP|AU|NZ)-/', $code, $m) ? $m[1] : (isset(Resort::PROVINCE_NAMES[$code]) || (!isset(Resort::SUBDIVISION_NAMES[$code]) && !isset(self::EXTRA_NAMES[$code])) ? 'CA' : Resort::countryOf($code));
+    }
+
+    /** The names we give areas whose name on the map is only in Japanese or badly translated, by OpenSkiMap ID. */
+    public static function names(): array
+    {
+        $json = json_decode((string) @file_get_contents(dirname(__DIR__) . '/data/lost-names.json'), true);
+        return array_filter((array) ($json['areas'] ?? []), fn ($n) => is_string($n) && $n !== '');
+    }
+
+    /** "ごりん高原スキー場, Gorin Kogen" as "Gorin Kogen (ごりん高原スキー場)": the name people can read first. */
+    public static function readableName(string $name): string
+    {
+        if (preg_match('/^([^A-Za-z]*[\x{3040}-\x{30ff}\x{4e00}-\x{9fff}][^,]*),\s*([^,]*[A-Za-z][^,]*)$/u', $name, $m)) {
+            return trim($m[2]) . ' (' . trim($m[1]) . ')';
+        }
+        return $name;
     }
 
     public static function slug(string $code): string
@@ -112,11 +145,10 @@ class LostSkiAreas
     public static function index(): array
     {
         $rows = DB::table(self::TABLE)->orderBy('name')->get();
-        $country = fn ($code) => Resort::countryOf($code) ?: (isset(self::EXTRA_NAMES[$code]) ? 'US' : 'CA');
         $states = [];
         $small = [];
         foreach ($rows->groupBy('state') as $code => $areas) {
-            $entry = ['code' => $code, 'name' => self::name($code), 'slug' => self::slug($code), 'country' => $country($code), 'count' => $areas->count(),
+            $entry = ['code' => $code, 'name' => self::name($code), 'slug' => self::slug($code), 'country' => self::country($code), 'count' => $areas->count(),
                 'pages' => $areas->filter([self::class, 'hasPage'])->map(fn ($r) => ['name' => self::displayName($r->name), 'url' => self::url($r->state, $r->slug)])->values()->all()];
             if ($areas->count() >= self::MIN_STATE) {
                 $states[] = $entry + ['url' => self::url($code)];
@@ -124,15 +156,17 @@ class LostSkiAreas
                 $small[] = $entry + ['areas' => $areas->map(fn ($r) => self::row($r))->values()->all()];
             }
         }
-        $order = fn ($a, $b) => [$a['country'] !== 'US', $a['name']] <=> [$b['country'] !== 'US', $b['name']];
+        $order = fn ($a, $b) => [Resort::countryRank($a['country']), $a['name']] <=> [Resort::countryRank($b['country']), $b['name']];
         usort($states, $order);
         usort($small, $order);
         return [
             'total' => $rows->count(),
             'pageCount' => $rows->filter([self::class, 'hasPage'])->count(),
+            'countries' => array_intersect_key(self::COUNTRY_NAMES, array_flip(array_merge(array_column($states, 'country'), array_column($small, 'country')))),
             'states' => $states,
             'small' => $small,
-            'pins' => $rows->map(fn ($r) => self::pin($r))->values()->all(),
+            // With each area's country, so the map frames the one chosen in the switch.
+            'pins' => $rows->map(fn ($r) => self::pin($r) + ['c' => strtolower(self::country($r->state))])->values()->all(),
         ];
     }
 
@@ -297,6 +331,7 @@ class LostSkiAreas
             'name' => $row->name,
             'slug' => $row->slug,
             'state' => $row->state,
+            'stateLabel' => self::label($row->state),
             'locality' => $row->locality,
             'url' => self::hasPage($row) ? self::url($row->state, $row->slug) : null,
             'hasHistory' => !empty($row->history),
@@ -316,7 +351,7 @@ class LostSkiAreas
     protected static function openResorts(): array
     {
         return Resort::isEnabled()->get(['slug', 'name', 'state', 'lat', 'lon'])
-            ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon, 'url' => $r->url])->all();
+            ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'stateLabel' => self::label($r->state), 'lat' => (float) $r->lat, 'lon' => (float) $r->lon, 'url' => $r->url])->all();
     }
 
     /** The open resorts nearest an area, with distance in miles. */
@@ -334,7 +369,7 @@ class LostSkiAreas
     protected static function nearbyWithPages(object $row, int $count): array
     {
         $others = DB::table(self::TABLE)->where('id', '!=', $row->id)->get()->filter([self::class, 'hasPage'])
-            ->map(fn ($r) => ['name' => self::displayName($r->name), 'state' => $r->state, 'url' => self::url($r->state, $r->slug),
+            ->map(fn ($r) => ['name' => self::displayName($r->name), 'state' => $r->state, 'stateLabel' => self::label($r->state), 'url' => self::url($r->state, $r->slug),
                 'mi' => (int) round(ResortHub::km((float) $row->lat, (float) $row->lon, (float) $r->lat, (float) $r->lon) / 1.609344)])
             ->sortBy('mi')->take($count)->values()->all();
         return $others;

@@ -63,7 +63,7 @@ class SouthernHemisphereTest extends TestCase
     {
         $south = ['planned' => null, 'feed' => null, 'south' => true];
         $closed = SeasonStatus::on($south, Carbon::parse('2026-12-26'));
-        $this->assertSame(['closed', 'typical', null, 'Closed for the season: usually opens in June'], [$closed['state'], $closed['basis'], $closed['source'], $closed['text']]);
+        $this->assertSame(['closed', 'typical', null, 'Closed for the season: usually opens in June or July'], [$closed['state'], $closed['basis'], $closed['source'], $closed['text']]);
         $this->assertSame('closed', SeasonStatus::on($south, Carbon::parse('2027-05-31'))['state']);
         $this->assertNull(SeasonStatus::on($south, Carbon::parse('2027-07-15')), 'In season with no dates: we can\'t tell');
         // Published dates win.
@@ -77,16 +77,21 @@ class SouthernHemisphereTest extends TestCase
 
     public function testTheOpenMeteoBudget()
     {
-        $this->assertSame(10800, OpenMeteoBudget::maxAge(true, false, 3, 9900.0));
-        $this->assertSame(14400, OpenMeteoBudget::maxAge(false, false, 4, 100.0));
-        $this->assertSame(14400 + 3 * 900, OpenMeteoBudget::maxAge(false, false, 7, 100.0));
-        $this->assertSame(43200, OpenMeteoBudget::maxAge(false, true, 8, 100.0));
-        $this->assertSame(43200, OpenMeteoBudget::maxAge(false, false, 8, 8500.0));
-        $this->assertNull(OpenMeteoBudget::maxAge(false, false, 8, 9400.0));
-        $this->assertSame([12, 12, 24, null], [
-            OpenMeteoBudget::outlookHours(true, false, 0.0), OpenMeteoBudget::outlookHours(false, false, 0.0),
-            OpenMeteoBudget::outlookHours(false, true, 0.0), OpenMeteoBudget::outlookHours(false, false, 9500.0),
-        ]);
+        $age = fn (bool $priority, bool $closed, int $id, float $spent, bool $paid = false) => OpenMeteoBudget::maxAge($priority, $closed, $id, $spent, $paid);
+        $hours = fn (bool $priority, bool $closed, float $spent, bool $paid = false) => OpenMeteoBudget::outlookHours($priority, $closed, $spent, $paid);
+        // The free plan: every 3 hours, 4 for the rest (staggered), slower near the day's limit.
+        $this->assertSame([10800, 14400, 14400 + 3 * 900, 43200, 43200, null], [
+            $age(true, false, 3, 9900.0), $age(false, false, 4, 100.0), $age(false, false, 7, 100.0), $age(false, true, 8, 100.0), $age(false, false, 8, 8500.0), $age(false, false, 8, 9400.0)]);
+        $this->assertSame([12, 12, 24, null], [$hours(true, false, 0.0), $hours(false, false, 0.0), $hours(false, true, 0.0), $hours(false, false, 9500.0)]);
+        // The paid plan: due at every second hourly run, and a day the free plan couldn't have is an ordinary one.
+        foreach ([$age(true, false, 3, 14000.0, true), $age(false, false, 7, 14000.0, true)] as $seconds) {
+            $this->assertGreaterThan(3600 + 900, $seconds);
+            $this->assertLessThan(7200, $seconds);
+        }
+        $this->assertSame([43200, 43200, null], [$age(false, true, 8, 100.0, true), $age(false, false, 8, 27000.0, true), $age(false, false, 8, 31000.0, true)]);
+        $this->assertSame([6, 6, 24, null], [$hours(true, false, 0.0, true), $hours(false, false, 14000.0, true), $hours(false, true, 0.0, true), $hours(false, false, 31000.0, true)]);
+        // Its daily limit keeps the longest month inside the plan.
+        $this->assertLessThanOrEqual(OpenMeteoBudget::MONTHLY_PAID, OpenMeteoBudget::PLANS['paid']['day'] * 31);
     }
 
     public function testThePassCardCountsResortsClosedForTheSeason()

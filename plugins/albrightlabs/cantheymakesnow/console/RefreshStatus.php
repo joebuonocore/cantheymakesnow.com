@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Hemisphere;
 use AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
 /**
@@ -70,7 +71,8 @@ class RefreshStatus extends Command
                 // An opening day only counts when we were already watching before the season began
                 // (July 1; in the south June 1); started mid-season, the first open day we see isn't the real one.
                 $seasonStart = Carbon::parse(substr(LiftStatus::season($local), 0, 4) . ($south ? '-06-01' : '-07-01'), $local->getTimezone());
-                if ($liftsOpen > 0 && $row && Carbon::parse($row->created_at)->lt($seasonStart)) {
+                if ($liftsOpen > 0 && $row && Carbon::parse($row->created_at)->lt($seasonStart)
+                    && $local->toDateString() >= SeasonStatus::liftsCountFrom(SeasonStatus::planned($resort->slug)['opens'] ?? null, $local, $south)) {
                     DB::table(LiftStatus::OPENINGS)->insertOrIgnore([
                         'resort_id' => $resort->id, 'season' => LiftStatus::season($local), 'opened_on' => $local->toDateString(),
                         'created_at' => $now, 'updated_at' => $now,
