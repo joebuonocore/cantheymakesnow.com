@@ -125,3 +125,9 @@ v1.25.7:
 v1.26.0:
     - "Austria, Switzerland, France and Italy: room for their region codes"
     - widen_state_codes.php
+v1.26.1:
+    - "The resorts of Austria, Switzerland, France and Italy"
+    - seed_resorts_europe.php
+v1.26.2:
+    - "Drive times to them, from the towns around the Alps and the Pyrenees"
+    - seed_drive_times_europe.php
