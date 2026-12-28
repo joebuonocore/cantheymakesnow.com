@@ -5372,6 +5372,531 @@
    "note": "Only on the weekends it announces, which depend on snow."
   },
   {
+   "slug": "serre-chevalier",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:15"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-07",
+     "to": "2027-03-05",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:15"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.serre-chevalier.com/fr/domaine-skiable/activites/serreche-xxl",
+   "note": "Regular hours (09:00 to 16:15) are on its piste map page. In the 08:30 weeks only some lifts start early, at each base. Last lift times vary: the Ratier gondola runs to 16:40, Prorel to 16:05."
+  },
+  {
+   "slug": "vars",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://vars.digisnow.app/forecast/winter/true/fr",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Chabrières lift; most chairlifts stop between 16:30 and 16:40."
+  },
+  {
+   "slug": "risoul",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://risoul.labellemontagne.com/fr/ouverture-des-pistes/",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Clos du Vallon and Mélézet lifts; Homme de Pierre stops at 16:40, the beginner gondola at 17:00."
+  },
+  {
+   "slug": "orcieres-merlette",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "source": "https://orcieres.digisnow.app/forecast/winter/true/fr",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Drouvet lift; the Rocherousse lift stops at 16:15."
+  },
+  {
+   "slug": "montgenevre",
+   "weekday": {
+    "open": "09:15",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-17"
+   },
+   "source": "https://montgenevre.com/hiver/en-direct/horaires-douverture-des-remontees-mecaniques",
+   "note": "Chalmettes and Serre Thibaud lifts. The Chalvet gondola stops at 16:40, the beginner tows run 09:00 to 17:00."
+  },
+  {
+   "slug": "le-devoluy",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "periods": [
+    {
+     "from": "2027-03-29",
+     "to": "2027-04-11",
+     "weekday": {
+      "open": "09:00",
+      "close": "15:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.ledevoluy.com/hiver/jimagine-mon-sejour/questions-frequentes/",
+   "note": "Its page: from 09:00, closing between 16:30 high up and 17:00 at the base; from Mar 29, 09:00 to 15:00. 16:45 is the Jas gondola, from the live lift list."
+  },
+  {
+   "slug": "les-orres",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.lesorres.com/infos-pratiques/infos-neige-et-ouverture-des-pistes",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Prélongis, Prébois and Pramouton lifts; the top lifts stop between 16:10 and 16:15."
+  },
+  {
+   "slug": "ancelle",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-21"
+   },
+   "source": "https://ancelleski.fr/",
+   "note": "Hours of the ski area. On the live lift list the two chairlifts stop at 16:30 and 16:35, the tows by 16:55."
+  },
+  {
+   "slug": "molines-saint-veran",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:50"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-21"
+   },
+   "source": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/domaine-alpin-de-molines-saint-veran-molines-en-queyras-fr-2883135/",
+   "note": "From the regional tourism site. On the live lift list the chairlifts stop at 16:30 and 16:40."
+  },
+  {
+   "slug": "puy-saint-vincent",
+   "weekday": {
+    "open": "09:15",
+    "close": "16:25"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-11"
+   },
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:40"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:55"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.puysaintvincent.com/remontees-mecaniques/",
+   "note": "Les Prés lift, from the 1400 base. The upper lifts start up to 20 minutes later and stop up to 30 minutes earlier; the Bruyères chairlift runs only in the school holidays. The page doesn't say which hours apply in the April holidays."
+  },
+  {
+   "slug": "saint-leger-les-melezes",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-28"
+   },
+   "source": "https://st-leger.digisnow.app/forecast/winter/true/fr",
+   "note": "From the live lift list of Dec 28, while partly open; hours later in the season aren't published there. La Boussonnière tow; the two chairlifts stop at 15:30 and 15:45."
+  },
+  {
+   "slug": "chaillol",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-28"
+   },
+   "source": "https://chaillol.digisnow.app/forecast/winter/true/fr",
+   "note": "From the live lift list of Dec 27, while partly open; hours later in the season aren't published there. Both chairlifts."
+  },
+  {
+   "slug": "abries",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:50"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-21"
+   },
+   "source": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/domaine-alpin-dabries-ristolas-abries-ristolas-fr-2865547/",
+   "note": "From the regional tourism site. On the live lift list the Gilly chairlift stops at 16:45."
+  },
+  {
+   "slug": "laye",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "periods": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "wed",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://laye.digisnow.app/forecast/winter/true/fr",
+   "note": "Hours of the main tows on the live lift list of Dec 27. Opening days from the regional tourism site."
+  },
+  {
+   "slug": "le-chazelet",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.hautesvallees.com/la-grave/que-faire/en-hiver/station-village-du-chazelet/",
+   "note": "From the tourism office: 09:00 to 17:00 in the school holidays, 09:30 to 16:30 outside them."
+  },
+  {
+   "slug": "pelvoux-vallouise",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-22"
+   },
+   "byDay": {
+    "wed": {
+     "open": "09:00",
+     "close": "16:30"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.ski-pelvoux.com/wp-content/uploads/2026/12/pelvoux-vallouise-horaires-rm.pdf",
+   "note": "Préron chairlift. The beginner tows run 20 to 30 minutes longer. Outside the school holidays it closes at 15:00 on Mondays, Tuesdays, Thursdays and Fridays."
+  },
+  {
+   "slug": "arvieux",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:50"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-21"
+   },
+   "source": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/domaine-alpin-darvieux-arvieux-fr-2886246/",
+   "note": "From the regional tourism site. On the live lift list the La Revue chairlift stops at 16:45."
+  },
+  {
+   "slug": "ceillac",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-29"
+   },
+   "periods": [
+    {
+     "from": "2027-03-22",
+     "to": "2027-03-29",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://queyras.digisnow.app/forecast/winter/true/fr",
+   "note": "Pré Girardin chairlift on the live lift list of Dec 28; the village tow runs to 17:00. The last week, 08:30 to 16:00, is from the regional tourism site."
+  },
+  {
+   "slug": "reallon",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-21"
+   },
+   "source": "https://reallon.digisnow.app/forecast/winter/true/fr",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Chabrières chairlift; the Clos des Aurans chairlift starts at 09:00."
+  },
+  {
+   "slug": "crevoux",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:40"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://crevoux.digisnow.app/forecast/winter/true/fr",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Bouche Clauze tow; the Pic du Ratel tow runs 09:15 to 16:30."
+  },
+  {
+   "slug": "serre-eyraud",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/domaine-skiable-de-serre-eyraud-orcieres-fr-2851601/",
+   "note": "Planned hours, once it opens. From the regional tourism site."
+  },
+  {
+   "slug": "la-grave",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-05-02"
+   },
+   "source": "https://la-grave.com/hiver-tarifs-horaires/",
+   "note": "First ride up at 09:00; the last ride down from 3,200 m is at 16:15."
+  },
+  {
    "slug": "les-saisies",
    "weekday": {
     "open": "09:00",
@@ -10543,6 +11068,276 @@
    "note": "19:00 to 21:00 on the lit Revers beginners' run and tow."
   },
   {
+   "slug": "serre-chevalier",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-03-02",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-24",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-03-03",
+     "to": "2027-03-03",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "season": null,
+   "except": [],
+   "source": "https://www.serre-chevalier.com/fr/domaine-skiable/plus-ski-serre-chevalier/ski-de-nuit",
+   "note": "Wednesdays at Briançon: 19:00 to 22:00, lit Vauban run, Prorel gondola (first section), free. Tuesdays of the February holidays at Villeneuve: 17:00 to 21:00, Mickey tow, free; the page gives no dates for these, so they follow the school calendar."
+  },
+  {
+   "slug": "vars",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-22",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-02-09",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "except": [],
+   "source": "https://www.vars.com/fr/offres/nocturne-des-ecrins-et-descente-aux-flambeaux-de-lesi-vars-fr-3375043/",
+   "note": "17:00 to 19:00, the Écrins beginner lift at Vars les Claux."
+  },
+  {
+   "slug": "montgenevre",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-23",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "18:30"
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-17",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-24",
+     "to": "2027-02-24",
+     "days": [
+      "wed"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-03-03",
+     "to": "2027-03-03",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "except": [],
+   "source": "https://montgenevre.com/evenement/session-ski-plus-4643109",
+   "note": "\"Session Ski Plus\", from 17:30: the Col run and its lift, free."
+  },
+  {
+   "slug": "le-devoluy",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-21",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2026-12-22",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-09",
+     "days": [
+      "sat"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-16",
+     "days": [
+      "sat"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-23",
+     "days": [
+      "sat"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-08",
+     "to": "2027-03-01",
+     "days": [
+      "mon"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-03-02",
+     "days": [
+      "tue"
+     ],
+     "close": "19:30"
+    }
+   ],
+   "season": null,
+   "except": [],
+   "source": "https://www.ledevoluy.com/hiver/offres/session-glisse-nocturne-a-superdevoluy-superdevoluy-fr-hiver-3972422/",
+   "note": "17:30 to 19:30, a tow and a magic carpet at the base. Mondays, Jan 9 and Jan 23 at SuperDévoluy; Tuesdays and Jan 16 at La Joue du Loup."
+  },
+  {
+   "slug": "les-orres",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-08",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-03-01",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "except": [],
+   "source": "https://provence-alpes-cotedazur.com/en/things-to-do/events/all-events/night-skiing-on-a-floodlit-slope-les-orres-en-5373949/",
+   "note": "Lit slope and magic carpet at Les Orres 1800, free, for an hour and a half. February dates from the regional tourism site, Dec 28 from its own."
+  },
+  {
+   "slug": "puy-saint-vincent",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-22",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-03-02",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "except": [],
+   "source": "https://www.puysaintvincent.com/fiche/ski-en-nocturne-le-mardi-des-vacances-scolaires/",
+   "note": "17:15 to 19:00, a lit run of 2.7 km from the Les Prés lift at 1400."
+  },
+  {
+   "slug": "pelvoux-vallouise",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-22",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-03-02",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "season": null,
+   "except": [],
+   "source": "https://www.ski-pelvoux.com/pelvoux-vallouise-agenda/",
+   "note": "18:30 to 20:30, lit Château d'eau run and tow. The page lists it under the school holidays without dates; its poster says every Tuesday."
+  },
+  {
    "slug": "les-arcs",
    "schedule": [
     {
@@ -13218,6 +14013,182 @@
    "note": "The dates for 2026-27 are being prepared, says its own page."
   },
   {
+   "slug": "serre-chevalier",
+   "opens": "2026-12-05",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.serre-chevalier.com/",
+   "note": "Briançon runs Dec 12 to Apr 4."
+  },
+  {
+   "slug": "vars",
+   "opens": "2026-12-05",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.vars.com/fr/decouvrir/le-domaine-skiable/",
+   "note": null
+  },
+  {
+   "slug": "risoul",
+   "opens": "2026-12-05",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.risoul.com/le-domaine-skiable-de-risoul-la-foret-blanche.html",
+   "note": "Partly open Dec 5 to 11."
+  },
+  {
+   "slug": "orcieres-merlette",
+   "opens": "2026-12-12",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.orcieres.com/activites/hiver/ski/domaine-skiable/",
+   "note": null
+  },
+  {
+   "slug": "montgenevre",
+   "opens": "2026-11-28",
+   "closes": "2027-04-17",
+   "waiting": null,
+   "source": "https://montgenevre.com/hiver/ski/domaine-skiable",
+   "note": null
+  },
+  {
+   "slug": "le-devoluy",
+   "opens": "2026-12-12",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.ledevoluy.com/hiver/ski-et-glisse/le-domaine-alpin/",
+   "note": null
+  },
+  {
+   "slug": "les-orres",
+   "opens": "2026-12-12",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.lesorres.com/skier-aux-orres/le-domaine-skiable",
+   "note": "First planned for Dec 5, put back a week for lack of snow."
+  },
+  {
+   "slug": "ancelle",
+   "opens": "2026-12-12",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/station-village-dancelle-ancelle-fr-2873026/",
+   "note": "The opening day is on its own site; the closing day is from the regional tourism site. The valley tourism office says Mar 22."
+  },
+  {
+   "slug": "molines-saint-veran",
+   "opens": "2026-12-18",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://lequeyras.com/addict-de/ski-alpin-village-station-alpes/domaine-molines-st-veran/",
+   "note": null
+  },
+  {
+   "slug": "puy-saint-vincent",
+   "opens": "2026-12-12",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.puysaintvincent.com/ski-alpin/",
+   "note": null
+  },
+  {
+   "slug": "saint-leger-les-melezes",
+   "opens": "2026-12-19",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.champsaur-valgaudemar.com/decouvrir/les-stations/saint-leger-les-melezes/",
+   "note": "Opened partly on Dec 19."
+  },
+  {
+   "slug": "chaillol",
+   "opens": "2026-12-19",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.champsaur-valgaudemar.com/decouvrir/les-stations/chaillol/",
+   "note": "Opened partly on Dec 19."
+  },
+  {
+   "slug": "abries",
+   "opens": "2026-12-18",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://lequeyras.com/addict-de/ski-alpin-village-station-alpes/domaine-abries-ski-sauvage-et-nature/",
+   "note": null
+  },
+  {
+   "slug": "laye",
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.champsaur-valgaudemar.com/decouvrir/les-stations/laye/",
+   "note": "Opened partly on Dec 19: 2 magic carpets only as of Dec 28."
+  },
+  {
+   "slug": "le-chazelet",
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://chazelet.com/",
+   "note": null
+  },
+  {
+   "slug": "pelvoux-vallouise",
+   "opens": "2026-12-19",
+   "closes": "2027-03-22",
+   "waiting": null,
+   "source": "https://www.ski-pelvoux.com/wp-content/uploads/2026/12/pelvoux-vallouise-tarifs-hiver-2026-2027-v4-web.pdf",
+   "note": "Ski tourers only from Mar 23 to 28."
+  },
+  {
+   "slug": "arvieux",
+   "opens": "2026-12-18",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://lequeyras.com/addict-de/ski-alpin-village-station-alpes/domaine-arvieux/",
+   "note": null
+  },
+  {
+   "slug": "ceillac",
+   "opens": "2026-12-18",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://lequeyras.com/addict-de/ski-alpin-village-station-alpes/domaine-ceillac/",
+   "note": "A week longer than the other Queyras resorts, to Easter Monday."
+  },
+  {
+   "slug": "reallon",
+   "opens": "2026-12-19",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.serreponcon.com/reallon/hiver-a-reallon/domaine-skiable-de-reallon/forfaits-de-ski-de-reallon/",
+   "note": null
+  },
+  {
+   "slug": "crevoux",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.serreponcon.com/crevoux/crevoux-en-hiver/domaine-skiable/",
+   "note": null
+  },
+  {
+   "slug": "serre-eyraud",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": "2026-12-28",
+   "source": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/domaine-skiable-de-serre-eyraud-orcieres-fr-2851601/",
+   "note": "Planned for Dec 19; the tourism listing, updated Dec 15 and read Dec 28, says \"closed for now, opening delayed, depending on snow\"."
+  },
+  {
+   "slug": "la-grave",
+   "opens": "2026-12-19",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://la-grave.com/hiver-tarifs-horaires/",
+   "note": null
+  },
+  {
    "slug": "les-saisies",
    "opens": "2026-12-12",
    "closes": "2027-04-10",
@@ -15002,6 +15973,66 @@
   {
    "slug": "les-giettes",
    "reason": "night skiing: on some full moon evenings the tows run to 20:00, but no dates are given"
+  },
+  {
+   "slug": "risoul",
+   "reason": "night skiing: nothing on its own site says it has any or not"
+  },
+  {
+   "slug": "orcieres-merlette",
+   "reason": "night skiing: its calendar lists night sledging and torchlight runs only; an undated regional guide mentions Friday evenings on the Draille run"
+  },
+  {
+   "slug": "ancelle",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "molines-saint-veran",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "abries",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "arvieux",
+   "reason": "night skiing: nothing found for downhill (cross-country evenings only)"
+  },
+  {
+   "slug": "ceillac",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "saint-leger-les-melezes",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "chaillol",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "laye",
+   "reason": "night skiing: its \"nocturne\" of Dec 29 is a party with a sledge race, not skiing"
+  },
+  {
+   "slug": "reallon",
+   "reason": "night skiing: a \"Full Moon\" evening on Feb 19, 2027, lifts running but lit only by the moon; hours for 2027 not published (18:00 to 21:00 last winter)"
+  },
+  {
+   "slug": "crevoux",
+   "reason": "night skiing: nothing found; \"La Ratelle by night\" (Jan 30) is a ski-touring race"
+  },
+  {
+   "slug": "serre-eyraud",
+   "reason": "night skiing: nothing found. Opening day: delayed until there is enough snow"
+  },
+  {
+   "slug": "le-chazelet",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "la-grave",
+   "reason": "night skiing: nothing found"
   },
   {
    "slug": "areches-beaufort",
