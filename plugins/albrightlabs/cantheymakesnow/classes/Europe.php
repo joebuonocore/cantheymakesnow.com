@@ -18,7 +18,7 @@ class Europe
 
     const SWITZERLAND = [
         'CH-VS' => 'Valais', 'CH-BE' => 'Bern', 'CH-GR' => 'Graubünden', 'CH-VD' => 'Vaud', 'CH-FR' => 'Fribourg', 'CH-NE' => 'Neuchâtel',
-        'CH-JU' => 'Jura', 'CH-SO' => 'Solothurn', 'CH-LU' => 'Lucerne', 'CH-OW' => 'Obwalden', 'CH-NW' => 'Nidwalden', 'CH-UR' => 'Uri',
+        'CH-JU' => 'Jura', 'CH-SO' => 'Solothurn', 'CH-BL' => 'Basel-Landschaft', 'CH-LU' => 'Lucerne', 'CH-OW' => 'Obwalden', 'CH-NW' => 'Nidwalden', 'CH-UR' => 'Uri',
         'CH-SZ' => 'Schwyz', 'CH-ZG' => 'Zug', 'CH-GL' => 'Glarus', 'CH-SG' => 'St. Gallen', 'CH-AR' => 'Appenzell Ausserrhoden',
         'CH-AI' => 'Appenzell Innerrhoden', 'CH-ZH' => 'Zurich', 'CH-TI' => 'Ticino',
     ];
@@ -63,7 +63,7 @@ class Europe
                 'FR-26', 'FR-84', 'IT-BZ', 'IT-TN', 'IT-34', 'IT-36', 'IT-23', 'IT-21', 'IT-25', 'IT-42']],
         'austria' => ['name' => 'Austria', 'label' => 'Austrian', 'where' => 'Austria', 'codes' => ['AT-7', 'AT-5', 'AT-6', 'AT-8', 'AT-2', 'AT-4', 'AT-3']],
         'switzerland' => ['name' => 'Switzerland', 'label' => 'Swiss', 'where' => 'Switzerland', 'codes' => ['CH-VS', 'CH-BE', 'CH-GR', 'CH-VD', 'CH-FR',
-            'CH-NE', 'CH-JU', 'CH-SO', 'CH-LU', 'CH-OW', 'CH-NW', 'CH-UR', 'CH-SZ', 'CH-ZG', 'CH-GL', 'CH-SG', 'CH-AR', 'CH-AI', 'CH-ZH', 'CH-TI']],
+            'CH-NE', 'CH-JU', 'CH-SO', 'CH-BL', 'CH-LU', 'CH-OW', 'CH-NW', 'CH-UR', 'CH-SZ', 'CH-ZG', 'CH-GL', 'CH-SG', 'CH-AR', 'CH-AI', 'CH-ZH', 'CH-TI']],
         'france' => ['name' => 'France', 'label' => 'French', 'where' => 'France', 'codes' => ['FR-73', 'FR-74', 'FR-05', 'FR-38', 'FR-04', 'FR-06', 'FR-26',
             'FR-84', 'FR-65', 'FR-09', 'FR-66', 'FR-31', 'FR-64', 'FR-11', 'FR-25', 'FR-39', 'FR-01', 'FR-88', 'FR-68', 'FR-67', 'FR-90', 'FR-70',
             'FR-63', 'FR-15', 'FR-48', 'FR-12', 'FR-43', 'FR-42', 'FR-03', 'FR-07', 'FR-30', 'FR-2B', 'FR-2A']],

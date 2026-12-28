@@ -185,7 +185,7 @@
     // Austrian states, Swiss cantons, French departments and Italian regions (Europe::ALL; a test compares them).
     var EUROPE = {
         'AT-7': 'Tyrol', 'AT-5': 'Salzburg', 'AT-6': 'Styria', 'AT-8': 'Vorarlberg', 'AT-2': 'Carinthia', 'AT-4': 'Upper Austria', 'AT-3': 'Lower Austria', 'CH-VS': 'Valais',
-        'CH-BE': 'Bern', 'CH-GR': 'Graubünden', 'CH-VD': 'Vaud', 'CH-FR': 'Fribourg', 'CH-NE': 'Neuchâtel', 'CH-JU': 'Jura', 'CH-SO': 'Solothurn', 'CH-LU': 'Lucerne', 'CH-OW': 'Obwalden',
+        'CH-BE': 'Bern', 'CH-GR': 'Graubünden', 'CH-VD': 'Vaud', 'CH-FR': 'Fribourg', 'CH-NE': 'Neuchâtel', 'CH-JU': 'Jura', 'CH-SO': 'Solothurn', 'CH-BL': 'Basel-Landschaft', 'CH-LU': 'Lucerne', 'CH-OW': 'Obwalden',
         'CH-NW': 'Nidwalden', 'CH-UR': 'Uri', 'CH-SZ': 'Schwyz', 'CH-ZG': 'Zug', 'CH-GL': 'Glarus', 'CH-SG': 'St. Gallen', 'CH-AR': 'Appenzell Ausserrhoden',
         'CH-AI': 'Appenzell Innerrhoden', 'CH-ZH': 'Zurich', 'CH-TI': 'Ticino', 'FR-73': 'Savoie', 'FR-74': 'Haute-Savoie', 'FR-05': 'Hautes-Alpes', 'FR-38': 'Isère',
         'FR-04': 'Alpes-de-Haute-Provence', 'FR-06': 'Alpes-Maritimes', 'FR-26': 'Drôme', 'FR-84': 'Vaucluse', 'FR-65': 'Hautes-Pyrénées', 'FR-09': 'Ariège', 'FR-66': 'Pyrénées-Orientales',
