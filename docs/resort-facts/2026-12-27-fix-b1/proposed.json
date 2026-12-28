@@ -1,0 +1,923 @@
+{
+ "made": "2026-12-27",
+ "hours": [
+  {
+   "slug": "sommet-morin-heights",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-29"
+   },
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "fri": {
+     "open": "09:00",
+     "close": "22:00"
+    },
+    "sat": {
+     "open": "08:30",
+     "close": "22:00"
+    },
+    "sun": {
+     "open": "08:30",
+     "close": "17:00"
+    }
+   },
+   "except": [
+    "2027-03-22"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "thu": {
+       "open": "09:00",
+       "close": "16:00"
+      }
+     }
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "09:00",
+       "close": "22:00"
+      },
+      "sat": {
+       "open": "08:30",
+       "close": "22:00"
+      },
+      "sun": {
+       "open": "08:30",
+       "close": "17:00"
+      }
+     }
+    },
+    {
+     "from": "2027-03-25",
+     "to": "2027-03-29",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "fri",
+      "sat",
+      "sun",
+      "mon"
+     ]
+    }
+   ],
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "Closed Tuesdays and Wednesdays from Jan 4, except the school break week, Mar 1 to 7. The schedule posted so far runs to Mar 29."
+  },
+  {
+   "slug": "sommet-olympia",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-29"
+   },
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "fri": {
+     "open": "09:00",
+     "close": "22:00"
+    },
+    "sat": {
+     "open": "08:30",
+     "close": "22:00"
+    },
+    "sun": {
+     "open": "08:30",
+     "close": "17:00"
+    }
+   },
+   "except": [
+    "2027-03-22"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "thu": {
+       "open": "09:00",
+       "close": "16:00"
+      }
+     }
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "09:00",
+       "close": "22:00"
+      },
+      "sat": {
+       "open": "08:30",
+       "close": "22:00"
+      },
+      "sun": {
+       "open": "08:30",
+       "close": "17:00"
+      }
+     }
+    },
+    {
+     "from": "2027-03-25",
+     "to": "2027-03-29",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "fri",
+      "sat",
+      "sun",
+      "mon"
+     ]
+    }
+   ],
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "Closed Tuesdays and Wednesdays from Jan 4, except the school break week, Mar 1 to 7. The schedule posted so far runs to Mar 29."
+  },
+  {
+   "slug": "sommet-gabriel",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-29"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-27",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": {
+      "open": "08:30",
+      "close": "17:00"
+     }
+    },
+    {
+     "from": "2027-03-24",
+     "to": "2027-03-29",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "fri",
+      "sat",
+      "sun",
+      "mon"
+     ]
+    }
+   ],
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "Closed Mondays and Tuesdays from Jan 4, except the school break week, Mar 1 to 7. The schedule posted so far runs to Mar 29."
+  },
+  {
+   "slug": "sommet-edelweiss",
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-29"
+   },
+   "days": [
+    "mon",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "mon": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "sat": {
+     "open": "08:30",
+     "close": "22:00"
+    },
+    "sun": {
+     "open": "08:30",
+     "close": "21:00"
+    }
+   },
+   "except": [
+    "2027-03-09"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "21:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "wed": {
+       "open": "08:30",
+       "close": "22:00"
+      },
+      "thu": {
+       "open": "09:00",
+       "close": "16:00"
+      },
+      "fri": {
+       "open": "10:00",
+       "close": "16:00"
+      },
+      "sat": {
+       "open": "08:30",
+       "close": "22:00"
+      }
+     }
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-12",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "mon": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "tue": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sat": {
+       "open": "08:30",
+       "close": "22:00"
+      },
+      "sun": {
+       "open": "08:30",
+       "close": "21:00"
+      }
+     }
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-03-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "mon": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "tue": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sun": {
+       "open": "09:00",
+       "close": "21:00"
+      }
+     }
+    },
+    {
+     "from": "2027-03-29",
+     "to": "2027-03-29",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-22",
+     "to": "2027-03-28",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "days": [
+      "mon",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "mon": {
+       "open": "10:00",
+       "close": "16:00"
+      },
+      "fri": {
+       "open": "09:00",
+       "close": "17:00"
+      }
+     }
+    }
+   ],
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "Closed Tuesdays from Jan 4, except Mar 2 and Mar 16. The schedule posted so far runs to Mar 29."
+  },
+  {
+   "slug": "mt-baldy-resort",
+   "weekday": null,
+   "weekend": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "season": null,
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "fri": {
+     "open": "12:00",
+     "close": "17:00"
+    }
+   },
+   "source": "https://www.mtbaldyresort.com/plan-your-visit",
+   "note": "Hours change with the snow. Holidays and other weekdays follow the daily Mountain Report."
+  },
+  {
+   "slug": "badger-mountain",
+   "weekday": {
+    "open": "11:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "source": "http://www.nwwintersportsman.com/BadgerMt/index2.htm",
+   "note": "Weekends and holidays, generally January to March. Not open yet on Dec 27."
+  },
+  {
+   "slug": "lyndon-outing-club",
+   "weekday": null,
+   "weekend": {
+    "open": "12:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "days": [
+    "wed",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "wed": {
+     "open": "18:00",
+     "close": "21:00"
+    },
+    "fri": {
+     "open": "18:00",
+     "close": "21:00"
+    }
+   },
+   "source": "https://www.skilyndon.com/",
+   "note": "Saturday also has an evening session, 6 to 9 PM."
+  },
+  {
+   "slug": "bald-mountain-idaho",
+   "weekday": {
+    "open": "09:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "source": "https://skibaldmountain.com/",
+   "note": "Hours from the undated site. Ski Idaho's 2026-27 list had it opening Dec 26, not reported open yet."
+  },
+  {
+   "slug": "ascutney-outdoors",
+   "weekday": {
+    "open": "12:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "source": "https://www.ascutneyoutdoors.org/skiing/",
+   "note": "The site says most weekend afternoons. The times come from its linked winter schedule, which is from 2025. Run by volunteers on natural snow."
+  },
+  {
+   "slug": "lonesome-pine-trails",
+   "weekday": {
+    "open": "15:00",
+    "close": "20:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "wed",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "sat": {
+     "open": "09:00",
+     "close": "20:00"
+    },
+    "sun": {
+     "open": "10:00",
+     "close": "16:00"
+    }
+   },
+   "except": [
+    "2026-12-25"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "weekday": {
+      "open": "11:00",
+      "close": "14:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "11:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "11:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.lonesomepines.org/rentals",
+   "note": "Also open 10 AM to 4 PM in school vacation; the site gives no dates for it."
+  },
+  {
+   "slug": "ski-cloudcroft",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-18",
+     "2027-01-04"
+    ]
+   ],
+   "source": "https://skicloudcroft.net/faqs/",
+   "note": "The site gives the days but no closing time; lifts start at 9 AM. Also daily over spring break, no dates given."
+  },
+  {
+   "slug": "sky-tavern",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-12",
+     "2026-12-13"
+    ],
+    [
+     "2026-12-18",
+     "2026-12-23"
+    ],
+    [
+     "2026-12-27",
+     "2027-01-04"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-23",
+     "to": "2026-12-23",
+     "weekday": {
+      "open": "09:00",
+      "close": "13:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skytavern.org/learn-to-ski-and-ride",
+   "note": "Members only. Weekend program for eight weeks from mid January; the December and early January dates are for Freeride passholders."
+  },
+  {
+   "slug": "mount-pleasant-of-edinboro",
+   "weekday": {
+    "open": "15:30",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "22:00"
+   },
+   "season": null,
+   "byDay": {
+    "fri": {
+     "open": "11:00",
+     "close": "22:00"
+    }
+   },
+   "source": "https://www.skimountpleasant.com/pricing",
+   "note": "Monday to Thursday tickets say 3:30 PM to close; 9 PM comes from the rental hours."
+  },
+  {
+   "slug": "soda-springs",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "source": "https://www.skisodasprings.com/the-mountain/operations-schedule/mountain-schedule/",
+   "note": "Daily in holiday periods; the page gives no dates for them."
+  },
+  {
+   "slug": "alta-sierra",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "source": "https://altasierra.com/",
+   "note": "From a search result of its own site: Saturdays, Sundays and holidays."
+  },
+  {
+   "slug": "the-homestead",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "source": "https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski",
+   "note": "From a search result of its own site."
+  }
+ ],
+ "night": [
+  {
+   "slug": "sommet-morin-heights",
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "No evenings Sunday to Thursday."
+  },
+  {
+   "slug": "sommet-olympia",
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "No evenings Sunday to Thursday."
+  },
+  {
+   "slug": "sommet-edelweiss",
+   "schedule": [
+    {
+     "days": [
+      "sun",
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "days": [
+      "sun",
+      "mon",
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-21",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-03-09"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
+   "note": "Evening pass starts at 4 PM."
+  },
+  {
+   "slug": "lonesome-pine-trails",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://www.lonesomepines.org/rentals",
+   "note": "Three lit trails."
+  },
+  {
+   "slug": "mount-pleasant-of-edinboro",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.skimountpleasant.com/pricing",
+   "note": "Most trails are lit. The Monday to Thursday close comes from the rental hours."
+  }
+ ],
+ "noNight": [
+  {
+   "slug": "ski-cloudcroft",
+   "source": "https://skicloudcroft.net/faqs/"
+  }
+ ],
+ "seasons": [
+  {
+   "slug": "sky-tavern",
+   "opens": "2026-12-12",
+   "closes": null,
+   "source": "https://www.skytavern.org/sky-tavern-calendar",
+   "note": "Opening day for Freeride passholders."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "soda-springs",
+   "reason": "page carried instructions: the schedule page has a note addressed to AI agents, so nothing was taken. https://www.skisodasprings.com/the-mountain/operations-schedule/mountain-schedule/"
+  },
+  {
+   "slug": "woodward-park-city",
+   "reason": "page carried instructions: an earlier run found a note addressed to AI agents on the home page, so the site was not read again. https://www.woodwardparkcity.com/"
+  },
+  {
+   "slug": "alta-sierra",
+   "reason": "the site refused the fetch (403). A search result from its own about page says Saturday, Sunday and holidays, lifts 9 AM to 4 PM, with no year. https://altasierra.com/"
+  },
+  {
+   "slug": "meany-lodge",
+   "reason": "the site refused the fetch (403). Search results from its own calendar show day use on Saturdays and Sundays in February 2027, with no hours. https://www.mountaineers.org/locations-lodges/meany-lodge"
+  },
+  {
+   "slug": "the-homestead",
+   "reason": "the site refused the fetch (403). A search result from its own ski page says Wednesday to Sunday 9 AM to 5 PM, plus the Mondays of MLK and Presidents Day weekends, with no year. https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski"
+  },
+  {
+   "slug": "quechee-ski-hill",
+   "reason": "the site refused the fetch (403), and its days are in a calendar PDF. A search result from its own site says it planned to open Dec 26 if weather allowed. https://quecheeclub.com/skiquechee-hours-of-operation"
+  },
+  {
+   "slug": "northeast-slopes",
+   "reason": "no public days or hours stated, and opening day is TBD. It asks for volunteers each Friday, Saturday and Sunday from 12 to 4 PM, and Fridays are for school programs. https://northeastslopes.org/"
+  },
+  {
+   "slug": "willard-mountain",
+   "reason": "day lift days and hours not stated for this season. The home page lists 9 AM to 4 PM for Dec 26 to Jan 1, but for the shops and offices. A December 2025 notice said weekends 9 AM to 5 PM and Wednesday to Friday 4 to 9 PM. Night skiing (Tuesday to Friday) is already on file. https://www.willardmountain.com/"
+  },
+  {
+   "slug": "bald-mountain-idaho",
+   "reason": "whether it runs in 2026-27 is not confirmed: the site is undated and still says closed for the season. Its weekend hours are in the hours list. https://skibaldmountain.com/"
+  }
+ ]
+}

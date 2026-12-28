@@ -1,0 +1,32 @@
+new      hours    station-gallix  {"weekday": {"open": "09:00", "close": "15:30"}, "weekend": null, "season": null, "source": "https://www.skigallix.com/tarification", "note": "Mountain runs Thu
+new      hours    summit-lake  {"weekday": {"open": "10:00", "close": "15:30"}, "weekend": null, "season": null, "source": "https://skisummitlake.com/", "note": "Regular operating hours; oper
+new      hours    tahoe-donner  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/", "no
+new      hours    taiheizan-opas  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "http://www.theboon.net/opas/information/index.html", "note": "From 
+new      hours    tengamori  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://tengamori.com/ski/", "note": "Regular lift hours; opening w
+new      hours    teton-pass-ski-area  {"weekday": {"open": "09:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.skitetonmt.com/plan.html", "note": "Daily through Jan 3
+new      hours    troll-ski-resort  {"weekday": {"open": "10:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.trollresort.com/faq", "note": "Closed Tue and Wed; open
+new      hours    vallee-du-parc  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.valleeduparc.com/horaires", "note": "2026-27 schedule. 
+new      hours    victor-constant-ski-area  {"weekday": {"open": "15:00", "close": "21:00"}, "weekend": {"open": "09:00", "close": "17:00"}, "season": null, "source": "https://westpoint.armymwr.com/progra
+new      hours    vista-ridge  {"weekday": {"open": "10:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://vistaridge.ab.ca/rates-hours/", "note": "Wed, Thu and Sun h
+new      hours    whispering-pines  {"weekday": {"open": "11:00", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.skiworsley.com/calendar", "note": "Friday to Sunday and
+new      hours    white-hills  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.whitehillsresort.com/contact", "note": "Wednesday to Su
+new      hours    woods-valley  {"weekday": {"open": "10:00", "close": "20:00"}, "weekend": {"open": "09:00", "close": "16:00"}, "season": null, "source": "https://www.woodsvalleyskiarea.com/h
+new      night    station-gallix  {"schedule": [{"days": ["thu", "fri", "sat", "sun"], "close": "21:00"}], "extra": [], "except": ["2026-12-24", "2026-12-25", "2027-01-01"], "season": null, "sou
+new      night    table-mountain  {"schedule": [{"days": ["fri"], "close": "21:30"}], "extra": [], "season": null, "source": "https://www.tablemountain.ca/lifts-rentals/", "note": "Friday 18:30 
+new      night    tengamori  {"schedule": [{"days": ["fri", "sat"], "close": "21:00"}], "extra": [{"from": "2027-01-10", "to": "2027-01-10", "days": ["sun"], "close": "21:00"}, {"from": "20
+new      night    thunderhill  {"schedule": [{"days": ["fri"], "close": "21:30"}], "extra": [], "season": null, "source": "https://skithunderhill.myshopify.com/", "note": "Friday 18:30 to 21:
+new      night    vallee-du-parc  {"schedule": [{"days": ["wed", "thu", "fri", "sat"], "close": "21:30"}], "extra": [{"from": "2026-12-27", "to": "2026-12-29", "days": ["sun", "mon", "tue"], "cl
+new      night    victor-constant-ski-area  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri"], "close": "21:00"}, {"days": ["sat"], "close": "19:00"}], "extra": [], "except": ["2026-12-26", "2026
+new      night    vista-ridge  {"schedule": [{"days": ["fri", "sat"], "close": "20:00"}], "extra": [], "except": ["2026-12-25", "2027-01-01"], "season": null, "source": "https://vistaridge.ab
+new      night    willard-mountain  {"schedule": [{"days": ["tue", "wed", "thu", "fri"], "close": "21:00"}], "extra": [], "season": null, "source": "https://www.willardmountain.com/day-night-ticke
+new      night    woods-valley  {"schedule": [{"days": ["wed", "thu", "fri", "sat"], "close": "20:00"}], "extra": [], "season": null, "source": "https://www.woodsvalleyskiarea.com/hours", "not
+new      noNight  sommet-gabriel
+new      noNight  white-hills
+new      season   station-gallix  {"opens": "2026-12-21", "closes": null, "source": "https://www.skigallix.com/", "note": "News item 'Ouverture officielle 21 decembre', Monday Dec 21; year not p
+new      season   summit-lake  {"opens": "2026-12-26", "closes": null, "source": "https://skisummitlake.com/events/", "note": "Opening Saturday, Dec 26.", "checked": "2026-12-27"}
+new      season   tahoe-donner  {"opens": "2026-12-11", "closes": null, "source": "https://www.tahoedonner.com/events/downhill-ski-resort-opening-day/", "note": "2026-27 season opens Friday, D
+new      season   taiheizan-opas  {"opens": null, "closes": "2027-03-21", "source": "http://www.theboon.net/opas/information/index.html", "note": "From a search result. Planned Dec 20 opening wa
+new      season   taira  {"opens": "2026-12-28", "closes": null, "source": "https://gokayama-taira.com/news/2594", "note": "Planned reduced pre-opening from Monday, Dec 28; may be cance
+new      season   tengamori  {"opens": null, "closes": "2027-03-07", "source": "https://tengamori.com/ski/", "note": "Planned Dec 26 opening was postponed; no new date.", "checked": "2026-1
+new      season   teton-pass-ski-area  {"opens": null, "closes": "2027-04-11", "source": "https://www.skitetonmt.com/plan.html", "note": "Closing day Sunday, April 11, 2027.", "checked": "2026-12-27"
+31 changes, 0 skipped, 24 unknown.

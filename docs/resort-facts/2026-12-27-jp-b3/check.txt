@@ -1,0 +1,39 @@
+new      hours    hirayu-onsen  {"weekday": {"open": "08:00", "close": "16:20"}, "weekend": null, "season": null, "source": "https://www.hirayunomori.com/", "note": "From the 12-27 (Sun) statu
+new      hours    okunakayama-kogen  {"weekday": {"open": "08:40", "close": "16:20"}, "weekend": {"open": "08:30", "close": "16:30"}, "season": {"from": "2026-12-19", "to": "2027-03-28"}, "source":
+new      hours    ani-ski-resort-mt-moriyoshi  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.aniski.jp/ski/", "note": "Gondola hours from the fare t
+new      hours    asahi-shizenkan-snow-park  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-14"}, "source": "https://www.shizenkan.jp/wint
+new      hours    edelweiss  {"weekday": {"open": "08:30", "close": "16:10"}, "weekend": null, "season": null, "source": "https://edelsnow.com/topics/", "note": "From the 12-25 and 12-27 op
+new      hours    fukui-izumi  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:00", "close": "16:30"}, "season": null, "source": "https://fukuiizumi.com/ryoukin/", "n
+new      hours    iwappara  {"weekday": {"open": "08:00", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-28", "to": "2027-03-28"}, "source": "https://iwa-ppara.com/gelande
+new      hours    karuizawa-snow-park  {"weekday": {"open": "09:00", "close": "16:20"}, "weekend": {"open": "08:30", "close": "16:30"}, "season": {"from": "2026-12-24", "to": "2027-03-31"}, "source":
+new      hours    koide  {"weekday": {"open": "09:00", "close": "15:00"}, "weekend": {"open": "09:00", "close": "16:00"}, "season": {"from": "2026-12-29", "to": "2027-03-07"}, "source":
+new      hours    kutsuki-snow-park  {"weekday": {"open": "09:00", "close": "16:45"}, "weekend": {"open": "08:00", "close": "16:45"}, "season": null, "source": "https://kutsuki-snowpark.com/", "not
+new      hours    moya-hills  {"weekday": {"open": "09:00", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.moyahills.jp/winter/winter.html", "note": "From the day
+new      hours    new-greenpia-tsunan  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-31"}, "source": "https://new-greenpia.com/cate
+new      hours    onikoube  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.onikoube.com/snow/2026/12/1061/", "note": "Chairlifts; 
+new      hours    sapporo-bankei  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.bankei.co.jp/", "note": "Daytime hours from the opening
+new      hours    shichinohe  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.shichinohe-kankou.jp/kazoku/ski", "note": "Last ride 15
+new      hours    sun-meadows-kiyosato  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-24", "to": "2027-04-04"}, "source": "https://www.sunmeadows.co.jp/
+new      hours    unazuki-snow-park  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.unazuki-snowpark.com/price/", "note": "Third pair lift 
+new      hours    washigatake  {"weekday": {"open": "08:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://ski.washigatake.jp/charge/", "note": "Early-morning skiing 
+new      hours    yashima  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-18", "to": "2027-03-22"}, "source": "https://ski.city.yurihonjo.lg
+new      hours    zao-sumikawa  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-15", "to": "2027-04-04"}, "source": "https://www.zao-sumikawa.jp/s
+new      night    okunakayama-kogen  {"schedule": [], "extra": [{"from": "2026-12-28", "to": "2026-12-30", "days": ["mon", "tue", "wed"], "close": "20:00"}, {"from": "2027-01-02", "to": "2027-01-03
+new      night    iwappara  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sun"], "close": "19:00"}, {"days": ["sat"], "close": "20:00"}], "extra": [], "season": {"from": "202
+new      night    koide  {"schedule": [], "extra": [{"from": "2027-02-06", "to": "2027-02-06", "days": ["sat"], "close": "19:45"}, {"from": "2027-02-13", "to": "2027-02-13", "days": ["s
+new      night    washigatake  {"schedule": [{"days": ["sat", "sun"], "close": "22:30"}], "extra": [{"from": "2026-12-28", "to": "2026-12-30", "days": ["mon", "tue", "wed"], "close": "22:30"}
+new      night    yashima  {"schedule": [], "extra": [{"from": "2027-01-01", "to": "2027-01-02", "days": ["fri", "sat"], "close": "21:00"}, {"from": "2027-01-09", "to": "2027-01-10", "day
+new      noNight  karuizawa-snow-park
+changed  season   okunakayama-kogen  {"opens": "2026-12-27", "closes": "2027-03-28", "source": "https://www.okunakayamakogen.jp/winter-season/%e5%96%b6%e6%a5%ad%e6%99%82%e9%96%93-2/", "note": "List
+new      season   asahi-shizenkan-snow-park  {"opens": "2026-12-28", "closes": "2027-03-14", "source": "https://www.shizenkan.jp/winter-slope/", "note": "Opening 12-28 is from the home page notice (one lif
+new      season   fu-s-snow-area  {"opens": "2026-12-28", "closes": null, "source": "https://www.fujino-yagai-sports.jp/archives/news/19625", "note": "Postponed from 12-26.", "checked": "2026-12
+new      season   iwappara  {"opens": "2026-12-28", "closes": "2027-03-28", "source": "https://iwa-ppara.com/price/", "note": "Mid-mountain area opens first. The conditions page also carri
+changed  season   karuizawa-snow-park  {"opens": "2026-12-24", "closes": "2027-03-31", "source": "https://karuizawa-snowpark.com/contact/", "note": "Planned.", "checked": "2026-12-27"}
+new      season   koide  {"opens": "2026-12-29", "closes": "2027-03-07", "source": "https://www.sp-koide.org/ski/guide", "note": "Planned; depends on snow.", "checked": "2026-12-27"}
+new      season   kuzuryu  {"opens": "2026-12-30", "closes": null, "source": "https://www.kuzuryu-skiland.com/", "note": "Planned, postponed from 12-26.", "checked": "2026-12-27"}
+new      season   mont-deus-hida-kuraiyama-snow-park  {"opens": "2026-12-29", "closes": null, "source": "https://montdeus.jp/%e5%96%b6%e6%a5%ad%e9%96%8b%e5%a7%8b%e3%81%ae%e3%81%8a%e3%81%97%e3%82%89%e3%81%9b/", "not
+new      season   new-greenpia-tsunan  {"opens": "2026-12-27", "closes": "2027-03-31", "source": "https://new-greenpia.com/category/ski/", "note": "Listed period 12-19 to 3-31; the home page says it 
+new      season   washigatake  {"opens": null, "closes": "2027-03-28", "source": "https://ski.washigatake.jp/column/stay-guide/", "note": "From the resort's own guide article, written from th
+new      season   yashima  {"opens": null, "closes": "2027-03-22", "source": "https://ski.city.yurihonjo.lg.jp/usage/", "note": "Opening postponed from 12-18 with no new date.", "checked"
+new      season   zao-sumikawa  {"opens": "2026-12-15", "closes": "2027-04-04", "source": "https://www.zao-sumikawa.jp/slope-charge", "note": "Listed period.", "checked": "2026-12-27"}
+38 changes, 0 skipped, 23 unknown.

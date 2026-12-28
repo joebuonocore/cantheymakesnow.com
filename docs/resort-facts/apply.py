@@ -16,8 +16,16 @@ from datetime import date
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'plugins', 'albrightlabs', 'cantheymakesnow', 'data')
 DAYS = {'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'}
-TIME = re.compile(r'^\d{1,2}:\d{2}$')
-DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+TIME = re.compile(r'^([01]?\d|2[0-3]):[0-5]\d$')
+
+class DATE:
+    # A real day, as 2027-01-05.
+    @staticmethod
+    def match(s):
+        try:
+            return bool(re.match(r'^\d{4}-\d{2}-\d{2}$', s) and date.fromisoformat(s))
+        except ValueError:
+            return False
 
 
 def mins(t):
@@ -26,11 +34,19 @@ def mins(t):
 
 
 def span(t):
-    return isinstance(t, dict) and TIME.match(str(t.get('open'))) and TIME.match(str(t.get('close'))) and 5 * 60 <= mins(t['open']) < mins(t['close'])
+    return isinstance(t, dict) and TIME.match(str(t.get('open'))) and TIME.match(str(t.get('close'))) and 5 * 60 <= mins(t['open']) < mins(t['close']) + (24 * 60 if mins(t['close']) < 5 * 60 else 0)  # 01:00 is the next day
 
 
 def dates(d):
     return isinstance(d, dict) and DATE.match(str(d.get('from'))) and DATE.match(str(d.get('to'))) and d['from'] <= d['to']
+
+
+def season(d):
+    # A season may have only its first or its last night published.
+    if dates(d):
+        return True
+    ends = [d.get('from'), d.get('to')] if isinstance(d, dict) else []
+    return sum(1 for x in ends if x) == 1 and all(x is None or DATE.match(str(x)) for x in ends)
 
 
 def load(name):
@@ -71,16 +87,57 @@ def main(folder, write):
     for e in p.get('hours', []):
         if not ok(e, 'hours'):
             continue
-        periods = [x for x in (e.get('periods') or []) if dates(x) and (span(x.get('weekday')) or span(x.get('weekend')))]
+        periods = [x for x in (e.get('periods') or []) if dates(x) and (span(x.get('weekday')) or span(x.get('weekend')) or x.get('byDay') or x.get('days'))]
         weekday = e.get('weekday') if span(e.get('weekday')) else None
         weekend = e.get('weekend') if span(e.get('weekend')) else None
-        if not weekday and not periods:
+        if any(x.get(k) and not span(x.get(k)) for x in [e] + (e.get('periods') or []) for k in ('weekday', 'weekend')):
+            bad.append((e['slug'], 'hours', 'weekday and weekend need an open and a later close, HH:MM'))
+            continue
+        if not weekday and not weekend and not periods and not e.get('byDay') and not e.get('days'):
             bad.append((e['slug'], 'hours', 'no usable times'))
             continue
-        entry = {'weekday': weekday, 'weekend': weekend if weekend != weekday else None, 'season': e.get('season') if dates(e.get('season')) else None,
+        entry = {'weekday': weekday, 'weekend': weekend if weekend != weekday else None, 'season': e.get('season') if season(e.get('season')) else None,
                  'source': e['source'], 'note': e.get('note') or None, 'checked': made}
+        run = lambda v: [d for d in ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun') if d in (v or [])]
+        lost = len(e.get('periods') or []) - len(periods)
+        if lost:
+            bad.append((e['slug'], 'hours', f'{lost} period(s) without usable dates, times or days'))
+            continue
+        given = [v for v in [e.get('days')] + [x.get('days') for x in periods] if v]
+        pairs = e.get('also') or []
+        if any(not isinstance(v, list) or not set(map(str, v)) <= DAYS for v in given):
+            bad.append((e['slug'], 'hours', 'days must be a list of mon, tue, wed, thu, fri, sat, sun'))
+            continue
+        if not isinstance(pairs, list) or any(not (isinstance(x, list) and len(x) == 2 and all(DATE.match(str(d)) for d in x) and x[0] <= x[1]) for x in pairs):
+            bad.append((e['slug'], 'hours', 'also must be a list of [from, to] dates'))
+            continue
+        by = [x['byDay'] for x in [e] + periods if x.get('byDay')]
+        if any(not isinstance(v, dict) or not set(v) <= DAYS or not all(span(t) for t in v.values()) for v in by):
+            bad.append((e['slug'], 'hours', 'byDay must be {"mon": {"open", "close"}, ...}'))
+            continue
+        shut = e.get('except') or []
+        if not isinstance(shut, list) or any(not DATE.match(str(d)) for d in shut):
+            bad.append((e['slug'], 'hours', 'except must be a list of dates'))
+            continue
+        if run(e.get('days')) and any(not x.get('days') and x['from'] != x['to'] for x in periods):
+            print(f"note     hours    {e['slug']}: a period without days means open daily in it")
+        if 0 < len(run(e.get('days'))) < 7:
+            entry['days'] = run(e['days'])
+        if e.get('byDay'):
+            entry['byDay'] = e['byDay']
+        # A private club's lines stay until a run says otherwise.
+        before = hours['resorts'].get(e['slug'], {})
+        for k in ('access', 'members'):
+            if e.get(k, before.get(k)):
+                entry[k] = e.get(k, before.get(k))
+                if k not in e:
+                    print(f"note     hours    {e['slug']}: kept {k} from the old entry")
+        if pairs:
+            entry['also'] = pairs
+        if shut:
+            entry['except'] = sorted(shut)
         if periods:
-            entry['periods'] = [{'from': x['from'], 'to': x['to'], 'weekday': x.get('weekday') if span(x.get('weekday')) else None,
+            entry['periods'] = [{**({'days': run(x['days'])} if run(x.get('days')) else {}), **({'byDay': x['byDay']} if x.get('byDay') else {}), 'from': x['from'], 'to': x['to'], 'weekday': x.get('weekday') if span(x.get('weekday')) else None,
                                  'weekend': x.get('weekend') if span(x.get('weekend')) else None} for x in periods]
         old = hours['resorts'].get(e['slug'])
         changes.append(('hours', e['slug'], 'new' if not old else 'changed', entry))
@@ -90,33 +147,48 @@ def main(folder, write):
         if not ok(e, 'night'):
             continue
         sched = [x for x in (e.get('schedule') or []) if isinstance(x, dict) and x.get('days') and set(x['days']) <= DAYS and TIME.match(str(x.get('close')))]
-        extra = [x for x in (e.get('extra') or []) if isinstance(x, dict) and dates(x) and TIME.match(str(x.get('close')))]
+        extra = [x for x in (e.get('extra') or []) if isinstance(x, dict) and dates(x) and set(x.get('days') or []) <= DAYS and TIME.match(str(x.get('close')))]
+        if len(sched) < len(e.get('schedule') or []) or len(extra) < len(e.get('extra') or []):
+            bad.append((e['slug'], 'night', 'a night with unusable days, dates or times'))
+            continue
         if not sched and not extra:
             bad.append((e['slug'], 'night', 'no usable nights'))
             continue
         old = night['resorts'].get(e['slug'])
-        entry = {'schedule': sched, 'extra': extra, 'season': e.get('season') if dates(e.get('season')) else None,
+        off = e.get('except') or []
+        if not isinstance(off, list) or any(not DATE.match(str(d)) for d in off):
+            bad.append((e['slug'], 'night', 'except must be a list of dates'))
+            continue
+        entry = {'schedule': sched, 'extra': extra, **({'except': off} if off else {}), **({'partial': True} if e.get('partial') is True and not sched else {}), **({'waiting': e['waiting']} if DATE.match(str(e.get('waiting'))) else {}), 'season': e.get('season') if season(e.get('season')) else None,
                  'source': e['source'], 'note': e.get('note') or None, 'checked': made}
         changes.append(('night', e['slug'], 'new' if not old else 'changed', entry))
         night['resorts'][e['slug']] = entry
         night['none'].pop(e['slug'], None)
 
     for e in p.get('noNight', []):
-        if ok(e, 'noNight') and e['slug'] not in night['resorts']:
+        if ok(e, 'noNight'):
+            had = night['resorts'].pop(e['slug'], None)  # it has stopped
             night['none'][e['slug']] = {'source': e['source'], 'checked': made}
-            changes.append(('noNight', e['slug'], 'new', None))
+            changes.append(('noNight', e['slug'], 'stopped' if had else 'new', None))
 
     for e in p.get('seasons', []):
         if not ok(e, 'season'):
             continue
         opens = e.get('opens') if DATE.match(str(e.get('opens'))) else None
         closes = e.get('closes') if DATE.match(str(e.get('closes'))) else None
-        if not opens and not closes:
+        waiting = e.get('waiting') if DATE.match(str(e.get('waiting'))) and not opens else None
+        if not opens and not closes and not waiting:
             bad.append((e['slug'], 'season', 'no dates'))
             continue
         old = seasons['resorts'].get(e['slug'], {})
-        entry = {'opens': opens or old.get('opens'), 'closes': closes or old.get('closes'), 'source': e['source'],
-                 'note': e.get('note') or None, 'checked': made}
+        # Waiting for snow with no date: any opening day we had is off. It stays waiting until there's a day.
+        if not opens and not waiting:
+            waiting = old.get('waiting')
+        # A new season's opening day: last season's closing day is over.
+        if opens and not closes and (old.get('closes') or '') < opens:
+            old = {**old, 'closes': None}
+        entry = {'opens': None if waiting else opens or old.get('opens'), 'closes': closes or old.get('closes'), 'source': e['source'],
+                 'note': e.get('note') or None, 'checked': made, **({'waiting': waiting} if waiting else {})}
         if entry['opens'] and entry['closes'] and entry['opens'] > entry['closes']:
             bad.append((e['slug'], 'season', 'opens after it closes'))
             continue

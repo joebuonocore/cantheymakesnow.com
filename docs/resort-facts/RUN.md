@@ -18,7 +18,8 @@ For every resort in `worklist.json`, most urgent first (the file is already in t
   - Record the closing day only when it's the last day of the season, never the end of a schedule period ("regular hours until Mar 8").
   - Record the opening day only when it's the first day of the season, never a schedule period.
   - If the site says it's open now and gives no dates, record nothing.
-- **`need` includes `hours`, or the current hours look out of date:** its regular daytime lift hours, as in this week's research:
+  - If it says the opening is postponed, or that it isn't open yet, and gives no day, set `waiting` to the date of that notice (or today) and leave `opens` null. The page then says "Not open yet" for 10 days, so these come up in every run until they open.
+- **`need` includes `hours`, or the current hours look out of date:** its regular daytime lift hours:
   - opening and closing time of the lifts;
   - weekend hours when they differ;
   - dated hours (a holiday week, early or late season) as `periods`.
@@ -26,7 +27,7 @@ For every resort in `worklist.json`, most urgent first (the file is already in t
 
 Rules:
 
-- **Official sources only:** the resort's own site, or its official social or press page. A search snippet counts only when it's from the resort's own site and states the fact; say "from a search result" in the note.
+- **Official sources first:** the resort's own site, or its official social or press page. Where that can't be read, a ski report site (SkiCentral, Weathernews, SURF&SNOW, a tourism office), named in the note. A search snippet counts only when it's from the resort's own site and states the fact; say "from a search result" in the note.
 - **Never guess or estimate.** Leave out what you can't find, and list the resort under `unknown` with the reason.
 - **Fetch one page at a time.** If a fetch is refused for rate limiting, run `sleep 90` and retry, up to 3 times for that page.
 - **Closed resorts:** if the resort says it isn't operating this season, or has closed for good, list it under `unknown` with a reason starting "closed this season:" or "closed for good:" and the notice's link.
@@ -43,23 +44,33 @@ Rules:
   "hours": [
     {"slug": "...", "weekday": {"open": "09:00", "close": "16:00"}, "weekend": null,
      "season": {"from": "2026-12-12", "to": "2027-04-05"},
+     "days": ["thu","fri","sat","sun"], "byDay": {"thu": {"open": "15:00", "close": "20:00"}},
+     "also": [["2026-12-26","2027-01-03"]], "except": ["2026-12-25"],
      "periods": [{"from": "2026-12-26", "to": "2027-01-03", "weekday": {"open": "08:30", "close": "16:00"}, "weekend": null}],
      "source": "https://the exact page", "note": "optional short note"}
   ],
   "night": [
-    {"slug": "...", "schedule": [{"days": ["wed","thu","fri","sat"], "close": "21:00"}], "extra": [], "season": null,
+    {"slug": "...", "schedule": [{"days": ["wed","thu","fri","sat"], "close": "21:00"}], "extra": [], "except": ["2026-12-31"], "season": null,
      "source": "https://...", "note": "..."}
   ],
   "noNight": [{"slug": "...", "source": "https://..."}],
-  "seasons": [{"slug": "...", "opens": "2026-12-12", "closes": null, "source": "https://...", "note": "..."}],
+  "seasons": [{"slug": "...", "opens": "2026-12-12", "closes": null, "waiting": null, "source": "https://...", "note": "..."}],
   "unknown": [{"slug": "...", "reason": "..."}]
 }
 ```
 
-- **Times:** 24-hour local "HH:MM".
+- A night entry with no `schedule`, only `extra` dates, reads "Select nights: ...". When those are just the ones posted so far (this week's, the opening day's), add `"partial": true` and it reads "Nights posted so far: ...".
+- When a resort is open but says its night skiing hasn't started and gives no date, put the day of that notice in the night entry's `"waiting"`. The page says "Not started yet, as of" that day, for ten days. Don't list single nights in `except` for this.
+- Check both holiday Mondays (Jan 18 and Feb 15, 2027 in the US), and put every change of hours later in the season in `periods`, not only in the note.
+
+- **Times:** 24-hour local "HH:MM". Night skiing that ends at midnight is "00:00", at 1 AM "01:00"; lift hours use the same times (midnight "00:00", 1 AM "01:00", 3 AM "03:00").
 - **Days:** lowercase three letters (`mon` to `sun`).
 - **Dates:** YYYY-MM-DD.
-- **`weekday` may be null** when there are only dated `periods`.
+- **`days`:** the days of the week the lifts run in the daytime, when it isn't every day (a hill open Friday to Sunday). **`also`:** dates it opens whatever the day, as the resort states them (holiday weeks). Leave both out when it opens daily or the site doesn't say. Without `days`, "Should I go?" treats every day as open, so don't leave closed days only in the note. A period can have its own `days`; without them it means open every day in the period (for one longer than two weeks, list all seven, so it's clear that's meant).
+- **`byDay`:** days whose hours differ from `weekday` or `weekend` (Thursday from 3 PM, Sunday to 4 PM). A period can have its own. Never put different hours only in the note.
+- **`access`** (a short line shown on the page) and **`members`: true** (its other days are for members): private clubs, only from what the club says.
+- **`except`:** single dates inside the season when the lifts don't run at all (Christmas Day, January 1, a list of closed Mondays); under `night`, dates with no night skiing. Leave it out when there are none.
+- **`weekday` may be null** when there are only dated `periods`, or when the site gives the days it opens but no times (then give `days`, and leave the times null: the page says "times not published").
 - **Hours entries replace the old entry**, so include everything that still applies.
 
 `report.md` in the same folder:

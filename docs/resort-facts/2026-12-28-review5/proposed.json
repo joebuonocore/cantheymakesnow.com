@@ -1,0 +1,934 @@
+{
+ "made": "2026-12-28",
+ "hours": [
+  {
+   "slug": "mt-hood-skibowl",
+   "weekday": {
+    "open": "15:00",
+    "close": "22:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "except": [
+    "2027-04-05",
+    "2027-04-06",
+    "2027-04-07",
+    "2027-04-08",
+    "2027-04-09",
+    "2027-04-12",
+    "2027-04-13",
+    "2027-04-14",
+    "2027-04-15",
+    "2027-04-16"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "23:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-20",
+     "to": "2027-03-26",
+     "weekday": {
+      "open": "12:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-04-18",
+     "weekday": {
+      "open": "12:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://skibowl.com/about-winter/operating-schedule/",
+   "note": "From the projected calendar picture on the page: Monday to Friday 3 PM to 10 PM, Saturdays, Sundays and holidays 9 AM to 10 PM; Dec 28 to 30 from 9 AM, New Year's Eve to 11 PM. From Mar 20 noon to 8 PM (Mar 27 from 9 AM to 10 PM), weekends only after Apr 4."
+  },
+  {
+   "slug": "pine-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "sat": {
+     "open": "09:00",
+     "close": "20:00"
+    }
+   },
+   "source": "https://www.pinemountainresort.com/skiing/",
+   "note": "Closed Monday to Wednesday; \"Open on Holiday Weekends\" for Mondays. The home page says closed Monday to Wednesday \"except on holidays\", without dates."
+  },
+  {
+   "slug": "pine-knob",
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skipineknob.com/hours/",
+   "note": "The 3 PM to 9 PM on the page's Friday line is Christmas Day only; it gives no other Friday hours. On weekends and holidays the hill closes 5:30 to 6 PM for grooming."
+  },
+  {
+   "slug": "holiday-mountain",
+   "weekday": {
+    "open": "15:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "season": null,
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "fri": {
+     "open": "15:00",
+     "close": "21:00"
+    },
+    "sat": {
+     "open": "09:00",
+     "close": "20:00"
+    }
+   },
+   "also": [
+    [
+     "2026-12-28",
+     "2026-12-28"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-16",
+     "to": "2027-02-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-19",
+     "to": "2027-02-19",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://skiholidaymtn.com/hours-of-operation/",
+   "note": "Closed Mondays except Dec 28 (if open), Jan 18 and Feb 15. Not open yet as of this check."
+  },
+  {
+   "slug": "mount-jamieson",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "except": [
+    "2027-01-01"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-04",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.mountjamieson.ca/",
+   "note": "Holiday hours, daily until Jan 4, closed New Year's Day. Regular hours start Jan 5 and are not listed."
+  },
+  {
+   "slug": "schuss-mountain-at-shanty-creek",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "byDay": {
+    "wed": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "thu": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "fri": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "sat": {
+     "open": "09:00",
+     "close": "21:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.shantycreek.com/ski/hours-of-operation/",
+   "note": "Holiday week from the conditions page of Dec 27. The hours page still says the start of daily skiing is to be set."
+  },
+  {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "22:00"
+   },
+   "season": null,
+   "byDay": {
+    "fri": {
+     "open": "09:00",
+     "close": "22:00"
+    },
+    "sun": {
+     "open": "08:30",
+     "close": "16:00"
+    }
+   },
+   "source": "https://www.patspeak.com/the-mountain/mountain-info/lift-operating-hours/",
+   "note": "From a search result. January Mon-Thu 9-9, Fri 9-10, Sat 8:30-10, Sun 8:30-4; March Mon-Wed 9-4, Thu 9-9, Fri 9-10. Night skiing starts Dec 26. SkiCentral, Dec 27: closed, planning to reopen Tuesday, Dec 29.",
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": {
+      "open": "08:30",
+      "close": "22:00"
+     },
+     "byDay": {
+      "thu": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "fri": {
+       "open": "09:00",
+       "close": "22:00"
+      },
+      "sun": {
+       "open": "08:30",
+       "close": "16:00"
+      }
+     }
+    }
+   ],
+   "slug": "pats-peak",
+   "except": [
+    "2026-12-28"
+   ]
+  }
+ ],
+ "night": [
+  {
+   "slug": "mt-hood-skibowl",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-03-20",
+     "to": "2027-03-26",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-28",
+     "to": "2027-04-18",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2027-04-05",
+    "2027-04-06",
+    "2027-04-07",
+    "2027-04-08",
+    "2027-04-09",
+    "2027-04-12",
+    "2027-04-13",
+    "2027-04-14",
+    "2027-04-15",
+    "2027-04-16"
+   ],
+   "season": null,
+   "source": "https://skibowl.com/about-winter/operating-schedule/",
+   "note": "From the projected calendar picture."
+  },
+  {
+   "slug": "pine-mountain",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.pinemountainresort.com/skiing/",
+   "note": "The hours table marks Thursday, Friday and Saturday \"Night Ski\"."
+  },
+  {
+   "slug": "pine-knob",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://skipineknob.com/hours/",
+   "note": "The hill closes 5:30 to 6 PM on weekends and holidays for grooming. Friday hours are not listed apart from Christmas Day."
+  },
+  {
+   "slug": "holiday-mountain",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": null,
+   "source": "https://skiholidaymtn.com/hours-of-operation/",
+   "note": "Taken from the evening lift hours. Not open yet."
+  },
+  {
+   "slug": "schuss-mountain-at-shanty-creek",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.shantycreek.com/ski/conditions-cams/",
+   "note": "Holiday week: 9 AM to 9 PM Dec 29 to Jan 2."
+  },
+  {
+   "slug": "ryuoo-ski-park",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-03-21",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-29",
+    "to": "2027-03-21"
+   },
+   "source": "https://ryuoo.com/post-12119/",
+   "note": "Night skiing starts Dec 29 (notice of Dec 26), later than the planned Dec 22. Nightly to Jan 3, then no Sundays, Mondays or last days of holiday weekends; Jan 10 and Mar 21 are special openings (https://ryuoo.com/winter/price_w/)."
+  },
+  {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-22"
+   },
+   "source": "https://jkokusai.co.jp/news/20261227/",
+   "note": "Every day 17:00 to 21:00, planned. The operating notice for Dec 28 says no night skiing; check the daily notice while snow is thin.",
+   "slug": "joetsu-kokusai",
+   "except": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-02",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-01",
+     "to": "2027-02-28",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.patspeak.com/the-mountain/mountain-info/lift-operating-hours/",
+   "note": "Read via search summary (page blocked to fetch); January weekday closes not confirmed",
+   "slug": "pats-peak",
+   "except": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.madarao.jp/information",
+   "note": "Night skiing 16:30-21:00 on No.1 (No.2 Quad to 20:30), Dec 26-Jan 2 and Jan 9-10 only. Canceled on Dec 28 for lack of snow.",
+   "slug": "madarao-kogen",
+   "except": [
+    "2026-12-28"
+   ]
+  }
+ ],
+ "seasons": [
+  {
+   "slug": "eaglecrest",
+   "opens": null,
+   "closes": "2027-04-11",
+   "waiting": "2026-12-27",
+   "source": "https://skieaglecrest.com/conditions/",
+   "note": "The Dec 12 opening was put off. Mountain report of Dec 27: still waiting for first chair, lifts not operating, \"Opening Day TBD\". Calendar ends Sunday, Apr 11."
+  },
+  {
+   "slug": "tainai",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.royal-tainai.jp/ski/3730/",
+   "note": "Notice of Dec 25: the Dec 26 opening is put off for lack of snow, no new day."
+  },
+  {
+   "slug": "mt-bohemia",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.mtbohemia.com/current-conditions/",
+   "note": "Dec 27: \"we are not able to open yet\", more snow needed."
+  },
+  {
+   "slug": "crabbe-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.crabbemountain.com/mountain-report/",
+   "note": "Its mountain report shows no lifts or runs open (last updated Nov 6), and SkiCentral lists it as closed, opening soon, on Dec 27."
+  },
+  {
+   "slug": "little-ski-hill",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://payettelakesskiclub.org/pages/little-ski-hill",
+   "note": "The page says \"Temporarily Closed\"; its projected opening, Dec 18, has passed."
+  },
+  {
+   "slug": "shawnee-mountain",
+   "opens": "2026-12-31",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skicentral.com/shawneemountain-skireport.html",
+   "note": "Listed on Dec 27 as closed, planning to open Thursday, Dec 31. The resort site refuses us."
+  },
+  {
+   "slug": "boston-mills",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skicentral.com/bostonmills-brandywine-skireport.html",
+   "note": "Listed on Dec 27 as closed, opening soon. The resort site refuses us."
+  },
+  {
+   "slug": "brandywine",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skicentral.com/bostonmills-brandywine-skireport.html",
+   "note": "Listed on Dec 27 as closed, opening soon. The resort site refuses us."
+  },
+  {
+   "slug": "paoli-peaks",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skicentral.com/paolipeaks-skireport.html",
+   "note": "Listed on Dec 27 as closed, opening soon. The resort site refuses us."
+  },
+  {
+   "slug": "blue-knob",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skicentral.com/blueknob-skireport.html",
+   "note": "Listed on Dec 27 as closed, opening soon. The resort site refuses us."
+  },
+  {
+   "slug": "whaleback",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skicentral.com/whalebackskiarea-skireport.html",
+   "note": "Listed on Dec 27 as closed, opening soon. Its own site gives no status."
+  },
+  {
+   "slug": "camp-10-ski-area",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skicentral.com/camp10skinsnowboard-skireport.html",
+   "note": "Listed on Dec 27 as closed, opening soon. The town page gives only the usual season."
+  },
+  {
+   "slug": "pine-mountain",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.pinemountainresort.com/skiing/",
+   "note": "\"Opening Day is Saturday, December 26.\""
+  },
+  {
+   "slug": "mt-hood-skibowl",
+   "opens": null,
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://skibowl.com/about-winter/operating-schedule/",
+   "note": "Last operating day on the projected calendar picture."
+  },
+  {
+   "slug": "schuss-mountain-at-shanty-creek",
+   "opens": "2026-12-27",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.shantycreek.com/ski/conditions-cams/",
+   "note": "Opened Dec 27."
+  }
+ ],
+ "noNight": [],
+ "unknown": []
+}

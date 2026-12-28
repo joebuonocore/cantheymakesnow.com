@@ -4,7 +4,7 @@ How the site keeps each resort's lift hours, night skiing and season dates curre
 
 - **The data:** `data/lift-hours.json` (with dated `periods`), `data/night-skiing.json` (with `none`: resorts that publish no night skiing) and `data/seasons.json` (planned opening and closing days), all in `plugins/albrightlabs/cantheymakesnow/`. Each entry has the source page it came from.
 - **The run:** twice a month all year (the 1st and 15th; January's first on the 5th), `~/albright-outreach/launchers/resort-facts.sh`, started by `~/Library/LaunchAgents/com.albrightlabs.resort-facts.plist`. Stale facts are rechecked in each hemisphere's season months; missing ones at any time.
-  1. It builds a worklist from the site's own data (`php artisan ctms:resort-facts-worklist`): planned openings or closings in the next 30 days first, then resorts with no hours, then no season dates, then entries not checked in 60 days, 40 resorts a run (runs of about 30 to 40 finish reliably; 60 stopped partway). Resorts without a website on file get little done, so the worklist uses the approved sites in `data/resort-ids.json` too.
+  1. It builds a worklist from the site's own data (`php artisan ctms:resort-facts-worklist`): hills waiting to open and planned openings or closings in the next 30 days first, then resorts with no hours, then no season dates, then entries not checked in 60 days, 40 resorts a run (runs of about 30 to 40 finish reliably; 60 stopped partway). Resorts without a website on file get little done, so the worklist uses the approved sites in `data/resort-ids.json` too.
   2. A locked-down Claude run follows `RUN.md`, checking each resort's own site. It writes `proposed.json` and `report.md` in `docs/resort-facts/YYYY-MM-DD/` and changes nothing else.
   3. The launcher checks the proposal (`apply.py` without `--write`, into `check.txt`), renders the report, opens it and sends a notification.
 - **Applying (only on Joe's OK):** `python3 -I docs/resort-facts/apply.py docs/resort-facts/YYYY-MM-DD --write` merges the valid entries into the data files and skips anything that fails a check. Then run the tests, look at the preview, commit the named files and push.
@@ -14,7 +14,7 @@ How the site keeps each resort's lift hours, night skiing and season dates curre
 
 `SeasonStatus` decides whether a resort is open for the season on a day:
 
-- **From its lift feed, where it has one (74 resorts):** lifts turning means open; every lift marked closed for the season, or no lifts for 7 days from March on after opening, means closed; no opening logged this season means not yet.
-- **Otherwise, from the planned days here.**
+- **From its lift feed, where it has one (130 resorts):** lifts turning means open; every lift marked closed for the season, or no lifts for 7 days from March on (September in the south) after opening, or its published closing day, means closed; no opening logged this season means not yet.
+- **Otherwise, from the planned days here.** A resort that says it isn't open yet and gives no day has `waiting`, the date of that notice: it counts as not open for 10 days, and each run looks again.
 
 Days outside the season are rated "Closed" in "Should I go?". The pass card, trip planner and Thursday email leave a resort out when it's closed on every day they cover.

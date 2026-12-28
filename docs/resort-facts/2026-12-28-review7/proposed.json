@@ -1,0 +1,944 @@
+{
+ "made": "2026-12-28",
+ "hours": [
+  {
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.snowtrails.com/go-skiing/hours-and-lift-rates",
+   "note": "Weekends and peak days 9 to 9: through Jan 3, Jan 15 to 18 and Feb 12 to 15. Opened Dec 27; tickets must be booked online.",
+   "slug": "snow-trails",
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-15",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "17:30"
+   },
+   "season": null,
+   "source": "https://www.kujyuski.co.jp/media-contents/165",
+   "note": "New Year hours from its notice of Dec 26. Weekends and holidays run to 20:00 in January and February; lifts stop 10 minutes before closing.",
+   "slug": "kuju-forest-park-snow-resort",
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "08:30",
+      "close": "17:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-01-04",
+     "to": "2027-02-28",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": {
+      "open": "08:30",
+      "close": "20:00"
+     }
+    }
+   ]
+  },
+  {
+   "weekday": {
+    "open": "08:30",
+    "close": "15:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-05"
+   },
+   "source": "https://www.hunter.co.jp/winter/gelande/",
+   "note": "Dec 28 to Jan 3 from its notice: No.1 Quad 8:00-16:00, Hunter Quad 8:30-15:45, gondola 9:00-15:45. Season from the ticket page.",
+   "slug": "hunter-mountain-shiobara",
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://yamaboku.co.jp/price/",
+   "note": "Weekdays from 9:00, weekends and holidays from 8:30. The No. 2 pair lift does not run on weekdays.",
+   "slug": "yamaboku-wild-snow-park",
+   "periods": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-22",
+     "to": "2027-03-22",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "source": "https://www.skigallix.com/calendrier",
+   "note": "From its 2026-27 calendar: daily Dec 26 to 31 and Mar 1 to 7, Thursday to Sunday otherwise, weekends in April if snow allows. Closed Jan 1. Open to 21:00 on Jan 9, Jan 23, Feb 13 and Feb 27 only.",
+   "except": [
+    "2027-01-01"
+   ],
+   "slug": "station-gallix",
+   "also": [
+    [
+     "2026-12-26",
+     "2026-12-31"
+    ],
+    [
+     "2027-03-01",
+     "2027-03-07"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-09",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-23",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "from": "2027-03-29",
+     "to": "2027-04-25",
+     "weekday": {
+      "open": "09:00",
+      "close": "15:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "weekday": {
+    "open": "09:00",
+    "close": "21:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "22:30"
+   },
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.bromontmontagne.com/horaire-detaille/",
+   "note": "Regular season Jan 8-Mar 14: Mon-Thu 9:00-21:30; Fri-Sat 8:30-22:30; Sun 8:30-21:30. Runs close; lifts close 15 min earlier. Jan 2 is a Nuit Blanche, to 1 AM.",
+   "byDay": {
+    "fri": {
+     "open": "08:30",
+     "close": "22:30"
+    },
+    "sun": {
+     "open": "08:30",
+     "close": "21:30"
+    }
+   },
+   "periods": [
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "08:30",
+      "close": "23:59"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:30",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "fri": {
+       "open": "08:30",
+       "close": "16:00"
+      }
+     },
+     "from": "2027-03-15",
+     "to": "2027-04-11",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": {
+      "open": "08:30",
+      "close": "16:00"
+     }
+    }
+   ],
+   "slug": "bromont"
+  },
+  {
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.dynaland.co.jp/charge/",
+   "note": "Weekends, holidays and Dec 29 to Jan 3 from 6:00 (Jan 1 from 7:00), Dec 19 to Mar 14 only; 8:00 after that. Lifts pause 16:30 to 18:00 for grooming before night skiing.",
+   "periods": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "06:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "07:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "06:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "weekday": {
+      "open": "06:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "weekday": {
+      "open": "06:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "weekday": {
+      "open": "06:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-19",
+     "to": "2027-03-14",
+     "weekday": {
+      "open": "08:00",
+      "close": "16:30"
+     },
+     "weekend": {
+      "open": "06:00",
+      "close": "16:30"
+     }
+    }
+   ],
+   "slug": "dynaland"
+  },
+  {
+   "slug": "kelly-canyon",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://kellycanyonresort.com/",
+   "note": "Holiday hours, Dec 18 to Jan 3, from its home page. Regular hours are not given there.",
+   "periods": [
+    {
+     "byDay": {
+      "sun": {
+       "open": "09:00",
+       "close": "16:00"
+      }
+     },
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "slug": "stoneham",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "21:30"
+   },
+   "season": null,
+   "source": "https://ski-stoneham.com/tarifs-et-horaires/",
+   "note": "From its day-by-day calendar, read to Jan 20.",
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
+  }
+ ],
+ "night": [
+  {
+   "schedule": [
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-03",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.kujyuski.co.jp/media-contents/165",
+   "note": "Weekends and holidays in January and February, to 20:00. Jan 1 to 3 are named in its New Year notice.",
+   "slug": "kuju-forest-park-snow-resort"
+  },
+  {
+   "slug": "station-gallix",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-09",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-23",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.skigallix.com/calendrier",
+   "note": "Its 2026-27 calendar marks four evenings, all Saturdays; every other open day ends at 15:30."
+  },
+  {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "18:00"
+    },
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "close": "19:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "days": [
+      "mon"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "19:30"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "tue"
+     ],
+     "close": "19:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-15",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/",
+   "note": "Night skiing 16:00-18:00, to 19:30 on Dec 26-Jan 3 and on weekends and holidays; mid-December to Mar 21.",
+   "slug": "furano-ski-resort"
+  },
+  {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-03-21"
+   },
+   "source": "https://norn.co.jp/winter/lift/",
+   "note": "Its hours table: closes 16:30 every day to Jan 7; Friday to Sunday to 22:00 from Jan 8 to Mar 21.",
+   "slug": "norn-minakami"
+  },
+  {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-18",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-12",
+     "to": "2027-03-20",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.alyeskaresort.com/night-skiing-riding/",
+   "note": "From search results of its own pages: Thursday to Saturday to 8 PM, every day in the holiday break (to Jan 3) and Mar 12 to 20, plus Jan 17 and Feb 14. No night skiing on New Year's Eve: the mountain closes at 5 PM.",
+   "slug": "alyeska-resort",
+   "except": [
+    "2026-12-31"
+   ]
+  },
+  {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-07"
+   },
+   "source": "https://iwatekogen.jp/",
+   "note": "Night slope E4, 17:00-21:00 every day in season. Its notice of Dec 28 says night skiing starts once the slope is safe, with no date; check it again.",
+   "slug": "iwate-kogen-snow-park",
+   "except": [
+    "2026-12-28",
+    "2026-12-29"
+   ]
+  },
+  {
+   "slug": "kelly-canyon",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://kellycanyonresort.com/",
+   "note": "Monday to Saturday to 9 PM in the holiday hours, Dec 18 to Jan 3."
+  },
+  {
+   "slug": "chestnut-mountain",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.chestnutmtn.com/hours-of-operation/",
+   "note": "Its colored calendar: 9 AM to 10 PM through Jan 2, 9 to 8 on Jan 3. The rest of the season is on the same calendar."
+  },
+  {
+   "slug": "hokkaido-pippu",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.town.pippu.hokkaido.jp/ski/top.html",
+   "note": "16:00 to 20:30 until the end of February; Dec 31 stops at 16:00. The page does not name the year or its first night."
+  },
+  {
+   "slug": "schweitzer",
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.schweitzer.com/things-to-do/activities/twilight-skiing",
+   "note": "Twilight skiing 3 to 7 PM on Fridays, Saturdays and select holidays; its page names Jan 17."
+  }
+ ],
+ "seasons": [
+  {
+   "slug": "kuzuryu",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://kuzuryu-skiland.com/%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%e5%bb%b6%e6%9c%9f%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+   "note": "Notice of Dec 28: the Dec 30 opening is put off for lack of snow, no new day."
+  },
+  {
+   "slug": "hakusan-seymour",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.sam-hakusan.com/staff_blog/ichirino/2026/043923/",
+   "note": "Notice of Dec 28: opens Dec 29 at 9:00."
+  },
+  {
+   "slug": "hachimantai-resort-shimokura",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.hachimantai.co.jp/information/42347/",
+   "note": "Notice of Dec 28: Shimokura opens Dec 29."
+  }
+ ],
+ "noNight": [],
+ "unknown": []
+}

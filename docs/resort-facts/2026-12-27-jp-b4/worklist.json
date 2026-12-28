@@ -1,0 +1,595 @@
+{
+    "made": "2026-12-27",
+    "resorts": [
+        {
+            "slug": "fujimi-kogen",
+            "name": "Fujimi Kogen",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://fujimikogen-ski.jp/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checkNight": false,
+            "current": {
+                "hours": null,
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "sat"
+                            ],
+                            "close": "20:20"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2027-01-09",
+                        "to": "2027-02-20"
+                    },
+                    "source": "https://fujimikogen-ski.jp/",
+                    "note": "Saturdays only, 18:00 to 20:20, 1/9 to 2/20. Snowboards allowed at night only.",
+                    "checked": "2026-12-26"
+                },
+                "season": {
+                    "opens": "2026-12-28",
+                    "closes": null,
+                    "source": "https://fujimikogen-ski.jp/",
+                    "note": "Planned opening 12/28 (Mon), moved twice already from 12/19 and 12/26 by weather. Not yet open.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "aizu-kogen-nango",
+            "name": "Aizu Kogen Nango",
+            "where": "Fukushima",
+            "country": "JP",
+            "website": "https://www.nango-ski.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "banshu-tokura",
+            "name": "Banshu Tokura",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://banshu-tokura.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "cupid-valley",
+            "name": "Cupid Valley",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://yukidaruma-kogen.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "daikura",
+            "name": "Daikura",
+            "where": "Fukushima",
+            "country": "JP",
+            "website": "https://daikura.net/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "geto-kogen",
+            "name": "Geto Kogen",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://www.getokogen.com/winter",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hakusan-ichirino-onsen",
+            "name": "Hakusan Ichirino Onsen",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://sam-hakusan.com/sam-snow/ichirino/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hyounosen-kokusai",
+            "name": "Hyounosen Kokusai",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://www.hyounosen.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "iox-arosa",
+            "name": "IOX-AROSA",
+            "where": "Toyama",
+            "country": "JP",
+            "website": "https://www.iox-arosa.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "jiigatake",
+            "name": "Jiigatake",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://www.jiigatake.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-23",
+                    "closes": null,
+                    "source": "https://jiigatake.com/news/26-27-open/",
+                    "note": "Opening notice dated for 12/23 (Wed). Partial skiing as of 12/26. No closing day.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "kanazawa-municipal-iozan",
+            "name": "Kanazawa Municipal Iozan",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://www.kanazawa-sports.jp/sisetu/ski/ski.htm",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kitashiga-komaruyama",
+            "name": "Kitashiga Komaruyama",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://www.komaruyama.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kusatsu-onsen",
+            "name": "Kusatsu Onsen",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://www.kusatsu-kokusai.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mikawa-onsen",
+            "name": "Mikawa Onsen",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.town.aga.niigata.jp/kanko_rekishi/mikawa_onsenski/index.html",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "minenohara-kogen-snow-resort",
+            "name": "Minenohara Kogen Snow Resort",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://minenoharakogen.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-26",
+                    "closes": null,
+                    "source": "https://minenoharakogen.com/",
+                    "note": "Season opened 12/26 ('opened today'). Open Saturdays, Sundays and holidays only, closed on weekdays; calendar images not readable. No closing day.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "mineyama-kogen-resort-white-peak",
+            "name": "Mineyama Kogen Resort White Peak",
+            "where": "Hyogo",
+            "country": "JP",
+            "website": "https://mineyama-kogen-resort.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "muica-snow-resort",
+            "name": "Muica Snow Resort",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.muikamachi.com/ski/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "ohdai",
+            "name": "Ohdai",
+            "where": "Akita",
+            "country": "JP",
+            "website": "https://ohdai.omagari-sc.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "okutone-snow-park",
+            "name": "Okutone Snow Park",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://okutone.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": false,
+            "current": {
+                "hours": null,
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "23:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": "2027-03-13"
+                    },
+                    "source": "https://okutone.jp/",
+                    "note": "16:00 start. Page says weekdays 21:00 and Fri, Sat and days before holidays 23:00. Sunday not recorded (page is unclear). Day before a holiday not modelled.",
+                    "checked": "2026-12-26"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "ombara-kogen",
+            "name": "Ombara Kogen",
+            "where": "Okayama",
+            "country": "JP",
+            "website": "https://www.ombara-kogen.com/ski/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "santa-present-park",
+            "name": "Santa Present Park",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.asahikawasantapresentpark.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-23",
+                    "closes": null,
+                    "source": "https://www.asahikawasantapresentpark.com/",
+                    "note": "Opens 12-23 at 15:00 (center lift first). Closing day not stated.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "shiga-kogen",
+            "name": "Shiga Kogen",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://www.princehotels.co.jp/ski/shiga/winter/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "spring-valley-sendai-izumi",
+            "name": "Spring Valley Sendai Izumi",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://www.springvalley.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": false,
+            "current": {
+                "hours": null,
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "sun",
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "23:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2026-12-24",
+                        "to": "2027-03-06"
+                    },
+                    "source": "https://www.springvalley.co.jp/",
+                    "note": "Closing times differ on some days; all-night sessions on 1/16, 2/20 and 3/6 run to 5am. Friday and Saturday 23:00 as the page states.",
+                    "checked": "2026-12-26"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "suhara",
+            "name": "Suhara",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.suhara-ski.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "tazawako",
+            "name": "Tazawako",
+            "where": "Akita",
+            "country": "JP",
+            "website": "https://www.tazawako-ski.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "ushidake-onsen",
+            "name": "Ushidake Onsen",
+            "where": "Toyama",
+            "country": "JP",
+            "website": "https://ushidake.com/ski/index.php",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yamagata-akakura-onsen",
+            "name": "Yamagata Akakura Onsen",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://mogami-portal.net/?play=%E3%82%B9%E3%82%AD%E3%83%BC",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yuzawa-park",
+            "name": "Yuzawa Park",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.park-resort.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "zao-onsen",
+            "name": "Zao Onsen",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://www.zao-ski.or.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        }
+    ]
+}

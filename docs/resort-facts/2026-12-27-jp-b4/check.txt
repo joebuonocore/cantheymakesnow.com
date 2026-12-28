@@ -1,0 +1,49 @@
+new      hours    fujimi-kogen  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "09:00", "close": "16:30"}, "season": null, "source": "https://fujimikogen-ski.jp/guide/gen
+new      hours    aizu-kogen-nango  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.nango-ski.com/lift/", "note": "No. 5 pair lift starts a
+new      hours    banshu-tokura  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": null, "source": "https://banshu-tokura.com/price/", "note": "Open weekends, holidays
+new      hours    cupid-valley  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-28"}, "source": "https://www.yukidaruma-kogen.
+new      hours    daikura  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://daikura.net/skislope/", "note": "Some lifts run 9:00 to 15:
+new      hours    geto-kogen  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-05", "to": "2027-05-05"}, "source": "https://www.getokogen.com/win
+new      hours    hakusan-ichirino-onsen  {"weekday": null, "weekend": null, "season": null, "source": "https://www.sam-hakusan.com/information/p43903/", "note": "Opening day only; no regular timetable 
+new      hours    hyounosen-kokusai  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.hyounosen.jp/charge/", "note": "Stated as business hour
+new      hours    iox-arosa  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:00", "close": "16:30"}, "season": null, "source": "https://iox-arosa.jp/gelande", "note
+new      hours    jiigatake  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://jiigatake.com/gelande/", "note": "From the lift status tabl
+new      hours    kanazawa-municipal-iozan  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.kanazawa-sports.jp/use/search/546/", "note": "Business 
+new      hours    kitashiga-komaruyama  {"weekday": {"open": "08:00", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.komaruyama.jp/komaruyama/", "note": "From the daily lif
+new      hours    kusatsu-onsen  {"weekday": {"open": "08:45", "close": "16:20"}, "weekend": null, "season": null, "source": "https://www.932-onsen.com/winter/course/", "note": "From the lift s
+new      hours    minenohara-kogen-snow-resort  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://minenoharakogen.com/", "note": "From the resort's Instagram
+new      hours    mineyama-kogen-resort-white-peak  {"weekday": null, "weekend": null, "season": null, "source": "https://mineyama-kogen-resort.com/news/3093/", "note": "Opening day only. Ticket prices show 18:00
+new      hours    muica-snow-resort  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-24", "to": "2027-03-28"}, "source": "https://www.muikamachi.com/sk
+new      hours    ohdai  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-26", "to": "2027-03-07"}, "source": "https://ohdai.omagari-sc.com/
+new      hours    okutone-snow-park  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": {"open": "06:00", "close": "17:00"}, "season": {"from": "2026-12-12", "to": "2027-03-31"}, "source":
+new      hours    ombara-kogen  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-07"}, "source": "https://www.ombara-kogen.com/
+new      hours    santa-present-park  {"weekday": {"open": "09:00", "close": "21:00"}, "weekend": null, "season": null, "source": "https://www.asahikawasantapresentpark.com/cont1/8.html", "note": "L
+new      hours    shiga-kogen  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-05", "to": "2027-05-05"}, "source": "https://shigakogen-ski.or.jp/
+new      hours    spring-valley-sendai-izumi  {"weekday": {"open": "09:00", "close": "22:00"}, "weekend": null, "season": null, "source": "https://www.springvalley.co.jp/", "note": "From the 12/27 (Sunday) 
+new      hours    ushidake-onsen  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-26", "to": "2027-03-07"}, "source": "https://ushidake.com/ski/eigy
+new      hours    zao-onsen  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": null, "source": "https://zaomountainresort.com/chrage/", "note": "Upper lifts may cl
+new      night    cupid-valley  {"schedule": [], "extra": [{"from": "2027-01-02", "to": "2027-01-02", "days": ["sat"], "close": "20:00"}, {"from": "2027-01-16", "to": "2027-01-16", "days": ["s
+new      night    geto-kogen  {"schedule": [{"days": ["sat", "sun"], "close": "20:00"}], "extra": [{"from": "2026-12-26", "to": "2027-01-03", "days": ["mon", "tue", "wed", "thu", "fri", "sat
+new      night    iox-arosa  {"schedule": [{"days": ["fri", "sat", "sun"], "close": "21:00"}], "extra": [], "season": {"from": "2027-01-01", "to": "2027-02-28"}, "source": "https://iox-aros
+new      night    kusatsu-onsen  {"schedule": [{"days": ["sat"], "close": "20:00"}], "extra": [{"from": "2026-12-29", "to": "2027-01-03", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun
+new      night    ohdai  {"schedule": [], "extra": [{"from": "2027-01-02", "to": "2027-01-04", "days": ["sat", "sun", "mon"], "close": "21:00"}, {"from": "2027-01-08", "to": "2027-01-10
+new      night    shiga-kogen  {"schedule": [], "extra": [{"from": "2026-12-26", "to": "2027-01-02", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}], "season": n
+new      night    ushidake-onsen  {"schedule": [{"days": ["fri", "sat"], "close": "21:00"}], "extra": [{"from": "2027-01-10", "to": "2027-01-10", "days": ["sun"], "close": "21:00"}, {"from": "20
+new      night    zao-onsen  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}], "extra": [{"from": "2027-03-06", "to": "2027-03-07", "days": ["sat
+new      season   aizu-kogen-nango  {"opens": "2026-12-30", "closes": null, "source": "https://www.nango-ski.com/information/3802/", "note": "Target date, depends on snow.", "checked": "2026-12-27
+new      season   cupid-valley  {"opens": "2026-12-28", "closes": "2027-03-28", "source": "https://www.yukidaruma-kogen.com/winter/course.html", "note": "Opening from https://www.yukidaruma-ko
+new      season   daikura  {"opens": "2026-12-30", "closes": null, "source": "https://daikura.net/2026/12/27/2026-2027%e3%82%b7%e3%83%bc%e3%82%ba%e3%83%b3-%e3%82%aa%e3%83%bc%e3%83%97%e3%8
+new      season   geto-kogen  {"opens": null, "closes": "2027-05-05", "source": "https://www.getokogen.com/winter/02service/index.html", "note": "Planned.", "checked": "2026-12-27"}
+new      season   hakusan-ichirino-onsen  {"opens": "2026-12-28", "closes": null, "source": "https://www.sam-hakusan.com/information/p43903/", "note": null, "checked": "2026-12-27"}
+new      season   iox-arosa  {"opens": "2026-12-28", "closes": null, "source": "https://iox-arosa.jp/", "note": "Announced opening day.", "checked": "2026-12-27"}
+new      season   mineyama-kogen-resort-white-peak  {"opens": "2026-12-28", "closes": null, "source": "https://mineyama-kogen-resort.com/", "note": "South course only at first.", "checked": "2026-12-27"}
+new      season   muica-snow-resort  {"opens": "2026-12-28", "closes": "2027-03-28", "source": "https://www.muikamachi.com/ski/course.php", "note": "Closing day is planned. The 12/28 opening is fro
+new      season   ohdai  {"opens": "2026-12-26", "closes": "2027-03-07", "source": "https://ohdai.omagari-sc.com/annai.html", "note": "Planned.", "checked": "2026-12-27"}
+new      season   okutone-snow-park  {"opens": null, "closes": "2027-03-31", "source": "https://okutone.jp/", "note": "Planned. Opening postponed with no new date.", "checked": "2026-12-27"}
+new      season   ombara-kogen  {"opens": null, "closes": "2027-03-07", "source": "https://www.ombara-kogen.com/ski/post1492/", "note": "Planned. Not yet open for lack of snow.", "checked": "2
+new      season   shiga-kogen  {"opens": null, "closes": "2027-05-05", "source": "https://shigakogen-ski.or.jp/ticket/", "note": "Area-wide season end; individual ski areas close earlier.", "
+new      season   spring-valley-sendai-izumi  {"opens": null, "closes": "2027-04-04", "source": "https://www.springvalley.co.jp/winter/hours_fare/lift-fare", "note": "Planned.", "checked": "2026-12-27"}
+new      season   ushidake-onsen  {"opens": "2026-12-30", "closes": "2027-03-07", "source": "https://ushidake.com/ski/eigyou/", "note": "12/30 is a target from the postponement notice on https:/
+new      season   yamagata-akakura-onsen  {"opens": null, "closes": "2027-03-31", "source": "https://mogami-portal.net/event/%e5%b1%b1%e5%bd%a2%e7%9c%8c%e6%9c%80%e4%b8%8a%e7%94%ba%e8%b5%a4%e5%80%89%e6%b
+new      season   yuzawa-park  {"opens": "2026-12-28", "closes": "2027-03-31", "source": "https://www.park-resort.com/ski/", "note": "Closing day is from the event calendar. One lift only on 
+48 changes, 0 skipped, 23 unknown.

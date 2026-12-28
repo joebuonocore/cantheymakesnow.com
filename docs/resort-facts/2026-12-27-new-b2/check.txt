@@ -1,0 +1,30 @@
+new      hours    le-valinouet  {"weekday": {"open": "09:30", "close": "15:30"}, "weekend": {"open": "08:30", "close": "15:30"}, "season": null, "source": "https://valinouet.qc.ca/contact/", "
+new      hours    meadowlark-ski-lodge  {"weekday": {"open": "09:30", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-27", "to": "2027-04-04"}, "source": "https://visitmeadowlark.com/m
+new      hours    memuro  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-ar
+new      hours    miyagi-zao-shichikashuku  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "09:00", "close": "16:30"}, "season": null, "source": "https://zao-7kashuku.jp/ski/gerende_
+new      hours    mont-cascades  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://montcascades.ca/wp-content/uploads/2025/12/Calendrier-saiso
+new      hours    mont-castor  {"weekday": {"open": "09:00", "close": "15:30"}, "weekend": null, "season": null, "source": "https://www.montcastor.ca/", "note": "Regular week is Wed and Fri t
+new      hours    mont-farlagne  {"weekday": {"open": "10:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://republiknature.com/planifiez/", "note": "Wed, Fri and Sat o
+new      hours    mont-grand-fonds  {"weekday": {"open": "09:00", "close": "15:45"}, "weekend": null, "season": null, "source": "https://montgrandfonds.com/fr/ski-alpin", "note": "15:45 is the las
+new      hours    mont-habitant  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "22:00"}, "season": null, "source": "https://www.monthabitant.com/heures-
+new      hours    mont-lac-vert  {"weekday": {"open": "09:00", "close": "15:30"}, "weekend": null, "season": null, "source": "https://www.montlacvert.com/fr/horaire-tarifs-billets-hiver-2026-20
+new      hours    mont-orignal  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.montorignal.com/horaire/", "note": "Fri and Sat open to
+new      hours    mont-ripley  {"weekday": {"open": "15:00", "close": "21:00"}, "weekend": {"open": "09:00", "close": "17:00"}, "season": null, "source": "https://www.mtu.edu/mont-ripley/cont
+new      hours    mont-ste-marie  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://montstemarie.com/pages/hours", "note": "Vanier Express hour
+new      hours    mont-saint-mathieu  {"weekday": {"open": "09:00", "close": "15:30"}, "weekend": null, "season": null, "source": "https://montstmathieu.com/calendrier-de-la-saison-hivernale-2026-20
+new      hours    mount-sima  {"weekday": {"open": "11:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://mountsima.com/about-the-mountain/hours-of-operation/", "not
+new      night    lyndon-outing-club  {"schedule": [{"days": ["wed", "fri", "sat"], "close": "21:00"}], "extra": [], "season": null, "source": "https://www.skilyndon.com/?page_id=348", "note": "Cond
+new      night    mont-cascades  {"schedule": [{"days": ["tue", "wed", "thu", "fri", "sat"], "close": "21:00"}], "extra": [{"from": "2026-12-28", "to": "2026-12-28", "close": "21:00"}, {"from":
+new      night    mont-castor  {"schedule": [{"days": ["wed"], "close": "21:30"}], "extra": [], "season": {"from": "2027-01-13", "to": "2027-03-17"}, "source": "https://www.montcastor.ca/", "
+new      night    mont-habitant  {"schedule": [{"days": ["thu", "fri", "sat", "sun"], "close": "22:00"}], "extra": [{"from": "2026-12-25", "to": "2027-01-03", "close": "22:00"}], "season": null
+new      night    mont-lac-vert  {"schedule": [{"days": ["wed", "fri"], "close": "22:00"}], "extra": [], "season": null, "source": "https://www.montlacvert.com/fr/horaire-tarifs-billets-hiver-2
+new      night    mont-orignal  {"schedule": [{"days": ["fri", "sat"], "close": "21:00"}], "extra": [], "season": {"from": "2026-12-26", "to": "2027-03-13"}, "source": "https://www.montorignal
+new      night    mont-ripley  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri"], "close": "21:00"}, {"days": ["sat"], "close": "20:00"}], "extra": [{"from": "2027-03-06", "to": "202
+new      night    mount-pleasant-of-edinboro  {"schedule": [{"days": ["fri", "sat", "sun"], "close": "22:00"}], "extra": [], "season": null, "source": "https://www.skimountpleasant.com/pricing", "note": "Fr
+new      noNight  memuro
+new      season   meadowlark-ski-lodge  {"opens": "2026-12-27", "closes": "2027-04-04", "source": "https://visitmeadowlark.com/mountain", "note": "Calendar lists Meadowlark Opening Day and Closing Day
+new      season   memuro  {"opens": null, "closes": "2027-03-14", "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html", "note":
+new      season   mont-castor  {"opens": null, "closes": "2027-04-11", "source": "https://www.montcastor.ca/wp-content/uploads/2026/12/calendrier-scaled.jpg", "note": "Last open day on the op
+new      season   mont-orignal  {"opens": "2026-12-26", "closes": null, "source": "https://www.montorignal.com/horaire/", "note": "Postponed opening, now Saturday Dec 26.", "checked": "2026-12
+new      season   mont-saint-mathieu  {"opens": "2026-12-28", "closes": null, "source": "https://montstmathieu.com/", "note": "Home page says closed, opens Dec 28 at 9:00. The calendar had shown Dec
+29 changes, 0 skipped, 27 unknown.

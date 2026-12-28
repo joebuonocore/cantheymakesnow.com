@@ -1,0 +1,360 @@
+{
+ "made": "2026-12-28",
+ "hours": [
+  {
+   "slug": "ishizuchi",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-29",
+    "to": "2027-03-07"
+   },
+   "except": [
+    "2027-01-01"
+   ],
+   "source": "https://www.ishizuchi.com/winter/",
+   "note": "Ski area hours, every day of the season. Closed January 1. The ropeway up runs 8:40 to 17:00."
+  },
+  {
+   "slug": "purden-ski-village",
+   "weekday": {
+    "open": "10:00",
+    "close": "15:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2026-12-28"
+    ]
+   ],
+   "except": [
+    "2026-12-25",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-08"
+   ],
+   "source": "https://www.purden.com/skischedule.html",
+   "note": "Fridays, weekends and most school holidays; one line on the hours page says only some Fridays after New Year. Its holiday plan is closed Dec 29 to 31 and for the week of Jan 4, reopening that weekend. Baker Creek chair 11:00 to 14:00, weekends and some holidays."
+  },
+  {
+   "slug": "snow-cruise-onze",
+   "weekday": {
+    "open": "09:00",
+    "close": "23:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-28"
+   },
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "19:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://onze.jp/",
+   "note": "Open late every day; the quad runs to 22:45. Closes at 19:00 on Dec 31."
+  },
+  {
+   "slug": "massanutten-resort",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "byDay": {
+    "mon": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "fri": {
+     "open": "09:00",
+     "close": "21:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-15",
+     "to": "2027-01-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-12",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.massresort.com/snow-sports/hours-rates/",
+   "note": "From its 2026-27 slope calendar (a PDF on that page), which runs to Feb 28."
+  },
+  {
+   "slug": "togakushi",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-31"
+   },
+   "source": "https://www.togakusi.com/ski/course/",
+   "note": "Chusha slopes: weekends and holidays only."
+  },
+  {
+   "slug": "saku-ski-garden-parada",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://weathernews.jp/ski/spot/34852/",
+   "note": "Weekend hours also on holidays."
+  },
+  {
+   "slug": "attitash-mountain-resort",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "15:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "08:30",
+      "close": "15:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.attitash.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From a search result quoting its own hours page (the site refuses us). Later hours not seen."
+  },
+  {
+   "slug": "big-moose-mountain",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://skibigmoose.com/",
+   "note": "Vacation week schedule; later days not posted."
+  },
+  {
+   "slug": "norway-mountain",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.uptravel.com/outdoors-recreation/winter-activities-sports/downhill-skiing-snowboarding/downhill-ski-report/",
+   "note": "From the Upper Peninsula tourism ski report; later days not posted."
+  },
+  {
+   "slug": "big-powderhorn-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.uptravel.com/outdoors-recreation/winter-activities-sports/downhill-skiing-snowboarding/downhill-ski-report/",
+   "note": "Open daily, from the Upper Peninsula tourism ski report."
+  },
+  {
+   "slug": "swain",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://swain.com/trail-report/",
+   "note": "Opened Dec 28. Thursday to Sunday still to be announced."
+  }
+ ],
+ "night": [],
+ "seasons": [
+  {
+   "slug": "hachimantai-tayama",
+   "opens": null,
+   "closes": "2027-03-21",
+   "waiting": "2026-12-28",
+   "source": "https://weathernews.jp/ski/spot/33303/",
+   "note": "Listed as not open yet on Dec 28 (10 cm of snow), opening late December. The city page gives no opening day."
+  },
+  {
+   "slug": "hida-takayama",
+   "opens": "2026-12-29",
+   "closes": "2027-03-31",
+   "waiting": null,
+   "source": "https://weathernews.jp/ski/spot/35216/",
+   "note": "Opens Dec 29 with part of the slopes, in the resort's message there; the Gifu tourism page says the same."
+  },
+  {
+   "slug": "ishizuchi",
+   "opens": "2026-12-29",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.ishizuchi.com/winter/",
+   "note": "Beginner area first, from 9:00. Closed January 1."
+  },
+  {
+   "slug": "itoigawa-seaside-valley",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://seasidevalley.com/",
+   "note": "Notice of Dec 28: opening day set for Dec 29."
+  },
+  {
+   "slug": "togakushi",
+   "opens": "2026-12-12",
+   "closes": "2027-03-31",
+   "waiting": null,
+   "source": "https://www.togakusi.com/ski/course/",
+   "note": "Running part of its lifts on Dec 28."
+  },
+  {
+   "slug": "saku-ski-garden-parada",
+   "opens": "2026-12-27",
+   "closes": "2027-03-22",
+   "waiting": null,
+   "source": "https://weathernews.jp/ski/spot/34852/",
+   "note": "One lift at first."
+  },
+  {
+   "slug": "swain",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.swain.com/",
+   "note": "Opened Dec 28."
+  }
+ ],
+ "noNight": []
+}

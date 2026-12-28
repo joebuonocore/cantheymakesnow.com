@@ -1,0 +1,2799 @@
+{
+ "made": "2026-12-27",
+ "hours": [
+  {
+   "slug": "andes-tower-hills",
+   "weekday": {
+    "open": "12:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "18:00"
+   },
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "except": [
+    "2027-03-25"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "10:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "10:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "10:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-26",
+     "to": "2027-03-27",
+     "weekday": {
+      "open": "10:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    }
+   ],
+   "season": null,
+   "source": "https://www.andestowerhills.com/calendar",
+   "note": "From the season calendar picture: Thu and Fri from noon, Sat and Sun 10-6. Closing time on Thu and Fri is hard to read (8 or 9 PM). Mar 18 and 19 are tentative; Mar 27 is the tentative last day."
+  },
+  {
+   "slug": "harper-mountain",
+   "weekday": null,
+   "weekend": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://harpermountain.com/hours/",
+   "note": "Chair runs 10:00 to 16:00; T-bar and handle tow 9:30 to 16:30. Midweek hours from Jan 6 are not listed.",
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": {
+      "open": "09:30",
+      "close": "16:30"
+     }
+    }
+   ],
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-19",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ]
+  },
+  {
+   "slug": "lutsen-mountains",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.lutsen.com/mountain-info/hours-of-operation",
+   "note": "Main lifts 9-4 (gondola/Caribou 9:30-3:30). Daily to Apr 4; then Fri Apr 9 and weekends to May 2. Family Fest night skiing Ullr to 7pm on Dec 21, Jan 15, Feb 26, Mar 12, Apr 2.",
+   "periods": [
+    {
+     "from": "2027-04-09",
+     "to": "2027-04-09",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-04-05",
+     "to": "2027-05-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "sat",
+      "sun"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "massif-du-sud",
+   "weekday": {
+    "open": "08:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-04-04"
+   },
+   "source": "https://massifdusud.net/fr/calendrier-operation",
+   "note": "Lifts 8:30-15:30. From the calendar of operating days: Jan 2 to Apr 4. \"Touring seulement\" days have no lifts.",
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-02",
+     "2027-01-11"
+    ],
+    [
+     "2027-02-23",
+     "2027-02-24"
+    ],
+    [
+     "2027-03-02",
+     "2027-03-04"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "08:30",
+      "close": "15:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "mt-ashland",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.mtashland.com/operating-schedule/",
+   "note": "Weather dependent; twilight skiing to 9pm Thu, Fri and select Saturdays. Closed days from the color-coded operating calendar, which ends Apr 11.",
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2027-01-03"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-04-01",
+     "to": "2027-04-11",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "silver-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://silvermt.com/hours-of-operation/",
+   "note": "Chairlifts 9-3:30 Mon-Fri, 9-4 Sat-Sun; gondola 8:15 open. The operating calendar shows Apr 17 and 18 as the last two days.",
+   "except": [
+    "2027-04-12",
+    "2027-04-13",
+    "2027-04-14",
+    "2027-04-15",
+    "2027-04-16"
+   ]
+  },
+  {
+   "slug": "ski-apache",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skiapache.com/hours-rates/",
+   "note": "Open Thu to Mon in January and February, daily over the holidays. Days in March are not published. Weather dependent.",
+   "periods": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-02-28",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "shames-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://mymountaincoop.ca/operational-dates/",
+   "note": "From the resort's calendar of operating days. 10:00-16:30 to Feb 27; 09:30-16:00 Feb 28-Apr 4.",
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "except": [
+    "2027-01-01"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-02-28",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "powder-king",
+   "weekday": {
+    "open": "09:30",
+    "close": "15:30"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.powderking.com/mountain/hours",
+   "note": "From the resort's monthly calendar: daily to Jan 3, then Thu to Mon until Apr 4. Weekdays to 15:30 from Jan 7.",
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ]
+   ],
+   "except": [
+    "2027-01-04"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "slug": "pine-creek",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.pinecreekskiresort.com/",
+   "note": "From the season calendar on the home page. Ski school days (Mon and Wed on listed dates) run 10 AM to 3 PM and are open to the public. Days marked reserved are private.",
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-11",
+     "2027-01-11"
+    ],
+    [
+     "2027-01-13",
+     "2027-01-13"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-01-25",
+     "2027-01-25"
+    ],
+    [
+     "2027-01-27",
+     "2027-01-27"
+    ],
+    [
+     "2027-02-03",
+     "2027-02-03"
+    ],
+    [
+     "2027-02-10",
+     "2027-02-10"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-02-17",
+     "2027-02-17"
+    ],
+    [
+     "2027-03-01",
+     "2027-03-01"
+    ],
+    [
+     "2027-03-03",
+     "2027-03-03"
+    ],
+    [
+     "2027-03-15",
+     "2027-03-15"
+    ],
+    [
+     "2027-03-17",
+     "2027-03-17"
+    ]
+   ]
+  },
+  {
+   "slug": "snowriver-mountain-resort",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.snowriver.com/mountain-info/hours-of-operation",
+   "note": "Most lifts 9-4 (some 3:30/3:45). Black River Basin Fri-Mon only, Dec 18-Mar 31.",
+   "except": [
+    "2027-04-05",
+    "2027-04-06",
+    "2027-04-07",
+    "2027-04-08",
+    "2027-04-09"
+   ]
+  },
+  {
+   "slug": "arctic-valley",
+   "weekday": {
+    "open": "10:30",
+    "close": "15:30"
+   },
+   "weekend": {
+    "open": "10:30",
+    "close": "15:30"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-30",
+     "2027-01-01"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-02-26",
+     "2027-02-26"
+    ],
+    [
+     "2027-03-04",
+     "2027-03-05"
+    ],
+    [
+     "2027-03-11",
+     "2027-03-12"
+    ],
+    [
+     "2027-03-17",
+     "2027-03-19"
+    ],
+    [
+     "2027-03-25",
+     "2027-03-26"
+    ],
+    [
+     "2027-04-01",
+     "2027-04-02"
+    ],
+    [
+     "2027-04-08",
+     "2027-04-09"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-24",
+     "weekday": {
+      "open": "10:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-02-07",
+     "weekday": {
+      "open": "10:30",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "10:30",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-04",
+     "to": "2027-03-05",
+     "weekday": {
+      "open": "13:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-11",
+     "to": "2027-03-11",
+     "weekday": {
+      "open": "13:00",
+      "close": "19:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-12",
+     "to": "2027-03-12",
+     "weekday": {
+      "open": "10:30",
+      "close": "17:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-17",
+     "to": "2027-03-19",
+     "weekday": {
+      "open": "10:30",
+      "close": "17:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-25",
+     "to": "2027-03-26",
+     "weekday": {
+      "open": "13:00",
+      "close": "19:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-04-01",
+     "to": "2027-04-02",
+     "weekday": {
+      "open": "13:00",
+      "close": "19:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-04-08",
+     "to": "2027-04-09",
+     "weekday": {
+      "open": "13:00",
+      "close": "19:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-04-11",
+     "weekday": {
+      "open": "10:30",
+      "close": "17:30"
+     },
+     "weekend": null,
+     "days": [
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "season": null,
+   "source": "https://arcticvalley.org/winter/lift-rates-hours/",
+   "note": "Listed weekdays run the T-bar and Chair 1 only. Weekends 10:30-15:30 to Jan 18, closing later through the season. Tentative last day Apr 11."
+  },
+  {
+   "slug": "christie-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "22:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "22:00"
+   },
+   "byDay": {
+    "sun": {
+     "open": "10:00",
+     "close": "18:00"
+    }
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "10:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    }
+   ],
+   "season": null,
+   "source": "https://www.christiemountain.com/hours-of-operation",
+   "note": "Holiday week every day 10-10. Tentative closing Mar 21."
+  },
+  {
+   "slug": "cooper-spur-ski-area",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-01-08",
+     "to": "2027-02-26",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "fri": {
+       "open": "16:00",
+       "close": "20:00"
+      }
+     }
+    }
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://cooperspur.com/downhill-riding/",
+   "note": "Season Dec 26 to Mar 7. Friday nights 4-8 PM from Jan 8 to Feb 26, snow permitting."
+  },
+  {
+   "slug": "crabbe-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://www.crabbemountain.com/calendar/",
+   "note": "From the mountain's own calendar (\"Closed, regular season Mon/Tue\"). Thu to Sat also run into the evening."
+  },
+  {
+   "slug": "mccauley-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "days": [
+    "mon",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2027-01-01"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-19"
+    ]
+   ],
+   "season": null,
+   "source": "https://mccauleyny.com/rates.html",
+   "note": "The page says it opens 7 days in holiday weeks."
+  },
+  {
+   "slug": "leavenworth-winter-sports-club",
+   "weekday": {
+    "open": "15:30",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-19"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-19",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "season": null,
+   "source": "https://skileavenworth.com/hours",
+   "note": "Regular season hours are listed for Jan 4 to Feb 14. Every day through Jan 3 and Feb 15 to 19. Small hill with rope tows."
+  },
+  {
+   "slug": "little-ski-hill",
+   "weekday": {
+    "open": "12:00",
+    "close": "20:00"
+   },
+   "except": [
+    "2027-01-01"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "12:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://payettelakesskiclub.org/pages/little-ski-hill",
+   "note": "Open 7 days a week, noon to 8 PM. Closes at 5 PM on New Year's Eve."
+  },
+  {
+   "slug": "magic-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "periods": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-03-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://www.magicmtn.com/snow-report",
+   "note": "The snow report says lifts usually don't run Monday to Wednesday outside holidays. Limited terrain in late December. Powder days (6 inches or more) can add openings."
+  },
+  {
+   "slug": "marble-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:15"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "byDay": {
+    "fri": {
+     "open": "09:00",
+     "close": "16:15"
+    }
+   },
+   "days": [
+    "mon",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "season": null,
+   "source": "https://skimarble.com/hours-of-operation/",
+   "note": "10:00-16:15 Mon, Wed and Thu."
+  },
+  {
+   "slug": "mission-ridge-winter-park",
+   "weekday": {
+    "open": "09:30",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-04"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-16"
+    ],
+    [
+     "2027-03-29",
+     "2027-03-30"
+    ]
+   ],
+   "except": [
+    "2027-01-06"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-17",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-22",
+     "to": "2027-03-14",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "fri": {
+       "open": "09:30",
+       "close": "21:00"
+      }
+     }
+    },
+    {
+     "from": "2027-03-15",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "season": null,
+   "source": "https://missionridge.ca/hours-of-operation/",
+   "note": "From the resort's own calendar. Last day Apr 4."
+  },
+  {
+   "slug": "holimont",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "days": [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri"
+   ],
+   "except": [
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15"
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://holimont.com/resources/faq/",
+   "note": "Private club: day tickets are sold to the public Monday to Friday. Weekends and holidays are for members and their guests."
+  },
+  {
+   "slug": "hunt-hollow-ski-club",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri"
+   ],
+   "also": [
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-16"
+    ]
+   ],
+   "except": [
+    "2027-03-17",
+    "2027-03-24",
+    "2027-03-25"
+   ],
+   "periods": [
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-16",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://www.hunthollow.com/hours",
+   "note": "Private club: open to the public Wednesday to Friday. Saturdays and Sundays are for members only."
+  },
+  {
+   "slug": "mcintyre-ski-area",
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "byDay": {
+    "mon": {
+     "open": "10:00",
+     "close": "20:00"
+    },
+    "tue": {
+     "open": "10:00",
+     "close": "18:00"
+    },
+    "sun": {
+     "open": "09:00",
+     "close": "18:00"
+    }
+   },
+   "except": [
+    "2026-12-28",
+    "2027-03-22",
+    "2027-03-23",
+    "2027-03-24",
+    "2027-03-25",
+    "2027-03-29",
+    "2027-03-30",
+    "2027-03-31"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-27",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ],
+   "season": null,
+   "source": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+   "note": "From the season calendar. Mar 15 to 19 and Mar 26 to 28 are still to be decided."
+  },
+  {
+   "slug": "moose-mountain",
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-31",
+     "2026-12-31"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-03-11",
+     "2027-03-11"
+    ]
+   ],
+   "except": [
+    "2027-01-01"
+   ],
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://shredthemoose.com/moose-mountain-calendar/",
+   "note": "From the season calendar. Buses take skiers up: the first is at 10 AM, or 11 AM from mid February. The last one depends on daylight."
+  },
+  {
+   "slug": "mont-kanasuta",
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "byDay": {
+    "sun": {
+     "open": "09:00",
+     "close": "16:00"
+    },
+    "mon": {
+     "open": "10:00",
+     "close": "16:00"
+    }
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2026-12-31"
+    ],
+    [
+     "2027-01-04",
+     "2027-01-04"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-02-22",
+     "2027-02-22"
+    ],
+    [
+     "2027-03-01",
+     "2027-03-05"
+    ],
+    [
+     "2027-03-08",
+     "2027-03-08"
+    ],
+    [
+     "2027-03-15",
+     "2027-03-15"
+    ],
+    [
+     "2027-03-22",
+     "2027-03-22"
+    ]
+   ],
+   "except": [
+    "2027-01-01",
+    "2027-03-28"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-04",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-05",
+     "to": "2027-03-05",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-19",
+     "to": "2027-03-28",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-04-01",
+     "to": "2027-04-11",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "season": null,
+   "source": "https://kanasuta.com/calendrier/",
+   "note": "From the calendar picture. Last day Apr 11."
+  },
+  {
+   "slug": "mount-pakenham",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "byDay": {
+    "sun": {
+     "open": "09:00",
+     "close": "17:00"
+    },
+    "mon": {
+     "open": "09:00",
+     "close": "17:00"
+    }
+   },
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "season": null,
+   "source": "https://shop.mountpakenham.com/",
+   "note": "Regular season hours. Holiday Mondays 9 AM to 5 PM."
+  },
+  {
+   "slug": "mount-peter",
+   "weekday": {
+    "open": "10:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "20:00"
+   },
+   "byDay": {
+    "sun": {
+     "open": "08:30",
+     "close": "18:00"
+    },
+    "mon": {
+     "open": "08:30",
+     "close": "18:00"
+    }
+   },
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "season": null,
+   "source": "https://mtpeter.com/hours-directions/",
+   "note": "Fridays to 9 PM through February."
+  },
+  {
+   "slug": "pass-powderkeg",
+   "weekday": {
+    "open": "16:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "byDay": {
+    "fri": {
+     "open": "13:00",
+     "close": "20:00"
+    }
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-16"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "12:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-16",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-19",
+     "weekday": {
+      "open": "10:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    }
+   ],
+   "season": null,
+   "source": "https://www.passpowderkeg.com/home/calendar/",
+   "note": "From the hill's own calendar. Last day Mar 28."
+  },
+  {
+   "slug": "pine-mountain",
+   "periods": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-03-31",
+     "weekday": null,
+     "weekend": null,
+     "days": [
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://www.pinemountainresort.com/",
+   "note": "The home page says \"Ski Hill Closed Monday-Wednesday, Except on Holidays\". Hours are not on the page."
+  },
+  {
+   "slug": "sapphire-valley",
+   "weekday": {
+    "open": "09:00",
+    "close": "18:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "18:00"
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-01"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "season": null,
+   "source": "https://skisapphirevalley.com/hours-ski-sapphire-valley-nc.html",
+   "note": "From the resort's own calendar, which runs to Mar 7."
+  },
+  {
+   "slug": "smokey-mountain-ski-club",
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "http://skismokey.ca/general-information/operating-hours/",
+   "note": "Opens at 6 PM on Fridays and 11 AM on Saturdays and Sundays. Closing times are not on the page."
+  },
+  {
+   "slug": "ski-vallee-bleue",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "periods": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-02-28",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://www.valleebleue.com/horaire-ski-vallee-bleue/",
+   "note": "One chair only on Mondays and Thursdays."
+  },
+  {
+   "slug": "quechee-ski-hill",
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2026-12-31"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-18"
+    ],
+    [
+     "2027-02-22",
+     "2027-02-22"
+    ],
+    [
+     "2027-02-25",
+     "2027-02-25"
+    ]
+   ],
+   "except": [
+    "2027-03-12",
+    "2027-03-19"
+   ],
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://quecheeclub.com/skiquechee-hours-of-operation",
+   "note": "From the proposed 2026-27 ski calendar, which runs to Mar 21. An updated calendar is promised once an opening day is set. Hours are not on the page."
+  },
+  {
+   "slug": "saskadena-six",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-16",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-13",
+     "2027-02-21"
+    ]
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://www.saskadenasix.com/winter/lift-tickets-passes",
+   "note": "The page says \"our operating schedule is Wed-Sun, daily during holiday periods\"."
+  },
+  {
+   "slug": "skeetawk",
+   "weekday": {
+    "open": "10:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "10:30",
+    "close": "16:30"
+   },
+   "byDay": {
+    "mon": {
+     "open": "16:00",
+     "close": "20:00"
+    }
+   },
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-03-08",
+     "2027-03-14"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "10:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "10:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "10:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-03-14",
+     "weekday": {
+      "open": "10:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "season": null,
+   "source": "https://skeetawk.com/hours-events",
+   "note": "From the hill's own calendar. Friday nights run to 8 PM."
+  },
+  {
+   "slug": "veterans-memorial-recreation-area",
+   "weekday": {
+    "open": "17:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "12:00",
+    "close": "18:00"
+   },
+   "byDay": {
+    "sun": {
+     "open": "10:00",
+     "close": "16:00"
+    }
+   },
+   "days": [
+    "thu",
+    "sat",
+    "sun"
+   ],
+   "season": null,
+   "source": "https://www.skithevets.org/",
+   "note": "Small volunteer hill."
+  },
+  {
+   "slug": "whaleback",
+   "weekday": {
+    "open": "14:00",
+    "close": "19:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "byDay": {
+    "fri": {
+     "open": "13:00",
+     "close": "20:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-03-31",
+     "weekday": {
+      "open": "14:00",
+      "close": "19:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "fri": {
+       "open": "13:00",
+       "close": "20:00"
+      }
+     }
+    }
+   ],
+   "season": null,
+   "source": "https://www.whaleback.com/hours-location",
+   "note": "Winter hours as listed; holiday weeks are not listed."
+  },
+  {
+   "slug": "val-direne",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:00"
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://valdi.ski/en/rates-and-schedule/opening-calendar.html",
+   "note": "Lifts close at 3:15 PM from February and 3:30 PM from March. Planned season Dec 12 to Apr 18."
+  },
+  {
+   "slug": "pin-rouge",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "15:00"
+   },
+   "season": null,
+   "source": "https://www.pinrouge.com/skialpin",
+   "note": "From the calendar on the page, which runs to Apr 4. Jan 1 12:00 to 15:00.",
+   "periods": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "12:00",
+      "close": "15:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "15:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "15:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-19",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "09:00",
+      "close": "15:30"
+     },
+     "weekend": null,
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-11",
+     "2027-02-11"
+    ],
+    [
+     "2027-03-01",
+     "2027-03-14"
+    ]
+   ]
+  },
+  {
+   "slug": "hudson-bay-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-03-22",
+     "2027-03-23"
+    ]
+   ],
+   "except": [
+    "2027-04-14",
+    "2027-04-15",
+    "2027-04-16",
+    "2027-04-21",
+    "2027-04-22",
+    "2027-04-23"
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://www.hudsonbaymountain.com/calendar",
+   "note": "From the mountain's own calendar. After Apr 11 only bonus weekends. Mar 29 and 30 (school break) are not marked open."
+  },
+  {
+   "slug": "bruce-mound-winter-sports-area",
+   "weekday": {
+    "open": "16:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2026-12-31"
+    ]
+   ],
+   "except": [
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-03-05"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "season": null,
+   "source": "https://www.clarkcountywi.gov/hours-of-operation",
+   "note": "From the 2026-27 public hours calendar, which ends Mar 7."
+  },
+  {
+   "slug": "camden-snow-bowl",
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://camdensnowbowl.com/faq/",
+   "note": "The FAQ says the mountain isn't open on Mondays and Tuesdays; the ticket page lists holidays and vacation weeks separately, without dates. Opening times are not on the page."
+  },
+  {
+   "slug": "cazenovia-ski-club",
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "weekday": null,
+   "season": null,
+   "source": "https://skicaz.com/",
+   "note": "Private club: guests must come with a member. Open Saturdays and Sundays in the regular season."
+  },
+  {
+   "slug": "mt-baker",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "except": [
+    "2027-04-05",
+    "2027-04-06",
+    "2027-04-07",
+    "2027-04-08",
+    "2027-04-12",
+    "2027-04-13",
+    "2027-04-14",
+    "2027-04-15"
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://www.mtbaker.us/the-mountain/operations-hours/",
+   "note": "From the operations calendar, which gives Apr 18 as closing day. Lifts close between 2:45 and 3:30 PM."
+  },
+  {
+   "slug": "wachusett-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:30"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "21:30"
+   },
+   "season": null,
+   "source": "https://www.wachusett.com/the-mountain/your-visit/hours/",
+   "note": "Weekends, holidays, school-break weeks open 8am. Close 8pm early season, 9:30pm from late Dec to Mar 13, 7pm from Mar 14. Closed Dec 28 for rain, back at noon Dec 29 (snow report).",
+   "except": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "slug": "granite-gorge-mountain-park",
+   "weekend": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "except": [
+    "2026-12-28"
+   ],
+   "weekday": null,
+   "season": null,
+   "source": "https://granitegorge.com/",
+   "note": "Weekend day hours from the ticket page. Weekday hours are not clear: the summit ticket runs 3 to 8 PM. Limited terrain, no chairlift yet."
+  },
+  {
+   "slug": "lakeridge-resort",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:30"
+   },
+   "except": [
+    "2027-01-04"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "10:00",
+      "close": "21:30"
+     },
+     "weekend": null
+    }
+   ],
+   "weekend": null,
+   "season": null,
+   "source": "https://ski-lakeridge.com/skiing-snowboarding/hours-ticket-prices/",
+   "note": "Dates after Jan 30 are not posted yet."
+  }
+ ],
+ "night": [],
+ "noNight": [],
+ "seasons": [
+  {
+   "slug": "dartmouth-skiway",
+   "opens": "2027-01-02",
+   "closes": null,
+   "waiting": null,
+   "source": "https://dartmouthskiway.com/",
+   "note": "Opening day is Saturday, Jan 2."
+  },
+  {
+   "slug": "massif-du-sud",
+   "opens": "2027-01-02",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://massifdusud.net/fr/calendrier-operation",
+   "note": "Opening planned Jan 2; the calendar runs to Apr 4."
+  },
+  {
+   "slug": "mt-ashland",
+   "opens": "2026-12-28",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.mtashland.com/mountain-report/",
+   "note": "Opening day is Monday, Dec 28, with limited terrain; the operating calendar ends Apr 11."
+  },
+  {
+   "slug": "blue-mountain-resort",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skibluemt.com/",
+   "note": "Opens Monday, Dec 28 (10 AM to 9 PM)."
+  },
+  {
+   "slug": "bear-creek-mountain-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.bcmountainresort.com/activities/ski-snowboarding/ski-conditions/",
+   "note": "Snowmaking is under way; no opening date yet."
+  },
+  {
+   "slug": "bristol-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.bristolmountain.com/conditions/",
+   "note": "Not open: all lifts closed on Dec 27, waiting for colder weather to make snow."
+  },
+  {
+   "slug": "bousquet-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://bousquetmountain.com/hours-location/",
+   "note": "Opening date to be announced."
+  },
+  {
+   "slug": "hunt-hollow-ski-club",
+   "opens": "2027-01-02",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.hunthollow.com/hours",
+   "note": "Opens Saturday, Jan 2 for members; the first public day is Wednesday, Jan 6."
+  },
+  {
+   "slug": "mount-peter",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://mtpeter.com/snow-report/",
+   "note": "Still making snow; an opening date is to come."
+  },
+  {
+   "slug": "mont-belu",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.montbelu.com/horaire-tarifs",
+   "note": "Closed on Dec 27; the season schedule is still to be published."
+  },
+  {
+   "slug": "mount-dufour",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.mountdufour.com/index.php/the-mountain/hours-of-operation",
+   "note": "Preparing for the season; closed every day on the hours page."
+  },
+  {
+   "slug": "quechee-ski-hill",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://quecheeclub.com/skiquechee-hours-of-operation",
+   "note": "The Dec 26 opening was postponed; a new date is to come."
+  },
+  {
+   "slug": "veterans-memorial-recreation-area",
+   "opens": "2027-01-02",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skithevets.org/",
+   "note": "Expects to open Jan 2."
+  },
+  {
+   "slug": "val-direne",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://valdi.ski/en/",
+   "note": "Opening postponed for lack of snow; a new date is to come."
+  },
+  {
+   "slug": "snow-ridge",
+   "opens": "2027-01-01",
+   "closes": null,
+   "waiting": null,
+   "source": "https://snowridge.com/",
+   "note": "Aiming for a Jan 1 opening day."
+  },
+  {
+   "slug": "tussey-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://tusseymountain.com/",
+   "note": "Closed, with opening day news to come."
+  },
+  {
+   "slug": "willard-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.willardmountain.com/",
+   "note": "No lifts or trails open; only the shops are open Dec 26 to Jan 1."
+  },
+  {
+   "slug": "hockley-valley-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://hockley.com/ski-snowboarding/",
+   "note": "Opening date to be decided; the warm weather has limited snowmaking."
+  },
+  {
+   "slug": "nashoba-valley",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://skinashoba.com/hours/",
+   "note": "Making snow; an opening day is to be announced."
+  },
+  {
+   "slug": "ski-butternut",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://skibutternut.com/",
+   "note": "Opening day is still to be announced; all lifts closed."
+  },
+  {
+   "slug": "ski-big-bear-at-masthope",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.ski-bigbear.com/",
+   "note": "Too warm to open; ticket sales are suspended Dec 26 to Jan 3 and plans are checked daily."
+  },
+  {
+   "slug": "ski-wentworth",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skiwentworth.ca/hours-of-operation",
+   "note": "Getting ready for winter; an opening date is to be announced."
+  },
+  {
+   "slug": "ski-ben-eoin",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://skibeneoin.com/",
+   "note": "Still on preseason hours; no opening day given."
+  },
+  {
+   "slug": "bruce-mound-winter-sports-area",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.clarkcountywi.gov/brucemound",
+   "note": "Only the tubing hill may open for now; no skiing yet and no date for it."
+  },
+  {
+   "slug": "camden-snow-bowl",
+   "opens": "2027-01-09",
+   "closes": null,
+   "waiting": null,
+   "source": "https://camdensnowbowl.com/",
+   "note": "Target opening day is Jan 9."
+  },
+  {
+   "slug": "cazenovia-ski-club",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://skicaz.com/conditions-report/",
+   "note": "Waiting for snow, as of Dec 26."
+  },
+  {
+   "slug": "catamount-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://catamountski.com/the-resort/catamount-resort/hours-of-operation",
+   "note": "Not open yet; an opening date is to come."
+  },
+  {
+   "slug": "mohawk-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.mohawkmtn.com/",
+   "note": "Not open yet; an opening day is to be announced."
+  },
+  {
+   "slug": "mountain-creek",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://mountaincreek.com/skiing-riding/mountain-report/snow-overview/",
+   "note": "Still making snow; no opening day given as of Dec 25."
+  },
+  {
+   "slug": "mt-holiday",
+   "opens": "2026-12-30",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.mt-holiday.com/ski-snowboarding",
+   "note": "Tentative opening day is Wednesday, Dec 30."
+  },
+  {
+   "slug": "le-valinouet",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://valinouet.qc.ca/",
+   "note": "Slopes closed, waiting for natural snow; no opening day given."
+  },
+  {
+   "slug": "buffalo-ski-club",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.buffaloskicenter.com/trail-conditions/",
+   "note": "All lifts closed on Dec 26 while snow is being made; no opening day given."
+  },
+  {
+   "slug": "great-bear-ski-valley",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.greatbearpark.com/",
+   "note": "Opening day is Monday, Dec 28."
+  },
+  {
+   "slug": "mt-pisgah",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://saranaclakeny.gov/mt-pisgah/",
+   "note": "Season opening still to be decided."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "badger-pass",
+   "reason": "\"open daily\" when running, but no word on whether it has opened (natural snow only)"
+  },
+  {
+   "slug": "mount-pleasant-of-edinboro",
+   "reason": "hours are listed for every day, but no word on whether it has opened"
+  },
+  {
+   "slug": "summit-lake",
+   "reason": "opened Dec 26; the days it runs are not on the site"
+  },
+  {
+   "slug": "big-moose-mountain",
+   "reason": "open daily to Jan 3; the contact page lists Monday to Friday as closed but the Saturday hours there (10 to 1) look like office hours"
+  },
+  {
+   "slug": "bromley-mountain",
+   "reason": "open, lift hours 8:30 to 4, days not stated"
+  },
+  {
+   "slug": "centre-vorlage",
+   "reason": "open daily to Jan 2, later days not posted"
+  },
+  {
+   "slug": "cherry-peak",
+   "reason": "the hours page says closed, the ski report shows two lifts open; days not stated"
+  },
+  {
+   "slug": "echo-mountain",
+   "reason": "the website we have, echomntn.com, is now a parked domain"
+  },
+  {
+   "slug": "frost-fire-park",
+   "reason": "open Dec 28 to Jan 3; the days after that are not stated"
+  },
+  {
+   "slug": "labrador-mountain",
+   "reason": "the website we have, labradormtn.com, no longer exists"
+  },
+  {
+   "slug": "loch-lomond",
+   "reason": "the site returned an error (502)"
+  },
+  {
+   "slug": "misery-mountain",
+   "reason": "no opening day or days; the rates page mentions only Saturday and Sunday half days"
+  },
+  {
+   "slug": "mont-bechervaise",
+   "reason": "the hours page still describes the 2024-25 season"
+  },
+  {
+   "slug": "mount-baldy-ski-area",
+   "reason": "open daily to Jan 3; the regular days are not posted (Fridays seem to start late)"
+  },
+  {
+   "slug": "mount-jamieson",
+   "reason": "\"the season is coming soon\", with holiday hours that may be last year's"
+  },
+  {
+   "slug": "mt-eyak",
+   "reason": "the site has no text we can read"
+  },
+  {
+   "slug": "mt-hood-meadows",
+   "reason": "the conditions pages have no text we can read"
+  },
+  {
+   "slug": "norway-mountain",
+   "reason": "the website we have, norwaymountain.com, is now a Norwegian loan site"
+  },
+  {
+   "slug": "pomerelle-mountain-resort",
+   "reason": "the site returned an empty page"
+  },
+  {
+   "slug": "skaneateles-ski-club",
+   "reason": "volunteer club; no hours on the site"
+  },
+  {
+   "slug": "taos-ski-valley",
+   "reason": "hours and days are not on the pages we could read"
+  },
+  {
+   "slug": "treetops",
+   "reason": "open or not is unclear, and no lift hours"
+  },
+  {
+   "slug": "willamette-pass",
+   "reason": "open, 9 to 4, days not stated"
+  },
+  {
+   "slug": "wisp-resort",
+   "reason": "opened Dec 27, 9 to 9; next week's schedule not posted yet"
+  },
+  {
+   "slug": "afton-alps",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "alyeska-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "apex-mountain-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "beaver-creek",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "beaver-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "belleayre-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "breckenridge",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "brundage-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "crested-butte",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "giants-ridge",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "gore-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "heavenly",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "hidden-valley",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "hidden-valley-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "hunter-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "jack-frost",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "keystone",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "liberty-mountain-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "mont-rigaud",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "mount-snow",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "mt-bohemia",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "mt-holly",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "mt-hood-skibowl",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "northstar-california",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "okemo-mountain-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "park-city-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "pats-peak",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "pine-knob",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "red-river",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "roundtop-mountain-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "seven-springs",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "ski-martock",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "snow-creek",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "snow-king-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "stevens-pass",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "stowe-mountain-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "tenney-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "trollhaugen",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "vail",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "whiteface-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "whitetail-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "wilmot-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "alpine-valley",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "asessippi-ski-area",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "attitash-mountain-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "big-boulder",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "blue-knob",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "boston-mills",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "brandywine",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "crotched-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "gunstock-mountain-resort",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "jiminy-peak",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "kirkwood",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "laurel-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "mad-river-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "magic-mountain-idaho",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "meany-lodge",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "mount-sunapee",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "mt-brighton",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "northeast-slopes",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "paoli-peaks",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "peekn-peak",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "schuss-mountain-at-shanty-creek",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "ski-sawmill",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "west-mountain",
+   "reason": "the site refused the page; not read"
+  },
+  {
+   "slug": "wildcat-mountain",
+   "reason": "the site refused the page; not read"
+  }
+ ]
+}

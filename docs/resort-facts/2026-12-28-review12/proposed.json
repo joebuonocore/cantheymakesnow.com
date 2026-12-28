@@ -1,0 +1,479 @@
+{
+ "made": "2026-12-28",
+ "hours": [
+  {
+   "slug": "titus-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "byDay": {
+    "fri": {
+     "open": "10:00",
+     "close": "21:00"
+    },
+    "sat": {
+     "open": "09:00",
+     "close": "21:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sat": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sun": {
+       "open": "09:00",
+       "close": "18:00"
+      }
+     }
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sat": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sun": {
+       "open": "09:00",
+       "close": "18:00"
+      }
+     }
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-20",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sat": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sun": {
+       "open": "09:00",
+       "close": "18:00"
+      }
+     }
+    }
+   ],
+   "source": "https://www.titusmountain.com/hours-of-operation",
+   "note": "From the table on its own hours page. Holiday weeks: Dec 24 to Jan 2, Jan 16 to 18, Feb 13 to 20."
+  },
+  {
+   "slug": "frost-fire-park",
+   "weekday": null,
+   "weekend": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "season": {
+    "from": null,
+    "to": "2027-03-14"
+   },
+   "byDay": {
+    "fri": {
+     "open": "12:00",
+     "close": "16:00"
+    }
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://frostfirepark.org/trail-map-and-ski-days",
+   "note": "Fridays 12 to 4, weekends 10 to 4, from its list of ski days. It's also open on Mondays Jan 18 and Feb 15, with no times given. Friday, Feb 19 is Ladies Day (ladies only). Mar 13 and 14 depend on the weather."
+  },
+  {
+   "slug": "wilmot-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.wilmotmountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From a search result quoting its 26/27 hours page. Opens at 9 AM Dec 26 to Jan 1, Jan 18 and Feb 15."
+  },
+  {
+   "slug": "soldier-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "byDay": {
+    "fri": {
+     "open": "09:00",
+     "close": "16:00"
+    }
+   },
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-04-03"
+   },
+   "also": [
+    [
+     "2026-12-27",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "source": "https://soldiermountain.com/hours/",
+   "note": "From search results quoting its own hours page (the site refuses us): Thu 10 to 4, Fri to Sun 9 to 4; daily Dec 26 to Jan 3; Thu to Sun from Jan 7 to Mar 20, and Monday, Feb 15; projected close Apr 3."
+  },
+  {
+   "slug": "kiroro-resort",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-05"
+   },
+   "periods": [
+    {
+     "from": "2027-02-13",
+     "to": "2027-04-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-04-12",
+     "to": "2027-05-05",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "15:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.kiroro.co.jp/operating_hours/",
+   "note": "Main lifts. To 16:00 from Feb 13; 8:30 to 15:00 from Apr 12. The Center Express runs to 19:00 until Mar 31 (night skiing)."
+  },
+  {
+   "slug": "ski-santa-fe",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-04-04"
+   },
+   "source": "https://skisantafe.com/hours/daily",
+   "note": "9 to 4 to Mar 14, 9:30 to 4:30 from Mar 15.",
+   "periods": [
+    {
+     "from": "2027-03-15",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "slug": "silverstar-mountain-resort",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skisilverstar.com/the-mountain/hours-of-operation/",
+   "note": "From a search result quoting its own hours page: 9 to 4 to Jan 31, 8:30 to 3:30 from Feb 1 to closing.",
+   "periods": [
+    {
+     "from": "2027-02-01",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "08:30",
+      "close": "15:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "slug": "liberty-mountain-resort",
+   "weekday": {
+    "open": "09:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://www.libertymountainresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From a search result quoting its own hours page (the site refuses us). Mon to Wed 9 to 8, Thu 9 to 9, Fri 9 to 10, Sat 8 to 10, Sun 8 to 8. Opening day not announced yet. Presidents' Day opens at 8; the closing time was cut off, so its usual Monday 8 PM.",
+   "byDay": {
+    "thu": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "fri": {
+     "open": "09:00",
+     "close": "22:00"
+    },
+    "sun": {
+     "open": "08:00",
+     "close": "20:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "08:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "weekday": {
+      "open": "08:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "08:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "08:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    }
+   ]
+  }
+ ],
+ "night": [
+  {
+   "slug": "hidaka-kokusai",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "18:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://weathernews.jp/ski/spot/32201/",
+   "note": "From 16:00. None on Sundays and Mondays. Two winters ago it started a week after opening day."
+  },
+  {
+   "slug": "mount-seymour",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "source": "https://mtseymour.ca/the-mountain/todays-conditions-hours",
+   "note": "\"We're open till 9.30pm every night\" (conditions page, Dec 27). Its pass pages say weekend evenings run from 4:30 PM to close, but weekends may end at 4 PM early and late in the season."
+  }
+ ],
+ "noNight": [],
+ "seasons": [
+  {
+   "slug": "frost-fire-park",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://frostfirepark.org/trail-map-and-ski-days",
+   "note": "Tentative last day of the season."
+  },
+  {
+   "slug": "alpine-valley",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skicentral.com/alpinevalley-skireport.html",
+   "note": "Listed as opening soon on Dec 27, and its own page in a search result says not open. The resort site refuses us."
+  }
+ ],
+ "unknown": []
+}

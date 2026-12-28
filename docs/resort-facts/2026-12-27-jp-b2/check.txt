@@ -1,0 +1,51 @@
+new      hours    charmant-hiuchi-snow-resort  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://charmant-hiuchi.jp/gelande/", "note": "No. 2 pair runs to 1
+new      hours    manba  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.manba-ski.jp/price/", "note": "Lift 1 hours; upper lift
+new      hours    meiho-snow-resort  {"weekday": {"open": "08:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.meihoski.co.jp/winter/gelande/", "note": "No. 1 quad; o
+new      hours    appi-kogen  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-12", "to": "2027-05-05"}, "source": "https://www.appi.co.jp/snow-m
+new      hours    chausuyama-kogen  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.chausuyama.jp/hours/2014030311122628.html", "note": "Sk
+new      hours    grandeco  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://grandecoresort.co.jp/snow/course/", "note": "Standard on-se
+new      hours    iizuna-resort  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://iizunaresort.com/reservation/", "note": "Daytime hours; ope
+new      hours    jam-fukui-katsuyama-mountain-resort  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:00", "close": "16:30"}, "season": {"from": "2026-12-19", "to": "2027-04-04"}, "source":
+new      hours    katashina-kogen  {"weekday": {"open": "08:30", "close": "16:15"}, "weekend": {"open": "08:00", "close": "16:15"}, "season": {"from": "2026-12-26", "to": "2027-03-28"}, "source":
+new      hours    kawaba  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:00", "close": "16:00"}, "season": null, "source": "https://www.kawaba.co.jp/lift-prices
+new      hours    kotobiki-forest-park  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://ski.kotobiki.co.jp/time-price/", "note": "No. 1 lift. No. 3
+new      hours    miyagi-zao-shiroishi  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.nposki.com/lift/", "note": "Family and quad lifts; No. 
+new      hours    mount-racey  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-05", "to": "2027-03-28"}, "source": "https://yubari-resort.co.jp/p
+new      hours    namari-onsen  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.city.hanamaki.iwate.jp/ski/lift.html", "note": null, "c
+new      hours    ninox-snow-park  {"weekday": {"open": "09:00", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.ninox.co.jp/sales/", "note": "Planned hours; No. 1 quad
+new      hours    ookuradake-kogen  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-20", "to": "2027-03-21"}, "source": "https://komatsu-ccf.com/data_
+new      hours    sahoro-resort  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-01", "to": "2027-04-04"}, "source": "https://sahoro-resort.com/win
+new      hours    sapporo-moiwa-snow-square  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-20", "to": "2027-03-14"}, "source": "https://sapporo-moiwa.jp/skia
+new      hours    snow-wave-park-shiratori-kogen  {"weekday": {"open": "08:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://siratori-k.jp/swp/gelande", "note": "Gelande page says 8:00
+new      hours    tangram-ski-circus  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-19", "to": "2027-03-28"}, "source": "https://www.tangram.jp/ski/sk
+new      hours    wassamu-higashiyama  {"weekday": {"open": "10:00", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-26", "to": "2027-03-21"}, "source": "https://www.town.wassamu.hokk
+new      hours    yomase-onsen  {"weekday": {"open": "08:15", "close": "16:20"}, "weekend": null, "season": {"from": "2026-12-28", "to": "2027-03-22"}, "source": "https://x-jam.jp/liftpass/", 
+new      hours    yonezawa-snow-world  {"weekday": {"open": "08:30", "close": "16:45"}, "weekend": null, "season": null, "source": "https://www.yonezawa-ski.co.jp/price.html", "note": null, "checked"
+new      night    appi-kogen  {"schedule": [{"days": ["sat", "sun"], "close": "19:30"}], "extra": [{"from": "2026-12-24", "to": "2026-12-30", "close": "19:30"}, {"from": "2027-01-01", "to": 
+new      night    ninox-snow-park  {"schedule": [{"days": ["fri", "sat"], "close": "22:00"}, {"days": ["sun"], "close": "21:00"}], "extra": [{"from": "2026-12-29", "to": "2026-12-30", "days": ["t
+new      night    ookuradake-kogen  {"schedule": [{"days": ["tue", "wed", "thu", "fri", "sat"], "close": "21:00"}], "extra": [{"from": "2027-01-03", "to": "2027-01-03", "days": ["sun"], "close": "
+new      night    sahoro-resort  {"schedule": [{"days": ["sat", "sun"], "close": "18:00"}], "extra": [{"from": "2027-01-01", "to": "2027-01-01", "days": ["fri"], "close": "18:00"}, {"from": "20
+new      night    sapporo-moiwa-snow-square  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}], "extra": [], "season": {"from": "2026-12-20", "to": "2027-03-14"},
+new      night    wassamu-higashiyama  {"schedule": [{"days": ["tue", "wed", "thu", "fri", "sat"], "close": "20:00"}], "extra": [{"from": "2027-01-11", "to": "2027-01-11", "days": ["mon"], "close": "
+new      noNight  kawaba
+new      noNight  kotobiki-forest-park
+new      noNight  yomase-onsen
+new      noNight  yonezawa-snow-world
+changed  season   manba  {"opens": "2026-12-27", "closes": "2027-03-07", "source": "https://www.manba-ski.jp/price/", "note": "Planned closing day, may change with snow.", "checked": "2
+new      season   appi-kogen  {"opens": "2026-12-12", "closes": "2027-05-05", "source": "https://www.appi.co.jp/snow-mountain-resort/course/", "note": "May 5 is the latest possible end.", "c
+new      season   gala-yuzawa  {"opens": "2026-12-27", "closes": "2027-05-05", "source": "https://gala.co.jp/winter/hours-pricing/", "note": "Slopes opened Dec 27 (notice on https://gala.co.j
+new      season   grandeco  {"opens": "2026-12-01", "closes": "2027-04-11", "source": "https://grandecoresort.co.jp/snow/ticket/", "note": "Opening day from the home page notice (12/1 open
+new      season   iizuna-resort  {"opens": null, "closes": "2027-03-22", "source": "https://iizunaresort.com/reservation/", "note": "Planned. Dec 24 opening postponed, no new date.", "checked":
+changed  season   jam-fukui-katsuyama-mountain-resort  {"opens": "2026-12-19", "closes": "2027-04-04", "source": "https://jamresort.jp/activity-white/lift-ticket/", "note": "Planned.", "checked": "2026-12-27"}
+changed  season   katashina-kogen  {"opens": "2026-12-26", "closes": "2027-03-28", "source": "https://katashinakogen.co.jp/facility/", "note": "Closing day from the facility page, which still lis
+new      season   kawaba  {"opens": "2026-12-05", "closes": null, "source": "https://www.kawaba.co.jp/topics/9853/", "note": "From a search result. Paused from Dec 7, set to resume Dec 2
+new      season   ninox-snow-park  {"opens": null, "closes": "2027-03-22", "source": "https://www.ninox.co.jp/sales/", "note": "Planned. Opening postponed to Dec 29 or later.", "checked": "2026-1
+new      season   ookuradake-kogen  {"opens": "2026-12-20", "closes": "2027-03-21", "source": "https://komatsu-ccf.com/data_file/2026111311555319b0file01.pdf", "note": "Planned period; no opening 
+new      season   sahoro-resort  {"opens": "2026-12-01", "closes": "2027-04-04", "source": "https://sahoro-resort.com/winter/ski", "note": "Stated open period.", "checked": "2026-12-27"}
+new      season   sapporo-moiwa-snow-square  {"opens": "2026-12-20", "closes": "2027-03-14", "source": "https://sapporo-moiwa.jp/skiareainformation", "note": "May change with snow.", "checked": "2026-12-27
+new      season   snow-wave-park-shiratori-kogen  {"opens": "2026-11-28", "closes": null, "source": "https://siratori-k.jp/swp/info/2026-27%e3%82%b7%e3%83%bc%e3%82%ba%e3%83%b3/", "note": "Season start headline.
+new      season   tangram-ski-circus  {"opens": null, "closes": "2027-03-28", "source": "https://www.tangram.jp/ski/ski/ticket.php", "note": "Dec 19 opening was postponed for snow; actual first day 
+changed  season   wassamu-higashiyama  {"opens": "2026-12-26", "closes": "2027-03-21", "source": "https://www.town.wassamu.hokkaido.jp/school-board/files/2026/11/dd5e02e2b188e72a1518ff3503676408.pdf"
+new      season   yomase-onsen  {"opens": "2026-12-28", "closes": "2027-03-22", "source": "https://x-jam.jp/liftpass/", "note": "Opening day from https://x-jam.jp/%e2%98%85%e3%82%b9%e3%82%ad%e
+new      season   yonezawa-snow-world  {"opens": null, "closes": "2027-03-22", "source": "https://www.yonezawa-ski.co.jp/price.html", "note": "Planned. Dec 19 opening postponed, no new date.", "check
+50 changes, 0 skipped, 19 unknown.

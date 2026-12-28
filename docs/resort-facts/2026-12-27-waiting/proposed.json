@@ -1,0 +1,657 @@
+{
+ "made": "2026-12-27",
+ "hours": [],
+ "night": [],
+ "noNight": [],
+ "seasons": [
+  {
+   "slug": "adatara-kogen",
+   "opens": "2026-12-24",
+   "closes": null,
+   "waiting": null,
+   "source": "http://www.adatara-resort.com/ski/news/",
+   "note": "Opened Dec 24. One lift and part of the slopes at first."
+  },
+  {
+   "slug": "matsudai-family",
+   "opens": "2026-12-27",
+   "closes": null,
+   "waiting": null,
+   "source": "https://ski.matsudai.jp/%e3%83%97%e3%83%ac%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+   "note": "Early opening from Dec 27 with one lift; still running Dec 28."
+  },
+  {
+   "slug": "whitepia-takasu",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://whitepia.jp/post-1685/",
+   "note": "Opened Dec 5, moved from Nov 28 by heavy snow and a power cut."
+  },
+  {
+   "slug": "iwappara",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://iwa-ppara.com/gelandecond/20261228/",
+   "note": "Opens Dec 28 on the middle of the mountain only. No night skiing for now."
+  },
+  {
+   "slug": "hyperbowl-tohachi",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.tohachi.jp/",
+   "note": "Opens Dec 28."
+  },
+  {
+   "slug": "chikusa-kogen",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.chikusakogen.com/condition/",
+   "note": "Opens Dec 28 at 9:00 with the No. 3 lift."
+  },
+  {
+   "slug": "fu-s-snow-area",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.fujino-yagai-sports.jp/archives/news/19625",
+   "note": "Opened Dec 28 with two of three lifts, moved from Dec 26."
+  },
+  {
+   "slug": "fujimi-kogen",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://fujimikogen-ski.jp/",
+   "note": "Opens Dec 28 with the No. 2 lift only. The sledding area opened Dec 26."
+  },
+  {
+   "slug": "hachimantai-resort-panorama",
+   "opens": "2026-12-27",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.hachimantai.co.jp/information/42347/",
+   "note": "Opened Dec 27 with one lift."
+  },
+  {
+   "slug": "hida-nagareha",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://hida-nagareha.com/news/open26-27/",
+   "note": "Early opening Dec 28 with one lift; the summit slopes are planned from Dec 29."
+  },
+  {
+   "slug": "kuzuryu",
+   "opens": "2026-12-30",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.kuzuryu-skiland.com/",
+   "note": "Planned, moved from Dec 26."
+  },
+  {
+   "slug": "ushidake-onsen",
+   "opens": "2026-12-30",
+   "closes": null,
+   "waiting": null,
+   "source": "https://ushidake.com/ski/index.php",
+   "note": "Dec 30 is only a target; the resort says it may slip and will confirm the day."
+  },
+  {
+   "slug": "zao-sarukura",
+   "opens": "2026-12-27",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.zao-sarukura.co.jp/",
+   "note": "Opened Dec 27 with the No. 1 lift."
+  },
+  {
+   "slug": "akakura-kanko",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "source": "https://akr-ski.com/news/post1394/",
+   "note": "Opening-weekend prices ran Dec 26 and 27; the Dec 19 opening was postponed."
+  },
+  {
+   "slug": "hidden-valley",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.hiddenvalleyski.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opened Dec 26, then paused Dec 28 to Jan 1. Jan 2 depends on weather."
+  },
+  {
+   "slug": "snow-trails",
+   "opens": "2026-12-27",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.snowtrails.com/snow-report",
+   "note": "Opened Dec 27 with limited lifts and terrain; tickets must be booked online."
+  },
+  {
+   "slug": "thrill-hills",
+   "opens": "2026-12-27",
+   "closes": null,
+   "waiting": null,
+   "source": "https://skithrillhills.com/",
+   "note": "Opened Dec 27 at noon with 2 of 7 runs."
+  },
+  {
+   "slug": "loup-loup-ski-bowl",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://skitheloup.org/",
+   "note": "Opens Dec 28."
+  },
+  {
+   "slug": "aizu-kogen-takahata",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.takahata-ski.net/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "hagurosan",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://qkamura.or.jp/haguro/ski/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "hakkai-sanroku",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://hakkai36.com/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "iizuna-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://iizunaresort.com/news/1358/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "inawashiro-snow-paradise",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.inawashiro-ski.com/information/117/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "minami-furano",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "banshu-tokura",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://banshu-tokura.com/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "ninox-snow-park",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.ninox.co.jp/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "ogna-hotaka",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://k-hotaka.jp/ogna/news/3124/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "okutone-snow-park",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://okutone.jp/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "ombara-kogen",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.ombara-kogen.com/ski/post2324/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "oze-hinoemata-onsen",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.oze-info.jp/ozh_shop/ski/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "taiheizan-opas",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "http://www.theboon.net/opas/index.html",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "tengamori",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://tengamori.com/ski/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "unazuki-snow-park",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.unazuki-snowpark.com/2026/12/24/%e5%96%b6%e6%a5%ad%e9%96%8b%e5%a7%8b%e6%97%a5%e3%81%ae%e5%bb%b6%e6%9c%9f%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "yamagata-akakura-onsen",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://mogami-portal.net/event/%e5%b1%b1%e5%bd%a2%e7%9c%8c%e6%9c%80%e4%b8%8a%e7%94%ba%e8%b5%a4%e5%80%89%e6%b8%a9%e6%b3%89%e3%82%b9%e3%82%ad%e3%83%bc%e5%a0%b4%e3%80%80%e5%96%b6%e6%a5%ad%e4%b8%ad%ef%bc%81/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "yashima",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://ski.city.yurihonjo.lg.jp/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "yonezawa-snow-world",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "http://blog.yonezawa-ski.co.jp/?eid=1472",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "imajyo-365",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://imajyo365.jp/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "miyagi-zao-shichikashuku",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://zao-7kashuku.jp/ski/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "naspa-ski-garden",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.naspa.co.jp/ski/news/news/entry-1162.html",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "onikoube",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.onikoube.com/snow/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "hachimantai-resort-shimokura",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.hachimantai.co.jp/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "mont-castor",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.montcastor.ca/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "snow-creek",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "spring-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://springmountainadventures.com/when-will-the-slopes-open/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "glen-eden",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://gleneden.on.ca/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "murray-ridge-ski-area",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.murrayridge.com/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "mt-lemmon-ski-valley",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skithelemmon.com/are-we-skiing-yet",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "badger-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "http://www.nwwintersportsman.com/BadgerMt/index2.htm",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "fairview-ski-hill",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skifairview.com/hours",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "poley-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.poleymountain.com/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "roundtop-mountain-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "liberty-mountain-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.libertymountainresort.com/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "whitetail-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skiwhitetail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "budoh-snow-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://niigata-kankou.or.jp/ski/detail_12257.html",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "holiday-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://skiholidaymtn.com/hours-of-operation/",
+   "note": "Not open yet, no opening day given."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "budoh-snow-resort",
+   "reason": "Its own site (https://snow.budoh-resorts.jp/) says nothing about opening. The prefecture's tourism page we use as its source (https://niigata-kankou.or.jp/ski/detail_12257.html, updated Dec 28) still shows the Dec 19 opening postponed and the slopes not open, but it isn't the resort's own page."
+  },
+  {
+   "slug": "hakkaisan",
+   "reason": "The resort's own page refused the fetch, so it was left alone. The prefecture's tourism site carries a notice, linked to the resort's page, that it opened Dec 27 (https://niigata-kankou.or.jp/snow/news/detail_139.html). That matches the Dec 27 we already have, so nothing needs to change."
+  },
+  {
+   "slug": "holiday-mountain",
+   "reason": "The site refused the fetch (error 406), so it was left alone. A search result of its home page says \"Not Open\", but with no date."
+  }
+ ],
+ "openNow": [
+  {
+   "slug": "tangram-ski-circus",
+   "source": "https://www.tangram.jp/ski/news/detail.php?CN=451902&date=20261227"
+  },
+  {
+   "slug": "matsunoyama-onsen",
+   "source": "https://www.matsunoyama-ski.com/"
+  },
+  {
+   "slug": "akakura-onsen",
+   "source": "https://akakura-ski.com/gelande/"
+  },
+  {
+   "slug": "elm-creek-park-reserve",
+   "source": "https://www.threeriversparks.org/page/elm-creek-winter-recreation-area-hours-and-rates"
+  }
+ ],
+ "waiting": [
+  {
+   "slug": "aizu-kogen-takahata",
+   "asOf": "2026-12-28",
+   "source": "https://www.takahata-ski.net/"
+  },
+  {
+   "slug": "hagurosan",
+   "asOf": "2026-12-28",
+   "source": "https://qkamura.or.jp/haguro/ski/"
+  },
+  {
+   "slug": "hakkai-sanroku",
+   "asOf": "2026-12-28",
+   "source": "https://hakkai36.com/"
+  },
+  {
+   "slug": "iizuna-resort",
+   "asOf": "2026-12-28",
+   "source": "https://iizunaresort.com/news/1358/"
+  },
+  {
+   "slug": "inawashiro-snow-paradise",
+   "asOf": "2026-12-28",
+   "source": "https://www.inawashiro-ski.com/information/117/"
+  },
+  {
+   "slug": "minami-furano",
+   "asOf": "2026-12-28",
+   "source": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/"
+  },
+  {
+   "slug": "banshu-tokura",
+   "asOf": "2026-12-28",
+   "source": "https://banshu-tokura.com/"
+  },
+  {
+   "slug": "ninox-snow-park",
+   "asOf": "2026-12-28",
+   "source": "https://www.ninox.co.jp/"
+  },
+  {
+   "slug": "ogna-hotaka",
+   "asOf": "2026-12-28",
+   "source": "https://k-hotaka.jp/ogna/news/3124/"
+  },
+  {
+   "slug": "okutone-snow-park",
+   "asOf": "2026-12-28",
+   "source": "https://okutone.jp/"
+  },
+  {
+   "slug": "ombara-kogen",
+   "asOf": "2026-12-28",
+   "source": "https://www.ombara-kogen.com/ski/post2324/"
+  },
+  {
+   "slug": "oze-hinoemata-onsen",
+   "asOf": "2026-12-28",
+   "source": "https://www.oze-info.jp/ozh_shop/ski/"
+  },
+  {
+   "slug": "taiheizan-opas",
+   "asOf": "2026-12-28",
+   "source": "http://www.theboon.net/opas/index.html"
+  },
+  {
+   "slug": "tengamori",
+   "asOf": "2026-12-28",
+   "source": "https://tengamori.com/ski/"
+  },
+  {
+   "slug": "unazuki-snow-park",
+   "asOf": "2026-12-28",
+   "source": "https://www.unazuki-snowpark.com/2026/12/24/%e5%96%b6%e6%a5%ad%e9%96%8b%e5%a7%8b%e6%97%a5%e3%81%ae%e5%bb%b6%e6%9c%9f%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/"
+  },
+  {
+   "slug": "yamagata-akakura-onsen",
+   "asOf": "2026-12-28",
+   "source": "https://mogami-portal.net/event/%e5%b1%b1%e5%bd%a2%e7%9c%8c%e6%9c%80%e4%b8%8a%e7%94%ba%e8%b5%a4%e5%80%89%e6%b8%a9%e6%b3%89%e3%82%b9%e3%82%ad%e3%83%bc%e5%a0%b4%e3%80%80%e5%96%b6%e6%a5%ad%e4%b8%ad%ef%bc%81/"
+  },
+  {
+   "slug": "yashima",
+   "asOf": "2026-12-28",
+   "source": "https://ski.city.yurihonjo.lg.jp/"
+  },
+  {
+   "slug": "yonezawa-snow-world",
+   "asOf": "2026-12-28",
+   "source": "http://blog.yonezawa-ski.co.jp/?eid=1472"
+  },
+  {
+   "slug": "imajyo-365",
+   "asOf": "2026-12-28",
+   "source": "https://imajyo365.jp/"
+  },
+  {
+   "slug": "miyagi-zao-shichikashuku",
+   "asOf": "2026-12-28",
+   "source": "https://zao-7kashuku.jp/ski/"
+  },
+  {
+   "slug": "naspa-ski-garden",
+   "asOf": "2026-12-28",
+   "source": "https://www.naspa.co.jp/ski/news/news/entry-1162.html"
+  },
+  {
+   "slug": "onikoube",
+   "asOf": "2026-12-28",
+   "source": "https://www.onikoube.com/snow/"
+  },
+  {
+   "slug": "hachimantai-resort-shimokura",
+   "asOf": "2026-12-28",
+   "source": "https://www.hachimantai.co.jp/"
+  },
+  {
+   "slug": "mont-castor",
+   "asOf": "2026-12-27",
+   "source": "https://www.montcastor.ca/"
+  },
+  {
+   "slug": "snow-creek",
+   "asOf": "2026-12-27",
+   "source": "https://www.skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+  },
+  {
+   "slug": "spring-mountain",
+   "asOf": "2026-12-27",
+   "source": "https://springmountainadventures.com/when-will-the-slopes-open/"
+  },
+  {
+   "slug": "glen-eden",
+   "asOf": "2026-12-27",
+   "source": "https://gleneden.on.ca/"
+  },
+  {
+   "slug": "murray-ridge-ski-area",
+   "asOf": "2026-12-27",
+   "source": "https://www.murrayridge.com/"
+  },
+  {
+   "slug": "mt-lemmon-ski-valley",
+   "asOf": "2026-12-27",
+   "source": "https://www.skithelemmon.com/are-we-skiing-yet"
+  },
+  {
+   "slug": "badger-mountain",
+   "asOf": "2026-12-27",
+   "source": "http://www.nwwintersportsman.com/BadgerMt/index2.htm"
+  },
+  {
+   "slug": "fairview-ski-hill",
+   "asOf": "2026-12-27",
+   "source": "https://www.skifairview.com/hours"
+  },
+  {
+   "slug": "poley-mountain",
+   "asOf": "2026-12-27",
+   "source": "https://www.poleymountain.com/"
+  },
+  {
+   "slug": "roundtop-mountain-resort",
+   "asOf": "2026-12-27",
+   "source": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+  },
+  {
+   "slug": "liberty-mountain-resort",
+   "asOf": "2026-12-27",
+   "source": "https://www.libertymountainresort.com/"
+  },
+  {
+   "slug": "whitetail-resort",
+   "asOf": "2026-12-27",
+   "source": "https://www.skiwhitetail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+  }
+ ]
+}

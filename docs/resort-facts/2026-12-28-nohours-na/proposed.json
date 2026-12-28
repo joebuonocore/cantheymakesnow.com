@@ -1,0 +1,2146 @@
+{
+ "made": "2026-12-28",
+ "hours": [
+  {
+   "slug": "alpine-valley",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "13:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.alpinevalleyohio.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From a search result quoting its own 2026-27 hours page (the site refuses us). Only these holidays are published so far; not open yet."
+  },
+  {
+   "slug": "asessippi-ski-area",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "season": null,
+   "byDay": {
+    "fri": {
+     "open": "09:30",
+     "close": "19:00"
+    },
+    "sat": {
+     "open": "09:30",
+     "close": "19:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:30",
+      "close": "19:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-29",
+     "to": "2027-01-29",
+     "weekday": {
+      "open": "09:30",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-12",
+     "weekday": {
+      "open": "09:30",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-12",
+     "to": "2027-03-12",
+     "weekday": {
+      "open": "09:30",
+      "close": "22:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://asessippi.com/bears-den/",
+   "note": "From a search result quoting its own page, which is undated (the site refuses us): Sunday to Thursday 9:30 to 4:30, Friday and Saturday to 7. This holiday week 9:30 to 7 every day, from SkiCentral on Dec 27. Three late Fridays to 10 PM, from its night skiing page."
+  },
+  {
+   "slug": "blue-mountain-resort",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "weekday": {
+      "open": "10:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skibluemt.com/",
+   "note": "Opening day only so far; pass holders from 9 AM. Night tickets run from 4 PM."
+  },
+  {
+   "slug": "bromley-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-19",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://bromley.com/hours-of-operation",
+   "note": "Peak periods from 8:30: Dec 26 to Jan 1 (its snow report says to Jan 3), Jan 16 to 18, Feb 13 to 19."
+  },
+  {
+   "slug": "burke-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skiburke.com/the-mountain/uphill",
+   "note": "Lift hours 9 to 4, also in its snow report of Dec 27."
+  },
+  {
+   "slug": "cherry-peak",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "10:00",
+      "close": "20:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "sun": {
+       "open": "10:00",
+       "close": "16:00"
+      }
+     }
+    }
+   ],
+   "source": "https://www.skicpr.com/hours-rates",
+   "note": "Holiday hours only: Monday to Saturday 10 to 8, Sunday 10 to 4. Hours after Jan 1 are not posted."
+  },
+  {
+   "slug": "crotched-mountain",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "except": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-20",
+     "to": "2026-12-23",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.crotchedmtn.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From a search result quoting its own hours page (the site refuses us): open to Dec 23, then paused for lack of snow. SkiCentral, Dec 27: closed, planning to reopen Wednesday, Dec 30."
+  },
+  {
+   "slug": "crystal-mountain-wa",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-21",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.crystalmountainresort.com/about/hours-of-operations",
+   "note": "From a search result quoting its own hours page (the site refuses us); SkiCentral agrees on Dec 27. Holiday hours from 8:30: Dec 21 to Jan 1, Jan 18 and Feb 15. The gondola and some lifts close at 3:30 or earlier."
+  },
+  {
+   "slug": "deer-valley",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "08:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.deervalley.com/about-us/faqs",
+   "note": "Lifts open early, at 8, from Dec 27 to Jan 2 (mountain report). Some lifts run to 4:15 or 4:30."
+  },
+  {
+   "slug": "echo-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "season": null,
+   "byDay": {
+    "mon": {
+     "open": "10:00",
+     "close": "16:00"
+    },
+    "tue": {
+     "open": "10:00",
+     "close": "16:00"
+    },
+    "sun": {
+     "open": "09:00",
+     "close": "16:00"
+    }
+   },
+   "source": "https://echomtn.com/hours",
+   "note": "2026-27 regular hours. Night skiing Wednesday to Saturday, 4:30 to 9 PM, usually starts in mid-January; no date yet."
+  },
+  {
+   "slug": "fairmont-hot-springs",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area",
+   "note": "Open 7 days a week. The carpet and platter are running; the chairs open soon."
+  },
+  {
+   "slug": "frost-fire-park",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.frostfirepark.org/ski-board",
+   "note": "Holiday week only; the days after Jan 3 are not posted."
+  },
+  {
+   "slug": "granby-ranch",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skicentral.com/solvista-skireport.html",
+   "note": "From SkiCentral, Dec 27, weekdays and weekends; its own site gives no daytime lift hours. Night skiing has its own line."
+  },
+  {
+   "slug": "jiminy-peak",
+   "weekday": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "22:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "08:30",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:30",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "08:30",
+      "close": "22:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.jiminypeak.com/the-mountain/mountain-information/know-before-you-go/",
+   "note": "Holiday hours from 8:30: Dec 25 to Jan 1, Jan 16 to 18, Feb 13 to 21."
+  },
+  {
+   "slug": "kirkwood",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skicentral.com/kirkwood-skireport.html",
+   "note": "From SkiCentral, Dec 27, weekdays and weekends; its own FAQ (in a search result) says lifts close at 4 daily. The resort site refuses us."
+  },
+  {
+   "slug": "loch-lomond",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.lochlomond.ca/hill-hours/",
+   "note": "From search results: its own hours page for the holidays (10 to 4 daily to Jan 3), and local news in December for the regular hours. Night skiing Thursday to Saturday, 6 to 9 PM, has no start date yet."
+  },
+  {
+   "slug": "loon-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:55"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "15:55"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "08:00",
+      "close": "15:55"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:00",
+      "close": "15:55"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "08:00",
+      "close": "15:55"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.loonmtn.com/hours",
+   "note": "Opening times from its hours page: 8 on weekends and holidays (Dec 28 to Jan 1, Jan 16 to 18, Feb 13 to 21). Closing times vary by lift, 3:30 to 3:55 on Dec 27."
+  },
+  {
+   "slug": "meany-lodge",
+   "weekday": null,
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-07"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-27",
+     "2027-01-01"
+    ]
+   ],
+   "source": "https://www.mountaineers.org/locations-lodges/meany-lodge",
+   "note": "Winter weekends, and the holiday week Dec 27 to Jan 1. Day visitors register ahead and ride in by snowcat from 8:10 AM; no lift times posted."
+  },
+  {
+   "slug": "misery-mountain",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "sat": {
+     "open": "10:00",
+     "close": "16:00"
+    },
+    "sun": {
+     "open": "12:00",
+     "close": "16:00"
+    }
+   },
+   "source": "https://mightypeace.com/places/misery-mountain-ski-area/",
+   "note": "From a search result quoting the regional tourism page: Saturday 10 to 4, Sunday noon to 4. Its own site posts no schedule and does not say whether it has opened."
+  },
+  {
+   "slug": "mohawk-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "21:30"
+   },
+   "season": null,
+   "byDay": {
+    "mon": {
+     "open": "12:00",
+     "close": "20:00"
+    },
+    "fri": {
+     "open": "10:00",
+     "close": "21:30"
+    },
+    "sun": {
+     "open": "08:30",
+     "close": "16:00"
+    }
+   },
+   "source": "https://www.mohawkmtn.com/hours-of-operation/",
+   "note": "In-season hours; not open yet. Holiday periods are listed without hours."
+  },
+  {
+   "slug": "mont-bechervaise",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "source": "https://maneige.ski/en/stations/centre-de-ski-mont-bechervaise/",
+   "note": "From the Quebec ski areas association: Friday to Sunday 9 to 3. All natural snow."
+  },
+  {
+   "slug": "mont-tremblant",
+   "weekday": {
+    "open": "08:30",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-04-18"
+   },
+   "periods": [
+    {
+     "from": "2027-01-23",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "08:30",
+      "close": "15:30"
+     },
+     "weekend": {
+      "open": "08:30",
+      "close": "15:45"
+     }
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-05",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-04-11",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.tremblant.ca/things-to-do/activities-products/panoramic-gondola",
+   "note": "From search results quoting its own mountain report and gondola page (the site refuses us). Expo Express closes at 3. Later closing from late January is the gondola's."
+  },
+  {
+   "slug": "montage-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.montagemountainresorts.com/dailyrates/",
+   "note": "From its 2026-27 tickets: full day 9 AM to 9 PM, night 4 to 9 PM. Not open yet."
+  },
+  {
+   "slug": "mount-baldy-ski-area",
+   "weekday": null,
+   "weekend": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "season": null,
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "fri": {
+     "open": "12:00",
+     "close": "21:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "11:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "10:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skimountbaldy.ca/contact",
+   "note": "Holiday hours to Jan 3 from its hours page. The usual days are from its ticket page: Friday noon to 9 PM, weekends 10 to 5, and a Thursday ticket with no hours. Below -18 C only the T-bar may run."
+  },
+  {
+   "slug": "mount-sunapee",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.mountsunapee.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From a search result quoting its own hours page (the site refuses us): 8 to 4 daily, Dec 26 to Jan 3. The usual week, 9 to 4 and weekends from 8, is from SkiCentral."
+  },
+  {
+   "slug": "mt-bachelor",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-05-31"
+   },
+   "source": "https://www.mtbachelor.com/the-mountain/lift-trail-report/",
+   "note": "Main lifts 9 to 4, others to 3:30 or 3. Open daily."
+  },
+  {
+   "slug": "mt-eyak",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "source": "https://www.mteyak.org/info",
+   "note": "December to April on weekends and holidays, and on most powder days. It posts openings on Facebook and WhatsApp; no lift times given."
+  },
+  {
+   "slug": "mt-hood-meadows",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "byDay": {
+    "mon": {
+     "open": "09:00",
+     "close": "16:00"
+    },
+    "tue": {
+     "open": "09:00",
+     "close": "16:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-04-05",
+     "to": "2027-04-24",
+     "weekday": {
+      "open": "09:00",
+      "close": "14:00"
+     },
+     "weekend": null,
+     "days": [
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.skihood.com/explore/Schedule",
+   "note": "One lift opens at 8:30 on peak days: Dec 26 to Jan 3, weekends to Mar 7, Jan 18 and Feb 15."
+  },
+  {
+   "slug": "ober-gatlinburg",
+   "weekday": {
+    "open": "10:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "byDay": {
+    "fri": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "sun": {
+     "open": "09:00",
+     "close": "19:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "19:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "19:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.obergatlinburg.com/operating-hours",
+   "note": "From its day-by-day calendar, which runs to Feb 28. Ticket sales end two hours before closing."
+  },
+  {
+   "slug": "owls-head",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://owlshead.com/conditions-de-ski/",
+   "note": "Every day."
+  },
+  {
+   "slug": "peekn-peak",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "byDay": {
+    "mon": {
+     "open": "09:30",
+     "close": "21:00"
+    },
+    "tue": {
+     "open": "09:30",
+     "close": "21:00"
+    },
+    "wed": {
+     "open": "09:30",
+     "close": "21:00"
+    },
+    "thu": {
+     "open": "09:30",
+     "close": "21:00"
+    },
+    "sat": {
+     "open": "08:30",
+     "close": "22:00"
+    },
+    "sun": {
+     "open": "08:30",
+     "close": "21:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "weekday": {
+      "open": "12:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "08:30",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:30",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "08:30",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skicentral.com/peeknpeak-skireport.html",
+   "note": "From SkiCentral, Dec 27: Monday to Thursday 9:30 to 9, Saturday 8:30 to 10, Sunday 8:30 to 9; Friday is not listed. Opening day Dec 28 from noon (local news). Holidays from 8:30, on the resort's rates page: to Jan 2, Jan 16 to 18, Feb 13 to 15."
+  },
+  {
+   "slug": "pomerelle-mountain-resort",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.indyskipass.com/our-resorts/pomerelle-mountain-resort",
+   "note": "From its Indy Pass page: 9 to 4 daily, nights Tuesday to Saturday to 9. Its own site says open daily."
+  },
+  {
+   "slug": "saddleback-maine",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:50"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "15:50"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "weekday": {
+      "open": "08:30",
+      "close": "15:50"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.saddlebackmaine.com/mountain-report/",
+   "note": "Dec 28 from its lift report: 8:30 to 3:50, some lifts to 3:40. Weekday openings at 9 are from SkiCentral."
+  },
+  {
+   "slug": "sasquatch-mountain-resort",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "fri": {
+     "open": "09:30",
+     "close": "20:00"
+    },
+    "sat": {
+     "open": "09:30",
+     "close": "20:00"
+    }
+   },
+   "also": [
+    [
+     "2026-12-18",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-03-10",
+     "2027-03-28"
+    ]
+   ],
+   "source": "https://sasquatchmountain.ca/hours/",
+   "note": "From search results quoting its own hours and pass pages (the site refuses us). Wednesday to Sunday, and daily to Jan 3, on Family Day and Mar 10 to 28."
+  },
+  {
+   "slug": "schweitzer",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.schweitzer.com/mountain-info/mountain-report",
+   "note": "Front side to 3:30 (Creekside from 8:30); Outback Bowl lifts close between 2:45 and 3:15. Three lifts stay open to 7 on twilight nights."
+  },
+  {
+   "slug": "shawnee-peak",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.pleasantmountain.com/hours",
+   "note": "This week only; the page shows a week at a time. Night skiing is Monday to Saturday and holiday Sundays, from 3:30 to close; Mondays usually to 9 PM."
+  },
+  {
+   "slug": "sipapu",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.sipapu.ski/snow-report/",
+   "note": "Daily to Mar 28. Lifts 3 and 4 run shorter hours."
+  },
+  {
+   "slug": "ski-big-bear-at-masthope",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "mon": {
+     "open": "09:00",
+     "close": "16:30"
+    },
+    "sun": {
+     "open": "09:00",
+     "close": "19:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "19:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-16",
+     "to": "2027-02-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-18",
+     "to": "2027-02-20",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.ski-bigbear.com/hours",
+   "note": "Normal hours; closed Tuesday and Wednesday outside holiday weeks. Not open yet."
+  },
+  {
+   "slug": "snowbird",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.snowbird.com/the-mountain/mountain-report/lift-trail-report/",
+   "note": "Main lifts 9 to 4; the tram and upper lifts close at 3:30 or 3:45, Wilbere at 4:30, Chickadee at 5."
+  },
+  {
+   "slug": "taos-ski-valley",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skicentral.com/taos-skireport.html",
+   "note": "From SkiCentral, Dec 27, weekdays and weekends; its own site gives no lift hours."
+  },
+  {
+   "slug": "the-summit-at-snoqualmie",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-04-25"
+   },
+   "except": [
+    "2027-04-05",
+    "2027-04-06"
+   ],
+   "byDay": {
+    "tue": {
+     "open": "09:00",
+     "close": "17:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-25",
+     "to": "2027-01-25",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-07",
+     "to": "2027-03-09",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-10",
+     "to": "2027-03-13",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-19",
+     "to": "2027-03-20",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-21",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-04-07",
+     "to": "2027-04-11",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-04-12",
+     "to": "2027-04-25",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.summitatsnoqualmie.com/hours",
+   "note": "The earliest opening and latest closing of any area, from the calendar of each. Summit Central runs daily; Summit West is closed most Mondays and Tuesdays from Jan 4; Alpental closes at 4 or 5 except Thursday to Saturday nights."
+  },
+  {
+   "slug": "titus-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "byDay": {
+    "fri": {
+     "open": "10:00",
+     "close": "21:00"
+    },
+    "sat": {
+     "open": "09:00",
+     "close": "21:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:30"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "10:00",
+       "close": "21:00"
+      },
+      "sat": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sun": {
+       "open": "09:00",
+       "close": "18:00"
+      }
+     }
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:30"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "10:00",
+       "close": "21:00"
+      },
+      "sat": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sun": {
+       "open": "09:00",
+       "close": "18:00"
+      }
+     }
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-20",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:30"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "10:00",
+       "close": "21:00"
+      },
+      "sat": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sun": {
+       "open": "09:00",
+       "close": "18:00"
+      }
+     }
+    }
+   ],
+   "source": "https://www.titusmountain.com/hours-of-operation",
+   "note": "From a search result quoting the table on its own hours page (it does not load for us). The table has Friday and Saturday to 10; its 2026-27 night skiing page and SkiCentral say 9."
+  },
+  {
+   "slug": "whitecap-mountains",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skicentral.com/whitecapmountains-skireport.html",
+   "note": "From SkiCentral, Dec 27, weekdays and weekends. Its own snow report of Dec 28 has 2 lifts open and gives no hours."
+  },
+  {
+   "slug": "wildcat-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "15:30"
+   },
+   "season": null,
+   "source": "https://www.skiwildcat.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "From a search result quoting its own hours page (the site refuses us); SkiCentral agrees on Dec 27."
+  },
+  {
+   "slug": "willamette-pass",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.willamettepass.ski/hours-of-operation/",
+   "note": "Peak 2 closes at 3:30. SkiCentral has the same hours on weekdays and weekends."
+  },
+  {
+   "slug": "woodward-park-city",
+   "weekday": {
+    "open": "09:00",
+    "close": "19:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.woodwardparkcity.com/plan-your-visit/hours-and-parking/",
+   "note": "Hot Laps lift, daily."
+  }
+ ],
+ "night": [
+  {
+   "slug": "bousquet-mountain",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://bousquetmountain.com/lift-tickets/",
+   "note": "Twilight tickets 3 to 8 PM any day this winter. Not open yet."
+  },
+  {
+   "slug": "granby-ranch",
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-06"
+   },
+   "source": "https://granbyranch.com/events-activities/night-ski-2/",
+   "note": "Saturdays 3:30 to 7 PM, plus bonus nights. New Year's Eve to 5:30 PM."
+  },
+  {
+   "slug": "mohawk-mountain",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.mohawkmtn.com/night-skiing/",
+   "note": "From 4 PM."
+  },
+  {
+   "slug": "montage-mountain",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.montagemountainresorts.com/dailyrates/",
+   "note": "Night ticket 4 to 9 PM. Not open yet."
+  },
+  {
+   "slug": "mount-baldy-ski-area",
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "except": [
+    "2027-01-01",
+    "2027-01-02"
+   ],
+   "source": "https://www.skimountbaldy.ca/tickets-and-passes",
+   "note": "Friday 5 to 9 PM and Saturday 5 to 8 PM. Not on Jan 1 and 2, when holiday hours end earlier."
+  },
+  {
+   "slug": "mt-hood-meadows",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.skihood.com/explore/Schedule",
+   "note": "From its day-by-day calendar. Also on Monday, Dec 28, Jan 18 and Feb 15; to 10 PM on New Year's Eve."
+  },
+  {
+   "slug": "ober-gatlinburg",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.obergatlinburg.com/operating-hours",
+   "note": "Night tickets cover the last four hours, sold at the slopes only."
+  },
+  {
+   "slug": "peekn-peak",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.skicentral.com/peeknpeak-skireport.html",
+   "note": "From SkiCentral, Dec 27; Friday is not listed. Night tickets start at 4 PM. The 10 PM we had for Monday to Thursday is its restaurant's hours."
+  },
+  {
+   "slug": "pomerelle-mountain-resort",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-26",
+    "to": null
+   },
+   "source": "https://www.indyskipass.com/our-resorts/pomerelle-mountain-resort",
+   "note": "From its Indy Pass page and Ski Idaho's Dec 22 news. Its own site says night skiing starts Dec 26."
+  },
+  {
+   "slug": "sasquatch-mountain-resort",
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://sasquatchmountain.ca/hours/",
+   "note": "From a search result quoting its own hours page. SkiCentral had it closing at 4 PM on Dec 27, so check that night skiing has started."
+  },
+  {
+   "slug": "ski-big-bear-at-masthope",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.ski-bigbear.com/hours",
+   "note": "Not open yet."
+  },
+  {
+   "slug": "the-summit-at-snoqualmie",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-10",
+     "to": "2027-03-13",
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-19",
+     "to": "2027-03-20",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-04",
+    "to": "2027-03-06"
+   },
+   "except": [
+    "2027-01-25"
+   ],
+   "source": "https://www.summitatsnoqualmie.com/hours",
+   "note": "From the calendar of each area, Dec 28. Summit Central nightly to Jan 3, then every night but Tuesday; Summit West Wednesday to Sunday; Alpental Thursday to Saturday."
+  },
+  {
+   "slug": "blue-mountain-resort",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.skibluemt.com/",
+   "note": "Opening day only so far. Night tickets run from 4 PM to close."
+  },
+  {
+   "slug": "cherry-peak",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-01",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.skicpr.com/hours-rates",
+   "note": "Holiday hours only: Monday to Saturday to 8. No night skiing on Sundays. Nights after Jan 1 are not posted."
+  },
+  {
+   "slug": "shawnee-peak",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-02",
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.pleasantmountain.com/hours",
+   "note": "This week only. Its night page says Monday to Saturday and holiday Sundays from 3:30 to close, with no closing time but Monday's, 9 PM."
+  }
+ ],
+ "noNight": [],
+ "seasons": [
+  {
+   "slug": "big-boulder",
+   "opens": "2026-12-27",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.jfbb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "note": "From a search result quoting its own snow report of Dec 27: opening day at Big Boulder."
+  },
+  {
+   "slug": "crotched-mountain",
+   "opens": "2026-12-20",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skicentral.com/crotchedmountain-skireport.html",
+   "note": "Opened Dec 20, then paused after Dec 23. SkiCentral, Dec 27: closed, planning to reopen Wednesday, Dec 30."
+  },
+  {
+   "slug": "mont-bechervaise",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://maneige.ski/en/stations/centre-de-ski-mont-bechervaise/",
+   "note": "The Quebec ski areas association shows it closed, 0 of 30 trails; it depends on natural snow. No opening day given."
+  },
+  {
+   "slug": "mont-tremblant",
+   "opens": "2026-11-26",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.tremblant.ca/mountain-village/opening-hours",
+   "note": "From a search result quoting its own page: the 2026-27 season is Nov 26 to Apr 18."
+  },
+  {
+   "slug": "mt-bachelor",
+   "opens": null,
+   "closes": "2027-05-31",
+   "waiting": null,
+   "source": "https://www.mtbachelor.com/the-mountain/hours-of-operation/",
+   "note": "Daily operations to May 31, 2027, conditions permitting."
+  },
+  {
+   "slug": "mt-hood-meadows",
+   "opens": "2026-12-12",
+   "closes": "2027-04-24",
+   "waiting": null,
+   "source": "https://www.skihood.com/explore/Schedule",
+   "note": "Closing day Apr 24. Thursday to Sunday only from Apr 8."
+  },
+  {
+   "slug": "sasquatch-mountain-resort",
+   "opens": "2026-12-26",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://sasquatchmountain.ca/hours/",
+   "note": "From a search result quoting its own hours page: winter runs to Apr 4. SkiCentral: opened Dec 26."
+  },
+  {
+   "slug": "schweitzer",
+   "opens": null,
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.schweitzer.com/things-to-do/events/closing-day",
+   "note": "Closing day is Sunday, Apr 11."
+  },
+  {
+   "slug": "sipapu",
+   "opens": null,
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.sipapu.ski/hours-of-operation/",
+   "note": "Open daily from Dec 11 to Mar 28."
+  },
+  {
+   "slug": "skaneateles-ski-club",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.iskiny.com/mountains/skaneateles-ski-club/",
+   "note": "The New York ski areas association lists it as planning to open soon, no trails open. Its own site says nothing."
+  },
+  {
+   "slug": "the-summit-at-snoqualmie",
+   "opens": null,
+   "closes": "2027-04-25",
+   "waiting": null,
+   "source": "https://www.summitatsnoqualmie.com/hours",
+   "note": "The last open day on its calendar is Apr 25 (Summit West and Alpental)."
+  },
+  {
+   "slug": "wisp-resort",
+   "opens": "2026-12-27",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.wispresort.com/opening-day-tomorrow-12-27-2026/",
+   "note": "Opened Dec 27, 9 AM to 9 PM. This week's schedule is not posted yet."
+  }
+ ],
+ "unknown": []
+}

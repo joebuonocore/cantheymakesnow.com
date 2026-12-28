@@ -1,0 +1,40 @@
+new      hours    antoine-mountain  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://antoinemountain.ca/pages/hours-of-operation", "note": "Chai
+new      hours    awasuno  {"weekday": {"open": "09:00", "close": "15:30"}, "weekend": {"open": "08:30", "close": "16:00"}, "season": null, "source": "https://awasuno.com/winter/", "note"
+new      hours    badger-pass  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.travelyosemite.com/winter/badger-pass-ski-area/downhill
+new      hours    bear-paw-ski-bowl  {"weekday": {"open": "10:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.bearpawskibowl.org/", "note": "Saturdays and Sundays on
+new      hours    belle-neige  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:00"}, "season": null, "source": "https://belleneige.com/nous-joindre/
+new      hours    blacktail-mountain  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://adventure.blacktailmountain.com/winter-home/", "note": "Gen
+new      hours    canyon-ski-resort  {"weekday": {"open": "10:00", "close": "17:00"}, "weekend": {"open": "09:00", "close": "17:00"}, "season": null, "source": "https://canyonski.ca/hours", "note":
+new      hours    cape-smokey  {"weekday": {"open": "09:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.capesmokey.ca/mountain/", "note": "Winter 2026-2027, op
+new      hours    coppervale  {"weekday": {"open": "09:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.lassencollege.edu/about-us/about-the-area/coppervale", 
+new      hours    daisen-mountain-resort  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://daisen-mountain.jp/faq", "note": "Normal hours. On opening 
+new      hours    echo-valley-washington  {"weekday": {"open": "10:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://skiechovalley.com/schedule", "note": "Daily Dec 19 to Jan 3
+new      hours    ferguson-ridge  {"weekday": {"open": "10:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.skifergi.com/", "note": "Saturdays, Sundays and holiday
+new      hours    harper-mountain  {"weekday": null, "weekend": {"open": "09:30", "close": "16:30"}, "season": null, "source": "https://harpermountain.com/hours/", "note": "Chair runs 10:00 to 16
+new      hours    hidden-valley-highlands  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://skihiddenvalley.ca/explore/hours-of-operation/", "note": "D
+new      hours    hogadon-basin  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/index.php",
+new      hours    holiday-mountain  {"weekday": {"open": "15:00", "close": "20:00"}, "weekend": {"open": "09:00", "close": "17:00"}, "season": null, "source": "https://skiholidaymtn.com/hours-of-o
+new      hours    kagamiganaru  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://qkamura.or.jp/daisen/ski/", "note": "Last ride 16:20. On we
+new      hours    kitami-wakamatsu  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.city.kitami.lg.jp/administration/town/detail.php?conten
+new      hours    komagane-kogen  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://komaganeski.com/", "note": "From the resort's social post e
+new      night    canyon-ski-resort  {"schedule": [{"days": ["wed", "thu", "fri"], "close": "21:00"}], "extra": [], "except": ["2026-12-30", "2026-12-31", "2027-01-01"], "season": null, "source": "
+new      night    harper-mountain  {"schedule": [{"days": ["thu", "fri", "sat"], "close": "21:00"}], "extra": [], "season": null, "source": "https://harpermountain.com/night-skiing/", "note": "5 
+new      night    hidden-valley-highlands  {"schedule": [{"days": ["thu", "fri", "sat"], "close": "21:00"}], "extra": [{"from": "2026-12-26", "to": "2026-12-30", "days": ["mon", "tue", "wed", "thu", "fri
+new      night    hogadon-basin  {"schedule": [{"days": ["fri", "sat"], "close": "20:00"}], "extra": [], "season": null, "source": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/index
+new      night    holiday-mountain  {"schedule": [{"days": ["tue", "wed", "thu"], "close": "20:00"}, {"days": ["fri"], "close": "21:00"}, {"days": ["sat"], "close": "20:00"}], "extra": [], "except
+new      noNight  daisen-mountain-resort
+new      season   antoine-mountain  {"opens": "2027-01-01", "closes": null, "source": "https://antoinemountain.ca/pages/hours-of-operation", "note": "2026-27 season opening January 1, weather depe
+new      season   awasuno  {"opens": "2026-12-27", "closes": "2027-03-28", "source": "https://awasuno.com/", "note": "Opening notice dated Dec 26 says the season starts Dec 27; Mar 28 is 
+new      season   blacktail-mountain  {"opens": "2026-12-12", "closes": null, "source": "https://blacktailmountain.com/snow-report/", "note": "From a search result: 'Opening Day Is Saturday, Decembe
+new      season   cape-smokey  {"opens": "2026-12-26", "closes": null, "source": "https://www.capesmokey.ca/mountain/", "note": "The page says the winter season opened December 26, 2026.", "c
+new      season   daisen-mountain-resort  {"opens": "2026-12-28", "closes": null, "source": "https://daisen-mountain.jp/", "note": "Opening set for Dec 28. Closing is only given as late March.", "checke
+new      season   echo-valley-washington  {"opens": "2026-12-19", "closes": null, "source": "https://skiechovalley.com/schedule", "note": "Opening 'tentatively planned for December 19'; the year is not 
+new      season   harper-mountain  {"opens": "2026-12-18", "closes": "2027-03-28", "source": "https://harpermountain.com/hours/", "note": "Opening is 'projected' for Dec 18, weather dependent. Ma
+new      season   hidden-valley-alberta  {"opens": "2026-12-26", "closes": null, "source": "https://albertaparks.ca/hiddenvalley", "note": "From a search result: due to weather, now opening December 26
+new      season   hidden-valley-highlands  {"opens": "2026-12-26", "closes": null, "source": "https://skihiddenvalley.ca/opening-day-december-26-2026/", "note": "'Aiming for' opening day Dec 26. No firm 
+new      season   hiruzen-bear-valley  {"opens": "2026-12-27", "closes": null, "source": "https://sites.google.com/view/hiruzen-bearvalleyski", "note": "Opening notice: season starts Dec 27 (first li
+new      season   hogadon-basin  {"opens": "2026-12-05", "closes": null, "source": "https://www.casperwy.gov/news_detail_T6_R299.php", "note": "City release of Dec 2: beginner terrain opens Sat
+new      season   kagamiganaru  {"opens": "2026-12-27", "closes": "2027-03-28", "source": "https://qkamura.or.jp/daisen/ski/", "note": "Opening postponed to Dec 27. Mar 28 is the planned end, 
+new      season   kitami-wakamatsu  {"opens": "2026-12-12", "closes": null, "source": "https://www.city.kitami.lg.jp/administration/town/detail.php?content=7589", "note": "City page: rope tow cour
+new      season   komagane-kogen  {"opens": "2026-12-31", "closes": "2027-03-07", "source": "https://komaganeski.com/open-enki/", "note": "Opening target moved to Dec 31 (updated Dec 27), not ye
+39 changes, 0 skipped, 26 unknown.

@@ -1,0 +1,1927 @@
+{
+ "made": "2026-12-27",
+ "hours": [
+  {
+   "slug": "minami-furano",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "sun": {
+     "open": "09:00",
+     "close": "16:00"
+    }
+   },
+   "also": [
+    [
+     "2027-01-11",
+     "2027-01-11"
+    ]
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-02-08"
+   ],
+   "source": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/",
+   "note": "Closed Mondays unless a holiday. The Dec 26 opening was postponed for equipment checks, with no new date."
+  },
+  {
+   "slug": "minenohara-kogen-snow-resort",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2027-01-05"
+    ],
+    [
+     "2027-01-11",
+     "2027-01-12"
+    ],
+    [
+     "2027-01-14",
+     "2027-01-15"
+    ],
+    [
+     "2027-01-19",
+     "2027-01-19"
+    ],
+    [
+     "2027-01-21",
+     "2027-01-22"
+    ],
+    [
+     "2027-01-28",
+     "2027-01-29"
+    ],
+    [
+     "2027-02-04",
+     "2027-02-05"
+    ],
+    [
+     "2027-02-11",
+     "2027-02-12"
+    ],
+    [
+     "2027-02-22",
+     "2027-02-23"
+    ],
+    [
+     "2027-03-22",
+     "2027-03-22"
+    ]
+   ],
+   "except": [
+    "2027-02-08",
+    "2027-02-09",
+    "2027-02-10"
+   ],
+   "source": "https://minenoharakogen.com/",
+   "note": "Weekends and holidays, plus the weekdays marked open on the monthly calendars."
+  },
+  {
+   "slug": "banshu-tokura",
+   "weekday": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-30",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-11",
+     "2027-01-11"
+    ],
+    [
+     "2027-02-11",
+     "2027-02-11"
+    ],
+    [
+     "2027-02-23",
+     "2027-02-23"
+    ]
+   ],
+   "except": [
+    "2026-12-28",
+    "2026-12-29",
+    "2027-02-05",
+    "2027-02-08",
+    "2027-02-09",
+    "2027-02-10",
+    "2027-02-12"
+   ],
+   "source": "https://banshu-tokura.com/price/",
+   "note": "Lifts end 16:00 to 17:00, depending on the lift. Opening postponed for lack of snow, no new date."
+  },
+  {
+   "slug": "mont-saint-mathieu",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-28",
+    "to": "2027-04-18"
+   },
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2026-12-31"
+    ],
+    [
+     "2027-01-02",
+     "2027-01-05"
+    ],
+    [
+     "2027-03-01",
+     "2027-03-03"
+    ],
+    [
+     "2027-03-29",
+     "2027-03-29"
+    ]
+   ],
+   "except": [
+    "2027-01-01"
+   ],
+   "periods": [
+    {
+     "from": "2027-03-14",
+     "to": "2027-04-04",
+     "days": [
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-04-05",
+     "to": "2027-04-18",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://montstmathieu.com/wp-content/uploads/2026/12/Calendrier_ouverture_ski_2026-2027-1-scaled.png",
+   "note": "April 17 and 18 only if conditions allow."
+  },
+  {
+   "slug": "ski-chantecler",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-28",
+    "to": "2027-04-10"
+   },
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-03-02",
+     "2027-03-03"
+    ],
+    [
+     "2027-03-15",
+     "2027-03-15"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-04",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-09",
+     "to": "2027-03-28",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-29",
+     "to": "2027-04-10",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skichantecler.com/en/our-schedule/",
+   "note": "From the dated list on the schedule page, which ends Apr 10."
+  },
+  {
+   "slug": "ski-montcalm",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-12",
+     "2027-01-12"
+    ],
+    [
+     "2027-03-01",
+     "2027-03-02"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "12:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-04",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-13",
+     "to": "2027-03-28",
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-29",
+     "to": "2027-04-04",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://skimontcalm.com/horaires",
+   "note": "Day session, from the month by month calendar. Evenings run on from 16:00."
+  },
+  {
+   "slug": "mont-cascades",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "tue": {
+     "open": "16:00",
+     "close": "21:00"
+    }
+   },
+   "also": [
+    [
+     "2027-02-08",
+     "2027-02-08"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-15",
+     "to": "2027-03-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-22",
+     "to": "2027-03-31",
+     "days": [
+      "mon",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://montcascades.ca/wp-content/uploads/2025/12/Calendrier-saison-2026-2027-36-x-24-in-1-scaled.png",
+   "note": "Day session; Tuesdays are evening only. April dates are not set yet.",
+   "except": [
+    "2027-03-22"
+   ]
+  },
+  {
+   "slug": "ookuradake-kogen",
+   "weekday": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-03-21"
+   },
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-04",
+     "2027-01-04"
+    ],
+    [
+     "2027-01-11",
+     "2027-01-11"
+    ]
+   ],
+   "except": [
+    "2026-12-28",
+    "2027-01-05",
+    "2027-01-12",
+    "2027-02-08"
+   ],
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-21",
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "17:00",
+      "close": "21:00"
+     },
+     "weekend": {
+      "open": "08:30",
+      "close": "17:00"
+     }
+    }
+   ],
+   "source": "https://komatsu-ccf.com/data_file/2026111311555319b0file01.pdf",
+   "note": "Day session. In March the weekdays are evening only."
+  },
+  {
+   "slug": "kagamiganaru",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-27",
+    "to": "2027-03-28"
+   },
+   "except": [
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-12",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-02-04",
+    "2027-02-09",
+    "2027-02-10",
+    "2027-02-16",
+    "2027-02-17",
+    "2027-02-24",
+    "2027-02-25",
+    "2027-03-02",
+    "2027-03-03",
+    "2027-03-09",
+    "2027-03-10",
+    "2027-03-16",
+    "2027-03-17",
+    "2027-03-24",
+    "2027-03-25"
+   ],
+   "source": "https://qkamura.or.jp/daisen/ski/",
+   "note": "Last ride 16:20. On weekdays the lift stops 11:30 to 12:30, except Dec 28 to Jan 3."
+  },
+  {
+   "slug": "awasuno",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-27",
+    "to": "2027-03-28"
+   },
+   "also": [
+    [
+     "2027-03-22",
+     "2027-03-22"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-15",
+     "to": "2027-03-28",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://awasuno.com/winter/",
+   "note": "Holidays run on the weekend timetable."
+  },
+  {
+   "slug": "kenmin-no-mori",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": null,
+   "days": [
+    "mon",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "except": [
+    "2026-12-29"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-30",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://hiroshima-kenmori.com/archives/2251",
+   "note": "Business hours, not lift hours. Closed Tuesdays; the calendar covers December and January."
+  },
+  {
+   "slug": "tajima-farm-park",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:40"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:40"
+   },
+   "season": null,
+   "days": [
+    "mon",
+    "tue",
+    "wed",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-31",
+     "2026-12-31"
+    ]
+   ],
+   "source": "https://www.bokujyo.com/winter/information.html",
+   "note": "Closed Thursdays except Dec 31. Ticket sales end 16:20."
+  },
+  {
+   "slug": "powder-ridge",
+   "weekday": {
+    "open": "11:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "mon",
+    "tue",
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "wed": {
+     "open": "15:00",
+     "close": "21:00"
+    }
+   },
+   "source": "https://powderridgepark.com/hours-directions/",
+   "note": "Closed Thursday and Friday. Hours change with conditions."
+  },
+  {
+   "slug": "vista-ridge",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "20:00"
+   },
+   "season": null,
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "wed": {
+     "open": "10:00",
+     "close": "20:00"
+    },
+    "fri": {
+     "open": "10:00",
+     "close": "20:00"
+    }
+   },
+   "also": [
+    [
+     "2026-12-27",
+     "2027-01-04"
+    ]
+   ],
+   "except": [
+    "2027-01-01"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-30",
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "fri": {
+       "open": "10:00",
+       "close": "20:00"
+      },
+      "sat": {
+       "open": "10:00",
+       "close": "20:00"
+      }
+     },
+     "weekday": {
+      "open": "10:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://vistaridge.ab.ca/rates-hours/",
+   "note": "Wednesdays and Sundays run to 20:00 from Jan 31."
+  },
+  {
+   "slug": "phoenix-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "mon",
+    "tue",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-27",
+     "2026-12-31"
+    ]
+   ],
+   "except": [
+    "2027-01-01"
+   ],
+   "source": "https://skiphoenix.ca/index.php/hours/",
+   "note": "Closed Wednesday and Thursday per an earlier version of the page, which now lists only the holiday dates."
+  },
+  {
+   "slug": "mont-castor",
+   "weekday": {
+    "open": "09:00",
+    "close": "15:30"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "wed",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-04",
+     "2027-01-04"
+    ],
+    [
+     "2027-03-01",
+     "2027-03-08"
+    ],
+    [
+     "2027-03-29",
+     "2027-03-29"
+    ]
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "source": "https://www.montcastor.ca/",
+   "note": "Dates from the opening calendar. Opening postponed for lack of snow, no new date."
+  },
+  {
+   "slug": "mont-farlagne",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "wed": {
+     "open": "10:00",
+     "close": "20:00"
+    },
+    "fri": {
+     "open": "10:00",
+     "close": "20:00"
+    },
+    "sat": {
+     "open": "10:00",
+     "close": "20:00"
+    }
+   },
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "source": "https://republiknature.com/planifiez/",
+   "note": "Open daily in the March school break; the page gives no dates for it."
+  },
+  {
+   "slug": "memuro",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-29",
+    "to": "2027-03-14"
+   },
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html",
+   "note": "Business hours; no separate lift hours given."
+  },
+  {
+   "slug": "wassamu-higashiyama",
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-21"
+   },
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2026-12-28"
+    ],
+    [
+     "2027-01-11",
+     "2027-01-11"
+    ]
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-12",
+    "2027-02-08"
+   ],
+   "periods": [
+    {
+     "from": "2027-03-02",
+     "to": "2027-03-19",
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "13:00",
+      "close": "17:00"
+     },
+     "weekend": {
+      "open": "10:00",
+      "close": "17:00"
+     }
+    }
+   ],
+   "source": "https://www.town.wassamu.hokkaido.jp/school-board/files/2026/11/dd5e02e2b188e72a1518ff3503676408.pdf",
+   "note": "Day part, which ends at sunset, 17:00 at the latest."
+  },
+  {
+   "slug": "ohdai",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-07"
+   },
+   "except": [
+    "2027-02-15",
+    "2027-02-16",
+    "2027-02-17",
+    "2027-02-18",
+    "2027-02-24",
+    "2027-02-25",
+    "2027-03-01",
+    "2027-03-02",
+    "2027-03-03",
+    "2027-03-04"
+   ],
+   "source": "https://ohdai.omagari-sc.com/annai.html"
+  },
+  {
+   "slug": "vallee-du-parc",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "byDay": {
+    "wed": {
+     "open": "09:00",
+     "close": "21:30"
+    },
+    "thu": {
+     "open": "09:00",
+     "close": "21:30"
+    },
+    "fri": {
+     "open": "09:00",
+     "close": "21:30"
+    },
+    "sat": {
+     "open": "09:00",
+     "close": "21:30"
+    }
+   },
+   "except": [
+    "2027-01-01"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "15:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-28",
+     "to": "2027-03-06",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.valleeduparc.com/horaires",
+   "note": "2026-27 schedule."
+  },
+  {
+   "slug": "tengendai-kogen",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:10",
+    "close": "16:00"
+   },
+   "season": null,
+   "except": [
+    "2027-01-06",
+    "2027-02-03",
+    "2027-03-10",
+    "2027-04-14"
+   ],
+   "source": "https://winter.tengendai.jp/",
+   "note": "Lift hours; the last Hokubodai lift is 15:00. The ropeway runs 8:00 to 17:00 (weekdays from 8:20). Closed dates are lift inspections."
+  },
+  {
+   "slug": "hagurosan",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-11",
+     "2027-01-11"
+    ]
+   ],
+   "except": [
+    "2027-01-05",
+    "2027-02-08"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-04",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://qkamura.or.jp/haguro/ski/",
+   "note": "Holidays start 8:30. The Dec 19 opening was postponed, no new date."
+  },
+  {
+   "slug": "cupid-valley",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-28",
+    "to": "2027-03-28"
+   },
+   "except": [
+    "2027-03-23",
+    "2027-03-24",
+    "2027-03-25",
+    "2027-03-26"
+   ],
+   "source": "https://www.yukidaruma-kogen.com/winter/course.html",
+   "note": "Closing day is planned."
+  },
+  {
+   "slug": "plattekill-mountain",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-27",
+     "2027-01-03"
+    ]
+   ],
+   "source": "https://plattekill.com/",
+   "note": "Also open on holidays, which the page does not list by date."
+  },
+  {
+   "slug": "detroit-mountain",
+   "weekday": {
+    "open": "12:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "mon": {
+     "open": "16:00",
+     "close": "21:00"
+    },
+    "sun": {
+     "open": "10:00",
+     "close": "18:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "10:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "10:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "10:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "10:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://detroitmountain.com/pricing-hours/"
+  },
+  {
+   "slug": "pico-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-02-16",
+     "2027-02-17"
+    ],
+    [
+     "2027-02-23",
+     "2027-02-24"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://picomountain.com/hours"
+  },
+  {
+   "slug": "kendall-mountain-ski-area",
+   "weekday": {
+    "open": "11:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-27",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-15",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-12",
+     "2027-02-15"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "11:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skikendall.com/hours-events",
+   "note": "Spring break dates are not set. Night skiing on a few Saturdays (Jan 2, Jan 16, Feb 13), no times given."
+  },
+  {
+   "slug": "oak-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "thu": {
+     "open": "16:00",
+     "close": "19:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-14",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://oakmountainski.com/the-mountain/hours",
+   "note": "Thursday evenings start Jan 7. Open daily in the listed holiday weeks."
+  },
+  {
+   "slug": "woods-valley",
+   "weekday": {
+    "open": "10:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "20:00"
+   },
+   "season": null,
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "wed": {
+     "open": "16:00",
+     "close": "20:00"
+    },
+    "thu": {
+     "open": "16:00",
+     "close": "20:00"
+    },
+    "sun": {
+     "open": "09:00",
+     "close": "16:00"
+    }
+   },
+   "source": "https://www.woodsvalleyskiarea.com/hours",
+   "note": "Special hours in Presidents week and spring hours after Mar 14, neither listed on the page."
+  },
+  {
+   "slug": "paul-bunyan-ski-hill",
+   "weekday": {
+    "open": "17:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "days": [
+    "wed",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "sun": {
+     "open": "10:00",
+     "close": "16:00"
+    }
+   },
+   "source": "https://skipaulbunyan.com/conditions",
+   "note": "Wednesday and Friday are evenings only. The page is still being built."
+  },
+  {
+   "slug": "hida-kawai",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-29",
+     "2027-01-04"
+    ]
+   ],
+   "except": [
+    "2027-02-09",
+    "2027-02-10",
+    "2027-02-23"
+   ],
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-31",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://hidakawai.com/charge/",
+   "note": "Season planned Dec 29 to mid-March. Lift 2 is not running this season."
+  },
+  {
+   "slug": "great-divide",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-22",
+    "to": "2027-04-04"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "fri": {
+     "open": "09:30",
+     "close": "21:00"
+    }
+   },
+   "also": [
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:30",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-04",
+     "byDay": {
+      "fri": {
+       "open": "09:30",
+       "close": "21:00"
+      }
+     },
+     "weekday": {
+      "open": "09:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-31",
+     "days": [
+      "mon",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "fri": {
+       "open": "09:30",
+       "close": "21:00"
+      }
+     },
+     "weekday": {
+      "open": "09:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-15",
+     "to": "2027-04-04",
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skigd.com/hours-of-operations",
+   "note": "After Apr 4, one weekend day a week if snow allows."
+  }
+ ],
+ "night": [
+  {
+   "slug": "minami-furano",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-11",
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/",
+   "note": "Also the Sunday before a Monday holiday, and the holiday itself. Opening postponed, no new date."
+  },
+  {
+   "slug": "ski-montcalm",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-27",
+     "close": "20:00"
+    },
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "close": "20:00"
+    },
+    {
+     "from": "2027-03-03",
+     "to": "2027-03-03",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-12",
+     "to": "2027-03-13",
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-07"
+   },
+   "source": "https://skimontcalm.com/horaires",
+   "note": "From the month by month calendar."
+  },
+  {
+   "slug": "mont-cascades",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-30",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-28",
+     "to": "2027-03-01",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-15",
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-20"
+   },
+   "source": "https://montcascades.ca/wp-content/uploads/2025/12/Calendrier-saison-2026-2027-36-x-24-in-1-scaled.png",
+   "note": "From the season calendar."
+  },
+  {
+   "slug": "ookuradake-kogen",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2027-01-05",
+    "2027-01-12"
+   ],
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-03-20"
+   },
+   "source": "https://komatsu-ccf.com/data_file/2026111311555319b0file01.pdf",
+   "note": "From the winter calendar."
+  },
+  {
+   "slug": "vista-ridge",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-27",
+    "2026-12-30",
+    "2027-01-01",
+    "2027-01-03",
+    "2027-01-06",
+    "2027-01-10",
+    "2027-01-13",
+    "2027-01-17",
+    "2027-01-20",
+    "2027-01-24",
+    "2027-01-27"
+   ],
+   "season": null,
+   "source": "https://vistaridge.ab.ca/rates-hours/",
+   "note": "Wednesday and Sunday evenings start Jan 31."
+  },
+  {
+   "slug": "wassamu-higashiyama",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2027-01-12"
+   ],
+   "season": {
+    "from": "2027-01-05",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.town.wassamu.hokkaido.jp/school-board/files/2026/11/dd5e02e2b188e72a1518ff3503676408.pdf",
+   "note": "No. 1 lift. The town says no nights before the new year."
+  },
+  {
+   "slug": "detroit-mountain",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-28",
+    "2027-01-18",
+    "2027-02-15"
+   ],
+   "season": null,
+   "source": "https://detroitmountain.com/pricing-hours/",
+   "note": "Night tickets from 18:00. Closes at 18:00 on Dec 27 to 30, Jan 18 and Feb 15."
+  },
+  {
+   "slug": "oak-mountain",
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": null,
+   "source": "https://oakmountainski.com/the-mountain/hours",
+   "note": "Thursdays 16:00 to 19:00, from Jan 7."
+  },
+  {
+   "slug": "mont-farlagne",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://republiknature.com/planifiez/",
+   "note": "Open to 20:00 these days; the trail table marks lit trails."
+  }
+ ],
+ "noNight": [],
+ "seasons": [
+  {
+   "slug": "memuro",
+   "opens": "2026-12-29",
+   "closes": "2027-03-14",
+   "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html",
+   "note": "Opens Dec 29 with part of the A course and the tour course. Closing day is planned."
+  },
+  {
+   "slug": "pico-mountain",
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "source": "https://picomountain.com/hours",
+   "note": "Scheduled days, weather permitting."
+  },
+  {
+   "slug": "kendall-mountain-ski-area",
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "source": "https://www.skikendall.com/hours-events",
+   "note": "Closing day is expected, earlier if snow runs out."
+  },
+  {
+   "slug": "minenohara-kogen-snow-resort",
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://minenoharakogen.com/",
+   "note": "Opened Dec 26. No closing day given."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "minami-furano",
+   "reason": "New opening day and closing day: postponed for equipment checks, no dates on the page. https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/"
+  },
+  {
+   "slug": "banshu-tokura",
+   "reason": "New opening day: postponed for lack of snow, no date set. https://banshu-tokura.com/"
+  },
+  {
+   "slug": "mont-castor",
+   "reason": "New opening day: postponed for lack of snow, no date set. https://www.montcastor.ca/"
+  },
+  {
+   "slug": "hagurosan",
+   "reason": "New opening day: postponed for lack of snow, no date set. https://qkamura.or.jp/haguro/ski/"
+  },
+  {
+   "slug": "phoenix-mountain",
+   "reason": "Open days of the week: the hours page no longer lists them. https://skiphoenix.ca/index.php/hours/"
+  },
+  {
+   "slug": "mont-farlagne",
+   "reason": "Dates of the March school break, when it opens daily. https://republiknature.com/planifiez/"
+  },
+  {
+   "slug": "woods-valley",
+   "reason": "Hours in Presidents week and after Mar 14. https://www.woodsvalleyskiarea.com/hours"
+  },
+  {
+   "slug": "mont-cascades",
+   "reason": "Open days in April: to be confirmed on its calendar. https://montcascades.ca/wp-content/uploads/2025/12/Calendrier-saison-2026-2027-36-x-24-in-1-scaled.png"
+  }
+ ]
+}

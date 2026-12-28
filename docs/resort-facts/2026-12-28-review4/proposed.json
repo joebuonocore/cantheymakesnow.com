@@ -1,0 +1,575 @@
+{
+ "made": "2026-12-28",
+ "hours": [
+  {
+   "slug": "mont-rigaud",
+   "weekday": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "season": null,
+   "except": [
+    "2027-01-01"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "note": "Ski runs and lifts every day 9:00 to 21:00. Dec 31 to 16:00; closed Jan 1.",
+   "source": "https://montrigaud.com/horaire/",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "magic-mountain-idaho",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2027-01-05"
+    ]
+   ],
+   "note": "Closed Mondays and Tuesdays; Wednesdays by appointment only. Open daily Dec 28 to Jan 5. The page gives no year.",
+   "source": "https://magicmountainresort.com/",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "sir-sams-ski-ride",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-03-14",
+     "2027-03-21"
+    ]
+   ],
+   "except": [
+    "2027-01-05"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "note": "Closed Mondays except Feb 15; also closed Tuesday, Jan 5. Not open yet.",
+   "source": "https://www.sirsams.ca/contact",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "hyland-hills",
+   "weekday": {
+    "open": "09:30",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://www.threeriversparks.org/page/hyland-hills-ski-area-hours-rates",
+   "note": "Dec 31 closes at 6 PM.",
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "crystal-ridge",
+   "weekday": {
+    "open": "16:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "21:00"
+   },
+   "season": null,
+   "source": "https://crystalridge.com/mountain-info/hours",
+   "note": "Mon-Thu 4-9pm, Fri 1-9pm, Sat 10-9pm, Sun 10am-8pm; holidays 10-9 daily",
+   "checked": "2026-12-28",
+   "byDay": {
+    "fri": {
+     "open": "13:00",
+     "close": "21:00"
+    },
+    "sun": {
+     "open": "10:00",
+     "close": "20:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "10:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "10:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "10:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "slug": "mt-hood-skibowl",
+   "weekday": {
+    "open": "15:00",
+    "close": "22:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "22:00"
+   },
+   "season": null,
+   "source": "https://skibowl.com/about-winter/operating-schedule/",
+   "note": "Projected: Monday to Friday 3 PM to 10 PM; Saturdays, Sundays and holidays 9 AM to 10 PM.",
+   "periods": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "22:00"
+     },
+     "weekend": null
+    }
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "anthony-lakes",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-19",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-03-22",
+     "2027-03-26"
+    ]
+   ],
+   "note": "Thursday to Sunday; daily Dec 19 to Jan 3 (closed Dec 25) and Mar 22 to 26, plus Jan 18 and Feb 15.",
+   "source": "https://anthonylakes.com/operating-schedule-events-calendar/",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "ookuradake-kogen",
+   "weekday": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-29",
+    "to": "2027-03-21"
+   },
+   "source": "https://komatsu-ccf.com/data_file/2026111311555319b0file01.pdf",
+   "note": "Day session. In March the weekdays are evening only.",
+   "checked": "2026-12-28",
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-04",
+     "2027-01-04"
+    ],
+    [
+     "2027-01-11",
+     "2027-01-11"
+    ]
+   ],
+   "except": [
+    "2026-12-28",
+    "2027-01-05",
+    "2027-01-12",
+    "2027-02-08"
+   ],
+   "periods": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-03-01",
+     "to": "2027-03-21",
+     "weekday": {
+      "open": "17:00",
+      "close": "21:00"
+     },
+     "weekend": {
+      "open": "08:30",
+      "close": "17:00"
+     }
+    }
+   ]
+  }
+ ],
+ "night": [
+  {
+   "slug": "mont-rigaud",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "source": "https://montrigaud.com/horaire/",
+   "note": "Runs and lifts to 9 PM every day; Dec 31 closes at 4 PM and Jan 1 is closed.",
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "lakeridge-resort",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://ski-lakeridge.com/skiing-snowboarding/hours-ticket-prices/",
+   "note": "Lifts to 9:30 PM; Dec 31 closes at 6 PM.",
+   "except": [
+    "2026-12-31"
+   ],
+   "checked": "2026-12-28"
+  }
+ ],
+ "noNight": [],
+ "seasons": [
+  {
+   "slug": "ski-sawmill",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://skisawmill.com/",
+   "note": "The site says it is not open yet and has no date.",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "west-mountain",
+   "opens": "2027-01-02",
+   "closes": null,
+   "waiting": null,
+   "source": "https://westmountain.com/hours/",
+   "note": "Plans to open Saturday, Jan 2, weather permitting.",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "ascutney-outdoors",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.ascutneyoutdoors.org/",
+   "note": "Closed for skiing for lack of snow; no day given.",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "mount-pleasant-of-edinboro",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skimountpleasant.com/",
+   "note": "Still on preseason hours, with no slopes open; no opening day given.",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "sir-sams-ski-ride",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.sirsams.ca/resort-information",
+   "note": "\"Ski season is coming soon\": no opening day given.",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "song-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skicny.com/song/ski-report/",
+   "note": "Opening day \"just around the corner\", in a report dated Dec 20 that is still up.",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "labrador-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skicny.com/labrador/ski-report/",
+   "note": "Opening day \"just around the corner\", in a report dated Dec 20 that is still up.",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "anthony-lakes",
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://anthonylakes.com/operating-schedule-events-calendar/",
+   "note": "Last day of the season is Sunday, Apr 4.",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "ookuradake-kogen",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://komatsu-ccf.com/sports/ookuradake_kogen_ski_resort/news/",
+   "note": "Notice of Dec 27: opens Dec 29 at 8:30.",
+   "checked": "2026-12-28"
+  },
+  {
+   "slug": "laurel-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-24",
+   "source": "https://www.aol.com/articles/seven-springs-hidden-valley-ready-205253000.html",
+   "note": "News of Dec 24, from its owner: no opening date for Laurel Mountain yet. The resort site refuses us."
+  },
+  {
+   "slug": "alpine-valley",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-26",
+   "source": "https://www.skicentral.com/alpinevalley-ohio.html",
+   "note": "Listed as opening soon on Dec 26, and its own page in a search result says not open. The resort site refuses us."
+  },
+  {
+   "slug": "mad-river-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.skicentral.com/madrivermountain.html",
+   "note": "Listed as opening soon on Dec 27, and its own page in a search result says not open. The resort site refuses us."
+  },
+  {
+   "slug": "peekn-peak",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.yourerie.com/news/local-news/peekn-peak-opening-this-week-for-202-27-ski-season/",
+   "note": "Opening day Monday, Dec 28, first chair at noon. The resort site refuses us."
+  }
+ ],
+ "unknown": []
+}

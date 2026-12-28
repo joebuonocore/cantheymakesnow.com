@@ -1,0 +1,684 @@
+{
+ "made": "2026-12-27",
+ "hours": [
+  {
+   "slug": "adatara-kogen",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "http://www.adatara-resort.com/ski/",
+   "note": "Closed Wednesdays from Jan 6 to Mar 3; open Wednesday Dec 30. Weekend column also covers holidays and 12/30 to 1/5.",
+   "days": [
+    "mon",
+    "tue",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-30",
+     "2026-12-30"
+    ]
+   ]
+  },
+  {
+   "slug": "ani-ski-resort-mt-moriyoshi",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.aniski.jp/2026/12/26/post-702/",
+   "note": "Every day to Mar 28, then Saturdays and Sundays only in April. The last spring date, Apr 25, is from the calendar its site links to. Gondola hours are from the fare table.",
+   "periods": [
+    {
+     "from": "2027-03-29",
+     "to": "2027-04-25",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "weekday": null,
+     "weekend": null
+    }
+   ]
+  },
+  {
+   "slug": "edelweiss",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:10"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://edelsnow.com/information/index.php",
+   "note": "Closed Wednesdays. The page's exceptions (Dec 31, Feb 11) are last season's Wednesdays. Dec 30 is taken as open because holiday prices run Dec 26 to Jan 3.",
+   "days": [
+    "mon",
+    "tue",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-30",
+     "2026-12-30"
+    ]
+   ]
+  },
+  {
+   "slug": "utopia-saioto",
+   "weekday": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "17:00"
+   },
+   "season": null,
+   "source": "https://www.saioto.co.jp/price/",
+   "note": "Weekend column is weekends and holidays. Closed Jan 5, Jan 29 and Mar 5. On Jan 22, Feb 3 and Feb 18 lifts start at 9:00.",
+   "except": [
+    "2027-01-05",
+    "2027-01-29",
+    "2027-03-05"
+   ]
+  },
+  {
+   "slug": "yogo-kogen-resort-yap",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "http://yogo45.co.jp/events/",
+   "note": "Holidays from 8 AM, like weekends. Closed Jan 12 to 14, from the January calendar image. Not open yet on Dec 28.",
+   "except": [
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14"
+   ]
+  },
+  {
+   "slug": "aizu-kogen-takahata",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "mon",
+    "tue",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-28",
+     "2027-01-12"
+    ],
+    [
+     "2027-02-11",
+     "2027-02-11"
+    ]
+   ],
+   "source": "https://www.takahata-ski.net/management/",
+   "note": "Closed Wednesdays and Thursdays from Jan 13; open Thursday Feb 11. Planned season Dec 19 to Mar 22."
+  },
+  {
+   "slug": "hanagasa-kogen",
+   "weekday": {
+    "open": "17:30",
+    "close": "20:45"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "byDay": {
+    "fri": {
+     "open": "09:00",
+     "close": "16:00"
+    }
+   },
+   "except": [
+    "2027-01-01"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-22",
+     "to": "2027-03-22",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://obanazawa-ski.jp/News/news.html",
+   "note": "Monday to Thursday evenings only. Friday to Sunday and holidays also have a night session, 17:30 to 21:00 (lifts to 20:45). Closed Jan 1. From the 2026-27 brochure."
+  },
+  {
+   "slug": "hokkaido-greenland-white-park",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-27",
+    "to": "2027-03-07"
+   },
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-03-01",
+    "2027-03-02",
+    "2027-03-03",
+    "2027-03-04",
+    "2027-03-05"
+   ],
+   "source": "https://h-greenland.com/ski/?page_id=2909",
+   "note": "From the monthly calendar images. Closed Dec 31, Jan 1 and Mar 1 to 5. Lift 1 only this season."
+  },
+  {
+   "slug": "nagaoka-city",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:20"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-11",
+     "2027-01-11"
+    ],
+    [
+     "2027-02-23",
+     "2027-02-23"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-02-24",
+     "to": "2027-03-07",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:20"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.shiei-ski.com/ski/info.html",
+   "note": "Wednesday to Sunday and holidays to Feb 23, then Saturdays and Sundays to Mar 7. One of its two lifts is out for the season."
+  },
+  {
+   "slug": "numajiri",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "except": [
+    "2027-01-18",
+    "2027-03-01",
+    "2027-03-08",
+    "2027-03-15"
+   ],
+   "source": "https://www.numajiri-ski.jp/price.html",
+   "note": "The page says closed Mondays, details in its calendar; the calendar closes only Jan 18, Mar 1, Mar 8 and Mar 15."
+  },
+  {
+   "slug": "ohana-resort",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "days": [
+    "mon",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ],
+   "source": "https://ohana-shiga.com/",
+   "note": "Closed Tuesdays; open Tuesday Jan 5. This season's lift hours are not posted."
+  },
+  {
+   "slug": "shibetsu-hinata",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "days": [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "except": [
+    "2027-01-01"
+   ],
+   "source": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html",
+   "note": "Closed Jan 1. The city page gives no daytime lift hours."
+  },
+  {
+   "slug": "soyumura-229",
+   "weekday": {
+    "open": "17:00",
+    "close": "21:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "byDay": {
+    "sat": {
+     "open": "09:00",
+     "close": "21:30"
+    }
+   },
+   "periods": [
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-11",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.town.takko.lg.jp/index.cfm/11,0,37,164,html",
+   "note": "Weekdays are evenings only. Sundays and holidays 9:00 to 16:00. New Year hours will differ and are not posted yet."
+  },
+  {
+   "slug": "yamagata-akakura-onsen",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "mon",
+    "tue",
+    "wed",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "source": "https://akakuraonsen-ski.site/",
+   "note": "Closed Thursdays. The town's 2026-27 page also says Thursday. New Year openings are not stated."
+  }
+ ],
+ "night": [],
+ "noNight": [],
+ "seasons": [
+  {
+   "slug": "chausuyama-kogen",
+   "opens": "2026-12-31",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.chausuyama.jp/blog/2026122808305312.html",
+   "note": "Notice of Dec 28: ski slope planned for Dec 31. Dec 29 opens the sled and snow play area only."
+  },
+  {
+   "slug": "dogoyama-kogen",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.dogoyamakogen.com/",
+   "note": "Notice of Dec 23: no snow, opening day to be announced. The page still shows 0 cm."
+  },
+  {
+   "slug": "fukui-izumi",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.fukuiizumi.com/",
+   "note": "Pre-opening Dec 29 with one lift."
+  },
+  {
+   "slug": "greenpia-onuma",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.gp-onuma.com/news/2026/12/postid_2341/",
+   "note": "Notice of Dec 28: opens Dec 29, lift 1 only."
+  },
+  {
+   "slug": "hanagasa-kogen",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://obanazawa-ski.jp/News/news.html",
+   "note": "Notice of Dec 26: closed until further notice for lack of snow, no opening day given."
+  },
+  {
+   "slug": "hokkaido-greenland-white-park",
+   "opens": "2026-12-27",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://h-greenland.com/ski/?page_id=2909",
+   "note": "Opened Dec 27. Last day Mar 7, planned."
+  },
+  {
+   "slug": "itoigawa-seaside-valley",
+   "opens": "2026-12-30",
+   "closes": null,
+   "waiting": null,
+   "source": "https://seasidevalley.com/",
+   "note": "Notice of Dec 28: opens Dec 29 or Dec 30, to be decided that evening. The later day is recorded."
+  },
+  {
+   "slug": "kamafuse-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://kamafuse-ski.mutsu-taikyo.jp/",
+   "note": "Dec 28: not running, not enough snow. No opening day given."
+  },
+  {
+   "slug": "kijima-snow-park",
+   "opens": "2027-01-09",
+   "closes": null,
+   "waiting": null,
+   "source": "https://kijima.snowpark.jp/snow/",
+   "note": "Opening moved from Dec 30 to Jan 9, planned."
+  },
+  {
+   "slug": "koide",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.sp-koide.org/7511",
+   "note": "Notice of Dec 26: the Dec 29 opening is put off, no new day."
+  },
+  {
+   "slug": "listel-ski-fantasia",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.listel-inawashiro.jp/snow_season/",
+   "note": "Put off; now aiming for Dec 29."
+  },
+  {
+   "slug": "miyagi-zao-shiroishi",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.nposki.com/",
+   "note": "Notice of Dec 28: opens Dec 29."
+  },
+  {
+   "slug": "nagaoka-city",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.shiei-ski.com/ski/info.html",
+   "note": "Opening put off for lack of snow, no new day. Last day Mar 7, planned."
+  },
+  {
+   "slug": "numajiri",
+   "opens": null,
+   "closes": "2027-03-22",
+   "waiting": "2026-12-28",
+   "source": "https://www.numajiri-ski.jp/price.html",
+   "note": "Its calendar marks every day from Dec 19 to Dec 29 as temporarily closed. Last day Mar 22, planned."
+  },
+  {
+   "slug": "onikoube",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.onikoube.com/snow/2026/12/1150/",
+   "note": "Notice of Dec 28: opens Dec 29."
+  },
+  {
+   "slug": "owani-onsen-international-area",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.owani-ski.com/w/",
+   "note": "Dec 28: closed until there is enough snow, 10 cm."
+  },
+  {
+   "slug": "shibetsu-kanayama",
+   "opens": "2027-01-01",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.shibetsutown.jp/administration/?content=261",
+   "note": "Town page: open Jan 1 to about late February. The page is not dated for this season."
+  },
+  {
+   "slug": "sol-fa-oda",
+   "opens": "2026-12-30",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.sol-fa.com/",
+   "note": "Family course opens Dec 30, from the banner on its home page."
+  },
+  {
+   "slug": "soyumura-229",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.town.takko.lg.jp/index.cfm/11,0,37,164,html",
+   "note": "Season from late December, opening day to be announced."
+  },
+  {
+   "slug": "takanbo",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://gokayama-kankou.com/",
+   "note": "Notice of Dec 28: opens Dec 29."
+  },
+  {
+   "slug": "tazawako",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.tazawako-ski.com/post-5897/",
+   "note": "Preparing a partial opening on Dec 29, to be confirmed Dec 28 at 15:00."
+  },
+  {
+   "slug": "zao-liza-world",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.zaoliza.co.jp/wntr/topics/2026/12/post-49.html",
+   "note": "Opens Dec 29 with one lift."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "kaida-kogen-mia",
+   "reason": "closed this season: notice of 2026-10-01 says it will not operate in 2026-27 (an image on the home page). https://miaski-resort.com/"
+  },
+  {
+   "slug": "furano-ski-resort",
+   "reason": "refused: the Prince Hotels pages answered with a bot block. Entry left alone. https://www.princehotels.co.jp/ski/furano/"
+  },
+  {
+   "slug": "myoko-suginohara",
+   "reason": "refused: bot block on its pages. The operator table lists Dec 19 to Mar 28 as planned; whether it has opened is not known. https://www.princehotels.co.jp/informations/ski_info/"
+  },
+  {
+   "slug": "shizukuishi",
+   "reason": "refused: bot block on its pages. The operator table lists Dec 19 to Mar 22 as planned. https://www.princehotels.co.jp/informations/ski_info/"
+  },
+  {
+   "slug": "kyukamura-myoko-runrun",
+   "reason": "refused: HTTP 403. https://www.qkamura.or.jp/myoukou/"
+  },
+  {
+   "slug": "uonuma-ohara",
+   "reason": "refused: HTTP 403. http://www.area-uonuma.jp/"
+  },
+  {
+   "slug": "yachiho-kogen",
+   "reason": "refused: HTTP 403. http://yachiho-kogen.jp/ski/"
+  },
+  {
+   "slug": "okutone-snow-park",
+   "reason": "site timed out on three tries; still listed as not open yet. https://okutone.jp/"
+  },
+  {
+   "slug": "pilatus-tateshina-snow-resort",
+   "reason": "site timed out twice. https://www.pilatus.jp/"
+  },
+  {
+   "slug": "heavens-sonohara-snow-world",
+   "reason": "page only shows \"Loading\". https://mt-heavens.com/"
+  },
+  {
+   "slug": "urabandai",
+   "reason": "page came back empty. https://www.urabandai-kougen.com/ski/"
+  },
+  {
+   "slug": "daisen-mountain-resort",
+   "reason": "page is drawn by script, no text to read. https://daisen-mountain.jp/"
+  },
+  {
+   "slug": "sannokura",
+   "reason": "the site says there are closed days in the season and points to a calendar image, which would not download. https://sites.google.com/view/sannokura-area/"
+  },
+  {
+   "slug": "hachimantai-tayama",
+   "reason": "city page gives hours only, nothing on closed days or whether it has opened. https://www.city.hachimantai.lg.jp/soshiki/shisho-a/2021.html"
+  },
+  {
+   "slug": "hakkoda-international",
+   "reason": "its calendar planned Dec 6, but nothing says it has opened, and the ropeway next door has not. https://www.hakkouda-p.com/_userdata/calendar.html"
+  },
+  {
+   "slug": "hida-takayama",
+   "reason": "only an undated regional tourism page. https://www.hida.jp/english/touristattractions/takayamacity/outdoor/4000132.html"
+  },
+  {
+   "slug": "hidaka-kokusai",
+   "reason": "town pages have nothing for 2026-27. https://www.town.hidaka.hokkaido.jp/culture/?category=60"
+  },
+  {
+   "slug": "mombetsu-oyama",
+   "reason": "no page about the ski hill on the city site. https://mombetsu.jp/"
+  },
+  {
+   "slug": "nakazato-snow-wood",
+   "reason": "the listed page is empty. https://www.e-yuzawa.gr.jp/yuzawa_snow/nakazato-snowwood/"
+  },
+  {
+   "slug": "oirase-keiryu-onsen",
+   "reason": "planned to open Dec 25 if snow allowed; current status is on a blog that refused us. https://oirase.or.jp/ski/ski.htm"
+  },
+  {
+   "slug": "saku-ski-garden-parada",
+   "reason": "winter pages have no 2026-27 facts. https://www.saku-parada.jp/ski-3/"
+  },
+  {
+   "slug": "wakasa-hyonosen",
+   "reason": "hours cover weekdays and weekends, but nothing says whether it has opened. https://www.hyounosen.co.jp/"
+  },
+  {
+   "slug": "yokone",
+   "reason": "day session has no closed day, but this season's opening is not stated. https://www.siroimori.co.jp/yokone-ski/ryokin.html"
+  }
+ ]
+}

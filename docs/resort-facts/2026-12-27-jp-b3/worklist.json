@@ -1,0 +1,571 @@
+{
+    "made": "2026-12-27",
+    "resorts": [
+        {
+            "slug": "biwako-valley",
+            "name": "Biwako Valley",
+            "where": "Shiga",
+            "country": "JP",
+            "website": "https://www.biwako-valley.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-28",
+                    "closes": null,
+                    "source": "https://www.biwako-valley.com/winter/",
+                    "note": "Resort's winter page: ski operations start Mon 12/28. No closing day stated. Lift hours on that page are still marked in preparation.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "hirayu-onsen",
+            "name": "Hirayu Onsen",
+            "where": "Gifu",
+            "country": "JP",
+            "website": "https://www.hirayunomori.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-27",
+                    "closes": null,
+                    "source": "https://www.hirayunomori.com/",
+                    "note": "Opening notice headline: Dec 27 (Sun).",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "okunakayama-kogen",
+            "name": "Okunakayama Kogen",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://www.okunakayamakogen.jp/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-27",
+                    "closes": null,
+                    "source": "https://www.okunakayamakogen.jp/",
+                    "note": "From the 12-26 opening notice headline.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "ani-ski-resort-mt-moriyoshi",
+            "name": "Ani Ski Resort (Mt. Moriyoshi)",
+            "where": "Akita",
+            "country": "JP",
+            "website": "https://www.aniski.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "asahi-shizenkan-snow-park",
+            "name": "Asahi Shizenkan Snow Park",
+            "where": "Yamagata",
+            "country": "JP",
+            "website": "https://www.shizenkan.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "edelweiss",
+            "name": "Edelweiss",
+            "where": "Tochigi",
+            "country": "JP",
+            "website": "https://edelsnow.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "fu-s-snow-area",
+            "name": "Fu's Snow Area",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.fujino-yagai-sports.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "fukui-izumi",
+            "name": "Fukui Izumi",
+            "where": "Fukui",
+            "country": "JP",
+            "website": "https://www.fukuiizumi.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hakusan-seymour",
+            "name": "Hakusan Seymour",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://sam-hakusan.com/seymour/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "iwappara",
+            "name": "Iwappara",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.iwa-ppara.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kamafuse-mountain",
+            "name": "Kamafuse Mountain",
+            "where": "Aomori",
+            "country": "JP",
+            "website": "https://kamafuse-ski.mutsu-taikyo.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": "2027-03-20",
+                    "source": "https://kamafuse-ski.mutsu-taikyo.jp/",
+                    "note": "Planned season 12/19 to 3/20; lifts not running yet for lack of snow.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "karuizawa-snow-park",
+            "name": "Karuizawa Snow Park",
+            "where": "Gunma",
+            "country": "JP",
+            "website": "https://karuizawa-snowpark.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-24",
+                    "closes": null,
+                    "source": "https://karuizawa-snowpark.com/news/",
+                    "note": "Opening notice for Dec 24.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "koide",
+            "name": "Koide",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.sp-koide.org/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kutsuki-snow-park",
+            "name": "Kutsuki Snow Park",
+            "where": "Shiga",
+            "country": "JP",
+            "website": "https://kutsuki-snowpark.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "kuzuryu",
+            "name": "Kuzuryu",
+            "where": "Fukui",
+            "country": "JP",
+            "website": "https://www.kuzuryu-skiland.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "miyagi-zao-eboshi-resort",
+            "name": "Miyagi Zao Eboshi Resort",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://www.eboshi.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mont-deus-hida-kuraiyama-snow-park",
+            "name": "Mont Deus Hida-kuraiyama Snow Park",
+            "where": "Gifu",
+            "country": "JP",
+            "website": "https://www.montdeus.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "moya-hills",
+            "name": "Moya Hills",
+            "where": "Aomori",
+            "country": "JP",
+            "website": "https://www.moyahills.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "new-greenpia-tsunan",
+            "name": "New Greenpia Tsunan",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.new-greenpia.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "onikoube",
+            "name": "Onikoube",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://www.onikoube.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sapporo-bankei",
+            "name": "Sapporo Bankei",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.bankei.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-11",
+                    "closes": null,
+                    "source": "https://www.bankei.co.jp/",
+                    "note": "Opened 12-11 with the center lift only. Closing day not stated.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "shichinohe",
+            "name": "Shichinohe",
+            "where": "Aomori",
+            "country": "JP",
+            "website": "https://www.shichinohe-kankou.jp/kazoku/ski",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": false,
+            "current": {
+                "hours": null,
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.shichinohe-kankou.jp/kazoku/ski",
+                    "note": "Night 17:00-21:00, closed Sundays; the facility is closed every Monday, so Tue to Sat.",
+                    "checked": "2026-12-26"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "snow-cruise-onze",
+            "name": "Snow Cruise Onze",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://onze.jp/",
+            "need": [
+                "hours"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-18",
+                    "closes": "2027-03-28",
+                    "source": "https://onze.jp/",
+                    "note": "'2026-12-18 to 2027-03-28 (planned)'.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "sun-meadows-kiyosato",
+            "name": "Sun Meadows Kiyosato",
+            "where": "Yamanashi",
+            "country": "JP",
+            "website": "https://www.sunmeadows.co.jp/",
+            "need": [
+                "hours"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-24",
+                    "closes": "2027-04-04",
+                    "source": "https://www.sunmeadows.co.jp/",
+                    "note": "Planned season Dec 24 to Apr 4; opened Dec 24 with the G2 course.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "unazuki-snow-park",
+            "name": "Unazuki Snow Park",
+            "where": "Toyama",
+            "country": "JP",
+            "website": "https://www.unazuki-snowpark.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": "2027-03-07",
+                    "source": "https://www.unazuki-snowpark.com/",
+                    "note": "Season listed Dec 25 to Mar 7, but a Dec 24 notice postponed the opening with no new date seen, so opening is left out.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "wakasa-hyonosen",
+            "name": "Wakasa Hyonosen",
+            "where": "Tottori",
+            "country": "JP",
+            "website": "https://www.hyounosen.co.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "washigatake",
+            "name": "Washigatake",
+            "where": "Gifu",
+            "country": "JP",
+            "website": "https://ski.washigatake.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "yashima",
+            "name": "Yashima",
+            "where": "Akita",
+            "country": "JP",
+            "website": "https://ski.city.yurihonjo.lg.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "zao-sumikawa",
+            "name": "Zao Sumikawa",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "http://www.zao-sumikawa.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        }
+    ]
+}

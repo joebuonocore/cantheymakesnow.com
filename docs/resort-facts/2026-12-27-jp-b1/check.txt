@@ -1,0 +1,43 @@
+new      hours    chikusa-kogen  {"weekday": {"open": "08:30", "close": "17:00"}, "weekend": {"open": "08:00", "close": "17:00"}, "season": null, "source": "https://www.chikusakogen.com/charge/
+new      hours    joetsu-kokusai  {"weekday": {"open": "08:00", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-12", "to": "2027-04-04"}, "source": "https://jkokusai.co.jp/news/2
+new      hours    kenmin-no-mori  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:30"}, "season": null, "source": "https://hiroshima-kenmori.com/archiv
+new      hours    sky-valley  {"weekday": {"open": "08:30", "close": "16:50"}, "weekend": null, "season": null, "source": "https://skyvalley.jp/area", "note": "Lifts start 8:30 to 9:00 and e
+new      hours    yuzawa-nakazato-snow-resort  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.yuzawa-nakazato.com/winter/gerende/course/", "note": "S
+new      hours    asahi-prime  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://asahivalley.jp/winter/", "note": "From the live lift status
+new      hours    chuo-do-ina  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "17:00"}, "season": {"from": "2026-12-26", "to": "2027-03-22"}, "source":
+new      hours    hakkai-sanroku  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": {"open": "08:00", "close": "16:30"}, "season": null, "source": "https://hakkai36.com/fee/", "note": 
+new      hours    ikenotaira-onsen  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://alpenblick-resort.com/ski", "note": null, "checked": "2026-
+new      hours    kuma-skiland  {"weekday": {"open": "09:00", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-26", "to": "2027-03-07"}, "source": "https://kumax.co.jp/page/info
+new      hours    kurumayama-kogen-skypark  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-23", "to": "2027-03-31"}, "source": "https://winter.kurumayama-sky
+new      hours    megahira  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:00", "close": "17:00"}, "season": {"from": "2026-12-18", "to": "2027-03-14"}, "source":
+new      hours    minami-furano  {"weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-29", "to": "2027-03-07"}, "source": "https://www.town.minamifurano
+new      hours    mt-norikura-snow-resort  {"weekday": {"open": "08:45", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.brnorikura.jp/course/", "note": "Two of the four lifts 
+new      hours    ogna-hotaka  {"weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:00", "close": "16:00"}, "season": null, "source": "https://k-hotaka.jp/ogna/slope-guide
+new      hours    tateyama-sanroku  {"weekday": {"open": "08:00", "close": "16:10"}, "weekend": null, "season": null, "source": "https://www.tateyama36.co.jp/price/", "note": "Lifts start 8:00 to 
+new      hours    x-jam-takaifuji  {"weekday": {"open": "08:15", "close": "16:20"}, "weekend": null, "season": {"from": "2026-12-28", "to": "2027-03-28"}, "source": "https://x-jam.jp/liftpass/", 
+new      hours    yudonosan  {"weekday": {"open": "08:45", "close": "16:00"}, "weekend": null, "season": null, "source": "https://yudonosan.com/price/", "note": "Closing varies with sunset.
+new      hours    yuzawa-kogen  {"weekday": {"open": "08:40", "close": "17:00"}, "weekend": null, "season": {"from": "2026-12-28", "to": "2027-04-04"}, "source": "https://www.yuzawakogen.com/t
+new      night    joetsu-kokusai  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}], "extra": [], "season": {"from": "2026-12-19", "to": "2027-03-22"},
+new      night    kuma-skiland  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "22:00"}], "extra": [], "season": {"from": "2026-12-26", "to": "2027-03-07"},
+new      night    kurumayama-kogen-skypark  {"schedule": [], "extra": [{"from": "2026-12-31", "to": "2026-12-31", "days": ["thu"], "close": "21:00"}, {"from": "2027-02-20", "to": "2027-02-20", "days": ["s
+new      noNight  ohana-resort
+new      noNight  x-jam-takaifuji
+new      season   chateau-shiozawa  {"opens": "2026-12-28", "closes": null, "source": "https://chateau-shiozawa.jp/7017/", "note": "Partial opening planned from 12/28, depends on snow.", "checked"
+changed  season   chuo-do-ina  {"opens": "2026-12-26", "closes": "2027-03-22", "source": "https://inaski.com/parkinfo", "note": "Planned season 12/26 to 3/22.", "checked": "2026-12-27"}
+new      season   hakkai-sanroku  {"opens": null, "closes": "2027-03-14", "source": "https://hakkai36.com/fee/", "note": "Planned. The 12/25 opening was postponed with no new date.", "checked": 
+new      season   ikenotaira-onsen  {"opens": "2026-12-19", "closes": null, "source": "https://alpenblick-resort.com/ski/26-27-ticket-info", "note": null, "checked": "2026-12-27"}
+new      season   ishizuchi  {"opens": "2026-12-29", "closes": null, "source": "https://www.ishizuchi.com/news/65/", "note": "Beginner area opens 12/29 at 9:00; other courses later.", "chec
+changed  season   kuma-skiland  {"opens": "2026-12-26", "closes": "2027-03-07", "source": "https://kumax.co.jp/page/information.html", "note": "Opened 12/26. Closing day is planned.", "checked
+new      season   kurumayama-kogen-skypark  {"opens": "2026-12-23", "closes": "2027-03-31", "source": "https://winter.kurumayama-skypark.com/ticket", "note": "Closing day is planned.", "checked": "2026-12
+changed  season   megahira  {"opens": "2026-12-18", "closes": "2027-03-14", "source": "https://www.megahira.co.jp/ski/hours/", "note": "Planned. Closed Tuesdays.", "checked": "2026-12-27"}
+new      season   minami-furano  {"opens": "2026-12-29", "closes": "2027-03-07", "source": "https://www.town.minamifurano.hokkaido.jp/all-facility/minamifuranoski/", "note": "Planned.", "checke
+new      season   mt-norikura-snow-resort  {"opens": "2026-12-24", "closes": null, "source": "https://www.brnorikura.jp/", "note": null, "checked": "2026-12-27"}
+new      season   nukabira-gensenkyo  {"opens": "2026-12-30", "closes": null, "source": "https://ichida54.wixsite.com/nukabiraskijyo", "note": "Scheduled, may change with snow.", "checked": "2026-12
+new      season   ogna-hotaka  {"opens": null, "closes": "2027-03-22", "source": "https://k-hotaka.jp/ogna/slope-guide", "note": "Planned. Opening postponed with no new date: https://k-hotaka
+new      season   ohana-resort  {"opens": "2026-12-29", "closes": null, "source": "https://ohana-shiga.com/", "note": "Target date, depends on snow.", "checked": "2026-12-27"}
+new      season   takamine-mountain-park  {"opens": "2026-11-23", "closes": null, "source": "https://asama2000.com/information.html", "note": "Pre-opening 11/23, grand opening 11/28.", "checked": "2026-
+new      season   tateyama-sanroku  {"opens": "2026-12-28", "closes": null, "source": "https://www.tateyama36.co.jp/ski", "note": null, "checked": "2026-12-27"}
+new      season   x-jam-takaifuji  {"opens": "2026-12-28", "closes": "2027-03-28", "source": "https://x-jam.jp/liftpass/", "note": "Planned close. The 12/28 opening is from the resort's opening n
+new      season   yudonosan  {"opens": null, "closes": "2027-03-31", "source": "https://yudonosan.com/price/", "note": "Planned, may change with snow.", "checked": "2026-12-27"}
+new      season   yuzawa-kogen  {"opens": "2026-12-28", "closes": "2027-04-04", "source": "https://www.yuzawakogen.com/winter/tickets/", "note": "Highland area closes 4/4, foot area 3/28. Ski 
+42 changes, 0 skipped, 23 unknown.

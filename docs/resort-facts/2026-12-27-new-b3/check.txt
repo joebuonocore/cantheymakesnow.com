@@ -1,0 +1,34 @@
+new      hours    mount-timothy  {"weekday": {"open": "09:00", "close": "15:15"}, "weekend": null, "season": null, "source": "https://skitimothy.com/ski-resort/plan-your-visit/hours/", "note": 
+new      hours    mt-lemmon-ski-valley  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.skithelemmon.com/new-page-1", "note": "All-day ski tick
+new      hours    nitehawk  {"weekday": {"open": "17:30", "close": "21:30"}, "weekend": {"open": "11:00", "close": "18:00"}, "season": null, "source": "https://gonitehawk.com/winter/freque
+new      hours    nomugitoge  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:00"}, "season": null, "source": "http://gakutoresort.jp/facility/", "
+new      hours    oku-kannabe  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-28", "to": "2027-03-22"}, "source": "https://okukan.com/gelande/",
+new      hours    petit-chamonix  {"weekday": {"open": "10:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://petitchamonix.com/", "note": "Weekends only from January to
+new      hours    pin-rouge  {"weekday": null, "weekend": null, "season": null, "source": "https://www.pinrouge.com/skialpin", "note": "From the page's calendar. Closed Dec 25; Jan 1 12:00 
+new      hours    pine-creek  {"weekday": {"open": "09:30", "close": "16:00"}, "weekend": null, "season": null, "source": "http://www.pinecreekskiresort.com", "note": null, "checked": "2026-
+new      hours    porcupine-mountains  {"weekday": {"open": "09:00", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.michigan.gov/skitheporkies", "note": "Friday to Monday,
+new      hours    powder-king  {"weekday": {"open": "09:30", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.powderking.com/", "note": "Home page says open daily. T
+new      hours    purden-ski-village  {"weekday": {"open": "10:00", "close": "15:00"}, "weekend": null, "season": null, "source": "https://www.purden.com/skihours.html", "note": "Fridays, weekends a
+new      hours    rotarun  {"weekday": {"open": "11:00", "close": "15:00"}, "weekend": null, "season": null, "source": "https://rotarun.org/calendar-2/", "note": "Daytime is Saturday and 
+new      hours    royal-mountain  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.royalmountain.com/hours-1", "note": "Weekends and holid
+new      hours    salmo-ski-hill  {"weekday": {"open": "17:30", "close": "21:00"}, "weekend": {"open": "09:00", "close": "15:30"}, "season": null, "source": "https://www.skisalmo.com", "note": "
+new      hours    sandia-peak  {"weekday": {"open": "09:00", "close": "15:00"}, "weekend": null, "season": null, "source": "https://www.sandia.ski/", "note": "Open 7 days a week.", "checked":
+new      hours    ski-chantecler  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://www.skichantecler.com/en/our-schedule/", "note": "10:00 ope
+new      hours    ski-la-reserve  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:00"}, "season": null, "source": "https://skilareserve.com/calendrier"
+new      hours    ski-montcalm  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://skimontcalm.com/horaires", "note": "Daily Dec 18 to Jan 4; 
+new      hours    snowhaven  {"weekday": {"open": "10:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://grangeville.us/snowhaven-facebook2/ski-tickets-and-hours-of
+new      night    nitehawk  {"schedule": [{"days": ["wed", "thu", "fri"], "close": "21:30"}], "extra": [], "season": null, "source": "https://gonitehawk.com/winter/frequently-asked-questio
+new      night    rotarun  {"schedule": [{"days": ["wed", "fri"], "close": "21:00"}], "extra": [], "season": null, "source": "https://rotarun.org/calendar-2/", "note": "From a search resu
+new      night    salmo-ski-hill  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "sat"], "close": "21:00"}], "extra": [], "except": ["2026-12-26", "2026-12-28", "2026-12-29", "2026-12-30", 
+new      night    ski-montcalm  {"schedule": [], "extra": [{"from": "2026-12-19", "to": "2026-12-19", "close": "21:00"}, {"from": "2026-12-20", "to": "2026-12-20", "close": "20:00"}, {"from": 
+new      noNight  oku-kannabe
+new      noNight  quechee-ski-hill
+new      season   nitehawk  {"opens": "2026-12-26", "closes": null, "source": "https://gonitehawk.com/", "note": "Limited terrain on opening day.", "checked": "2026-12-27"}
+new      season   nomugitoge  {"opens": "2026-12-30", "closes": null, "source": "http://gakutoresort.jp/", "note": "From a search result: Dec 25 notice moved opening from Dec 28 to Dec 30.",
+new      season   oku-kannabe  {"opens": "2026-12-28", "closes": "2027-03-22", "source": "https://okukan.com/gelande/", "note": "Planned dates.", "checked": "2026-12-27"}
+new      season   pine-creek  {"opens": "2026-12-18", "closes": null, "source": "http://www.pinecreekskiresort.com", "note": null, "checked": "2026-12-27"}
+new      season   rotarun  {"opens": "2026-12-19", "closes": null, "source": "https://rotarun.org/", "note": "From a search result.", "checked": "2026-12-27"}
+new      season   ski-la-tuque  {"opens": "2027-01-02", "closes": null, "source": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales", "note": "Postpone
+new      season   salmo-ski-hill  {"opens": "2026-12-26", "closes": null, "source": "https://www.skisalmo.com", "note": null, "checked": "2026-12-27"}
+new      season   snowhaven  {"opens": "2026-12-19", "closes": null, "source": "https://grangeville.us/snowhaven-facebook2/ski-tickets-and-hours-of-operation/", "note": "Planned, weather de
+33 changes, 0 skipped, 26 unknown.
