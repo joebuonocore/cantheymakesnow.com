@@ -17904,6 +17904,72 @@
      }
     },
     {
+     "slug": "bad-kleinkirchheim",
+     "name": "Bad Kleinkirchheim",
+     "state": "AT-2",
+     "source": "https://www.indyskipass.com/our-resorts/bad-kleinkirchheim",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day."
+      }
+     }
+    },
+    {
+     "slug": "heiligenblut",
+     "name": "Heiligenblut",
+     "state": "AT-2",
+     "source": "https://www.indyskipass.com/our-resorts/skigebiet-heiligenblut-grossglockner",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day."
+      }
+     }
+    },
+    {
+     "slug": "petzen",
+     "name": "Petzen",
+     "state": "AT-2",
+     "source": "https://www.indyskipass.com/our-resorts/petzen",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day."
+      }
+     }
+    },
+    {
      "slug": "obertauern",
      "name": "Obertauern",
      "state": "AT-5",
@@ -25222,37 +25288,157 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Ankogel Mallnitz",
     "Dachstein Glacier",
-    "Feuerkogel",
-    "Freesports Arena Dachstein Krippenstein",
     "Galsterberg",
     "Hauser Kaibling",
     "Hinterreit",
-    "Hochficht-Böhmerwald",
     "Hochkeil",
     "Kaiserau",
-    "Kasberg Grünau - Almtal",
     "Lessach",
     "Loser-Altaussee",
     "Lärchenhof-Erpfendorf",
-    "Mölltaler Gletscher",
     "Petersbründl",
     "Planai & Hochwurzen",
     "Planneralm",
     "Ramsau am Dachstein",
     "Reiteralm",
     "Riesneralm - Donnersbachwald",
-    "Skigebiet Hinterstoder",
     "St. Martin am Tennengebirge",
     "Tauplitz / Bad Mitterndorf",
     "Untersbergbahn",
     "Winklmoosalm (Germany)",
-    "Wurzeralm",
     "Yappys Winterland Kirchdorf",
     "Zederhaus"
    ],
    "resorts": [
+    {
+     "slug": "ankogel-mallnitz",
+     "name": "Ankogel-Mallnitz",
+     "state": "AT-2",
+     "source": "https://www.superskicard.com/de/skigebiete.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "molltaler-gletscher",
+     "name": "Mölltaler Gletscher",
+     "state": "AT-2",
+     "source": "https://www.superskicard.com/de/moelltaler-gletscherbahnen.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "dachstein-krippenstein",
+     "name": "Dachstein Krippenstein",
+     "state": "AT-4",
+     "source": "https://www.superskicard.com/de/skigebiet-dachstein-west.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "feuerkogel",
+     "name": "Feuerkogel",
+     "state": "AT-4",
+     "source": "https://www.superskicard.com/de/skigebiet-dachstein-west.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hinterstoder",
+     "name": "Hinterstoder",
+     "state": "AT-4",
+     "source": "https://www.superskicard.com/de/hinterstoder-wurzeralm.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hochficht",
+     "name": "Hochficht",
+     "state": "AT-4",
+     "source": "https://www.superskicard.com/de/skigebiete.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kasberg",
+     "name": "Kasberg",
+     "state": "AT-4",
+     "source": "https://www.superskicard.com/de/skigebiet-dachstein-west.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "wurzeralm",
+     "name": "Wurzeralm",
+     "state": "AT-4",
+     "source": "https://www.superskicard.com/de/hinterstoder-wurzeralm.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
     {
      "slug": "almenwelt-lofer",
      "name": "Almenwelt Lofer",
@@ -28386,32 +28572,332 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Ankogel Mallnitz",
-    "Bad Kleinkirchheim",
-    "Bergbahn Weissensee",
-    "Bodental",
-    "Dreiländereck - Arnoldstein",
-    "Embergeralm",
-    "Flattnitz",
-    "Gerlitzen Alpe",
-    "Gitschtal",
-    "Goldeck",
-    "Großglockner Heiligenblut",
-    "Heidialm",
-    "Hochrindl",
-    "Klippitztörl",
-    "Koralpe",
     "Kötschach-Mauthen",
-    "Mölltaler Gletscher",
-    "Nassfeld, Mokrine",
     "Prägraten",
-    "Simonhöhe",
     "Skieldorado Hrast",
-    "Skigebiet Petzen",
-    "Turracher Höhe",
-    "Weinebene"
+    "Turracher Höhe"
    ],
    "resorts": [
+    {
+     "slug": "ankogel-mallnitz",
+     "name": "Ankogel-Mallnitz",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "bad-kleinkirchheim",
+     "name": "Bad Kleinkirchheim",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "bodental",
+     "name": "Bodental",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "dreilandereck",
+     "name": "Dreiländereck",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "emberger-alm",
+     "name": "Emberger Alm",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "flattnitz",
+     "name": "Flattnitz",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "gerlitzen-alpe",
+     "name": "Gerlitzen Alpe",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "goldeck",
+     "name": "Goldeck",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "heidi-alm-falkert",
+     "name": "Heidi-Alm Falkert",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "heiligenblut",
+     "name": "Heiligenblut",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hochrindl",
+     "name": "Hochrindl",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "klippitztorl",
+     "name": "Klippitztörl",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "koralpe",
+     "name": "Koralpe",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "molltaler-gletscher",
+     "name": "Mölltaler Gletscher",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "nassfeld",
+     "name": "Nassfeld",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "petzen",
+     "name": "Petzen",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "simonhohe",
+     "name": "Simonhöhe",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "weinebene",
+     "name": "Weinebene",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "weissbriach",
+     "name": "Weissbriach",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "weissensee",
+     "name": "Weissensee",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
     {
      "slug": "katschberg",
      "name": "Katschberg",

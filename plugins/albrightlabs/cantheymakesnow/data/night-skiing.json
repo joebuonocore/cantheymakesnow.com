@@ -561,6 +561,24 @@
    "note": "La Chapelle snowpark and its tow, 17:00 to 19:00.",
    "checked": "2026-12-28"
   },
+  "bad-kleinkirchheim": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-31",
+    "to": "2027-03-04"
+   },
+   "source": "https://www.badkleinkirchheim.com/en/offers-highlights/winter/",
+   "note": "Sonnleitenlift, from 19:00, free.",
+   "checked": "2026-12-28"
+  },
   "beaver-mountain": {
    "schedule": [],
    "extra": [
@@ -3093,6 +3111,27 @@
    "note": "Night skiing ('Yoru Dyna') until 23:00 (last lift 22:30) Dec 26-Mar 21 except Dec 31 and Jan 1; FAQ gives Dec 27-Mar 28, so dates differ between pages.",
    "checked": "2026-12-27"
   },
+  "eberschwang": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.ski-eberschwang.at/oeffnugszeiten-preise/",
+   "note": "Every evening under floodlights when the lift runs. Not running on Dec 28.",
+   "checked": "2026-12-28"
+  },
   "ehrwalder-wettersteinbahnen": {
    "schedule": [
     {
@@ -3232,6 +3271,41 @@
    },
    "source": "https://www.altiservice.com/font-romeu-pyrenees-2000/activites/ski-snow",
    "note": "Gentianes run at Pyrénées 2000, 700 m, €7. Saturdays 18:00 to 21:00 outside the school holidays; Mondays and Tuesdays in the holidays, 18:00 to 21:00 at Christmas and 18:30 to 21:30 in February. The page gives no dates: these follow the French school holidays, all zones.",
+   "checked": "2026-12-28"
+  },
+  "forsteralm": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-02-26"
+   },
+   "source": "https://www.forsteralm.com/",
+   "note": "From 17:00. Fridays, and also Saturdays Dec 26 and Jan 2.",
    "checked": "2026-12-28"
   },
   "fujimi-kogen": {
@@ -4301,6 +4375,104 @@
    "source": "https://hatleypointe.com/hours/",
    "note": "Open to 9 PM daily Dec 12-Mar 8; target opening Dec 12"
   },
+  "heidi-alm-falkert": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-05",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-02",
+     "to": "2027-02-02",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-02-09",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-16",
+     "to": "2027-02-16",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "season": null,
+   "source": "https://www.heidialm.at/de/event/nacht-skilauf-im-heidi-alm-skipark",
+   "note": "Tuesdays in the school holidays, on the Sonnenlift, from 18:30.",
+   "checked": "2026-12-28"
+  },
+  "heiligenblut": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-20",
+     "to": "2027-01-20",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-01",
+     "to": "2027-02-01",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-08",
+     "to": "2027-02-08",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://skisport.com/grossglockner/de/dc/detail/Veranstaltung/nachtskilauf-auf-der-schulwiese-zieh-deine-schwuenge-unter-sternen",
+   "note": "Five evenings on the Schulwiese in the village, 18:30 to 21:00; the first was Dec 28.",
+   "checked": "2026-12-28"
+  },
   "hidaka-kokusai": {
    "schedule": [
     {
@@ -4645,6 +4817,34 @@
    "checked": "2026-12-27",
    "partial": true
   },
+  "hochficht": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-06",
+    "to": "2027-02-26"
+   },
+   "source": "https://skisport.com/hochficht/de/skigebiet-1-1",
+   "note": "Wenzelwiese run (Reischlbergbahn I), from 16:00. Also Dec 30.",
+   "checked": "2026-12-28"
+  },
   "hochfugen": {
    "schedule": [],
    "extra": [
@@ -4710,6 +4910,71 @@
    "note": "Seven Thursdays only: free night skiing on the Lamark lifts from 19:30 to 20:50, before the show at 21:00.",
    "checked": "2026-12-28"
   },
+  "hochkar": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-03",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-05",
+     "to": "2027-02-05",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-02-09",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-12",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-17",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-19",
+     "to": "2027-02-19",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.hochkar.com/nachtskifahren",
+   "note": "Selected evenings on the Almhang, from 18:00. The first (Dec 28) was cancelled because of a storm.",
+   "checked": "2026-12-28"
+  },
   "hochkonig": {
    "schedule": [
     {
@@ -4730,6 +4995,24 @@
    "note": "Simmerlift in Maria Alm, from 18:30. From a search result quoting this page of its site; the page itself gave an error on Dec 28.",
    "checked": "2026-12-28"
   },
+  "hochlecken": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.hochlecken.at/offnungszeiten/",
+   "note": "From 16:30, once it opens.",
+   "checked": "2026-12-28"
+  },
   "hochoetz": {
    "schedule": [
     {
@@ -4743,6 +5026,63 @@
    "season": null,
    "source": "https://www.oetztal.com/en/activities/winter/skiing-snowboarding/hochoetz-ski-area/skipass-prices",
    "note": "Tuesdays from 20:00 on the Wiesenlift.",
+   "checked": "2026-12-28"
+  },
+  "hochrindl": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-03",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-17",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.hochrindl.at/aktuelles/",
+   "note": "Selected evenings, 17:00 to 19:00.",
    "checked": "2026-12-28"
   },
   "hogadon-basin": {
@@ -5783,6 +6123,32 @@
    },
    "source": "https://www.kingpine.com/tickets-passes/ticket-rates/",
    "note": "Non-holiday Tuesdays to 8 PM from Jan 5.",
+   "checked": "2026-12-28"
+  },
+  "kirchschlag-bei-linz": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://schilifte-kirchschlag.at/",
+   "note": "Lifts 1 and 2 under floodlights. Posted a week ahead; the tourist office lists Wednesday to Saturday until 21:00 in general.",
    "checked": "2026-12-28"
   },
   "kiroro-resort": {
@@ -8960,6 +9326,30 @@
    "note": "Night First Track, 18:00 to 19:30 (Feb 20: 17:30 to 20:00). Separate ticket.",
    "checked": "2026-12-28"
   },
+  "nassfeld": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-30",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pistenhighlights/Nachtskilauf",
+   "note": "Saturdays Jan 2 to Mar 6 on the Carnia run in Tröpolach, from 18:30. Wednesdays Dec 30 to Mar 3 on the practice slope at Sonnenalpe, 17:30 to 20:00, free.",
+   "checked": "2026-12-28"
+  },
   "nayoro-piyashiri": {
    "schedule": [
     {
@@ -11043,6 +11433,58 @@
    "note": "Medrig Night Fever, seven Wednesdays: night skiing on the Zeinis lift from 19:15 to 22:00, with a concert.",
    "checked": "2026-12-28"
   },
+  "semmering-hirschenkogel": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-09",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-28",
+     "to": "2027-02-20",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-24"
+   ],
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.semmering.com/betriebszeiten-winter/",
+   "note": "From 18:00. Every evening Dec 25 to Jan 9 and Jan 28 to Feb 20, otherwise Thursday to Saturday.",
+   "checked": "2026-12-28"
+  },
   "serfaus-fiss-ladis": {
    "schedule": [
     {
@@ -11398,6 +11840,40 @@
    "season": null,
    "source": "https://www.skisilverstar.com/the-mountain/hours-of-operation/",
    "note": "From a search result: night skiing Fri and Sat from Dec 11 until 20:30; bonus nights Dec 27-30; none Dec 25."
+  },
+  "simonhohe": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-02-27"
+   },
+   "source": "https://www.simonhoehe.at/nachtskifahren-nachtrodeln/",
+   "note": "Every evening from 18:00 on the Hocheck run: Dec 5 to 19, Dec 26 to 30, Jan 2 to Feb 27.",
+   "checked": "2026-12-28"
   },
   "skeetawk": {
    "schedule": [
@@ -13905,6 +14381,57 @@
    "source": "https://www.welchvillage.com/hours/",
    "note": "Lights on every night open."
   },
+  "wexl-arena": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-05",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-31",
+     "to": "2027-02-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.wexlarena.at/en/service-infos/prices-opening-hours/prices-opening-hours-winter",
+   "note": "Fridays and Saturdays, and every day Dec 25 to Jan 5 (Dec 31 only until 17:00) and Jan 31 to Feb 6.",
+   "checked": "2026-12-28"
+  },
   "whaleback": {
    "schedule": [
     {
@@ -14844,6 +15371,42 @@
   },
   "brambruesch": {
    "source": "https://www.churbergbahnen.ch/de/Bergbahnen/Betriebszeiten-Tarife",
+   "checked": "2026-12-28"
+  },
+  "annaberg-lower-austria": {
+   "source": "https://www.annaberg.info/betriebszeiten",
+   "checked": "2026-12-28"
+  },
+  "dachstein-krippenstein": {
+   "source": "https://www.dachstein-salzkammergut.com/en/winter/operation-times-winter",
+   "checked": "2026-12-28"
+  },
+  "dreilandereck": {
+   "source": "https://www.3laendereck.at/de/winter/preise",
+   "checked": "2026-12-28"
+  },
+  "feuerkogel": {
+   "source": "https://www.feuerkogel.info/en/News/operation-times",
+   "checked": "2026-12-28"
+  },
+  "gemeindealpe-mitterbach": {
+   "source": "https://www.gemeindealpe.at/betriebszeiten-im-winter",
+   "checked": "2026-12-28"
+  },
+  "gerlitzen-alpe": {
+   "source": "https://www.gerlitzen.com/api/media/file/Gerlitzen_Skimap_2026_winter_655x435_DE_final_web.pdf",
+   "checked": "2026-12-28"
+  },
+  "hinterstoder": {
+   "source": "https://skisport.com/hinterstoder/de/winter/oeffnungszeiten",
+   "checked": "2026-12-28"
+  },
+  "monichkirchen-mariensee": {
+   "source": "https://www.erlebnisalm.com/betriebszeiten",
+   "checked": "2026-12-28"
+  },
+  "wurzeralm": {
+   "source": "https://skisport.com/wurzeralm/de/winter/oeffnungszeiten",
    "checked": "2026-12-28"
   }
  }

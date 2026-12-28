@@ -2152,6 +2152,979 @@
    "note": "From Mar 1 it opens and closes an hour earlier."
   },
   {
+   "slug": "ankogel-mallnitz",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.ankogel-mallnitz.at/de",
+   "note": "The cable car runs until 16:30, the Köfele lifts until 16:00."
+  },
+  {
+   "slug": "annaberg-lower-austria",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.annaberg.info/betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "arralifte-harmanschlag",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://www.arralifte.at/tickets/",
+   "note": "From its day ticket times. Whether it opens every day is not given."
+  },
+  {
+   "slug": "bad-kleinkirchheim",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.badkleinkirchheim.com/skigebiet/preise-oeffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "bodental",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-07"
+   },
+   "source": "https://www.skiresort.com/en/ski-resort/bodental-unterbergen-ferlach/snow-report/",
+   "note": "From a search result quoting skiresort.info's page for this winter; its tourist office gives none."
+  },
+  {
+   "slug": "dachstein-krippenstein",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.dachstein-salzkammergut.com/en/winter/operation-times-winter",
+   "note": "Cable car: section 1 from 08:30 to 16:50, section 2 from 08:40, section 3 from 08:50 to 16:30. Lifts 09:00 to 16:00."
+  },
+  {
+   "slug": "dreilandereck",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "source": "https://www.3laendereck.at/de/winter/preise",
+   "note": "Last ride up 15:45."
+  },
+  {
+   "slug": "eberschwang",
+   "weekday": {
+    "open": "13:00",
+    "close": "20:30"
+   },
+   "weekend": {
+    "open": "08:00",
+    "close": "20:30"
+   },
+   "season": null,
+   "source": "https://www.ski-eberschwang.at/oeffnugszeiten-preise/",
+   "note": "In the school holidays daily from 08:00. Times vary with weather and snow. Not running on Dec 28."
+  },
+  {
+   "slug": "emberger-alm",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-14"
+   },
+   "source": "https://www.embergeralm.info/liftpreise_D.php",
+   "note": "These are the ticket office's hours; hdsports.org gives the same for the lifts."
+  },
+  {
+   "slug": "feuerkogel",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-01",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.feuerkogel.info/en/News/operation-times",
+   "note": "Cable car from Ebensee 08:30 to 17:00, lifts 09:00 to 16:00."
+  },
+  {
+   "slug": "flattnitz",
+   "weekday": null,
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-07"
+   },
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": null,
+     "weekend": null
+    },
+    {
+     "from": "2027-01-15",
+     "to": "2027-02-28",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": null,
+     "weekend": null
+    },
+    {
+     "from": "2027-03-05",
+     "to": "2027-03-07",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": null,
+     "weekend": null
+    }
+   ],
+   "source": "https://www.alpengasthof-isopp.at/schlepplift-und-skiverleih/",
+   "note": "Its site gives the days, not the times. No lifts Jan 11 to 14 and Mar 1 to 4."
+  },
+  {
+   "slug": "forsteralm",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-07"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-02-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.forsteralm.com/",
+   "note": "Weekends only before Christmas and from Feb 27; daily Dec 25 to Feb 21. Depends on snow."
+  },
+  {
+   "slug": "gemeindealpe-mitterbach",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.gemeindealpe.at/betriebszeiten-im-winter",
+   "note": "Last ride 15:45."
+  },
+  {
+   "slug": "gerlitzen-alpe",
+   "weekday": {
+    "open": "07:40",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.gerlitzen.com/en/gerlitzen-alpe-ski-resort/opening-hours",
+   "note": "Hours since Dec 26, when every lift began starting 15 minutes earlier (no end given): Kanzelbahn gondola from Annenheim 07:40 to 16:30, second section 07:55 to 16:00, Klösterle lifts from 08:00, the others 08:10 to 16:00."
+  },
+  {
+   "slug": "goldeck",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.sportberg-goldeck.com/en/",
+   "note": "Last ride down on the Goldeck cable car 16:15."
+  },
+  {
+   "slug": "heidi-alm-falkert",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.bergfex.at/falkert/",
+   "note": "Times from a search result quoting bergfex for this winter; its own day tickets start at 09:00."
+  },
+  {
+   "slug": "heiligenblut",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "source": "https://skisport.com/grossglockner/de/winter/oeffnungszeiten",
+   "note": null
+  },
+  {
+   "slug": "hinterstoder",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04"
+   },
+   "source": "https://skisport.com/hinterstoder/de/winter/oeffnungszeiten",
+   "note": "Hössbahn gondola 08:30 to 16:30, Höss-Express chairlift 08:45 to 16:00."
+  },
+  {
+   "slug": "hochbarneck",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.bergfex.at/hochbaerneck/",
+   "note": "From a search result quoting bergfex for this winter; its own site gives none."
+  },
+  {
+   "slug": "hochficht",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-03-29"
+   },
+   "source": "https://skisport.com/hochficht/de/skigebiet-1-1",
+   "note": null
+  },
+  {
+   "slug": "hochkar",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.hochkar.com/betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "hochlecken",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.hochlecken.at/offnungszeiten/",
+   "note": "Its plan: daily until Jan 10, then Wednesday to Sunday, Wednesdays and Thursdays from 12:00.",
+   "byDay": {
+    "wed": {
+     "open": "12:00",
+     "close": "16:00"
+    },
+    "thu": {
+     "open": "12:00",
+     "close": "16:00"
+    }
+   }
+  },
+  {
+   "slug": "hochrindl",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.hdsports.org/skifahren/hochrindl",
+   "note": "Times from hdsports.org; its own site gives none."
+  },
+  {
+   "slug": "kasberg",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-29"
+   },
+   "periods": [
+    {
+     "from": "2026-12-12",
+     "to": "2026-12-18",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://kasberg.at/",
+   "note": "Dec 12 to 18 from 09:00."
+  },
+  {
+   "slug": "kirchschlag-bei-linz",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-30",
+    "to": null
+   },
+   "source": "https://schilifte-kirchschlag.at/",
+   "note": "Only posted a week ahead, and depends on snow. Lift 3 stops at 16:15 on floodlit days."
+  },
+  {
+   "slug": "klippitztorl",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-29",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "15:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.klippitz.at/winter/",
+   "note": "From Mar 1 the lifts run 08:00 to 15:00 (from its winter folder)."
+  },
+  {
+   "slug": "konigsberg-hollenstein",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2027-01-02",
+    "to": null
+   },
+   "source": "https://www.koenigsberg-hollenstein.at/",
+   "note": "Daily when there is enough snow."
+  },
+  {
+   "slug": "koralpe",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.hdsports.org/skifahren/koralpe",
+   "note": "Times from hdsports.org; skiresort.com gives the same. Its own site gives none."
+  },
+  {
+   "slug": "lackenhof-am-otscher",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.oetscher.at/betriebszeiten",
+   "note": "Some lifts until 16:15."
+  },
+  {
+   "slug": "molltaler-gletscher",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-06",
+    "to": "2027-05-30"
+   },
+   "source": "https://www.moelltaler-gletscher.at/gletscher/oeffnungszeiten",
+   "note": "Closed in bad weather."
+  },
+  {
+   "slug": "monichkirchen-mariensee",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-15"
+   },
+   "source": "https://www.erlebnisalm.com/betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "nassfeld",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-04-04",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Anlagen",
+   "note": "Millennium-Express gondola from Tröpolach 08:30 to 16:30, all other lifts 09:00 to 16:00. From Mar 1 half an hour earlier: gondola from 08:00, others from 08:30."
+  },
+  {
+   "slug": "petzen",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.petzen.net/en/winterseason/operating-hours",
+   "note": "Cable car: last ride up between 15:50 and 16:15, last ride down 16:30."
+  },
+  {
+   "slug": "puchberg-am-schneeberg",
+   "weekday": null,
+   "weekend": null,
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-02-28"
+   },
+   "periods": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-07",
+     "to": "2027-01-24",
+     "days": [
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-28",
+     "to": "2027-02-07",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-28",
+     "days": [
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.schneebergsesselbahn.at/betriebszeiten",
+   "note": "Days of the family ski park. The chairlift runs only on weekends Jan 9 to 24 and Feb 13 to 28 (plus holidays). Not running on Dec 28."
+  },
+  {
+   "slug": "semmering-hirschenkogel",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.semmering.com/betriebszeiten-winter/",
+   "note": null
+  },
+  {
+   "slug": "simonhohe",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.simonhoehe.at/webcam-wetter/",
+   "note": null
+  },
+  {
+   "slug": "sternstein",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": null
+   },
+   "source": "https://sternstein.at/",
+   "note": "Another page of its site says 16:00."
+  },
+  {
+   "slug": "turmkogel",
+   "weekday": null,
+   "weekend": null,
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-14"
+   },
+   "periods": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-09",
+     "to": "2027-01-29",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "12:00",
+      "close": "16:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "16:00"
+     }
+    },
+    {
+     "from": "2027-01-30",
+     "to": "2027-02-07",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-03-14",
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.puchenstuben.at/wintertourismus/turmkogellifte/",
+   "note": "When there is enough snow. Until Jan 6 and on weekdays in January only the button lift and magic carpet; Turmkogel II runs on weekends from Jan 9 and daily Jan 30 to Feb 7."
+  },
+  {
+   "slug": "viehberg",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.viehberg.at/",
+   "note": "Holiday days only so far; days after Jan 6 are not posted yet."
+  },
+  {
+   "slug": "vorhegg",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-02-28"
+   },
+   "periods": [
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-31",
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "15:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.koemau.com/de/Winter-World/Skifahren/Skigebiet-Vorhegg",
+   "note": "16:00 is from hdsports.org; its own site only gives the shorter January hours: Jan 11 to 31 to 15:00, and no lifts on Mondays Jan 11, 18 and 25."
+  },
+  {
+   "slug": "weinebene",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-28"
+   },
+   "source": "https://www.hdsports.org/skifahren/weinebene",
+   "note": "Times from hdsports.org; bergfex gave the same last winter. Its own site gives none."
+  },
+  {
+   "slug": "weissensee",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.hdsports.org/skifahren/weissensee",
+   "note": "Times from hdsports.org; skiresort.info gave the same last winter. Its own site gives none."
+  },
+  {
+   "slug": "wexl-arena",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-07"
+   },
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "days": [
+      "thu"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "13:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-07",
+     "to": "2027-03-07",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.wexlarena.at/en/service-infos/prices-opening-hours/prices-opening-hours-winter",
+   "note": "From Feb 7 until 16:30. Longer on floodlit days."
+  },
+  {
+   "slug": "wurzeralm",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://skisport.com/wurzeralm/de/winter/oeffnungszeiten",
+   "note": "Funicular 08:30 to 16:30, lifts 09:00 to 16:00, Frauenkar chairlift until 15:30."
+  },
+  {
    "slug": "grindelwald-wengen",
    "weekday": {
     "open": "08:00",
@@ -8059,6 +9032,533 @@
    "note": "Wednesdays from 17:30: gondola until 21:00, last start from the middle station at 21:30. 4 km run at the Gaislachkogl."
   },
   {
+   "slug": "bad-kleinkirchheim",
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-31",
+    "to": "2027-03-04"
+   },
+   "source": "https://www.badkleinkirchheim.com/en/offers-highlights/winter/",
+   "note": "Sonnleitenlift, from 19:00, free."
+  },
+  {
+   "slug": "eberschwang",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.ski-eberschwang.at/oeffnugszeiten-preise/",
+   "note": "Every evening under floodlights when the lift runs. Not running on Dec 28."
+  },
+  {
+   "slug": "forsteralm",
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-02-26"
+   },
+   "source": "https://www.forsteralm.com/",
+   "note": "From 17:00. Fridays, and also Saturdays Dec 26 and Jan 2."
+  },
+  {
+   "slug": "heidi-alm-falkert",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-05",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-02",
+     "to": "2027-02-02",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-02-09",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-16",
+     "to": "2027-02-16",
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "season": null,
+   "source": "https://www.heidialm.at/de/event/nacht-skilauf-im-heidi-alm-skipark",
+   "note": "Tuesdays in the school holidays, on the Sonnenlift, from 18:30."
+  },
+  {
+   "slug": "heiligenblut",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-20",
+     "to": "2027-01-20",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-01",
+     "to": "2027-02-01",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-08",
+     "to": "2027-02-08",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://skisport.com/grossglockner/de/dc/detail/Veranstaltung/nachtskilauf-auf-der-schulwiese-zieh-deine-schwuenge-unter-sternen",
+   "note": "Five evenings on the Schulwiese in the village, 18:30 to 21:00; the first was Dec 28."
+  },
+  {
+   "slug": "hochficht",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-06",
+    "to": "2027-02-26"
+   },
+   "source": "https://skisport.com/hochficht/de/skigebiet-1-1",
+   "note": "Wenzelwiese run (Reischlbergbahn I), from 16:00. Also Dec 30."
+  },
+  {
+   "slug": "hochkar",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-03",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-05",
+     "to": "2027-02-05",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-02-09",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-12",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-17",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-19",
+     "to": "2027-02-19",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.hochkar.com/nachtskifahren",
+   "note": "Selected evenings on the Almhang, from 18:00. The first (Dec 28) was cancelled because of a storm."
+  },
+  {
+   "slug": "hochlecken",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.hochlecken.at/offnungszeiten/",
+   "note": "From 16:30, once it opens."
+  },
+  {
+   "slug": "hochrindl",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-03",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-17",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.hochrindl.at/aktuelles/",
+   "note": "Selected evenings, 17:00 to 19:00."
+  },
+  {
+   "slug": "kirchschlag-bei-linz",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://schilifte-kirchschlag.at/",
+   "note": "Lifts 1 and 2 under floodlights. Posted a week ahead; the tourist office lists Wednesday to Saturday until 21:00 in general."
+  },
+  {
+   "slug": "nassfeld",
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-30",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pistenhighlights/Nachtskilauf",
+   "note": "Saturdays Jan 2 to Mar 6 on the Carnia run in Tröpolach, from 18:30. Wednesdays Dec 30 to Mar 3 on the practice slope at Sonnenalpe, 17:30 to 20:00, free."
+  },
+  {
+   "slug": "semmering-hirschenkogel",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-09",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-28",
+     "to": "2027-02-20",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-24"
+   ],
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.semmering.com/betriebszeiten-winter/",
+   "note": "From 18:00. Every evening Dec 25 to Jan 9 and Jan 28 to Feb 20, otherwise Thursday to Saturday."
+  },
+  {
+   "slug": "simonhohe",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-02-27"
+   },
+   "source": "https://www.simonhoehe.at/nachtskifahren-nachtrodeln/",
+   "note": "Every evening from 18:00 on the Hocheck run: Dec 5 to 19, Dec 26 to 30, Jan 2 to Feb 27."
+  },
+  {
+   "slug": "wexl-arena",
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-05",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-31",
+     "to": "2027-02-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.wexlarena.at/en/service-infos/prices-opening-hours/prices-opening-hours-winter",
+   "note": "Fridays and Saturdays, and every day Dec 25 to Jan 5 (Dec 31 only until 17:00) and Jan 31 to Feb 6."
+  },
+  {
    "slug": "grindelwald-first",
    "schedule": [
     {
@@ -9624,6 +11124,42 @@
    "source": "https://www.imster-bergbahnen.at/preise-zeiten/oeffnungszeiten/betrieb-winter/"
   },
   {
+   "slug": "annaberg-lower-austria",
+   "source": "https://www.annaberg.info/betriebszeiten"
+  },
+  {
+   "slug": "dachstein-krippenstein",
+   "source": "https://www.dachstein-salzkammergut.com/en/winter/operation-times-winter"
+  },
+  {
+   "slug": "dreilandereck",
+   "source": "https://www.3laendereck.at/de/winter/preise"
+  },
+  {
+   "slug": "feuerkogel",
+   "source": "https://www.feuerkogel.info/en/News/operation-times"
+  },
+  {
+   "slug": "gemeindealpe-mitterbach",
+   "source": "https://www.gemeindealpe.at/betriebszeiten-im-winter"
+  },
+  {
+   "slug": "gerlitzen-alpe",
+   "source": "https://www.gerlitzen.com/api/media/file/Gerlitzen_Skimap_2026_winter_655x435_DE_final_web.pdf"
+  },
+  {
+   "slug": "hinterstoder",
+   "source": "https://skisport.com/hinterstoder/de/winter/oeffnungszeiten"
+  },
+  {
+   "slug": "monichkirchen-mariensee",
+   "source": "https://www.erlebnisalm.com/betriebszeiten"
+  },
+  {
+   "slug": "wurzeralm",
+   "source": "https://skisport.com/wurzeralm/de/winter/oeffnungszeiten"
+  },
+  {
    "slug": "brambruesch",
    "source": "https://www.churbergbahnen.ch/de/Bergbahnen/Betriebszeiten-Tarife"
   },
@@ -10504,6 +12040,342 @@
    "waiting": null,
    "source": "https://www.katzenkopf-leutasch.at/de/",
    "note": "Closing day from skiresort.info; its own site says mid-March, depending on snow."
+  },
+  {
+   "slug": "ankogel-mallnitz",
+   "opens": "2026-12-18",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.ankogel-mallnitz.at/de",
+   "note": null
+  },
+  {
+   "slug": "annaberg-lower-austria",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.annaberg.info/betriebszeiten",
+   "note": "Opening day from its own site; closing day from skiresort.com (the state says at least mid-March)."
+  },
+  {
+   "slug": "arralifte-harmanschlag",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.arralifte.at/news/",
+   "note": "The small Fantastic-Lift opened first; no closing day given."
+  },
+  {
+   "slug": "bad-kleinkirchheim",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.badkleinkirchheim.com/skigebiet/preise-oeffnungszeiten/",
+   "note": "From the dates its season tickets are valid; the opening day is confirmed by the APA report of Dec 4, the closing day by bergfex."
+  },
+  {
+   "slug": "bodental",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.bergfex.at/kaernten/saisonende/",
+   "note": "Closing day from bergfex; skiresort.com gives the same. Planned from Dec 19 (skiresort.info), but closed on Dec 28 with no snow."
+  },
+  {
+   "slug": "dachstein-krippenstein",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.dachstein-salzkammergut.com/en/winter/operation-times-winter",
+   "note": null
+  },
+  {
+   "slug": "dreilandereck",
+   "opens": "2026-12-19",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.3laendereck.at/de/winter/ski-und-wintererlebnis",
+   "note": "The practice lift in the valley also ran Dec 12 and 13. Closing day not given: bergfex says Mar 7, skiresort.com Mar 29."
+  },
+  {
+   "slug": "emberger-alm",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.bergfex.at/kaernten/saisonende/",
+   "note": "Closing day from bergfex; skiresort.com gives the same. Opening day not found: its price page still shows last winter's (Dec 19, 2025)."
+  },
+  {
+   "slug": "feuerkogel",
+   "opens": "2026-12-01",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.feuerkogel.info/en/News/operation-times",
+   "note": "Opened 11 days before the planned Dec 12."
+  },
+  {
+   "slug": "flattnitz",
+   "opens": "2026-12-05",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.alpengasthof-isopp.at/schlepplift-und-skiverleih/",
+   "note": null
+  },
+  {
+   "slug": "forsteralm",
+   "opens": "2026-12-05",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.skiresort.com/en/ski-resort/forsteralm/snow-report/",
+   "note": "Dates from skiresort.info and skiresort.com; its own site gives the days of the week but no first or last day."
+  },
+  {
+   "slug": "gemeindealpe-mitterbach",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.gemeindealpe.at/betriebszeiten-im-winter",
+   "note": null
+  },
+  {
+   "slug": "gerlitzen-alpe",
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.gerlitzen.com/en/home-winter",
+   "note": "Its English page says daily from Nov 28; Dec 4 was the first plan. bergfex counts the season from Nov 21."
+  },
+  {
+   "slug": "goldeck",
+   "opens": "2026-12-05",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.sportberg-goldeck.com/en/",
+   "note": "Open Dec 5 to 8 and Dec 12 to 13, daily from Dec 18."
+  },
+  {
+   "slug": "heidi-alm-falkert",
+   "opens": "2026-12-19",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.heidialm.at/de/winter/heidi-alm-ski-park",
+   "note": null
+  },
+  {
+   "slug": "heiligenblut",
+   "opens": "2026-12-18",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://skisport.com/grossglockner/de/winter/oeffnungszeiten",
+   "note": null
+  },
+  {
+   "slug": "hinterstoder",
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.oberoesterreich.at/oesterreich-poi/detail/203103/skigebiet-hinterstoder.html",
+   "note": "Dates from the Upper Austria tourist office; tips.at reported it open that weekend. Its own site says daily from Dec 4 and gives no closing day."
+  },
+  {
+   "slug": "hochbarneck",
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.bergfex.at/hochbaerneck/",
+   "note": "From a search result quoting bergfex; its own site gives no dates."
+  },
+  {
+   "slug": "hochficht",
+   "opens": "2026-11-28",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.oberoesterreich.at/oesterreich-poi/detail/430009937/skigebiet-hochficht.html",
+   "note": "Closing day from the Upper Austria tourist office. It had planned Dec 5, but tips.at reported it open since the weekend of Nov 28."
+  },
+  {
+   "slug": "hochkar",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.hochkar.com/betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "hochlecken",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.hochlecken.at/offnungszeiten/",
+   "note": "\"Still no operation, we have to wait with the start\"; no day given."
+  },
+  {
+   "slug": "hochrindl",
+   "opens": "2026-12-05",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.hochrindl.at/aktuelles/",
+   "note": "Closing day from its own site; opening day from the APA report of Dec 4."
+  },
+  {
+   "slug": "kasberg",
+   "opens": "2026-12-12",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://kasberg.at/",
+   "note": null
+  },
+  {
+   "slug": "klippitztorl",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.klippitz.at/winter/",
+   "note": null
+  },
+  {
+   "slug": "konigsberg-hollenstein",
+   "opens": "2027-01-02",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skiresort.com/en/ski-resort/koenigsberg-hollenstein-an-der-ybbs/snow-report/",
+   "note": "Planned day from skiresort.com on Dec 28; its own site gives none and says it depends on snow."
+  },
+  {
+   "slug": "koralpe",
+   "opens": "2026-12-05",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.skiresort.com/en/ski-resort/koralpe/snow-report/",
+   "note": "Not from its own site. Opening day is the planned one on skiresort.com and hdsports.org; the closing day is on skiresort.com and bergfex."
+  },
+  {
+   "slug": "lackenhof-am-otscher",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.oetscher.at/betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "molltaler-gletscher",
+   "opens": "2026-11-06",
+   "closes": "2027-05-30",
+   "waiting": null,
+   "source": "https://www.moelltaler-gletscher.at/gletscher/oeffnungszeiten",
+   "note": "Its own site says Nov 6; the state opening was on Nov 7 (APA, tips.at). bergfex (Oct 10) and news.at (Oct 23) give earlier planned days that did not hold."
+  },
+  {
+   "slug": "monichkirchen-mariensee",
+   "opens": "2026-12-05",
+   "closes": "2027-03-15",
+   "waiting": null,
+   "source": "https://www.erlebnisalm.com/betriebszeiten",
+   "note": "Opening day from its own site; closing day from skiresort.com (the state says at least mid-March)."
+  },
+  {
+   "slug": "nassfeld",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Anlagen",
+   "note": null
+  },
+  {
+   "slug": "petzen",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.petzen.net/en/winterseason/operating-hours",
+   "note": "Weekends Dec 5 to 13, daily from Dec 19. It may run on until Mar 29 if conditions allow."
+  },
+  {
+   "slug": "puchberg-am-schneeberg",
+   "opens": null,
+   "closes": "2027-02-28",
+   "waiting": "2026-12-28",
+   "source": "https://www.schneebergsesselbahn.at/betriebszeiten",
+   "note": "Planned from Dec 25, but on Dec 28 its site says it is not running because of the weather."
+  },
+  {
+   "slug": "semmering-hirschenkogel",
+   "opens": "2026-12-05",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.semmering.com/betriebszeiten-winter/",
+   "note": "Open Dec 5 to 8, then daily from Dec 11. A taster day on Dec 1."
+  },
+  {
+   "slug": "simonhohe",
+   "opens": "2026-12-05",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.simonhoehe.at/",
+   "note": null
+  },
+  {
+   "slug": "sternstein",
+   "opens": "2026-12-04",
+   "closes": null,
+   "waiting": null,
+   "source": "https://sternstein.at/saisonstart-am-4-dezember/",
+   "note": "Closing day not given on its own site: the state tourist office says Mar 28, skiresort.com Mar 14."
+  },
+  {
+   "slug": "turmkogel",
+   "opens": "2026-12-25",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.puchenstuben.at/wintertourismus/turmkogellifte/",
+   "note": "The children's lifts only until Jan 8."
+  },
+  {
+   "slug": "vorhegg",
+   "opens": "2026-12-24",
+   "closes": "2027-02-28",
+   "waiting": null,
+   "source": "https://www.koemau.com/de/Winter-World/Skifahren/Skigebiet-Vorhegg",
+   "note": "Planned opening day from its own site; closing day from bergfex and skiresort.com."
+  },
+  {
+   "slug": "weinebene",
+   "opens": null,
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.bergfex.at/kaernten/saisonende/",
+   "note": "Closing day from bergfex; skiresort.com gives the same. Opened before Christmas, but its own site does not say which day."
+  },
+  {
+   "slug": "weissbriach",
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.nassfeld.at/de/Winter-World/Sun-Ski-World/weitere-Skigebiete/Familienskigebiet-Weissbriach/Tickets-Preise",
+   "note": "From the dates its day tickets are sold for."
+  },
+  {
+   "slug": "weissensee",
+   "opens": "2026-12-19",
+   "closes": "2027-02-28",
+   "waiting": null,
+   "source": "https://www.weissensee.com/de/Winter-World/Sun-Ski-World/Skipasspreise",
+   "note": null
+  },
+  {
+   "slug": "wexl-arena",
+   "opens": "2026-12-05",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.wexlarena.at/en/service-infos/prices-opening-hours/prices-opening-hours-winter",
+   "note": null
+  },
+  {
+   "slug": "wurzeralm",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://skisport.com/wurzeralm/de/winter/oeffnungszeiten",
+   "note": null
   },
   {
    "slug": "grindelwald-wengen",
@@ -12734,6 +14606,106 @@
   {
    "slug": "zoblen-schattwald",
    "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "ankogel-mallnitz",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "arralifte-harmanschlag",
+   "reason": "Night skiing: it sells floodlight tickets for 16:30 to 20:30, but does not say on which evenings."
+  },
+  {
+   "slug": "bodental",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "eberschwang",
+   "reason": "Season: no opening or closing day on its site; it says on Dec 28 that no lift is running."
+  },
+  {
+   "slug": "emberger-alm",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "flattnitz",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "goldeck",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "hochbarneck",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "kasberg",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "kirchschlag-bei-linz",
+   "reason": "Season: no opening or closing day on its site; not running Dec 28, open from Dec 30 by its timetable."
+  },
+  {
+   "slug": "klippitztorl",
+   "reason": "Night skiing: its folder lists a floodlit run and lift, but no evenings or times."
+  },
+  {
+   "slug": "konigsberg-hollenstein",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "koralpe",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "lackenhof-am-otscher",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "maiszinken",
+   "reason": "Season and lift hours: its site only gives a snow phone. hdsports.org shows Nov 21 to Jan 24, 10:00 to 16:00, marked as not confirmed; skiresort.com 09:00 to 16:00 in general. Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "molltaler-gletscher",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "petzen",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "puchberg-am-schneeberg",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "sternstein",
+   "reason": "Night skiing: its floodlit evenings (Tuesday and Thursday to 21:00) are for ski touring only; nothing about lift-served night skiing."
+  },
+  {
+   "slug": "turmkogel",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "viehberg",
+   "reason": "Season: no first or last day on its site; it had run before Christmas and is open again from Dec 28. Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "vorhegg",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "weinebene",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "weissbriach",
+   "reason": "Lift hours: day tickets start at 09:00, but no closing time is given. Night skiing: a search result from skiresort.com shows none; its own site does not say."
+  },
+  {
+   "slug": "weissensee",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
   },
   {
    "slug": "grindelwald-wengen",
