@@ -57,7 +57,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                             <tr><th scope="row">New snow, next 24 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[24] is not null ? row.totals[24]|snow|raw : 'n/a' }}</td>{% endfor %}</tr>
                             <tr><th scope="row">New snow, next 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[48] is not null ? row.totals[48]|snow|raw : 'n/a' }}</td>{% endfor %}</tr>
                             <tr><th scope="row">Snowmaking, next 48 h</th>{% for row in picked %}{% set sm = row.snowmaking %}<td>{% if row.fresh and sm.hours is not null %}{{ sm.hours }} h{% if sm.starts and sm.starts != 'now' %} <span class="compare-table__note compare-table__from">from {{ sm.starts }}</span>{% endif %}{% else %}n/a{% endif %}</td>{% endfor %}</tr>
-                            <tr><th scope="row">Snowmaking coverage</th>{% for row in picked %}{% set f = snowmakingFacts(row.slug) %}<td>{% if not f %}Not published{% elseif f.none %}None (natural snow only){% elseif f.coverage %}{{ f.coverage }}{% if f.acres %} <span class="compare-table__note compare-table__from">{{ f.acres|area(f.skiable)|raw }}</span>{% endif %}{% elseif f.acres %}{{ f.acres|area|raw }}{% else %}Makes snow, no figure published{% endif %}</td>{% endfor %}</tr>
+                            <tr><th scope="row">Snowmaking coverage</th>{% for row in picked %}{% set f = snowmakingFacts(row.slug) %}<td>{% if not f %}Not published{% elseif f.none %}None (natural snow only){% elseif f.coverage %}{{ f.coverage }}{% if f.whole %} <span class="compare-table__note">(whole linked area)</span>{% endif %}{% if f.acres %} <span class="compare-table__note compare-table__from">{{ f.acres|area(f.skiable)|raw }}</span>{% endif %}{% elseif f.acres %}{{ f.acres|area|raw }}{% else %}Makes snow, no figure published{% endif %}</td>{% endfor %}</tr>
                             <tr><th scope="row">Coldest wet-bulb, 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.snowmaking.coldestWetBulbC is not null ? row.snowmaking.coldestWetBulbC|temp|raw : 'n/a' }}</td>{% endfor %}</tr>
                         </tbody>
                     </table>
@@ -68,7 +68,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                 {% if compare.days|length %}
                     <section class="snow-board">
                     <h2 class="section-title">Next 7 days</h2>
-                    <p class="state-table__note">Each day's rating (Should I go?; later days are less certain; a "?" is a holiday on a day the hill is usually shut, so check it's open), new snow, then hours cold enough to make snow (base or summit). Of those open, the one with the most snow or snowmaking each day is highlighted.</p>
+                    <p class="state-table__note">Each day's rating (Should I go?; later days are less certain; a "?" means it may not be open: a holiday when it's usually shut, or no word yet that it has opened this season), new snow, then hours cold enough to make snow (base or summit). Of those open, the one with the most snow or snowmaking each day is highlighted.</p>
                     <div class="state-table__scroll">
                         <table class="state-table compare-table compare-days">
                             <thead>
@@ -80,7 +80,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                                         <th scope="row">{{ day.date|date('D j') }}</th>
                                         {% for row in picked %}
                                             {% set cell = day.cells[row.slug] %}
-                                            <td{{ day.best == row.slug ? ' class="is-best"' }}>{% if cell %}{% if cell.rating ?? null %}<span class="day-rating day-rating--start" data-rating="{{ cell.rating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ cell.rating }}"></span></span>{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[cell.rating] }}{% if cell.check ?? false %}?<span class="visually-hidden"> (usually shut that day: check it's open)</span>{% endif %}</span>{% endif %}{{ cell.snowIn is null ? '–' : cell.snowIn|snow|raw }} <span class="compare-table__note"><span class="compare-table__dot">· </span>{{ cell.smHours }} h</span>{% else %}n/a{% endif %}</td>
+                                            <td{{ day.best == row.slug ? ' class="is-best"' }}>{% if cell %}{% if cell.rating ?? null %}<span class="day-rating day-rating--start" data-rating="{{ cell.rating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ cell.rating }}"></span></span>{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[cell.rating] }}{% if cell.check ?? false %}?<span class="visually-hidden"> (may not be open that day: check first)</span>{% endif %}</span>{% endif %}{{ cell.snowIn is null ? '–' : cell.snowIn|snow|raw }} <span class="compare-table__note"><span class="compare-table__dot">· </span>{{ cell.smHours }} h</span>{% else %}n/a{% endif %}</td>
                                         {% endfor %}
                                     </tr>
                                 {% endfor %}

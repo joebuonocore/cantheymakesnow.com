@@ -209,7 +209,7 @@ class LiftHours
         if ($dated) {
             $next = collect($entry['periods'] ?? [])->filter(fn ($p) => ($p['to'] ?? '') >= $today->format('Y-m-d') && self::week($p))->sortBy('from')->first();
             $began = $next && $next['from'] < $today->format('Y-m-d');
-            $text = $next ? ($began ? 'Through ' . Carbon::parse($next['to'])->format('M j') : self::seasonText(['from' => $next['from'], 'to' => $next['to']])) . ': ' . self::week($next) : null;
+            $text = !$next ? null : ($began ? self::week($next) . ' through ' . Carbon::parse($next['to'])->format('M j') : self::seasonText(['from' => $next['from'], 'to' => $next['to']]) . ': ' . self::week($next));
             if (!$text) {
                 return null;
             }
@@ -219,7 +219,7 @@ class LiftHours
         $dates = !empty($entry['season']) ? array_filter(['from' => $opened, 'to' => $closes]) + $entry['season'] : ($entry['season'] ?? null);
         return [
             'now' => $now,
-            'text' => $text && $season !== 'open' ? ($season === 'closed' ? 'In season: ' : ($dated ? "If it's open by then: " : 'Once it opens: ')) . $text : $text,
+            'text' => $text && $season !== 'open' ? ($season === 'closed' ? 'In season: ' : ($dated ? (!empty($began) ? "If it's open: " : "If it's open by then: ") : 'Once it opens: ')) . $text : $text,
             'dates' => self::listed(array_map($say, $runs), 4),
             // A planned start that came and went without opening isn't worth repeating.
             'season' => $season === 'not-yet' && ($dates['from'] ?? '') <= $today->format('Y-m-d') ? null : self::seasonText($dates),

@@ -270,7 +270,7 @@ class SnowBoard
             'smGreatHours' => $resort->last_sm_great_hours_48,
             'smColdest' => $resort->last_sm_coldest_wb,
             'smNextStart' => $natural ? null : $resort->last_sm_next_start,
-            'closed' => DayVerdict::seasonClosed(is_array($resort->last_verdict) ? $resort->last_verdict : null),
+            'closed' => DayVerdict::notOpen(is_array($resort->last_verdict) ? $resort->last_verdict : null),
         ];
     }
 

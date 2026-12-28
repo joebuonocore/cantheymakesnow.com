@@ -165,7 +165,7 @@ class Subscription extends Model
     public function describe(): string
     {
         if ($this->isPassNews()) {
-            return 'news when ' . $this->newsPassNames() . ' passes go on sale and, where a pass gives its dates, a few days before prices rise and before sales end';
+            return 'news about ' . $this->newsPassNames() . ': when passes go on sale and, where a pass gives its dates, a few days before prices rise and before sales end';
         }
         $parts = [];
         if ($this->snowmaking) {

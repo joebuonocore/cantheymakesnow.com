@@ -219,6 +219,7 @@ class Plugin extends PluginBase
                 // Heights (feet stored), distances (miles) and areas (acres; `area(total)` for "600 of 1,509 acres").
                 'height' => fn ($feet) => $feet === null ? '' : $both(fn ($u) => Units::height($feet, $u)),
                 'distance' => fn ($miles) => $miles === null ? '' : $both(fn ($u) => Units::distance($miles, $u)),
+                'runLength' => fn ($miles) => $miles === null ? '' : $both(fn ($u) => Units::length($miles, $u)),
                 // A distance someone picked, as the menus round it: "100 miles", "160 km" (site.js radiusText).
                 'radius' => fn ($miles) => $both(fn ($u) => $u === 'f' ? "{$miles} miles" : (int) (round($miles * 0.1609344) * 10) . ' km'),
                 'area' => fn ($acres, $of = null) => $acres === null ? '' : $both(fn ($u) => Units::area($acres, $u, $of)),

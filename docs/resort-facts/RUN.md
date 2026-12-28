@@ -18,7 +18,7 @@ For every resort in `worklist.json`, most urgent first (the file is already in t
   - Record the closing day only when it's the last day of the season, never the end of a schedule period ("regular hours until Mar 8").
   - Record the opening day only when it's the first day of the season, never a schedule period.
   - If the site says it's open now and gives no dates, record nothing.
-  - If it says the opening is postponed, or that it isn't open yet, and gives no day, set `waiting` to the date of that notice (or today) and leave `opens` null. The page then says "Not open yet" for 10 days, so these come up in every run until they open.
+  - If it says the opening is postponed, or that it isn't open yet, and gives no day, set `waiting` to the date of that notice (or today) and leave `opens` null. The page then says "Not open yet" for 10 days, and after that "We can't confirm it's open" with its days marked "?". Each run takes the longest-unchecked of these first (40 a run).
 - **`need` includes `hours`, or the current hours look out of date:** its regular daytime lift hours:
   - opening and closing time of the lifts;
   - weekend hours when they differ;

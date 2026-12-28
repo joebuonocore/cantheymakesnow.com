@@ -87,8 +87,8 @@
         });
     })();
 
-    // A day marked "?": a holiday on a day the resort is usually shut.
-    var CHECK_OPEN = "Usually shut that day: check it's open";
+    // A day marked "?": a holiday when the resort is usually shut, or no word that it has opened this season.
+    var CHECK_OPEN = "May not be open that day: check first";
 
     // ---- Units ------------------------------------------------------------
 
@@ -467,7 +467,7 @@
         var input = document.getElementById('address');
 
         if (data.ok && answer && input) {
-            input.value = answer.getAttribute('data-place') || input.value;
+            input.value = answer.getAttribute('data-spot') || answer.getAttribute('data-place') || input.value;
         }
         // A typed name that turned out to be a resort: open the resort's own page.
         if (data.ok && data.shareUrl && !options.fromHistory) {

@@ -20,7 +20,7 @@ description = "Resort page sidebar: the resort at a glance (R2): open lifts and 
         {% if vertical %}<div class="spec"><span class="spec__value">{{ vertical|height|unitSmall|raw }}</span><span class="spec__label">vertical</span></div>{% endif %}
         {# Two across: the summit makes an odd number even. #}
         {% if figures is odd and r.summitFt %}<div class="spec"><span class="spec__value">{{ r.summitFt|height|unitSmall|raw }}</span><span class="spec__label">summit</span></div>{% endif %}
-        {% if p.trails and p.trails.miles %}<div class="spec"><span class="spec__value">{{ p.trails.miles|distance|unitSmall|raw }}</span><span class="spec__label">of runs</span></div>{% endif %}
+        {% if p.trails and p.trails.miles %}<div class="spec"><span class="spec__value">{{ p.trails.miles|runLength|unitSmall|raw }}</span><span class="spec__label">of runs</span></div>{% endif %}
         {% if opened %}<div class="spec"><span class="spec__value">{{ opened[1] }}</span><span class="spec__label">opened</span></div>{% endif %}
     </div>
     {% set lh = r.liftHours %}

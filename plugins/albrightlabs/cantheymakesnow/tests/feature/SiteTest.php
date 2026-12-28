@@ -306,6 +306,8 @@ class SiteTest extends PluginTestCase
         $this->assertSame(['Munich, Germany', 'Vaduz, Liechtenstein', 'Innsbruck, Austria'], array_column([$found['Munich'], $found['Vaduz'], $found['Innsbruck']], 'label'));
         $this->assertArrayHasKey('error', $found['Berlin'], 'too far north for the Alps');
         $this->assertArrayHasKey('error', $found['Prague']);
+        // Three weeks after its last "no opening day yet", a hill is in no list of open resorts.
+        $this->assertSame([], array_filter(\AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard::rankBest([['name' => 'x', 'closed' => true, 'totals' => [24 => 9.0], 'tier' => 'ideal', 'snowmaking' => ['hours' => 40]]])));
     }
 
     public function testExpiredCacheFilesAreCleared()
@@ -2099,7 +2101,7 @@ class SiteTest extends PluginTestCase
             $this->assertSame(0, Subscription::areas()->count());
             $this->assertCount(1, $sent);
             $this->assertStringContainsString('Ikon pass sales', $sent[0]->getSubject());
-            $this->assertStringContainsString('news when Ikon passes go on sale', (string) $sent[0]->getHtmlBody());
+            $this->assertStringContainsString('news about Ikon: when passes go on sale', (string) $sent[0]->getHtmlBody());
 
             // A pass sold by its own year says that year.
             $own = $season(['onSaleNow' => true, 'price' => ['adult' => 999, 'currency' => 'AUD']]);
@@ -2159,6 +2161,7 @@ class SiteTest extends PluginTestCase
         $e = fn (string $type, string $name, ?string $date, string $season = '2026–27') => ['type' => $type, 'passName' => $name, 'date' => $date, 'season' => $season, 'url' => null, 'products' => []];
         $subject = fn (array $events) => \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::compose($events)['subject'];
         $this->assertSame('Last days to buy: NAGANO7 and Mt.3 sales end Sun, Jan 31', $subject([$e('ends', 'Hakuba Valley', '2027-02-02'), $e('ends', 'NAGANO7', '2027-01-31'), $e('ends', 'Mt.3', '2027-01-31')]));
+        $this->assertSame('On sale for 2026–27: Südtirol Skipass', $subject([$e('onsale', 'Südtirol Skipass', null)]));
         $this->assertSame('2026–27 Power passes are on sale', $subject([$e('onsale', 'Power', null), $e('onsale', 'Chill', null, '2027')]));
     }
 

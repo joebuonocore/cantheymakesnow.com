@@ -23,7 +23,7 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
                     <li data-rating="{{ b.key }}">
                         <span class="rating-open__name"><span class="rating-symbol" aria-hidden="true">{{ b.symbol }}</span>{{ b.label }}</span>
                         <span class="rating-open__meter" aria-hidden="true"><span style="width: {{ (b.n / most * 100)|round(1) }}%;"></span></span>
-                        <span class="rating-open__n"><strong>{{ p.trails.byLength ? b.miles|distance|raw : b.n }}</strong> · {{ b.share }}%</span>
+                        <span class="rating-open__n"><strong>{{ p.trails.byLength ? b.miles|runLength|raw : b.n }}</strong> · {{ b.share }}%</span>
                     </li>
                 {% endfor %}
             </ul>

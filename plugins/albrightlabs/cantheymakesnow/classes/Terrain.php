@@ -72,7 +72,8 @@ class Terrain
         $p = $feature['properties'] ?? [];
         // Seats per carrier, detachable grips and bubbles (OpenStreetMap aerialway:* tags), for LiftCensus.
         return array_filter([
-            'n' => $p['name'] ?? null, 't' => $p['liftType'] ?? null, 'l' => $line,
+            // (A tag typed into the name on the map: "Baby Bois Méan (ESseasonal:summer=no".)
+            'n' => isset($p['name']) ? (trim(preg_replace('/\s*\([^)]*$/u', '', $p['name'])) ?: null) : null, 't' => $p['liftType'] ?? null, 'l' => $line,
             'o' => is_numeric($p['occupancy'] ?? null) ? (int) $p['occupancy'] : null,
             'd' => is_bool($p['detachable'] ?? null) ? $p['detachable'] : null,
             'b' => ($p['bubble'] ?? null) === true ? true : null,

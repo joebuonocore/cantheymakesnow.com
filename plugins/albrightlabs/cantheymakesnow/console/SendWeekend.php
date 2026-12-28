@@ -48,7 +48,8 @@ class SendWeekend extends Command
         $cutoff = Carbon::now()->subHours(SnowBoard::FRESH_HOURS);
         $resorts = Resort::isEnabled()->get()->map(fn (Resort $r) => [
             'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon, 'timeZone' => $r->time_zone,
-            'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff),
+            // (No word that it has opened: not somewhere to send people.)
+            'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff) && !DayVerdict::notOpen(is_array($r->last_verdict) ? $r->last_verdict : null),
             'daily' => $r->last_daily ?: [],
             'verdict' => is_array($r->last_verdict) ? ($r->last_verdict['days'] ?? []) : [],
         ])->all();

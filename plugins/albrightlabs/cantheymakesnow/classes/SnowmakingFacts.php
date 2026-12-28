@@ -68,6 +68,7 @@ class SnowmakingFacts
             'guns' => isset($f['guns']) && $f['guns'] > 0 ? (int) $f['guns'] : null,
             // Shown after "Water source:", so it starts with a capital.
             'water' => isset($f['water']) && $f['water'] !== '' ? ucfirst(rtrim($f['water'], '.')) : null,
+            'whole' => str_contains((string) self::area($f), 'whole') || str_starts_with((string) self::area($f), 'all '),
             'note' => isset($f['note']) && $f['note'] !== '' ? ucfirst(rtrim($f['note'], '.')) : null,
             'asOf' => self::asOf($f['asOf'] ?? null),
             'sources' => $sources,
@@ -98,6 +99,12 @@ class SnowmakingFacts
         return array_keys(array_filter(self::all()['resorts'], fn ($f) => !empty($f['none'])));
     }
 
+    /** What a figure is for when that isn't just the resort ("the whole Skicircus"), from its note; or null. */
+    public static function area(array $f): ?string
+    {
+        return preg_match('/^(?:For|Figure for|The figure is for|The \d+% is for) (.+)$/s', (string) ($f['note'] ?? ''), $m) ? $m[1] : null;
+    }
+
     /** One line for lists: "90% of trails have snowmaking", "620 acres of snowmaking", or null. */
     public static function shortLine(?string $slug): ?string
     {
@@ -109,10 +116,11 @@ class SnowmakingFacts
             return 'No snowmaking (natural snow only)';
         }
         if ($f['pct'] !== null) {
+            $whole = str_contains((string) self::area($f), 'whole') || str_starts_with((string) self::area($f), 'all ') ? ' (whole linked area)' : '';
             if (!$f['of']) {
-                return "{$f['pct']}% snowmaking coverage";
+                return "{$f['pct']}% snowmaking coverage{$whole}";
             }
-            return $f['pct'] >= 100 && !$f['about'] ? "Snowmaking on all {$f['of']}" : "{$f['coverage']} " . ($f['of'] === 'trails' ? 'have' : 'has') . ' snowmaking';
+            return ($f['pct'] >= 100 && !$f['about'] ? "Snowmaking on all {$f['of']}" : "{$f['coverage']} " . ($f['of'] === 'trails' ? 'have' : 'has') . ' snowmaking') . $whole;
         }
         return $f['acres'] ? Units::area($f['acres'], 'f') . ' of snowmaking' : null;
     }
@@ -138,8 +146,10 @@ class SnowmakingFacts
         ]);
         $text = "Yes. {$name} " . ($parts ? 'has ' . ResortHub::listWords(array_values($parts)) : 'makes snow');
         // A figure for a whole linked area says so.
-        if ($parts && preg_match('/^(?:For|Figure for|The figure is for|The \d+% is for) (.+)$/s', (string) $f['note'], $m)) {
-            $text .= '. The figure is for ' . $m[1];
+        if ($parts && ($area = self::area($f))) {
+            $text .= ". The figure is for {$area}";
+        } elseif ($parts && preg_match('/^(The guns along|Guns on the|At )/', (string) $f['note'])) {
+            $text .= '. ' . rtrim(explode('. ', $f['note'])[0], '.'); // part of the resort
         }
         $text .= '.' . ($f['water'] ? " Water source: {$f['water']}." : '');
         if ($f['asOf']) {

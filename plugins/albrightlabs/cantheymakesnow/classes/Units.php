@@ -62,6 +62,14 @@ class Units
         return $system === 'f' ? self::number($miles, 0) . ' mi' : self::number($miles * 1.609344, 0) . ' km';
     }
 
+    /** A length of runs: one decimal under ten, since a green run can be a few hundred metres. */
+    public static function length(float $miles, string $system): string
+    {
+        $value = $system === 'f' ? $miles : $miles * 1.609344;
+        $text = $value > 0 && $value < 0.05 ? 'under 0.1' : preg_replace('/\.0$/', '', self::number($value, $value < 9.95 ? 1 : 0));
+        return $text . ($system === 'f' ? ' mi' : ' km');
+    }
+
     /** An area, or part of a larger one: "600 acres", "600 of 1,509 acres" / "243 of 611 ha". */
     public static function area(float $acres, string $system, ?float $of = null): string
     {

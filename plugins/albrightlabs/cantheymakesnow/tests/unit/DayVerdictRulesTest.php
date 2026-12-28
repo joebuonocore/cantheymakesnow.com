@@ -531,6 +531,8 @@ class DayVerdictRulesTest extends TestCase
         $this->assertStringContainsString("We can't confirm it's open", $old['season']['text']);
         $kept = DayVerdict::stored($old);
         $this->assertSame([true, false, null], [DayVerdict::unsure($kept['days'][0]), DayVerdict::seasonClosed($kept), $old['summary']]);
+        // Nowhere to send people: not in the emails or the lists of open resorts. A holiday it may open for still is.
+        $this->assertSame([true, true, false], [DayVerdict::notOpen($kept), DayVerdict::notOpen(['days' => [['rating' => 'closed', 'kinds' => ['season']]]]), DayVerdict::notOpen(['days' => [['rating' => 'good', 'kinds' => ['check']]]])]);
         $this->assertSame('closed', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-04-02'))['state'], 'past its closing day');
         $this->assertArrayNotHasKey('check', SeasonStatus::on(['planned' => ['waiting' => null, 'opens' => '2027-01-02'] + $waiting], Carbon::parse('2027-01-06')));
         // On the backup forecast only the days before it opens are kept: nothing rated.

@@ -57,6 +57,8 @@ class DayVerdict
     /** A typical lapse rate, for the summit's temperature when it has no forecast of its own. */
     const LAPSE_C_PER_KM = 6.5;
 
+    /** Kinds of reason that mean a rated day may not open: a holiday when it's usually shut, or no word that it opened this season. */
+    const CHECKS = ['check', 'unopened'];
     const RATINGS = ['powder' => 'Powder day', 'good' => 'Good', 'fair' => 'Fair', 'poor' => 'Poor', 'closed' => 'Closed'];
     /** For ranking days and resorts: higher is better. */
     /** Closed (outside the resort's season) scores below Poor; lists leave those days out. */
@@ -181,7 +183,7 @@ class DayVerdict
     {
         $best = null;
         foreach ($days as $day) {
-            if (in_array('check', array_column($day['reasons'], 'kind'), true)) {
+            if (array_intersect(self::CHECKS, array_column($day['reasons'], 'kind'))) {
                 continue; // it may not open
             }
             $rank = self::rank($day['score'], array_column($day['reasons'], 'kind'), $day['new'] ?? null);
@@ -269,7 +271,13 @@ class DayVerdict
     /** Whether a kept day is rated but may not open: a holiday on a day the resort's usually shut, or no word that it has opened this season. */
     public static function unsure(?array $day): bool
     {
-        return in_array('check', $day['kinds'] ?? [], true);
+        return (bool) array_intersect(self::CHECKS, $day['kinds'] ?? []);
+    }
+
+    /** Not open for the season, or no word that it is (SeasonStatus 'check'): left out of emails and lists of open resorts. */
+    public static function notOpen(?array $kept): bool
+    {
+        return self::seasonClosed($kept) || in_array('unopened', $kept['days'][0]['kinds'] ?? [], true);
     }
 
     /** Whether a kept verdict's first day is closed for the season (not just a day of the week it doesn't open). */
@@ -621,7 +629,7 @@ class DayVerdict
         }
         // No word that it ever opened (SeasonStatus): the same.
         if (!$running && !empty($season['check'])) {
-            $kind = 'check';
+            $kind = 'unopened';
             array_unshift($reasons, $both(fn () => $season['check']));
         }
         // A late opening's rating already covers its evening.

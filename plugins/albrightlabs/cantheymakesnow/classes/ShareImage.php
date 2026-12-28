@@ -98,12 +98,12 @@ class ShareImage
 
         $color = $snow['answer'] === 'no' ? $c['muted'] : $c['yes'];
         imagettftext($img, 128, 0, self::PAD - 5, 250, $color, $font, strtoupper($snow['answer']));
-        $this->fitText($img, 46, self::PAD, 330, $contentWidth, $c['text'], $font, 'Will it snow ' . (empty($result['resort']) ? 'in ' : 'at ') . $result['place'] . '?');
+        $this->fitText($img, 46, self::PAD, 330, $contentWidth, $c['text'], $font, 'Will it snow ' . (empty($result['resort']) && empty($result['spot']) ? 'in ' : 'at ') . $result['place'] . '?');
 
         if ($snow['answer'] === 'yes') {
             $lead = sprintf('%s (%s) of new snow in the next 72 hours', Units::snow($snow['totalIn'], 'f'), Units::snow($snow['totalIn'], 'c'));
         } elseif ($snow['answer'] === 'maybe') {
-            $lead = "No measurable snow in 3 days; snow possible {$snow['day']}";
+            $lead = !empty($result['backup']) ? "Snow possible {$snow['day']}; no amounts in this forecast" : "No measurable snow in 3 days; snow possible {$snow['day']}";
         } else {
             $lead = 'No snow in ' . ($result['sourceName'] ?? 'NOAA') . "'s 7-day forecast";
         }

@@ -24,4 +24,9 @@ class UnitsTest extends TestCase
         $this->assertSame(['1″', '1″', '4–8″'], [$units::snow(0.97, 'f'), $units::snowRange(0.6, 1.2, 'f'), $units::snowRange(4, 8, 'f')]);
         $this->assertSame(['0″', '0.1″', '0 cm', '0.1 cm'], [$units::snow(0.04, 'f'), $units::snow(0.06, 'f'), $units::snow(0.01, 'c'), $units::snow(0.04, 'c')]);
     }
+
+    public function testRunLengthsUnderTenKeepADecimal()
+    {
+        $this->assertSame(['0.3 mi', '0.5 km', 'under 0.1 mi', '3 mi', '30 mi', '49 km'], [Units::length(0.31, 'f'), Units::length(0.31, 'c'), Units::length(0.03, 'f'), Units::length(3.0, 'f'), Units::length(30.4, 'f'), Units::length(30.4, 'c')]);
+    }
 }

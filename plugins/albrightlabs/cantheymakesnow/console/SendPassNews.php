@@ -136,6 +136,13 @@ class SendPassNews extends Command
         return ($price['from'] ? 'from ' : '') . $amount . ' (adult)';
     }
 
+    /** "2027–28 Epic and Ikon passes are on sale", or "On sale for 2027–28: Südtirol Skipass and ticinopass" where a name says pass or card itself. */
+    protected static function onSale(string $season, array $names): string
+    {
+        $list = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords($names, 'and');
+        return preg_grep('/pass|card|joker|ticket/i', $names) ? "On sale for {$season}: {$list}" : "{$season} {$list} passes are on sale";
+    }
+
     /** The subject and the sections of one email. */
     public static function compose(array $events): array
     {
@@ -146,7 +153,7 @@ class SendPassNews extends Command
         $list = fn (array $words) => count($words) > 1 ? implode(', ', array_slice($words, 0, -1)) . ' and ' . end($words) : ($words[0] ?? '');
         $first = fn ($type) => collect($events)->where('type', $type)->sortBy('date')->first();
         if ($e = $first('onsale')) {
-            $subject = "{$e['season']} {$list($names($e))} passes are on sale";
+            $subject = self::onSale($e['season'], $names($e));
         } elseif ($e = $first('rise')) {
             $subject = "{$list($names($e))} prices go up {$day($e['date'])}";
         } else {
@@ -155,7 +162,7 @@ class SendPassNews extends Command
         }
         $sections = array_map(fn ($e) => [
             'title' => match ($e['type']) {
-                'onsale' => "{$e['season']} {$e['passName']} passes are on sale",
+                'onsale' => self::onSale($e['season'], [$e['passName']]),
                 'rise' => "{$e['passName']} prices go up {$day($e['date'])}",
                 default => "{$e['passName']} sales end {$day($e['date'])}",
             },

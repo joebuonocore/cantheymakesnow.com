@@ -325,7 +325,7 @@ class PassPlanner
         return $out;
     }
 
-    /** The day its resort last said it had no opening day, for a trip that starts within the days that's believed for; or null. */
+    /** The day its resort last said it had no opening day, for a trip soon enough for that to matter; or null. */
     protected static function waiting(array $r, Carbon $now): ?string
     {
         $planned = SeasonStatus::planned($r['slug']);
@@ -334,7 +334,8 @@ class PassPlanner
         }
         $until = Carbon::parse($planned['waiting'])->addDays(SeasonStatus::WAITING_DAYS)->toDateString();
         $on = SeasonStatus::on(['planned' => $planned, 'feed' => null, 'now' => $now->toDateString()], Carbon::parse($r['from']));
-        return $r['from'] <= $until && (($on['state'] ?? null) === 'not-yet' || !empty($on['check'])) ? $planned['waiting'] : null;
+        // (Past those days it's "no word yet", for a trip in the next two weeks: by later on it may well have opened.)
+        return ($r['from'] <= $until && ($on['state'] ?? null) === 'not-yet') || (!empty($on['check']) && $r['from'] <= $now->copy()->addDays(14)->toDateString()) ? $planned['waiting'] : null;
     }
 
     /** Whether every day of a row's trip is a members' day at a private club: no lift tickets either. */

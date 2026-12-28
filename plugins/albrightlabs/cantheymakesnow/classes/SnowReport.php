@@ -176,10 +176,12 @@ class SnowReport
         }
         if ($label) {
             $result['place'] = $label;
+            $result['spot'] = null;
         }
 
         if ($resort) {
             $result['place'] = $resort->label;
+            $result['spot'] = null;
             $result['resort'] = [
                 'slug' => $resort->slug,
                 'name' => $resort->name,
@@ -597,6 +599,8 @@ class SnowReport
         return [
             // A shared or clicked point where no town is named: the resort it's near, or where it is.
             'place' => $city && $state ? "{$city}, {$state}" : self::spot($lat, $lon),
+            // (Its name here isn't an address: links and the search box use the point.)
+            'spot' => $city && $state ? null : sprintf('%.2f, %.2f', $lat, $lon),
             'city' => $city,
             'state' => $state,
             'timeZone' => $timeZone,
@@ -724,13 +728,13 @@ class SnowReport
      */
     public function snowPageTitle(array $result): string
     {
-        $preposition = empty($result['resort']) ? 'in' : 'at';
+        $preposition = empty($result['resort']) && empty($result['spot']) ? 'in' : 'at';
         return "Will It Snow {$preposition} {$result['place']}? Snow Forecast | Can They Make Snow?";
     }
 
     public function snowMetaTitle(array $result): string
     {
-        $preposition = empty($result['resort']) ? 'in' : 'at';
+        $preposition = empty($result['resort']) && empty($result['spot']) ? 'in' : 'at';
         return strtoupper($result['snowAnswer']['answer']) . ": will it snow {$preposition} {$result['place']}?";
     }
 
@@ -740,14 +744,14 @@ class SnowReport
         $snow = $result['snowAnswer'];
         if ($snow['answer'] === 'yes') {
             $amount = Units::snow($snow['totalIn'], 'f') . ' (' . Units::snow($snow['totalIn'], 'c') . ')';
-            return "{$result['place']}: {$amount} of new snow in {$src}'s forecast for the next 72 hours." . ($snow['when'] ? " Heaviest: {$snow['when']}." : '');
+            return ucfirst($result['place']) . ": {$amount} of new snow in {$src}'s forecast for the next 72 hours." . ($snow['when'] ? " Heaviest: {$snow['when']}." : '');
         }
         if ($snow['answer'] === 'maybe') {
             return !empty($result['backup'])
-                ? "{$result['place']}: snow is possible {$snow['day']} in {$src}'s forecast, which gives no amounts."
-                : "{$result['place']}: no measurable snow in the next 3 days, but snow is possible {$snow['day']} in {$src}'s 7-day forecast.";
+                ? ucfirst($result['place']) . ": snow is possible {$snow['day']} in {$src}'s forecast, which gives no amounts."
+                : ucfirst($result['place']) . ": no measurable snow in the next 3 days, but snow is possible {$snow['day']} in {$src}'s 7-day forecast.";
         }
-        return "{$result['place']}: no snow in {$src}'s 7-day forecast.";
+        return ucfirst($result['place']) . ": no snow in {$src}'s 7-day forecast.";
     }
 
     /**
@@ -783,7 +787,7 @@ class SnowReport
             return "NO: {$result['place']} has no snowmaking (natural snow only)";
         }
         $answer = $result['answer']['snow'] ? 'YES' : 'NO';
-        $preposition = empty($result['resort']) ? 'in' : 'at';
+        $preposition = empty($result['resort']) && empty($result['spot']) ? 'in' : 'at';
         return "{$answer}: can they make snow {$preposition} {$result['place']}?";
     }
     public function metaDescription(array $result): string
@@ -801,7 +805,7 @@ class SnowReport
             $parts = array_map(fn ($z) => strtolower($z['label']) . ' ' . $temp($z['now']['wetBulbC']), $zones);
             return "{$lead}: " . implode(', ', $parts) . ' wet-bulb. ' . $zones[$answer['zone']]['windows']['text'];
         }
-        return "{$result['place']}: {$temp($result['now']['wetBulbC'])} wet-bulb. {$result['now']['label']}. {$result['windows']['text']}";
+        return ucfirst($result['place']) . ": {$temp($result['now']['wetBulbC'])} wet-bulb. {$result['now']['label']}. {$result['windows']['text']}";
     }
 
     /**

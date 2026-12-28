@@ -161,7 +161,7 @@ class WeatherData extends ComponentBase
             $result['shareUrl'] = url('will-it-snow') . '?' . http_build_query($query);
         }
         $this->page['result'] = $result;
-        $this->page['query'] = $report['address'] ?: $result['place'];
+        $this->page['query'] = $report['address'] ?: ($result['spot'] ?? $result['place']);
         // Search results get a stable title; link previews get the live YES/NO.
         $this->page->meta_title = $this->report->pageTitle($result);
         $this->page['ogTitle'] = $this->report->metaTitle($result);

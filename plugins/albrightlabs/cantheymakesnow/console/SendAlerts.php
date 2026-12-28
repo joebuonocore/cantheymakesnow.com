@@ -160,7 +160,7 @@ class SendAlerts extends Command
 
         // Open for the season: a storm at a closed hill isn't a powder day.
         $resorts = Resort::isEnabled()->whereNotNull('last_storm_in')->get()
-            ->reject(fn (Resort $r) => \AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict::seasonClosed(is_array($r->last_verdict) ? $r->last_verdict : null))->values()->map(fn (Resort $r) => [
+            ->reject(fn (Resort $r) => \AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict::notOpen(is_array($r->last_verdict) ? $r->last_verdict : null))->values()->map(fn (Resort $r) => [
             'slug' => $r->slug,
             'name' => $r->name,
             'state' => $r->state,
