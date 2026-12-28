@@ -1959,7 +1959,7 @@
    }
   ],
   "variants": [
-   "Child (born 2011 to 2020) €457.",
+   "Child (born 2011 to 2020) CHF 419.",
    "Baths option CHF 321 extra."
   ],
   "saleNote": null,
@@ -5910,6 +5910,23 @@
    {
     "slug": "breuil-cervinia",
     "name": "Breuil-Cervinia",
+    "country": "IT",
+    "state": "IT-23",
+    "source": "https://www.matterhornparadise.ch/en/information/tickets-prices/ski-passes",
+    "access": {
+     "zermatt-cervinia-season": {
+      "days": "unlimited",
+      "reservations": false,
+      "blackouts": [],
+      "restrictions": null,
+      "note": null,
+      "blackoutsUnstated": true
+     }
+    }
+   },
+   {
+    "slug": "valtournenche",
+    "name": "Valtournenche",
     "country": "IT",
     "state": "IT-23",
     "source": "https://www.matterhornparadise.ch/en/information/tickets-prices/ski-passes",
@@ -10347,7 +10364,6 @@
   "saleNote": null,
   "untracked": [
    "Balderschwang, Steibis and Oberstaufen (Germany)",
-   "Dornbirn Ebnit",
    "Buch",
    "Möggers",
    "Reuthe",
@@ -10356,7 +10372,6 @@
    "Sulzberg",
    "Stanzach",
    "Holzgau",
-   "Elbigenalp",
    "Häselgehr",
    "Gramais",
    "Boden Bschlabs"
@@ -10708,6 +10723,40 @@
     "country": "AT",
     "state": "AT-8",
     "source": "https://www.warth-schroecken.at/en/winter/prices-and-rates/tickets-3-valley-pass.html",
+    "access": {
+     "3-taeler-pass-season": {
+      "days": "unlimited",
+      "reservations": false,
+      "blackouts": [],
+      "restrictions": null,
+      "note": null,
+      "blackoutsUnstated": true
+     }
+    }
+   },
+   {
+    "slug": "heumoserlift",
+    "name": "Heumöserlift",
+    "country": "AT",
+    "state": "AT-8",
+    "source": "https://www.lechtaler-bergbahnen.at/de/3-taeler-pass-winter.html",
+    "access": {
+     "3-taeler-pass-season": {
+      "days": "unlimited",
+      "reservations": false,
+      "blackouts": [],
+      "restrictions": null,
+      "note": null,
+      "blackoutsUnstated": true
+     }
+    }
+   },
+   {
+    "slug": "knittellifte",
+    "name": "Knittellifte",
+    "country": "AT",
+    "state": "AT-7",
+    "source": "https://www.lechtaler-bergbahnen.at/de/3-taeler-pass-winter.html",
     "access": {
      "3-taeler-pass-season": {
       "days": "unlimited",

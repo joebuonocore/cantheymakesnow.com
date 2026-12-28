@@ -35,6 +35,7 @@ def clean(a,who):
     out={'days':a['days'],'reservations':bool(a.get('reservations')),'blackouts':a.get('blackouts') or [],'restrictions':a.get('restrictions'),'note':n.strip() or None}
     for k in ('blackoutsUnstated','pool','offDays','partDay','usable','minDays','daysText'):
         if a.get(k): out[k]=a[k]
+    if "Ikon's own pages disagree" in n: out['blackoutsUnstated']=True
     return out
 USABLE={('ikon','Dolomiti Superski'):['2026-11-15','2027-04-15'],('ikon',"Valle d'Aosta"):['2026-11-01','2027-05-31'],('epic','Alpin Card'):['2026-10-10','2027-05-02'],('epic','Zillertal'):['2026-10-01','2027-05-15']}
 def entry(e,s,pid):
@@ -63,6 +64,7 @@ for p in regional:
     got,un=rows(p['resorts'],p['id'])
     if not got: continue
     q={k:v for k,v in p.items() if k not in('resorts','untracked')}; u=sorted(set((p.get('untracked') or [])+un))
+    u=[x for x in u if x not in ('Braunwald','Alpe Devero','Nesselwängle')] # no skiing there this winter
     if u: q['untracked']=u
     for x in q['products']:
         x['notes']=re.sub(r"\s*Price as quoted by .*?automated reading\.",'',x.get('notes') or '') or None

@@ -1276,17 +1276,6 @@
    "note": null
   },
   {
-   "slug": "hintertuxer-gletscher",
-   "weekday": {
-    "open": "08:15",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": null,
-   "source": "https://www.hintertuxergletscher.at/en/information/service/operating-hours/",
-   "note": "Every day of the year. Skiing until 16:00; the lifts run until 16:30."
-  },
-  {
    "slug": "hochfugen",
    "weekday": {
     "open": "08:15",
@@ -16022,6 +16011,17 @@
    ],
    "source": "https://www.alpes-isere.com/sit/domaine-alpin-du-col-de-marcieu-78477/",
    "note": "From the Isère tourism site (Oct 9). The downhill runs weren't open yet on Dec 28."
+  },
+  {
+   "slug": "hintertuxer-gletscher",
+   "weekday": {
+    "open": "08:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.hintertuxergletscher.at/en/information/service/operating-hours/",
+   "note": "The lifts run every day of the year, until 16:30; skiing until 16:00, with a break in late summer."
   }
  ],
  "night": [
