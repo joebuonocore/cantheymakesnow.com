@@ -12954,6 +12954,826 @@
    },
    "source": "https://www.skiverena.com/ski-area/skipass/",
    "note": "From the hours of its morning and afternoon passes for 2026-27. Shut Dec 9 to 11."
+  },
+  {
+   "slug": "les-rousses",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-21"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-15",
+     "to": "2027-03-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "13:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "wed": {
+       "open": "09:00",
+       "close": "16:30"
+      }
+     }
+    }
+   ],
+   "source": "https://www.jurasurleman.com/foire-aux-questions/",
+   "note": "Last ride up. In its last week, Mar 15 to 21, mornings only on Mondays, Tuesdays, Thursdays and Fridays."
+  },
+  {
+   "slug": "monts-jura-lelex-crozet",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:45",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:45",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "08:45",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-03-29",
+     "weekday": {
+      "open": "08:45",
+      "close": "16:30"
+     },
+     "weekend": {
+      "open": "08:45",
+      "close": "17:00"
+     },
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://skipass.paysdegex-montsjura.com/fr/detail-des-ouvertures-hiver",
+   "note": "Crozet and Lélex gondolas."
+  },
+  {
+   "slug": "mijoux-la-faucille",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-03-29",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://skipass.paysdegex-montsjura.com/fr/detail-des-ouvertures-hiver",
+   "note": "La Faucille lift. The Val Mijoux chairlift from the village runs 08:45 to 16:45, to 17:15 from Feb 6, and stops for the season after Mar 7."
+  },
+  {
+   "slug": "menthieres",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-02-28"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-28",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://skipass.paysdegex-montsjura.com/fr/detail-des-ouvertures-hiver",
+   "note": "Closed on Mondays in the holidays; weekends only from Jan 4 to Feb 12."
+  },
+  {
+   "slug": "la-bresse-hohneck",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-21"
+   },
+   "source": "https://labresse.labellemontagne.com/fr/enneigement/",
+   "note": "From its bulletin of Dec 28. Dawn skiing on lit runs from 06:00 on Saturdays, Sundays and in the school holidays, when it runs. Last winter the day ended at 17:30 from mid-January; this winter's change isn't published."
+  },
+  {
+   "slug": "la-bresse-lispach",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "periods": [
+    {
+     "from": "2027-01-15",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://lispach.com/forfaits-alpin/",
+   "note": "Every day. To 17:00 from Jan 15."
+  },
+  {
+   "slug": "gerardmer",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-07"
+   },
+   "source": "https://www.gerardmer-ski.com/fr/remontees-mecaniques/tarif-des-remontees",
+   "note": "Every day. From the 2026-27 day pass."
+  },
+  {
+   "slug": "xonrupt-le-poli",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-02-28"
+   },
+   "source": "https://xonrupt.fr/decouvrir-xonrupt/activites/infos-neige-xonrupt/",
+   "note": "Its page doesn't say which days it opens."
+  },
+  {
+   "slug": "bussang-larcenaire",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-07"
+   },
+   "source": "https://www.larcenaire.fr/",
+   "note": "Every day. From Jan 4 to Feb 5 it closes for lunch, 12:00 to 14:00, from Monday to Friday."
+  },
+  {
+   "slug": "le-champ-du-feu",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-14"
+   },
+   "source": "https://destination.montchampdufeu.com/fr/domaine-skiable-alpin/forfaits-ski-champ-du-feu.html",
+   "note": "If the weather allows. An undated skiinfo.fr page says from 11:00 on weekdays outside the school holidays."
+  },
+  {
+   "slug": "ballon-dalsace",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-07"
+   },
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.ballondalsace.fr/activites/ski-alpin/",
+   "note": "Every day in the Christmas and February holidays; Wednesdays, Saturdays and Sundays from Jan 4 to Feb 5. An older table on the same page gives other times for the days between."
+  },
+  {
+   "slug": "le-markstein",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-07"
+   },
+   "source": "https://www.lemarkstein.net/fr/bouger-lhiver/station-du-markstein/ski-alpin/",
+   "note": "Every day."
+  },
+  {
+   "slug": "le-schnepfenried",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-07"
+   },
+   "source": "https://www.leschnepf.com/ski-alpin",
+   "note": "Every day."
+  },
+  {
+   "slug": "la-planche-des-belles-filles",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-02-28"
+   },
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-28",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://planchedesbellesfilles.fr/",
+   "note": "Wednesdays and weekends; every day in the school holidays, if there is snow. It doesn't say which holiday zone: the February weeks here are the local ones (zone A)."
+  },
+  {
+   "slug": "metabief",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.station-metabief.com/fr/horaires",
+   "note": "The chairlifts and upper lifts. The Pré-Midi and Berche tows at the bottom run to 17:00, and to 16:00 from Feb 6 to Mar 7, says its timetable. The live list has 10:00 for the Morond chairlift."
+  },
+  {
+   "slug": "les-fourgs",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-21"
+   },
+   "source": "https://station-lesfourgs.fr/la-station/",
+   "note": "Every day in season; may open only in part outside the school holidays."
+  },
+  {
+   "slug": "entre-les-fourgs",
+   "weekday": {
+    "open": "09:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "wed": {
+     "open": "13:30",
+     "close": "17:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:30",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-28",
+     "weekday": {
+      "open": "09:30",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.destination-haut-doubs.com/teleskis-d-entre-les-fourgs-jougne-1.html",
+   "note": "Every day in the school holidays; otherwise Wednesday afternoons, Saturdays and Sundays. It doesn't say which holiday zone: the February weeks here are the local ones (zone A)."
+  },
+  {
+   "slug": "la-combe-saint-pierre",
+   "weekday": {
+    "open": "13:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "except": [
+    "2026-12-25",
+    "2027-01-01"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-28",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.doubs.travel/stations-ski-descente/combe-saint-pierre-hiver",
+   "note": "If there is snow: Wednesday, Saturday and Sunday afternoons, and every day from 09:00 in the zone A school holidays. From the Doubs tourism site."
+  },
+  {
+   "slug": "bellefontaine",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2027-01-30",
+    "to": "2027-03-21"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://admin.gorgesdelabienne.com/wp-content/uploads/2026/12/Tarifs-communs-26.27.pdf",
+   "note": "From this winter's price sheet: 16:30, then 17:00 from Feb 6. The days it opens aren't published."
+  },
+  {
+   "slug": "les-moussieres",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": null
+   },
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-23",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.lesmoussieres.fr/actualites-ouverture-des-teleskis,1797950463.htm",
+   "note": "Wednesdays, Saturdays and Sundays outside the holidays; every day 09:00 to 17:00 in the 'winter holidays', read here as both Christmas and Feb 6 to Mar 7. The Jura tourism site says to 16:30 until February and 17:30 in the February holidays."
+  },
+  {
+   "slug": "terre-ronde",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-31"
+   },
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-03-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "wed",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.hautbugey-tourisme.com/domaine/site-de-terre-ronde/",
+   "note": "Wednesdays, Saturdays and Sundays; every day in the school holidays, to 17:00 from Feb 6. If there is enough snow."
   }
  ],
  "night": [
@@ -17242,6 +18062,136 @@
    },
    "source": "https://www.dolomitisuperski.com/it/esperienze/eventi/Civetta/2026/Sci-notturno",
    "note": "Foppe and Cristelin runs at Pecol, Val di Zoldo, 19:30 to 23:00, own ticket or multi-day pass. The last night differs: Mar 13 on the Dolomiti Superski site (used here), Mar 14 and Mar 20 on two pages of the resort's own site. No page names a night off."
+  },
+  {
+   "slug": "monts-jura-lelex-crozet",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "18:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-03-04",
+     "days": [
+      "thu"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "except": [],
+   "source": "https://www.paysdegex-montsjura.com/en/events/night-skiing-at-le-muiset-on-the-lelex-side/",
+   "note": "The Muiset tow and the green Campanules run at Lélex stay open for two hours after the area closes, on a day pass, if there is enough snow."
+  },
+  {
+   "slug": "la-bresse-hohneck",
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:45"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:45"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-06"
+   },
+   "except": [],
+   "source": "https://labresse.labellemontagne.com/fr/forfaits/ski-nocturne/",
+   "note": "7 lit runs and 4 lifts, 17:00 to 21:45: Fridays, Saturdays and every day of the French and Benelux school holidays, says the resort. The last night, Mar 6, comes from vacances-la-bresse.fr. On Dec 28 the resort closed at 17:00 and the Vosges snow report had no night skiing. Last winter there was none on Dec 24 and 31.",
+   "waiting": "2026-12-28"
+  },
+  {
+   "slug": "le-markstein",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "except": [],
+   "source": "https://www.lemarkstein.net/fr/bouger-lhiver/station-du-markstein/ski-alpin/",
+   "note": "18:00 to 22:00 on two lit runs, the Fédérale and the slalom stadium, once the resort is open."
+  },
+  {
+   "slug": "le-schnepfenried",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "except": [],
+   "source": "https://www.leschnepf.com/ski-alpin",
+   "note": "18:30 to 21:30. Marked closed on Dec 28, no starting day given. Saturday evenings are for sledging.",
+   "waiting": "2026-12-28"
+  },
+  {
+   "slug": "metabief",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "except": [],
+   "source": "https://www.station-metabief.com/fr/blog/glisses-nocturnes",
+   "note": "17:00 to 20:00, with the rail sledge, if there is enough snow. Another page on its site says from 18:00.",
+   "partial": true
   }
  ],
  "noNight": [
@@ -22203,6 +23153,222 @@
    "waiting": null,
    "source": "https://www.skiverena.com/eventi-news/art_da_sabato_5_dicembre_diamo_il_via_alla_stagione_sciistica_2026-2027_sulle_piste_della_ski_area_verena/",
    "note": "Dec 5 to 8, again from Dec 12, and every day from Dec 19. No closing day found; its price list names holiday rates up to Mar 30."
+  },
+  {
+   "slug": "les-rousses",
+   "opens": "2026-12-23",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.jurasurleman.com/domaine-skiable/plans-ouvertures-des-pistes/",
+   "note": "Planned for Dec 5 to Mar 21; the first downhill runs opened on Dec 23 (local press, jds.fr)."
+  },
+  {
+   "slug": "monts-jura-lelex-crozet",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://skipass.paysdegex-montsjura.com/fr/detail-des-ouvertures-hiver",
+   "note": "Dates from its ticket site; the tourist office's page starts on Dec 20."
+  },
+  {
+   "slug": "mijoux-la-faucille",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://skipass.paysdegex-montsjura.com/fr/detail-des-ouvertures-hiver",
+   "note": "Dates from its ticket site; the tourist office's page starts on Dec 21."
+  },
+  {
+   "slug": "menthieres",
+   "opens": null,
+   "closes": "2027-02-28",
+   "waiting": "2026-12-28",
+   "source": "https://skipass.paysdegex-montsjura.com/fr/detail-des-ouvertures-hiver",
+   "note": "Planned for Dec 19, but not listed among the open areas on Dec 28; no new day given."
+  },
+  {
+   "slug": "la-bresse-hohneck",
+   "opens": "2026-12-19",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://labresse.labellemontagne.com/fr/station/",
+   "note": "Its own dates for 2026-27; opened in part on Dec 19."
+  },
+  {
+   "slug": "la-bresse-lispach",
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.skiinfo.fr/vosges/la-bresse-lispach/bulletin-neige",
+   "note": "From skiinfo.fr. Its own site only says it is open every day; partly open on Dec 28."
+  },
+  {
+   "slug": "la-bresse-brabant",
+   "opens": "2027-01-17",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.skiinfo.fr/vosges/la-bresse-brabant/bulletin-neige",
+   "note": "Planned dates from skiinfo.fr, if there is enough snow."
+  },
+  {
+   "slug": "gerardmer",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.gerardmer-ski.com/fr/meteo-enneigement/enneigement-et-skiabilite",
+   "note": "Planned for Dec 19; its site says it opens as soon as there is enough snow. Closing day from skiresort.info; skiinfo.fr says Mar 8."
+  },
+  {
+   "slug": "la-schlucht",
+   "opens": null,
+   "closes": "2027-03-09",
+   "waiting": "2026-12-28",
+   "source": "https://laschlucht.labellemontagne.com/fr/station/",
+   "note": "Planned for Dec 19 to Mar 9, but the chairlift was closed on Dec 28 and no new day is given. skiinfo.fr says Mar 7 for closing."
+  },
+  {
+   "slug": "xonrupt-le-poli",
+   "opens": null,
+   "closes": "2027-02-28",
+   "waiting": "2026-12-28",
+   "source": "https://xonrupt.fr/decouvrir-xonrupt/activites/infos-neige-xonrupt/",
+   "note": "Closed, no day given. Closing day from skiinfo.fr."
+  },
+  {
+   "slug": "bussang-larcenaire",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.larcenaire.fr/",
+   "note": "Planned for Dec 19 to Mar 7; still marked closed on Dec 28, no new day given."
+  },
+  {
+   "slug": "le-champ-du-feu",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": "2026-12-28",
+   "source": "https://destination.montchampdufeu.com/fr/webcams-champ-du-feu.html",
+   "note": "Planned for Dec 18 or 19 (national lists); 0 of 9 lifts open on Dec 28 and no day given. Closing day from skiinfo.fr."
+  },
+  {
+   "slug": "ballon-dalsace",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.ballondalsace.fr/",
+   "note": "Planned for Dec 19 to Mar 7; its site says the opening is put off until there is snow."
+  },
+  {
+   "slug": "le-markstein",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.lemarkstein.net/fr/markstein/",
+   "note": "Waiting for enough snow, no day given. Closing day from skiinfo.fr."
+  },
+  {
+   "slug": "le-schnepfenried",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.skiinfo.fr/vosges/le-schnepfenried/bulletin-neige",
+   "note": "Closing day from skiinfo.fr. Already open on Dec 28; its own site gives no dates, and a search result from guide-ski.fr says it opened on Dec 20."
+  },
+  {
+   "slug": "la-planche-des-belles-filles",
+   "opens": null,
+   "closes": "2027-02-28",
+   "waiting": "2026-12-28",
+   "source": "https://www.skiinfo.fr/vosges/rouge-gazon/bulletin-neige",
+   "note": "From skiinfo.fr, which had Dec 23 as the planned opening and still lists it as closed. Its own site gives no dates."
+  },
+  {
+   "slug": "metabief",
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.station-metabief.com/fr/horaires",
+   "note": "Its timetable runs from Dec 19 to Mar 14; skiinfo.fr says Mar 7 for closing. Opened in part on Dec 19."
+  },
+  {
+   "slug": "les-fourgs",
+   "opens": null,
+   "closes": "2027-03-21",
+   "waiting": "2026-12-28",
+   "source": "https://www.destination-haut-doubs.com/ouverture-des-pistes.html",
+   "note": "Opens as soon as there is enough snow, no day given. Closing day from skiinfo.fr."
+  },
+  {
+   "slug": "entre-les-fourgs",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.destination-haut-doubs.com/ouverture-des-pistes.html",
+   "note": "Opens as soon as there is enough snow, no day given; possible until Mar 31."
+  },
+  {
+   "slug": "mouthe",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": "2026-12-28",
+   "source": "https://www.destination-haut-doubs.com/ouverture-des-pistes.html",
+   "note": "Opens as soon as there is enough snow, no day given. Closing day from skiinfo.fr; its manager told Hebdo25 mid-March."
+  },
+  {
+   "slug": "la-combe-saint-pierre",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.skiinfo.fr/jura/la-combe-saint-pierre/bulletin-neige",
+   "note": "From skiinfo.fr, which had Dec 5 as the planned opening and lists it as closed. Its own site gives no dates."
+  },
+  {
+   "slug": "meix-musy",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.espacenordiquejurassien.com/infos-live/bulletin-neige.html",
+   "note": "Downhill skiing closed on Dec 28, waiting for snow. Staff are in place from Dec 1 to Mar 31."
+  },
+  {
+   "slug": "bellefontaine",
+   "opens": "2027-01-30",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.skiinfo.fr/jura/espace-alpin-bellefontaine/bulletin-neige",
+   "note": "Planned dates from skiinfo.fr; no date on any local page."
+  },
+  {
+   "slug": "foncine-le-haut",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.espacenordiquejurassien.com/infos-live/bulletin-neige.html",
+   "note": "Only part of the beginners' rope tow at first, from Dec 26. No closing day found."
+  },
+  {
+   "slug": "les-moussieres",
+   "opens": "2026-12-23",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.lesmoussieres.fr/actualites-ouverture-des-teleskis,1797950463.htm",
+   "note": "No closing day found."
+  },
+  {
+   "slug": "plateau-de-retord",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": "2026-12-28",
+   "source": "https://www.plateauderetord.fr/",
+   "note": "Closed again since Dec 27 for lack of snow, no day given. Closing day from skiinfo.fr."
+  },
+  {
+   "slug": "terre-ronde",
+   "opens": null,
+   "closes": "2027-03-31",
+   "waiting": "2026-12-28",
+   "source": "https://www.hautbugey-tourisme.com/domaine/site-de-terre-ronde/",
+   "note": "Its calendar runs from Dec 1 to Mar 31, but it was closed on Dec 26 and no day is given."
   }
  ],
  "unknown": [
@@ -23885,6 +25051,94 @@
   {
    "slug": "verena-2000-asiago",
    "reason": "Closing day: not found. Night skiing: nothing found for this winter, but no page says there is none."
+  },
+  {
+   "slug": "les-rousses",
+   "reason": "Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "mijoux-la-faucille",
+   "reason": "Night skiing: only night sledging and zip-line evenings are announced for this winter; no page seen says there is no night skiing."
+  },
+  {
+   "slug": "menthieres",
+   "reason": "Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "la-bresse-lispach",
+   "reason": "Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "la-bresse-brabant",
+   "reason": "Lift hours: none published. Night skiing: the tourist office mentions 3 lit runs and a 'sunset' pass to 19:00, with no days and no date on the page."
+  },
+  {
+   "slug": "gerardmer",
+   "reason": "Night skiing: skiinfo.fr describes it on the Tétras run (Tuesdays and Saturdays, 17:00 to 22:00), undated. This winter's price leaflet has no night pass and the plans reported by ICI mention only sledging evenings."
+  },
+  {
+   "slug": "la-schlucht",
+   "reason": "Lift hours: not published for the chairlift. Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "xonrupt-le-poli",
+   "reason": "Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "bussang-larcenaire",
+   "reason": "Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "le-champ-du-feu",
+   "reason": "Night skiing: nothing on its own site; skiinfo.fr lists 2 km of it, undated."
+  },
+  {
+   "slug": "ballon-dalsace",
+   "reason": "Night skiing: its snow report has a line for it, marked no on Dec 28, and this winter's prices list no night pass; skiinfo.fr lists 0.4 km, undated."
+  },
+  {
+   "slug": "la-planche-des-belles-filles",
+   "reason": "Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "les-fourgs",
+   "reason": "Night skiing: only torchlight runs on Thursdays in the February holidays are announced."
+  },
+  {
+   "slug": "entre-les-fourgs",
+   "reason": "Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "mouthe",
+   "reason": "Lift hours: not found; its own site didn't answer. Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "la-combe-saint-pierre",
+   "reason": "Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "meix-musy",
+   "reason": "Lift hours: not published on the pages read. Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "bellefontaine",
+   "reason": "Night skiing: this winter's prices have a night pass, 19:00 to 22:00 on the Chalet tow only, but no page says which nights."
+  },
+  {
+   "slug": "foncine-le-haut",
+   "reason": "Lift hours: only the beginners' rope tow, 10:00 to 16:00 at Christmas; nothing for the main tow. Night skiing: no page seen says whether there is any."
+  },
+  {
+   "slug": "les-moussieres",
+   "reason": "Night skiing: the Jura tourism site says every Tuesday in the February holidays from 19:00, with no closing time and no year."
+  },
+  {
+   "slug": "plateau-de-retord",
+   "reason": "Lift hours: its pass page gives only the 09:00 start. Night skiing: its site mentions night events with no days or dates; skiinfo.fr lists 0.3 km, undated."
+  },
+  {
+   "slug": "terre-ronde",
+   "reason": "Night skiing: no page seen says whether there is any."
   }
  ]
 }

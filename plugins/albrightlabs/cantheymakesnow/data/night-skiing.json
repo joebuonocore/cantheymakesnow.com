@@ -7072,6 +7072,55 @@
    "note": "16:30 to 20:00. Starts Dec 29 as planned (notice of Dec 28).",
    "checked": "2026-12-28"
   },
+  "la-bresse-hohneck": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:45"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:45"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:45"
+    }
+   ],
+   "waiting": "2026-12-28",
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-06"
+   },
+   "source": "https://labresse.labellemontagne.com/fr/forfaits/ski-nocturne/",
+   "note": "7 lit runs and 4 lifts, 17:00 to 21:45: Fridays, Saturdays and every day of the French and Benelux school holidays, says the resort. The last night, Mar 6, comes from vacances-la-bresse.fr. On Dec 28 the resort closed at 17:00 and the Vosges snow report had no night skiing. Last winter there was none on Dec 24 and 31.",
+   "checked": "2026-12-28"
+  },
   "la-clusaz": {
    "schedule": [
     {
@@ -7387,6 +7436,22 @@
    "note": "17:30 to 20:00 on two lit runs, one green and one red.",
    "checked": "2026-12-28"
   },
+  "le-markstein": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.lemarkstein.net/fr/bouger-lhiver/station-du-markstein/ski-alpin/",
+   "note": "18:00 to 22:00 on two lit runs, the Fédérale and the slalom stadium, once the resort is open.",
+   "checked": "2026-12-28"
+  },
   "le-planolet": {
    "schedule": [],
    "extra": [
@@ -7548,6 +7613,23 @@
    "season": null,
    "source": "https://www.lereposoir.fr/agenda/936438",
    "note": "17:00 to 20:00, in the school holidays.",
+   "checked": "2026-12-28"
+  },
+  "le-schnepfenried": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.leschnepf.com/ski-alpin",
+   "note": "18:30 to 21:30. Marked closed on Dec 28, no starting day given. Saturday evenings are for sledging.",
    "checked": "2026-12-28"
   },
   "leavenworth-winter-sports-club": {
@@ -8509,6 +8591,24 @@
    "note": "18:00 to 22:00 on the lit runs 14 and 23 from Mägisalp to Reuti, and on Dec 31. Last ride up from Reuti 21:45.",
    "checked": "2026-12-28"
   },
+  "metabief": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://www.station-metabief.com/fr/blog/glisses-nocturnes",
+   "note": "17:00 to 20:00, with the rail sledge, if there is enough snow. Another page on its site says from 18:00.",
+   "checked": "2026-12-28"
+  },
   "middlebury-snow-bowl": {
    "schedule": [
     {
@@ -9450,6 +9550,31 @@
    "season": null,
    "source": "https://montgenevre.com/evenement/session-ski-plus-4643109",
    "note": "\"Session Ski Plus\", from 17:30: the Col run and its lift, free.",
+   "checked": "2026-12-28"
+  },
+  "monts-jura-lelex-crozet": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "18:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-03-04",
+     "days": [
+      "thu"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.paysdegex-montsjura.com/en/events/night-skiing-at-le-muiset-on-the-lelex-side/",
+   "note": "The Muiset tow and the green Campanules run at Lélex stay open for two hours after the area closes, on a day pass, if there is enough snow.",
    "checked": "2026-12-28"
   },
   "morgins": {

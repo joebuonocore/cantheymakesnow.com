@@ -25593,18 +25593,14 @@
     "La Berra",
     "La Dôle and Les Tuffes (Jura-sur-Léman)",
     "La Robella",
-    "La Serra",
     "Le Brassus",
     "Les Mosses",
     "Les Paccots",
     "Les Pléiades",
     "Leysin",
-    "Lélex",
     "Marbachegg",
     "Mayens de Conthey",
     "Melchsee-Frutt",
-    "Metabief - Mont d'or",
-    "Mijoux - La Faucille",
     "Moléson",
     "Mörlialp",
     "Oberbalmberg",
@@ -26267,6 +26263,66 @@
        "blackouts": [],
        "restrictions": null,
        "note": null
+      }
+     }
+    },
+    {
+     "slug": "mijoux-la-faucille",
+     "name": "Mijoux-La Faucille",
+     "state": "FR-01",
+     "source": "https://www.magicpass.ch/en/ski-resorts/monts-jura-3609",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Listed as one destination, Monts Jura."
+      }
+     }
+    },
+    {
+     "slug": "monts-jura-lelex-crozet",
+     "name": "Monts Jura (Lélex-Crozet)",
+     "state": "FR-01",
+     "source": "https://www.magicpass.ch/en/ski-resorts/monts-jura-3609",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Listed as one destination, Monts Jura."
+      }
+     }
+    },
+    {
+     "slug": "metabief",
+     "name": "Métabief",
+     "state": "FR-25",
+     "source": "https://www.magicpass.ch/en/ski-resorts/metabief-1794",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "les-rousses",
+     "name": "Les Rousses",
+     "state": "FR-39",
+     "source": "https://www.magicpass.ch/en/ski-resorts/jura-sur-leman-transfrontalier-3608",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Listed as one destination, Jura-sur-Léman (La Dôle, Les Tuffes and La Serra)."
       }
      }
     },
