@@ -77,8 +77,9 @@ class WeatherData extends ComponentBase
         }
 
         // A resort that has closed for good: its state's or prefecture's page instead.
-        if ($slug && isset(Resort::RETIRED[$slug])) {
-            return Redirect::to(Resort::stateUrl(Resort::RETIRED[$slug]), 301);
+        // And a region's old address goes to its new one.
+        if ($slug && ($moved = Resort::RETIRED[$slug] ?? Resort::MOVED[mb_strtolower($slug)] ?? null)) {
+            return Redirect::to(Resort::stateUrl($moved), 301);
         }
 
         // /resorts/northeast is a region: its states together, as one page.

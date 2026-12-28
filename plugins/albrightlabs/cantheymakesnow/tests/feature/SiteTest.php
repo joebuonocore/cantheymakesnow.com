@@ -874,6 +874,12 @@ class SiteTest extends PluginTestCase
         foreach (Resort::RETIRED as $slug => $state) {
             $this->get("/resorts/{$slug}")->assertStatus(301)->assertRedirect(Resort::stateUrl($state));
         }
+        // A region's old address, with an accent in it.
+        $this->resort('ruapehu-peak')->forceFill(['state' => 'MW'])->save();
+        $this->get('/resorts/manawat%C5%AB-whanganui')->assertStatus(301)->assertRedirect(Resort::stateUrl('MW'));
+        $this->get('/resorts/manawatu-whanganui')->assertStatus(200)->assertSee('Manawatū-Whanganui');
+        preg_match_all('#<loc>([^<]+)</loc>#', $this->get('/sitemap.xml')->getContent(), $m);
+        $this->assertSame([], array_values(preg_grep('#^https?://[^/]+/[a-z0-9./-]*$#', $m[1], PREG_GREP_INVERT)), 'Plain letters in every sitemap address');
     }
 
     public function testPrivacyChoicesAreOnEveryPageAndExplained()

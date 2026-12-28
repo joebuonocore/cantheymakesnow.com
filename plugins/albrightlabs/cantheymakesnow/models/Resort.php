@@ -68,6 +68,9 @@ class Resort extends Model
     /** Resorts we stopped listing because they've closed: slug => the state or prefecture their page now goes to. */
     const RETIRED = ['echo-valley' => 'NA', 'uonuma-ohara' => 'NI'];
 
+    /** Region addresses that changed: old slug => state code. */
+    const MOVED = ['manawatū-whanganui' => 'MW'];
+
     public function scopeIsEnabled($query)
     {
         return $query->where('is_enabled', true);
@@ -150,7 +153,7 @@ class Resort extends Model
      */
     public static function stateSlug(string $code): string
     {
-        return strtolower(str_replace(' ', '-', self::SUBDIVISION_NAMES[$code] ?? $code));
+        return \Illuminate\Support\Str::slug(self::SUBDIVISION_NAMES[$code] ?? $code); // plain letters: Manawatū is "manawatu"
     }
 
     public static function stateCodeForSlug(string $slug): ?string

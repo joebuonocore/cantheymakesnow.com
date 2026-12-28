@@ -21,6 +21,7 @@ class StateSlugTest extends TestCase
         $this->assertNull(Resort::stateCodeForSlug('killington-resort'));
         foreach (array_keys(Resort::SUBDIVISION_NAMES) as $code) {
             $this->assertSame($code, Resort::stateCodeForSlug(Resort::stateSlug($code)));
+            $this->assertMatchesRegularExpression('/^[a-z0-9]+(-[a-z0-9]+)*$/', Resort::stateSlug($code), 'Plain letters in every address');
         }
     }
 

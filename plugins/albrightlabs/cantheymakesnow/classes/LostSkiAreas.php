@@ -84,7 +84,7 @@ class LostSkiAreas
 
     public static function slug(string $code): string
     {
-        return strtolower(str_replace(' ', '-', self::name($code)));
+        return Str::slug(self::name($code));
     }
 
     /** An area's slug: its first name only ("A / B" and "A (B/C)" become "a"). */
