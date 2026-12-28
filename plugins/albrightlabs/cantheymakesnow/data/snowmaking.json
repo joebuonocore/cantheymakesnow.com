@@ -18,6 +18,14 @@
                 "https://www.aftonalps.com/explore-the-resort/about-afton-alps"
             ]
         },
+        "alpe-dhuez": {
+            "guns": 1053,
+            "note": "Figure for the whole linked Alpe d'Huez area, including Oz and Vaujany",
+            "asOf": "2026",
+            "sources": [
+                "https://www.alpes-isere.com/sit/espace-alpe-dhuez-193788/"
+            ]
+        },
         "alpine-valley": {
             "coveragePct": 100,
             "coverageOf": "trails",
@@ -38,6 +46,15 @@
             "skiableAcres": 1610,
             "sources": [
                 "https://www.alyeskaresort.com/wp-content/uploads/2025/10/alyeska-resort-winter-mountain-facts.pdf"
+            ]
+        },
+        "ancelle": {
+            "coveragePct": 80,
+            "coverageOf": "terrain",
+            "guns": 280,
+            "asOf": "2026",
+            "sources": [
+                "https://ancelleski.fr/"
             ]
         },
         "andes-tower-hills": {
@@ -90,6 +107,17 @@
                 "https://www.denverwater.org/tap/basin-opens-early-thanks-mother-nature-and-snow-machines"
             ]
         },
+        "areches-beaufort": {
+            "coveragePct": 15,
+            "coverageOf": "trails",
+            "water": "Roselend reservoir, fed to the guns by gravity without pumping",
+            "note": "Only the lower runs have guns; the resort says it relies on natural snow by choice",
+            "asOf": "2026",
+            "sources": [
+                "https://www.areches-beaufort.com/wp-content/uploads/2026/09/areches_beaufort_DP2027_BD_compressed.pdf",
+                "https://www.areches-beaufort.com/decouvrir/notre-engagement-eco-responsable/"
+            ]
+        },
         "arizona-snowbowl": {
             "coveragePct": 65,
             "coverageOf": "trails",
@@ -127,6 +155,14 @@
                 "https://en.wikipedia.org/wiki/Attitash_Mountain_Resort",
                 "https://www.attitash.com/the-mountain/about-the-mountain/mountain-info.aspx",
                 "https://vermontbiz.com/news/2023/november/22/cold-keeps-snowmaking-brisk-vails-northeast-ski-resorts"
+            ]
+        },
+        "auron": {
+            "coveragePct": 60,
+            "coverageOf": "terrain",
+            "asOf": "2026",
+            "sources": [
+                "https://www.explorenicecotedazur.com/app/uploads/2026/02/dossierpressemontagne-hiver26-27.pdf"
             ]
         },
         "badger-pass": {
@@ -194,6 +230,14 @@
             "sources": [
                 "https://en.wikipedia.org/wiki/Berkshire_East_Ski_Resort",
                 "https://berkshireeast.com/the-resort/100-renewable-energy"
+            ]
+        },
+        "bernex": {
+            "guns": 100,
+            "note": "The resort says more than 100",
+            "asOf": "2026",
+            "sources": [
+                "https://www.bernexstation.fr/fr/plandespistes"
             ]
         },
         "big-bear-mountain-resort": {
@@ -732,6 +776,14 @@
                 "https://www.fujiten.net/news/20261205observation/"
             ]
         },
+        "gerardmer": {
+            "guns": 173,
+            "water": "A reservoir of 50,000 cubic meters",
+            "asOf": "2018",
+            "sources": [
+                "https://www.skipass.com/news/156934-gerardmer-un-domaine-en-pleine-ex.html"
+            ]
+        },
         "giants-ridge": {
             "acres": 95,
             "skiableAcres": 200,
@@ -771,6 +823,13 @@
             "coveragePct": 5,
             "sources": [
                 "https://en.wikipedia.org/wiki/Grand_Targhee_Resort"
+            ]
+        },
+        "grand-tourmalet": {
+            "guns": 310,
+            "asOf": "2026",
+            "sources": [
+                "https://storage.googleapis.com/npy-website-media-prod/Dossier_de_presse_NPY_hiver_2026-2027_web.pdf?v=1"
             ]
         },
         "granite-peak": {
@@ -969,6 +1028,14 @@
                 "https://threeriversparks.org/blog/snowmaking-supporting-winter-activities-unreliable-weather"
             ]
         },
+        "isola-2000": {
+            "guns": 430,
+            "water": "One reservoir of 150,000 cubic meters",
+            "asOf": "2026",
+            "sources": [
+                "https://www.explorenicecotedazur.com/app/uploads/2026/02/dossierpressemontagne-hiver26-27.pdf"
+            ]
+        },
         "jackson-hole": {
             "acres": 210,
             "skiableAcres": 2500,
@@ -1086,6 +1153,39 @@
                 "http://kumax.co.jp/"
             ]
         },
+        "la-clusaz": {
+            "coveragePct": 32,
+            "coverageOf": "trails",
+            "note": "Worked out by the Climsnow study: 76 of 237 hectares of runs",
+            "asOf": "2025",
+            "sources": [
+                "https://www.laclusaz.org/wp-content/uploads/2025/05/CLIMSNOW-PARTIE-2-La-Clusaz-resultats-et-analyses.pdf"
+            ]
+        },
+        "la-norma": {
+            "guns": 121,
+            "asOf": "2026",
+            "sources": [
+                "https://www.skipass.com/stations/plan-pistes_la-norma.html",
+                "https://www.remontees-mecaniques.net/bdd/station-la-norma-142.html"
+            ]
+        },
+        "la-toussuire": {
+            "guns": 622,
+            "note": "Figure for the whole linked Les Sybelles area",
+            "sources": [
+                "https://www.mon-sejour-en-montagne.com/station/st-sorlin-d-arves/"
+            ]
+        },
+        "laguiole": {
+            "coveragePct": 27,
+            "coverageOf": "trails",
+            "note": "Worked out from the number of runs: 4 of 15 have snow guns",
+            "asOf": "2026",
+            "sources": [
+                "https://www.tourisme-en-aubrac.com/neige/station-de-laguiole/"
+            ]
+        },
         "lake-louise-ski-resort": {
             "water": "Pipestone River and Corral Creek",
             "note": "New snowmaking system added at Richardson's Ridge for 2026-27",
@@ -1095,12 +1195,27 @@
                 "https://www.skilouise.com/things-to-do/more-mountain-for-2026-27/"
             ]
         },
+        "le-corbier": {
+            "guns": 622,
+            "note": "Figure for the whole linked Les Sybelles area",
+            "sources": [
+                "https://www.mon-sejour-en-montagne.com/station/st-sorlin-d-arves/"
+            ]
+        },
         "le-massif-de-charlevoix": {
             "coveragePct": 70,
             "coverageOf": "terrain",
             "acres": 175,
             "sources": [
                 "https://en.wikipedia.org/wiki/Le_Massif"
+            ]
+        },
+        "le-mont-dore": {
+            "coveragePct": 60,
+            "coverageOf": "terrain",
+            "asOf": "2026",
+            "sources": [
+                "https://www.sancy.com/fr/fiche/domaine-skiable/station-du-mont-dore-mont-dore_TFO4768380/"
             ]
         },
         "le-relais": {
@@ -1124,6 +1239,44 @@
             "coveragePct": 35,
             "sources": [
                 "https://www.leecanyonlv.com/mountain-statistics/"
+            ]
+        },
+        "les-2-alpes": {
+            "coveragePct": 19,
+            "coverageOf": "terrain",
+            "guns": 350,
+            "note": "The resort says its snowmaking covers 86 hectares",
+            "asOf": "2026",
+            "sources": [
+                "https://www.les2alpes.com/hiver/live/presse/"
+            ]
+        },
+        "les-arcs": {
+            "coveragePct": 30,
+            "coverageOf": "terrain",
+            "water": "Three reservoirs at Les Arcs and Peisey-Vallandry",
+            "note": "Figure for the whole Paradiski area, which includes La Plagne: 323 of 1,066 hectares",
+            "asOf": "2025",
+            "sources": [
+                "https://paradiski.com/en/la-fabrication-neige-de-culture/"
+            ]
+        },
+        "les-contamines": {
+            "guns": 228,
+            "note": "The lift company's figure; the tourist office gives 218",
+            "asOf": "2026",
+            "sources": [
+                "https://www.lescontamines.net/ouverture_presentation.html",
+                "https://www.lescontamines.com/hiver/skier/domaine-alpin/presentation-et-plan-des-pistes"
+            ]
+        },
+        "les-menuires": {
+            "coveragePct": 57,
+            "coverageOf": "terrain",
+            "guns": 540,
+            "asOf": "2026",
+            "sources": [
+                "https://static.lesmenuires.com/files/dossier-presse-menuires-2026-2027-fr.pdf"
             ]
         },
         "liberty-mountain-resort": {
@@ -1162,6 +1315,14 @@
                 "https://skiloveland.com/snowmaking/",
                 "https://en.wikipedia.org/wiki/Loveland_Ski_Area",
                 "https://skiloveland.com/trail-map/"
+            ]
+        },
+        "luchon-superbagneres": {
+            "guns": 211,
+            "note": "The resort aims to keep more than 70% of its area under snow all season",
+            "asOf": "2026",
+            "sources": [
+                "https://www.haute-garonne-montagne.com/en/luchon-superbagneres-ski-resort/"
             ]
         },
         "lutsen-mountains": {
@@ -1263,6 +1424,15 @@
             "asOf": "2026-12",
             "sources": [
                 "https://www.meihoski.co.jp/"
+            ]
+        },
+        "meribel": {
+            "guns": 552,
+            "note": "Guns on the Méribel Alpina side only, without Mottaret. In 2022 snowmaking reached about 69% of the Méribel side and 61% of the Mottaret side, by area",
+            "asOf": "2026",
+            "sources": [
+                "https://skipass-meribel.com/en/about-us",
+                "https://mairiedesallues.fr/wp-content/uploads/2022/12/283-rationaliser-les-prelevements.pdf"
             ]
         },
         "mineyama-kogen-resort-white-peak": {
@@ -1690,6 +1860,15 @@
                 "https://okutone.jp/"
             ]
         },
+        "orcieres-merlette": {
+            "coveragePct": 60,
+            "coverageOf": "terrain",
+            "note": "The resort says more than 60%",
+            "asOf": "2026",
+            "sources": [
+                "https://www.orcieres.com/app/uploads/orcieres/2026/08/DP-Orcieres-HIVER-26-27-FR-ppp-web.pdf"
+            ]
+        },
         "owls-head": {
             "coveragePct": 90,
             "coverageOf": "terrain",
@@ -1778,6 +1957,17 @@
                 "https://www.perisher.com.au/resort-info/mountain-operations/resort-stats"
             ]
         },
+        "peyragudes": {
+            "coveragePct": 80,
+            "coverageOf": "terrain",
+            "guns": 260,
+            "note": "The 80% is for the upper ski area, after 30 new guns were added for winter 2026-2027",
+            "asOf": "2026",
+            "sources": [
+                "https://storage.googleapis.com/npy-website-media-prod/Dossier_de_presse_NPY_hiver_2026-2027_web.pdf?v=1",
+                "https://www.n-py.com/fr/peyragudes"
+            ]
+        },
         "pico-mountain": {
             "coveragePct": 75,
             "sources": [
@@ -1824,6 +2014,13 @@
             "skiableAcres": 1600,
             "sources": [
                 "https://www.coloradoski.com/resorts/powderhorn/"
+            ]
+        },
+        "praz-de-lys-sommand": {
+            "guns": 120,
+            "asOf": "2025",
+            "sources": [
+                "https://www.prazdelys-sommand.com/content/uploads/2025/09/Dosier-de-presse-hiver-25.26.pdf"
             ]
         },
         "purgatory-resort": {
@@ -1893,6 +2090,20 @@
                 "https://www.saddlebackmaine.com/the-stats/"
             ]
         },
+        "saint-lary": {
+            "guns": 360,
+            "asOf": "2025",
+            "sources": [
+                "https://www.altiservice.com/sites/default/files/2025-10/Dossier-de-Presse_Altiservice_25-26-compress%C3%A9.pdf"
+            ]
+        },
+        "saint-sorlin-darves": {
+            "guns": 622,
+            "note": "Figure for the whole linked Les Sybelles area",
+            "sources": [
+                "https://www.mon-sejour-en-montagne.com/station/st-sorlin-d-arves/"
+            ]
+        },
         "sandia-peak": {
             "acres": 30,
             "skiableAcres": 300,
@@ -1934,6 +2145,15 @@
             "note": "14 fan guns, put in during the rebuild.",
             "sources": [
                 "https://www.technoalpin.com/en/success-stories/mt-selwyn/"
+            ]
+        },
+        "serre-chevalier": {
+            "coveragePct": 33,
+            "coverageOf": "terrain",
+            "note": "The resort says one third of its area",
+            "asOf": "2026",
+            "sources": [
+                "https://www.serre-chevalier.com/en/node/10340"
             ]
         },
         "seven-springs": {
@@ -2545,6 +2765,31 @@
             "sources": [
                 "http://web.archive.org/web/20240224072546/https://www.valsaintcome.com/fr/montagne/fiche-technique",
                 "https://fr.wikipedia.org/wiki/Val_Saint-C%C3%B4me"
+            ]
+        },
+        "valloire": {
+            "coveragePct": 50,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://static.valloire.net/app/uploads/2026/09/dphiver2627valloire.pdf"
+            ]
+        },
+        "vars": {
+            "coveragePct": 60,
+            "coverageOf": "trails",
+            "note": "Figure for the whole La Forêt Blanche area, which Vars shares with Risoul",
+            "asOf": "2026",
+            "sources": [
+                "https://files.ublo.app/production/LBM%20AGENCE/LBM_26-27_CORPORATE%20ESSENTIALS.pdf"
+            ]
+        },
+        "vaujany": {
+            "guns": 660,
+            "note": "Figure for the Vaujany and Oz ski area together",
+            "asOf": "2026",
+            "sources": [
+                "https://www.alpes-isere.com/en/sit/oz-vaujany-skiing-area-5078528/"
             ]
         },
         "victor-constant-ski-area": {
