@@ -28,7 +28,7 @@ echo "$(date +%T) merging"
 rm -rf profiles && cp -R "$(brew --prefix osrm-backend)/share/osrm/profiles" profiles && chmod -R u+w profiles
 # At the posted limits (1.0, as in North America) 13 well-known drives came out 14% short on
 # average (Lyon to Val Thorens 2 h 10 for 2 h 30, Geneva to Chamonix 51 min for 1 h 10): mountain
-# roads aren't driven at the limit. 0.9 brings them close.
+# roads aren't driven at the limit. 0.9 brings them to 5% short, with no traffic.
 sed -i '' 's/speed_reduction           = 0.8,/speed_reduction           = 0.9,/' profiles/car.lua
 grep -q "speed_reduction           = 0.9," profiles/car.lua
 rm -f alps-roads.osrm*
