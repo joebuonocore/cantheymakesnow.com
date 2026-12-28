@@ -25744,7 +25744,6 @@
     "Bugnenets-Savagnières",
     "Charmey",
     "Crêt-du-Puy",
-    "Domobianca",
     "Faltschen",
     "Glacier 3000",
     "Gurnigelbad",
@@ -25772,7 +25771,6 @@
     "Saint-Cergue",
     "Sainte-Croix / Les Rasses",
     "Schwarzsee",
-    "Skiarea San Domenico",
     "Springenboden",
     "Valbirse",
     "Villars/Gryon/Les Diablerets",
@@ -26699,6 +26697,36 @@
      "name": "Thollon-les-Mémises",
      "state": "FR-74",
      "source": "https://www.magicpass.ch/en/ski-resorts/thollon-les-memises-3610",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "domobianca",
+     "name": "Domobianca",
+     "state": "IT-21",
+     "source": "https://www.magicpass.ch/en/ski-resorts/domobianca-5520",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "san-domenico-di-varzo",
+     "name": "San Domenico di Varzo",
+     "state": "IT-21",
+     "source": "https://www.magicpass.ch/en/ski-resorts/san-domenico-3613",
      "access": {
       "magic-pass": {
        "days": "unlimited",

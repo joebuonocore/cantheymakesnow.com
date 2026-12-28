@@ -14851,6 +14851,366 @@
    ],
    "source": "https://skiliftgitschenen.ch/skilift/",
    "note": "Weekends, and daily in the school holidays (no dates given), when there's snow; Wednesday afternoons on request."
+  },
+  {
+   "slug": "alpe-di-mera",
+   "weekday": {
+    "open": "08:45",
+    "close": "17:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-29"
+   },
+   "source": "https://alpedimera.it/orari-alpe-di-mera-inverno-2026-27-19388",
+   "note": "Scopello - Mera gondola. The Camparient chairlift runs 09:00 to 16:30, the Campo tow 09:15 to 16:00; the Bimella chairlift 09:15 to 16:00 at weekends and daily Dec 26 to Jan 6 and Feb 6 to 14. Evening rides (Fridays, and to 20:30 on Dec 31) are for the restaurants."
+  },
+  {
+   "slug": "bardonecchia",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.bergfex.it/bardonecchia/",
+   "note": "From bergfex. A search result quoting the resort's own hours page says the same, but that page now leads to its home page."
+  },
+  {
+   "slug": "bielmonte",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-30"
+   },
+   "except": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-21",
+    "2026-12-22",
+    "2027-03-08",
+    "2027-03-09",
+    "2027-03-10",
+    "2027-03-11",
+    "2027-03-15",
+    "2027-03-16",
+    "2027-03-17",
+    "2027-03-18",
+    "2027-03-22",
+    "2027-03-23",
+    "2027-03-24"
+   ],
+   "source": "https://www.oasizegna.com/it/inverno/",
+   "note": "Shut Monday to Thursday from Mar 8 to 24."
+  },
+  {
+   "slug": "claviere",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "La Coche chairlift. The other chairlifts stop between 16:00 and 16:30. From the live lift list on Dec 28: hours can change later in the winter."
+  },
+  {
+   "slug": "domobianca",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-23",
+    "to": null
+   },
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "except": [
+    "2026-12-25"
+   ],
+   "source": "https://www.domobianca365.it/inverno/ticket-aperture/"
+  },
+  {
+   "slug": "limone-piemonte-riserva-bianca",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://riservabianca.it/info",
+   "note": "Its timetable is a picture. Bottero gondola from the town 08:30 to 16:10 (last ride down 16:55); chairlifts from 08:40 or 08:50, last rides between 16:20 and 16:50. The Pernante chairlift is shut (flood damage)."
+  },
+  {
+   "slug": "macugnaga",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-26",
+    "to": null
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://macugnagamonterosaski.com/impianti/",
+   "note": "Belvedere chairlifts. The later start on weekdays from Jan 7 is from ossolanews.it (Dec 25), quoting the lift company."
+  },
+  {
+   "slug": "pian-mune",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "source": "https://www.pianmune.it/stazione.php",
+   "note": "Weekends, plus the Christmas, Carnival and Easter holidays, when there is snow; no times given."
+  },
+  {
+   "slug": "pian-neiretto",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://pianneiretto.it/impianti-e-piste/",
+   "note": "The hours on its lift list; all lifts shut on Dec 28, and the days of the week it opens are not given."
+  },
+  {
+   "slug": "pontechianale",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-07",
+     "2026-12-08"
+    ],
+    [
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    [
+     "2026-12-26",
+     "2027-01-10"
+    ]
+   ],
+   "source": "https://pontechianalesci.it/biglietti-e-aperture-inverno/",
+   "note": "From the day-by-day calendar on its site."
+  },
+  {
+   "slug": "prali",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://www.praliskiarea.com/avvisi/",
+   "note": "Weekends only until Dec 20, every day from Dec 23. Hours of the lifts open now."
+  },
+  {
+   "slug": "sampeyre",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-28"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-06"
+    ],
+    [
+     "2027-02-08",
+     "2027-02-10"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-02-22",
+     "2027-02-22"
+    ]
+   ],
+   "source": "https://sampeyre365.it/calendario/",
+   "note": "From the day-by-day calendar on its site."
+  },
+  {
+   "slug": "san-domenico-di-varzo",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "periods": [
+    {
+     "from": "2026-12-08",
+     "to": "2026-12-08",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.san-domenico.com/inverno/info-live/situazione-impianti/",
+   "note": "From 08:30 at weekends and on public holidays."
+  },
+  {
+   "slug": "sansicario",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "Cesana gondola. The chairlifts stop between 16:15 and 16:50. From the live lift list on Dec 28: hours can change later in the winter."
+  },
+  {
+   "slug": "sauze-doulx",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:50"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "Clotes chairlift from the village. The other chairlifts stop between 16:00 and 16:20. From the live lift list on Dec 28: hours can change later in the winter."
+  },
+  {
+   "slug": "sestriere",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "Cit Roc and Trebials chairlifts. The Fraiteve gondola (link to Sauze d'Oulx and Sansicario) stops at 15:45, the Pattemouche cable car at 16:15, the other chairlifts between 16:00 and 16:30. From the live lift list on Dec 28: hours can change later in the winter."
   }
  ],
  "night": [
@@ -19658,6 +20018,87 @@
    "source": "https://www.balmberg.ch/pisten-nachtskifahren",
    "note": "19:30 to 22:00 on the lit Kähle run, in good snow.",
    "waiting": "2026-12-28"
+  },
+  {
+   "slug": "domobianca",
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.domobianca365.it/inverno/ticket-aperture/",
+   "note": "19:00 to 23:00. Marked closed on its lift page on Dec 28, with no first night given; its calendar has a fancy dress night on Friday Feb 5."
+  },
+  {
+   "slug": "prato-nevoso",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-04",
+     "to": "2026-12-06",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-09",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://laguida.it/2026/12/24/feste-sulla-neve-a-prato-nevoso",
+   "note": "Lit runs of the Conca, 19:00 to 23:00, an hour more than last winter. The dates are also in its own events calendar, which adds a fancy dress night on Feb 9 without hours. More nights will follow: last winter it was every Tuesday, Friday and Saturday."
+  },
+  {
+   "slug": "sestriere",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-29",
+     "days": [
+      "mon",
+      "tue",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-09",
+     "days": [
+      "mon",
+      "tue",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.vialattea.it/sci-notturna/",
+   "note": "Kandahar run, Cit Roc chairlift, 18:30 to 21:00."
   }
  ],
  "noNight": [
@@ -25283,6 +25724,190 @@
    "waiting": "2026-12-26",
    "source": "https://www.nollenaegeri.ch/",
    "note": "Every lift closed, status of Dec 26. No planned days."
+  },
+  {
+   "slug": "alpe-di-mera",
+   "opens": "2026-12-26",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://alpedimera.it/orari-alpe-di-mera-inverno-2026-27-19388",
+   "note": null
+  },
+  {
+   "slug": "artesina",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.cuneodice.it/varie/monregalese/ora-e-ufficiale-parte-la-stagione-dello-sci-al-mondole_131369.html",
+   "note": "From local news."
+  },
+  {
+   "slug": "bardonecchia",
+   "opens": "2026-12-05",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.bardonecchiaski.com/en/skipass/season-rates-2026-2027",
+   "note": "First and last day of its price list, the same as the dates announced in November."
+  },
+  {
+   "slug": "bielmonte",
+   "opens": "2026-12-05",
+   "closes": "2027-03-30",
+   "waiting": null,
+   "source": "https://www.oasizegna.com/it/inverno/",
+   "note": "Only the beginner slopes and carpets at first; the chairlifts were due on Dec 25."
+  },
+  {
+   "slug": "claviere",
+   "opens": "2026-12-05",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.vialattea.it/en/faq/",
+   "note": "The Via Lattea's own dates for the whole area; its lift-by-lift programme (a PDF) could not be opened."
+  },
+  {
+   "slug": "crissolo",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-23",
+   "source": "https://www.neveitalia.it/ski/crissolo/bollettino-neve",
+   "note": "Lifts open but no run open in the snow report of Dec 23; the season news says the runs wait for snow."
+  },
+  {
+   "slug": "domobianca",
+   "opens": "2026-12-23",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.novaratoday.it/zone/verbano-cusio-ossola/domobianca-apre-stagione-sci-2026-2027.html",
+   "note": "From local news. No closing day given."
+  },
+  {
+   "slug": "limone-piemonte-riserva-bianca",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://riservabianca.it/news_riserva-bianca-da-sabato-5-dicembre-al-via-la-stagione-sciistica_125",
+   "note": "Opened for the first weekend, then again from Dec 11."
+  },
+  {
+   "slug": "macugnaga",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "source": "https://macugnagamonterosaski.com/impianti/",
+   "note": "Belvedere side only."
+  },
+  {
+   "slug": "mottarone",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.mottarone.it/news/",
+   "note": "Opening of the lifts and ski school put off because of the warmth; the new day will be announced."
+  },
+  {
+   "slug": "pian-mune",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.pianmune.it/index.php",
+   "note": "\"Ski runs closed\", chairlift for walkers only. Undated notice, read on Dec 28; the snow report of Dec 27 also has no run open."
+  },
+  {
+   "slug": "pian-neiretto",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://pianneiretto.it/",
+   "note": "\"Only the bar is open from Dec 26\": lifts and runs shut."
+  },
+  {
+   "slug": "pontechianale",
+   "opens": "2026-12-05",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://pontechianalesci.it/biglietti-e-aperture-inverno/",
+   "note": "First and last open day of the calendar on its site."
+  },
+  {
+   "slug": "prali",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.torinoggi.it/2026/12/04/leggi-notizia/argomenti/pinerolese/articolo/prali-ski-area-riapre-dal-5-dicembre-si-torna-sulla-neve-1.html",
+   "note": "Beginner area first; first chairlift on Dec 24."
+  },
+  {
+   "slug": "prato-nevoso",
+   "opens": "2026-12-03",
+   "closes": null,
+   "waiting": null,
+   "source": "https://laguida.it/2026/12/02/prato-nevoso-impianti-aperti-da-giovedi-3-dicembre",
+   "note": "From local news quoting the resort."
+  },
+  {
+   "slug": "rucas-di-bagnolo",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://rucaski.com/",
+   "note": "Lifts shut; \"the calendar for 26-27 is coming soon\". Undated notice, read on Dec 28."
+  },
+  {
+   "slug": "sampeyre",
+   "opens": "2026-12-26",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://sampeyre365.it/calendario/",
+   "note": "First and last open day of the calendar on its site."
+  },
+  {
+   "slug": "san-domenico-di-varzo",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.san-domenico.com/inverno/info-live/situazione-impianti/",
+   "note": null
+  },
+  {
+   "slug": "san-giacomo-di-roburent-monte-alpet",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.cuneodice.it/varie/monregalese/monte-alpet-il-caldo-frena-gli-impianti-piste-compromesse-punte-di-22-gradi_132684.html",
+   "note": "Meant to open Dec 26, but the warmth spoiled the runs; on Dec 27 it said it needs new snow."
+  },
+  {
+   "slug": "sansicario",
+   "opens": "2026-12-05",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.vialattea.it/en/faq/",
+   "note": "The Via Lattea's own dates for the whole area; its lift-by-lift programme (a PDF) could not be opened."
+  },
+  {
+   "slug": "sauze-doulx",
+   "opens": "2026-12-05",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.vialattea.it/en/faq/",
+   "note": "The Via Lattea's own dates for the whole area; its lift-by-lift programme (a PDF) could not be opened."
+  },
+  {
+   "slug": "sestriere",
+   "opens": "2026-12-05",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.vialattea.it/en/faq/",
+   "note": "The Via Lattea's own dates for the whole area; its lift-by-lift programme (a PDF) could not be opened."
+  },
+  {
+   "slug": "viola-st-gree",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://stgree.net/",
+   "note": "\"Season 2026-2027 being defined\": waiting for snow. Undated notice, read on Dec 28."
   }
  ],
  "unknown": [
@@ -27225,6 +27850,102 @@
   {
    "slug": "unterageri-nollen",
    "reason": "hours: its site gives none (only \"weekends and the Zug school holidays\" for the area). Night skiing: nothing found"
+  },
+  {
+   "slug": "alpe-di-mera",
+   "reason": "night skiing: nothing found (its evening gondola rides are for the restaurants)"
+  },
+  {
+   "slug": "artesina",
+   "reason": "lift hours and closing day: not on its site; night skiing: its evening pass is for Prato Nevoso, nothing says Artesina has its own"
+  },
+  {
+   "slug": "bardonecchia",
+   "reason": "night skiing: nothing found for this winter (one late evening on the Jafferau in April 2026)"
+  },
+  {
+   "slug": "bielmonte",
+   "reason": "night skiing: there is some on the lit Piazzale run, but only on dates its site announces one at a time; none posted on Dec 28"
+  },
+  {
+   "slug": "claviere",
+   "reason": "night skiing: the Via Lattea's page names only Sestriere, and doesn't say there is none here"
+  },
+  {
+   "slug": "crissolo",
+   "reason": "hours: its site gives 08:30 to 16:30 on Saturday, Sunday and Monday, daily in the holidays, but only as a guide still to be confirmed; opening day of the runs and night skiing: not published"
+  },
+  {
+   "slug": "domobianca",
+   "reason": "closing day and first night of night skiing: not published"
+  },
+  {
+   "slug": "frabosa-soprana",
+   "reason": "opening and closing day, lift hours, night skiing: not on its site"
+  },
+  {
+   "slug": "limone-piemonte-riserva-bianca",
+   "reason": "closing day: not on its site (two skiresort pages give Apr 4 and Apr 11); night skiing: its price list has an evening pass, 19:00 to 22:00, on the Maneggio slope, but no nights are published (last winter some Saturdays)"
+  },
+  {
+   "slug": "lurisia-monte-pigna",
+   "reason": "opening and closing day, hours, night skiing: its site gives only what opens the next day"
+  },
+  {
+   "slug": "macugnaga",
+   "reason": "closing day: not on its site; night skiing: nothing found"
+  },
+  {
+   "slug": "mottarone",
+   "reason": "opening day: waiting for cold; hours and night skiing: not on its site"
+  },
+  {
+   "slug": "pian-mune",
+   "reason": "opening day of the runs, times, night skiing: not published"
+  },
+  {
+   "slug": "pian-neiretto",
+   "reason": "opening day: not published; night skiing: nothing found"
+  },
+  {
+   "slug": "pontechianale",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "prali",
+   "reason": "closing day and opening days after the holidays: not published; night skiing: nothing found"
+  },
+  {
+   "slug": "prato-nevoso",
+   "reason": "lift hours and closing day: its new site sends you to the bulletin, which shows none; other sites disagree (08:30 to 17:00, 09:00 to 17:00, 08:30 to 16:45). Weekly night skiing days after Jan 9: not published (last winter Tuesday, Friday and Saturday)"
+  },
+  {
+   "slug": "rucas-di-bagnolo",
+   "reason": "opening day and hours: its calendar and prices are still last winter's; night skiing: nothing found"
+  },
+  {
+   "slug": "sampeyre",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "san-domenico-di-varzo",
+   "reason": "closing day: not published; night skiing: nothing found"
+  },
+  {
+   "slug": "san-giacomo-di-roburent-monte-alpet",
+   "reason": "opening day: waiting for snow; hours and night skiing: not on its site"
+  },
+  {
+   "slug": "sansicario",
+   "reason": "night skiing: the Via Lattea's page names only Sestriere, and doesn't say there is none here"
+  },
+  {
+   "slug": "sauze-doulx",
+   "reason": "night skiing: the Via Lattea's page names only Sestriere, and doesn't say there is none here"
+  },
+  {
+   "slug": "viola-st-gree",
+   "reason": "opening day, hours, night skiing: not published yet"
   }
  ]
 }

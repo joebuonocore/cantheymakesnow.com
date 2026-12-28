@@ -534,6 +534,20 @@
    "note": "Rif Nel gondola from Les Bergers. Pic Blanc runs 09:00 to 15:30; the Huez Express from the village runs 08:00 to 18:00. From the lift company's live page on Dec 28. No timetable for the rest of the season was found, so the times may change after Jan 3.",
    "checked": "2026-12-28"
   },
+  "alpe-di-mera": {
+   "weekday": {
+    "open": "08:45",
+    "close": "17:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-29"
+   },
+   "source": "https://alpedimera.it/orari-alpe-di-mera-inverno-2026-27-19388",
+   "note": "Scopello - Mera gondola. The Camparient chairlift runs 09:00 to 16:30, the Campo tow 09:15 to 16:00; the Bimella chairlift 09:15 to 16:00 at weekends and daily Dec 26 to Jan 6 and Feb 6 to 14. Evening rides (Fridays, and to 20:30 on Dec 31) are for the restaurants.",
+   "checked": "2026-12-28"
+  },
   "alpe-di-siusi": {
    "weekday": {
     "open": "08:30",
@@ -2247,6 +2261,20 @@
     "2027-02-12"
    ]
   },
+  "bardonecchia": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.bergfex.it/bardonecchia/",
+   "note": "From bergfex. A search result quoting the resort's own hours page says the same, but that page now leads to its home page.",
+   "checked": "2026-12-28"
+  },
   "bear-paw-ski-bowl": {
    "weekday": {
     "open": "10:30",
@@ -2614,6 +2642,41 @@
     "2027-03-16",
     "2027-03-17",
     "2027-03-18"
+   ]
+  },
+  "bielmonte": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-30"
+   },
+   "source": "https://www.oasizegna.com/it/inverno/",
+   "note": "Shut Monday to Thursday from Mar 8 to 24.",
+   "checked": "2026-12-28",
+   "except": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-21",
+    "2026-12-22",
+    "2027-03-08",
+    "2027-03-09",
+    "2027-03-10",
+    "2027-03-11",
+    "2027-03-15",
+    "2027-03-16",
+    "2027-03-17",
+    "2027-03-18",
+    "2027-03-22",
+    "2027-03-23",
+    "2027-03-24"
    ]
   },
   "big-bear-mountain-resort": {
@@ -6043,6 +6106,20 @@
    "note": "From the lift table on Bormio's site, which covers this area too.",
    "checked": "2026-12-28"
   },
+  "claviere": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "La Coche chairlift. The other chairlifts stop between 16:00 and 16:30. From the live lift list on Dec 28: hours can change later in the winter.",
+   "checked": "2026-12-28"
+  },
   "coffee-mill-ski-area": {
    "weekday": {
     "open": "10:00",
@@ -7473,6 +7550,55 @@
    "source": "https://www.dogoyamakogen.com/",
    "note": "Lifts 8:15 to 16:45. Dates are planned and depend on snow.",
    "checked": "2026-12-26"
+  },
+  "domobianca": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-23",
+    "to": null
+   },
+   "source": "https://www.domobianca365.it/inverno/ticket-aperture/",
+   "note": null,
+   "checked": "2026-12-28",
+   "except": [
+    "2026-12-25"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
   },
   "donner-ski-ranch": {
    "weekday": {
@@ -18546,6 +18672,20 @@
     }
    ]
   },
+  "limone-piemonte-riserva-bianca": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://riservabianca.it/info",
+   "note": "Its timetable is a picture. Bottero gondola from the town 08:30 to 16:10 (last ride down 16:55); chairlifts from 08:40 or 08:50, last rides between 16:20 and 16:50. The Pernante chairlift is shut (flood damage).",
+   "checked": "2026-12-28"
+  },
   "linden": {
    "weekday": {
     "open": "12:30",
@@ -19150,6 +19290,34 @@
      "close": "21:00"
     }
    }
+  },
+  "macugnaga": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-26",
+    "to": null
+   },
+   "source": "https://macugnagamonterosaski.com/impianti/",
+   "note": "Belvedere chairlifts. The later start on weekdays from Jan 7 is from ossolanews.it (Dec 25), quoting the lift company.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
   },
   "mad-river-glen": {
    "weekday": {
@@ -27597,6 +27765,29 @@
     "2027-01-01"
    ]
   },
+  "pian-mune": {
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://www.pianmune.it/stazione.php",
+   "note": "Weekends, plus the Christmas, Carnival and Easter holidays, when there is snow; no times given.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ]
+  },
+  "pian-neiretto": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://pianneiretto.it/impianti-e-piste/",
+   "note": "The hours on its lift list; all lifts shut on Dec 28, and the days of the week it opens are not given.",
+   "checked": "2026-12-28"
+  },
   "piancavallo": {
    "weekday": {
     "open": "09:00",
@@ -28211,6 +28402,38 @@
    "note": "From its Indy Pass page: 9 to 4 daily, nights Tuesday to Saturday to 9. Its own site says open daily.",
    "checked": "2026-12-28"
   },
+  "pontechianale": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "source": "https://pontechianalesci.it/biglietti-e-aperture-inverno/",
+   "note": "From the day-by-day calendar on its site.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-07",
+     "2026-12-08"
+    ],
+    [
+     "2026-12-23",
+     "2026-12-24"
+    ],
+    [
+     "2026-12-26",
+     "2027-01-10"
+    ]
+   ]
+  },
   "porcupine-mountains": {
    "weekday": {
     "open": "09:00",
@@ -28466,6 +28689,20 @@
    },
    "source": "https://praboure.fr/infos-pratique-ski-alpin/",
    "note": "Its site doesn't list closed days.",
+   "checked": "2026-12-28"
+  },
+  "prali": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://www.praliskiarea.com/avvisi/",
+   "note": "Weekends only until Dec 20, every day from Dec 23. Hours of the lifts open now.",
    "checked": "2026-12-28"
   },
   "pralognan-la-vanoise": {
@@ -30325,6 +30562,42 @@
     }
    ]
   },
+  "sampeyre": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-28"
+   },
+   "source": "https://sampeyre365.it/calendario/",
+   "note": "From the day-by-day calendar on its site.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-06"
+    ],
+    [
+     "2027-02-08",
+     "2027-02-10"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ],
+    [
+     "2027-02-22",
+     "2027-02-22"
+    ]
+   ]
+  },
   "san-bernardino": {
    "weekday": {
     "open": "09:00",
@@ -30375,6 +30648,52 @@
      "weekday": {
       "open": "08:30",
       "close": "16:15"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "san-domenico-di-varzo": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://www.san-domenico.com/inverno/info-live/situazione-impianti/",
+   "note": "From 08:30 at weekends and on public holidays.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "from": "2026-12-08",
+     "to": "2026-12-08",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
      },
      "weekend": null
     }
@@ -30487,6 +30806,20 @@
      "weekend": null
     }
    ]
+  },
+  "sansicario": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "Cesana gondola. The chairlifts stop between 16:15 and 16:50. From the live lift list on Dec 28: hours can change later in the winter.",
+   "checked": "2026-12-28"
   },
   "santa-present-park": {
    "weekday": {
@@ -30840,6 +31173,20 @@
    },
    "source": "https://www.turismofvg.it/montagna/infoneve",
    "note": "From search results quoting the operator's snow report page (undated). bergfex.com says 09:00 to 16:30.",
+   "checked": "2026-12-28"
+  },
+  "sauze-doulx": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:50"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "Clotes chairlift from the village. The other chairlifts stop between 16:00 and 16:20. From the live lift list on Dec 28: hours can change later in the winter.",
    "checked": "2026-12-28"
   },
   "savognin": {
@@ -31704,6 +32051,20 @@
    },
    "source": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/domaine-skiable-de-serre-eyraud-orcieres-fr-2851601/",
    "note": "Planned hours, once it opens. From the regional tourism site.",
+   "checked": "2026-12-28"
+  },
+  "sestriere": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "Cit Roc and Trebials chairlifts. The Fraiteve gondola (link to Sauze d'Oulx and Sansicario) stops at 15:45, the Pattemouche cable car at 16:15, the other chairlifts between 16:00 and 16:30. From the live lift list on Dec 28: hours can change later in the winter.",
    "checked": "2026-12-28"
   },
   "seven-springs": {

@@ -3497,6 +3497,22 @@
    "note": "Not on the mountain itself: at the small Grunholz lift in Au, 19:00 to 22:00, on the same tickets. For now only tobogganing runs there; its page says night skiing is off until further notice for lack of snow.",
    "checked": "2026-12-28"
   },
+  "domobianca": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.domobianca365.it/inverno/ticket-aperture/",
+   "note": "19:00 to 23:00. Marked closed on its lift page on Dec 28, with no first night given; its calendar has a fancy dress night on Friday Feb 5.",
+   "checked": "2026-12-28"
+  },
   "dry-hill-ski-area": {
    "schedule": [
     {
@@ -12197,6 +12213,40 @@
    "note": "Every evening to 9 PM. Late nights to 1 AM on Jan 30 and Feb 26.",
    "checked": "2026-12-28"
   },
+  "prato-nevoso": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-04",
+     "to": "2026-12-06",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-09",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://laguida.it/2026/12/24/feste-sulla-neve-a-prato-nevoso",
+   "note": "Lit runs of the Conca, 19:00 to 23:00, an hour more than last winter. The dates are also in its own events calendar, which adds a fancy dress night on Feb 9 without hours. More nights will follow: last winter it was every Tuesday, Friday and Saturday.",
+   "checked": "2026-12-28"
+  },
   "praz-de-lys-sommand": {
    "schedule": [],
    "extra": [
@@ -13321,6 +13371,37 @@
    "season": null,
    "source": "https://www.serre-chevalier.com/fr/domaine-skiable/plus-ski-serre-chevalier/ski-de-nuit",
    "note": "Wednesdays at Briançon: 19:00 to 22:00, lit Vauban run, Prorel gondola (first section), free. Tuesdays of the February holidays at Villeneuve: 17:00 to 21:00, Mickey tow, free; the page gives no dates for these, so they follow the school calendar.",
+   "checked": "2026-12-28"
+  },
+  "sestriere": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-29",
+     "days": [
+      "mon",
+      "tue",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-09",
+     "days": [
+      "mon",
+      "tue",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.vialattea.it/sci-notturna/",
+   "note": "Kandahar run, Cit Roc chairlift, 18:30 to 21:00.",
    "checked": "2026-12-28"
   },
   "seven-springs": {
