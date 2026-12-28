@@ -178,6 +178,6 @@ Share of each country's resorts. North America's "before" is of 394 resorts and 
 ## 7. The paid plan (2026-12-27)
 
 Joe subscribed to Open-Meteo's Standard plan ($29 a month or $319 a year: 1 million calls a month, no limit by the day, commercial use allowed). `OPEN_METEO_KEY` is in the live site's environment settings; `OpenMeteoBudget` has both plans' numbers.
-- **Now:** forecasts outside the US every 2 hours and the outlook every 6, about 435,000 calls a month. Section 1's budget is history, and is what the site falls back to if the key stops working.
+- **Until the Alps release:** forecasts outside the US every 2 hours and the outlook every 6, about 435,000 calls a month (live on 2026-12-28: about 11,000 calls a day). **From the Alps release:** every 3 hours and 12, about 23,000 calls a day in winter, 720,000 a month. Section 1's budget is history, and is what the site falls back to if the key stops working.
 - **The Alps fit:** about 870 more areas with forecasts every 3 hours and the outlook every 12 would be about 750,000 a month in all. With the outlook every 6 hours it's about 850,000 (28,000 a day, past the 26,000 where we slow down); forecasts every 2 hours would go over.
 - **It doesn't change:** how often the models themselves update (every 1 to 6 hours), or anything listed under "What still differs" above.

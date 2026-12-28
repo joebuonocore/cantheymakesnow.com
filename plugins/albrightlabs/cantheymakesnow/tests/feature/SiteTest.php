@@ -517,14 +517,14 @@ class SiteTest extends PluginTestCase
         $this->assertGreaterThan(0, $budget::spent());
         $this->assertSame($budget::spent(), $budget::spentInMonth(\Carbon\Carbon::now('UTC')));
 
-        // Two hours on it's fetched again (the free plan would wait).
-        $this->travel(2)->hours();
+        // Three hours on it's fetched again.
+        $this->travel(3)->hours();
         $this->openMeteoForecasts = 0;
         Artisan::call('ctms:refresh-resorts');
         $this->assertGreaterThan(0, $this->openMeteoForecasts);
 
         // The key stops working: the same questions go to the free plan, without the key, and one email says so.
-        $this->travel(2)->hours();
+        $this->travel(3)->hours();
         $this->openMeteoKeyWorks = false;
         $this->openMeteoUrls = [];
         Artisan::call('ctms:refresh-resorts');

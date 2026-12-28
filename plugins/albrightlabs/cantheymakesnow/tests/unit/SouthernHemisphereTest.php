@@ -83,13 +83,16 @@ class SouthernHemisphereTest extends TestCase
         $this->assertSame([10800, 14400, 14400 + 3 * 900, 43200, 43200, null], [
             $age(true, false, 3, 9900.0), $age(false, false, 4, 100.0), $age(false, false, 7, 100.0), $age(false, true, 8, 100.0), $age(false, false, 8, 8500.0), $age(false, false, 8, 9400.0)]);
         $this->assertSame([12, 12, 24, null], [$hours(true, false, 0.0), $hours(false, false, 0.0), $hours(false, true, 0.0), $hours(false, false, 9500.0)]);
-        // The paid plan: due at every second hourly run, and a day the free plan couldn't have is an ordinary one.
+        // The paid plan: due at every third hourly run, and a day the free plan couldn't have is an ordinary one.
         foreach ([$age(true, false, 3, 14000.0, true), $age(false, false, 7, 14000.0, true)] as $seconds) {
-            $this->assertGreaterThan(3600 + 900, $seconds);
-            $this->assertLessThan(7200, $seconds);
+            $this->assertGreaterThan(7200 + 900, $seconds);
+            $this->assertLessThan(10800, $seconds);
         }
-        $this->assertSame([43200, 43200, null], [$age(false, true, 8, 100.0, true), $age(false, false, 8, 27000.0, true), $age(false, false, 8, 31000.0, true)]);
-        $this->assertSame([6, 6, 24, null], [$hours(true, false, 0.0, true), $hours(false, false, 14000.0, true), $hours(false, true, 0.0, true), $hours(false, false, 31000.0, true)]);
+        $this->assertSame([43200, 43200, null], [$age(false, true, 8, 100.0, true), $age(false, false, 8, 28000.0, true), $age(false, false, 8, 31000.0, true)]);
+        $this->assertSame([12, 12, 24, null], [$hours(true, false, 0.0, true), $hours(false, false, 14000.0, true), $hours(false, true, 0.0, true), $hours(false, false, 31000.0, true)]);
+        // An ordinary winter day, with 1,250 resorts outside the US (2 calls a forecast) and 1,600 outlooks, stays clear of the slowdown.
+        $paid = OpenMeteoBudget::PLANS['paid'];
+        $this->assertLessThan($paid['stretch'], 1250 * 2 * 24 / 3 + 1600 * 24 / $paid['outlook']);
         // Its daily limit keeps the longest month inside the plan.
         $this->assertLessThanOrEqual(OpenMeteoBudget::MONTHLY_PAID, OpenMeteoBudget::PLANS['paid']['day'] * 31);
     }

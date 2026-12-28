@@ -39,8 +39,10 @@ class OpenMeteoBudget
     /** Calls a day and the two thresholds; then seconds between forecasts, and hours between outlooks. */
     const PLANS = [
         'free' => ['day' => 10000, 'stretch' => 8000, 'priorityOnly' => 9300, 'priority' => 10800, 'quiet' => 14400, 'stagger' => 900, 'outlook' => 12],
-        // Every 2 hours, less a quarter: the job runs hourly, so a forecast a few minutes short of 2 hours old is due.
-        'paid' => ['day' => 32000, 'stretch' => 26000, 'priorityOnly' => 30000, 'priority' => 6300, 'quiet' => 6300, 'stagger' => 0, 'outlook' => 6],
+        // Every 3 hours, less a quarter of one: the job runs hourly, so a forecast a few minutes short of 3 hours
+        // old is due. With Europe that's about 1,250 resorts outside the US at 2 calls each and 1,600 outlooks
+        // twice a day: about 23,000 calls a day in winter (every 2 hours would be 36,000, past the plan).
+        'paid' => ['day' => 32000, 'stretch' => 27000, 'priorityOnly' => 30000, 'priority' => 9900, 'quiet' => 9900, 'stagger' => 0, 'outlook' => 12],
     ];
     const MONTHLY_PAID = 1000000;
     const CLOSED_SECONDS = 43200;
