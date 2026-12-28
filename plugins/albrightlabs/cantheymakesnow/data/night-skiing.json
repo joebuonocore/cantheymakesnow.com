@@ -3719,23 +3719,6 @@
    "note": "Nightly to 9 PM, to 10 PM on New Year's Eve.",
    "checked": "2026-12-28"
   },
-  "engelberg-brunni": {
-   "schedule": [
-    {
-     "days": [
-      "fri",
-      "sat"
-     ],
-     "close": "21:00"
-    }
-   ],
-   "extra": [],
-   "waiting": "2026-12-28",
-   "season": null,
-   "source": "https://brunni.ch/121/de/nachtskifahren",
-   "note": "18:00 to 21:00 on the lit Klostermatte runs. Off \"until further notice\" because of the warm weather, says its own page, read Dec 28.",
-   "checked": "2026-12-28"
-  },
   "faschina": {
    "schedule": [
     {
@@ -8349,7 +8332,7 @@
      "days": [
       "thu"
      ],
-     "close": "21:00"
+     "close": "20:00"
     },
     {
      "from": "2027-02-11",
@@ -8357,7 +8340,7 @@
      "days": [
       "thu"
      ],
-     "close": "21:00"
+     "close": "20:00"
     },
     {
      "from": "2027-02-18",
@@ -8365,7 +8348,7 @@
      "days": [
       "thu"
      ],
-     "close": "21:00"
+     "close": "20:00"
     },
     {
      "from": "2027-02-25",
@@ -8373,13 +8356,13 @@
      "days": [
       "thu"
      ],
-     "close": "21:00"
+     "close": "20:00"
     }
    ],
    "partial": true,
    "season": null,
-   "source": "https://www.guidle.com/de/veranstaltungen/im-skigebiet/leukerbad/nachtskifahren_ATRyqu8",
-   "note": "In the small Snowpark Sportarena in the village, not on Torrent: one lit run, two hours, from 18:00 on Dec 28 and from 19:00 in February.",
+   "source": "https://www.myswitzerland.com/en-us/experiences/events/night-skiing/",
+   "note": "In the small Snowpark Sportarena in the village, not on Torrent: one lit run. Swiss Tourism lists two hours from 18:00.",
    "checked": "2026-12-28"
   },
   "liberty-mountain-resort": {
@@ -12440,8 +12423,8 @@
     }
    ],
    "season": null,
-   "source": "https://www.guidle.com/de/veranstaltungen/sport/rigi-kaltbad/nachtskifahren_AicjQfP",
-   "note": "17:45 to 20:00 on the Gratalp lift at Rigi Kaltbad, two Saturdays, CHF 10. From the event listing of the Gratalp lift's club, also on luzern.com.",
+   "source": "https://www.myswitzerland.com/en-ch/experiences/events/nachtskifahren/",
+   "note": "17:45 to 20:00 at Rigi Kaltbad, two Saturdays, CHF 10. Run by the Gratalp ski lift's club.",
    "checked": "2026-12-28"
   },
   "rosshutte": {
@@ -16117,28 +16100,12 @@
       "tue"
      ],
      "close": "19:00"
-    },
-    {
-     "from": "2027-02-16",
-     "to": "2027-02-16",
-     "days": [
-      "tue"
-     ],
-     "close": "19:00"
-    },
-    {
-     "from": "2027-02-23",
-     "to": "2027-02-23",
-     "days": [
-      "tue"
-     ],
-     "close": "19:00"
     }
    ],
    "partial": true,
    "season": null,
-   "source": "https://www.guidle.com/de/museen/kinder/veranstaltungen/unterbaech-vs/nachtskifahren-mit-snowli_A31dieh",
-   "note": "16:30 to 19:00 on the lit practice lift in the village. Its own site says every Tuesday in the main season; these are the dates on the tourism office's event listing.",
+   "source": "https://unterbaech.ch/sportbahnen/fahrplan-winter/",
+   "note": "16:30 to 19:00 on the lit practice lift in the village. Its own site says every Tuesday in the main season; these are the dates on the village events calendar (mycity.ch).",
    "checked": "2026-12-28"
   },
   "up-kannabe": {
@@ -16269,7 +16236,7 @@
    "schedule": [],
    "extra": [
     {
-     "from": "2027-02-09",
+     "from": "2027-03-02",
      "to": "2027-03-02",
      "days": [
       "tue"
@@ -16277,9 +16244,10 @@
      "close": "19:00"
     }
    ],
+   "partial": true,
    "season": null,
-   "source": "https://www.valberg.com/fete-manifestation/ski-nocturne/",
-   "note": "17:00 to 19:00 on the Garibeuil runs, Tuesdays in the February holidays, free.",
+   "source": "https://cotedazurfrance.fr/offres/ski-nocturne-valberg-peone-fr-6847360/",
+   "note": "17:00 to 19:00 on the Garibeuil runs, from the Côte d'Azur tourist office.",
    "checked": "2026-12-28"
   },
   "vallee-du-parc": {
@@ -17603,10 +17571,6 @@
   },
   "riesneralm": {
    "source": "https://www.riesneralm.at/lifte-und-pisten/betriebszeiten/",
-   "checked": "2026-12-28"
-  },
-  "salzstiegl": {
-   "source": "https://www.salzstiegl.at/ski-rodelgebiet/skifahren",
    "checked": "2026-12-28"
   },
   "axamer-lizum": {
