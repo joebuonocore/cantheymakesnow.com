@@ -214,6 +214,13 @@
    "note": "Daily from Nov 28, everything from Dec 19. Some weekend days from Oct 30 to Nov 22, depending on the weather.",
    "checked": "2026-12-28"
   },
+  "artouste": {
+   "opens": "2026-12-24",
+   "closes": "2027-03-07",
+   "source": "https://artouste.fr/hiver/fr",
+   "note": "Fridays to Sundays only from Jan 4 to Feb 7.",
+   "checked": "2026-12-28"
+  },
   "asahi-prime": {
    "opens": "2026-12-26",
    "closes": null,
@@ -240,6 +247,13 @@
    "closes": "2027-04-04",
    "source": "https://weathernews.jp/ski/spot/31502/",
    "note": "Opened Dec 12 (https://asari-ski.com/news-list/).",
+   "checked": "2026-12-28"
+  },
+  "ascou": {
+   "opens": "2026-12-23",
+   "closes": "2027-03-21",
+   "source": "https://www.ariegepyrenees.com/loisir-sportif/station-dascou/",
+   "note": "From the Ariège tourism office; its own site gives no dates.",
    "checked": "2026-12-28"
   },
   "ascutney-outdoors": {
@@ -291,6 +305,13 @@
    "source": "https://awasuno.com/",
    "note": "Opening notice dated Dec 26 says the season starts Dec 27; Mar 28 is listed as the final day.",
    "checked": "2026-12-27"
+  },
+  "ax-3-domaines": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "source": "https://www.ax.ski/fr/",
+   "note": null,
+   "checked": "2026-12-28"
   },
   "axalp": {
    "opens": "2026-12-19",
@@ -524,6 +545,13 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "bourg-doueil": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "source": "https://www.haute-garonne-montagne.com/enneigement-bourg-doueil/",
+   "note": "Planned days, if there's snow. Closed from Jan 4 to Feb 5.",
+   "checked": "2026-12-28"
+  },
   "bousquet-mountain": {
    "opens": null,
    "closes": null,
@@ -636,6 +664,13 @@
    "note": "Final day Saturday, March 27, 2027. Page gives no opening day, only holiday hours starting Dec 26.",
    "checked": "2026-12-26"
   },
+  "cambre-daze": {
+   "opens": "2026-12-23",
+   "closes": "2027-03-14",
+   "source": "https://www.trio-pyrenees.com/cambre-aze/domaine-skiable/",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "camden-snow-bowl": {
    "opens": "2027-01-09",
    "closes": null,
@@ -665,6 +700,14 @@
    "note": "Not open yet, no opening day given.",
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
+  },
+  "camurac": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.station-camurac.com/",
+   "note": "\"Domaine skiable : fermé\", with more news promised very soon. Skiinfo gives a planned closing day of Mar 7.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "canmore-ski-village": {
    "opens": "2026-12-19",
@@ -708,6 +751,13 @@
    "note": "Not open yet; an opening date is to come.",
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
+  },
+  "cauterets": {
+   "opens": "2026-12-19",
+   "closes": "2027-04-18",
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": "The Pont d'Espagne site closes Mar 21.",
+   "checked": "2026-12-28"
   },
   "cazenovia-ski-club": {
    "opens": null,
@@ -1179,6 +1229,20 @@
    "note": "Dates of the Val d'Arly area. The village sector is reported to close Mar 7; on Dec 28 only one of its lifts was open.",
    "checked": "2026-12-28"
   },
+  "font-romeu-pyrenees-2000": {
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "source": "https://www.altiservice.com/actualite/ouverture-previsionnelle-de-la-station-de-font-romeu-pyrenees-2000",
+   "note": "Dec 4 is its published opening day; whether it opened then wasn't checked.",
+   "checked": "2026-12-28"
+  },
+  "formigueres": {
+   "opens": "2026-12-23",
+   "closes": "2027-03-28",
+   "source": "https://www.trio-pyrenees.com/formigueres/domaine-skiable/",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "frost-fire-park": {
    "opens": null,
    "closes": "2027-03-14",
@@ -1256,6 +1320,13 @@
    "note": "Closing day from the Swiss Tourism snow report; its own site says weekends in April in good conditions.",
    "checked": "2026-12-28"
   },
+  "gavarnie-gedre": {
+   "opens": "2026-12-24",
+   "closes": "2027-03-14",
+   "source": "https://www.ski-gavarnie.com/fr/horaires-caisses-et-remontees-mecaniques",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "geihoku-kogen-osa": {
    "opens": "2026-12-29",
    "closes": "2027-02-28",
@@ -1299,10 +1370,31 @@
    "note": "Depending on snow.",
    "checked": "2026-12-28"
   },
+  "goulier": {
+   "opens": "2026-12-25",
+   "closes": "2027-03-07",
+   "source": "https://neige.pro-pyrenees-ariegeoises.com/",
+   "note": "Opened Dec 25 (Ariège snow report). Closing day from the Ariège winter press kit, provisional; Skiinfo says Mar 9.",
+   "checked": "2026-12-28"
+  },
+  "gourette": {
+   "opens": "2026-12-19",
+   "closes": "2027-04-11",
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "grachen": {
    "opens": "2026-12-12",
    "closes": "2027-04-04",
    "source": "https://graechen.ch/en/Info-service/Lift-Info",
+   "note": null,
+   "checked": "2026-12-28"
+  },
+  "grand-tourmalet": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
    "note": null,
    "checked": "2026-12-28"
   },
@@ -1431,6 +1523,13 @@
    "closes": "2027-04-04",
    "source": "https://bow.datacycle.cloud/assets/betriebszeiten-winter.pdf",
    "note": "Saanenmöser - Saanerslochgrat and Hornberg. Schönried and Zweisimmen run Dec 19 to Mar 29, St. Stephan Dec 26 to Mar 29. The weekend of Nov 28 was planned if there was snow.",
+   "checked": "2026-12-28"
+  },
+  "guzet": {
+   "opens": "2026-12-23",
+   "closes": "2027-03-21",
+   "source": "https://www.guzet.ski/fr/ouverture-pistes",
+   "note": null,
    "checked": "2026-12-28"
   },
   "hachi-kita": {
@@ -1578,6 +1677,13 @@
    "source": "https://harpermountain.com/hours/",
    "note": "Opening is 'projected' for Dec 18, weather dependent. Mar 28 is the end of the listed 'Ski Lifts: Jan 6 - March 28' season.",
    "checked": "2026-12-27"
+  },
+  "hautacam": {
+   "opens": "2026-12-23",
+   "closes": "2027-03-07",
+   "source": "https://hautacam.com/fr/horaires-ouverture",
+   "note": "Only when there's snow. Mar 7 is the last day of its winter calendar.",
+   "checked": "2026-12-28"
   },
   "heavens-sonohara-snow-world": {
    "opens": "2026-12-26",
@@ -2434,6 +2540,13 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "la-pierre-saint-martin": {
+   "opens": "2026-12-19",
+   "closes": "2027-04-11",
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "la-plagne": {
    "opens": "2026-12-12",
    "closes": "2027-04-24",
@@ -2543,6 +2656,13 @@
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
   },
+  "le-mourtis": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "source": "https://www.haute-garonne-montagne.com/enneigement-mourtis/",
+   "note": "The top of its snow report says Dec 19; the planned day was Dec 18.",
+   "checked": "2026-12-28"
+  },
   "le-reposoir": {
    "opens": "2026-12-19",
    "closes": "2027-03-07",
@@ -2591,6 +2711,13 @@
    "closes": "2027-04-04",
    "source": "https://www.bergbahnen-langes.at/service/betriebszeiten/",
    "note": null,
+   "checked": "2026-12-28"
+  },
+  "les-angles": {
+   "opens": null,
+   "closes": "2027-04-04",
+   "source": "https://forfait-ski.lesangles.com/fr/forfait-ski/1-jour-forfait-813/",
+   "note": "Last day its ticket shop sells a day pass for; Skiinfo gives the same day, Alti-Mag Mar 28. Opening day left out: Dec 11 (Occitanie tourism) or Dec 12 (Skiinfo).",
    "checked": "2026-12-28"
   },
   "les-arcs": {
@@ -2687,6 +2814,13 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "les-monts-dolmes": {
+   "opens": "2026-12-23",
+   "closes": "2027-03-21",
+   "source": "https://www.montsdolmes.ski/fr/",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "les-planards": {
    "opens": "2026-12-05",
    "closes": "2027-04-04",
@@ -2766,6 +2900,20 @@
    "source": "https://skitheloup.org/",
    "note": "Opens Dec 28.",
    "checked": "2026-12-27"
+  },
+  "luchon-superbagneres": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "source": "https://www.haute-garonne-montagne.com/enneigement-superbagneres/",
+   "note": "The top of its snow report says it opened Dec 19; the older text below still gives the planned Dec 4.",
+   "checked": "2026-12-28"
+  },
+  "luz-ardiden": {
+   "opens": "2026-11-28",
+   "closes": "2027-03-29",
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null,
+   "checked": "2026-12-28"
   },
   "mad-river-mountain": {
    "opens": null,
@@ -2922,6 +3070,13 @@
    "closes": "2027-04-04",
    "source": "https://middleburysnowbowl.com/hours-of-operation/",
    "note": "First and last open days on its hours calendar.",
+   "checked": "2026-12-28"
+  },
+  "mijanes": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "source": "https://www.ski-mijanes.fr/c/activites-et-infos-pratiques",
+   "note": "Planned opening day; it was open on Dec 27, but the real first day wasn't found. Closing day from the Ariège winter press kit, provisional.",
    "checked": "2026-12-28"
   },
   "mikawa-onsen": {
@@ -3844,10 +3999,24 @@
    "note": "Jobs page: the 2027 season is scheduled to start on 12 June and conclude on 4 October.",
    "checked": "2026-12-28"
   },
+  "peyragudes": {
+   "opens": "2026-12-20",
+   "closes": "2027-03-29",
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "pfelders": {
    "opens": "2026-12-05",
    "closes": "2027-04-04",
    "source": "https://www.pfelders.info/en/ski-pass-and-prices",
+   "note": null,
+   "checked": "2026-12-28"
+  },
+  "piau-engaly": {
+   "opens": "2026-12-19",
+   "closes": "2027-04-04",
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
    "note": null,
    "checked": "2026-12-28"
   },
@@ -3915,6 +4084,13 @@
    "note": "Not open yet, no opening day given.",
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
+  },
+  "porte-puymorens": {
+   "opens": "2026-12-18",
+   "closes": "2027-03-28",
+   "source": "https://www.trio-pyrenees.com/porte-puymorens/domaine-skiable/",
+   "note": null,
+   "checked": "2026-12-28"
   },
   "postalm": {
    "opens": "2026-12-18",
@@ -4183,6 +4359,13 @@
    "closes": "2027-04-09",
    "source": "https://www.saintsorlindarves.com/pistes-infos-neige",
    "note": "Dates of the whole Sybelles area.",
+   "checked": "2026-12-28"
+  },
+  "saint-lary": {
+   "opens": "2026-12-13",
+   "closes": "2027-03-29",
+   "source": "https://www.altiservice.com/actualite/ouverture-de-la-station-de-saint-lary",
+   "note": "Opened in stages from Dec 13.",
    "checked": "2026-12-28"
   },
   "saint-luc-chandolin": {
@@ -5374,6 +5557,13 @@
    "closes": "2027-04-04",
    "source": "https://www.valgardena.it/en/news-val-gardena/detail/winter-opening-in-val-gardena/",
    "note": null,
+   "checked": "2026-12-28"
+  },
+  "val-louron": {
+   "opens": "2026-12-21",
+   "closes": "2027-03-21",
+   "source": "https://www.station-vallouron.fr/fr/actualites/generale,1/ouverture-et-fermeture-de-la-station-saison-2026-2027-report-ouverture,30",
+   "note": "Planned for Dec 19, put back to Dec 21.",
    "checked": "2026-12-28"
   },
   "val-senales": {

@@ -3187,6 +3187,53 @@
    "note": "Nightly to 9 PM, to 10 PM on New Year's Eve.",
    "checked": "2026-12-28"
   },
+  "font-romeu-pyrenees-2000": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-21",
+     "to": "2026-12-29",
+     "days": [
+      "mon",
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-08",
+     "to": "2027-03-02",
+     "days": [
+      "mon",
+      "tue"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "except": [
+    "2026-12-19",
+    "2026-12-26",
+    "2027-01-02",
+    "2027-02-06",
+    "2027-02-13",
+    "2027-02-20",
+    "2027-02-27",
+    "2027-03-06"
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-27"
+   },
+   "source": "https://www.altiservice.com/font-romeu-pyrenees-2000/activites/ski-snow",
+   "note": "Gentianes run at Pyrénées 2000, 700 m, €7. Saturdays 18:00 to 21:00 outside the school holidays; Mondays and Tuesdays in the holidays, 18:00 to 21:00 at Christmas and 18:30 to 21:30 in February. The page gives no dates: these follow the French school holidays, all zones.",
+   "checked": "2026-12-28"
+  },
   "fujimi-kogen": {
    "schedule": [
     {

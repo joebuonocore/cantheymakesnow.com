@@ -6436,6 +6436,484 @@
    "note": "From the Haute-Savoie tourism site."
   },
   {
+   "slug": "grand-tourmalet",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.n-py.com/fr/grand-tourmalet/infos-neige",
+   "note": "From its live page on Dec 28 (Christmas holidays). No timetable for the rest of the season was found, so the closing time may change after Jan 3."
+  },
+  {
+   "slug": "peyragudes",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.n-py.com/fr/peyragudes/infos-neige",
+   "note": "From its live page on Dec 28 (Christmas holidays). No timetable for the rest of the season was found, so the closing time may change after Jan 3."
+  },
+  {
+   "slug": "cauterets",
+   "weekday": {
+    "open": "08:30",
+    "close": "17:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.n-py.com/fr/cauterets/infos-neige",
+   "note": "From its live page on Dec 28 (Christmas holidays). No timetable for the rest of the season was found, so the closing time may change after Jan 3."
+  },
+  {
+   "slug": "luz-ardiden",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.n-py.com/fr/luz-ardiden/infos-neige",
+   "note": "From its live page on Dec 28 (Christmas holidays). No timetable for the rest of the season was found, so the closing time may change after Jan 3."
+  },
+  {
+   "slug": "piau-engaly",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.n-py.com/fr/piau-engaly/infos-neige",
+   "note": "From its live page on Dec 28 (Christmas holidays). No timetable for the rest of the season was found, so the closing time may change after Jan 3."
+  },
+  {
+   "slug": "gourette",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.n-py.com/fr/gourette/infos-neige",
+   "note": "The Ley gondola runs 08:00 to 18:00. From its live page on Dec 28 (Christmas holidays). No timetable for the rest of the season was found, so the closing time may change after Jan 3."
+  },
+  {
+   "slug": "la-pierre-saint-martin",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.n-py.com/fr/pierre-saint-martin/infos-neige",
+   "note": "From its live page on Dec 28 (Christmas holidays). No timetable for the rest of the season was found, so the closing time may change after Jan 3."
+  },
+  {
+   "slug": "les-angles",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://forfait-ski.lesangles.com/fr/tarifs-billetterie-hiver",
+   "note": "From its ticket shop."
+  },
+  {
+   "slug": "cambre-daze",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.trio-pyrenees.com/cambre-aze/infos-live/",
+   "note": null
+  },
+  {
+   "slug": "porte-puymorens",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.trio-pyrenees.com/porte-puymorens/infos-live/",
+   "note": null
+  },
+  {
+   "slug": "formigueres",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.trio-pyrenees.com/formigueres/infos-live/",
+   "note": null
+  },
+  {
+   "slug": "ax-3-domaines",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:20"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.ax.ski/fr/acces",
+   "note": "Lifts open in stages from 09:00 and close in stages from 16:20. The Baou gondola from the town runs 08:00 to 19:00."
+  },
+  {
+   "slug": "guzet",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.guzet.ski/fr/acces-et-contact",
+   "note": "Lifts open in stages from 09:00 and close in stages from 16:45."
+  },
+  {
+   "slug": "les-monts-dolmes",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.montsdolmes.ski/fr/horaires-et-contact",
+   "note": "Lifts open in stages from 09:00 and close from 16:30."
+  },
+  {
+   "slug": "ascou",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.ascou.ski/fr/acces-et-contact",
+   "note": "Lifts open in stages from 09:00 and close in stages from 16:30."
+  },
+  {
+   "slug": "goulier",
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-07"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-25",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-06",
+     "2027-03-07"
+    ]
+   ],
+   "source": "https://www.goulier-neige.fr/",
+   "note": "Daily in the school holidays, Wednesday to Sunday outside them. The site doesn't name the holiday zones; all three are assumed."
+  },
+  {
+   "slug": "mijanes",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-19",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-06",
+     "2027-03-07"
+    ]
+   ],
+   "source": "https://www.ski-mijanes.fr/c/activites-et-infos-pratiques",
+   "note": "Daily in the school holidays (all zones); closed Mondays and Tuesdays outside them."
+  },
+  {
+   "slug": "luchon-superbagneres",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.haute-garonne-montagne.com/en/luchon-superbagneres-ski-resort/",
+   "note": "A few lifts close from 16:30 or 16:45. The gondola from Luchon runs 08:30 to 18:00, and to 19:00 from Feb 6 to Mar 7. The Baby and Lac runs stay open to 18:00 from Feb 15 to 20."
+  },
+  {
+   "slug": "le-mourtis",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "byDay": {
+    "wed": {
+     "open": "09:00",
+     "close": "17:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.haute-garonne-montagne.com/en/le-mourtis-snow-report/",
+   "note": "To 17:00 on Wednesdays, at weekends and in the school holidays, 16:00 on other days. The Tuc de Pan chairlift and Courraou tow stop 15 minutes earlier."
+  },
+  {
+   "slug": "bourg-doueil",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "except": [
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21",
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-24",
+    "2027-01-25",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31",
+    "2027-02-01",
+    "2027-02-02",
+    "2027-02-03",
+    "2027-02-04",
+    "2027-02-05"
+   ],
+   "source": "https://www.haute-garonne-montagne.com/enneigement-bourg-doueil/",
+   "note": "Closed between the holidays, Jan 4 to Feb 5."
+  },
+  {
+   "slug": "val-louron",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-21",
+    "to": "2027-03-21"
+   },
+   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=val-louron&lang=fr&isSoir=false",
+   "note": "From its live bulletin on Dec 28: Sapins and Trounquet lifts. The upper lifts run 09:15 to 16:45."
+  },
+  {
+   "slug": "artouste",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-07"
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-24",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-08",
+     "2027-03-07"
+    ]
+   ],
+   "source": "https://artouste.fr/hiver/fr",
+   "note": "Daily to Jan 3 and from Feb 8; Fridays to Sundays between."
+  },
+  {
+   "slug": "gavarnie-gedre",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.ski-gavarnie.com/fr/horaires-caisses-et-remontees-mecaniques",
+   "note": "The resort is open to 17:00; the lifts stop at 16:45."
+  },
+  {
+   "slug": "hautacam",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-07"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-23",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-06",
+     "2027-03-07"
+    ]
+   ],
+   "source": "https://hautacam.com/fr/horaires-ouverture",
+   "note": "Daily in the school holidays, weekends in January, all with snow. Without snow, other activities run 10:00 to 17:00."
+  },
+  {
    "slug": "3-zinnen-dolomites",
    "weekday": {
     "open": "08:15",
@@ -8946,6 +9424,53 @@
    "partial": true,
    "source": "https://www.lereposoir.fr/agenda/936438",
    "note": "17:00 to 20:00, in the school holidays."
+  },
+  {
+   "slug": "font-romeu-pyrenees-2000",
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-21",
+     "to": "2026-12-29",
+     "days": [
+      "mon",
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-08",
+     "to": "2027-03-02",
+     "days": [
+      "mon",
+      "tue"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-27"
+   },
+   "except": [
+    "2026-12-19",
+    "2026-12-26",
+    "2027-01-02",
+    "2027-02-06",
+    "2027-02-13",
+    "2027-02-20",
+    "2027-02-27",
+    "2027-03-06"
+   ],
+   "source": "https://www.altiservice.com/font-romeu-pyrenees-2000/activites/ski-snow",
+   "note": "Gentianes run at Pyrénées 2000, 700 m, €7. Saturdays 18:00 to 21:00 outside the school holidays; Mondays and Tuesdays in the holidays, 18:00 to 21:00 at Christmas and 18:30 to 21:30 in February. The page gives no dates: these follow the French school holidays, all zones."
   },
   {
    "slug": "3-zinnen-dolomites",
@@ -11461,6 +11986,222 @@
    "note": "The opening day is also on its own page."
   },
   {
+   "slug": "grand-tourmalet",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null
+  },
+  {
+   "slug": "saint-lary",
+   "opens": "2026-12-13",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.altiservice.com/actualite/ouverture-de-la-station-de-saint-lary",
+   "note": "Opened in stages from Dec 13."
+  },
+  {
+   "slug": "peyragudes",
+   "opens": "2026-12-20",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null
+  },
+  {
+   "slug": "cauterets",
+   "opens": "2026-12-19",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": "The Pont d'Espagne site closes Mar 21."
+  },
+  {
+   "slug": "luz-ardiden",
+   "opens": "2026-11-28",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null
+  },
+  {
+   "slug": "piau-engaly",
+   "opens": "2026-12-19",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null
+  },
+  {
+   "slug": "gourette",
+   "opens": "2026-12-19",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null
+  },
+  {
+   "slug": "la-pierre-saint-martin",
+   "opens": "2026-12-19",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.n-py.com/fr/sejour-pyrenees/stations-ski/dates-ouverture",
+   "note": null
+  },
+  {
+   "slug": "font-romeu-pyrenees-2000",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.altiservice.com/actualite/ouverture-previsionnelle-de-la-station-de-font-romeu-pyrenees-2000",
+   "note": "Dec 4 is its published opening day; whether it opened then wasn't checked."
+  },
+  {
+   "slug": "les-angles",
+   "opens": null,
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://forfait-ski.lesangles.com/fr/forfait-ski/1-jour-forfait-813/",
+   "note": "Last day its ticket shop sells a day pass for; Skiinfo gives the same day, Alti-Mag Mar 28. Opening day left out: Dec 11 (Occitanie tourism) or Dec 12 (Skiinfo)."
+  },
+  {
+   "slug": "cambre-daze",
+   "opens": "2026-12-23",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.trio-pyrenees.com/cambre-aze/domaine-skiable/",
+   "note": null
+  },
+  {
+   "slug": "porte-puymorens",
+   "opens": "2026-12-18",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.trio-pyrenees.com/porte-puymorens/domaine-skiable/",
+   "note": null
+  },
+  {
+   "slug": "formigueres",
+   "opens": "2026-12-23",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.trio-pyrenees.com/formigueres/domaine-skiable/",
+   "note": null
+  },
+  {
+   "slug": "ax-3-domaines",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.ax.ski/fr/",
+   "note": null
+  },
+  {
+   "slug": "guzet",
+   "opens": "2026-12-23",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.guzet.ski/fr/ouverture-pistes",
+   "note": null
+  },
+  {
+   "slug": "les-monts-dolmes",
+   "opens": "2026-12-23",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.montsdolmes.ski/fr/",
+   "note": null
+  },
+  {
+   "slug": "ascou",
+   "opens": "2026-12-23",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.ariegepyrenees.com/loisir-sportif/station-dascou/",
+   "note": "From the Ariège tourism office; its own site gives no dates."
+  },
+  {
+   "slug": "goulier",
+   "opens": "2026-12-25",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://neige.pro-pyrenees-ariegeoises.com/",
+   "note": "Opened Dec 25 (Ariège snow report). Closing day from the Ariège winter press kit, provisional; Skiinfo says Mar 9."
+  },
+  {
+   "slug": "mijanes",
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.ski-mijanes.fr/c/activites-et-infos-pratiques",
+   "note": "Planned opening day; it was open on Dec 27, but the real first day wasn't found. Closing day from the Ariège winter press kit, provisional."
+  },
+  {
+   "slug": "camurac",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.station-camurac.com/",
+   "note": "\"Domaine skiable : fermé\", with more news promised very soon. Skiinfo gives a planned closing day of Mar 7."
+  },
+  {
+   "slug": "luchon-superbagneres",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.haute-garonne-montagne.com/enneigement-superbagneres/",
+   "note": "The top of its snow report says it opened Dec 19; the older text below still gives the planned Dec 4."
+  },
+  {
+   "slug": "le-mourtis",
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.haute-garonne-montagne.com/enneigement-mourtis/",
+   "note": "The top of its snow report says Dec 19; the planned day was Dec 18."
+  },
+  {
+   "slug": "bourg-doueil",
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.haute-garonne-montagne.com/enneigement-bourg-doueil/",
+   "note": "Planned days, if there's snow. Closed from Jan 4 to Feb 5."
+  },
+  {
+   "slug": "val-louron",
+   "opens": "2026-12-21",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.station-vallouron.fr/fr/actualites/generale,1/ouverture-et-fermeture-de-la-station-saison-2026-2027-report-ouverture,30",
+   "note": "Planned for Dec 19, put back to Dec 21."
+  },
+  {
+   "slug": "artouste",
+   "opens": "2026-12-24",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://artouste.fr/hiver/fr",
+   "note": "Fridays to Sundays only from Jan 4 to Feb 7."
+  },
+  {
+   "slug": "gavarnie-gedre",
+   "opens": "2026-12-24",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.ski-gavarnie.com/fr/horaires-caisses-et-remontees-mecaniques",
+   "note": null
+  },
+  {
+   "slug": "hautacam",
+   "opens": "2026-12-23",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://hautacam.com/fr/horaires-ouverture",
+   "note": "Only when there's snow. Mar 7 is the last day of its winter calendar."
+  },
+  {
    "slug": "3-zinnen-dolomites",
    "opens": "2026-11-28",
    "closes": "2027-04-04",
@@ -12373,6 +13114,114 @@
   {
    "slug": "les-haberes",
    "reason": "opening day: closed until the next snowfall (Dec 28). Closing day: only a joint tourism page with Hirmentaz (Mar 28)"
+  },
+  {
+   "slug": "grand-tourmalet",
+   "reason": "night skiing: nothing on its own site; Skiinfo lists 1.5 km, undated"
+  },
+  {
+   "slug": "saint-lary",
+   "reason": "hours: ski lift hours not found; its own site gives only the village cable car (08:00 to 19:30) and ticket desks. Its timetable page refused the visit. Night skiing: nothing found"
+  },
+  {
+   "slug": "peyragudes",
+   "reason": "night skiing: Skiinfo lists 2.5 km, undated. Its own site has only the Happy Fridays, with runs open to 18:00 on Fridays in the February holidays in past winters; the 2027 dates and hours are still to come"
+  },
+  {
+   "slug": "cauterets",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "luz-ardiden",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "piau-engaly",
+   "reason": "night skiing: no nights or hours found; its winter brochure has only a photo captioned Ski nocturne, and its Dernières Traces evenings (Dec 28, Feb 8, 15, 22, Mar 1) give no hours"
+  },
+  {
+   "slug": "gourette",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "la-pierre-saint-martin",
+   "reason": "night skiing: nothing on its own site; Skiinfo lists 1 km, undated"
+  },
+  {
+   "slug": "font-romeu-pyrenees-2000",
+   "reason": "hours: only that it opened at 09:00 on its first day; no closing time found"
+  },
+  {
+   "slug": "les-angles",
+   "reason": "night skiing: probably runs, but no dates for this winter. An old page of its own (from a search result) says free, every day in the school holidays, 17:00 to 19:00; its 2026-27 press kit mentions evenings in the holidays without hours"
+  },
+  {
+   "slug": "cambre-daze",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "porte-puymorens",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "formigueres",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "ax-3-domaines",
+   "reason": "night skiing: nothing for this winter on its own site; Skiinfo lists 0.4 km, undated"
+  },
+  {
+   "slug": "guzet",
+   "reason": "night skiing: none found; the Ariège press kit names a Sunset Picou pass for skiing at sunset in February, without dates or hours"
+  },
+  {
+   "slug": "les-monts-dolmes",
+   "reason": "night skiing: nothing for this winter on its own site; Skiinfo says, undated, that there are some evenings"
+  },
+  {
+   "slug": "ascou",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "goulier",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "mijanes",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "camurac",
+   "reason": "hours: none found for the lifts. Closing day: only on Skiinfo (Mar 7). Night skiing: nothing found"
+  },
+  {
+   "slug": "luchon-superbagneres",
+   "reason": "night skiing: evenings on Dec 23, Feb 11, 18, 25 and Mar 4 keep the gondola running to 22:00. Its English page calls them night-skiing evenings, but the programme is music, a torchlight descent and fireworks; no lit run open to skiers is described"
+  },
+  {
+   "slug": "le-mourtis",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "bourg-doueil",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "val-louron",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "artouste",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "gavarnie-gedre",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "hautacam",
+   "reason": "night skiing: nothing found"
   },
   {
    "slug": "alpe-di-siusi",

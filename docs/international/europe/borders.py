@@ -1,6 +1,6 @@
 """Resorts whose two nearest towns are both in another country: probably filed in the wrong one (states.json corrects it)."""
 import json,csv,os
-S='~/ctms-alps/alps/'; T=[]; OK={'chamonix-balme'}
+S='~/ctms-alps/alps/'; T=[]; OK={'chamonix-balme','porte-puymorens'}
 for c in csv.reader(open(os.path.expanduser('~/osrm-drive-times/japan/origins/cities500.txt'),encoding='utf-8'),delimiter='\t',quoting=csv.QUOTE_NONE):
     if c[8] in ('AT','CH','FR','IT','DE','SI','AD','ES','LI') and c[6]=='P': T.append((float(c[4]),float(c[5]),c[8],c[1]))
 for r in json.load(open(S+'seeds-draft.json')):
