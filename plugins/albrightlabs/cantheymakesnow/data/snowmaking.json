@@ -56,6 +56,17 @@
             "coveragePct": 70,
             "coverageOf": "terrain"
         },
+        "alpe-di-siusi": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "guns": 100,
+            "water": "Mostly artificial ponds, with seven pumping stations",
+            "asOf": "2026",
+            "sources": [
+                "https://www.seiseralm.it/en/active/winter/skiing/history-technical-details.html"
+            ],
+            "note": "The resort says all its runs"
+        },
         "alpe-du-grand-serre": {
             "coveragePct": 7,
             "asOf": "2026",
@@ -131,6 +142,15 @@
                 "https://en.wikipedia.org/wiki/Appalachian_Ski_Mountain",
                 "https://appskimtn.com/snowmaking"
             ]
+        },
+        "aprica": {
+            "coveragePct": 80,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.valtellina.it/it/attivita/sci/aprica"
+            ],
+            "note": "40 of 50 km of runs"
         },
         "arapahoe-basin": {
             "acres": 125,
@@ -434,6 +454,15 @@
                 "https://bogusbasin.org/about-bogus/culture/the-magic-of-snowmaking-operations-update/"
             ]
         },
+        "bormio": {
+            "guns": 64,
+            "water": "A reservoir that supplies 88,000 m³",
+            "asOf": "2025",
+            "sources": [
+                "https://www.ladige.it/attualita/milano-cortina-societa-simico-avviato-linnevamento-a-bormio-nhjax1ga"
+            ],
+            "note": "The guns along the Stelvio run, put in for the 2026 Olympics"
+        },
         "boston-mills": {
             "coveragePct": 100,
             "note": "Figure is for Boston Mills and Brandywine combined",
@@ -481,6 +510,17 @@
                 "https://www.brettonwoods.com/",
                 "https://en.wikipedia.org/wiki/Bretton_Woods_Mountain_Resort"
             ]
+        },
+        "breuil-cervinia": {
+            "coveragePct": 60,
+            "coverageOf": "trails",
+            "guns": 660,
+            "asOf": "2025",
+            "sources": [
+                "https://www.regione.vda.it/statistica/pubblicazioni/annuari/annuario2025/SITE/16/16.PDF",
+                "https://www.italia.it/en/italy/things-to-do/ski-resorts-italy"
+            ],
+            "note": "About 92 km of runs, with Valtournenche"
         },
         "bridger-bowl": {
             "coveragePct": 5,
@@ -603,6 +643,14 @@
                 "https://www.canaanresort.com/winter-activities/mountain-rules-and-stats"
             ]
         },
+        "canazei": {
+            "water": "A 120,000 m³ reservoir at Belvedere, built for winter 2023-24",
+            "asOf": "2023",
+            "sources": [
+                "https://www.ladige.it/territori/fiemme-fassa/bacino-per-linnevamento-artificiale-a-servizio-della-skiarea-belvedere-col-rodella-ci-siamo-yi9oujgy",
+                "https://www.ufficiostampa.provincia.tn.it/Comunicati/Via-libera-della-giunta-al-bacino-artificiale-della-skiarea-Belvedere-di-Canazei"
+            ]
+        },
         "cannon-mountain": {
             "acres": 192,
             "skiableAcres": 287,
@@ -616,6 +664,17 @@
             "sources": [
                 "https://canyonski.ca/"
             ]
+        },
+        "carezza": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "guns": 200,
+            "asOf": "2026",
+            "sources": [
+                "https://www.visittrentino.info/it/trentino/aree-sciistiche/sci-alpino/carezza_md_2221",
+                "https://carezza.it/en/lift-systems/ski-area"
+            ],
+            "note": "All 40 km of runs"
         },
         "cascade-mountain": {
             "coveragePct": 100,
@@ -655,6 +714,14 @@
             "sources": [
                 "https://www.anmsm.fr/station/chabanon"
             ]
+        },
+        "champoluc": {
+            "guns": 248,
+            "asOf": "2025",
+            "sources": [
+                "https://www.regione.vda.it/statistica/pubblicazioni/annuari/annuario2025/SITE/16/16.PDF"
+            ],
+            "note": "Snowmaking on 25.6 km of runs"
         },
         "chamrousse": {
             "coveragePct": 50,
@@ -737,12 +804,31 @@
                 "https://www.nzski.com/media/6801/2026-winter-media-kit-coronet-peak.pdf"
             ]
         },
+        "cortina-dampezzo": {
+            "coveragePct": 95,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://skipasscortina.com/IT/pagina19-piste-aperte"
+            ],
+            "note": "For the 120 km of runs in Cortina, San Vito, Auronzo and Misurina together"
+        },
         "courchevel": {
             "coveragePct": 60,
             "asOf": "2026",
             "sources": [
                 "https://www.anmsm.fr/station/courchevel"
             ]
+        },
+        "courmayeur": {
+            "coveragePct": 82,
+            "coverageOf": "terrain",
+            "guns": 378,
+            "asOf": "2025",
+            "sources": [
+                "https://www.courmayeur-montblanc.com/app/uploads/2025/09/Scheda-tecnica.pdf"
+            ],
+            "note": "28 of the 33 runs"
         },
         "craigieburn-valley": {
             "none": true,
@@ -978,6 +1064,17 @@
             ],
             "note": "A reservoir of 98,000 m³ is planned"
         },
+        "folgarida-marilleva": {
+            "coveragePct": 95,
+            "coverageOf": "trails",
+            "guns": 1600,
+            "asOf": "2026",
+            "sources": [
+                "https://www.campigliodolomiti.it/it/skiarea/inverno/skiarea-madonna-di-campiglio",
+                "https://www.ski.it/it"
+            ],
+            "note": "For the whole linked area of Madonna di Campiglio, Pinzolo and Folgarida-Marilleva"
+        },
         "font-romeu-pyrenees-2000": {
             "coveragePct": 83,
             "guns": 500,
@@ -1030,6 +1127,16 @@
                 "https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf",
                 "https://mn.gov/irrrb/assets/Facility%20Datasheet%20-%20FINAL%20%28Accessible%20Version%29_tcm1047-767842.pdf",
                 "https://www.mprnews.org/story/2009/11/23/northern-minn-ski-resort-waits-for-cold-weather"
+            ]
+        },
+        "gitschberg-jochtal": {
+            "coveragePct": 95,
+            "coverageOf": "trails",
+            "guns": 240,
+            "water": "Reservoirs of 65,000 m³ at Jochtal and 90,000 m³ at Gitschberg",
+            "asOf": "2026",
+            "sources": [
+                "https://www.riopusteria.it/fileadmin/files/PDF/260327_Factsheet_Gitschberg_Jochtal_IT.pdf"
             ]
         },
         "glen-eden": {
@@ -1111,6 +1218,14 @@
             "sources": [
                 "https://www.anmsm.fr/station/greolieres-les-neiges"
             ]
+        },
+        "gressoney-la-trinite": {
+            "guns": 221,
+            "asOf": "2025",
+            "sources": [
+                "https://www.regione.vda.it/statistica/pubblicazioni/annuari/annuario2025/SITE/16/16.PDF"
+            ],
+            "note": "Snowmaking on 30.1 km of runs"
         },
         "grindelwald-wengen": {
             "coveragePct": 70,
@@ -1576,6 +1691,14 @@
             ],
             "note": "19 runs have snow guns"
         },
+        "la-thuile": {
+            "guns": 337,
+            "asOf": "2025",
+            "sources": [
+                "https://www.regione.vda.it/statistica/pubblicazioni/annuari/annuario2025/SITE/16/16.PDF"
+            ],
+            "note": "Snowmaking on 70.9 km of runs"
+        },
         "la-toussuire": {
             "guns": 622,
             "note": "Figure for the whole linked Les Sybelles area",
@@ -1787,6 +1910,18 @@
                 "https://www.libertymountainresort.com/the-mountain/about-the-mountain/mountain-info.aspx"
             ]
         },
+        "livigno": {
+            "coveragePct": 70,
+            "coverageOf": "trails",
+            "water": "Three reservoirs, including one at Monte Sponda new for winter 2026-27",
+            "asOf": "2026",
+            "sources": [
+                "https://www.valtellina.it/it/attivita/sci/livigno",
+                "https://www.skipasslivigno.com/app/uploads/2025/11/Skipass-Livigno-mappa-impianti-attivita-A3-2025_2026.pdf",
+                "https://www.skipasslivigno.com/en/news/livigno-winter-season-2026-2027-news-ski-area-olympic-legacy/"
+            ],
+            "note": "80 of 115 km of runs"
+        },
         "lookout-pass": {
             "none": true,
             "sources": [
@@ -1851,6 +1986,26 @@
             "sources": [
                 "https://www.skimadriver.com/the-mountain/about-the-mountain/mountain-info.aspx"
             ]
+        },
+        "madesimo": {
+            "coveragePct": 86,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.valtellina.it/it/attivita/sci/madesimo-campodolcino"
+            ],
+            "note": "32 of 37 km of runs"
+        },
+        "madonna-di-campiglio": {
+            "coveragePct": 95,
+            "coverageOf": "trails",
+            "guns": 1600,
+            "asOf": "2026",
+            "sources": [
+                "https://www.campigliodolomiti.it/it/skiarea/inverno/skiarea-madonna-di-campiglio",
+                "https://www.ski.it/it"
+            ],
+            "note": "For the whole linked area of Madonna di Campiglio, Pinzolo and Folgarida-Marilleva"
         },
         "magic-mountain": {
             "coveragePct": 50,
@@ -2466,6 +2621,13 @@
                 "https://www.orcieres.com/app/uploads/orcieres/2026/08/DP-Orcieres-HIVER-26-27-FR-ppp-web.pdf"
             ]
         },
+        "ovindoli": {
+            "water": "An artificial lake built in 2010",
+            "sources": [
+                "https://ovindolimagnola.it/stazione-descrizione-e-storia/"
+            ],
+            "note": "The resort says its system runs across the whole ski area"
+        },
         "owls-head": {
             "coveragePct": 90,
             "coverageOf": "terrain",
@@ -2476,6 +2638,15 @@
             "sources": [
                 "https://owlshead.com/en/?p=16865",
                 "https://owlshead.com/en/snowmaking/"
+            ]
+        },
+        "paganella-andalo": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.paganella.net/it/live/piste-da-sci",
+                "https://www.paganella.net/en/info-e-contatti/about-us"
             ]
         },
         "pajarito": {
@@ -2494,6 +2665,15 @@
                 "https://blog.palisadestahoe.com/operations/operations-blog-snowmaking-101/",
                 "https://palisadestahoe.com/footer/mountain-statistics"
             ]
+        },
+        "pampeago": {
+            "coveragePct": 100,
+            "coverageOf": "terrain",
+            "guns": 200,
+            "sources": [
+                "https://eggental.com/en/eggental/blog/the-snow-wizards"
+            ],
+            "note": "For the whole linked area with Obereggen and Predazzo"
         },
         "panorama-mountain-resort": {
             "coveragePct": 40,
@@ -2580,6 +2760,17 @@
                 "https://en.wikipedia.org/wiki/Pico_Mountain"
             ]
         },
+        "pila": {
+            "coveragePct": 43,
+            "coverageOf": "trails",
+            "guns": 421,
+            "asOf": "2025",
+            "sources": [
+                "https://www.regione.vda.it/statistica/pubblicazioni/annuari/annuario2025/SITE/16/16.PDF",
+                "https://www.scimagazine.it/?p=34385"
+            ],
+            "note": "30 of 70 km of runs"
+        },
         "pine-knob": {
             "guns": 120,
             "note": "More than 120 recently updated snow guns",
@@ -2593,6 +2784,17 @@
             "sources": [
                 "https://www.pinemountainresort.com/about-us/"
             ]
+        },
+        "pinzolo": {
+            "coveragePct": 95,
+            "coverageOf": "trails",
+            "guns": 1600,
+            "asOf": "2026",
+            "sources": [
+                "https://www.campigliodolomiti.it/it/skiarea/inverno/skiarea-madonna-di-campiglio",
+                "https://www.ski.it/it"
+            ],
+            "note": "For the whole linked area of Madonna di Campiglio, Pinzolo and Folgarida-Marilleva"
         },
         "pizol": {
             "water": "Twärchamm reservoir, 80,000 m³, plus Lake Wangs",
@@ -2723,6 +2925,14 @@
                 "https://www.risoul.com/medias/images/info_pages/cp-neige-de-culture-1977.pdf"
             ]
         },
+        "roccaraso": {
+            "water": "Reservoirs at Monte Pratello, Pizzalto and Aremogna",
+            "asOf": "2016",
+            "sources": [
+                "https://www.agi.it/regioni/abruzzo/news/2016-09-27/turismo_a_roccaraso_innevamento_programmato_piu_grande_d_italia-1116326/"
+            ],
+            "note": "Snow guns can cover about 80 km of runs, since an upgrade finished in 2016"
+        },
         "roundtop-mountain-resort": {
             "coveragePct": 100,
             "sources": [
@@ -2820,6 +3030,13 @@
                 "https://www.ischgl.com/de/silvrettaseilbahnag/winter/geoeffnete-anlagen"
             ],
             "note": "16 of the 20 numbered runs on the Samnaun side"
+        },
+        "san-martino-di-castrozza": {
+            "water": "A reservoir at Tognola, enlarged from 10,000 to 45,000 m³",
+            "sources": [
+                "https://www.scimagazine.it/1126-2/",
+                "https://www.ladige.it/territori/valsugana-primiero/san-martino-di-castrozza-accelera-16-milioni-per-rivoluzionare-gli-impianti-a1x376z6"
+            ]
         },
         "sandia-peak": {
             "acres": 30,
@@ -3443,6 +3660,12 @@
                 "https://tamarackidaho.com/wp-content/uploads/2026/04/Tamarack-Resort-Winter-Fact-Sheet-2026-3.pdf"
             ]
         },
+        "tarvisio": {
+            "coveragePct": 100,
+            "sources": [
+                "https://www.tarvisiano.org/en/Winter-World/Ski-World/Skiing%20in%20Tarvisio"
+            ]
+        },
         "telluride": {
             "acres": 220,
             "skiableAcres": 2100,
@@ -3636,6 +3859,14 @@
                 "http://web.archive.org/web/20240224072546/https://www.valsaintcome.com/fr/montagne/fiche-technique",
                 "https://fr.wikipedia.org/wiki/Val_Saint-C%C3%B4me"
             ]
+        },
+        "val-senales": {
+            "guns": 80,
+            "asOf": "2026",
+            "sources": [
+                "https://www.valsenales.com/it/val-senales-alto-adige/dati-tecnici"
+            ],
+            "note": "More than 40 snow cannons and 40 lances"
         },
         "val-thorens": {
             "coveragePct": 54,
