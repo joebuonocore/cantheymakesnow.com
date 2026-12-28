@@ -69,6 +69,6 @@ for p in regional:
 open(F,'w',encoding='utf-8').write(json.dumps(d,indent=1,ensure_ascii=False)+'\n')
 print({p['id']:sum(1 for r in p['resorts'] if r['state'].startswith(EU)) for p in d['passes'] if any(r['state'].startswith(EU) for r in p['resorts'])})
 on={r['slug'] for p in d['passes'] for r in p['resorts']}; print(len([s for s in R if s in on]),'of',len(R),'on a pass;',len(missing),'names not here yet;',len(set(second)),'entries from search results:',dict(collections.Counter(w for w,_ in set(second))))
-done={b.split('/')[-2] for b in glob.glob(A+'out/*/places.json')}; have={fold(r.get('name')) for b in done for r in json.load(open(A+f'batches/{b}.json'))}
+done=set(open(A+'done.txt').read().split()); have={fold(r.get('name')) for b in done for r in json.load(open(A+f'batches/{b}.json'))}
 odd=[n for n in missing if fold(n[1]) in have]; print('names in finished batches without a resort:',odd)
 if '-v' in sys.argv: print('on no pass:',sorted(s for s in R if s not in on))
