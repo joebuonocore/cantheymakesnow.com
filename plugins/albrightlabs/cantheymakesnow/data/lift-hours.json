@@ -727,6 +727,20 @@
    "source": "https://www.alyeskaresort.com/lift-tickets/",
    "note": "From a search result (page could not be fetched directly): full-day ticket 10am-5pm; upper mountain lifts open 10:30."
   },
+  "amden": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14"
+   },
+   "source": "https://snow.myswitzerland.com/snow_reports/amden-arvenbueel-53/",
+   "note": "From the Swiss Tourism report; its own site gives no times.",
+   "checked": "2026-12-28"
+  },
   "amihari-onsen": {
    "weekday": {
     "open": "08:30",
@@ -767,6 +781,20 @@
    },
    "source": "https://www.andermatt-sedrun-disentis.ch/de/stories/betriebszeiten",
    "note": "Gütsch-Express gondola from Andermatt, first and last ride. Schneehüenerstock-Express from the Oberalp pass 09:00 to 15:45. Gemsstock has its own times.",
+   "checked": "2026-12-28"
+  },
+  "andermatt-gemsstock": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-14",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.andermatt-sedrun-disentis.ch/de/stories/betriebszeiten",
+   "note": "Gurschen cable car from Andermatt, first and last ride.",
    "checked": "2026-12-28"
   },
   "andes-tower-hills": {
@@ -2158,6 +2186,25 @@
    "source": "https://www.skibanff.com/the-mountain/mountain-report/hours-of-operation",
    "note": "Chairs and conveyors 09:30-16:30 daily; Jackrabbit chair to 17:00; gondola Sat-Thu 08:30-18:00, Fri to 22:30. No lift season dates published."
   },
+  "bannalp": {
+   "weekday": {
+    "open": "13:15",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.bannalp.ch/winter/entdecken/skifahren",
+   "note": "Wednesday afternoons, weekends and public holidays; daily in the school holidays of Wolfenschiessen (no dates given). The cable car runs 08:30 to 12:00 and 13:00 to 16:50.",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ]
+  },
   "banshu-tokura": {
    "weekday": {
     "open": "08:30",
@@ -2543,6 +2590,31 @@
    "source": "https://www.bergbahnen-langes.at/service/betriebszeiten/",
    "note": null,
    "checked": "2026-12-28"
+  },
+  "biel-kinzig": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-19"
+   },
+   "source": "https://www.biel-kinzigag.ch/informationen/fahrplan/",
+   "note": "Biel - Weissenboden lift. Zopfen - Eggen chairlift 09:00 to 15:50, children's lift 09:00 to 16:00. The cable car from Brügg runs from 06:20 to 19:00, with fewer rides from 12:00 to 13:00.",
+   "checked": "2026-12-28",
+   "except": [
+    "2027-03-08",
+    "2027-03-09",
+    "2027-03-10",
+    "2027-03-11",
+    "2027-03-12",
+    "2027-03-15",
+    "2027-03-16",
+    "2027-03-17",
+    "2027-03-18"
+   ]
   },
   "big-bear-mountain-resort": {
    "weekday": {
@@ -3293,6 +3365,86 @@
    "source": "https://www.bornomontealtissimo.it/esplora-borno-monte-altissimo/situazione-piste",
    "note": null,
    "checked": "2026-12-28"
+  },
+  "bosco-gurin": {
+   "weekday": {
+    "open": "08:50",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-27",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.bosco-gurin.ch/de/liftanlagen",
+   "note": "Thursday to Sunday, daily in the Christmas, carnival and Easter holidays. Closed Mar 15 to 18 and Mar 22 to 25.",
+   "checked": "2026-12-28",
+   "days": [
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "except": [
+    "2027-03-18",
+    "2027-03-25"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-27",
+     "to": "2027-01-10",
+     "weekday": {
+      "open": "08:50",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-04",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "08:50",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-03-26",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "08:50",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
   },
   "bottineau-winter-park": {
    "weekday": {
@@ -5367,6 +5519,20 @@
    "source": "https://charmant-hiuchi.jp/gelande/",
    "note": "No. 2 pair runs to 16:15. No. 3 pair does not run in winter.",
    "checked": "2026-12-27"
+  },
+  "chaserrugg": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.chaeserrugg.ch/de/oeffnungszeiten",
+   "note": "Gondola from Espel to the top and the Ruestel chairlift. The funicular from Unterwasser runs 08:00 to 17:00, the Iltios - Chäserrugg cable car 08:13 to 16:00 (last ride up; to 16:20 from Feb 1), the lift from Alt St. Johann 08:15 to 16:30, only until Mar 29.",
+   "checked": "2026-12-28"
   },
   "chastreix-sancy": {
    "weekday": {
@@ -7551,6 +7717,20 @@
     }
    ]
   },
+  "ebenalp-horn": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.ebenalp.ch/informationen",
+   "note": "Ski lifts on Ebenalp. The cable car from Wasserauen runs 08:45 to 17:00, last ride up 16:45. The Horn lift in Schwende runs Monday to Friday from 13:00, weekends and holidays from 09:00 (another page of the site says 09:00 every day).",
+   "checked": "2026-12-28"
+  },
   "eberschwang": {
    "weekday": {
     "open": "13:00",
@@ -7680,6 +7860,25 @@
    "source": "https://www.wetterstein-bahnen.at/winter/preise-zeiten/betriebszeiten",
    "note": null,
    "checked": "2026-12-28"
+  },
+  "einsiedeln-friherrenberg": {
+   "weekday": {
+    "open": "13:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.skilift-einsiedeln.ch/oeffnungszeiten-60",
+   "note": "Wednesday afternoons and weekends, when there's snow; closed in bad weather.",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ]
   },
   "eischoll": {
    "weekday": {
@@ -8245,6 +8444,17 @@
    },
    "source": "https://affiliate.skiamade.com/en/ski-areas/12-peaks-ski-region/filzmoos/facilities",
    "note": "From the Ski amadé lift list; practice lifts from 09:00.",
+   "checked": "2026-12-28"
+  },
+  "fischenthal": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skilift-fischenthal.ch/betrieb.php",
+   "note": "Daily when there's enough snow.",
    "checked": "2026-12-28"
   },
   "flachau-wagrain": {
@@ -9254,6 +9464,21 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "gitschenen": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://skiliftgitschenen.ch/skilift/",
+   "note": "Weekends, and daily in the school holidays (no dates given), when there's snow; Wednesday afternoons on request.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ]
+  },
   "glen-eden": {
    "weekday": {
     "open": "08:30",
@@ -9316,6 +9541,20 @@
    },
    "source": "https://www.golm.at/en/prices-service/opening-times",
    "note": "Gondola from Vandans. The other lifts run 08:30 to 16:00, Außergolm and Innerbach from 09:00. Last gondola down 16:30.",
+   "checked": "2026-12-28"
+  },
+  "gonten": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "season": null,
+   "source": "https://www.skilifte-alpsteinblick.ch/skilifte.html",
+   "note": "Its usual times, when there's snow; also to 16:15 on weekdays in the holidays.",
    "checked": "2026-12-28"
   },
   "gore-mountain": {
@@ -10984,6 +11223,66 @@
     }
    ]
   },
+  "haldi": {
+   "weekday": {
+    "open": "12:45",
+    "close": "17:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-07"
+   },
+   "source": "https://haldi-uri.ch/winter/skilift-kellerberg-haldi",
+   "note": "Weekends and Wednesday afternoons, daily in the holiday weeks, when there's snow.",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-23",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-27",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "hanagasa-kogen": {
    "weekday": {
     "open": "17:30",
@@ -11213,6 +11512,20 @@
    "season": null,
    "source": "https://weathernews.jp/ski/spot/34856/",
    "note": "The resort's own site only shows a loading page.",
+   "checked": "2026-12-28"
+  },
+  "heiden": {
+   "weekday": {
+    "open": "13:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://www.skiliftheiden.ch/",
+   "note": "When there's snow; from 09:30 also on public holidays and in the school holidays.",
    "checked": "2026-12-28"
   },
   "heidi-alm-falkert": {
@@ -11910,6 +12223,20 @@
      "weekend": null
     }
    ]
+  },
+  "hoch-ybrig": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.hoch-ybrig.ch/winter/gebiet/betriebszeiten-anlagen/",
+   "note": "Sternen chairlift. The gondola from Weglosen runs 08:15 to 16:45, the Laucheren chairlift 08:45 to 16:30, the upper lifts 09:00 to 16:15.",
+   "checked": "2026-12-28"
   },
   "hochbarneck": {
    "weekday": {
@@ -19237,6 +19564,23 @@
      "weekend": null
     }
    ]
+  },
+  "marbachegg": {
+   "weekday": {
+    "open": "09:15",
+    "close": "16:15"
+   },
+   "weekend": {
+    "open": "08:45",
+    "close": "16:15"
+   },
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.marbachegg.ch/de/winter/skifahren-snowbarden/betriebszeiten",
+   "note": "Ski lifts. The gondola from Marbach runs 09:00 to 17:00, from 08:30 at weekends. The children's lift in the valley runs 10:00 to 16:30; from Mar 1 only from 13:00 on weekdays.",
+   "checked": "2026-12-28"
   },
   "marble-mountain": {
    "weekday": {
@@ -28578,6 +28922,80 @@
    "note": "The gondola runs until 16:30. From dolomiti.it: its own site gives no times.",
    "checked": "2026-12-28"
   },
+  "ratzi": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://ratzi.ch/skilift",
+   "note": "Wednesday to Sunday from January to March, daily in the holiday weeks, when there's snow. On powder days it may take freeriders up before 09:00.",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-24",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-04",
+     "to": "2027-02-09",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-27",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "rauris": {
    "weekday": {
     "open": "09:00",
@@ -28751,6 +29169,31 @@
    },
    "source": "https://www.pitztaler-gletscher.at/pistenplan-und-liftstatus",
    "note": "From its live lift list on Dec 28: gondola from 08:40, other lifts from 09:00.",
+   "checked": "2026-12-28"
+  },
+  "rigi": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.rigi.ch/informieren/wintersportbericht",
+   "note": "Ski lifts.",
+   "checked": "2026-12-28"
+  },
+  "rigi-scheidegg": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://snow.myswitzerland.com/snow_reports/rigi-21/",
+   "note": "From the Swiss Tourism report, which covers the whole Rigi.",
    "checked": "2026-12-28"
   },
   "risoul": {
@@ -29028,6 +29471,17 @@
    "source": "https://rotarun.org/calendar/",
    "note": "Wednesday and Friday evenings, Saturday and Sunday days. From a search result.",
    "checked": "2026-12-27"
+  },
+  "rothenthurm-neusell": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.neusell.ch/angebot/",
+   "note": "General operating times, when there's snow.",
+   "checked": "2026-12-28"
   },
   "rothwald": {
    "weekday": {
@@ -34195,6 +34649,20 @@
    "note": "Chairlift. The cable car from the valley runs 08:45 to 17:30.",
    "checked": "2026-12-28"
   },
+  "sorenberg": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.soerenberg.ch/de/infos-service/bergbahnen/betriebszeiten",
+   "note": "Rossweid gondola and the village lifts. Brienzer Rothorn cable car: last ride up 15:50. Eisee chairlift to 16:10.",
+   "checked": "2026-12-28"
+  },
   "soyumura-229": {
    "weekday": {
     "open": "17:00",
@@ -34844,6 +35312,20 @@
      "weekend": null
     }
    ]
+  },
+  "stoos": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.stoos.ch/de/pages/skilifte-sternegg-und-maggiweid",
+   "note": "Sternegg lift and the lower Fronalpstock chairlift; the upper one and Maggiweid to 16:15, Klingenstock 09:00 to 16:15. After Mar 21 the Fronalpstock chairlifts run only on weekends and holidays (Mar 26 to Apr 4), if there is enough snow. On Sundays in March the upper Fronalpstock chairlift also opens early for a morning ride.",
+   "checked": "2026-12-28"
   },
   "stowe-mountain-resort": {
    "weekday": {
@@ -39546,6 +40028,34 @@
     }
    ]
   },
+  "wildhaus": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:15",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://wildhaus.ch/de/fahrplan-winter.html",
+   "note": "Chairlifts; the drag lifts and the Oberdorf carpet 09:00 to 16:00, from 08:45 at weekends. National holidays start at 08:15 too. The holiday weeks' times are from the shared snow bulletin (Infosnow).",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "from": "2026-12-25",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:15",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "wildkogel-arena": {
    "weekday": {
     "open": "08:30",
@@ -40018,6 +40528,17 @@
    "season": null,
    "source": "https://wolfcreekski.com/",
    "note": "Can open 9:00 early season or storm cycles"
+  },
+  "wolzenalp": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://wolzenalp.ch/de/betriebszeiten.html",
+   "note": "Rietbach chairlift, daily in winter. The shared snow bulletin and Swiss Tourism say 08:30 to 17:00.",
+   "checked": "2026-12-28"
   },
   "woods-valley": {
    "weekday": {

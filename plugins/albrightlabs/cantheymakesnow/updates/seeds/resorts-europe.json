@@ -2580,6 +2580,42 @@
   "time_zone": "Europe/Vienna"
  },
  {
+  "name": "Ebenalp-Horn",
+  "slug": "ebenalp-horn",
+  "state": "CH-AI",
+  "lat": 47.29999,
+  "lon": 9.43317,
+  "base_elev_ft": 2776,
+  "summit_elev_ft": 5653,
+  "summit_lat": 47.27793,
+  "summit_lon": 9.39816,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Gonten",
+  "slug": "gonten",
+  "state": "CH-AI",
+  "lat": 47.31933,
+  "lon": 9.33988,
+  "base_elev_ft": 2926,
+  "summit_elev_ft": 3612,
+  "summit_lat": 47.31503,
+  "summit_lon": 9.34962,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Heiden",
+  "slug": "heiden",
+  "state": "CH-AR",
+  "lat": 47.43583,
+  "lon": 9.53299,
+  "base_elev_ft": 2645,
+  "summit_elev_ft": 3081,
+  "summit_lat": 47.4305,
+  "summit_lon": 9.53354,
+  "time_zone": "Europe/Zurich"
+ },
+ {
   "name": "Urnäsch",
   "slug": "urnasch",
   "state": "CH-AR",
@@ -3432,6 +3468,54 @@
   "time_zone": "Europe/Zurich"
  },
  {
+  "name": "Marbachegg",
+  "slug": "marbachegg",
+  "state": "CH-LU",
+  "lat": 46.85043,
+  "lon": 7.89709,
+  "base_elev_ft": 2883,
+  "summit_elev_ft": 4833,
+  "summit_lat": 46.83537,
+  "summit_lon": 7.9061,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Rigi",
+  "slug": "rigi",
+  "state": "CH-LU",
+  "lat": 47.04498,
+  "lon": 8.4836,
+  "base_elev_ft": 4336,
+  "summit_elev_ft": 5395,
+  "summit_lat": 47.04795,
+  "summit_lon": 8.46914,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Sörenberg",
+  "slug": "sorenberg",
+  "state": "CH-LU",
+  "lat": 46.82999,
+  "lon": 8.01591,
+  "base_elev_ft": 3671,
+  "summit_elev_ft": 7495,
+  "summit_lat": 46.78727,
+  "summit_lon": 8.04448,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Bannalp",
+  "slug": "bannalp",
+  "state": "CH-NW",
+  "lat": 46.87031,
+  "lon": 8.44098,
+  "base_elev_ft": 5448,
+  "summit_elev_ft": 5880,
+  "summit_lat": 46.87449,
+  "summit_lon": 8.44091,
+  "time_zone": "Europe/Zurich"
+ },
+ {
   "name": "Klewenalp-Stockhütte",
   "slug": "klewenalp-stockhutte",
   "state": "CH-NW",
@@ -3504,6 +3588,18 @@
   "time_zone": "Europe/Zurich"
  },
  {
+  "name": "Amden",
+  "slug": "amden",
+  "state": "CH-SG",
+  "lat": 47.15207,
+  "lon": 9.16636,
+  "base_elev_ft": 3799,
+  "summit_elev_ft": 5400,
+  "summit_lat": 47.17139,
+  "summit_lon": 9.14843,
+  "time_zone": "Europe/Zurich"
+ },
+ {
   "name": "Atzmännig",
   "slug": "atzmannig",
   "state": "CH-SG",
@@ -3513,6 +3609,18 @@
   "summit_elev_ft": 3916,
   "summit_lat": 47.27936,
   "summit_lon": 9.01078,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Chäserrugg",
+  "slug": "chaserrugg",
+  "state": "CH-SG",
+  "lat": 47.19315,
+  "lon": 9.2873,
+  "base_elev_ft": 2924,
+  "summit_elev_ft": 7415,
+  "summit_lat": 47.15521,
+  "summit_lon": 9.31245,
   "time_zone": "Europe/Zurich"
  },
  {
@@ -3564,6 +3672,42 @@
   "time_zone": "Europe/Zurich"
  },
  {
+  "name": "Wildhaus",
+  "slug": "wildhaus",
+  "state": "CH-SG",
+  "lat": 47.19894,
+  "lon": 9.34218,
+  "base_elev_ft": 3333,
+  "summit_elev_ft": 6792,
+  "summit_lat": 47.15896,
+  "summit_lon": 9.33786,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Wolzenalp",
+  "slug": "wolzenalp",
+  "state": "CH-SG",
+  "lat": 47.24397,
+  "lon": 9.16885,
+  "base_elev_ft": 2388,
+  "summit_elev_ft": 4797,
+  "summit_lat": 47.21092,
+  "summit_lon": 9.15035,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Balmberg",
+  "slug": "balmberg",
+  "state": "CH-SO",
+  "lat": 47.26294,
+  "lon": 7.53764,
+  "base_elev_ft": 3510,
+  "summit_elev_ft": 4171,
+  "summit_lat": 47.25818,
+  "summit_lon": 7.53027,
+  "time_zone": "Europe/Zurich"
+ },
+ {
   "name": "Grenchenberg",
   "slug": "grenchenberg",
   "state": "CH-SO",
@@ -3588,15 +3732,39 @@
   "time_zone": "Europe/Zurich"
  },
  {
+  "name": "Einsiedeln-Friherrenberg",
+  "slug": "einsiedeln-friherrenberg",
+  "state": "CH-SZ",
+  "lat": 47.12877,
+  "lon": 8.76101,
+  "base_elev_ft": 3033,
+  "summit_elev_ft": 3645,
+  "summit_lat": 47.12216,
+  "summit_lon": 8.76494,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Hoch-Ybrig",
+  "slug": "hoch-ybrig",
+  "state": "CH-SZ",
+  "lat": 47.01981,
+  "lon": 8.8088,
+  "base_elev_ft": 3403,
+  "summit_elev_ft": 6006,
+  "summit_lat": 46.99662,
+  "summit_lon": 8.79108,
+  "time_zone": "Europe/Zurich"
+ },
+ {
   "name": "Mythenregion",
   "slug": "mythenregion",
   "state": "CH-SZ",
   "lat": 47.01481,
   "lon": 8.66934,
   "base_elev_ft": 2000,
-  "summit_elev_ft": 5181,
-  "summit_lat": 47.02508,
-  "summit_lon": 8.72989,
+  "summit_elev_ft": 5201,
+  "summit_lat": 47.02499,
+  "summit_lon": 8.72956,
   "time_zone": "Europe/Zurich"
  },
  {
@@ -3609,6 +3777,30 @@
   "summit_elev_ft": 4368,
   "summit_lat": 47.03217,
   "summit_lon": 8.78923,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Rigi Scheidegg",
+  "slug": "rigi-scheidegg",
+  "state": "CH-SZ",
+  "lat": 47.01291,
+  "lon": 8.54076,
+  "base_elev_ft": 3323,
+  "summit_elev_ft": 5402,
+  "summit_lat": 47.02651,
+  "summit_lon": 8.51778,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Rothenthurm-Neusell",
+  "slug": "rothenthurm-neusell",
+  "state": "CH-SZ",
+  "lat": 47.09196,
+  "lon": 8.67397,
+  "base_elev_ft": 3130,
+  "summit_elev_ft": 4358,
+  "summit_lat": 47.08622,
+  "summit_lon": 8.69043,
   "time_zone": "Europe/Zurich"
  },
  {
@@ -3636,6 +3828,18 @@
   "time_zone": "Europe/Zurich"
  },
  {
+  "name": "Stoos",
+  "slug": "stoos",
+  "state": "CH-SZ",
+  "lat": 46.98313,
+  "lon": 8.66987,
+  "base_elev_ft": 4047,
+  "summit_elev_ft": 6324,
+  "summit_lat": 46.95707,
+  "summit_lon": 8.67592,
+  "time_zone": "Europe/Zurich"
+ },
+ {
   "name": "Airolo",
   "slug": "airolo",
   "state": "CH-TI",
@@ -3645,6 +3849,18 @@
   "summit_elev_ft": 7391,
   "summit_lat": 46.50213,
   "summit_lon": 8.60989,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Bosco Gurin",
+  "slug": "bosco-gurin",
+  "state": "CH-TI",
+  "lat": 46.31514,
+  "lon": 8.48775,
+  "base_elev_ft": 4863,
+  "summit_elev_ft": 7646,
+  "summit_lat": 46.31313,
+  "summit_lon": 8.44764,
   "time_zone": "Europe/Zurich"
  },
  {
@@ -3696,6 +3912,30 @@
   "time_zone": "Europe/Zurich"
  },
  {
+  "name": "Andermatt Gemsstock",
+  "slug": "andermatt-gemsstock",
+  "state": "CH-UR",
+  "lat": 46.63243,
+  "lon": 8.59183,
+  "base_elev_ft": 4714,
+  "summit_elev_ft": 9706,
+  "summit_lat": 46.60231,
+  "summit_lon": 8.6116,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Biel-Kinzig",
+  "slug": "biel-kinzig",
+  "state": "CH-UR",
+  "lat": 46.89544,
+  "lon": 8.70909,
+  "base_elev_ft": 5340,
+  "summit_elev_ft": 6365,
+  "summit_lat": 46.90776,
+  "summit_lon": 8.70667,
+  "time_zone": "Europe/Zurich"
+ },
+ {
   "name": "Brüsti",
   "slug": "brusti",
   "state": "CH-UR",
@@ -3717,6 +3957,42 @@
   "summit_elev_ft": 5732,
   "summit_lat": 46.9009,
   "summit_lon": 8.66052,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Gitschenen",
+  "slug": "gitschenen",
+  "state": "CH-UR",
+  "lat": 46.89832,
+  "lon": 8.5055,
+  "base_elev_ft": 4470,
+  "summit_elev_ft": 5183,
+  "summit_lat": 46.90247,
+  "summit_lon": 8.49983,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Haldi",
+  "slug": "haldi",
+  "state": "CH-UR",
+  "lat": 46.85461,
+  "lon": 8.68366,
+  "base_elev_ft": 4062,
+  "summit_elev_ft": 4573,
+  "summit_lat": 46.8519,
+  "summit_lon": 8.69321,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Ratzi",
+  "slug": "ratzi",
+  "state": "CH-UR",
+  "lat": 46.87249,
+  "lon": 8.73035,
+  "base_elev_ft": 3111,
+  "summit_elev_ft": 6049,
+  "summit_lat": 46.8942,
+  "summit_lon": 8.73167,
   "time_zone": "Europe/Zurich"
  },
  {
@@ -4224,6 +4500,18 @@
   "time_zone": "Europe/Zurich"
  },
  {
+  "name": "Unterägeri-Nollen",
+  "slug": "unterageri-nollen",
+  "state": "CH-ZG",
+  "lat": 47.13042,
+  "lon": 8.55999,
+  "base_elev_ft": 2514,
+  "summit_elev_ft": 3436,
+  "summit_lat": 47.11693,
+  "summit_lon": 8.55673,
+  "time_zone": "Europe/Zurich"
+ },
+ {
   "name": "Bäretswil",
   "slug": "baretswil",
   "state": "CH-ZH",
@@ -4233,6 +4521,18 @@
   "summit_elev_ft": 2766,
   "summit_lat": 47.33798,
   "summit_lon": 8.86802,
+  "time_zone": "Europe/Zurich"
+ },
+ {
+  "name": "Fischenthal",
+  "slug": "fischenthal",
+  "state": "CH-ZH",
+  "lat": 47.32281,
+  "lon": 8.92716,
+  "base_elev_ft": 2715,
+  "summit_elev_ft": 3442,
+  "summit_lat": 47.31686,
+  "summit_lon": 8.93196,
   "time_zone": "Europe/Zurich"
  },
  {

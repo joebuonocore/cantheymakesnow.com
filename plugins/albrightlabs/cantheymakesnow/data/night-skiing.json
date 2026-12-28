@@ -798,6 +798,25 @@
    "note": "Sonnleitenlift, from 19:00, free.",
    "checked": "2026-12-28"
   },
+  "balmberg": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.balmberg.ch/pisten-nachtskifahren",
+   "note": "19:30 to 22:00 on the lit Kähle run, in good snow.",
+   "checked": "2026-12-28"
+  },
   "beaver-mountain": {
    "schedule": [],
    "extra": [
@@ -3536,6 +3555,22 @@
    "note": "Night skiing ('Yoru Dyna') until 23:00 (last lift 22:30) Dec 26-Mar 21 except Dec 31 and Jan 1; FAQ gives Dec 27-Mar 28, so dates differ between pages.",
    "checked": "2026-12-27"
   },
+  "ebenalp-horn": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.ebenalp.ch/winter/nachtskifahren",
+   "note": "19:00 to 21:30 on the lit run at the Horn lift in Schwende; on Tuesdays one run is kept for race training. Children's area 18:00 to 20:00.",
+   "checked": "2026-12-28"
+  },
   "eberschwang": {
    "schedule": [
     {
@@ -4959,6 +4994,25 @@
    },
    "source": "https://hatleypointe.com/hours/",
    "note": "Open to 9 PM daily Dec 12-Mar 8; target opening Dec 12"
+  },
+  "heiden": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.skiliftheiden.ch/",
+   "note": "19:00 to 21:30 on two lit runs, when there's snow.",
+   "checked": "2026-12-28"
   },
   "heidi-alm-falkert": {
    "schedule": [],
@@ -12244,6 +12298,31 @@
    "note": "Small: the Mandarfen village lift only, a 360 m drag lift, listed with hours until 19:00 on Tuesdays and Thursdays. That it is floodlit is from skiresort.info, which has other evenings (Mon, Wed, Fri, Sun to 22:00). No first or last date given.",
    "checked": "2026-12-28"
   },
+  "rigi": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-23",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.guidle.com/de/veranstaltungen/sport/rigi-kaltbad/nachtskifahren_AicjQfP",
+   "note": "17:45 to 20:00 on the Gratalp lift at Rigi Kaltbad, two Saturdays, CHF 10. From the event listing of the Gratalp lift's club, also on luzern.com.",
+   "checked": "2026-12-28"
+  },
   "rosshutte": {
    "schedule": [
     {
@@ -14323,6 +14402,24 @@
    "season": null,
    "source": "https://www.skicny.com/song/hours-of-operation/",
    "note": "Lifts run to 9 PM Tuesday to Friday; 4:30 PM on New Year's Eve. Friday Night Freakouts (midnight) had only 2025-26 dates.",
+   "checked": "2026-12-28"
+  },
+  "sorenberg": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-03-05"
+   },
+   "source": "https://www.soerenberg.ch/de/infos-service/bergbahnen/betriebszeiten",
+   "note": "19:00 to 21:30 on the lit Rossweid run.",
    "checked": "2026-12-28"
   },
   "soyumura-229": {

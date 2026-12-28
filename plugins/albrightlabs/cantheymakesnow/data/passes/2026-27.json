@@ -5739,6 +5739,54 @@
      }
     },
     {
+     "slug": "andermatt-gemsstock",
+     "name": "Andermatt Gemsstock",
+     "state": "CH-UR",
+     "source": "https://www.epicpass.com/regions/europe/switzerland/andermatt-sedrun-disentis.aspx",
+     "access": {
+      "epic": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Collect an access card at an Andermatt, Sedrun or Disentis ticket window (photo ID, CHF 5 deposit)",
+       "note": "Unlimited, no restricted dates, across Andermatt, Sedrun and Disentis. The Matterhorn Gotthard train is an extra: CHF 50 for up to 7 consecutive days or CHF 150 for the season."
+      },
+      "epic-local": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Collect an access card at an Andermatt, Sedrun or Disentis ticket window (photo ID, CHF 5 deposit)",
+       "note": "5 days with no restricted dates, then 50% off day tickets.",
+       "pool": "andermatt-sedrun-disentis"
+      },
+      "epic-day": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-11-27",
+         "2026-11-28"
+        ],
+        [
+         "2026-12-26",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-16"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": "Collect an access card at an Andermatt, Sedrun or Disentis ticket window (photo ID, CHF 5 deposit)",
+       "note": "All Resorts access only; days come out of the pass's total. The page says restricted peak dates may apply; the dates here are the ones Epic lists for its restricted passes.",
+       "daysText": "1 to 7 days"
+      }
+     }
+    },
+    {
      "slug": "crans-montana",
      "name": "Crans-Montana",
      "state": "CH-VS",
@@ -25714,10 +25762,8 @@
     "Les Paccots",
     "Les Pléiades",
     "Leysin",
-    "Marbachegg",
     "Mayens de Conthey",
     "Moléson",
-    "Oberbalmberg",
     "Ottenleue",
     "Rathvel",
     "Riffenmatt",
@@ -25728,7 +25774,6 @@
     "Schwarzsee",
     "Skiarea San Domenico",
     "Springenboden",
-    "Sörenberg",
     "Valbirse",
     "Villars/Gryon/Les Diablerets",
     "Wilerallmi"
@@ -26050,6 +26095,36 @@
      }
     },
     {
+     "slug": "marbachegg",
+     "name": "Marbachegg",
+     "state": "CH-LU",
+     "source": "https://www.magicpass.ch/en/ski-resorts/marbachegg-2773",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "sorenberg",
+     "name": "Sörenberg",
+     "state": "CH-LU",
+     "source": "https://www.magicpass.ch/en/ski-resorts/sorenberg-4455",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
      "slug": "klewenalp-stockhutte",
      "name": "Klewenalp-Stockhütte",
      "state": "CH-NW",
@@ -26084,6 +26159,21 @@
      "name": "Mörlialp",
      "state": "CH-OW",
      "source": "https://www.magicpass.ch/en/ski-resorts/morlialp-giswil-4453",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "balmberg",
+     "name": "Balmberg",
+     "state": "CH-SO",
+     "source": "https://www.magicpass.ch/en/ski-resorts/balmberg-4444",
      "access": {
       "magic-pass": {
        "days": "unlimited",
@@ -30039,7 +30129,6 @@
    "saleNote": null,
    "untracked": [
     "Flensa Seewis",
-    "Gemsstock–Andermatt",
     "Obermutten",
     "Tenna"
    ],
@@ -30607,6 +30696,22 @@
     {
      "slug": "andermatt",
      "name": "Andermatt",
+     "state": "CH-UR",
+     "source": "https://www.graubuenden.ch/sites/graubuenden/files/2026-02/General%20Terms%20grCARD.pdf",
+     "access": {
+      "graubunden-card": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "andermatt-gemsstock",
+     "name": "Andermatt Gemsstock",
      "state": "CH-UR",
      "source": "https://www.graubuenden.ch/sites/graubuenden/files/2026-02/General%20Terms%20grCARD.pdf",
      "access": {
@@ -32123,17 +32228,6 @@
     "Senior CHF 1,075; ages 16 to 19 CHF 835; ages 6 to 15 CHF 535, less with a parent."
    ],
    "saleNote": null,
-   "untracked": [
-    "Biberegg",
-    "Brunni-Haggenegg",
-    "Gemsstock–Andermatt",
-    "Ibergeregg-Handgruobi",
-    "Marbachegg",
-    "Rigi",
-    "Rigi-Scheidegg",
-    "Stoos",
-    "Sörenberg"
-   ],
    "resorts": [
     {
      "slug": "meiringen-hasliberg",
@@ -32171,6 +32265,54 @@
      "slug": "sedrun",
      "name": "Sedrun",
      "state": "CH-GR",
+     "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
+     "access": {
+      "schneepass-zentralschweiz": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "marbachegg",
+     "name": "Marbachegg",
+     "state": "CH-LU",
+     "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
+     "access": {
+      "schneepass-zentralschweiz": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "rigi",
+     "name": "Rigi",
+     "state": "CH-LU",
+     "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
+     "access": {
+      "schneepass-zentralschweiz": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "sorenberg",
+     "name": "Sörenberg",
+     "state": "CH-LU",
      "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
      "access": {
       "schneepass-zentralschweiz": {
@@ -32280,8 +32422,56 @@
      }
     },
     {
+     "slug": "rigi-scheidegg",
+     "name": "Rigi Scheidegg",
+     "state": "CH-SZ",
+     "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
+     "access": {
+      "schneepass-zentralschweiz": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "rothenthurm-neusell",
+     "name": "Rothenthurm-Neusell",
+     "state": "CH-SZ",
+     "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
+     "access": {
+      "schneepass-zentralschweiz": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Listed as Neusell (Biberegg-Neusell lift).",
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
      "slug": "sattel-hochstuckli",
      "name": "Sattel-Hochstuckli",
+     "state": "CH-SZ",
+     "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
+     "access": {
+      "schneepass-zentralschweiz": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "stoos",
+     "name": "Stoos",
      "state": "CH-SZ",
      "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
      "access": {
@@ -32314,6 +32504,22 @@
     {
      "slug": "andermatt",
      "name": "Andermatt",
+     "state": "CH-UR",
+     "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
+     "access": {
+      "schneepass-zentralschweiz": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "andermatt-gemsstock",
+     "name": "Andermatt Gemsstock",
      "state": "CH-UR",
      "source": "https://www.schneepasszentralschweiz.ch/inkludierte_anlagen/Inkludierte%20Anlagen%20der%20Schneepassgebiete_26_27.pdf",
      "access": {
@@ -32362,17 +32568,9 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Amden Arvenbüel",
-    "Amden Mattstock",
     "Braunwald",
-    "Brunni-Haggenegg",
-    "Ebenalp-Horn",
     "Hoher Kasten",
-    "Ibergeregg-Handgruobi",
-    "Malbun (Liechtenstein)",
-    "Stoos",
-    "Wildhaus",
-    "Wolzenalp"
+    "Malbun (Liechtenstein)"
    ],
    "resorts": [
     {
@@ -32408,6 +32606,22 @@
      }
     },
     {
+     "slug": "ebenalp-horn",
+     "name": "Ebenalp-Horn",
+     "state": "CH-AI",
+     "source": "https://www.flumserberg.ch/en/information/Tickets-rates/Annual-pass",
+     "access": {
+      "meilenweiss-annual": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
      "slug": "elm",
      "name": "Elm",
      "state": "CH-GL",
@@ -32427,6 +32641,22 @@
      "slug": "grusch-danusa",
      "name": "Grüsch-Danusa",
      "state": "CH-GR",
+     "source": "https://www.flumserberg.ch/en/information/Tickets-rates/Annual-pass",
+     "access": {
+      "meilenweiss-annual": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "amden",
+     "name": "Amden",
+     "state": "CH-SG",
      "source": "https://www.flumserberg.ch/en/information/Tickets-rates/Annual-pass",
      "access": {
       "meilenweiss-annual": {
@@ -32488,6 +32718,38 @@
      }
     },
     {
+     "slug": "wildhaus",
+     "name": "Wildhaus",
+     "state": "CH-SG",
+     "source": "https://www.flumserberg.ch/en/information/Tickets-rates/Annual-pass",
+     "access": {
+      "meilenweiss-annual": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "wolzenalp",
+     "name": "Wolzenalp",
+     "state": "CH-SG",
+     "source": "https://www.flumserberg.ch/en/information/Tickets-rates/Annual-pass",
+     "access": {
+      "meilenweiss-annual": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
      "slug": "mythenregion",
      "name": "Mythenregion",
      "state": "CH-SZ",
@@ -32506,6 +32768,22 @@
     {
      "slug": "sattel-hochstuckli",
      "name": "Sattel-Hochstuckli",
+     "state": "CH-SZ",
+     "source": "https://www.flumserberg.ch/en/information/Tickets-rates/Annual-pass",
+     "access": {
+      "meilenweiss-annual": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "stoos",
+     "name": "Stoos",
      "state": "CH-SZ",
      "source": "https://www.flumserberg.ch/en/information/Tickets-rates/Annual-pass",
      "access": {
@@ -33353,7 +33631,6 @@
     "Alpe di Neggia",
     "Bedea-Novaggio",
     "Bedrina-Dalpe",
-    "Bosco Gurin – Grossalp",
     "Cappellina-Piano di Peccia",
     "Cioss Prato",
     "Mogno",
@@ -33363,6 +33640,21 @@
     {
      "slug": "airolo",
      "name": "Airolo",
+     "state": "CH-TI",
+     "source": "https://www.ticinopass.ch/en/pages/destinazioni-2026",
+     "access": {
+      "ticinopass-all-in": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "bosco-gurin",
+     "name": "Bosco Gurin",
      "state": "CH-TI",
      "source": "https://www.ticinopass.ch/en/pages/destinazioni-2026",
      "access": {

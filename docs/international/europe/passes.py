@@ -9,10 +9,11 @@ EU=('AT-','CH-','FR-','IT-'); RENAME=json.load(open(A+'rename.json')); big=json.
 fold=lambda s: re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFKD',(s or '').lower()).encode('ascii','ignore').decode()).strip()
 # A name from the map's list, to our resort (or its parts, when the map has several as one).
 BY=collections.defaultdict(set)
+ALL={p['id']:p for f in glob.glob(A+'out/*/places.json') for p in json.load(open(f)) if p['keep']} # a piece can belong to a place in another batch
 for f in glob.glob(A+'out/*/places.json'):
     b=f.split('/')[-2]; names={r['id']:r.get('name') for r in json.load(open(A+f'batches/{b}.json'))}; pl=json.load(open(f)); ids={p['id']:p for p in pl}
     for p in pl:
-        t=ids.get(p.get('partOf'),p)
+        t=ids.get(p.get('partOf')) or ALL.get(p.get('partOf')) or p
         for x in (t.get('split') or [t]):
             s=RENAME.get(x['slug'],[x['slug']])[0]
             if s in R:
