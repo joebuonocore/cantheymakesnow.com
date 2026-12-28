@@ -18001,25 +18001,6 @@
    "note": "Snowli Night: only the children's area, lit from dusk, magic carpet until 19:00, in good weather."
   },
   {
-   "slug": "splugen-tambo",
-   "schedule": [],
-   "extra": [
-    {
-     "from": "2026-12-31",
-     "to": "2026-12-31",
-     "days": [
-      "thu"
-     ],
-     "close": "22:00"
-    }
-   ],
-   "except": [],
-   "season": null,
-   "source": "https://www.spluegen.ch/bergbahnen/tickets/",
-   "note": "New Year's Eve, 19:00 to 22:00. More evenings to follow, says its bulletin.",
-   "partial": true
-  },
-  {
    "slug": "san-bernardino",
    "schedule": [],
    "extra": [
@@ -20965,6 +20946,90 @@
    },
    "source": "https://www.skicivetta.com/en/ski-civetta/night-skiing",
    "note": "Foppe and Cristelin runs at Pecol, Val di Zoldo, 19:30 to 23:00, own ticket or multi-day pass. Its Italian page says Mar 14."
+  },
+  {
+   "slug": "splugen-tambo",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-29",
+     "to": "2027-03-05",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "except": [],
+   "season": null,
+   "source": "https://www.spluegen.ch/bergbahnen/tickets/",
+   "note": "New Year's Eve 19:00 to 22:00, and Fridays from Jan 29 to Mar 5, 19:00 to 21:30."
+  },
+  {
+   "slug": "la-poya",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-18",
+     "to": "2027-02-18",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-25",
+     "to": "2027-02-25",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-04",
+     "to": "2027-03-04",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [],
+   "season": null,
+   "source": "https://www.haute-savoie-tourisme.org/72357-domaine-skiable-de-la-poya",
+   "note": "Thursdays of the French school holidays, from 17:00, with a torchlit descent; night skiing until 21:00. The February Thursdays cover all three holiday zones, so check first."
   }
  ],
  "noNight": [
@@ -25734,14 +25799,6 @@
    "note": "No opening or closing day on its site, and nothing that says it has opened."
   },
   {
-   "slug": "degersheim",
-   "opens": null,
-   "closes": "2027-03-15",
-   "waiting": "2026-12-28",
-   "source": "https://snow.myswitzerland.com/snow_reports/degersheim-51/",
-   "note": "The Swiss Tourism report gives Nov 20 to Mar 15, snow permitting. Its own page shows every lift closed until further notice, read Dec 28."
-  },
-  {
    "slug": "seebodenalp",
    "opens": null,
    "closes": "2027-03-21",
@@ -27146,6 +27203,14 @@
    "waiting": "2026-12-22",
    "source": "https://www.funiviemolveno.it/22-dicembre-pista-slittino-scoiattolo-campo-scuola-e-fun-park-aperti/",
    "note": "Its notice for Dec 22: ski run closed, only the practice area, fun park and a sledge run open."
+  },
+  {
+   "slug": "degersheim",
+   "opens": null,
+   "closes": "2027-03-15",
+   "waiting": "2026-12-28",
+   "source": "https://snow.myswitzerland.com/snow_reports/degersheim-51/",
+   "note": "The Swiss Tourism report gives Nov 20 to Mar 15, snow permitting, and shows none of its runs open."
   }
  ],
  "unknown": [

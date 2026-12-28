@@ -682,7 +682,7 @@
       "reservations": false,
       "blackouts": [],
       "restrictions": null,
-      "note": "Lifts run December 11, 2026 to April 11, 2027.",
+      "note": "Lifts run December 15, 2026 to April 11, 2027.",
       "blackoutsUnstated": true
      }
     }
@@ -3698,11 +3698,10 @@
   ],
   "variants": [
    "10-day flexible pass also sold.",
-   "Lower prices for adults up to 25, youths and children; third and further children free."
+   "Youth €890; child €595; third and further children free."
   ],
   "saleNote": null,
   "untracked": [
-   "Winklmoosalm (Germany)",
    "Yappys Winterland Kirchdorf",
    "Lärchenhof-Erpfendorf",
    "Hinterreit",
@@ -6168,7 +6167,6 @@
   ],
   "saleNote": null,
   "untracked": [
-   "Alagna Valsesia",
    "La Magdeleine",
    "Ollomont",
    "Skyway Monte Bianco"
@@ -7877,7 +7875,6 @@
   "saleNote": null,
   "untracked": [
    "Skieldorado Hrast",
-   "Kötschach-Mauthen",
    "Prägraten"
   ],
   "resorts": [
@@ -8345,6 +8342,23 @@
     "name": "St. Jakob im Defereggental",
     "country": "AT",
     "state": "AT-7",
+    "source": "https://www.kaerntner-skipass.com/skigebiete/",
+    "access": {
+     "karntner-skipass-season": {
+      "days": "unlimited",
+      "reservations": false,
+      "blackouts": [],
+      "restrictions": null,
+      "note": null,
+      "blackoutsUnstated": true
+     }
+    }
+   },
+   {
+    "slug": "vorhegg",
+    "name": "Vorhegg",
+    "country": "AT",
+    "state": null,
     "source": "https://www.kaerntner-skipass.com/skigebiete/",
     "access": {
      "karntner-skipass-season": {
@@ -10333,7 +10347,6 @@
   "saleNote": null,
   "untracked": [
    "Balderschwang, Steibis and Oberstaufen (Germany)",
-   "Riefensberg Hochlitten",
    "Dornbirn Ebnit",
    "Buch",
    "Möggers",
@@ -10688,6 +10701,23 @@
       "blackoutsUnstated": true
      }
     }
+   },
+   {
+    "slug": "hochlitten",
+    "name": "Hochlitten",
+    "country": "AT",
+    "state": "AT-8",
+    "source": "https://www.warth-schroecken.at/en/winter/prices-and-rates/tickets-3-valley-pass.html",
+    "access": {
+     "3-taeler-pass-season": {
+      "days": "unlimited",
+      "reservations": false,
+      "blackouts": [],
+      "restrictions": null,
+      "note": null,
+      "blackoutsUnstated": true
+     }
+    }
    }
   ]
  },
@@ -10882,7 +10912,6 @@
   ],
   "saleNote": null,
   "untracked": [
-   "Bazora",
    "Muttersberg",
    "Schnifisberg",
    "Vermuntbahn"

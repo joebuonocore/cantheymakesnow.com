@@ -6008,7 +6008,7 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Consecutive days; collect a lift pass at a Les 3 Vallées sales point",
-       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included. Les 3 Vallées: https://www.les3vallees.com/en/guide/reciprocal-agreement-form",
+       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included.",
        "pool": "les-3-vallees"
       }
      }
@@ -6024,7 +6024,7 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Consecutive days; collect a lift pass at a Les 3 Vallées sales point",
-       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included. Les 3 Vallées: https://www.les3vallees.com/en/guide/reciprocal-agreement-form",
+       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included.",
        "pool": "les-3-vallees"
       }
      }
@@ -6040,7 +6040,7 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Consecutive days; collect a lift pass at a Les 3 Vallées sales point",
-       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included. Les 3 Vallées: https://www.les3vallees.com/en/guide/reciprocal-agreement-form",
+       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included.",
        "pool": "les-3-vallees"
       }
      }
@@ -6056,7 +6056,7 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Consecutive days; collect a lift pass at a Les 3 Vallées sales point",
-       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included. Les 3 Vallées: https://www.les3vallees.com/en/guide/reciprocal-agreement-form",
+       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included.",
        "pool": "les-3-vallees"
       }
      }
@@ -6072,7 +6072,7 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Consecutive days; collect a lift pass at a Les 3 Vallées sales point",
-       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included. Les 3 Vallées: https://www.les3vallees.com/en/guide/reciprocal-agreement-form",
+       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included.",
        "pool": "les-3-vallees"
       }
      }
@@ -6088,7 +6088,7 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": "Consecutive days; collect a lift pass at a Les 3 Vallées sales point",
-       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included. Les 3 Vallées: https://www.les3vallees.com/en/guide/reciprocal-agreement-form",
+       "note": "7 consecutive days in total across all of Les 3 Vallées, no restricted dates. Epic Local and Epic Day Passes are not included.",
        "pool": "les-3-vallees"
       }
      }
@@ -24512,7 +24512,7 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "Lifts run December 11, 2026 to April 11, 2027.",
+       "note": "Lifts run December 15, 2026 to April 11, 2027.",
        "blackoutsUnstated": true
       }
      }
@@ -27359,7 +27359,7 @@
    ],
    "variants": [
     "10-day flexible pass also sold.",
-    "Lower prices for adults up to 25, youths and children; third and further children free."
+    "Youth €890; child €595; third and further children free."
    ],
    "saleNote": null,
    "untracked": [
@@ -27371,7 +27371,6 @@
     "Petersbründl",
     "St. Martin am Tennengebirge",
     "Untersbergbahn",
-    "Winklmoosalm (Germany)",
     "Yappys Winterland Kirchdorf",
     "Zederhaus"
    ],
@@ -29709,7 +29708,6 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Alagna Valsesia",
     "La Magdeleine",
     "Ollomont",
     "Skyway Monte Bianco"
@@ -31394,7 +31392,6 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Kötschach-Mauthen",
     "Prägraten",
     "Skieldorado Hrast"
    ],
@@ -31658,6 +31655,22 @@
     {
      "slug": "simonhohe",
      "name": "Simonhöhe",
+     "state": "AT-2",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "vorhegg",
+     "name": "Vorhegg",
      "state": "AT-2",
      "source": "https://www.kaerntner-skipass.com/skigebiete/",
      "access": {
@@ -33605,7 +33618,6 @@
     "Häselgehr",
     "Möggers",
     "Reuthe",
-    "Riefensberg Hochlitten",
     "Stanzach",
     "Sulzberg"
    ],
@@ -33759,6 +33771,22 @@
      "name": "Hochhäderich",
      "state": "AT-8",
      "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hochlitten",
+     "name": "Hochlitten",
+     "state": "AT-8",
+     "source": "https://www.warth-schroecken.at/en/winter/prices-and-rates/tickets-3-valley-pass.html",
      "access": {
       "3-taeler-pass-season": {
        "days": "unlimited",
@@ -34072,7 +34100,6 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Bazora",
     "Muttersberg",
     "Schnifisberg",
     "Vermuntbahn"

@@ -101,6 +101,27 @@ class Terrain
         return array_key_first($villages);
     }
 
+    /** The resort a run or lift is nearest, by either end of it and the resort's base or summit, or null past $km. $places: id => [[lat, lon], ...]. */
+    public static function nearestResort(array $feature, array $places, float $km = 3.0): ?int
+    {
+        $line = $feature['geometry']['coordinates'] ?? [];
+        while (is_array($line[0][0] ?? null)) {
+            $line = array_merge(...array_values($line));
+        }
+        $best = null;
+        foreach (array_filter([$line[0] ?? null, end($line) ?: null]) as [$lon, $lat]) {
+            foreach ($places as $id => $points) {
+                foreach ($points as [$pLat, $pLon]) {
+                    // (A degree of latitude is 111 km: skip the far ones cheaply.)
+                    if (abs($lat - $pLat) * 111 <= $km && ($d = ResortHub::km($lat, $lon, $pLat, $pLon)) <= $km) {
+                        [$best, $km] = [$id, $d];
+                    }
+                }
+            }
+        }
+        return $best;
+    }
+
     /** One run's or lift's part of a resort's stats, in ResortHub::skiAreaFacts()'s shape, for ResortHub::mergeStats(). */
     public static function tally(array $feature, string $kind): array
     {

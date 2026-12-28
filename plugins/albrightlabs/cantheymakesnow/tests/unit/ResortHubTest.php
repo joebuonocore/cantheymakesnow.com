@@ -235,4 +235,13 @@ class ResortHubTest extends PluginTestCase
         $american = ResortHub::profileFor([], ['stats' => $stats])['trails'];
         $this->assertSame([false, ['Beginner', 290]], [$american['byLength'], [$american['byRating'][0]['label'], $american['byRating'][0]['n']]]);
     }
+
+    public function testALiftInOnlyALinkedAreaGoesToTheNearestResort()
+    {
+        $lift = fn (float $lat, float $lon, float $topLat, float $topLon) => ['geometry' => ['type' => 'LineString', 'coordinates' => [[$lon, $lat, 1536], [$topLon, $topLat, 1970]]]];
+        $places = [7 => [[45.41, 6.35], [45.44, 6.40]], 8 => [[45.46, 6.44], [45.43, 6.41]]];
+        $this->assertSame(7, \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::nearestResort($lift(45.415, 6.355, 45.42, 6.37), $places));
+        $this->assertSame(8, \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::nearestResort($lift(45.459, 6.441, 45.45, 6.45), $places));
+        $this->assertNull(\AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::nearestResort($lift(45.60, 6.60, 45.61, 6.61), $places), 'nobody within 3 km');
+    }
 }

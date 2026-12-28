@@ -66,7 +66,7 @@ def add(b,x,lifts,osm,shared=False):
     real=[l for l in lifts if l[2] not in ('magic_carpet','rope_tow')] or lifts
     if not real: look.append((b,x['slug'],'no lifts on the map')); return
     # A practice hill folded into a resort never sets its base. bases.json names the lift to start from where the lowest one is a town's gondola.
-    own=[l for l in real if not l[6]] or real; first=BASES.get(x['slug']); chosen=[l for l in real if first and (first[1:]==l[3] if first[0]=='=' else first in (l[3] or ''))]
+    own=[l for l in real if not l[6]] or real; first=BASES.get(x['slug']); point=first if isinstance(first,list) else None; first=None if point else first; chosen=[l for l in real if first and (first[1:]==l[3] if first[0]=='=' else first in (l[3] or ''))]
     if first and not chosen: look.append((b,x['slug'],'base lift not found: '+first))
     low=sorted(own,key=lambda l:l[0][2])
     # The base is the lowest lift a run comes down to: a gondola up from a valley town isn't where the snow has to be.
@@ -74,11 +74,13 @@ def add(b,x,lifts,osm,shared=False):
     if not reached and RUNS[osm]: look.append((b,x['slug'],'no run ends at a lift: lowest lift used'))
     if not first and reached and low and min(l[0][2] for l in reached)-low[0][0][2]>150: moved.append((x['slug'],round(low[0][0][2]),low[0][3],round(min(l[0][2] for l in reached))))
     lo=min((l[0] for l in chosen or reached or own),key=lambda c:c[2]); used=[l for l in real if skied(l,osm)]; hi=max((l[1] for l in used or real),key=lambda c:c[2]); top=max((l for l in real),key=lambda l:l[1][2])
-    if x['slug'] in PEAKS:
+    if isinstance(PEAKS.get(x['slug']),list): y,z,m=PEAKS[x['slug']]; hi=(z,y,m)
+    elif x['slug'] in PEAKS:
         named=[l for l in ends[osm] if PEAKS[x['slug']] in (l[3] or '')]
         if named: hi=max((l[1] for l in named),key=lambda c:c[2])
         else: look.append((b,x['slug'],'top lift not found: '+PEAKS[x['slug']]))
     if used and top[1][2]-hi[2]>60: lowered.append((x['slug'],round(top[1][2]),top[3],round(hi[2])))
+    if point: lo=(point[1],point[0],point[2]) # [lat, lon, metres]: a lift mapped as a loop, over a ridge, or only in a bigger area
     code=json.load(open(A+'states.json')).get(x['slug']) or collections.Counter(l[4] for l in real if l[4]).most_common(1)[0][0]
     code=PROVINCE.get(code,code)
     if len(real)<2: look.append((b,x['slug'],f'{len(real)} lift'))
