@@ -17,8 +17,8 @@ for _,p,_ in places:
     p['id']=SAME.get(p['id'],p['id'])
     for x in [p]+(p.get('split') or []):
         if x.get('slug') in RENAME: x['slug'],x['name']=RENAME[x['slug']]
-part={p['id']:p['partOf'] for _,p,_ in places if p['keep'] and p.get('partOf')}
-want={p['id'] for _,p,_ in places if p['keep']}; ends=collections.defaultdict(list)
+part={p['id']:p['partOf'] for _,p,_ in places if p.get('partOf')}
+want={p['id'] for _,p,_ in places if p['keep'] or p.get('partOf')}; ends=collections.defaultdict(list)
 for f in json.load(open(S+'osm/lifts.geojson'))['features']:
     p=f['properties']; g=f['geometry']
     if g['type']!='LineString' or len(g['coordinates'][0])<3: continue
@@ -46,7 +46,7 @@ def add(b,x,lifts,osm,shared=False):
     real=[l for l in lifts if l[2] not in ('magic_carpet','rope_tow')] or lifts
     if not real: look.append((b,x['slug'],'no lifts on the map')); return
     lo=min((l[0] for l in real),key=lambda c:c[2]); hi=max((l[1] for l in real),key=lambda c:c[2])
-    code=collections.Counter(l[4] for l in real if l[4]).most_common(1)[0][0]
+    code=json.load(open(A+'states.json')).get(x['slug']) or collections.Counter(l[4] for l in real if l[4]).most_common(1)[0][0]
     if len(real)<2: look.append((b,x['slug'],f'{len(real)} lift'))
     if hi[2]-lo[2]<100: look.append((b,x['slug'],f'only {hi[2]-lo[2]:.0f} m high'))
     out.append({'name':x['name'],'slug':x['slug'],'state':code,'lat':round(lo[1],5),'lon':round(lo[0],5),'base_elev_ft':round(lo[2]*3.28084),'summit_elev_ft':round(hi[2]*3.28084),

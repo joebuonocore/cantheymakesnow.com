@@ -426,6 +426,47 @@
    "note": "Three late Fridays to 10 PM, from its night skiing page, and New Year's Eve, when the Squirrel Chair runs to midnight (https://asessippi.com/event/nye-at-asessippi/).",
    "checked": "2026-12-28"
   },
+  "avoriaz": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-16",
+     "days": [
+      "sat"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-20",
+     "to": "2027-01-20",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-01-27",
+     "to": "2027-01-27",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-03",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.skipass-avoriaz.com/fr/hiver/blog/nocturnes-snowpark-la-chapelle",
+   "note": "La Chapelle snowpark and its tow, 17:00 to 19:00.",
+   "checked": "2026-12-28"
+  },
   "beaver-mountain": {
    "schedule": [],
    "extra": [
@@ -4047,6 +4088,31 @@
    "note": "Lifts run until 20:00 Mon-Sat per hours page (lit evening skiing not named explicitly).",
    "checked": "2026-12-27"
   },
+  "hirmentaz": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": null,
+   "source": "https://hirmentaz-bellevaux.com/files/130/BLVX-SESAT_skitarifs%202026-2027.pdf",
+   "note": "18:00 to 20:00, Tuesdays in the school holidays.",
+   "checked": "2026-12-28"
+  },
   "hiruzen-bear-valley": {
    "schedule": [],
    "extra": [
@@ -5562,6 +5628,41 @@
    "note": "16:30 to 20:00. Starts Dec 29 as planned (notice of Dec 28).",
    "checked": "2026-12-28"
   },
+  "la-clusaz": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "18:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-22",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-02",
+     "to": "2027-03-09",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-13"
+   },
+   "source": "https://forfait.laclusaz.com/fr/nocturnes",
+   "note": "Crêt du Merle chairlift: Tuesday night skiing to 20:00, Saturdays kept running to 18:00.",
+   "checked": "2026-12-28"
+  },
   "lakeridge-resort": {
    "schedule": [
     {
@@ -5584,6 +5685,36 @@
    "season": null,
    "source": "https://ski-lakeridge.com/skiing-snowboarding/hours-ticket-prices/",
    "note": "Lifts to 9:30 PM; Dec 31 closes at 6 PM.",
+   "checked": "2026-12-28"
+  },
+  "le-grand-bornand": {
+   "schedule": [
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "except": [
+    "2027-02-09"
+   ],
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-03-16"
+   },
+   "source": "https://www.legrandbornand.com/quoi-faire/sports-loisirs-bien-etre/sports-dhiver/ski-alpin/les-incontournables-du-domaine-alpin/la-nocturne/",
+   "note": "17:00 to 20:00, Charmieux chairlift at Le Chinaillon. Thursday Feb 11 replaces Tuesday Feb 9.",
    "checked": "2026-12-28"
   },
   "le-relais": {
@@ -5674,6 +5805,32 @@
    "note": "Sundays to 7 PM. Every day to 9 PM in the holidays and winter break; Dec 31 closes 4:30 PM, Jan 1 closed. Last night Mar 21.",
    "checked": "2026-12-28"
   },
+  "le-reposoir": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-23",
+     "to": "2026-12-23",
+     "days": [
+      "wed"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://www.lereposoir.fr/agenda/936438",
+   "note": "17:00 to 20:00, in the school holidays.",
+   "checked": "2026-12-28"
+  },
   "leavenworth-winter-sports-club": {
    "schedule": [
     {
@@ -5720,6 +5877,80 @@
    },
    "source": "https://www.lesarcs-peiseyvallandry.com/en/night-skiing",
    "note": "Piste des Minis on the Villards gondola, Arc 1800, from 17:00. Also the Marmottes and Chalet runs at Arc 2000 on Tuesdays, 17:15 to 18:45, until Mar 7.",
+   "checked": "2026-12-28"
+  },
+  "les-contamines": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-02-09",
+     "to": "2027-03-02",
+     "days": [
+      "tue"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "season": null,
+   "source": "https://www.haute-savoie-tourisme.org/5156301-nocturne-de-ski-alpin",
+   "note": "20:00 to 21:30 on the lit Loyers run in the village, free. The page doesn't name the lift; the run has its own tow. From the Haute-Savoie tourism site.",
+   "checked": "2026-12-28"
+  },
+  "les-planards": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-08",
+     "to": "2027-02-08",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-17",
+     "days": [
+      "wed"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.haute-savoie-tourisme.org/123112-domaine-skiable-des-planards",
+   "note": "The 2 tows and their runs. Dates from the Haute-Savoie tourism site; its own live page confirmed Dec 28.",
    "checked": "2026-12-28"
   },
   "les-saisies": {
@@ -6079,6 +6310,42 @@
    },
    "source": "https://www.maiko-resort.com/winter/lift.html",
    "note": "15:30 start. Saturdays and Jan 10 to 20:00, Sundays to 19:00, Dec 30 to Jan 1 to 19:00. Canceled on Dec 29 for slope work (notice of Dec 28).",
+   "checked": "2026-12-28"
+  },
+  "manigod": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.manigod.com/pour-les-sportifs-les-incontournables/ski-nocturne-a-manigod.html",
+   "note": "From 16:30, 8 lit runs and 4 lifts. Thursdays in the school holidays only.",
    "checked": "2026-12-28"
   },
   "maple-ski-ridge": {
@@ -8930,6 +9197,31 @@
    "season": null,
    "source": "https://powderridge.com/late-night/",
    "note": "Every evening to 9 PM. Late nights to 1 AM on Jan 30 and Feb 26.",
+   "checked": "2026-12-28"
+  },
+  "praz-de-lys-sommand": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://espacedeslys.com/media/v/76f71cef94/download/prazdelysb2c/cms/media/Arr%C3%AAt%C3%A9s%20municipaux%20et%20horaires/2026-2027/fo-r2-15-gen-horaires-rm-praz-de-lys-sommand-26-27-v26.pdf",
+   "note": "One Chevaly tow at Praz de Lys, Tuesdays in the Christmas and February school holidays.",
    "checked": "2026-12-28"
   },
   "red-mountain-resort": {
@@ -13253,6 +13545,50 @@
   },
   "hoch-imst": {
    "source": "https://www.imster-bergbahnen.at/preise-zeiten/oeffnungszeiten/betrieb-winter/",
+   "checked": "2026-12-28"
+  },
+  "samoens": {
+   "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/240/43839558/12+IN+GMD+RM+Horaires+RM+20262027+-+Valid+Carroz+Giffre+Flaine+IndC.pdf",
+   "checked": "2026-12-28"
+  },
+  "morillon": {
+   "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/240/43839558/12+IN+GMD+RM+Horaires+RM+20262027+-+Valid+Carroz+Giffre+Flaine+IndC.pdf",
+   "checked": "2026-12-28"
+  },
+  "sixt-fer-a-cheval": {
+   "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/240/43839558/12+IN+GMD+RM+Horaires+RM+20262027+-+Valid+Carroz+Giffre+Flaine+IndC.pdf",
+   "checked": "2026-12-28"
+  },
+  "megeve": {
+   "source": "https://forfait.megeve.com/hiver/wp-content/uploads/sites/7/2026/12/Horaires-RM-26-27_V4_FR.pdf",
+   "checked": "2026-12-28"
+  },
+  "morzine": {
+   "source": "https://www.ski-morzine.com/hiver/le-domaine-en-detail/horaires-douverture-caisses-et-rm/",
+   "checked": "2026-12-28"
+  },
+  "chamonix-brevent-flegere": {
+   "source": "https://www.compagniedumontblanc.fr/Marketing/brochures/hiver/Horaires-FR.pdf",
+   "checked": "2026-12-28"
+  },
+  "chamonix-grands-montets": {
+   "source": "https://www.compagniedumontblanc.fr/Marketing/brochures/hiver/Horaires-FR.pdf",
+   "checked": "2026-12-28"
+  },
+  "chamonix-balme": {
+   "source": "https://www.compagniedumontblanc.fr/Marketing/brochures/hiver/Horaires-FR.pdf",
+   "checked": "2026-12-28"
+  },
+  "les-houches": {
+   "source": "https://www.compagniedumontblanc.fr/Marketing/brochures/hiver/Horaires-FR.pdf",
+   "checked": "2026-12-28"
+  },
+  "le-semnoz": {
+   "source": "https://www.semnoz.fr/horaires/",
+   "checked": "2026-12-28"
+  },
+  "flaine": {
+   "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/240/43839558/12+IN+GMD+RM+Horaires+RM+20262027+-+Valid+Carroz+Giffre+Flaine+IndC.pdf",
    "checked": "2026-12-28"
   }
  }

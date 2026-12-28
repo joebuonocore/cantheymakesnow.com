@@ -1,7 +1,7 @@
 """Check a finished batch: every id covered, shapes right, slugs unique and free. python3 -I check.py AT-7-1 [...]"""
 import json,re,sys,glob,collections
 S='~/ctms-alps/alps/'; P='plugins/albrightlabs/cantheymakesnow/'
-ours={r['slug'] for f in glob.glob(P+'updates/seeds/resorts*.json') for r in json.load(open(f))}; used=collections.Counter()
+ours={r['slug'] for f in (x for x in glob.glob(P+'updates/seeds/resorts*.json') if 'europe' not in x) for r in json.load(open(f))}; used=collections.Counter()
 for b in sys.argv[1:]:
     want=[r['id'] for r in json.load(open(S+f'batches/{b}.json'))]; pl=json.load(open(S+f'out/{b}/places.json')); pr=json.load(open(S+f'out/{b}/proposed.json')); bad=[]
     got=[p['id'] for p in pl]
