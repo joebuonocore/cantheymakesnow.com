@@ -2,13 +2,15 @@
     "checked": "2026-12-19",
     "resorts": {
         "49-degrees-north": {
-            "acres": 30,
             "skiableAcres": 2325,
-            "note": "New snowmaking system installed for the 2020-21 season",
-            "asOf": "2020",
+            "note": "A second reservoir is planned",
+            "asOf": "2024",
             "sources": [
-                "https://www.spokesman.com/stories/2020/oct/22/s-r-skiing-outlook-2020-new-owners-energy-for-49-d/"
-            ]
+                "https://www.spokanejournal.com/articles/16274-catching-up-with-49-degrees-north-mountain-resort",
+                "https://en.wikipedia.org/wiki/49_Degrees_North_Ski_Area"
+            ],
+            "guns": 15,
+            "water": "A 1 million gallon reservoir"
         },
         "adelboden-lenk": {
             "guns": 260,
@@ -671,11 +673,8 @@
         },
         "cataloochee-ski-area": {
             "coveragePct": 100,
-            "water": "Holding ponds that collect and recycle meltwater from the slopes",
-            "note": "Nearly all snow guns automated since 2005",
             "sources": [
-                "https://cataloochee.com/the-mountain/cataloochee-ski-area-statistics-and-facts",
-                "https://blueridgeoutdoors.com/?p=79310"
+                "https://cataloochee.com/the-mountain/cataloochee-ski-area-statistics-and-facts"
             ]
         },
         "catamount-mountain": {
@@ -737,12 +736,11 @@
         "china-peak": {
             "coveragePct": 40,
             "coverageOf": "terrain",
-            "guns": 100,
-            "water": "Huntington Lake, piped in over about a mile",
-            "asOf": "2019",
+            "water": "Huntington Lake, through a lake line and pump house",
+            "asOf": "2020",
             "sources": [
                 "https://en.wikipedia.org/wiki/China_Peak",
-                "https://abc30.com/post/massive-new-snowmaking-system-lengthens-season-at-china-peak/5718873/"
+                "https://chinapeaktimes.com/pdf/2020%20cp%20master_website.pdf"
             ]
         },
         "chuo-do-ina": {
@@ -810,7 +808,7 @@
         "craigieburn-valley": {
             "none": true,
             "sources": [
-                "https://www.wikiwand.com/en/Craigieburn_Valley"
+                "https://en.wikipedia.org/wiki/Craigieburn_Valley"
             ]
         },
         "cranmore-mountain": {
@@ -990,12 +988,13 @@
             ]
         },
         "elm-creek-park-reserve": {
-            "water": "A reservoir, piped underground to the guns",
-            "note": "Snowmaking on tubing hill and 2.5 km of cross-country trail",
+            "note": "Makes snow for skiing, snowboarding and tubing, and on a 2.5 km cross-country loop",
             "sources": [
-                "https://www.threeriversparks.org/location/elm-creek-winter-recreation-area",
-                "https://threeriversparks.org/blog/snowmaking-supporting-winter-activities-unreliable-weather"
-            ]
+                "https://ccxmedia.org/news/snow-making-starts-up-at-elm-creek-park-reserve/",
+                "https://www.brooklynparkcityhall.com/2026/07/elm-creek-park-reserve-guide.html"
+            ],
+            "guns": 15,
+            "asOf": "2023"
         },
         "falls-creek": {
             "acres": 272,
@@ -1179,12 +1178,13 @@
         },
         "greek-peak": {
             "coveragePct": 95,
-            "water": "Pond fed by a creek",
+            "water": "Ponds and Hope Lake, built in the early 2000s to support snowmaking",
             "note": "Adding 250 semi-automated HKD guns for 2026-27",
             "asOf": "2026",
             "sources": [
                 "https://en.wikipedia.org/wiki/Greek_Peak_Mountain_Resort",
-                "https://spectrumlocalnews.com/nys/central-ny/news/2019/11/08/ski-mountain-gears-up-for-winter",
+                "https://www.greekpeak.net/hope-lake-the-summer-spot-that-helps-make-winter-happen/",
+                "https://www.greekpeak.net/snowmaking-science-how-we-make-the-white-stuff-at-greek-peak/",
                 "https://www.greekpeak.net/?p=13870"
             ]
         },
@@ -1340,8 +1340,11 @@
         "holiday-mountain": {
             "coveragePct": 100,
             "sources": [
-                "https://skiholidaymtn.com/about-us-history/"
-            ]
+                "https://thompsonny.gov/parks-and-recreation/exploring-holiday-mountain/"
+            ],
+            "guns": 250,
+            "note": "About 12 miles of snowmaking pipe",
+            "asOf": "2026"
         },
         "holiday-valley": {
             "coveragePct": 95,
@@ -1408,8 +1411,7 @@
             "note": "24 new automatic guns joined 33 in 2024, to open the 3 km top-to-bottom run sooner.",
             "asOf": "2024",
             "sources": [
-                "https://tokyu-rs.co.jp/wp/wp-content/uploads/2024/10/20241009【ハンター】人工降雪機大型追加導入.pdf",
-                "https://sp.jorudan.co.jp/ski/news/jrd_241128_2/"
+                "https://tokyu-rs.co.jp/wp/wp-content/uploads/2024/10/20241009【ハンター】人工降雪機大型追加導入.pdf"
             ]
         },
         "hurricane-ridge": {
@@ -1421,10 +1423,9 @@
         "hyland-hills": {
             "coveragePct": 100,
             "water": "A pond beside the ski area",
-            "note": "Park district has made snow here for over four decades",
             "sources": [
                 "https://www.indyskipass.com/our-resorts/hyland-hills",
-                "https://threeriversparks.org/blog/snowmaking-supporting-winter-activities-unreliable-weather"
+                "https://ericfrankrealtor.com/blog/when-hyland-hills-opens-and-what-a-night-on-the-hill-costs-this-winter"
             ]
         },
         "jackson-hole": {
@@ -1533,12 +1534,12 @@
             ]
         },
         "kirkwood": {
-            "acres": 55,
+            "acres": 56,
             "skiableAcres": 2300,
-            "water": "Diverted from Caples Lake",
-            "asOf": "2007",
+            "water": "Pumped from Caples Lake",
+            "asOf": "2023",
             "sources": [
-                "https://ceqanet.lci.ca.gov/2007022059/4",
+                "https://alpinecountyca.gov/AgendaCenter/ViewFile/Agenda/_09082023-218",
                 "https://news.vailresorts.com/Kirkwood-Mountain-Resort-2024-25-Winter-Tip-Sheet"
             ]
         },
@@ -2254,11 +2255,9 @@
             ]
         },
         "mount-pleasant-of-edinboro": {
-            "guns": 35,
             "water": "A summit reservoir of nearly 3 million gallons, built in 2017, and a pond at the base",
             "sources": [
-                "https://snowbrains.com/mount-pleasant-of-edinboro-pa-reaches-new-milestone-in-midst-of-multi-year-snowmaking-expansion/",
-                "https://www.erienewsnow.com/story/48492151/familyowned-mount-pleasant-of-edinboro-is-a-winter-playground-community-gems"
+                "https://snowbrains.com/mount-pleasant-of-edinboro-pa-reaches-new-milestone-in-midst-of-multi-year-snowmaking-expansion/"
             ]
         },
         "mount-snow": {
@@ -2311,7 +2310,7 @@
             "asOf": "2022",
             "sources": [
                 "https://www.snowsports.org/mountain-high-invests-more-than-1-million-in-seasonal-improvements/",
-                "https://www.mthigh.com/site/connect/news/authors/mountain_high/mountain-high-prepares-for-winter"
+                "https://shop-eat-surf-outdoor.com/press-releases/mountain-high-prepares-for-winter-with-1-million-in-improvements/479759/"
             ]
         },
         "mt-ashland": {
@@ -2349,10 +2348,9 @@
         "mt-brighton": {
             "guns": 67,
             "water": "On-site pond",
-            "note": "Can open fully after about 48 hours of snowmaking",
             "asOf": "2024",
             "sources": [
-                "https://www.yahoo.com/news/mount-brighton-powers-mild-winter-090302146.html",
+                "https://ctocrealestate.com/blog/when-mt-brighton-opens-and-what-the-weather-has-to-do-first",
                 "https://www.mtbrighton.com/explore-the-resort/about-the-resort/about-mt-brighton.aspx"
             ]
         },
@@ -2406,8 +2404,8 @@
         "mt-lemmon-ski-valley": {
             "none": true,
             "sources": [
-                "https://www.kold.com/2026/12/03/mount-lemmon-gets-first-snow-season/",
-                "https://www.kold.com/2024/11/05/despite-early-snow-mount-lemmon-ski-valley-may-not-open-until-christmas/"
+                "https://mountlemmonlodge.com/mt-lemmon-ski-valley/",
+                "https://mtlemmonhotel.com/mt-lemmon-ski-valley/"
             ]
         },
         "mt-norquay": {
@@ -2503,7 +2501,7 @@
             "note": "Uses its own patented Nub's Nob snow guns",
             "sources": [
                 "https://www.nubsnob.com/who-we-are/",
-                "https://www.visitcharlevoix.com/Nubs-Nob/"
+                "https://www.nubsnob.com/history/"
             ]
         },
         "oak-mountain": {
@@ -3091,10 +3089,11 @@
             ]
         },
         "shiga-kogen": {
-            "note": "Automated snow guns at the Yakebitaiyama area of Shiga Kogen, with the equipped area expanded for 2024-25",
+            "note": "Automated snow guns at the Yakebitaiyama area of Shiga Kogen, with the equipped area expanded for 2024-25 and 6 more guns for 2026-27",
             "asOf": "2026-12",
             "sources": [
-                "https://sp.jorudan.co.jp/ski/news/jrd_241121_2/"
+                "https://prtimes.com/main/html/rd/p/000002654.000024668.html",
+                "https://www.zaikei.co.jp/releases/3747243/"
             ]
         },
         "shirakabako-royalhill": {
@@ -3140,12 +3139,10 @@
             ]
         },
         "skeetawk": {
-            "guns": 20,
             "note": "First snowmaking system installed summer 2025, grant-funded",
             "asOf": "2025",
             "sources": [
-                "https://www.technoalpin.com/en/about-us/news/skeetawk-ski-area-invests-in-its-first-snowmaking-system-with-technoalpin/",
-                "https://www.adn.com/alaska-news/mat-su/2025/12/28/no-snow-is-no-problem-at-skeetawk-in-hatcher-pass/"
+                "https://www.matsusentinel.com/no-snow-is-no-problem-at-skeetawk-in-hatcher-pass/"
             ]
         },
         "ski-big-bear-at-masthope": {
@@ -3221,10 +3218,8 @@
         "ski-santa-fe": {
             "coveragePct": 55,
             "coverageOf": "terrain",
-            "note": "Usually runs 15 to 20 snow guns at a time",
             "sources": [
-                "https://skinewmexico.com/resorts/ski-santa-fe/",
-                "https://www.yahoo.com/news/ski-santa-fe-managing-low-050000171.html"
+                "https://skinewmexico.com/resorts/winter/ski-santa-fe"
             ]
         },
         "ski-sundown": {
@@ -3512,12 +3507,10 @@
             "coverageOf": "terrain",
             "acres": 645,
             "guns": 583,
-            "water": "Four wells",
             "note": "Added 34 guns for the 2025 World Cup Finals",
             "sources": [
                 "https://www.sunvalley.com/Blog/Article/Terrain",
-                "https://www.inlander.com/special-guides/the-science-of-snow-2266091",
-                "https://sunvalley.com/about"
+                "https://www.sunvalley.com/about"
             ]
         },
         "sunburst": {
@@ -3734,7 +3727,7 @@
             "asOf": "2026",
             "sources": [
                 "https://www.haveagood-holiday.com/en/articles/tsugaike-mountain-resort-winter-2026-27-opening",
-                "https://www.yamakei-online.com/journal/detail.php?id=8221"
+                "https://prtimes.com/main/html/rd/p/000000175.000031800.html"
             ]
         },
         "turracher-hohe": {
@@ -3952,11 +3945,11 @@
             ]
         },
         "whitefish-mountain": {
-            "guns": 22,
-            "note": "Guns target lower elevations that fill in slowly early season",
+            "guns": 26,
+            "note": "22 mobile guns and 4 fixed ones beside the Chipmunk beginner run; six are new for 2026-27",
             "asOf": "2026",
             "sources": [
-                "https://nbcmontana.com/news/local/whitefish-mountain-resort-prepares-for-uncertain-winter"
+                "https://skiwhitefish.com/whats-new-for-the-2026-27-ski-season/"
             ]
         },
         "whitetail-resort": {

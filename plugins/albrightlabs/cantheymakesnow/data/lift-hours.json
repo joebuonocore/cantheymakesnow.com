@@ -674,21 +674,6 @@
    "note": "Some lifts start at 08:45 or 09:00.",
    "checked": "2026-12-28"
   },
-  "alta-sierra": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": null,
-   "source": "https://altasierra.com/",
-   "note": "From a search result of its own site: Saturdays, Sundays and holidays.",
-   "checked": "2026-12-27",
-   "days": [
-    "sat",
-    "sun"
-   ]
-  },
   "alti-aigoual": {
    "weekday": {
     "open": "09:00",
@@ -699,10 +684,11 @@
     "from": null,
     "to": "2027-03-05"
    },
-   "source": "https://www.stationaltiaigoual.com/enneigement-et-ouverture-des-pistes-de-ski",
-   "note": "Weekends and school holidays only.",
+   "source": "https://www.stationaltiaigoual.com/foire-aux-questions-hiver",
+   "note": "Wednesdays and weekends; daily in Montpellier's school holidays.",
    "checked": "2026-12-28",
    "days": [
+    "wed",
     "sat",
     "sun"
    ],
@@ -736,7 +722,7 @@
       "sun"
      ],
      "from": "2027-02-06",
-     "to": "2027-03-05",
+     "to": "2027-02-21",
      "weekday": {
       "open": "09:00",
       "close": "17:00"
@@ -779,9 +765,9 @@
     "from": "2026-12-26",
     "to": "2027-03-28"
    },
-   "source": "https://qkamura.or.jp/iwate/ski/",
-   "note": "Lift 1 hours; lifts 2 and 3 run 09:00-15:30 and 09:30-15:00.",
-   "checked": "2026-12-26"
+   "source": "https://surfsnow.jp/guide/htm/r0700s.htm",
+   "note": "From SURF&SNOW.",
+   "checked": "2026-12-28"
   },
   "ancelle": {
    "weekday": {
@@ -1056,8 +1042,8 @@
     "from": "2026-12-12",
     "to": "2027-04-04"
    },
-   "source": "https://anthonylakes.com/operating-schedule-events-calendar/",
-   "note": "Thursday to Sunday; daily Dec 19 to Jan 3 (closed Dec 25) and Mar 22 to 26, plus Jan 18 and Feb 15.",
+   "source": "https://snocountry.com/snow-report/oregon/anthony-lakes-mountain-resort/",
+   "note": "Thursday to Sunday; daily Dec 19 to Jan 3, closed Dec 25 (SnoCountry and the Baker City Herald). Other holidays may be open too.",
    "checked": "2026-12-28",
    "days": [
     "thu",
@@ -1069,18 +1055,6 @@
     [
      "2026-12-19",
      "2027-01-03"
-    ],
-    [
-     "2027-01-18",
-     "2027-01-18"
-    ],
-    [
-     "2027-02-15",
-     "2027-02-15"
-    ],
-    [
-     "2027-03-22",
-     "2027-03-26"
     ]
    ]
   },
@@ -6346,7 +6320,7 @@
    "weekend": null,
    "season": {
     "from": "2026-12-19",
-    "to": "2027-03-31"
+    "to": "2027-03-28"
    },
    "source": "https://www.alpes-isere.com/sit/domaine-alpin-du-col-de-marcieu-78477/",
    "note": "From the Isère tourism site (Oct 9). The downhill runs weren't open yet on Dec 28.",
@@ -6372,7 +6346,7 @@
       "sun"
      ],
      "from": "2027-03-08",
-     "to": "2027-03-31",
+     "to": "2027-03-28",
      "weekday": {
       "open": "10:00",
       "close": "16:30"
@@ -8014,23 +7988,9 @@
     "close": "17:00"
    },
    "season": null,
-   "source": "https://echomtn.com/hours",
-   "note": "2026-27 regular hours. Night skiing Wednesday to Saturday, 4:30 to 9 PM, usually starts in mid-January; no date yet.",
-   "checked": "2026-12-28",
-   "byDay": {
-    "mon": {
-     "open": "10:00",
-     "close": "16:00"
-    },
-    "tue": {
-     "open": "10:00",
-     "close": "16:00"
-    },
-    "sun": {
-     "open": "09:00",
-     "close": "16:00"
-    }
-   }
+   "source": "https://snocountry.com/snow-report/colorado/echo-mountain/",
+   "note": "As listed by SnoCountry on Dec 28. Night skiing, Wednesday to Saturday from 4:30 to 9 PM, is on OnTheSnow; no start date found.",
+   "checked": "2026-12-28"
   },
   "echo-valley-washington": {
    "weekday": {
@@ -8239,53 +8199,17 @@
     "close": "21:00"
    },
    "weekend": {
-    "open": "09:00",
+    "open": "10:00",
     "close": "21:00"
    },
    "season": null,
-   "source": "https://www.threeriversparks.org/page/elm-creek-winter-recreation-area-hours-and-rates",
-   "note": "Winter break and holiday hours as dated on the page. Bunny Hill and half of the North Hill were open on Dec 26. Beginner hill with surface lifts.",
+   "source": "https://www.onthesnow.com/minnesota/elm-creek/skireport",
+   "note": "Usual hours from OnTheSnow; Dec 28 to Jan 3 from SnoCountry. Beginner hill.",
    "checked": "2026-12-28",
    "periods": [
     {
-     "from": "2026-12-26",
-     "to": "2026-12-30",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2026-12-31",
-     "to": "2026-12-31",
-     "weekday": {
-      "open": "09:00",
-      "close": "22:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-01-01",
+     "from": "2026-12-28",
      "to": "2027-01-03",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-01-18",
-     "to": "2027-01-18",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-02-15",
-     "to": "2027-02-16",
      "weekday": {
       "open": "09:00",
       "close": "21:00"
@@ -11091,8 +11015,8 @@
     "from": "2026-12-19",
     "to": "2027-03-07"
    },
-   "source": "https://qkamura.or.jp/haguro/ski/",
-   "note": "Holidays and Dec 28 to Jan 4 start at 8:30. Closed Mondays, except Dec 28, Jan 4 and Jan 11, and on Jan 5. The Dec 19 opening was postponed, no new date.",
+   "source": "https://www.zaikei.co.jp/releases/3764995/",
+   "note": "Holidays and Dec 28 to Jan 4 start at 8:30. Closed Mondays, except Dec 28, Jan 4 and Jan 11, and on Jan 5. Dec 19 was the planned opening, but it was still not open on Dec 28 (SURF&SNOW).",
    "checked": "2026-12-28",
    "days": [
     "tue",
@@ -12938,126 +12862,6 @@
     }
    ]
   },
-  "holiday-mountain": {
-   "weekday": {
-    "open": "15:00",
-    "close": "20:00"
-   },
-   "weekend": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "season": null,
-   "source": "https://skiholidaymtn.com/hours-of-operation/",
-   "note": "Closed Mondays except Dec 28 (if open), Jan 18 and Feb 15. Not open yet as of this check.",
-   "checked": "2026-12-28",
-   "days": [
-    "tue",
-    "wed",
-    "thu",
-    "fri",
-    "sat",
-    "sun"
-   ],
-   "byDay": {
-    "fri": {
-     "open": "15:00",
-     "close": "21:00"
-    },
-    "sat": {
-     "open": "09:00",
-     "close": "20:00"
-    }
-   },
-   "also": [
-    [
-     "2026-12-28",
-     "2026-12-28"
-    ],
-    [
-     "2027-01-18",
-     "2027-01-18"
-    ],
-    [
-     "2027-02-15",
-     "2027-02-15"
-    ]
-   ],
-   "periods": [
-    {
-     "from": "2026-12-28",
-     "to": "2026-12-30",
-     "weekday": {
-      "open": "09:00",
-      "close": "20:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2026-12-31",
-     "to": "2026-12-31",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-01-01",
-     "to": "2027-01-01",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-01-17",
-     "to": "2027-01-17",
-     "weekday": {
-      "open": "09:00",
-      "close": "20:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-01-18",
-     "to": "2027-01-18",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-02-15",
-     "to": "2027-02-15",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-02-16",
-     "to": "2027-02-18",
-     "weekday": {
-      "open": "09:00",
-      "close": "20:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-02-19",
-     "to": "2027-02-19",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    }
-   ]
-  },
   "holiday-valley": {
    "weekday": {
     "open": "09:00",
@@ -13386,8 +13190,8 @@
    },
    "weekend": null,
    "season": null,
-   "source": "https://www.hunthollow.com/hours",
-   "note": "Private club: open to the public Wednesday to Friday. Saturdays and Sundays are for members only. From the day-by-day calendar on its hours page.",
+   "source": "https://snocountry.com/snow-report/new-york/hunt-hollow-ski-club/",
+   "note": "Private club: open to the public Wednesday to Friday. Saturdays and Sundays are for members. Plans to open Jan 2.",
    "checked": "2026-12-28",
    "days": [
     "wed",
@@ -13396,79 +13200,10 @@
    ],
    "access": "Private club: open to the public Wednesday to Friday, from Jan 6",
    "members": true,
-   "also": [
-    [
-     "2027-01-18",
-     "2027-01-18"
-    ],
-    [
-     "2027-02-15",
-     "2027-02-16"
-    ]
-   ],
    "except": [
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01",
-    "2027-03-17",
-    "2027-03-24",
-    "2027-03-25"
-   ],
-   "periods": [
-    {
-     "from": "2027-01-18",
-     "to": "2027-01-18",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-02-15",
-     "to": "2027-02-16",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-03-03",
-     "to": "2027-03-03",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-03-10",
-     "to": "2027-03-10",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-03-18",
-     "to": "2027-03-18",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-03-26",
-     "to": "2027-03-26",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null
-    }
+    "2027-01-01"
    ]
   },
   "hunter-mountain": {
@@ -13645,8 +13380,8 @@
     "close": "21:00"
    },
    "season": null,
-   "source": "https://www.threeriversparks.org/page/hyland-hills-ski-area-hours-rates",
-   "note": "Dec 31 closes at 6 PM.",
+   "source": "https://snocountry.com/snow-report/minnesota/hyland-hills-ski-area/",
+   "note": "Dec 31 closes at 6 PM. The 9:30 weekday start is from a local guide, West and Main.",
    "checked": "2026-12-28",
    "periods": [
     {
@@ -13670,24 +13405,6 @@
     {
      "from": "2027-01-01",
      "to": "2027-01-01",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-01-18",
-     "to": "2027-01-18",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-02-15",
-     "to": "2027-02-15",
      "weekday": {
       "open": "09:00",
       "close": "21:00"
@@ -14513,16 +14230,15 @@
     "from": "2026-12-27",
     "to": "2027-03-28"
    },
-   "source": "https://qkamura.or.jp/daisen/ski/",
-   "note": "Last ride 16:20. On weekdays the lift stops 11:30 to 12:30, except Dec 28 to Jan 3.",
-   "checked": "2026-12-27",
+   "source": "https://prtimes.com/main/html/rd/p/000000849.000085653.html",
+   "note": "Last ride 16:30. On weekdays the lift stops 11:30 to 12:30, except Dec 28 to 31 (Weathernews).",
+   "checked": "2026-12-28",
    "except": [
     "2027-01-05",
     "2027-01-06",
     "2027-01-12",
     "2027-01-19",
     "2027-01-20",
-    "2027-01-26",
     "2027-01-27",
     "2027-02-04",
     "2027-02-09",
@@ -16057,10 +15773,7 @@
     "close": "16:00"
    },
    "weekend": null,
-   "season": {
-    "from": "2027-01-02",
-    "to": null
-   },
+   "season": null,
    "source": "https://www.koenigsberg-hollenstein.at/",
    "note": "Daily when there is enough snow.",
    "checked": "2026-12-28"
@@ -20898,27 +20611,6 @@
     ]
    ]
   },
-  "meany-lodge": {
-   "weekday": null,
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-07"
-   },
-   "source": "https://www.mountaineers.org/locations-lodges/meany-lodge",
-   "note": "Winter weekends, and the holiday week Dec 27 to Jan 1. Day visitors register ahead and ride in by snowcat from 8:10 AM; no lift times posted.",
-   "checked": "2026-12-28",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "also": [
-    [
-     "2026-12-27",
-     "2027-01-01"
-    ]
-   ]
-  },
   "megahira": {
    "weekday": {
     "open": "08:30",
@@ -22230,24 +21922,12 @@
    },
    "weekend": null,
    "season": {
-    "from": "2026-12-18",
+    "from": null,
     "to": "2027-03-14"
    },
    "source": "https://www.funiviemolveno.it/orari-e-prezzi-inverno-2026-2027/",
-   "note": "The chairlift runs 08:45 to 16:00. On Wednesdays the lifts stay open until 20:00, for sledging: the sledge run is not lit.",
-   "checked": "2026-12-28",
-   "byDay": {
-    "wed": {
-     "open": "08:30",
-     "close": "20:00"
-    }
-   },
-   "also": [
-    [
-     "2026-12-05",
-     "2026-12-08"
-    ]
-   ]
+   "note": "The chairlift runs 08:45 to 16:00. On Wednesdays the lifts stay open until 20:00 for sledging only.",
+   "checked": "2026-12-28"
   },
   "mombetsu-oyama": {
    "weekday": {
@@ -22865,132 +22545,6 @@
       "open": "08:30",
       "close": "22:00"
      }
-    }
-   ]
-  },
-  "mont-kanasuta": {
-   "weekday": {
-    "open": "10:00",
-    "close": "21:00"
-   },
-   "weekend": {
-    "open": "09:00",
-    "close": "21:00"
-   },
-   "season": null,
-   "source": "https://kanasuta.com/calendrier/",
-   "note": "From the calendar picture. Last day Apr 11.",
-   "checked": "2026-12-27",
-   "days": [
-    "fri",
-    "sat",
-    "sun"
-   ],
-   "byDay": {
-    "sun": {
-     "open": "09:00",
-     "close": "16:00"
-    },
-    "mon": {
-     "open": "10:00",
-     "close": "16:00"
-    }
-   },
-   "also": [
-    [
-     "2026-12-26",
-     "2026-12-31"
-    ],
-    [
-     "2027-01-04",
-     "2027-01-04"
-    ],
-    [
-     "2027-02-15",
-     "2027-02-15"
-    ],
-    [
-     "2027-02-22",
-     "2027-02-22"
-    ],
-    [
-     "2027-03-01",
-     "2027-03-05"
-    ],
-    [
-     "2027-03-08",
-     "2027-03-08"
-    ],
-    [
-     "2027-03-15",
-     "2027-03-15"
-    ],
-    [
-     "2027-03-22",
-     "2027-03-22"
-    ]
-   ],
-   "except": [
-    "2027-01-01",
-    "2027-03-28"
-   ],
-   "periods": [
-    {
-     "from": "2026-12-26",
-     "to": "2026-12-31",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-03-01",
-     "to": "2027-03-04",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-03-05",
-     "to": "2027-03-05",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "days": [
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2027-03-19",
-     "to": "2027-03-28",
-     "weekday": {
-      "open": "10:00",
-      "close": "16:00"
-     },
-     "weekend": {
-      "open": "09:00",
-      "close": "16:00"
-     }
-    },
-    {
-     "days": [
-      "sat",
-      "sun"
-     ],
-     "from": "2027-04-01",
-     "to": "2027-04-11",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null
     }
    ]
   },
@@ -24772,30 +24326,9 @@
    },
    "weekend": null,
    "season": null,
-   "source": "https://www.mthigh.com/site/mountain/mountain-info/hours",
-   "note": "West resort. From Jan 12 it closes at 4 PM on Tuesdays and Wednesdays; its calendar was read through Mar 20.",
-   "checked": "2026-12-28",
-   "byDay": {
-    "tue": {
-     "open": "09:00",
-     "close": "16:00"
-    },
-    "wed": {
-     "open": "09:00",
-     "close": "16:00"
-    }
-   },
-   "periods": [
-    {
-     "from": "2026-12-28",
-     "to": "2027-01-11",
-     "weekday": {
-      "open": "09:00",
-      "close": "22:00"
-     },
-     "weekend": null
-    }
-   ]
+   "source": "https://snocountry.com/snow-report/california/mountain-high-resort/",
+   "note": "As listed by SnoCountry on Dec 28. Ski California says evenings run Wednesday to Sunday in peak season, so some midweek days may close earlier.",
+   "checked": "2026-12-28"
   },
   "moya-hills": {
    "weekday": {
@@ -28017,7 +27550,7 @@
    "weekend": null,
    "season": null,
    "source": "https://www.skicentral.com/peeknpeak-skireport.html",
-   "note": "From SkiCentral, Dec 27: Monday to Thursday 9:30 to 9, Saturday 8:30 to 10, Sunday 8:30 to 9; Friday is not listed. Opening day Dec 28 from noon (local news). Holidays from 8:30, on the resort's rates page: to Jan 2, Jan 16 to 18, Feb 13 to 15.",
+   "note": "From SkiCentral, Dec 27: Monday to Thursday 9:30 to 9, Saturday 8:30 to 10, Sunday 8:30 to 9; Friday is not listed. Holidays from 8:30, on the resort's rates page: to Jan 2, Jan 16 to 18, Feb 13 to 15.",
    "checked": "2026-12-28",
    "byDay": {
     "mon": {
@@ -35057,8 +34590,9 @@
     "from": "2026-12-04",
     "to": "2027-04-11"
    },
-   "source": "https://snowyrangeski.com/hours-and-directions/",
-   "note": "Open 7 days a week"
+   "source": "https://snocountry.com/snow-report/wyoming/snowy-range-ski-area/",
+   "note": "Open 7 days a week.",
+   "checked": "2026-12-28"
   },
   "soda-springs": {
    "weekday": {
@@ -36001,63 +35535,6 @@
      "weekday": {
       "open": "08:30",
       "close": "15:30"
-     },
-     "weekend": null
-    }
-   ]
-  },
-  "spring-mountain": {
-   "weekday": {
-    "open": "10:00",
-    "close": "21:00"
-   },
-   "weekend": {
-    "open": "09:00",
-    "close": "21:00"
-   },
-   "season": null,
-   "source": "https://springmountainadventures.com/rates-hours/hours/",
-   "note": "Lifts start at 9 AM on Saturdays and holidays (Dec 26 to Jan 2, Jan 18, Feb 15). Closing times are when the doors close. Not open yet.",
-   "checked": "2026-12-28",
-   "byDay": {
-    "tue": {
-     "open": "16:00",
-     "close": "21:00"
-    },
-    "wed": {
-     "open": "16:00",
-     "close": "21:00"
-    },
-    "sun": {
-     "open": "09:00",
-     "close": "20:00"
-    }
-   },
-   "periods": [
-    {
-     "from": "2026-12-28",
-     "to": "2027-01-02",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-01-18",
-     "to": "2027-01-18",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-02-15",
-     "to": "2027-02-15",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
      },
      "weekend": null
     }
@@ -38974,50 +38451,15 @@
     "close": "21:00"
    },
    "season": null,
-   "source": "https://tyrolbasin.com/hours-contact/",
-   "note": "Regular season Jan 4-Feb 28; Sun 9-5pm; other periods differ",
-   "checked": "2026-12-27",
+   "source": "https://www.onthesnow.com/wisconsin/tyrol-basin/skireport",
+   "note": "Usual hours from OnTheSnow. On Dec 28 SnoCountry listed a 9 AM start on weekdays too.",
+   "checked": "2026-12-28",
    "byDay": {
     "sun": {
      "open": "09:00",
      "close": "17:00"
     }
-   },
-   "periods": [
-    {
-     "byDay": {
-      "sun": {
-       "open": "09:00",
-       "close": "17:00"
-      }
-     },
-     "from": "2026-12-27",
-     "to": "2027-01-03",
-     "weekday": {
-      "open": "09:00",
-      "close": "21:00"
-     },
-     "weekend": null
-    },
-    {
-     "days": [
-      "tue",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2027-03-01",
-     "to": "2027-04-30",
-     "weekday": {
-      "open": "16:00",
-      "close": "21:00"
-     },
-     "weekend": {
-      "open": "09:00",
-      "close": "17:00"
-     }
-    }
-   ]
+   }
   },
   "unazuki-snow-park": {
    "weekday": {

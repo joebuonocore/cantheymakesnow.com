@@ -24,7 +24,7 @@ for b in sys.argv[1:]:
             # Open every day, with no times: nothing to show.
             if k=='hours' and not any(e.get(x) for x in ('weekday','weekend','byDay')) and not any(p.get(x) for p in e.get('periods') or [] for x in ('weekday','weekend','byDay','days')) and len(e.get('days') or [])in(0,7): continue
             if e['slug'] in slugs: out[k].append(e)
-for b in ('resource','resource2','resource3'): # new sources for facts from sites that bar AI crawlers
+for b in ('resource','resource2','resource3','review1'): # new sources for facts from sites that bar AI crawlers
     if os.path.exists(S+f'out/{b}/proposed.json'):
         p=json.load(open(S+f'out/{b}/proposed.json'))
         for k in ('hours','night','seasons'):

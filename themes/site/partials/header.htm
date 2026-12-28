@@ -3,7 +3,7 @@ description = "Home page hero: the site's name as the heading, its live answer, 
 <div class="hero-brand">
     <h1 class="hero-brand__name">Can they make snow?</h1>
     {# One answer per country-switch choice (data-scope): North America, US only, Canada only, Japan. #}
-    <div data-swap="hero">
+    <div data-swap="hero" data-swap-hold>
     {% for scope in Locations.scopes() %}
         {% set scopeBoard = Locations.snowmakingBoard(scope.codes) %}
         {% set makingNow = scopeBoard.rows|filter(r => r.tier in ['ideal', 'great', 'marginal'])|length %}

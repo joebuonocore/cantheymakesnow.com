@@ -55,6 +55,16 @@ class Europe
     /** Two Juras: the French department keeps the plain address, the Swiss canton says it's one. */
     const SLUGS = ['CH-JU' => 'canton-of-jura'];
 
+    /** The best-known resorts, first to last: a head start among the "popular" ones until visitors' own lookups decide (Resort::scopePopular). */
+    const WELL_KNOWN = [
+        'chamonix-brevent-flegere', 'zermatt', 'kitzbuhel', 'val-thorens', 'verbier', 'cortina-dampezzo', 'st-anton', 'courchevel', 'val-disere',
+        'davos-klosters-parsenn', 'alta-badia', 'ischgl', 'alpe-dhuez', 'livigno', 'st-moritz-corviglia', 'saalbach-hinterglemm', 'meribel',
+        'val-gardena', 'grindelwald-wengen', 'solden', 'tignes', 'madonna-di-campiglio', 'laax', 'lech-zurs', 'avoriaz', 'breuil-cervinia',
+        'engelberg-titlis', 'mayrhofen', 'la-plagne', 'kronplatz', 'saas-fee', 'schladming-planai-hochwurzen', 'les-arcs', 'sestriere', 'andermatt',
+        'stubaier-gletscher', 'megeve', 'bormio', 'crans-montana', 'obergurgl-hochgurgl', 'morzine', 'courmayeur', 'arosa', 'kitzsteinhorn-kaprun',
+        'flaine', 'alpe-di-siusi', 'lenzerheide', 'hintertuxer-gletscher', 'la-clusaz',
+    ];
+
     /** Region pages (Resort::REGIONS): the hub, the countries and their parts. */
     const REGIONS = [
         'alps' => ['name' => 'The Alps', 'label' => 'Alpine', 'where' => 'the Alps', 'cc' => 'eu',

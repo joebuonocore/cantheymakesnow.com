@@ -3704,19 +3704,10 @@
      "close": "21:00"
     }
    ],
-   "extra": [
-    {
-     "from": "2026-12-31",
-     "to": "2026-12-31",
-     "days": [
-      "thu"
-     ],
-     "close": "22:00"
-    }
-   ],
+   "extra": [],
    "season": null,
-   "source": "https://www.threeriversparks.org/page/elm-creek-winter-recreation-area-hours-and-rates",
-   "note": "Nightly to 9 PM, to 10 PM on New Year's Eve.",
+   "source": "https://www.onthesnow.com/minnesota/elm-creek/skireport",
+   "note": "Nightly to 9 PM.",
    "checked": "2026-12-28"
   },
   "faschina": {
@@ -5783,57 +5774,6 @@
    "note": "16:00 to 20:30 until the end of February; Dec 31 stops at 16:00. The page does not name the year or its first night.",
    "checked": "2026-12-28"
   },
-  "holiday-mountain": {
-   "schedule": [
-    {
-     "days": [
-      "tue",
-      "wed",
-      "thu"
-     ],
-     "close": "20:00"
-    },
-    {
-     "days": [
-      "fri"
-     ],
-     "close": "21:00"
-    },
-    {
-     "days": [
-      "sat"
-     ],
-     "close": "20:00"
-    }
-   ],
-   "extra": [
-    {
-     "from": "2026-12-28",
-     "to": "2026-12-30",
-     "days": [
-      "mon",
-      "tue",
-      "wed"
-     ],
-     "close": "20:00"
-    },
-    {
-     "from": "2027-01-17",
-     "to": "2027-01-17",
-     "days": [
-      "sun"
-     ],
-     "close": "20:00"
-    }
-   ],
-   "except": [
-    "2026-12-31"
-   ],
-   "season": null,
-   "source": "https://skiholidaymtn.com/hours-of-operation/",
-   "note": "Taken from the evening lift hours. Not open yet.",
-   "checked": "2026-12-28"
-  },
   "holiday-valley": {
    "schedule": [
     {
@@ -6015,9 +5955,9 @@
     "2026-12-31"
    ],
    "season": null,
-   "source": "https://www.threeriversparks.org/page/hyland-hills-ski-area-hours-rates",
-   "note": "From a search result. Nights Under the Lights tickets weeknights 7pm, weekends 6pm. Dec 31 closes 6pm; Dec 25 closed.",
-   "checked": "2026-12-27"
+   "source": "https://snocountry.com/snow-report/minnesota/hyland-hills-ski-area/",
+   "note": "Night tickets start at 7 PM on weekdays and 6 PM on weekends (a local guide by Eric Frank). Dec 31 closes at 6 PM.",
+   "checked": "2026-12-28"
   },
   "iizuna-resort": {
    "schedule": [
@@ -6767,28 +6707,6 @@
    "extra": [
     {
      "from": "2026-12-26",
-     "to": "2026-12-30",
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "close": "20:30"
-    },
-    {
-     "from": "2026-12-31",
-     "to": "2026-12-31",
-     "days": [
-      "thu"
-     ],
-     "close": "20:00"
-    },
-    {
-     "from": "2027-01-01",
      "to": "2027-01-01",
      "days": [
       "mon",
@@ -6804,10 +6722,10 @@
    ],
    "season": {
     "from": "2026-12-26",
-    "to": "2027-03-12"
+    "to": null
    },
-   "source": "https://www.skikimberley.com/",
-   "note": "5:30 to 8:30 PM on the Quad. Every night Dec 26 to Jan 1 (https://skikimberley.com/tickets/); New Year's Eve ends early, at 8 PM, for the torchlight parade.",
+   "source": "https://mtnhacks.com/mh-article/kimberley-family-ski-resort-guide/",
+   "note": "5:30 to 8:30 PM, into early March. Every night Dec 26 to Jan 1 (Kimberley Bulletin and Hey Kimberley). New Year's Eve has a torchlight parade and fireworks, so skiing may stop earlier.",
    "checked": "2026-12-28"
   },
   "king-pine": {
@@ -10293,7 +10211,6 @@
    "schedule": [
     {
      "days": [
-      "mon",
       "thu",
       "fri",
       "sat",
@@ -10302,25 +10219,10 @@
      "close": "22:00"
     }
    ],
-   "extra": [
-    {
-     "from": "2026-12-28",
-     "to": "2027-01-11",
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "close": "22:00"
-    }
-   ],
+   "extra": [],
    "season": null,
-   "source": "https://www.mthigh.com/site/mountain/mountain-info/hours",
-   "note": "West resort. No night skiing on Tuesdays and Wednesdays from Jan 12.",
+   "source": "https://skicalifornia.org/resorts/mountain-high-resort",
+   "note": "Ski California says Wednesday to Sunday in peak season; on Dec 28 SnoCountry listed 10 PM every day. Check Monday to Wednesday before going.",
    "checked": "2026-12-28"
   },
   "moya-hills": {
@@ -13972,10 +13874,10 @@
    "extra": [],
    "season": {
     "from": "2026-12-26",
-    "to": "2027-03-13"
+    "to": "2027-03-20"
    },
-   "source": "https://www.dolomitisuperski.com/it/esperienze/eventi/Civetta/2026/Sci-notturno",
-   "note": "Foppe and Cristelin runs at Pecol, Val di Zoldo, 19:30 to 23:00, own ticket or multi-day pass. The last night differs: Mar 13 on the Dolomiti Superski site (used here), Mar 14 and Mar 20 on two pages of the resort's own site. No page names a night off.",
+   "source": "https://www.skicivetta.com/en/ski-civetta/night-skiing",
+   "note": "Foppe and Cristelin runs at Pecol, Val di Zoldo, 19:30 to 23:00, own ticket or multi-day pass. Its Italian page says Mar 14.",
    "checked": "2026-12-28"
   },
   "ski-juwel-alpbachtal-wildschonau": {
@@ -14686,31 +14588,6 @@
    "source": "https://www.spluegen.ch/bergbahnen/tickets/",
    "note": "New Year's Eve, 19:00 to 22:00. More evenings to follow, says its bulletin.",
    "checked": "2026-12-28"
-  },
-  "spring-mountain": {
-   "schedule": [
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat"
-     ],
-     "close": "21:00"
-    },
-    {
-     "days": [
-      "sun"
-     ],
-     "close": "20:00"
-    }
-   ],
-   "extra": [],
-   "season": null,
-   "source": "https://springmountainadventures.com/rates-hours/hours/",
-   "note": "Door closing times; not open for skiing yet"
   },
   "spring-valley-sendai-izumi": {
    "schedule": [
@@ -16047,24 +15924,11 @@
      "close": "21:00"
     }
    ],
-   "extra": [
-    {
-     "from": "2027-03-01",
-     "to": "2027-04-30",
-     "days": [
-      "tue",
-      "fri"
-     ],
-     "close": "21:00"
-    }
-   ],
-   "season": {
-    "from": "2026-12-27",
-    "to": "2027-02-28"
-   },
-   "source": "https://tyrolbasin.com/hours-contact/",
-   "note": "Monday to Saturday to Feb 28, then Tuesday and Friday. Sundays close at 5 PM.",
-   "checked": "2026-12-27"
+   "extra": [],
+   "season": null,
+   "source": "https://www.onthesnow.com/wisconsin/tyrol-basin/skireport",
+   "note": "Monday to Saturday. OnTheSnow lists Friday to 11 PM, SnoCountry to 9 PM. Sundays close at 5 PM.",
+   "checked": "2026-12-28"
   },
   "unterbach": {
    "schedule": [],
@@ -17610,7 +17474,7 @@
    "checked": "2026-12-28"
   },
   "gerlitzen-alpe": {
-   "source": "https://www.gerlitzen.com/api/media/file/Gerlitzen_Skimap_2026_winter_655x435_DE_final_web.pdf",
+   "source": "https://sportfits.at/magazin/hoehenmeter/skigebiet/gerlitzen",
    "checked": "2026-12-28"
   },
   "hinterstoder": {

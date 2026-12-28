@@ -4,6 +4,7 @@ use Model;
 use Carbon\Carbon;
 use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Europe;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Scopes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts;
 
@@ -270,8 +271,23 @@ class Resort extends Model
                     'nav' => !in_array($country, ['US', 'CA'], true) && empty($region['parent'])];
             }
         }
-        $last = array_column($regions, 'slug', 'cc');
-        return array_map(fn ($r) => $r + ['last' => $last[$r['cc']] === $r['slug']], $regions);
+        // The last link each choice of the country switch shows (custom.css's data-cc rules): no dot after it.
+        $last = [];
+        foreach (array_keys(Scopes::ALL) as $key) {
+            $shows = $key === 'both' ? ['us', 'ca'] : ($key === 'anz' ? ['au', 'nz'] : ($key === 'eu' ? ['eu', 'at', 'ch', 'fr', 'it'] : (in_array($key, ['at', 'ch', 'fr', 'it'], true) ? ['eu', $key] : [$key])));
+            $shown = array_filter($regions, fn ($r) => in_array($r['cc'], $shows, true) || ($key === 'both' && $r['nav']));
+            if ($shown) {
+                $last[end($shown)['slug']][] = $key;
+            }
+        }
+        return array_map(fn ($r) => $r + ['last' => implode(' ', $last[$r['slug']] ?? [])], $regions);
+    }
+
+    /** Most looked up first; Europe's best-known ones get a head start worth a few hundred lookups, since they're new here. */
+    public function scopePopular($query)
+    {
+        $cases = implode(' ', array_map(fn ($i) => 'WHEN ? THEN ' . (400 - 5 * $i), array_keys(Europe::WELL_KNOWN)));
+        return $query->orderByRaw("lookups + CASE slug {$cases} ELSE 0 END DESC", Europe::WELL_KNOWN)->orderBy('name');
     }
 
     /** Resorts the 15-minute refresh pass watches (isPriority), by these rules. */

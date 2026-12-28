@@ -1,0 +1,1161 @@
+{
+ "facts": [
+  {
+   "file": "getting-there",
+   "part": "resorts",
+   "slug": "amihari-onsen",
+   "action": "update",
+   "entry": {
+    "from": "Morioka",
+    "rail": null,
+    "last": {
+     "mode": "free shuttle bus, hotel guests only, booked ahead",
+     "minutes": 50
+    },
+    "total": null,
+    "source": "https://ekitan.com/local-info/lodging/spot/spid-1e4e8d1532eba69eda3c8349ce04bfe5"
+   },
+   "why": "Timetable site Ekitan: a free shuttle from Morioka Station, 50 minutes (the entry had 60), only for hotel guests who book by the day before. Bus Tabi says the public bus ended in 2019, so day visitors have no bus all the way."
+  },
+  {
+   "file": "getting-there",
+   "part": "resorts",
+   "slug": "hagurosan",
+   "action": "update",
+   "entry": {
+    "from": "Tsuruoka",
+    "rail": null,
+    "last": {
+     "mode": "local bus",
+     "minutes": 50
+    },
+    "total": null,
+    "source": "https://iko-yo.net/facilities/23461"
+   },
+   "why": "Iko-yo gives the same 50 minute local bus and names where it starts, Tsuruoka Station, so \"from\" is filled in. Weathernews says the same."
+  },
+  {
+   "file": "histories",
+   "part": "resorts",
+   "slug": "holiday-mountain",
+   "action": "update",
+   "entry": {
+    "text": "The Town of Thompson opened Holiday Mountain in December 1957 and ran it for more than four decades, then sold it in 2000 to the Passante family, owners of the Villa Roma Resort. A flood in 2005 badly damaged the trails and lodge, which were rebuilt. Mike Taylor and his family bought the hill in 2023 and have since added two chairlifts, new snowmaking and a learning center.",
+    "source": "https://thompsonny.gov/parks-and-recreation/exploring-holiday-mountain/"
+   },
+   "why": "The Town of Thompson's own history (Nov 30, 2026) gives more: the town opened and ran it, sold it in 2000, and the Taylors bought it in 2023."
+  },
+  {
+   "file": "histories",
+   "part": "resorts",
+   "slug": "memuro",
+   "action": "update",
+   "entry": {
+    "text": "The town opened the Memuro ski hill in 1971, a year after its first lift was built. From 2002 a town-owned company ran it with the rest of the Shin-Arashiyama Sky Park. The park closed in October 2023, after the town council turned down more money for that company. The ski hill reopened in January 2025.",
+    "source": "https://ja.wikipedia.org/wiki/%E3%82%81%E3%82%80%E3%82%8D%E6%96%B0%E5%B5%90%E5%B1%B1%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%91%E3%83%BC%E3%82%AF"
+   },
+   "why": "Rewritten from Japanese Wikipedia (first lift 1970, ski hill 1971, company 2002, closed Oct 10, 2023). It doesn't mention the bankruptcy, so that is gone. The last sentence is from the town's page, https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2024-1204-1126-115.html (reopened Jan 11, 2025)."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "alta-sierra",
+   "action": "drop",
+   "why": "Not open yet this winter and nothing dated 2026-27 found: local news, SnoCal (re-checked Dec 13), SkiCentral, OnTheSnow. The 9 to 4 weekend hours in the news are from February 2026."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "amihari-onsen",
+   "action": "update",
+   "entry": {
+    "weekday": {
+     "open": "08:30",
+     "close": "16:00"
+    },
+    "weekend": null,
+    "season": {
+     "from": "2026-12-26",
+     "to": "2027-03-28"
+    },
+    "source": "https://surfsnow.jp/guide/htm/r0700s.htm",
+    "note": "From SURF&SNOW.",
+    "checked": "2026-12-28"
+   },
+   "why": "SURF&SNOW has the same hours and dates. The separate hours of lifts 2 and 3 were not found elsewhere, so that note is gone."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "anthony-lakes",
+   "action": "update",
+   "entry": {
+    "weekday": {
+     "open": "09:00",
+     "close": "16:00"
+    },
+    "weekend": null,
+    "season": {
+     "from": "2026-12-12",
+     "to": "2027-04-04"
+    },
+    "source": "https://snocountry.com/snow-report/oregon/anthony-lakes-mountain-resort/",
+    "note": "Thursday to Sunday; daily Dec 19 to Jan 3, closed Dec 25 (SnoCountry and the Baker City Herald). Other holidays may be open too.",
+    "checked": "2026-12-28",
+    "days": [
+     "thu",
+     "fri",
+     "sat",
+     "sun"
+    ],
+    "also": [
+     [
+      "2026-12-19",
+      "2027-01-03"
+     ]
+    ]
+   },
+   "why": "SnoCountry has the same days and times, and daily Dec 19 to Jan 3. No open source gives the later extra days (Jan 18, Feb 15, Mar 22 to 26), so they are gone. Apr 4 is OnTheSnow's projected closing day."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "echo-mountain",
+   "action": "update",
+   "entry": {
+    "weekday": {
+     "open": "10:00",
+     "close": "17:00"
+    },
+    "weekend": {
+     "open": "09:00",
+     "close": "17:00"
+    },
+    "season": null,
+    "source": "https://snocountry.com/snow-report/colorado/echo-mountain/",
+    "note": "As listed by SnoCountry on Dec 28. Night skiing, Wednesday to Saturday from 4:30 to 9 PM, is on OnTheSnow; no start date found.",
+    "checked": "2026-12-28"
+   },
+   "why": "CHECK BY HAND. SnoCountry (Dec 28) and OnTheSnow both list closing at 5 PM on Monday, Tuesday and Sunday; the entry had 4 PM. The mid-January start of night skiing was not found."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "elm-creek-park-reserve",
+   "action": "update",
+   "entry": {
+    "weekday": {
+     "open": "15:00",
+     "close": "21:00"
+    },
+    "weekend": {
+     "open": "10:00",
+     "close": "21:00"
+    },
+    "season": null,
+    "source": "https://www.onthesnow.com/minnesota/elm-creek/skireport",
+    "note": "Usual hours from OnTheSnow; Dec 28 to Jan 3 from SnoCountry. Beginner hill.",
+    "checked": "2026-12-28",
+    "periods": [
+     {
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "weekday": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "weekend": null
+     }
+    ]
+   },
+   "why": "OnTheSnow has 10 AM on weekends (the entry had 9 AM). SnoCountry has 9 to 9 for Dec 28 to Jan 3, so 9 PM on Dec 31, not 10 PM. Hours for Jan 18 and Feb 15 to 16 were not found."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "hagurosan",
+   "action": "source",
+   "entry": {
+    "weekday": {
+     "open": "09:00",
+     "close": "16:00"
+    },
+    "weekend": {
+     "open": "08:30",
+     "close": "16:00"
+    },
+    "season": {
+     "from": "2026-12-19",
+     "to": "2027-03-07"
+    },
+    "source": "https://www.zaikei.co.jp/releases/3764995/",
+    "note": "Holidays and Dec 28 to Jan 4 start at 8:30. Closed Mondays, except Dec 28, Jan 4 and Jan 11, and on Jan 5. Dec 19 was the planned opening, but it was still not open on Dec 28 (SURF&SNOW).",
+    "checked": "2026-12-28",
+    "days": [
+     "tue",
+     "wed",
+     "thu",
+     "fri",
+     "sat",
+     "sun"
+    ],
+    "also": [
+     [
+      "2027-01-11",
+      "2027-01-11"
+     ]
+    ],
+    "except": [
+     "2027-01-05",
+     "2027-02-08"
+    ],
+    "periods": [
+     {
+      "from": "2026-12-28",
+      "to": "2027-01-04",
+      "weekday": {
+       "open": "08:30",
+       "close": "16:00"
+      },
+      "weekend": null
+     },
+     {
+      "from": "2027-01-11",
+      "to": "2027-01-11",
+      "weekday": {
+       "open": "08:30",
+       "close": "16:00"
+      },
+      "weekend": null
+     },
+     {
+      "from": "2027-02-11",
+      "to": "2027-02-11",
+      "weekday": {
+       "open": "08:30",
+       "close": "16:00"
+      },
+      "weekend": null
+     },
+     {
+      "from": "2027-02-23",
+      "to": "2027-02-23",
+      "weekday": {
+       "open": "08:30",
+       "close": "16:00"
+      },
+      "weekend": null
+     }
+    ]
+   },
+   "why": "The resort's own press release of Dec 14 (on Zaikei) has the same hours, closed days and dates. SURF&SNOW still shows it as not open."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "holiday-mountain",
+   "action": "drop",
+   "why": "No open source has its 2026-27 hours: SnoCountry, SkiCentral, OnTheSnow and Ski NY leave them blank. holidaymtn.com does list some, but it reads like an old address taken over by a content site, so it was not used."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "hunt-hollow-ski-club",
+   "action": "update",
+   "entry": {
+    "weekday": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "weekend": null,
+    "season": null,
+    "source": "https://snocountry.com/snow-report/new-york/hunt-hollow-ski-club/",
+    "note": "Private club: open to the public Wednesday to Friday. Saturdays and Sundays are for members. Plans to open Jan 2.",
+    "checked": "2026-12-28",
+    "days": [
+     "wed",
+     "thu",
+     "fri"
+    ],
+    "access": "Private club: open to the public Wednesday to Friday, from Jan 6",
+    "members": true,
+    "except": [
+     "2026-12-30",
+     "2026-12-31",
+     "2027-01-01"
+    ]
+   },
+   "why": "SnoCountry and OnTheSnow have the same public days and hours. The dated changes (Jan 18, Feb 15 to 16 and six days in March) came only from the club's calendar, so they are gone."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "hyland-hills",
+   "action": "update",
+   "entry": {
+    "weekday": {
+     "open": "09:30",
+     "close": "21:00"
+    },
+    "weekend": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "season": null,
+    "source": "https://snocountry.com/snow-report/minnesota/hyland-hills-ski-area/",
+    "note": "Dec 31 closes at 6 PM. The 9:30 weekday start is from a local guide, West and Main.",
+    "checked": "2026-12-28",
+    "periods": [
+     {
+      "from": "2026-12-26",
+      "to": "2026-12-30",
+      "weekday": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "weekend": null
+     },
+     {
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "weekday": {
+       "open": "09:00",
+       "close": "18:00"
+      },
+      "weekend": null
+     },
+     {
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "weekday": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "weekend": null
+     }
+    ]
+   },
+   "why": "SnoCountry has the same holiday hours. The 9:30 weekday start is from two local guides to this season. Hours for Jan 18 and Feb 15 were not found."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "kagamiganaru",
+   "action": "update",
+   "entry": {
+    "weekday": {
+     "open": "09:00",
+     "close": "16:30"
+    },
+    "weekend": null,
+    "season": {
+     "from": "2026-12-27",
+     "to": "2027-03-28"
+    },
+    "source": "https://prtimes.com/main/html/rd/p/000000849.000085653.html",
+    "note": "Last ride 16:30. On weekdays the lift stops 11:30 to 12:30, except Dec 28 to 31 (Weathernews).",
+    "checked": "2026-12-28",
+    "except": [
+     "2027-01-05",
+     "2027-01-06",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-20",
+     "2027-01-27",
+     "2027-02-04",
+     "2027-02-09",
+     "2027-02-10",
+     "2027-02-16",
+     "2027-02-17",
+     "2027-02-24",
+     "2027-02-25",
+     "2027-03-02",
+     "2027-03-03",
+     "2027-03-09",
+     "2027-03-10",
+     "2027-03-16",
+     "2027-03-17",
+     "2027-03-24",
+     "2027-03-25"
+    ]
+   },
+   "why": "CHECK BY HAND. The resort's press release (PR TIMES, Nov 28) lists the same closed days except Jan 26, which it leaves out, and a last ride at 16:30, not 16:20. Opening Dec 27 is from SURF&SNOW, the weekday break from Weathernews."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "meany-lodge",
+   "action": "drop",
+   "why": "Nothing for 2026-27 outside the club's own page: Wikipedia, Hut Atlas, Where Should We Ski and The Trick Book have no open days. meanylodge.org sends you to the barred site."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "mont-kanasuta",
+   "action": "drop",
+   "why": "No open source has this winter's hours, and the undated ones disagree: the ski association lists only Saturday and Sunday 9 to 4, the city tourist office says Friday and Saturday nights to 9 PM. Also tried Zone.Ski, TVA, The Weather Network and Bonjour Quebec."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "mountain-high",
+   "action": "update",
+   "entry": {
+    "weekday": {
+     "open": "09:00",
+     "close": "22:00"
+    },
+    "weekend": null,
+    "season": null,
+    "source": "https://snocountry.com/snow-report/california/mountain-high-resort/",
+    "note": "As listed by SnoCountry on Dec 28. Ski California says evenings run Wednesday to Sunday in peak season, so some midweek days may close earlier.",
+    "checked": "2026-12-28"
+   },
+   "why": "CHECK BY HAND. SnoCountry (Dec 28) lists 9 AM to 10 PM every day. The 4 PM closing on Tuesdays and Wednesdays from Jan 12 was not found in any open source, so it is gone and the note warns about midweek instead."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "snowy-range-ski-area",
+   "action": "source",
+   "entry": {
+    "weekday": {
+     "open": "09:00",
+     "close": "16:00"
+    },
+    "weekend": null,
+    "season": {
+     "from": "2026-12-04",
+     "to": "2027-04-11"
+    },
+    "source": "https://snocountry.com/snow-report/wyoming/snowy-range-ski-area/",
+    "note": "Open 7 days a week.",
+    "checked": "2026-12-28"
+   },
+   "why": "SnoCountry (Dec 28) has 9 to 4 every day. The season dates are the resort's posted ones as quoted by Laramie4Sale, https://laramie4sale.com/blog/snowy-range-ski-area-is-changing-hands-before-opening-day-the-buyers-specialty-is-making-snow, and OnTheSnow has the same."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "spring-mountain",
+   "action": "drop",
+   "why": "No open source has 2026-27 hours. SnoCountry and SkiCentral are blank and OnTheSnow has only 3 to 4 PM on three days. A business directory (Wheree) matches the entry's regular hours, but it is undated."
+  },
+  {
+   "file": "lift-hours",
+   "part": "resorts",
+   "slug": "tyrol-basin",
+   "action": "update",
+   "entry": {
+    "weekday": {
+     "open": "10:00",
+     "close": "21:00"
+    },
+    "weekend": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "season": null,
+    "source": "https://www.onthesnow.com/wisconsin/tyrol-basin/skireport",
+    "note": "Usual hours from OnTheSnow. On Dec 28 SnoCountry listed a 9 AM start on weekdays too.",
+    "checked": "2026-12-28",
+    "byDay": {
+     "sun": {
+      "open": "09:00",
+      "close": "17:00"
+     }
+    }
+   },
+   "why": "OnTheSnow has the same regular hours. The dated changes (9 AM weekdays to Jan 3, the shorter weeks from Mar 1) were not found with dates. It lists Friday to 11 PM; SnoCountry says 9 PM, which is kept."
+  },
+  {
+   "file": "night-skiing",
+   "part": "resorts",
+   "slug": "elm-creek-park-reserve",
+   "action": "update",
+   "entry": {
+    "schedule": [
+     {
+      "days": [
+       "mon",
+       "tue",
+       "wed",
+       "thu",
+       "fri",
+       "sat",
+       "sun"
+      ],
+      "close": "21:00"
+     }
+    ],
+    "extra": [],
+    "season": null,
+    "source": "https://www.onthesnow.com/minnesota/elm-creek/skireport",
+    "note": "Nightly to 9 PM.",
+    "checked": "2026-12-28"
+   },
+   "why": "OnTheSnow lists night skiing to 9 PM every day. SnoCountry has 9 PM on Dec 31 too, so the 10 PM closing that night is gone."
+  },
+  {
+   "file": "night-skiing",
+   "part": "none",
+   "slug": "gerlitzen-alpe",
+   "action": "source",
+   "entry": {
+    "source": "https://sportfits.at/magazin/hoehenmeter/skigebiet/gerlitzen",
+    "checked": "2026-12-28"
+   },
+   "why": "SportFits (as of Dec 27, 2026) says the lifts stop by 16:30 and every run is closed from 16:30 to 8:30."
+  },
+  {
+   "file": "night-skiing",
+   "part": "resorts",
+   "slug": "holiday-mountain",
+   "action": "drop",
+   "why": "Ski NY and the Town of Thompson confirm it has lights, but no open source says which nights or until when this winter."
+  },
+  {
+   "file": "night-skiing",
+   "part": "resorts",
+   "slug": "hyland-hills",
+   "action": "source",
+   "entry": {
+    "schedule": [
+     {
+      "days": [
+       "mon",
+       "tue",
+       "wed",
+       "thu",
+       "fri",
+       "sat",
+       "sun"
+      ],
+      "close": "21:00"
+     }
+    ],
+    "extra": [],
+    "except": [
+     "2026-12-31"
+    ],
+    "season": null,
+    "source": "https://snocountry.com/snow-report/minnesota/hyland-hills-ski-area/",
+    "note": "Night tickets start at 7 PM on weekdays and 6 PM on weekends (a local guide by Eric Frank). Dec 31 closes at 6 PM.",
+    "checked": "2026-12-28"
+   },
+   "why": "SnoCountry has 9 PM closing every day and 6 PM on Dec 31; a local guide to this season has the night ticket times."
+  },
+  {
+   "file": "night-skiing",
+   "part": "resorts",
+   "slug": "kimberley-alpine-resort",
+   "action": "update",
+   "entry": {
+    "schedule": [
+     {
+      "days": [
+       "thu",
+       "fri",
+       "sat"
+      ],
+      "close": "20:30"
+     }
+    ],
+    "extra": [
+     {
+      "from": "2026-12-26",
+      "to": "2027-01-01",
+      "days": [
+       "mon",
+       "tue",
+       "wed",
+       "thu",
+       "fri",
+       "sat",
+       "sun"
+      ],
+      "close": "20:30"
+     }
+    ],
+    "season": {
+     "from": "2026-12-26",
+     "to": null
+    },
+    "source": "https://mtnhacks.com/mh-article/kimberley-family-ski-resort-guide/",
+    "note": "5:30 to 8:30 PM, into early March. Every night Dec 26 to Jan 1 (Kimberley Bulletin and Hey Kimberley). New Year's Eve has a torchlight parade and fireworks, so skiing may stop earlier.",
+    "checked": "2026-12-28"
+   },
+   "why": "MTNhacks has Thursday to Saturday, 5:30 to 8:30 PM, through early March. The holiday nights are in the Kimberley Bulletin (Dec 26 to 31) and Hey Kimberley (Dec 28 to Jan 2). The 8 PM finish on Dec 31 and the Mar 12 end were not found."
+  },
+  {
+   "file": "night-skiing",
+   "part": "resorts",
+   "slug": "mountain-high",
+   "action": "update",
+   "entry": {
+    "schedule": [
+     {
+      "days": [
+       "thu",
+       "fri",
+       "sat",
+       "sun"
+      ],
+      "close": "22:00"
+     }
+    ],
+    "extra": [],
+    "season": null,
+    "source": "https://skicalifornia.org/resorts/mountain-high-resort",
+    "note": "Ski California says Wednesday to Sunday in peak season; on Dec 28 SnoCountry listed 10 PM every day. Check Monday to Wednesday before going.",
+    "checked": "2026-12-28"
+   },
+   "why": "CHECK BY HAND. Open sources disagree: SnoCountry has 10 PM every day on Dec 28, Ski California and Indy Pass say Wednesday to Sunday in peak season. Only Thursday to Sunday is kept, because the entry had no Wednesday nights from Jan 12."
+  },
+  {
+   "file": "night-skiing",
+   "part": "resorts",
+   "slug": "spring-mountain",
+   "action": "drop",
+   "why": "No open source has its 2026-27 nights. OnTheSnow lists only Monday to Wednesday, 4 to 9 PM, which looks unfinished; SnoCountry and SkiCentral are blank."
+  },
+  {
+   "file": "night-skiing",
+   "part": "resorts",
+   "slug": "tyrol-basin",
+   "action": "update",
+   "entry": {
+    "schedule": [
+     {
+      "days": [
+       "mon",
+       "tue",
+       "wed",
+       "thu",
+       "fri",
+       "sat"
+      ],
+      "close": "21:00"
+     }
+    ],
+    "extra": [],
+    "season": null,
+    "source": "https://www.onthesnow.com/wisconsin/tyrol-basin/skireport",
+    "note": "Monday to Saturday. OnTheSnow lists Friday to 11 PM, SnoCountry to 9 PM. Sundays close at 5 PM.",
+    "checked": "2026-12-28"
+   },
+   "why": "OnTheSnow has the same nights, Monday to Saturday. The Feb 28 end and the Tuesday and Friday nights in March and April were not found."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "amihari-onsen",
+   "action": "source",
+   "entry": {
+    "opens": "2026-12-26",
+    "closes": "2027-03-28",
+    "source": "https://surfsnow.jp/guide/htm/r0700s.htm",
+    "note": "Opened a week after the Dec 19 first planned.",
+    "checked": "2026-12-28"
+   },
+   "why": "SURF&SNOW has the same opening and closing days and shows it partly open. The first plan, Dec 19, is on the Shizukuishi tourist office page."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "anthony-lakes",
+   "action": "source",
+   "entry": {
+    "opens": "2026-12-12",
+    "closes": "2027-04-04",
+    "source": "https://www.onthesnow.com/oregon/anthony-lakes-mountain-resort/ski-resort",
+    "note": "Opened Dec 12 (Baker City Herald). Apr 4 is OnTheSnow's projected closing day.",
+    "checked": "2026-12-28"
+   },
+   "why": "OnTheSnow has both days. The opening is confirmed by the Baker City Herald; Apr 4 is OnTheSnow's projected closing day."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "campo-blenio",
+   "action": "source",
+   "entry": {
+    "opens": "2026-12-24",
+    "closes": null,
+    "source": "https://www.tio.ch/ticino/attualita/1969988/si-torna-sugli-sci-dalla-vigilia-di-natale",
+    "note": "Part of the area opened Dec 24; daily from Dec 26, says its own site. No closing day published.",
+    "checked": "2026-12-28"
+   },
+   "why": "Ticinonline has the partial opening on Dec 24 and daily opening from Dec 26; the resort's own site has the Dec 26 date too."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "hagurosan",
+   "action": "source",
+   "entry": {
+    "opens": null,
+    "closes": "2027-03-07",
+    "source": "https://surfsnow.jp/guide/htm/r0740s.htm",
+    "note": "Not open yet; the planned Dec 19 has passed and no new day is given.",
+    "checked": "2026-12-28",
+    "waiting": "2026-12-28"
+   },
+   "why": "SURF&SNOW has the Mar 7 closing day and shows it as not open yet."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "holiday-mountain",
+   "action": "source",
+   "entry": {
+    "opens": null,
+    "closes": null,
+    "source": "https://snocountry.com/snow-report/new-york/holiday-mountain/",
+    "note": "Not open yet, no opening day given.",
+    "checked": "2026-12-28",
+    "waiting": "2026-12-28"
+   },
+   "why": "SnoCountry (Dec 28) says \"Opening Soon\"; Ski NY says \"Plan to Open Soon\" with no day."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "hunt-hollow-ski-club",
+   "action": "update",
+   "entry": {
+    "opens": "2027-01-02",
+    "closes": null,
+    "source": "https://www.iskiny.com/mountains/hunt-hollow-ski-club/",
+    "note": "Plans to open Saturday, Jan 2, for members; the first public day is Wednesday, Jan 6.",
+    "checked": "2026-12-28"
+   },
+   "why": "Ski NY and SnoCountry both have the Jan 2 opening. The Mar 28 closing day was not found (OnTheSnow only projects Mar 14), so it is empty."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "kagamiganaru",
+   "action": "source",
+   "entry": {
+    "opens": "2026-12-27",
+    "closes": "2027-03-28",
+    "source": "https://surfsnow.jp/guide/htm/r0907s.htm",
+    "note": "Opened Dec 27 instead of the planned Dec 19. Mar 28 is the planned end, snow permitting.",
+    "checked": "2026-12-28"
+   },
+   "why": "SURF&SNOW has the same opening and closing days and lists it open since Dec 27. The first plan, Dec 19, is in the press release."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "laurel-mountain",
+   "action": "source",
+   "entry": {
+    "opens": null,
+    "closes": null,
+    "source": "https://triblive.com/local/westmoreland/seven-springs-hidden-valley-to-open-slopes/",
+    "note": "News of Dec 24: no opening date for Laurel Mountain yet.",
+    "checked": "2026-12-28",
+    "waiting": "2026-12-24"
+   },
+   "why": "TribLive (Dec 24) says the same, from Vail Resorts."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "mont-kanasuta",
+   "action": "source",
+   "entry": {
+    "opens": null,
+    "closes": "2027-04-11",
+    "source": "https://abitibi-temiscamingue.org/attraits/centre-de-plein-air-mont-kanasuta/",
+    "note": "Estimated closing day, from the regional tourist office.",
+    "checked": "2026-12-28"
+   },
+   "why": "The regional tourist office lists Nov 28, 2026 to Apr 11, 2027 as estimated dates; Bonjour Quebec has the same."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "nikko-yumoto-onsen-ski-park",
+   "action": "source",
+   "entry": {
+    "opens": null,
+    "closes": "2027-03-31",
+    "source": "https://surfsnow.jp/guide/htm/r0767s.htm",
+    "note": "Planned to open Dec 25, but all lifts are stopped for lack of snow and no new day is given (SURF&SNOW).",
+    "checked": "2026-12-28",
+    "waiting": "2026-12-28"
+   },
+   "why": "SURF&SNOW has the planned Dec 25 and Mar 31 days and says all lifts are stopped for lack of snow. The resort's own page announced the Dec 25 start."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "peekn-peak",
+   "action": "drop",
+   "why": "CHECK BY HAND. It is open (Ski NY, Dec 28: 2 lifts, noon to 10 PM), but no open source gives Dec 28 as the first day, and they disagree: SkiCentral has both Dec 27 and Dec 20, OnTheSnow Dec 29. The resort's own page still says the date is to be announced."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "snowy-range-ski-area",
+   "action": "source",
+   "entry": {
+    "opens": "2026-12-04",
+    "closes": null,
+    "source": "https://www.wyomingnews.com/laramieboomerang/news/snowy-range-ski-area-opens-for-season/article_166f2af1-2eb2-4975-9745-13e97b7a7866.html",
+    "note": "Opening day reported by the Laramie Boomerang.",
+    "checked": "2026-12-28"
+   },
+   "why": "The Laramie Boomerang reported opening day, Friday, Dec 4."
+  },
+  {
+   "file": "seasons",
+   "part": "resorts",
+   "slug": "spring-mountain",
+   "action": "source",
+   "entry": {
+    "opens": null,
+    "closes": null,
+    "source": "https://snocountry.com/snow-report/pennsylvania/spring-mountain/",
+    "note": "Not open yet, no opening day given.",
+    "checked": "2026-12-28",
+    "waiting": "2026-12-28"
+   },
+   "why": "SnoCountry (Dec 28) says \"Opening Soon\"; OnTheSnow shows it closed."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "49-degrees-north",
+   "action": "update",
+   "entry": {
+    "skiableAcres": 2325,
+    "note": "A second reservoir is planned",
+    "asOf": "2024",
+    "sources": [
+     "https://www.spokanejournal.com/articles/16274-catching-up-with-49-degrees-north-mountain-resort",
+     "https://en.wikipedia.org/wiki/49_Degrees_North_Ski_Area"
+    ],
+    "guns": 15,
+    "water": "A 1 million gallon reservoir"
+   },
+   "why": "The 30 acres were only in the barred paper. The Spokane Journal (Aug 2024) has 15 snow guns and a first reservoir of 1 million gallons; the 2,325 acres are on Wikipedia."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "cataloochee-ski-area",
+   "action": "update",
+   "entry": {
+    "coveragePct": 100,
+    "sources": [
+     "https://cataloochee.com/the-mountain/cataloochee-ski-area-statistics-and-facts"
+    ]
+   },
+   "why": "The resort's page has the 100%. The ponds and the automation were not found on a page we can open."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "china-peak",
+   "action": "update",
+   "entry": {
+    "coveragePct": 40,
+    "coverageOf": "terrain",
+    "water": "Huntington Lake, through a lake line and pump house",
+    "asOf": "2020",
+    "sources": [
+     "https://en.wikipedia.org/wiki/China_Peak",
+     "https://chinapeaktimes.com/pdf/2020%20cp%20master_website.pdf"
+    ]
+   },
+   "why": "Wikipedia has the 40%. The resort's newspaper of 2020 has the new pump house and lake line, but no count, so the 100 guns are gone."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "craigieburn-valley",
+   "action": "source",
+   "entry": {
+    "none": true,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Craigieburn_Valley"
+    ]
+   },
+   "why": "English Wikipedia lists snowmaking as \"no\"."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "elm-creek-park-reserve",
+   "action": "update",
+   "entry": {
+    "note": "Makes snow for skiing, snowboarding and tubing, and on a 2.5 km cross-country loop",
+    "sources": [
+     "https://ccxmedia.org/news/snow-making-starts-up-at-elm-creek-park-reserve/",
+     "https://www.brooklynparkcityhall.com/2026/07/elm-creek-park-reserve-guide.html"
+    ],
+    "guns": 15,
+    "asOf": "2023"
+   },
+   "why": "CCX Media (Nov 2023) has 15 snow guns, for skiing, snowboarding and tubing; a local guide has the 2.5 km loop. The reservoir was not found."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "greek-peak",
+   "action": "update",
+   "entry": {
+    "coveragePct": 95,
+    "water": "Ponds and Hope Lake, built in the early 2000s to support snowmaking",
+    "note": "Adding 250 semi-automated HKD guns for 2026-27",
+    "asOf": "2026",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Greek_Peak_Mountain_Resort",
+     "https://www.greekpeak.net/hope-lake-the-summer-spot-that-helps-make-winter-happen/",
+     "https://www.greekpeak.net/snowmaking-science-how-we-make-the-white-stuff-at-greek-peak/",
+     "https://www.greekpeak.net/?p=13870"
+    ]
+   },
+   "why": "Wikipedia has the 95%. The resort says its water comes from ponds and Hope Lake, so the creek-fed pond is replaced."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "holiday-mountain",
+   "action": "update",
+   "entry": {
+    "coveragePct": 100,
+    "sources": [
+     "https://thompsonny.gov/parks-and-recreation/exploring-holiday-mountain/"
+    ],
+    "guns": 250,
+    "note": "About 12 miles of snowmaking pipe",
+    "asOf": "2026"
+   },
+   "why": "The Town of Thompson (Nov 2026) has the 100%, and adds 250 snow guns."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "hunter-mountain-shiobara",
+   "action": "source",
+   "entry": {
+    "guns": 57,
+    "note": "24 new automatic guns joined 33 in 2024, to open the 3 km top-to-bottom run sooner.",
+    "asOf": "2024",
+    "sources": [
+     "https://tokyu-rs.co.jp/wp/wp-content/uploads/2024/10/20241009【ハンター】人工降雪機大型追加導入.pdf"
+    ]
+   },
+   "why": "The resort owner's press release, already cited, has all of it: 24 new guns, 57 in total, over 3 km."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "hyland-hills",
+   "action": "update",
+   "entry": {
+    "coveragePct": 100,
+    "water": "A pond beside the ski area",
+    "sources": [
+     "https://www.indyskipass.com/our-resorts/hyland-hills",
+     "https://ericfrankrealtor.com/blog/when-hyland-hills-opens-and-what-a-night-on-the-hill-costs-this-winter"
+    ]
+   },
+   "why": "Indy Pass has the 100%; a local guide has the pond beside the hill. The four decades were not found."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "kirkwood",
+   "action": "update",
+   "entry": {
+    "acres": 56,
+    "skiableAcres": 2300,
+    "water": "Pumped from Caples Lake",
+    "asOf": "2023",
+    "sources": [
+     "https://alpinecountyca.gov/AgendaCenter/ViewFile/Agenda/_09082023-218",
+     "https://news.vailresorts.com/Kirkwood-Mountain-Resort-2024-25-Winter-Tip-Sheet"
+    ]
+   },
+   "why": "An Alpine County agenda (Sept 2023) has 56 acres, not 55, and the Caples Lake pumps. The 2,300 acres are in the Vail sheet, already cited."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "mount-pleasant-of-edinboro",
+   "action": "update",
+   "entry": {
+    "water": "A summit reservoir of nearly 3 million gallons, built in 2017, and a pond at the base",
+    "sources": [
+     "https://snowbrains.com/mount-pleasant-of-edinboro-pa-reaches-new-milestone-in-midst-of-multi-year-snowmaking-expansion/"
+    ]
+   },
+   "why": "SnowBrains, already cited, has the reservoir and pond. The 35 guns were not found; OnTheSnow has 35 acres of snowmaking, so the number may have been acres."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "mountain-high",
+   "action": "source",
+   "entry": {
+    "coveragePct": 80,
+    "coverageOf": "trails",
+    "water": "Above-ground reservoirs and 11 underground wells",
+    "note": "Resort calls it one of the largest systems in the country",
+    "asOf": "2022",
+    "sources": [
+     "https://www.snowsports.org/mountain-high-invests-more-than-1-million-in-seasonal-improvements/",
+     "https://shop-eat-surf-outdoor.com/press-releases/mountain-high-prepares-for-winter-with-1-million-in-improvements/479759/"
+    ]
+   },
+   "why": "The snowsports.org release has the 80%; the 2019 resort release on Shop Eat Surf has the reservoirs and the 11 wells."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "mt-brighton",
+   "action": "update",
+   "entry": {
+    "guns": 67,
+    "water": "On-site pond",
+    "asOf": "2024",
+    "sources": [
+     "https://ctocrealestate.com/blog/when-mt-brighton-opens-and-what-the-weather-has-to-do-first",
+     "https://www.mtbrighton.com/explore-the-resort/about-the-resort/about-mt-brighton.aspx"
+    ]
+   },
+   "why": "A local guide quotes the general manager's 67 machines (Dec 2024); the resort's page has the pond. The 48 hours were not found."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "mt-lemmon-ski-valley",
+   "action": "source",
+   "entry": {
+    "none": true,
+    "sources": [
+     "https://mountlemmonlodge.com/mt-lemmon-ski-valley/",
+     "https://mtlemmonhotel.com/mt-lemmon-ski-valley/"
+    ]
+   },
+   "why": "Two lodgings on the mountain say it makes no snow."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "nubs-nob",
+   "action": "source",
+   "entry": {
+    "coveragePct": 97,
+    "coverageOf": "terrain",
+    "guns": 320,
+    "note": "Uses its own patented Nub's Nob snow guns",
+    "sources": [
+     "https://www.nubsnob.com/who-we-are/",
+     "https://www.nubsnob.com/history/"
+    ]
+   },
+   "why": "The resort's own pages have the 97%, the 320 guns and the patent."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "shiga-kogen",
+   "action": "update",
+   "entry": {
+    "note": "Automated snow guns at the Yakebitaiyama area of Shiga Kogen, with the equipped area expanded for 2024-25 and 6 more guns for 2026-27",
+    "asOf": "2026-12",
+    "sources": [
+     "https://prtimes.com/main/html/rd/p/000002654.000024668.html",
+     "https://www.zaikei.co.jp/releases/3747243/"
+    ]
+   },
+   "why": "The resort's own releases have the automated guns and the larger area in 2024, and add 6 guns for 2026-27."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "skeetawk",
+   "action": "source",
+   "entry": {
+    "guns": 20,
+    "note": "First snowmaking system installed summer 2025, grant-funded",
+    "asOf": "2025",
+    "sources": [
+     "https://www.technoalpin.com/en/about-us/news/skeetawk-ski-area-invests-in-its-first-snowmaking-system-with-technoalpin/",
+     "https://www.matsusentinel.com/no-snow-is-no-problem-at-skeetawk-in-hatcher-pass/"
+    ]
+   },
+   "why": "The Mat-Su Sentinel has the grants and the new system. The 20 guns rest on the maker's page, already cited; it refused me today, and a search result still shows 11 fixed and 9 mobile."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "ski-santa-fe",
+   "action": "update",
+   "entry": {
+    "coveragePct": 55,
+    "coverageOf": "terrain",
+    "sources": [
+     "https://skinewmexico.com/resorts/winter/ski-santa-fe"
+    ]
+   },
+   "why": "Ski New Mexico has the 55%. The 15 to 20 guns at a time were not found."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "sun-valley",
+   "action": "update",
+   "entry": {
+    "coveragePct": 78,
+    "coverageOf": "terrain",
+    "acres": 645,
+    "guns": 583,
+    "note": "Added 34 guns for the 2025 World Cup Finals",
+    "sources": [
+     "https://www.sunvalley.com/Blog/Article/Terrain",
+     "https://www.sunvalley.com/about"
+    ]
+   },
+   "why": "The resort's own pages have the coverage, acres and guns. The four wells were not found; older articles speak of four control buildings."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "tsugaike-kogen",
+   "action": "source",
+   "entry": {
+    "guns": 92,
+    "note": "18 new machines for 2026-27 joined 74; snowmaking runs over a continuous 4 km route.",
+    "asOf": "2026",
+    "sources": [
+     "https://www.haveagood-holiday.com/en/articles/tsugaike-mountain-resort-winter-2026-27-opening",
+     "https://prtimes.com/main/html/rd/p/000000175.000031800.html"
+    ]
+   },
+   "why": "The 2025 release from the resort's owner has the continuous 4 km route; the other source, already cited, has the 18 and 74 machines."
+  },
+  {
+   "file": "snowmaking",
+   "part": "resorts",
+   "slug": "whitefish-mountain",
+   "action": "update",
+   "entry": {
+    "guns": 26,
+    "note": "22 mobile guns and 4 fixed ones beside the Chipmunk beginner run; six are new for 2026-27",
+    "asOf": "2026",
+    "sources": [
+     "https://skiwhitefish.com/whats-new-for-the-2026-27-ski-season/"
+    ]
+   },
+   "why": "The resort says 22 mobile guns plus 4 fixed ones, so 26 in all."
+  }
+ ]
+}

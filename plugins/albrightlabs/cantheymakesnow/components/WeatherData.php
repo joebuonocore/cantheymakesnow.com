@@ -244,7 +244,7 @@ class WeatherData extends ComponentBase
         $this->page['noindex'] = $multi && !$region;
         $this->page->meta_title = "{$label} Ski Resorts: Snow Report & Snow Forecast | Can They Make Snow?";
         // Name the best-known resorts (most looked up), so the snippet matches searches for them.
-        $names = Resort::isEnabled()->whereIn('state', $codes)->orderByDesc('lookups')->orderBy('name')->limit(3)->pluck('name')->all();
+        $names = Resort::isEnabled()->whereIn('state', $codes)->popular()->limit(3)->pluck('name')->all();
         if ($count > 3) {
             $names[] = ($count - 3) . ' more';
         }

@@ -142,7 +142,7 @@ class SnowBoard
     {
         $now = $now ?: Carbon::now('UTC');
         $cutoff = $now->copy()->subHours(self::FRESH_HOURS)->timestamp;
-        return self::inStates(Resort::isEnabled(), $state)->orderByDesc('lookups')->orderBy('name')->limit($limit)->get()
+        return self::inStates(Resort::isEnabled(), $state)->popular()->limit($limit)->get()
             ->map(fn (Resort $resort) => self::row(self::attributes($resort), $now) + [
                 'fresh' => $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff,
             ])

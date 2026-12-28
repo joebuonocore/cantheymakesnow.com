@@ -12,11 +12,14 @@ description = "Resort page sidebar: the resort at a glance (R2): open lifts and 
         <a class="glance-open" href="#lifts"><span class="glance-open__dot" aria-hidden="true"></span><span><strong>{{ s.liftsOpen }}</strong> of {{ s.liftsTotal }} lifts{% if s.trailsTotal %} and <strong>{{ s.trailsOpen }}</strong> of {{ s.trailsTotal }} trails{% endif %} open <small>{{ s.at }}</small></span></a>
     {% endif %}
     {# The headline figures. #}
+    {% set figures = (p.trails and not p.trails.byLength ? 1 : 0) + (p.lifts ? 1 : 0) + (vertical ? 1 : 0) + (p.trails and p.trails.miles ? 1 : 0) + (opened ? 1 : 0) %}
     <div class="spec-strip">
         {# (Alpine runs are mapped in pieces, so their number says nothing: the length does.) #}
         {% if p.trails and not p.trails.byLength %}<div class="spec"><span class="spec__value">{{ p.trails.total }}</span><span class="spec__label">{{ p.trails.total == 1 ? 'trail' : 'trails' }}</span></div>{% endif %}
         {% if p.lifts %}<div class="spec"><span class="spec__value">{{ p.lifts.total }}</span><span class="spec__label">{{ p.lifts.total == 1 ? 'lift' : 'lifts' }}</span></div>{% endif %}
         {% if vertical %}<div class="spec"><span class="spec__value">{{ vertical|height|unitSmall|raw }}</span><span class="spec__label">vertical</span></div>{% endif %}
+        {# Two across: the summit makes an odd number even. #}
+        {% if figures is odd and r.summitFt %}<div class="spec"><span class="spec__value">{{ r.summitFt|height|unitSmall|raw }}</span><span class="spec__label">summit</span></div>{% endif %}
         {% if p.trails and p.trails.miles %}<div class="spec"><span class="spec__value">{{ p.trails.miles|distance|unitSmall|raw }}</span><span class="spec__label">of runs</span></div>{% endif %}
         {% if opened %}<div class="spec"><span class="spec__value">{{ opened[1] }}</span><span class="spec__label">opened</span></div>{% endif %}
     </div>

@@ -216,6 +216,10 @@ body.screen-root { display: flex; flex-direction: column; }
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
 .tiles a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; height: 100%; padding: 0.7rem 0.9rem; background: var(--surface); border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
 .tiles a:focus-visible { outline: 2px solid var(--answer-yes); outline-offset: 2px; }
+.tiles--fill { display: flex; flex-wrap: wrap; }
+.tiles--fill > li { flex: 1 1 100%; }
+@media (min-width: 576px) { .tiles--fill > li { flex-basis: calc(50% - 0.6rem); } }
+@media (min-width: 992px) { .tiles--fill > li { flex-basis: calc(25% - 0.6rem); } }
 .tiles__name { font-weight: 600; line-height: 1.3; }
 .tiles__place { display: block; }
 .tiles__name span, .tiles__name + span:not(.state-table__answer) { color: var(--text-muted); font-size: 0.8rem; font-weight: 400; }
@@ -298,7 +302,7 @@ body.screen-root { display: flex; flex-direction: column; }
     .site-header__nav { gap: 0; }
     .site-header__nav a { padding-inline: 0.3rem; font-size: 0.85rem; }
     .site-header__tools { gap: 0.4rem; }
-    .country-bar .country-select { max-width: 9rem; font-size: 0.82rem; }
+    .site-header .country-bar .form-select.country-select { font-size: 0.82rem; padding-left: 0.6rem; }
 }
 @media (min-width: 992px) and (max-width: 1149.98px) {
     .site-header__brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1637,7 +1641,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 :root[data-country="eu"] [data-in]:not([data-in~="at"], [data-in~="ch"], [data-in~="fr"], [data-in~="it"], [data-cc-keep]),
 :root[data-country="anz"] [data-in]:not([data-in~="au"], [data-in~="nz"], [data-cc-keep]),
 :root:not([data-country]) [data-in]:not([data-in~="us"], [data-in~="ca"], [data-cc-keep]) { display: none !important; }
-:root[data-country] [data-scope="both"],
+:root:is([data-country="us"], [data-country="ca"]) [data-scope="both"],
 :root:not([data-country="us"]) [data-scope="us"],
 :root:not([data-country="ca"]) [data-scope="ca"],
 :root:not([data-country="eu"]) [data-scope="eu"],
@@ -1647,9 +1651,13 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 :root:not([data-country="it"]) [data-scope="it"],
 :root:not([data-country="jp"]) [data-scope="jp"],
 :root:not([data-country="anz"]) [data-scope="anz"] { display: none !important; }
+/* Another country's visitor gets a page with North America's lists until theirs arrive. On the home page
+   ([data-swap-hold]) those keep their space, unseen, so nothing jumps; elsewhere they're gone. */
+:root[data-country] [data-scope="both"]:not([data-swap-hold] *) { display: none !important; }
+:root[data-country]:not([data-country="us"], [data-country="ca"]) [data-swap-hold] [data-scope="both"] { visibility: hidden; }
 /* The switch: one menu, as wide as what it says. Lists being fetched for it fade until they're in. */
-.country-select { width: auto; min-height: 44px; font-size: 0.9rem; }
-.country-bar .country-select { max-width: 11.5rem; min-height: 38px; text-overflow: ellipsis; }
+.form-select.country-select { width: auto; min-height: 44px; font-size: 0.9rem; }
+.country-bar .form-select.country-select { max-width: 15rem; min-height: 38px; text-overflow: ellipsis; }
 [data-swap][aria-busy="true"] { opacity: 0.45; transition: opacity 0.15s ease-out 0.15s; }
 @media (prefers-reduced-motion: reduce) { [data-swap][aria-busy="true"] { transition: none; } }
 .site-header__country { align-items: center; gap: 0.75rem; flex-wrap: wrap; }
@@ -1678,7 +1686,16 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
    so the country switch can hide a link without leaving a stray dot: with one country chosen, its
    last link (data-cc-last) ends the list. */
 .region-links a:not(:last-of-type)::after, .directory__regions a:not(:last-of-type)::after { content: "·"; display: inline-block; margin: 0 0 0 0.4em; color: var(--text-muted); text-decoration: none; }
-:root:is([data-country="us"], [data-country="ca"], [data-country="jp"], [data-country="at"], [data-country="ch"], [data-country="fr"], [data-country="it"]) :is(.region-links, .directory__regions) a[data-cc-last]::after { content: none; }
+:root[data-country="us"] :is(.region-links, .directory__regions) a[data-cc-last~="us"]::after,
+:root[data-country="ca"] :is(.region-links, .directory__regions) a[data-cc-last~="ca"]::after,
+:root[data-country="jp"] :is(.region-links, .directory__regions) a[data-cc-last~="jp"]::after,
+:root[data-country="at"] :is(.region-links, .directory__regions) a[data-cc-last~="at"]::after,
+:root[data-country="ch"] :is(.region-links, .directory__regions) a[data-cc-last~="ch"]::after,
+:root[data-country="fr"] :is(.region-links, .directory__regions) a[data-cc-last~="fr"]::after,
+:root[data-country="it"] :is(.region-links, .directory__regions) a[data-cc-last~="it"]::after,
+:root[data-country="eu"] :is(.region-links, .directory__regions) a[data-cc-last~="eu"]::after,
+:root[data-country="anz"] :is(.region-links, .directory__regions) a[data-cc-last~="anz"]::after,
+:root:not([data-country]) :is(.region-links, .directory__regions) a[data-cc-last~="both"]::after { content: none; }
 /* Map pins outside the chosen country (browsing pages): faded, no name. */
 .is-other-country { opacity: 0.22; }
 .is-other-country .map-label { display: none !important; }

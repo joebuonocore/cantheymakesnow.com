@@ -3195,20 +3195,6 @@
    "note": "From Mar 1 the lifts run 08:00 to 15:00 (from its winter folder)."
   },
   {
-   "slug": "konigsberg-hollenstein",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2027-01-02",
-    "to": null
-   },
-   "source": "https://www.koenigsberg-hollenstein.at/",
-   "note": "Daily when there is enough snow."
-  },
-  {
    "slug": "lackenhof-am-otscher",
    "weekday": {
     "open": "09:00",
@@ -6479,49 +6465,6 @@
    "note": "From the Isère tourism site. Every day in the school holidays, otherwise Wednesday afternoons and weekends."
   },
   {
-   "slug": "col-de-marcieu",
-   "weekday": {
-    "open": "10:00",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-31"
-   },
-   "periods": [
-    {
-     "from": "2027-01-04",
-     "to": "2027-02-05",
-     "weekday": {
-      "open": "10:00",
-      "close": "16:30"
-     },
-     "weekend": null,
-     "days": [
-      "wed",
-      "sat",
-      "sun"
-     ]
-    },
-    {
-     "from": "2027-03-08",
-     "to": "2027-03-31",
-     "weekday": {
-      "open": "10:00",
-      "close": "16:30"
-     },
-     "weekend": null,
-     "days": [
-      "sat",
-      "sun"
-     ]
-    }
-   ],
-   "source": "https://www.alpes-isere.com/sit/domaine-alpin-du-col-de-marcieu-78477/",
-   "note": "From the Isère tourism site (Oct 9). The downhill runs weren't open yet on Dec 28."
-  },
-  {
    "slug": "les-coulmes",
    "weekday": null,
    "weekend": null,
@@ -9761,32 +9704,6 @@
    "note": "The Campo chairlifts start at 08:40."
   },
   {
-   "slug": "molveno-pradel",
-   "weekday": {
-    "open": "08:30",
-    "close": "16:15"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-18",
-    "to": "2027-03-14"
-   },
-   "byDay": {
-    "wed": {
-     "open": "08:30",
-     "close": "20:00"
-    }
-   },
-   "also": [
-    [
-     "2026-12-05",
-     "2026-12-08"
-    ]
-   ],
-   "source": "https://www.funiviemolveno.it/orari-e-prezzi-inverno-2026-2027/",
-   "note": "The chairlift runs 08:45 to 16:00. On Wednesdays the lifts stay open until 20:00, for sledging: the sledge run is not lit."
-  },
-  {
    "slug": "monte-bondone",
    "weekday": {
     "open": "08:45",
@@ -10304,62 +10221,6 @@
    },
    "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=le-lioran&lang=fr&isSoir=false",
    "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Buron du Baguet and Gardes chairlifts; the Plomb chairlift runs 09:15 to 16:30."
-  },
-  {
-   "slug": "alti-aigoual",
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-05"
-   },
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "periods": [
-    {
-     "from": "2026-12-19",
-     "to": "2027-01-03",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null,
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ]
-    },
-    {
-     "from": "2027-02-06",
-     "to": "2027-03-05",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null,
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ]
-    }
-   ],
-   "source": "https://www.stationaltiaigoual.com/enneigement-et-ouverture-des-pistes-de-ski",
-   "note": "Weekends and school holidays only."
   },
   {
    "slug": "chalmazel",
@@ -16036,6 +15897,131 @@
      "weekend": null
     }
    ]
+  },
+  {
+   "slug": "konigsberg-hollenstein",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.koenigsberg-hollenstein.at/",
+   "note": "Daily when there is enough snow."
+  },
+  {
+   "slug": "molveno-pradel",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-14"
+   },
+   "source": "https://www.funiviemolveno.it/orari-e-prezzi-inverno-2026-2027/",
+   "note": "The chairlift runs 08:45 to 16:00. On Wednesdays the lifts stay open until 20:00 for sledging only."
+  },
+  {
+   "slug": "alti-aigoual",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-05"
+   },
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.stationaltiaigoual.com/foire-aux-questions-hiver",
+   "note": "Wednesdays and weekends; daily in Montpellier's school holidays."
+  },
+  {
+   "slug": "col-de-marcieu",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-28"
+   },
+   "periods": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "wed",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-03-28",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.alpes-isere.com/sit/domaine-alpin-du-col-de-marcieu-78477/",
+   "note": "From the Isère tourism site (Oct 9). The downhill runs weren't open yet on Dec 28."
   }
  ],
  "night": [
@@ -20080,27 +20066,6 @@
    "note": "Three Saturdays on the Deborah Compagnoni run, 20:00 to 23:00."
   },
   {
-   "slug": "ski-civetta",
-   "schedule": [
-    {
-     "days": [
-      "thu",
-      "fri",
-      "sat"
-     ],
-     "close": "23:00"
-    }
-   ],
-   "extra": [],
-   "except": [],
-   "season": {
-    "from": "2026-12-26",
-    "to": "2027-03-13"
-   },
-   "source": "https://www.dolomitisuperski.com/it/esperienze/eventi/Civetta/2026/Sci-notturno",
-   "note": "Foppe and Cristelin runs at Pecol, Val di Zoldo, 19:30 to 23:00, own ticket or multi-day pass. The last night differs: Mar 13 on the Dolomiti Superski site (used here), Mar 14 and Mar 20 on two pages of the resort's own site. No page names a night off."
-  },
-  {
    "slug": "monts-jura-lelex-crozet",
    "schedule": [],
    "extra": [
@@ -20979,6 +20944,27 @@
    "season": null,
    "source": "https://cotedazurfrance.fr/offres/ski-nocturne-valberg-peone-fr-6847360/",
    "note": "17:00 to 19:00 on the Garibeuil runs, from the Côte d'Azur tourist office."
+  },
+  {
+   "slug": "ski-civetta",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.skicivetta.com/en/ski-civetta/night-skiing",
+   "note": "Foppe and Cristelin runs at Pecol, Val di Zoldo, 19:30 to 23:00, own ticket or multi-day pass. Its Italian page says Mar 14."
   }
  ],
  "noNight": [
@@ -24647,14 +24633,6 @@
    "note": null
   },
   {
-   "slug": "molveno-pradel",
-   "opens": "2026-12-05",
-   "closes": "2027-03-14",
-   "waiting": null,
-   "source": "https://www.funiviemolveno.it/orari-e-prezzi-inverno-2026-2027/",
-   "note": "Open Dec 5 to 8, then daily from Dec 18."
-  },
-  {
    "slug": "monte-bondone",
    "opens": "2026-12-04",
    "closes": "2027-04-04",
@@ -27160,6 +27138,14 @@
    "waiting": null,
    "source": "https://www.mythenregion.ch/winter/info/betriebszeiten/",
    "note": "Planned, depending on snow. The opening day is that of the Brunni - Holzegg cable car."
+  },
+  {
+   "slug": "molveno-pradel",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": "2026-12-22",
+   "source": "https://www.funiviemolveno.it/22-dicembre-pista-slittino-scoiattolo-campo-scuola-e-fun-park-aperti/",
+   "note": "Its notice for Dec 22: ski run closed, only the practice area, fun park and a sledge run open."
   }
  ],
  "unknown": [

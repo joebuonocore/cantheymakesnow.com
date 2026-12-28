@@ -271,6 +271,24 @@ class SiteTest extends PluginTestCase
             ->assertSee('Open-Meteo.com');
     }
 
+    public function testEuropesBestKnownResortsLeadUntilVisitorsDecide()
+    {
+        foreach ([['abondance', 'FR-74', 0], ['chamonix-brevent-flegere', 'FR-74', 0], ['val-thorens', 'FR-73', 0], ['tiny-hill', 'FR-73', 900], ['zermatt', 'CH-VS', 0]] as [$slug, $state, $lookups]) {
+            Resort::where('slug', $slug)->exists() || $this->resort($slug); // (the migrations add the real ones)
+            Resort::where('slug', $slug)->update(['state' => $state, 'lookups' => $lookups]);
+        }
+        $order = fn (array $states) => array_column(\AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard::popular(5, null, $states), 'slug');
+        $this->assertSame(['tiny-hill', 'chamonix-brevent-flegere', 'val-thorens', 'courchevel', 'val-disere'], $order(['FR-73', 'FR-74']));
+        // The last region link each choice of the country switch shows has no dot after it.
+        $last = array_filter(array_column(Resort::activeRegions(), 'last', 'slug'));
+        $all = array_count_values(explode(' ', implode(' ', $last)));
+        $this->assertSame([1, 1, 1], [$all['fr'], $all['ch'], $all['eu']]);
+        $this->assertSame(1, max($all));
+        foreach (\AlbrightLabs\CanTheyMakeSnow\Classes\Europe::WELL_KNOWN as $slug) {
+            $this->assertStringContainsString('"slug": "' . $slug . '"', file_get_contents(dirname(__DIR__, 2) . '/updates/seeds/resorts-europe.json'), $slug);
+        }
+    }
+
     public function testTownsWhereAlpineTripsStartCanBeTyped()
     {
         config(['services.google_maps.server_key' => 'test']);

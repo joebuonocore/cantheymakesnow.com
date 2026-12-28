@@ -136,7 +136,7 @@ description = "Default layout"
                 try {
                     var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
                     home = tz === 'Asia/Tokyo' ? 'jp' : (/^Australia\//.test(tz) || tz === 'Pacific/Auckland' || tz === 'Pacific/Chatham' ? 'anz'
-                        : ({ 'Europe/Vienna': 'at', 'Europe/Zurich': 'ch', 'Europe/Paris': 'fr', 'Europe/Rome': 'it' }[tz] || (/^Europe\//.test(tz) ? 'eu' : '')));
+                        : ({ 'Europe/Vienna': 'at', 'Europe/Zurich': 'ch', 'Europe/Paris': 'fr', 'Europe/Rome': 'it' }[tz] || (/^(Europe\/.+|Atlantic\/(Azores|Canary|Faeroe|Faroe|Madeira|Reykjavik)|Africa\/Ceuta|Asia\/(Famagusta|Nicosia))$/.test(tz) ? 'eu' : '')));
                 } catch (e) {}
 
                 // Apply the saved °F/°C choice before first paint.

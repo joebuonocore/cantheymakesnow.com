@@ -16,7 +16,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
     <div class="home__now">
         <section class="list-card" aria-labelledby="homeSnowTitle">
             <h2 class="section-title" id="homeSnowTitle">Most new snow <span>next 48 hours</span></h2>
-            <div data-swap="home-snow">
+            <div data-swap="home-snow" data-swap-hold>
             {% for scope in scopes %}
             {% set snowRows = Locations.snowBoard(scope.codes).rows|filter(r => (r.totals[48] ?? 0) >= 0.1)|slice(0, 5) %}
             <div data-scope="{{ scope.key }}">
@@ -42,7 +42,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
         </section>
         <section class="list-card" aria-labelledby="homeSnowmakingTitle">
             <h2 class="section-title" id="homeSnowmakingTitle">Most snowmaking <span>next 48 hours</span></h2>
-            <div data-swap="home-snowmaking">
+            <div data-swap="home-snowmaking" data-swap-hold>
             {% for scope in scopes %}
             {% set smRows = Locations.snowmakingBoard(scope.codes).rows|slice(0, 5) %}
             <div data-scope="{{ scope.key }}">
@@ -79,7 +79,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
             <a href="{{ 'resorts'|page }}">See all ski resorts by state →</a>
         </div>
         <p class="home__intro">YES or NO is whether they can make snow right now. Pick a resort for its live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook.</p>
-        <div data-swap="popular">
+        <div data-swap="popular" data-swap-hold>
         {% for scope in scopes %}
         <ul class="tiles" data-scope="{{ scope.key }}">
             {% for row in Locations.popularResorts(12, scope.codes) %}

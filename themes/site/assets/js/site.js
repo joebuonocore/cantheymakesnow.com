@@ -269,7 +269,9 @@
             if (swapped.want !== want) {
                 return; // another choice was made meanwhile
             }
-            swapped.kept[want] = parts;
+            if (!states) {
+                swapped.kept[want] = parts;
+            }
             swapped.shown = want;
             places.forEach(function (p) {
                 p.innerHTML = parts[p.getAttribute('data-swap')] || '';
@@ -277,13 +279,18 @@
             });
             document.dispatchEvent(new CustomEvent('ctms:swapped'));
         }
-        if (swapped.kept[want]) {
+        // States picked by hand (/early-season?states=VT,NY) come along, whatever the choice covers.
+        var states = document.querySelector('.watch-filter') ? new URLSearchParams(window.location.search).get('states') : null;
+        if (swapped.kept[want] && !states) {
             put(swapped.kept[want]);
             return;
         }
         places.forEach(function (p) { p.setAttribute('aria-busy', 'true'); });
         var address = new URL(window.location.pathname, window.location.href);
         address.searchParams.set('cc', want);
+        if (states) {
+            address.searchParams.set('states', states);
+        }
         fetch(address.href, { credentials: 'same-origin' }).then(function (response) {
             if (!response.ok) {
                 throw new Error('status ' + response.status);
@@ -300,6 +307,11 @@
                 notice("We couldn't load those resorts just now. Try again in a minute.");
             }
         });
+    }
+
+    // Whether the lists on the page aren't the chosen country's: still coming, or they didn't.
+    function awaitingSwap() {
+        return !!document.querySelector('[data-swap]') && swapped.want !== undefined && swapped.want !== swapped.shown;
     }
 
     function syncCountryButtons() {
@@ -2531,7 +2543,7 @@
                 });
                 list.appendChild(row);
             });
-            empty.hidden = visible > 0;
+            empty.hidden = visible > 0 || awaitingSwap();
             board.querySelectorAll('[data-hours-label]').forEach(function (label) { label.textContent = hours; });
             board.querySelectorAll('[data-hours]').forEach(function (button) {
                 button.setAttribute('aria-pressed', button.getAttribute('data-hours') === String(hours) ? 'true' : 'false');
@@ -4717,7 +4729,7 @@
             });
             if (status) {
                 status.textContent = picked.length
-                    ? 'Showing ' + n + ' resort' + (n === 1 ? '' : 's') + ' in ' + picked.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'
+                    ? 'Showing ' + n + ' resort' + (n === 1 ? '' : 's') + ' in ' + picked.map(stateLabel).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'
                     : '';
             }
             if (updateUrl && window.history.replaceState) {
@@ -4753,8 +4765,9 @@
         document.addEventListener('ctms:country', function () { apply(false); });
         document.addEventListener('ctms:swapped', function () {
             collect();
+            var before = picked.length;
             picked = picked.filter(function (code) { return known.indexOf(code) !== -1; });
-            apply(false);
+            apply(picked.length !== before); // the address never names a state the list lost
         });
     }
 
