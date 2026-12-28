@@ -29,6 +29,21 @@
    "note": "Opened Dec 24. One lift and part of the slopes at first.",
    "checked": "2026-12-27"
   },
+  "adelboden-lenk": {
+   "opens": "2026-12-05",
+   "closes": "2027-04-04",
+   "source": "https://www.adelboden-lenk.ch/betriebszeiten",
+   "note": "Chuenisbärgli and Höchsthorn close Mar 14.",
+   "checked": "2026-12-28"
+  },
+  "aeschiallmend": {
+   "opens": null,
+   "closes": null,
+   "source": "https://snow.myswitzerland.com/snow_reports/aeschi-aeschiried-101/",
+   "note": "All lifts closed in the Swiss Tourism report of Dec 28; no planned days published.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
   "aillons-margeriaz": {
    "opens": "2026-12-19",
    "closes": "2027-03-29",
@@ -277,6 +292,13 @@
    "note": "Opening notice dated Dec 26 says the season starts Dec 27; Mar 28 is listed as the final day.",
    "checked": "2026-12-27"
   },
+  "axalp": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "source": "https://www.axalp.ch/besucherinfo/%C3%B6ffnungszeiten/",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "axamer-lizum": {
    "opens": "2026-11-26",
    "closes": "2027-04-11",
@@ -314,6 +336,14 @@
    "note": "Snowmaking is under way; no opening date yet.",
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
+  },
+  "beatenberg-hohwald": {
+   "opens": null,
+   "closes": "2027-03-07",
+   "source": "https://www.interlaken.swiss/fileadmin/pdf/prospekte-flyer/Prospekttour/beatenberg-winter-2026-27.pdf",
+   "note": "Planned for Dec 19 in the Beatenberg winter leaflet; its own page, read Dec 28, says there isn't enough snow and gives no day.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "beech-mountain-resort": {
    "opens": "2026-12-03",
@@ -576,6 +606,14 @@
    "note": "All lifts closed on Dec 26 while snow is being made; no opening day given.",
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
+  },
+  "bumbach": {
+   "opens": null,
+   "closes": "2027-03-07",
+   "source": "https://www.magicpass.ch/de/stations",
+   "note": "Listed as Dec 19 to Mar 7, but so far only the children's area is open; the two drag lifts wait for snow.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "burchen-torbel": {
    "opens": "2026-12-19",
@@ -1019,12 +1057,34 @@
    "note": "Depending on snow.",
    "checked": "2026-12-28"
   },
+  "elsigen-metsch": {
+   "opens": "2026-11-28",
+   "closes": "2027-03-29",
+   "source": "https://www.adelboden-lenk.ch/betriebszeiten",
+   "note": "Closing day also on its own site.",
+   "checked": "2026-12-28"
+  },
   "embach": {
    "opens": "2026-12-18",
    "closes": "2027-03-07",
    "source": "https://www.skiresort.com/en/ski-resort/embach-hoerndl/snow-report/",
    "note": "From skiresort.info; bergfex gives the same closing day.",
    "checked": "2026-12-28"
+  },
+  "engstligenalp": {
+   "opens": "2026-12-19",
+   "closes": "2027-05-02",
+   "source": "https://engstligenalp.ch/winter/betriebsinfo/",
+   "note": "Daily skiing between these days.",
+   "checked": "2026-12-28"
+  },
+  "eriz": {
+   "opens": null,
+   "closes": null,
+   "source": "https://snowparkeriz.ch/service/",
+   "note": "Planned for Dec 12; its own report, last updated that day, shows all lifts closed, and the Magic Pass list still does on Dec 28. No closing day given.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "evolene": {
    "opens": "2026-12-19",
@@ -1189,6 +1249,13 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "gantrisch-gurnigel": {
+   "opens": "2026-12-23",
+   "closes": "2027-04-11",
+   "source": "https://www.magicpass.ch/de/stations",
+   "note": "Closing day from the Swiss Tourism snow report; its own site says weekends in April in good conditions.",
+   "checked": "2026-12-28"
+  },
   "geihoku-kogen-osa": {
    "opens": "2026-12-29",
    "closes": "2027-02-28",
@@ -1288,6 +1355,28 @@
    "note": "Sorebois (Zinal) daily from Dec 5, both sides daily from Dec 18. Weekends from Nov 21 were planned if there was snow (its own page, from a search result).",
    "checked": "2026-12-28"
   },
+  "grimmialp": {
+   "opens": null,
+   "closes": "2027-03-14",
+   "source": "https://www.grimmialp.ch/",
+   "note": "The children's tow has run since Dec 19; the rest opens \"as soon as there's enough snow, to Mar 14\".",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
+  "grindelwald-first": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "source": "https://www.jungfrau.ch/en-gb/jungfrau-ski-region/slope-report/",
+   "note": null,
+   "checked": "2026-12-28"
+  },
+  "grindelwald-wengen": {
+   "opens": "2026-11-28",
+   "closes": "2027-04-25",
+   "source": "https://www.jungfrau.ch/en-gb/jungfrau-ski-region/slope-report/",
+   "note": "Kleine Scheidegg side; reduced from Apr 4, when Männlichen (open Dec 12) closes. The price list had planned Nov 21, snow permitting.",
+   "checked": "2026-12-28"
+  },
   "grossarltal-dorfgastein": {
    "opens": "2026-12-04",
    "closes": "2027-04-04",
@@ -1321,6 +1410,27 @@
    "closes": "2027-03-06",
    "source": "https://www.staldenried-gspon.ch/skilifte/",
    "note": null,
+   "checked": "2026-12-28"
+  },
+  "gstaad-eggli-videmanette": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "source": "https://bow.datacycle.cloud/assets/betriebszeiten-winter.pdf",
+   "note": null,
+   "checked": "2026-12-28"
+  },
+  "gstaad-wispile": {
+   "opens": "2026-12-26",
+   "closes": "2027-02-28",
+   "source": "https://bow.datacycle.cloud/assets/betriebszeiten-winter.pdf",
+   "note": "Daily to Jan 3, then Thursday to Sunday.",
+   "checked": "2026-12-28"
+  },
+  "gstaad-zweisimmen-schonried": {
+   "opens": "2026-12-05",
+   "closes": "2027-04-04",
+   "source": "https://bow.datacycle.cloud/assets/betriebszeiten-winter.pdf",
+   "note": "Saanenmöser - Saanerslochgrat and Hornberg. Schönried and Zweisimmen run Dec 19 to Mar 29, St. Stephan Dec 26 to Mar 29. The weekend of Nov 28 was planned if there was snow.",
    "checked": "2026-12-28"
   },
   "hachi-kita": {
@@ -1833,6 +1943,13 @@
    "note": "Planned.",
    "checked": "2026-12-27"
   },
+  "jaunpass": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "source": "https://www.sportbahnen-jaunpass.ch/",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "jeizinen": {
    "opens": "2026-12-12",
    "closes": "2027-03-29",
@@ -1947,6 +2064,13 @@
    "source": "https://www.kandatsu.com/",
    "note": "Open decision for 12-27; closing is the end of the spring season on the price page.",
    "checked": "2026-12-26"
+  },
+  "kandersteg-oeschinensee": {
+   "opens": "2026-12-05",
+   "closes": "2027-03-07",
+   "source": "https://www.oeschinensee.ch/tarife-fahrplan/",
+   "note": "Winter season of the gondola.",
+   "checked": "2026-12-28"
   },
   "kappl": {
    "opens": "2026-12-11",
@@ -2066,6 +2190,14 @@
    "source": "https://kickinghorseresort.com/winter-hours/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "kiental": {
+   "opens": null,
+   "closes": "2027-02-28",
+   "source": "https://www.kiental-sesselbahn.ch/",
+   "note": "Planned for Dec 25; delayed, no snow, says its own home page.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "kijima-snow-park": {
    "opens": "2027-01-09",
@@ -2433,6 +2565,13 @@
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
   },
+  "lenk-betelberg": {
+   "opens": "2026-12-19",
+   "closes": "2027-04-04",
+   "source": "https://www.adelboden-lenk.ch/betriebszeiten",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "lenzerheide": {
    "opens": "2026-11-28",
    "closes": "2027-04-11",
@@ -2467,6 +2606,14 @@
    "source": "https://www.haute-savoie-tourisme.org/loisirs/lieux-sportifs/stations-ski/dates-ouverture",
    "note": "The opening day is on its own price sheet; the closing day is from the department's list.",
    "checked": "2026-12-28"
+  },
+  "les-breuleux": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.telebreuleux.ch/",
+   "note": "All lifts closed on its home page; no planned days.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "les-carroz": {
    "opens": "2026-12-12",
@@ -2547,6 +2694,14 @@
    "note": "From the Haute-Savoie tourism site.",
    "checked": "2026-12-28"
   },
+  "les-pres-dorvin": {
+   "opens": null,
+   "closes": null,
+   "source": "https://presdorvin-ski.ch/de/homed/",
+   "note": "Still waiting for snow.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
   "les-saisies": {
    "opens": "2026-12-12",
    "closes": "2027-04-10",
@@ -2568,6 +2723,14 @@
    "note": "Not open yet, no opening day given.",
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
+  },
+  "linden": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.skilift-linden.ch/",
+   "note": "All lifts closed on its home page; no planned days.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "listel-ski-fantasia": {
    "opens": "2026-12-29",
@@ -2725,6 +2888,13 @@
    "source": "https://www.meihoski.co.jp/winter/info/1571/",
    "note": "Upper area only at first.",
    "checked": "2026-12-26"
+  },
+  "meiringen-hasliberg": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "source": "https://meiringen-hasliberg.ch/Infos/betriebszeiten",
+   "note": "Weekend opening was possible from November if there was snow.",
+   "checked": "2026-12-28"
   },
   "memuro": {
    "opens": "2026-12-29",
@@ -3168,6 +3338,13 @@
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
   },
+  "murren-schilthorn": {
+   "opens": "2026-11-21",
+   "closes": "2027-05-02",
+   "source": "https://www.jungfrau.ch/en-gb/jungfrau-ski-region/slope-report/",
+   "note": "Daily from Nov 21; part of the area was planned for the weekends from Oct 31. The lower area closes Apr 4, Birg and Schilthorn May 2.",
+   "checked": "2026-12-28"
+  },
   "muttereralm": {
    "opens": "2026-12-04",
    "closes": "2027-03-14",
@@ -3289,6 +3466,14 @@
    "source": "https://new-greenpia.com/category/ski/",
    "note": "Listed period 12-19 to 3-31; the home page says it opens 12-27.",
    "checked": "2026-12-27"
+  },
+  "niederhorn": {
+   "opens": null,
+   "closes": "2027-03-07",
+   "source": "https://www.niederhorn.ch/en/activities/skiing-and-snowboarding",
+   "note": "Planned for Dec 19; for now open only to walkers, says the Magic Pass list on Dec 28.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "niederthai": {
    "opens": "2026-12-12",
@@ -3922,6 +4107,14 @@
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
   },
+  "ruschegg-eywald": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.rueschegg-ski.ch/",
+   "note": "Getting ready, no day given; the closing day depends on the snow.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
   "ryuoo-ski-park": {
    "opens": "2026-12-05",
    "closes": null,
@@ -4182,6 +4375,14 @@
    "note": "Opened Dec 27.",
    "checked": "2026-12-28"
   },
+  "schwanden-sigriswil": {
+   "opens": null,
+   "closes": "2027-03-22",
+   "source": "https://www.magicpass.ch/de/stations",
+   "note": "Listed as Nov 27 to Mar 22, depending on snow. Its own site shows every lift closed on Dec 28.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
   "schweitzer": {
    "opens": null,
    "closes": "2027-04-11",
@@ -4223,6 +4424,14 @@
    "source": "https://weathernews.jp/ski/spot/35437/",
    "note": "Its own site, Dec 28: open for the season.",
    "checked": "2026-12-28"
+  },
+  "selital": {
+   "opens": null,
+   "closes": "2027-03-14",
+   "source": "https://schneeselital.ch/flat/",
+   "note": "Planned from Dec 5. Its own page on Dec 28: carpet open, not enough snow for the lifts.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "sendai-izumigatake": {
    "opens": "2026-12-30",
@@ -5036,6 +5245,14 @@
    "note": "From the tourist office; the Südtirol Ski Arena gives the same days.",
    "checked": "2026-12-28"
   },
+  "tramelan": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.teleski-tramelan.ch/",
+   "note": "Closed until further notice, read Dec 28.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
   "treble-cone": {
    "opens": "2027-06-26",
    "closes": "2027-09-26",
@@ -5048,6 +5265,13 @@
    "closes": "2027-03-29",
    "source": "https://www.skilifte-tschappina.ch/skigebiet",
    "note": "Dec 19 to 20 at Oberurmein only, daily from Dec 23.",
+   "checked": "2026-12-28"
+  },
+  "tschentenalp": {
+   "opens": "2026-12-18",
+   "closes": "2027-03-29",
+   "source": "https://tschentenalp.ch/bahn-preise/oeffnungszeiten/",
+   "note": null,
    "checked": "2026-12-28"
   },
   "tschiertschen": {
@@ -5271,6 +5495,14 @@
    "note": "Season OPEN news for Dec 26.",
    "checked": "2026-12-26"
   },
+  "wasen": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.skiliftwasen.ch/",
+   "note": "\"As soon as there's enough snow we'll prepare a run.\"",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
   "washigatake": {
    "opens": null,
    "closes": "2027-03-28",
@@ -5421,6 +5653,13 @@
    "closes": "2027-04-18",
    "source": "https://www.winterparkresort.com/the-mountain/hours-of-operation",
    "note": "First and last day at Winter Park; Mary Jane runs as late as possible.",
+   "checked": "2026-12-28"
+  },
+  "wiriehorn": {
+   "opens": "2026-12-24",
+   "closes": "2027-03-14",
+   "source": "https://www.wiriehorn.ch/de/tickets-betriebsinfos/",
+   "note": "Daily between these days, then weekends as long as conditions allow.",
    "checked": "2026-12-28"
   },
   "wisp-resort": {

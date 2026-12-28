@@ -17,18 +17,23 @@ for _,p,_ in places:
     p['id']=SAME.get(p['id'],p['id'])
     for x in [p]+(p.get('split') or []):
         if x.get('slug') in RENAME: x['slug'],x['name']=RENAME[x['slug']]
-part={p['id']:p['partOf'] for _,p,_ in places if p.get('partOf')}
-want={p['id'] for _,p,_ in places if p['keep'] or p.get('partOf')}; ends=collections.defaultdict(list)
+DROPS=json.load(open(A+'drops.json')); DUP=set(DROPS.get('duplicateAreas',[]))
+part={p['id']:p['partOf'] for _,p,_ in places if p.get('partOf') and p['id'] not in DUP}
+ALSO=collections.defaultdict(list)
+for _,p,_ in places:
+    if p['id'] in part: ALSO[DROPS.get('alsoPart',{}).get(p['slug']) or p['partOf']].append(p['id'])
+want={p['id'] for _,p,_ in places if (p['keep'] or p.get('partOf')) and p['id'] not in DUP}; ends=collections.defaultdict(list)
 for f in json.load(open(S+'osm/lifts.geojson'))['features']:
     p=f['properties']; g=f['geometry']
     if (p.get('status') or 'operating')!='operating' or p.get('access')=='private': continue # planned and half-built ones are on the map too
     if g['type']!='LineString' or len(g['coordinates'][0])<3: continue
     iso=next((x.get('iso3166_2') for x in p.get('places') or [] if x.get('iso3166_2')),None)
     loc={fold(v.get('locality')) for x in p.get('places') or [] for v in (x.get('localized') or {}).values() if v.get('locality')}
+    seen=set()
     for a in p.get('skiAreas') or []:
         i=(a.get('properties') or a).get('id')
-        if i in want:
-            c=g['coordinates']; lo,hi=(c[0],c[-1]) if c[0][2]<=c[-1][2] else (c[-1],c[0])
+        if i in want and part.get(i,i) not in seen:
+            seen.add(part.get(i,i)); c=g['coordinates']; lo,hi=(c[0],c[-1]) if c[0][2]<=c[-1][2] else (c[-1],c[0])
             ends[part.get(i,i)].append((lo,hi,p.get('liftType'),p.get('name'),iso,loc,i in part))
 towns=collections.defaultdict(list); f=os.path.expanduser('~/osrm-drive-times/japan/origins/cities500.txt')
 for c in csv.reader(open(f,encoding='utf-8'),delimiter='\t',quoting=csv.QUOTE_NONE):
@@ -70,9 +75,9 @@ def add(b,x,lifts,osm,shared=False):
     if len(real)<2: look.append((b,x['slug'],f'{len(real)} lift'))
     if hi[2]-lo[2]<100: look.append((b,x['slug'],f'only {hi[2]-lo[2]:.0f} m high'))
     out.append({'name':x['name'],'slug':x['slug'],'state':code,'lat':round(lo[1],5),'lon':round(lo[0],5),'base_elev_ft':round(lo[2]*3.28084),'summit_elev_ft':round(hi[2]*3.28084),
-      'summit_lat':round(hi[1],5),'summit_lon':round(hi[0],5),'time_zone':TZ[code[:2]],'_osm':osm,'_lifts':len(real),'_website':x['website'],'_webcams':x.get('webcams'),'_batch':b,**({'_village':VILLAGES.get(x['slug']) or [round(sum(l[0][1] for l in lifts)/len(lifts),4),round(sum(l[0][0] for l in lifts)/len(lifts),4)]} if shared else {})})
+      'summit_lat':round(hi[1],5),'summit_lon':round(hi[0],5),'time_zone':TZ[code[:2]],'_osm':osm,'_also':ALSO.get(x['slug']) or ([] if shared else ALSO.get(osm,[])),'_lifts':len(real),'_website':x['website'],'_webcams':x.get('webcams'),'_batch':b,**({'_village':VILLAGES.get(x['slug']) or [round(sum(l[0][1] for l in lifts)/len(lifts),4),round(sum(l[0][0] for l in lifts)/len(lifts),4)]} if shared else {})})
 for b,p,src in places:
-    if not p['keep'] or p.get('partOf'): continue
+    if not p['keep'] or p.get('partOf') or p['slug'] in json.load(open(A+'drops.json')).get('places',[]): continue
     L=ends[p['id']]
     if not p.get('split'): add(b,p,L,p['id']); continue
     names={x['slug']:{fold(w) for n in (x.get('village'),x['name']) for w in [n]+re.split(r'\s*(?:[(),/]| and | et )\s*',n or '') if w and len(fold(w))>3} for x in p['split']}
@@ -90,5 +95,5 @@ for b,p,src in places:
         if known: mine[min(known,key=lambda s:miles(known[s][0],known[s][1],l[0][1],l[0][0]))].append(l)
     for x in p['split']: add(b,{**x,'webcams':x.get('webcams')},mine[x['slug']],p['id'],True)
 json.dump(out,open(A+'seeds-draft.json','w'),ensure_ascii=False,indent=1)
-print(len(out),'resorts',collections.Counter(r['state'] for r in out)); print('bases above a valley lift:'); [print('  ',*m) for m in moved]; print('to look at:'); [print('  ',*l) for l in look]
+print(len(out),'resorts',collections.Counter(r['state'] for r in out)); print('bases above a valley lift:'); [print('  ',*m) for m in moved]; [look.append(('merged','into a split place',s)) for k,s in ALSO.items() if k not in {r['_osm'] for r in out if '_village' not in r}|{r['slug'] for r in out}]; print('to look at:'); [print('  ',*l) for l in look]
 if '-v' in os.environ.get('V',''): [print(r['slug'],r['state'],r['_lifts'],round(r['base_elev_ft']/3.28084),round(r['summit_elev_ft']/3.28084)) for r in out]

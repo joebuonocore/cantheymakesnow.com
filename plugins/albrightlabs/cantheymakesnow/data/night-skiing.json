@@ -23,6 +23,24 @@
    "note": "Haunold (Baranci) in Innichen, from 19:00; day passes aren't valid. South Tyrol's events calendar lists no night on Jan 1.",
    "checked": "2026-12-28"
   },
+  "adelboden-lenk": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-02-05",
+    "to": "2027-02-26"
+   },
+   "source": "https://www.adelboden-lenk.ch/chuenisbinacht",
+   "note": "\"Chuenis bi Nacht\": from 18:45 on the World Cup run in Adelboden, with a show at 20:00. Last run down 21:30. Only in good weather, decided three days before.",
+   "checked": "2026-12-28"
+  },
   "afton-alps": {
    "schedule": [
     {
@@ -3830,6 +3848,25 @@
    "note": "Fridays and Saturdays, 17:00 to 21:00; last lift 20:45. Lift 1 only.",
    "checked": "2026-12-28"
   },
+  "grindelwald-first": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-30",
+    "to": "2027-03-04"
+   },
+   "source": "https://www.outdoor.ch/en/outdoor-ski-school/night-skiing-bodmi-arena",
+   "note": "From 17:30 on the lit beginners' slope at Bodmi Arena, by drag lift, run by the ski school Outdoor. Not on the First runs.",
+   "checked": "2026-12-28"
+  },
   "grouse-mountain": {
    "schedule": [
     {
@@ -3883,6 +3920,81 @@
    },
    "source": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/night-time-skiing",
    "note": "Guggenberg lift in Taisten, Fridays from 19:30; first night from South Tyrol's events calendar, which goes on to Mar 26 though the lift's season ends Mar 14. Also the Berglift in St. Magdalena on Dec 29 and Jan 4, 18:30 to 22:30 (suedtirolerland.it).",
+   "checked": "2026-12-28"
+  },
+  "gstaad-eggli-videmanette": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-02-25"
+   },
+   "source": "https://bergbahnen-gstaad.ch/dc/detail/Veranstaltung/eggli-night-vibes-ski-fondue-party",
+   "note": "\"Eggli Night Vibes\": 16:30 to 22:00 on the lit Schopfen run. The resort's page about the area starts the series on Dec 31, the event page and its list of dates on Jan 7.",
+   "checked": "2026-12-28"
+  },
+  "gstaad-zweisimmen-schonried": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-01-29",
+     "to": "2027-01-29",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-02-05",
+     "to": "2027-02-05",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-12",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-02-19",
+     "to": "2027-02-19",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-02-26",
+     "to": "2027-02-26",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "season": null,
+   "source": "https://bergbahnen-gstaad.ch/dc/detail/Veranstaltung/rinderberg-snow-night-6",
+   "note": "\"Rinderberg Snow Night\": 18:00 to 21:30 on the lit run from the middle station down to Zweisimmen.",
    "checked": "2026-12-28"
   },
   "gunstock-mountain-resort": {
@@ -6567,6 +6679,25 @@
    "note": "The 2 tows and their runs. Dates from the Haute-Savoie tourism site; its own live page confirmed Dec 28.",
    "checked": "2026-12-28"
   },
+  "les-pres-dorvin": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "21:45"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://presdorvin-ski.ch/de/homed/",
+   "note": "19:15 to 21:45 on lit runs, only in good conditions.",
+   "checked": "2026-12-28"
+  },
   "les-saisies": {
    "schedule": [
     {
@@ -6695,6 +6826,23 @@
    "season": null,
    "source": "https://www.libertymountainresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
    "note": "From a search result quoting its own hours page (the site refuses us). Opening day not announced yet.",
+   "checked": "2026-12-28"
+  },
+  "linden": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:45"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.skilift-linden.ch/skigebiet/anlagen",
+   "note": "19:30 to 21:45 on lit runs 1 and 2 and the children's lift, when there's snow.",
    "checked": "2026-12-28"
   },
   "little-ski-hill": {
@@ -7147,6 +7295,33 @@
    "source": "https://www.megahira.co.jp/",
    "note": "Saturdays 17:00 to 21:00 (1/16, 1/23, 1/30, 2/6, 2/13).",
    "checked": "2026-12-26"
+  },
+  "meiringen-hasliberg": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-03-05"
+   },
+   "source": "https://meiringen-hasliberg.ch/93/nachtskifahren-und-nachtschlitteln",
+   "note": "18:00 to 22:00 on the lit runs 14 and 23 from Mägisalp to Reuti, and on Dec 31. Last ride up from Reuti 21:45.",
+   "checked": "2026-12-28"
   },
   "middlebury-snow-bowl": {
    "schedule": [
@@ -14085,6 +14260,36 @@
    "season": null,
    "source": "https://www.winterplace.com/mountain/hours-of-operation",
    "note": "No night skiing Tue/Wed; typically early Dec to early Mar"
+  },
+  "wiriehorn": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "except": [
+    "2026-12-25"
+   ],
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.wiriehorn.ch/de/tickets-betriebsinfos/",
+   "note": "18:00 to 22:00, in good weather. On Saturday Dec 26 instead of Dec 25, says interlaken.swiss.",
+   "checked": "2026-12-28"
   },
   "woods-valley": {
    "schedule": [

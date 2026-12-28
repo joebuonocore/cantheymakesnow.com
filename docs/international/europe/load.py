@@ -7,7 +7,7 @@ d=json.load(open(S+'seeds-draft.json')); rows=[{k:v for k,v in r.items() if not 
 rows.sort(key=lambda r:(r['state'],r['slug'])); json.dump(rows,open(P+'updates/seeds/resorts-europe.json','w'),ensure_ascii=False,indent=1)
 def save(f,d,raw): l=raw.split('\n')[1]; open(f,'w',encoding='utf-8').write(json.dumps(d,indent=len(l)-len(l.lstrip()),ensure_ascii=False)+('\n' if raw.endswith('\n') else ''))
 f=P+'data/resort-ids.json'; raw=open(f,encoding='utf-8').read(); ids=json.loads(raw)
-for r in d: ids[r['slug']]={**ids.get(r['slug'],{}),'openskimap':r['_osm'],'website':r['_website'],**({'village':r['_village']} if '_village' in r else {})}
+for r in d: ids[r['slug']]={**{k:v for k,v in ids.get(r['slug'],{}).items() if k!='openskimapAlso'},'openskimap':r['_osm'],**({'openskimapAlso':r['_also']} if r['_also'] else {}),'website':r['_website'],**({'village':r['_village']} if '_village' in r else {})}
 save(f,ids,raw)
 f=P+'data/webcams.json'; raw=open(f,encoding='utf-8').read(); w=json.loads(raw); t=w.get('resorts',w); n=0
 for r in d:
