@@ -306,6 +306,18 @@ class SiteTest extends PluginTestCase
         $this->assertSame(0, $this->noaaRequests);
     }
 
+    public function testEveryCountryCanBePlannedAndListed()
+    {
+        $page = $this->get('/trip-planner')->assertStatus(200);
+        foreach (['Canada' => 'BC', 'Austria' => 'AT-7', 'Switzerland' => 'CH-VS', 'France' => 'FR-73', 'Italy' => 'IT-BZ', 'Japan' => 'NA', 'Australia' => 'NW'] as $country => $code) {
+            $page->assertSee('<optgroup label="' . $country . '">', false)->assertSee('<option value="' . $code . '"', false);
+        }
+        $directory = $this->get('/resorts')->assertStatus(200);
+        foreach (['Canada:', 'Austria:', 'Switzerland:', 'France:', 'Italy:', 'Japan:', 'Australia:'] as $label) {
+            $directory->assertSee('>' . $label . '</span>', false);
+        }
+    }
+
     public function testJapaneseResortsAndTheirHours()
     {
         Resort::query()->update(['is_enabled' => false]);

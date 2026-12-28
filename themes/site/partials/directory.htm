@@ -11,7 +11,7 @@ description = "Resort directory for /resorts: every resort grouped by state (US 
     </nav>
     <nav class="directory__states" aria-label="States">
         {# A country's name before its first state, province, prefecture or region (after the US). #}
-        {% set countryNames = {CA: 'Canada', JP: 'Japan', AU: 'Australia', NZ: 'New Zealand'} %}
+        {% set countryNames = {CA: 'Canada', AT: 'Austria', CH: 'Switzerland', FR: 'France', IT: 'Italy', JP: 'Japan', AU: 'Australia', NZ: 'New Zealand'} %}
         {% for group in groups %}
             {% if countryNames[group.country] is defined and (loop.first or groups[loop.index0 - 1].country != group.country) %}<span class="directory__country" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }}>{{ countryNames[group.country] }}:</span>{% endif %}
             <a href="#{{ group.code|lower }}" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }}>{{ group.name }}</a>

@@ -183,4 +183,33 @@ class TripPlannerTest extends TestCase
         $r = ['verdict' => [$day('2026-12-10', 'fair', 1), $day('2026-12-11', 'good', 2), $day('2026-12-12', 'good', 2)]] + $this->resort('Dry', 'VT', 43.62, -72.80, [0, 0, 0], [20, 0, 9]);
         $this->assertSame('2026-12-11', TripPlanner::rank([$r], ['state' => 'VT'], ['2026-12-10', '2026-12-11', '2026-12-12'])[0]['best']['date'], 'The first of the two good days, as its own page says');
     }
+
+    /** The shipped drive times: every country's start points, and trips to every European resort. */
+    public function testTheDriveTimeFilesCoverEveryCountry()
+    {
+        $dir = __DIR__ . '/../../data/drive-times/';
+        $countries = $ids = [];
+        $newBrunswick = 0;
+        foreach (array_slice(gzfile($dir . 'origins.csv.gz'), 1) as $line) {
+            [$id, $code, $country] = str_getcsv(trim($line), ',', '"', '');
+            $countries[$country] = ($countries[$country] ?? 0) + 1;
+            $ids[$id] = true;
+            $newBrunswick += $country === 'CA' && $code[0] === 'E';
+        }
+        foreach (['US' => 30000, 'CA' => 1500, 'JP' => 1000, 'AU' => 500, 'NZ' => 100, 'AT' => 200, 'CH' => 300, 'FR' => 2000, 'IT' => 2000, 'DE' => 1000, 'LI' => 1] as $country => $least) {
+            $this->assertGreaterThanOrEqual($least, $countries[$country] ?? 0, $country);
+        }
+        // European codes start with E, and so do New Brunswick's postal codes: both have to be there.
+        $this->assertGreaterThan(100, $newBrunswick);
+        $trips = [];
+        $in = gzopen($dir . 'times.csv.gz', 'r');
+        gzgets($in);
+        while (($line = gzgets($in)) !== false) {
+            $slug = strtok($line, ',');
+            $trips[$slug] = isset($ids[strtok(',')]) ? ($trips[$slug] ?? 0) + 1 : $this->fail("{$slug}: a trip from nowhere");
+        }
+        gzclose($in);
+        $europe = array_column(json_decode(file_get_contents(__DIR__ . '/../../updates/seeds/resorts-europe.json'), true), 'slug');
+        $this->assertSame([], array_values(array_diff($europe, array_keys($trips))), 'A European resort nobody can drive to');
+    }
 }

@@ -75,7 +75,7 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 | Backup forecast outside the US | MET Norway (`classes/MetNorwayForecast.php`; NLOD and CC BY 4.0) |
 | Snowmaking facts | Resorts' own sites, press releases, news and Wikipedia, gathered by hand with sources (`data/snowmaking.json`) |
 | Season passes | The pass companies' own sites, entered by hand per season (`data/passes/2026-27.json`). Ikon, Indy and Mountain Collective are checked weekly for changes; Epic and the regional passes by hand |
-| Drive times | Computed once from OpenStreetMap (ODbL) with OSRM, from US ZIP areas (Census) and Canadian postal areas and Japanese, Australian and New Zealand towns (GeoNames) to each resort within 6 hours (`docs/drive-times`, `data/drive-times`) |
+| Drive times | Computed once from OpenStreetMap (ODbL) with OSRM, from US ZIP areas (Census) and Canadian postal areas, Japanese, Australian and New Zealand towns, and the larger towns around the Alps and Pyrenees (GeoNames) to each resort within 6 hours (`docs/drive-times`, `data/drive-times`) |
 
 ## Where things live
 

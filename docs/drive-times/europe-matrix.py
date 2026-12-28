@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 TOWNS, SRC = os.path.expanduser(sys.argv[1]), sys.argv[2]
 RESORTS = json.load(open(sys.argv[3], encoding='utf-8')); OUT = sys.argv[4] if len(sys.argv) > 4 else SRC
+EUROPE = ('AT', 'CH', 'FR', 'IT', 'LI', 'DE')  # by country: New Brunswick's postal codes start with E too
 MIN_PEOPLE, MAX_MILES, MAX_MINUTES, CHUNK, PORT = 5000, 450, 360, 3000, 5003
 
 
@@ -33,10 +34,10 @@ with open(TOWNS, encoding='utf-8') as f:
         if c[6] == 'P' and int(c[14] or 0) >= MIN_PEOPLE and (c[8] in ('AT', 'CH', 'FR', 'IT', 'LI') or (c[8] == 'DE' and c[10] in ('01', '02'))):
             towns.append((f'E{c[0]}', c[8], round(float(c[4]), 4), round(float(c[5]), 4)))
 towns.sort()
-origins = read('origins.csv.gz'); head_o, origins = origins[0], [r for r in origins[1:] if not r[1].startswith('E')]
+origins = read('origins.csv.gz'); head_o, origins = origins[0], [r for r in origins[1:] if r[2] not in EUROPE]
 slugs = {r['slug'] for r in RESORTS}; times = read('times.csv.gz'); head_t, times = times[0], times[1:]
 first = max(int(r[0]) for r in origins) + 1
-old = {r[0] for r in read('origins.csv.gz')[1:] if r[1].startswith('E')}
+old = {r[0] for r in read('origins.csv.gz')[1:] if r[2] in EUROPE}
 times = [r for r in times if r[1] not in old and r[0] not in slugs]
 start_points = [(first + i, *t) for i, t in enumerate(towns)]
 

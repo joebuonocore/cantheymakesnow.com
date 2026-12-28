@@ -40,7 +40,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                         <label>A whole state
                             <select name="state" class="form-select">
                                 <option value="">Any</option>
-                                {% for country in [{code: 'US', name: 'United States'}, {code: 'CA', name: 'Canada'}, {code: 'JP', name: 'Japan'}, {code: 'AU', name: 'Australia'}, {code: 'NZ', name: 'New Zealand'}] %}
+                                {% for country in [{code: 'US', name: 'United States'}, {code: 'CA', name: 'Canada'}, {code: 'AT', name: 'Austria'}, {code: 'CH', name: 'Switzerland'}, {code: 'FR', name: 'France'}, {code: 'IT', name: 'Italy'}, {code: 'JP', name: 'Japan'}, {code: 'AU', name: 'Australia'}, {code: 'NZ', name: 'New Zealand'}] %}
                                     <optgroup label="{{ country.name }}">
                                         {% for g in plan.states|filter(g => g.country == country.code) %}<option value="{{ g.code }}"{{ q.state == g.code ? ' selected' }}>{{ g.name }}</option>{% endfor %}
                                     </optgroup>
