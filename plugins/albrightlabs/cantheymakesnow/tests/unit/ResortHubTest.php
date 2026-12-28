@@ -212,6 +212,7 @@ class ResortHubTest extends PluginTestCase
         $palafour = $line([[6.905, 45.470, 2100], [6.899, 45.480, 2600]], ['liftType' => 'chair_lift']);
         $olympique = $line([[6.950, 45.450, 2827], [6.976, 45.447, 1849]], ['liftType' => 'cable_car']); // mapped from the top down
         $this->assertSame([7, 9], [$terrain::nearestVillage($palafour, $villages), $terrain::nearestVillage($olympique, $villages)]);
+        $this->assertSame([true, true, false, false, false], array_map(fn ($s) => $terrain::working(['properties' => array_filter(['status' => $s])]), [null, 'operating', 'planned', 'construction', 'abandoned']));
         // An area's outline, and one without heights, go by what they have.
         $this->assertSame(9, $terrain::nearestVillage($line([[[6.981, 45.449], [6.982, 45.450], [6.981, 45.449]]], [], 'Polygon'), $villages));
         $run = $line([[6.95, 45.45, 2800], [6.95, 45.459, 2300]], ['difficulty' => 'intermediate']);

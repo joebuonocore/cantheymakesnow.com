@@ -54,7 +54,7 @@ class ImportTerrain extends Command
         if (!$liftsOnly) {
             $this->stream('runs', function (array $f, array $resortIds) use (&$runs) {
                 $p = $f['properties'];
-                if (!array_intersect($p['uses'] ?? [], ['downhill', 'snow_park', 'sled']) || in_array($p['status'] ?? 'operating', ['abandoned', 'disused', 'proposed'], true)) {
+                if (!array_intersect($p['uses'] ?? [], ['downhill', 'snow_park', 'sled']) || !Terrain::working($f)) {
                     return;
                 }
                 if (!in_array('downhill', $p['uses'] ?? [], true) && !in_array('snow_park', $p['uses'] ?? [], true)) {
@@ -70,8 +70,7 @@ class ImportTerrain extends Command
             }, $areaToResort);
         }
         $this->stream('lifts', function (array $f, array $resortIds) use (&$lifts) {
-            if (in_array($f['properties']['status'] ?? 'operating', ['abandoned', 'disused', 'proposed', 'construction'], true)
-                || ($f['properties']['access'] ?? null) === 'private') {
+            if (!Terrain::working($f) || ($f['properties']['access'] ?? null) === 'private') {
                 return;
             }
             $lift = Terrain::lift($f);

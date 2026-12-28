@@ -4230,6 +4230,26 @@
    "note": "Seven Thursdays only: free night skiing on the Lamark lifts from 19:30 to 20:50, before the show at 21:00.",
    "checked": "2026-12-28"
   },
+  "hochkonig": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "wed",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-05"
+   },
+   "source": "https://www.hochkoenig.at/de/infrastruktur/maria-alm-nachtskifahren-am-simmerlift.html",
+   "note": "Simmerlift in Maria Alm, from 18:30. From a search result quoting this page of its site; the page itself gave an error on Dec 28.",
+   "checked": "2026-12-28"
+  },
   "hochoetz": {
    "schedule": [
     {
@@ -5104,6 +5124,27 @@
    "note": "Dec 25 and Jan 1, then every Thursday, from 19:00, with live music.",
    "checked": "2026-12-28"
   },
+  "katschberg": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-24"
+   ],
+   "season": {
+    "from": "2026-12-10",
+    "to": "2027-03-25"
+   },
+   "source": "https://www.katschi.at/auf-der-piste-katschberg",
+   "note": "Königswiese run, from 18:00.",
+   "checked": "2026-12-28"
+  },
   "kelly-canyon": {
    "schedule": [
     {
@@ -5849,6 +5890,29 @@
    },
    "source": "https://skileavenworth.com/hours",
    "note": "Wed-Fri 3:30-8pm evening session during regular season; page doesn't use the term night skiing"
+  },
+  "leogang": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "thu",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.saalfelden-leogang.com/Schanteilift-en",
+   "note": "Schantei lift in the village, from 19:00. The lift runs Dec 12 to Mar 14, when there is enough snow.",
+   "checked": "2026-12-28"
   },
   "les-arcs": {
    "schedule": [
@@ -8541,6 +8605,22 @@
    "note": "Obergurgl on Mondays (Dec 14 to Mar 22), last ride up 21:30; Hochgurgl on Thursdays (Dec 10 to Mar 25), last ride up 21:00. Both from 18:30. In bad weather Monday moves to Tuesday. This week, by its live notice: Dec 28 moved to Dec 29 for wind, and Hochgurgl is on Wednesday Dec 30, read here as instead of Thursday Dec 31.",
    "checked": "2026-12-28"
   },
+  "obertauern": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "thu"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.obertauern.com/winter/skigebiet-oesterreich/nachtskilauf.html",
+   "note": "Edelweissbahn, from 19:00, on a run of about 1.5 km. No start or end date given.",
+   "checked": "2026-12-28"
+  },
   "obertilliach": {
    "schedule": [
     {
@@ -9431,6 +9511,23 @@
    "note": "Night skiing starts Dec 29 (notice of Dec 26), later than the planned Dec 22. Nightly to Jan 3, then no Sundays, Mondays or last days of holiday weekends; Jan 10 and Mar 21 are special openings (https://ryuoo.com/winter/price_w/).",
    "checked": "2026-12-28"
   },
+  "saalbach-hinterglemm": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "wed",
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.saalbach.com/en/winter/activities/floodlit-slopes_a_1690",
+   "note": "Unterschwarzach lift in Hinterglemm, from 16:30, from the end of December (no dates given).",
+   "checked": "2026-12-28"
+  },
   "sahoro-resort": {
    "schedule": [
     {
@@ -9731,6 +9828,28 @@
    "season": null,
    "source": "https://sasquatchmountain.ca/hours/",
    "note": "From a search result quoting its own hours page. SkiCentral had it closing at 4 PM on Dec 27, so check that night skiing has started.",
+   "checked": "2026-12-28"
+  },
+  "schmittenhohe": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2027-02-09"
+   ],
+   "season": {
+    "from": "2027-01-05",
+    "to": "2027-02-25"
+   },
+   "source": "https://www.schmitten.at/en/Winter-on-the-mountain/Skiing/more-highlights",
+   "note": "Ebenbergbahn in Zell am See, depending on snow. Start time not given.",
    "checked": "2026-12-28"
   },
   "schuss-mountain-at-shanty-creek": {
@@ -13589,6 +13708,22 @@
   },
   "flaine": {
    "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/70/240/43839558/12+IN+GMD+RM+Horaires+RM+20262027+-+Valid+Carroz+Giffre+Flaine+IndC.pdf",
+   "checked": "2026-12-28"
+  },
+  "fageralm": {
+   "source": "https://www.reiteralm.at/de/info-und-service/betriebszeiten",
+   "checked": "2026-12-28"
+  },
+  "flachau-wagrain": {
+   "source": "https://www.snow-space.com/betriebszeiten",
+   "checked": "2026-12-28"
+  },
+  "werfenweng": {
+   "source": "https://www.bergbahnen-werfenweng.com/winter/preise-zeiten/saison-betriebszeiten",
+   "checked": "2026-12-28"
+  },
+  "zauchensee": {
+   "source": "https://www.zauchensee.at/de/betriebs-und-oeffnungszeiten.html",
    "checked": "2026-12-28"
   }
  }

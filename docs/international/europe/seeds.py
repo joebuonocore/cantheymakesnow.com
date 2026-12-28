@@ -21,6 +21,7 @@ part={p['id']:p['partOf'] for _,p,_ in places if p.get('partOf')}
 want={p['id'] for _,p,_ in places if p['keep'] or p.get('partOf')}; ends=collections.defaultdict(list)
 for f in json.load(open(S+'osm/lifts.geojson'))['features']:
     p=f['properties']; g=f['geometry']
+    if (p.get('status') or 'operating')!='operating' or p.get('access')=='private': continue # planned and half-built ones are on the map too
     if g['type']!='LineString' or len(g['coordinates'][0])<3: continue
     iso=next((x.get('iso3166_2') for x in p.get('places') or [] if x.get('iso3166_2')),None)
     loc={fold(v.get('locality')) for x in p.get('places') or [] for v in (x.get('localized') or {}).values() if v.get('locality')}
@@ -28,7 +29,7 @@ for f in json.load(open(S+'osm/lifts.geojson'))['features']:
         i=(a.get('properties') or a).get('id')
         if i in want:
             c=g['coordinates']; lo,hi=(c[0],c[-1]) if c[0][2]<=c[-1][2] else (c[-1],c[0])
-            ends[part.get(i,i)].append((lo,hi,p.get('liftType'),p.get('name'),iso,loc))
+            ends[part.get(i,i)].append((lo,hi,p.get('liftType'),p.get('name'),iso,loc,i in part))
 towns=collections.defaultdict(list); f=os.path.expanduser('~/osrm-drive-times/japan/origins/cities500.txt')
 for c in csv.reader(open(f,encoding='utf-8'),delimiter='\t',quoting=csv.QUOTE_NONE):
     if c[8] in ('AT','CH','FR','IT'):
@@ -41,11 +42,27 @@ def village(x,near):
         for w in [n]+re.split(r'\s*[(,/]\s*',n or ''):
             c=[t for t in towns.get(fold(w),[]) if miles(t[0],t[1],near[0],near[1])<25]
             if c: return min(c,key=lambda t:miles(t[0],t[1],near[0],near[1]))[:2]
-TZ={'AT':'Europe/Vienna','CH':'Europe/Zurich','FR':'Europe/Paris','IT':'Europe/Rome'}; out=[]; look=[]
+BASES=json.load(open(A+'bases.json'))
+RUNS=collections.defaultdict(list)
+for lon,lat,m,ids in json.load(open(A+'run-ends.json')):
+    for i in ids:
+        if i in want: RUNS[part.get(i,i)].append((lon,lat,m))
+def skiable(l,osm):
+    "Does a run come down to this lift's bottom station (within 300 m and 60 m of height)?"
+    x,y,z=l[0][:3]; return any(abs(r[2]-z)<60 and miles(r[1],r[0],y,x)<.19 for r in RUNS[osm])
+TZ={'AT':'Europe/Vienna','CH':'Europe/Zurich','FR':'Europe/Paris','IT':'Europe/Rome'}; out=[]; look=[]; moved=[]
 def add(b,x,lifts,osm,shared=False):
     real=[l for l in lifts if l[2] not in ('magic_carpet','rope_tow')] or lifts
     if not real: look.append((b,x['slug'],'no lifts on the map')); return
-    lo=min((l[0] for l in real),key=lambda c:c[2]); hi=max((l[1] for l in real),key=lambda c:c[2])
+    # A practice hill folded into a resort never sets its base. bases.json names the lift to start from where the lowest one is a town's gondola.
+    own=[l for l in real if not l[6]] or real; first=BASES.get(x['slug']); chosen=[l for l in own if first and first in (l[3] or '')]
+    if first and not chosen: look.append((b,x['slug'],'base lift not found: '+first))
+    low=sorted(own,key=lambda l:l[0][2])
+    # The base is the lowest lift a run comes down to: a gondola up from a valley town isn't where the snow has to be.
+    reached=[l for l in own if skiable(l,osm)]
+    if not reached and RUNS[osm]: look.append((b,x['slug'],'no run ends at a lift: lowest lift used'))
+    if not first and reached and low and min(l[0][2] for l in reached)-low[0][0][2]>150: moved.append((x['slug'],round(low[0][0][2]),low[0][3],round(min(l[0][2] for l in reached))))
+    lo=min((l[0] for l in chosen or reached or own),key=lambda c:c[2]); hi=max((l[1] for l in real),key=lambda c:c[2])
     code=json.load(open(A+'states.json')).get(x['slug']) or collections.Counter(l[4] for l in real if l[4]).most_common(1)[0][0]
     if len(real)<2: look.append((b,x['slug'],f'{len(real)} lift'))
     if hi[2]-lo[2]<100: look.append((b,x['slug'],f'only {hi[2]-lo[2]:.0f} m high'))
@@ -70,5 +87,5 @@ for b,p,src in places:
         if known: mine[min(known,key=lambda s:miles(known[s][0],known[s][1],l[0][1],l[0][0]))].append(l)
     for x in p['split']: add(b,{**x,'webcams':x.get('webcams')},mine[x['slug']],p['id'],True)
 json.dump(out,open(A+'seeds-draft.json','w'),ensure_ascii=False,indent=1)
-print(len(out),'resorts',collections.Counter(r['state'] for r in out)); print('to look at:'); [print('  ',*l) for l in look]
+print(len(out),'resorts',collections.Counter(r['state'] for r in out)); print('bases above a valley lift:'); [print('  ',*m) for m in moved]; print('to look at:'); [print('  ',*l) for l in look]
 if '-v' in os.environ.get('V',''): [print(r['slug'],r['state'],r['_lifts'],round(r['base_elev_ft']/3.28084),round(r['summit_elev_ft']/3.28084)) for r in out]
