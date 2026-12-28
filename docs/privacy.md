@@ -14,7 +14,7 @@ Traffic, Nov 27 to Dec 26, 2026: 1,600 active users in Analytics (1,244 US, 59 C
 
 | Rule | What it says | For us |
 |---|---|---|
-| GDPR, Article 3 (EDPB Guidelines 3/2018) | A site being reachable from the EU isn't enough; aiming at people there or monitoring them is. Tracking with cookies can be monitoring | Probably doesn't apply today. **It would once we cover the Alps** |
+| GDPR, Article 3 (EDPB Guidelines 3/2018) | A site being reachable from the EU isn't enough; aiming at people there or monitoring them is. Tracking with cookies can be monitoring | Very likely applies from the day the Alps go live: we cover resorts there, in euros and francs, and count visits |
 | ePrivacy, Article 5(3) (EDPB Guidelines 2/2023) | Covers more than cookies: a script that sends information back from the browser can count | Analytics' cookieless signals could count, so nothing is sent before Allow |
 | Quebec Law 25 (the regulator's guidance) | Functions that identify, locate or profile must be off by default; it names web analytics. The law's own text wasn't readable (403) | Unclear whether it reaches us; we cover Quebec resorts, so we ask |
 | Japan, Telecommunications Business Act (law firm summaries) | A published notice, not consent | `/privacy` lists what goes to whom |
@@ -36,6 +36,19 @@ Sources: [EDPB 3/2018](https://www.edpb.europa.eu/our-work-tools/our-documents/g
 | Analytics | Google, property 463679309 | Events 2 months, users 14 months (read in Admin, 2026-12-27) |
 | Settings, saved places, passes, the analytics answer (`ctms.analytics`), the map answer (`ctms.map`) | The visitor's browser | Until cleared; the analytics answer counts for a year |
 
+## What we use it for, and on what ground (GDPR, Articles 6 and 30)
+
+| Use | Whose data | Ground | Who else gets it | Leaves Europe? |
+|---|---|---|---|---|
+| Alerts by email | People who sign up and confirm | Their permission; every email can stop it | Brevo (France) | Yes: stored in New York |
+| Analytics in Europe, Ontario and Quebec | Visitors who choose Allow | Their permission; the switch on `/privacy` takes it back | Google | Yes |
+| Analytics elsewhere | Visitors | Our interest in knowing which pages are used | Google | Not from Europe |
+| Google map and place search | Visitors who choose "Show the map", or type in the search box | Permission for the map; for search, what they asked for | Google | Yes |
+| Corrections | People who send one | Our interest in getting facts right | Brevo | Yes |
+| Server logs and abuse counts | Every visitor (IP address) | Our interest in keeping the site up and safe | DigitalOcean | Yes: New York |
+
+No other company sees a visitor who just reads a page in Europe: styles and scripts come from our own server (Bootstrap was on jsDelivr until the Alps release).
+
 ## Kept out of logs and Analytics
 - Passes and the starting point are posted (`data/place.json`, `data/drive.json`, `passes/best.json`), so the pass card and saved lists keep them out of the request log. The trip planner, pass finder, pass planner and Compare are ordinary shareable addresses, so what's picked there is in the address, the log and Analytics' page address.
 - A looked-up place is rounded to two decimals before any weather service gets it, typed or shared.
@@ -49,7 +62,7 @@ Sources: [EDPB 3/2018](https://www.edpb.europa.eu/our-work-tools/our-documents/g
 - The emailed links (`/alerts/manage/…`) have no analytics, so no question either.
 
 ## Look again when
-- **The Alps go live:** GDPR very likely applies then. A site outside the EU and UK usually has to name a representative there; Joe decided on 2026-12-27 to launch without one, knowing that. Never claim to have one. Look at this again if a regulator or visitor asks. Still to check: a German or French privacy page, and a record of consent.
+- **Someone asks about Europe:** GDPR very likely applies once the Alps are live. A site outside the EU and UK usually has to name a representative there; Joe decided on 2026-12-27 to launch without one, knowing that. Never claim to have one. Look at this again if a regulator or visitor asks. Still to check: a German or French privacy page, and a record of consent.
 - We add ads, accounts, payments, or any new outside service.
 - Canada or Europe passes about 10% of visitors.
 - Google changes consent mode, or once a year (next: December 2027).
