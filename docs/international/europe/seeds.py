@@ -12,6 +12,11 @@ batches=sys.argv[1:]; places=[]
 for b in batches:
     src={r['id']:r for r in json.load(open(A+f'batches/{b}.json'))}
     for p in json.load(open(A+f'out/{b}/places.json')): places.append((b,p,src.get(p['id'],{})))
+SAME=json.load(open(A+'same-as.json')); RENAME=json.load(open(A+'rename.json'))
+for _,p,_ in places:
+    p['id']=SAME.get(p['id'],p['id'])
+    for x in [p]+(p.get('split') or []):
+        if x.get('slug') in RENAME: x['slug'],x['name']=RENAME[x['slug']]
 part={p['id']:p['partOf'] for _,p,_ in places if p['keep'] and p.get('partOf')}
 want={p['id'] for _,p,_ in places if p['keep']}; ends=collections.defaultdict(list)
 for f in json.load(open(S+'osm/lifts.geojson'))['features']:

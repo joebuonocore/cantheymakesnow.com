@@ -1,0 +1,3917 @@
+{
+ "made": "2026-12-28",
+ "hours": [
+  {
+   "slug": "axamer-lizum",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.axamer-lizum.at/winter",
+   "note": null
+  },
+  {
+   "slug": "bergeralm",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.bergeralm.net/",
+   "note": "Gondola 08:30 to 16:30; the other lifts 09:00 to 16:00."
+  },
+  {
+   "slug": "bergwelt-hahnenkamm",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04"
+   },
+   "source": "https://bergwelt-hahnenkamm.at/",
+   "note": null
+  },
+  {
+   "slug": "berwang",
+   "weekday": {
+    "open": "08:50",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.berwang.tirol/geoeffnete-anlagen",
+   "note": "The Almkopf lift in Bichlbach starts at 08:30."
+  },
+  {
+   "slug": "buchensteinwand",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.bergbahn-pillersee.com/de/oeffnungszeiten-bergbahn-pillersee.html",
+   "note": null
+  },
+  {
+   "slug": "compedal",
+   "weekday": {
+    "open": "10:00",
+    "close": "15:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": null
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-06"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-20"
+    ]
+   ],
+   "source": "https://www.compedal-skilift.at/",
+   "note": "Saturdays and Sundays, and every day in the Christmas and February school holidays. It gives no dates for those: these are Tyrol's official school holidays (Dec 24 to Jan 6, Feb 15 to 20)."
+  },
+  {
+   "slug": "ehrwalder-alm",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.almbahn.at/en/Opening%20hours/",
+   "note": "Gondola and Ganghofer chairlift from 08:00, the other lifts from 08:30."
+  },
+  {
+   "slug": "ehrwalder-wettersteinbahnen",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.wetterstein-bahnen.at/winter/preise-zeiten/betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "elfer",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.stubai.at/skigebiete/elferbahnen/elfer-live/oeffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "fendels",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.kaunertal.com/de/Ihr-Kaunertal/Orte-Sehenswuerdigkeiten/Kaunertal-A-Z/Skigebiet-Fendels_i-2863",
+   "note": "The gondola from Ried runs until 16:15."
+  },
+  {
+   "slug": "fussener-jochle",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-04-04",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "15:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.tannheimertal.com/de/bergbahnen/winterbergbahnen",
+   "note": "From Mar 1 it opens and closes an hour earlier."
+  },
+  {
+   "slug": "galtur",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.galtuer.com/de/tickets-preise/betriebszeiten-preise",
+   "note": null
+  },
+  {
+   "slug": "glungezer",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.glungezerbahn.at/winter/oeffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "hintertuxer-gletscher",
+   "weekday": {
+    "open": "08:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.hintertuxergletscher.at/en/information/service/operating-hours/",
+   "note": "Every day of the year. Skiing until 16:00; the lifts run until 16:30."
+  },
+  {
+   "slug": "hochfugen",
+   "weekday": {
+    "open": "08:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.hochfuegenski.com/am-berg/live-aktuelles/geoeffnete-lifte-pisten/",
+   "note": "Main gondola; most other lifts start at 08:30 or 09:00."
+  },
+  {
+   "slug": "hochkossen",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-29"
+   },
+   "except": [
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18"
+   ],
+   "source": "https://skisport.com/hochkoessen/de/winter/oeffnungszeiten",
+   "note": "Open Dec 12 and 13, then every day from Dec 19."
+  },
+  {
+   "slug": "hochoetz",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2027-01-10",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:15"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.oetztal.com/en/activities/winter/skiing-snowboarding/hochoetz-ski-area/skipass-prices",
+   "note": "Acherkogel gondola from 08:45 (until 16:30); the other lifts 09:00 to 16:15. Dec 24 to Jan 10 the gondola starts at 08:30."
+  },
+  {
+   "slug": "hochzeiger",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.hochzeiger.com/de/oeffnungszeiten-hochzeiger.html",
+   "note": "The gondola runs until 16:30."
+  },
+  {
+   "slug": "hochzillertal",
+   "weekday": {
+    "open": "07:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.hochzillertal.com/aktuelles/news/detail/oeffnungszeiten-winter-2026-2027",
+   "note": "First ride up 07:30, last ride down 16:00. The foot of the same page says 07:30 to 16:30."
+  },
+  {
+   "slug": "jochelspitze",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.lechtaler-bergbahnen.at/de/betriebszeiten.html",
+   "note": null
+  },
+  {
+   "slug": "karwendel-bergbahn",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.karwendel-bergbahn.at/",
+   "note": null
+  },
+  {
+   "slug": "kuhtai",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.kuehtai.info/winter/skigebiet/",
+   "note": "Drag lifts until 16:15."
+  },
+  {
+   "slug": "lermoos",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.bergbahnen-langes.at/service/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "muttereralm",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.muttereralm.at/informationen/oeffnungszeiten",
+   "note": null
+  },
+  {
+   "slug": "nauders",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.nauders.com/en/Your-Nauders/In-Winter/Ski-Pass-Prices",
+   "note": "Bergkastel gondola; the other lifts from 09:00."
+  },
+  {
+   "slug": "neunerkopfle",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.tannheimertal.com/de/bergbahnen/winterbergbahnen",
+   "note": null
+  },
+  {
+   "slug": "rofan",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.rofanseilbahn.at/tarife-und-betriebszeiten-winter/",
+   "note": "The cable car from the valley runs 08:30 to 17:00."
+  },
+  {
+   "slug": "rosshutte",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.rosshuette.at/_files/ugd/05d78c_d60525fe21d14c89802ac1a3a1b914dd.pdf",
+   "note": "From its winter 2026/27 price list."
+  },
+  {
+   "slug": "serfaus-fiss-ladis",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.serfaus-fiss-ladis.at/de/winterurlaub/skigebietsstatus-und-pistenplan",
+   "note": "Gondolas from Fiss and Ladis. From Serfaus the Komperdell gondola runs 08:15 to 16:20. Rides down until 16:30."
+  },
+  {
+   "slug": "serlesbahnen",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.stubai.at/skigebiete/serlesbahnen/serles-live/oeffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "sillian-hochpustertal",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.hochpustertal-ski.at/aktuelles/news/details/oeffnungszeiten-winter-2026-2027",
+   "note": null
+  },
+  {
+   "slug": "skiwelt",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "periods": [
+    {
+     "from": "2027-01-30",
+     "to": "2027-02-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "16:45"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-03-29",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "16:45"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "07:30",
+       "close": "16:45"
+      },
+      "sat": {
+       "open": "07:30",
+       "close": "16:45"
+      }
+     }
+    },
+    {
+     "from": "2027-03-30",
+     "to": "2027-04-04",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skiwelt.at/de/betriebszeiten-lifte-bergbahnkassen.html",
+   "note": "Söll's gondola; it differs by village. To Jan 29 Ellmau, Scheffau and Going close at 16:00, Westendorf at 16:15; from Jan 30 Ellmau and Scheffau 16:30, Hopfgarten and Itter 17:00. Fridays and Saturdays from Feb 12 to Mar 29 the lifts in Westendorf and Brixen start at 07:30. After Mar 29 only Ellmau runs."
+  },
+  {
+   "slug": "st-anton",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.skiarlberg.at/en/st-anton/live-info/cable-cars-lifts",
+   "note": "Galzig, Nasserein and Rendl lifts. Stuben from 08:30."
+  },
+  {
+   "slug": "vent",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-02"
+   },
+   "source": "https://www.oetztal.com/de/aktivitaeten/winter/skifahren-snowboarden/skigebiet-vent/skipasspreise",
+   "note": "The Ochsenkopf drag lift has a midday break and is closed on Saturdays."
+  },
+  {
+   "slug": "zettersfeld",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.lienzer-bergbahnen.at/en/lift-status-operating-hours/",
+   "note": "The gondola from the valley runs until 16:30."
+  },
+  {
+   "slug": "zillertal-arena",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "periods": [
+    {
+     "from": "2026-12-04",
+     "to": "2026-12-24",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.zillertalarena.com/winter/skigebiet/betriebszeiten/",
+   "note": "Zell am Ziller gondola; the last ride up is at 16:00 and the gondola runs until 16:30. Gerlos from 08:30, Königsleiten and Hochkrimml from 09:00."
+  },
+  {
+   "slug": "biberwier",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.bergbahnen-langes.at/service/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "christlum",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.christlum.at/preise-specials",
+   "note": null
+  },
+  {
+   "slug": "gerlosstein",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.zillertalarena.com/winter/skigebiet/betriebszeiten/",
+   "note": "Gerlosstein cable car, every 15 minutes."
+  },
+  {
+   "slug": "gschwandtkopf",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-21"
+   },
+   "source": "https://skigebiet-seefeld.at/winter",
+   "note": null
+  },
+  {
+   "slug": "hoch-imst",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-14",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "15:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.imster-bergbahnen.at/preise-zeiten/oeffnungszeiten/betrieb-winter/",
+   "note": "The practice lift stops from 12:00 to 13:00."
+  },
+  {
+   "slug": "ischgl",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02"
+   },
+   "periods": [
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.ischgl.com/en/winter/operating-times-prices",
+   "note": "Silvretta, Fimba and Pardatschgrat gondolas: last ride up 16:00, last ride down 17:00 (from Mar 28 16:30 and 17:30). Other lifts from 09:00."
+  },
+  {
+   "slug": "kals-matrei",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.gg-resort.at/aktuelles/news/details/oeffnungszeiten-winter-2026-2027",
+   "note": "Gondolas: last ride up 16:00, last ride down 16:30."
+  },
+  {
+   "slug": "kappl",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.kappl-see.com/de/tickets-preise/skipasspreise-betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "kartitsch",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "source": "https://kartitscher-liftgesellschaft.jimdofree.com/%C3%B6ffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "katzenkopf",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.katzenkopf-leutasch.at/de/oeffnungszeiten-winter/",
+   "note": null
+  },
+  {
+   "slug": "kaunertaler-gletscher",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-10-17",
+    "to": "2027-05-17"
+   },
+   "source": "https://www.kaunertaler-gletscher.at/kaunertaler-gletscher/service-und-infos/betriebszeiten.html",
+   "note": null
+  },
+  {
+   "slug": "kellerjoch",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.kellerjochbahn.at/winterbetrieb-2026-27/",
+   "note": null
+  },
+  {
+   "slug": "kitzbuhel",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-04-04"
+   },
+   "periods": [
+    {
+     "from": "2027-02-01",
+     "to": "2027-02-28",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-04-04",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.kitzski.at/de/skigebiet-tirol/fahrplaene-betriebszeiten.html",
+   "note": "Hahnenkamm gondola (from Nov 27); the Fleckalm gondola has the same hours. Before that only the Resterkogel lifts at Pass Thurn ran. Other lifts open 08:30 to 09:00 and close 15:45 to 16:45."
+  },
+  {
+   "slug": "knittellifte",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.knitteltirol.at/skilift.html",
+   "note": "It may stop from 12:00 to 13:00."
+  },
+  {
+   "slug": "mayrhofen",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "periods": [
+    {
+     "from": "2026-12-04",
+     "to": "2026-12-24",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.mayrhofen.at/de/mountopolis/winter/skipass-preise-oeffnungszeiten",
+   "note": "Main lifts; the last ride up on the Penken and Horberg gondolas is at 16:30 and they run down until 17:00. The Ahorn cable car starts at 07:30."
+  },
+  {
+   "slug": "nordkette",
+   "weekday": {
+    "open": "08:30",
+    "close": "17:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-20",
+    "to": "2027-04-25"
+   },
+   "source": "https://nordkette.com/anlagen-fahrplan/",
+   "note": "Seegruben cable car; the Hafelekar cable car runs 09:00 to 16:45. Times of the ski lifts themselves are not given."
+  },
+  {
+   "slug": "obergurgl-hochgurgl",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-19",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.gurgl.com/en/live-information/status?card=lifts",
+   "note": "From its live lift list on Dec 28: the same for every lift."
+  },
+  {
+   "slug": "obertilliach",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-16",
+    "to": "2027-03-30"
+   },
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "15:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://bergbahnen-obertilliach.com/aktuelles/detail/winter-2026-27",
+   "note": null
+  },
+  {
+   "slug": "patscherkofel",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.patscherkofelbahn.at/oeffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "pitztaler-gletscher",
+   "weekday": {
+    "open": "08:40",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-09-26",
+    "to": "2027-05-02"
+   },
+   "source": "https://www.pitztaler-gletscher.at/pistenplan-und-liftstatus",
+   "note": "From its live lift list on Dec 28. The Gletscherexpress runs until 16:20; other lifts from 09:00."
+  },
+  {
+   "slug": "rangger-kopfl",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-29"
+   },
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-29",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.rangger-koepfl.at/winter/infos-downloads/",
+   "note": "The gondola from the valley runs until 16:30."
+  },
+  {
+   "slug": "rifflsee",
+   "weekday": {
+    "open": "08:40",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.pitztaler-gletscher.at/pistenplan-und-liftstatus",
+   "note": "From its live lift list on Dec 28: gondola from 08:40, other lifts from 09:00."
+  },
+  {
+   "slug": "samnaun",
+   "weekday": {
+    "open": "08:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-26",
+    "to": "2027-05-02"
+   },
+   "periods": [
+    {
+     "from": "2027-03-28",
+     "to": "2027-05-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:15",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://bergbahnen-samnaun.ch/betriebszeiten/",
+   "note": "Cable cars from the village: last ride up 16:00 (from Mar 28 16:30), last ride down 17:00. Other lifts from 08:30 or 09:00."
+  },
+  {
+   "slug": "schlick-2000",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.stubai.at/skigebiete/schlick2000/winter/oeffnungszeiten/",
+   "note": "Last ride down from the middle station 16:30."
+  },
+  {
+   "slug": "see-im-paznaun",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.kappl-see.com/de/tickets-preise/skipasspreise-betriebszeiten",
+   "note": "The Medrigjoch gondola runs until 17:00, last ride up 16:30."
+  },
+  {
+   "slug": "ski-juwel-alpbachtal-wildschonau",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skijuwel.com/en/winter/operating-times",
+   "note": "Wiedersberger Horn and Schatzberg gondolas: last ride up 16:00, down 16:30. The link gondola and Niederau until 16:30."
+  },
+  {
+   "slug": "solden",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-10-09",
+    "to": "2027-05-02"
+   },
+   "periods": [
+    {
+     "from": "2026-10-09",
+     "to": "2026-11-05",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-04-19",
+     "to": "2027-05-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.soelden.com/en/live-information/status?card=lifts",
+   "note": "Giggijoch and Gaislachkogl gondolas from the village, from its live lift list on Dec 28; other lifts 08:15 to 09:15. In autumn (to Nov 5) and from Apr 19 only the glacier lifts run: those hours are the glacier lifts' present ones, some of them to 15:45."
+  },
+  {
+   "slug": "spieljoch",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.spieljochbahn.at/service/betriebszeiten/",
+   "note": "Last ride up 16:00; the gondola runs until 16:30."
+  },
+  {
+   "slug": "st-jakob-im-defereggental",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.stjakob-ski.at/aktuelles/news/details/oeffnungszeiten-winter-2026-2027",
+   "note": null
+  },
+  {
+   "slug": "st-johann-in-tirol",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.bergbahnen-stjohann.at/de/oeffnungszeiten-winter.html",
+   "note": "Three of the lifts from 09:00."
+  },
+  {
+   "slug": "steinberg-am-rofan",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-31",
+    "to": null
+   },
+   "source": "https://www.skiresort.com/en/ski-resort/steinberg-am-rofan/",
+   "note": "From skiresort.info; its own page gives no hours for Steinberg."
+  },
+  {
+   "slug": "stubaier-gletscher",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-10-09",
+    "to": "2027-05-17"
+   },
+   "source": "https://www.stubaier-gletscher.com/skigebiet/oeffnungszeiten/",
+   "note": "Skiing ends at 16:00; last ride down from the top 16:15."
+  },
+  {
+   "slug": "tirolina",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "source": "https://www.skiresort.com/en/ski-resort/tirolina-haltjochlift-hinterthiersee/",
+   "note": "From skiresort.info; the hours on its own site are blank."
+  },
+  {
+   "slug": "venet",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.venet.at/service-infos/betriebszeiten-winter/",
+   "note": "The cable car from Zams runs 08:40 to 16:20, every 20 minutes."
+  },
+  {
+   "slug": "zoblen-schattwald",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-14"
+   },
+   "periods": [
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-14",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "15:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.tannheimertal.com/de/bergbahnen/winterbergbahnen",
+   "note": "From Mar 1 it opens and closes an hour earlier."
+  },
+  {
+   "slug": "les-saisies",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-10"
+   },
+   "source": "https://live.skiplan.com/moduleweb/2.0/live.php?resort=espacediamant&module=ouvertures",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Single lifts stop between 15:45 and 16:40."
+  },
+  {
+   "slug": "crest-voland",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:20"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-03"
+   },
+   "source": "https://live.skiplan.com/moduleweb/2.0/live.php?resort=espacediamant&module=ouvertures",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. La Logère gondola."
+  },
+  {
+   "slug": "notre-dame-de-bellecombe",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.prazsurarly.com/fr/ouverture-domaine-skiable-praz-sur-arly-decembre-2026",
+   "note": "Slope hours for the whole Val d'Arly area, from the Praz-sur-Arly tourist office. Its main chairlift runs up to 16:20."
+  },
+  {
+   "slug": "flumet",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.prazsurarly.com/fr/ouverture-domaine-skiable-praz-sur-arly-decembre-2026",
+   "note": "Slope hours for the whole Val d'Arly area, from the Praz-sur-Arly tourist office."
+  },
+  {
+   "slug": "praz-sur-arly",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.prazsurarly.com/fr/ouverture-domaine-skiable-praz-sur-arly-decembre-2026",
+   "note": "Slope hours for the whole Val d'Arly area, from the Praz-sur-Arly tourist office. Its main chairlift runs up to 16:20."
+  },
+  {
+   "slug": "tignes",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-05-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://en.tignes.net/skiing/ski-pass-you-need/pedestrian-ski-pass",
+   "note": "Main lifts; a few start or stop 10 to 30 minutes apart. From the lift timetable for walkers (last ride down) and the live list."
+  },
+  {
+   "slug": "val-disere",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02"
+   },
+   "source": "https://www.tignes.net/ski/domaine-skiable/ouvertures-temps-reel",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. The Funival starts at 08:50."
+  },
+  {
+   "slug": "la-plagne",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-17"
+   },
+   "periods": [
+    {
+     "from": "2027-01-18",
+     "to": "2027-04-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://assets.ctfassets.net/4a1jxa5u6hbl/2kBeGTXPffLTHzmpZAjCyt/280fa22471f2ed9a48095bfa3b5959e0/Horaires_RM_-_Web_h26-27_vdef.pdf",
+   "note": "The timetable stops at Apr 17; the last week (to Apr 24, high villages only) isn't in it. The Champagny gondola opens at 08:45 in the holidays."
+  },
+  {
+   "slug": "la-toussuire",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-09"
+   },
+   "source": "https://www.saintsorlindarves.com/sites/default/files/2026-11/Horaires%20RM%202026-2027.pdf",
+   "note": "Main chairlifts; the Côte du Bois gondola runs to 16:55."
+  },
+  {
+   "slug": "le-corbier",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-09"
+   },
+   "periods": [
+    {
+     "from": "2026-12-18",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:45",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-05",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "08:45",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-06",
+     "weekday": {
+      "open": "08:45",
+      "close": "16:45"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-07",
+     "to": "2027-04-09",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:45"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.saintsorlindarves.com/sites/default/files/2026-11/Horaires%20RM%202026-2027.pdf",
+   "note": "Voie Lactée and Sybelles Express chairlifts. Voie Lactée opens at 08:45 in the school holidays (Dec 18 to Jan 3, Feb 5 to Mar 6)."
+  },
+  {
+   "slug": "saint-sorlin-darves",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-09"
+   },
+   "source": "https://www.saintsorlindarves.com/sites/default/files/2026-11/Horaires%20RM%202026-2027.pdf",
+   "note": "Plan du Moulin Express chairlift. The Lauze chairlift runs to 16:45, and to 17:00 from Feb 6."
+  },
+  {
+   "slug": "saint-jean-darves",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-09"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-09",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:45"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.saintsorlindarves.com/sites/default/files/2026-11/Horaires%20RM%202026-2027.pdf",
+   "note": "Charvin Express chairlift."
+  },
+  {
+   "slug": "saint-colomban-des-villards",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-27"
+   },
+   "source": "https://lumiplay.link/application/interactive_map/les-sybelles",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Ormet chairlift."
+  },
+  {
+   "slug": "courchevel",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening/courchevel",
+   "note": "From the live lift list of Dec 28; main lifts stop between 16:20 and 16:40. Les 3 Vallées says some lifts run to 17:00 from mid-February."
+  },
+  {
+   "slug": "meribel",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.skipass-meribel.com/en/faq",
+   "note": "From mid-February some lifts run to 17:00 (no date given)."
+  },
+  {
+   "slug": "les-menuires",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "periods": [
+    {
+     "from": "2027-02-07",
+     "to": "2027-04-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.skipass-lesmenuires.com/en/faqdates-opening",
+   "note": "Roc 1 gondola; some chairlifts run 10 to 15 minutes later."
+  },
+  {
+   "slug": "saint-martin-de-belleville",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "periods": [
+    {
+     "from": "2027-02-07",
+     "to": "2027-04-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.skipass-lesmenuires.com/en/faqdates-opening",
+   "note": null
+  },
+  {
+   "slug": "val-thorens",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-05-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://courchevel.com/en/a/ski-resort-orelle-val-thorens-12619/",
+   "note": "From the area's listing on courchevel.com: its own site refuses us."
+  },
+  {
+   "slug": "orelle",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-05-02"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-05-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://courchevel.com/en/a/ski-resort-orelle-val-thorens-12619/",
+   "note": "Its own site says 9:00 to 16:30 now; the later close from Feb 6 is from the listing on courchevel.com."
+  },
+  {
+   "slug": "les-arcs",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "source": "https://www.lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Single lifts stop between 15:35 and 16:45."
+  },
+  {
+   "slug": "peisey-vallandry",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "source": "https://www.lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Peisey and Vallandry lifts."
+  },
+  {
+   "slug": "valloire",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-09"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-09",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:45"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.valloire.com/plan-des-pistes.html",
+   "note": "The later close starts with the French February holidays (Feb 6)."
+  },
+  {
+   "slug": "valmeinier",
+   "weekday": {
+    "open": "09:15",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-09"
+   },
+   "source": "https://lumiplay.link/report/d362c874-2964-4c20-aecb-67575ec40346?locale=fr_FR",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Main chairlifts at 1800; the Armera chairlift from the village runs 09:00 to 16:45."
+  },
+  {
+   "slug": "valmorel",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-10"
+   },
+   "source": "https://skipass.valmorel.com/fr/plan-des-pistes",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Planchamp and Pierrafort gondolas; higher lifts stop between 16:00 and 16:35."
+  },
+  {
+   "slug": "saint-francois-longchamp",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-09"
+   },
+   "source": "https://www.saintfrancoislongchamp.com/en/domaine-skiable/le-grand-domaine-saint-francois-longchamp/",
+   "note": "Opening hours of the ski area from the tourist office; no lift-by-lift times found, single lifts may stop earlier."
+  },
+  {
+   "slug": "val-cenis",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:40"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-13",
+    "to": "2027-04-16"
+   },
+   "periods": [
+    {
+     "from": "2027-02-07",
+     "to": "2027-03-05",
+     "weekday": {
+      "open": "08:55",
+      "close": "16:50"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://hmvt.download/VC_SEM/SEM-VC-Horaires-des-remontees-mecaniques.pdf",
+   "note": "Val Cenis le Haut gondola. The Pont des Chèvres and Pré Novel chairlifts are closed on Saturdays."
+  },
+  {
+   "slug": "la-rosiere",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:40"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-17"
+   },
+   "source": "https://www.larosiere.ski/fr/ouvertures",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there."
+  },
+  {
+   "slug": "les-karellis",
+   "weekday": {
+    "open": "08:45",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-10"
+   },
+   "source": "https://www.karellis.com/activites-hiver/domaine-alpin/",
+   "note": null
+  },
+  {
+   "slug": "la-norma",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "source": "https://www.la-norma.ski/infos-utiles-hiver/",
+   "note": null
+  },
+  {
+   "slug": "pralognan-la-vanoise",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-04"
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-04-04",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:15"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.pralognan.com/remontees-mecaniques/",
+   "note": null
+  },
+  {
+   "slug": "aussois",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-09"
+   },
+   "source": "https://lumiplay.link/application/interactive_map/Aussois",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Grand Jeu chairlift; the two tows at the bottom run to 16:45."
+  },
+  {
+   "slug": "bonneval-sur-arc",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-24"
+   },
+   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=bonneval-sur-arc&lang=fr&isSoir=false",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Vallonnet chairlift; the 3000 lift runs 09:50 to 16:00."
+  },
+  {
+   "slug": "aillons-margeriaz",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.chamberymontagnes.com/aillonsmargeriaz/webcam-pistes-meteo/",
+   "note": "Slope hours; the lifts stop a little earlier."
+  },
+  {
+   "slug": "valfrejus",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-04-09"
+   },
+   "periods": [
+    {
+     "from": "2027-02-07",
+     "to": "2027-04-09",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:45"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.valfrejus.ski/infos-utiles-hiver/",
+   "note": "Last gondola up 16:00, from Feb 7 16:30."
+  },
+  {
+   "slug": "albiez-montrond",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-21"
+   },
+   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=albiez-montrond&lang=fr&isSoir=false",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Grand Loup chairlift; the Chatel tow runs to 17:00."
+  },
+  {
+   "slug": "savoie-grand-revard",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-21"
+   },
+   "periods": [
+    {
+     "from": "2027-03-08",
+     "to": "2027-03-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:45"
+     },
+     "weekend": null,
+     "days": [
+      "wed",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.chamberymontagnes.com/app/uploads/chambery/2026/12/SGR-horaires-remontees-2026-2027-2.pdf",
+   "note": "Orionde chairlift at La Féclaz. Outside school holidays the other La Féclaz tows run Wed, Sat and Sun, and the Ébats chairlift at Le Revard Wed to Sun."
+  },
+  {
+   "slug": "sainte-foy-tarentaise",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:40"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-18"
+   },
+   "source": "https://bulletin.lumiplan.pro/bulletin.php?station=sainte-foy-tarentaise&region=alpes&pays=france&lang=fr",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Grand Plan chairlift; the upper chairlifts stop between 16:00 and 16:15."
+  },
+  {
+   "slug": "le-granier",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-19",
+     "2027-01-03"
+    ],
+    [
+     "2027-02-13",
+     "2027-02-28"
+    ]
+   ],
+   "source": "https://www.chartreuse-tourisme.com/offres/le-granier-en-chartreuse-entremont-le-vieux-fr-2715614/",
+   "note": "Hours and dates from the tourist office, days from Skiinfo: Wednesdays and weekends outside school holidays, every day in them. Shut Jan 4 to 8, Feb 8 to 12 and Mar 1 to 5.",
+   "except": [
+    "2027-01-06",
+    "2027-02-10",
+    "2027-03-03"
+   ]
+  }
+ ],
+ "night": [
+  {
+   "slug": "skiwelt",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    },
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.skiwelt.at/de/nachtskilauf-skiwelt.html",
+   "note": "Söll Wednesday to Saturday from 18:30, 10 km. Tuesdays a small free drag lift in Itter, 18:30 to 20:30. Also a 300 m run in Brixen on Thursdays until 19:00. Runs on Dec 31 too."
+  },
+  {
+   "slug": "serfaus-fiss-ladis",
+   "schedule": [
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-30"
+   },
+   "source": "https://www.serfaus-fiss-ladis.at/de/events-und-erlebnisse/erlebnisprogramm/nachtskilauf-in-fiss_event_15758201",
+   "note": "Fiss, Tuesdays from 17:45 on the Möseralm run. Last ride up 21:30. Dates from its events calendar; times from its lift page."
+  },
+  {
+   "slug": "hochfugen",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-21",
+     "to": "2027-01-21",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-01-28",
+     "to": "2027-01-28",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-02-04",
+     "to": "2027-02-04",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-02-18",
+     "to": "2027-02-18",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-02-25",
+     "to": "2027-02-25",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-03-04",
+     "to": "2027-03-04",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    }
+   ],
+   "season": null,
+   "source": "https://www.hochfuegenski.com/erleben/hochfuegen-nacht/",
+   "note": "Seven Thursdays only: free night skiing on the Lamark lifts from 19:30 to 20:50, before the show at 21:00."
+  },
+  {
+   "slug": "rosshutte",
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-18",
+    "to": null
+   },
+   "source": "https://www.rosshuette.at/nachtskilauf",
+   "note": "Fridays from 18:30, from Dec 18."
+  },
+  {
+   "slug": "berwang",
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "20:45"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "20:45"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-03-04"
+   },
+   "source": "https://www.berwang.tirol/nachtskilauf",
+   "note": "Dec 30, then Thursdays until Mar 4, from 17:30. Its page does not say whether Dec 31, a Thursday, runs too."
+  },
+  {
+   "slug": "hochoetz",
+   "schedule": [
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.oetztal.com/en/activities/winter/skiing-snowboarding/hochoetz-ski-area/skipass-prices",
+   "note": "Tuesdays from 20:00 on the Wiesenlift."
+  },
+  {
+   "slug": "kuhtai",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-09",
+    "to": "2027-04-07"
+   },
+   "source": "https://www.kuehtai.info/winter/skigebiet/nachtskilauf/",
+   "note": "Wednesdays and Saturdays from 19:00."
+  },
+  {
+   "slug": "galtur",
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.galtuer.com/de/aktivitaeten/nachtskilauf-galtuer_activity_100178285",
+   "note": "Wednesdays from 18:30. No first or last night given."
+  },
+  {
+   "slug": "bergeralm",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.bergeralm.net/nachtskifahren-tirol/",
+   "note": "Wednesday, Friday and Saturday from 18:30, mid-December to early March. Chairlift and drag lift until 21:00, gondola until 21:30."
+  },
+  {
+   "slug": "ehrwalder-wettersteinbahnen",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-24",
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.wetterstein-bahnen.at/winter/anlagen-pisten/nachtskilauf",
+   "note": "Tuesdays and Thursdays from 18:30. None on Dec 24 and 31."
+  },
+  {
+   "slug": "kartitsch",
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2026-12-25",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": null
+   },
+   "source": "https://kartitscher-liftgesellschaft.jimdofree.com/%C3%B6ffnungszeiten/",
+   "note": "Dec 25 and Jan 1, then every Thursday, from 19:00, with live music."
+  },
+  {
+   "slug": "obergurgl-hochgurgl",
+   "schedule": [
+    {
+     "days": [
+      "mon"
+     ],
+     "close": "22:00"
+    },
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "except": [
+    "2026-12-28",
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-10",
+    "to": "2027-03-25"
+   },
+   "source": "https://www.gurgl.com/en/activities/winter/skiing-snowboarding/highlights-in-the-ski-area/night-skiing",
+   "note": "Obergurgl on Mondays (Dec 14 to Mar 22), last ride up 21:30; Hochgurgl on Thursdays (Dec 10 to Mar 25), last ride up 21:00. Both from 18:30. In bad weather Monday moves to Tuesday. This week, by its live notice: Dec 28 moved to Dec 29 for wind, and Hochgurgl is on Wednesday Dec 30, read here as instead of Thursday Dec 31."
+  },
+  {
+   "slug": "obertilliach",
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.osttirol.com/en/events-culture/all-events/detail/event/nachtskilauf-beim-himbeergoll",
+   "note": "Free, every Thursday from 19:00 at the Himbeergoll lift. From the East Tyrol tourist office, which gives no first or last date; the lift company's own pages do not mention it."
+  },
+  {
+   "slug": "patscherkofel",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "18:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.patscherkofelbahn.at/oeffnungszeiten/",
+   "note": "Tuesdays and Thursdays on the Heiligwasserwiese. Its site says that for now it is only for club race training, with no public evening skiing."
+  },
+  {
+   "slug": "rifflsee",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.pitztaler-gletscher.at/pistenplan-und-liftstatus",
+   "note": "Small: the Mandarfen village lift only, a 360 m drag lift, listed with hours until 19:00 on Tuesdays and Thursdays. That it is floodlit is from skiresort.info, which has other evenings (Mon, Wed, Fri, Sun to 22:00). No first or last date given."
+  },
+  {
+   "slug": "see-im-paznaun",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-23",
+     "to": "2026-12-23",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-03",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-17",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-24",
+     "to": "2027-02-24",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.ischgl.com/en/events-experiences/event-calendar/medrig-night-fever_event_134880171",
+   "note": "Medrig Night Fever, seven Wednesdays: night skiing on the Zeinis lift from 19:15 to 22:00, with a concert."
+  },
+  {
+   "slug": "ski-juwel-alpbachtal-wildschonau",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri"
+     ],
+     "close": "21:15"
+    },
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-25",
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-05"
+   },
+   "source": "https://www.skijuwel.com/en/winter/night-skiing",
+   "note": "Reither Kogel in Reith, Thursdays and Fridays from 18:30, Dec 25 to Mar 5; called off on Dec 25 and none on Dec 31. Also Roggenboden in Wildschönau, Wednesdays and Thursdays 19:30 to 21:00, no first or last date given."
+  },
+  {
+   "slug": "solden",
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-17"
+   },
+   "source": "https://www.soelden.com/de/veranstaltungen-freizeittipps/wednesday-night-fever/nachtskilauf",
+   "note": "Wednesdays from 17:30: gondola until 21:00, last start from the middle station at 21:30. 4 km run at the Gaislachkogl."
+  },
+  {
+   "slug": "les-arcs",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "sat",
+      "sun"
+     ],
+     "close": "19:30"
+    },
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "source": "https://www.lesarcs-peiseyvallandry.com/en/night-skiing",
+   "note": "Piste des Minis on the Villards gondola, Arc 1800, from 17:00. Also the Marmottes and Chalet runs at Arc 2000 on Tuesdays, 17:15 to 18:45, until Mar 7."
+  },
+  {
+   "slug": "les-saisies",
+   "schedule": [
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "18:30"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": {
+    "from": "2027-01-05",
+    "to": "2027-03-23"
+   },
+   "source": "https://en.lessaisies.com/offers/2-hours-night-skiing-les-saisies-en-4491888/",
+   "note": "Free, 16:45 to 18:30 at the Erwin Eckl area, with sledging."
+  },
+  {
+   "slug": "valmeinier",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "18:45"
+    },
+    {
+     "from": "2027-02-18",
+     "to": "2027-02-18",
+     "days": [
+      "thu"
+     ],
+     "close": "18:45"
+    },
+    {
+     "from": "2027-02-24",
+     "to": "2027-02-24",
+     "days": [
+      "wed"
+     ],
+     "close": "18:45"
+    }
+   ],
+   "except": [],
+   "season": null,
+   "source": "https://explore.valmeinier.com/en/events/night-skiing",
+   "note": "Pré Aynard chairlift, 17:15 to 18:45, with a day pass."
+  }
+ ],
+ "noNight": [
+  {
+   "slug": "axamer-lizum",
+   "source": "https://www.axamer-lizum.at/winter"
+  },
+  {
+   "slug": "hoch-imst",
+   "source": "https://www.imster-bergbahnen.at/preise-zeiten/oeffnungszeiten/betrieb-winter/"
+  }
+ ],
+ "seasons": [
+  {
+   "slug": "skiwelt",
+   "opens": "2026-12-05",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.skiwelt.at/de/skiwelt-tarife.html",
+   "note": "Dates of its winter tickets. Most of it closes on Mar 29; Mar 30 to Apr 4 is Ellmau only (its own hours page and the Kitzbühel Alps tourist office)."
+  },
+  {
+   "slug": "zillertal-arena",
+   "opens": "2026-12-04",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.zillertalarena.com/winter/skigebiet/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "serfaus-fiss-ladis",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.serfaus-fiss-ladis.at/de/winterurlaub/skipasspreise-saisonzeiten/saison-und-oeffnungszeiten",
+   "note": "The Serfaus lifts were planned to follow on Dec 12."
+  },
+  {
+   "slug": "st-anton",
+   "opens": "2026-12-02",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+   "note": "Some lifts may stay closed at the start and end."
+  },
+  {
+   "slug": "hochzillertal",
+   "opens": "2026-12-05",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.hochzillertal.com/aktuelles/news/detail/oeffnungszeiten-winter-2026-2027",
+   "note": null
+  },
+  {
+   "slug": "hochfugen",
+   "opens": "2026-12-04",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.hochfuegenski.com/am-berg/live-aktuelles/geoeffnete-lifte-pisten/",
+   "note": null
+  },
+  {
+   "slug": "rosshutte",
+   "opens": "2026-12-04",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.tirol.at/aktivitaeten/sport/skifahren/skigebiete/skigebiete-rosshuette",
+   "note": "Opening day from the Tyrol tourist board, not the resort; bergfex has the same day. Closing day left out because the sources disagree: Mar 14 (tourist board), Mar 20 (Seefeld tourist office), Apr 5 (bergfex)."
+  },
+  {
+   "slug": "nauders",
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.bergfex.at/tirol/saisonende/",
+   "note": "Closing day from bergfex; opening day from bergfex (search result) and its own offer \"Winterstart 11.12.2026\". Its last offer also ends Apr 4."
+  },
+  {
+   "slug": "axamer-lizum",
+   "opens": "2026-11-26",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.axamer-lizum.at/winter",
+   "note": null
+  },
+  {
+   "slug": "muttereralm",
+   "opens": "2026-12-04",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.muttereralm.at/informationen/oeffnungszeiten",
+   "note": null
+  },
+  {
+   "slug": "berwang",
+   "opens": "2026-12-18",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.berwang.tirol/geoeffnete-anlagen",
+   "note": null
+  },
+  {
+   "slug": "hochoetz",
+   "opens": "2026-12-04",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.oetztal.com/en/activities/winter/skiing-snowboarding/hochoetz-ski-area/skipass-prices",
+   "note": null
+  },
+  {
+   "slug": "kuhtai",
+   "opens": "2026-11-27",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.kuehtai.info/winter/skigebiet/",
+   "note": null
+  },
+  {
+   "slug": "lermoos",
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.bergbahnen-langes.at/service/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "galtur",
+   "opens": "2026-12-04",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.galtuer.com/de/tickets-preise/betriebszeiten-preise",
+   "note": null
+  },
+  {
+   "slug": "hochkossen",
+   "opens": "2026-12-12",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://skisport.com/hochkoessen/de/winter/oeffnungszeiten",
+   "note": "Opening moved from Dec 5 to Dec 12 for lack of snow. The page prints the closing day as \"Easter Monday, March 29, 2026\", a slip for 2027 (bergfex has Mar 29, 2027)."
+  },
+  {
+   "slug": "hochzeiger",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.hochzeiger.com/de/oeffnungszeiten-hochzeiger.html",
+   "note": null
+  },
+  {
+   "slug": "buchensteinwand",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.bergbahn-pillersee.com/de/oeffnungszeiten-bergbahn-pillersee.html",
+   "note": null
+  },
+  {
+   "slug": "sillian-hochpustertal",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.hochpustertal-ski.at/aktuelles/news/details/oeffnungszeiten-winter-2026-2027",
+   "note": "The East Tyrol tourist office also lists an early weekend, Nov 28 and 29."
+  },
+  {
+   "slug": "bergeralm",
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.bergeralm.net/",
+   "note": "Opening day as planned, snow permitting."
+  },
+  {
+   "slug": "ehrwalder-alm",
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.almbahn.at/en/Opening%20hours/",
+   "note": null
+  },
+  {
+   "slug": "glungezer",
+   "opens": "2026-12-05",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.glungezerbahn.at/winter/oeffnungszeiten/",
+   "note": "Depending on snow."
+  },
+  {
+   "slug": "zettersfeld",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.lienzer-bergbahnen.at/en/lift-status-operating-hours/",
+   "note": null
+  },
+  {
+   "slug": "fendels",
+   "opens": "2026-12-18",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.kaunertal.com/de/Ihr-Kaunertal/Orte-Sehenswuerdigkeiten/Kaunertal-A-Z/Skigebiet-Fendels_i-2863",
+   "note": "From the valley's tourist office. The lift company's price page has the same closing day but misprints the opening day as 18.03.2026."
+  },
+  {
+   "slug": "neunerkopfle",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.tannheimertal.com/de/bergbahnen/winterbergbahnen",
+   "note": null
+  },
+  {
+   "slug": "fussener-jochle",
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.tannheimertal.com/de/bergbahnen/winterbergbahnen",
+   "note": null
+  },
+  {
+   "slug": "elfer",
+   "opens": "2026-12-18",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.stubai.at/en/skiing-resorts/elferbahnen/winter/rates/",
+   "note": "Depending on snow."
+  },
+  {
+   "slug": "karwendel-bergbahn",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.karwendel-bergbahn.at/",
+   "note": null
+  },
+  {
+   "slug": "vent",
+   "opens": "2026-12-19",
+   "closes": "2027-04-02",
+   "waiting": null,
+   "source": "https://www.oetztal.com/de/aktivitaeten/winter/skifahren-snowboarden/skigebiet-vent/skipasspreise",
+   "note": null
+  },
+  {
+   "slug": "serlesbahnen",
+   "opens": "2026-12-12",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.stubai.at/skigebiete/serlesbahnen/serles-live/oeffnungszeiten/",
+   "note": "Depending on snow. The printed Stubai brochure says Mar 14; its own page, updated Dec 28, says Mar 7."
+  },
+  {
+   "slug": "rofan",
+   "opens": "2026-12-12",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.rofanseilbahn.at/tarife-und-betriebszeiten-winter/",
+   "note": "Planned, depending on snow and weather."
+  },
+  {
+   "slug": "ehrwalder-wettersteinbahnen",
+   "opens": "2026-12-18",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.wetterstein-bahnen.at/winter/preise-zeiten/betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "jochelspitze",
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.lechtaler-bergbahnen.at/de/betriebszeiten.html",
+   "note": null
+  },
+  {
+   "slug": "bergwelt-hahnenkamm",
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://bergwelt-hahnenkamm.at/wp-content/uploads/2026/11/Bergwelt_Folder-WI_2026.pdf",
+   "note": "Closing day from its winter folder. The folder planned to open Nov 27; its site moved that to Nov 28, on part of the runs (from a search result)."
+  },
+  {
+   "slug": "compedal",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.compedal-skilift.at/",
+   "note": null
+  },
+  {
+   "slug": "kitzbuhel",
+   "opens": "2026-11-06",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.skiresort.com/en/ski-resort/kitzski-kitzbuehel-kirchberg/",
+   "note": "Opening day from skiresort.info and the season announcement: at first only one run on the Resterkogel, public at weekends. Its own timetable starts Nov 21; Hahnenkamm from Nov 27. Closing day from its own timetable (Hahnenkamm and Fleckalm); Jochberg and Pass Thurn close Mar 29, the Kitzbüheler Horn Mar 21."
+  },
+  {
+   "slug": "mayrhofen",
+   "opens": "2026-12-04",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.mayrhofen.at/de/mountopolis/winter/skipass-preise-oeffnungszeiten",
+   "note": "Penken side. The Ahorn cable car and Mösl gondola run Dec 12 to Apr 4."
+  },
+  {
+   "slug": "ischgl",
+   "opens": "2026-11-26",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://www.ischgl.com/en/winter/operating-times-prices",
+   "note": null
+  },
+  {
+   "slug": "samnaun",
+   "opens": "2026-11-26",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://bergbahnen-samnaun.ch/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "solden",
+   "opens": "2026-10-09",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://www.oetztal.com/de/aktivitaeten/winter/skifahren-snowboarden",
+   "note": "The glacier, from the valley's tourist office. The main ski area runs to Apr 18; the start of that is given as Nov 6 (tourist office) and Nov 12 (Sölden's price page). The glacier had been planned for Sep 25."
+  },
+  {
+   "slug": "obergurgl-hochgurgl",
+   "opens": "2026-11-19",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.gurgl.com/en/activities/winter/skiing-snowboarding/ski-passes-prices",
+   "note": null
+  },
+  {
+   "slug": "stubaier-gletscher",
+   "opens": "2026-10-09",
+   "closes": "2027-05-17",
+   "waiting": null,
+   "source": "https://www.stubaier-gletscher.com/skigebiet/oeffnungszeiten/",
+   "note": "Closing day expected, depending on snow."
+  },
+  {
+   "slug": "ski-juwel-alpbachtal-wildschonau",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.skijuwel.com/en/winter/operating-times",
+   "note": "Main mountains. Niederau Dec 18 to Mar 29; Reith from Dec 19 (beginner lift Dec 12), Oberau and Roggenboden from Dec 18, all three to mid-March."
+  },
+  {
+   "slug": "nordkette",
+   "opens": "2026-11-20",
+   "closes": "2027-04-25",
+   "waiting": null,
+   "source": "https://nordkette.com/anlagen-fahrplan/",
+   "note": "Its \"winter season\"; the first day of skiing is not given separately (skiresort.info has Dec 1)."
+  },
+  {
+   "slug": "kals-matrei",
+   "opens": "2026-12-05",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.gg-resort.at/aktuelles/news/details/oeffnungszeiten-winter-2026-2027",
+   "note": null
+  },
+  {
+   "slug": "gschwandtkopf",
+   "opens": "2026-12-11",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://skigebiet-seefeld.at/winter",
+   "note": null
+  },
+  {
+   "slug": "st-johann-in-tirol",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.bergbahnen-stjohann.at/de/oeffnungszeiten-winter.html",
+   "note": "Depending on snow."
+  },
+  {
+   "slug": "kappl",
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.kappl-see.com/de/tickets-preise/skipasspreise-betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "see-im-paznaun",
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.kappl-see.com/de/tickets-preise/skipasspreise-betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "spieljoch",
+   "opens": "2026-12-11",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.spieljochbahn.at/service/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "kaunertaler-gletscher",
+   "opens": "2026-10-17",
+   "closes": "2027-05-17",
+   "waiting": null,
+   "source": "https://www.news.at/ausflugsziele/skisaison-2026-27-gletscher-oesterreich-geoeffnet-kaunertal-soelden",
+   "note": "Opening day from the news and skiresort.info: its own page still shows the planned Sep 26, which was postponed for lack of snow. Closing day from its own page, depending on snow."
+  },
+  {
+   "slug": "christlum",
+   "opens": null,
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.tirol.at/aktivitaeten/sport/skifahren/skigebiete/skigebiet-hochalmlifte-christlum-achenkirch",
+   "note": "Its own site gives no dates. Closing day from the Tyrol tourist board, bergfex and skiresort.info. Opening day left out because the sources disagree (Nov 27, Dec 4, Dec 11 or 18); it is open now."
+  },
+  {
+   "slug": "steinberg-am-rofan",
+   "opens": "2026-12-31",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skiresort.com/en/ski-resort/steinberg-am-rofan/",
+   "note": "Opening day from skiresort.info. Closing day left out because the sources disagree: Mar 1 (bergfex), Mar 7 (skiresort.info)."
+  },
+  {
+   "slug": "schlick-2000",
+   "opens": "2026-11-28",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.stubai.at/skigebiete/schlick2000/winter/oeffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "st-jakob-im-defereggental",
+   "opens": "2026-12-05",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.stjakob-ski.at/aktuelles/news/details/oeffnungszeiten-winter-2026-2027",
+   "note": null
+  },
+  {
+   "slug": "venet",
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.venet.at/service-infos/betriebszeiten-winter/",
+   "note": null
+  },
+  {
+   "slug": "pitztaler-gletscher",
+   "opens": "2026-09-26",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://www.pitztaler-gletscher.at/service/betriebszeiten-winter",
+   "note": "Closing day depends on snow."
+  },
+  {
+   "slug": "rifflsee",
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.pitztaler-gletscher.at/service/betriebszeiten-winter",
+   "note": "Dates may move with the snow."
+  },
+  {
+   "slug": "gerlosstein",
+   "opens": "2026-12-18",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.zillertalarena.com/winter/skigebiet/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "patscherkofel",
+   "opens": "2026-12-12",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.patscherkofelbahn.at/oeffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "biberwier",
+   "opens": "2026-12-18",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.bergbahnen-langes.at/service/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "rangger-kopfl",
+   "opens": "2026-12-11",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.rangger-koepfl.at/winter/infos-downloads/",
+   "note": null
+  },
+  {
+   "slug": "obertilliach",
+   "opens": "2026-12-16",
+   "closes": "2027-03-30",
+   "waiting": null,
+   "source": "https://bergbahnen-obertilliach.com/aktuelles/detail/winter-2026-27",
+   "note": "Dec 16 to 18 only the village lifts; all lifts from Dec 19."
+  },
+  {
+   "slug": "kellerjoch",
+   "opens": "2026-12-12",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.kellerjochbahn.at/winterbetrieb-2026-27/",
+   "note": null
+  },
+  {
+   "slug": "hoch-imst",
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.imster-bergbahnen.at/preise-zeiten/oeffnungszeiten/betrieb-winter/",
+   "note": "Depending on snow."
+  },
+  {
+   "slug": "zoblen-schattwald",
+   "opens": "2026-12-25",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.tannheimertal.com/de/bergbahnen/winterbergbahnen",
+   "note": "As planned; skiresort.info has Dec 27 as the day it opened."
+  },
+  {
+   "slug": "knittellifte",
+   "opens": "2026-12-18",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.bergfex.at/tirol/saisonende/",
+   "note": "Both days from bergfex (the opening day from a search result); its own site gives no dates."
+  },
+  {
+   "slug": "niederthai",
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.oetztal.com/de/aktivitaeten/winter/skifahren-snowboarden",
+   "note": null
+  },
+  {
+   "slug": "tirolina",
+   "opens": "2026-12-19",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.tirolina.at/de/aktuelles.html",
+   "note": "Closing day left out because the sources disagree: Mar 7 (bergfex), Mar 14 (skiresort.info)."
+  },
+  {
+   "slug": "kartitsch",
+   "opens": "2026-12-19",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://kartitscher-liftgesellschaft.jimdofree.com/%C3%B6ffnungszeiten/",
+   "note": "Every day from Dec 19; it also announced opening weekends on Dec 4 to 6 and 11 to 13. Closing day from bergfex."
+  },
+  {
+   "slug": "katzenkopf",
+   "opens": "2026-12-18",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.katzenkopf-leutasch.at/de/",
+   "note": "Closing day from skiresort.info; its own site says mid-March, depending on snow."
+  },
+  {
+   "slug": "les-saisies",
+   "opens": "2026-12-12",
+   "closes": "2027-04-10",
+   "waiting": null,
+   "source": "https://www.lessaisies.com/decouvrir/le-ski-alpin-pour-tous/remontees-mecaniques-hiver/",
+   "note": "Pre-opening weekend Dec 5 and 6. The links to the rest of Espace Diamant run Dec 19 to Apr 3."
+  },
+  {
+   "slug": "crest-voland",
+   "opens": "2026-12-19",
+   "closes": "2027-04-03",
+   "waiting": null,
+   "source": "https://www.valdarly-montblanc.com/villages-stations/crest-voland-cohennoz/",
+   "note": "The page of its own ski area says Mar 29 instead of Apr 3."
+  },
+  {
+   "slug": "notre-dame-de-bellecombe",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.valdarly-montblanc.com/villages-stations/nos-domaines-skiables/domaine-val-darly/",
+   "note": "The village sector (Reguet) is reported to close Mar 7."
+  },
+  {
+   "slug": "flumet",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.valdarly-montblanc.com/villages-stations/nos-domaines-skiables/domaine-val-darly/",
+   "note": "Dates of the Val d'Arly area. The village sector is reported to close Mar 7; on Dec 28 only one of its lifts was open."
+  },
+  {
+   "slug": "praz-sur-arly",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.valdarly-montblanc.com/villages-stations/nos-domaines-skiables/domaine-val-darly/",
+   "note": null
+  },
+  {
+   "slug": "tignes",
+   "opens": "2026-11-21",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://www.tignes.net/ouvertures-station",
+   "note": null
+  },
+  {
+   "slug": "val-disere",
+   "opens": "2026-11-28",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://www.valdisere.com/",
+   "note": null
+  },
+  {
+   "slug": "la-plagne",
+   "opens": "2026-12-12",
+   "closes": "2027-04-24",
+   "waiting": null,
+   "source": "https://www.la-plagne.com/dates-d-ouverture",
+   "note": "Champagny, Montchavin - Les Coches and Montalbert close Apr 17."
+  },
+  {
+   "slug": "la-toussuire",
+   "opens": "2026-12-12",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://la-toussuire.com/",
+   "note": null
+  },
+  {
+   "slug": "le-corbier",
+   "opens": "2026-12-12",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://www.le-corbier.com/",
+   "note": null
+  },
+  {
+   "slug": "saint-sorlin-darves",
+   "opens": "2026-12-12",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://www.saintsorlindarves.com/pistes-infos-neige",
+   "note": null
+  },
+  {
+   "slug": "saint-jean-darves",
+   "opens": "2026-12-12",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://www.saintsorlindarves.com/pistes-infos-neige",
+   "note": "Dates of the whole Sybelles area."
+  },
+  {
+   "slug": "saint-colomban-des-villards",
+   "opens": "2026-12-19",
+   "closes": "2027-03-27",
+   "waiting": null,
+   "source": "https://www.explore-maurienne.com/stations-villages/saint-colomban-des-villards/",
+   "note": "Opened partly on Dec 19, for the way up to Les Sybelles; its lower slopes wait for snow (notice of Dec 15)."
+  },
+  {
+   "slug": "courchevel",
+   "opens": "2026-12-04",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://courchevel.com/fr/forfaits-de-ski/",
+   "note": null
+  },
+  {
+   "slug": "meribel",
+   "opens": "2026-12-05",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.meribel.net/nos-offres-de-sejour-ski-tout-compris/ouverture-station/",
+   "note": null
+  },
+  {
+   "slug": "les-menuires",
+   "opens": "2026-12-05",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://lesmenuires.com/fr/direct",
+   "note": null
+  },
+  {
+   "slug": "saint-martin-de-belleville",
+   "opens": "2026-12-12",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening/saint-martin-de-belleville",
+   "note": null
+  },
+  {
+   "slug": "val-thorens",
+   "opens": "2026-11-21",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening/val-thorens",
+   "note": "From the Les 3 Vallées site."
+  },
+  {
+   "slug": "orelle",
+   "opens": "2026-11-21",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://www.orelle.net/station-ski/domaine-skiable",
+   "note": null
+  },
+  {
+   "slug": "les-arcs",
+   "opens": "2026-12-12",
+   "closes": "2027-04-24",
+   "waiting": null,
+   "source": "https://www.lesarcs-peiseyvallandry.com/en/lifts-opening-slopes-status",
+   "note": null
+  },
+  {
+   "slug": "peisey-vallandry",
+   "opens": "2026-12-12",
+   "closes": "2027-04-24",
+   "waiting": null,
+   "source": "https://www.peisey-vallandry.com/",
+   "note": null
+  },
+  {
+   "slug": "valloire",
+   "opens": "2026-12-12",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://www.valloire.com/plan-des-pistes.html",
+   "note": "Pre-opening weekend Dec 5 and 6; link to Valmeinier from Dec 19. The tourist office page says Apr 11, this page and the press kit say the lifts stop Apr 9."
+  },
+  {
+   "slug": "valmeinier",
+   "opens": "2026-12-12",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://www.skipass-valmeinier.com/fr/Ouverture-domaine",
+   "note": "Partly open Dec 12 to 18; link to Valloire from Dec 19."
+  },
+  {
+   "slug": "valmorel",
+   "opens": "2026-12-18",
+   "closes": "2027-04-10",
+   "waiting": null,
+   "source": "https://skipass.valmorel.com/en/le-grand-domaine",
+   "note": "Celliers closes Mar 28; the link to Saint-François-Longchamp Apr 9."
+  },
+  {
+   "slug": "saint-francois-longchamp",
+   "opens": "2026-12-12",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://www.saintfrancoislongchamp.com/",
+   "note": "Link to Valmorel from Dec 19."
+  },
+  {
+   "slug": "val-cenis",
+   "opens": "2026-12-13",
+   "closes": "2027-04-16",
+   "waiting": null,
+   "source": "https://www.valcenis.com/ski-et-glisse/le-domaine-alpin-de-val-cenis/",
+   "note": "Also opened in part on Dec 5 and 6."
+  },
+  {
+   "slug": "la-rosiere",
+   "opens": "2026-12-12",
+   "closes": "2027-04-17",
+   "waiting": null,
+   "source": "https://www.larosiere.net/ouverture-station/",
+   "note": null
+  },
+  {
+   "slug": "areches-beaufort",
+   "opens": "2026-12-19",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://en.areches-beaufort.com/practice/condition-of-the-slopes-in-winter/",
+   "note": "Pre-opening planned Dec 12 and 13."
+  },
+  {
+   "slug": "les-karellis",
+   "opens": "2026-12-19",
+   "closes": "2027-04-10",
+   "waiting": null,
+   "source": "https://www.karellis.com/",
+   "note": null
+  },
+  {
+   "slug": "la-norma",
+   "opens": "2026-12-19",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://www.la-norma.ski/infos-utiles-hiver/",
+   "note": null
+  },
+  {
+   "slug": "pralognan-la-vanoise",
+   "opens": "2026-12-19",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.pralognan.com/remontees-mecaniques/",
+   "note": null
+  },
+  {
+   "slug": "aussois",
+   "opens": "2026-12-12",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://www.aussois.com/ski-et-glisse/le-domaine-alpin-d-aussois/",
+   "note": null
+  },
+  {
+   "slug": "bonneval-sur-arc",
+   "opens": "2026-12-19",
+   "closes": "2027-04-24",
+   "waiting": null,
+   "source": "https://www.bonneval-sur-arc.com/ski-et-glisse/le-domaine-skiable/",
+   "note": null
+  },
+  {
+   "slug": "aillons-margeriaz",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.chamberymontagnes.com/app/uploads/chambery/2026/09/3-Tarifs-Client-Aillons-Margeriaz-Hiver-2026-2027.pdf",
+   "note": "Planned dates on its price sheet."
+  },
+  {
+   "slug": "valfrejus",
+   "opens": "2026-12-19",
+   "closes": "2027-04-09",
+   "waiting": null,
+   "source": "https://www.valfrejus.ski/infos-utiles-hiver/",
+   "note": null
+  },
+  {
+   "slug": "albiez-montrond",
+   "opens": "2026-12-19",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.station-albiez.com/fr/tarifs2",
+   "note": null
+  },
+  {
+   "slug": "savoie-grand-revard",
+   "opens": "2026-12-19",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.chamberymontagnes.com/savoiegrandrevard/webcam-meteo-pistes/",
+   "note": "Weekends and Wednesdays from Nov 28 if there was snow. Closed Mar 8 and 9."
+  },
+  {
+   "slug": "sainte-foy-tarentaise",
+   "opens": "2026-12-12",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.saintefoy-tarentaise.com/",
+   "note": null
+  },
+  {
+   "slug": "le-granier",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.chartreuse-tourisme.com/offres/le-granier-en-chartreuse-entremont-le-vieux-fr-2715614/",
+   "note": "Not open yet: its own home page, read Dec 28, says the snow isn't here. The tourist office lists Dec 19 to Mar 7; Skiinfo expects Feb 14 to Mar 21."
+  },
+  {
+   "slug": "le-desert-dentremont",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.entremonts.fr/",
+   "note": "Can't open for now: no operations manager yet. It hopes to by the February holidays."
+  },
+  {
+   "slug": "bessans",
+   "opens": "2026-12-19",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.bessans.com/ski-et-glisse/le-domaine-alpin/",
+   "note": "Downhill area; cross-country runs Oct 31 to Apr 4."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "zillertal-arena",
+   "reason": "Night skiing: no regular nights found for this winter on its site; it does not say there are none."
+  },
+  {
+   "slug": "st-anton",
+   "reason": "Night skiing: none found on its site (only evening tobogganing), but it does not say there is none."
+  },
+  {
+   "slug": "hochzillertal",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "hintertuxer-gletscher",
+   "reason": "Season: open every day of the year by its own page, so there is no opening or closing day to record. Night skiing: nothing on the pages read."
+  },
+  {
+   "slug": "nauders",
+   "reason": "Night skiing: only night tobogganing found on its site."
+  },
+  {
+   "slug": "muttereralm",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "lermoos",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "hochkossen",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "hochzeiger",
+   "reason": "Night skiing: only tobogganing evenings found on its site."
+  },
+  {
+   "slug": "buchensteinwand",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "sillian-hochpustertal",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "ehrwalder-alm",
+   "reason": "Night skiing: only night tobogganing found on its site."
+  },
+  {
+   "slug": "glungezer",
+   "reason": "Night skiing: Tuesday and Thursday evenings from Dec 29 are for ski touring and tobogganing; no night skiing mentioned."
+  },
+  {
+   "slug": "zettersfeld",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "fendels",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "neunerkopfle",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "fussener-jochle",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "elfer",
+   "reason": "Night skiing: only night tobogganing found on its site."
+  },
+  {
+   "slug": "karwendel-bergbahn",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "vent",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "serlesbahnen",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "rofan",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "jochelspitze",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "bergwelt-hahnenkamm",
+   "reason": "Night skiing: Tuesday evenings are for ski touring; no night skiing mentioned."
+  },
+  {
+   "slug": "compedal",
+   "reason": "Night skiing: planned again this winter, but its site says the dates are not set yet. No closing day given."
+  },
+  {
+   "slug": "biberwier",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "christlum",
+   "reason": "Night skiing: Wednesday evenings are for tobogganing, Wednesday and Saturday evenings for ski touring; no night skiing mentioned."
+  },
+  {
+   "slug": "gerlosstein",
+   "reason": "Night skiing: only a lit toboggan run found on its site."
+  },
+  {
+   "slug": "gschwandtkopf",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "ischgl",
+   "reason": "Night skiing: only toboggan evenings (Monday and Thursday) on its hours page."
+  },
+  {
+   "slug": "kals-matrei",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "kappl",
+   "reason": "Night skiing: its price page mentions \"night events\" in Kappl and See; dated night skiing found only for See."
+  },
+  {
+   "slug": "katzenkopf",
+   "reason": "Night skiing: only night tobogganing found on its site."
+  },
+  {
+   "slug": "kaunertaler-gletscher",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "kellerjoch",
+   "reason": "Night skiing: Thursday evenings are for ski touring; no night skiing mentioned."
+  },
+  {
+   "slug": "kitzbuhel",
+   "reason": "Night skiing: its timetable has only evening tobogganing at the Gaisberg and Friday evening gondola rides on the Hahnenkamm; it does not mention night skiing."
+  },
+  {
+   "slug": "knittellifte",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "mayrhofen",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "niederthai",
+   "reason": "Lift hours: none given for this winter. Night skiing: nothing found either way."
+  },
+  {
+   "slug": "nordkette",
+   "reason": "Night skiing: the cable car runs until 23:30 on the first Friday of the month, but no skiing is mentioned for it."
+  },
+  {
+   "slug": "pitztaler-gletscher",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "rangger-kopfl",
+   "reason": "Night skiing: its site gives evening hours only for tobogganing (Tuesday and Friday, 18:30 to 21:00). Its winter folder shows a night skiing symbol and the Tyrol tourist board lists it for night skiing, but neither gives nights or times."
+  },
+  {
+   "slug": "samnaun",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "schlick-2000",
+   "reason": "Night skiing: only night tobogganing and a ski show found on its site."
+  },
+  {
+   "slug": "spieljoch",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "st-jakob-im-defereggental",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "st-johann-in-tirol",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "steinberg-am-rofan",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "stubaier-gletscher",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "tirolina",
+   "reason": "Night skiing: only a lit toboggan run found on its site."
+  },
+  {
+   "slug": "venet",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "zoblen-schattwald",
+   "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "areches-beaufort",
+   "reason": "hours: only last winter's timetable found (9:00 to about 16:30); the live map shows no times"
+  },
+  {
+   "slug": "bessans",
+   "reason": "hours: none published for the downhill tows"
+  },
+  {
+   "slug": "le-desert-dentremont",
+   "reason": "hours and days: the tourist office gives 9:00 to 16:30 on set dates from Jan 9, but the hill has no opening day"
+  },
+  {
+   "slug": "crest-voland",
+   "reason": "night skiing: last winter Thursdays 18:00 to 20:00 in the February holidays on the Petits Champions run; no 2027 dates yet"
+  },
+  {
+   "slug": "saint-jean-darves",
+   "reason": "night skiing: free on the Praz de Charvin run, says sybelles.ski, but with no days or times"
+  },
+  {
+   "slug": "valfrejus",
+   "reason": "night skiing: an old page, in a search result, had Mondays 16:30 to 18:30 in the school holidays; nothing found for this winter"
+  }
+ ]
+}

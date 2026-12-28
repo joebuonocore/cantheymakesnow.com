@@ -541,6 +541,23 @@
    "source": "https://www.beechmountainresort.com/winter/hours-of-operation/",
    "note": "Regular season Dec 4-20 and Jan 2-Mar 7; daytime only early/late season"
   },
+  "bergeralm": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.bergeralm.net/nachtskifahren-tirol/",
+   "note": "Wednesday, Friday and Saturday from 18:30, mid-December to early March. Chairlift and drag lift until 21:00, gondola until 21:30.",
+   "checked": "2026-12-28"
+  },
   "berkshire-east": {
    "schedule": [
     {
@@ -567,6 +584,33 @@
    "season": null,
    "source": "https://berkshireeast.com/plan/hours-of-operation",
    "note": "Holiday table: no night skiing before Jan 1. Then Wed to 8 PM, Thu to Sat to 9 PM.",
+   "checked": "2026-12-28"
+  },
+  "berwang": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "20:45"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "20:45"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-03-04"
+   },
+   "source": "https://www.berwang.tirol/nachtskilauf",
+   "note": "Dec 30, then Thursdays until Mar 4, from 17:30. Its page does not say whether Dec 31, a Thursday, runs too.",
    "checked": "2026-12-28"
   },
   "big-bear-mountain-resort": {
@@ -2723,6 +2767,29 @@
    "note": "Night skiing ('Yoru Dyna') until 23:00 (last lift 22:30) Dec 26-Mar 21 except Dec 31 and Jan 1; FAQ gives Dec 27-Mar 28, so dates differ between pages.",
    "checked": "2026-12-27"
   },
+  "ehrwalder-wettersteinbahnen": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-24",
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.wetterstein-bahnen.at/winter/anlagen-pisten/nachtskilauf",
+   "note": "Tuesdays and Thursdays from 18:30. None on Dec 24 and 31.",
+   "checked": "2026-12-28"
+  },
   "elk-mountain": {
    "schedule": [
     {
@@ -2949,6 +3016,21 @@
    },
    "source": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/",
    "note": "Night skiing 16:00-18:00, to 19:30 on Dec 26-Jan 3 and on weekends and holidays; mid-December to Mar 21.",
+   "checked": "2026-12-28"
+  },
+  "galtur": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.galtuer.com/de/aktivitaeten/nachtskilauf-galtuer_activity_100178285",
+   "note": "Wednesdays from 18:30. No first or last night given.",
    "checked": "2026-12-28"
   },
   "geihoku-kogen-osa": {
@@ -4017,6 +4099,86 @@
    "checked": "2026-12-27",
    "partial": true
   },
+  "hochfugen": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-21",
+     "to": "2027-01-21",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-01-28",
+     "to": "2027-01-28",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-02-04",
+     "to": "2027-02-04",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-02-18",
+     "to": "2027-02-18",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-02-25",
+     "to": "2027-02-25",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    },
+    {
+     "from": "2027-03-04",
+     "to": "2027-03-04",
+     "days": [
+      "thu"
+     ],
+     "close": "20:50"
+    }
+   ],
+   "season": null,
+   "source": "https://www.hochfuegenski.com/erleben/hochfuegen-nacht/",
+   "note": "Seven Thursdays only: free night skiing on the Lamark lifts from 19:30 to 20:50, before the show at 21:00.",
+   "checked": "2026-12-28"
+  },
+  "hochoetz": {
+   "schedule": [
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.oetztal.com/en/activities/winter/skiing-snowboarding/hochoetz-ski-area/skipass-prices",
+   "note": "Tuesdays from 20:00 on the Wiesenlift.",
+   "checked": "2026-12-28"
+  },
   "hogadon-basin": {
    "schedule": [
     {
@@ -4841,6 +5003,41 @@
    "note": "18:00 to 02:00 on Fridays, Saturdays and the day before a holiday, and five nights in a row Dec 29 to Jan 2. Only some lifts run.",
    "checked": "2026-12-28"
   },
+  "kartitsch": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-25",
+     "to": "2026-12-25",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": null
+   },
+   "source": "https://kartitscher-liftgesellschaft.jimdofree.com/%C3%B6ffnungszeiten/",
+   "note": "Dec 25 and Jan 1, then every Thursday, from 19:00, with live music.",
+   "checked": "2026-12-28"
+  },
   "kelly-canyon": {
    "schedule": [
     {
@@ -5163,6 +5360,25 @@
    "note": "Lifts 1 and 2, 17:00-19:45. The guide page says night business to 20:00.",
    "checked": "2026-12-27"
   },
+  "kuhtai": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-09",
+    "to": "2027-04-07"
+   },
+   "source": "https://www.kuehtai.info/winter/skigebiet/nachtskilauf/",
+   "note": "Wednesdays and Saturdays from 19:00.",
+   "checked": "2026-12-28"
+  },
   "kuju-forest-park-snow-resort": {
    "schedule": [
     {
@@ -5476,6 +5692,53 @@
    },
    "source": "https://skileavenworth.com/hours",
    "note": "Wed-Fri 3:30-8pm evening session during regular season; page doesn't use the term night skiing"
+  },
+  "les-arcs": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "sat",
+      "sun"
+     ],
+     "close": "19:30"
+    },
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-24"
+   },
+   "source": "https://www.lesarcs-peiseyvallandry.com/en/night-skiing",
+   "note": "Piste des Minis on the Villards gondola, Arc 1800, from 17:00. Also the Marmottes and Chalet runs at Arc 2000 on Tuesdays, 17:15 to 18:45, until Mar 7.",
+   "checked": "2026-12-28"
+  },
+  "les-saisies": {
+   "schedule": [
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "18:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-05",
+    "to": "2027-03-23"
+   },
+   "source": "https://en.lessaisies.com/offers/2-hours-night-skiing-les-saisies-en-4491888/",
+   "note": "Free, 16:45 to 18:30 at the Erwin Eckl area, with sledging.",
+   "checked": "2026-12-28"
   },
   "liberty-mountain-resort": {
    "schedule": [
@@ -7966,6 +8229,66 @@
    "note": "Night tickets cover the last four hours, sold at the slopes only.",
    "checked": "2026-12-28"
   },
+  "obergurgl-hochgurgl": {
+   "schedule": [
+    {
+     "days": [
+      "mon"
+     ],
+     "close": "22:00"
+    },
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "except": [
+    "2026-12-28",
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-10",
+    "to": "2027-03-25"
+   },
+   "source": "https://www.gurgl.com/en/activities/winter/skiing-snowboarding/highlights-in-the-ski-area/night-skiing",
+   "note": "Obergurgl on Mondays (Dec 14 to Mar 22), last ride up 21:30; Hochgurgl on Thursdays (Dec 10 to Mar 25), last ride up 21:00. Both from 18:30. In bad weather Monday moves to Tuesday. This week, by its live notice: Dec 28 moved to Dec 29 for wind, and Hochgurgl is on Wednesday Dec 30, read here as instead of Thursday Dec 31.",
+   "checked": "2026-12-28"
+  },
+  "obertilliach": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.osttirol.com/en/events-culture/all-events/detail/event/nachtskilauf-beim-himbeergoll",
+   "note": "Free, every Thursday from 19:00 at the Himbeergoll lift. From the East Tyrol tourist office, which gives no first or last date; the lift company's own pages do not mention it.",
+   "checked": "2026-12-28"
+  },
   "ohdai": {
    "schedule": [],
    "extra": [
@@ -8357,6 +8680,23 @@
    "note": "From its lift hours page. Its home page says 8:45 PM on New Year's Eve.",
    "checked": "2026-12-28"
   },
+  "patscherkofel": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "18:30"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.patscherkofelbahn.at/oeffnungszeiten/",
+   "note": "Tuesdays and Thursdays on the Heiligwasserwiese. Its site says that for now it is only for club race training, with no public evening skiing.",
+   "checked": "2026-12-28"
+  },
   "paul-bunyan-ski-hill": {
    "schedule": [
     {
@@ -8625,6 +8965,40 @@
    },
    "source": "https://www.redresort.com/hours/",
    "note": "T-Bar and carpet to 8 PM: nightly Dec 27 to Jan 2, then Thursday to Saturday to Mar 20.",
+   "checked": "2026-12-28"
+  },
+  "rifflsee": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.pitztaler-gletscher.at/pistenplan-und-liftstatus",
+   "note": "Small: the Mandarfen village lift only, a 360 m drag lift, listed with hours until 19:00 on Tuesdays and Thursdays. That it is floodlit is from skiresort.info, which has other evenings (Mon, Wed, Fri, Sun to 22:00). No first or last date given.",
+   "checked": "2026-12-28"
+  },
+  "rosshutte": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-18",
+    "to": null
+   },
+   "source": "https://www.rosshuette.at/nachtskilauf",
+   "note": "Fridays from 18:30, from Dec 18.",
    "checked": "2026-12-28"
   },
   "rotarun": {
@@ -9202,6 +9576,89 @@
    "note": "3 to 8 PM on Fridays, Saturdays and holidays. Dec 28 is from its snow report (open 9 to 8).",
    "checked": "2026-12-28"
   },
+  "see-im-paznaun": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-23",
+     "to": "2026-12-23",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-03",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-17",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-24",
+     "to": "2027-02-24",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.ischgl.com/en/events-experiences/event-calendar/medrig-night-fever_event_134880171",
+   "note": "Medrig Night Fever, seven Wednesdays: night skiing on the Zeinis lift from 19:15 to 22:00, with a concert.",
+   "checked": "2026-12-28"
+  },
+  "serfaus-fiss-ladis": {
+   "schedule": [
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-30"
+   },
+   "source": "https://www.serfaus-fiss-ladis.at/de/events-und-erlebnisse/erlebnisprogramm/nachtskilauf-in-fiss_event_15758201",
+   "note": "Fiss, Tuesdays from 17:45 on the Möseralm run. Last ride up 21:30. Dates from its events calendar; times from its lift page.",
+   "checked": "2026-12-28"
+  },
   "seven-springs": {
    "schedule": [
     {
@@ -9632,6 +10089,35 @@
    "note": "Fri and Sat 4:30 to 7:30 PM on the tows, once snowmaking allows. Not running yet on Dec 27.",
    "checked": "2026-12-27"
   },
+  "ski-juwel-alpbachtal-wildschonau": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri"
+     ],
+     "close": "21:15"
+    },
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-25",
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-05"
+   },
+   "source": "https://www.skijuwel.com/en/winter/night-skiing",
+   "note": "Reither Kogel in Reith, Thursdays and Fridays from 18:30, Dec 25 to Mar 5; called off on Dec 25 and none on Dec 31. Also Roggenboden in Wildschönau, Wednesdays and Thursdays 19:30 to 21:00, no first or last date given.",
+   "checked": "2026-12-28"
+  },
   "ski-la-tuque": {
    "schedule": [
     {
@@ -9819,6 +10305,33 @@
    "note": "Lifts run to 8 PM Thursday to Saturday and 7 PM on Sundays; the site doesn't call it night skiing. Opening date not announced.",
    "checked": "2026-12-28"
   },
+  "skiwelt": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    },
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.skiwelt.at/de/nachtskilauf-skiwelt.html",
+   "note": "Söll Wednesday to Saturday from 18:30, 10 km. Tuesdays a small free drag lift in Itter, 18:30 to 20:30. Also a 300 m run in Brixen on Thursdays until 19:00. Runs on Dec 31 too.",
+   "checked": "2026-12-28"
+  },
   "smokey-mountain-ski-club": {
    "schedule": [
     {
@@ -9985,6 +10498,24 @@
    },
    "source": "https://www.snowshoemtn.com/mountain-info/hours-of-operation",
    "note": "Silver Creek, to 9 PM daily (from noon Mon to Thu, from 9 AM Fri to Sun). Silver Creek closes for the season Mar 7, weather permitting.",
+   "checked": "2026-12-28"
+  },
+  "solden": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-17"
+   },
+   "source": "https://www.soelden.com/de/veranstaltungen-freizeittipps/wednesday-night-fever/nachtskilauf",
+   "note": "Wednesdays from 17:30: gondola until 21:00, last start from the middle station at 21:30. 4 km run at the Gaislachkogl.",
    "checked": "2026-12-28"
   },
   "sommet-edelweiss": {
@@ -11584,6 +12115,39 @@
    "note": "Extra nights over the holidays and spring break.",
    "checked": "2026-12-27"
   },
+  "valmeinier": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-02-10",
+     "to": "2027-02-10",
+     "days": [
+      "wed"
+     ],
+     "close": "18:45"
+    },
+    {
+     "from": "2027-02-18",
+     "to": "2027-02-18",
+     "days": [
+      "thu"
+     ],
+     "close": "18:45"
+    },
+    {
+     "from": "2027-02-24",
+     "to": "2027-02-24",
+     "days": [
+      "wed"
+     ],
+     "close": "18:45"
+    }
+   ],
+   "season": null,
+   "source": "https://explore.valmeinier.com/en/events/night-skiing",
+   "note": "Pré Aynard chairlift, 17:15 to 18:45, with a day pass.",
+   "checked": "2026-12-28"
+  },
   "veterans-memorial-recreation-area": {
    "schedule": [
     {
@@ -12681,6 +13245,14 @@
   },
   "zao-liza-world": {
    "source": "https://weathernews.jp/ski/spot/33504/",
+   "checked": "2026-12-28"
+  },
+  "axamer-lizum": {
+   "source": "https://www.axamer-lizum.at/winter",
+   "checked": "2026-12-28"
+  },
+  "hoch-imst": {
+   "source": "https://www.imster-bergbahnen.at/preise-zeiten/oeffnungszeiten/betrieb-winter/",
    "checked": "2026-12-28"
   }
  }

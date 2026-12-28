@@ -1,0 +1,24 @@
+"""Put finished batches into the project: seeds/resorts-europe.json, resort-ids.json, webcams.json and
+one facts folder. Run from the project root after seeds.py: python3 -I load.py AT-7-1 ...; then
+docs/resort-facts/apply.py <folder> --write."""
+import json,sys,os
+S='~/ctms-alps/alps/'; P='plugins/albrightlabs/cantheymakesnow/'
+d=json.load(open(S+'seeds-draft.json')); rows=[{k:v for k,v in r.items() if not k.startswith('_')} for r in d]
+rows.sort(key=lambda r:(r['state'],r['slug'])); json.dump(rows,open(P+'updates/seeds/resorts-europe.json','w'),ensure_ascii=False,indent=1)
+def save(f,d,raw): l=raw.split('\n')[1]; open(f,'w',encoding='utf-8').write(json.dumps(d,indent=len(l)-len(l.lstrip()),ensure_ascii=False)+('\n' if raw.endswith('\n') else ''))
+f=P+'data/resort-ids.json'; raw=open(f,encoding='utf-8').read(); ids=json.loads(raw)
+for r in d: ids[r['slug']]={**ids.get(r['slug'],{}),'openskimap':r['_osm'],'website':r['_website'],**({'village':r['_village']} if '_village' in r else {})}
+save(f,ids,raw)
+f=P+'data/webcams.json'; raw=open(f,encoding='utf-8').read(); w=json.loads(raw); t=w.get('resorts',w); n=0
+for r in d:
+    if r.get('_webcams'): t[r['slug']]=r['_webcams'] if isinstance(next(iter(t.values())),str) else {**next(iter(t.values())),'url':r['_webcams']}; n+=1
+save(f,w,raw)
+slugs={r['slug'] for r in d}; R='docs/resort-facts/2026-12-28-europe'; os.makedirs(R,exist_ok=True); out={'made':'2026-12-28','hours':[],'night':[],'noNight':[],'seasons':[],'unknown':[]}
+RENAME=json.load(open(S+'rename.json'))
+for b in sys.argv[1:]:
+    p=json.load(open(S+f'out/{b}/proposed.json'))
+    for k in ('hours','night','noNight','seasons','unknown'):
+        for e in p.get(k) or []:
+            e['slug']=RENAME.get(e['slug'],[e['slug']])[0]
+            if e['slug'] in slugs: out[k].append(e)
+json.dump(out,open(R+'/proposed.json','w'),ensure_ascii=False,indent=1); print(len(rows),'resorts',n,'webcams',{k:len(v) for k,v in out.items() if isinstance(v,list)})

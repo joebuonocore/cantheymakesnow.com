@@ -2285,5 +2285,553 @@
     },
     "willamette-pass": {
         "website": "https://www.willamettepass.ski/"
+    },
+    "skiwelt": {
+        "openskimap": "37ee9c6ba5b44864ba844f804938a8b815f8b717",
+        "website": "https://www.skiwelt.at/"
+    },
+    "zillertal-arena": {
+        "openskimap": "bbbfaa27816f58cfdfecc5b692b0ee59dde891f5",
+        "website": "https://www.zillertalarena.com/"
+    },
+    "serfaus-fiss-ladis": {
+        "openskimap": "e587928ea763f20b3232a5069c5d2438d09b6908",
+        "website": "https://www.serfaus-fiss-ladis.at/"
+    },
+    "st-anton": {
+        "openskimap": "66e672470add74c3e6a2bd8d4c1bb07cc4721728",
+        "website": "https://www.skiarlberg.at/en/st-anton"
+    },
+    "hochzillertal": {
+        "openskimap": "99cef648d8c6f7231b60448092fb29de26069d0f",
+        "website": "https://www.hochzillertal.com/",
+        "village": [
+            47.2869,
+            11.8794
+        ]
+    },
+    "hochfugen": {
+        "openskimap": "99cef648d8c6f7231b60448092fb29de26069d0f",
+        "website": "https://www.hochfuegenski.com/",
+        "village": [
+            47.2686,
+            11.785
+        ]
+    },
+    "rosshutte": {
+        "openskimap": "80df521c68af114484e505e0c55efbf832f64b41",
+        "website": "https://www.rosshuette.at/"
+    },
+    "hintertuxer-gletscher": {
+        "openskimap": "fd2502303c53c45c2a6c5dd332f5105bb3c95179",
+        "website": "https://www.hintertuxergletscher.at/"
+    },
+    "nauders": {
+        "openskimap": "8ebb23da67e4e5ad4059d78ad442e7694eccfb2f",
+        "website": "https://www.nauders.com/"
+    },
+    "axamer-lizum": {
+        "openskimap": "4d065e674fc26a1c1142f9449bee9528e741468b",
+        "website": "https://www.axamer-lizum.at/",
+        "village": [
+            47.1971,
+            11.3034
+        ]
+    },
+    "muttereralm": {
+        "openskimap": "4d065e674fc26a1c1142f9449bee9528e741468b",
+        "website": "https://www.muttereralm.at/",
+        "village": [
+            47.2147,
+            11.3429
+        ]
+    },
+    "berwang": {
+        "openskimap": "aa79e16f72e34c1d745bcdd0ef78760eeb41b33f",
+        "website": "https://www.berwang.tirol/"
+    },
+    "hochoetz": {
+        "openskimap": "3eb5b182edb85657752ccb4f91dcfd07bff2b122",
+        "website": "https://www.oetztal.com/en/activities/winter/skiing-snowboarding/hochoetz-ski-area"
+    },
+    "kuhtai": {
+        "openskimap": "a12bb085d8e841022904dbed3e471f4088c8caff",
+        "website": "https://www.kuehtai.info/"
+    },
+    "lermoos": {
+        "openskimap": "d5a7de306263a468a29d6d1c9fa093ed27b6452d",
+        "website": "https://www.bergbahnen-langes.at/"
+    },
+    "galtur": {
+        "openskimap": "0f17e89de28821511c59e184dd520b7d6aea6a51",
+        "website": "https://www.galtuer.com/"
+    },
+    "hochkossen": {
+        "openskimap": "39d7d65463d79bff2f3267daa678c3cce9a0e1d7",
+        "website": "https://skisport.com/hochkoessen/de"
+    },
+    "hochzeiger": {
+        "openskimap": "f3b4e79c767462bfb7b253fd94d2840cc52d7e1a",
+        "website": "https://www.hochzeiger.com/"
+    },
+    "buchensteinwand": {
+        "openskimap": "22b11fcce2846372ccbaafebb23f9038e105b3e5",
+        "website": "https://www.bergbahn-pillersee.com/"
+    },
+    "sillian-hochpustertal": {
+        "openskimap": "87ac1b90bf35c1cd881dce0db26cad761aa90d13",
+        "website": "https://www.hochpustertal-ski.at/"
+    },
+    "bergeralm": {
+        "openskimap": "e5aebd95738452e2967b4b9cce0a50b1822a6dde",
+        "website": "https://www.bergeralm.net/"
+    },
+    "ehrwalder-alm": {
+        "openskimap": "3b83b24cb810ad7699ad3a62b183cf3617da125e",
+        "website": "https://www.almbahn.at/"
+    },
+    "glungezer": {
+        "openskimap": "66e1d0ae483a9bd09595416815d2a6cecfede47f",
+        "website": "https://www.glungezerbahn.at/"
+    },
+    "zettersfeld": {
+        "openskimap": "8ca1fa8f24002982eab793a7b85318feef1d1ac6",
+        "website": "https://www.lienzer-bergbahnen.at/"
+    },
+    "fendels": {
+        "openskimap": "93f78af003dfe7aa2efa72fb091e67828d5ff77c",
+        "website": "https://www.kaunertaler-gletscher.at/en/fendels-mountains/winter-mountain/fendels-ski-area.html"
+    },
+    "neunerkopfle": {
+        "openskimap": "abaab70cb7f26d6c3e906a438b94adebba1ea5d3",
+        "website": "https://www.tannheimertal.com/en/bergbahnen-tannheimer-tal---neunerkopfle-p12507"
+    },
+    "elfer": {
+        "openskimap": "14e44f003d9b6e9b2b4b0558cb95b247b4008b3c",
+        "website": "https://www.stubai.at/skigebiete/elferbahnen/"
+    },
+    "karwendel-bergbahn": {
+        "openskimap": "9617775bb748e7210211aa47cabd4da122dcea81",
+        "website": "https://www.karwendel-bergbahn.at/"
+    },
+    "fussener-jochle": {
+        "openskimap": "fc58eb887a217a23762a87748b44f8fea3e6455d",
+        "website": "https://www.tannheimertal.com/en/bergbahnen-tannheimer-tal---fussener-jochle-p12506"
+    },
+    "vent": {
+        "openskimap": "6cfae7091be2a4d5e189e19aff8b4db5c8d0036b",
+        "website": "https://www.oetztal.com/de/aktivitaeten/winter/skifahren-snowboarden/skigebiet-vent"
+    },
+    "serlesbahnen": {
+        "openskimap": "fea767bea99cf55ec9f8d38639d9f916bab9c9cd",
+        "website": "https://www.stubai.at/skigebiete/serlesbahnen/"
+    },
+    "rofan": {
+        "openskimap": "79a3446aa18ba16b3f691badac19307485a71056",
+        "website": "https://www.rofanseilbahn.at/"
+    },
+    "ehrwalder-wettersteinbahnen": {
+        "openskimap": "f0287cd7d10f61a4bdce90120aa9055593b0f55f",
+        "website": "https://www.wetterstein-bahnen.at/"
+    },
+    "jochelspitze": {
+        "openskimap": "2b4fadd6be75f8080532d7f06ce1620ea4ad8187",
+        "website": "https://www.lechtaler-bergbahnen.at/"
+    },
+    "bergwelt-hahnenkamm": {
+        "openskimap": "7bf9fd707a69cba7cf6dd9355bd4fa9d731d8376",
+        "website": "https://bergwelt-hahnenkamm.at/"
+    },
+    "compedal": {
+        "openskimap": "e52db497da69da24a5fdd99ba1e81c75280103b4",
+        "website": "https://www.compedal-skilift.at/"
+    },
+    "kitzbuhel": {
+        "openskimap": "1eeb56a80185ff1dff644357f9f747842d0f620c",
+        "website": "https://www.kitzski.at/"
+    },
+    "mayrhofen": {
+        "openskimap": "0e7ba1fd10a2afbc6e188d1f9936f843cc665583",
+        "website": "https://www.mayrhofen.at/"
+    },
+    "ischgl": {
+        "openskimap": "7c2f2690d339d9df6f820e7c6e596a9b0ba3dce5",
+        "website": "https://www.ischgl.com/",
+        "village": [
+            46.9913,
+            10.297
+        ]
+    },
+    "samnaun": {
+        "openskimap": "7c2f2690d339d9df6f820e7c6e596a9b0ba3dce5",
+        "website": "https://bergbahnen-samnaun.ch/",
+        "village": [
+            46.9695,
+            10.3422
+        ]
+    },
+    "solden": {
+        "openskimap": "78e5f98d8527df7216b08962f372659abcd4f711",
+        "website": "https://www.soelden.com/"
+    },
+    "obergurgl-hochgurgl": {
+        "openskimap": "f94a892361e284e65c670fa761f010ba207ff189",
+        "website": "https://www.gurgl.com/"
+    },
+    "stubaier-gletscher": {
+        "openskimap": "99f28adeace732787655c845a53fcce7ab4b8129",
+        "website": "https://www.stubaier-gletscher.com/"
+    },
+    "ski-juwel-alpbachtal-wildschonau": {
+        "openskimap": "4ae8be1df66f9e30fd3ba0b03cd191cda44665bc",
+        "website": "https://www.skijuwel.com/"
+    },
+    "nordkette": {
+        "openskimap": "05f2a87af29f8bfb62a2f603adca4b58fd9bc94b",
+        "website": "https://nordkette.com/"
+    },
+    "kals-matrei": {
+        "openskimap": "3669872cd370e40a419797142ee6045858777407",
+        "website": "https://www.gg-resort.at/"
+    },
+    "gschwandtkopf": {
+        "openskimap": "1caa477a95a593e2b7107850d97993064cdf0f50",
+        "website": "https://skigebiet-seefeld.at/"
+    },
+    "st-johann-in-tirol": {
+        "openskimap": "7bbe4370de755694437795af4d89234c73ed73d4",
+        "website": "https://www.bergbahnen-stjohann.at/"
+    },
+    "kappl": {
+        "openskimap": "5b89c3ba88e8c1263685a34ee3ddeea390a37874",
+        "website": "https://www.kappl-see.com/"
+    },
+    "spieljoch": {
+        "openskimap": "69931ad5166c6a605bdbc8cb48fde87b78117576",
+        "website": "https://www.spieljochbahn.at/"
+    },
+    "see-im-paznaun": {
+        "openskimap": "fb20868f99b43dbfe8cf7195c47619680ac21f37",
+        "website": "https://www.kappl-see.com/"
+    },
+    "kaunertaler-gletscher": {
+        "openskimap": "1bba0722fca7212bd8f83bb2be93a17087299287",
+        "website": "https://www.kaunertaler-gletscher.at/"
+    },
+    "christlum": {
+        "openskimap": "daeda6699aff32076cc90fd43fc0eaf0156ce7cd",
+        "website": "https://www.christlum.at/"
+    },
+    "schlick-2000": {
+        "openskimap": "222578468bd24884d04bf5d8d29f7e2fe76a5198",
+        "website": "https://www.stubai.at/skigebiete/schlick2000/"
+    },
+    "st-jakob-im-defereggental": {
+        "openskimap": "78c523bfc8c41db99cb070416332fef8a2fe777e",
+        "website": "https://www.stjakob-ski.at/"
+    },
+    "venet": {
+        "openskimap": "923cbc11a5682a2722026757ae291a64c7774928",
+        "website": "https://www.venet.at/"
+    },
+    "pitztaler-gletscher": {
+        "openskimap": "f1ae030e9b17ac258bb0eb30a0f769106518dfcd",
+        "website": "https://www.pitztaler-gletscher.at/"
+    },
+    "gerlosstein": {
+        "openskimap": "5372192bd888c8a51229656860a694f038692eef",
+        "website": "https://www.zillertalarena.com/"
+    },
+    "patscherkofel": {
+        "openskimap": "739e56f4ddfccf3bd929635d4e743ebc5e417b35",
+        "website": "https://www.patscherkofelbahn.at/"
+    },
+    "biberwier": {
+        "openskimap": "8f63ee82162e69c39d10e6a73b73d005b4028fcd",
+        "website": "https://www.bergbahnen-langes.at/"
+    },
+    "rifflsee": {
+        "openskimap": "a710407367bee5d3a51e5dec4c2c6acc0ea5e432",
+        "website": "https://www.pitztaler-gletscher.at/"
+    },
+    "rangger-kopfl": {
+        "openskimap": "46d0076014305c7df44c33a71384aea5eaac5cd5",
+        "website": "https://www.rangger-koepfl.at/"
+    },
+    "obertilliach": {
+        "openskimap": "d4cb3282136b8577609eab37f579b5fdff4480a7",
+        "website": "https://bergbahnen-obertilliach.com/"
+    },
+    "kellerjoch": {
+        "openskimap": "f70e7fad2a792d191089b68b845b690bb4439b1e",
+        "website": "https://www.kellerjochbahn.at/"
+    },
+    "hoch-imst": {
+        "openskimap": "106ff779bed3c65a2564741a2aedaba3689390d0",
+        "website": "https://www.imster-bergbahnen.at/"
+    },
+    "zoblen-schattwald": {
+        "openskimap": "f3343af97d8ecace1b5b690af4a8af5a1fc67358",
+        "website": "https://www.tannheimertal.com/en/bergbahnen-tannheimer-tal---rohnenspitze-p12508"
+    },
+    "steinberg-am-rofan": {
+        "openskimap": "8eefd1c545d9d0e3648e56d582e7974e571baf80",
+        "website": "https://www.christlum.at/steinberg"
+    },
+    "knittellifte": {
+        "openskimap": "f01494c6deb4f19779e7ca4594f6d15fced3bd3a",
+        "website": "https://www.knitteltirol.at/"
+    },
+    "niederthai": {
+        "openskimap": "1089db19143902726b1dae91204f1909f684ba98",
+        "website": "https://www.oetztal.com/de/aktivitaeten/winter/skifahren-snowboarden/skigebiet-niederthai"
+    },
+    "tirolina": {
+        "openskimap": "6cf06dd44411dacb87d18fda0fcfef18f38dc2aa",
+        "website": "https://www.tirolina.at/de/startseite.html"
+    },
+    "kartitsch": {
+        "openskimap": "d8d6de9e96822f6601610759fe3ec65e1aa3935e",
+        "website": "https://kartitscher-liftgesellschaft.jimdofree.com/"
+    },
+    "katzenkopf": {
+        "openskimap": "ab78d8539bbf4fe2e7deef0464ef2f21054c1306",
+        "website": "https://www.katzenkopf-leutasch.at/"
+    },
+    "les-saisies": {
+        "openskimap": "0345d73f7a4bf0f49815ccb16306a3ec6371544b",
+        "website": "https://www.lessaisies.com/",
+        "village": [
+            45.7574,
+            6.5429
+        ]
+    },
+    "crest-voland": {
+        "openskimap": "0345d73f7a4bf0f49815ccb16306a3ec6371544b",
+        "website": "https://www.valdarly-montblanc.com/villages-stations/crest-voland-cohennoz/",
+        "village": [
+            45.7875,
+            6.5165
+        ]
+    },
+    "notre-dame-de-bellecombe": {
+        "openskimap": "0345d73f7a4bf0f49815ccb16306a3ec6371544b",
+        "website": "https://www.valdarly-montblanc.com/villages-stations/notre-dame-de-bellecombe/",
+        "village": [
+            45.8014,
+            6.5499
+        ]
+    },
+    "flumet": {
+        "openskimap": "0345d73f7a4bf0f49815ccb16306a3ec6371544b",
+        "website": "https://www.valdarly-montblanc.com/villages-stations/flumet-st-nicolas-la-chapelle/",
+        "village": [
+            45.8213,
+            6.5417
+        ]
+    },
+    "praz-sur-arly": {
+        "openskimap": "0345d73f7a4bf0f49815ccb16306a3ec6371544b",
+        "website": "https://www.prazsurarly.com/fr",
+        "village": [
+            45.8253,
+            6.5759
+        ]
+    },
+    "tignes": {
+        "openskimap": "a6e33a705cdc20bfc2dfa1e690f066bd8e1caa5b",
+        "website": "https://www.tignes.net/",
+        "village": [
+            45.4622,
+            6.9033
+        ]
+    },
+    "val-disere": {
+        "openskimap": "a6e33a705cdc20bfc2dfa1e690f066bd8e1caa5b",
+        "website": "https://www.valdisere.com/",
+        "village": [
+            45.4395,
+            6.9868
+        ]
+    },
+    "la-plagne": {
+        "openskimap": "f47f7e05cc676b25b6a00f77f0b86a897f03018c",
+        "website": "https://www.la-plagne.com/"
+    },
+    "la-toussuire": {
+        "openskimap": "775634f8f5f5b0724ecd27d82909b2008d58f7d5",
+        "website": "https://la-toussuire.com/",
+        "village": [
+            45.2562,
+            6.2563
+        ]
+    },
+    "le-corbier": {
+        "openskimap": "775634f8f5f5b0724ecd27d82909b2008d58f7d5",
+        "website": "https://www.le-corbier.com/",
+        "village": [
+            45.239,
+            6.2665
+        ]
+    },
+    "saint-sorlin-darves": {
+        "openskimap": "775634f8f5f5b0724ecd27d82909b2008d58f7d5",
+        "website": "https://www.saintsorlindarves.com/",
+        "village": [
+            45.225,
+            6.2233
+        ]
+    },
+    "saint-jean-darves": {
+        "openskimap": "775634f8f5f5b0724ecd27d82909b2008d58f7d5",
+        "website": "https://www.sybelles.ski/decouvrir-les-sybelles/saint-jean-darves/",
+        "village": [
+            45.2153,
+            6.2661
+        ]
+    },
+    "saint-colomban-des-villards": {
+        "openskimap": "775634f8f5f5b0724ecd27d82909b2008d58f7d5",
+        "website": "https://www.explore-maurienne.com/stations-villages/saint-colomban-des-villards/",
+        "village": [
+            45.2861,
+            6.2299
+        ]
+    },
+    "courchevel": {
+        "openskimap": "23365b5cea5dad5b58d9ffc5506ff573f96cb70b",
+        "website": "https://courchevel.com/"
+    },
+    "les-arcs": {
+        "openskimap": "dec537b602584db89d89ab114a619f1ae356398e",
+        "website": "https://www.lesarcs.com/",
+        "village": [
+            45.5757,
+            6.8095
+        ]
+    },
+    "peisey-vallandry": {
+        "openskimap": "dec537b602584db89d89ab114a619f1ae356398e",
+        "website": "https://www.peisey-vallandry.com/",
+        "village": [
+            45.554,
+            6.7737
+        ]
+    },
+    "meribel": {
+        "openskimap": "e13d9d82f727b3101571e54b9aeeb900a8286337",
+        "website": "https://www.meribel.net/"
+    },
+    "valloire": {
+        "openskimap": "0c1ee22aff92dce160be7b206226d0e3b73328b2",
+        "website": "https://www.valloire.net/en/",
+        "village": [
+            45.1577,
+            6.4413
+        ]
+    },
+    "valmeinier": {
+        "openskimap": "0c1ee22aff92dce160be7b206226d0e3b73328b2",
+        "website": "https://www.valmeinier.com/",
+        "village": [
+            45.1761,
+            6.4871
+        ]
+    },
+    "les-menuires": {
+        "openskimap": "075db540453d13b0e660135085f40523940b95ba",
+        "website": "https://lesmenuires.com/",
+        "village": [
+            45.3243,
+            6.5383
+        ]
+    },
+    "saint-martin-de-belleville": {
+        "openskimap": "075db540453d13b0e660135085f40523940b95ba",
+        "website": "https://st-martin-belleville.com/",
+        "village": [
+            45.3803,
+            6.5053
+        ]
+    },
+    "valmorel": {
+        "openskimap": "c321766df512ba35d713dac3f9517527c067bb4a",
+        "website": "https://www.valmorel.com/"
+    },
+    "val-cenis": {
+        "openskimap": "de350ad7968df87ff7ca6ef38f27963ca0c2ec2a",
+        "website": "https://www.valcenis.com/"
+    },
+    "la-rosiere": {
+        "openskimap": "f8176e48416adcfc9118014d5c390cd2099a6a18",
+        "website": "https://www.larosiere.net/"
+    },
+    "val-thorens": {
+        "openskimap": "b66cd0bd82cf0860c0b65dbe7ba26066f8463554",
+        "website": "https://www.valthorens.com/"
+    },
+    "areches-beaufort": {
+        "openskimap": "6d73101c0c82f1695199dfb0d9f3a2aa16b8b133",
+        "website": "https://www.areches-beaufort.com/"
+    },
+    "les-karellis": {
+        "openskimap": "a3f181286a5893208aa7d7b7d1704bb923673003",
+        "website": "https://www.karellis.com/"
+    },
+    "la-norma": {
+        "openskimap": "1a0088907c983cf22ebde01fbc7d28fed495f34d",
+        "website": "https://www.la-norma.ski/"
+    },
+    "pralognan-la-vanoise": {
+        "openskimap": "4bdf7ecb1d31b6554368ec7cf97e62a072fbf4bd",
+        "website": "https://www.pralognan.com/"
+    },
+    "aussois": {
+        "openskimap": "756e0502aecee6a9d48efb3419be7efaac92341d",
+        "website": "https://www.aussois.com/"
+    },
+    "bonneval-sur-arc": {
+        "openskimap": "76d441ab94356152a7e13a3a67001259a0d3d3c5",
+        "website": "https://www.bonneval-sur-arc.com/"
+    },
+    "aillons-margeriaz": {
+        "openskimap": "df9a26b589d512af30d78fa6ad55e745a3a677e3",
+        "website": "https://www.chamberymontagnes.com/aillonsmargeriaz/"
+    },
+    "valfrejus": {
+        "openskimap": "3150d08706183824af7f70226eaa2222400b8a64",
+        "website": "https://www.valfrejus.ski/"
+    },
+    "albiez-montrond": {
+        "openskimap": "78779b860e6b70a1d8e64ddb7cb458cedd26d005",
+        "website": "https://www.station-albiez.com/"
+    },
+    "orelle": {
+        "openskimap": "13ba869607d22e177654c6366ae9dc746b8db0f2",
+        "website": "https://www.orelle.net/"
+    },
+    "savoie-grand-revard": {
+        "openskimap": "6974f46a05f7e2af3a09864cb94812d6ee183387",
+        "website": "https://www.chamberymontagnes.com/savoiegrandrevard/"
+    },
+    "sainte-foy-tarentaise": {
+        "openskimap": "6d9ba323497049568dd1a62d9243f29a3ae5e29a",
+        "website": "https://www.saintefoy-tarentaise.com/"
+    },
+    "le-granier": {
+        "openskimap": "4ded708b04a73a5a58c60da497616699c6687477",
+        "website": "https://www.stationdugranier.com/"
+    },
+    "le-desert-dentremont": {
+        "openskimap": "1790793f96495e1e26aec63418d518690762bcf8",
+        "website": "https://www.entremonts.fr/"
+    },
+    "saint-francois-longchamp": {
+        "openskimap": "52277e01edf68d8aacf785f76f486b8ebd4aa56d",
+        "website": "https://www.saintfrancoislongchamp.com/"
+    },
+    "bessans": {
+        "openskimap": "c7cc7aab86a01a89ab0cca3e123c85bbe366f2bf",
+        "website": "https://www.bessans.com/"
     }
 }
