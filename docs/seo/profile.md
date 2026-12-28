@@ -38,7 +38,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 ## Measurement
 
-**North star: weekly returning users.** People who come back are the point of the site (saved resorts, alerts, the Thursday email, "Should I go?"). Read it in GA4 under Reports > Retention (returning users, by week) or an exploration with "New / established" as the dimension and weeks as rows. Exclude the countries under Known exclusions. Baseline: take it in the first weekly run after 2026-12-19.
+**North star: weekly returning users.** People who come back are the point of the site (saved resorts, alerts, the Thursday email, "Should I go?"). Read it in GA4 under Reports > Retention (returning users, by week) or an exploration with "New / established" as the dimension and weeks as rows. Exclude the countries under Known exclusions. Baseline: take it in the first weekly run after 2026-12-19. Taken 2026-12-28 from GA4's User acquisition report, which has an exact "Returning users" column: 141 (Dec 19–25), 166 (Dec 12–18), 19 (Nov 21–27), all countries. Use that column every week; the "about 87" in the 2026-12-21 report was an estimate and too low.
 
 **Events** (site.js `track()`; names are stable, change them only with a note here):
 
@@ -49,8 +49,8 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | `location_saved` | A visitor sets where they travel from (pass card) | `method`: typed or device | No |
 | `pass_best_distance` | The pass card's distance changes | `radius` (miles, or hours with `unit` h; 0 for any), `unit` (mi or h) | No |
 | `pass_best_window` | The pass card's window changes | `window` (hours: 24, 48, 72, 168) | No |
-| `favorite_saved` | A resort or place is saved | `place_type` | Yes: star it in GA4 once it first shows under Recent events |
-| `pass_saved` | A season pass is added | `pass_id`, `pass_count` | Yes: star it in GA4 once it first shows under Recent events |
+| `favorite_saved` | A resort or place is saved | `place_type` | Yes (starred 2026-12-28) |
+| `pass_saved` | A season pass is added | `pass_id`, `pass_count` | Yes (starred 2026-12-28) |
 | `pass_plan` | A plan is checked in the pass planner | see site.js | No |
 | `pass_best_more`, `resort_sort` | "View more" on the pass card; a sort order picked for saved resorts | see site.js | No |
 | `verdict_seen` | "Should I go?" half in view, once per resort page view | `rating` | No |
@@ -100,9 +100,9 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | Date | Check |
 | --- | --- |
 | 2026-12-22 | /resorts/maryland indexed? (E-002; indexing requested 2026-12-15). Done 2026-12-21: yes |
-| 2026-12-28 | Have favorite_saved and pass_saved shown in GA4 yet? None in the 28 days to Dec 20, though verdict_seen from the same Dec 19 release has 132; the code paths look right (site.js). If still none, test a save in GA4 DebugView |
+| 2026-12-28 | Have favorite_saved and pass_saved shown in GA4 yet? Done 2026-12-28: yes. Dec 19–25 had 11 pass_saved (9 users) and 2 favorite_saved (2 users). Both can be starred as key events now |
 | 2027-01-05 | E-015: the guide's click-through rate since the revert; Google's snippets show "28°F (−2°C)" style units; the 5 weak pages at 3+ internal links |
-| 2027-01-05 | The pass pages (/passes, epic, ikon, mountain-collective) out of "Crawled, currently not indexed"? If not, that's for E-008 to solve before its Jan 15 read |
+| 2027-01-05 | The pass pages (/passes, epic, ikon, mountain-collective) out of "Crawled, currently not indexed"? If not, that's for E-008 to solve before its Jan 15 read. Done 2026-12-28: yes, all four are out and getting impressions. /passes/indy is "Discovered, currently not indexed", never crawled (E-023) |
 | 2027-01-16 | E-009 read (overlapped: Kentucky's third link and the shorter lost-area titles shipped early, 2026-12-25, E-017) |
 | 2027-01-19 | E-011 read (confounded: NOAA in US resort titles and the bigger verdict band shipped 2026-12-25, E-017 and E-018) |
 | 2027-01-02 | E-003: AI referral sessions and resort click-through rate at 28 days |
