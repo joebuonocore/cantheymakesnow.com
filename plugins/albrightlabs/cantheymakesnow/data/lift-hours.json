@@ -973,7 +973,7 @@
    "weekend": null,
    "season": {
     "from": "2026-12-05",
-    "to": "2027-03-14"
+    "to": "2027-03-15"
    },
    "source": "https://www.annaberg.info/betriebszeiten",
    "note": null,
@@ -7825,7 +7825,7 @@
    "weekend": null,
    "season": {
     "from": "2026-12-12",
-    "to": "2027-03-14"
+    "to": null
    },
    "source": "https://duerrnberg.at/",
    "note": "The main chairlift is planned Thursday to Sunday and in school holidays, when there is enough snow; on Dec 28 only the lower drag lift ran.",
@@ -8332,7 +8332,7 @@
    },
    "weekend": null,
    "season": {
-    "from": "2026-12-18",
+    "from": "2026-12-19",
     "to": "2027-03-07"
    },
    "source": "https://www.embach.at/en/experience/winter/to-ski/",
@@ -8346,8 +8346,8 @@
    },
    "weekend": null,
    "season": {
-    "from": null,
-    "to": "2027-03-14"
+    "from": "2026-12-19",
+    "to": "2027-03-20"
    },
    "source": "https://www.embergeralm.info/liftpreise_D.php",
    "note": "These are the ticket office's hours; hdsports.org gives the same for the lifts.",
@@ -9062,8 +9062,8 @@
    },
    "weekend": null,
    "season": {
-    "from": "2026-12-05",
-    "to": "2027-03-07"
+    "from": "2026-11-28",
+    "to": null
    },
    "source": "https://www.forsteralm.com/",
    "note": "Weekends only before Christmas and from Feb 27; daily Dec 25 to Feb 21. Depends on snow.",
@@ -11903,10 +11903,10 @@
    "weekend": null,
    "season": {
     "from": "2026-12-25",
-    "to": "2027-03-07"
+    "to": null
    },
-   "source": "https://www.natursport-heutal.at/tickets/",
-   "note": "Daily, but weekends only Jan 11 to 24, closed Jan 25 to 29. From Feb 21 its site says it depends on snow; weekends until Mar 7 are from skiresort.info.",
+   "source": "https://www.natursport-heutal.at/",
+   "note": "Planned: daily, but weekends only Jan 11 to 24 and closed Jan 25 to 29. From Feb 21 it depends on the snow. Lift times are on its ticket page.",
    "checked": "2026-12-28",
    "periods": [
     {
@@ -11952,19 +11952,6 @@
      ],
      "from": "2027-01-30",
      "to": "2027-02-20",
-     "weekday": {
-      "open": "08:30",
-      "close": "16:00"
-     },
-     "weekend": null
-    },
-    {
-     "days": [
-      "sat",
-      "sun"
-     ],
-     "from": "2027-02-21",
-     "to": "2027-03-07",
      "weekday": {
       "open": "08:30",
       "close": "16:00"
@@ -12919,8 +12906,8 @@
    },
    "weekend": null,
    "season": {
-    "from": "2026-12-23",
-    "to": "2027-03-01"
+    "from": "2026-12-19",
+    "to": null
    },
    "source": "https://www.ski-hohentauern.at/ski-hohentauern/",
    "note": null,
@@ -15054,7 +15041,7 @@
    "weekend": null,
    "season": {
     "from": "2026-12-18",
-    "to": "2027-03-14"
+    "to": null
    },
    "source": "https://www.katzenkopf-leutasch.at/de/oeffnungszeiten-winter/",
    "note": null,
@@ -16112,7 +16099,7 @@
     "to": "2027-03-21"
    },
    "source": "https://www.hdsports.org/skifahren/koralpe",
-   "note": "Times from hdsports.org; skiresort.com gives the same. Its own site gives none.",
+   "note": "Times from hdsports.org; its own site gives none.",
    "checked": "2026-12-28"
   },
   "kotobiki-forest-park": {
@@ -16134,7 +16121,7 @@
    "weekend": null,
    "season": null,
    "source": "https://www.bregenzerwald.at/aktivitaet/die-bregenzerwaelder-dorflifte/",
-   "note": "Daily when there is snow, from the Bregenzerwald tourist office. skiresort.com says shorter times during the week, without saying which.",
+   "note": "Daily when there is snow, from the Bregenzerwald tourist office.",
    "checked": "2026-12-28"
   },
   "kreischberg": {
@@ -22364,7 +22351,7 @@
    "weekend": null,
    "season": {
     "from": "2026-12-05",
-    "to": "2027-03-15"
+    "to": null
    },
    "source": "https://www.erlebnisalm.com/betriebszeiten",
    "note": null,
@@ -26063,7 +26050,7 @@
     "to": "2027-03-07"
    },
    "source": "https://www.seilbahn-bezau.at/informationen/",
-   "note": "Cable car times; last ride down 16:30. skiresort.com gives 09:00 to 16:00 for the ski area. The cable car runs daily from Dec 24 to Mar 7 for walkers and tobogganers, but the ski area opens only on these days, if there is snow.",
+   "note": "Cable car times; last ride down 16:30. The cable car runs daily from Dec 24 to Mar 7 for walkers and tobogganers, but the ski area opens only on these days, if there is snow.",
    "checked": "2026-12-28",
    "days": [
     "fri",
@@ -29776,7 +29763,7 @@
    "weekend": null,
    "season": {
     "from": "2026-12-24",
-    "to": "2027-03-07"
+    "to": "2027-03-14"
    },
    "source": "https://www.walsertal.at/walsertal/en/experience-mobility/cable-cars/raggal-ski-lifts",
    "note": "The Tobel lift and the conveyor belt only for now. The state tourist office says Friday to Sunday.",
@@ -32410,7 +32397,7 @@
    "weekend": null,
    "season": {
     "from": "2026-11-28",
-    "to": "2027-03-14"
+    "to": null
    },
    "source": "https://www.schwabenbergarena.at/",
    "note": null,
@@ -36206,10 +36193,10 @@
    "weekend": null,
    "season": {
     "from": "2026-12-04",
-    "to": null
+    "to": "2027-03-14"
    },
-   "source": "https://www.familienschiberg.at/",
-   "note": "The tourism office has an undated notice that it opens only on weekends for now; skiresort.com shows it open on Monday, Dec 28.",
+   "source": "https://www.steiermark.com/en/Oststeiermark/Plan-your-holiday/Excursion-destinations/Familyskimountain-St.Jakob-imm-Walde_isd_305296",
+   "note": "From the Styrian tourist office, which also has an undated notice that it opens only on weekends for now.",
    "checked": "2026-12-28"
   },
   "st-johann-in-tirol": {
@@ -40362,7 +40349,7 @@
    "weekend": null,
    "season": {
     "from": "2026-12-24",
-    "to": "2027-02-28"
+    "to": null
    },
    "source": "https://www.koemau.com/de/Winter-World/Skifahren/Skigebiet-Vorhegg",
    "note": "16:00 is from hdsports.org; its own site only gives the shorter January hours: Jan 11 to 31 to 15:00, and no lifts on Mondays Jan 11, 18 and 25.",
@@ -40788,7 +40775,7 @@
     "to": "2027-02-28"
    },
    "source": "https://www.hdsports.org/skifahren/weissensee",
-   "note": "Times from hdsports.org; skiresort.info gave the same last winter. Its own site gives none.",
+   "note": "Times from hdsports.org; its own site gives none.",
    "checked": "2026-12-28"
   },
   "welch-village": {

@@ -32,4 +32,4 @@ One or two plain sentences for `{"text", "source"}`: the nearest station and wha
 Report: counts of each, anything doubtful, sites you couldn't read, and choices a person should make.
 
 ## Sites that ask AI crawlers to stay away
-Check a site's robots.txt before reading more than one page of it. If it disallows ClaudeBot, Claude-Web or anthropic-ai, don't read the site or cite it. Known ones: skiresort.com, .info, .de, .at, .ch, .fr and .it, and remontees-mecaniques.net.
+Check a site's robots.txt before reading more than one page of it. If it disallows ClaudeBot, Claude-Web or anthropic-ai, don't read the site or cite it. Known ones: skiresort.com, .info, .de, .at, .ch, .fr and .it, remontees-mecaniques.net and bergfex (every country).

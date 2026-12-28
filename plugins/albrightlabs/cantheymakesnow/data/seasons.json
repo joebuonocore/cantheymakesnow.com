@@ -133,7 +133,7 @@
    "opens": "2026-11-28",
    "closes": "2027-04-11",
    "source": "https://www.visitfiemme.it/en/activities/skiing/lifts-and-slopes",
-   "note": "Closing day from the Val di Fiemme lift list (every main lift to Apr 11), also skiresort.info. Its own page says \"Nov 28, 2026 to Apr 4, 2026\", a slip.",
+   "note": "From the Val di Fiemme lift list, which runs most of its lifts to Apr 11.",
    "checked": "2026-12-28"
   },
   "alpe-dhuez": {
@@ -260,9 +260,9 @@
   },
   "annaberg-lower-austria": {
    "opens": "2026-12-05",
-   "closes": "2027-03-14",
-   "source": "https://www.annaberg.info/betriebszeiten",
-   "note": "Opening day from its own site; closing day from skiresort.com (the state says at least mid-March).",
+   "closes": "2027-03-15",
+   "source": "https://www.mostviertel.at/skigebiet-annaberg",
+   "note": "Closing day from the Mostviertel tourist office; its own site gives only the opening day.",
    "checked": "2026-12-28"
   },
   "antagnod": {
@@ -816,16 +816,17 @@
    "opens": null,
    "closes": "2027-03-29",
    "source": "https://www.boedele.info/skigebietsinfos/betriebszeiten",
-   "note": "Planned from Nov 14 if there was snow; the page still says no skiing is possible yet, and shows 0 of 10 lifts open. skiresort.com gives Jan 2 as the planned start.",
+   "note": "Planned from Nov 14 if there was snow; on Dec 28 the page still said no skiing was possible yet.",
    "checked": "2026-12-28",
    "waiting": "2026-12-28"
   },
   "bodental": {
    "opens": null,
-   "closes": "2027-03-07",
-   "source": "https://www.bergfex.at/kaernten/saisonende/",
-   "note": "Closing day from bergfex; skiresort.com gives the same. Planned from Dec 19 (skiresort.info), but closed on Dec 28 with no snow.",
-   "checked": "2026-12-28"
+   "closes": null,
+   "source": "https://www.kaernten.at/aktivitaeten/winter/skifahren/",
+   "note": "The Carinthian tourist office shows it closed because of the weather. No closing day found.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "bolbeno": {
    "opens": "2026-12-25",
@@ -1384,10 +1385,10 @@
    "checked": "2026-12-27"
   },
   "christlum": {
-   "opens": null,
+   "opens": "2026-12-04",
    "closes": "2027-03-29",
-   "source": "https://www.tirol.at/aktivitaeten/sport/skifahren/skigebiete/skigebiet-hochalmlifte-christlum-achenkirch",
-   "note": "Its own site gives no dates. Closing day from the Tyrol tourist board, bergfex and skiresort.info. Opening day left out because the sources disagree (Nov 27, Dec 4, Dec 11 or 18); it is open now.",
+   "source": "https://www.achensee.com/en/live/snow-report/",
+   "note": "From the Achensee tourist office; its own site gives no dates.",
    "checked": "2026-12-28"
   },
   "chuo-do-ina": {
@@ -1737,7 +1738,7 @@
    "opens": "2026-12-19",
    "closes": null,
    "source": "https://www.3laendereck.at/de/winter/ski-und-wintererlebnis",
-   "note": "The practice lift in the valley also ran Dec 12 and 13. Closing day not given: bergfex says Mar 7, skiresort.com Mar 29.",
+   "note": "The practice lift in the valley also ran Dec 12 and 13. No closing day given.",
    "checked": "2026-12-28"
   },
   "dry-hill-ski-area": {
@@ -1750,9 +1751,9 @@
   },
   "durrnberg": {
    "opens": "2026-12-12",
-   "closes": "2027-03-14",
+   "closes": null,
    "source": "https://duerrnberg.at/",
-   "note": "Closing day from bergfex and skiresort.info.",
+   "note": "No closing day given.",
    "checked": "2026-12-28"
   },
   "eaglecrest": {
@@ -1842,10 +1843,10 @@
    "checked": "2026-12-28"
   },
   "emberger-alm": {
-   "opens": null,
-   "closes": "2027-03-14",
-   "source": "https://www.bergfex.at/kaernten/saisonende/",
-   "note": "Closing day from bergfex; skiresort.com gives the same. Opening day not found: its price page still shows last winter's (Dec 19, 2025).",
+   "opens": "2026-12-19",
+   "closes": "2027-03-20",
+   "source": "https://www.woerthersee.com/en/dc-new/detail/POI/cable-car-emberger-alm",
+   "note": "From the Carinthian tourist listing.",
    "checked": "2026-12-28"
   },
   "engelberg-brunni": {
@@ -2095,7 +2096,7 @@
   },
   "forsteralm": {
    "opens": "2026-11-28",
-   "closes": "2027-03-07",
+   "closes": null,
    "source": "https://www.der-ybbstaler.at/b/forsteralm-startete-in-die-neue-saison/",
    "note": "Opening weekend from the local paper. Its own site: weekends to Dec 20, daily Dec 25 to Feb 21, then weekends from Feb 27 to the end of the season, with no last day given.",
    "checked": "2026-12-28"
@@ -2167,8 +2168,8 @@
   "gaaler-lifte": {
    "opens": "2026-11-28",
    "closes": "2027-03-14",
-   "source": "https://gaalerlifte.at/saisonstart-28-11-2026/",
-   "note": "Closing day from skiresort.com; its own site gives none.",
+   "source": "https://www.steiermark.com/en/Murtal/Activities/Excursions/Skiing-lift-Gaal_isd_2195662",
+   "note": "From the Styrian tourist office; its own site gives the same opening day.",
    "checked": "2026-12-28"
   },
   "gala-yuzawa": {
@@ -2231,7 +2232,7 @@
    "opens": null,
    "closes": "2027-03-07",
    "source": "https://www.gerardmer-ski.com/fr/meteo-enneigement/enneigement-et-skiabilite",
-   "note": "Planned for Dec 19; its site says it opens as soon as there is enough snow. Closing day from skiresort.info; skiinfo.fr says Mar 8.",
+   "note": "Its site says it opens as soon as there is enough snow. Closing day from melezin.fr.",
    "checked": "2026-12-28",
    "waiting": "2026-12-28"
   },
@@ -2467,7 +2468,7 @@
   },
   "grollerkopf": {
    "opens": null,
-   "closes": "2027-03-07",
+   "closes": null,
    "source": "https://www.vorarlberg.travel/aktivitaet/betriebszeiten-skigebiete/",
    "note": "The state tourist office lists it without dates: open when there is enough snow.",
    "checked": "2026-12-28",
@@ -2707,10 +2708,10 @@
    "checked": "2026-12-27"
   },
   "hauereck": {
-   "opens": null,
+   "opens": "2026-12-25",
    "closes": "2027-03-07",
    "source": "https://www.steiermark.com/de/Oststeiermark/Urlaub-planen/Ausflugsziele/Ski-Waldheimat-Hauereck_isd_304843",
-   "note": "Closing day from the tourism office and skiresort.com. Open now; the first day is Dec 25 in one and Dec 5 in the other.",
+   "note": "From the Styrian tourist office.",
    "checked": "2026-12-28"
   },
   "hauser-kaibling": {
@@ -2765,9 +2766,9 @@
   },
   "heutal": {
    "opens": "2026-12-25",
-   "closes": "2027-03-07",
+   "closes": null,
    "source": "https://www.natursport-heutal.at/",
-   "note": "Closing day from skiresort.info and bergfex; its own site says it depends on snow from Feb 21.",
+   "note": "Planned. From Feb 21 it depends on the snow, so there is no closing day.",
    "checked": "2026-12-28"
   },
   "hida-kawai": {
@@ -2900,8 +2901,8 @@
   "hochhaderich": {
    "opens": "2026-12-12",
    "closes": "2027-04-04",
-   "source": "https://www.vorarlberg.travel/aktivitaet/betriebszeiten-skigebiete/",
-   "note": "Its own site gives no dates. Opening day from the state tourist office; closing day from skiresort.com, which starts the season on Dec 5.",
+   "source": "https://www.3taeler.at/en/oeffnungszeiten.html",
+   "note": "From the 3TälerPass ticket area; its own site gives no dates.",
    "checked": "2026-12-28"
   },
   "hochkar": {
@@ -2999,7 +3000,7 @@
   },
   "hohentauern": {
    "opens": "2026-12-19",
-   "closes": "2027-03-01",
+   "closes": null,
    "source": "https://www.ski-hohentauern.at/ski-hohentauern/",
    "note": "Planned from Dec 19 to early March. The Styrian tourist office gives Mar 14 as the last day.",
    "checked": "2026-12-28"
@@ -3441,16 +3442,16 @@
   },
   "katzenkopf": {
    "opens": "2026-12-18",
-   "closes": "2027-03-14",
+   "closes": null,
    "source": "https://www.katzenkopf-leutasch.at/de/",
-   "note": "Closing day from skiresort.info; its own site says mid-March, depending on snow.",
+   "note": "Its own site says until mid-March, depending on the snow; the Seefeld tourist office lists Mar 31.",
    "checked": "2026-12-28"
   },
   "kaunertaler-gletscher": {
    "opens": "2026-10-17",
    "closes": "2027-05-17",
    "source": "https://www.news.at/ausflugsziele/skisaison-2026-27-gletscher-oesterreich-geoeffnet-kaunertal-soelden",
-   "note": "Opening day from the news and skiresort.info: its own page still shows the planned Sep 26, which was postponed for lack of snow. Closing day from its own page, depending on snow.",
+   "note": "Opening day from the news. Closing day from its own page, which still shows the planned Sep 26 start.",
    "checked": "2026-12-28"
   },
   "kawaba": {
@@ -3663,7 +3664,7 @@
    "opens": "2026-12-11",
    "closes": "2027-03-29",
    "source": "https://www.kristberg.at/schneezeit/fahrplan-der-montafoner-kristbergbahn.html",
-   "note": "Cable car dates, from the timetable on the Kristberg hotel site and the state tourist office. skiresort.com starts the skiing on Dec 18.",
+   "note": "Cable car dates, from its timetable; the state tourist office gives the same.",
    "checked": "2026-12-28"
   },
   "kronplatz": {
@@ -4687,7 +4688,7 @@
    "opens": "2026-12-26",
    "closes": "2027-03-07",
    "source": "https://www.buergeralpe.at/winter/oeffnungszeiten-pisteninfos/",
-   "note": "skiresort.com counts the season from Dec 12.",
+   "note": null,
    "checked": "2026-12-28"
   },
   "marmolada": {
@@ -4988,9 +4989,9 @@
   },
   "monichkirchen-mariensee": {
    "opens": "2026-12-05",
-   "closes": "2027-03-15",
+   "closes": null,
    "source": "https://www.erlebnisalm.com/betriebszeiten",
-   "note": "Opening day from its own site; closing day from skiresort.com (the state says at least mid-March).",
+   "note": "No closing day given; the state of Lower Austria expects its larger ski areas to run until at least mid-March.",
    "checked": "2026-12-28"
   },
   "monichwald": {
@@ -5600,7 +5601,7 @@
    "opens": "2026-12-12",
    "closes": "2027-02-28",
    "source": "https://www.niederalpl.at/",
-   "note": "Opening day from skiresort.com (Dec 5 was planned); the closing day is on its own site.",
+   "note": "Opening day from heute.at: weekends Dec 12 and 13, 19 and 20, then daily from Dec 23. Closing day from its own site.",
    "checked": "2026-12-28"
   },
   "niedere": {
@@ -5681,7 +5682,7 @@
    "opens": "2026-11-20",
    "closes": "2027-04-25",
    "source": "https://nordkette.com/anlagen-fahrplan/",
-   "note": "Its \"winter season\"; the first day of skiing is not given separately (skiresort.info has Dec 1).",
+   "note": "Its \"winter season\"; the first day of skiing is not given separately.",
    "checked": "2026-12-28"
   },
   "norn-minakami": {
@@ -6300,7 +6301,7 @@
    "opens": "2026-12-18",
    "closes": "2027-03-29",
    "source": "https://postalm.ski/service/schneeinfo/",
-   "note": "Opening day as expected by its own site; skiresort.info shows it open on Dec 28. Closing day from bergfex.",
+   "note": "Opening day as expected by its own site. Closing day from hdsports.org; the Salzburg tourist office gives Dec 1 to Mar 31 for the whole winter park.",
    "checked": "2026-12-28"
   },
   "powder-king": {
@@ -6420,9 +6421,9 @@
   },
   "raggal": {
    "opens": "2026-12-19",
-   "closes": "2027-03-07",
+   "closes": "2027-03-14",
    "source": "https://www.walsertal.at/walsertal/en/experience-mobility/cable-cars/raggal-ski-lifts",
-   "note": "Dec 19 and 20, then daily from Dec 24. Closing day from skiresort.com.",
+   "note": "Dec 19 and 20, then daily from Dec 24. Closing day from the 3TälerPass ticket area.",
    "checked": "2026-12-28"
   },
   "ramsau-am-dachstein": {
@@ -6529,7 +6530,7 @@
    "opens": "2026-12-06",
    "closes": null,
    "source": "https://www.rieseralm.at/",
-   "note": "Open Dec 6 to 8 and 12 to 13, daily from Dec 19. No closing day on its site; the tourism office says Mar 1, skiresort.com Mar 14.",
+   "note": "Open Dec 6 to 8 and 12 to 13, daily from Dec 19. No closing day on its site; the Styrian tourist office says Mar 1 in one place and mid-March in another.",
    "checked": "2026-12-28"
   },
   "riesneralm": {
@@ -7127,9 +7128,9 @@
   },
   "schwabenbergarena-turnau": {
    "opens": "2026-11-28",
-   "closes": "2027-03-14",
+   "closes": null,
    "source": "https://www.schwabenbergarena.at/",
-   "note": "Closing day from skiresort.com; its own site gives none.",
+   "note": "No closing day given; its site says the snow usually lasts until late March.",
    "checked": "2026-12-28"
   },
   "schwanden-sigriswil": {
@@ -7732,9 +7733,9 @@
   },
   "st-jakob-im-walde": {
    "opens": "2026-12-04",
-   "closes": null,
-   "source": "https://www.familienschiberg.at/",
-   "note": "Until March, depending on snow; skiresort.com says Mar 7, the tourism office Mar 14.",
+   "closes": "2027-03-14",
+   "source": "https://www.steiermark.com/en/Oststeiermark/Plan-your-holiday/Excursion-destinations/Familyskimountain-St.Jakob-imm-Walde_isd_305296",
+   "note": "From the Styrian tourist office; the end depends on the snow.",
    "checked": "2026-12-28"
   },
   "st-johann-in-tirol": {
@@ -7789,9 +7790,9 @@
   },
   "sternstein": {
    "opens": "2026-12-04",
-   "closes": null,
-   "source": "https://sternstein.at/saisonstart-am-4-dezember/",
-   "note": "Closing day not given on its own site: the state tourist office says Mar 28, skiresort.com Mar 14.",
+   "closes": "2027-03-28",
+   "source": "https://www.oberoesterreich.at/oesterreich-poi/detail/202194/sternstein-skilifte.html",
+   "note": "From the Upper Austrian tourist office; its own site gives the same opening day.",
    "checked": "2026-12-28"
   },
   "stevens-pass": {
@@ -7826,7 +7827,7 @@
    "opens": "2026-12-04",
    "closes": "2027-03-29",
    "source": "https://www.stuhleck.at/de/skiregion/aktuell/betriebszeiten",
-   "note": "Opening day from skiresort.com; its own site only gives the closing day.",
+   "note": "Closing day from its own site. Opening day from steiermark.biz, as of Dec 1.",
    "checked": "2026-12-28"
   },
   "sugadaira-kogen-davos-hill": {
@@ -8034,7 +8035,7 @@
    "opens": "2026-11-28",
    "closes": "2027-03-07",
    "source": "https://www.teichalmlifte.at/",
-   "note": "Some days from Nov 28, daily from Dec 18. Closing day from the tourism office and skiresort.com.",
+   "note": "Some days from Nov 28, daily from Dec 18. Closing day from the Styrian tourist office.",
    "checked": "2026-12-28"
   },
   "telluride": {
@@ -8158,7 +8159,7 @@
    "opens": "2026-12-19",
    "closes": null,
    "source": "https://www.tirolina.at/de/aktuelles.html",
-   "note": "Closing day left out because the sources disagree: Mar 7 (bergfex), Mar 14 (skiresort.info).",
+   "note": "No closing day given.",
    "checked": "2026-12-28"
   },
   "togakushi": {
@@ -8592,9 +8593,9 @@
   },
   "vorhegg": {
    "opens": "2026-12-24",
-   "closes": "2027-02-28",
+   "closes": null,
    "source": "https://www.koemau.com/de/Winter-World/Skifahren/Skigebiet-Vorhegg",
-   "note": "Planned opening day from its own site; closing day from bergfex and skiresort.com.",
+   "note": "Planned opening day. No closing day given.",
    "checked": "2026-12-28"
   },
   "wakasa-hyonosen": {
@@ -8655,10 +8656,10 @@
    "checked": "2026-12-28"
   },
   "weinebene": {
-   "opens": null,
+   "opens": "2026-12-05",
    "closes": "2027-03-28",
-   "source": "https://www.bergfex.at/kaernten/saisonende/",
-   "note": "Closing day from bergfex; skiresort.com gives the same. Opened before Christmas, but its own site does not say which day.",
+   "source": "https://www.steiermark.com/en/Suedsteiermark/Holiday/day-trips/Weinebene-Schi-Snowboard-und-Langlaufgebiet_isd_313549",
+   "note": "From the Styrian tourist office, depending on the snow.",
    "checked": "2026-12-28"
   },
   "weissbriach": {
@@ -9036,7 +9037,7 @@
    "opens": "2026-12-25",
    "closes": "2027-03-14",
    "source": "https://www.tannheimertal.com/de/bergbahnen/winterbergbahnen",
-   "note": "As planned; skiresort.info has Dec 27 as the day it opened.",
+   "note": "As planned.",
    "checked": "2026-12-28"
   },
   "zoncolan": {

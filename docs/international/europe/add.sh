@@ -4,7 +4,7 @@ S=~/ctms-alps; cd
 B=$(cat $S/alps/done.txt) # only batches whose research has been handed in
 python3 -I $S/alps/check.py $B
 python3 -I $S/alps/dups.py; python3 -I $S/alps/seeds.py $B; python3 -I $S/alps/borders.py; python3 -I $S/alps/load.py $B; python3 -I $S/alps/passes.py
-python3 -I docs/resort-facts/apply.py docs/resort-facts/2026-12-28-europe --write | grep -E "changes|skip|not |Not|bad" | tail -8; python3 -I $S/alps/prune.py; rm -r docs/resort-facts/__pycache__ 2>/dev/null || true
+python3 -I $S/alps/prune.py --clear; python3 -I docs/resort-facts/apply.py docs/resort-facts/2026-12-28-europe --write | grep -E "changes|skip|not |Not|bad" | tail -8; python3 -I $S/alps/prune.py; rm -r docs/resort-facts/__pycache__ 2>/dev/null || true
 cat > ctms-eu-tmp.php <<'P'
 <?php
 require 'vendor/autoload.php'; $a = require 'bootstrap/app.php'; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();

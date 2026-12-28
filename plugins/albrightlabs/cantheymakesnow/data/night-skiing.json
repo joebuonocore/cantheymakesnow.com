@@ -12419,22 +12419,6 @@
    "note": "T-Bar and carpet to 8 PM: nightly Dec 27 to Jan 2, then Thursday to Saturday to Mar 20.",
    "checked": "2026-12-28"
   },
-  "rifflsee": {
-   "schedule": [
-    {
-     "days": [
-      "tue",
-      "thu"
-     ],
-     "close": "19:00"
-    }
-   ],
-   "extra": [],
-   "season": null,
-   "source": "https://www.pitztaler-gletscher.at/pistenplan-und-liftstatus",
-   "note": "Small: the Mandarfen village lift only, a 360 m drag lift, listed with hours until 19:00 on Tuesdays and Thursdays. That it is floodlit is from skiresort.info, which has other evenings (Mon, Wed, Fri, Sun to 22:00). No first or last date given.",
-   "checked": "2026-12-28"
-  },
   "rigi": {
    "schedule": [],
    "extra": [
@@ -14836,10 +14820,10 @@
    ],
    "season": {
     "from": "2026-12-04",
-    "to": "2027-03-12"
+    "to": "2027-03-14"
    },
-   "source": "https://www.familienschiberg.at/familien-skigebiet-steiermark/nachtskifahren-hartberg-weiz-graz.html",
-   "note": "From 19:00. Tuesdays too in school holidays; those dates are from the tourism office.",
+   "source": "https://www.steiermark.com/en/Oststeiermark/Plan-your-holiday/Excursion-destinations/Familyskimountain-St.Jakob-imm-Walde_isd_305296",
+   "note": "19:00 to 21:00, from the Styrian tourist office. Tuesdays too in the school holidays.",
    "checked": "2026-12-28"
   },
   "st-moritz-corvatsch": {
@@ -15042,28 +15026,6 @@
    },
    "source": "https://www.steiermark.com/de/Oststeiermark/Urlaub-planen/Ausflugsziele/Almblicklifte-Strallegg_isd_305664",
    "note": "From 18:00. The tourism office lists the evenings to Mar 14, but daytime skiing only to Mar 7.",
-   "checked": "2026-12-28"
-  },
-  "stuhleck": {
-   "schedule": [
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "close": "20:30"
-    }
-   ],
-   "extra": [],
-   "waiting": "2026-12-28",
-   "season": null,
-   "source": "https://www.stuhleck.at/de/skiregion/attraktionen/nachtpiste",
-   "note": "On the Sonnenlift run, from 17:30, own ticket. On Dec 28 its site shows the night run and the Sonnenlift closed, with no first evening. It names no days; skiresort.com lists all seven.",
    "checked": "2026-12-28"
   },
   "sugadaira-kogen-taro": {
@@ -17603,14 +17565,6 @@
    "source": "https://weathernews.jp/ski/spot/33504/",
    "checked": "2026-12-28"
   },
-  "axamer-lizum": {
-   "source": "https://www.axamer-lizum.at/winter",
-   "checked": "2026-12-28"
-  },
-  "hoch-imst": {
-   "source": "https://www.imster-bergbahnen.at/preise-zeiten/oeffnungszeiten/betrieb-winter/",
-   "checked": "2026-12-28"
-  },
   "fageralm": {
    "source": "https://www.reiteralm.at/de/info-und-service/betriebszeiten",
    "checked": "2026-12-28"
@@ -17627,36 +17581,48 @@
    "source": "https://www.zauchensee.at/de/betriebs-und-oeffnungszeiten.html",
    "checked": "2026-12-28"
   },
-  "zermatt": {
-   "source": "https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-winter/2026-2027/fahrplan_winter%202026_27.pdf",
+  "grebenzen": {
+   "source": "https://grebenzen.at/winter/infos-tickets/",
    "checked": "2026-12-28"
   },
-  "champery": {
-   "source": "https://www.regiondentsdumidi.ch/files/2026_guide-pratique_hiver_fr.pdf",
+  "hauser-kaibling": {
+   "source": "https://www.hauser-kaibling.at/de/info-service/oeffnungs-betriebszeiten",
    "checked": "2026-12-28"
   },
-  "munster-geschinen": {
-   "source": "https://www.skilift-muenster-geschinen.ch/home/aktuelles",
+  "loser-altaussee": {
+   "source": "https://www.loser.at/aktuelles/betriebszeiten-loser/",
    "checked": "2026-12-28"
   },
-  "vicheres-liddes": {
-   "source": "https://www.saint-bernard.ch/fr/remontees-mecaniques/tarifs-et-horaires/tarifs-et-horaires-hiver-2026-27-48/",
+  "mariazeller-burgeralpe": {
+   "source": "https://www.buergeralpe.at/winter/oeffnungszeiten-pisteninfos/",
    "checked": "2026-12-28"
   },
-  "plose": {
-   "source": "https://www.plose.org/en",
+  "reiteralm": {
+   "source": "https://www.reiteralm.at/de/info-und-service/betriebszeiten",
    "checked": "2026-12-28"
   },
-  "reinswald": {
-   "source": "https://www.reinswald.com/skifahren",
+  "riesneralm": {
+   "source": "https://www.riesneralm.at/lifte-und-pisten/betriebszeiten/",
    "checked": "2026-12-28"
   },
-  "rittner-horn": {
-   "source": "https://www.ritten.com/en/1505-price-list-winter",
+  "salzstiegl": {
+   "source": "https://www.salzstiegl.at/ski-rodelgebiet/skifahren",
    "checked": "2026-12-28"
   },
-  "brambruesch": {
-   "source": "https://www.churbergbahnen.ch/de/Bergbahnen/Betriebszeiten-Tarife",
+  "axamer-lizum": {
+   "source": "https://www.axamer-lizum.at/winter",
+   "checked": "2026-12-28"
+  },
+  "hoch-imst": {
+   "source": "https://www.imster-bergbahnen.at/preise-zeiten/oeffnungszeiten/betrieb-winter/",
+   "checked": "2026-12-28"
+  },
+  "sonnenkopf": {
+   "source": "https://sonnenkopf.com/de/preise-tarife/tageskarten.html",
+   "checked": "2026-12-28"
+  },
+  "laterns-gapfohl": {
+   "source": "https://www.laterns.net/winter/angebot/skigebiet",
    "checked": "2026-12-28"
   },
   "annaberg-lower-austria": {
@@ -17695,40 +17661,36 @@
    "source": "https://skisport.com/wurzeralm/de/winter/oeffnungszeiten",
    "checked": "2026-12-28"
   },
-  "grebenzen": {
-   "source": "https://grebenzen.at/winter/infos-tickets/",
+  "brambruesch": {
+   "source": "https://www.churbergbahnen.ch/de/Bergbahnen/Betriebszeiten-Tarife",
    "checked": "2026-12-28"
   },
-  "hauser-kaibling": {
-   "source": "https://www.hauser-kaibling.at/de/info-service/oeffnungs-betriebszeiten",
+  "zermatt": {
+   "source": "https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-winter/2026-2027/fahrplan_winter%202026_27.pdf",
    "checked": "2026-12-28"
   },
-  "loser-altaussee": {
-   "source": "https://www.loser.at/aktuelles/betriebszeiten-loser/",
+  "champery": {
+   "source": "https://www.regiondentsdumidi.ch/files/2026_guide-pratique_hiver_fr.pdf",
    "checked": "2026-12-28"
   },
-  "mariazeller-burgeralpe": {
-   "source": "https://www.buergeralpe.at/winter/oeffnungszeiten-pisteninfos/",
+  "munster-geschinen": {
+   "source": "https://www.skilift-muenster-geschinen.ch/home/aktuelles",
    "checked": "2026-12-28"
   },
-  "reiteralm": {
-   "source": "https://www.reiteralm.at/de/info-und-service/betriebszeiten",
+  "vicheres-liddes": {
+   "source": "https://www.saint-bernard.ch/fr/remontees-mecaniques/tarifs-et-horaires/tarifs-et-horaires-hiver-2026-27-48/",
    "checked": "2026-12-28"
   },
-  "riesneralm": {
-   "source": "https://www.riesneralm.at/lifte-und-pisten/betriebszeiten/",
+  "plose": {
+   "source": "https://www.plose.org/en",
    "checked": "2026-12-28"
   },
-  "salzstiegl": {
-   "source": "https://www.salzstiegl.at/ski-rodelgebiet/skifahren",
+  "reinswald": {
+   "source": "https://www.reinswald.com/skifahren",
    "checked": "2026-12-28"
   },
-  "sonnenkopf": {
-   "source": "https://sonnenkopf.com/de/preise-tarife/tageskarten.html",
-   "checked": "2026-12-28"
-  },
-  "laterns-gapfohl": {
-   "source": "https://www.laterns.net/winter/angebot/skigebiet",
+  "rittner-horn": {
+   "source": "https://www.ritten.com/en/1505-price-list-winter",
    "checked": "2026-12-28"
   }
  }
