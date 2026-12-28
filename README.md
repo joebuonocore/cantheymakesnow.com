@@ -129,6 +129,7 @@ The server runs Laravel's scheduler every minute (`* * * * * php artisan schedul
 | `ctms:import-ski-areas` | Monthly, the 3rd | Matches resorts to OpenSkiMap and Wikidata, and saves profile facts |
 | `ctms:import-terrain` | Monthly, the 3rd | Runs and lifts from OpenSkiMap (`--lifts-only` to redo lifts) |
 | `ctms:import-lost-ski-areas` | Monthly, the 3rd | Closed ski areas from OpenSkiMap |
+| `ctms:prune-cache` | Daily, 08:40 UTC | Clears expired entries from the file cache, which Laravel only does when one is asked for again |
 | `ctms:prune-pending` (a scheduled task, not a command) | Daily 4:20 AM | Deletes unconfirmed sign-ups whose link has expired, and addresses 30 days after they unsubscribe |
 
 The email commands take `--dry-run` and `--email=…`. `ctms:send-alerts` also takes `--resort=slug`, and `--force` (alerts and the weekend email) ignores quiet hours and spacing. Locally, set `MAIL_MAILER=log` to write emails to the log instead of sending them.

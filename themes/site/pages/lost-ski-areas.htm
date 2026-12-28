@@ -102,7 +102,7 @@ function notFound()
                         {% if area.lifts or area.runs %}
                             <p class="lost-facts">
                                 OpenStreetMap still shows {{ area.lifts }} {{ area.lifts == 1 ? 'lift' : 'lifts' }}{% if f.liftTypes|length %} ({% for t, n in f.liftTypes %}{{ n }} {{ t }}{{ n == 1 ? '' : 's' }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}
-                                and {{ area.runs }} {{ area.runs == 1 ? 'run' : 'runs' }}{% if f.runsByRating|length %} ({% for r in f.runsByRating %}{{ r.n }} {{ r.label|lower }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}{% if f.top %}, between {{ f.bottom|height|raw }} and {{ f.top|height|raw }}{% endif %}.
+                                and {{ area.runs }} {{ area.runs == 1 ? 'run' : 'runs' }}{% if f.runsByRating|length %} ({% for r in f.runsByRating %}{{ r.n }} {{ r.label|lower }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}{% if f.top %}, between {{ f.bottom|height|raw }} and {{ f.top|height|raw }}{% endif %}.{% if f.liftTypes['gondola'] ?? f.liftTypes['aerial tram'] ?? null %} Gondolas and trams here may still run for sightseers.{% endif %}
                             </p>
                             {% if f.lifts|length %}
                                 <ul class="lost-lifts" role="list">
@@ -116,7 +116,7 @@ function notFound()
                         {% if area.links|length %}
                             <p class="link-chips">{% for l in area.links %}<a class="link-chip" href="{{ l[1] }}" target="_blank" rel="noopener">{{ l[0] }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endfor %}</p>
                         {% endif %}
-                        <p class="resort-profile__source">From Skimap.org's list of ski areas via OpenSkiMap{% if area.terrain %}; old runs (white) and lifts (dashed) © OpenStreetMap contributors{% endif %}.</p>
+                        <p class="resort-profile__source">From Skimap.org's list of ski areas via OpenSkiMap{% if area.terrain %}; runs (white) and lifts (dashed) © OpenStreetMap contributors{% endif %}.</p>
                     </section>
                 </div>
                 <div class="resort-layout__side">

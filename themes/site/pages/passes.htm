@@ -60,7 +60,7 @@ function onStart()
                     </label>
                     <label>Within
                         <select name="radius" class="form-select">
-                            <optgroup label="Miles">
+                            <optgroup label="Distance">
                                 {% for miles in [25, 50, 100, 150, 200] %}<option value="{{ miles }}" data-mi="{{ miles }}"{{ not pf.query.hours and pf.query.radius == miles ? ' selected' }}>{{ miles }} miles</option>{% endfor %}
                             </optgroup>
                             <optgroup label="Drive time">
@@ -151,7 +151,7 @@ function onStart()
             {# Grouped by the day each pass was last checked (the weekly check moves most of them on). #}
             {% set byDate = {} %}
             {% for pass in o.passes %}{% set byDate = byDate|merge({(pass.checkedOn): (byDate[pass.checkedOn] ?? [])|merge([pass])}) %}{% endfor %}
-            <p class="pass-source">Checked against the pass websites: {% for date, list in byDate %}{% for pass in list %}<a href="{{ pass.url }}" target="_blank" rel="noopener">{{ pass.name|replace({' Pass': ''}) }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %} on {{ date|date('M j, Y') }}{{ loop.last ? '.' : '; ' }}{% endfor %}<br>Days, blackout dates and prices can change, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
+            <p class="pass-source">Checked against the passes' own websites, or a member resort's or ski guide's where we couldn't read the pass's: {% for date, list in byDate %}{% for pass in list %}<a href="{{ pass.url }}" target="_blank" rel="noopener">{{ pass.name|replace({' Pass': ''}) }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %} on {{ date|date('M j, Y') }}{{ loop.last ? '.' : '; ' }}{% endfor %}<br>Days, blackout dates and prices can change, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
             {% else %}
                 <p>Season pass details are on their way.</p>
             {% endif %}

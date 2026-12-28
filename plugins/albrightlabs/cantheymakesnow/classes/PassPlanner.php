@@ -358,12 +358,12 @@ class PassPlanner
         return $product['price'] && !$product['price']['from'] && !$product['price']['floor'];
     }
 
-    /** The currency of the country most of the plan's days are in: yen in Japan; US dollars in the US and Canada, where the big passes are sold. */
+    /** The currency of the country most of the plan's days are in: yen in Japan, euros in Austria, France and Italy, francs in Switzerland; US dollars in the US and Canada, where the big passes are sold. */
     public static function homeCurrency(array $rows): string
     {
         $days = [];
         foreach ($rows as $r) {
-            $currency = ['JP' => 'JPY', 'AU' => 'AUD', 'NZ' => 'NZD'][Resort::countryOf($r['state'] ?? null)] ?? 'USD';
+            $currency = ['JP' => 'JPY', 'AU' => 'AUD', 'NZ' => 'NZD', 'AT' => 'EUR', 'FR' => 'EUR', 'IT' => 'EUR', 'CH' => 'CHF'][Resort::countryOf($r['state'] ?? null)] ?? 'USD';
             $days[$currency] = ($days[$currency] ?? 0) + (int) ($r['days'] ?? 1);
         }
         arsort($days);

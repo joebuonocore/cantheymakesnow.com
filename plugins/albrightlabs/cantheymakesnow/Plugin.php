@@ -43,6 +43,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.learn-wind-limits', \AlbrightLabs\CanTheyMakeSnow\Console\LearnWindLimits::class);
         $this->registerConsoleCommand('ctms.resort-facts-worklist', \AlbrightLabs\CanTheyMakeSnow\Console\ResortFactsWorklist::class);
         $this->registerConsoleCommand('ctms.import-drive-times', \AlbrightLabs\CanTheyMakeSnow\Console\ImportDriveTimes::class);
+        $this->registerConsoleCommand('ctms.prune-cache', \AlbrightLabs\CanTheyMakeSnow\Console\PruneCache::class);
         $this->registerConsoleCommand('ctms.send-pass-news', \AlbrightLabs\CanTheyMakeSnow\Console\SendPassNews::class);
         $this->registerConsoleCommand('ctms.indexnow', \AlbrightLabs\CanTheyMakeSnow\Console\SubmitIndexNow::class);
         $this->registerConsoleCommand('ctms.refresh-resorts', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshResorts::class);
@@ -82,6 +83,7 @@ class Plugin extends PluginBase
         $schedule->command('ctms:refresh-resorts --priority')->cron('17,32,47 * * * *')->withoutOverlapping(14);
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
+        $schedule->command('ctms:prune-cache')->dailyAt('08:40')->withoutOverlapping(30);
         // The latest weather station readings in Japan, Canada, Austria and Switzerland (StationReadings).
         $schedule->command('ctms:refresh-stations')->cron('12,42 * * * *')->withoutOverlapping(20);
         // Live lift and trail status (only 6 AM to 6 PM at each resort; RefreshStatus).

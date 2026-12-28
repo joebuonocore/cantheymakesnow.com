@@ -36,6 +36,7 @@
         '.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--line); }',
         '.stats div { margin: 0; } .stats dt { font-size: 11px; color: var(--muted); } .stats dd { margin: 0; font-weight: 600; }',
         '.stats dd.note { font-size: 11px; font-weight: 400; color: var(--muted); }',
+        '.src { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }',
         '.foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }',
         '::slotted(a) { color: inherit !important; font-size: 12px !important; }'
     ].join('\n');
@@ -127,6 +128,14 @@
             foot.appendChild(el('span', '', ago(data.checkedAt)));
         }
         card.appendChild(foot);
+        // Open-Meteo's licence asks for a link beside its forecast.
+        if (data.source === 'Open-Meteo') {
+            var credit = el('a', 'src', 'Forecast: Open-Meteo.com');
+            credit.href = 'https://open-meteo.com/';
+            credit.target = '_blank';
+            credit.rel = 'noopener';
+            card.appendChild(credit);
+        }
         root.appendChild(card);
     }
 

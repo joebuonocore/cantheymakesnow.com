@@ -1,6 +1,6 @@
 # The resort-facts run
 
-Twice a month (the 1st and 15th), a scheduled run re-checks the facts the site keeps about each resort from the resort's own website. Rechecks follow each hemisphere's season (North America and Japan October to April, Australia and New Zealand April to October); missing facts are looked for at any time:
+Twice a month (the 1st and 15th), a scheduled run re-checks the facts the site keeps about each resort from the resort's own website. Rechecks follow each hemisphere's season (North America, Europe and Japan October to April, Australia and New Zealand April to October); missing facts are looked for at any time:
 
 - **Lift hours:** `data/lift-hours.json`, read by `LiftHours`.
 - **Night skiing:** `data/night-skiing.json`, read by `NightSkiing`.

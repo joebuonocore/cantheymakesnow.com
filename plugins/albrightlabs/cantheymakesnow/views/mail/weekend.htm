@@ -9,8 +9,9 @@ The best places to ski this weekend ({{ weekend }}) within {{ radius }} of {{ pl
 
 {% if r.rateLine %}- Should I go? {{ r.rateLine|md }}
 {% endif %}- New snow: {{ r.snowLine|md }}
-- {% if r.smLine %}Cold enough to make snow: {{ r.smLine|md }}{% else %}No snowmaking (natural snow only){% endif %}
-{% if r.bestLine %}- {{ r.bestLine|md }}
+{% if r.smLine %}- Cold enough to make snow: {{ r.smLine|md }}
+{% else %}- No snowmaking (natural snow only)
+{% endif %}{% if r.bestLine %}- {{ r.bestLine|md }}
 {% endif %}{% if r.blackoutLine %}- {{ r.blackoutLine|md }}
 {% endif %}
 

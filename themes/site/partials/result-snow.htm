@@ -17,7 +17,7 @@ description = "Will it snow? result (WeatherData mode = snow): YES / MAYBE / NO 
         {% if sa.answer == 'yes' %}
             {{ sa.totalIn|snow|raw }} of new snow in the next 72 hours{% if sa.when %}. Heaviest: {{ sa.when }}{% endif %}.
         {% elseif sa.answer == 'maybe' %}
-            No measurable snow in the next 3 days, but snow is possible {{ sa.day }}.
+            {% if result.backup ?? false %}Snow is possible {{ sa.day }}. The backup forecast we're using right now doesn't give amounts.{% else %}No measurable snow in the next 3 days, but snow is possible {{ sa.day }}.{% endif %}
         {% else %}
             No snow in {{ result.sourceName ?? 'NOAA' }}'s 7-day forecast for <strong>{{ result.place }}</strong>.
         {% endif %}

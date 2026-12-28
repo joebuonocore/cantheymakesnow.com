@@ -67,6 +67,8 @@ class PassPlannerTest extends TestCase
         $plan = PassPlanner::evaluate($rows, $this->now);
         $this->assertSame(['valley', 'world'], array_column($plan['results'], 'id'));
         $this->assertSame([2, 'JPY', 'JPY'], [$plan['currencies'], PassPlanner::homeCurrency($rows), $plan['results'][0]['price']['currency']]);
+        // The same in the Alps: euros, or francs in Switzerland; the US and Canada stay in dollars.
+        $this->assertSame(['EUR', 'EUR', 'EUR', 'CHF', 'USD', 'USD'], array_map(fn ($s) => PassPlanner::homeCurrency([['state' => $s, 'days' => 5]]), ['AT-7', 'FR-73', 'IT-BZ', 'CH-VS', 'BC', 'VT']));
         // Two passes together: both in yen, never a yen price added to a dollar one.
         Passes::useSeasons([$season + ['passes' => [$pass($product('one', 40000, 'JPY'), ['yama']), $pass($product('two', 30000, 'JPY'), ['kawa']), $pass($product('three', 100, 'USD'), ['kawa'])]]]);
         $pair = PassPlanner::evaluate($rows, $this->now)['pair'];

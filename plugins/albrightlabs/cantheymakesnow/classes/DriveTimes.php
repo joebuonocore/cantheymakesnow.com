@@ -75,8 +75,17 @@ class DriveTimes
             return [0, 0];
         }
         $ids = Resort::pluck('id', 'slug')->all();
-        DB::table(self::TIMES)->truncate();
-        DB::table(self::ORIGINS)->truncate();
+        // Loaded into spare tables and swapped in at the end, so visitors keep the old times until the
+        // new ones are all there, and a load that's cut off changes nothing. (Tests: SQLite, in place.)
+        $spare = DB::getDriverName() === 'mysql' ? '_new' : '';
+        foreach ([self::ORIGINS, self::TIMES] as $table) {
+            if ($spare) {
+                DB::statement("DROP TABLE IF EXISTS `{$table}_new`, `{$table}_old`");
+                DB::statement("CREATE TABLE `{$table}_new` LIKE `{$table}`");
+            } else {
+                DB::table($table)->truncate();
+            }
+        }
         $origins = $trips = 0;
         foreach ([['origins.csv.gz', self::ORIGINS], ['times.csv.gz', self::TIMES]] as [$file, $table]) {
             $in = gzopen("{$dir}/{$file}", 'r');
@@ -92,14 +101,19 @@ class DriveTimes
                     $trips++;
                 }
                 if (count($batch) >= 2000) {
-                    DB::table($table)->insert($batch);
+                    DB::table($table . $spare)->insert($batch);
                     $batch = [];
                 }
             }
             if ($batch) {
-                DB::table($table)->insert($batch);
+                DB::table($table . $spare)->insert($batch);
             }
             gzclose($in);
+        }
+        if ($spare) {
+            [$o, $m] = [self::ORIGINS, self::TIMES];
+            DB::statement("RENAME TABLE `{$o}` TO `{$o}_old`, `{$o}_new` TO `{$o}`, `{$m}` TO `{$m}_old`, `{$m}_new` TO `{$m}`");
+            DB::statement("DROP TABLE `{$o}_old`, `{$m}_old`");
         }
         Cache::flush();
         return [$origins, $trips];

@@ -208,7 +208,7 @@ class StationReadings
     /** "PEMBERTON AIRPORT (WINDS)" → "Pemberton Airport". */
     protected static function title(string $name): string
     {
-        $name = trim(preg_replace('/\s*\([^)]*\)/', '', $name));
+        $name = preg_replace('/\.(?=\p{L})/u', '. ', trim(preg_replace('/\s*\([^)]*\)/', '', $name))); // "ST.ANTON"
         return $name === mb_strtoupper($name) ? mb_convert_case(mb_strtolower($name), MB_CASE_TITLE) : $name;
     }
 

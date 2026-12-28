@@ -18,7 +18,7 @@ class Europe
 
     const SWITZERLAND = [
         'CH-VS' => 'Valais', 'CH-BE' => 'Bern', 'CH-GR' => 'Graubünden', 'CH-VD' => 'Vaud', 'CH-FR' => 'Fribourg', 'CH-NE' => 'Neuchâtel',
-        'CH-JU' => 'Jura', 'CH-SO' => 'Solothurn', 'CH-BL' => 'Basel-Landschaft', 'CH-LU' => 'Lucerne', 'CH-OW' => 'Obwalden', 'CH-NW' => 'Nidwalden', 'CH-UR' => 'Uri',
+        'CH-JU' => 'Canton of Jura', 'CH-SO' => 'Solothurn', 'CH-BL' => 'Basel-Landschaft', 'CH-LU' => 'Lucerne', 'CH-OW' => 'Obwalden', 'CH-NW' => 'Nidwalden', 'CH-UR' => 'Uri',
         'CH-SZ' => 'Schwyz', 'CH-ZG' => 'Zug', 'CH-GL' => 'Glarus', 'CH-SG' => 'St. Gallen', 'CH-AR' => 'Appenzell Ausserrhoden',
         'CH-AI' => 'Appenzell Innerrhoden', 'CH-ZH' => 'Zurich', 'CH-TI' => 'Ticino',
     ];

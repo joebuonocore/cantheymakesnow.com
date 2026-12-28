@@ -122,7 +122,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
         </div>
         </div>
 
-        {% if result.resort.verdict ?? null %}{% partial 'resort-verdict' v=result.resort.verdict r=result.resort %}{% endif %}
+        {% if result.resort.verdict ?? null %}{% partial 'resort-verdict' v=result.resort.verdict r=result.resort %}{% elseif result.backup ?? false %}<p class="snowfall__none">Our usual forecast is down, so this one comes from MET Norway. It has no snow amounts, wind gusts or chance of rain, so we aren't rating days until ours is back.</p>{% endif %}
 
         <div class="split split--outlook">
             <div class="split__col">

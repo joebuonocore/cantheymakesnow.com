@@ -34,6 +34,7 @@ class Embed
             // Shown beside the name: the code, or a Japanese prefecture's name.
             'stateLabel' => $resort['stateLabel'] ?? $resort['state'],
             'url' => $resort['url'],
+            'source' => \AlbrightLabs\CanTheyMakeSnow\Models\Resort::countryOf($resort['state']) === 'US' ? 'NOAA' : 'Open-Meteo',
             'fresh' => (bool) $fresh,
             'checkedAt' => $checkedAt ? $checkedAt->copy()->utc()->toIso8601String() : null,
             // Never yes where there are no snow guns.

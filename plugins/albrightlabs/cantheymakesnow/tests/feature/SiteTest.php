@@ -271,6 +271,41 @@ class SiteTest extends PluginTestCase
             ->assertSee('Open-Meteo.com');
     }
 
+    public function testTownsWhereAlpineTripsStartCanBeTyped()
+    {
+        config(['services.google_maps.server_key' => 'test']);
+        $at = ['Munich' => [48.14, 11.58, 'DE'], 'Vaduz' => [47.14, 9.52, 'LI'], 'Innsbruck' => [47.27, 11.39, 'AT'], 'Berlin' => [52.52, 13.40, 'DE'], 'Prague' => [50.08, 14.44, 'CZ']];
+        Http::swap(new \Illuminate\Http\Client\Factory());
+        Http::fake(function ($request) use ($at) {
+            parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $q);
+            [$lat, $lon, $country] = $at[$q['address'] ?? ''] ?? [0, 0, 'XX'];
+            return Http::response(['status' => 'OK', 'results' => [['geometry' => ['location' => ['lat' => $lat, 'lng' => $lon]],
+                'address_components' => [['types' => ['locality'], 'long_name' => $q['address'] ?? ''], ['types' => ['country'], 'short_name' => $country]]]]]);
+        });
+        $found = array_map(fn ($place) => \AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver::resolve($place, null, null), array_combine(array_keys($at), array_keys($at)));
+        $this->assertSame([48.14, 11.58], [$found['Munich']['lat'], $found['Munich']['lon']]);
+        $this->assertSame([47.14, 47.27], [$found['Vaduz']['lat'], $found['Innsbruck']['lat']]);
+        $this->assertArrayHasKey('error', $found['Berlin'], 'too far north for the Alps');
+        $this->assertArrayHasKey('error', $found['Prague']);
+    }
+
+    public function testExpiredCacheFilesAreCleared()
+    {
+        $dir = sys_get_temp_dir() . '/ctms-prune-' . getmypid();
+        mkdir("{$dir}/ab/cd", 0777, true);
+        [$old, $good, $other] = ["{$dir}/ab/cd/" . sha1('old'), "{$dir}/ab/cd/" . sha1('good'), "{$dir}/ab/notes.txt"];
+        file_put_contents($old, (time() - 60) . 'i:1;');
+        file_put_contents($good, (time() + 600) . 'i:1;');
+        file_put_contents($other, '0000000001');
+        Artisan::call('ctms:prune-cache', ['--path' => $dir]);
+        $this->assertSame([false, true, true], [is_file($old), is_file($good), is_file($other)]);
+        unlink($good);
+        unlink($other);
+        rmdir("{$dir}/ab/cd");
+        rmdir("{$dir}/ab");
+        rmdir($dir);
+    }
+
     public function testCopiesOfPagesCarryTheSiteThroughARush()
     {
         $copies = \AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class;
@@ -495,6 +530,9 @@ class SiteTest extends PluginTestCase
         $this->travel(7)->hours();
         $page = $this->get('/resorts/test-ridge')->assertStatus(200)->assertSee('MET Norway forecast')->getContent();
         $this->assertStringNotContainsString('NOAA grid updated', $page);
+        // It has no gusts, chance of rain or snow amounts, so no day is called good on it.
+        $this->assertStringContainsString("we aren't rating days until ours is back", $page);
+        $this->assertStringNotContainsString('id="should-i-go"', $page);
         $this->assertSame(1, $this->metNorwayRequests);
         $this->get('/resorts/test-ridge')->assertStatus(200);
         $this->assertSame(1, $this->metNorwayRequests, 'Not asked again on every page view');
@@ -794,7 +832,7 @@ class SiteTest extends PluginTestCase
         $this->get('/lost-ski-areas/narnia')->assertStatus(404);
         // The state's resort page links its list and names its area pages.
         // A state with no resorts is linked from its region page.
-        $this->get('/resorts/northeast')->assertSee('In states with no resorts left:', false)->assertSee('Lost ski areas in Rhode Island', false);
+        $this->get('/resorts/northeast')->assertSee('Places with no resorts left:', false)->assertSee('Lost ski areas in Rhode Island', false);
         $this->get('/resorts/vermont')->assertSee('Lost ski areas in Vermont →', false)->assertSee('/lost-ski-areas/vermont/old-hill', false);
         $sitemap = $this->get('/sitemap.xml')->getContent();
         $this->assertStringContainsString('/lost-ski-areas/vermont/old-hill</loc>', $sitemap);
@@ -1521,6 +1559,7 @@ class SiteTest extends PluginTestCase
         $verdict = Resort::where('slug', 'test-peak')->first()->last_verdict;
         $this->assertContains($verdict['rating'], ['powder', 'good', 'fair', 'poor']);
         $embed = $this->get('/embed/test-peak.json')->assertStatus(200)->json();
+        $this->assertSame('NOAA', $embed['source']);
         $this->assertSame($verdict['rating'], $embed['verdict']['rating']);
     }
 
@@ -1828,6 +1867,8 @@ class SiteTest extends PluginTestCase
         $this->assertStringContainsString('2. Test-peak, VT', $body);
         $this->assertStringNotContainsString('Test-far', $body);
         $this->assertStringContainsString('Sun no amount yet', $body);
+        $this->assertDoesNotMatchRegularExpression('/ h-|h- (Best|Should)/', $body, 'each line of its own');
+        $this->assertMatchesRegularExpression('#<li[^>]*>\s*Cold enough to make snow: [^<]*</li>#', $body);
         $this->assertStringContainsString('Should I go? Saturday Good', $body);
         $this->assertStringContainsString('utm_campaign=weekend', $body);
         $this->assertSame(now('America/New_York')->toDateString(), (string) Subscription::find($sub->id)->last_weekend_sent_on);

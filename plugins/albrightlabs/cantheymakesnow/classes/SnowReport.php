@@ -72,6 +72,8 @@ class SnowReport
 
     /** Countries Open-Meteo forecasts (NOAA covers the US): geocoded places there go to it. */
     const OPEN_METEO_COUNTRIES = ['CA', 'JP', 'AU', 'NZ', 'AT', 'CH', 'FR', 'IT'];
+    /** Places people set out from for the Alps, inside EUROPE_BOX: they have drive times (docs/drive-times), and a forecast too. */
+    const START_COUNTRIES = ['DE', 'LI'];
 
     public static function inJapanBox(float $lat, float $lon): bool
     {
@@ -83,6 +85,12 @@ class SnowReport
     {
         $b = self::EUROPE_BOX;
         return $lat >= $b['south'] && $lat <= $b['north'] && $lon >= $b['west'] && $lon <= $b['east'];
+    }
+
+    /** Whether a place Google found gets Open-Meteo's forecast. */
+    public static function openMeteoPlace(?string $country, float $lat, float $lon): bool
+    {
+        return in_array($country, self::OPEN_METEO_COUNTRIES, true) || (in_array($country, self::START_COUNTRIES, true) && self::inEuropeBox($lat, $lon));
     }
 
     /** Japan, Australia, New Zealand or Europe: never NOAA's, so a point there goes straight to Open-Meteo. */
@@ -142,7 +150,7 @@ class SnowReport
             // Two decimals (about a mile), as below: the weather services never get the exact address.
             [$lat, $lon] = [round((float) $geocode['lat'], 2), round((float) $geocode['lon'], 2)];
             $query = ['address' => $address];
-            if (in_array($geocode['country'] ?? 'US', self::OPEN_METEO_COUNTRIES, true)) {
+            if (self::openMeteoPlace($geocode['country'] ?? 'US', $lat, $lon)) {
                 $source = 'openmeteo';
                 $label = $geocode['label'] ?? null;
             }
@@ -286,6 +294,10 @@ class SnowReport
                 'windLimit' => $resort->wind_limit_mph ? (int) $resort->wind_limit_mph : null,
                 'trails' => LiftAlerts::trailsLately($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')),
             ]);
+            // The backup has no gusts, chance of rain or snow amounts: too little to call a day good. Closed is still closed.
+            if ($result['backup'] && !DayVerdict::seasonClosed(DayVerdict::stored($result['resort']['verdict']))) {
+                $result['resort']['verdict'] = null;
+            }
         }
         unset($result['series'], $result['seriesLong'], $result['snowHourlyIn'], $result['hourlyMore']);
         foreach (array_keys($result['zones'] ?? []) as $key) {
@@ -607,6 +619,7 @@ class SnowReport
             'source' => $forecast['source'],
             // Named on the page: NOAA in the US, Open-Meteo elsewhere, or its backup (MET Norway).
             'sourceName' => $forecast['sourceName'] ?? 'NOAA',
+            'backup' => ($forecast['sourceName'] ?? null) === MetNorwayForecast::NAME,
         ] + $zone;
     }
 
@@ -1000,7 +1013,8 @@ class SnowReport
                     $country = $component['short_name'] ?? null;
                 }
             }
-            $geocoded = $country && !$this->weather->isNoaaCountry($country) && !in_array($country, self::OPEN_METEO_COUNTRIES, true)
+            $at = $first['geometry']['location'];
+            $geocoded = $country && !$this->weather->isNoaaCountry($country) && !self::openMeteoPlace($country, (float) $at['lat'], (float) $at['lng'])
                 ? ['error' => 'outside_us']
                 : ['lat' => (float) $first['geometry']['location']['lat'], 'lon' => (float) $first['geometry']['location']['lng'], 'country' => $country ?: 'US', 'label' => $this->placeLabel($first)];
             Cache::put($cacheKey, $geocoded, self::CACHE_TTL_GEOCODE);

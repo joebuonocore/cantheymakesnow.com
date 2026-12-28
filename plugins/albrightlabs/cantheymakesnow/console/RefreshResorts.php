@@ -155,6 +155,9 @@ class RefreshResorts extends Command
             }
             // Up to 50 places in a request; fetch() below reads what came.
             if ($i % SnowOutlook::BATCH === 0) {
+                if ($i && !OpenMeteoBudget::paid()) {
+                    sleep(OpenMeteoForecast::FREE_PAUSE_SECONDS); // the free plan's 600 a minute
+                }
                 $outlook->prefetch($due->slice($i, SnowOutlook::BATCH)->map(fn (Resort $r) => [(float) $r->lat, (float) $r->lon])->values()->all());
             }
             // At the lodge point's terrain height, like the forecast itself.

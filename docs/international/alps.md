@@ -1,6 +1,6 @@
 # The Alps
 
-Status: Written 2026-12-26. Open-Meteo's paid plan, which this waited for, is in place since 2026-12-27; the Alps fit at a forecast every 3 hours (consistency.md, section 7). Approved by Joe on 2026-12-27 as the next release: Austria, Switzerland, France and Italy at the size rule. Read `docs/privacy.md` first: GDPR very likely applies once we cover Europe.
+Status: built on the `alps` branch, 778 resorts (docs/international/europe/decisions.md has what was decided); this is the plan as written on 2026-12-26. Open-Meteo's paid plan, which this waited for, is in place since 2026-12-27; the Alps fit at a forecast every 3 hours (consistency.md, section 7). Approved by Joe on 2026-12-27 as the next release: Austria, Switzerland, France and Italy at the size rule. Read `docs/privacy.md` first: GDPR very likely applies once we cover Europe.
 
 One of three plans (docs/international/: japan.md, australia-nz.md, alps.md).
 

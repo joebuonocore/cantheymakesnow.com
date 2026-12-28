@@ -30,4 +30,7 @@ for b in ('resource','resource2','resource3'): # new sources for facts from site
         for k in ('hours','night','seasons'):
             new={e['slug']:e for e in p.get(k) or [] if e['slug'] in slugs}; out[k]=[e for e in out[k] if e['slug'] not in new]+list(new.values())
 for k in ('hours','night','noNight','seasons'): out[k]=[e for e in out[k] if e['slug'] not in DROPS.get(k,[])]
+# Open all year: the winter timetable's end isn't the end of the season.
+for e in out['hours']:
+    if e['slug'] in ('zermatt',): e['note']=f"Winter timetable {e['season']['from']} to {e['season']['to']}. "+(e.get('note') or '') if e.get('season') else e.get('note'); e['season']=None
 json.dump(out,open(R+'/proposed.json','w'),ensure_ascii=False,indent=1); print(len(rows),'resorts',n,'webcams',{k:len(v) for k,v in out.items() if isinstance(v,list)})

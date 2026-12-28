@@ -23,7 +23,7 @@ meta_description = "Which US, Canadian, Alpine, Japanese, Australian and New Zea
             <div data-swap="watch">
             {% if not south %}<p class="snowfall__none" data-scope="anz">Australia and New Zealand join this watch on April 1, with their first snowmaking weather. They ski from about June to early October.</p>{% endif %}
             <div class="watch-filter" role="group" aria-label="Show resorts in these states (pick one or more)">
-                <button type="button" class="saved__chip" data-state="" aria-pressed="true">All states</button>
+                <button type="button" class="saved__chip" data-state="" aria-pressed="true">All</button>
                 {% for g in groups|filter(g => g.country == 'US')|sort((a, b) => a.code <=> b.code) %}<button type="button" class="saved__chip" data-state="{{ g.code }}" data-cc="us" aria-pressed="false">{{ g.code }}</button>{% endfor %}
                 {% for cc, name in {CA: 'Canada', AT: 'Austria', CH: 'Switzerland', FR: 'France', IT: 'Italy', JP: 'Japan', AU: 'Australia', NZ: 'New Zealand'} %}
                     {% set inCountry = groups|filter(g => g.country == cc)|sort((a, b) => a.code|stateLabel <=> b.code|stateLabel) %}

@@ -8,13 +8,13 @@ How the site keeps each resort's lift hours, night skiing and season dates curre
   2. A locked-down Claude run follows `RUN.md`, checking each resort's own site. It writes `proposed.json` and `report.md` in `docs/resort-facts/YYYY-MM-DD/` and changes nothing else.
   3. The launcher checks the proposal (`apply.py` without `--write`, into `check.txt`), renders the report, opens it and sends a notification.
 - **Applying (only on Joe's OK):** `python3 -I docs/resort-facts/apply.py docs/resort-facts/YYYY-MM-DD --write` merges the valid entries into the data files and skips anything that fails a check. Then run the tests, look at the preview, commit the named files and push.
-- **Run it by hand:** `LIMIT=5 bash ~/albright-outreach/launchers/resort-facts.sh` (a small test), or with no LIMIT for a full run. `COUNTRY=JP` (or `ANZ`) or `SLUGS=a,b,c` narrows the worklist, and `DAY=2027-01-05-jp` names the folder, for checking a batch of new resorts.
+- **Run it by hand:** `LIMIT=5 bash ~/albright-outreach/launchers/resort-facts.sh` (a small test), or with no LIMIT for a full run. `COUNTRY=JP` (or `ANZ`, `EU`, `AT`, `CH`, `FR`, `IT`) or `SLUGS=a,b,c` narrows the worklist, and `DAY=2027-01-05-jp` names the folder, for checking a batch of new resorts.
 
 ## How the site uses the season dates
 
 `SeasonStatus` decides whether a resort is open for the season on a day:
 
-- **From its lift feed, where it has one (130 resorts):** lifts turning means open; every lift marked closed for the season, or no lifts for 7 days from March on (September in the south) after opening, or its published closing day, means closed; no opening logged this season means not yet.
+- **From its lift feed, where it has one (128 resorts):** lifts turning means open; every lift marked closed for the season, or no lifts for 7 days from March on (September in the south) after opening, or its published closing day, means closed; no opening logged this season means not yet.
 - **Otherwise, from the planned days here.** A resort that says it isn't open yet and gives no day has `waiting`, the date of that notice: it counts as not open for 10 days, and each run looks again.
 
 Days outside the season are rated "Closed" in "Should I go?". The pass card, trip planner and Thursday email leave a resort out when it's closed on every day they cover.

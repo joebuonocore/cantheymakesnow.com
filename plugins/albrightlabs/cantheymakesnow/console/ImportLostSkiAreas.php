@@ -157,7 +157,8 @@ class ImportLostSkiAreas extends Command
                 $feature = json_decode(rtrim(trim($line), ','), true);
                 foreach ($feature['properties']['skiAreas'] ?? [] as $area) {
                     $id = $area['properties']['id'] ?? '';
-                    if (isset($wanted[$id]) && ($item = $make($feature))) {
+                    // (Funiculars near a closed area are railways still running, not old ski lifts.)
+                    if (isset($wanted[$id]) && ($item = $make($feature)) && ($item['t'] ?? null) !== 'funicular') {
                         $out[$id][$file][] = $item;
                     }
                 }

@@ -9,7 +9,7 @@ fields:
             field: name
             type: slug
     state:
-        label: State (2-letter)
+        label: "State or region code (VT, AT-7)"
         span: left
     is_enabled:
         label: Enabled

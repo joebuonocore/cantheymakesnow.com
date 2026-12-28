@@ -28,7 +28,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                         </label>
                         <label>Within
                             <select name="radius" class="form-select">
-                                <optgroup label="Miles">
+                                <optgroup label="Distance">
                                     {% for miles in [25, 50, 100, 150, 200, 300, 500] %}<option value="{{ miles }}" data-mi="{{ miles }}"{{ not q.hours and q.radius == miles ? ' selected' }}>{{ miles }} miles</option>{% endfor %}
                                 </optgroup>
                                 <optgroup label="Drive time">
@@ -37,7 +37,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                             </select>
                         </label>
                         <span class="trip-form__or">or</span>
-                        <label>A whole state
+                        <label>A whole state or region
                             <select name="state" class="form-select">
                                 <option value="">Any</option>
                                 {% for country in [{code: 'US', name: 'United States'}, {code: 'CA', name: 'Canada'}, {code: 'AT', name: 'Austria'}, {code: 'CH', name: 'Switzerland'}, {code: 'FR', name: 'France'}, {code: 'IT', name: 'Italy'}, {code: 'JP', name: 'Japan'}, {code: 'AU', name: 'Australia'}, {code: 'NZ', name: 'New Zealand'}] %}
@@ -79,7 +79,8 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
             {% if plan.error %}
                 <p class="hero-alert" role="alert">{{ plan.error }}</p>
             {% elseif plan.area %}
-                <h2 class="section-title trip-results__title">Best bets{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }}</h2>
+                {% set areaText = plan.area.state is defined ? 'in ' ~ (plan.area.label|e) : (plan.area.radius ? 'within ' ~ (plan.area.radius|distance) ~ ' of ' ~ (plan.area.place|e) : (plan.area.label|e)) %}
+                <h2 class="section-title trip-results__title">Best bets{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }}</h2>
                 {% if plan.results|length %}
                     <div class="split">
                     <section class="screen__map compare-map trip-map" aria-label="Map of the resorts in range">
@@ -114,13 +115,13 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                     </div>
                     </div>
                 {% elseif plan.closed|length and plan.pass and plan.blackedOut|length %}
-                    <p class="prose">No resort on your {{ plan.passLabel }} {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }} is open to you on these days. Closed: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}. Not covered then: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.</p>
+                    <p class="prose">No resort on your {{ plan.passLabel }} {{ areaText|raw }} is open to you on these days. Closed: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}. Not covered then: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.</p>
                 {% elseif plan.closed|length %}
-                    <p class="prose">{{ plan.closed|length == 1 ? 'The one resort' : (plan.closed|length == 2 ? 'Both resorts' : 'All ' ~ plan.closed|length ~ ' resorts') }}{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }} {{ plan.closed|length == 1 ? 'is' : 'are' }} closed {{ plan.closedSouth ? 'for the season ' }}on these days: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}.{% if plan.closedSouth %} Australia's and New Zealand's resorts ski from about June to early October.{% endif %}</p>
+                    <p class="prose">{{ plan.closed|length == 1 ? 'The one resort' : (plan.closed|length == 2 ? 'Both resorts' : 'All ' ~ plan.closed|length ~ ' resorts') }}{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }} {{ plan.closed|length == 1 ? 'is' : 'are' }} closed {{ plan.closedSouth ? 'for the season ' }}on these days: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}.{% if plan.closedSouth %} Australia's and New Zealand's resorts ski from about June to early October.{% endif %}</p>
                 {% elseif plan.pass and plan.blackedOut|length %}
-                    <p class="prose">On your {{ plan.passLabel }}, no resort {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }} is covered on these days (blackout dates, or days it isn't valid): {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.</p>
+                    <p class="prose">On your {{ plan.passLabel }}, no resort {{ areaText|raw }} is covered on these days (blackout dates, or days it isn't valid): {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.</p>
                 {% else %}
-                    <p class="prose">No resorts{% if plan.pass %} on your {{ plan.passLabel }}{% else %} we track{% endif %} are {{ plan.area.state is defined ? 'in ' ~ plan.area.label : plan.area.label }}, or their forecast hasn't updated in the last few hours. Try {{ plan.area.state is defined ? 'another state' : 'a wider distance' }}{% if plan.pass %} or another pass{% endif %}.</p>
+                    <p class="prose">No resorts{% if plan.pass %} on your {{ plan.passLabel }}{% else %} we track{% endif %} are {{ areaText|raw }}, or their forecast hasn't updated in the last few hours. Try {{ plan.area.state is defined ? 'another state' : 'a wider distance' }}{% if plan.pass %} or another pass{% endif %}.</p>
                 {% endif %}
             {% else %}
                 <h2 class="section-title trip-results__title">Or start with a state</h2>

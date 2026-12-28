@@ -30,7 +30,7 @@ class AreaResolver
                 return ['error' => SnowReport::errorMessage($geocode['error'])];
             }
             [$lat, $lon] = [$geocode['lat'], $geocode['lon']];
-            if (in_array($geocode['country'] ?? 'US', SnowReport::OPEN_METEO_COUNTRIES, true)) {
+            if (SnowReport::openMeteoPlace($geocode['country'] ?? 'US', $lat, $lon)) {
                 return ['label' => $geocode['label'] ?? 'your area', 'lat' => round($lat, 2), 'lon' => round($lon, 2)];
             }
         }

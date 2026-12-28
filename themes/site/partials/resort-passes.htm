@@ -31,7 +31,7 @@ description = "Resort page: season passes this season. Leads with the visitor's 
                     </tbody>
                 {% endfor %}
             </table>
-            <p class="pass-source">Checked against the pass websites on {{ r.passChecked }}. Days and dates can change, so check {% for entry in r.passes %}<a href="{{ entry.source }}" target="_blank" rel="noopener">{{ entry.pass.name|replace({' Pass': ''}) }}'s site{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' or ' : ', ' }}{% endif %}{% endfor %} before you buy.</p>
+            <p class="pass-source">Checked on {{ r.passChecked }} against the passes' own websites, or a member resort's or ski guide's where we couldn't read the pass's. Days and dates can change, so check {% for entry in r.passes %}<a href="{{ entry.source }}" target="_blank" rel="noopener">{{ entry.pass.name|replace({' Pass': ''}) }}'s site{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' or ' : ', ' }}{% endif %}{% endfor %} before you buy.</p>
         </details>
     {% else %}
         <p class="pass-included">{{ r.name }} isn't on any of the passes we compare for {{ r.passSeason }}. Many resorts sell their own season passes, so check {{ r.name }}'s website.</p>

@@ -28,8 +28,11 @@ class ImportTerrain extends Command
     public function handle()
     {
         $query = Resort::isEnabled()->whereNotNull('ids');
+        $only = $this->option('resort') ? (clone $query)->where('slug', $this->option('resort'))->first(['id', 'ids']) : null;
         if ($this->option('resort')) {
-            $query->where('slug', $this->option('resort'));
+            // With one resort, the others that share its mapped area too: each keeps the runs nearest it.
+            $area = $only->ids['openskimap'] ?? '';
+            $query->where(fn ($q) => $q->where('slug', $this->option('resort'))->when(!empty($only->ids['village']) && $area, fn ($q) => $q->orWhere('ids', 'like', '%' . $area . '%')));
         }
         $areaToResort = [];
         // Resorts that are parts of one mapped area, by it: resort id => village (data/resort-ids.json).
