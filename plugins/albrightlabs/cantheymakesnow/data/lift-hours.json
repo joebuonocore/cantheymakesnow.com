@@ -416,8 +416,8 @@
    },
    "weekend": null,
    "season": null,
-   "source": "https://www.skiresort.com/en/ski-resort/alberschwende-brueggelekopf/",
-   "note": "From skiresort.com; its own site gives no lift hours.",
+   "source": "https://www.hdsports.org/skifahren/alberschwende",
+   "note": "Times from hdsports.org; its own site gives no lift hours, only that the lifts run from Dec 19.",
    "checked": "2026-12-28"
   },
   "albiez-montrond": {
@@ -3257,12 +3257,9 @@
     "close": "16:00"
    },
    "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-07"
-   },
-   "source": "https://www.skiresort.com/en/ski-resort/bodental-unterbergen-ferlach/snow-report/",
-   "note": "From a search result quoting skiresort.info's page for this winter; its tourist office gives none.",
+   "season": null,
+   "source": "https://www.hdsports.org/skifahren/bodental",
+   "note": "Times from hdsports.org; the tourist office and the town of Ferlach give none.",
    "checked": "2026-12-28"
   },
   "bogus-basin": {
@@ -10646,8 +10643,8 @@
    },
    "weekend": null,
    "season": null,
-   "source": "https://www.skiresort.com/en/ski-resort/groellerkopf-uebersaxen/",
-   "note": "From skiresort.com; the municipality's page gives no hours.",
+   "source": "https://www.hdsports.org/skifahren/groellerkopf-uebersaxen",
+   "note": "Times from hdsports.org; the municipality's page gives no hours. Open only when there is enough snow.",
    "checked": "2026-12-28"
   },
   "grossarltal-dorfgastein": {
@@ -36406,12 +36403,17 @@
    },
    "weekend": null,
    "season": {
-    "from": "2026-12-31",
-    "to": null
+    "from": "2026-12-19",
+    "to": "2027-03-01"
    },
-   "source": "https://www.skiresort.com/en/ski-resort/steinberg-am-rofan/",
-   "note": "From skiresort.info; its own page gives no hours for Steinberg.",
-   "checked": "2026-12-28"
+   "source": "https://www.achensee.com/en/live/snow-report/",
+   "note": "Friday to Sunday only, from the Achensee tourist office's snow report.",
+   "checked": "2026-12-28",
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ]
   },
   "steinplatte-winklmoosalm": {
    "weekday": {
@@ -38516,8 +38518,8 @@
     "from": "2026-12-19",
     "to": null
    },
-   "source": "https://www.skiresort.com/en/ski-resort/tirolina-haltjochlift-hinterthiersee/",
-   "note": "From skiresort.info; the hours on its own site are blank.",
+   "source": "https://www.hdsports.org/skifahren/tirolina",
+   "note": "Times from hdsports.org; the hours on its own site are blank.",
    "checked": "2026-12-28"
   },
   "titus-mountain": {

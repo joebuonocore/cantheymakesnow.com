@@ -10,6 +10,15 @@
                 "https://www.spokesman.com/stories/2020/oct/22/s-r-skiing-outlook-2020-new-owners-energy-for-49-d/"
             ]
         },
+        "adelboden-lenk": {
+            "guns": 260,
+            "asOf": "2026",
+            "sources": [
+                "https://skinachrichten.de/auffaellig-nach-trockenem-sommer-schneereservoirs-in-der-schweiz-sind-voll/",
+                "https://www.bote.ch/nachrichten/schweizundwelt/adelboden-skigebiet-sieht-nutzen-der-beschneiungsanlage-im-sommer-art-1716555"
+            ],
+            "note": "210 snow cannons and 50 lances"
+        },
         "afton-alps": {
             "coveragePct": 100,
             "note": "Added 72 snow guns in a 2013 upgrade",
@@ -25,6 +34,16 @@
             "sources": [
                 "https://www.anmsm.fr/station/albiez-montrond"
             ]
+        },
+        "aletsch-arena": {
+            "coveragePct": 67,
+            "coverageOf": "trails",
+            "guns": 350,
+            "asOf": "2026",
+            "sources": [
+                "https://blog.aletscharena.ch/gletschergefluester/strom-wasser-personal-so-viel-kostet-ein-einziger-betriebstag-in-der-aletsch-arena"
+            ],
+            "note": "The resort says about two thirds of its runs"
         },
         "alpe-dhuez": {
             "guns": 1053,
@@ -646,6 +665,14 @@
                 "https://www.chamrousse.com/medias/images/info_pages/dossier-presse-chamrousse-hiver-2019-2020-2544-2544.pdf"
             ]
         },
+        "chaserrugg": {
+            "water": "Pumped up about 550 m from the valley floor",
+            "note": "A reservoir on the mountain is planned",
+            "asOf": "2026",
+            "sources": [
+                "https://www.bauernzeitung.ch/artikel/regionen/toggenburg-speichersee-ruestel-soll-alp-selamatt-mit-wasser-versorgen"
+            ]
+        },
         "chatel": {
             "coveragePct": 60,
             "coverageOf": "trails",
@@ -805,6 +832,30 @@
                 "https://dartmouthskiway.com/mountain-2/"
             ]
         },
+        "davos-jakobshorn": {
+            "coveragePct": 50,
+            "coverageOf": "trails",
+            "guns": 400,
+            "water": "Three reservoirs on the Jakobshorn holding about 154,000 m³",
+            "asOf": "2026",
+            "sources": [
+                "https://www.davosklostersmountains.ch/de/mountains/unternehmen",
+                "https://www.davosklostersmountains.ch/de/mountains/unternehmen/beschneiung",
+                "https://www.davosklostersmountains.ch/de/mountains/aktuelles/unternehmen/nachhaltigkeit/projekteuebersicht/Neuer-Speichersee-am-Jakobshorn_bba_2442418"
+            ],
+            "note": "For all the Davos Klosters mountains together: just under 50% of runs"
+        },
+        "davos-klosters-parsenn": {
+            "coveragePct": 50,
+            "coverageOf": "trails",
+            "guns": 400,
+            "asOf": "2026",
+            "sources": [
+                "https://www.davosklostersmountains.ch/de/mountains/unternehmen",
+                "https://www.davosklostersmountains.ch/de/mountains/unternehmen/beschneiung"
+            ],
+            "note": "For all the Davos Klosters mountains together: just under 50% of runs"
+        },
         "deer-valley": {
             "acres": 932,
             "skiableAcres": 4500,
@@ -919,6 +970,14 @@
                 "https://www.salzburgerland.com/de/skiregion-salzburger-sportwelt/"
             ]
         },
+        "flumserberg": {
+            "water": "Taken from two natural lakes, Grosssee and Heusee",
+            "asOf": "2026",
+            "sources": [
+                "https://www.flumserberg.ch/de/Downloads-Medien/Projekt-Flumserberg-Beschneiung-2030-erreicht-naechstes-Etappenziel_ptd_975043"
+            ],
+            "note": "A reservoir of 98,000 m³ is planned"
+        },
         "font-romeu-pyrenees-2000": {
             "coveragePct": 83,
             "guns": 500,
@@ -989,6 +1048,14 @@
                 "https://en.wikipedia.org/wiki/Gore_Mountain_(ski_resort)"
             ]
         },
+        "grachen": {
+            "guns": 112,
+            "asOf": "2025",
+            "sources": [
+                "https://graechen.ch/en/Magazine/From-water-droplets-to-perfect-slopes-snowmaking-in-Grachen_bba_3934"
+            ],
+            "note": "31 snow cannons and 81 lances"
+        },
         "granby-ranch": {
             "acres": 65,
             "skiableAcres": 406,
@@ -1045,6 +1112,15 @@
                 "https://www.anmsm.fr/station/greolieres-les-neiges"
             ]
         },
+        "grindelwald-wengen": {
+            "coveragePct": 70,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.jungfrau.ch/de-ch/unternehmen/medien/good-to-know/wintersport-in-der-jungfrau-ski-region/"
+            ],
+            "note": "For the whole Jungfrau Ski Region"
+        },
         "grossarltal-dorfgastein": {
             "coveragePct": 90,
             "note": "The figure is for the Großarltal ski region",
@@ -1059,6 +1135,14 @@
             "sources": [
                 "https://en.wikipedia.org/wiki/Grouse_Mountain"
             ]
+        },
+        "gstaad-zweisimmen-schonried": {
+            "water": "Hornberg reservoir at about 1,800 m",
+            "asOf": "2026",
+            "sources": [
+                "https://bergbahnen-gstaad.ch/projekt-hornberg-horneggli"
+            ],
+            "note": "A larger reservoir of 178,000 m³ is due in October 2028"
         },
         "gunstock-mountain-resort": {
             "coveragePct": 98,
@@ -1499,6 +1583,17 @@
                 "https://www.mon-sejour-en-montagne.com/station/st-sorlin-d-arves/"
             ]
         },
+        "laax": {
+            "coveragePct": 40,
+            "coverageOf": "terrain",
+            "water": "Lake Nagens reservoir, 220,000 m³",
+            "note": "Includes all the runs down to the valley",
+            "asOf": "2025",
+            "sources": [
+                "https://www.gemeindeflims.ch/_doc/6127756",
+                "https://www.weissearena.com/wp-content/uploads/2026/08/Greenstyle_Lagebericht.pdf"
+            ]
+        },
         "laguiole": {
             "coveragePct": 27,
             "coverageOf": "trails",
@@ -1640,6 +1735,15 @@
                 "https://www.lescontamines.net/ouverture_presentation.html",
                 "https://www.lescontamines.com/hiver/skier/domaine-alpin/presentation-et-plan-des-pistes"
             ]
+        },
+        "les-crosets-champoussin": {
+            "guns": 100,
+            "water": "A mountain reservoir of just under 100,000 m³",
+            "asOf": "2019",
+            "sources": [
+                "https://www.rjb.ch/rjb/Actualite/economie/Champery-VS-inaugure-une-usine-a-neige.html"
+            ],
+            "note": "For the Swiss side of the Portes du Soleil"
         },
         "les-karellis": {
             "coveragePct": 25,
@@ -1838,6 +1942,14 @@
             "asOf": "2026-12",
             "sources": [
                 "https://www.meihoski.co.jp/"
+            ]
+        },
+        "meiringen-hasliberg": {
+            "coveragePct": 30,
+            "coverageOf": "terrain",
+            "asOf": "2025",
+            "sources": [
+                "https://meiringen-hasliberg.ch/cmsfiles/jahresbericht_bmh_2025_web_1.pdf"
             ]
         },
         "meribel": {
@@ -2225,6 +2337,17 @@
                 "https://outthereoutdoors.com/the-science-and-art-of-snowmaking/"
             ]
         },
+        "murren-schilthorn": {
+            "coveragePct": 70,
+            "coverageOf": "trails",
+            "water": "Reservoir at 2,380 m holding about 45,000 m³",
+            "asOf": "2026",
+            "sources": [
+                "https://www.jungfrau.ch/de-ch/unternehmen/medien/good-to-know/wintersport-in-der-jungfrau-ski-region/",
+                "https://www.srp.ch/de/referenzen/energie-und-versorgung/schilthorn"
+            ],
+            "note": "For the whole Jungfrau Ski Region"
+        },
         "nakiska": {
             "coveragePct": 75,
             "coverageOf": "trails",
@@ -2258,6 +2381,14 @@
             "sources": [
                 "https://www.nekoma.co.jp/"
             ]
+        },
+        "nendaz": {
+            "guns": 300,
+            "asOf": "2026",
+            "sources": [
+                "https://nvrm.ch/presentation/"
+            ],
+            "note": "For Nendaz and Veysonnaz together"
         },
         "northstar-california": {
             "coveragePct": 50,
@@ -2463,6 +2594,15 @@
                 "https://www.pinemountainresort.com/about-us/"
             ]
         },
+        "pizol": {
+            "water": "Twärchamm reservoir, 80,000 m³, plus Lake Wangs",
+            "asOf": "2025",
+            "sources": [
+                "https://pizol.com/aktuell/beschneiung-4-0/",
+                "https://pizol.com/wp-content/uploads/2024/10/Broschuere_Beschneiung_Pizol_web.pdf"
+            ],
+            "note": "A new system has been going in, in stages, since 2023"
+        },
         "plattekill-mountain": {
             "coveragePct": 75,
             "water": "Snowmaking pond",
@@ -2640,6 +2780,15 @@
                 "https://www.altiservice.com/sites/default/files/2025-10/Dossier-de-Presse_Altiservice_25-26-compress%C3%A9.pdf"
             ]
         },
+        "saint-luc-chandolin": {
+            "coveragePct": 20,
+            "coverageOf": "trails",
+            "asOf": "2025",
+            "sources": [
+                "https://static.mycity.travel/manage/uploads/9/76/755694/1/rapport-d-activites-2024-2025-funiculaire-st-luc-chandolin-sa.pdf"
+            ],
+            "note": "12 of 60 km of runs"
+        },
         "saint-martin-de-belleville": {
             "coveragePct": 50,
             "coverageOf": "terrain",
@@ -2662,6 +2811,15 @@
             "sources": [
                 "https://www.anmsm.fr/station/sainte-foy-tarentaise"
             ]
+        },
+        "samnaun": {
+            "coveragePct": 80,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.ischgl.com/de/silvrettaseilbahnag/winter/geoeffnete-anlagen"
+            ],
+            "note": "16 of the 20 numbered runs on the Samnaun side"
         },
         "sandia-peak": {
             "acres": 30,
@@ -3051,6 +3209,14 @@
                 "https://en.wikipedia.org/wiki/Mont_Saint-Sauveur"
             ]
         },
+        "sorenberg": {
+            "guns": 130,
+            "note": "56 snow cannons and 74 lances",
+            "asOf": "2024",
+            "sources": [
+                "https://www.soerenberg.ch/fileadmin/Mediendatenbank/Soerenberg/PDF/Bergbahnen/Medienmitteilungen/FAQs_BBS_2025_Update_November_2024.pdf"
+            ]
+        },
         "spirit-mountain": {
             "acres": 175,
             "note": "Dedicated snow guns also serve the Lower Nordic Center",
@@ -3072,6 +3238,14 @@
             "sources": [
                 "https://www.wko.at/transport-verkehr/seilbahnen/kunstschnee-sauberer-als-die-natur"
             ]
+        },
+        "st-moritz-corviglia": {
+            "water": "Two mountain reservoirs, Lej Alv and Nair Pitschen; the newer holds 300,000 m³",
+            "asOf": "2026",
+            "sources": [
+                "https://www.mountains.ch/de/nachhaltigkeit/naturspeichersee-nair-pitschen"
+            ],
+            "note": "Since fall 2025 all the snow can be made from recycled meltwater"
         },
         "steamboat": {
             "acres": 443,
@@ -3739,6 +3913,15 @@
             "sources": [
                 "https://www.salzburgerland.com/de/skiregion-salzburger-sportwelt/"
             ]
+        },
+        "zermatt": {
+            "coveragePct": 80,
+            "coverageOf": "trails",
+            "asOf": "2025",
+            "sources": [
+                "https://www.matterhornparadise.ch/ZBAG/17-PDF/content/unternehmen/2025_EN-Factsheet%20ZBAG.pdf"
+            ],
+            "note": "For the whole Matterhorn Ski Paradise, counting glacier runs with those that have snowmaking"
         },
         "zillertal-arena": {
             "coveragePct": 88,

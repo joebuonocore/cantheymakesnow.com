@@ -24,4 +24,9 @@ for b in sys.argv[1:]:
             # Open every day, with no times: nothing to show.
             if k=='hours' and not any(e.get(x) for x in ('weekday','weekend','byDay')) and not any(p.get(x) for p in e.get('periods') or [] for x in ('weekday','weekend','byDay','days')) and len(e.get('days') or [])in(0,7): continue
             if e['slug'] in slugs: out[k].append(e)
+for b in ('resource','resource2'): # new sources for facts from sites that bar AI crawlers
+    if os.path.exists(S+f'out/{b}/proposed.json'):
+        p=json.load(open(S+f'out/{b}/proposed.json'))
+        for k in ('hours','night','seasons'):
+            new={e['slug']:e for e in p.get(k) or [] if e['slug'] in slugs}; out[k]=[e for e in out[k] if e['slug'] not in new]+list(new.values())
 json.dump(out,open(R+'/proposed.json','w'),ensure_ascii=False,indent=1); print(len(rows),'resorts',n,'webcams',{k:len(v) for k,v in out.items() if isinstance(v,list)})

@@ -2510,20 +2510,6 @@
    "note": "Three of the lifts from 09:00."
   },
   {
-   "slug": "steinberg-am-rofan",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-31",
-    "to": null
-   },
-   "source": "https://www.skiresort.com/en/ski-resort/steinberg-am-rofan/",
-   "note": "From skiresort.info; its own page gives no hours for Steinberg."
-  },
-  {
    "slug": "stubaier-gletscher",
    "weekday": {
     "open": "08:30",
@@ -2536,20 +2522,6 @@
    },
    "source": "https://www.stubaier-gletscher.com/skigebiet/oeffnungszeiten/",
    "note": "Skiing ends at 16:00; last ride down from the top 16:15."
-  },
-  {
-   "slug": "tirolina",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": null
-   },
-   "source": "https://www.skiresort.com/en/ski-resort/tirolina-haltjochlift-hinterthiersee/",
-   "note": "From skiresort.info; the hours on its own site are blank."
   },
   {
    "slug": "venet",
@@ -2955,17 +2927,6 @@
    "note": "From the Bregenzerwald tourist office: 09:00 to 16:00 on weekends and in the holidays, 12:00 to 16:00 Monday to Friday, when there is snow. School holidays (Dec 24 to Jan 6, Feb 15 to 20) from the federal calendar at oesterreich.gv.at."
   },
   {
-   "slug": "alberschwende",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": null,
-   "source": "https://www.skiresort.com/en/ski-resort/alberschwende-brueggelekopf/",
-   "note": "From skiresort.com; its own site gives no lift hours."
-  },
-  {
    "slug": "schuttannen",
    "weekday": {
     "open": "13:00",
@@ -3041,17 +3002,6 @@
    ],
    "source": "https://www.sv-hohenems.at/liftbetriebschneebericht",
    "note": "If there is snow: weekends, public holidays and school holidays 09:00 to 16:00, Fridays 13:00 to 16:00 from Jan 8. Closed Dec 25 and Jan 1. School holidays (Dec 24 to Jan 6, Feb 15 to 20) from the federal calendar at oesterreich.gv.at."
-  },
-  {
-   "slug": "grollerkopf",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": null,
-   "source": "https://www.skiresort.com/en/ski-resort/groellerkopf-uebersaxen/",
-   "note": "From skiresort.com; the municipality's page gives no hours."
   },
   {
    "slug": "krahenberg",
@@ -3179,20 +3129,6 @@
    },
    "source": "https://www.badkleinkirchheim.com/skigebiet/preise-oeffnungszeiten/",
    "note": null
-  },
-  {
-   "slug": "bodental",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-07"
-   },
-   "source": "https://www.skiresort.com/en/ski-resort/bodental-unterbergen-ferlach/snow-report/",
-   "note": "From a search result quoting skiresort.info's page for this winter; its tourist office gives none."
   },
   {
    "slug": "dachstein-krippenstein",
@@ -16129,6 +16065,72 @@
    ],
    "source": "https://impiantivaldaveto.it/inverno-index",
    "note": "From its season calendar, which gives no times: weekends, every day from Dec 26 to Jan 6, and Mar 25 to 29. Skiing only if there is enough snow."
+  },
+  {
+   "slug": "alberschwende",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.hdsports.org/skifahren/alberschwende",
+   "note": "Times from hdsports.org; its own site gives no lift hours, only that the lifts run from Dec 19."
+  },
+  {
+   "slug": "bodental",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.hdsports.org/skifahren/bodental",
+   "note": "Times from hdsports.org; the tourist office and the town of Ferlach give none."
+  },
+  {
+   "slug": "grollerkopf",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.hdsports.org/skifahren/groellerkopf-uebersaxen",
+   "note": "Times from hdsports.org; the municipality's page gives no hours. Open only when there is enough snow."
+  },
+  {
+   "slug": "steinberg-am-rofan",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-01"
+   },
+   "source": "https://www.achensee.com/en/live/snow-report/",
+   "note": "Friday to Sunday only, from the Achensee tourist office's snow report."
+  },
+  {
+   "slug": "tirolina",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "source": "https://www.hdsports.org/skifahren/tirolina",
+   "note": "Times from hdsports.org; the hours on its own site are blank."
   }
  ],
  "night": [
@@ -21315,14 +21317,6 @@
    "note": "Closing day from bergfex and skiresort.info."
   },
   {
-   "slug": "embach",
-   "opens": "2026-12-18",
-   "closes": "2027-03-07",
-   "waiting": null,
-   "source": "https://www.skiresort.com/en/ski-resort/embach-hoerndl/snow-report/",
-   "note": "From skiresort.info; bergfex gives the same closing day."
-  },
-  {
    "slug": "fageralm",
    "opens": "2026-12-18",
    "closes": "2027-03-29",
@@ -21601,14 +21595,6 @@
    "waiting": null,
    "source": "https://www.hauser-kaibling.at/de/info-service/oeffnungs-betriebszeiten",
    "note": null
-  },
-  {
-   "slug": "hohentauern",
-   "opens": "2026-12-23",
-   "closes": "2027-03-01",
-   "waiting": null,
-   "source": "https://www.skiresort.com/en/ski-resort/hohentauern/snow-report/",
-   "note": "Dates from skiresort.com on Dec 28. Its own site planned Dec 19 to early March."
   },
   {
    "slug": "holzmeisterlifte-sommeralm",
@@ -22091,14 +22077,6 @@
    "note": null
   },
   {
-   "slug": "kitzbuhel",
-   "opens": "2026-11-06",
-   "closes": "2027-04-04",
-   "waiting": null,
-   "source": "https://www.skiresort.com/en/ski-resort/kitzski-kitzbuehel-kirchberg/",
-   "note": "Opening day from skiresort.info and the season announcement: at first only one run on the Resterkogel, public at weekends. Its own timetable starts Nov 21; Hahnenkamm from Nov 27. Closing day from its own timetable (Hahnenkamm and Fleckalm); Jochberg and Pass Thurn close Mar 29, the Kitzbüheler Horn Mar 21."
-  },
-  {
    "slug": "mayrhofen",
    "opens": "2026-12-04",
    "closes": "2027-04-11",
@@ -22225,14 +22203,6 @@
    "waiting": null,
    "source": "https://www.tirol.at/aktivitaeten/sport/skifahren/skigebiete/skigebiet-hochalmlifte-christlum-achenkirch",
    "note": "Its own site gives no dates. Closing day from the Tyrol tourist board, bergfex and skiresort.info. Opening day left out because the sources disagree (Nov 27, Dec 4, Dec 11 or 18); it is open now."
-  },
-  {
-   "slug": "steinberg-am-rofan",
-   "opens": "2026-12-31",
-   "closes": null,
-   "waiting": null,
-   "source": "https://www.skiresort.com/en/ski-resort/steinberg-am-rofan/",
-   "note": "Opening day from skiresort.info. Closing day left out because the sources disagree: Mar 1 (bergfex), Mar 7 (skiresort.info)."
   },
   {
    "slug": "schlick-2000",
@@ -22579,14 +22549,6 @@
    "note": "Planned, if there is snow. Not confirmed as open."
   },
   {
-   "slug": "grollerkopf",
-   "opens": null,
-   "closes": "2027-03-07",
-   "waiting": "2026-12-28",
-   "source": "https://www.skiresort.com/en/ski-resort/groellerkopf-uebersaxen/",
-   "note": "From skiresort.com, which shows it closed on Dec 28 and gives Jan 2 as the planned start, if there is snow."
-  },
-  {
    "slug": "kanzelwand",
    "opens": "2026-12-04",
    "closes": "2027-04-04",
@@ -22681,14 +22643,6 @@
    "waiting": null,
    "source": "https://www.alpengasthof-isopp.at/schlepplift-und-skiverleih/",
    "note": null
-  },
-  {
-   "slug": "forsteralm",
-   "opens": "2026-12-05",
-   "closes": "2027-03-07",
-   "waiting": null,
-   "source": "https://www.skiresort.com/en/ski-resort/forsteralm/snow-report/",
-   "note": "Dates from skiresort.info and skiresort.com; its own site gives the days of the week but no first or last day."
   },
   {
    "slug": "gemeindealpe-mitterbach",
@@ -22793,22 +22747,6 @@
    "waiting": null,
    "source": "https://www.klippitz.at/winter/",
    "note": null
-  },
-  {
-   "slug": "konigsberg-hollenstein",
-   "opens": "2027-01-02",
-   "closes": null,
-   "waiting": null,
-   "source": "https://www.skiresort.com/en/ski-resort/koenigsberg-hollenstein-an-der-ybbs/snow-report/",
-   "note": "Planned day from skiresort.com on Dec 28; its own site gives none and says it depends on snow."
-  },
-  {
-   "slug": "koralpe",
-   "opens": "2026-12-05",
-   "closes": "2027-03-21",
-   "waiting": null,
-   "source": "https://www.skiresort.com/en/ski-resort/koralpe/snow-report/",
-   "note": "Not from its own site. Opening day is the planned one on skiresort.com and hdsports.org; the closing day is on skiresort.com and bergfex."
   },
   {
    "slug": "lackenhof-am-otscher",
@@ -27362,6 +27300,70 @@
    "waiting": "2026-12-28",
    "source": "https://www.reggionline.com/poca-neve-appennino-impianti-sciistici-ancora-chiusi-video/",
    "note": "The practice slope opened for three weekends after Dec 8; since then there is not enough snow."
+  },
+  {
+   "slug": "embach",
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.nationalpark.at/en/service/partner/H%C3%B6rndlliftEmbach~21180",
+   "note": "From the Hohe Tauern National Park's page for the lift; its own site gives daily hours but no dates."
+  },
+  {
+   "slug": "forsteralm",
+   "opens": "2026-11-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.der-ybbstaler.at/b/forsteralm-startete-in-die-neue-saison/",
+   "note": "Opening weekend from the local paper. Its own site: weekends to Dec 20, daily Dec 25 to Feb 21, then weekends from Feb 27 to the end of the season, with no last day given."
+  },
+  {
+   "slug": "grollerkopf",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.vorarlberg.travel/aktivitaet/betriebszeiten-skigebiete/",
+   "note": "The state tourist office lists it without dates: open when there is enough snow."
+  },
+  {
+   "slug": "hohentauern",
+   "opens": "2026-12-19",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.ski-hohentauern.at/ski-hohentauern/",
+   "note": "Planned from Dec 19 to early March. The Styrian tourist office gives Mar 14 as the last day."
+  },
+  {
+   "slug": "kitzbuhel",
+   "opens": "2026-11-06",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.kitzski.at/de/fahrplan-winter-2024-25.html",
+   "note": "At first only the Resterkogel, public at weekends; Hahnenkamm from Nov 27, the whole area linked Dec 11 to Mar 29. The last days, Mar 30 to Apr 4, are on Hahnenkamm, Fleckalm and Pengelstein. The Kitzbüheler Horn closes Mar 21."
+  },
+  {
+   "slug": "konigsberg-hollenstein",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.koenigsberg-hollenstein.at/",
+   "note": "Its site gives no dates: daily when there is enough snow. On Dec 28 it showed all its lifts closed."
+  },
+  {
+   "slug": "koralpe",
+   "opens": "2026-12-05",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.5min.at/kaernten/5202611271210/ski-opening-in-kaernten-alle-starttermine-auf-einen-blick/",
+   "note": "Not from its own site. Opening day from 5min.at (Nov 27); closing day from grazjournal.at, which took it from the lift companies' sites on Dec 1. hdsports.org says Mar 14."
+  },
+  {
+   "slug": "steinberg-am-rofan",
+   "opens": "2026-12-19",
+   "closes": "2027-03-01",
+   "waiting": null,
+   "source": "https://www.achensee.com/en/live/snow-report/",
+   "note": "Season dates from the Achensee tourist office. It runs Friday to Sunday only, so its lifts were shut on Monday, Dec 28."
   }
  ],
  "unknown": [

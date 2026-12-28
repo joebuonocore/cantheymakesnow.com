@@ -1835,10 +1835,10 @@
    "checked": "2026-12-28"
   },
   "embach": {
-   "opens": "2026-12-18",
+   "opens": "2026-12-19",
    "closes": "2027-03-07",
-   "source": "https://www.skiresort.com/en/ski-resort/embach-hoerndl/snow-report/",
-   "note": "From skiresort.info; bergfex gives the same closing day.",
+   "source": "https://www.nationalpark.at/en/service/partner/H%C3%B6rndlliftEmbach~21180",
+   "note": "From the Hohe Tauern National Park's page for the lift; its own site gives daily hours but no dates.",
    "checked": "2026-12-28"
   },
   "emberger-alm": {
@@ -2094,10 +2094,10 @@
    "checked": "2026-12-28"
   },
   "forsteralm": {
-   "opens": "2026-12-05",
+   "opens": "2026-11-28",
    "closes": "2027-03-07",
-   "source": "https://www.skiresort.com/en/ski-resort/forsteralm/snow-report/",
-   "note": "Dates from skiresort.info and skiresort.com; its own site gives the days of the week but no first or last day.",
+   "source": "https://www.der-ybbstaler.at/b/forsteralm-startete-in-die-neue-saison/",
+   "note": "Opening weekend from the local paper. Its own site: weekends to Dec 20, daily Dec 25 to Feb 21, then weekends from Feb 27 to the end of the season, with no last day given.",
    "checked": "2026-12-28"
   },
   "frontignano": {
@@ -2468,8 +2468,8 @@
   "grollerkopf": {
    "opens": null,
    "closes": "2027-03-07",
-   "source": "https://www.skiresort.com/en/ski-resort/groellerkopf-uebersaxen/",
-   "note": "From skiresort.com, which shows it closed on Dec 28 and gives Jan 2 as the planned start, if there is snow.",
+   "source": "https://www.vorarlberg.travel/aktivitaet/betriebszeiten-skigebiete/",
+   "note": "The state tourist office lists it without dates: open when there is enough snow.",
    "checked": "2026-12-28",
    "waiting": "2026-12-28"
   },
@@ -2998,10 +2998,10 @@
    "checked": "2026-12-27"
   },
   "hohentauern": {
-   "opens": "2026-12-23",
+   "opens": "2026-12-19",
    "closes": "2027-03-01",
-   "source": "https://www.skiresort.com/en/ski-resort/hohentauern/snow-report/",
-   "note": "Dates from skiresort.com on Dec 28. Its own site planned Dec 19 to early March.",
+   "source": "https://www.ski-hohentauern.at/ski-hohentauern/",
+   "note": "Planned from Dec 19 to early March. The Styrian tourist office gives Mar 14 as the last day.",
    "checked": "2026-12-28"
   },
   "hokkaido-greenland-white-park": {
@@ -3548,8 +3548,8 @@
   "kitzbuhel": {
    "opens": "2026-11-06",
    "closes": "2027-04-04",
-   "source": "https://www.skiresort.com/en/ski-resort/kitzski-kitzbuehel-kirchberg/",
-   "note": "Opening day from skiresort.info and the season announcement: at first only one run on the Resterkogel, public at weekends. Its own timetable starts Nov 21; Hahnenkamm from Nov 27. Closing day from its own timetable (Hahnenkamm and Fleckalm); Jochberg and Pass Thurn close Mar 29, the Kitzbüheler Horn Mar 21.",
+   "source": "https://www.kitzski.at/de/fahrplan-winter-2024-25.html",
+   "note": "At first only the Resterkogel, public at weekends; Hahnenkamm from Nov 27, the whole area linked Dec 11 to Mar 29. The last days, Mar 30 to Apr 4, are on Hahnenkamm, Fleckalm and Pengelstein. The Kitzbüheler Horn closes Mar 21.",
    "checked": "2026-12-28"
   },
   "kitzsteinhorn-kaprun": {
@@ -3631,17 +3631,18 @@
    "checked": "2026-12-27"
   },
   "konigsberg-hollenstein": {
-   "opens": "2027-01-02",
+   "opens": null,
    "closes": null,
-   "source": "https://www.skiresort.com/en/ski-resort/koenigsberg-hollenstein-an-der-ybbs/snow-report/",
-   "note": "Planned day from skiresort.com on Dec 28; its own site gives none and says it depends on snow.",
-   "checked": "2026-12-28"
+   "source": "https://www.koenigsberg-hollenstein.at/",
+   "note": "Its site gives no dates: daily when there is enough snow. On Dec 28 it showed all its lifts closed.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
   },
   "koralpe": {
    "opens": "2026-12-05",
    "closes": "2027-03-21",
-   "source": "https://www.skiresort.com/en/ski-resort/koralpe/snow-report/",
-   "note": "Not from its own site. Opening day is the planned one on skiresort.com and hdsports.org; the closing day is on skiresort.com and bergfex.",
+   "source": "https://www.5min.at/kaernten/5202611271210/ski-opening-in-kaernten-alle-starttermine-auf-einen-blick/",
+   "note": "Not from its own site. Opening day from 5min.at (Nov 27); closing day from grazjournal.at, which took it from the lift companies' sites on Dec 1. hdsports.org says Mar 14.",
    "checked": "2026-12-28"
   },
   "kotobiki-forest-park": {
@@ -7773,10 +7774,10 @@
    "waiting": "2026-12-23"
   },
   "steinberg-am-rofan": {
-   "opens": "2026-12-31",
-   "closes": null,
-   "source": "https://www.skiresort.com/en/ski-resort/steinberg-am-rofan/",
-   "note": "Opening day from skiresort.info. Closing day left out because the sources disagree: Mar 1 (bergfex), Mar 7 (skiresort.info).",
+   "opens": "2026-12-19",
+   "closes": "2027-03-01",
+   "source": "https://www.achensee.com/en/live/snow-report/",
+   "note": "Season dates from the Achensee tourist office. It runs Friday to Sunday only, so its lifts were shut on Monday, Dec 28.",
    "checked": "2026-12-28"
   },
   "steinplatte-winklmoosalm": {
