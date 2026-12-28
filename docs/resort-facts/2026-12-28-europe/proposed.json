@@ -15818,6 +15818,317 @@
    ],
    "source": "https://www.teleskislaforclaz.ch/horaires-tarifs/",
    "note": "Closed for lunch 12:00 to 13:00. Weekends and the Vaud school holidays (Dec 24 to Jan 10, Feb 6 to 14)."
+  },
+  {
+   "slug": "abetone",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://multipassabetone.it/news",
+   "note": "Upper lifts. Selletta 09:00 to 16:30; practice areas at Abetone and Val di Luce 08:00 to 17:00."
+  },
+  {
+   "slug": "bolognola",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://www.bolognolaski.it/",
+   "note": "Winter hours on its site. Open Dec 5 to 8, then weekends to start with, says local news."
+  },
+  {
+   "slug": "campitello-matese",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://matese.ski/",
+   "note": "Every day, once it opens."
+  },
+  {
+   "slug": "campo-felice",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-17",
+    "to": null
+   },
+   "source": "https://www.campofelice.it/",
+   "note": "Every day; last ride 15:45."
+  },
+  {
+   "slug": "campo-imperatore",
+   "weekday": null,
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "from": "2026-12-23",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.ilgransasso.it/piste-e-impianti/",
+   "note": "The cable car, every 30 minutes except 13:30. Hours after Jan 6 and for the ski lifts are not published."
+  },
+  {
+   "slug": "campocatino",
+   "weekday": {
+    "open": "08:00",
+    "close": "15:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://www.familyparkcampocatino.it/impianti-e-piste/",
+   "note": "From its lift page, which does not say which winter."
+  },
+  {
+   "slug": "cerreto-laghi",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": null
+   },
+   "source": "https://cerretolaghi.info/piste-impianti-cerreto-laghi/",
+   "note": null
+  },
+  {
+   "slug": "febbio",
+   "weekday": null,
+   "weekend": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "source": "https://www.aptservizi.com/it/comunicati-stampa/si-scia-sull-appennino-dell-emilia-romagna-nel-weekend-del-12-13-dicembre-aprono-cimone-e-corno-alle-scale-gia-attivi-gli-impianti-nel-reggiano-e-parmense",
+   "note": "Practice slope, carpet and chairlift, weekends only."
+  },
+  {
+   "slug": "frontignano",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://frontignano360.it/inverno/skipass/",
+   "note": "Hours its passes are valid this winter."
+  },
+  {
+   "slug": "monte-catria",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://montecatria.com/prezzi-e-orari/",
+   "note": "The gondola. Every day when there is snow, otherwise weekends; every day from Dec 26 to Jan 6."
+  },
+  {
+   "slug": "monte-cimone",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.cimonesci.it/impianti-aperti/",
+   "note": "Most chairlifts. Saturdays, Sundays and every day from Dec 24 to Jan 6: 08:30 to 17:00. A few lifts open and close 15 minutes earlier."
+  },
+  {
+   "slug": "pescasseroli",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": null
+   },
+   "source": "https://www.sciareapescasseroli.it/sg_pescasseroli.html",
+   "note": null
+  },
+  {
+   "slug": "piane-di-mocogno",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://www.pianedimocogno.it/prezzi-orari/",
+   "note": "From its price page, which does not say which winter."
+  },
+  {
+   "slug": "roccaraso",
+   "weekday": {
+    "open": "07:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://roccaraso.net/i-a",
+   "note": "Runs at Aremogna. Monte Pratello 08:00 to 16:30, Pizzalto 07:00 to 16:45. Times shown on its live run page on Dec 28."
+  },
+  {
+   "slug": "santo-stefano-daveto",
+   "weekday": null,
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-29"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": null,
+     "weekend": null
+    },
+    {
+     "from": "2027-03-25",
+     "to": "2027-03-29",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": null,
+     "weekend": null
+    }
+   ],
+   "source": "https://impiantivaldaveto.it/inverno-index",
+   "note": "From its season calendar, which gives no times: weekends, every day from Dec 26 to Jan 6, and Mar 25 to 29. Skiing only if there is enough snow."
   }
  ],
  "night": [
@@ -26851,6 +27162,206 @@
    "waiting": null,
    "source": "https://www.teleskislaforclaz.ch/horaires-tarifs/",
    "note": "Planned days, depending on snow. Nothing found that confirms it opened."
+  },
+  {
+   "slug": "abetone",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.reportpistoia.com/abetone-impianti-aperti-anche-dopo-limmacolata/",
+   "note": "First lifts on Dec 5, says local news."
+  },
+  {
+   "slug": "bolognola",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.cronachemaceratesi.it/2026/12/03/al-via-la-stagione-sui-sibillini-neve-programmata-a-bolognola-riaprono-seggiovia-e-rifugio-a-frontignano/2133060/",
+   "note": "The practice slope only; all other runs were closed on Dec 26."
+  },
+  {
+   "slug": "campitello-matese",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://matese.ski/",
+   "note": "All lifts marked closed on its site; the operator says it is ready and waiting for snow."
+  },
+  {
+   "slug": "campo-felice",
+   "opens": "2026-12-17",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.abruzzoweb.it/campo-felice-e-ovindoli-da-oggi-si-scia-sulle-piste-scongiurato-lo-stop/",
+   "note": null
+  },
+  {
+   "slug": "campo-imperatore",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.ilgransasso.it/piste-e-impianti/",
+   "note": "The ski lifts and runs are marked closed; only the cable car runs."
+  },
+  {
+   "slug": "campocatino",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.familyparkcampocatino.it/impianti-e-piste/",
+   "note": "All six lifts and every run marked closed."
+  },
+  {
+   "slug": "cerreto-laghi",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.reggionline.com/poca-neve-appennino-impianti-sciistici-ancora-chiusi-video/",
+   "note": "The practice slope only; the other runs were still waiting for snow on Dec 28."
+  },
+  {
+   "slug": "corno-alle-scale",
+   "opens": "2026-12-12",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.aptservizi.com/it/comunicati-stampa/si-scia-sull-appennino-dell-emilia-romagna-nel-weekend-del-12-13-dicembre-aprono-cimone-e-corno-alle-scale-gia-attivi-gli-impianti-nel-reggiano-e-parmense",
+   "note": "Two beginner carpets on Dec 12, then shut until the chairlifts started on Dec 24."
+  },
+  {
+   "slug": "doganaccia",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://doganaccia2000.it/ponte-dellimmacolata-al-via-la-stagione-sciistica-le-aperture/",
+   "note": "Practice slope and run 1, Dec 5 to 8 and Dec 12 to 13; open again from Dec 24."
+  },
+  {
+   "slug": "etna-nord",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-26",
+   "source": "https://pianoprovenzana.it/inverno/bollettino-neve/",
+   "note": "All lifts closed; it needs 30 to 40 cm of packed snow. Last winter it ran from Jan 31 to Apr 12."
+  },
+  {
+   "slug": "febbio",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.reggionline.com/poca-neve-appennino-impianti-sciistici-ancora-chiusi-video/",
+   "note": "The chairlift runs, but there is not enough snow to ski."
+  },
+  {
+   "slug": "frontignano",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://frontignano360.it/inverno/piste-impianti/",
+   "note": "All runs closed."
+  },
+  {
+   "slug": "lorica",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-25",
+   "source": "https://www.avvenire.it/economia/tempo-libero/sulla-sila-il-fascino-della-calabria-dinverno_117631",
+   "note": "Its gondola has run since Dec 24, but there was not enough snow to ski."
+  },
+  {
+   "slug": "monte-amiata",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-13",
+   "source": "https://amiataisa.it/comunicato-del-13-12-2026/",
+   "note": "Making snow at Macinaie, hoping to open for the Christmas holidays. Its lift page, last updated Dec 14, showed none open."
+  },
+  {
+   "slug": "monte-catria",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://montecatria.com/impianti-e-piste/",
+   "note": "The gondola runs, but all runs are closed. It gives its winter as Dec 8 to the end of March."
+  },
+  {
+   "slug": "monte-cimone",
+   "opens": "2026-12-11",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.aptservizi.com/it/comunicati-stampa/si-scia-sull-appennino-dell-emilia-romagna-nel-weekend-del-12-13-dicembre-aprono-cimone-e-corno-alle-scale-gia-attivi-gli-impianti-nel-reggiano-e-parmense",
+   "note": null
+  },
+  {
+   "slug": "ovindoli",
+   "opens": "2026-12-23",
+   "closes": null,
+   "waiting": null,
+   "source": "https://ovindolimagnola.it/apertura-stagione-2026-27/",
+   "note": null
+  },
+  {
+   "slug": "passo-lanciano-majelletta",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-18",
+   "source": "https://www.abruzzospeciale.it/2026/12/18/settimana-di-natale-sugli-sci-in-abruzzo-alto-sangro-e-campo-felice-gia-operativi-attesa-per-ovindoli-e-pescasseroli/",
+   "note": "Lifts still stopped, with no opening announced for Christmas week."
+  },
+  {
+   "slug": "pescasseroli",
+   "opens": "2026-12-24",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.abruzzospeciale.it/2026/12/18/settimana-di-natale-sugli-sci-in-abruzzo-alto-sangro-e-campo-felice-gia-operativi-attesa-per-ovindoli-e-pescasseroli/",
+   "note": "The day its operator planned. Its lift page showed lifts open on Dec 28."
+  },
+  {
+   "slug": "piano-battaglia",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-26",
+   "source": "https://www.madoniepress.it/2026/12/26/sulle-madonie-torna-il-freddo-ma-quanta-neve-arrivera-a-piano-battaglia/",
+   "note": "Too little snow."
+  },
+  {
+   "slug": "roccaraso",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.abruzzospeciale.it/2026/12/18/settimana-di-natale-sugli-sci-in-abruzzo-alto-sangro-e-campo-felice-gia-operativi-attesa-per-ovindoli-e-pescasseroli/",
+   "note": "First lifts at Aremogna and Pizzalto. No closing day published: its price list runs \"to the end of the season\"."
+  },
+  {
+   "slug": "santo-stefano-daveto",
+   "opens": null,
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://impiantivaldaveto.it/inverno-index",
+   "note": "Its calendar runs from Dec 6 to Mar 29, only if there is enough snow; no page read says the runs have opened."
+  },
+  {
+   "slug": "schia",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-27",
+   "source": "https://www.schiamontecaio.it/",
+   "note": "Lifts open \"as soon as\" there is enough snow, says its notice updated Dec 27. The region's tourist office had the practice slope open from Dec 8 and the chairlift due on Dec 23."
+  },
+  {
+   "slug": "terminillo",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-15",
+   "source": "https://www.rietinvetrina.it/operatori-del-monte-terminillo-scrivono-al-sindaco-sinibaldi-quali-prospettive-per-la-stagione-invernale/",
+   "note": "Not open, and no day given: the mountain's businesses wrote to the mayor asking about the season."
+  },
+  {
+   "slug": "ventasso-laghi",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.reggionline.com/poca-neve-appennino-impianti-sciistici-ancora-chiusi-video/",
+   "note": "The practice slope opened for three weekends after Dec 8; since then there is not enough snow."
   }
  ],
  "unknown": [
@@ -28965,6 +29476,114 @@
   {
    "slug": "les-genevez",
    "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "abetone",
+   "reason": "Night: no night skiing found on its site, and no page says there is none; closing day: not published."
+  },
+  {
+   "slug": "bolognola",
+   "reason": "Night: no night skiing found on its site, and no page says there is none; closing day: not published."
+  },
+  {
+   "slug": "campitello-matese",
+   "reason": "Night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "campo-felice",
+   "reason": "Night: no night skiing found on its site, and no page says there is none; closing day: not published."
+  },
+  {
+   "slug": "campo-imperatore",
+   "reason": "Night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "campocatino",
+   "reason": "Night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "cerreto-laghi",
+   "reason": "Night: no night skiing found on its site, and no page says there is none; closing day: not published."
+  },
+  {
+   "slug": "corno-alle-scale",
+   "reason": "Hours: not published; its prices only say half-day passes change over at 12:30 to 13:00; night: no night skiing found on its site, and no page says there is none; closing day: not published."
+  },
+  {
+   "slug": "doganaccia",
+   "reason": "Hours: only the cable car's are published, 08:30 to 12:50 and 14:00 to 17:00; night: its news of Dec 4 says every Saturday evening and some Christmas holiday evenings, with no times or first evening (https://doganaccia2000.it/stagione-26-27-prezzi-bloccati-e-tante-novita/); on March 7, 2026 it ran 18:00 to 21:15; closing day: not published."
+  },
+  {
+   "slug": "etna-nord",
+   "reason": "Hours: not found; night: no page found that says."
+  },
+  {
+   "slug": "febbio",
+   "reason": "Night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "frontignano",
+   "reason": "Night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "lorica",
+   "reason": "Hours: its site still shows the autumn ones; night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "monte-amiata",
+   "reason": "Hours: its price list only says passes are valid from 09:00 to closing; night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "monte-catria",
+   "reason": "Night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "monte-cimone",
+   "reason": "Night: no night skiing found on its site, and no page says there is none; closing day: not published."
+  },
+  {
+   "slug": "ovindoli",
+   "reason": "Hours: lifts start at 09:00, says its opening notice; no closing time published; night: no night skiing found on its site, and no page says there is none; closing day: not published."
+  },
+  {
+   "slug": "passo-lanciano-majelletta",
+   "reason": "Hours: not published; night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "pescasseroli",
+   "reason": "Night: no night skiing found on its site, and no page says there is none; closing day: not published."
+  },
+  {
+   "slug": "piane-di-mocogno",
+   "reason": "Season: no opening day or notice found; night: its undated price page has a night ticket, 19:00 to 22:00, but names no evenings."
+  },
+  {
+   "slug": "piano-battaglia",
+   "reason": "Hours: its site gives only last summer's; night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "roccaraso",
+   "reason": "Night: no night skiing found on its site, and no page says there is none; closing day: not published."
+  },
+  {
+   "slug": "santo-stefano-daveto",
+   "reason": "Opening day: planned for Dec 6, not confirmed; hours: days published, no times; night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "sarnano-sassotetto",
+   "reason": "Opening day: local news of Nov 30 speaks of the eve of the season, with no day, and nothing found says it has opened; hours: not published; night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "schia",
+   "reason": "Hours: not published; night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "terminillo",
+   "reason": "Hours: not published for this winter; night: no night skiing found on its site, and no page says there is none."
+  },
+  {
+   "slug": "ventasso-laghi",
+   "reason": "Hours: not published for this winter; night: no night skiing found on its site, and no page says there is none."
   }
  ]
 }

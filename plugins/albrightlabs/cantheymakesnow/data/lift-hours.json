@@ -28,6 +28,20 @@
    "source": "https://www.ski49n.com/ops-calendar",
    "note": "Open 7 days a week; Dec 25 opens 10:00"
   },
+  "abetone": {
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://multipassabetone.it/news",
+   "note": "Upper lifts. Selletta 09:00 to 16:30; practice areas at Abetone and Val di Luce 08:00 to 17:00.",
+   "checked": "2026-12-28"
+  },
   "abondance": {
    "weekday": {
     "open": "08:45",
@@ -3345,6 +3359,20 @@
     }
    ]
   },
+  "bolognola": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://www.bolognolaski.it/",
+   "note": "Winter hours on its site. Open Dec 5 to 8, then weekends to start with, says local news.",
+   "checked": "2026-12-28"
+  },
   "bolton-valley": {
    "weekday": {
     "open": "09:00",
@@ -4783,6 +4811,17 @@
     }
    }
   },
+  "campitello-matese": {
+   "weekday": {
+    "open": "08:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://matese.ski/",
+   "note": "Every day, once it opens.",
+   "checked": "2026-12-28"
+  },
   "campo-blenio": {
    "weekday": {
     "open": "09:00",
@@ -4799,6 +4838,59 @@
    "except": [
     "2026-12-25"
    ]
+  },
+  "campo-felice": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-17",
+    "to": null
+   },
+   "source": "https://www.campofelice.it/",
+   "note": "Every day; last ride 15:45.",
+   "checked": "2026-12-28"
+  },
+  "campo-imperatore": {
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://www.ilgransasso.it/piste-e-impianti/",
+   "note": "The cable car, every 30 minutes except 13:30. Hours after Jan 6 and for the ski lifts are not published.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-23",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "08:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "campocatino": {
+   "weekday": {
+    "open": "08:00",
+    "close": "15:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.familyparkcampocatino.it/impianti-e-piste/",
+   "note": "From its lift page, which does not say which winter.",
+   "checked": "2026-12-28"
   },
   "canaan-valley-resort": {
    "weekday": {
@@ -5234,6 +5326,20 @@
      "weekend": null
     }
    ]
+  },
+  "cerreto-laghi": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": null
+   },
+   "source": "https://cerretolaghi.info/piste-impianti-cerreto-laghi/",
+   "note": null,
+   "checked": "2026-12-28"
   },
   "chabanon": {
    "weekday": {
@@ -8498,6 +8604,21 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "febbio": {
+   "weekday": null,
+   "weekend": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "season": null,
+   "source": "https://www.aptservizi.com/it/comunicati-stampa/si-scia-sull-appennino-dell-emilia-romagna-nel-weekend-del-12-13-dicembre-aprono-cimone-e-corno-alle-scale-gia-attivi-gli-impianti-nel-reggiano-e-parmense",
+   "note": "Practice slope, carpet and chairlift, weekends only.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ]
+  },
   "feldis": {
    "weekday": {
     "open": "09:30",
@@ -8974,6 +9095,17 @@
      "weekend": null
     }
    ]
+  },
+  "frontignano": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://frontignano360.it/inverno/skipass/",
+   "note": "Hours its passes are valid this winter.",
+   "checked": "2026-12-28"
   },
   "frost-fire-park": {
    "weekday": null,
@@ -23757,6 +23889,78 @@
    "note": "The hours its day tickets are valid.",
    "checked": "2026-12-28"
   },
+  "monte-catria": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://montecatria.com/prezzi-e-orari/",
+   "note": "The gondola. Every day when there is snow, otherwise weekends; every day from Dec 26 to Jan 6.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "monte-cimone": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "season": {
+    "from": "2026-12-11",
+    "to": null
+   },
+   "source": "https://www.cimonesci.it/impianti-aperti/",
+   "note": "Most chairlifts. Saturdays, Sundays and every day from Dec 24 to Jan 6: 08:30 to 17:00. A few lifts open and close 15 minutes earlier.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-24",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "08:30",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "monte-popolo": {
    "weekday": {
     "open": "08:30",
@@ -28108,6 +28312,20 @@
    "note": "Earliest to latest across the lift report. Mt Perisher 6 runs 9:00 to 4:00.",
    "checked": "2026-12-27"
   },
+  "pescasseroli": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": null
+   },
+   "source": "https://www.sciareapescasseroli.it/sg_pescasseroli.html",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "pescegallo": {
    "weekday": {
     "open": "09:00",
@@ -28275,6 +28493,17 @@
    },
    "source": "https://www.turismofvg.it/montagna/infoneve",
    "note": "From search results quoting the operator's snow report page (undated). bergfex.com also says 09:00 to 16:00.",
+   "checked": "2026-12-28"
+  },
+  "piane-di-mocogno": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.pianedimocogno.it/prezzi-orari/",
+   "note": "From its price page, which does not say which winter.",
    "checked": "2026-12-28"
   },
   "piani-di-bobbio": {
@@ -29990,6 +30219,20 @@
     }
    ]
   },
+  "roccaraso": {
+   "weekday": {
+    "open": "07:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://roccaraso.net/i-a",
+   "note": "Runs at Aremogna. Monte Pratello 08:00 to 16:30, Pizzalto 07:00 to 16:45. Times shown on its live run page on Dec 28.",
+   "checked": "2026-12-28"
+  },
   "rochers-de-naye": {
    "weekday": {
     "open": "09:15",
@@ -31429,6 +31672,53 @@
       "open": "11:00",
       "close": "21:00"
      },
+     "weekend": null
+    }
+   ]
+  },
+  "santo-stefano-daveto": {
+   "weekday": null,
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-29"
+   },
+   "source": "https://impiantivaldaveto.it/inverno-index",
+   "note": "From its season calendar, which gives no times: weekends, every day from Dec 26 to Jan 6, and Mar 25 to 29. Skiing only if there is enough snow.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "weekday": null,
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-03-25",
+     "to": "2027-03-29",
+     "weekday": null,
      "weekend": null
     }
    ]
