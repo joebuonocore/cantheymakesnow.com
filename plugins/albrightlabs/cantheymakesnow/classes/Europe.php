@@ -37,16 +37,16 @@ class Europe
     ];
     const MASSIF_CENTRAL = [
         'FR-63' => 'Puy-de-Dôme', 'FR-15' => 'Cantal', 'FR-48' => 'Lozère', 'FR-12' => 'Aveyron', 'FR-43' => 'Haute-Loire',
-        'FR-42' => 'Loire', 'FR-03' => 'Allier', 'FR-07' => 'Ardèche', 'FR-30' => 'Gard',
+        'FR-42' => 'Loire', 'FR-07' => 'Ardèche', 'FR-30' => 'Gard',
     ];
-    const CORSICA = ['FR-2B' => 'Haute-Corse', 'FR-2A' => 'Corse-du-Sud'];
+    const CORSICA = ['FR-2B' => 'Haute-Corse'];
     const FRANCE = self::FRENCH_ALPS + self::PYRENEES + self::JURA_VOSGES + self::MASSIF_CENTRAL + self::CORSICA;
 
     const DOLOMITES = ['IT-BZ' => 'South Tyrol', 'IT-TN' => 'Trentino', 'IT-34' => 'Veneto', 'IT-36' => 'Friuli Venezia Giulia'];
     const WESTERN_ITALIAN_ALPS = ['IT-23' => 'Aosta Valley', 'IT-21' => 'Piedmont', 'IT-25' => 'Lombardy', 'IT-42' => 'Liguria'];
     const APENNINES = [
-        'IT-45' => 'Emilia-Romagna', 'IT-52' => 'Tuscany', 'IT-55' => 'Umbria', 'IT-57' => 'Marche', 'IT-62' => 'Lazio', 'IT-65' => 'Abruzzo',
-        'IT-67' => 'Molise', 'IT-72' => 'Campania', 'IT-77' => 'Basilicata', 'IT-78' => 'Calabria', 'IT-82' => 'Sicily', 'IT-88' => 'Sardinia',
+        'IT-45' => 'Emilia-Romagna', 'IT-52' => 'Tuscany', 'IT-57' => 'Marche', 'IT-62' => 'Lazio', 'IT-65' => 'Abruzzo',
+        'IT-67' => 'Molise', 'IT-78' => 'Calabria', 'IT-82' => 'Sicily',
     ];
     const ITALY = self::DOLOMITES + self::WESTERN_ITALIAN_ALPS + self::APENNINES;
 
@@ -66,22 +66,22 @@ class Europe
             'CH-NE', 'CH-JU', 'CH-SO', 'CH-BL', 'CH-LU', 'CH-OW', 'CH-NW', 'CH-UR', 'CH-SZ', 'CH-ZG', 'CH-GL', 'CH-SG', 'CH-AR', 'CH-AI', 'CH-ZH', 'CH-TI']],
         'france' => ['name' => 'France', 'label' => 'French', 'where' => 'France', 'codes' => ['FR-73', 'FR-74', 'FR-05', 'FR-38', 'FR-04', 'FR-06', 'FR-26',
             'FR-84', 'FR-65', 'FR-09', 'FR-66', 'FR-31', 'FR-64', 'FR-11', 'FR-25', 'FR-39', 'FR-01', 'FR-88', 'FR-68', 'FR-67', 'FR-90', 'FR-70',
-            'FR-63', 'FR-15', 'FR-48', 'FR-12', 'FR-43', 'FR-42', 'FR-03', 'FR-07', 'FR-30', 'FR-2B', 'FR-2A']],
+            'FR-63', 'FR-15', 'FR-48', 'FR-12', 'FR-43', 'FR-42', 'FR-07', 'FR-30', 'FR-2B']],
         'french-alps' => ['name' => 'French Alps', 'where' => 'the French Alps', 'parent' => 'france',
             'codes' => ['FR-73', 'FR-74', 'FR-05', 'FR-38', 'FR-04', 'FR-06', 'FR-26', 'FR-84']],
         'pyrenees' => ['name' => 'French Pyrenees', 'where' => 'the French Pyrenees', 'parent' => 'france', 'codes' => ['FR-65', 'FR-09', 'FR-66', 'FR-31', 'FR-64', 'FR-11']],
         'jura-and-vosges' => ['name' => 'Jura and Vosges', 'where' => 'the Jura and the Vosges', 'parent' => 'france',
             'codes' => ['FR-25', 'FR-39', 'FR-01', 'FR-88', 'FR-68', 'FR-67', 'FR-90', 'FR-70']],
         'massif-central' => ['name' => 'Massif Central', 'where' => 'the Massif Central', 'parent' => 'france',
-            'codes' => ['FR-63', 'FR-15', 'FR-48', 'FR-12', 'FR-43', 'FR-42', 'FR-03', 'FR-07', 'FR-30']],
-        'corsica' => ['name' => 'Corsica', 'label' => 'Corsican', 'where' => 'Corsica', 'parent' => 'france', 'codes' => ['FR-2B', 'FR-2A']],
+            'codes' => ['FR-63', 'FR-15', 'FR-48', 'FR-12', 'FR-43', 'FR-42', 'FR-07', 'FR-30']],
+        'corsica' => ['name' => 'Corsica', 'label' => 'Corsican', 'where' => 'Corsica', 'parent' => 'france', 'codes' => ['FR-2B']],
         'italy' => ['name' => 'Italy', 'label' => 'Italian', 'where' => 'Italy', 'codes' => ['IT-BZ', 'IT-TN', 'IT-34', 'IT-36', 'IT-23', 'IT-21', 'IT-25', 'IT-42',
-            'IT-45', 'IT-52', 'IT-55', 'IT-57', 'IT-62', 'IT-65', 'IT-67', 'IT-72', 'IT-77', 'IT-78', 'IT-82', 'IT-88']],
+            'IT-45', 'IT-52', 'IT-57', 'IT-62', 'IT-65', 'IT-67', 'IT-78', 'IT-82']],
         'dolomites' => ['name' => 'Dolomites and northeast Italy', 'where' => 'the Dolomites and northeast Italy', 'parent' => 'italy', 'codes' => ['IT-BZ', 'IT-TN', 'IT-34', 'IT-36']],
         'western-italian-alps' => ['name' => 'Western and central Italian Alps', 'where' => 'the western and central Italian Alps', 'parent' => 'italy',
             'codes' => ['IT-23', 'IT-21', 'IT-25', 'IT-42']],
         'apennines' => ['name' => 'Apennines and the south', 'where' => 'the Apennines and southern Italy', 'parent' => 'italy',
-            'codes' => ['IT-45', 'IT-52', 'IT-55', 'IT-57', 'IT-62', 'IT-65', 'IT-67', 'IT-72', 'IT-77', 'IT-78', 'IT-82', 'IT-88']],
+            'codes' => ['IT-45', 'IT-52', 'IT-57', 'IT-62', 'IT-65', 'IT-67', 'IT-78', 'IT-82']],
     ];
 
     /** Italian provinces, as the map data has them, to their region ("IT-BL" is Veneto). Bolzano and Trento stay. */

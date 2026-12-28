@@ -191,10 +191,9 @@
         'FR-04': 'Alpes-de-Haute-Provence', 'FR-06': 'Alpes-Maritimes', 'FR-26': 'Drôme', 'FR-84': 'Vaucluse', 'FR-65': 'Hautes-Pyrénées', 'FR-09': 'Ariège', 'FR-66': 'Pyrénées-Orientales',
         'FR-31': 'Haute-Garonne', 'FR-64': 'Pyrénées-Atlantiques', 'FR-11': 'Aude', 'FR-25': 'Doubs', 'FR-39': 'Jura', 'FR-01': 'Ain', 'FR-88': 'Vosges', 'FR-68': 'Haut-Rhin',
         'FR-67': 'Bas-Rhin', 'FR-90': 'Territoire de Belfort', 'FR-70': 'Haute-Saône', 'FR-63': 'Puy-de-Dôme', 'FR-15': 'Cantal', 'FR-48': 'Lozère', 'FR-12': 'Aveyron',
-        'FR-43': 'Haute-Loire', 'FR-42': 'Loire', 'FR-03': 'Allier', 'FR-07': 'Ardèche', 'FR-30': 'Gard', 'FR-2B': 'Haute-Corse', 'FR-2A': 'Corse-du-Sud', 'IT-BZ': 'South Tyrol',
+        'FR-43': 'Haute-Loire', 'FR-42': 'Loire', 'FR-07': 'Ardèche', 'FR-30': 'Gard', 'FR-2B': 'Haute-Corse', 'IT-BZ': 'South Tyrol',
         'IT-TN': 'Trentino', 'IT-34': 'Veneto', 'IT-36': 'Friuli Venezia Giulia', 'IT-23': 'Aosta Valley', 'IT-21': 'Piedmont', 'IT-25': 'Lombardy', 'IT-42': 'Liguria',
-        'IT-45': 'Emilia-Romagna', 'IT-52': 'Tuscany', 'IT-55': 'Umbria', 'IT-57': 'Marche', 'IT-62': 'Lazio', 'IT-65': 'Abruzzo', 'IT-67': 'Molise', 'IT-72': 'Campania',
-        'IT-77': 'Basilicata', 'IT-78': 'Calabria', 'IT-82': 'Sicily', 'IT-88': 'Sardinia'
+        'IT-45': 'Emilia-Romagna', 'IT-52': 'Tuscany', 'IT-57': 'Marche', 'IT-62': 'Lazio', 'IT-65': 'Abruzzo', 'IT-67': 'Molise', 'IT-78': 'Calabria', 'IT-82': 'Sicily'
     };
     var EU = ['at', 'ch', 'fr', 'it'];
     var CHOICES = ['us', 'ca', 'eu', 'at', 'ch', 'fr', 'it', 'jp', 'anz'];

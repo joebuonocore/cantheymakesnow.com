@@ -26,14 +26,14 @@ class LostSkiAreas
         'JP-08' => 'Ibaraki', 'JP-11' => 'Saitama', 'JP-14' => 'Kanagawa', 'JP-22' => 'Shizuoka', 'JP-24' => 'Mie', 'JP-26' => 'Kyoto', 'JP-29' => 'Nara',
         'JP-35' => 'Yamaguchi', 'JP-36' => 'Tokushima', 'JP-37' => 'Kagawa', 'JP-40' => 'Fukuoka', 'NZ-WTC' => 'West Coast',
         'AT-9' => 'Vienna', 'FR-22' => 'Côtes-d\'Armor', 'FR-33' => 'Gironde', 'FR-44' => 'Loire-Atlantique', 'FR-69' => 'Rhône', 'FR-71' => 'Saône-et-Loire',
-        'FR-76' => 'Seine-Maritime', 'FR-83' => 'Var'];
+        'FR-76' => 'Seine-Maritime', 'FR-83' => 'Var', 'IT-77' => 'Basilicata'];
     const COUNTRY_NAMES = ['US' => 'United States', 'CA' => 'Canada', 'JP' => 'Japan', 'AU' => 'Australia', 'NZ' => 'New Zealand',
         'AT' => 'Austria', 'CH' => 'Switzerland', 'FR' => 'France', 'IT' => 'Italy'];
     /** States with lost ski areas but no resorts, linked from the region page they sit in. */
     const EXTRA_REGIONS = ['KY' => 'southeast', 'GA' => 'southeast', 'RI' => 'northeast', 'KS' => 'midwest', 'NE' => 'midwest',
         'JP-08' => 'kanto', 'JP-11' => 'kanto', 'JP-14' => 'kanto', 'JP-22' => 'chubu', 'JP-24' => 'western-japan', 'JP-26' => 'western-japan', 'JP-29' => 'western-japan',
         'JP-35' => 'western-japan', 'JP-36' => 'western-japan', 'JP-37' => 'western-japan', 'JP-40' => 'western-japan', 'NZ-WTC' => 'new-zealand',
-        'AT-9' => 'austria', 'FR-22' => 'france', 'FR-33' => 'france', 'FR-44' => 'france', 'FR-69' => 'france', 'FR-71' => 'france', 'FR-76' => 'france', 'FR-83' => 'france'];
+        'AT-9' => 'austria', 'FR-22' => 'france', 'FR-33' => 'france', 'FR-44' => 'france', 'FR-69' => 'france', 'FR-71' => 'france', 'FR-76' => 'france', 'FR-83' => 'france', 'IT-77' => 'italy'];
 
     /** History sites, by host, for the links on each area. */
     const SITES = [
