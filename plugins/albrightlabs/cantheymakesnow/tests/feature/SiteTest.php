@@ -330,6 +330,8 @@ class SiteTest extends PluginTestCase
                 ->assertSee('https://example.com/night', false)
                 ->getContent();
             $this->assertStringNotContainsString(', HK', $page);
+            $this->assertMatchesRegularExpression('/below −2°C \(28°F\)/u', $page, 'Metric first in the quick answers');
+            $this->assertStringContainsString('wet-bulb at the base (257 m, 843 ft)', $page);
             $this->assertSame(0, $this->noaaRequests, 'NOAA is never asked about a Japanese resort');
             $this->assertSame('JP', Resort::find($resort->id)->country);
 
@@ -1089,6 +1091,8 @@ class SiteTest extends PluginTestCase
             ->assertSee('"@type":"FAQPage"', false)
             ->getContent();
         $this->assertMatchesRegularExpression('/Yes\. As of \d{1,2}:\d{2} [AP]M E[SD]T on \w{3} \d{1,2}, \d{4}, it&#039;s cold enough to make snow at the base/', $page);
+        // Its own units first; outside the US, the other way round.
+        $this->assertStringContainsString('Snow guns can run below 28°F (−2°C) wet-bulb.', $page);
 
         // The resort page's check makes the state's board current.
         $this->get('/resorts/north-dakota')->assertStatus(200)

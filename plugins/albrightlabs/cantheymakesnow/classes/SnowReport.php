@@ -748,6 +748,16 @@ class SnowReport
         return "{$r['name']} {$noaa}Snow Forecast & Snow Report, {$where} | Can They Make Snow?";
     }
 
+    /**
+     * Plain text gives both units, the one used there first: $two(fn ($u) => Units::temp($c, $u))
+     * is "28°F (−2°C)" in the US and "−2°C (28°F)" everywhere else.
+     */
+    protected static function bothUnits(array $result): \Closure
+    {
+        $us = !empty($result['resort']['state']) ? Resort::countryOf($result['resort']['state']) === 'US' : ($result['source'] ?? 'noaa') === 'noaa';
+        return fn (callable $in) => $us ? $in('f') . ' (' . $in('c') . ')' : $in('c') . ' (' . $in('f') . ')';
+    }
+
     public function metaTitle(array $result): string
     {
         // A resort that makes no snow at all: that's the answer, whatever the weather.
@@ -763,7 +773,8 @@ class SnowReport
         if (!empty($result['resort'])) {
             return $this->resortMetaDescription($result);
         }
-        $temp = fn (float $c) => round($this->weather->toFahrenheit($c)) . '°F (' . round($c, 1) . '°C)';
+        $two = self::bothUnits($result);
+        $temp = fn (float $c) => $two(fn ($u) => $u === 'f' ? round($this->weather->toFahrenheit($c)) . '°F' : round($c, 1) . '°C');
         $zones = $result['zones'] ?? [];
         if (count($zones) > 1) {
             $answer = $result['answer'];
@@ -789,7 +800,7 @@ class SnowReport
         $hours = $this->weather->snowmakingStats($result['zones'] ?? ['here' => $result])['hours'];
         $parts = [];
         if ($snow !== null) {
-            $parts[] = (round($snow, 1) >= 0.1 ? Units::snow($snow, 'f') . ' (' . Units::snow($snow, 'c') . ')' : 'no') . ' new snow';
+            $parts[] = (round($snow, 1) >= 0.1 ? self::bothUnits($result)(fn ($u) => Units::snow($snow, $u)) : 'no') . ' new snow';
         }
         $none = SnowmakingFacts::forSlug($r['slug'] ?? null)['none'] ?? false;
         $parts[] = $none ? 'no snowmaking here (natural snow only)' : ($hours ? "{$hours} " . ($hours === 1 ? 'hour' : 'hours') . ' of snowmaking weather' : 'too warm to make snow');
@@ -847,15 +858,17 @@ class SnowReport
         $name = $result['resort']['name'];
         $now = ($now ?? Carbon::now())->copy()->setTimezone($result['timeZone'] ?? 'America/New_York');
         $asOf = 'As of ' . $now->format('g:i A T') . ' on ' . $now->format('M j, Y');
-        $temp = fn (float $c) => Units::temp($c, 'f') . ' (' . Units::temp($c, 'c') . ')';
-        $snowText = fn (float $in) => Units::snow($in, 'f') . ' (' . Units::snow($in, 'c') . ')';
+        $two = self::bothUnits($result);
+        $temp = fn (float $c) => $two(fn ($u) => Units::temp($c, $u));
+        $snowText = fn (float $in) => $two(fn ($u) => Units::snow($in, $u));
+        $height = fn (float $ft) => rtrim(str_replace(' (', ', ', $two(fn ($u) => $u === 'f' ? number_format($ft) . ' ft' : number_format($ft / 3.28084) . ' m')), ')');
         $zones = $result['zones'] ?? ['here' => $result + ['label' => 'Mountain']];
         $answer = $result['answer'];
 
         $readings = [];
         foreach ($zones as $zone) {
             $readings[] = $temp($zone['now']['wetBulbC']) . ' wet-bulb at the ' . strtolower($zone['label'])
-                . (!empty($zone['elevationFt']) ? ' (' . number_format($zone['elevationFt']) . ' ft)' : '');
+                . (!empty($zone['elevationFt']) ? ' (' . $height($zone['elevationFt']) . ')' : '');
         }
         $readings = implode(' and ', $readings);
         $threshold = $temp(WeatherService::SNOWMAKING_THRESHOLD_C);
