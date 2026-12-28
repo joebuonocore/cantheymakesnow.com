@@ -32,7 +32,12 @@ class ImportTerrain extends Command
             $query->where('slug', $this->option('resort'));
         }
         $areaToResort = [];
+        // Resorts that are parts of one mapped area, by it: resort id => village (data/resort-ids.json).
+        $shared = [];
         foreach ($query->get(['id', 'ids']) as $resort) {
+            if (!empty($resort->ids['village']) && !empty($resort->ids['openskimap'])) {
+                $shared[$resort->ids['openskimap']][$resort->id] = $resort->ids['village'];
+            }
             // A resort the map has in parts gets every part's runs and lifts (openskimapAlso).
             foreach (array_filter(array_merge([$resort->ids['openskimap'] ?? null], (array) ($resort->ids['openskimapAlso'] ?? []))) as $area) {
                 $areaToResort[$area] = $resort->id;
@@ -42,6 +47,7 @@ class ImportTerrain extends Command
             $this->warn('No resorts matched to ski areas yet (run ctms:import-ski-areas).');
             return 0;
         }
+        $this->shared = $shared;
         $runs = [];
         $lifts = [];
         $liftsOnly = (bool) $this->option('lifts-only');
@@ -59,6 +65,7 @@ class ImportTerrain extends Command
                     foreach ($resortIds as $id) {
                         $runs[$id][] = $run;
                     }
+                    $this->count($f, 'runs', $resortIds);
                 }
             }, $areaToResort);
         }
@@ -72,12 +79,20 @@ class ImportTerrain extends Command
                 foreach ($resortIds as $id) {
                     $lifts[$id][] = $lift;
                 }
+                $this->count($f, 'lifts', $resortIds);
             }
         }, $areaToResort);
 
         $now = Carbon::now();
         $saved = 0;
-        foreach (array_unique(array_values($areaToResort)) as $resortId) {
+        // A part's totals are its own share's, not the whole area's.
+        foreach ($liftsOnly ? [] : $this->tallies as $resortId => $stats) {
+            $resort = Resort::find($resortId);
+            $resort->profile = ['stats' => $stats + array_filter(['runKm' => round($this->km[$resortId] ?? 0, 1)])] + (array) $resort->profile;
+            $resort->forceSave();
+        }
+        $ids = array_merge(array_values($areaToResort), ...array_map('array_keys', array_values($shared)));
+        foreach (array_unique($ids) as $resortId) {
             if ($liftsOnly) {
                 // The runs stay as they were; only resorts that already have terrain are updated.
                 $l = $lifts[$resortId] ?? [];
@@ -110,7 +125,26 @@ class ImportTerrain extends Command
         return 0;
     }
 
-    /** Each US or Canadian feature in one of our ski areas: $each(feature, [resort ids]). */
+    /** Areas several resorts share (area id => resort id => village), and what each has got so far. */
+    protected array $shared = [];
+    protected array $tallies = [];
+    protected array $km = [];
+
+    protected function count(array $feature, string $kind, array $resortIds): void
+    {
+        $parts = array_replace([], ...array_values($this->shared));
+        foreach ($resortIds as $id) {
+            if (isset($parts[$id])) {
+                $one = Terrain::tally($feature, $kind);
+                // (Lengths are added up unrounded: hundreds of short runs would drift.)
+                $this->km[$id] = ($this->km[$id] ?? 0) + ($one['runKm'] ?? 0);
+                unset($one['runKm']);
+                $this->tallies[$id] = ResortHub::mergeStats($this->tallies[$id] ?? [], $one);
+            }
+        }
+    }
+
+    /** Each feature in one of our ski areas: $each(feature, [resort ids]). */
     protected function stream(string $file, callable $each, array $areaToResort): void
     {
         $stream = fopen(ResortHub::OPENSKIMAP . $file . '.geojson', 'r', false, stream_context_create(['http' => ['user_agent' => NoaaClient::USER_AGENT, 'timeout' => 300]]));
@@ -120,15 +154,18 @@ class ImportTerrain extends Command
         $lines = 0;
         $kept = 0;
         while (($line = fgets($stream)) !== false) {
-            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ)"/', $line)) {
+            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ|AT|CH|FR|IT)"/', $line)) {
                 continue;
             }
             $lines++;
             $feature = json_decode(rtrim(trim($line), ','), true);
             $resortIds = [];
             foreach ($feature['properties']['skiAreas'] ?? [] as $area) {
-                if (isset($areaToResort[$area['properties']['id'] ?? ''])) {
-                    $resortIds[] = $areaToResort[$area['properties']['id']];
+                $id = $area['properties']['id'] ?? '';
+                if (isset($this->shared[$id])) {
+                    $resortIds[] = Terrain::nearestVillage($feature, $this->shared[$id]);
+                } elseif (isset($areaToResort[$id])) {
+                    $resortIds[] = $areaToResort[$id];
                 }
             }
             if ($resortIds) {

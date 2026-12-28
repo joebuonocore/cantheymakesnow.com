@@ -24,10 +24,13 @@ for r in $REGIONS; do
   ls -la "roads-$n.osm.pbf" | awk '{print "  roads " $5/1e9 " GB"}'
 done
 echo "$(date +%T) merging"
-osmium merge roads-*.osm.pbf -o alps-roads.osm.pbf --overwrite
+[ -f alps-roads.osm.pbf ] || osmium merge roads-*.osm.pbf -o alps-roads.osm.pbf
 rm -rf profiles && cp -R "$(brew --prefix osrm-backend)/share/osrm/profiles" profiles && chmod -R u+w profiles
-sed -i '' 's/speed_reduction           = 0.8,/speed_reduction           = 1.0,/' profiles/car.lua
-grep -q "speed_reduction           = 1.0," profiles/car.lua
+# At the posted limits (1.0, as in North America) 13 well-known drives came out 14% short on
+# average (Lyon to Val Thorens 2 h 10 for 2 h 30, Geneva to Chamonix 51 min for 1 h 10): mountain
+# roads aren't driven at the limit. 0.9 brings them close.
+sed -i '' 's/speed_reduction           = 0.8,/speed_reduction           = 0.9,/' profiles/car.lua
+grep -q "speed_reduction           = 0.9," profiles/car.lua
 rm -f alps-roads.osrm*
 echo "$(date +%T) extract"
 osrm-extract -p profiles/car.lua -t 6 alps-roads.osm.pbf

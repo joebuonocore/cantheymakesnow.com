@@ -54,9 +54,10 @@ class ImportSkiAreas extends Command
             } else {
                 $area = ResortHub::pick($resort->only(['name', 'lat', 'lon', 'summit_lat', 'summit_lon']), $areas);
             }
-            $ids = array_diff_key((array) $resort->ids, array_flip(['openskimap', 'openskimapAlso', 'skimap', 'osm']));
+            $ids = array_diff_key((array) $resort->ids, array_flip(['openskimap', 'openskimapAlso', 'skimap', 'osm', 'village']));
             $profile = (array) $resort->profile;
             $oldWebsite = $profile['website'] ?? null;
+            $oldStats = $profile['stats'] ?? null;
             unset($profile['skiArea'], $profile['stats'], $profile['website']);
             // Wikidata facts and when we last searched stay until the Wikidata step redoes them.
             if ($area) {
@@ -68,6 +69,10 @@ class ImportSkiAreas extends Command
                 $profile['stats'] = array_reduce($also, fn ($stats, $id) => ResortHub::mergeStats($stats, ResortHub::skiAreaFacts($byId[$id]['properties'])['stats']), $facts['stats']);
                 if ($also) {
                     $ids['openskimapAlso'] = $also;
+                }
+                // One of several resorts in a mapped area: its own totals come from the terrain import.
+                if (!empty($overrides[$resort->slug]['village'])) {
+                    $profile['stats'] = $oldStats;
                 }
                 [$profile['website'], $held] = ResortHub::reviewWebsite($oldWebsite, $facts['website'], $overrides[$resort->slug]['website'] ?? null);
                 if ($held) {
@@ -131,7 +136,7 @@ class ImportSkiAreas extends Command
         }
         $areas = [];
         while (($line = fgets($stream)) !== false) {
-            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ)"/', $line)) {
+            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ|AT|CH|FR|IT)"/', $line)) {
                 continue;
             }
             $feature = json_decode(rtrim(trim($line), ','), true);

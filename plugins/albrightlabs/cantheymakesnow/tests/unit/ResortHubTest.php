@@ -202,4 +202,20 @@ class ResortHubTest extends PluginTestCase
         $opened = fn ($o) => array_column(ResortHub::profileFor([], ['wikidata' => ['opened' => 1998]], null, $o)['facts'], 1, 0)['Opened'];
         $this->assertSame(['1998', '1954'], [$opened([]), $opened(ResortHub::overrides('hanawa'))]);
     }
+
+    /** Tignes and Val d'Isère are one area on the map: each gets the runs and lifts that start nearest its village. */
+    public function testResortsThatShareAMappedArea()
+    {
+        $terrain = \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::class;
+        $villages = [7 => [45.468, 6.906], 9 => [45.448, 6.980]];
+        $line = fn (array $points, array $p = [], string $type = 'LineString') => ['geometry' => ['type' => $type, 'coordinates' => $points], 'properties' => $p];
+        $palafour = $line([[6.905, 45.470, 2100], [6.899, 45.480, 2600]], ['liftType' => 'chair_lift']);
+        $olympique = $line([[6.950, 45.450, 2827], [6.976, 45.447, 1849]], ['liftType' => 'cable_car']); // mapped from the top down
+        $this->assertSame([7, 9], [$terrain::nearestVillage($palafour, $villages), $terrain::nearestVillage($olympique, $villages)]);
+        // An area's outline, and one without heights, go by what they have.
+        $this->assertSame(9, $terrain::nearestVillage($line([[[6.981, 45.449], [6.982, 45.450], [6.981, 45.449]]], [], 'Polygon'), $villages));
+        $run = $line([[6.95, 45.45, 2800], [6.95, 45.459, 2300]], ['difficulty' => 'intermediate']);
+        $stats = array_reduce([$terrain::tally($olympique, 'lifts'), $terrain::tally($run, 'runs')], [ResortHub::class, 'mergeStats'], []);
+        $this->assertSame([['cable_car' => 1], 1, ['intermediate' => 1], 1, 1.0, 9275, 6066], [$stats['lifts'], $stats['liftCount'], $stats['runs'], $stats['runCount'], $stats['runKm'], $stats['topFt'], $stats['bottomFt']]);
+    }
 }

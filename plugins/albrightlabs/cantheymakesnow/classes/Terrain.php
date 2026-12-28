@@ -75,6 +75,41 @@ class Terrain
         ], fn ($v) => $v !== null);
     }
 
+    /**
+     * Which of the resorts that share one mapped area a run or lift belongs to (Tignes and Val
+     * d'Isère): the one whose village is nearest its lowest point. $villages: resort id => [lat, lon].
+     */
+    public static function nearestVillage(array $feature, array $villages): int
+    {
+        $line = $feature['geometry']['coordinates'] ?? [];
+        while (is_array($line[0][0] ?? null)) {
+            $line = array_merge(...array_values($line)); // several lines, or an area's outline
+        }
+        usort($line, fn ($a, $b) => ($a[2] ?? 0) <=> ($b[2] ?? 0));
+        [$lon, $lat] = $line[0] ?? [0, 0];
+        uasort($villages, fn ($a, $b) => ResortHub::km($lat, $lon, $a[0], $a[1]) <=> ResortHub::km($lat, $lon, $b[0], $b[1]));
+        return array_key_first($villages);
+    }
+
+    /** One run's or lift's part of a resort's stats, in ResortHub::skiAreaFacts()'s shape, for ResortHub::mergeStats(). */
+    public static function tally(array $feature, string $kind): array
+    {
+        $p = $feature['properties'] ?? [];
+        $line = $feature['geometry']['coordinates'] ?? [];
+        $heights = is_array($line[0] ?? null) && !is_array($line[0][0] ?? null) ? array_filter(array_column($line, 2), 'is_numeric') : [];
+        $span = $heights ? ['topFt' => (int) round(max($heights) / ResortHub::M_PER_FT), 'bottomFt' => (int) round(min($heights) / ResortHub::M_PER_FT)] : [];
+        if ($kind === 'lifts') {
+            return ['lifts' => [$p['liftType'] ?? 'other' => 1], 'liftCount' => 1] + $span;
+        }
+        $km = 0.0;
+        if ($heights) {
+            for ($i = 1; $i < count($line); $i++) {
+                $km += ResortHub::km($line[$i - 1][1], $line[$i - 1][0], $line[$i][1], $line[$i][0]);
+            }
+        }
+        return ['runs' => [$p['difficulty'] ?? 'other' => 1], 'runCount' => 1, 'runKm' => $km] + $span;
+    }
+
     /** A resort's runs and lifts, or null when it has none. */
     public static function forResort(int $resortId): ?array
     {
