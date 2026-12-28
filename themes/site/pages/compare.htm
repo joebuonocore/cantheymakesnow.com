@@ -17,10 +17,14 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
             <p class="prose">Pick up to four resorts to see them side by side: whether they can make snow now, the next 48 hours, and the week ahead day by day. The page link updates as you pick, so you can share the comparison.</p>
 
             <form class="compare-picker" id="comparePicker" autocomplete="off" method="get" action="{{ 'compare'|page }}">
+                {# Every resort is listed once, in the next empty menu; site.js copies it to the others, which
+                   come with only their own pick. Without scripts, that adds one resort at a time. #}
+                {% set full = min(picked|length, 3) %}
                 {% for i in 0..3 %}
                     <label>Resort {{ i + 1 }}
-                        <select name="r[]" class="form-select">
+                        <select name="r[]" class="form-select"{{ i == full ? ' data-compare-list' }}>
                             <option value="">Choose a resort</option>
+                            {% if i != full %}{% if picked[i] is defined %}<option value="{{ picked[i].slug }}" selected>{{ picked[i].name }}</option>{% endif %}{% else %}
                             {% for group in groups %}
                                 {# The country switch hides the other country's groups, but never the one already picked. #}
                                 <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }}{% if picked[i] is defined and picked[i].slug in group.resorts|map(r => r.slug) %} data-cc-keep{% endif %}>
@@ -28,7 +32,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                                         <option value="{{ r.slug }}"{{ picked[i] is defined and picked[i].slug == r.slug ? ' selected' }}>{{ r.name }}</option>
                                     {% endfor %}
                                 </optgroup>
-                            {% endfor %}
+                            {% endfor %}{% endif %}
                         </select>
                     </label>
                 {% endfor %}

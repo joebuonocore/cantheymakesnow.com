@@ -4810,6 +4810,22 @@
         if (count >= 2) {
             track('compare_resorts', { resort_count: count });
         }
+        // The page lists every resort once: the other menus get a copy, each keeping its own pick
+        // (and that pick's group showing, whatever country is chosen).
+        var list = form.querySelector('select[data-compare-list]');
+        form.querySelectorAll('select').forEach(function (select) {
+            if (!list || select === list) {
+                return;
+            }
+            var pick = select.value;
+            var copy = document.createDocumentFragment();
+            Array.prototype.forEach.call(list.children, function (child) { copy.appendChild(child.cloneNode(true)); });
+            copy.querySelectorAll('optgroup').forEach(function (group) {
+                group.toggleAttribute('data-cc-keep', Array.prototype.some.call(group.children, function (o) { return o.value === pick; }));
+            });
+            select.replaceChildren(copy);
+            select.value = pick;
+        });
         form.addEventListener('change', function () {
             var slugs = [];
             form.querySelectorAll('select').forEach(function (select) {
