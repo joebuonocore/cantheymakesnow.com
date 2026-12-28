@@ -17,10 +17,11 @@ class RegionsTest extends TestCase
 {
     public function testEveryStateIsInExactlyOneRegion()
     {
-        // Canada and Japan hold smaller regions; those, and the rest, share no state.
+        // Canada, Japan, France and Italy hold smaller regions; those, and the rest, share no state. (The
+        // Alps are across four countries.)
         $parents = array_unique(array_filter(array_column(Resort::REGIONS, 'parent')));
-        $this->assertEqualsCanonicalizing(['canada', 'japan'], $parents);
-        $bottom = array_diff_key(Resort::REGIONS, array_flip($parents));
+        $this->assertEqualsCanonicalizing(['canada', 'japan', 'france', 'italy'], $parents);
+        $bottom = array_diff_key(Resort::REGIONS, array_flip($parents), ['alps' => 1]);
         $counts = array_count_values(array_merge(...array_column($bottom, 'codes')));
         foreach (array_keys(Resort::SUBDIVISION_NAMES) as $code) {
             // Hokkaido is a region by itself, right under Japan.
@@ -127,5 +128,40 @@ class RegionsTest extends TestCase
         $resorts = array_column(array_merge(...array_map(fn ($f) => json_decode(file_get_contents($f), true), glob(__DIR__ . '/../../updates/seeds/resorts*.json'))), 'slug');
         $this->assertSame([], array_values(array_intersect($slugs, $states)));
         $this->assertSame([], array_values(array_intersect($slugs, $resorts)));
+    }
+
+    public function testEurope()
+    {
+        // Every code in one country, in that country's page, and (France, Italy) in one part of it.
+        foreach (['AT' => 'austria', 'CH' => 'switzerland', 'FR' => 'france', 'IT' => 'italy'] as $cc => $slug) {
+            $codes = array_keys(Resort::COUNTRY_SUBDIVISIONS[$cc]);
+            $this->assertEqualsCanonicalizing($codes, Resort::REGIONS[$slug]['codes'], $slug);
+            $this->assertSame([], array_filter($codes, fn ($c) => Resort::countryOf($c) !== $cc || !str_starts_with($c, "{$cc}-")));
+            $parts = array_filter(Resort::REGIONS, fn ($r) => ($r['parent'] ?? null) === $slug);
+            if ($parts) {
+                $this->assertEqualsCanonicalizing($codes, array_merge(...array_values(array_column($parts, 'codes'))), "{$slug}'s parts");
+            }
+        }
+        $this->assertSame([], array_diff(Resort::REGIONS['alps']['codes'], Resort::countryCodes('EU')));
+        $this->assertSame(['Tyrol', 'Graubünden', 'Haute-Savoie', 'South Tyrol'], array_map([Resort::class, 'stateLabel'], ['AT-7', 'CH-GR', 'FR-74', 'IT-BZ']));
+        $this->assertSame(['graubunden', 'st-gallen', 'jura', 'canton-of-jura', 'haute-savoie'], array_map([Resort::class, 'stateSlug'], ['CH-GR', 'CH-SG', 'FR-39', 'CH-JU', 'FR-74']));
+        // Italian provinces belong to their region; Bolzano and Trento stay.
+        $this->assertSame(['IT-34', 'IT-21', 'IT-BZ', 'AT-7', 'FR-73'], array_map([Resort::class, 'codeFromIso'], ['IT-BL', 'IT-TO', 'IT-BZ', 'AT-7', 'FR-73']));
+        $this->assertSame(['alps', 'france', 'french-alps'], Resort::regionsOf('FR-74'));
+        $this->assertSame(['france', 'pyrenees'], Resort::regionsOf('FR-65'));
+        // The switch's default stays North America.
+        $this->assertSame([], array_intersect(Resort::countryCodes(null), Resort::countryCodes('EU')));
+    }
+
+    public function testEuropesHolidaysMoneyAndWeather()
+    {
+        $on = fn (string $day, string $code) => \AlbrightLabs\CanTheyMakeSnow\Classes\Holidays::on($day, $code);
+        $this->assertSame(['Christmas and New Year', 'Christmas and New Year', null, 'Christmas and New Year', null], [$on('2026-12-28', 'CH-VS'), $on('2027-01-05', 'AT-7'), $on('2027-01-05', 'CH-VS'), $on('2026-12-21', 'FR-73'), $on('2026-12-21', 'IT-BZ')]);
+        $this->assertSame(['February school holidays', null, 'February school holidays', null], [$on('2027-02-03', 'AT-5'), $on('2027-02-03', 'FR-74'), $on('2027-03-05', 'FR-05'), $on('2027-03-05', 'IT-23')]);
+        $this->assertSame(['Easter weekend', 'the December 8 holiday', null], [$on('2027-03-29', 'IT-25'), $on('2027-12-08', 'AT-8'), $on('2027-12-08', 'CH-BE')]);
+        $this->assertSame(['€412', 'CHF 389'], [\AlbrightLabs\CanTheyMakeSnow\Classes\Units::money(412, 'EUR'), \AlbrightLabs\CanTheyMakeSnow\Classes\Units::money(389, 'CHF')]);
+        // Zermatt, Chamonix, Corsica's Asco and Etna are Open-Meteo's; Vermont isn't.
+        $box = fn (float $lat, float $lon) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport::inOpenMeteoBox($lat, $lon);
+        $this->assertSame([true, true, true, true, false], [$box(46.02, 7.75), $box(45.92, 6.87), $box(42.4, 8.92), $box(37.75, 15.0), $box(44.3, -72.7)]);
     }
 }

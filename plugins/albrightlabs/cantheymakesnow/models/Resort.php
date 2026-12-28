@@ -3,6 +3,7 @@
 use Model;
 use Carbon\Carbon;
 use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
+use AlbrightLabs\CanTheyMakeSnow\Classes\Europe;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts;
 
@@ -19,7 +20,7 @@ class Resort extends Model
     public $rules = [
         'name' => 'required',
         'slug' => 'required|alpha_dash|unique:albrightlabs_cantheymakesnow_resorts',
-        'state' => 'required|size:2',  // a US state, Canadian province or Japanese prefecture code (SUBDIVISION_NAMES)
+        'state' => 'required|max:8',  // a state, province, prefecture, canton or region code (SUBDIVISION_NAMES)
         'lat' => 'required|numeric|between:-90,90',
         'lon' => 'required|numeric|between:-180,180',
         'summit_lat' => 'nullable|numeric|between:-90,90|required_with:summit_lon',
@@ -153,7 +154,7 @@ class Resort extends Model
      */
     public static function stateSlug(string $code): string
     {
-        return \Illuminate\Support\Str::slug(self::SUBDIVISION_NAMES[$code] ?? $code); // plain letters: Manawatū is "manawatu"
+        return Europe::SLUGS[$code] ?? \Illuminate\Support\Str::slug(self::SUBDIVISION_NAMES[$code] ?? $code); // plain letters: Manawatū is "manawatu"
     }
 
     public static function stateCodeForSlug(string $slug): ?string
@@ -199,7 +200,7 @@ class Resort extends Model
         'western-japan' => ['name' => 'Western Japan', 'where' => 'western Japan', 'parent' => 'japan', 'codes' => ['SH', 'HY', 'OY', 'HS', 'SM', 'TT', 'EH', 'OI']],
         'australia' => ['name' => 'Australia', 'label' => 'Australian', 'where' => 'Australia', 'codes' => ['NW', 'VC', 'TS']],
         'new-zealand' => ['name' => 'New Zealand', 'where' => 'New Zealand', 'codes' => ['CB', 'OT', 'MW', 'ML', 'WK', 'TK', 'TM']],
-    ];
+    ] + Europe::REGIONS;
 
     /** A region by its slug, with 'slug' added; null if there's none. */
     public static function regionForSlug(string $slug): ?array
@@ -265,7 +266,7 @@ class Resort extends Model
         foreach (self::REGIONS as $slug => $region) {
             if (array_intersect($region['codes'], $states)) {
                 $country = self::countryOf($region['codes'][0]);
-                $regions[] = ['slug' => $slug, 'name' => $region['name'], 'url' => self::regionUrl($slug), 'cc' => strtolower($country),
+                $regions[] = ['slug' => $slug, 'name' => $region['name'], 'url' => self::regionUrl($slug), 'cc' => $region['cc'] ?? strtolower($country),
                     'nav' => !in_array($country, ['US', 'CA'], true) && empty($region['parent'])];
             }
         }
@@ -423,6 +424,7 @@ class Resort extends Model
     const COUNTRY_SUBDIVISIONS = [
         'US' => self::STATE_NAMES, 'CA' => self::PROVINCE_NAMES, 'JP' => self::PREFECTURE_NAMES,
         'AU' => self::AU_STATE_NAMES, 'NZ' => self::NZ_REGION_NAMES,
+        'AT' => Europe::AUSTRIA, 'CH' => Europe::SWITZERLAND, 'FR' => Europe::FRANCE, 'IT' => Europe::ITALY,
     ];
 
     /**
@@ -430,17 +432,17 @@ class Resort extends Model
      * names work the same for all (/resorts/vermont, /resorts/quebec, /resorts/hokkaido).
      * No code is in two lists (a unit test guards this).
      */
-    const SUBDIVISION_NAMES = self::STATE_NAMES + self::PROVINCE_NAMES + self::PREFECTURE_NAMES + self::AU_STATE_NAMES + self::NZ_REGION_NAMES;
+    const SUBDIVISION_NAMES = self::STATE_NAMES + self::PROVINCE_NAMES + self::PREFECTURE_NAMES + self::AU_STATE_NAMES + self::NZ_REGION_NAMES + Europe::ALL;
 
-    /** The countries in the order they're listed: the US, Canada, Japan, Australia, New Zealand. */
-    const COUNTRY_ORDER = ['US' => 0, 'CA' => 1, 'JP' => 2, 'AU' => 3, 'NZ' => 4];
+    /** The countries in the order they're listed: the US, Canada, Japan, Australia, New Zealand, then Europe's. */
+    const COUNTRY_ORDER = ['US' => 0, 'CA' => 1, 'JP' => 2, 'AU' => 3, 'NZ' => 4, 'AT' => 5, 'CH' => 6, 'FR' => 7, 'IT' => 8];
 
     /** The southern hemisphere's countries: their winter is June to October (Hemisphere). */
     const SOUTHERN = ['AU', 'NZ'];
 
     /**
-     * The codes of a country ('US', 'CA', 'JP', 'AU' or 'NZ'; 'ANZ' for Australia and New
-     * Zealand together), for the country switch's per-country lists; 'ALL' for every code.
+     * The codes of a country ('US', 'JP', 'FR'...; 'ANZ' for Australia and New Zealand
+     * together, 'EU' for Austria, Switzerland, France and Italy), for the country switch's per-country lists; 'ALL' for every code.
      * Anything else (no country chosen): North America, the switch's default, so the other
      * countries only show when they're chosen.
      */
@@ -450,6 +452,7 @@ class Resort extends Model
         return match (true) {
             isset(self::COUNTRY_SUBDIVISIONS[$country]) => array_keys(self::COUNTRY_SUBDIVISIONS[$country]),
             $country === 'ANZ' => array_keys(self::AU_STATE_NAMES + self::NZ_REGION_NAMES),
+            $country === 'EU' => array_keys(Europe::ALL),
             $country === 'ALL' => array_keys(self::SUBDIVISION_NAMES),
             default => array_keys(self::STATE_NAMES + self::PROVINCE_NAMES),
         };
@@ -471,7 +474,7 @@ class Resort extends Model
     public static function codeFromIso(string $iso): string
     {
         $iso = strtoupper(trim($iso));
-        return self::ISO_CODES[$iso] ?? (preg_match('/^(US|CA)-(\w+)$/', $iso, $m) ? $m[2] : $iso);
+        return self::ISO_CODES[$iso] ?? (preg_match('/^(US|CA)-(\w+)$/', $iso, $m) ? $m[2] : Europe::code($iso));
     }
 
     /** The country of a state, province, prefecture or region code ('US' when unknown). */
@@ -489,11 +492,11 @@ class Resort extends Model
 
     /**
      * What's shown beside a resort's name: the code for the US and Canada ("VT", "BC"), the
-     * usual short form in Australia ("NSW"), the name in Japan and New Zealand ("Hokkaido").
+     * usual short form in Australia ("NSW"), the name everywhere else ("Hokkaido", "Tyrol").
      */
     public static function stateLabel(?string $code): string
     {
-        return self::AU_STATE_LABELS[$code] ?? self::PREFECTURE_NAMES[$code] ?? self::NZ_REGION_NAMES[$code] ?? (string) $code;
+        return self::AU_STATE_LABELS[$code] ?? self::PREFECTURE_NAMES[$code] ?? self::NZ_REGION_NAMES[$code] ?? Europe::ALL[$code ?? ''] ?? (string) $code;
     }
 
     /** For sorting groups by country (the US, Canada, Japan), then by name. */

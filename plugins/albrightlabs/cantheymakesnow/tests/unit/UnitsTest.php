@@ -13,7 +13,7 @@ class UnitsTest extends TestCase
         $this->assertSame(['124 mi', '200 km'], [Units::distance(124, 'f'), Units::distance(124, 'c')]);
         $this->assertSame(['600 acres', '243 ha'], [Units::area(600, 'f'), Units::area(600, 'c')]);
         $this->assertSame(['600 of 1,509 acres', '243 of 611 ha'], [Units::area(600, 'f', 1509), Units::area(600, 'c', 1509)]);
-        $this->assertSame(['$1,529', '¥77,800', 'A$1,169', 'NZ$1,579', 'C$489', 'EUR 90'], [Units::money(1529), Units::money(77800, 'JPY'), Units::money(1169, 'AUD'), Units::money(1579, 'NZD'), Units::money(489, 'CAD'), Units::money(90, 'EUR')]);
+        $this->assertSame(['$1,529', '¥77,800', 'A$1,169', 'NZ$1,579', 'C$489', 'GBP 90'], [Units::money(1529), Units::money(77800, 'JPY'), Units::money(1169, 'AUD'), Units::money(1579, 'NZD'), Units::money(489, 'CAD'), Units::money(90, 'GBP')]);
         // Small hills keep a tenth of a hectare, and whole numbers stay whole.
         $this->assertSame(['5 acres', '2 ha', '20 acres', '8.1 ha', '1 acre'], [Units::area(5, 'f'), Units::area(5, 'c'), Units::area(20, 'f'), Units::area(20, 'c'), Units::area(1, 'f')]);
     }

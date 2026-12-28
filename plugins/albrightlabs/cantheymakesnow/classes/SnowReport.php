@@ -67,8 +67,11 @@ class SnowReport
     const AUSTRALIA_BOX = ['south' => -44.0, 'north' => -10.0, 'west' => 112.0, 'east' => 154.0];
     const NEW_ZEALAND_BOX = ['south' => -47.5, 'north' => -34.0, 'west' => 166.0, 'east' => 179.0];
 
+    /** Austria, Switzerland, France (with Corsica) and Italy, and what lies between. */
+    const EUROPE_BOX = ['south' => 36.4, 'north' => 51.3, 'west' => -5.3, 'east' => 18.7];
+
     /** Countries Open-Meteo forecasts (NOAA covers the US): geocoded places there go to it. */
-    const OPEN_METEO_COUNTRIES = ['CA', 'JP', 'AU', 'NZ'];
+    const OPEN_METEO_COUNTRIES = ['CA', 'JP', 'AU', 'NZ', 'AT', 'CH', 'FR', 'IT'];
 
     public static function inJapanBox(float $lat, float $lon): bool
     {
@@ -76,10 +79,10 @@ class SnowReport
         return $lat >= $b['south'] && $lat <= $b['north'] && $lon >= $b['west'] && $lon <= $b['east'];
     }
 
-    /** Japan, Australia or New Zealand: never NOAA's, so a point there goes straight to Open-Meteo. */
+    /** Japan, Australia, New Zealand or Europe: never NOAA's, so a point there goes straight to Open-Meteo. */
     public static function inOpenMeteoBox(float $lat, float $lon): bool
     {
-        foreach ([self::JAPAN_BOX, self::AUSTRALIA_BOX, self::NEW_ZEALAND_BOX] as $b) {
+        foreach ([self::JAPAN_BOX, self::AUSTRALIA_BOX, self::NEW_ZEALAND_BOX, self::EUROPE_BOX] as $b) {
             if ($lat >= $b['south'] && $lat <= $b['north'] && $lon >= $b['west'] && $lon <= $b['east']) {
                 return true;
             }
@@ -334,7 +337,8 @@ class SnowReport
         }
         $one = fn (array $words) => implode('|', array_map(fn ($n) => preg_quote($n, '/'), $words));
         $labels = array_unique(array_map($plain, array_merge(array_values(Resort::SUBDIVISION_NAMES), array_values(Resort::AU_STATE_LABELS))));
-        $countries = ['us' => 'US', 'usa' => 'US', 'united states' => 'US', 'ca' => 'CA', 'canada' => 'CA', 'jp' => 'JP', 'japan' => 'JP', 'au' => 'AU', 'australia' => 'AU', 'nz' => 'NZ', 'new zealand' => 'NZ'];
+        $countries = ['us' => 'US', 'usa' => 'US', 'united states' => 'US', 'ca' => 'CA', 'canada' => 'CA', 'jp' => 'JP', 'japan' => 'JP', 'au' => 'AU', 'australia' => 'AU', 'nz' => 'NZ', 'new zealand' => 'NZ',
+            'at' => 'AT', 'austria' => 'AT', 'ch' => 'CH', 'switzerland' => 'CH', 'fr' => 'FR', 'france' => 'FR', 'it' => 'IT', 'italy' => 'IT'];
         // The ways to read it: a name; a name and its state (and country); a name and its country.
         $place = '/^(.+?)(?:\s*,\s*|\s+)([a-z]{2}|' . $one($labels) . ')\.?';
         // Both readings of "X, CA": the state last ("Northstar California, CA"), or a country after it ("Whistler, BC, CA").

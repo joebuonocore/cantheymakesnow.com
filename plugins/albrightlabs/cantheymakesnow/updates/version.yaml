@@ -119,3 +119,6 @@ v1.25.5:
 v1.25.6:
     - "Lift feeds of RED Mountain and Sasquatch dropped: they read as closed on open days"
     - drop_dead_lift_feeds.php
+v1.26.0:
+    - "Austria, Switzerland, France and Italy: room for their region codes"
+    - widen_state_codes.php

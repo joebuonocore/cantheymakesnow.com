@@ -32,6 +32,18 @@ class Holidays
     ];
     /** New Zealand's Matariki public holiday (a Friday; Te Kāhui o Matariki Public Holiday Act 2022). */
     const MATARIKI = ['2027-06-25', '2028-07-14', '2029-07-06', '2030-06-21', '2031-07-11'];
+    /**
+     * Europe's February school holidays, the busiest weeks in the Alps, first day to last across a
+     * country's zones: Austria's states in turn (oesterreich.gv.at), France's three zones (arrêté of
+     * October 2025), the Swiss cantons (TCS's list), and in Italy Carnival and the visitors from the
+     * others and from Britain (half-term, Feb 13 to 21, 2027). Add each winter's when they're out.
+     */
+    const EUROPE_FEBRUARY = [
+        'AT' => [['2027-01-30', '2027-02-21']], 'CH' => [['2027-02-06', '2027-02-28']],
+        'FR' => [['2027-02-06', '2027-03-07']], 'IT' => [['2027-02-06', '2027-02-21']],
+    ];
+    /** Easter Sundays. */
+    const EASTER = ['2027-03-28', '2028-04-16', '2029-04-01', '2030-04-21', '2031-04-13'];
     /** Provinces with a holiday on the third Monday of February. */
     const FEBRUARY_PROVINCES = ['AB', 'BC', 'MB', 'NB', 'NS', 'ON', 'PE', 'SK'];
     /** States whose schools take the week of Presidents' Day off. */
@@ -49,6 +61,9 @@ class Holidays
         }
         if ($country === 'AU' || $country === 'NZ') {
             return self::southern($d, $within, $country, $region);
+        }
+        if (in_array($country, Europe::COUNTRIES, true)) {
+            return self::europe($d, $within, $country);
         }
 
         if (($d->month === 12 && $d->day >= 24) || ($d->month === 1 && $d->day === 1)) {
@@ -149,6 +164,34 @@ class Holidays
         foreach (self::SOUTHERN_SCHOOL_HOLIDAYS[$country === 'NZ' ? 'NZ' : (string) $region] ?? [] as [$from, $to]) {
             if ($within(Carbon::parse($from), Carbon::parse($to))) {
                 return 'school holidays';
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Austria, Switzerland, France and Italy: Christmas to New Year (to Epiphany in Austria and
+     * Italy, and from France's school break), the February school holidays, Easter weekend, and
+     * the December 8 holiday that starts the season in Austria and Italy.
+     */
+    protected static function europe(Carbon $d, callable $within, string $country): ?string
+    {
+        $epiphany = in_array($country, ['AT', 'IT'], true);
+        if (($d->month === 12 && $d->day >= ($country === 'FR' ? 20 : 24)) || ($d->month === 1 && $d->day <= ($epiphany ? 6 : 3))) {
+            return 'Christmas and New Year';
+        }
+        if ($epiphany && $d->month === 12 && $d->day === 8) {
+            return 'the December 8 holiday';
+        }
+        foreach (self::EUROPE_FEBRUARY[$country] as [$from, $to]) {
+            if ($within(Carbon::parse($from), Carbon::parse($to))) {
+                return 'February school holidays';
+            }
+        }
+        foreach (self::EASTER as $day) {
+            $sunday = Carbon::parse($day);
+            if ($within($sunday->copy()->subDays(2), $sunday->copy()->addDay())) {
+                return 'Easter weekend';
             }
         }
         return null;

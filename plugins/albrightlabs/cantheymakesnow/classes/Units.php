@@ -71,10 +71,10 @@ class Units
         return preg_replace('/\.0\b/', '', $text($acres) . ($of === null ? '' : ' of ' . $text($of))) . $unit;
     }
 
-    /** A price in its own currency: "$1,529", "¥77,800", "A$1,169", "NZ$1,579", "C$489". */
+    /** A price in its own currency: "$1,529", "¥77,800", "A$1,169", "NZ$1,579", "C$489", "€412", "CHF 389". */
     public static function money(float $amount, ?string $currency = 'USD'): string
     {
-        $signs = ['USD' => '$', 'JPY' => '¥', 'AUD' => 'A$', 'NZD' => 'NZ$', 'CAD' => 'C$'];
+        $signs = ['USD' => '$', 'JPY' => '¥', 'AUD' => 'A$', 'NZD' => 'NZ$', 'CAD' => 'C$', 'EUR' => '€', 'CHF' => 'CHF '];
         $currency = $currency ?: 'USD';
         return ($signs[$currency] ?? $currency . ' ') . number_format($amount);
     }
