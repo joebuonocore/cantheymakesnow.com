@@ -26,7 +26,7 @@ class SeasonStatus
     const MIN_FEED_DAYS = 2;
     /** Days of history without a lift turning before a feed alone can say "not open yet". */
     const SURE_FEED_DAYS = 7;
-    /** "Not open yet, no date given" is believed for this long; the resort-facts run puts these first. */
+    /** "Not open yet, no date given" is believed for this long, then the hill is marked "check first"; the resort-facts run puts these first. */
     const WAITING_DAYS = 10;
 
     protected static ?array $data = null;
@@ -117,7 +117,7 @@ class SeasonStatus
     /**
      * The season on a day: ['state' => 'open' | 'not-yet' | 'closed', 'opens' => Y-m-d or null,
      * 'basis' => 'feed' | 'planned', 'source' => URL or null, 'text' => what to say when it isn't
-     * open], or null when we can't tell. $season: ['planned' => planned(), 'feed' => feedFacts(),
+     * open], or null when we can't tell. 'check' says why an 'open' isn't sure (an old notice that it hadn't opened). $season: ['planned' => planned(), 'feed' => feedFacts(),
      * 'south' => in the southern hemisphere (basis 'typical' then covers November to May), 'now' =>
      * today there, Y-m-d (the day itself when left out)].
      */
@@ -188,6 +188,11 @@ class SeasonStatus
         $waiting = $planned['waiting'] ?? null;
         if ($waiting && !($opens && $opens > $waiting) && $day >= $waiting && ($season['now'] ?? $day) <= Carbon::parse($waiting)->addDays(self::WAITING_DAYS)->toDateString()) {
             return ['state' => 'not-yet', 'opens' => null, 'basis' => 'planned', 'source' => $source, 'text' => 'Not open yet: no opening day given as of ' . Carbon::parse($waiting)->format('M j')];
+        }
+        // An older notice: it may have opened since, or not. Rated, but marked "check first" (DayVerdict::unsure).
+        if ($waiting && !($opens && $opens > $waiting) && $day >= $waiting && !($closes && $day > $closes)) {
+            $asOf = Carbon::parse($waiting)->format('M j');
+            return ['check' => "May not be open: no opening day given as of {$asOf}", 'text' => "We can't confirm it's open: no opening day given as of {$asOf}. Check with the resort first."] + $result('open', 'planned');
         }
         if ($opens || $closes) {
             if ($opens && $day < $opens) {

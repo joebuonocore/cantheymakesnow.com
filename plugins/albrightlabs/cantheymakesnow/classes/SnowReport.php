@@ -26,11 +26,11 @@ class SnowReport
 
     const ERRORS = [
         'resort_not_found' => "We don't know that resort. Try searching for it by name.",
-        'bad_coords' => "Those coordinates don't look right. Try entering a city and state instead.",
+        'bad_coords' => "Those coordinates don't look right. Try typing a town instead.",
         'not_configured' => 'Location lookup is not configured. Please try again later.',
         'geocode_unreachable' => 'The Google Maps API is unreachable right now. Please try again later.',
         'geocode_unavailable' => 'Location lookup is temporarily unavailable. Please try again later.',
-        'not_found' => "We couldn't find that location. Try a different city and state.",
+        'not_found' => "We couldn't find that location. Try another town, or add its state or country.",
         'over_limit' => 'Too many lookups right now. Please try again in a moment.',
         'rate_limited' => "You're checking a lot of places quickly. Please try again later.",
         'outside_us' => "We forecast the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia and New Zealand so far, so we can't check that location yet.",
@@ -186,6 +186,7 @@ class SnowReport
                 'state' => $resort->state,
                 'country' => $resort->country,
                 'stateName' => $resort->state_name,
+                'stateWhere' => Resort::whereName($resort->state),
                 'stateUrl' => $resort->state_url,
                 // The region pages above the state (Japan, then Tohoku), for the breadcrumb.
                 'regions' => Resort::regionSteps(Resort::regionsOf($resort->state)),
@@ -249,9 +250,10 @@ class SnowReport
             $here = Carbon::now($resort->time_zone ?: $result['timeZone']);
             $season = ['planned' => SeasonStatus::planned($resort->slug), 'feed' => SeasonStatus::feedFacts($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')), 'south' => Hemisphere::southern($resort->state)];
             $seasonNow = SeasonStatus::on($season + ['now' => $here->toDateString()], $here->copy()->startOfDay());
-            $state = $seasonNow['state'] ?? 'open';
+            // (No word that it has opened: its hours read "Once it opens", not "today".)
+            $state = !empty($seasonNow['check']) ? 'not-yet' : ($seasonNow['state'] ?? 'open');
             $hours = LiftHours::forSlug($resort->slug);
-            $result['resort']['liftHours'] = LiftHours::summary($hours, $here, $state, $resort->state, SeasonStatus::recorded($resort->slug)['opens'] ?? null);
+            $result['resort']['liftHours'] = LiftHours::summary($hours, $here, $state, $resort->state, SeasonStatus::recorded($resort->slug)['opens'] ?? null, SeasonStatus::recorded($resort->slug)['closes'] ?? null);
             // Its lift feed shows it running after all.
             $feed = $result['resort']['status'] ?? null;
             if ($feed && empty($feed['stale']) && !empty($feed['today']) && ($feed['liftsOpen'] ?? 0) > 0 && preg_match('/^(Closed|May open)/', (string) ($result['resort']['liftHours']['now'] ?? ''))) {
@@ -295,8 +297,8 @@ class SnowReport
                 'trails' => LiftAlerts::trailsLately($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')),
             ]);
             // The backup has no gusts, chance of rain or snow amounts: too little to call a day good. Closed is still closed.
-            if ($result['backup'] && !DayVerdict::seasonClosed(DayVerdict::stored($result['resort']['verdict']))) {
-                $result['resort']['verdict'] = null;
+            if ($result['backup']) {
+                $result['resort']['verdict'] = DayVerdict::closedDaysOnly($result['resort']['verdict']);
             }
         }
         unset($result['series'], $result['seriesLong'], $result['snowHourlyIn'], $result['hourlyMore']);
@@ -593,7 +595,8 @@ class SnowReport
         $updated = isset($gridProps['updateTime']) ? Carbon::parse($gridProps['updateTime']) : null;
 
         return [
-            'place' => $city && $state ? "{$city}, {$state}" : sprintf('%.2f, %.2f', $lat, $lon),
+            // A shared or clicked point where no town is named: the resort it's near, or where it is.
+            'place' => $city && $state ? "{$city}, {$state}" : self::spot($lat, $lon),
             'city' => $city,
             'state' => $state,
             'timeZone' => $timeZone,
@@ -740,7 +743,9 @@ class SnowReport
             return "{$result['place']}: {$amount} of new snow in {$src}'s forecast for the next 72 hours." . ($snow['when'] ? " Heaviest: {$snow['when']}." : '');
         }
         if ($snow['answer'] === 'maybe') {
-            return "{$result['place']}: no measurable snow in the next 3 days, but snow is possible {$snow['day']} in {$src}'s 7-day forecast.";
+            return !empty($result['backup'])
+                ? "{$result['place']}: snow is possible {$snow['day']} in {$src}'s forecast, which gives no amounts."
+                : "{$result['place']}: no measurable snow in the next 3 days, but snow is possible {$snow['day']} in {$src}'s 7-day forecast.";
         }
         return "{$result['place']}: no snow in {$src}'s 7-day forecast.";
     }
@@ -954,11 +959,24 @@ class SnowReport
      * Returns ['lat' => float, 'lon' => float] or ['error' => code].
      */
     /** "Banff, AB" from a Google geocoding result (locality and province or state), or null. */
+    /** "a spot near Ischgl" (within 25 miles of a resort), or "the spot at 48.14, 11.58". */
+    protected static function spot(float $lat, float $lon): string
+    {
+        $near = Resort::isEnabled()->whereBetween('lat', [$lat - 0.4, $lat + 0.4])->whereBetween('lon', [$lon - 0.7, $lon + 0.7])->get(['name', 'lat', 'lon'])
+            ->sortBy(fn ($r) => AreaAlerts::distanceMi($lat, $lon, (float) $r->lat, (float) $r->lon))->first();
+        return $near && AreaAlerts::distanceMi($lat, $lon, (float) $near->lat, (float) $near->lon) <= 25
+            ? "a spot near {$near->name}" : 'the spot at ' . sprintf('%.2f, %.2f', $lat, $lon);
+    }
+
     protected function placeLabel(array $result): ?string
     {
-        $city = $region = null;
+        $city = $region = $country = $nation = null;
         foreach ($result['address_components'] ?? [] as $component) {
             $types = $component['types'] ?? [];
+            if (in_array('country', $types, true)) {
+                $country = $component['short_name'] ?? null;
+                $nation = $component['long_name'] ?? null;
+            }
             if (!$city && (in_array('locality', $types, true) || in_array('postal_town', $types, true))) {
                 $city = $component['long_name'] ?? null;
             }
@@ -966,6 +984,8 @@ class SnowReport
                 $region = $component['short_name'] ?? null;
             }
         }
+        // Europe's towns by country, as travellers know them: "Munich, Germany", not "Munich, BY".
+        $region = in_array($country, ['AT', 'CH', 'FR', 'IT', 'DE', 'LI'], true) ? $nation ?? $region : $region;
         return $city && $region ? "{$city}, {$region}" : null;
     }
 

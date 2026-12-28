@@ -69,12 +69,21 @@ class SnowmakingFacts
             // Shown after "Water source:", so it starts with a capital.
             'water' => isset($f['water']) && $f['water'] !== '' ? ucfirst(rtrim($f['water'], '.')) : null,
             'note' => isset($f['note']) && $f['note'] !== '' ? ucfirst(rtrim($f['note'], '.')) : null,
-            'asOf' => $f['asOf'] ?? null,
+            'asOf' => self::asOf($f['asOf'] ?? null),
             'sources' => $sources,
             // For the page: each website once, by its first link.
             'sites' => array_values(array_column(array_reverse($sources), null, 'host')),
             'checked' => self::all()['checked'],
         ];
+    }
+
+    /** "2026-12" as people say it: "December 2026". A season ("2024-25"), a year or words stay as they are. */
+    protected static function asOf(?string $date): ?string
+    {
+        if (!preg_match('/^(\d{4})-(0[1-9]|1[0-2])$/', (string) $date, $m) || (int) $m[2] === ((int) $m[1] + 1) % 100) {
+            return $date;
+        }
+        return \Carbon\Carbon::createFromFormat('!Y-m', $date)->format('F Y');
     }
 
     /** Whether a resort has no snowmaking at all: natural snow only, so never "yes", whatever the weather. */
@@ -128,6 +137,10 @@ class SnowmakingFacts
             $f['guns'] ? number_format($f['guns']) . ' snow guns' : null,
         ]);
         $text = "Yes. {$name} " . ($parts ? 'has ' . ResortHub::listWords(array_values($parts)) : 'makes snow');
+        // A figure for a whole linked area says so.
+        if ($parts && preg_match('/^(?:For|Figure for|The figure is for|The \d+% is for) (.+)$/s', (string) $f['note'], $m)) {
+            $text .= '. The figure is for ' . $m[1];
+        }
         $text .= '.' . ($f['water'] ? " Water source: {$f['water']}." : '');
         if ($f['asOf']) {
             $text .= " (Published figures as of {$f['asOf']}.)";

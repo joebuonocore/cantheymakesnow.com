@@ -298,11 +298,12 @@ class SiteTest extends PluginTestCase
             parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $q);
             [$lat, $lon, $country] = $at[$q['address'] ?? ''] ?? [0, 0, 'XX'];
             return Http::response(['status' => 'OK', 'results' => [['geometry' => ['location' => ['lat' => $lat, 'lng' => $lon]],
-                'address_components' => [['types' => ['locality'], 'long_name' => $q['address'] ?? ''], ['types' => ['country'], 'short_name' => $country]]]]]);
+                'address_components' => [['types' => ['locality'], 'long_name' => $q['address'] ?? ''], ['types' => ['administrative_area_level_1'], 'short_name' => ['Munich' => 'BY'][$q['address'] ?? ''] ?? ($q['address'] ?? ''), 'long_name' => ['Munich' => 'Bavaria', 'Innsbruck' => 'Tyrol'][$q['address'] ?? ''] ?? ($q['address'] ?? '')], ['types' => ['country'], 'short_name' => $country, 'long_name' => ['DE' => 'Germany', 'LI' => 'Liechtenstein', 'AT' => 'Austria'][$country] ?? $country]]]]]);
         });
         $found = array_map(fn ($place) => \AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver::resolve($place, null, null), array_combine(array_keys($at), array_keys($at)));
         $this->assertSame([48.14, 11.58], [$found['Munich']['lat'], $found['Munich']['lon']]);
         $this->assertSame([47.14, 47.27], [$found['Vaduz']['lat'], $found['Innsbruck']['lat']]);
+        $this->assertSame(['Munich, Germany', 'Vaduz, Liechtenstein', 'Innsbruck, Austria'], array_column([$found['Munich'], $found['Vaduz'], $found['Innsbruck']], 'label'));
         $this->assertArrayHasKey('error', $found['Berlin'], 'too far north for the Alps');
         $this->assertArrayHasKey('error', $found['Prague']);
     }

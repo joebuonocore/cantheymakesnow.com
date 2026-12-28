@@ -38,7 +38,7 @@ function onStart()
             <header class="pass-head">
                 <nav class="crumbs pass-crumbs" aria-label="Breadcrumb"><a href="{{ 'passes'|page }}">Season passes</a> <span aria-hidden="true">›</span> {{ pass.name }}</nav>
                 <h1 class="page-title">{{ pass.name }} resorts and blackout dates, <span class="text-nowrap">{{ p.season }}</span></h1>
-                <p class="prose">The {{ pass.name }}{% if pass.operator != family %} from {{ pass.operator }}{% endif %} covers {{ p.coverage }} {{ p.resortCount == 1 ? 'resort' : 'resorts' }} for <span class="text-nowrap">{{ p.season }}</span>. Here's what each product gets you at each one, the blackout dates still to come, and whether each resort can make snow right now.{% if pass.untracked %} It's also good at {{ pass.untracked|join(', ') }}, which we don't track.{% endif %}</p>
+                <p class="prose">The {{ pass.name }}{{ pass.name matches '/pass|card|joker|ticket|collective/i' ? '' : ' season pass' }}{% if pass.operator != family %} from {{ pass.operator }}{% endif %} covers {{ p.coverage }} {{ p.resortCount == 1 ? 'resort' : 'resorts' }} for <span class="text-nowrap">{{ p.season }}</span>. Here's what each product gets you at each one, the blackout dates still to come, and whether each resort can make snow right now.{% if pass.untracked %} It's also good at {{ pass.untracked|join(', ', ' and ') }}, which we don't track.{% endif %}</p>
             </header>
             <div class="pass-bar pass-mine">
                 {% partial 'pass-picker' label='Your passes' keep=[pass.id] %}
@@ -160,7 +160,7 @@ function onStart()
                 </section>
             {% endif %}
 
-            <p class="pass-source">Checked against <a href="{{ pass.url }}" target="_blank" rel="noopener">the {{ pass.name }} website{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> on {{ pass.checkedOn|date('M j, Y') }}.<br>Days and blackout dates can change, so check there before you buy. We aren't affiliated with any pass. <a href="{{ 'passes'|page }}">Compare all the passes →</a></p>
+            <p class="pass-source">Checked on {{ pass.checkedOn|date('M j, Y') }} against <a href="{{ pass.url }}" target="_blank" rel="noopener">the {{ pass.name }} website{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>, or a member resort's or ski guide's where we couldn't read it.<br>Days and blackout dates can change, so check there before you buy. We aren't affiliated with any pass. <a href="{{ 'passes'|page }}">Compare all the passes →</a></p>
         </div>
     </section>
 

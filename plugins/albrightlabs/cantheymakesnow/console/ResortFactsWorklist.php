@@ -79,13 +79,15 @@ class ResortFactsWorklist extends Command
                 // Approved by hand first (false: it has none of its own any more).
                 'website' => (ResortHub::overrides($r->slug)['website'] ?? $profile['wikidata']['website'] ?? $profile['website'] ?? null) ?: null,
                 'need' => $need,
+                'checked' => $checked,
                 // Night skiing: unless it's known, or known not to run (night-skiing.json "none").
                 'checkNight' => $night === null && !isset($noNight[$r->slug]),
                 'current' => ['hours' => $hours, 'night' => $night, 'season' => $season],
             ];
         }
         $rank = ['season-soon' => 0, 'hours' => 1, 'season' => 2, 'stale' => 3, 'asked' => 4];
-        usort($rows, fn ($a, $b) => [$rank[$a['need'][0]], $a['name']] <=> [$rank[$b['need'][0]], $b['name']]);
+        // Longest unchecked first, so hills still waiting to open don't keep the rest from their turn.
+        usort($rows, fn ($a, $b) => [$rank[$a['need'][0]], (string) $a['checked'], $a['name']] <=> [$rank[$b['need'][0]], (string) $b['checked'], $b['name']]);
         $rows = array_slice($rows, 0, max(1, (int) $this->option('limit')));
         $json = json_encode(['made' => $today->toDateString(), 'resorts' => $rows], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
         if ($out = $this->option('out')) {

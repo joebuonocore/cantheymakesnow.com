@@ -515,6 +515,13 @@ class Resort extends Model
         return self::AU_STATE_LABELS[$code] ?? self::PREFECTURE_NAMES[$code] ?? self::NZ_REGION_NAMES[$code] ?? Europe::ALL[$code ?? ''] ?? (string) $code;
     }
 
+    /** Its name after "in": "the Canton of Jura". */
+    public static function whereName(?string $code): string
+    {
+        $name = self::SUBDIVISION_NAMES[$code ?? ''] ?? (string) $code;
+        return str_starts_with($name, 'Canton of ') ? "the {$name}" : $name;
+    }
+
     /** For sorting groups by country (the US, Canada, Japan), then by name. */
     public static function countryRank(?string $country): int
     {

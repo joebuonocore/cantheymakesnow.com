@@ -175,6 +175,7 @@ class Plugin extends PluginBase
                 'countryChoices' => fn () => array_map([\AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::class, 'get'], array_keys(\AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::ALL)),
                 'countryMenu' => fn () => array_map(fn ($keys) => array_map([\AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::class, 'get'], $keys), \AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::MENU),
                 'pagePartial' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::partial(),
+                'arrivedWith' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::requested()[0],
                 // Site-wide card for pages without a lookup result (null if it can't be drawn).
                 'defaultShareImage' => fn () => ShareImage::available() ? url('share.png') : null,
                 // Every state and province with an enabled resort, by name, for the footer's links.
@@ -218,6 +219,8 @@ class Plugin extends PluginBase
                 // Heights (feet stored), distances (miles) and areas (acres; `area(total)` for "600 of 1,509 acres").
                 'height' => fn ($feet) => $feet === null ? '' : $both(fn ($u) => Units::height($feet, $u)),
                 'distance' => fn ($miles) => $miles === null ? '' : $both(fn ($u) => Units::distance($miles, $u)),
+                // A distance someone picked, as the menus round it: "100 miles", "160 km" (site.js radiusText).
+                'radius' => fn ($miles) => $both(fn ($u) => $u === 'f' ? "{$miles} miles" : (int) (round($miles * 0.1609344) * 10) . ' km'),
                 'area' => fn ($acres, $of = null) => $acres === null ? '' : $both(fn ($u) => Units::area($acres, $u, $of)),
                 // A price in its own currency: {{ 77800|money('JPY') }} is ¥77,800.
                 'money' => fn ($amount, $currency = 'USD') => $amount === null ? '' : Units::money((float) $amount, $currency),

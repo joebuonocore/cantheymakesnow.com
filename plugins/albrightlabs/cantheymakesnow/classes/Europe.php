@@ -90,7 +90,7 @@ class Europe
         'dolomites' => ['name' => 'Dolomites and northeast Italy', 'where' => 'the Dolomites and northeast Italy', 'parent' => 'italy', 'codes' => ['IT-BZ', 'IT-TN', 'IT-34', 'IT-36']],
         'western-italian-alps' => ['name' => 'Western and central Italian Alps', 'where' => 'the western and central Italian Alps', 'parent' => 'italy',
             'codes' => ['IT-23', 'IT-21', 'IT-25', 'IT-42']],
-        'apennines' => ['name' => 'Apennines and the south', 'where' => 'the Apennines and southern Italy', 'parent' => 'italy',
+        'apennines' => ['name' => 'Apennines and the south', 'label' => 'Apennine and southern Italian', 'where' => 'the Apennines and southern Italy', 'parent' => 'italy',
             'codes' => ['IT-45', 'IT-52', 'IT-57', 'IT-62', 'IT-65', 'IT-67', 'IT-78', 'IT-82']],
     ];
 

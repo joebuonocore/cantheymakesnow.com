@@ -83,7 +83,7 @@ description = "A state's page (/resorts/vermont), or several states together (/r
                 </ol>
             {% endif %}
             {% set longest = seasonBoards.window|first %}
-            {% if longest %}<p class="snow-board__meta">Longest snowmaking window in {{ statePage.name }}: <a href="{{ longest.url }}">{{ longest.name }}</a>, {{ longest.value }} {{ longest.value == 1 ? 'hour' : 'hours' }} from {{ longest.detail|date('M j', 'America/New_York') }}.</p>{% endif %}
+            {% if longest %}<p class="snow-board__meta">Longest snowmaking window in {{ statePage.where }}: <a href="{{ longest.url }}">{{ longest.name }}</a>, {{ longest.value }} {{ longest.value == 1 ? 'hour' : 'hours' }} from {{ longest.detail|date('M j', 'America/New_York') }}.</p>{% endif %}
             <p class="snow-board__meta"><a href="{{ 'season'|page }}">Every resort this season →</a></p>
         </section>
     {% endif %}

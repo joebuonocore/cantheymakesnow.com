@@ -39,7 +39,7 @@ function onStart()
             <p class="prose">How many ski resorts in the US, Canada, the Alps, Japan, Australia and New Zealand could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of the forecasts at each resort's base and summit.</p>
             {% partial 'country-note' %}
             {# The country switch: the summary, index and leaderboards for North America, the US, Canada, the Alps, Japan, Australia and New Zealand (data-scope). #}
-            <div data-swap="season">
+            <div data-swap="season" data-swap-hold>
             {% for scope in Locations.scopes() %}
             {% set index = Locations.seasonIndex(scope.codes) %}
             {% set boards = Locations.seasonLeaders(scope.codes) %}

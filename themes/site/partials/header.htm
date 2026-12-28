@@ -15,7 +15,7 @@ description = "Home page hero: the site's name as the heading, its live answer, 
                     <strong>Not right now</strong> at any of {{ scopeBoard.checked }} {{ scope.what }}.
                 {% endif %}
                 {# Dated, so the answer can be quoted as it stood. #}
-                {% if scopeBoard.updatedAt %}<span class="hero-brand__asof">As of {{ scopeBoard.updatedAt|date('g:i A T', 'America/New_York') }}.</span>{% endif %}
+                {% if scopeBoard.updatedAt %}<span class="hero-brand__asof">As of {{ scopeBoard.updatedAt|date('g:i A T', Locations.boardZone(scope.codes)) }}.</span>{% endif %}
             </p>
         {% endif %}
     {% endfor %}

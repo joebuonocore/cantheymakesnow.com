@@ -222,7 +222,7 @@ class WeatherData extends ComponentBase
         $this->page['resortPage'] = false;
         $this->page['statePage'] = [
             'code' => $code, 'codes' => $codes, 'multi' => $multi, 'name' => $name, 'label' => $label, 'url' => $url, 'count' => $count,
-            'where' => $region ? $region['where'] : $name,
+            'where' => $region ? $region['where'] : ($multi ? $name : Resort::whereName($code)),
             // NOAA for US states, Open-Meteo for Canadian provinces, both when mixed.
             'sourceName' => implode(' and ', array_unique(array_map(fn ($c) => Resort::countryOf($c) === 'US' ? 'NOAA' : 'Open-Meteo', $codes))),
             'region' => $region ? $region['slug'] : null,

@@ -50,7 +50,7 @@ description = "Manage form for one subscriber's alerts (re-rendered by Alerts ha
             {% for sub in passNewsSubscriptions %}
                 <fieldset class="alerts-manage__resort">
                     <legend>Pass sales</legend>
-                    <p class="alerts-option">When these passes go on sale, a few days before prices rise and before sales end:</p>
+                    <p class="alerts-option">When these passes go on sale and, where a pass gives its dates, a few days before prices rise and before sales end:</p>
                     {% for p in passChoices() %}
                         <label class="alerts-option">
                             <input type="checkbox" name="subs[{{ sub.id }}][passes][{{ p.id }}]" value="1" class="form-check-input" {{ p.id in sub.newsPassIds() ? 'checked' }}>

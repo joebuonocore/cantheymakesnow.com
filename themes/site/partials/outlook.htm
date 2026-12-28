@@ -53,7 +53,7 @@ description = "7-day outlook from NOAA's day/night forecast. Each day: its name,
                         <span>New snow</span>
                         {# Solid up to the low end of the range, lighter up to the high end. #}
                         <span class="outlook__meter" aria-hidden="true">{% if day.snow and day.snow.hi > 0 %}<i class="is-range" style="width: max(6px, {{ (day.snow.hi / snowMax * 100)|round(1) }}%)"></i>{% if day.snow.lo > 0 %}<i style="width: max(6px, {{ (day.snow.lo / snowMax * 100)|round(1) }}%)"></i>{% endif %}{% endif %}</span>
-                        <strong>{% if day.snow and day.snow.hi > 0 %}{{ day.snow|snowRange|raw }}{% elseif day.snowWord and day.precipPct %}<span class="outlook__chance" title="{{ (result.sourceName ?? 'NOAA') == 'Open-Meteo' ? 'Less than ' ~ (0.1|snowText) ~ ' of snow in Open-Meteo\'s forecast' : (result.sourceName ?? 'NOAA') ~ '\'s forecast mentions snow but gives no amount' }}; {{ day.precipPct }}% chance of precipitation">{{ day.precipPct }}% chance</span>{% else %}{{ m.none() }}{% endif %}</strong>
+                        <strong>{% if day.snow and day.snow.hi > 0 %}{{ day.snow|snowRange|raw }}{% elseif day.snowWord and day.precipPct %}<span class="outlook__chance" title="{{ (result.sourceName ?? 'NOAA') == 'Open-Meteo' ? 'Less than ' ~ (0.1|snowText) ~ ' of snow in Open-Meteo\'s forecast' : (result.sourceName ?? 'NOAA') ~ '\'s forecast mentions snow but gives no amount' }}; {{ day.precipPct }}% chance of precipitation">{{ day.precipPct }}% chance</span>{% elseif (result.sourceName ?? 'NOAA') == 'Open-Meteo' %}{{ 0|snow|raw }}{% else %}{{ m.none() }}{% endif %}</strong>
                     </div>
                 </div>
             </li>

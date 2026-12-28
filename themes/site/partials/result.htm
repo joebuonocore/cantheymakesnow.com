@@ -122,7 +122,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
         </div>
         </div>
 
-        {% if result.resort.verdict ?? null %}{% partial 'resort-verdict' v=result.resort.verdict r=result.resort %}{% elseif result.backup ?? false %}<p class="snowfall__none">Our usual forecast is down, so this one comes from MET Norway. It has no snow amounts, wind gusts or chance of rain, so we aren't rating days until ours is back.</p>{% endif %}
+        {% if result.resort.verdict ?? null %}{% partial 'resort-verdict' v=result.resort.verdict r=result.resort %}{% elseif result.resort and (result.backup ?? false) %}<p class="snowfall__none">Our usual forecast is down, so this one comes from MET Norway. It has no snow amounts, wind gusts or chance of rain, so we aren't rating days until ours is back.</p>{% endif %}
 
         <div class="split split--outlook">
             <div class="split__col">
@@ -158,7 +158,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
                 <h2 class="section-title" id="resortAboutTitle">About this forecast</h2>
                 <div class="resort-forecast-about__cols">
                 <p>
-                    {{ r.name }} is a ski resort in {{ r.stateName }}{% if r.baseFt and r.summitFt %} with a base at {{ r.baseFt|height|raw }} and a summit at {{ r.summitFt|height|raw }}, {{ (r.summitFt - r.baseFt)|height|raw }} of vertical{% endif %}.
+                    {{ r.name }} is a ski resort in {{ r.stateWhere }}{% if r.baseFt and r.summitFt %} with a base at {{ r.baseFt|height|raw }} and a summit at {{ r.summitFt|height|raw }}, {{ (r.summitFt - r.baseFt)|height|raw }} of vertical{% endif %}.
                     This page takes {{ result.sourceName ?? 'NOAA' }}'s latest hourly forecast {% if multi %}at the base and the summit{% else %}for the mountain{% endif %}, brings it up to the current hour each time you load it, and works out the wet-bulb temperature, which is what decides whether snow guns can run.
                     Snowmakers can start below {{ (-2)|temp|raw }} wet-bulb, and make good snow below {{ (-4)|temp|raw }}. If you're skiing or snowboarding there this week, look for new snow{{ natural ? '' : ' and long snowmaking windows' }} in the forecast above.
                 </p>
@@ -191,7 +191,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
             {# The state's other resorts: a full-width row to browse on from. #}
             {% if r.nearby %}
             <section class="resort-about resort-nearby">
-                <h2 class="section-title">Other ski resorts in {{ r.stateName }}</h2>
+                <h2 class="section-title">Other ski resorts in {{ r.stateWhere }}</h2>
                 <ul class="resort-links">
                     {% for other in r.nearby %}
                         <li><a href="{{ other.url }}">{{ other.name }}</a></li>

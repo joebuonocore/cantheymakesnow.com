@@ -163,7 +163,7 @@ class LiftHours
      *  season: "Dec 19 to Mar 22"; access: who can ski there, at a private club; source.
      * Null without an entry, or with nothing to say.
      */
-    public static function summary(?array $entry, ?Carbon $today = null, string $season = 'open', ?string $region = null, ?string $opened = null): ?array
+    public static function summary(?array $entry, ?Carbon $today = null, string $season = 'open', ?string $region = null, ?string $opened = null, ?string $closes = null): ?array
     {
         if (!$entry) {
             return null;
@@ -208,13 +208,15 @@ class LiftHours
         $dated = !$text && !$now && !$runs;
         if ($dated) {
             $next = collect($entry['periods'] ?? [])->filter(fn ($p) => ($p['to'] ?? '') >= $today->format('Y-m-d') && self::week($p))->sortBy('from')->first();
-            $text = $next ? self::seasonText(['from' => $next['from'], 'to' => $next['to']]) . ': ' . self::week($next) : null;
+            $began = $next && $next['from'] < $today->format('Y-m-d');
+            $text = $next ? ($began ? 'Through ' . Carbon::parse($next['to'])->format('M j') : self::seasonText(['from' => $next['from'], 'to' => $next['to']])) . ': ' . self::week($next) : null;
             if (!$text) {
                 return null;
             }
         }
         // Its season from the day it really opened, where we have it ($opened, from data/seasons.json).
-        $dates = !empty($entry['season']) && $opened ? ['from' => $opened] + $entry['season'] : ($entry['season'] ?? null);
+        // And to its closing day there: the main lift's timetable can stop sooner (La Plagne).
+        $dates = !empty($entry['season']) ? array_filter(['from' => $opened, 'to' => $closes]) + $entry['season'] : ($entry['season'] ?? null);
         return [
             'now' => $now,
             'text' => $text && $season !== 'open' ? ($season === 'closed' ? 'In season: ' : ($dated ? "If it's open by then: " : 'Once it opens: ')) . $text : $text,

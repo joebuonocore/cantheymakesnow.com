@@ -168,9 +168,7 @@ class SnowBoard
             return null;
         }
         // The time most of these resorts keep (a region spans zones; so do a few states).
-        $zone = $codes ? (self::inStates(Resort::isEnabled(), $codes)->whereNotNull('time_zone')
-            ->selectRaw('time_zone, COUNT(*) AS n')->groupBy('time_zone')->orderByDesc('n')->orderBy('time_zone')
-            ->value('time_zone') ?: 'America/New_York') : 'America/New_York';
+        $zone = self::zone($codes);
         $local = $now->copy()->setTimezone($zone);
         // A region names itself ("Northeast ski resorts") rather than listing its states.
         $where = trim(($label ?: ($codes ? Resort::statesName($codes) : '')) . ' ski resorts');
@@ -190,6 +188,14 @@ class SnowBoard
             $text .= ' No measurable new snow is forecast in the next 48 hours.';
         }
         return $text;
+    }
+
+    /** The time zone most resorts in these states keep. */
+    public static function zone(string|array|null $codes): string
+    {
+        return $codes ? (self::inStates(Resort::isEnabled(), $codes)->whereNotNull('time_zone')
+            ->selectRaw('time_zone, COUNT(*) AS n')->groupBy('time_zone')->orderByDesc('n')->orderBy('time_zone')
+            ->value('time_zone') ?: 'America/New_York') : 'America/New_York';
     }
 
     /** This request's rows, so a page with several lists works them out once. */

@@ -1,7 +1,7 @@
 description = "Default layout"
 ==
 <!doctype html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en" data-bs-theme="dark"{% if pagePartial() %} data-arrived="{{ arrivedWith() }}"{% endif %}>
     <head>
         {# Addresses can hold a private token or a place: never pass them on as the referrer. #}
         <meta name="referrer" content="strict-origin" />

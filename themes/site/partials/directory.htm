@@ -13,15 +13,16 @@ description = "Resort directory for /resorts: every resort grouped by state (US 
         {# A country's name before its first state, province, prefecture or region (after the US). #}
         {% set countryNames = {CA: 'Canada', AT: 'Austria', CH: 'Switzerland', FR: 'France', IT: 'Italy', JP: 'Japan', AU: 'Australia', NZ: 'New Zealand'} %}
         {% for group in groups %}
-            {% if countryNames[group.country] is defined and (loop.first or groups[loop.index0 - 1].country != group.country) %}<span class="directory__country" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }}>{{ countryNames[group.country] }}:</span>{% endif %}
-            <a href="#{{ group.code|lower }}" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }}>{{ group.name }}</a>
+            {% if countryNames[group.country] is defined and (loop.first or groups[loop.index0 - 1].country != group.country) %}<span class="directory__country" data-cc="{{ group.country|lower }}">{{ countryNames[group.country] }}:</span>{% endif %}
+            <a href="#{{ group.code|lower }}" data-cc="{{ group.country|lower }}">{{ group.name }}</a>
         {% endfor %}
     </nav>
     {% partial 'states-picker' %}
 
     <div class="directory__groups">
     {% for group in groups %}
-        <section class="directory__state" id="{{ group.code|lower }}" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }} aria-labelledby="state-{{ group.code|lower }}">
+        {# (Another country's states and lists show when it's chosen; the region links above always lead to it.) #}
+        <section class="directory__state" id="{{ group.code|lower }}" data-cc="{{ group.country|lower }}" aria-labelledby="state-{{ group.code|lower }}">
             <h2 class="section-title" id="state-{{ group.code|lower }}"><a href="{{ group.url }}">{{ group.name }}</a></h2>
             <ul class="resort-links">
                 {% for r in group.resorts %}

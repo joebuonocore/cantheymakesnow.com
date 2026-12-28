@@ -11,6 +11,27 @@ class SnowmakingFactsTest extends PluginTestCase
         parent::tearDown();
     }
 
+    public function testEveryResortsSentenceReads()
+    {
+        foreach (SnowmakingFacts::all()['resorts'] as $slug => $f) {
+            $text = SnowmakingFacts::sentence($slug, 'Test Peak');
+            if ($text === null) {
+                continue; // only a note, or a figure we don't show
+            }
+            $this->assertDoesNotMatchRegularExpression('/\d{4}-(0[1-9]|1[0-2])\)| {2}|\.\./', preg_replace('/2(\d{3})-(\d\d)\)/', '', $text), $slug);
+        }
+        $entry = fn (string $asOf, ?string $note = null) => ['resorts' => ['test-peak' => ['coveragePct' => 54, 'asOf' => $asOf, 'note' => $note, 'sources' => ['https://example.com']]]];
+        foreach (['2026-12' => 'December 2026', '2024-25' => '2024-25', '2011-12' => '2011-12', '2025' => '2025', 'Dec 2025' => 'Dec 2025'] as $asOf => $said) {
+            SnowmakingFacts::use($entry((string) $asOf));
+            $this->assertStringContainsString("(Published figures as of {$said}.)", SnowmakingFacts::sentence('test-peak', 'Test Peak'));
+        }
+        // A figure for a whole linked area isn't passed off as the resort's own.
+        foreach (['For all of Les 3 Vallées, which has 2,838 snow guns' => 'all of Les 3 Vallées, which has 2,838 snow guns', 'The figure is for the whole Skicircus' => 'the whole Skicircus', 'Figure for the whole linked Les Sybelles area' => 'the whole linked Les Sybelles area'] as $note => $said) {
+            SnowmakingFacts::use($entry('2026', $note));
+            $this->assertStringContainsString("The figure is for {$said}. ", SnowmakingFacts::sentence('test-peak', 'Test Peak'));
+        }
+    }
+
     public function testTheFactsFileIsValid()
     {
         $data = json_decode((string) file_get_contents(__DIR__ . '/../../data/snowmaking.json'), true);

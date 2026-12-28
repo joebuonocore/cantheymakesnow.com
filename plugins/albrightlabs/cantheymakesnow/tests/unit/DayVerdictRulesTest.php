@@ -525,6 +525,22 @@ class DayVerdictRulesTest extends TestCase
         $waiting = ['opens' => null, 'closes' => '2027-03-28', 'waiting' => '2026-12-26', 'source' => 'https://example.com/season'];
         $this->assertSame(['not-yet', 'Not open yet: no opening day given as of Dec 26'], array_values(array_intersect_key(SeasonStatus::on(['planned' => $waiting], $day), array_flip(['state', 'text']))));
         $this->assertSame('open', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-01-06'))['state'], 'An old notice says nothing');
+        // ...so its days are rated, but it's never called open: "check first", and no alert or best day.
+        $this->assertSame('May not be open: no opening day given as of Dec 26', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-01-06'))['check']);
+        $old = DayVerdict::build($this->input($this->morning('2027-01-09'), fn () => [], ['season' => ['planned' => $waiting]]));
+        $this->assertStringContainsString("We can't confirm it's open", $old['season']['text']);
+        $kept = DayVerdict::stored($old);
+        $this->assertSame([true, false, null], [DayVerdict::unsure($kept['days'][0]), DayVerdict::seasonClosed($kept), $old['summary']]);
+        $this->assertSame('closed', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-04-02'))['state'], 'past its closing day');
+        $this->assertArrayNotHasKey('check', SeasonStatus::on(['planned' => ['waiting' => null, 'opens' => '2027-01-02'] + $waiting], Carbon::parse('2027-01-06')));
+        // On the backup forecast only the days before it opens are kept: nothing rated.
+        $soon = ['opens' => '2027-01-11', 'closes' => '2027-03-28', 'source' => 'https://example.com/season'];
+        $days = DayVerdict::closedDaysOnly(DayVerdict::build($this->input($this->morning('2027-01-09'), fn () => [], ['season' => ['planned' => $soon]])));
+        $this->assertSame([['closed', 'closed'], null], [array_column($days['days'], 'rating'), $days['summary']]);
+        $this->assertNull(DayVerdict::closedDaysOnly(DayVerdict::build($this->input($this->morning('2027-01-12'), fn () => [], ['season' => ['planned' => $soon]]))));
+        // The season line ends on the resort's closing day, not its main lift's.
+        $hours = ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'weekend' => null, 'season' => ['from' => '2026-12-12', 'to' => '2027-04-17']];
+        $this->assertSame('Dec 12 to Apr 24', preg_replace('/^Season /', '', LiftHours::summary($hours, Carbon::parse('2027-01-09'), 'open', null, '2026-12-12', '2027-04-24')['season']));
         $this->assertSame('not-yet', SeasonStatus::on(['planned' => $waiting, 'now' => '2027-01-04'], Carbon::parse('2027-01-09'))['state'], 'A day ahead, while the notice still counts');
         $v = DayVerdict::build($this->input($this->morning('2027-01-02'), fn () => [], ['season' => ['planned' => $waiting]]));
         $this->assertSame(['closed'], array_values(array_unique(array_column($v['days'], 'rating'))), 'No best day at a hill that may not open');

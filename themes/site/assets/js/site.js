@@ -49,7 +49,7 @@
     // Back can bring a page out of the browser's memory with the settings it had: load it again
     // when the visitor has since saved a resort or changed their passes, place, units or country.
     (function () {
-        var keys = ['ctms.favorites', 'ctms.passes', 'ctms.near', 'ctms.radius', 'ctms.radiusUnit', 'ctms.hours', 'ctms.units', 'ctms.country', 'ctms.passPrompt'];
+        var keys = ['ctms.favorites', 'ctms.passes', 'ctms.near', 'ctms.radius', 'ctms.radiusUnit', 'ctms.hours', 'ctms.units', 'ctms.country', 'ctms.countryChosen', 'ctms.passPrompt'];
         var left = null;
         function settings() {
             try {
@@ -251,12 +251,35 @@
 
     // The lists of a choice the page didn't arrive with: fetched once from the page's own
     // address (?cc=fr), kept, and put into the matching [data-swap] places.
-    var swapped = { shown: 'home', kept: {} };
+    // (A page opened at such an address arrives with that choice's lists: data-arrived.)
+    var swapped = { shown: document.documentElement.getAttribute('data-arrived') || 'home', kept: {} };
+    function swapFailed(places) {
+        var old = document.querySelector('[data-swap-note]');
+        if (old) {
+            old.remove();
+        }
+        document.documentElement.toggleAttribute('data-swap-failed', !!places);
+        if (!places) {
+            return;
+        }
+        var p = document.createElement('p');
+        p.className = 'swap-note';
+        p.setAttribute('data-swap-note', '');
+        p.setAttribute('role', 'status');
+        p.textContent = "We couldn't load those resorts just now. ";
+        var again = document.createElement('button');
+        again.type = 'button';
+        again.textContent = 'Try again';
+        again.addEventListener('click', loadCountry);
+        p.appendChild(again);
+        places[0].parentNode.insertBefore(p, places[0]);
+    }
     function loadCountry() {
         var places = Array.prototype.slice.call(document.querySelectorAll('[data-swap]'));
         var c = country();
         var want = !c || c === 'us' || c === 'ca' ? 'home' : c;
         swapped.want = want;
+        swapFailed(null);
         if (!places.length || swapped.shown === want) {
             places.forEach(function (p) { p.removeAttribute('aria-busy'); });
             return;
@@ -265,6 +288,8 @@
             swapped.kept[swapped.shown] = {};
             places.forEach(function (p) { swapped.kept[swapped.shown][p.getAttribute('data-swap')] = p.innerHTML; });
         }
+        // States picked by hand (/early-season?states=VT,NY) come along, whatever the choice covers.
+        var states = document.querySelector('.watch-filter') ? new URLSearchParams(window.location.search).get('states') : null;
         function put(parts) {
             if (swapped.want !== want) {
                 return; // another choice was made meanwhile
@@ -273,21 +298,22 @@
                 swapped.kept[want] = parts;
             }
             swapped.shown = want;
+            swapFailed(null);
             places.forEach(function (p) {
                 p.innerHTML = parts[p.getAttribute('data-swap')] || '';
                 p.removeAttribute('aria-busy');
             });
             document.dispatchEvent(new CustomEvent('ctms:swapped'));
         }
-        // States picked by hand (/early-season?states=VT,NY) come along, whatever the choice covers.
-        var states = document.querySelector('.watch-filter') ? new URLSearchParams(window.location.search).get('states') : null;
         if (swapped.kept[want] && !states) {
             put(swapped.kept[want]);
             return;
         }
         places.forEach(function (p) { p.setAttribute('aria-busy', 'true'); });
         var address = new URL(window.location.pathname, window.location.href);
-        address.searchParams.set('cc', want);
+        if (want !== 'home') {
+            address.searchParams.set('cc', want);
+        }
         if (states) {
             address.searchParams.set('states', states);
         }
@@ -304,7 +330,7 @@
         }).catch(function () {
             if (swapped.want === want) {
                 places.forEach(function (p) { p.removeAttribute('aria-busy'); });
-                notice("We couldn't load those resorts just now. Try again in a minute.");
+                swapFailed(places);
             }
         });
     }
@@ -495,7 +521,7 @@
         if (locBtn) {
             locBtn.addEventListener('click', function () {
                 if (!navigator.geolocation) {
-                    notice('Your browser does not support location lookup. Try entering a city and state instead.');
+                    notice('Your browser does not support location lookup. Try typing a town instead.');
                     return;
                 }
                 var locIcon = locBtn.innerHTML;
@@ -511,7 +537,7 @@
                     function () {
                         locBtn.disabled = false;
                         locBtn.innerHTML = locIcon;
-                        notice("We couldn't get your location. Try entering a city and state instead.");
+                        notice("We couldn't get your location. Try typing a town instead.");
                     },
                     { maximumAge: 600000, timeout: 15000 }
                 );
@@ -4844,6 +4870,8 @@
             });
             select.replaceChildren(copy);
             select.value = pick;
+            // (form.reset(), when Back brings this page out of memory, goes to the option marked as the page's own.)
+            Array.prototype.forEach.call(select.options, function (o) { o.defaultSelected = o.value === pick; });
         });
         form.addEventListener('change', function () {
             var slugs = [];

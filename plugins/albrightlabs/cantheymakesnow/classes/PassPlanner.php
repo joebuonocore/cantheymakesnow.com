@@ -334,7 +334,7 @@ class PassPlanner
         }
         $until = Carbon::parse($planned['waiting'])->addDays(SeasonStatus::WAITING_DAYS)->toDateString();
         $on = SeasonStatus::on(['planned' => $planned, 'feed' => null, 'now' => $now->toDateString()], Carbon::parse($r['from']));
-        return $r['from'] <= $until && ($on['state'] ?? null) === 'not-yet' ? $planned['waiting'] : null;
+        return $r['from'] <= $until && (($on['state'] ?? null) === 'not-yet' || !empty($on['check'])) ? $planned['waiting'] : null;
     }
 
     /** Whether every day of a row's trip is a members' day at a private club: no lift tickets either. */

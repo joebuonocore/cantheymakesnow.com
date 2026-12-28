@@ -5,7 +5,7 @@ description = "Title and introduction for the pages with a search (forecast boar
         <h1 class="page-title">Best snow conditions right now: where it's snowing</h1>
         <p>New snow at ski resorts in the US, Canada, the Alps, Japan, Australia and New Zealand over the next three days, from NOAA's forecast (Open-Meteo's everywhere else).</p>
         {# One summary per country-switch choice (data-scope). #}
-        <div data-swap="summary">
+        <div data-swap="summary" data-swap-hold>
         {% for scope in Locations.scopes() %}
             {% set summary = Locations.boardSummary(scope.codes, scope.label) %}
             {% if summary %}<p class="page-head__summary" data-scope="{{ scope.key }}">{{ summary }}</p>{% endif %}

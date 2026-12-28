@@ -148,10 +148,29 @@ class DayVerdict
             'days' => $days,
             'today' => self::today($in, $hours, $tz, $nowHour, $local, $summitGusts, self::liftWindow($ctx, $local)),
             // Today, when the resort isn't open for the season (the band says so on top).
-            'season' => ($season = SeasonStatus::on($ctx['season'], $local->copy()->startOfDay())) && $season['state'] !== 'open' ? $season : null,
+            'season' => ($season = SeasonStatus::on($ctx['season'], $local->copy()->startOfDay())) && ($season['state'] !== 'open' || !empty($season['check'])) ? $season : null,
             'notes' => array_filter($notes),
             'summary' => self::summary($days),
         ];
+    }
+
+    /**
+     * On the backup forecast, which has no gusts, chance of rain or snow amounts: only the days before
+     * the season opens (closed is still closed), or null when it's open now.
+     */
+    public static function closedDaysOnly(?array $verdict): ?array
+    {
+        if (!$verdict || !self::seasonClosed(self::stored($verdict))) {
+            return null;
+        }
+        $days = [];
+        foreach ($verdict['days'] as $day) {
+            if ($day['rating'] !== 'closed') {
+                break;
+            }
+            $days[] = $day;
+        }
+        return ['days' => $days, 'summary' => null] + $verdict;
     }
 
     /**
@@ -247,7 +266,7 @@ class DayVerdict
         return array_column($kept['days'] ?? [], 'rating', 'date')[$date] ?? (self::over($kept, $date) && self::seasonClosed($kept) ? 'closed' : null);
     }
 
-    /** Whether a kept day is a holiday on a day the resort's usually shut: rated, but it may not open. */
+    /** Whether a kept day is rated but may not open: a holiday on a day the resort's usually shut, or no word that it has opened this season. */
     public static function unsure(?array $day): bool
     {
         return in_array('check', $day['kinds'] ?? [], true);
@@ -599,6 +618,11 @@ class DayVerdict
         if (!$running && LiftHours::mayOpen($ctx['liftHours'] ?? null, $date, $ctx['state'] ?? null)) {
             $kind = 'check';
             array_unshift($reasons, $both(fn () => LiftHours::checkText($ctx['liftHours'], $date)));
+        }
+        // No word that it ever opened (SeasonStatus): the same.
+        if (!$running && !empty($season['check'])) {
+            $kind = 'check';
+            array_unshift($reasons, $both(fn () => $season['check']));
         }
         // A late opening's rating already covers its evening.
         $night = $late ? null : self::night($date, $hours, $tz, $nowHour, $ctx, $windSome, $windClosed, $closeHour);

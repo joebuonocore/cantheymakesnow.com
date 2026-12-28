@@ -11,7 +11,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
 <section class="list-card" aria-labelledby="bestTitle">
     <h2 class="section-title" id="bestTitle">Best snow conditions for skiing and snowboarding right now</h2>
     <p class="snow-board__intro">Resorts open for the season, ranked by new snow due in the next 24 hours, then whether they can make snow right now.</p>
-    <div data-swap="best">
+    <div data-swap="best" data-swap-hold>
     {% for scope in scopes %}
     {% set best = Locations.bestBoard(scope.codes).rows|slice(0, 5) %}
     <div data-scope="{{ scope.key }}">

@@ -698,6 +698,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 /* --- Weather sections: Right now, Snow forecast, 7-day outlook --- */
 .section-title { font-weight: 600; font-size: 0.9rem; margin: 0 0 0.5rem; }
 .section-title span { font-weight: 400; color: var(--text-muted); }
+.trip-results__title span { font-weight: inherit; color: inherit; }
 .wx-now, .snowfall, .outlook { width: 100%; padding-top: 1rem; border-top: 1px solid var(--chart-grid); }
 .wx-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .wx-icon {
@@ -1570,7 +1571,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .states-picker fieldset { border: 0; margin: 0; padding: 0; }
 .states-picker__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.15rem 0.75rem; margin-bottom: 0.6rem; }
 .states-picker__state { display: flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; cursor: pointer; }
-.states-picker__state input { width: 1.05rem; height: 1.05rem; accent-color: var(--brand); }
+.states-picker__state input { flex: none; width: 1.05rem; height: 1.05rem; accent-color: var(--brand); }
 
 /* Region links above the state list on /resorts. */
 .directory__regions { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: baseline; margin-bottom: 0.75rem; font-size: 0.95rem; }
@@ -1653,8 +1654,13 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 :root:not([data-country="it"]) [data-scope="it"],
 :root:not([data-country="jp"]) [data-scope="jp"],
 :root:not([data-country="anz"]) [data-scope="anz"] { display: none !important; }
-/* Another country's visitor gets a page with North America's lists until theirs arrive. On the home page
-   ([data-swap-hold]) those keep their space, unseen, so nothing jumps; elsewhere they're gone. */
+/* Another country's visitor gets a page with North America's lists until theirs arrive. Those keep their
+   space, unseen ([data-swap-hold]), and the long lists a screen's height, so nothing jumps. If theirs
+   never come (data-swap-failed), a line says so in their place. */
+:root[data-country]:not([data-country="us"], [data-country="ca"], [data-swap-failed]) :is([data-swap="rows"], [data-swap="watch"]):has([data-cc="us"]) { min-height: 100vh; }
+:root[data-swap-failed] [data-swap] { display: none; }
+.swap-note { margin: 0 0 1rem; font-size: 0.95rem; color: var(--text-muted); }
+.swap-note button { background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; cursor: pointer; font: inherit; }
 :root[data-country] [data-scope="both"]:not([data-swap-hold] *) { display: none !important; }
 :root[data-country]:not([data-country="us"], [data-country="ca"]) [data-swap-hold] [data-scope="both"] { visibility: hidden; }
 /* The switch: one menu, as wide as what it says. Lists being fetched for it fade until they're in. */
@@ -1674,6 +1680,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 /* In a column that already spaces its children (the snow forecast), the column's gap is enough. */
 .split__col > .country-filter { margin-bottom: 0 !important; }
 .country-filter__control { display: flex; align-items: center; gap: 0.6rem; }
+.country-filter__control .form-select.country-select { flex: 0 1 auto; min-width: 0; text-overflow: ellipsis; }
 .country-filter__label { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
 .country-note { display: none; margin: 0; font-size: 0.9rem; color: var(--text-muted); }
 @media (min-width: 992px) {

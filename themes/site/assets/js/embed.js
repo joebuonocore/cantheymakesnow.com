@@ -128,10 +128,11 @@
             foot.appendChild(el('span', '', ago(data.checkedAt)));
         }
         card.appendChild(foot);
-        // Open-Meteo's licence asks for a link beside its forecast.
-        if (data.source === 'Open-Meteo') {
-            var credit = el('a', 'src', 'Forecast: Open-Meteo.com');
-            credit.href = 'https://open-meteo.com/';
+        // Their licences ask for a credit beside the forecast.
+        var makers = { 'Open-Meteo': ['Open-Meteo.com', 'https://open-meteo.com/'], 'MET Norway': ['MET Norway', 'https://www.met.no/en'] };
+        if (makers[data.source]) {
+            var credit = el('a', 'src', 'Forecast: ' + makers[data.source][0]);
+            credit.href = makers[data.source][1];
             credit.target = '_blank';
             credit.rel = 'noopener';
             card.appendChild(credit);

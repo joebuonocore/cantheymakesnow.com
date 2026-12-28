@@ -23,7 +23,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                         <label for="tripNear">Near
                             <span class="input-group">
                                 <button type="button" class="btn btn-outline-secondary" data-trip-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
-                                <input type="text" id="tripNear" name="near" aria-label="Near" class="form-control" placeholder="Town, state or ski resort" value="{{ q.near }}" maxlength="120">
+                                <input type="text" id="tripNear" name="near" aria-label="Near" class="form-control" placeholder="Town or ski resort" value="{{ q.near }}" maxlength="120">
                             </span>
                         </label>
                         <label>Within
@@ -79,7 +79,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
             {% if plan.error %}
                 <p class="hero-alert" role="alert">{{ plan.error }}</p>
             {% elseif plan.area %}
-                {% set areaText = plan.area.state is defined ? 'in ' ~ (plan.area.label|e) : (plan.area.radius ? 'within ' ~ (plan.area.radius|distance) ~ ' of ' ~ (plan.area.place|e) : (plan.area.label|e)) %}
+                {% set areaText = plan.area.state is defined ? 'in ' ~ (plan.area.label|e) : (plan.area.radius ? 'within ' ~ (plan.area.radius|radius) ~ ' of ' ~ (plan.area.place|e) : (plan.area.label|e)) %}
                 <h2 class="section-title trip-results__title">Best bets{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }}</h2>
                 {% if plan.results|length %}
                     <div class="split">
@@ -125,10 +125,10 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                     <p class="prose">No resorts{% if plan.pass %} on your {{ plan.passLabel }}{% else %} we track{% endif %} are {{ areaText|raw }}, or their forecast hasn't updated in the last few hours. Try {{ plan.area.state is defined ? 'another state' : 'a wider distance' }}{% if plan.pass %} or another pass{% endif %}.</p>
                 {% endif %}
             {% else %}
-                <h2 class="section-title trip-results__title">Or start with a state</h2>
+                <h2 class="section-title trip-results__title">Or start with a state or region</h2>
                 {% partial 'country-note' %}
                 {# The country switch: the biggest states, provinces or prefectures (North America by default, data-scope). #}
-                <div data-swap="states">
+                <div data-swap="states" data-swap-hold>
                 {% for scope in Locations.scopes() %}
                 <ul class="tiles tiles--fill" data-scope="{{ scope.key }}">
                     {% for g in plan.states|filter(g => g.code in scope.codes)|sort((a, b) => b.resorts|length <=> a.resorts|length)|slice(0, 8) %}

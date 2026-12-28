@@ -342,7 +342,7 @@ class Locations extends ComponentBase
             'blackedOut' => [], 'closed' => [], 'closedSouth' => false];
 
         if ($query['state']) {
-            $area = ['state' => $query['state'], 'label' => Resort::SUBDIVISION_NAMES[$query['state']]];
+            $area = ['state' => $query['state'], 'label' => Resort::whereName($query['state'])];
         } elseif ($query['near'] !== '' || (is_numeric($query['lat']) && is_numeric($query['lon']))) {
             $place = AreaResolver::resolve($query['near'], is_numeric($query['lat']) ? (float) $query['lat'] : null, is_numeric($query['lon']) ? (float) $query['lon'] : null);
             if (isset($place['error'])) {
@@ -400,6 +400,12 @@ class Locations extends ComponentBase
     public function snowmakingBoard(string|array|null $state = null): array
     {
         return SnowBoard::snowmaking(null, $state);
+    }
+
+    /** The time zone most resorts of a country-switch choice keep, for "As of 10:57 PM CET". */
+    public function boardZone(string|array|null $codes): string
+    {
+        return SnowBoard::zone($codes);
     }
 
     /**

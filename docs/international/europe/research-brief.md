@@ -1,5 +1,7 @@
 # Alpine resorts: is it real, is it running, when is it open? (winter 2026-27)
 
+> A record of how the December 2026 research was briefed. Since then: skiresort, bergfex and every site in `barred.json` bar Claude, so they're never read or cited (`docs/resort-facts/RUN.md`). The scripts beside this file ran from a working folder that's gone; they're kept to show how the list was made, not to be run as they are.
+
 You research one batch of ski places for cantheymakesnow.com, a snow-forecast site that is adding Austria, Switzerland, France and Italy. You report only; you change nothing in the project. Today's date is given in your prompt.
 
 Your batch file is a list of places from OpenStreetMap data: `id`, `name` (often doubled or in two languages, sometimes missing), `state`, `lifts` and `vert` (metres) as mapped, `web` (addresses from the map: may be old), `towns`, `also` (other regions its lifts touch), `parts` and `in` (map entries inside it, or that contain it).
