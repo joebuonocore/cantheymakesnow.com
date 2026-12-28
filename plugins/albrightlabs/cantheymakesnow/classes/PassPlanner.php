@@ -158,7 +158,8 @@ class PassPlanner
             // Closed on some of the plan's dates, by its own season.
             'shut' => array_values(array_map(fn ($r) => $r + ['onPass' => !empty($on[$r['slug']])], array_filter($rows, fn ($r) => $r['shut']))),
             // Waiting for snow with no opening day given, when the trip is soon enough for that to matter.
-            'waiting' => array_values(array_filter($rows, fn ($r) => $r['waiting'])),
+            // ('waitingSure': the notice is still believed; after that it's only "can't confirm", as on the resort's page.)
+            'waiting' => array_values(array_map(fn ($r) => $r + ['waitingSure' => ($now ?? Carbon::now())->toDateString() <= Carbon::parse($r['waiting'])->addDays(SeasonStatus::WAITING_DAYS)->toDateString()], array_filter($rows, fn ($r) => $r['waiting']))),
             // On a pass, but not on the plan's dates (blacked out, or outside the pass's own).
             'offDates' => array_values(array_filter(array_map(fn ($r) => $r + ['membersOnly' => self::membersOnly($r)], $rows), fn ($r) => !empty($on[$r['slug']]) && !$coverableBySlug[$r['slug']] && count($r['shut']) < $r['days'])),
         ];
