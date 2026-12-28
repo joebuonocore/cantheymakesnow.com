@@ -69,8 +69,10 @@ class PageCopies
         }
         $path = '/' . trim($request->getPathInfo(), '/');
         // ("cc=fr" is the country menu's version of a page, the same for everyone too.)
+        // Only real choices: copies are files, and made-up ones could fill the disk.
         $query = (string) $request->getQueryString();
-        return preg_match('/^(cc=[a-z]{2,4})?$/', $query) && preg_match(self::PATHS, $path) ? 'page-copy:' . md5($request->getHost() . $path . '?' . $query) : null;
+        $shared = $query === '' || (str_starts_with($query, 'cc=') && isset(Scopes::ALL[substr($query, 3)]));
+        return $shared && preg_match(self::PATHS, $path) ? 'page-copy:' . md5($request->getHost() . $path . '?' . $query) : null;
     }
 
     /** Processes running or waiting for each core, this second; the last minute's average where that can't be read. */

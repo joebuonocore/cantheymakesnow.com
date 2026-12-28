@@ -303,7 +303,7 @@ class SiteTest extends PluginTestCase
             // Each country's version of a page has its own copy.
             $keys = array_map(fn ($u) => $copies::key(\Illuminate\Http\Request::create($u)), ['/', '/?cc=fr', '/?cc=eu', '/snow-forecast?cc=fr']);
             $this->assertCount(4, array_unique(array_filter($keys)));
-            foreach (['/?lat=44.5&lon=-72.8', '/resorts/test-peak/terrain.json', '/alerts/manage/abc', '/trip-planner?near=Boston', '/?cc=fr&lat=45.9', '/admin'] as $url) {
+            foreach (['/?lat=44.5&lon=-72.8', '/resorts/test-peak/terrain.json', '/alerts/manage/abc', '/trip-planner?near=Boston', '/?cc=fr&lat=45.9', '/?cc=zz', '/?cc=', '/admin'] as $url) {
                 $this->assertNull($copies::key(\Illuminate\Http\Request::create($url)), $url);
             }
         } finally {

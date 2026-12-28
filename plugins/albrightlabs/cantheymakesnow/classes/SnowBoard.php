@@ -212,7 +212,7 @@ class SnowBoard
         $minute = $now->format('YmdHi');
         $mine = self::$rows[request()] ?? [];
         if (!isset($mine[$minute])) {
-            $mine[$minute] = $testing ? $make() : Cache::remember('board-rows:' . $minute, 60, $make);
+            $mine[$minute] = $testing ? $make() : Cache::remember('board-rows', 60, $make); // One name: a file cache never clears old ones.
             self::$rows[request()] = $mine;
         }
         return $mine[$minute];
