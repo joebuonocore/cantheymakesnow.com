@@ -216,10 +216,12 @@ body.screen-root { display: flex; flex-direction: column; }
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
 .tiles a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; height: 100%; padding: 0.7rem 0.9rem; background: var(--surface); border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
 .tiles a:focus-visible { outline: 2px solid var(--answer-yes); outline-offset: 2px; }
+/* The same steps across, with a part-filled last row stretched to fit (Austria has seven states). */
 .tiles--fill { display: flex; flex-wrap: wrap; }
 .tiles--fill > li { flex: 1 1 100%; }
 @media (min-width: 576px) { .tiles--fill > li { flex-basis: calc(50% - 0.6rem); } }
-@media (min-width: 992px) { .tiles--fill > li { flex-basis: calc(25% - 0.6rem); } }
+@media (min-width: 768px) { .tiles--fill > li { flex-basis: calc(33.33% - 0.6rem); } }
+@media (min-width: 1200px) { .tiles--fill > li { flex-basis: calc(25% - 0.6rem); } }
 .tiles__name { font-weight: 600; line-height: 1.3; }
 .tiles__place { display: block; }
 .tiles__name span, .tiles__name + span:not(.state-table__answer) { color: var(--text-muted); font-size: 0.8rem; font-weight: 400; }
