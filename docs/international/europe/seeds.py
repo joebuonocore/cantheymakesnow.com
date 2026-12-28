@@ -51,13 +51,17 @@ _php=open('plugins/albrightlabs/cantheymakesnow/classes/Europe.php',encoding='ut
 PROVINCE={'IT-'+p:r for r,ps in re.findall(r"'(IT-\d+)' => \[([^\]]*)\]",_php) for p in re.findall(r'\w+',ps)}
 BASES=json.load(open(A+'bases.json'))
 RUNS=collections.defaultdict(list)
-for lon,lat,m,ids in json.load(open(A+'run-ends.json')):
+TOPS=collections.defaultdict(list)
+for lon,lat,m,ids,tlon,tlat,tm in json.load(open(A+'run-ends.json')):
     for i in ids:
-        if i in want: RUNS[part.get(i,i)].append((lon,lat,m))
+        if i in want: RUNS[part.get(i,i)].append((lon,lat,m)); TOPS[part.get(i,i)].append((tlon,tlat,tm))
+def skied(l,osm):
+    "Does a run start at this lift's top station (within 500 m, and not more than 80 m below it)?"
+    x,y,z=l[1][:3]; return any(r[2]>z-80 and miles(r[1],r[0],y,x)<.32 for r in TOPS[osm])
 def skiable(l,osm):
     "Does a run come down to this lift's bottom station (within 300 m and 60 m of height)?"
     x,y,z=l[0][:3]; return any(abs(r[2]-z)<60 and miles(r[1],r[0],y,x)<.19 for r in RUNS[osm])
-TZ={'AT':'Europe/Vienna','CH':'Europe/Zurich','FR':'Europe/Paris','IT':'Europe/Rome'}; out=[]; look=[]; moved=[]
+TZ={'AT':'Europe/Vienna','CH':'Europe/Zurich','FR':'Europe/Paris','IT':'Europe/Rome'}; out=[]; look=[]; moved=[]; lowered=[]
 def add(b,x,lifts,osm,shared=False):
     real=[l for l in lifts if l[2] not in ('magic_carpet','rope_tow')] or lifts
     if not real: look.append((b,x['slug'],'no lifts on the map')); return
@@ -69,7 +73,8 @@ def add(b,x,lifts,osm,shared=False):
     reached=[l for l in own if skiable(l,osm)]
     if not reached and RUNS[osm]: look.append((b,x['slug'],'no run ends at a lift: lowest lift used'))
     if not first and reached and low and min(l[0][2] for l in reached)-low[0][0][2]>150: moved.append((x['slug'],round(low[0][0][2]),low[0][3],round(min(l[0][2] for l in reached))))
-    lo=min((l[0] for l in chosen or reached or own),key=lambda c:c[2]); hi=max((l[1] for l in real),key=lambda c:c[2])
+    lo=min((l[0] for l in chosen or reached or own),key=lambda c:c[2]); used=[l for l in real if skied(l,osm)]; hi=max((l[1] for l in used or real),key=lambda c:c[2]); top=max((l for l in real),key=lambda l:l[1][2])
+    if used and top[1][2]-hi[2]>60: lowered.append((x['slug'],round(top[1][2]),top[3],round(hi[2])))
     code=json.load(open(A+'states.json')).get(x['slug']) or collections.Counter(l[4] for l in real if l[4]).most_common(1)[0][0]
     code=PROVINCE.get(code,code)
     if len(real)<2: look.append((b,x['slug'],f'{len(real)} lift'))
@@ -97,5 +102,5 @@ for b,p,src in places:
         if x['slug'] in DROPS.get('places',[]): continue
         add(b,{**x,'webcams':x.get('webcams')},mine[x['slug']],p['id'],True)
 json.dump(out,open(A+'seeds-draft.json','w'),ensure_ascii=False,indent=1)
-print(len(out),'resorts',collections.Counter(r['state'] for r in out)); print('bases above a valley lift:'); [print('  ',*m) for m in moved]; [look.append(('merged','into a split place',s)) for k,s in ALSO.items() if k not in {r['_osm'] for r in out if '_village' not in r}|{r['slug'] for r in out}]; print('to look at:'); [print('  ',*l) for l in look]
+print(len(out),'resorts',collections.Counter(r['state'] for r in out)); print('bases above a valley lift:'); [print('  ',*m) for m in moved]; [look.append(('merged','into a split place',s)) for k,s in ALSO.items() if k not in {r['_osm'] for r in out if '_village' not in r}|{r['slug'] for r in out}]; print('summits below a sightseeing lift:'); [print('  ',*m) for m in lowered]; print('to look at:'); [print('  ',*l) for l in look]
 if '-v' in os.environ.get('V',''): [print(r['slug'],r['state'],r['_lifts'],round(r['base_elev_ft']/3.28084),round(r['summit_elev_ft']/3.28084)) for r in out]

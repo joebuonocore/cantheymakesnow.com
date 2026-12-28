@@ -11,6 +11,6 @@ for line in sys.stdin.buffer:
     if 'downhill' not in (p.get('uses') or []) or (p.get('status') or 'operating')!='operating': continue
     c=[x for x in pts(f['geometry']) if len(x)>2]
     if not c: continue
-    lo=min(c,key=lambda x:x[2]); ids=[(a.get('properties') or a).get('id') for a in p.get('skiAreas') or []]
-    if ids: out.append([round(lo[0],5),round(lo[1],5),round(lo[2]),ids])
+    lo=min(c,key=lambda x:x[2]); hi=max(c,key=lambda x:x[2]); ids=[(a.get('properties') or a).get('id') for a in p.get('skiAreas') or []]
+    if ids: out.append([round(lo[0],5),round(lo[1],5),round(lo[2]),ids,round(hi[0],5),round(hi[1],5),round(hi[2])])
 json.dump(out,open(A+'run-ends.json','w')); print(n,'runs read,',len(out),'kept')
