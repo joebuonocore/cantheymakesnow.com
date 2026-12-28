@@ -82,6 +82,56 @@
    "note": "From its own hours page. To 9 PM, Sundays to 8 PM; to 9 PM every day Dec 28 to Jan 2.",
    "checked": "2026-12-28"
   },
+  "airolo": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-08",
+     "to": "2027-01-08",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-15",
+     "to": "2027-01-15",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-22",
+     "to": "2027-01-22",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-29",
+     "to": "2027-01-29",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://www.airolo.ch/eventi-airolo.php",
+   "note": "18:00 to 21:00 on the lit runs at Lüina, the small hill in the village, not at Pesciüm. Dates posted so far, mostly Fridays.",
+   "checked": "2026-12-28"
+  },
   "akakura-onsen": {
    "schedule": [
     {
@@ -633,6 +683,24 @@
    "season": null,
    "source": "https://asessippi.com/night-skiing/",
    "note": "Three late Fridays to 10 PM, from its night skiing page, and New Year's Eve, when the Squirrel Chair runs to midnight (https://asessippi.com/event/nye-at-asessippi/).",
+   "checked": "2026-12-28"
+  },
+  "atzmannig": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-27",
+   "season": null,
+   "source": "https://www.atzmaennig.ch/aktivitaeten/schneesport/nachtskifahren/",
+   "note": "19:15 to 22:00 on the lit Brustenegg runs when there's enough snow; last ride up 21:45.",
    "checked": "2026-12-28"
   },
   "auron": {
@@ -3583,6 +3651,23 @@
    "note": "Nightly to 9 PM, to 10 PM on New Year's Eve.",
    "checked": "2026-12-28"
   },
+  "engelberg-brunni": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://brunni.ch/121/de/nachtskifahren",
+   "note": "18:00 to 21:00 on the lit Klostermatte runs. Off \"until further notice\" because of the warm weather, says its own page, read Dec 28.",
+   "checked": "2026-12-28"
+  },
   "faschina": {
    "schedule": [
     {
@@ -3599,6 +3684,41 @@
    },
    "source": "https://www.damuels-mellau.at/de/nachtskilauf.html",
    "note": "Thursdays 18:00 to 21:00 on the Guggernülli lift. The page and the operator's timetable both print the first date as \"07. Jänner 2026\"; Jan 7, 2027 is a Thursday, so that is a slip.",
+   "checked": "2026-12-28"
+  },
+  "flumserberg": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-01-26",
+     "to": "2027-01-26",
+     "days": [
+      "tue"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-03-05"
+   },
+   "source": "https://www.flumserberg.ch/de/Winter-erleben/Skigebiet-Flumserberg/Nightride",
+   "note": "\"Flumserberg Galaxie\": 18:30 to 21:30 on the lit Chrüz run down to Tannenboden, in good snow and weather. The gondola from Unterterzen doesn't run in the evening.",
    "checked": "2026-12-28"
   },
   "font-romeu-pyrenees-2000": {
@@ -4393,6 +4513,25 @@
    },
    "source": "https://www.gp-onuma.com/ski/",
    "note": "Fridays and Saturdays, 17:00 to 21:00; last lift 20:45. Lift 1 only.",
+   "checked": "2026-12-28"
+  },
+  "grenchenberg": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-06",
+    "to": "2027-02-26"
+   },
+   "source": "https://jurasonnenseite.ch/erleben/auf-dem-berg/skilift",
+   "note": "18:30 to 21:00, when there's snow.",
    "checked": "2026-12-28"
   },
   "grindelwald-first": {
@@ -6771,6 +6910,57 @@
    "note": "From 19:00.",
    "checked": "2026-12-28"
   },
+  "klewenalp-stockhutte": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-05",
+     "to": "2027-02-05",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-03-05",
+     "to": "2027-03-05",
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-02",
+    "to": "2027-02-27"
+   },
+   "source": "https://www.klewenalp.ch/erleben/winter/nachtzauber",
+   "note": "17:30 to 21:00 in good conditions. Saturdays on the lit Twäregg run at Stockhütte; Dec 31, Jan 1, Feb 5 and Mar 5 on the Ergglen lift at Klewenalp. The Stockhütte evening of Dec 26 was called off.",
+   "checked": "2026-12-28"
+  },
   "klosters-selfranga": {
    "schedule": [
     {
@@ -7265,6 +7455,22 @@
    "season": null,
    "source": "https://ski-lakeridge.com/skiing-snowboarding/hours-ticket-prices/",
    "note": "Lifts to 9:30 PM; Dec 31 closes at 6 PM.",
+   "checked": "2026-12-28"
+  },
+  "langenbruck": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://deinkick.ch/skilift-langenbruck/",
+   "note": "19:30 to 22:00 on the lit run when there's enough snow; in very good snow Tuesday to Friday.",
    "checked": "2026-12-28"
   },
   "le-collet-dallevard": {
@@ -10961,6 +11167,22 @@
    "note": "Obergurgl on Mondays (Dec 14 to Mar 22), last ride up 21:30; Hochgurgl on Thursdays (Dec 10 to Mar 25), last ride up 21:00. Both from 18:30. In bad weather Monday moves to Tuesday. This week, by its live notice: Dec 28 moved to Dec 29 for wind, and Hochgurgl is on Wednesday Dec 30, read here as instead of Thursday Dec 31.",
    "checked": "2026-12-28"
   },
+  "oberholz-farner": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.skilift-oberholz.ch/nachtski",
+   "note": "18:30 to 21:00 on the lit practice tow, on selected Wednesdays when snow and weather allow; its home page says which.",
+   "checked": "2026-12-28"
+  },
   "obersaxen-mundaun": {
    "schedule": [
     {
@@ -11783,6 +12005,44 @@
    "season": null,
    "source": "https://www.pinemountainresort.com/skiing/",
    "note": "The hours table marks Thursday, Friday and Saturday \"Night Ski\".",
+   "checked": "2026-12-28"
+  },
+  "pizol": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-23",
+     "to": "2027-01-23",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-25"
+   ],
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-26"
+   },
+   "source": "https://pizol.com/veranstaltungen/nachtskifahren-nachtschlitteln/",
+   "note": "18:00 to 22:30 on the lit run from Furt to Maienberg on the Wangs side, when there's enough snow. Jan 23 and Feb 27: family evenings on the Prodboden practice lift above Bad Ragaz, 18:30 to 21:00.",
    "checked": "2026-12-28"
   },
   "pomerelle-mountain-resort": {
@@ -12788,6 +13048,24 @@
    },
    "source": "https://searchmont.com/hours/",
    "note": "3 to 8 PM on Fridays, Saturdays and holidays. Dec 28 is from its snow report (open 9 to 8).",
+   "checked": "2026-12-28"
+  },
+  "sedrun": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-31",
+    "to": "2027-03-04"
+   },
+   "source": "https://www.andermatt-sedrun-disentis.ch/de/products/snownight-sedrun",
+   "note": "\"Snownight\": 18:30 to 22:00 on the lit run at Dieni - Milez.",
    "checked": "2026-12-28"
   },
   "see-im-paznaun": {

@@ -62,7 +62,7 @@ def add(b,x,lifts,osm,shared=False):
     real=[l for l in lifts if l[2] not in ('magic_carpet','rope_tow')] or lifts
     if not real: look.append((b,x['slug'],'no lifts on the map')); return
     # A practice hill folded into a resort never sets its base. bases.json names the lift to start from where the lowest one is a town's gondola.
-    own=[l for l in real if not l[6]] or real; first=BASES.get(x['slug']); chosen=[l for l in real if first and first in (l[3] or '')]
+    own=[l for l in real if not l[6]] or real; first=BASES.get(x['slug']); chosen=[l for l in real if first and (first[1:]==l[3] if first[0]=='=' else first in (l[3] or ''))]
     if first and not chosen: look.append((b,x['slug'],'base lift not found: '+first))
     low=sorted(own,key=lambda l:l[0][2])
     # The base is the lowest lift a run comes down to: a gondola up from a valley town isn't where the snow has to be.
