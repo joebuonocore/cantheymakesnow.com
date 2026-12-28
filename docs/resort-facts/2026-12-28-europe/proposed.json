@@ -13669,6 +13669,20 @@
    "note": "Shut Monday to Thursday from Mar 8 to 24."
   },
   {
+   "slug": "claviere",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "La Coche chairlift. The other chairlifts stop between 16:00 and 16:30. From the live lift list on Dec 28: hours can change later in the winter."
+  },
+  {
    "slug": "limone-piemonte-riserva-bianca",
    "weekday": {
     "open": "08:30",
@@ -13860,6 +13874,48 @@
    ],
    "source": "https://www.san-domenico.com/inverno/info-live/situazione-impianti/",
    "note": "From 08:30 at weekends and on public holidays."
+  },
+  {
+   "slug": "sansicario",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "Cesana gondola. The chairlifts stop between 16:15 and 16:50. From the live lift list on Dec 28: hours can change later in the winter."
+  },
+  {
+   "slug": "sauze-doulx",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:50"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "Clotes chairlift from the village. The other chairlifts stop between 16:00 and 16:20. From the live lift list on Dec 28: hours can change later in the winter."
+  },
+  {
+   "slug": "sestriere",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://bulletin.digisnow.app/vialattea/it",
+   "note": "Cit Roc and Trebials chairlifts. The Fraiteve gondola (link to Sauze d'Oulx and Sansicario) stops at 15:45, the Pattemouche cable car at 16:15, the other chairlifts between 16:00 and 16:30. From the live lift list on Dec 28: hours can change later in the winter."
   },
   {
    "slug": "villars-gryon",
@@ -29072,22 +29128,6 @@
   },
   {
    "slug": "bardonecchia",
-   "why": "only a daytime timetable, which proves nothing"
-  },
-  {
-   "slug": "claviere",
-   "why": "only a daytime timetable, which proves nothing"
-  },
-  {
-   "slug": "sansicario",
-   "why": "only a daytime timetable, which proves nothing"
-  },
-  {
-   "slug": "sauze-doulx",
-   "why": "only a daytime timetable, which proves nothing"
-  },
-  {
-   "slug": "sestriere",
    "why": "only a daytime timetable, which proves nothing"
   },
   {

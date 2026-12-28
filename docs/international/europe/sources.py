@@ -2,7 +2,8 @@
 import json,re
 A='~/ctms-alps/alps/'; P='plugins/albrightlabs/cantheymakesnow/data/'; B=json.load(open(A+'barred.json')); R={r['slug'] for r in json.load(open('plugins/albrightlabs/cantheymakesnow/updates/seeds/resorts-europe.json'))}
 from urllib.parse import urlparse
-def bad(u): h=urlparse(u).netloc.lower(); return any((b in ('bergfex','skiresort') and h.split('.')[-2]==b) or h==b or h.endswith('.'+b) for b in B)
+OK={'bulletin.digisnow.app'} # no robots.txt
+def bad(u): h=urlparse(u).netloc.lower(); return h not in OK and any((b in ('bergfex','skiresort') and h.split('.')[-2]==b) or h==b or h.endswith('.'+b) for b in B)
 n=0
 for f in ('lift-hours','seasons','night-skiing','snowmaking','histories','getting-there'):
     d=json.load(open(P+f+'.json'))
