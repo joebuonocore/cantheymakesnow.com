@@ -271,6 +271,43 @@ class SiteTest extends PluginTestCase
             ->assertSee('Open-Meteo.com');
     }
 
+    public function testCopiesOfPagesCarryTheSiteThroughARush()
+    {
+        $copies = \AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class;
+        $this->resort('test-peak');
+        try {
+            // An ordinary day: every page is built, nothing says it's a copy.
+            $copies::$pretend = 0.5;
+            $built = $this->get('/resorts/test-peak')->assertStatus(200)->assertHeaderMissing('X-Page-Copy')->getContent();
+            $this->get('/resorts/test-peak')->assertStatus(200)->assertHeaderMissing('X-Page-Copy');
+            $this->get('/resorts/no-such-resort')->assertStatus(404);
+
+            // Swamped: the copy, without building the page or starting a session; a page without one is still built.
+            $copies::$pretend = 2.5;
+            $queries = 0;
+            \DB::listen(function () use (&$queries) { $queries++; });
+            $copy = $this->get('/resorts/test-peak')->assertStatus(200)->assertHeader('X-Page-Copy')->assertCookieMissing('october_session');
+            $this->assertSame($built, $copy->getContent());
+            $this->assertSame(0, $queries);
+            $this->get('/how-it-works')->assertStatus(200)->assertHeaderMissing('X-Page-Copy');
+            $this->get('/resorts/no-such-resort')->assertStatus(404);
+
+            // Overloaded: copies still, and a quick answer for the rest.
+            $copies::$pretend = 6.0;
+            $this->get('/resorts/test-peak')->assertStatus(200)->assertHeader('X-Page-Copy');
+            $this->get('/snowmaking-guide')->assertStatus(503)->assertHeader('Retry-After', '30')->assertSee('very busy right now');
+            // Nothing with a visitor's choices, an emailed link, data or a post is ever a copy, or turned away.
+            $this->get('/compare?r=test-peak')->assertStatus(200)->assertHeaderMissing('X-Page-Copy');
+            $this->get('/alerts/manage/nope')->assertHeaderMissing('X-Page-Copy');
+            $this->assertNull($copies::key(\Illuminate\Http\Request::create('/resorts/test-peak', 'POST')));
+            foreach (['/?lat=44.5&lon=-72.8', '/resorts/test-peak/terrain.json', '/alerts/manage/abc', '/trip-planner?near=Boston', '/admin'] as $url) {
+                $this->assertNull($copies::key(\Illuminate\Http\Request::create($url)), $url);
+            }
+        } finally {
+            $copies::$pretend = null;
+        }
+    }
+
     public function testCanadianResortsAreForecastByOpenMeteo()
     {
         Resort::query()->update(['is_enabled' => false]);
