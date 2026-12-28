@@ -484,6 +484,24 @@
    "note": "Three late Fridays to 10 PM, from its night skiing page, and New Year's Eve, when the Squirrel Chair runs to midnight (https://asessippi.com/event/nye-at-asessippi/).",
    "checked": "2026-12-28"
   },
+  "avers": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "22:15"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-27",
+    "to": "2027-03-03"
+   },
+   "source": "https://skiferien-graubuenden.ch/skiferien-graubuenden/",
+   "note": "Cawetta tow, 19:15 to 22:15.",
+   "checked": "2026-12-28"
+  },
   "avoriaz": {
    "schedule": [],
    "extra": [
@@ -655,6 +673,33 @@
    "season": null,
    "source": "https://www.bergeralm.net/nachtskifahren-tirol/",
    "note": "Wednesday, Friday and Saturday from 18:30, mid-December to early March. Chairlift and drag lift until 21:00, gondola until 21:30.",
+   "checked": "2026-12-28"
+  },
+  "bergun": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-11"
+   },
+   "source": "https://www.berguen-filisur.graubuenden.ch/de/winter/nachtskifahren-skilift-tect",
+   "note": "19:30 to 21:00 on the lit Tect tow in the village.",
    "checked": "2026-12-28"
   },
   "berkshire-east": {
@@ -846,6 +891,79 @@
    },
    "source": "https://www.bigwhite.com/events-activities/winter-activities/night-skiing",
    "note": "Regular schedule starts Jan 3 (TELUS Park Fri-Sat only). Holiday nightly sessions Dec 18-Jan 2, none Dec 24 and 31 (TELUS Park from Dec 25). Hours 3:30-8 PM.",
+   "checked": "2026-12-28"
+  },
+  "bivio": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-22",
+     "to": "2026-12-22",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-02",
+     "to": "2027-02-02",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-02-09",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-16",
+     "to": "2027-02-16",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-23",
+     "to": "2027-02-23",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-03-02",
+     "to": "2027-03-02",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-03-09",
+     "to": "2027-03-09",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.graubuenden.ch/de/veranstaltungen/apres-ski-snowli-night",
+   "note": "Snowli Night: only the children's area, lit from dusk, magic carpet until 19:00, in good weather.",
    "checked": "2026-12-28"
   },
   "black-mountain-of-maine": {
@@ -2810,6 +2928,30 @@
    },
    "source": "https://cypressmountain.com/hours",
    "note": "9 AM to 10 PM daily from Dec 21; no night skiing Dec 24-25"
+  },
+  "davos-rinerhorn": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-25",
+    "2027-01-20",
+    "2027-01-22"
+   ],
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.davos.ch/aktivitaeten/schneesport/wintersport-bei-nacht",
+   "note": "19:00 to 22:30 on the lit valley run. Dates from the lift company's event list.",
+   "checked": "2026-12-28"
   },
   "detroit-mountain": {
    "schedule": [
@@ -5605,6 +5747,30 @@
    "note": "17:00 to 20:00 on the first pair lift, last ride 19:45, from its daily lift table. It names no days off; it says to ask before you go.",
    "checked": "2026-12-28"
   },
+  "klosters-selfranga": {
+   "schedule": [
+    {
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-22",
+    "to": null
+   },
+   "source": "http://www.skiliftselfranga.ch/",
+   "note": "T-bar, Tuesdays 19:00 to 21:00 and Fridays 19:30 to 21:30, all season.",
+   "checked": "2026-12-28"
+  },
   "koide": {
    "schedule": [],
    "extra": [
@@ -5955,6 +6121,55 @@
    "note": "19:00 to 21:00 on the lit Petite Combe beginners' run and tow.",
    "checked": "2026-12-28"
   },
+  "laax": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-02-05",
+     "to": "2027-02-05",
+     "days": [
+      "fri"
+     ],
+     "close": "21:45"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-12",
+     "days": [
+      "fri"
+     ],
+     "close": "21:45"
+    },
+    {
+     "from": "2027-02-19",
+     "to": "2027-02-19",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-02-26",
+     "to": "2027-02-26",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-03-05",
+     "to": "2027-03-05",
+     "days": [
+      "fri"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "season": null,
+   "source": "https://www.laax.com/night",
+   "note": "Lit 6 km run from Curnius to Laax on Feb 19, Feb 26 and Mar 5, 19:00 to 21:30. On Feb 5 and 12 only the lit snowpark at Crap Sogn Gion, last ride up at the pipe 21:45.",
+   "checked": "2026-12-28"
+  },
   "lakeridge-resort": {
    "schedule": [
     {
@@ -6141,6 +6356,49 @@
    },
    "source": "https://skileavenworth.com/hours",
    "note": "Wed-Fri 3:30-8pm evening session during regular season; page doesn't use the term night skiing"
+  },
+  "lenzerheide": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-05",
+     "days": [
+      "tue"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-03-12"
+   },
+   "source": "https://arosalenzerheide.swiss/de/Lenzerheide/Winter/Bergerlebnisse/Nachtskifahren",
+   "note": "18:00 to 22:00 on the lit 3.5 km Stätzertäli run (Proschieri tow and Stätzertäli chairlift).",
+   "checked": "2026-12-28"
   },
   "leogang": {
    "schedule": [
@@ -9025,6 +9283,38 @@
    "note": "Obergurgl on Mondays (Dec 14 to Mar 22), last ride up 21:30; Hochgurgl on Thursdays (Dec 10 to Mar 25), last ride up 21:00. Both from 18:30. In bad weather Monday moves to Tuesday. This week, by its live notice: Dec 28 moved to Dec 29 for wind, and Hochgurgl is on Wednesday Dec 30, read here as instead of Thursday Dec 31.",
    "checked": "2026-12-28"
   },
+  "obersaxen-mundaun": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-26",
+     "to": "2027-03-02",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-30",
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-04"
+   },
+   "source": "https://www.obersaxen-mundaun.ch/de/erlebnisse/wintererlebnisse",
+   "note": "19:00 to 21:00, free, in good weather: Tuesdays at Vella (from Jan 26), Wednesdays at Chummenbühl, Thursdays at Valata.",
+   "checked": "2026-12-28"
+  },
   "obertauern": {
    "schedule": [
     {
@@ -10041,6 +10331,32 @@
    "note": "Regular night hours start Jan 4.",
    "checked": "2026-12-27"
   },
+  "san-bernardino": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-05",
+     "days": [
+      "tue"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://sanbernardino-swissalps.com/impianti",
+   "note": "Pian Cales, 19:00 to 22:00. More dates still being set, says its site.",
+   "checked": "2026-12-28"
+  },
   "sannokura": {
    "schedule": [],
    "extra": [
@@ -10248,6 +10564,39 @@
    "season": null,
    "source": "https://sasquatchmountain.ca/hours/",
    "note": "From a search result quoting its own hours page. SkiCentral had it closing at 4 PM on Dec 27, so check that night skiing has started.",
+   "checked": "2026-12-28"
+  },
+  "savognin": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-11",
+     "to": "2027-02-11",
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-03-04",
+     "to": "2027-03-04",
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.valsurses.ch/de/veranstaltungskalender/nachtspektakel-savognin",
+   "note": "18:00 to 22:00 on the lit valley run, with a ski school and snowcat show at 20:00.",
    "checked": "2026-12-28"
   },
   "schmittenhohe": {
@@ -11593,6 +11942,24 @@
    "note": "Hill hours; the page doesn't say night skiing. Sundays close at 6 PM, except Jan 17 and Feb 14.",
    "checked": "2026-12-28"
   },
+  "splugen-tambo": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://www.spluegen.ch/bergbahnen/tickets/",
+   "note": "New Year's Eve, 19:00 to 22:00. More evenings to follow, says its bulletin.",
+   "checked": "2026-12-28"
+  },
   "spring-mountain": {
    "schedule": [
     {
@@ -11654,6 +12021,41 @@
    },
    "source": "https://www.springvalley.co.jp/winter/gelande/nighter",
    "note": "Nightly to 22:00, Fridays and Saturdays to 23:00, Dec 31 to 21:00. All night, to 5:00, on Jan 16, Feb 20 and Mar 6.",
+   "checked": "2026-12-28"
+  },
+  "st-moritz-corvatsch": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "01:40"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-04",
+     "to": "2027-01-29",
+     "days": [
+      "fri"
+     ],
+     "close": "00:40"
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "days": [
+      "thu"
+     ],
+     "close": "01:40"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-09"
+   },
+   "source": "https://www.corvatsch-diavolezza.ch/erlebnisse/corvatsch-snow-night",
+   "note": "Snow Night from 19:00 on the lit 4.2 km run from Murtèl to Surlej. Last cable car up 00:40 in December and January, 01:40 from February and on New Year's Eve.",
    "checked": "2026-12-28"
   },
   "station-gallix": {
@@ -14186,6 +14588,10 @@
   },
   "rittner-horn": {
    "source": "https://www.ritten.com/en/1505-price-list-winter",
+   "checked": "2026-12-28"
+  },
+  "brambruesch": {
+   "source": "https://www.churbergbahnen.ch/de/Bergbahnen/Betriebszeiten-Tarife",
    "checked": "2026-12-28"
   }
  }
