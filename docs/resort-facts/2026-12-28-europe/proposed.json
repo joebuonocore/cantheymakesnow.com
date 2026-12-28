@@ -2600,54 +2600,6 @@
    "note": "From Mar 1 it opens and closes an hour earlier."
   },
   {
-   "slug": "kanzelwand",
-   "weekday": {
-    "open": "08:30",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-04",
-    "to": "2027-04-04"
-   },
-   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
-   "note": "Last ride to the Fellhorn 15:30 from the valley."
-  },
-  {
-   "slug": "hochlitten",
-   "weekday": {
-    "open": "13:00",
-    "close": "16:00"
-   },
-   "weekend": {
-    "open": "09:00",
-    "close": "16:00"
-   },
-   "season": null,
-   "periods": [
-    {
-     "from": "2026-12-26",
-     "to": "2027-01-06",
-     "weekday": {
-      "open": "09:00",
-      "close": "16:00"
-     },
-     "weekend": null,
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ]
-    }
-   ],
-   "source": "https://www.skilifte-hochlitten.com/herzlich-willkommen/",
-   "note": "Daily 09:00 to 16:00 in the Christmas and carnival holidays, 13:00 to 16:00 Monday to Friday otherwise."
-  },
-  {
    "slug": "silvretta-montafon",
    "weekday": {
     "open": "08:15",
@@ -3123,6 +3075,54 @@
    ],
    "source": "https://www.bodensee-vorarlberg.com/skifahren-am-heumoeserlift-ebnit",
    "note": "Planned for Saturdays and Sundays when there is snow, also Fridays in good conditions and more in the holidays. No times on the page."
+  },
+  {
+   "slug": "kanzelwand",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "Last ride to the Fellhorn 15:30 from the valley."
+  },
+  {
+   "slug": "hochlitten",
+   "weekday": {
+    "open": "13:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.skilifte-hochlitten.com/herzlich-willkommen/",
+   "note": "Daily 09:00 to 16:00 in the Christmas and carnival holidays, 13:00 to 16:00 Monday to Friday otherwise."
   },
   {
    "slug": "ankogel-mallnitz",
@@ -9981,6 +9981,96 @@
    "note": "Daily in the school holidays, weekends in January, all with snow. Without snow, other activities run 10:00 to 17:00."
   },
   {
+   "slug": "forni-di-sopra",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.turismofvg.it/montagna/infoneve",
+   "note": "From search results quoting the operator's snow report page (undated). One copy says 08:30 at weekends; bergfex.com says 09:00 to 16:30."
+  },
+  {
+   "slug": "piancavallo",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.turismofvg.it/montagna/infoneve",
+   "note": "From search results quoting the operator's snow report page (undated). bergfex.com also says 09:00 to 16:00."
+  },
+  {
+   "slug": "sauris",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.turismofvg.it/montagna/infoneve",
+   "note": "From search results quoting the operator's snow report page (undated). bergfex.com says 09:00 to 16:30."
+  },
+  {
+   "slug": "sella-nevea",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.turismofvg.it/montagna/infoneve",
+   "note": "From search results quoting the operator's snow report page (undated)."
+  },
+  {
+   "slug": "tarvisio",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.turismofvg.it/montagna/infoneve",
+   "note": "From search results quoting the operator's snow report page (undated). 08:30 also on public holidays."
+  },
+  {
+   "slug": "zoncolan",
+   "weekday": {
+    "open": "08:30",
+    "close": "15:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.turismofvg.it/montagna/infoneve",
+   "note": "From search results quoting the operator's snow report page (undated). Another copy of the page says 16:00."
+  },
+  {
    "slug": "3-zinnen-dolomites",
    "weekday": {
     "open": "08:15",
@@ -10519,6 +10609,548 @@
    },
    "source": "https://www.watles.net/en/hours-contact-information/hours-of-operation/",
    "note": null
+  },
+  {
+   "slug": "paganella-andalo",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.paganella.net/en/news/slopes-lifts-and-open-services",
+   "note": "The upper lifts stop 15 minutes earlier."
+  },
+  {
+   "slug": "bolbeno",
+   "weekday": {
+    "open": "13:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-07"
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-14",
+     "to": "2027-01-14",
+     "days": [
+      "thu"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-21",
+     "to": "2027-01-21",
+     "days": [
+      "thu"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-02",
+     "to": "2027-02-02",
+     "days": [
+      "tue"
+     ],
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.bolbeno.info/it/centro-sci/info-orari-e-prezzi",
+   "note": "On weekdays only in the afternoon. On Jan 14, Jan 21 and Feb 2 also 09:00 to 12:00, with a break until 13:30. From Feb 8 to 14 also open in the morning, no time given."
+  },
+  {
+   "slug": "brentonico",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://www.brentonicoski.com/it/od/1076/impianti-aperti-tutti-i-giorni-",
+   "note": null
+  },
+  {
+   "slug": "canazei",
+   "weekday": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/belvedere-col-rodella",
+   "note": "The gondolas from Canazei and Campitello. Most upper lifts run 08:45 or 09:00 to 16:30 or 16:45."
+  },
+  {
+   "slug": "alpe-cermis",
+   "weekday": {
+    "open": "08:15",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.alpecermis.it/prezzi-e-orari/prezzi-e-orari-invernali/",
+   "note": "The Val di Fiemme lift list says 08:30 to 16:30."
+  },
+  {
+   "slug": "folgaria",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": null
+   },
+   "source": "https://www.trentino.com/it/sport-e-tempo-libero/sport-invernali/aree-sciistiche-nel-trentino/folgaria-ski/",
+   "note": "From trentino.com: the lift company's own site could not be reached."
+  },
+  {
+   "slug": "folgarida-marilleva",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-04-04"
+   },
+   "periods": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "07:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-07",
+     "to": "2027-02-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "07:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.ski.it/en/info-live/lift-status",
+   "note": "Some upper lifts start at 08:40. Early opening at 07:30 for the main lifts, Dec 29 to Jan 6 and Feb 7 to 21, only in good weather."
+  },
+  {
+   "slug": "lavarone",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": null
+   },
+   "source": "https://www.trentino.com/it/sport-e-tempo-libero/sport-invernali/aree-sciistiche-nel-trentino/skicenter-lavarone/",
+   "note": "From trentino.com: the lift company's own site could not be reached."
+  },
+  {
+   "slug": "madonna-di-campiglio",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-04-11"
+   },
+   "periods": [
+    {
+     "from": "2026-12-29",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "07:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-07",
+     "to": "2027-02-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "07:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.ski.it/en/info-live/lift-status",
+   "note": "The Grostè lifts stop at 16:10 to 16:15; after Apr 4 only the Spinale and Grostè side runs. Early opening at 07:30 for the main lifts, Dec 29 to Jan 6 and Feb 7 to 21, only in good weather; 08:30 is that page's \"an hour early\"."
+  },
+  {
+   "slug": "alpe-lusia",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.alpelusia.it/it/inverno/impianti",
+   "note": "The Campo chairlifts start at 08:40."
+  },
+  {
+   "slug": "molveno-pradel",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-14"
+   },
+   "byDay": {
+    "wed": {
+     "open": "08:30",
+     "close": "20:00"
+    }
+   },
+   "also": [
+    [
+     "2026-12-05",
+     "2026-12-08"
+    ]
+   ],
+   "source": "https://www.funiviemolveno.it/orari-e-prezzi-inverno-2026-2027/",
+   "note": "The chairlift runs 08:45 to 16:00. On Wednesdays the lifts stay open until 20:00, for sledging: the sledge run is not lit."
+  },
+  {
+   "slug": "monte-bondone",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skimontebondone.it/skipass-giornalieri-stagionali-e-orari-sul-monte-bondone/",
+   "note": "The hours its day tickets are valid."
+  },
+  {
+   "slug": "pampeago",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.visitfiemme.it/en/activities/skiing/lifts-and-slopes",
+   "note": "The Agnello chairlift starts at 08:00. After Apr 4 the Pala di Santa and Residenza lifts are closed."
+  },
+  {
+   "slug": "passo-brocon",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-04",
+    "to": null
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skilagorai.it/it/inverno/contatti/",
+   "note": null
+  },
+  {
+   "slug": "passo-mendola",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14"
+   },
+   "days": [
+    "mon",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-08",
+     "2026-12-08"
+    ],
+    [
+     "2026-12-19",
+     "2027-01-10"
+    ],
+    [
+     "2027-02-04",
+     "2027-02-15"
+    ]
+   ],
+   "except": [
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-18",
+    "2027-01-11"
+   ],
+   "source": "https://www.joyvaldinonalps.it/pdf/orari_Inverno-26-27.pdf",
+   "note": "Monte Roen chairlift, from its calendar and if there is snow. The Monte Nock chairlift in Ruffrè runs only in the evening, from 16:30."
+  },
+  {
+   "slug": "passo-rolle",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.sanmartino.com/en/lifts-and-slopes-live-info/lifts-open",
+   "note": "Cimon and Ferrari chairlifts; Paradiso runs 09:00 to 16:30. The Castellazzo chairlift, due to open Dec 28, was closed that day."
+  },
+  {
+   "slug": "pejo-3000",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skipejo.it/en/lifts-and-slopes/lifts/",
+   "note": null
+  },
+  {
+   "slug": "pinzolo",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-03",
+    "to": "2027-03-31"
+   },
+   "periods": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "07:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "07:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.ski.it/en/info-live/lift-status",
+   "note": "The gondola from the village runs until 16:50. Early opening at 07:30 on the two gondolas to Doss del Sabion, Dec 29 to Jan 3 except Jan 1, only in good weather."
+  },
+  {
+   "slug": "pozza-di-fassa",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/buffaure-ciampac",
+   "note": "The gondola from Alba stops at 16:25."
+  },
+  {
+   "slug": "predazzo",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.visitfiemme.it/en/activities/skiing/lifts-and-slopes",
+   "note": "The gondola from Predazzo runs until 16:45."
+  },
+  {
+   "slug": "san-martino-di-castrozza",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.sanmartino.com/en/lifts-and-slopes-live-info/lifts-open",
+   "note": "Most upper lifts stop at 16:00 to 16:15. The Colbricon Express gondola runs until Mar 29, Colverde and Rosetta until Mar 21."
+  },
+  {
+   "slug": "vigo-di-fassa",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/catinaccio",
+   "note": "The cable car from Vigo stops at 16:00."
   }
  ],
  "night": [
@@ -11409,24 +12041,6 @@
    "note": "Wednesdays from 17:30: gondola until 21:00, last start from the middle station at 21:30. 4 km run at the Gaislachkogl."
   },
   {
-   "slug": "kanzelwand",
-   "schedule": [
-    {
-     "days": [
-      "wed"
-     ],
-     "close": "21:00"
-    }
-   ],
-   "extra": [],
-   "season": {
-    "from": "2026-12-16",
-    "to": "2027-03-10"
-   },
-   "source": "https://embed.kleinwalsertal.com/en/event/night-skiing-at-kessler-lift-and-snowpark-crystal-ground~3806",
-   "note": "Kessler lift in Riezlern, beside the Kanzelwand gondola, 19:00 to 21:00, if there is snow."
-  },
-  {
    "slug": "diedamskopf",
    "schedule": [],
    "extra": [
@@ -11507,6 +12121,24 @@
    "season": null,
    "source": "https://www.3taeler.at/de/skiregion/schilifte-groellerkopf-uebersaxen.html",
    "note": "Tuesday to Saturday, 19:00 to 21:00, from the 3TälerPass page, which does not say which winter. The lift has not opened yet."
+  },
+  {
+   "slug": "kanzelwand",
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-16",
+    "to": "2027-03-10"
+   },
+   "source": "https://embed.kleinwalsertal.com/en/event/night-skiing-at-kessler-lift-and-snowpark-crystal-ground~3806",
+   "note": "Kessler lift in Riezlern, beside the Kanzelwand gondola, 19:00 to 21:00, if there is snow."
   },
   {
    "slug": "bad-kleinkirchheim",
@@ -13950,6 +14582,25 @@
    "note": "Gentianes run at Pyrénées 2000, 700 m, €7. Saturdays 18:00 to 21:00 outside the school holidays; Mondays and Tuesdays in the holidays, 18:00 to 21:00 at Christmas and 18:30 to 21:30 in February. The page gives no dates: these follow the French school holidays, all zones."
   },
   {
+   "slug": "tarvisio",
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-03-05"
+   },
+   "source": "https://primafriuli.it/tarvisio-sci-notturna-di-prampero-2027",
+   "note": "Di Prampero run on Monte Lussari, 20:00 to 23:00, last gondola at 22:45. Nine Fridays, from a news report on the operator's calendar; its own page says Fridays from January to March."
+  },
+  {
    "slug": "3-zinnen-dolomites",
    "schedule": [
     {
@@ -14073,6 +14724,287 @@
    "season": null,
    "source": "https://obereggen.com/en/ropeways/winter/illuminated_slopes",
    "note": "Obereggen run and night park, from 19:00. Included in multi-day passes. Its page gives no last night."
+  },
+  {
+   "slug": "paganella-andalo",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": null,
+   "source": "https://www.paganella.net/en/experiences/night-skiing",
+   "note": "Cacciatori 1 run from the Andalo gondola, 19:30 to 22:30, own ticket or multi-day pass. Also open on Friday Jan 1. Its page gives no last night."
+  },
+  {
+   "slug": "bolbeno",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-23",
+     "to": "2026-12-23",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.bolbeno.info/it/centro-sci/sciare-in-notturna",
+   "note": "18:30 to 21:00 on all runs. In the Christmas holidays on set evenings instead."
+  },
+  {
+   "slug": "alpe-cermis",
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "except": [
+    "2026-12-30"
+   ],
+   "season": null,
+   "source": "https://www.alpecermis.it/inverno/pista-olimpia-giorno-e-notte/",
+   "note": "Olimpia 3 run, 19:30 to 22:30. In the last week of December it moves from Wednesday to Tuesday Dec 29. Its page gives no last night."
+  },
+  {
+   "slug": "folgarida-marilleva",
+   "schedule": [],
+   "extra": [],
+   "except": [],
+   "season": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.ski.it/en/activities/night-skiing",
+   "note": "On selected evenings on the lit Biancaneve run (no. 27) at Marilleva. On Dec 28 its page said dates and times were still to be confirmed."
+  },
+  {
+   "slug": "monte-bondone",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-05",
+     "days": [
+      "tue"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "except": [],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-04"
+   },
+   "source": "https://www.skimontebondone.it/sci-notturno-sopra-le-luci-della-citta-monte-bondone/",
+   "note": "20:00 to 22:30 on 5 km of lit runs at the Montesel lift. In the Christmas holidays on Saturdays and Tuesdays instead."
+  },
+  {
+   "slug": "passo-brocon",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": {
+    "from": "2026-12-09",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.skilagorai.it/it/inverno/attivita/sci-notturno/",
+   "note": "19:30 to 22:30 on four lit runs."
+  },
+  {
+   "slug": "passo-mendola",
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "22:30"
+    },
+    {
+     "days": [
+      "thu",
+      "sat"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-23",
+     "to": "2026-12-24",
+     "days": [
+      "wed",
+      "thu"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-04",
+     "days": [
+      "sat",
+      "sun",
+      "mon"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "days": [
+      "wed"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "except": [],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.joyvaldinonalps.it/pdf/orari_Inverno-26-27.pdf",
+   "note": "Monte Nock chairlift in Ruffrè, from 16:30, own evening ticket. On Jan 2 only the black run after 17:00."
   }
  ],
  "noNight": [
@@ -15305,22 +16237,6 @@
    "note": "Closing day from skiresort.info; its own site says mid-March, depending on snow."
   },
   {
-   "slug": "kanzelwand",
-   "opens": "2026-12-04",
-   "closes": "2027-04-04",
-   "waiting": null,
-   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
-   "note": null
-  },
-  {
-   "slug": "hochlitten",
-   "opens": "2026-12-26",
-   "closes": null,
-   "waiting": null,
-   "source": "https://www.skilifte-hochlitten.com/herzlich-willkommen/",
-   "note": "Daily from Dec 26 with one lift; weekends may have run earlier."
-  },
-  {
    "slug": "silvretta-montafon",
    "opens": "2026-11-27",
    "closes": "2027-04-11",
@@ -15527,6 +16443,22 @@
    "waiting": "2026-12-28",
    "source": "https://www.skiresort.com/en/ski-resort/groellerkopf-uebersaxen/",
    "note": "From skiresort.com, which shows it closed on Dec 28 and gives Jan 2 as the planned start, if there is snow."
+  },
+  {
+   "slug": "kanzelwand",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "hochlitten",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skilifte-hochlitten.com/herzlich-willkommen/",
+   "note": "Daily from Dec 26 with one lift; weekends may have run earlier."
   },
   {
    "slug": "ankogel-mallnitz",
@@ -17913,6 +18845,54 @@
    "note": "Only when there's snow. Mar 7 is the last day of its winter calendar."
   },
   {
+   "slug": "forni-di-sopra",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.turismofvg.it/en/mountain365/rates/winter-skipass/26-27-winter-calendar",
+   "note": "Varmost ran Dec 5 to 8 and 12 to 13, then daily from Dec 18. The region's calendar: Dec 5 to Easter Monday, Mar 29. From search results quoting the regional lift operator's site, which does not answer from here."
+  },
+  {
+   "slug": "piancavallo",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.turismofvg.it/en/mountain365/rates/winter-skipass/26-27-winter-calendar",
+   "note": "Only the beginner lifts ran from Dec 5 to 8; on Dec 23 still partly open. The region's calendar: Dec 5 to Easter Monday, Mar 29. From search results quoting the regional lift operator's site, which does not answer from here."
+  },
+  {
+   "slug": "sauris",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.turismofvg.it/en/mountain365/rates/winter-skipass/26-27-winter-calendar",
+   "note": "On Dec 11 its runs were shut until further notice; the carpet at Sauris di Sopra was announced again for Dec 26. Nothing found on when the drag lifts open. The region's calendar: Dec 5 to Easter Monday, Mar 29. From search results quoting the regional lift operator's site, which does not answer from here."
+  },
+  {
+   "slug": "sella-nevea",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.turismofvg.it/en/mountain365/rates/winter-skipass/26-27-winter-calendar",
+   "note": "The region's calendar: Dec 5 to Easter Monday, Mar 29. From search results quoting the regional lift operator's site, which does not answer from here."
+  },
+  {
+   "slug": "tarvisio",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.turismofvg.it/en/mountain365/rates/winter-skipass/26-27-winter-calendar",
+   "note": "The region's calendar: Dec 5 to Easter Monday, Mar 29. From search results quoting the regional lift operator's site, which does not answer from here."
+  },
+  {
+   "slug": "zoncolan",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.turismofvg.it/en/mountain365/rates/winter-skipass/26-27-winter-calendar",
+   "note": "The region's calendar: Dec 5 to Easter Monday, Mar 29. From search results quoting the regional lift operator's site, which does not answer from here."
+  },
+  {
    "slug": "3-zinnen-dolomites",
    "opens": "2026-11-28",
    "closes": "2027-04-04",
@@ -18134,6 +19114,182 @@
    "closes": "2027-03-29",
    "waiting": null,
    "source": "https://www.watles.net/en/hours-contact-information/hours-of-operation/",
+   "note": null
+  },
+  {
+   "slug": "paganella-andalo",
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.paganella.net/en/news/slopes-lifts-and-open-services",
+   "note": "Closing day from trentino.com and OnTheSnow: not on its own pages."
+  },
+  {
+   "slug": "bolbeno",
+   "opens": "2026-12-25",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.visittrentino.info/en/bolbeno_md_2173",
+   "note": "From the Trentino tourist board. Its own hours start on Dec 26 and end on Mar 7."
+  },
+  {
+   "slug": "brentonico",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.visittrentino.info/en/articles/ski-and-fun/ski-season-news",
+   "note": "From the Trentino tourist board. Its own site gives no closing day: trentino.com says Mar 29, OnTheSnow Mar 21."
+  },
+  {
+   "slug": "canazei",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/belvedere-col-rodella",
+   "note": null
+  },
+  {
+   "slug": "alpe-cermis",
+   "opens": "2026-11-28",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.visitfiemme.it/en/activities/skiing/lifts-and-slopes",
+   "note": "Closing day from the Val di Fiemme lift list (every main lift to Apr 11), also skiresort.info. Its own page says \"Nov 28, 2026 to Apr 4, 2026\", a slip."
+  },
+  {
+   "slug": "folgaria",
+   "opens": "2026-11-28",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.ladige.it/montagna/sci-lattesa-e-finita-prime-aperture-dal-21-uowkzo4g",
+   "note": "From L'Adige (Nov 16): Folgaria-Fiorentini from Nov 28; the Trentino tourist board says Dec 4. Costa and Francolini followed on Dec 6. Closing day not confirmed: trentino.com says Apr 4, OnTheSnow Mar 29."
+  },
+  {
+   "slug": "folgarida-marilleva",
+   "opens": "2026-12-03",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.ski.it/en/info-live/lift-status",
+   "note": null
+  },
+  {
+   "slug": "lavarone",
+   "opens": "2026-12-05",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.ladige.it/montagna/sci-lattesa-e-finita-prime-aperture-dal-21-uowkzo4g",
+   "note": "From L'Adige. Closing day not confirmed: trentino.com says Mar 21, OnTheSnow Mar 28."
+  },
+  {
+   "slug": "madonna-di-campiglio",
+   "opens": "2026-11-27",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.ski.it/en/info-live/lift-status",
+   "note": "The Grostè lifts also ran on a preview weekend, Nov 21 and 22 (L'Adige). Pradalago and 5 Laghi close on Apr 4."
+  },
+  {
+   "slug": "alpe-lusia",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/alpe-lusia",
+   "note": null
+  },
+  {
+   "slug": "molveno-pradel",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.funiviemolveno.it/orari-e-prezzi-inverno-2026-2027/",
+   "note": "Open Dec 5 to 8, then daily from Dec 18."
+  },
+  {
+   "slug": "monte-bondone",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.skimontebondone.it/apertura-stagione-2026-27/",
+   "note": "Closing day from L'Adige, weather permitting; trentino.com says Mar 14."
+  },
+  {
+   "slug": "pampeago",
+   "opens": "2026-11-28",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.latemar.it/en/news/pampeago-closing-day/",
+   "note": "Its home page says until Apr 4, but its events give Apr 11 as Pampeago's closing day, and the Val di Fiemme list has most lifts running until then."
+  },
+  {
+   "slug": "passo-brocon",
+   "opens": "2026-12-04",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skilagorai.it/it/inverno/",
+   "note": "Closing day not on its site: trentino.com says Mar 29, OnTheSnow Mar 21."
+  },
+  {
+   "slug": "passo-mendola",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.joyvaldinonalps.it/pdf/orari_Inverno-26-27.pdf",
+   "note": "First and last day of its calendar, if there is snow. The Trentino tourist board had no date for Mendola and Dec 23 for Monte Nock."
+  },
+  {
+   "slug": "passo-rolle",
+   "opens": "2026-12-05",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.sanmartino.com/en/lifts-and-slopes-live-info/lifts-open",
+   "note": null
+  },
+  {
+   "slug": "pejo-3000",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.skipejo.it/en/lifts-and-slopes/lifts/",
+   "note": "Opening day from its own site, closing day from L'Adige."
+  },
+  {
+   "slug": "pinzolo",
+   "opens": "2026-12-03",
+   "closes": "2027-03-31",
+   "waiting": null,
+   "source": "https://www.ski.it/en/info-live/lift-status",
+   "note": null
+  },
+  {
+   "slug": "pozza-di-fassa",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/buffaure-ciampac",
+   "note": null
+  },
+  {
+   "slug": "predazzo",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.latemar.it/en/",
+   "note": null
+  },
+  {
+   "slug": "san-martino-di-castrozza",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.sanmartino.com/en/lifts-and-slopes-live-info/lifts-open",
+   "note": null
+  },
+  {
+   "slug": "vigo-di-fassa",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.fassa.com/en/ski-lifts-slopes/ski-areas/catinaccio",
    "note": null
   }
  ],
@@ -19319,6 +20475,26 @@
    "reason": "night skiing: nothing found"
   },
   {
+   "slug": "forni-di-sopra",
+   "reason": "Night skiing: nothing found for this winter. The operator's site could not be opened."
+  },
+  {
+   "slug": "piancavallo",
+   "reason": "Night skiing: none found, only ski touring on Tuesday evenings last winter. The operator's site could not be opened."
+  },
+  {
+   "slug": "sauris",
+   "reason": "Night skiing: the operator's 2026-27 prices include a night ticket (12 euros), but no evenings were found."
+  },
+  {
+   "slug": "sella-nevea",
+   "reason": "Night skiing: none found, only ski touring on Friday evenings, Jan 15 to Mar 12. The operator's site could not be opened."
+  },
+  {
+   "slug": "zoncolan",
+   "reason": "Night skiing: none found, only ski touring on Wednesday evenings. The operator's site could not be opened."
+  },
+  {
    "slug": "alpe-di-siusi",
    "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
   },
@@ -19401,6 +20577,70 @@
   {
    "slug": "watles",
    "reason": "Night skiing: evenings are for tobogganing; no night skiing found."
+  },
+  {
+   "slug": "brentonico",
+   "reason": "Night skiing: only the ski school's Thursday torchlight descents found; its site does not say there is none. Closing day: not on its site."
+  },
+  {
+   "slug": "canazei",
+   "reason": "Night skiing: none found here; fassa.com names only the Aloch run in Pozza."
+  },
+  {
+   "slug": "folgaria",
+   "reason": "Night skiing: only torchlight descents found; the lift company's own site could not be reached. Closing day: see the season note."
+  },
+  {
+   "slug": "lavarone",
+   "reason": "Night skiing: only torchlight descents found; the lift company's own site could not be reached. Closing day: see the season note."
+  },
+  {
+   "slug": "madonna-di-campiglio",
+   "reason": "Night skiing: the ski area's night skiing page names only the Biancaneve run at Marilleva; nothing says there is none here. The Dec 23 night slalom is a race, and evenings on Pradalago are for ski touring."
+  },
+  {
+   "slug": "alpe-lusia",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "molveno-pradel",
+   "reason": "Night skiing: Wednesday evenings are for sledging with a headlamp (lifts until 20:00); its site does not say whether the ski run is open then."
+  },
+  {
+   "slug": "pampeago",
+   "reason": "Night skiing: the Latemar site offers it at Obereggen only; it does not say there is none here."
+  },
+  {
+   "slug": "passo-brocon",
+   "reason": "Closing day: not on its site."
+  },
+  {
+   "slug": "passo-rolle",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "pejo-3000",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "pinzolo",
+   "reason": "Night skiing: the ski area's night skiing page names only the Biancaneve run at Marilleva; nothing says there is none here."
+  },
+  {
+   "slug": "pozza-di-fassa",
+   "reason": "Night skiing: the Aloch run in Pozza is lit, but fassa.com said its evenings were suspended in 2025-26 (from a search result) and gives no evenings for this winter."
+  },
+  {
+   "slug": "predazzo",
+   "reason": "Night skiing: the Latemar site offers it at Obereggen only; it does not say there is none here."
+  },
+  {
+   "slug": "san-martino-di-castrozza",
+   "reason": "Night skiing: no evenings found for this winter. The Colverde run is lit, but its site said it was closed to skiers in the evening in 2024-25."
+  },
+  {
+   "slug": "vigo-di-fassa",
+   "reason": "Night skiing: none found here; fassa.com names only the Aloch run in Pozza."
   }
  ]
 }

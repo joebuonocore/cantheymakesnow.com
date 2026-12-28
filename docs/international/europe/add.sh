@@ -1,7 +1,8 @@
 # Add finished batches to the local site. bash add.sh  (every batch with a places.json)
 set -e
 S=~/ctms-alps; cd 
-B=$(ls $S/alps/out/*/places.json | sed -E 's#.*/out/([^/]*)/.*#\1#' | tr '\n' ' '); python3 -I $S/alps/check.py $B
+B=$(cat $S/alps/done.txt) # only batches whose research has been handed in
+python3 -I $S/alps/check.py $B
 python3 -I $S/alps/dups.py; python3 -I $S/alps/seeds.py $B; python3 -I $S/alps/borders.py; python3 -I $S/alps/load.py $B; python3 -I $S/alps/passes.py
 python3 -I docs/resort-facts/apply.py docs/resort-facts/2026-12-28-europe --write | grep -E "changes|skip|not |Not|bad" | tail -8; rm -r docs/resort-facts/__pycache__ 2>/dev/null || true
 cat > ctms-eu-tmp.php <<'P'

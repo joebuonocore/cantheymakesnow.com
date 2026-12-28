@@ -123,6 +123,33 @@
    "note": "17:30 to 21:00 on the Blausee chairlift (Bettmeralp) and the Golmenegg tow (Riederalp). Its own page lists the next Tuesdays from Dec 29; goms.ch gives every Tuesday until Apr 3.",
    "checked": "2026-12-28"
   },
+  "alpe-cermis": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "except": [
+    "2026-12-30"
+   ],
+   "season": null,
+   "source": "https://www.alpecermis.it/inverno/pista-olimpia-giorno-e-notte/",
+   "note": "Olimpia 3 run, 19:30 to 22:30. In the last week of December it moves from Wednesday to Tuesday Dec 29. Its page gives no last night.",
+   "checked": "2026-12-28"
+  },
   "alpe-dhuez": {
    "schedule": [],
    "extra": [
@@ -527,6 +554,24 @@
    "season": null,
    "source": "https://asessippi.com/night-skiing/",
    "note": "Three late Fridays to 10 PM, from its night skiing page, and New Year's Eve, when the Squirrel Chair runs to midnight (https://asessippi.com/event/nye-at-asessippi/).",
+   "checked": "2026-12-28"
+  },
+  "auron": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://hiver.auron.com/bulletin-des-pistes/",
+   "note": "16:30 to 20:00 on the red Colombier run, for good skiers, with a valid pass. From its ski report for Dec 29, which comes out a day ahead; it doesn't name the lift.",
    "checked": "2026-12-28"
   },
   "avers": {
@@ -1274,6 +1319,91 @@
    "season": null,
    "source": "https://bogusbasin.org/",
    "note": "Homepage says skiing 9 AM to 9 PM, to 10 PM Fri and Sat; hours page lists no lift hours"
+  },
+  "bolbeno": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-23",
+     "to": "2026-12-23",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.bolbeno.info/it/centro-sci/sciare-in-notturna",
+   "note": "18:30 to 21:00 on all runs. In the Christmas holidays on set evenings instead.",
+   "checked": "2026-12-28"
   },
   "bolton-valley": {
    "schedule": [
@@ -2162,6 +2292,40 @@
    "source": "https://centrevorlage.ca/winter/maps-and-conditions/",
    "note": "Night skiing starts Dec 28, 4-9 PM; later schedule not published",
    "partial": true
+  },
+  "chabanon": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-21",
+     "to": "2026-12-21",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://www.selonnetchabanon-tourisme.fr/article-programme-d-animations-vacances-de-noel.563543.50176.html",
+   "note": "17:00 to 20:00, 3 km of lit runs and 3 lifts. The tourist office says it runs in the Christmas and February holidays; no February dates found yet. The price list says 17:00 to 21:00.",
+   "checked": "2026-12-28"
   },
   "champex-lac": {
    "schedule": [
@@ -5802,6 +5966,24 @@
    "note": "The start of night skiing is put off (its notice for Dec 29, posted Dec 28), no date yet. Planned 16:00 to 20:00 daily to Feb 27, then Fridays, Saturdays and the day before a holiday in March.",
    "checked": "2026-12-28"
   },
+  "isola-2000": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://isola2000.com/agenda_2000/ski-de-nuit-night-ski-2/",
+   "note": "19:30 to 21:30 on the Chapelle run, free. Its calendar also has night skiing after the ski shows (from 19:00) on Feb 11, 18, 25 and Mar 4, with no end time.",
+   "checked": "2026-12-28"
+  },
   "iwakisan-hyakuzawa": {
    "schedule": [
     {
@@ -9001,6 +9183,58 @@
    "note": "Night ticket 4 to 9 PM. Not open yet.",
    "checked": "2026-12-28"
   },
+  "monte-bondone": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-05",
+     "days": [
+      "tue"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-04"
+   },
+   "source": "https://www.skimontebondone.it/sci-notturno-sopra-le-luci-della-citta-monte-bondone/",
+   "note": "20:00 to 22:30 on 5 km of lit runs at the Montesel lift. In the Christmas holidays on Saturdays and Tuesdays instead.",
+   "checked": "2026-12-28"
+  },
   "montgenevre": {
    "schedule": [],
    "extra": [
@@ -10742,6 +10976,22 @@
    "note": "17:30 to 19:30, free, Olmet tow. The lift company says to 19:00 at Christmas and 20:00 in the February holidays.",
    "checked": "2026-12-28"
   },
+  "paganella-andalo": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.paganella.net/en/experiences/night-skiing",
+   "note": "Cacciatori 1 run from the Andalo gondola, 19:30 to 22:30, own ticket or multi-day pass. Also open on Friday Jan 1. Its page gives no last night.",
+   "checked": "2026-12-28"
+  },
   "panorama-mountain-resort": {
    "schedule": [
     {
@@ -10839,6 +11089,92 @@
    "season": null,
    "source": "https://www.passpowderkeg.com/home/calendar/",
    "note": "From the hill's own calendar: Saturday evenings to 8 PM on six dates. Its Wednesday to Friday hours also run to 8 PM, to Mar 26.",
+   "checked": "2026-12-28"
+  },
+  "passo-brocon": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-09",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.skilagorai.it/it/inverno/attivita/sci-notturno/",
+   "note": "19:30 to 22:30 on four lit runs.",
+   "checked": "2026-12-28"
+  },
+  "passo-mendola": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "22:30"
+    },
+    {
+     "days": [
+      "thu",
+      "sat"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-23",
+     "to": "2026-12-24",
+     "days": [
+      "wed",
+      "thu"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-04",
+     "days": [
+      "sat",
+      "sun",
+      "mon"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "days": [
+      "wed"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.joyvaldinonalps.it/pdf/orari_Inverno-26-27.pdf",
+   "note": "Monte Nock chairlift in Ruffrè, from 16:30, own evening ticket. On Jan 2 only the black run after 17:00.",
    "checked": "2026-12-28"
   },
   "pats-peak": {
@@ -14280,6 +14616,24 @@
    "note": "Two event nights on the Discovery chair: New Year's Eve 5 to 9 PM and Disco on Disco, Feb 13, 5 to 8 PM.",
    "checked": "2026-12-28"
   },
+  "tarvisio": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-08",
+    "to": "2027-03-05"
+   },
+   "source": "https://primafriuli.it/tarvisio-sci-notturna-di-prampero-2027",
+   "note": "Di Prampero run on Monte Lussari, 20:00 to 23:00, last gondola at 22:45. Nine Fridays, from a news report on the operator's calendar; its own page says Fridays from January to March.",
+   "checked": "2026-12-28"
+  },
   "tengamori": {
    "schedule": [
     {
@@ -14903,6 +15257,23 @@
    "note": "The page gives one week at a time; read through Jan 2. 16 lit trails. Nuit Blanche Feb 13 and Mar 6, closing times not given.",
    "checked": "2026-12-28",
    "partial": true
+  },
+  "valberg": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-02-09",
+     "to": "2027-03-02",
+     "days": [
+      "tue"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.valberg.com/fete-manifestation/ski-nocturne/",
+   "note": "17:00 to 19:00 on the Garibeuil runs, Tuesdays in the February holidays, free.",
+   "checked": "2026-12-28"
   },
   "vallee-du-parc": {
    "schedule": [
