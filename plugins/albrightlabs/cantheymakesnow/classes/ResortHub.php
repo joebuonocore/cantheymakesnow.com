@@ -293,7 +293,8 @@ class ResortHub
             $rated = array_sum($counts);
             $byRating = [];
             foreach ($alpine ? self::ALPINE_RATINGS : self::RATINGS as $key => [$label, $symbol]) {
-                if (!empty($counts[$key])) {
+                // ("0 km" of a colour says nothing.)
+                if (!empty($counts[$key]) && (!$alpine || $counts[$key] >= 0.5)) {
                     $byRating[] = ['key' => $key, 'label' => $label, 'symbol' => $symbol, 'n' => $counts[$key], 'share' => (int) round($counts[$key] / $rated * 100)]
                         + ($alpine ? ['miles' => $counts[$key] * 0.621371] : []);
                 }

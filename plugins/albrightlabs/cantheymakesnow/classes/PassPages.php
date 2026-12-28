@@ -470,7 +470,7 @@ class PassPages
     /** "12 US, 3 Canadian and 8 Japanese" from a count per country, in the listing order. */
     public static function coverage(array $countries): string
     {
-        $adjectives = ['US' => 'US', 'CA' => 'Canadian', 'JP' => 'Japanese', 'AU' => 'Australian', 'NZ' => 'New Zealand'];
+        $adjectives = ['US' => 'US', 'CA' => 'Canadian', 'AT' => 'Austrian', 'CH' => 'Swiss', 'FR' => 'French', 'IT' => 'Italian', 'JP' => 'Japanese', 'AU' => 'Australian', 'NZ' => 'New Zealand'];
         $parts = [];
         foreach ($adjectives as $code => $adjective) {
             if (!empty($countries[$code])) {

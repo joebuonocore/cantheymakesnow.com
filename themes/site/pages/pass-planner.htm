@@ -3,7 +3,7 @@ layout = "default"
 title = "Pass planner"
 description = "The pass planner: the resorts you'll ski, how many days at each and (optionally) when, against every season pass product this season (PassPlanner). Products covering every day first, cheapest first, with cost per ski day, blackouts on your dates, reservations and day limits; the cheapest pair when no one pass covers it. The form posts its rows by GET and the page redirects to a short ?plan= URL that can be shared. Also the pass sale alerts sign-up."
 meta_title = "Ski Pass Planner {season}: Which Season Pass Is Cheapest for Your Days? | Can They Make Snow?"
-meta_description = "Add the resorts you ski and how many days, with your dates if you know them. We check Epic, Ikon, Indy, Mountain Collective and 16 regional passes for {season}: day limits, blackout dates on your days, reservations, price and cost per ski day."
+meta_description = "Add the resorts you ski and how many days, with your dates if you know them. We check Epic, Ikon, Indy, Mountain Collective and {regional} regional passes for {season}: day limits, blackout dates on your days, reservations, price and cost per ski day."
 
 [Locations]
 
@@ -21,8 +21,9 @@ function onStart()
     }
     $this['pp'] = $this->components['Locations']->passPlanner();
     $season = $this['pp']['season'] ?? '';
+    $this['regional'] = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::regionalCount();
     foreach (['meta_title', 'meta_description'] as $key) {
-        $this->page->{$key} = str_replace('{season}', $season, $this->page->{$key});
+        $this->page->{$key} = str_replace(['{season}', '{regional}'], [$season, $this['regional']], $this->page->{$key});
     }
     $this['canonicalUrl'] = 'https://cantheymakesnow.com/passes/planner';
     // A plan is one visitor's: only the empty planner is indexed (its canonical is that too).
@@ -45,7 +46,7 @@ function onStart()
             <header class="pass-head">
                 <nav class="crumbs pass-crumbs" aria-label="Breadcrumb"><a href="{{ 'passes'|page }}">Season passes</a> <span aria-hidden="true">›</span> Pass planner</nav>
                 <h1 class="page-title">Which ski pass is cheapest for your season?{% if pp.season %} <span class="text-nowrap">{{ pp.season }}</span>{% endif %}</h1>
-                <p class="prose">Add the resorts you'll ski, how many days at each, and your dates if you know them. We check every Epic, Ikon, Indy and Mountain Collective pass, and 16 regional passes in Japan, Australia, New Zealand and North America, against your plan: day limits, blackout dates on your days, reservations, price and what each ski day works out to.</p>
+                <p class="prose">Add the resorts you'll ski, how many days at each, and your dates if you know them. We check every Epic, Ikon, Indy and Mountain Collective pass, and {{ regional }} regional passes in North America, the Alps, Japan, Australia and New Zealand, against your plan: day limits, blackout dates on your days, reservations, price and what each ski day works out to.</p>
             </header>
 
             <div class="planner-layout">

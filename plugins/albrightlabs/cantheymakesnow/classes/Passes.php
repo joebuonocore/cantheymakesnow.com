@@ -4,7 +4,7 @@ use Carbon\Carbon;
 
 /**
  * Season passes (Epic, Ikon, Indy, Mountain Collective, and the regional ones
- * sold in Japan, Australia, New Zealand and North America): which products
+ * sold in the Alps, Japan, Australia, New Zealand and North America): which products
  * cover each resort, for how many days, and the blackout dates. A pass shows
  * wherever it covers a resort (countries()), so the country switch needs no list.
  *
@@ -21,7 +21,7 @@ use Carbon\Carbon;
  * slug, name, state, source, access: { productId: { days, reservations,
  * blackouts: [[start, end]], restrictions, note } } } ] } ] }. A resort's
  * slug is ours; the names of resorts on a pass that we don't track are in the pass's
- * "untracked". Prices are in the pass's own currency (USD, CAD, JPY, AUD, NZD).
+ * "untracked". Prices are in the pass's own currency (USD, CAD, JPY, AUD, NZD, EUR, CHF).
  * "season" on a pass sold for the southern winter is its year ("2027"). An access entry with
  * "blackoutsUnstated" comes from a page that doesn't say whether there are blackout dates;
  * "sharedDays" on a product is one allowance across all its resorts with a day limit.
@@ -39,6 +39,12 @@ class Passes
     const TIME_ZONE = 'America/New_York';
 
     protected static ?array $seasons = null;
+
+    /** How many passes we compare besides the four in ORDER. */
+    public static function regionalCount(): int
+    {
+        return count(array_diff(array_keys(self::current()['passes'] ?? []), self::ORDER));
+    }
 
     /** Every season file, oldest first. */
     public static function seasons(): array
@@ -635,7 +641,7 @@ class Passes
                 $a = $p['access'];
                 $bits = array_values(array_filter([
                     $a['daysLabel'] ? strtolower($a['daysLabel']) . ($a['daysLabel'] === 'Unlimited' ? ' days' : '') : null,
-                    !empty($a['restrictions']) ? preg_replace_callback('/^(?:Daytime|Exchange|From|Midweek|Night|No|Only|Physical|Semi-private|Skiers|Valid)\b/', fn ($m) => lcfirst($m[0]), rtrim($a['restrictions'], '.')) : null,
+                    !empty($a['restrictions']) ? preg_replace_callback('/^(?:At|Collect|Consecutive|Daytime|Exchange|From|Midweek|Night|No|Not|Only|Physical|Semi-private|Skiers|Surcharge|Swap|The|Valid)\b/', fn ($m) => lcfirst($m[0]), rtrim($a['restrictions'], '.')) : null,
                     $a['blackouts'] ? 'blackout dates ' . self::rangesText($a['blackouts']) : ($a['unstated'] ? null : 'no blackout dates'),
                     !empty($a['reservations']) ? 'reservations required' : null,
                 ]));

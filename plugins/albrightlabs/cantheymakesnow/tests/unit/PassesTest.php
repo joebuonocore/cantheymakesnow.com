@@ -63,7 +63,7 @@ class PassesTest extends TestCase
                     $productIds[] = $id;
                     foreach (['price', 'lastPrice'] as $kind) {
                         if (!empty($product[$kind]['adult'])) {
-                            $this->assertContains($product[$kind]['currency'] ?? null, ['USD', 'CAD', 'JPY', 'AUD', 'NZD'], "{$id} has a currency");
+                            $this->assertContains($product[$kind]['currency'] ?? null, ['USD', 'CAD', 'JPY', 'AUD', 'NZD', 'EUR', 'CHF'], "{$id} has a currency");
                         }
                     }
                 }

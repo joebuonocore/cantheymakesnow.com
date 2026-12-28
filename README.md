@@ -21,7 +21,7 @@ A free project by Albright Labs. The public list of every feature, a sentence or
 - `/resorts` lists every resort by state.
 
 **Season passes**
-- **Passes compared** (`/passes`): Epic, Ikon, Indy, Mountain Collective and 16 regional passes side by side, and a pass finder for your own resorts.
+- **Passes compared** (`/passes`): Epic, Ikon, Indy, Mountain Collective and the regional passes of each country side by side, and a pass finder for your own resorts.
 - **Pass pages** (`/passes/{pass}`): the resorts we track on a pass, its blackout dates, and a date checker.
 - **Pass planner** (`/passes/planner`): the resorts and days you'll ski, against every product. Passes that cover it all come first, cheapest first, with the best pair of passes when no single one does.
 - **Best on your passes**: the card on the home and forecast pages ranks your saved passes' resorts by new snow and snowmaking over the next 24, 48 or 72 hours or 7 days, with each day's rating, within a distance you choose, in miles or hours of driving.

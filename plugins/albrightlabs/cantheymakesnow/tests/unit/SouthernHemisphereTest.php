@@ -111,6 +111,7 @@ class SouthernHemisphereTest extends TestCase
     public function testPassCoverageWording()
     {
         $this->assertSame('12 US, 3 Canadian and 8 Japanese', PassPages::coverage(['US' => 12, 'CA' => 3, 'JP' => 8]));
+        $this->assertSame('43 Swiss and 7 French', PassPages::coverage(['FR' => 7, 'CH' => 43]));
         $this->assertSame('40 US and 3 Australian', PassPages::coverage(['AU' => 3, 'US' => 40]));
         $this->assertSame('5 New Zealand', PassPages::coverage(['NZ' => 5]));
     }

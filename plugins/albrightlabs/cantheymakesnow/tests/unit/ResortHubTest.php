@@ -228,10 +228,10 @@ class ResortHubTest extends PluginTestCase
             'properties' => ['uses' => ['downhill'], 'difficulty' => $difficulty, 'places' => [['iso3166_1Alpha2' => $country]]]])['d'];
         $this->assertSame(['blue', 'red', 'black', 'green', 'easy', 'intermediate'], [$run('AT', 'easy'), $run('FR', 'intermediate'), $run('CH', 'expert'), $run('IT', 'novice'), $run('US', 'easy'), $run('JP', 'intermediate')]);
 
-        $stats = ['runs' => ['easy' => 290, 'intermediate' => 80, 'expert' => 1, 'advanced' => 12], 'runCount' => 383, 'runKm' => 100.0, 'kmBy' => ['easy' => 50.0, 'intermediate' => 40.0, 'expert' => 2.0, 'advanced' => 8.0]];
+        $stats = ['runs' => ['easy' => 290, 'intermediate' => 80, 'expert' => 1, 'advanced' => 12], 'runCount' => 383, 'runKm' => 100.0, 'kmBy' => ['novice' => 0.3, 'easy' => 49.7, 'intermediate' => 40.0, 'expert' => 2.0, 'advanced' => 8.0]];
         $alpine = ResortHub::profileFor([], ['stats' => $stats], null, [], true)['trails'];
         $this->assertSame([['Easy (blue)', 50], ['Intermediate (red)', 40], ['Difficult (black)', 10]], array_map(fn ($b) => [$b['label'], $b['share']], $alpine['byRating']));
-        $this->assertEqualsWithDelta(31.07, $alpine['byRating'][0]['miles'], 0.01, '50 km');
+        $this->assertEqualsWithDelta(30.88, $alpine['byRating'][0]['miles'], 0.01, '49.7 km; under half a kilometre of green is left out');
         $american = ResortHub::profileFor([], ['stats' => $stats])['trails'];
         $this->assertSame([false, ['Beginner', 290]], [$american['byLength'], [$american['byRating'][0]['label'], $american['byRating'][0]['n']]]);
     }
