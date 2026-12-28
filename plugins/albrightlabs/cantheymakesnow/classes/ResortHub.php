@@ -12,6 +12,8 @@ class ResortHub
 {
     /** OpenSkiMap's published data, one GeoJSON feature per line. */
     const OPENSKIMAP = 'https://tiles.openskimap.org/geojson/';
+    /** A line of those files that's in a country we cover (checked before reading it as JSON: the files are huge). */
+    const OPENSKIMAP_OURS = '/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ|AT|CH|FR|IT)"/';
 
     /** How far (km) a ski area may be from a resort's base or summit to be the same place. */
     const MATCH_KM = 3.0;

@@ -2,8 +2,8 @@ url = "/lost-ski-areas/:state?/:area?"
 layout = "default"
 title = "Lost ski areas"
 description = "Lost ski areas (R10, LostSkiAreas): the index with a map, every state's and prefecture's count by country, the areas with pages and the areas of states with few (/lost-ski-areas); each state's closed ski areas with the nearest open resort and its live answer, for states with at least 3 (/lost-ski-areas/vermont; smaller states redirect to their part of the index); and a page for each area with a history or mapped runs and lifts (/lost-ski-areas/vermont/{area}). Old slugs redirect; other unknown URLs are 404s."
-meta_title = "Lost Ski Areas: US, Canada, Japan, Australia & NZ | Can They Make Snow?"
-meta_description = "Closed ski areas across the US, Canada, Japan, Australia and New Zealand, state by state: where they were, what's left on the map, and the nearest resort still open."
+meta_title = "Lost Ski Areas: US, Canada, Alps, Japan, Australia & NZ | Can They Make Snow?"
+meta_description = "Closed ski areas across the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia and New Zealand, place by place: where they were, what's left on the map, and the nearest resort still open."
 ==
 <?php
 use AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas;
@@ -174,7 +174,7 @@ function notFound()
             {# Every state and province; the areas with a page of their own; the states with only a few. #}
             <header class="lost-head">
                 <h1 class="page-title">Lost ski areas</h1>
-                <p class="prose">Skimap.org lists {{ index.total|number_format }} ski areas in the US, Canada, Japan, Australia and New Zealand that have closed, many of them small hills that gave up for want of snow, skiers or money. Here they are by country and state, with links to their history and old trail maps and the nearest resort still open. {{ index.pageCount }} have a page of their own, with a short history or the runs and lifts still on the map.</p>
+                <p class="prose">Skimap.org lists {{ index.total|number_format }} ski areas in the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia and New Zealand that have closed, many of them small hills that gave up for want of snow, skiers or money. Here they are by country and state, with links to their history and old trail maps and the nearest resort still open. {{ index.pageCount }} have a page of their own, with a short history or the runs and lifts still on the map.</p>
             </header>
             <div class="lost-map lost-map--wide" data-lost-map aria-label="Map of lost ski areas"></div>
             <script type="application/json" data-lost-pins>{{ index.pins|jsonScript|raw }}</script>

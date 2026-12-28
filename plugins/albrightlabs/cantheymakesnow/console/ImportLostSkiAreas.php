@@ -84,7 +84,7 @@ class ImportLostSkiAreas extends Command
         return 0;
     }
 
-    /** OpenSkiMap's closed downhill ski areas in the five countries, by ID. */
+    /** OpenSkiMap's closed downhill ski areas in the countries we cover, by ID. */
     protected function areas(): array
     {
         $stream = fopen(ResortHub::OPENSKIMAP . 'ski_areas.geojson', 'r', false, stream_context_create(['http' => ['user_agent' => NoaaClient::USER_AGENT, 'timeout' => 120]]));
@@ -94,7 +94,7 @@ class ImportLostSkiAreas extends Command
         $areas = [];
         $names = LostSkiAreas::names();
         while (($line = fgets($stream)) !== false) {
-            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ)"/', $line)) {
+            if (!str_starts_with($line, '{"geometry"') || !preg_match(ResortHub::OPENSKIMAP_OURS, $line)) {
                 continue;
             }
             $feature = json_decode(rtrim(trim($line), ','), true);
@@ -110,7 +110,7 @@ class ImportLostSkiAreas extends Command
             }
             $areas[$p['id']] = [
                 // Skimap.org's list carries notes like "(Not Arctic Valley)"; they aren't part of the name.
-                'name' => $names[$p['id']] ?? LostSkiAreas::readableName(trim(preg_replace('/\s*\((not|formerly not|not to be confused)\b[^)]*\)\s*$/i', '', $p['name']))),
+                'name' => $names[$p['id']] ?? LostSkiAreas::readableName(trim(preg_replace('/\s*\((not|formerly not|not to be confused|downhill)\b[^)]*\)\s*$/i', '', $p['name']))),
                 'state' => $state,
                 'locality' => $place['localized']['en']['locality'] ?? null,
                 'lat' => round($lat, 6),
@@ -151,7 +151,7 @@ class ImportLostSkiAreas extends Command
                 throw new \RuntimeException("Couldn't download OpenSkiMap's {$file}");
             }
             while (($line = fgets($stream)) !== false) {
-                if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ)"/', $line)) {
+                if (!str_starts_with($line, '{"geometry"') || !preg_match(ResortHub::OPENSKIMAP_OURS, $line)) {
                     continue;
                 }
                 $feature = json_decode(rtrim(trim($line), ','), true);

@@ -79,6 +79,12 @@ class SnowReport
         return $lat >= $b['south'] && $lat <= $b['north'] && $lon >= $b['west'] && $lon <= $b['east'];
     }
 
+    public static function inEuropeBox(float $lat, float $lon): bool
+    {
+        $b = self::EUROPE_BOX;
+        return $lat >= $b['south'] && $lat <= $b['north'] && $lon >= $b['west'] && $lon <= $b['east'];
+    }
+
     /** Japan, Australia, New Zealand or Europe: never NOAA's, so a point there goes straight to Open-Meteo. */
     public static function inOpenMeteoBox(float $lat, float $lon): bool
     {
@@ -592,7 +598,7 @@ class SnowReport
             'elevationFt' => $forecast['elevationFt'],
             'updatedLabel' => $updated ? $updated->setTimezone($timeZone)->format('g:i A') : null,
             // Open-Meteo has no stations, and its daily forecast is reshaped into NOAA's periods.
-            // In Japan and Canada, their own weather agencies' stations (StationReadings).
+            // In Japan, Canada and the Alps, their own weather agencies' stations (StationReadings).
             'observation' => $gridId ? $this->observation($gridId, $gridX, $gridY, $timeZone, $now)
                 : StationReadings::near($lat, $lon, $forecast['elevationFt'] === null ? null : $forecast['elevationFt'] / 3.28084, $timeZone, $now),
             'conditions' => $this->weather->conditionsAt($gridProps, $now) + ['night' => $this->isNight($now->copy()->setTimezone($timeZone), $lat, $lon)],

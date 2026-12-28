@@ -5,15 +5,15 @@ use Illuminate\Support\Facades\Log;
 use AlbrightLabs\CanTheyMakeSnow\Classes\StationReadings;
 
 /**
- * Twice an hour: the latest weather station readings in Japan and Canada, for "nearest
- * station" and snow on the ground (StationReadings). A country that can't be read keeps its
+ * Twice an hour: the latest weather station readings in Japan, Canada, Austria and
+ * Switzerland, for "nearest station" and snow on the ground (StationReadings). A country that can't be read keeps its
  * last readings, which stop showing after two hours.
  */
 class RefreshStations extends Command
 {
     protected $signature = 'ctms:refresh-stations';
 
-    protected $description = 'Save the latest weather station readings in Japan and Canada';
+    protected $description = 'Save the latest weather station readings in Japan, Canada, Austria and Switzerland';
 
     public function handle()
     {

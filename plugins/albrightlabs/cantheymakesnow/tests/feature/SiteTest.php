@@ -694,10 +694,16 @@ class SiteTest extends PluginTestCase
             $row('a4', 'rocky-bowl', 'Rocky Bowl', ['state' => 'RI', 'locality' => null]),
             $row('j1', 'gorin-kogen', 'Gorin Kogen (ごりん高原スキー場)', ['state' => 'NA', 'locality' => null, 'websites' => null]),
             $row('j2', 'mito', 'Mito (水戸スキー場)', ['state' => 'JP-08', 'locality' => null, 'websites' => null]),
+            // A closed area in a place with resorts, one in a department with none, and the Swiss Jura beside the French one.
+            $row('e1', 'praxmar', 'Praxmar', ['state' => 'AT-7', 'locality' => null, 'websites' => null]),
+            $row('e2', 'varneige', 'Varneige', ['state' => 'FR-83', 'locality' => null, 'websites' => null]),
+            $row('e3', 'la-swiss', 'La Swiss', ['state' => 'CH-JU', 'locality' => null, 'websites' => null]),
+            $row('e4', 'la-french', 'La French', ['state' => 'FR-39', 'locality' => null, 'websites' => null]),
         ]);
 
         // The index: states with their own lists, every area page, and the states with only a few listed in place.
-        $this->get('/lost-ski-areas')->assertStatus(200)->assertSee('6 ski areas in the US, Canada, Japan, Australia and New Zealand that have closed')
+        $this->get('/lost-ski-areas')->assertStatus(200)->assertSee('10 ski areas in the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia and New Zealand that have closed')
+            ->assertSee('id="tyrol"', false)->assertSee('Praxmar')->assertSee('id="var"', false)->assertSee('id="canton-of-jura"', false)->assertSee('id="jura"', false)
             ->assertSee('id="nagano"', false)->assertSee('Gorin Kogen')->assertSee('id="ibaraki"', false)
             ->assertSee('/lost-ski-areas/vermont"', false)
             ->assertSee('/lost-ski-areas/vermont/old-hill', false)
@@ -1852,6 +1858,22 @@ class SiteTest extends PluginTestCase
             $this->get('/season/week/2026-11-30/japan')->assertStatus(404);
             $this->get('/season/week/2026-12-07/mars')->assertStatus(404);
             $this->assertStringContainsString('/season/week/2026-12-07/japan</loc>', $this->get('/sitemap.xml')->getContent());
+
+            // Europe's, from the first week its resorts were logged: French departments together, Austria by state.
+            $eu = [];
+            foreach (['test-alp' => 'AT-7', 'test-col' => 'FR-73', 'test-pic' => 'FR-74'] as $slug => $state) {
+                $r = new Resort();
+                $r->fill(['name' => ucfirst($slug), 'slug' => $slug, 'state' => $state, 'lat' => 46.0, 'lon' => 7.0, 'time_zone' => 'Europe/Paris', 'is_enabled' => true]);
+                $r->save();
+                foreach (range(0, 6) as $i) {
+                    $eu[] = ['resort_id' => $r->id, 'date' => \Carbon\Carbon::parse('2026-12-07')->addDays($i)->toDateString(), 'sm_hours' => 8, 'great_hours' => 2, 'coldest_wb' => -5.0, 'snow_in' => 1.0, 'hours_logged' => 24];
+                }
+            }
+            \DB::table('albrightlabs_cantheymakesnow_resort_days')->insert($eu);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::bumpCacheVersion();
+            $this->get('/season/week/2026-12-07/europe')->assertStatus(200)->assertSee('State of the season in Europe')
+                ->assertSee('3 of the 3 European ski resorts we log', false)->assertSee('French Alps')->assertSee('Tyrol');
+            $this->get('/season/week/2026-12-07')->assertSee('2 of the 2 US and Canadian ski resorts we log', false);
 
             // Australia and New Zealand's, once their season starts: ranked by state and region.
             $au = new Resort();

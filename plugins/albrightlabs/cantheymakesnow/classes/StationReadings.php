@@ -4,39 +4,53 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 
 /**
- * What the nearest official weather station reads now, in Japan and Canada: temperature and
+ * What the nearest official weather station reads now, in Japan, Canada and the Alps: temperature and
  * humidity (so the wet-bulb is measured, not forecast), wind, and snow on the ground. The US
  * has NOAA's stations (NoaaClient::latestObservation). ctms:refresh-stations saves each
- * country's stations every half hour, in one request (two in Japan, for the station list).
+ * country's stations every half hour, in one request (and the station lists once a day).
  *
  * - Japan: the Japan Meteorological Agency's AMeDAS network (Public Data License 1.0, credit
  *   with a link; every resort has a station within 25 km).
  * - Canada: Environment and Climate Change Canada's and its partners' stations through MSC
  *   GeoMet (Data Services End-use Licence, credit with a link).
- * - Australia's bureau refuses automated reads and New Zealand publishes no suitable feed.
+ * - Austria: GeoSphere Austria's TAWES stations (CC BY 4.0; 240 requests an hour allowed).
+ * - Switzerland: MeteoSwiss's automatic stations (CC BY 4.0, "Source: MeteoSwiss"); no snow
+ *   depth in the file of current values.
+ *   Both serve any place near enough in the Alps, whichever side of the border it's on.
+ * - Australia's bureau refuses automated reads and New Zealand publishes no suitable feed. France's and Italy's
+ *   need an account or come region by region.
  *
  * A station only counts within MAX_KM and MAX_HEIGHT_M of the place: a valley town says
  * little about a base a kilometre above it.
  */
 class StationReadings
 {
-    const MAX_KM = ['JP' => 25, 'CA' => 40];
+    const MAX_KM = ['JP' => 25, 'CA' => 40, 'AT' => 25, 'CH' => 25];
     const MAX_HEIGHT_M = 400;
     const MAX_AGE_SECONDS = 7200;
     const KEEP_SECONDS = 10800;
 
     const JMA = 'https://www.jma.go.jp/bosai/amedas/';
     const GEOMET = 'https://api.weather.gc.ca/collections/swob-realtime/items';
+    const GEOSPHERE = 'https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min';
+    const METEOSWISS = 'https://data.geo.admin.ch/';
 
     const CREDITS = [
         'JP' => ['name' => 'Japan Meteorological Agency', 'url' => 'https://www.jma.go.jp/bosai/amedas/'],
         'CA' => ['name' => 'Environment and Climate Change Canada', 'url' => 'https://eccc-msc.github.io/open-data/en/licence/'],
+        'AT' => ['name' => 'GeoSphere Austria (CC BY 4.0)', 'url' => 'https://data.hub.geosphere.at/dataset/tawes-v1-10min'],
+        'CH' => ['name' => 'MeteoSwiss (CC BY 4.0)', 'url' => 'https://opendatadocs.meteoswiss.ch/'],
     ];
 
     /** Fetch and save a country's stations; returns how many. Throws when the agency can't be read. */
     public static function refresh(string $country): int
     {
-        $stations = $country === 'JP' ? self::japan() : self::canada();
+        $stations = match ($country) {
+            'JP' => self::japan(),
+            'CA' => self::canada(),
+            'AT' => self::austria(),
+            'CH' => self::switzerland(),
+        };
         if (!$stations) {
             throw new \RuntimeException("No stations from {$country}");
         }
@@ -80,6 +94,69 @@ class StationReadings
             '_is-minutely_obs-value' => 'false',
             'properties' => 'stn_nam-value,date_tm-value,air_temp,rel_hum,avg_wnd_spd_10m_pst10mts,avg_wnd_spd_10m_pst2mts,snw_dpth,avg_snw_dpth_pst5mts',
         ])->json());
+    }
+
+    protected static function austria(): array
+    {
+        // Every station has to be named in the request.
+        $table = OpenMeteoBudget::store()->remember('stations:AT:table', 86400, fn () => array_values(array_filter(
+            (array) self::get(self::GEOSPHERE . '/metadata')->json('stations'), fn ($s) => !empty($s['is_active']) && preg_match('/^\d+$/', (string) ($s['id'] ?? '')))));
+        return self::parseAustria($table, (array) self::get(self::GEOSPHERE, ['parameters' => 'TL,RF,FF,SCHNEE', 'station_ids' => implode(',', array_column($table, 'id'))])->json());
+    }
+
+    protected static function switzerland(): array
+    {
+        $table = OpenMeteoBudget::store()->remember('stations:CH:table', 86400,
+            fn () => mb_convert_encoding(self::get(self::METEOSWISS . 'ch.meteoschweiz.ogd-smn/ogd-smn_meta_stations.csv')->body(), 'UTF-8', 'ISO-8859-1'));
+        return self::parseSwitzerland($table, self::get(self::METEOSWISS . 'ch.meteoschweiz.messwerte-aktuell/VQHA80.csv')->body());
+    }
+
+    /** TAWES: the station list, and each station's newest temperature with humidity (the response has a few times for all). */
+    public static function parseAustria(array $table, array $json): array
+    {
+        $table = array_column($table, null, 'id');
+        $times = array_map(fn ($t) => (int) strtotime((string) $t), $json['timestamps'] ?? []);
+        $out = [];
+        foreach ($json['features'] ?? [] as $f) {
+            $s = $table[$f['properties']['station'] ?? ''] ?? null;
+            if (!$s) {
+                continue;
+            }
+            $data = fn (string $key) => (array) ($f['properties']['parameters'][$key]['data'] ?? []);
+            [$c, $rh, $wind, $snow] = [$data('TL'), $data('RF'), $data('FF'), $data('SCHNEE')];
+            for ($i = count($times) - 1; $i >= 0; $i--) {
+                if ((isset($c[$i]) && isset($rh[$i])) || isset($snow[$i])) {
+                    $out[] = self::station(self::title((string) $s['name']), (float) $s['lat'], (float) $s['lon'], (float) $s['altitude'], $times[$i],
+                        $c[$i] ?? null, $rh[$i] ?? null, isset($wind[$i]) ? $wind[$i] * 3.6 : null, $snow[$i] ?? null);
+                    break;
+                }
+            }
+        }
+        return array_values(array_filter($out));
+    }
+
+    /** SwissMetNet: the station list and the newest value of everything, both separated by semicolons; "-" is no reading. */
+    public static function parseSwitzerland(string $table, string $values): array
+    {
+        $rows = function (string $csv) {
+            $lines = preg_split('/\R/', trim($csv));
+            $head = str_getcsv((string) array_shift($lines), ';', '"', '');
+            return array_filter(array_map(function ($line) use ($head) {
+                $row = str_getcsv($line, ';', '"', '');
+                return count($row) === count($head) ? array_combine($head, $row) : null;
+            }, $lines));
+        };
+        $stations = array_column($rows($table), null, 'station_abbr');
+        $out = [];
+        foreach ($rows($values) as $r) {
+            $s = $stations[$r['Station/Location'] ?? ''] ?? null;
+            $at = Carbon::createFromFormat('!YmdHi', preg_match('/^\d{12}$/', $r['Date'] ?? '') ? $r['Date'] : '197001010000', 'UTC');
+            if ($s && is_numeric($s['station_height_masl'] ?? null)) {
+                $out[] = self::station((string) $s['station_name'], (float) $s['station_coordinates_wgs84_lat'], (float) $s['station_coordinates_wgs84_lon'],
+                    (float) $s['station_height_masl'], $at->timestamp, $r['tre200s0'] ?? null, $r['ure200s0'] ?? null, $r['fu3010z0'] ?? null, null);
+            }
+        }
+        return array_values(array_filter($out));
     }
 
     /** AMeDAS: the station table and the latest map of readings ([value, quality], 0 being normal). */
@@ -154,9 +231,17 @@ class StationReadings
      */
     public static function near(float $lat, float $lon, ?float $elevationM, string $timeZone, Carbon $now): ?array
     {
-        $country = SnowReport::inJapanBox($lat, $lon) ? 'JP' : 'CA';
-        $stations = OpenMeteoBudget::store()->get('stations:' . $country);
-        return is_array($stations) ? self::pick($stations, $country, $lat, $lon, $elevationM, $timeZone, $now) : null;
+        $countries = SnowReport::inJapanBox($lat, $lon) ? ['JP'] : (SnowReport::inEuropeBox($lat, $lon) ? ['AT', 'CH'] : ['CA']);
+        $best = null;
+        foreach ($countries as $country) {
+            $stations = OpenMeteoBudget::store()->get('stations:' . $country);
+            $found = is_array($stations) ? self::pick($stations, $country, $lat, $lon, $elevationM, $timeZone, $now) : null;
+            // Beside a border, the nearer of the two; a reading before snow on the ground alone.
+            if ($found && (!$best || [!isset($found['tempC']), $found['km']] < [!isset($best['tempC']), $best['km']])) {
+                $best = $found;
+            }
+        }
+        return $best;
     }
 
     public static function pick(array $stations, string $country, float $lat, float $lon, ?float $elevationM, string $timeZone, Carbon $now): ?array
@@ -184,7 +269,7 @@ class StationReadings
             return null;
         }
         $feet = fn (array $s) => (int) round($s['m'] * 3.28084);
-        $out = ['credit' => self::CREDITS[$country], 'snow' => $snow ? ['in' => $snow['snow'] / 2.54, 'stationName' => $snow['name'], 'heightFt' => $feet($snow)] : null];
+        $out = ['credit' => self::CREDITS[$country], 'km' => ($reading ?? $snow)['km'], 'snow' => $snow ? ['in' => $snow['snow'] / 2.54, 'stationName' => $snow['name'], 'heightFt' => $feet($snow)] : null];
         if ($reading) {
             $weather = new WeatherService();
             $wetBulb = $weather->calculateWetBulb($reading['c'], $reading['rh'], $reading['m']);

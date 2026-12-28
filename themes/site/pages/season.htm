@@ -149,7 +149,7 @@ function onStart()
                     </ul>
                 </section>
             {% endif %}
-            {% for c in [{code: 'JP', cc: 'jp', id: 'weeksJapan'}, {code: 'ANZ', cc: 'nz', id: 'weeksAnz'}, {code: 'EU', cc: 'eu', id: 'weeksEurope'}] %}
+            {% for c in [{code: 'EU', cc: 'eu', id: 'weeksEurope'}, {code: 'JP', cc: 'jp', id: 'weeksJapan'}, {code: 'ANZ', cc: 'nz', id: 'weeksAnz'}] %}
             {% set countryWeeks = seasonWeeks(c.code) %}
             {% if countryWeeks|length %}
                 <section class="season-group" id="{{ c.id }}" aria-labelledby="{{ c.id }}Title" data-cc="{{ c.cc }}" data-cc-nav>

@@ -136,7 +136,7 @@ class ImportSkiAreas extends Command
         }
         $areas = [];
         while (($line = fgets($stream)) !== false) {
-            if (!str_starts_with($line, '{"geometry"') || !preg_match('/"iso3166_1Alpha2":"(US|CA|JP|AU|NZ|AT|CH|FR|IT)"/', $line)) {
+            if (!str_starts_with($line, '{"geometry"') || !preg_match(ResortHub::OPENSKIMAP_OURS, $line)) {
                 continue;
             }
             $feature = json_decode(rtrim(trim($line), ','), true);

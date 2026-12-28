@@ -19,13 +19,14 @@ class SeasonWeek
 
     /**
      * The countries with their own weeks: North America (the default, /season/week/{date}), Japan
-     * (/season/week/{date}/japan) and Australia and New Zealand (from their first full logged
-     * week in April), each in its own season months (Hemisphere) and time zone. 'in' for
+     * (/season/week/{date}/japan), Europe (/europe) and Australia and New Zealand (from their first
+     * full logged week in April), each in its own season months (Hemisphere) and time zone. 'in' for
      * headings, 'group' for what the page ranks (Resort::groupsFor).
      */
     const COUNTRIES = [
         'NA' => ['path' => '', 'adjective' => 'US and Canadian', 'in' => '', 'group' => 'region', 'groups' => 'regions', 'south' => false, 'timeZone' => 'America/New_York'],
         'JP' => ['path' => 'japan', 'adjective' => 'Japanese', 'in' => ' in Japan', 'group' => 'region', 'groups' => 'regions', 'south' => false, 'timeZone' => 'Asia/Tokyo'],
+        'EU' => ['path' => 'europe', 'adjective' => 'European', 'in' => ' in Europe', 'group' => 'region', 'groups' => 'regions', 'south' => false, 'timeZone' => 'Europe/Zurich'],
         'ANZ' => ['path' => 'australia-new-zealand', 'adjective' => 'Australian and New Zealand', 'in' => ' in Australia and New Zealand', 'group' => 'state or region', 'groups' => 'states and regions', 'south' => true, 'timeZone' => 'Australia/Sydney'],
     ];
 

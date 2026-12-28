@@ -82,7 +82,7 @@ class Plugin extends PluginBase
         $schedule->command('ctms:refresh-resorts --priority')->cron('17,32,47 * * * *')->withoutOverlapping(14);
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
-        // The latest weather station readings in Japan and Canada (StationReadings).
+        // The latest weather station readings in Japan, Canada, Austria and Switzerland (StationReadings).
         $schedule->command('ctms:refresh-stations')->cron('12,42 * * * *')->withoutOverlapping(20);
         // Live lift and trail status (only 6 AM to 6 PM at each resort; RefreshStatus).
         $schedule->command('ctms:refresh-status')->cron('8,38 * * * *')->withoutOverlapping(25);

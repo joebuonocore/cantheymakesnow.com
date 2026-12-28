@@ -27,7 +27,7 @@ description = "Right now: weather summary, temperature, feels-like, wind, humidi
     </dl>
     {% if result.observation %}
         {% set obs = result.observation %}
-        {# Japan and Canada (StationReadings): the station's name and height, snow on the ground, and the agency credited. #}
+        {# Japan, Canada and the Alps (StationReadings): the station's name and height, snow on the ground, and the agency credited. #}
         {% if obs.snow ?? null %}<p class="hero-answer__source">Snow on the ground: <strong>{{ obs.snow.in|snow|raw }}</strong> measured at {{ obs.snow.stationName }} ({{ obs.snow.heightFt|height|raw }}).</p>{% endif %}
         {% if obs.tempC is defined %}
         <p class="hero-answer__source">
