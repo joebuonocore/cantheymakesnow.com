@@ -93,7 +93,9 @@ for b,p,src in places:
     known={s:v for s,v in at.items() if v}
     for l in rest:
         if known: mine[min(known,key=lambda s:miles(known[s][0],known[s][1],l[0][1],l[0][0]))].append(l)
-    for x in p['split']: add(b,{**x,'webcams':x.get('webcams')},mine[x['slug']],p['id'],True)
+    for x in p['split']:
+        if x['slug'] in DROPS.get('places',[]): continue
+        add(b,{**x,'webcams':x.get('webcams')},mine[x['slug']],p['id'],True)
 json.dump(out,open(A+'seeds-draft.json','w'),ensure_ascii=False,indent=1)
 print(len(out),'resorts',collections.Counter(r['state'] for r in out)); print('bases above a valley lift:'); [print('  ',*m) for m in moved]; [look.append(('merged','into a split place',s)) for k,s in ALSO.items() if k not in {r['_osm'] for r in out if '_village' not in r}|{r['slug'] for r in out}]; print('to look at:'); [print('  ',*l) for l in look]
 if '-v' in os.environ.get('V',''): [print(r['slug'],r['state'],r['_lifts'],round(r['base_elev_ft']/3.28084),round(r['summit_elev_ft']/3.28084)) for r in out]

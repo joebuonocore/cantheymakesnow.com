@@ -392,6 +392,20 @@
     }
    ]
   },
+  "alpe-dhuez": {
+   "weekday": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "source": "https://live.aten-altitude.com/alpehuez/",
+   "note": "Rif Nel gondola from Les Bergers. Pic Blanc runs 09:00 to 15:30; the Huez Express from the village runs 08:00 to 18:00. From the lift company's live page on Dec 28. No timetable for the rest of the season was found, so the times may change after Jan 3.",
+   "checked": "2026-12-28"
+  },
   "alpe-di-siusi": {
    "weekday": {
     "open": "08:30",
@@ -404,6 +418,20 @@
    },
    "source": "https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/",
    "note": "Lifts on the plateau; some start at 09:00. The gondola from Siusi runs 08:00 to 18:00, the one from Ortisei 08:15 to 17:00. Lift by lift on Val Gardena's site: its own page still shows summer times.",
+   "checked": "2026-12-28"
+  },
+  "alpe-du-grand-serre": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.alpes-isere.com/sit/domaine-alpin-alpe-du-grand-serre-251406/",
+   "note": "From the Isère tourism site.",
    "checked": "2026-12-28"
   },
   "alpine-valley": {
@@ -1441,6 +1469,20 @@
     }
    ]
   },
+  "auris-en-oisans": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "source": "https://live.aten-altitude.com/alpehuez/",
+   "note": "Auris Express and Sures chairlifts; the link to Alpe d'Huez stops at 16:20. From the lift company's live page on Dec 28. No timetable for the rest of the season was found, so the times may change after Jan 3.",
+   "checked": "2026-12-28"
+  },
   "aussois": {
    "weekday": {
     "open": "09:00",
@@ -1453,6 +1495,20 @@
    },
    "source": "https://lumiplay.link/application/interactive_map/Aussois",
    "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Grand Jeu chairlift; the two tows at the bottom run to 16:45.",
+   "checked": "2026-12-28"
+  },
+  "autrans-meaudre": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.alpes-isere.com/sit/station-autrans-meaudre-en-vercors-5091584/",
+   "note": "On weekdays outside the school holidays only one of the two parts opens, Autrans or Méaudre, depending on the snow.",
    "checked": "2026-12-28"
   },
   "avers": {
@@ -4466,6 +4522,20 @@
    "note": "The Revers beginners' tow in the village runs weekends and Wednesday afternoons outside the holidays.",
    "checked": "2026-12-28"
   },
+  "chamrousse": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.chamrousse.com/remontees-mecaniques.html",
+   "note": "09:15 to 16:30 early in the season and again from mid-March (no exact day given). Lacs Robert, Casserousse and Infernet stop around 16:00.",
+   "checked": "2026-12-28"
+  },
   "charlotte-pass": {
    "weekday": {
     "open": "08:30",
@@ -5044,6 +5114,141 @@
      "weekday": {
       "open": "10:00",
       "close": "19:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "col-de-marcieu": {
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-31"
+   },
+   "source": "https://www.alpes-isere.com/sit/domaine-alpin-du-col-de-marcieu-78477/",
+   "note": "From the Isère tourism site (Oct 9). The downhill runs weren't open yet on Dec 28.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "wed",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-01-04",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "sat",
+      "sun"
+     ],
+     "from": "2027-03-08",
+     "to": "2027-03-31",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "col-de-porte": {
+   "weekday": {
+    "open": "09:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.coldeporte.fr/info-ouverture-des-pistes",
+   "note": "Every day in the school holidays, weekends from Jan 9 to 31, and a last weekend on Mar 13 and 14.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-22",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:30",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:30",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "col-dornon": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.alpes-isere.com/sit/domaine-alpin-du-col-dornon-78667/",
+   "note": "From the Isère tourism site. Every day in the school holidays, otherwise Wednesday afternoons and weekends.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "wed",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "wed": {
+       "open": "12:30",
+       "close": "16:30"
+      }
+     },
+     "from": "2027-01-04",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
      },
      "weekend": null
     }
@@ -8208,6 +8413,61 @@
    "source": "https://www.gp-onuma.com/ski/ski_lift/",
    "note": "Lift 1 (Rainbow) 9:00 to 16:30; lift 2 (Aurora) 9:00 to 16:00. Page does not say which season it is for.",
    "checked": "2026-12-26"
+  },
+  "gresse-en-vercors": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-07"
+   },
+   "source": "https://gresse-en-vercors.fr/horaires-du-domaine-skiable/",
+   "note": null,
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-01-04",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "16:30"
+     }
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ]
   },
   "grimentz-zinal": {
    "weekday": {
@@ -13942,6 +14202,55 @@
    "note": "From the live lift list of Dec 28; hours later in the season aren't published there.",
    "checked": "2026-12-28"
   },
+  "la-stass-de-chartreuse": {
+   "weekday": null,
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.alpes-isere.com/sit/la-stass-de-chartreuse-7232887/",
+   "note": "From the Isère tourism site. The days it opens between Jan 6 and Feb 5 aren't clear, so they're left out.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "la-toussuire": {
    "weekday": {
     "open": "09:00",
@@ -14045,6 +14354,43 @@
     }
    ]
   },
+  "lans-en-vercors": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-22",
+    "to": "2027-03-07"
+   },
+   "source": "https://skipass.lansenvercors.com/fr/tarifs-ski-alpin-2026-2027",
+   "note": "Closes at 16:30 in low season, which is weekdays outside the school holidays. The page gives no dates for that: these follow the French holidays, all zones. The 09:00 to 17:00 is from the Isère tourism site.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-01-04",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "17:00"
+     }
+    }
+   ]
+  },
   "lauchernalp": {
    "weekday": {
     "open": "08:30",
@@ -14084,6 +14430,84 @@
      "weekday": {
       "open": "09:00",
       "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "le-barioz": {
+   "weekday": {
+    "open": "13:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-28"
+   },
+   "source": "https://skiclubdubarioz.fr/",
+   "note": "Saturday afternoons, Sundays, and every afternoon in the Grenoble school holidays (zone A). The page doesn't date the February holidays: Feb 13 to 28 follows the school calendar.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "sun": {
+     "open": "10:00",
+     "close": "17:00"
+    }
+   },
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "sun": {
+       "open": "10:00",
+       "close": "17:00"
+      },
+      "sat": {
+       "open": "13:30",
+       "close": "17:00"
+      }
+     },
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "13:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "byDay": {
+      "sun": {
+       "open": "10:00",
+       "close": "17:00"
+      }
+     },
+     "from": "2027-02-13",
+     "to": "2027-02-28",
+     "weekday": {
+      "open": "13:30",
+      "close": "17:00"
      },
      "weekend": null
     }
@@ -14140,6 +14564,20 @@
      "weekend": null
     }
    ]
+  },
+  "le-collet-dallevard": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.alpes-isere.com/sit/domaine-de-ski-alpin-du-collet-83245/",
+   "note": "The day ticket is 09:00 to 17:00 too. On its live page of Dec 28 the Claran chairlift stops at 16:40.",
+   "checked": "2026-12-28"
   },
   "le-corbier": {
    "weekday": {
@@ -14407,6 +14845,36 @@
      ],
      "from": "2027-02-06",
      "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "le-planolet": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-07"
+   },
+   "source": "https://ski-planolet.fr/les-pistes-du-planolet/",
+   "note": "Every day in the school holidays, otherwise Wednesdays and weekends.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "wed",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-01-04",
+     "to": "2027-02-05",
      "weekday": {
       "open": "09:00",
       "close": "17:00"
@@ -14734,6 +15202,34 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "les-2-alpes": {
+   "weekday": {
+    "open": "08:45",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-05-02"
+   },
+   "source": "https://live.aten-altitude.com/2alpes/index.php?lang=fr",
+   "note": "Jandri gondola; the glacier lifts stop at 15:45, the lifts by the village run to 17:00. From the lift company's live page on Dec 28. No timetable for the rest of the season was found, so the times may change after Jan 3.",
+   "checked": "2026-12-28"
+  },
+  "les-7-laux": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.alpes-isere.com/sit/domaine-alpin-des-7-laux-84712/",
+   "note": "From the Isère tourism site (updated Dec 1). On its own live page of Dec 28 some Prapoutel lifts run to 16:45.",
+   "checked": "2026-12-28"
+  },
   "les-angles": {
    "weekday": {
     "open": "09:00",
@@ -14889,6 +15385,34 @@
    "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Montjoie chairlift; the valley gondolas run 08:50 to 17:00.",
    "checked": "2026-12-28"
   },
+  "les-coulmes": {
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://coulmes-vercors.com/domaine-alpin/",
+   "note": "Its page gives the Christmas holidays only.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:30",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "les-crosets-champoussin": {
    "weekday": {
     "open": "08:30",
@@ -14917,6 +15441,36 @@
      "to": "2027-04-11",
      "weekday": {
       "open": "08:30",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "les-egaux": {
+   "weekday": {
+    "open": "09:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.alpes-isere.com/sit/station-les-egaux-86189/",
+   "note": "From the Isère tourism site. Every day in the school holidays, otherwise Wednesdays and weekends. Not open yet on Dec 28.",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "wed",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-01-04",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "09:30",
       "close": "17:00"
      },
      "weekend": null
@@ -22594,6 +23148,20 @@
    "note": "Every day.",
    "checked": "2026-12-28"
   },
+  "oz-en-oisans": {
+   "weekday": {
+    "open": "08:45",
+    "close": "16:25"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "source": "https://live.aten-altitude.com/alpehuez/",
+   "note": "Poutran and Alpette gondolas. The Eau d'Olle Express from Allemond runs 08:30 to 18:00, the Olmet tow to 17:00. From the lift company's live page on Dec 28. No timetable for the rest of the season was found, so the times may change after Jan 3.",
+   "checked": "2026-12-28"
+  },
   "oze-hinoemata-onsen": {
    "weekday": {
     "open": "09:00",
@@ -25089,6 +25657,41 @@
    "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=saint-gervais&lang=fr&isSoir=false",
    "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Bettex - Mont d'Arbois gondola; the gondola up from Saint-Gervais (L'Alpin) runs 08:30 to 17:10.",
    "checked": "2026-12-28"
+  },
+  "saint-hilaire-du-touvet": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.alpes-isere.com/sit/domaine-alpin-de-st-hilaire-78228/",
+   "note": "Opens on volunteers and snow. Its own calendar gives the weekends of January and every day Feb 13 to 21; the tourism site, which gives the times, says every day to Mar 1.",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-13",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
   },
   "saint-jean-darves": {
    "weekday": {
@@ -33025,6 +33628,20 @@
    "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Chabrières lift; most chairlifts stop between 16:30 and 16:40.",
    "checked": "2026-12-28"
   },
+  "vaujany": {
+   "weekday": {
+    "open": "08:45",
+    "close": "16:35"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-25"
+   },
+   "source": "https://live.aten-altitude.com/alpehuez/",
+   "note": "Vaujany-Alpette cable car. From the lift company's live page on Dec 28. No timetable for the rest of the season was found, so the times may change after Jan 3.",
+   "checked": "2026-12-28"
+  },
   "venet": {
    "weekday": {
     "open": "09:00",
@@ -33260,6 +33877,34 @@
      "weekend": null
     }
    ]
+  },
+  "villard-de-lans-correncon": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.alpes-isere.com/sit/espace-alpin-villard-de-lans-correncon-157686/",
+   "note": "From the Isère tourism site (updated Dec 18).",
+   "checked": "2026-12-28"
+  },
+  "villard-reculas": {
+   "weekday": {
+    "open": "08:45",
+    "close": "16:40"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-18"
+   },
+   "source": "https://live.aten-altitude.com/alpehuez/",
+   "note": "Villarais chairlift. From the lift company's live page on Dec 28. No timetable for the rest of the season was found, so the times may change after Jan 3.",
+   "checked": "2026-12-28"
   },
   "visperterminen": {
    "weekday": {
