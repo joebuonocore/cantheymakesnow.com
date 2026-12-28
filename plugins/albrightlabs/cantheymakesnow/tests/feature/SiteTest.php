@@ -81,7 +81,9 @@ class SiteTest extends PluginTestCase
             if (str_contains($url, 'models=')) {
                 $dates = array_map(fn ($i) => now()->addDays($i)->toDateString(), range(0, 9));
                 $models = array_fill_keys(['snowfall_sum_gfs_seamless', 'snowfall_sum_ecmwf_ifs025', 'snowfall_sum_gem_seamless'], array_fill(0, 10, 5.08));
-                return Http::response(['daily' => ['time' => $dates] + $models], 200, ['X-RateLimit-Cost' => '1.0']);
+                $places = count(explode(',', urldecode(preg_match('/latitude=([^&]+)/', $url, $m) ? $m[1] : '')));
+                $one = ['daily' => ['time' => $dates] + $models];
+                return Http::response($places > 1 ? array_fill(0, $places, $one) : $one, 200, ['X-RateLimit-Cost' => sprintf('%.1f', $places)]);
             }
             // The full forecast (Canada): 8 days of -8 °C at 60% with snow in the first hours.
             $this->openMeteoForecasts++;
@@ -96,9 +98,12 @@ class SiteTest extends PluginTestCase
                       'snowfall_sum' => array_fill(0, 9, 2.0), 'weather_code' => array_fill(0, 9, 71), 'precipitation_probability_max' => array_fill(0, 9, 60)];
             $elevation = preg_match('/elevation=(\d+)/', $url, $m) ? (float) $m[1] : 500.0;
             // The zone of the point asked about, as Open-Meteo answers: Canada, Japan, Australia or New Zealand.
-            preg_match('/longitude=(-?[\d.]+)/', $url, $lon);
-            $zone = match (true) { ($lon[1] ?? 0) > 165 => 'Pacific/Auckland', ($lon[1] ?? 0) > 145 => 'Australia/Sydney', ($lon[1] ?? 0) > 0 => 'Asia/Tokyo', default => 'America/Vancouver' };
-            return Http::response(['timezone' => $zone, 'utc_offset_seconds' => 0, 'elevation' => $elevation, 'hourly' => $hourly, 'daily' => $daily], 200, ['X-RateLimit-Cost' => '3.2']);
+            // Several points at once come back as a list, in the order asked.
+            $lons = array_map('floatval', explode(',', urldecode(preg_match('/longitude=([^&]+)/', $url, $lon) ? $lon[1] : '0')));
+            $answers = array_map(fn ($x) => [
+                'timezone' => match (true) { $x > 165 => 'Pacific/Auckland', $x > 145 => 'Australia/Sydney', $x > 100 => 'Asia/Tokyo', $x > 0 => 'Europe/Vienna', default => 'America/Vancouver' },
+                'utc_offset_seconds' => 0, 'elevation' => $elevation, 'hourly' => $hourly, 'daily' => $daily], $lons);
+            return Http::response(count($answers) > 1 ? $answers : $answers[0], 200, ['X-RateLimit-Cost' => sprintf('%.1f', 3.2 * count($answers))]);
         }
         $this->noaaRequests++;
         if (!$this->noaaUp) {
@@ -296,7 +301,7 @@ class SiteTest extends PluginTestCase
         // Past the cache: Open-Meteo is asked again, and the cost is logged.
         $this->travel(2)->hours();
         Artisan::call('ctms:refresh-resorts');
-        $this->assertSame(2, $this->openMeteoForecasts);
+        $this->assertSame(1, $this->openMeteoForecasts, 'The base and the summit in one request');
         $this->assertStringContainsString('Open-Meteo forecasts cost 6.4', Artisan::output());
         $this->assertSame(0, $this->noaaRequests);
     }
@@ -2177,5 +2182,25 @@ class SiteTest extends PluginTestCase
             return \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::on(['feed' => $facts], $now->copy()->startOfDay())['state'] ?? null;
         };
         $this->assertSame(['not-yet', 'not-yet', 'not-yet', null], [$state('2026-12-20 18:00'), $state('2026-12-21 02:00'), $state('2026-12-21 06:05'), $state('2026-12-23 09:00')], 'Two days without a report: the feed says nothing');
+    }
+
+    /** The hourly refresh asks for every due place in one request, and each resort gets its own forecast. */
+    public function testManyPlacesInOneWeatherRequest()
+    {
+        Resort::query()->update(['is_enabled' => false]);
+        foreach ([['test-tirol', 'AT-7', 47.13, 10.27, 47.10, 10.29], ['test-hokkaido', 'HK', 42.86, 140.70, 42.87, 140.66], ['test-bc', 'BC', 50.11, -122.95, null, null]] as [$slug, $state, $lat, $lon, $slat, $slon]) {
+            (new Resort())->fill(['name' => ucfirst($slug), 'slug' => $slug, 'state' => $state, 'lat' => $lat, 'lon' => $lon, 'summit_lat' => $slat, 'summit_lon' => $slon, 'is_enabled' => true])->save();
+        }
+        $this->openMeteoRequests = $this->openMeteoForecasts = 0;
+        $this->openMeteoUrls = [];
+        $this->assertSame(0, Artisan::call('ctms:refresh-resorts'));
+        // Five points in one request, three outlooks in another.
+        $this->assertSame([2, 1], [$this->openMeteoRequests, $this->openMeteoForecasts], implode("\n", $this->openMeteoUrls));
+        $this->assertSame(['test-bc' => 'America/Vancouver', 'test-hokkaido' => 'Asia/Tokyo', 'test-tirol' => 'Europe/Vienna'], Resort::isEnabled()->orderBy('slug')->pluck('time_zone', 'slug')->all());
+        $this->assertSame(3, Resort::isEnabled()->whereNotNull('last_checked_at')->whereNotNull('last_outlook')->count());
+        // The pages use what was saved: no more requests.
+        $this->get('/resorts/test-tirol')->assertStatus(200)->assertSee('Tyrol');
+        $this->get('/resorts/tyrol')->assertStatus(200)->assertSee('Test-tirol');
+        $this->assertSame(2, $this->openMeteoRequests);
     }
 }

@@ -75,13 +75,27 @@ class RefreshResorts extends Command
         $report = new SnowReport(null, $noaa);
         $refreshed = 0;
         $errors = 0;
+        // Open-Meteo resorts: fetched again by priority, season and today's spend (OpenMeteoBudget),
+        // up to 50 places in a request before the resorts are worked through one by one.
+        $ages = [];
+        $points = [];
+        foreach ($resorts as $resort) {
+            $closed = DayVerdict::seasonClosed(is_array($resort->last_verdict) ? $resort->last_verdict : null);
+            $ages[$resort->id] = OpenMeteoBudget::maxAge(isset($first[$resort->id]), $closed, (int) $resort->id);
+            if (Resort::countryOf($resort->state) !== 'US') {
+                $points[] = [(float) $resort->lat, (float) $resort->lon, null, $ages[$resort->id]];
+                if ($resort->summit_lat !== null && $resort->summit_lon !== null) {
+                    $points[] = [(float) $resort->summit_lat, (float) $resort->summit_lon, null, $ages[$resort->id]];
+                }
+            }
+        }
+        $report->openMeteo()->keep = true;
+        $report->openMeteo()->prefetch($points);
         foreach ($resorts as $i => $resort) {
-            if ($i > 0) {
+            if ($i > 0 && Resort::countryOf($resort->state) === 'US') {
                 usleep(self::PAUSE_MICROSECONDS);
             }
-            // Open-Meteo resorts: fetched again by priority, season and today's spend (OpenMeteoBudget).
-            $closed = DayVerdict::seasonClosed(is_array($resort->last_verdict) ? $resort->last_verdict : null);
-            $report->openMeteo()->maxAge = OpenMeteoBudget::maxAge(isset($first[$resort->id]), $closed, (int) $resort->id);
+            $report->openMeteo()->maxAge = $ages[$resort->id];
             // Oldest first, so without this one bad forecast would block every run at the same resort.
             try {
                 $lookup = $report->resolve(null, null, null, $resort->slug);
@@ -139,8 +153,9 @@ class RefreshResorts extends Command
             if (OpenMeteoBudget::paused()) {
                 break;
             }
-            if ($i > 0) {
-                usleep(self::PAUSE_MICROSECONDS);
+            // Up to 50 places in a request; fetch() below reads what came.
+            if ($i % SnowOutlook::BATCH === 0) {
+                $outlook->prefetch($due->slice($i, SnowOutlook::BATCH)->map(fn (Resort $r) => [(float) $r->lat, (float) $r->lon])->values()->all());
             }
             // At the lodge point's terrain height, like the forecast itself.
             $days = $outlook->fetch((float) $resort->lat, (float) $resort->lon, null);

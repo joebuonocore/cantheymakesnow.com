@@ -46,6 +46,88 @@ class OpenMeteoForecast
     {
     }
 
+    /** Places in one request (Open-Meteo takes up to 1,000; this keeps an answer small). It costs the same as one at a time. */
+    const BATCH = 50;
+    const FREE_PAUSE_SECONDS = 6;
+
+    /** The question for one point. */
+    protected static function query(float $lat, float $lon, ?float $elevationM): array
+    {
+        $query = [
+            'latitude' => round($lat, 4), 'longitude' => round($lon, 4),
+            'hourly' => implode(',', self::HOURLY),
+            'forecast_days' => self::DAYS, 'timezone' => 'auto', 'timeformat' => 'unixtime',
+        ];
+        return $query + ($elevationM === null ? [] : ['elevation' => round($elevationM)]);
+    }
+
+    protected static function key(array $query): string
+    {
+        return 'openmeteo:grid:' . self::VERSION . ':' . md5(json_encode($query));
+    }
+
+    /** One place's answer as grid() saves it; null for none, or one without a single temperature. */
+    protected static function data(mixed $json): ?array
+    {
+        if (!is_array($json) || empty($json['hourly']['time']) || !array_filter($json['hourly']['temperature_2m'] ?? [], fn ($t) => $t !== null)) {
+            return null;
+        }
+        return ['properties' => self::toGridProps($json, Carbon::now('UTC')), 'timeZone' => $json['timezone'] ?? 'UTC', 'periods' => self::toPeriods($json)];
+    }
+
+    /**
+     * Fetch the forecasts that are due for many points, up to BATCH in a request, into the store
+     * grid() reads (for the hourly refresh, so 1,600 resorts finish well within the hour).
+     * $points: [lat, lon, elevation in metres or null, how old a saved one may be in seconds or
+     * null for any age]. A batch that fails is left to grid(), one place at a time, with its
+     * fallbacks. Returns how many forecasts were saved.
+     */
+    public function prefetch(array $points): int
+    {
+        $store = $this->keep ? OpenMeteoBudget::store() : Cache::store();
+        $due = [];
+        foreach ($points as [$lat, $lon, $elevationM, $maxAge]) {
+            $query = self::query($lat, $lon, $elevationM);
+            $key = self::key($query);
+            $saved = $store->get($key);
+            if (!$saved || ($maxAge !== null && now()->timestamp - $saved['at'] >= $maxAge)) {
+                // Points without a height ask for the model's own, so they go together.
+                $due[isset($query['elevation']) ? 'at height' : 'as is'][$key] = $query;
+            }
+        }
+        $count = 0;
+        foreach ($due as $queries) {
+            foreach (array_chunk($queries, self::BATCH, true) as $chunk) {
+                if (OpenMeteoBudget::paused()) {
+                    return $count;
+                }
+                if ($count && !OpenMeteoBudget::paid()) {
+                    sleep(self::FREE_PAUSE_SECONDS); // the free plan's 600 a minute
+                }
+                $query = reset($chunk);
+                foreach (['latitude', 'longitude', 'elevation'] as $field) {
+                    if (isset($query[$field])) {
+                        $query[$field] = implode(',', array_column($chunk, $field));
+                    }
+                }
+                $response = OpenMeteoBudget::ask($query, self::TIMEOUT * 3, $this->cost);
+                $json = $response?->successful() ? $response->json() : null;
+                // One place comes back by itself, several as a list in the order asked.
+                $answers = count($chunk) === 1 ? [$json] : $json;
+                if (!is_array($answers) || !array_is_list($answers) || count($answers) !== count($chunk)) {
+                    continue;
+                }
+                foreach (array_keys($chunk) as $i => $key) {
+                    if ($data = self::data($answers[$i])) {
+                        $store->put($key, ['at' => now()->timestamp, 'data' => $data], OpenMeteoBudget::KEEP_SECONDS);
+                        $count++;
+                    }
+                }
+            }
+        }
+        return $count;
+    }
+
     /**
      * The forecast for a point at an elevation (null: Open-Meteo's own
      * terrain height) as ['ok', 'error', 'data' => ['properties' => NOAA-style
@@ -54,15 +136,8 @@ class OpenMeteoForecast
      */
     public function grid(float $lat, float $lon, ?float $elevationM = null): array
     {
-        $query = [
-            'latitude' => round($lat, 4), 'longitude' => round($lon, 4),
-            'hourly' => implode(',', self::HOURLY),
-            'forecast_days' => self::DAYS, 'timezone' => 'auto', 'timeformat' => 'unixtime',
-        ];
-        if ($elevationM !== null) {
-            $query['elevation'] = round($elevationM);
-        }
-        $key = 'openmeteo:grid:' . self::VERSION . ':' . md5(json_encode($query));
+        $query = self::query($lat, $lon, $elevationM);
+        $key = self::key($query);
         $store = $this->keep ? OpenMeteoBudget::store() : Cache::store();
         $saved = $store->get($key);
         $maxAge = $this->maxAge === false ? OpenMeteoBudget::visitorAge() : $this->maxAge;
@@ -74,12 +149,7 @@ class OpenMeteoForecast
         $json = $response?->successful() ? $response->json() : null;
 
         // (An answer without a single temperature is no forecast: it mustn't replace a saved one.)
-        if (is_array($json) && !empty($json['hourly']['time']) && array_filter($json['hourly']['temperature_2m'] ?? [], fn ($t) => $t !== null)) {
-            $data = [
-                'properties' => self::toGridProps($json, Carbon::now('UTC')),
-                'timeZone' => $json['timezone'] ?? 'UTC',
-                'periods' => self::toPeriods($json),
-            ];
+        if ($data = self::data($json)) {
             $store->put($key, ['at' => now()->timestamp, 'data' => $data], OpenMeteoBudget::KEEP_SECONDS);
             return ['ok' => true, 'error' => null, 'data' => $data];
         }

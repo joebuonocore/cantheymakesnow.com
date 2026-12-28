@@ -33,7 +33,7 @@ class SnowReport
         'not_found' => "We couldn't find that location. Try a different city and state.",
         'over_limit' => 'Too many lookups right now. Please try again in a moment.',
         'rate_limited' => "You're checking a lot of places quickly. Please try again later.",
-        'outside_us' => "We forecast the US, Canada, Japan, Australia and New Zealand so far, so we can't check that location yet.",
+        'outside_us' => "We forecast the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia and New Zealand so far, so we can't check that location yet.",
         'weather_unavailable' => "We couldn't load the weather forecast for that location. Please try again shortly.",
     ];
 

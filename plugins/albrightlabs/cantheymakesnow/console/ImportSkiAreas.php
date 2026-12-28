@@ -38,7 +38,7 @@ class ImportSkiAreas extends Command
             return 0;
         }
         $areas = $this->skiAreas();
-        $this->info(count($areas) . ' US, Canadian, Japanese, Australian and New Zealand downhill ski areas in OpenSkiMap');
+        $this->info(count($areas) . ' US, Canadian, Alpine, Japanese, Australian and New Zealand downhill ski areas in OpenSkiMap');
         $overrides = $this->overrides;
         $byId = array_column($areas, null, 'id');
 
@@ -122,7 +122,7 @@ class ImportSkiAreas extends Command
         }
     }
 
-    /** OpenSkiMap's US, Canadian, Japanese, Australian and New Zealand downhill ski areas: [id, name, shape, properties]. */
+    /** OpenSkiMap's US, Canadian, Alpine, Japanese, Australian and New Zealand downhill ski areas: [id, name, shape, properties]. */
     protected function skiAreas(): array
     {
         $stream = fopen(ResortHub::OPENSKIMAP . 'ski_areas.geojson', 'r', false, stream_context_create(['http' => ['user_agent' => NoaaClient::USER_AGENT, 'timeout' => 120]]));

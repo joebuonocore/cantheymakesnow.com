@@ -3992,7 +3992,7 @@
                     }
                 } else if (data && data.rows.length && !rows.length) {
                     // Resorts found, but none in the country the switch shows.
-                    var where = { us: 'the US', ca: 'Canada', jp: 'Japan', anz: 'Australia or New Zealand' }[country()] || 'North America';
+                    var where = { us: 'the US', ca: 'Canada', eu: 'Europe', at: 'Austria', ch: 'Switzerland', fr: 'France', it: 'Italy', jp: 'Japan', anz: 'Australia or New Zealand' }[country()] || 'North America';
                     empty.textContent = 'No resort on your ' + word + ' in ' + where + (near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '') + ' is open right now.'; // or there's none there
                 }
                 if (!data) {

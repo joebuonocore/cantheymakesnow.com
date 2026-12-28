@@ -137,6 +137,6 @@ class ImportTerrain extends Command
             }
         }
         fclose($stream);
-        $this->line("{$file}: {$kept} of {$lines} US, Canadian, Japanese, Australian and New Zealand features are at our resorts");
+        $this->line("{$file}: {$kept} of {$lines} US, Canadian, Alpine, Japanese, Australian and New Zealand features are at our resorts");
     }
 }

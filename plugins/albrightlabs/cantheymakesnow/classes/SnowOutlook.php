@@ -22,6 +22,44 @@ class SnowOutlook
     /** Open-Meteo's request cost used by this instance (its X-RateLimit-Cost). */
     public float $cost = 0.0;
 
+    /** Places in one request (it costs the same as one at a time). */
+    const BATCH = 50;
+
+    /** The question for one point. */
+    protected static function query(float $lat, float $lon, ?float $elevationM): array
+    {
+        $query = [
+            'latitude' => round($lat, 4), 'longitude' => round($lon, 4),
+            'daily' => 'snowfall_sum', 'models' => implode(',', self::MODELS),
+            'forecast_days' => self::DAYS, 'timezone' => 'auto',
+        ];
+        return $query + ($elevationM === null ? [] : ['elevation' => round($elevationM)]);
+    }
+
+    /** Fetch many points' outlooks ([[lat, lon], ...], at the terrain's own height) in one request, for fetch() to read. */
+    public function prefetch(array $points): void
+    {
+        $queries = array_values(array_filter(array_map(fn ($p) => self::query($p[0], $p[1], null), $points), fn ($q) => !Cache::get(self::key($q))));
+        if (count($queries) < 2) {
+            return; // fetch() asks for one by itself
+        }
+        $response = OpenMeteoBudget::ask(['latitude' => implode(',', array_column($queries, 'latitude')), 'longitude' => implode(',', array_column($queries, 'longitude'))] + $queries[0], self::TIMEOUT * 3, $this->cost);
+        $answers = $response?->successful() ? $response->json() : null;
+        if (!is_array($answers) || !array_is_list($answers) || count($answers) !== count($queries)) {
+            return;
+        }
+        foreach ($queries as $i => $query) {
+            if (is_array($answers[$i]) && ($outlook = self::parse($answers[$i]))) {
+                Cache::put(self::key($query), $outlook, self::CACHE_SECONDS);
+            }
+        }
+    }
+
+    protected static function key(array $query): string
+    {
+        return 'openmeteo:outlook:' . md5(json_encode($query));
+    }
+
     /**
      * Fetch and summarise the outlook for a point, or null if Open-Meteo is
      * unavailable. $elevationM: the forecast elevation (the resort's base),
@@ -29,15 +67,8 @@ class SnowOutlook
      */
     public function fetch(float $lat, float $lon, ?float $elevationM): ?array
     {
-        $query = [
-            'latitude' => round($lat, 4), 'longitude' => round($lon, 4),
-            'daily' => 'snowfall_sum', 'models' => implode(',', self::MODELS),
-            'forecast_days' => self::DAYS, 'timezone' => 'auto',
-        ];
-        if ($elevationM !== null) {
-            $query['elevation'] = round($elevationM);
-        }
-        $key = 'openmeteo:outlook:' . md5(json_encode($query));
+        $query = self::query($lat, $lon, $elevationM);
+        $key = self::key($query);
         if ($cached = Cache::get($key)) {
             return $cached;
         }

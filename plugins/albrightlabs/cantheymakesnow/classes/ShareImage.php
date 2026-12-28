@@ -147,7 +147,7 @@ class ShareImage
         $contentWidth = self::WIDTH - self::PAD * 2;
 
         $this->fitText($img, 76, self::PAD, 220, $contentWidth, $c['text'], $font, 'Can they make snow?');
-        $this->fitText($img, 30, self::PAD, 290, $contentWidth, $c['line'], $font, 'Live snowmaking checks for ski resorts and towns in five countries.');
+        $this->fitText($img, 30, self::PAD, 290, $contentWidth, $c['line'], $font, 'Live snowmaking checks for ski resorts and towns in nine countries.');
         $this->fitText($img, 26, self::PAD, 340, $contentWidth, $c['muted'], $font, 'Wet-bulb temperature, the next 48 hours and the next snowmaking window.');
 
         // An illustrative night of cooling, drawn like the result chart.
