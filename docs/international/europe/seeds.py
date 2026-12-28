@@ -42,6 +42,8 @@ def village(x,near):
         for w in [n]+re.split(r'\s*[(,/]\s*',n or ''):
             c=[t for t in towns.get(fold(w),[]) if miles(t[0],t[1],near[0],near[1])<25]
             if c: return min(c,key=lambda t:miles(t[0],t[1],near[0],near[1]))[:2]
+_php=open('plugins/albrightlabs/cantheymakesnow/classes/Europe.php',encoding='utf-8').read(); _php=_php[_php.index('const ITALIAN_PROVINCES'):]; _php=_php[:_php.index('];')]
+PROVINCE={'IT-'+p:r for r,ps in re.findall(r"'(IT-\d+)' => \[([^\]]*)\]",_php) for p in re.findall(r'\w+',ps)}
 BASES=json.load(open(A+'bases.json'))
 RUNS=collections.defaultdict(list)
 for lon,lat,m,ids in json.load(open(A+'run-ends.json')):
@@ -64,6 +66,7 @@ def add(b,x,lifts,osm,shared=False):
     if not first and reached and low and min(l[0][2] for l in reached)-low[0][0][2]>150: moved.append((x['slug'],round(low[0][0][2]),low[0][3],round(min(l[0][2] for l in reached))))
     lo=min((l[0] for l in chosen or reached or own),key=lambda c:c[2]); hi=max((l[1] for l in real),key=lambda c:c[2])
     code=json.load(open(A+'states.json')).get(x['slug']) or collections.Counter(l[4] for l in real if l[4]).most_common(1)[0][0]
+    code=PROVINCE.get(code,code)
     if len(real)<2: look.append((b,x['slug'],f'{len(real)} lift'))
     if hi[2]-lo[2]<100: look.append((b,x['slug'],f'only {hi[2]-lo[2]:.0f} m high'))
     out.append({'name':x['name'],'slug':x['slug'],'state':code,'lat':round(lo[1],5),'lon':round(lo[0],5),'base_elev_ft':round(lo[2]*3.28084),'summit_elev_ft':round(hi[2]*3.28084),
