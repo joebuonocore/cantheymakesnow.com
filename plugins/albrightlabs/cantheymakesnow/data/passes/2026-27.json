@@ -25112,12 +25112,7 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Dachstein Glacier",
-    "Galsterberg",
-    "Hauser Kaibling",
-    "Planai & Hochwurzen",
-    "Ramsau am Dachstein",
-    "Reiteralm"
+    "Dachstein Glacier"
    ],
    "resorts": [
     {
@@ -25295,6 +25290,86 @@
        "blackoutsUnstated": true
       }
      }
+    },
+    {
+     "slug": "galsterberg",
+     "name": "Galsterberg",
+     "state": "AT-6",
+     "source": "https://www.skiamade.com/en/ski-areas/schladming-dachstein",
+     "access": {
+      "ski-amade-all-in-white": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hauser-kaibling",
+     "name": "Hauser Kaibling",
+     "state": "AT-6",
+     "source": "https://www.skiamade.com/en/ski-areas/schladming-dachstein",
+     "access": {
+      "ski-amade-all-in-white": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "ramsau-am-dachstein",
+     "name": "Ramsau am Dachstein",
+     "state": "AT-6",
+     "source": "https://www.skiamade.com/en/ski-areas/schladming-dachstein",
+     "access": {
+      "ski-amade-all-in-white": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "reiteralm",
+     "name": "Reiteralm",
+     "state": "AT-6",
+     "source": "https://www.skiamade.com/en/ski-areas/schladming-dachstein",
+     "access": {
+      "ski-amade-all-in-white": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "schladming-planai-hochwurzen",
+     "name": "Schladming (Planai-Hochwurzen)",
+     "state": "AT-6",
+     "source": "https://www.skiamade.com/en/ski-areas/schladming-dachstein",
+     "access": {
+      "ski-amade-all-in-white": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
     }
    ]
   },
@@ -25333,22 +25408,12 @@
    "saleNote": null,
    "untracked": [
     "Dachstein Glacier",
-    "Galsterberg",
-    "Hauser Kaibling",
     "Hinterreit",
     "Hochkeil",
-    "Kaiserau",
     "Lessach",
-    "Loser-Altaussee",
     "Lärchenhof-Erpfendorf",
     "Petersbründl",
-    "Planai & Hochwurzen",
-    "Planneralm",
-    "Ramsau am Dachstein",
-    "Reiteralm",
-    "Riesneralm - Donnersbachwald",
     "St. Martin am Tennengebirge",
-    "Tauplitz / Bad Mitterndorf",
     "Untersbergbahn",
     "Winklmoosalm (Germany)",
     "Yappys Winterland Kirchdorf",
@@ -25952,6 +26017,166 @@
      "name": "Zauchensee",
      "state": "AT-5",
      "source": "https://www.superskicard.com/de/snow-space-salzburg-zauchensee-shuttleberg.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "galsterberg",
+     "name": "Galsterberg",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/schladming-dachstein.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hauser-kaibling",
+     "name": "Hauser Kaibling",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/schladming-dachstein.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kaiserau",
+     "name": "Kaiserau",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/skigebiete-schneebaeren.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "loser-altaussee",
+     "name": "Loser-Altaussee",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/skigebiete-schneebaeren.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "planneralm",
+     "name": "Planneralm",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/skigebiete-schneebaeren.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "ramsau-am-dachstein",
+     "name": "Ramsau am Dachstein",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/schladming-dachstein.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "reiteralm",
+     "name": "Reiteralm",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/schladming-dachstein.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "riesneralm",
+     "name": "Riesneralm",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/skigebiete-schneebaeren.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "schladming-planai-hochwurzen",
+     "name": "Schladming (Planai-Hochwurzen)",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/schladming-dachstein.html",
+     "access": {
+      "superskicard-premium": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "tauplitz",
+     "name": "Tauplitz",
+     "state": "AT-6",
+     "source": "https://www.superskicard.com/de/skigebiete-schneebaeren.html",
      "access": {
       "superskicard-premium": {
        "days": "unlimited",
@@ -28618,8 +28843,7 @@
    "untracked": [
     "Kötschach-Mauthen",
     "Prägraten",
-    "Skieldorado Hrast",
-    "Turracher Höhe"
+    "Skieldorado Hrast"
    ],
    "resorts": [
     {
@@ -28959,6 +29183,22 @@
      }
     },
     {
+     "slug": "turracher-hohe",
+     "name": "Turracher Höhe",
+     "state": "AT-6",
+     "source": "https://www.kaerntner-skipass.com/skigebiete/",
+     "access": {
+      "karntner-skipass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
      "slug": "kals-matrei",
      "name": "Kals-Matrei",
      "state": "AT-7",
@@ -29274,38 +29514,413 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Brunnalm - Hohe Veitsch",
-    "Dachstein Glacier",
-    "Familienschiberg St. Jakob im Walde",
-    "Gaaler Lifte",
-    "Galsterberg",
-    "Grebenzen",
-    "Hauser Kaibling",
-    "Hohentauern",
-    "Kaiserau",
-    "Kreischberg",
-    "Lachtal",
-    "Loser-Altaussee",
-    "Mariazell - Bürgeralpe",
-    "Niederalpl",
-    "Planai & Hochwurzen",
-    "Planneralm",
-    "Präbichl",
-    "Ramsau am Dachstein",
-    "Reiteralm",
-    "Riesneralm - Donnersbachwald",
-    "Salzstiegl",
-    "Schilifte Kleinlobming",
-    "Stuhleck - Semmering",
-    "Tauplitz / Bad Mitterndorf",
-    "Turnau",
-    "Turracher Höhe"
+    "Dachstein Glacier"
    ],
    "resorts": [
     {
      "slug": "fageralm",
      "name": "Fageralm",
      "state": "AT-5",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "brunnalm-hohe-veitsch",
+     "name": "Brunnalm - Hohe Veitsch",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Listed as Freizeitbetriebe Veitsch.",
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "gaaler-lifte",
+     "name": "Gaaler Lifte",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "galsterberg",
+     "name": "Galsterberg",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "grebenzen",
+     "name": "Grebenzen",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hauser-kaibling",
+     "name": "Hauser Kaibling",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hohentauern",
+     "name": "Hohentauern",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kaiserau",
+     "name": "Kaiserau",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kleinlobming",
+     "name": "Kleinlobming",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kreischberg",
+     "name": "Kreischberg",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "lachtal",
+     "name": "Lachtal",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "loser-altaussee",
+     "name": "Loser-Altaussee",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "mariazeller-burgeralpe",
+     "name": "Mariazeller Bürgeralpe",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "niederalpl",
+     "name": "Niederalpl",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "planneralm",
+     "name": "Planneralm",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "prabichl",
+     "name": "Präbichl",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "ramsau-am-dachstein",
+     "name": "Ramsau am Dachstein",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "reiteralm",
+     "name": "Reiteralm",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "riesneralm",
+     "name": "Riesneralm",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "salzstiegl",
+     "name": "Salzstiegl",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "schladming-planai-hochwurzen",
+     "name": "Schladming (Planai-Hochwurzen)",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "schwabenbergarena-turnau",
+     "name": "Schwabenbergarena Turnau",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "st-jakob-im-walde",
+     "name": "St. Jakob im Walde",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "stuhleck",
+     "name": "Stuhleck",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "tauplitz",
+     "name": "Tauplitz",
+     "state": "AT-6",
+     "source": "https://www.steiermarkjoker.at/partner",
+     "access": {
+      "steiermark-joker": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "turracher-hohe",
+     "name": "Turracher Höhe",
+     "state": "AT-6",
      "source": "https://www.steiermarkjoker.at/partner",
      "access": {
       "steiermark-joker": {

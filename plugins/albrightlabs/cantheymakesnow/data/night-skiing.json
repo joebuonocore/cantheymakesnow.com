@@ -3554,6 +3554,57 @@
    "note": "Night skiing 16:00-18:00, to 19:30 on Dec 26-Jan 3 and on weekends and holidays; mid-December to Mar 21.",
    "checked": "2026-12-28"
   },
+  "gaaler-lifte": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-29",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-05",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-02-20"
+   },
+   "source": "https://gaalerlifte.at/skigebiet/",
+   "note": "From 19:00, on a 1.4 km run with the chairlift. Every evening Dec 26 to 29 and Jan 2 to 5, then Fridays and Saturdays until Feb 20.",
+   "checked": "2026-12-28"
+  },
   "galtur": {
    "schedule": [
     {
@@ -6342,6 +6393,23 @@
    "note": "17:00 to 20:00 on the first pair lift, last ride 19:45, from its daily lift table. It names no days off; it says to ask before you go.",
    "checked": "2026-12-28"
   },
+  "kleinlobming": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://lobmingtal.at/freizeit-tourismus/schilifte-kleinlobming/",
+   "note": "From 19:00.",
+   "checked": "2026-12-28"
+  },
   "klosters-selfranga": {
    "schedule": [
     {
@@ -8253,6 +8321,24 @@
    "season": null,
    "source": "https://www.mohawkmtn.com/night-skiing/",
    "note": "From 4 PM.",
+   "checked": "2026-12-28"
+  },
+  "monichwald": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-05"
+   },
+   "source": "https://www.schiregion.at/moenichwald/",
+   "note": "From 19:00. Dates from the tourism office.",
    "checked": "2026-12-28"
   },
   "mont-blanc": {
@@ -11632,6 +11718,51 @@
    "note": "18:00 to 22:00 on the lit valley run, with a ski school and snowcat show at 20:00.",
    "checked": "2026-12-28"
   },
+  "schladming-planai-hochwurzen": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "except": [
+    "2027-01-26",
+    "2027-01-27",
+    "2027-03-16",
+    "2027-03-23"
+   ],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-27"
+   },
+   "source": "https://www.planai.at/de/info-service/oeffnungs-betriebszeiten",
+   "note": "On the Hochwurzen: summit gondola 19:00 to 21:30, run 33 lit until 23:00, own ticket. Mondays too until Jan 9; from Mar 17 only Wednesday to Saturday.",
+   "checked": "2026-12-28"
+  },
   "schmittenhohe": {
    "schedule": [
     {
@@ -11652,6 +11783,24 @@
    },
    "source": "https://www.schmitten.at/en/Winter-on-the-mountain/Skiing/more-highlights",
    "note": "Ebenbergbahn in Zell am See, depending on snow. Start time not given.",
+   "checked": "2026-12-28"
+  },
+  "schneeland-wenigzell": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-03-05"
+   },
+   "source": "https://schneeland-wenigzell.at/preise-zeiten",
+   "note": "From 18:30.",
    "checked": "2026-12-28"
   },
   "schuss-mountain-at-shanty-creek": {
@@ -11701,6 +11850,25 @@
    "season": null,
    "source": "https://www.shantycreek.com/ski/conditions-cams/",
    "note": "Holiday week: 9 AM to 9 PM Dec 29 to Jan 2.",
+   "checked": "2026-12-28"
+  },
+  "schwabenbergarena-turnau": {
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-02-27"
+   },
+   "source": "https://www.schwabenbergarena.at/pisten-lifte.html",
+   "note": "In January and February, from 18:30.",
    "checked": "2026-12-28"
   },
   "schweitzer": {
@@ -13183,6 +13351,65 @@
    "note": "Nightly to 22:00, Fridays and Saturdays to 23:00, Dec 31 to 21:00. All night, to 5:00, on Jan 16, Feb 20 and Mar 6.",
    "checked": "2026-12-28"
   },
+  "st-jakob-im-walde": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-05",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-02",
+     "to": "2027-02-02",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-02-09",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-16",
+     "to": "2027-02-16",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.familienschiberg.at/familien-skigebiet-steiermark/nachtskifahren-hartberg-weiz-graz.html",
+   "note": "From 19:00. Tuesdays too in school holidays; those dates are from the tourism office.",
+   "checked": "2026-12-28"
+  },
   "st-moritz-corvatsch": {
    "schedule": [
     {
@@ -13365,6 +13592,46 @@
    },
    "source": "https://ski-stoneham.com/tarifs-et-horaires/",
    "note": "From its day-by-day calendar: nightly to 9:30 PM until Mar 13, then Thu to Sat to 7 PM.",
+   "checked": "2026-12-28"
+  },
+  "strallegg": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.steiermark.com/de/Oststeiermark/Urlaub-planen/Ausflugsziele/Almblicklifte-Strallegg_isd_305664",
+   "note": "From 18:00. The tourism office lists the evenings to Mar 14, but daytime skiing only to Mar 7.",
+   "checked": "2026-12-28"
+  },
+  "stuhleck": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.stuhleck.at/de/skiregion/attraktionen/nachtpiste",
+   "note": "On the Sonnenlift run, from 17:30, own ticket. On Dec 28 its site shows the night run and the Sonnenlift closed, with no first evening. It names no days; skiresort.com lists all seven.",
    "checked": "2026-12-28"
   },
   "sugadaira-kogen-taro": {
@@ -14305,6 +14572,22 @@
    "season": null,
    "source": "https://www.trollhaugen.com/hours-and-rates/",
    "note": "Late Night Fridays run to 3 AM; night tickets valid from 3 PM"
+  },
+  "turracher-hohe": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.turracherhoehe.at/en/winter/cable-cars-and-pistes",
+   "note": "At the Übungswiese practice lift, from 19:30. Its site gives no first or last evening.",
+   "checked": "2026-12-28"
   },
   "tyrol-basin": {
    "schedule": [
@@ -15894,6 +16177,34 @@
   },
   "wurzeralm": {
    "source": "https://skisport.com/wurzeralm/de/winter/oeffnungszeiten",
+   "checked": "2026-12-28"
+  },
+  "grebenzen": {
+   "source": "https://grebenzen.at/winter/infos-tickets/",
+   "checked": "2026-12-28"
+  },
+  "hauser-kaibling": {
+   "source": "https://www.hauser-kaibling.at/de/info-service/oeffnungs-betriebszeiten",
+   "checked": "2026-12-28"
+  },
+  "loser-altaussee": {
+   "source": "https://www.loser.at/aktuelles/betriebszeiten-loser/",
+   "checked": "2026-12-28"
+  },
+  "mariazeller-burgeralpe": {
+   "source": "https://www.buergeralpe.at/winter/oeffnungszeiten-pisteninfos/",
+   "checked": "2026-12-28"
+  },
+  "reiteralm": {
+   "source": "https://www.reiteralm.at/de/info-und-service/betriebszeiten",
+   "checked": "2026-12-28"
+  },
+  "riesneralm": {
+   "source": "https://www.riesneralm.at/lifte-und-pisten/betriebszeiten/",
+   "checked": "2026-12-28"
+  },
+  "salzstiegl": {
+   "source": "https://www.salzstiegl.at/ski-rodelgebiet/skifahren",
    "checked": "2026-12-28"
   }
  }

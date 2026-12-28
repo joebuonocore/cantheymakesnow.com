@@ -804,6 +804,454 @@
    "note": "Gamskogelbahn I and Highliner I and II from 08:00, the other lifts from 08:30."
   },
   {
+   "slug": "brunnalm-hohe-veitsch",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.brunnalm-hoheveitsch.at/winter/",
+   "note": null
+  },
+  {
+   "slug": "gaaler-lifte",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-03-14"
+   },
+   "source": "https://gaalerlifte.at/saisonstart-28-11-2026/",
+   "note": null
+  },
+  {
+   "slug": "galsterberg",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.schladming-dachstein.at/en/schladming-dachstein-discover/winter-mountains/galsterberg",
+   "note": null
+  },
+  {
+   "slug": "grebenzen",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-03-14"
+   },
+   "source": "https://grebenzen.at/winter/infos-tickets/",
+   "note": null
+  },
+  {
+   "slug": "hauereck",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-07"
+   },
+   "source": "https://www.hauereck.com/skigebiet/aktuelle-pisten-schnee-infos",
+   "note": null
+  },
+  {
+   "slug": "hauser-kaibling",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.hauser-kaibling.at/de/info-service/oeffnungs-betriebszeiten",
+   "note": "Tauern cable car from the village from 08:00, main gondola from 08:15, last ride up 16:30 on both; chairlifts 08:30 to 16:00 (Gipfelbahn and Alm 6er 08:45 to 15:45)."
+  },
+  {
+   "slug": "hohentauern",
+   "weekday": {
+    "open": "09:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-03-01"
+   },
+   "source": "https://www.ski-hohentauern.at/ski-hohentauern/",
+   "note": null
+  },
+  {
+   "slug": "holzmeisterlifte-sommeralm",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14"
+   },
+   "source": "https://funbase-holzmeisterlift.at/preise-winter/",
+   "note": "Its winter page says daily from Dec 25."
+  },
+  {
+   "slug": "kaiserau",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-14"
+   },
+   "source": "https://stiftadmont.at/familienparadies-kaiserau/winter/",
+   "note": null
+  },
+  {
+   "slug": "kleinlobming",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": null
+   },
+   "source": "https://lobmingtal.at/freizeit-tourismus/schilifte-kleinlobming/",
+   "note": null
+  },
+  {
+   "slug": "kreischberg",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.kreischberg.at/tickets-preise/infos-stichtage/",
+   "note": null
+  },
+  {
+   "slug": "lachtal",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.lachtal.at/tickets-preise/infos-stichtage/",
+   "note": null
+  },
+  {
+   "slug": "loser-altaussee",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.loser.at/aktuelles/betriebszeiten-loser/",
+   "note": "Sandling-Jet from 08:45, Loserfenster from 09:15."
+  },
+  {
+   "slug": "mariazeller-burgeralpe",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.buergeralpe.at/winter/oeffnungszeiten-pisteninfos/",
+   "note": "Until Jan 6 the gondola also runs to 19:30 for a light trail, not for skiing."
+  },
+  {
+   "slug": "monichwald",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.schiregion.at/moenichwald/",
+   "note": null
+  },
+  {
+   "slug": "niederalpl",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.niederalpl.at/",
+   "note": null
+  },
+  {
+   "slug": "planneralm",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.planneralm.at/de/page/31/betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "prabichl",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-21"
+   },
+   "source": "https://www.praebichl.at/winter/tickets-info/betriebszeiten/",
+   "note": "The old Polster single chairlift runs Thursday to Sunday, daily in school holidays."
+  },
+  {
+   "slug": "ramsau-am-dachstein",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.rittisberg.at/de/urlaub/oeffnungszeiten.html",
+   "note": null
+  },
+  {
+   "slug": "reiteralm",
+   "weekday": {
+    "open": "08:15",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "07:45",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-11-19",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.reiteralm.at/de/info-und-service/betriebszeiten",
+   "note": "Silver Jet gondola from Gleiming: from 08:15, on Saturdays and Sundays from 07:45, last ride up 16:30. Pichl chairlift 08:30 to 16:30; the other lifts 08:30 or later to 16:00."
+  },
+  {
+   "slug": "rieseralm",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "source": "https://www.steiermark.com/de/Murtal/Aktivitaeten/Ausflugsziele/Familienskigebiet-Rieseralm_isd_5920758",
+   "note": "Hours from the state tourism office; its own site gives only the days."
+  },
+  {
+   "slug": "riesneralm",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.riesneralm.at/lifte-und-pisten/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "salzstiegl",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.salzstiegl.at/ski-rodelgebiet/skifahren",
+   "note": null
+  },
+  {
+   "slug": "schladming-planai-hochwurzen",
+   "weekday": {
+    "open": "08:15",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-20",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.planai.at/de/info-service/oeffnungs-betriebszeiten",
+   "note": "Planai from Nov 20, 08:15 to 16:15. Hochwurzen from Dec 4, 08:30 to 16:15."
+  },
+  {
+   "slug": "schneeland-wenigzell",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-07"
+   },
+   "source": "https://schneeland-wenigzell.at/preise-zeiten",
+   "note": null
+  },
+  {
+   "slug": "schwabenbergarena-turnau",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.schwabenbergarena.at/",
+   "note": null
+  },
+  {
+   "slug": "st-jakob-im-walde",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": null
+   },
+   "source": "https://www.familienschiberg.at/",
+   "note": "The tourism office has an undated notice that it opens only on weekends for now; skiresort.com shows it open on Monday, Dec 28."
+  },
+  {
+   "slug": "strallegg",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.schiregion.at/strallegg/",
+   "note": null
+  },
+  {
+   "slug": "stuhleck",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.stuhleck.at/de/skiregion/aktuell/betriebszeiten",
+   "note": "The Sonnenlift and Schieferwiese lifts from 08:00."
+  },
+  {
+   "slug": "tauplitz",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.dietauplitz.com/de/ski/geoeffnete-pisten-und-lifte.php",
+   "note": "Chairlift Tauplitz I from 08:45."
+  },
+  {
+   "slug": "teichalm",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.teichalmlifte.at/kontakt",
+   "note": null
+  },
+  {
+   "slug": "turracher-hohe",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-21",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.turracherhoehe.at/en/winter/cable-cars-and-pistes",
+   "note": null
+  },
+  {
    "slug": "axamer-lizum",
    "weekday": {
     "open": "08:30",
@@ -9669,6 +10117,289 @@
    "note": "Ebenbergbahn in Zell am See, depending on snow. Start time not given."
   },
   {
+   "slug": "gaaler-lifte",
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-27",
+     "to": "2026-12-29",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-05",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-02-20"
+   },
+   "source": "https://gaalerlifte.at/skigebiet/",
+   "note": "From 19:00, on a 1.4 km run with the chairlift. Every evening Dec 26 to 29 and Jan 2 to 5, then Fridays and Saturdays until Feb 20."
+  },
+  {
+   "slug": "kleinlobming",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://lobmingtal.at/freizeit-tourismus/schilifte-kleinlobming/",
+   "note": "From 19:00."
+  },
+  {
+   "slug": "monichwald",
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-05"
+   },
+   "source": "https://www.schiregion.at/moenichwald/",
+   "note": "From 19:00. Dates from the tourism office."
+  },
+  {
+   "slug": "schladming-planai-hochwurzen",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "21:30"
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "except": [
+    "2027-01-26",
+    "2027-01-27",
+    "2027-03-16",
+    "2027-03-23"
+   ],
+   "season": {
+    "from": "2026-12-25",
+    "to": "2027-03-27"
+   },
+   "source": "https://www.planai.at/de/info-service/oeffnungs-betriebszeiten",
+   "note": "On the Hochwurzen: summit gondola 19:00 to 21:30, run 33 lit until 23:00, own ticket. Mondays too until Jan 9; from Mar 17 only Wednesday to Saturday."
+  },
+  {
+   "slug": "schneeland-wenigzell",
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-03-05"
+   },
+   "source": "https://schneeland-wenigzell.at/preise-zeiten",
+   "note": "From 18:30."
+  },
+  {
+   "slug": "schwabenbergarena-turnau",
+   "schedule": [
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-02-27"
+   },
+   "source": "https://www.schwabenbergarena.at/pisten-lifte.html",
+   "note": "In January and February, from 18:30."
+  },
+  {
+   "slug": "st-jakob-im-walde",
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-05",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-02",
+     "to": "2027-02-02",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-09",
+     "to": "2027-02-09",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-16",
+     "to": "2027-02-16",
+     "days": [
+      "tue"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.familienschiberg.at/familien-skigebiet-steiermark/nachtskifahren-hartberg-weiz-graz.html",
+   "note": "From 19:00. Tuesdays too in school holidays; those dates are from the tourism office."
+  },
+  {
+   "slug": "strallegg",
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-06"
+   },
+   "source": "https://www.steiermark.com/de/Oststeiermark/Urlaub-planen/Ausflugsziele/Almblicklifte-Strallegg_isd_305664",
+   "note": "From 18:00. The tourism office lists the evenings to Mar 14, but daytime skiing only to Mar 7."
+  },
+  {
+   "slug": "stuhleck",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.stuhleck.at/de/skiregion/attraktionen/nachtpiste",
+   "note": "On the Sonnenlift run, from 17:30, own ticket. On Dec 28 its site shows the night run and the Sonnenlift closed, with no first evening. It names no days; skiresort.com lists all seven."
+  },
+  {
+   "slug": "turracher-hohe",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.turracherhoehe.at/en/winter/cable-cars-and-pistes",
+   "note": "At the Übungswiese practice lift, from 19:30. Its site gives no first or last evening."
+  },
+  {
    "slug": "skiwelt",
    "schedule": [
     {
@@ -12737,6 +13468,34 @@
    "source": "https://www.zauchensee.at/de/betriebs-und-oeffnungszeiten.html"
   },
   {
+   "slug": "grebenzen",
+   "source": "https://grebenzen.at/winter/infos-tickets/"
+  },
+  {
+   "slug": "hauser-kaibling",
+   "source": "https://www.hauser-kaibling.at/de/info-service/oeffnungs-betriebszeiten"
+  },
+  {
+   "slug": "loser-altaussee",
+   "source": "https://www.loser.at/aktuelles/betriebszeiten-loser/"
+  },
+  {
+   "slug": "mariazeller-burgeralpe",
+   "source": "https://www.buergeralpe.at/winter/oeffnungszeiten-pisteninfos/"
+  },
+  {
+   "slug": "reiteralm",
+   "source": "https://www.reiteralm.at/de/info-und-service/betriebszeiten"
+  },
+  {
+   "slug": "riesneralm",
+   "source": "https://www.riesneralm.at/lifte-und-pisten/betriebszeiten/"
+  },
+  {
+   "slug": "salzstiegl",
+   "source": "https://www.salzstiegl.at/ski-rodelgebiet/skifahren"
+  },
+  {
    "slug": "axamer-lizum",
    "source": "https://www.axamer-lizum.at/winter"
   },
@@ -13093,6 +13852,254 @@
    "waiting": null,
    "source": "https://www.zauchensee.at/de/betriebs-und-oeffnungszeiten.html",
    "note": "The Flachauwinkl side closes Apr 4; Apr 5 to 11 only part of Zauchensee."
+  },
+  {
+   "slug": "gaaler-lifte",
+   "opens": "2026-11-28",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://gaalerlifte.at/saisonstart-28-11-2026/",
+   "note": "Closing day from skiresort.com; its own site gives none."
+  },
+  {
+   "slug": "galsterberg",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.schladming-dachstein.at/en/schladming-dachstein-discover/winter-mountains/galsterberg",
+   "note": null
+  },
+  {
+   "slug": "grebenzen",
+   "opens": "2026-11-28",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://grebenzen.at/winter/infos-tickets/",
+   "note": null
+  },
+  {
+   "slug": "hauereck",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.steiermark.com/de/Oststeiermark/Urlaub-planen/Ausflugsziele/Ski-Waldheimat-Hauereck_isd_304843",
+   "note": "Closing day from the tourism office and skiresort.com. Open now; the first day is Dec 25 in one and Dec 5 in the other."
+  },
+  {
+   "slug": "hauser-kaibling",
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.hauser-kaibling.at/de/info-service/oeffnungs-betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "hohentauern",
+   "opens": "2026-12-23",
+   "closes": "2027-03-01",
+   "waiting": null,
+   "source": "https://www.skiresort.com/en/ski-resort/hohentauern/snow-report/",
+   "note": "Dates from skiresort.com on Dec 28. Its own site planned Dec 19 to early March."
+  },
+  {
+   "slug": "holzmeisterlifte-sommeralm",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://funbase-holzmeisterlift.at/preise-winter/",
+   "note": "Closing day from the tourism office."
+  },
+  {
+   "slug": "kaiserau",
+   "opens": "2026-12-25",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://stiftadmont.at/familienparadies-kaiserau/winter/",
+   "note": "A taster weekend on Dec 19 and 20."
+  },
+  {
+   "slug": "kleinlobming",
+   "opens": "2026-12-18",
+   "closes": null,
+   "waiting": null,
+   "source": "https://lobmingtal.at/freizeit-tourismus/schilifte-kleinlobming/",
+   "note": "No closing day on its site; other lists disagree (Feb 28 or Mar 14)."
+  },
+  {
+   "slug": "kreischberg",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.kreischberg.at/tickets-preise/infos-stichtage/",
+   "note": null
+  },
+  {
+   "slug": "lachtal",
+   "opens": "2026-11-28",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.lachtal.at/aktuelles/saisonstart-am-lachtal-2/",
+   "note": "A first weekend on Nov 28 and 29, daily from Dec 4. The closing day is on its dates page."
+  },
+  {
+   "slug": "loser-altaussee",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.loser.at/aktuelles/betriebszeiten-loser/",
+   "note": "News reports also show a first weekend on Nov 28 and 29."
+  },
+  {
+   "slug": "mariazeller-burgeralpe",
+   "opens": "2026-12-26",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.buergeralpe.at/winter/oeffnungszeiten-pisteninfos/",
+   "note": "skiresort.com counts the season from Dec 12."
+  },
+  {
+   "slug": "monichwald",
+   "opens": "2026-12-05",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.schiregion.at/aktuelles/skisaison-startet/",
+   "note": "Closing day from the tourism office."
+  },
+  {
+   "slug": "niederalpl",
+   "opens": "2026-12-12",
+   "closes": "2027-02-28",
+   "waiting": null,
+   "source": "https://www.niederalpl.at/",
+   "note": "Opening day from skiresort.com (Dec 5 was planned); the closing day is on its own site."
+  },
+  {
+   "slug": "planneralm",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.planneralm.at/de/page/31/betriebszeiten",
+   "note": "Daily from Dec 4; news reports also show a first weekend on Nov 28 and 29."
+  },
+  {
+   "slug": "prabichl",
+   "opens": "2026-12-05",
+   "closes": "2027-03-21",
+   "waiting": null,
+   "source": "https://www.praebichl.at/winter/tickets-info/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "ramsau-am-dachstein",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.rittisberg.at/de/urlaub/oeffnungszeiten.html",
+   "note": null
+  },
+  {
+   "slug": "reiteralm",
+   "opens": "2026-11-19",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.reiteralm.at/de/info-und-service/betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "rieseralm",
+   "opens": "2026-12-06",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.rieseralm.at/",
+   "note": "Open Dec 6 to 8 and 12 to 13, daily from Dec 19. No closing day on its site; the tourism office says Mar 1, skiresort.com Mar 14."
+  },
+  {
+   "slug": "riesneralm",
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.riesneralm.at/lifte-und-pisten/betriebszeiten/",
+   "note": null
+  },
+  {
+   "slug": "salzstiegl",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.salzstiegl.at/",
+   "note": null
+  },
+  {
+   "slug": "schladming-planai-hochwurzen",
+   "opens": "2026-11-20",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.planai.at/de/info-service/oeffnungs-betriebszeiten",
+   "note": "Planai; the Hochwurzen opened on Dec 4 and closes the same day."
+  },
+  {
+   "slug": "schneeland-wenigzell",
+   "opens": "2026-12-26",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://schneeland-wenigzell.at/preise-zeiten",
+   "note": "Its page gives Dec 12 as the season start, then \"from Dec 26 lifts running\". Closing day from the tourism office."
+  },
+  {
+   "slug": "schwabenbergarena-turnau",
+   "opens": "2026-11-28",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.schwabenbergarena.at/",
+   "note": "Closing day from skiresort.com; its own site gives none."
+  },
+  {
+   "slug": "st-jakob-im-walde",
+   "opens": "2026-12-04",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.familienschiberg.at/",
+   "note": "Until March, depending on snow; skiresort.com says Mar 7, the tourism office Mar 14."
+  },
+  {
+   "slug": "strallegg",
+   "opens": "2026-12-05",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.schiregion.at/aktuelles/skisaison-startet/",
+   "note": "Closing day from the tourism office."
+  },
+  {
+   "slug": "stuhleck",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.stuhleck.at/de/skiregion/aktuell/betriebszeiten",
+   "note": "Opening day from skiresort.com; its own site only gives the closing day."
+  },
+  {
+   "slug": "tauplitz",
+   "opens": "2026-11-27",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.dietauplitz.com/de/ski/geoeffnete-pisten-und-lifte.php",
+   "note": null
+  },
+  {
+   "slug": "teichalm",
+   "opens": "2026-11-28",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.teichalmlifte.at/",
+   "note": "Some days from Nov 28, daily from Dec 18. Closing day from the tourism office and skiresort.com."
+  },
+  {
+   "slug": "turracher-hohe",
+   "opens": "2026-11-21",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.turracherhoehe.at/en/winter/cable-cars-and-pistes",
+   "note": "Expected day on its own site; news reports confirm daily operation since Nov 21."
   },
   {
    "slug": "skiwelt",
@@ -16371,6 +17378,70 @@
   {
    "slug": "wildkogel-arena",
    "reason": "Night skiing: bergfex lists it, but its own site only shows night tobogganing; no nights or times found."
+  },
+  {
+   "slug": "brunnalm-hohe-veitsch",
+   "reason": "Season: its site gives no dates. Planned openings differ (Dec 8 on 5min.at, Dec 12 in the state cableway list); closing Mar 14 is only a projection by OnTheSnow. Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "galsterberg",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own page only shows night tobogganing and ski touring."
+  },
+  {
+   "slug": "hauereck",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
+  },
+  {
+   "slug": "hohentauern",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
+  },
+  {
+   "slug": "holzmeisterlifte-sommeralm",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "kaiserau",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
+  },
+  {
+   "slug": "klug-lifte-hebalm",
+   "reason": "Season: closed for now because of warm weather, no dates on its site (Dec 5 was planned in the state cableway list). Lift hours: only a general 09:00 to 16:00 on skiresort.com. Night skiing: nothing on its site."
+  },
+  {
+   "slug": "kreischberg",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
+  },
+  {
+   "slug": "lachtal",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
+  },
+  {
+   "slug": "niederalpl",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
+  },
+  {
+   "slug": "planneralm",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
+  },
+  {
+   "slug": "prabichl",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
+  },
+  {
+   "slug": "ramsau-am-dachstein",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say. It only shows night tobogganing."
+  },
+  {
+   "slug": "rieseralm",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\", but the tourism office mentions floodlights at the children's area; no evenings found."
+  },
+  {
+   "slug": "tauplitz",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
+  },
+  {
+   "slug": "teichalm",
+   "reason": "Night skiing: skiresort.com's report of Dec 28 says \"not available\"; its own site does not say."
   },
   {
    "slug": "zillertal-arena",
