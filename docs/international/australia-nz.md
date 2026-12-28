@@ -54,7 +54,7 @@ Execution order: save the three plans as `docs/international/{japan,australia-nz
   - `SeasonStatus::LATE_SEASON_MONTH` (the south uses Sep);
   - the `DayVerdict` spring rule (the south uses Sep–Dec instead of Mar–Jun);
   - `Locations::seasonWatch` (the early-season watch).
-- **Typical-season fallback in `SeasonStatus`, southern hemisphere only:** with no feed and no planned dates, the resort is "Closed for the season (usually opens in June)" from Nov to May. Without this, Thredbo would get day ratings in December. The facts run replaces it with real dates once announced.
+- **Typical-season fallback in `SeasonStatus`, southern hemisphere only:** with no feed and no planned dates, the resort is "Closed for the season (usually opens in June or July)" from Nov to May. Without this, Thredbo would get day ratings in December. The facts run replaces it with real dates once announced.
 - **`Holidays.php`, from data tables for 2027–2028:**
   - Australia: King's Birthday weekend (2nd Monday in June, not QLD or WA), and NSW and Victorian school holidays in winter and spring.
   - New Zealand: King's Birthday (1st Monday in June), Matariki, and the July and spring school holidays.
@@ -97,11 +97,10 @@ Execution order: save the three plans as `docs/international/{japan,australia-nz
 
 ## Season dates
 
-Most Australian and New Zealand resorts announce their dates from about April. Until a resort publishes them, November to May shows "Closed for the season: usually opens in June". The twice-monthly resort-facts run looks for missing dates every time, so they'll arrive as the resorts post them.
+Most Australian and New Zealand resorts announce their dates from about April. Until a resort publishes them, November to May shows "Closed for the season: usually opens in June or July". The twice-monthly resort-facts run looks for missing dates every time, so they'll arrive as the resorts post them.
 
 ## Follow-ups (from the parity check, 2026-12-26)
 
-- **May 2027: live lift status.** Their status pages are offline in summer, so readers for Thredbo, Perisher, Falls Creek, Hotham (Vail), Mt Buller, NZSki (Coronet Peak, The Remarkables, Mt Hutt), Cardrona and Treble Cone get built when the pages come back. Same approach as Japan: a shared feed where the resorts use one, else a reader per page (`LiftStatus`, `LiftieScrape`).
-- **June 2027: weekly "State of the season" pages** for Australia and New Zealand (`SeasonWeek::COUNTRIES`, their season months from `Hemisphere`).
+- **Live lift status and weekly pages:** built in December 2026. Readers for Cardrona, Treble Cone, Tūroa, Mt Hotham and Charlotte Pass; weekly "State of the season" pages from April. In June, check the readers against open lifts and reread Thredbo. Left out, and why: consistency.md, section 3.
 - **April onward:** season dates and lift hours from the twice-monthly facts run, as the resorts publish them.
 

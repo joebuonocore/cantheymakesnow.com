@@ -2,7 +2,7 @@
 
 [cantheymakesnow.com](https://cantheymakesnow.com) answers two questions for ski resorts and towns in the US, Canada, Japan, Australia and New Zealand: can they make snow right now, and is it going to snow? It takes the hourly forecast (NOAA's National Weather Service in the US, Open-Meteo everywhere else), works out the wet-bulb temperature for every hour, and turns it into a YES or NO, the next snowmaking window, new-snow totals and a 7-day outlook. Around that sit resort pages, season pass tools, trip planning, email alerts and a record of the season.
 
-A free project by Albright Labs. The public list of every feature, a sentence or two each, is [/features](https://cantheymakesnow.com/features), kept in `plugins/albrightlabs/cantheymakesnow/data/features.json`. Add a line there when you add a feature (groups of 3, 6 or 9: a test holds it).
+A free project by Albright Labs. The public list of every feature, a sentence or two each, is [/features](https://cantheymakesnow.com/features), kept in `plugins/albrightlabs/cantheymakesnow/data/features.json`. Add a line there when you add a feature (groups in multiples of three: a test holds it).
 
 ## What's on the site
 
@@ -13,7 +13,7 @@ A free project by Albright Labs. The public list of every feature, a sentence or
 - **The map**: every resort and recently checked town, coloured by snowmaking or new snow.
 
 **Resort pages** (`/resorts/{slug}`, and state pages like `/resorts/vermont`)
-- "Should I go?": the next seven ski days rated Powder day, Good, Fair or Poor with plain reasons, three in detail on the resort page (with an hour-by-hour strip and the evening on night-skiing nights) and four as an early look. `DayVerdict` weighs new snow (how much, how light from snow to water, and when it falls), rain against snow up top (NOAA's snow level, the summit forecast or the lapse rate), wind at each mountain's learned limit (`WindLimits`, `ctms:learn-wind-limits` weekly, from the gusts and lift holds `ctms:log-verdicts` records), wind chill, fog, sun after a storm, ice and spring snow, trails open (`LiftAlerts::trailsLately`), snowmaking and holiday crowds (`Holidays`, a note only). Night skiing hours are in `data/night-skiing.json` (`NightSkiing`), researched from the resorts' sites. Every resort keeps its week (`last_verdict`) for the cards, planners, emails and alerts. Days past NOAA's snow amounts are an early look, with snow from the model outlook.
+- "Should I go?": the next seven ski days rated Powder day, Good, Fair or Poor with plain reasons, three in detail on the resort page (with an hour-by-hour strip and the evening on night-skiing nights) and four more in short (an early look where their snow comes from the weather models). `DayVerdict` weighs new snow (how much, how light from snow to water, and when it falls), rain against snow up top (NOAA's snow level, the summit forecast or the lapse rate), wind at each mountain's learned limit (`WindLimits`, `ctms:learn-wind-limits` weekly, from the gusts and lift holds `ctms:log-verdicts` records), wind chill, fog, sun after a storm, ice and spring snow, trails open (`LiftAlerts::trailsLately`), snowmaking and holiday crowds (`Holidays`, a note only). Night skiing hours are in `data/night-skiing.json` (`NightSkiing`), researched from the resorts' sites. Every resort keeps its week (`last_verdict`) for the cards, planners, emails and alerts. Days past NOAA's snow amounts are an early look, with snow from the model outlook.
 - A runs and lifts map (difficulty, "snowmaking tonight", terrain or satellite) from OpenSkiMap.
 - About: the resort's history, trails by difficulty, snowmaking facts, lifts by exact type with names, vertical drop, and lifts through the years.
 - This season: the daily snowmaking calendar, snowmaking and snowfall charts and season bests.
@@ -21,8 +21,8 @@ A free project by Albright Labs. The public list of every feature, a sentence or
 - `/resorts` lists every resort by state.
 
 **Season passes**
-- **Passes compared** (`/passes`): Epic, Ikon, Indy and Mountain Collective products side by side, and a pass finder for your own resorts.
-- **Pass pages** (`/passes/{pass}`): every resort a pass covers, its blackout dates, and a date checker.
+- **Passes compared** (`/passes`): Epic, Ikon, Indy, Mountain Collective and 16 regional passes side by side, and a pass finder for your own resorts.
+- **Pass pages** (`/passes/{pass}`): the resorts we track on a pass, its blackout dates, and a date checker.
 - **Pass planner** (`/passes/planner`): the resorts and days you'll ski, against every product. Passes that cover it all come first, cheapest first, with the best pair of passes when no single one does.
 - **Best on your passes**: the card on the home and forecast pages ranks your saved passes' resorts by new snow and snowmaking over the next 24, 48 or 72 hours or 7 days, with each day's rating, within a distance you choose, in miles or hours of driving.
 
@@ -44,17 +44,18 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 **The season and history**
 - **The season** (`/season`): the daily snowmaking index across all resorts and the season leaderboards. **State of the season** (`/season/week/{week}`) is one page per completed week, ranked by region. Japan has its own (`/season/week/{week}/japan`, from the week of Dec 28, 2026), and so do Australia and New Zealand (`/australia-new-zealand`, from April), each in its own time zone.
 - **Early season** (`/early-season`): resorts ranked by snowmaking hours so far.
-- **Lost ski areas** (`/lost-ski-areas`): closed US and Canadian ski areas, by state, with pages for the ones with a history or mapped runs.
+- **Lost ski areas** (`/lost-ski-areas`): closed ski areas in all five countries, by country and state, with pages for the ones with a history or mapped runs. Japanese names OpenSkiMap has wrong are corrected in `data/lost-names.json`.
 - **Snowmaking guide** (`/snowmaking-guide`), **the science** (`/snowmaking-science`) and **the history of snowmaking** (`/snowmaking-history`).
 
 **Tools and the rest**
 - **Website widget** (`/embed`): a resort's forecast card for other sites (`embed.js`).
 - Share cards for every lookup (`/share.png`), °F/°C and the country switch (North America by default, the US, Canada, Japan, or Australia and New Zealand).
-- **Japan:** 284 resorts in 25 prefectures (`updates/seeds/resorts-japan.json`, the best-known 47, and `resorts-japan-2.json`, every other area at North America's bar of 2+ lifts and 100 m+ vertical that said it's operating this winter; lodge and top-lift points from OpenSkiMap), forecast by Open-Meteo. Prefectures use our own two-letter codes (`Resort::PREFECTURE_NAMES`), never shown: `stateLabel` prints the prefecture's name. Japanese resorts rank only with Japan chosen in the switch (`data-cc="jp"`, `data-scope="jp"`); navigation to them (footer, directory, region links) always shows (`data-cc-nav`). Japanese holidays are in `Holidays`.
+- **The size rule, the same in every country:** 2 or more lifts and 100 m or more of vertical on ski lifts (sightseeing ropeways don't count), open to the public, running this season; one ticket is one resort. Checked against OpenSkiMap in December 2026: `docs/international/missing-resorts.json` has the 186 areas at the rule we weren't tracking: the 106 added and the 80 left out, with why; `updates/seeds/resorts-2027.json` is the 106 it added. Resorts tracked before the rule stay. A resort that closes for good is switched off in a migration and added to `Resort::RETIRED`, which sends its page to its state's.
+- **Japan:** 299 resorts in 25 prefectures (`updates/seeds/resorts-japan.json`, the best-known 47, `resorts-japan-2.json` and 17 in `resorts-2027.json`, every other area at North America's bar of 2+ lifts and 100 m+ vertical that said it's operating this winter; lodge and top-lift points from OpenSkiMap), forecast by Open-Meteo. Prefectures use our own two-letter codes (`Resort::PREFECTURE_NAMES`), never shown: `stateLabel` prints the prefecture's name. Japanese resorts rank only with Japan chosen in the switch (`data-cc="jp"`, `data-scope="jp"`); navigation to them (footer, directory, region links) always shows (`data-cc-nav`). Japanese holidays are in `Holidays`.
 - **Australia and New Zealand:** resorts at North America's bar (`updates/seeds/resorts-anz.json`), forecast by Open-Meteo, with our own two-letter state and region codes (`Resort::AU_STATE_NAMES`, `NZ_REGION_NAMES`). Their winter is June to early October, so `Hemisphere` gives them their own season start (April 1) for the logs and stats, the spring-snow rule runs September to December, and with no published dates November to May counts as the off-season. Their holidays (King's Birthday, Matariki, school holidays) are in `Holidays`.
-- **Open-Meteo budget:** `OpenMeteoBudget` keeps us inside the free 10,000 calls a day: forecasts every 3 hours at priority resorts, 4 at the rest, 12 when closed for the season; the outlook every 12 or 24; a daily total in the log, and an email past 8,000. Each request asks for ten fields, which counts as one call. The day's count and the resorts' saved forecasts are in their own cache store (`kept`, `config/cache.php`), so a deploy's `cache:clear` doesn't reset them. When Open-Meteo has been down for 12 hours, `MetNorwayForecast` fills in, without snow amounts.
+- **Open-Meteo budget:** `OpenMeteoBudget` does all the asking and has each plan's limits. **Free** (no key): 10,000 calls a day, so forecasts every 3 hours at priority resorts and 4 at the rest, the outlook every 12. **Paid** (Standard, 1 million a month): every 2 hours, the outlook every 6; past 26,000 calls a day quiet resorts wait 12 hours, and past 30,000 only priority resorts are fetched, which keeps a normal month under a million. Closed for the season: every 12 hours and 24, on both. Each request asks for ten fields, which counts as one call. The day's count and the resorts' saved forecasts are in their own cache store (`kept`, `config/cache.php`), so a deploy's `cache:clear` doesn't reset them. If Open-Meteo refuses a request, nothing is asked until the time it gives, and one email says so. If it doesn't answer at all three times in a row, nothing is asked for five minutes. When it has been down for 12 hours, `MetNorwayForecast` fills in, without snow amounts.
 - **Season status:** `SeasonStatus` decides whether a resort is open for the season (from its lift feed where it has one, else the planned days in `data/seasons.json`); days outside it are rated "Closed". A twice-monthly run keeps hours, night skiing and season dates current (`docs/resort-facts/`).
-- **Lift hours and night skiing** on every resort page's sidebar (`data/lift-hours.json` with `LiftHours`, `data/night-skiing.json` with `NightSkiing`), researched from the resorts' own sites; "Should I go?" rates each day over the resort's own lift hours.
+- **Lift hours and night skiing** in the resort page's sidebar, where the resort publishes them (`data/lift-hours.json` with `LiftHours`, `data/night-skiing.json` with `NightSkiing`), researched from the resorts' own sites, or a ski report site (SkiCentral, Weathernews, SURF&SNOW) where theirs can't be read; "Should I go?" rates each day over the resort's own lift hours.
 - `/features` (every feature in a sentence or two), `/how-it-works`, `/privacy`, and `/sitemap` (the readable version of `sitemap.xml`).
 
 ## Where the data comes from
@@ -62,18 +63,18 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
 | What | Source |
 | --- | --- |
 | US forecasts | NOAA National Weather Service gridpoint forecasts (`classes/NoaaClient.php`) |
-| Forecasts outside the US (Canada, Japan, Australia, New Zealand) | Open-Meteo (`classes/OpenMeteoForecast.php`, `OpenMeteoBudget`; non-commercial use) |
+| Forecasts outside the US (Canada, Japan, Australia, New Zealand) | Open-Meteo (`classes/OpenMeteoForecast.php`, `OpenMeteoBudget`; the paid Standard plan. The free one is for non-commercial use) |
 | Search suggestions, geocoding, the map | Google Maps JavaScript API, Places API (New), Geocoding API |
 | Runs, lifts, trail and lift counts | OpenSkiMap, built on OpenStreetMap (© OpenStreetMap contributors, ODbL), imported monthly |
 | Resort facts (year opened, owner) | Wikidata |
-| Lifts through the years, resort histories | Each resort's Wikipedia article (histories are summaries in our own words, linked) |
+| Lifts through the years, resort histories | Each resort's Wikipedia article; for some histories the resort's own page, a ski museum or local news (summaries in our own words, linked) |
 | Lost ski areas | Skimap.org's list, via OpenSkiMap |
 | Live lift and trail status | The resorts' own feeds and status pages (MtnPowder, Boyne, Powdr, Aspen Snowmass and others; in Japan the yukiyama service, 41 resorts, and seven resorts' own pages; five in Australia and New Zealand, read April to November; some recipes adapted from Liftie, BSD licence). Sites whose terms forbid reuse are left out (docs/international/consistency.md) |
 | Station readings and snow on the ground, Japan and Canada | Japan Meteorological Agency (Public Data License 1.0) and Environment and Climate Change Canada (`classes/StationReadings.php`) |
 | Backup forecast outside the US | MET Norway (`classes/MetNorwayForecast.php`; NLOD and CC BY 4.0) |
-| Snowmaking facts | Resorts' own sites, press releases and news, gathered by hand with sources (`data/snowmaking.json`) |
-| Season passes | The pass companies' own sites, entered by hand per season (`data/passes/2026-27.json`) and checked weekly for changes |
-| Drive times | Computed once from OpenStreetMap (ODbL) with OSRM, from US ZIP areas (Census) and Canadian postal areas (GeoNames) to each resort within 6 hours (`docs/drive-times`, `data/drive-times`) |
+| Snowmaking facts | Resorts' own sites, press releases, news and Wikipedia, gathered by hand with sources (`data/snowmaking.json`) |
+| Season passes | The pass companies' own sites, entered by hand per season (`data/passes/2026-27.json`). Ikon, Indy and Mountain Collective are checked weekly for changes; Epic and the regional passes by hand |
+| Drive times | Computed once from OpenStreetMap (ODbL) with OSRM, from US ZIP areas (Census) and Canadian postal areas and Japanese, Australian and New Zealand towns (GeoNames) to each resort within 6 hours (`docs/drive-times`, `data/drive-times`) |
 
 ## Where things live
 
@@ -90,10 +91,14 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
   - `data/`: hand-kept data (passes, snowmaking facts, lift history, histories, webcams, the snowmaking timeline, the features list).
   - `models/`: `Resort`, `ResortHour` (the hourly forecast log), `Location`, `Subscriber`, `Subscription`.
   - `views/mail/`: the email templates.
-  - Backend: the **Locations** menu, with lookup locations, the **Resorts** list (base and summit coordinates are editable) and **Alert subscribers**.
+  - Backend: the **Locations** menu, with lookup locations and the **Resorts** list (base and summit coordinates are editable), and the **Subscribers** menu for alerts.
 - `themes/site`: the pages, partials, `assets/css/custom.css` and `assets/js/site.js`. There's no build step.
 - `DESIGN.md`: the site's design rules (layout, spacing, copy).
 - `docs/`: plans and records, not served by the site.
+  - `privacy.md`: what we collect, why, and when to look again.
+  - `international/`: the countries, the size rule and what limits us.
+  - `resort-facts/`: the twice-monthly check of hours, night skiing and season dates.
+  - `drive-times/`: how the drive-time table is made.
   - `seo/`: the SEO profile, experiment log, backlinks and weekly reports.
   - `resort-hub/`: the resort page plan and outreach.
   - `newsletter/`: the newsletter plan.
@@ -115,11 +120,12 @@ The server runs Laravel's scheduler every minute (`* * * * * php artisan schedul
 | `ctms:log-verdicts` | Hourly at :45 | Each resort's rating for the day, and lifts open and on hold at 11 AM and 2 PM (resorts with a lift feed). `ctms:verdict-check --days=30` reports how often the ratings matched |
 | `ctms:send-pass-news` | Daily 10 AM | Pass sale alerts |
 | `ctms:indexnow` | Daily 11 AM (server time) | Asks IndexNow search engines to recrawl changed pages |
+| `ctms:learn-wind-limits` | Mondays 6:30 AM | Learns each mountain's own wind limit from the logged gusts and lift holds |
 | `ctms:check-passes` | Mondays 9:15 AM | Checks the pass websites for changes to the pass data |
 | `ctms:import-ski-areas` | Monthly, the 3rd | Matches resorts to OpenSkiMap and Wikidata, and saves profile facts |
 | `ctms:import-terrain` | Monthly, the 3rd | Runs and lifts from OpenSkiMap (`--lifts-only` to redo lifts) |
 | `ctms:import-lost-ski-areas` | Monthly, the 3rd | Closed ski areas from OpenSkiMap |
-| `ctms:prune-pending` | Daily 4:20 AM | Deletes unconfirmed sign-ups whose link has expired |
+| `ctms:prune-pending` (a scheduled task, not a command) | Daily 4:20 AM | Deletes unconfirmed sign-ups whose link has expired, and addresses 30 days after they unsubscribe |
 
 The email commands take `--dry-run` and `--email=…`. `ctms:send-alerts` also takes `--resort=slug`, and `--force` (alerts and the weekend email) ignores quiet hours and spacing. Locally, set `MAIL_MAILER=log` to write emails to the log instead of sending them.
 
@@ -196,13 +202,14 @@ LINK_POLICY=force
 ```
 
 **Other settings:**
-- `CTMS_ADMIN_EMAIL`: where corrections and pass-data changes are sent.
+- `CTMS_ADMIN_EMAIL`: where corrections and pass-data changes are sent, and warnings about Open-Meteo's limits or key.
+- `OPEN_METEO_KEY`: the key of Open-Meteo's paid plan. With it, forecasts outside the US refresh every 2 hours and the outlook every 6. Without it (or if it's refused, for an hour at a time) the site uses the free plan. It stays on the server: never put it in a page, a log or the repository.
 - `CLIENT_IP_HEADER`: behind Cloudflare or another proxy, the header with the visitor's IP (for example `CF-Connecting-IP`), so visitors don't share one rate limit.
 - `OG_FONT_PATH`: a `.ttf` for the share cards. The default is Inter Bold, bundled under the SIL Open Font License.
 
 ## How things behave
 
-- **Rate limits.** Per visitor per minute: 20 geocodes and 60 coordinate lookups. Geocodes are also capped per visitor per hour and for the whole site per day (`classes/Throttle.php`).
+- **Rate limits.** Per visitor (an IPv6 connection's /64) per minute: 20 geocodes, 60 coordinate lookups and 5 sign-ups. All are also capped per visitor per hour or day and for the whole site per day (`classes/Throttle.php`): coordinate lookups at 120 and 6,000, since each is a paid Open-Meteo call outside the US.
 - **When NOAA is down.** Pages use the last saved forecast for up to 6 hours past its normal life. With nothing saved, resort pages answer 503 (never 404, which would drop them from search). Scheduled jobs skip a resort that fails.
 - **robots.txt and favicon.ico** are static files in the web root. `sitemap.xml` and `/sitemap` both come from `classes/Sitemap.php`. Add new pages to `Sitemap::PAGES`; a test fails if one is missing.
-- **Privacy.** Saved resorts, recent places, passes, the place you travel from and the °F/°C choice live in the visitor's browser. Analytics never gets a typed place or coordinates. Visitors in Europe, Ontario and Quebec are asked before it loads, and anyone can turn it off ("Privacy choices" in the footer); in Europe the map waits for a click. Unsubscribed addresses are deleted after 30 days. The details are on `/privacy`; the reasons, and when to look again, are in `docs/privacy.md`.
+- **Privacy.** Saved resorts, recent places, passes, the place you travel from and the °F/°C choice live in the visitor's browser. Analytics never gets a typed place or coordinates (looked-up pages send a plain title), and the pass card posts passes and starting points, so they stay out of the request logs (the trip planner and pass finder keep them in their shareable address). Visitors in Europe, Ontario and Quebec are asked before it loads, and anyone can turn it off ("Privacy choices" in the footer); in Europe the map waits for a click. Unsubscribed addresses are deleted after 30 days. The details are on `/privacy`; the reasons, and when to look again, are in `docs/privacy.md`.

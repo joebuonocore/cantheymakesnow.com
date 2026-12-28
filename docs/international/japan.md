@@ -1,6 +1,6 @@
 # The rest of Japan
 
-Status: Approved 2026-12-26; built (237 added, 284 in all, 25 prefectures).
+Status: Approved 2026-12-26; built (237 added, 284 then; 299 since 2026-12-28, 25 prefectures).
 
 One of three plans (docs/international/: japan.md, australia-nz.md, alps.md).
 
@@ -100,7 +100,7 @@ Execution order: save the three plans as `docs/international/{japan,australia-nz
 
 ## Left out (2026-12-26)
 
-These candidates met the bar on OpenSkiMap but weren't added: closed this season or for good, or with no live official site to confirm they run. The twice-monthly resort-facts run doesn't check them; add any that reopen to `updates/seeds/resorts-japan-2.json` in a new seed.
+These candidates met the bar on OpenSkiMap but weren't added: closed this season or for good, or with no live official site to confirm they run. The twice-monthly resort-facts run doesn't check them; add any that reopen in a new seed. Since added, 2026-12-27, after a second look (`resorts-2027.json`): Awasuno, Fairy Land Kaneyama, Hiruzen Bear Valley, Komagane, Memuro, Miyagi Zao Shichikashuku, Nihonmatsu Shiozawa, Northern Arc, Nomugitoge, Taiheizan, Taira, Tengamori, Wakamatsu Shimin and Yogo Kogen.
 
 - Ani Yuguchinai (阿仁湯口内スキー場): unknown: city page 404; no info found
 - Awasuno (あわすのスキー場): unknown: no official site found
@@ -142,7 +142,7 @@ These candidates met the bar on OpenSkiMap but weren't added: closed this season
 ## Parity with North America (2026-12-26)
 
 - **Live lift status:** 36 resorts through the yukiyama service (`LiftStatus` source `yukiyama`; ids from the resorts' own sites and Yukiyama Web's area pages). Areas that keep no names in the feed (Shiga Kogen) or haven't updated it this season are left off.
-- **Webcams** for 112 resorts (links to the resorts' own pages only), **snowmaking facts** where published (few Japanese resorts give figures), **lift histories** where Wikipedia has a dated lift table.
-- **Weekly "State of the season" pages** at `/season/week/{week}/japan`, ranked by prefecture, from the week of Dec 28, 2026.
+- **Webcams** for 96 resorts (links to the resorts' own pages only), **snowmaking facts** where published (few Japanese resorts give figures), **lift histories** where Wikipedia has a dated lift table.
+- **Weekly "State of the season" pages** at `/season/week/{week}/japan`, ranked by region, from the week of Dec 28, 2026.
 - **Lift hours, night skiing and season dates:** about 100 of the 237 new resorts so far; the rest hadn't posted them (many delayed openings for lack of snow). The twice-monthly facts run keeps looking.
 

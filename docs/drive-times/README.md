@@ -1,6 +1,6 @@
 # Drive times
 
-No-traffic drive times from every US ZIP area, Canadian postal area and Japanese town to each resort within 6 hours, for "drive time" instead of miles on the pass card and the trip planner. Computed once on a Mac from OpenStreetMap with OSRM, shipped in `plugins/albrightlabs/cantheymakesnow/data/drive-times/`, and loaded on deploy (`updates/seed_drive_times.php`, or `php artisan ctms:import-drive-times`). Read by `classes/DriveTimes.php`.
+No-traffic drive times from every US ZIP area, Canadian postal area and town in Japan, Australia and New Zealand to each resort within 6 hours, for "drive time" instead of miles on the pass card and the trip planner. Computed once on a Mac from OpenStreetMap with OSRM, shipped in `plugins/albrightlabs/cantheymakesnow/data/drive-times/`, and loaded on deploy (`updates/seed_drive_times.php`, or `php artisan ctms:import-drive-times`). Read by `classes/DriveTimes.php`.
 
 ## Re-running (yearly, or when resorts are added)
 
@@ -17,6 +17,10 @@ Needs Homebrew, about 10 GB of free disk while it runs, and an hour or so. Work 
 7. `python3 -I 3-matrix.py ~/osrm-drive-times plugins/albrightlabs/cantheymakesnow/data/drive-times`: writes `origins.csv.gz` (id, code, country, lat, lon) and `times.csv.gz` (resort slug, origin id, minutes; trips of 6 hours or less, from start points within 450 miles in a straight line).
 8. Add a migration version that runs `seed_drive_times.php` again, so the new files load on deploy.
 
+## Adding a few resorts
+
+No need to run everything again: start the router on the country's graph and run `python3 -I add-resorts.py NA <data/drive-times> <seed.json>` (or `JP`, `AU`, `NZ`, with port 5001). It uses the start points already in the files and adds only the new resorts' rows (a resort it finds no trips for keeps its old ones, so a seed listing several countries is safe, but give each resort a `cc` to skip the wrong ones faster). Then a migration step reloads the files (`seed_drive_times_2027.php`).
+
 ## Japan, Australia and New Zealand (added 2026-12)
 
 Each country has its own graph, so the North American one stays as it is, and its rows are appended to the same files:
@@ -29,11 +33,11 @@ Each country has its own graph, so the North American one stays as it is, and it
 ## What the numbers mean
 
 - Driving at OSRM's car-profile road speeds with no traffic and no snow. Real trips on a storm day take longer; the site says so wherever it shows a drive time.
-- A visitor's point (rounded to about a mile) is matched to the nearest ZIP or postal area centre within 25 miles. The gap is added at 35 mph with roads 1.3 times longer than a straight line. Farther than 25 miles from any area, there's no drive time and the site uses miles.
+- A visitor's point (rounded to about a mile) is matched to the nearest ZIP area, postal area or (in Japan, Australia and New Zealand) town within 25 miles. The gap is added at 35 mph with roads 1.3 times longer than a straight line. Farther than 25 miles from any area, there's no drive time and the site uses miles.
 - Small roads (residential, service) were left out to keep the graph small, so a few minutes of the trip at each end may be missing.
 
 ## Licences
 
 - **Road data:** © OpenStreetMap contributors, under the Open Database License (ODbL). The drive-time table is a derived database: How it works credits OpenStreetMap and offers the table, and this folder is the means to recreate it.
 - **ZIP areas:** US Census Bureau, public domain.
-- **Canadian postal areas and Japanese towns:** GeoNames (CC BY 4.0), credited on How it works.
+- **Canadian postal areas, and towns in Japan, Australia and New Zealand:** GeoNames (CC BY 4.0), credited on How it works.

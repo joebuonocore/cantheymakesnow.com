@@ -1,6 +1,6 @@
 # The Alps
 
-Status: Written 2026-12-26; held until Joe decides on Open-Meteo's paid plan (likely about $29 a month).
+Status: Written 2026-12-26. Open-Meteo's paid plan, which this waited for, is in place since 2026-12-27; the Alps fit at a forecast every 3 hours (consistency.md, section 7). Approved by Joe on 2026-12-27 as the next release: Austria, Switzerland, France and Italy at the size rule. Read `docs/privacy.md` first: GDPR very likely applies once we cover Europe.
 
 One of three plans (docs/international/: japan.md, australia-nz.md, alps.md).
 

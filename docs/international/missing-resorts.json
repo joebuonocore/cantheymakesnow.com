@@ -37,8 +37,8 @@
    "lon": -73.8171,
    "lifts": 4,
    "vertical_m": 333,
-   "class": "unsure",
-   "note": "Did not run 2025-26 (management change); no 2026-27 announcement found",
+   "class": "left out",
+   "note": "Did not run 2025-26; nothing for 2026-27",
    "evidence": "https://snowbrains.com/hickory-ski-center-ny-will-not-operate-for-the-2025-26-season/"
   },
   {
@@ -50,9 +50,10 @@
    "lon": -114.374,
    "lifts": 4,
    "vertical_m": 433,
-   "class": "add",
+   "class": "added",
    "note": "Opened 2026-27 season Dec 12",
-   "evidence": "https://nbcmontana.com/news/local/blacktail-mountain-to-open-for-ski-season-saturday"
+   "evidence": "https://nbcmontana.com/news/local/blacktail-mountain-to-open-for-ski-season-saturday",
+   "slug": "blacktail-mountain"
   },
   {
    "openskimap": "0c213510d4691f4c4d303db106722691d77363ec",
@@ -63,9 +64,10 @@
    "lon": -120.1296,
    "lifts": 3,
    "vertical_m": 107,
-   "class": "add",
+   "class": "added",
    "note": "Community rope-tow hill; site updated 12/26/2026 with new snow",
-   "evidence": "http://www.nwwintersportsman.com/BadgerMt/index2.htm"
+   "evidence": "http://www.nwwintersportsman.com/BadgerMt/index2.htm",
+   "slug": "badger-mountain"
   },
   {
    "openskimap": "0cb939de762ae0e936108f5fe5cb560c97ed46d8",
@@ -76,9 +78,10 @@
    "lon": -110.8288,
    "lifts": 2,
    "vertical_m": 415,
-   "class": "add",
+   "class": "added",
    "note": "Open for 2026-27, opened 12/18/26",
-   "evidence": "https://www.pinecreekskiresort.com/"
+   "evidence": "https://www.pinecreekskiresort.com/",
+   "slug": "pine-creek"
   },
   {
    "openskimap": "133cfc90eb8a152d602e0b8f4587e5cb5bb2f175",
@@ -89,8 +92,8 @@
    "lon": -115.8592,
    "lifts": 2,
    "vertical_m": 197,
-   "class": "add",
-   "note": "Volunteer county hill (Elko SnoBowl); weekends Jan-Mar; 2026-27 dates only projected",
+   "class": "left out",
+   "note": "Borderline. Only third-party projected dates (Dec 30) for 2026-27; no proof it ran 2025-26; travelnevada 403. City-run with volunteers. Worth a phone call",
    "evidence": "https://travelnevada.com/snow-sports/the-elko-snobowl/"
   },
   {
@@ -102,8 +105,8 @@
    "lon": -147.6247,
    "lifts": 3,
    "vertical_m": 164,
-   "class": "add",
-   "note": "Army hill, public with rec pass; MWR page said closed for 2025/26, so confirm it reopens",
+   "class": "left out",
+   "note": "On an Army base (background check); closed 2025-26, opening delayed",
    "evidence": "https://wainwright.armymwr.com/programs/birch-hill-ski-snowboard-area"
   },
   {
@@ -128,9 +131,10 @@
    "lon": -79.8202,
    "lifts": 2,
    "vertical_m": 173,
-   "class": "add",
+   "class": "added",
    "note": "Omni resort hill, public; own site blocked, 2026-27 dates only from OnTheSnow projection",
-   "evidence": "https://www.onthesnow.com/virginia/the-homestead-ski-area/ski-resort"
+   "evidence": "https://www.onthesnow.com/virginia/the-homestead-ski-area/ski-resort",
+   "slug": "the-homestead"
   },
   {
    "openskimap": "26167f9cfa83551ff16d7bed9d32255180d6d022",
@@ -141,8 +145,8 @@
    "lon": -71.8305,
    "lifts": 2,
    "vertical_m": 126,
-   "class": "unsure",
-   "note": "Proctor Academy's hill, running 2026-27; public day tickets not confirmed",
+   "class": "left out",
+   "note": "Running, but a school hill open to the public only by chance or pre-arranged event (undated third party); own site 403",
    "evidence": "https://www.concordmonitor.com/2026/11/15/proctor-academy-snow-farming-success/"
   },
   {
@@ -154,9 +158,10 @@
    "lon": -114.3655,
    "lifts": 2,
    "vertical_m": 121,
-   "class": "add",
+   "class": "added",
    "note": "Nonprofit hill, Hailey; 2026/27 hours and $20 day ticket listed",
-   "evidence": "https://rotarun.org/calendar"
+   "evidence": "https://rotarun.org/calendar",
+   "slug": "rotarun"
   },
   {
    "openskimap": "28801b4bb30ac1a06eeee73b0e8e632423fb34c2",
@@ -167,9 +172,10 @@
    "lon": -117.6102,
    "lifts": 4,
    "vertical_m": 636,
-   "class": "add",
+   "class": "added",
    "note": "Public resort; 2026-27 opening date only from listing sites",
-   "evidence": "https://www.mtbaldyresort.com/"
+   "evidence": "https://www.mtbaldyresort.com/",
+   "slug": "mt-baldy-resort"
   },
   {
    "openskimap": "322b5dcbed64160e4c4126c4d02ce26e5c7ab21f",
@@ -180,9 +186,10 @@
    "lon": -72.4452,
    "lifts": 3,
    "vertical_m": 182,
-   "class": "add",
+   "class": "added",
    "note": "Quechee Club hill, sells daily tickets and passes to the public",
-   "evidence": "https://quecheeclub.com/web/pages/skiquechee"
+   "evidence": "https://quecheeclub.com/web/pages/skiquechee",
+   "slug": "quechee-ski-hill"
   },
   {
    "openskimap": "400b12c245f242b6fa7a5d07c03d83be08abeff9",
@@ -206,9 +213,10 @@
    "lon": -72.2524,
    "lifts": 3,
    "vertical_m": 103,
-   "class": "add",
+   "class": "added",
    "note": "Volunteer rope-tow hill, 91st season; opening day TBD",
-   "evidence": "https://www.vermontpublic.org/local-news/2026-12-24/vermont-ski-areas-whats-new"
+   "evidence": "https://www.vermontpublic.org/local-news/2026-12-24/vermont-ski-areas-whats-new",
+   "slug": "northeast-slopes"
   },
   {
    "openskimap": "459353fc5b6623087d5b8d3b7025fbbf270644f9",
@@ -232,9 +240,10 @@
    "lon": -119.6623,
    "lifts": 5,
    "vertical_m": 174,
-   "class": "add",
+   "class": "added",
    "note": "Yosemite ski area; ran 2025-26 to Mar 18; no official 2026-27 date found",
-   "evidence": "https://www.travelyosemite.com/winter/badger-pass-ski-area/"
+   "evidence": "https://www.travelyosemite.com/winter/badger-pass-ski-area/",
+   "slug": "badger-pass"
   },
   {
    "openskimap": "480e1aed7a14ccdd8c7fe6e2c798d499b8976165",
@@ -245,9 +254,10 @@
    "lon": -120.0577,
    "lifts": 4,
    "vertical_m": 147,
-   "class": "add",
+   "class": "added",
    "note": "Nonprofit club hill near Chelan; 2026/27 memberships and tickets",
-   "evidence": "https://www.skiechovalley.com/tickets"
+   "evidence": "https://www.skiechovalley.com/tickets",
+   "slug": "echo-valley-washington"
   },
   {
    "openskimap": "553e5c0881466894501e5f56ab41ba951300fc75",
@@ -271,9 +281,10 @@
    "lon": -120.2632,
    "lifts": 5,
    "vertical_m": 149,
-   "class": "add",
+   "class": "added",
    "note": "HOA-run downhill area that sells public lift tickets; 2026/27 passes",
-   "evidence": "https://www.tahoedonner.com/"
+   "evidence": "https://www.tahoedonner.com/",
+   "slug": "tahoe-donner"
   },
   {
    "openskimap": "588eea659f4d1c63d749d838123291bc83243433",
@@ -284,9 +295,10 @@
    "lon": -89.6551,
    "lifts": 3,
    "vertical_m": 191,
-   "class": "add",
+   "class": "added",
    "note": "State park ski hill, preparing 2026-27 season",
-   "evidence": "https://www.michigan.gov/skitheporkies"
+   "evidence": "https://www.michigan.gov/skitheporkies",
+   "slug": "porcupine-mountains"
   },
   {
    "openskimap": "655554abd438eed90056f7f0933c636eed3cd57b",
@@ -297,8 +309,8 @@
    "lon": -120.2664,
    "lifts": 2,
    "vertical_m": 119,
-   "class": "unsure",
-   "note": "Volunteer T-bar hill; reopened 2025-26 per news, nothing for 2026-27",
+   "class": "left out",
+   "note": "Haul rope replacement; nothing for 2026-27",
    "evidence": "https://www.sierradailynews.com/?p=240419"
   },
   {
@@ -310,9 +322,10 @@
    "lon": -73.5209,
    "lifts": 5,
    "vertical_m": 139,
-   "class": "add",
+   "class": "added",
    "note": "Operating with holiday-week hours Dec 2026",
-   "evidence": "https://www.willardmountain.com/"
+   "evidence": "https://www.willardmountain.com/",
+   "slug": "willard-mountain"
   },
   {
    "openskimap": "6c22ad41817da4397f9cc134df75dbacff4058f3",
@@ -323,9 +336,10 @@
    "lon": -120.3842,
    "lifts": 6,
    "vertical_m": 165,
-   "class": "add",
+   "class": "added",
    "note": "Separate small area with own base and tickets (Boreal's sister), 3 km away",
-   "evidence": "https://www.skisodasprings.com/"
+   "evidence": "https://www.skisodasprings.com/",
+   "slug": "soda-springs"
   },
   {
    "openskimap": "6cd8acca205cb1dec93b58a5364d74f5e1726856",
@@ -362,9 +376,10 @@
    "lon": -109.6763,
    "lifts": 2,
    "vertical_m": 266,
-   "class": "add",
+   "class": "added",
    "note": "Volunteer hill south of Havre; weekends Jan-Mar; no 2026-27 news",
-   "evidence": "https://bearpawskibowl.org/about-us"
+   "evidence": "https://bearpawskibowl.org/about-us",
+   "slug": "bear-paw-ski-bowl"
   },
   {
    "openskimap": "710ab7d6667d5c288b03ee2644dc7605336c0183",
@@ -414,9 +429,10 @@
    "lon": -119.877,
    "lifts": 4,
    "vertical_m": 204,
-   "class": "add",
+   "class": "added",
    "note": "Nonprofit hill, mainly programs; afternoon public sessions, 2026-27",
-   "evidence": "https://www.skytavern.org/"
+   "evidence": "https://www.skytavern.org/",
+   "slug": "sky-tavern"
   },
   {
    "openskimap": "799d4b137a1bf1c3453a52674289932850537347",
@@ -427,9 +443,10 @@
    "lon": -80.0748,
    "lifts": 4,
    "vertical_m": 101,
-   "class": "add",
+   "class": "added",
    "note": "Public ski area in Edinboro PA; site live, no dated 2026-27 item",
-   "evidence": "https://www.skimountpleasant.com/"
+   "evidence": "https://www.skimountpleasant.com/",
+   "slug": "mount-pleasant-of-edinboro"
   },
   {
    "openskimap": "7d1dba4d8460fa1c5966c31bac3bb1fc4e8fa91d",
@@ -440,9 +457,10 @@
    "lon": -115.8709,
    "lifts": 2,
    "vertical_m": 198,
-   "class": "unsure",
+   "class": "added",
    "note": "Pierce ID volunteer hill; reported possible final season, lease in doubt",
-   "evidence": "https://unofficialnetworks.com/bald-mountain-uncertain-future/"
+   "evidence": "https://unofficialnetworks.com/bald-mountain-uncertain-future/",
+   "slug": "bald-mountain-idaho"
   },
   {
    "openskimap": "7d58df6a73c9ab9313812914c58df8274a2180cc",
@@ -453,8 +471,8 @@
    "lon": -119.1617,
    "lifts": 2,
    "vertical_m": 153,
-   "class": "unsure",
-   "note": "Havillah WA hill; site unreachable, one listing says temporarily closed",
+   "class": "left out",
+   "note": "Own site 403",
    "evidence": "https://www.skiresort.info/ski-resort/sitzmark"
   },
   {
@@ -466,9 +484,10 @@
    "lon": -74.5071,
    "lifts": 4,
    "vertical_m": 160,
-   "class": "add",
+   "class": "added",
    "note": "Open for 2026-2027, weekends and holidays",
-   "evidence": "https://www.royalmountain.com/"
+   "evidence": "https://www.royalmountain.com/",
+   "slug": "royal-mountain"
   },
   {
    "openskimap": "84582c65d504fffbe98f87bb7be74beb9b853bd0",
@@ -479,9 +498,10 @@
    "lon": -112.8105,
    "lifts": 3,
    "vertical_m": 276,
-   "class": "add",
+   "class": "added",
    "note": "Open for 2026-27 season",
-   "evidence": "https://www.skitetonmt.com/"
+   "evidence": "https://www.skitetonmt.com/",
+   "slug": "teton-pass-ski-area"
   },
   {
    "openskimap": "853ab7e9a8375e348bf26136f22f051abe58639c",
@@ -492,9 +512,10 @@
    "lon": -106.3409,
    "lifts": 2,
    "vertical_m": 178,
-   "class": "add",
+   "class": "added",
    "note": "City of Casper ski area; 2026-27 opening date not found",
-   "evidence": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/index.php"
+   "evidence": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/index.php",
+   "slug": "hogadon-basin"
   },
   {
    "openskimap": "856ac5fd0830012a280f9d3939ff687676b429c1",
@@ -544,9 +565,10 @@
    "lon": -68.5949,
    "lifts": 2,
    "vertical_m": 127,
-   "class": "add",
+   "class": "added",
    "note": "Fort Kent community hill; site still cites 2025-26, listings show season ahead",
-   "evidence": "https://www.lonesomepines.org/"
+   "evidence": "https://www.lonesomepines.org/",
+   "slug": "lonesome-pine-trails"
   },
   {
    "openskimap": "94b56a0c23e9d4ff76a42c933017a15ec1e67e5e",
@@ -557,9 +579,10 @@
    "lon": -75.3805,
    "lifts": 3,
    "vertical_m": 150,
-   "class": "add",
+   "class": "added",
    "note": "Public area; new quad for winter 2026",
-   "evidence": "https://woodsvalleyskiarea.com/"
+   "evidence": "https://woodsvalleyskiarea.com/",
+   "slug": "woods-valley"
   },
   {
    "openskimap": "96aa0ca6e23735ee3321a49f8d56ca8f9e8f4e70",
@@ -570,9 +593,10 @@
    "lon": -116.0918,
    "lifts": 3,
    "vertical_m": 113,
-   "class": "add",
+   "class": "added",
    "note": "City of Grangeville hill; 2026-27 opening Dec 19",
-   "evidence": "https://grangeville.us/snowhaven-ski-and-tubing-hill/ski-tickets-and-hours-of-operation"
+   "evidence": "https://grangeville.us/snowhaven-ski-and-tubing-hill/ski-tickets-and-hours-of-operation",
+   "slug": "snowhaven"
   },
   {
    "openskimap": "98b38e9df8cb2b9c612ec17532df4a71b93a788d",
@@ -583,9 +607,10 @@
    "lon": -111.5843,
    "lifts": 4,
    "vertical_m": 109,
-   "class": "add",
+   "class": "added",
    "note": "Small terrain-park hill but sells public ski lift tickets (judgment call)",
-   "evidence": "https://www.woodwardparkcity.com/"
+   "evidence": "https://www.woodwardparkcity.com/",
+   "slug": "woodward-park-city"
   },
   {
    "openskimap": "99cb1ebd6da21495764a3023a901f938666f96fb",
@@ -596,9 +621,10 @@
    "lon": -107.2184,
    "lifts": 2,
    "vertical_m": 242,
-   "class": "add",
+   "class": "added",
    "note": "2026/2027 season under new ownership",
-   "evidence": "https://visitmeadowlark.com/"
+   "evidence": "https://visitmeadowlark.com/",
+   "slug": "meadowlark-ski-lodge"
   },
   {
    "openskimap": "9ee72c96d65e73542ad4a5f177454aa86d409755",
@@ -609,9 +635,10 @@
    "lon": -73.9821,
    "lifts": 2,
    "vertical_m": 155,
-   "class": "add",
+   "class": "added",
    "note": "West Point, open to the public; Dec 2026 ticket notice",
-   "evidence": "https://westpoint.armymwr.com/programs/victor-constant-ski-area"
+   "evidence": "https://westpoint.armymwr.com/programs/victor-constant-ski-area",
+   "slug": "victor-constant-ski-area"
   },
   {
    "openskimap": "a731d297cbee8a1b4e62104607a441bfedc4e268",
@@ -622,9 +649,10 @@
    "lon": -105.7082,
    "lifts": 2,
    "vertical_m": 192,
-   "class": "add",
+   "class": "added",
    "note": "Operating Dec 2026 (bunny slope and tubing open)",
-   "evidence": "https://skicloudcroft.net/"
+   "evidence": "https://skicloudcroft.net/",
+   "slug": "ski-cloudcroft"
   },
   {
    "openskimap": "aae8e9bd7f7b8221f855873cd973e4efce368dea",
@@ -648,9 +676,10 @@
    "lon": -88.5614,
    "lifts": 4,
    "vertical_m": 131,
-   "class": "add",
+   "class": "added",
    "note": "Michigan Tech hill, open to the public; page hours look current, not year-stamped",
-   "evidence": "https://www.mtu.edu/mont-ripley/"
+   "evidence": "https://www.mtu.edu/mont-ripley/",
+   "slug": "mont-ripley"
   },
   {
    "openskimap": "b43bf93ce975155351dff3e60c15cdc11422ea59",
@@ -661,9 +690,10 @@
    "lon": -71.9842,
    "lifts": 2,
    "vertical_m": 123,
-   "class": "add",
+   "class": "added",
    "note": "Community club hill; ran in 2025-26",
-   "evidence": "https://www.skilyndon.com/"
+   "evidence": "https://www.skilyndon.com/",
+   "slug": "lyndon-outing-club"
   },
   {
    "openskimap": "b5e378babe1efff5c4f56d24fa07e390c8d7459f",
@@ -674,9 +704,10 @@
    "lon": -118.5593,
    "lifts": 3,
    "vertical_m": 117,
-   "class": "add",
+   "class": "added",
    "note": "Reopened Feb 2026; natural snow only; no 2026-27 announcement",
-   "evidence": "https://unofficialnetworks.com/2026/02/18/alta-sierra-reopening-weekend"
+   "evidence": "https://unofficialnetworks.com/2026/02/18/alta-sierra-reopening-weekend",
+   "slug": "alta-sierra"
   },
   {
    "openskimap": "b899c8adf8c77b1dd1f0b52482a1c933c62c3a5b",
@@ -687,9 +718,10 @@
    "lon": -74.6107,
    "lifts": 5,
    "vertical_m": 114,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 ski hours posted",
-   "evidence": "https://skiholidaymtn.com/"
+   "evidence": "https://skiholidaymtn.com/",
+   "slug": "holiday-mountain"
   },
   {
    "openskimap": "c3bdf2365be8731aa6cb20ce76de31e246dfab57",
@@ -700,9 +732,10 @@
    "lon": -106.4233,
    "lifts": 6,
    "vertical_m": 1155,
-   "class": "add",
+   "class": "added",
    "note": "Site says open for skiing 7 days a week (Dec 2026)",
-   "evidence": "https://www.sandia.ski/"
+   "evidence": "https://www.sandia.ski/",
+   "slug": "sandia-peak"
   },
   {
    "openskimap": "c42b27b8728aaa69e62c939ac600f888db80bf13",
@@ -713,9 +746,10 @@
    "lon": -110.7805,
    "lifts": 3,
    "vertical_m": 238,
-   "class": "add",
+   "class": "added",
    "note": "Opened Dec 23, 2026",
-   "evidence": "https://www.kold.com/2026/12/22/mount-lemmon-ski-valley-opens-after-three-years/"
+   "evidence": "https://www.kold.com/2026/12/22/mount-lemmon-ski-valley-opens-after-three-years/",
+   "slug": "mt-lemmon-ski-valley"
   },
   {
    "openskimap": "c4642801dc47f1a08a99a528a45e1d960ad8cde2",
@@ -739,9 +773,10 @@
    "lon": -121.3196,
    "lifts": 3,
    "vertical_m": 138,
-   "class": "add",
+   "class": "added",
    "note": "Mountaineers club hill; 2027 day use sold to non-members ($70)",
-   "evidence": "https://www.mountaineers.org/locations-lodges/meany-lodge/calendar/2027-season/meany-lodge2027-02-20-1"
+   "evidence": "https://www.mountaineers.org/locations-lodges/meany-lodge/calendar/2027-season/meany-lodge2027-02-20-1",
+   "slug": "meany-lodge"
   },
   {
    "openskimap": "d5a9fbafd533c7397530ca9951dedad7fee33d46",
@@ -752,9 +787,10 @@
    "lon": -117.1133,
    "lifts": 2,
    "vertical_m": 192,
-   "class": "add",
+   "class": "added",
    "note": "Club-run, open 12/26-27/2026",
-   "evidence": "https://www.skifergi.com/"
+   "evidence": "https://www.skifergi.com/",
+   "slug": "ferguson-ridge"
   },
   {
    "openskimap": "e0538ef0f9aa7a9d8b5f5efbb289419018cb0ebc",
@@ -778,8 +814,8 @@
    "lon": -68.2833,
    "lifts": 2,
    "vertical_m": 102,
-   "class": "unsure",
-   "note": "For sale since Aug 2026; no 2026-27 opening announcement",
+   "class": "left out",
+   "note": "For sale; owner said 2025-26 might be last; no 2026-27 announcement",
    "evidence": "https://unofficialnetworks.com/2026/09/09/mt-jefferson-owner-sale/"
   },
   {
@@ -791,9 +827,10 @@
    "lon": -72.4646,
    "lifts": 3,
    "vertical_m": 158,
-   "class": "add",
+   "class": "added",
    "note": "Nonprofit T-bar/rope tow; Dec 2026 status: waiting for snow",
-   "evidence": "https://www.ascutneyoutdoors.org/"
+   "evidence": "https://www.ascutneyoutdoors.org/",
+   "slug": "ascutney-outdoors"
   },
   {
    "openskimap": "f3b278ed1d57096cf05d75ae00fc052d9bce1ffc",
@@ -804,9 +841,10 @@
    "lon": -120.9042,
    "lifts": 2,
    "vertical_m": 175,
-   "class": "add",
+   "class": "added",
    "note": "Lassen College hill open to public, $40 day; page undated",
-   "evidence": "https://www.lassencollege.edu/about-lcc/about-the-area/coppervale-ski-area/"
+   "evidence": "https://www.lassencollege.edu/about-lcc/about-the-area/coppervale-ski-area/",
+   "slug": "coppervale"
   },
   {
    "openskimap": "f733f44e7f4ba14c3270c734a10424ed8ff5905f",
@@ -869,8 +907,8 @@
    "lon": -114.2595,
    "lifts": 4,
    "vertical_m": 113,
-   "class": "add",
-   "note": "Volunteer hill; \"Closed for the 2026 Season\" banner, upgrades in news Feb 2026",
+   "class": "left out",
+   "note": "Its site says closed for the 2026 season",
    "evidence": "https://www.medicinelodgeskihill.com/"
   },
   {
@@ -882,9 +920,10 @@
    "lon": -66.71,
    "lifts": 3,
    "vertical_m": 163,
-   "class": "add",
+   "class": "added",
    "note": "Public station with day tickets; opening notice carries no year",
-   "evidence": "https://www.skigallix.com/"
+   "evidence": "https://www.skigallix.com/",
+   "slug": "station-gallix"
   },
   {
    "openskimap": "07bf513724cfdf9c04741da36ad1f537c8b32f60",
@@ -908,9 +947,10 @@
    "lon": -60.4254,
    "lifts": 2,
    "vertical_m": 270,
-   "class": "add",
+   "class": "added",
    "note": "Winter 2026-27 season opened Dec 26, 2026",
-   "evidence": "https://www.capesmokey.ca/hours-operation"
+   "evidence": "https://www.capesmokey.ca/hours-operation",
+   "slug": "cape-smokey"
   },
   {
    "openskimap": "09e770c1a30d802641d21dca6ce74725c47d9a39",
@@ -921,8 +961,8 @@
    "lon": -128.7517,
    "lifts": 2,
    "vertical_m": 192,
-   "class": "unsure",
-   "note": "Watson Lake Ski Club hill; no 2025-26 or 2026-27 news found",
+   "class": "left out",
+   "note": "No live official page",
    "evidence": "https://parksandtrips.com/ski-resort/mmyt-mount-maichen-watson-lake"
   },
   {
@@ -934,9 +974,10 @@
    "lon": -121.9435,
    "lifts": 5,
    "vertical_m": 519,
-   "class": "add",
+   "class": "added",
    "note": "Live lift status, Christmas break hours",
-   "evidence": "https://www.trollresort.com/"
+   "evidence": "https://www.trollresort.com/",
+   "slug": "troll-ski-resort"
   },
   {
    "openskimap": "0d6d1ab701d3a295c8a59d930767df551da1af54",
@@ -947,9 +988,10 @@
    "lon": -121.253,
    "lifts": 4,
    "vertical_m": 275,
-   "class": "add",
+   "class": "added",
    "note": "2026-27 hours posted, updated Dec 21, 2026",
-   "evidence": "https://skitimothy.com/"
+   "evidence": "https://skitimothy.com/",
+   "slug": "mount-timothy"
   },
   {
    "openskimap": "0d9126b0f39537f2e8ae5b4be473496996b0bb00",
@@ -973,9 +1015,10 @@
    "lon": -54.0465,
    "lifts": 2,
    "vertical_m": 158,
-   "class": "add",
+   "class": "added",
    "note": "Season passes on sale; snow report says see you in winter 2026/2027",
-   "evidence": "https://www.whitehillsresort.com/snow-report"
+   "evidence": "https://www.whitehillsresort.com/snow-report",
+   "slug": "white-hills"
   },
   {
    "openskimap": "161d540a5655bce78cce550d766cef73d15ae719",
@@ -986,8 +1029,8 @@
    "lon": -120.0195,
    "lifts": 2,
    "vertical_m": 302,
-   "class": "unsure",
-   "note": "Small T-bar hill; site did not load over https; no recent news found",
+   "class": "left out",
+   "note": "Only the bunny hill ran in 2025-26",
    "evidence": "https://clearwaterskihill.com/"
   },
   {
@@ -999,9 +1042,10 @@
    "lon": -135.0573,
    "lifts": 3,
    "vertical_m": 317,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 lift tickets on sale",
-   "evidence": "https://www.mountsima.com/lift-tickets/"
+   "evidence": "https://www.mountsima.com/lift-tickets/",
+   "slug": "mount-sima"
   },
   {
    "openskimap": "20fb73569121820581158d68ceac2a576efe37d9",
@@ -1012,9 +1056,10 @@
    "lon": -78.7391,
    "lifts": 2,
    "vertical_m": 189,
-   "class": "add",
+   "class": "added",
    "note": "Listings give 2026-27 opening Dec 26, 2026; own site undated",
-   "evidence": "https://www.onthesnow.com/ontario/antoine-mountain/lift-tickets.html"
+   "evidence": "https://www.onthesnow.com/ontario/antoine-mountain/lift-tickets.html",
+   "slug": "antoine-mountain"
   },
   {
    "openskimap": "21073b5e0d0599cf8d04226a96be7d33d8fb4c94",
@@ -1025,9 +1070,10 @@
    "lon": -101.608,
    "lifts": 2,
    "vertical_m": 110,
-   "class": "add",
+   "class": "added",
    "note": "Two T-bars; magic carpet opened Jan 2026. Own site refuses automated fetch",
-   "evidence": "https://www.wcmbnews.com/swan-valley-star-and-times-news/item/11505-on-a-magic-carpet-ride"
+   "evidence": "https://www.wcmbnews.com/swan-valley-star-and-times-news/item/11505-on-a-magic-carpet-ride",
+   "slug": "thunderhill"
   },
   {
    "openskimap": "2590cb9009e40060615034cbff5ba91f68d79b1c",
@@ -1038,9 +1084,10 @@
    "lon": -122.6285,
    "lifts": 3,
    "vertical_m": 569,
-   "class": "add",
+   "class": "added",
    "note": "Snow report Dec 26, 2026; 2026-27 passes",
-   "evidence": "https://www.powderking.com/"
+   "evidence": "https://www.powderking.com/",
+   "slug": "powder-king"
   },
   {
    "openskimap": "25caa6e00f5875fc204f0d762e63632589e0fcb0",
@@ -1051,9 +1098,10 @@
    "lon": -70.0918,
    "lifts": 3,
    "vertical_m": 332,
-   "class": "add",
+   "class": "added",
    "note": "Conditions for Dec 27, 2026",
-   "evidence": "https://montgrandfonds.com/fr/"
+   "evidence": "https://montgrandfonds.com/fr/",
+   "slug": "mont-grand-fonds"
   },
   {
    "openskimap": "2825ade21c262b345790c509ee6dea69e880611f",
@@ -1064,9 +1112,10 @@
    "lon": -67.5457,
    "lifts": 3,
    "vertical_m": 168,
-   "class": "add",
+   "class": "added",
    "note": "Opening postponed for lack of snow; tickets on sale Dec 2026",
-   "evidence": "https://www.montcastor.ca/"
+   "evidence": "https://www.montcastor.ca/",
+   "slug": "mont-castor"
   },
   {
    "openskimap": "2cc476e8029cfdf456d8e261ff997c3fe57c8adf",
@@ -1090,9 +1139,10 @@
    "lon": -75.8502,
    "lifts": 6,
    "vertical_m": 194,
-   "class": "add",
+   "class": "added",
    "note": "Les Sommets hill, 2026-2027 programs",
-   "evidence": "https://www.sommets.com/en/ski-mountains/sommet-edelweiss/"
+   "evidence": "https://www.sommets.com/en/ski-mountains/sommet-edelweiss/",
+   "slug": "sommet-edelweiss"
   },
   {
    "openskimap": "325910c720614b83bb52a7c378f878a99e3a5292",
@@ -1103,9 +1153,10 @@
    "lon": -113.6828,
    "lifts": 6,
    "vertical_m": 169,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 season passes and closure policy",
-   "evidence": "https://canyonski.ca/tickets-passes/"
+   "evidence": "https://canyonski.ca/tickets-passes/",
+   "slug": "canyon-ski-resort"
   },
   {
    "openskimap": "33802bf489d7fa59096dcde101307d682fd6b1ec",
@@ -1116,9 +1167,10 @@
    "lon": -74.22,
    "lifts": 4,
    "vertical_m": 129,
-   "class": "add",
+   "class": "added",
    "note": "Lifts open now; 2026-27 events. OSM has no website; it is belleneige.com",
-   "evidence": "https://belleneige.com/"
+   "evidence": "https://belleneige.com/",
+   "slug": "belle-neige"
   },
   {
    "openskimap": "3932e64de9c4ebfc8a4a700d631d26148cfba00a",
@@ -1129,9 +1181,10 @@
    "lon": -117.3005,
    "lifts": 2,
    "vertical_m": 332,
-   "class": "add",
+   "class": "added",
    "note": "Opening day Dec 26, hours to Jan 3",
-   "evidence": "https://skisalmo.com/"
+   "evidence": "https://skisalmo.com/",
+   "slug": "salmo-ski-hill"
   },
   {
    "openskimap": "3a2b2195eb8c807db46ac3726b21c09efce6c2e7",
@@ -1142,9 +1195,10 @@
    "lon": -74.1728,
    "lifts": 3,
    "vertical_m": 166,
-   "class": "add",
+   "class": "added",
    "note": "Day tickets sold online; site undated beyond 2026 copyright",
-   "evidence": "https://www.monthabitant.com"
+   "evidence": "https://www.monthabitant.com",
+   "slug": "mont-habitant"
   },
   {
    "openskimap": "3a4789dae9a8fb1f8b4d92d5b5bd49bdef9390cd",
@@ -1168,9 +1222,10 @@
    "lon": -70.8331,
    "lifts": 2,
    "vertical_m": 174,
-   "class": "add",
+   "class": "added",
    "note": "Conditions page dated Sunday Dec 27",
-   "evidence": "https://www.montbelu.com/"
+   "evidence": "https://www.montbelu.com/",
+   "slug": "mont-belu"
   },
   {
    "openskimap": "3dad964a795f59e697a487357314009f51b48fa2",
@@ -1181,9 +1236,10 @@
    "lon": -117.3106,
    "lifts": 3,
    "vertical_m": 170,
-   "class": "unsure",
+   "class": "added",
    "note": "Own site shows \"Account Suspended\"; no 2026-27 news found",
-   "evidence": "https://snowseekers.ca/destination/misery-mountain-ski-area"
+   "evidence": "https://snowseekers.ca/destination/misery-mountain-ski-area",
+   "slug": "misery-mountain"
   },
   {
    "openskimap": "40b65efa85967f2a651b4b9b05db7f479af54a47",
@@ -1207,9 +1263,10 @@
    "lon": -71.6082,
    "lifts": 2,
    "vertical_m": 225,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 passes and day tickets",
-   "evidence": "https://www.montlacvert.com/fr/"
+   "evidence": "https://www.montlacvert.com/fr/",
+   "slug": "mont-lac-vert"
   },
   {
    "openskimap": "443dd2dabb95a0b9fa2ee43fd1d407d1fe9a4c4c",
@@ -1220,9 +1277,10 @@
    "lon": -74.2741,
    "lifts": 5,
    "vertical_m": 154,
-   "class": "add",
+   "class": "added",
    "note": "Les Sommets (Sommet Morin Heights), 2026-2027 programs",
-   "evidence": "https://www.sommets.com/en/discover-les-sommets/sommet-morin-heights-winter/"
+   "evidence": "https://www.sommets.com/en/discover-les-sommets/sommet-morin-heights-winter/",
+   "slug": "sommet-morin-heights"
   },
   {
    "openskimap": "508011c1e4ce53f35bade0d9899fd6d9e43df766",
@@ -1233,9 +1291,10 @@
    "lon": -64.5448,
    "lifts": 2,
    "vertical_m": 245,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 season passes, 50th anniversary",
-   "evidence": "https://montbechervaise.ca/"
+   "evidence": "https://montbechervaise.ca/",
+   "slug": "mont-bechervaise"
   },
   {
    "openskimap": "55619694d0331fc1952b0b806ddc1993907a01d0",
@@ -1246,9 +1305,10 @@
    "lon": -117.6156,
    "lifts": 2,
    "vertical_m": 141,
-   "class": "add",
+   "class": "added",
    "note": "2026/2027 opening day Dec 26",
-   "evidence": "https://skisummitlake.com/"
+   "evidence": "https://skisummitlake.com/",
+   "slug": "summit-lake"
   },
   {
    "openskimap": "57ae08fed6a2d9f34bd70c4c3c06332bd44134a6",
@@ -1272,9 +1332,10 @@
    "lon": -82.6349,
    "lifts": 2,
    "vertical_m": 102,
-   "class": "add",
+   "class": "added",
    "note": "City hill; selling passes for \"upcoming season\", no year shown",
-   "evidence": "https://www.mountdufour.com"
+   "evidence": "https://www.mountdufour.com",
+   "slug": "mount-dufour"
   },
   {
    "openskimap": "63b75cce88cfc42d7c7c6f6e7244b89144a395a6",
@@ -1285,9 +1346,10 @@
    "lon": -75.8463,
    "lifts": 6,
    "vertical_m": 150,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 passes; open Dec 27",
-   "evidence": "https://montcascades.ca/ski/"
+   "evidence": "https://montcascades.ca/ski/",
+   "slug": "mont-cascades"
   },
   {
    "openskimap": "68f4ae00702202f5b8aa14acb6f074e4878c9074",
@@ -1298,9 +1360,10 @@
    "lon": -120.1337,
    "lifts": 4,
    "vertical_m": 400,
-   "class": "add",
+   "class": "added",
    "note": "2025-26 season ran; 2026/27 ticket packs listed. Own site refuses automated fetch",
-   "evidence": "https://www.redawning.com/explore/attraction/harper-mountain"
+   "evidence": "https://www.redawning.com/explore/attraction/harper-mountain",
+   "slug": "harper-mountain"
   },
   {
    "openskimap": "6dde52204783a077fa2f29b345bfe67c104ee3d1",
@@ -1311,9 +1374,10 @@
    "lon": -70.5891,
    "lifts": 3,
    "vertical_m": 234,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 opening set for Dec 26",
-   "evidence": "https://www.montorignal.com/"
+   "evidence": "https://www.montorignal.com/",
+   "slug": "mont-orignal"
   },
   {
    "openskimap": "72cd57e1c500830358e8e621305f30712e81577d",
@@ -1350,9 +1414,10 @@
    "lon": -74.1868,
    "lifts": 3,
    "vertical_m": 248,
-   "class": "add",
+   "class": "added",
    "note": "2026/27 passes on sale",
-   "evidence": "https://skilareserve.com/"
+   "evidence": "https://skilareserve.com/",
+   "slug": "ski-la-reserve"
   },
   {
    "openskimap": "7f911a40aab23eff6cf712233bd1b9b7f272aa48",
@@ -1376,9 +1441,10 @@
    "lon": -119.3986,
    "lifts": 3,
    "vertical_m": 136,
-   "class": "add",
+   "class": "added",
    "note": "Community hill near Worsley; site live with rates and hours, undated",
-   "evidence": "https://www.skiworsley.com/"
+   "evidence": "https://www.skiworsley.com/",
+   "slug": "whispering-pines"
   },
   {
    "openskimap": "84c596d8f923fb8981e46034320bed205e76190c",
@@ -1389,9 +1455,10 @@
    "lon": -72.7723,
    "lifts": 3,
    "vertical_m": 143,
-   "class": "add",
+   "class": "added",
    "note": "Municipal hill; opening delayed to Jan 2, 2027",
-   "evidence": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales"
+   "evidence": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales",
+   "slug": "ski-la-tuque"
   },
   {
    "openskimap": "8707cfba777ce41e7e7d47fa8013786a604c62e4",
@@ -1402,9 +1469,10 @@
    "lon": -74.1181,
    "lifts": 6,
    "vertical_m": 195,
-   "class": "add",
+   "class": "added",
    "note": "Open now; 2026-2027 passes (OSM URL is a 404)",
-   "evidence": "https://www.sommets.com/en/ski-mountains/sommet-olympia"
+   "evidence": "https://www.sommets.com/en/ski-mountains/sommet-olympia",
+   "slug": "sommet-olympia"
   },
   {
    "openskimap": "8b869941b8a5773b1c7effe058eea475fd621518",
@@ -1415,9 +1483,10 @@
    "lon": -79.1313,
    "lifts": 4,
    "vertical_m": 100,
-   "class": "add",
+   "class": "added",
    "note": "Muskoka Ski Club sells lift tickets; opening Dec 26, 2026",
-   "evidence": "https://skihiddenvalley.ca/"
+   "evidence": "https://skihiddenvalley.ca/",
+   "slug": "hidden-valley-highlands"
   },
   {
    "openskimap": "8bec2cdc6f7c1f12a148a58b8a305a78e99c2f32",
@@ -1428,9 +1497,10 @@
    "lon": -118.8602,
    "lifts": 4,
    "vertical_m": 127,
-   "class": "add",
+   "class": "added",
    "note": "Lifts running Dec 26-27, 2026",
-   "evidence": "https://gonitehawk.com/"
+   "evidence": "https://gonitehawk.com/",
+   "slug": "nitehawk"
   },
   {
    "openskimap": "8e3f8734ad744aaeedf8b71fa19ec1c1b4cf2aaf",
@@ -1441,9 +1511,10 @@
    "lon": -121.8847,
    "lifts": 3,
    "vertical_m": 323,
-   "class": "add",
+   "class": "added",
    "note": "Site shows open Sunday Dec 27",
-   "evidence": "https://www.purden.com/"
+   "evidence": "https://www.purden.com/",
+   "slug": "purden-ski-village"
   },
   {
    "openskimap": "95cc5e1f6b9f78d45ffeb4c7826419a7415048f2",
@@ -1467,9 +1538,10 @@
    "lon": -69.0046,
    "lifts": 2,
    "vertical_m": 215,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 season calendar",
-   "evidence": "https://montstmathieu.com/"
+   "evidence": "https://montstmathieu.com/",
+   "slug": "mont-saint-mathieu"
   },
   {
    "openskimap": "96c84b264a2ce5bc7030399ba773185df3def0ec",
@@ -1480,9 +1552,10 @@
    "lon": -81.5412,
    "lifts": 3,
    "vertical_m": 101,
-   "class": "add",
+   "class": "added",
    "note": "Now Mount Jamieson Resort (rename); day passes, season \"coming soon\"",
-   "evidence": "https://www.mountjamieson.ca/"
+   "evidence": "https://www.mountjamieson.ca/",
+   "slug": "mount-jamieson"
   },
   {
    "openskimap": "9875e84a7051d0f30a5c8f41a7ac5f8922e059d4",
@@ -1493,9 +1566,10 @@
    "lon": -68.5696,
    "lifts": 2,
    "vertical_m": 136,
-   "class": "add",
+   "class": "added",
    "note": "Club hill; online booking live; tourism listing updated Jan 2026",
-   "evidence": "https://www.bassaintlaurent.ca/en/club-de-ski-mont-biencourt"
+   "evidence": "https://www.bassaintlaurent.ca/en/club-de-ski-mont-biencourt",
+   "slug": "mont-biencourt"
   },
   {
    "openskimap": "a32b10cbc755d832546615d19b1875d1f3b15639",
@@ -1506,9 +1580,10 @@
    "lon": -74.1719,
    "lifts": 3,
    "vertical_m": 186,
-   "class": "add",
+   "class": "added",
    "note": "Conditions dated Dec 27, 2026",
-   "evidence": "https://www.skichantecler.com/"
+   "evidence": "https://www.skichantecler.com/",
+   "slug": "ski-chantecler"
   },
   {
    "openskimap": "a721fb015778a4abcca08eeb80ea1ec6a194725d",
@@ -1519,9 +1594,10 @@
    "lon": -72.8004,
    "lifts": 3,
    "vertical_m": 149,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 member events and tickets",
-   "evidence": "https://www.valleeduparc.com/"
+   "evidence": "https://www.valleeduparc.com/",
+   "slug": "vallee-du-parc"
   },
   {
    "openskimap": "b03ad962c13a115d0bb263dc274af88448521f37",
@@ -1532,9 +1608,10 @@
    "lon": -68.3861,
    "lifts": 3,
    "vertical_m": 179,
-   "class": "add",
+   "class": "added",
    "note": "Co-op (Republik Nature); conditions Dec 27, 2026, presale to Nov 24, 2026",
-   "evidence": "https://republiknature.com/"
+   "evidence": "https://republiknature.com/",
+   "slug": "mont-farlagne"
   },
   {
    "openskimap": "b8c26e882bd2f5562daf3cfb3a412082169cc511",
@@ -1545,9 +1622,10 @@
    "lon": -68.1717,
    "lifts": 4,
    "vertical_m": 117,
-   "class": "add",
+   "class": "added",
    "note": "City hill (Baie-Comeau); online ticketing, undated",
-   "evidence": "https://www.monttibasse.com/"
+   "evidence": "https://www.monttibasse.com/",
+   "slug": "mont-ti-basse"
   },
   {
    "openskimap": "bbd0783d1d5768642a8e0b55662f195ce6f7fd41",
@@ -1558,9 +1636,10 @@
    "lon": -108.6041,
    "lifts": 4,
    "vertical_m": 104,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027; not opening before Dec 29",
-   "evidence": "https://www.tablemountain.ca/"
+   "evidence": "https://www.tablemountain.ca/",
+   "slug": "table-mountain"
   },
   {
    "openskimap": "c2cf32c86a8ac02d2c47e6f9c5406a4c02f39be7",
@@ -1571,9 +1650,10 @@
    "lon": -118.6053,
    "lifts": 4,
    "vertical_m": 153,
-   "class": "add",
+   "class": "added",
    "note": "Live snow report (closed today), no season date shown",
-   "evidence": "https://skifairview.com/"
+   "evidence": "https://skifairview.com/",
+   "slug": "fairview-ski-hill"
   },
   {
    "openskimap": "c4d3dbb8aa677d8c162bf57c68049fbf17b4051e",
@@ -1584,9 +1664,10 @@
    "lon": -74.1557,
    "lifts": 5,
    "vertical_m": 160,
-   "class": "add",
+   "class": "added",
    "note": "Now Sommet Gabriel; open, 2026-2027 passes (OSM URL dead)",
-   "evidence": "https://www.sommets.com/en/ski-mountains/sommet-gabriel"
+   "evidence": "https://www.sommets.com/en/ski-mountains/sommet-gabriel",
+   "slug": "sommet-gabriel"
   },
   {
    "openskimap": "c7910e40be7b2effcbe597364d134a535c045042",
@@ -1597,9 +1678,10 @@
    "lon": -110.265,
    "lifts": 4,
    "vertical_m": 165,
-   "class": "add",
+   "class": "added",
    "note": "Cypress Hills park hill; opening Dec 26, 2026",
-   "evidence": "https://albertaparks.ca/hiddenvalley"
+   "evidence": "https://albertaparks.ca/hiddenvalley",
+   "slug": "hidden-valley-alberta"
   },
   {
    "openskimap": "c7d0453683e10a9aa39677a560fc1454093471a1",
@@ -1610,9 +1692,10 @@
    "lon": -66.956,
    "lifts": 2,
    "vertical_m": 102,
-   "class": "add",
+   "class": "added",
    "note": "petitchamonix.com root shows Dec 2026 pass offer; /en/ page is stale (2024)",
-   "evidence": "https://www.petitchamonix.com/"
+   "evidence": "https://www.petitchamonix.com/",
+   "slug": "petit-chamonix"
   },
   {
    "openskimap": "d07ab9fcb782b80a88c895a9aa3d8f1e803af18f",
@@ -1623,9 +1706,10 @@
    "lon": -70.8938,
    "lifts": 5,
    "vertical_m": 355,
-   "class": "add",
+   "class": "added",
    "note": "Resto from Dec 26; pistes currently closed",
-   "evidence": "https://valinouet.qc.ca/"
+   "evidence": "https://valinouet.qc.ca/",
+   "slug": "le-valinouet"
   },
   {
    "openskimap": "d24745dc804b0fcdeb509d24a353f5f7a7947d63",
@@ -1636,9 +1720,10 @@
    "lon": -75.8675,
    "lifts": 3,
    "vertical_m": 324,
-   "class": "add",
+   "class": "added",
    "note": "Says it will open; 2026/27 tickets",
-   "evidence": "https://montstemarie.com/"
+   "evidence": "https://montstemarie.com/",
+   "slug": "mont-ste-marie"
   },
   {
    "openskimap": "dce55b31a87b4bde8e7299c2081059c58a6bb346",
@@ -1662,9 +1747,10 @@
    "lon": -68.1952,
    "lifts": 4,
    "vertical_m": 287,
-   "class": "add",
+   "class": "added",
    "note": "Current Dec conditions and day tickets",
-   "evidence": "https://mont-comi.ca/"
+   "evidence": "https://mont-comi.ca/",
+   "slug": "mont-comi"
   },
   {
    "openskimap": "e78367f7b4ea224123ad43adc096689d9199c5c7",
@@ -1675,9 +1761,10 @@
    "lon": -73.8147,
    "lifts": 9,
    "vertical_m": 113,
-   "class": "add",
+   "class": "added",
    "note": "2026-2027 season, open over holidays",
-   "evidence": "https://skimontcalm.com/"
+   "evidence": "https://skimontcalm.com/",
+   "slug": "ski-montcalm"
   },
   {
    "openskimap": "ea606308332a4b01a65298c7ada0574a6b33203e",
@@ -1688,9 +1775,10 @@
    "lon": -65.7196,
    "lifts": 2,
    "vertical_m": 448,
-   "class": "add",
+   "class": "added",
    "note": "Open Dec 19 to Jan 3 (no year shown)",
-   "evidence": "https://www.pinrouge.com/"
+   "evidence": "https://www.pinrouge.com/",
+   "slug": "pin-rouge"
   },
   {
    "openskimap": "f5ef42f6a06107e1c92a7a3b4fc4bb4e45f49113",
@@ -1701,9 +1789,10 @@
    "lon": -111.1351,
    "lifts": 5,
    "vertical_m": 125,
-   "class": "add",
+   "class": "added",
    "note": "Community hill in Fort McMurray; season passes on sale, undated",
-   "evidence": "https://vistaridge.ab.ca/"
+   "evidence": "https://vistaridge.ab.ca/",
+   "slug": "vista-ridge"
   },
   {
    "openskimap": "03e8edd3f2d0fd594a85fa9aef7188ca61f8f7e1",
@@ -1714,8 +1803,8 @@
    "lon": 132.2271,
    "lifts": 6,
    "vertical_m": 419,
-   "class": "unsure",
-   "note": "site shows only 2024-25",
+   "class": "left out",
+   "note": "Suspended since 2020; geihokukokusai.jp now looks like a listings page, not the operator",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -1727,9 +1816,10 @@
    "lon": 142.9844,
    "lifts": 2,
    "vertical_m": 152,
-   "class": "unsure",
+   "class": "added",
    "note": "old page 404; no 2026-27 info",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "memuro"
   },
   {
    "openskimap": "0c59947d2ee0f6fb1b014dd09a804c1f46619edd",
@@ -1740,9 +1830,10 @@
    "lon": 137.8871,
    "lifts": 3,
    "vertical_m": 131,
-   "class": "unsure",
+   "class": "added",
    "note": "OSM link is Senjojiki, not this area; no 2026-27 info",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "komagane-kogen"
   },
   {
    "openskimap": "16043d810ae74cb0e1db8380f6893456ca057054",
@@ -1753,8 +1844,8 @@
    "lon": 139.7124,
    "lifts": 3,
    "vertical_m": 235,
-   "class": "unsure",
-   "note": "OSM link is an old blog; no 2026-27 info found",
+   "class": "left out",
+   "note": "Listed as permanently closed",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -1766,9 +1857,10 @@
    "lon": 137.7236,
    "lifts": 4,
    "vertical_m": 680,
-   "class": "unsure",
+   "class": "added",
    "note": "OSM site dead; none found",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "nomugitoge"
   },
   {
    "openskimap": "2b3cc6a06a83cb12716f7b93afa9f5ecec0b32bf",
@@ -1779,9 +1871,10 @@
    "lon": 143.9217,
    "lifts": 2,
    "vertical_m": 166,
-   "class": "unsure",
+   "class": "added",
    "note": "site certificate expired",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "kitami-wakamatsu"
   },
   {
    "openskimap": "302846b0be3ec72b7c818f64720065e8adb00ef6",
@@ -1831,8 +1924,8 @@
    "lon": 134.5319,
    "lifts": 4,
    "vertical_m": 455,
-   "class": "unsure",
-   "note": "no official site found",
+   "class": "left out",
+   "note": "Listed as closed; mikatasnowpark.jp is now an unrelated blog",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -1883,9 +1976,10 @@
    "lon": 133.5934,
    "lifts": 2,
    "vertical_m": 121,
-   "class": "add",
+   "class": "added",
    "note": "Kyukamura Oku-Daisen hill; ran Dec 2025-Mar 2026; no 2026-27 date found",
-   "evidence": "https://zaikei.co.jp/releases/3225668/"
+   "evidence": "https://zaikei.co.jp/releases/3225668/",
+   "slug": "kagamiganaru"
   },
   {
    "openskimap": "597dbaa740f972dc33479c59f94f0df5c8710f74",
@@ -1909,8 +2003,8 @@
    "lon": 141.4052,
    "lifts": 2,
    "vertical_m": 145,
-   "class": "unsure",
-   "note": "no official site found",
+   "class": "left out",
+   "note": "Suspended 2025-26; no 2026-27 notice; town page is from 2021",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -1922,9 +2016,10 @@
    "lon": 134.6441,
    "lifts": 5,
    "vertical_m": 535,
-   "class": "add",
+   "class": "added",
    "note": "Own area next to Manba; 2026-27 opening listed Dec 19",
-   "evidence": "https://tabiris.com/archives/skiopen2027/"
+   "evidence": "https://tabiris.com/archives/skiopen2027/",
+   "slug": "oku-kannabe"
   },
   {
    "openskimap": "6da2b2a987966fa1d46460469cc1bd0c446c6c86",
@@ -1948,9 +2043,10 @@
    "lon": 139.5422,
    "lifts": 3,
    "vertical_m": 260,
-   "class": "unsure",
+   "class": "added",
    "note": "site certificate expired; no 2026-27 info found",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "fairy-land-kaneyama"
   },
   {
    "openskimap": "72557ee3bcf5e6640914d23ceb84d864681161ef",
@@ -1987,9 +2083,10 @@
    "lon": 133.5405,
    "lifts": 13,
    "vertical_m": 423,
-   "class": "add",
+   "class": "added",
    "note": "Renamed Daisen Mountain Resort (大山); 2026-27 opening Dec 18",
-   "evidence": "https://tabiris.com/archives/skiopen2027/"
+   "evidence": "https://tabiris.com/archives/skiopen2027/",
+   "slug": "daisen-mountain-resort"
   },
   {
    "openskimap": "812dcf8bdd020f1ccbdf5e1b4345e6a83d181faf",
@@ -2000,8 +2097,8 @@
    "lon": 140.0603,
    "lifts": 4,
    "vertical_m": 430,
-   "class": "unsure",
-   "note": "last operated 2020 per fan site; no official notice",
+   "class": "left out",
+   "note": "Not run since 2020; operator bankruptcy filing 2023",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -2013,8 +2110,8 @@
    "lon": 133.5592,
    "lifts": 2,
    "vertical_m": 220,
-   "class": "unsure",
-   "note": "only 2024-25 closure notice seen",
+   "class": "left out",
+   "note": "Suspended; not the same as Kagamiganaru",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -2026,9 +2123,10 @@
    "lon": 143.9205,
    "lifts": 2,
    "vertical_m": 215,
-   "class": "unsure",
+   "class": "added",
    "note": "site certificate error",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "northern-arc-resort"
   },
   {
    "openskimap": "8334a84e3c467724a34b5787d5f72cb29c0adf2d",
@@ -2039,8 +2137,8 @@
    "lon": 140.021,
    "lifts": 4,
    "vertical_m": 316,
-   "class": "unsure",
-   "note": "official site 503; ski info sites list it as suspended since 2024",
+   "class": "left out",
+   "note": "Suspended since 2024; site 503",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -2091,9 +2189,10 @@
    "lon": 137.4429,
    "lifts": 2,
    "vertical_m": 230,
-   "class": "unsure",
+   "class": "added",
    "note": "no official site found",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "awasuno"
   },
   {
    "openskimap": "9b17af6c0bf33c23051ab0be73acc4f0274f0ec1",
@@ -2143,8 +2242,8 @@
    "lon": 140.1129,
    "lifts": 2,
    "vertical_m": 206,
-   "class": "unsure",
-   "note": "site gave TLS error; no 2026-27 info found",
+   "class": "left out",
+   "note": "Own site stuck at 2019-20 closure",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -2156,7 +2255,7 @@
    "lon": 133.4078,
    "lifts": 2,
    "vertical_m": 278,
-   "class": "unsure",
+   "class": "left out",
    "note": "site certificate expired; no 2026-27 info",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
@@ -2169,8 +2268,8 @@
    "lon": 140.394,
    "lifts": 3,
    "vertical_m": 134,
-   "class": "unsure",
-   "note": "city page 404; no info found",
+   "class": "left out",
+   "note": "No current notice; city ski page lists only another hill. Do not confuse with 森吉山阿仁",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -2182,9 +2281,10 @@
    "lon": 136.9253,
    "lifts": 3,
    "vertical_m": 293,
-   "class": "unsure",
+   "class": "added",
    "note": "site certificate error; no 2026-27 info",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "taira"
   },
   {
    "openskimap": "a979ef78bba30eaf069af736536a7717dac2863c",
@@ -2195,9 +2295,10 @@
    "lon": 140.6186,
    "lifts": 2,
    "vertical_m": 140,
-   "class": "unsure",
+   "class": "added",
    "note": "OSM site dead; no 2026-27 info found",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "tengamori"
   },
   {
    "openskimap": "a9a2f4ebaa44de4474f742c707d7c489e4cb0e20",
@@ -2234,8 +2335,8 @@
    "lon": 133.7975,
    "lifts": 2,
    "vertical_m": 100,
-   "class": "unsure",
-   "note": "no official ski site found",
+   "class": "left out",
+   "note": "Suspended since 2023-24",
    "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
   },
   {
@@ -2247,9 +2348,10 @@
    "lon": 140.2278,
    "lifts": 3,
    "vertical_m": 195,
-   "class": "unsure",
+   "class": "added",
    "note": "site certificate error; no 2026-27 info found",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "taiheizan-opas"
   },
   {
    "openskimap": "decf3b6e5d5e5e3e13136638fb18ea58c86e2892",
@@ -2286,9 +2388,10 @@
    "lon": 140.3298,
    "lifts": 2,
    "vertical_m": 185,
-   "class": "unsure",
+   "class": "added",
    "note": "site certificate error; no 2026-27 info found",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "nihonmatsu-shiozawa"
   },
   {
    "openskimap": "ea53f7cb40be5c60de1b243daaa40b47e198a894",
@@ -2364,9 +2467,10 @@
    "lon": 136.1546,
    "lifts": 4,
    "vertical_m": 185,
-   "class": "unsure",
+   "class": "added",
    "note": "OSM site unreachable; actually in Shiga; no 2026-27 info found",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "yogo-kogen-resort-yap"
   },
   {
    "openskimap": "f82fc2272cf0d77f9a589101bfbdeb2ead1c7065",
@@ -2377,9 +2481,10 @@
    "lon": 140.375,
    "lifts": 4,
    "vertical_m": 427,
-   "class": "unsure",
+   "class": "added",
    "note": "OSM site dead; no official site found",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "miyagi-zao-shichikashuku"
   },
   {
    "openskimap": "faf2135fc04f308f990ad1b9f2cb4d6690429f75",
@@ -2390,9 +2495,10 @@
    "lon": 133.5978,
    "lifts": 3,
    "vertical_m": 137,
-   "class": "unsure",
+   "class": "added",
    "note": "OSM site 404; no official 2026-27 info",
-   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md"
+   "evidence": "/Users/joebuonocore/Localhost/workspace/cantheymakesnow.com/docs/international/japan.md",
+   "slug": "hiruzen-bear-valley"
   },
   {
    "openskimap": "de5a86360721b2c77ff8da79f4b89f297b7dfb46",
@@ -2403,8 +2509,8 @@
    "lon": 146.5779,
    "lifts": 3,
    "vertical_m": 106,
-   "class": "add",
-   "note": "Volunteer club tows, Tasmania; prepared and fundraising for 2026; nothing on 2027 yet",
+   "class": "left out",
+   "note": "Club rope tows; nothing published for 2027 yet. Look again before June 2027",
    "evidence": "https://mtmawson.info/help-keep-tassies-community-ski-field-running/"
   },
   {
@@ -2416,8 +2522,8 @@
    "lon": 171.5815,
    "lifts": 3,
    "vertical_m": 405,
-   "class": "unsure",
-   "note": "Club field: tows off in 2025 (no snow), site says closed for 2026; 2027 unknown",
+   "class": "left out",
+   "note": "No 2027 announcement; no tows 2025 or 2026. Revisit before June 2027",
    "evidence": "https://www.templebasin.co.nz/"
   }
  ]

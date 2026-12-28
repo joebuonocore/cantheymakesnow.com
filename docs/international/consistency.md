@@ -1,6 +1,6 @@
 # One site, five countries: what's consistent, what isn't, what we can build now
 
-Status: findings, 2026-12-27. The implementation plan comes from this.
+Status: findings, 2026-12-27, and what came of them. Release 1 (code) is live (2b34f1a); release 2 (resorts, passes, facts) is built, and goes out with the privacy change (`docs/privacy.md`). Section 6 has the before and after; sections 1 to 4 are as found, before the work.
 
 Joe's questions (2026-12-27):
 1. What can we fully build now, so North America, Japan and Australia/New Zealand match?
@@ -138,3 +138,46 @@ Homepage counts come from one request to each resort's own homepage; a mention i
 ## 5. Fixed on 2026-12-27
 
 Trip planner days and state list, early season buttons, Compare and widget pickers, closed resorts listed as open in the evening, the old Open-Meteo wording, and the call count that reset on every deploy.
+
+## 6. Before and after (2026-12-27, evening)
+
+Share of each country's resorts. North America's "before" is of 394 resorts and its "after" of 483, so a small drop can mean more resorts rather than fewer facts.
+
+| | North America | Japan | AU/NZ |
+|---|---|---|---|
+| Resorts | 394 → 483 | 284 → 299 | 31 |
+| Webcams | 81% → 71% | 31% → 32% | 74% → 77% |
+| Lift hours | 65% → 93% | 40% → 99% | 6% → 52% |
+| Night skiing, yes or no | 42% → 48% | 14% → 46% | 0% → 6% |
+| Snowmaking facts | 70% → 62% | 1% → 11% (2% with facts a page shows; the rest only say it's not published) | 39% |
+| Histories | 64% → 64% | 54% → 65% | 100% |
+| On a pass we compare | 75% → 65% | 17% → 28% | 26% → 68% |
+| Train or bus directions | 0% → 17% | 59% → 56% | 74% |
+| Live lifts | 19% → 16% | 13% → 16% | 0% → 16% |
+| Station readings | US → US and Canada | none → yes | none |
+| Lost ski areas | 579 → 804 in all five countries | | |
+| Regional pages | 7 → 9 | 1 → 5 | 1 per country |
+
+"Night skiing, yes or no" now counts resorts we know have none, which the first column didn't.
+
+**What still differs, and why**
+- **AU/NZ season dates and night skiing:** published from about April. Thredbo, Perisher, Coronet Peak, The Remarkables, Mt Hutt, Cardrona and Treble Cone have 2027 dates.
+- **Japanese webcams:** at least 15 resorts only have a YouTube live stream, which we don't link.
+- **Japanese snowmaking:** most resorts only say they have snow guns, not how much they cover.
+- **Trains and buses in North America:** only where a scheduled service was confirmed for this winter. Not confirmed: Hunter, Windham, Sunday River, Sugarloaf, Stevens Pass, Crystal, Taos, Purgatory, Jay Peak, Blue Mountain, Sun Peaks and others.
+- **Chill Pass:** no price (its site blocks automated reading and other sources disagree). **NZ Superpass:** left out until its 2027 price is published.
+
+**Also found and fixed along the way**
+- **Echo Valley (Nagano)** was listed as open; it hasn't run since 2020-21. **Uonuma Ohara (Niigata)** closed for good in 2019. Both pages now go to their prefecture's. The Japanese resorts were then compared with a national list of this winter's status (surfsnow.jp/close) and, where it doesn't name them, with their own pages: no other closures. Eight have no notice for this winter either way (all but Uonuma Ohara, whose site refused us, ran last winter): Hakkoda International, SOL-FA Oda, Wakasa Hyonosen, Yokone, Hanagasa Kogen, Nakazato Snow Wood, Uonuma Ohara, Fairy Land Kaneyama. Look again in January.
+- **Hills open part of the week** (172 of them) were treated as open every day. `days` in `data/lift-hours.json` now says which, and "Should I go?" shows Closed on the rest, except around public holidays.
+- **Hills not open yet:** 132 on Dec 28, all of them waiting for snow with no opening day given, were treated as open. `waiting` in `data/seasons.json` holds the date of that notice, and the page says "Not open yet: no opening day given as of" that day, for ten days. Kaida Kogen Mia isn't running in 2026-27 (its closing day is set before the season).
+- **Checked hill by hill on Dec 27 and 28:** every resort in the US, Canada and Japan without a live lift feed and with no closed days on file, 543 in all, on its own site (`docs/resort-facts/2026-12-27-sweep-na` and `-sweep-jp`). 72 refused us and about 40 don't say enough; those still count as open daily.
+- **The pass planner** compared yen with dollars; it now names the cheapest pass in each currency.
+- **Open-Meteo's daily limit was reached on Dec 27** (about 17:30 UTC). The old 16-field requests cost 1.6 each and that day's deploys each cleared the saved forecasts (about 1,260 calls a time); release 1 fixed both, but went live after the calls were gone. Refused requests were also being counted, and the MET Norway backup made the log say "0 errors". Now a refusal stops the asking until the time Open-Meteo gives, costs nothing in the count, and sends one email. The live site recovered at midnight UTC.
+
+## 7. The paid plan (2026-12-27)
+
+Joe subscribed to Open-Meteo's Standard plan ($29 a month or $319 a year: 1 million calls a month, no limit by the day, commercial use allowed). `OPEN_METEO_KEY` is in the live site's environment settings; `OpenMeteoBudget` has both plans' numbers.
+- **Now:** forecasts outside the US every 2 hours and the outlook every 6, about 435,000 calls a month. Section 1's budget is history, and is what the site falls back to if the key stops working.
+- **The Alps fit:** about 870 more areas with forecasts every 3 hours and the outlook every 12 would be about 750,000 a month in all. With the outlook every 6 hours it's about 850,000 (28,000 a day, past the 26,000 where we slow down); forecasts every 2 hours would go over.
+- **It doesn't change:** how often the models themselves update (every 1 to 6 hours), or anything listed under "What still differs" above.

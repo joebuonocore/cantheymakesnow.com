@@ -28,11 +28,20 @@ Sources: [EDPB 3/2018](https://www.edpb.europa.eu/our-work-tools/our-documents/g
 
 | What | Where | How long |
 |---|---|---|
-| Alert address, resorts, units, area rounded to about a mile | Our database (DigitalOcean, New York); emails go through Brevo | Until unsubscribed, then 30 days (`Subscription::prunePending`, daily). Never confirmed: about a week |
-| Corrections: message, optional email, hashed IP address | Our database | Until someone asks; no automatic limit yet |
+| Alert address, resorts, passes, days, units, area rounded to about a mile, what was sent and when | Our database (DigitalOcean, New York); emails go through Brevo | Until unsubscribed, then 30 days (`Subscription::prunePending`, daily). Never confirmed: about a week |
+| Corrections: message, optional email, hashed IP address | Our database, and emailed to us through Brevo | Until someone asks; no automatic limit yet |
+| Opens and clicks on our emails | Brevo, which adds the tracking itself (seen in a sent email, 2026-12-27). By reports it can't be turned off per email or on a standard plan; "anonymous" tracking in the account's settings stops it naming the person. To check with Joe | Brevo's own limits |
+| Counts of lookups, sign-ups and corrections per IP address, to stop abuse (`Throttle`) | Our server's cache | A minute, an hour or a day |
 | Web server logs: IP address, page address, browser | Our server | 52 daily files (`/etc/logrotate.d/nginx`) |
 | Analytics | Google, property 463679309 | Events 2 months, users 14 months (read in Admin, 2026-12-27) |
 | Settings, saved places, passes, the analytics answer (`ctms.analytics`), the map answer (`ctms.map`) | The visitor's browser | Until cleared; the analytics answer counts for a year |
+
+## Kept out of logs and Analytics
+- Passes and the starting point are posted (`data/place.json`, `data/drive.json`, `passes/best.json`), so the pass card and saved lists keep them out of the request log. The trip planner, pass finder, pass planner and Compare are ordinary shareable addresses, so what's picked there is in the address, the log and Analytics' page address.
+- A looked-up place is rounded to two decimals before any weather service gets it, typed or shared.
+- Analytics gets a page address without the place, and the title "A place looked up", because the page's own title names it. After a lookup on the page it's switched off until the next page.
+- A browser that blocks storage can't remember an answer, so it isn't asked and gets no Analytics.
+- An answer given in another tab, or on a later page before going Back, applies at once (`pageshow` and `storage` in `initPrivacy()`).
 
 ## Where it lives
 - The rules, and starting and stopping Analytics: `ctmsPrivacy` in `themes/site/layouts/default.htm`.
@@ -40,7 +49,7 @@ Sources: [EDPB 3/2018](https://www.edpb.europa.eu/our-work-tools/our-documents/g
 - The emailed links (`/alerts/manage/…`) have no analytics, so no question either.
 
 ## Look again when
-- **The Alps go live:** GDPR very likely applies then. Check whether we need a representative in the EU, a German or French privacy page, and a record of consent.
+- **The Alps go live:** GDPR very likely applies then. A site outside the EU and UK usually has to name a representative there; Joe decided on 2026-12-27 to launch without one, knowing that. Never claim to have one. Look at this again if a regulator or visitor asks. Still to check: a German or French privacy page, and a record of consent.
 - We add ads, accounts, payments, or any new outside service.
 - Canada or Europe passes about 10% of visitors.
 - Google changes consent mode, or once a year (next: December 2027).

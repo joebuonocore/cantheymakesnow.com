@@ -8,10 +8,10 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 - Owner: ours (Albright Labs side project). Joe approves every change.
 - Tests don't hold product work (Joe, 2026-12-25): features and page changes ship when they're ready, even on pages under test. Log the overlap on the affected experiment rows, and log title or description changes as their own experiments.
 - Goal: readers who come back. Search and AI answers should bring people to resort forecasts, the guides and the tools; alert sign-ups are the only real conversion.
-- Page types: home; 441 resort pages (/resorts/{slug}, 251 US + 61 Canada + 82 pass resorts + 47 Japan from 2026-12-25); Japanese prefecture pages (/resorts/hokkaido and 10 more) and /resorts/japan; state and province hubs (/resorts/{state}); 7 region pages; /resorts index; season passes (/passes, /passes/{pass}); lost ski areas (/lost-ski-areas, state lists, 60 area pages); live rankings (/snow-forecast, /snowmaking-forecast, /early-season, /season); tools (/compare, /trip-planner, /will-it-snow, /embed widget, /alerts); guides (/snowmaking-guide, /snowmaking-science, /snowmaking-history, /how-it-works); /sitemap, /privacy.
+- Page types: home; 813 resort pages (/resorts/{slug}: 353 US, 130 Canada, 299 Japan, 9 Australia, 22 New Zealand); state, province, prefecture and region hubs (/resorts/{state}), with country and region pages above them (/resorts/japan, /resorts/tohoku, /resorts/western-canada and others); /resorts index; season passes (/passes, 20 pass pages, /passes/planner); lost ski areas (/lost-ski-areas, state lists, 87 area pages); live rankings (/snow-forecast, /snowmaking-forecast, /early-season, /season); tools (/compare, /trip-planner, /will-it-snow, /embed widget, /alerts); guides (/snowmaking-guide, /snowmaking-science, /snowmaking-history, /how-it-works); /sitemap, /privacy.
 - Seasons or peaks: November to March. Demand follows cold snaps: "can they make snow" searches fall in warm spells.
 - Local business: no.
-- Markets and languages: US and Canada (since 2026-12-16), English.
+- Markets and languages: US, Canada (since 2026-12-16), Japan, Australia and New Zealand (since 2026-12-26), in English.
 - YMYL topics: no.
 
 ## Setup that matters for SEO
@@ -45,12 +45,14 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | Event | When | Parameters | Key event |
 | --- | --- | --- | --- |
 | `lookup` | A forecast lookup | `lookup_type` (resort, location, place) | Yes (usage) |
-| `alert_signup` | An alert sign-up is accepted | `alert_type`: resort, area, weekend (weekend email only), area_weekend (both); `good_day`: 1 when good-day alerts were ticked | Yes (marked 2026-12-19) |
+| `alert_signup` | An alert sign-up is accepted | `alert_type`: resort, area, weekend (weekend email only), area_weekend (both), pass_news (sale alerts); `good_day`: 1 when good-day alerts were ticked | Yes (marked 2026-12-19) |
 | `location_saved` | A visitor sets where they travel from (pass card) | `method`: typed or device | No |
 | `pass_best_distance` | The pass card's distance changes | `radius` (miles, or hours with `unit` h; 0 for any), `unit` (mi or h) | No |
 | `pass_best_window` | The pass card's window changes | `window` (hours: 24, 48, 72, 168) | No |
 | `favorite_saved` | A resort or place is saved | `place_type` | Yes: star it in GA4 once it first shows under Recent events |
 | `pass_saved` | A season pass is added | `pass_id`, `pass_count` | Yes: star it in GA4 once it first shows under Recent events |
+| `pass_plan` | A plan is checked in the pass planner | see site.js | No |
+| `pass_best_more`, `resort_sort` | "View more" on the pass card; a sort order picked for saved resorts | see site.js | No |
 | `verdict_seen` | "Should I go?" half in view, once per resort page view | `rating` | No |
 | `webcam_click`, `official_site_click` | Outbound from the resort glance card | `link_domain` | No |
 | `compare_resorts`, `embed_copy`, `correction_suggested` | As named | | compare and embed yes (usage) |
