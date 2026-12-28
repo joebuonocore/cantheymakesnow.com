@@ -25741,39 +25741,19 @@
    "saleNote": null,
    "untracked": [
     "Alpe Devero",
-    "Bugnenets-Savagnières",
-    "Charmey",
-    "Crêt-du-Puy",
     "Faltschen",
-    "Glacier 3000",
     "Gurnigelbad",
     "Habkern",
     "Heimenschwand",
     "Hohe Winde",
     "Homberg",
-    "Jaun-Gastlosen Bergbahnen",
-    "L'Abbaye",
-    "La Berra",
     "La Dôle and Les Tuffes (Jura-sur-Léman)",
-    "La Robella",
-    "Le Brassus",
-    "Les Mosses",
-    "Les Paccots",
-    "Les Pléiades",
-    "Leysin",
     "Mayens de Conthey",
-    "Moléson",
     "Ottenleue",
-    "Rathvel",
     "Riffenmatt",
-    "Rochers-de-Naye",
     "Rossberg",
-    "Saint-Cergue",
-    "Sainte-Croix / Les Rasses",
-    "Schwarzsee",
     "Springenboden",
     "Valbirse",
-    "Villars/Gryon/Les Diablerets",
     "Wilerallmi"
    ],
    "resorts": [
@@ -26093,6 +26073,111 @@
      }
     },
     {
+     "slug": "charmey",
+     "name": "Charmey",
+     "state": "CH-FR",
+     "source": "https://www.magicpass.ch/en/ski-resorts/charmey-14",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "jaun",
+     "name": "Jaun",
+     "state": "CH-FR",
+     "source": "https://www.magicpass.ch/en/ski-resorts/jaun-19",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "la-berra",
+     "name": "La Berra",
+     "state": "CH-FR",
+     "source": "https://www.magicpass.ch/en/ski-resorts/la-berra-20",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "les-paccots",
+     "name": "Les Paccots",
+     "state": "CH-FR",
+     "source": "https://www.magicpass.ch/en/ski-resorts/les-paccots-25",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "moleson",
+     "name": "Moléson",
+     "state": "CH-FR",
+     "source": "https://www.magicpass.ch/en/ski-resorts/moleson-28",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "rathvel",
+     "name": "Rathvel",
+     "state": "CH-FR",
+     "source": "https://www.magicpass.ch/en/ski-resorts/rathvel-31",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "schwarzsee",
+     "name": "Schwarzsee",
+     "state": "CH-FR",
+     "source": "https://www.magicpass.ch/en/ski-resorts/schwarzsee-32",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
      "slug": "marbachegg",
      "name": "Marbachegg",
      "state": "CH-LU",
@@ -26112,6 +26197,51 @@
      "name": "Sörenberg",
      "state": "CH-LU",
      "source": "https://www.magicpass.ch/en/ski-resorts/sorenberg-4455",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "bugnenets-savagnieres",
+     "name": "Bugnenets-Savagnières",
+     "state": "CH-NE",
+     "source": "https://www.magicpass.ch/en/ski-resorts/bugnenets-savagnieres-12",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "cret-du-puy",
+     "name": "Crêt-du-Puy",
+     "state": "CH-NE",
+     "source": "https://www.magicpass.ch/en/ski-resorts/cret-du-puy-17",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "la-robella",
+     "name": "La Robella",
+     "state": "CH-NE",
+     "source": "https://www.magicpass.ch/en/ski-resorts/robella-val-de-travers-937",
      "access": {
       "magic-pass": {
        "days": "unlimited",
@@ -26202,6 +26332,171 @@
      "name": "Sattel-Hochstuckli",
      "state": "CH-SZ",
      "source": "https://www.magicpass.ch/en/ski-resorts/sattel-hochstuckli-5568",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "glacier-3000",
+     "name": "Glacier 3000",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/glacier-3000-85",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1, 2026 to April 30, 2027 only",
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "labbaye",
+     "name": "L'Abbaye (Vallée de Joux)",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/vallee-de-joux-87",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Listed as one destination, Vallée de Joux."
+      }
+     }
+    },
+    {
+     "slug": "le-brassus",
+     "name": "Le Brassus",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/vallee-de-joux-87",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Listed as one destination, Vallée de Joux."
+      }
+     }
+    },
+    {
+     "slug": "les-diablerets",
+     "name": "Les Diablerets",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/villars-gryon-37",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "les-mosses-la-lecherette",
+     "name": "Les Mosses - La Lécherette",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/les-mosses-la-lecherette-24",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "les-pleiades",
+     "name": "Les Pléiades",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/les-pleiades-89",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "leysin",
+     "name": "Leysin",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/leysin-26",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "rochers-de-naye",
+     "name": "Rochers-de-Naye",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/les-rochers--de--naye-90",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "saint-cergue",
+     "name": "Saint-Cergue",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/saint-cergue-3611",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "sainte-croix-les-rasses",
+     "name": "Sainte-Croix - Les Rasses",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/ste-croix-les-rasses-2772",
+     "access": {
+      "magic-pass": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "villars-gryon",
+     "name": "Villars-Gryon",
+     "state": "CH-VD",
+     "source": "https://www.magicpass.ch/en/ski-resorts/villars-gryon-37",
      "access": {
       "magic-pass": {
        "days": "unlimited",

@@ -3145,6 +3145,23 @@
    "note": "From 18:30 on the lit Verdets run, reached by the Montana - Arnouva gondola. Last tow 21:15, last gondola down 21:30.",
    "checked": "2026-12-28"
   },
+  "cret-du-puy": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.cretdupuy.com/",
+   "note": "19:00 to 22:00 on more than 1 km of lit runs, when there's snow.",
+   "checked": "2026-12-28"
+  },
   "crystal-mountain": {
    "schedule": [
     {
@@ -6364,6 +6381,21 @@
    "note": "Night slope E4, 17:00-21:00 every day in season. Its notice of Dec 28 says night skiing starts once the slope is safe, with no date; check it again. Its Dec 28 notice says nights start once safe, with no date.",
    "checked": "2026-12-28"
   },
+  "jaun": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://jaun-gastlosen.ch/aktivitaeten/nachtskifahren/",
+   "note": "19:30 to 21:30 on the lit Schattenhalb run. No first or last evening given; the night run was marked closed in the bulletin of Dec 28.",
+   "checked": "2026-12-28"
+  },
   "jiigatake": {
    "schedule": [
     {
@@ -7416,6 +7448,43 @@
    "note": "Crêt du Merle chairlift: Tuesday night skiing to 20:00, Saturdays kept running to 18:00.",
    "checked": "2026-12-28"
   },
+  "la-corbatiere": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://cret-meuron.ch/infos-pratiques/",
+   "note": "18:00 to 21:00 on the lit runs at Crêt-Meuron only, when there's snow.",
+   "checked": "2026-12-28"
+  },
+  "la-forclaz-vaud": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.teleskislaforclaz.ch/nocturne/",
+   "note": "18:30 to 21:30 on a lit run of 800 m (its hours page says 21:00 or 21:30), when there's snow. Other evenings on request for groups.",
+   "checked": "2026-12-28"
+  },
   "la-fouly": {
    "schedule": [
     {
@@ -8116,6 +8185,24 @@
    "season": null,
    "source": "https://www.regiondentsdumidi.ch/fr/5999966-ski-nocturne-aux-crosets-36805/",
    "note": "Four evenings at Les Crosets. Last chairlift 22:00, runs close at 22:30. The snowpark is open on Mar 6 only.",
+   "checked": "2026-12-28"
+  },
+  "les-diablerets": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-18"
+   },
+   "source": "https://www.tvgd.ch/ski-luge-nocturne-les-diablerets/",
+   "note": "18:30 to 21:00 on the lit Willy Favre run, by the Diablerets Express gondola, weather permitting. The page starts the series on Dec 31, but the company's timetable shows night skiing closed that evening (the gondola runs for New Year dinner guests only).",
    "checked": "2026-12-28"
   },
   "les-orres": {
@@ -12612,6 +12699,23 @@
    "note": "Weekends and holidays to 18:00, and every day Dec 27 to Jan 3 (schedule on its home page).",
    "checked": "2026-12-28"
   },
+  "saint-cergue": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.st-cergue.ch/activites/33511",
+   "note": "18:00 to 21:30 on three lit runs, when there's snow.",
+   "checked": "2026-12-28"
+  },
   "salmo-ski-hill": {
    "schedule": [
     {
@@ -13091,6 +13195,25 @@
    },
    "source": "https://www.schwabenbergarena.at/pisten-lifte.html",
    "note": "In January and February, from 18:30.",
+   "checked": "2026-12-28"
+  },
+  "schwarzsee": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://kaisereggbahnen-schwarzsee.ch/fr/angebot/nachtskifahren/",
+   "note": "18:00 to 20:30 on a lit run of 4 km. The dates are those of the season; the Magic Pass list has it to Mar 14.",
    "checked": "2026-12-28"
   },
   "schweitzer": {

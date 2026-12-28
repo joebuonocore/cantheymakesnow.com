@@ -15211,6 +15211,613 @@
    },
    "source": "https://bulletin.digisnow.app/vialattea/it",
    "note": "Cit Roc and Trebials chairlifts. The Fraiteve gondola (link to Sauze d'Oulx and Sansicario) stops at 15:45, the Pattemouche cable car at 16:15, the other chairlifts between 16:00 and 16:30. From the live lift list on Dec 28: hours can change later in the winter."
+  },
+  {
+   "slug": "villars-gryon",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.tvgd.ch/horaires/",
+   "note": "The company's day-by-day timetable, checked for dates in December to April. Last ride up and down 15 minutes before closing; the lift linking Villars and Les Diablerets takes its last skiers up at 16:15. The Villars - Bretaye train has its own timetable."
+  },
+  {
+   "slug": "les-diablerets",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.tvgd.ch/horaires/",
+   "note": "The company's day-by-day timetable, checked for dates in December to April. Last ride up and down 15 minutes before closing; the lift linking Villars and Les Diablerets takes its last skiers up at 16:15."
+  },
+  {
+   "slug": "glacier-3000",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-07",
+    "to": "2027-04-30"
+   },
+   "source": "https://www.glacier3000.ch/fr/acces-et-horaires/",
+   "note": "Cable cars from the Col du Pillon, every 20 minutes, last ride up 16:00. The ski lifts run 09:15 to 16:00."
+  },
+  {
+   "slug": "les-mosses-la-lecherette",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://infosnow.ch/portal/?lang=de&saison=1&p=97",
+   "note": "From the lift crew's bulletin of Dec 28, for both Les Mosses and La Lécherette. The lift company's site says 08:30 to 16:15."
+  },
+  {
+   "slug": "leysin",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.tlml.ch/ouvertures-acces-parking/",
+   "note": "Last ride up 15:30. The shared snow bulletin says until 16:15."
+  },
+  {
+   "slug": "moleson",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:40"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-02-21"
+   },
+   "source": "https://www.moleson.ch/horaires/",
+   "note": "Funicular from the village and chairlift, last ride. The cable car to the top runs 09:10 to 16:30. On some evenings the funicular runs later, for dinner, not skiing."
+  },
+  {
+   "slug": "bugnenets-savagnieres",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://snow.myswitzerland.com/snow_reports/bugnenets-savagnieres-197/",
+   "note": "From the Swiss Tourism snow report. Its own site: Petit-Marmet open every day from 09:00."
+  },
+  {
+   "slug": "les-paccots",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-10",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://infosnow.ch/portal/?lang=de&saison=1&p=313",
+   "note": "From its own bulletin of Dec 28. From 08:30 at weekends, and every morning in the Fribourg and Vaud school holidays when there's enough snow (dates from the official school calendars)."
+  },
+  {
+   "slug": "sainte-croix-les-rasses",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.ski-vaud.ch/web/ski/les-pistes",
+   "note": "When there's enough snow. The shared snow bulletin says until 16:00."
+  },
+  {
+   "slug": "les-pleiades",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.lespleiades.ch/hiver_index.html",
+   "note": "When there's enough snow."
+  },
+  {
+   "slug": "la-berra",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.laberra.ch/fr/horaires-tarifs",
+   "note": "Every day, depending on which lifts are open."
+  },
+  {
+   "slug": "schwarzsee",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://kaisereggbahnen-schwarzsee.ch/fr/pistenberichte/"
+  },
+  {
+   "slug": "saint-cergue",
+   "weekday": {
+    "open": "13:00",
+    "close": "16:45"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "16:45"
+   },
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-14"
+   },
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2027-01-10",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:45"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:45"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.st-cergue.ch/activites/33511",
+   "note": "When there's natural snow: Wednesday afternoons, Saturdays and Sundays; daily in the Christmas holidays and the February holidays of Vaud and Geneva (dates from the official school calendars)."
+  },
+  {
+   "slug": "rochers-de-naye",
+   "weekday": {
+    "open": "09:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-29"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-24",
+     "2027-01-10"
+    ],
+    [
+     "2027-02-06",
+     "2027-02-14"
+    ],
+    [
+     "2027-03-26",
+     "2027-03-29"
+    ]
+   ],
+   "source": "https://infosnow.ch/portal/?lang=de&saison=1&p=145",
+   "note": "Hours from the shared snow bulletin; the railway's site gives none. Wednesday to Sunday, daily in the Vaud school holidays (Magic Pass list; dates from the canton). On Mondays and Tuesdays the train stops at Haut-de-Caux."
+  },
+  {
+   "slug": "jaun",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-14"
+   },
+   "source": "https://jaun-gastlosen.ch/oeffnungszeiten/"
+  },
+  {
+   "slug": "charmey",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.charmey.ch/infos-pratiques/",
+   "note": "Gondola. From Dec 26 it runs to 22:30 on Saturdays, for night sledging and dinner, not skiing."
+  },
+  {
+   "slug": "la-robella",
+   "weekday": {
+    "open": "11:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-01",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.robella.ch/horaires/",
+   "note": "When there's enough snow: Wednesday to Friday from 11:30, weekends from 09:00; daily Dec 19 to Jan 3 and Mar 1 to 7."
+  },
+  {
+   "slug": "labbaye",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.myvalleedejoux.ch/app/uploads/2026/10/Plan-des-pistes-et-tarifs-2026-2027.pdf",
+   "note": "Depending on the weather and snow, from the valley's 2026/27 price sheet. It doesn't say which days."
+  },
+  {
+   "slug": "le-brassus",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.myvalleedejoux.ch/app/uploads/2026/10/Plan-des-pistes-et-tarifs-2026-2027.pdf",
+   "note": "Depending on the weather and snow, from the valley's 2026/27 price sheet. It doesn't say which days."
+  },
+  {
+   "slug": "dent-de-vaulion",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.myvalleedejoux.ch/app/uploads/2026/10/Plan-des-pistes-et-tarifs-2026-2027.pdf",
+   "note": "Depending on the weather and snow, from the 2026/27 price sheet shared with the Vallée de Joux. It doesn't say which days."
+  },
+  {
+   "slug": "la-corbatiere",
+   "weekday": {
+    "open": "13:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "days": [
+    "wed",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-27",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.teleskilacorbatiere.ch/index.php/reservations",
+   "note": "When there's snow: Wednesday and Friday afternoons, weekends, holidays; daily in the Neuchâtel school holidays (dates from the official school calendars)."
+  },
+  {
+   "slug": "mont-gibloux",
+   "weekday": {
+    "open": "13:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.mont-gibloux.ch/tarifs-horaires",
+   "note": "When there's snow: Wednesday afternoons and weekends; daily in the Fribourg school holidays (dates from the official school calendars)."
+  },
+  {
+   "slug": "les-genevez",
+   "weekday": {
+    "open": "13:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-19",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ]
+    }
+   ],
+   "source": "https://www.telegenevez.ch/",
+   "note": "When there's snow: Wednesday afternoons and weekends; daily Feb 15 to 19."
+  },
+  {
+   "slug": "cret-du-puy",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.cretdupuy.com/",
+   "note": "Every day when there's enough snow."
+  },
+  {
+   "slug": "la-forclaz-vaud",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-28"
+   },
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-24",
+     "2027-01-10"
+    ],
+    [
+     "2027-02-06",
+     "2027-02-14"
+    ]
+   ],
+   "source": "https://www.teleskislaforclaz.ch/horaires-tarifs/",
+   "note": "Closed for lunch 12:00 to 13:00. Weekends and the Vaud school holidays (Dec 24 to Jan 10, Feb 6 to 14)."
   }
  ],
  "night": [
@@ -20099,6 +20706,136 @@
    "season": null,
    "source": "https://www.vialattea.it/sci-notturna/",
    "note": "Kandahar run, Cit Roc chairlift, 18:30 to 21:00."
+  },
+  {
+   "slug": "les-diablerets",
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-18"
+   },
+   "source": "https://www.tvgd.ch/ski-luge-nocturne-les-diablerets/",
+   "note": "18:30 to 21:00 on the lit Willy Favre run, by the Diablerets Express gondola, weather permitting. The page starts the series on Dec 31, but the company's timetable shows night skiing closed that evening (the gondola runs for New Year dinner guests only)."
+  },
+  {
+   "slug": "schwarzsee",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://kaisereggbahnen-schwarzsee.ch/fr/angebot/nachtskifahren/",
+   "note": "18:00 to 20:30 on a lit run of 4 km. The dates are those of the season; the Magic Pass list has it to Mar 14."
+  },
+  {
+   "slug": "saint-cergue",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": null,
+   "source": "https://www.st-cergue.ch/activites/33511",
+   "note": "18:00 to 21:30 on three lit runs, when there's snow."
+  },
+  {
+   "slug": "jaun",
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": null,
+   "source": "https://jaun-gastlosen.ch/aktivitaeten/nachtskifahren/",
+   "note": "19:30 to 21:30 on the lit Schattenhalb run. No first or last evening given; the night run was marked closed in the bulletin of Dec 28."
+  },
+  {
+   "slug": "la-corbatiere",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": null,
+   "source": "https://cret-meuron.ch/infos-pratiques/",
+   "note": "18:00 to 21:00 on the lit runs at Crêt-Meuron only, when there's snow."
+  },
+  {
+   "slug": "cret-du-puy",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": null,
+   "source": "https://www.cretdupuy.com/",
+   "note": "19:00 to 22:00 on more than 1 km of lit runs, when there's snow."
+  },
+  {
+   "slug": "la-forclaz-vaud",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "fri",
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [],
+   "except": [],
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.teleskislaforclaz.ch/nocturne/",
+   "note": "18:30 to 21:30 on a lit run of 800 m (its hours page says 21:00 or 21:30), when there's snow. Other evenings on request for groups."
   }
  ],
  "noNight": [
@@ -25908,6 +26645,212 @@
    "waiting": "2026-12-28",
    "source": "https://stgree.net/",
    "note": "\"Season 2026-2027 being defined\": waiting for snow. Undated notice, read on Dec 28."
+  },
+  {
+   "slug": "villars-gryon",
+   "opens": "2026-12-04",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.tvgd.ch/faq/",
+   "note": "Part of the area from Dec 4 and from Mar 22; everything planned from Dec 19 to Mar 21, depending on snow."
+  },
+  {
+   "slug": "les-diablerets",
+   "opens": "2026-12-04",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.tvgd.ch/faq/",
+   "note": "Part of the area from Dec 4 and from Mar 22; everything planned from Dec 19 to Mar 21, depending on snow."
+  },
+  {
+   "slug": "glacier-3000",
+   "opens": "2026-11-07",
+   "closes": "2027-04-30",
+   "waiting": null,
+   "source": "https://www.glacier3000.ch/fr/acces-et-horaires/"
+  },
+  {
+   "slug": "les-mosses-la-lecherette",
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://infosnow.ch/portal/?lang=de&saison=1&p=97",
+   "note": "Opening day from the crew's bulletin and the Magic Pass list. The lift company's site still shows the planned Dec 11, with the same closing day; a few lifts also ran on Dec 5 and 6, says a search result quoting the bulletin."
+  },
+  {
+   "slug": "leysin",
+   "opens": "2026-12-11",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.tlml.ch/ouvertures-acces-parking/",
+   "note": "The lift company's dates. The Magic Pass list says Dec 12, the shared snow bulletin Nov 28, with the same closing day."
+  },
+  {
+   "slug": "moleson",
+   "opens": "2026-12-19",
+   "closes": "2027-02-21",
+   "waiting": null,
+   "source": "https://www.moleson.ch/horaires/",
+   "note": "A short season: the timetables of all its lifts end on Feb 21, as does the Magic Pass list."
+  },
+  {
+   "slug": "bugnenets-savagnieres",
+   "opens": "2026-12-25",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.chasseral-snow.ch/2026/12/24/le-petit-marmet-ouvre-le-25-decembre-des-9h00/",
+   "note": "The Petit-Marmet tow opened that day; the rest waits for snow. No closing day published."
+  },
+  {
+   "slug": "les-paccots",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://infosnow.ch/portal/?lang=de&saison=1&p=313",
+   "note": "All lifts closed in its bulletin of Dec 28. That bulletin gives the season as Dec 1 to Mar 31, which looks like a frame, not real days: last winter ended on Mar 9."
+  },
+  {
+   "slug": "sainte-croix-les-rasses",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": "2026-12-28",
+   "source": "https://www.ski-vaud.ch/web/",
+   "note": "No snow yet, read Dec 28. The closing day is from the Magic Pass list and the snow bulletin, which had planned Dec 12."
+  },
+  {
+   "slug": "les-pleiades",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.lespleiades.ch/hiver_index.html",
+   "note": "Planned for Dec 19; all lifts closed in the snow bulletin of Dec 28. The Magic Pass list closes it on Mar 14."
+  },
+  {
+   "slug": "la-berra",
+   "opens": null,
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.magicpass.ch/fr/stations/opening",
+   "note": "From the Magic Pass list, which planned Nov 28 for the opening; it's open (its own site, Dec 28), but the real opening day wasn't found (a snow report of Dec 2, seen in a search result, had no lift running). The snow bulletin says until Mar 31."
+  },
+  {
+   "slug": "schwarzsee",
+   "opens": "2026-12-19",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://kaisereggbahnen-schwarzsee.ch/fr/",
+   "note": "Opening day from its home page; its timetable still shows the first plan, Dec 12."
+  },
+  {
+   "slug": "saint-cergue",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": "2026-12-28",
+   "source": "https://www.magicpass.ch/fr/stations/opening",
+   "note": "Planned for Dec 12, depending on snow; still closed in the Magic Pass list on Dec 28."
+  },
+  {
+   "slug": "rochers-de-naye",
+   "opens": "2026-12-12",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.mob.ch/en/stories/skiing-in-rochers-de-naye",
+   "note": "Depending on snow."
+  },
+  {
+   "slug": "jaun",
+   "opens": "2026-12-18",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://jaun-gastlosen.ch/oeffnungszeiten/",
+   "note": "Partly open."
+  },
+  {
+   "slug": "charmey",
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.charmey.ch/infos-pratiques/"
+  },
+  {
+   "slug": "la-robella",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.robella.ch/horaires/",
+   "note": "Planned from Dec 19; not enough snow yet, read Dec 28. The closing day is the last day of its timetable (\"late December to early March, depending on snow\")."
+  },
+  {
+   "slug": "labbaye",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.myvalleedejoux.ch/teleskis-de-labbaye/",
+   "note": "All lifts closed in the valley's own report of Dec 28. No planned days published."
+  },
+  {
+   "slug": "le-brassus",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.myvalleedejoux.ch/teleskis-du-brassus/",
+   "note": "All lifts closed in the valley's own report of Dec 28. No planned days published."
+  },
+  {
+   "slug": "dent-de-vaulion",
+   "opens": null,
+   "closes": "2027-03-15",
+   "waiting": "2026-12-28",
+   "source": "https://snow.myswitzerland.com/snow_reports/dent-de-vaulion-184/",
+   "note": "The Swiss Tourism report gives Dec 19 to Mar 15. Nothing shows it has opened, read Dec 28."
+  },
+  {
+   "slug": "rathvel",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": "2026-12-28",
+   "source": "https://www.magicpass.ch/fr/stations/opening",
+   "note": "Planned for Dec 5, depending on snow; still closed on Dec 28."
+  },
+  {
+   "slug": "la-corbatiere",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.teleskilacorbatiere.ch/",
+   "note": "All lifts closed on its home page, read Dec 28. No planned days."
+  },
+  {
+   "slug": "mont-gibloux",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.mont-gibloux.ch/",
+   "note": "\"We'll announce the opening as soon as there's enough snow\", read Dec 28."
+  },
+  {
+   "slug": "les-genevez",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.telegenevez.ch/",
+   "note": "0 cm of snow on its home page (updated Nov 27), read Dec 28. No planned days."
+  },
+  {
+   "slug": "cret-du-puy",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.cretdupuy.com/",
+   "note": "0 of 3 lifts open on its home page (updated Dec 21), read Dec 28; the Magic Pass list has it closed too. No planned days."
+  },
+  {
+   "slug": "la-forclaz-vaud",
+   "opens": "2026-12-24",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "source": "https://www.teleskislaforclaz.ch/horaires-tarifs/",
+   "note": "Planned days, depending on snow. Nothing found that confirms it opened."
   }
  ],
  "unknown": [
@@ -27946,6 +28889,82 @@
   {
    "slug": "viola-st-gree",
    "reason": "opening day, hours, night skiing: not published yet"
+  },
+  {
+   "slug": "villars-gryon",
+   "reason": "night skiing: nothing found but night ski touring; the lit run is at Les Diablerets"
+  },
+  {
+   "slug": "glacier-3000",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "les-mosses-la-lecherette",
+   "reason": "night skiing: nothing found for this winter"
+  },
+  {
+   "slug": "leysin",
+   "reason": "night skiing: nothing found for this winter"
+  },
+  {
+   "slug": "moleson",
+   "reason": "night skiing: nothing found but guided night walks and dinners"
+  },
+  {
+   "slug": "bugnenets-savagnieres",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "les-paccots",
+   "reason": "night skiing: no evenings found for this winter; an undated page speaks of a lit run at Lac des Joncs on request"
+  },
+  {
+   "slug": "sainte-croix-les-rasses",
+   "reason": "night skiing: yes, says its own site (\"possible on the lit run at Sainte-Croix\", a ski club lift), but no evenings or times found"
+  },
+  {
+   "slug": "les-pleiades",
+   "reason": "night skiing: nothing found; the 1 km of lit runs in the Swiss Tourism report seems to be the lit cross-country track"
+  },
+  {
+   "slug": "la-berra",
+   "reason": "night skiing: nothing found but ski touring evenings"
+  },
+  {
+   "slug": "rochers-de-naye",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "charmey",
+   "reason": "night skiing: only night sledging is listed"
+  },
+  {
+   "slug": "la-robella",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "labbaye",
+   "reason": "night skiing: nothing found; the valley's lit run is at L'Orient"
+  },
+  {
+   "slug": "le-brassus",
+   "reason": "night skiing: nothing found; the valley's lit run is at L'Orient"
+  },
+  {
+   "slug": "dent-de-vaulion",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "rathvel",
+   "reason": "hours and night skiing: its own page is still that of winter 2024-25 (09:00 to 16:45, Fridays 18:00 to 21:00); nothing found for this winter"
+  },
+  {
+   "slug": "mont-gibloux",
+   "reason": "night skiing: nothing found"
+  },
+  {
+   "slug": "les-genevez",
+   "reason": "night skiing: nothing found"
   }
  ]
 }

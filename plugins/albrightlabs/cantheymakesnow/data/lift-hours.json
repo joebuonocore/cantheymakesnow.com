@@ -4433,6 +4433,17 @@
     }
    ]
   },
+  "bugnenets-savagnieres": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://snow.myswitzerland.com/snow_reports/bugnenets-savagnieres-197/",
+   "note": "From the Swiss Tourism snow report. Its own site: Petit-Marmet open every day from 09:00.",
+   "checked": "2026-12-28"
+  },
   "bumbach": {
    "weekday": {
     "open": "09:30",
@@ -5582,6 +5593,20 @@
    "source": "https://charmant-hiuchi.jp/gelande/",
    "note": "No. 2 pair runs to 16:15. No. 3 pair does not run in winter.",
    "checked": "2026-12-27"
+  },
+  "charmey": {
+   "weekday": {
+    "open": "08:45",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.charmey.ch/infos-pratiques/",
+   "note": "Gondola. From Dec 26 it runs to 22:30 on Saturdays, for night sledging and dinner, not skiing.",
+   "checked": "2026-12-28"
   },
   "chaserrugg": {
    "weekday": {
@@ -6873,6 +6898,17 @@
    "source": "https://www.skicb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
    "note": "Open daily from Nov 25; page doesn't say lifts specifically"
   },
+  "cret-du-puy": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.cretdupuy.com/",
+   "note": "Every day when there's enough snow.",
+   "checked": "2026-12-28"
+  },
   "crevoux": {
    "weekday": {
     "open": "09:00",
@@ -7333,6 +7369,17 @@
      "weekend": null
     }
    ]
+  },
+  "dent-de-vaulion": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.myvalleedejoux.ch/app/uploads/2026/10/Plan-des-pistes-et-tarifs-2026-2027.pdf",
+   "note": "Depending on the weather and snow, from the 2026/27 price sheet shared with the Vallée de Joux. It doesn't say which days.",
+   "checked": "2026-12-28"
   },
   "detroit-mountain": {
    "weekday": {
@@ -9604,6 +9651,20 @@
     "sat",
     "sun"
    ]
+  },
+  "glacier-3000": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-07",
+    "to": "2027-04-30"
+   },
+   "source": "https://www.glacier3000.ch/fr/acces-et-horaires/",
+   "note": "Cable cars from the Col du Pillon, every 20 minutes, last ride up 16:00. The ski lifts run 09:15 to 16:00.",
+   "checked": "2026-12-28"
   },
   "glen-eden": {
    "weekday": {
@@ -14097,6 +14158,20 @@
     }
    ]
   },
+  "jaun": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-14"
+   },
+   "source": "https://jaun-gastlosen.ch/oeffnungszeiten/",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "jaunpass": {
    "weekday": {
     "open": "09:00",
@@ -16333,6 +16408,17 @@
    "note": "The resort's own site refused us.",
    "checked": "2026-12-28"
   },
+  "la-berra": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.laberra.ch/fr/horaires-tarifs",
+   "note": "Every day, depending on which lifts are open.",
+   "checked": "2026-12-28"
+  },
   "la-bresse-hohneck": {
    "weekday": {
     "open": "09:00",
@@ -16496,6 +16582,64 @@
     }
    ]
   },
+  "la-corbatiere": {
+   "weekday": {
+    "open": "13:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://www.teleskilacorbatiere.ch/index.php/reservations",
+   "note": "When there's snow: Wednesday and Friday afternoons, weekends, holidays; daily in the Neuchâtel school holidays (dates from the official school calendars).",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-27",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "la-croix-de-bauzon": {
    "weekday": {
     "open": "09:30",
@@ -16547,6 +16691,34 @@
    "source": "https://www.evolene-region.ch/fr/espace-dent-blanche-secteur-la-forclaz-fp42184",
    "note": "Open only when snow and weather are good.",
    "checked": "2026-12-28"
+  },
+  "la-forclaz-vaud": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-28"
+   },
+   "source": "https://www.teleskislaforclaz.ch/horaires-tarifs/",
+   "note": "Closed for lunch 12:00 to 13:00. Weekends and the Vaud school holidays (Dec 24 to Jan 10, Feb 6 to 14).",
+   "checked": "2026-12-28",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-24",
+     "2027-01-10"
+    ],
+    [
+     "2027-02-06",
+     "2027-02-14"
+    ]
+   ]
   },
   "la-fouly": {
    "weekday": {
@@ -16723,6 +16895,68 @@
    "note": "From the Haute-Savoie tourism site.",
    "checked": "2026-12-28"
   },
+  "la-robella": {
+   "weekday": {
+    "open": "11:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.robella.ch/horaires/",
+   "note": "When there's enough snow: Wednesday to Friday from 11:30, weekends from 09:00; daily Dec 19 to Jan 3 and Mar 1 to 7.",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-03-01",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "la-rosiere": {
    "weekday": {
     "open": "09:00",
@@ -16777,6 +17011,17 @@
    },
    "source": "https://www.laax.com/de/opening-hours",
    "note": "Laax - Curnius gondola and FlemX from Flims. The Crap Sogn Gion cable car stops at 16:15. Fewer lifts from Mar 30.",
+   "checked": "2026-12-28"
+  },
+  "labbaye": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.myvalleedejoux.ch/app/uploads/2026/10/Plan-des-pistes-et-tarifs-2026-2027.pdf",
+   "note": "Depending on the weather and snow, from the valley's 2026/27 price sheet. It doesn't say which days.",
    "checked": "2026-12-28"
   },
   "lachtal": {
@@ -17087,6 +17332,17 @@
      "weekend": null
     }
    ]
+  },
+  "le-brassus": {
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.myvalleedejoux.ch/app/uploads/2026/10/Plan-des-pistes-et-tarifs-2026-2027.pdf",
+   "note": "Depending on the weather and snow, from the valley's 2026/27 price sheet. It doesn't say which days.",
+   "checked": "2026-12-28"
   },
   "le-champ-du-feu": {
    "weekday": {
@@ -18157,6 +18413,20 @@
     }
    ]
   },
+  "les-diablerets": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.tvgd.ch/horaires/",
+   "note": "The company's day-by-day timetable, checked for dates in December to April. Last ride up and down 15 minutes before closing; the lift linking Villars and Les Diablerets takes its last skiers up at 16:15.",
+   "checked": "2026-12-28"
+  },
   "les-egaux": {
    "weekday": {
     "open": "09:30",
@@ -18200,6 +18470,43 @@
    "source": "https://station-lesfourgs.fr/la-station/",
    "note": "Every day in season; may open only in part outside the school holidays.",
    "checked": "2026-12-28"
+  },
+  "les-genevez": {
+   "weekday": {
+    "open": "13:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://www.telegenevez.ch/",
+   "note": "When there's snow: Wednesday afternoons and weekends; daily Feb 15 to 19.",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "from": "2027-02-15",
+     "to": "2027-02-19",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
   },
   "les-gets": {
    "weekday": {
@@ -18392,6 +18699,20 @@
    "note": "Lifts open in stages from 09:00 and close from 16:30.",
    "checked": "2026-12-28"
   },
+  "les-mosses-la-lecherette": {
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://infosnow.ch/portal/?lang=de&saison=1&p=97",
+   "note": "From the lift crew's bulletin of Dec 28, for both Les Mosses and La Lécherette. The lift company's site says 08:30 to 16:15.",
+   "checked": "2026-12-28"
+  },
   "les-moussieres": {
    "weekday": {
     "open": "10:00",
@@ -18463,6 +18784,58 @@
    "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Prélongis, Prébois and Pramouton lifts; the top lifts stop between 16:10 and 16:15.",
    "checked": "2026-12-28"
   },
+  "les-paccots": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://infosnow.ch/portal/?lang=de&saison=1&p=313",
+   "note": "From its own bulletin of Dec 28. From 08:30 at weekends, and every morning in the Fribourg and Vaud school holidays when there's enough snow (dates from the official school calendars).",
+   "checked": "2026-12-28",
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-19",
+     "to": "2027-01-10",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-06",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "les-planards": {
    "weekday": {
     "open": "09:00",
@@ -18496,6 +18869,20 @@
      "weekend": null
     }
    ]
+  },
+  "les-pleiades": {
+   "weekday": {
+    "open": "09:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.lespleiades.ch/hiver_index.html",
+   "note": "When there's enough snow.",
+   "checked": "2026-12-28"
   },
   "les-pres-dorvin": {
    "weekday": {
@@ -18595,6 +18982,20 @@
    },
    "source": "https://infosnow.ch/portal/?lang=de&saison=1&p=135",
    "note": "Cable car from Leukerbad to Torrent. The gondola from Flaschen (Albinen) runs 09:00 to 16:15 from Dec 18. From the lift companies' shared snow bulletin (Infosnow), Dec 28.",
+   "checked": "2026-12-28"
+  },
+  "leysin": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.tlml.ch/ouvertures-acces-parking/",
+   "note": "Last ride up 15:30. The shared snow bulletin says until 16:15.",
    "checked": "2026-12-28"
   },
   "liberty-mountain-resort": {
@@ -21673,6 +22074,20 @@
     }
    }
   },
+  "moleson": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:40"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-02-21"
+   },
+   "source": "https://www.moleson.ch/horaires/",
+   "note": "Funicular from the village and chairlift, last ride. The cable car to the top runs 09:10 to 16:30. On some evenings the funicular runs later, for dinner, not skiing.",
+   "checked": "2026-12-28"
+  },
   "molines-saint-veran": {
    "weekday": {
     "open": "09:30",
@@ -22238,6 +22653,63 @@
      "weekday": {
       "open": "08:30",
       "close": "15:45"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "mont-gibloux": {
+   "weekday": {
+    "open": "13:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": null,
+   "source": "https://www.mont-gibloux.ch/tarifs-horaires",
+   "note": "When there's snow: Wednesday afternoons and weekends; daily in the Fribourg school holidays (dates from the official school calendars).",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-06",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
      },
      "weekend": null
     }
@@ -29518,6 +29990,41 @@
     }
    ]
   },
+  "rochers-de-naye": {
+   "weekday": {
+    "open": "09:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-29"
+   },
+   "source": "https://infosnow.ch/portal/?lang=de&saison=1&p=145",
+   "note": "Hours from the shared snow bulletin; the railway's site gives none. Wednesday to Sunday, daily in the Vaud school holidays (Magic Pass list; dates from the canton). On Mondays and Tuesdays the train stops at Haut-de-Caux.",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-24",
+     "2027-01-10"
+    ],
+    [
+     "2027-02-06",
+     "2027-02-14"
+    ],
+    [
+     "2027-03-26",
+     "2027-03-29"
+    ]
+   ]
+  },
   "rofan": {
    "weekday": {
     "open": "09:00",
@@ -30156,6 +30663,66 @@
     }
    ]
   },
+  "saint-cergue": {
+   "weekday": {
+    "open": "13:00",
+    "close": "16:45"
+   },
+   "weekend": {
+    "open": "09:30",
+    "close": "16:45"
+   },
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.st-cergue.ch/activites/33511",
+   "note": "When there's natural snow: Wednesday afternoons, Saturdays and Sundays; daily in the Christmas holidays and the February holidays of Vaud and Geneva (dates from the official school calendars).",
+   "checked": "2026-12-28",
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "periods": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2026-12-24",
+     "to": "2027-01-10",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:45"
+     },
+     "weekend": null
+    },
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "from": "2027-02-06",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "09:30",
+      "close": "16:45"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "saint-colomban-des-villards": {
    "weekday": {
     "open": "09:00",
@@ -30341,6 +30908,20 @@
    },
    "source": "https://www.saintsorlindarves.com/sites/default/files/2026-11/Horaires%20RM%202026-2027.pdf",
    "note": "Plan du Moulin Express chairlift. The Lauze chairlift runs to 16:45, and to 17:00 from Feb 6.",
+   "checked": "2026-12-28"
+  },
+  "sainte-croix-les-rasses": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-14"
+   },
+   "source": "https://www.ski-vaud.ch/web/ski/les-pistes",
+   "note": "When there's enough snow. The shared snow bulletin says until 16:00.",
    "checked": "2026-12-28"
   },
   "sainte-foy-tarentaise": {
@@ -31560,6 +32141,20 @@
    },
    "source": "https://www.ski-schwanden-sigriswil.ch/",
    "note": "All lifts, when there's snow. Season days from the Magic Pass list.",
+   "checked": "2026-12-28"
+  },
+  "schwarzsee": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-14"
+   },
+   "source": "https://kaisereggbahnen-schwarzsee.ch/fr/pistenberichte/",
+   "note": null,
    "checked": "2026-12-28"
   },
   "schweitzer": {
@@ -39369,6 +39964,20 @@
    },
    "source": "https://live.aten-altitude.com/alpehuez/",
    "note": "Villarais chairlift. From the lift company's live page on Dec 28. No timetable for the rest of the season was found, so the times may change after Jan 3.",
+   "checked": "2026-12-28"
+  },
+  "villars-gryon": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:45"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.tvgd.ch/horaires/",
+   "note": "The company's day-by-day timetable, checked for dates in December to April. Last ride up and down 15 minutes before closing; the lift linking Villars and Les Diablerets takes its last skiers up at 16:15. The Villars - Bretaye train has its own timetable.",
    "checked": "2026-12-28"
   },
   "visperterminen": {
