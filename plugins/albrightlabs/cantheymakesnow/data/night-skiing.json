@@ -1,6 +1,28 @@
 {
  "checked": "2026-12-28",
  "resorts": {
+  "3-zinnen-dolomites": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-29",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.dreizinnen.com/en/skiing/info-service/night-skiing",
+   "note": "Haunold (Baranci) in Innichen, from 19:00; day passes aren't valid. South Tyrol's events calendar lists no night on Jan 1.",
+   "checked": "2026-12-28"
+  },
   "afton-alps": {
    "schedule": [
     {
@@ -81,6 +103,24 @@
    },
    "source": "https://www.aletscharena.ch/planen-buchen/winter/skifahren",
    "note": "17:30 to 21:00 on the Blausee chairlift (Bettmeralp) and the Golmenegg tow (Riederalp). Its own page lists the next Tuesdays from Dec 29; goms.ch gives every Tuesday until Apr 3.",
+   "checked": "2026-12-28"
+  },
+  "alta-badia": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-06",
+    "to": "2027-03-31"
+   },
+   "source": "https://www.altabadia.org/de/events/veranstaltungen-alta-badia/detail/event/wolfsnacht-skifahren-bei-nacht",
+   "note": "Doninz run in La Villa, from 20:00, with a multi-day pass.",
    "checked": "2026-12-28"
   },
   "alyeska-resort": {
@@ -3668,6 +3708,41 @@
    "source": "https://www.grousemountain.com/hours",
    "note": "Lifts daily to 10 PM, night lift tickets after 3 PM; closes 5 PM Dec 24-25"
   },
+  "gsieser-tal": {
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/night-time-skiing",
+   "note": "Guggenberg lift in Taisten, Fridays from 19:30; first night from South Tyrol's events calendar, which goes on to Mar 26 though the lift's season ends Mar 14. Also the Berglift in St. Magdalena on Dec 29 and Jan 4, 18:30 to 22:30 (suedtirolerland.it).",
+   "checked": "2026-12-28"
+  },
   "gunstock-mountain-resort": {
    "schedule": [
     {
@@ -5570,6 +5645,40 @@
    "source": "https://www.sp-koide.org/ski/lift_info",
    "note": "Lifts 1 and 2, 17:00-19:45. The guide page says night business to 20:00.",
    "checked": "2026-12-27"
+  },
+  "kronplatz": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "22:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-19",
+     "to": "2027-01-19",
+     "days": [
+      "tue"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": null,
+   "source": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/night-time-skiing",
+   "note": "Korer in Riscone, Tuesdays and Saturdays 19:00 to 21:30; Cianross in San Vigilio, Tuesdays and Thursdays 20:00 to 22:00, but not on Dec 31 and Jan 19. Its page gives no last night.",
+   "checked": "2026-12-28"
   },
   "kuhtai": {
    "schedule": [
@@ -8853,6 +8962,22 @@
    "season": null,
    "source": "https://www.obergatlinburg.com/operating-hours",
    "note": "Night tickets cover the last four hours, sold at the slopes only.",
+   "checked": "2026-12-28"
+  },
+  "obereggen": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://obereggen.com/en/ropeways/winter/illuminated_slopes",
+   "note": "Obereggen run and night park, from 19:00. Included in multi-day passes. Its page gives no last night.",
    "checked": "2026-12-28"
   },
   "obergurgl-hochgurgl": {
@@ -14049,6 +14174,18 @@
   },
   "vicheres-liddes": {
    "source": "https://www.saint-bernard.ch/fr/remontees-mecaniques/tarifs-et-horaires/tarifs-et-horaires-hiver-2026-27-48/",
+   "checked": "2026-12-28"
+  },
+  "plose": {
+   "source": "https://www.plose.org/en",
+   "checked": "2026-12-28"
+  },
+  "reinswald": {
+   "source": "https://www.reinswald.com/skifahren",
+   "checked": "2026-12-28"
+  },
+  "rittner-horn": {
+   "source": "https://www.ritten.com/en/1505-price-list-winter",
    "checked": "2026-12-28"
   }
  }

@@ -5076,6 +5076,546 @@
    },
    "source": "https://www.haute-savoie-tourisme.org/72357-domaine-skiable-de-la-poya",
    "note": "From the Haute-Savoie tourism site."
+  },
+  {
+   "slug": "3-zinnen-dolomites",
+   "weekday": {
+    "open": "08:15",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.dreizinnen.com/en/the-cable-cars/info-service/operating-times-cable-cars",
+   "note": "Haunold (Baranci) runs 08:45 to 16:30, Dec 5 to Mar 29."
+  },
+  {
+   "slug": "alpe-di-siusi",
+   "weekday": {
+    "open": "08:30",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/",
+   "note": "Lifts on the plateau; some start at 09:00. The gondola from Siusi runs 08:00 to 18:00, the one from Ortisei 08:15 to 17:00. Lift by lift on Val Gardena's site: its own page still shows summer times."
+  },
+  {
+   "slug": "alta-badia",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.altabadia.org/en/open-lifts-snow-report-dolomites",
+   "note": "Some lifts start at 08:45 or 09:00."
+  },
+  {
+   "slug": "carezza",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://carezza.it/en/lift-systems/ski-area/lifts-slopes",
+   "note": "The gondola from Welschnofen and the Tiers cable car start at 08:15."
+  },
+  {
+   "slug": "gitschberg-jochtal",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.gitschberg-jochtal.com/en/winter/gitschberg-jochtal-ski-resort",
+   "note": null
+  },
+  {
+   "slug": "gsieser-tal",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": null
+   },
+   "source": "https://www.skilift-gsies.com/",
+   "note": "Berglift in St. Magdalena, the largest of the three lifts."
+  },
+  {
+   "slug": "klausberg",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skiworldahrntal.it/en/winter/information/general/operating-hours/",
+   "note": "Several lifts stop at 16:00."
+  },
+  {
+   "slug": "kronplatz",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:40"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-28",
+    "to": "2027-04-11"
+   },
+   "periods": [
+    {
+     "from": "2027-01-31",
+     "to": "2027-04-11",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:15",
+      "close": "16:40"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.kronplatz.com/kronplatz/skirama/allgemein/betriebszeiten/Punkte_Anlagen%20Winter%202026_27.pdf",
+   "note": "From Jan 31 the main gondolas start at 08:15. A few lifts start later or run up to 20 minutes longer."
+  },
+  {
+   "slug": "ladurns",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.ladurns.it/en/opening-times",
+   "note": "The gondola runs until 16:30; the Wastenegg chairlift starts at 08:45, the Holzstube lift stops at 16:00."
+  },
+  {
+   "slug": "merano-2000",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "08:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "08:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-29",
+     "to": "2027-03-29",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://cms.meran2000.com/fileadmin/user_upload/DOKUMENTE_ARCHIV/Winter/Meran2000_FahrplanWinter.pdf",
+   "note": "First rides from the valley; the upper lifts start 15 to 30 minutes later. Mittager and Kesselberg stop at 16:00, the ropeway down runs until 17:30. Weekend hours count on public holidays too (Easter Monday, Mar 29)."
+  },
+  {
+   "slug": "obereggen",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-04-04"
+   },
+   "source": "https://obereggen.com/en/ropeways/winter/open_lifts_slopes",
+   "note": "The Absam-Maierl chairlift stops at 16:15."
+  },
+  {
+   "slug": "oclini",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-02"
+   },
+   "source": "https://oclini.com/en/",
+   "note": null
+  },
+  {
+   "slug": "pfelders",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.pfelders.info/en/ski-pass-and-prices",
+   "note": null
+  },
+  {
+   "slug": "plose",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.plose.org/en/winter-plose/opening-hours-prices.html",
+   "note": "Gondola from 08:45, the other lifts from 09:00."
+  },
+  {
+   "slug": "ratschings-jaufen",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.dolomiti.it/de/lifte/ratschings-jaufen",
+   "note": "The gondola runs until 16:30. From dolomiti.it: its own site gives no times."
+  },
+  {
+   "slug": "rein-in-taufers",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "source": "https://www.skiworldahrntal.it/en/winter/skiing/skiworld-ahrntal-at-a-glance/rein-in-taufers/",
+   "note": null
+  },
+  {
+   "slug": "reinswald",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.reinswald.com/lifts-open",
+   "note": "Gondola and Anger lift; the Sattele chairlift and Pfnatsch lift run 08:45 to 16:15."
+  },
+  {
+   "slug": "rittner-horn",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14"
+   },
+   "except": [
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+   ],
+   "source": "https://www.ritten.com/en/1505-price-list-winter",
+   "note": "Open Dec 5 to 8, then every day from Dec 12. The two drag lifts start at 08:45."
+  },
+  {
+   "slug": "rosskopf",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "periods": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-02-26",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "07:00",
+       "close": "16:00"
+      }
+     }
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-27",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "sat": {
+       "open": "07:00",
+       "close": "16:00"
+      }
+     }
+    }
+   ],
+   "source": "https://www.rosskopf.com/en/winter/skiing-area-rosskopf/prices-opening-time.html",
+   "note": "Gondola from 08:30, running until 17:00; the Stock and Panorama lifts 09:00 to 16:00. From 07:00 on Fridays Jan 1 to Feb 26 and on Saturdays Mar 6 to 27, with the normal pass."
+  },
+  {
+   "slug": "schoneben-haideralm",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-03"
+   },
+   "source": "https://www.schoeneben.it/en/service-contact/opening-hours/",
+   "note": "The Haideralm side opened Dec 12."
+  },
+  {
+   "slug": "schwemmalm",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.merano-suedtirol.it/en/schwemmalm/winter/slopes-lifts.html",
+   "note": "The gondola runs until 17:00; the Mutegg chairlift 08:45 to 16:15."
+  },
+  {
+   "slug": "speikboden",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.skiworldahrntal.it/en/winter/information/general/operating-hours/",
+   "note": "Most lifts stop at 16:00."
+  },
+  {
+   "slug": "sulden",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-07",
+    "to": "2027-05-02"
+   },
+   "source": "https://seilbahnensulden.it/en/operating-hours/",
+   "note": "Kanzel, Rosim and Langenstein lifts. The cable car runs 08:45 to 16:30, the Madritsch chairlifts from 09:00."
+  },
+  {
+   "slug": "trafoi",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-20",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.vinschgau.net/en/ortles-holiday-area/mountain-holidays/skiing-winter-sports/trafoi-ski-area.html",
+   "note": "From the tourist office."
+  },
+  {
+   "slug": "val-di-funes",
+   "weekday": {
+    "open": "13:30",
+    "close": "16:30"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-14"
+   },
+   "days": [
+    "mon",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-29",
+     "2026-12-29"
+    ],
+    [
+     "2027-01-05",
+     "2027-01-05"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-06",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi1f92b597eb216af33ad736250f3a378d.filler.st--magdalena---villnoess",
+   "note": "Weekday afternoons; weekends and public holidays from 09:00. Closed Tuesdays except in the school holidays: only the Christmas Tuesdays are entered here, as the page gives no dates. From South Tyrol's tourist office."
+  },
+  {
+   "slug": "val-gardena",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/",
+   "note": "Seceda lifts stop at 16:15, Col Raiser at 16:00."
+  },
+  {
+   "slug": "val-senales",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-09-19",
+    "to": "2027-05-09"
+   },
+   "source": "https://www.schnalstal.com/fileadmin/user_upload/Winterflyer_2026_27_online_.pdf",
+   "note": null
+  },
+  {
+   "slug": "watles",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.watles.net/en/hours-contact-information/hours-of-operation/",
+   "note": null
   }
  ],
  "night": [
@@ -6424,6 +6964,131 @@
    "partial": true,
    "source": "https://www.lereposoir.fr/agenda/936438",
    "note": "17:00 to 20:00, in the school holidays."
+  },
+  {
+   "slug": "3-zinnen-dolomites",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2027-01-01"
+   ],
+   "season": {
+    "from": "2026-12-29",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.dreizinnen.com/en/skiing/info-service/night-skiing",
+   "note": "Haunold (Baranci) in Innichen, from 19:00; day passes aren't valid. South Tyrol's events calendar lists no night on Jan 1."
+  },
+  {
+   "slug": "alta-badia",
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-06",
+    "to": "2027-03-31"
+   },
+   "source": "https://www.altabadia.org/de/events/veranstaltungen-alta-badia/detail/event/wolfsnacht-skifahren-bei-nacht",
+   "note": "Doninz run in La Villa, from 20:00, with a multi-day pass."
+  },
+  {
+   "slug": "gsieser-tal",
+   "schedule": [
+    {
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-03-12"
+   },
+   "source": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/night-time-skiing",
+   "note": "Guggenberg lift in Taisten, Fridays from 19:30; first night from South Tyrol's events calendar, which goes on to Mar 26 though the lift's season ends Mar 14. Also the Berglift in St. Magdalena on Dec 29 and Jan 4, 18:30 to 22:30 (suedtirolerland.it)."
+  },
+  {
+   "slug": "kronplatz",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "22:00"
+    },
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-19",
+     "to": "2027-01-19",
+     "days": [
+      "tue"
+     ],
+     "close": "21:30"
+    }
+   ],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": null,
+   "source": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/night-time-skiing",
+   "note": "Korer in Riscone, Tuesdays and Saturdays 19:00 to 21:30; Cianross in San Vigilio, Tuesdays and Thursdays 20:00 to 22:00, but not on Dec 31 and Jan 19. Its page gives no last night."
+  },
+  {
+   "slug": "obereggen",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://obereggen.com/en/ropeways/winter/illuminated_slopes",
+   "note": "Obereggen run and night park, from 19:00. Included in multi-day passes. Its page gives no last night."
   }
  ],
  "noNight": [
@@ -6466,6 +7131,18 @@
   {
    "slug": "vicheres-liddes",
    "source": "https://www.saint-bernard.ch/fr/remontees-mecaniques/tarifs-et-horaires/tarifs-et-horaires-hiver-2026-27-48/"
+  },
+  {
+   "slug": "plose",
+   "source": "https://www.plose.org/en"
+  },
+  {
+   "slug": "reinswald",
+   "source": "https://www.reinswald.com/skifahren"
+  },
+  {
+   "slug": "rittner-horn",
+   "source": "https://www.ritten.com/en/1505-price-list-winter"
   }
  ],
  "seasons": [
@@ -8276,6 +8953,230 @@
    "waiting": null,
    "source": "https://www.haute-savoie-tourisme.org/72357-domaine-skiable-de-la-poya",
    "note": "The opening day is also on its own page."
+  },
+  {
+   "slug": "3-zinnen-dolomites",
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.dreizinnen.com/en/the-cable-cars/info-service/operating-times-cable-cars",
+   "note": "The small Kreuzbergpass (Monte Croce) lifts opened Nov 21."
+  },
+  {
+   "slug": "alpe-di-siusi",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.seiseralm.it/de/info-service/mobilitaet/seiser-alm-bahn-winter.html",
+   "note": null
+  },
+  {
+   "slug": "alta-badia",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.altabadia.org/en/open-lifts-snow-report-dolomites",
+   "note": null
+  },
+  {
+   "slug": "carezza",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://carezza.it/en/lift-systems/ski-area/lifts-slopes",
+   "note": null
+  },
+  {
+   "slug": "gitschberg-jochtal",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.gitschberg-jochtal.com/en/winter/gitschberg-jochtal-ski-resort",
+   "note": null
+  },
+  {
+   "slug": "gsieser-tal",
+   "opens": "2026-12-18",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.kronplatz.com/en/the-kronplatz/skilifts-slopes/ski-lifts-winter",
+   "note": "Berglift in St. Magdalena. The Guggenberg and Pichl lifts run Dec 5 to Mar 14. From the Kronplatz lift list."
+  },
+  {
+   "slug": "klausberg",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.skiworldahrntal.it/en/winter/information/general/operating-hours/",
+   "note": null
+  },
+  {
+   "slug": "kronplatz",
+   "opens": "2026-11-28",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.kronplatz.com/en/the-kronplatz",
+   "note": null
+  },
+  {
+   "slug": "ladurns",
+   "opens": "2026-12-05",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.ladurns.it/en/opening-times",
+   "note": null
+  },
+  {
+   "slug": "merano-2000",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.meran2000.com/en/info/time-table-open-facilities/",
+   "note": null
+  },
+  {
+   "slug": "obereggen",
+   "opens": "2026-11-27",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.latemar.it/en/",
+   "note": null
+  },
+  {
+   "slug": "oclini",
+   "opens": "2026-12-05",
+   "closes": "2027-04-02",
+   "waiting": null,
+   "source": "https://oclini.com/en/",
+   "note": null
+  },
+  {
+   "slug": "pfelders",
+   "opens": "2026-12-05",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.pfelders.info/en/ski-pass-and-prices",
+   "note": null
+  },
+  {
+   "slug": "plose",
+   "opens": "2026-12-05",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.plose.org/en/winter-plose/opening-hours-prices.html",
+   "note": null
+  },
+  {
+   "slug": "ratschings-jaufen",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.ratschings-jaufen.it/de/bergbahnen/live/winter.html",
+   "note": "Its web price table also has a row for Apr 5 and 6, but the season line and the price list PDF end on Apr 4."
+  },
+  {
+   "slug": "rein-in-taufers",
+   "opens": "2026-12-19",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skiworldahrntal.it/en/winter/skiing/skiworld-ahrntal-at-a-glance/rein-in-taufers/",
+   "note": "No closing day on its site; its pass prices run to Apr 10."
+  },
+  {
+   "slug": "reinswald",
+   "opens": "2026-12-04",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.reinswald.com/lifts-open",
+   "note": null
+  },
+  {
+   "slug": "rittner-horn",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.ritten.com/en/1505-price-list-winter",
+   "note": null
+  },
+  {
+   "slug": "rosskopf",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.rosskopf.com/en/winter/skiing-area-rosskopf/prices-opening-time.html",
+   "note": null
+  },
+  {
+   "slug": "schoneben-haideralm",
+   "opens": "2026-12-05",
+   "closes": "2027-04-03",
+   "waiting": null,
+   "source": "https://www.schoeneben.it/en/service-contact/opening-hours/",
+   "note": null
+  },
+  {
+   "slug": "schwemmalm",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.merano-suedtirol.it/en/schwemmalm/winter/opening-hours-prices.html",
+   "note": null
+  },
+  {
+   "slug": "speikboden",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.skiworldahrntal.it/en/winter/information/general/operating-hours/",
+   "note": null
+  },
+  {
+   "slug": "sulden",
+   "opens": "2026-11-07",
+   "closes": "2027-05-02",
+   "waiting": null,
+   "source": "https://seilbahnensulden.it/en/operating-hours/",
+   "note": "Planned for Oct 31, opened Nov 7 (a week late, news reports say)."
+  },
+  {
+   "slug": "trafoi",
+   "opens": "2026-12-20",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.vinschgau.net/en/ortles-holiday-area/mountain-holidays/skiing-winter-sports/trafoi-ski-area.html",
+   "note": "From the tourist office; the Südtirol Ski Arena gives the same days."
+  },
+  {
+   "slug": "val-di-funes",
+   "opens": "2026-12-05",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi1f92b597eb216af33ad736250f3a378d.filler.st--magdalena---villnoess",
+   "note": "From South Tyrol's tourist office."
+  },
+  {
+   "slug": "val-gardena",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.valgardena.it/en/news-val-gardena/detail/winter-opening-in-val-gardena/",
+   "note": null
+  },
+  {
+   "slug": "val-senales",
+   "opens": "2026-09-19",
+   "closes": "2027-05-09",
+   "waiting": null,
+   "source": "https://www.schnalstal.com/fileadmin/user_upload/Winterflyer_2026_27_online_.pdf",
+   "note": "On the glacier from Sep 19; the runs down to the valley from about Nov 18 (bergfex). The Südtirol Ski Arena list says Nov 1 because its pass starts then."
+  },
+  {
+   "slug": "watles",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.watles.net/en/hours-contact-information/hours-of-operation/",
+   "note": null
   }
  ],
  "unknown": [
@@ -8786,6 +9687,90 @@
   {
    "slug": "les-haberes",
    "reason": "opening day: closed until the next snowfall (Dec 28). Closing day: only a joint tourism page with Hirmentaz (Mar 28)"
+  },
+  {
+   "slug": "alpe-di-siusi",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "carezza",
+   "reason": "Night skiing: only a snow show on four evenings (Carezza Snow Night), no public night skiing found; its site does not say there is none."
+  },
+  {
+   "slug": "gitschberg-jochtal",
+   "reason": "Night skiing: none found on Gitschberg or Jochtal. The separate village lift in Terenten, which its site also lists, is lit on Fridays until 22:00."
+  },
+  {
+   "slug": "gsieser-tal",
+   "reason": "Closing day of the Berglift in St. Magdalena: not found."
+  },
+  {
+   "slug": "klausberg",
+   "reason": "Night skiing: none found. Thursday evenings (Dec 10 to Mar 25) the runs are only for ski touring."
+  },
+  {
+   "slug": "ladurns",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "merano-2000",
+   "reason": "Night skiing: none found, only guided sunrise skiing from Jan 10; its site does not say there is none."
+  },
+  {
+   "slug": "oclini",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "pfelders",
+   "reason": "Night skiing: its site says the Gampen lift has floodlit night skiing, but gives no nights or times. Skiresort.info says Thursdays 20:00 to 22:00, without a year."
+  },
+  {
+   "slug": "ratschings-jaufen",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "rein-in-taufers",
+   "reason": "Closing day: not on its site. Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "rosskopf",
+   "reason": "Night skiing: Friday evenings are for tobogganing; no night skiing found."
+  },
+  {
+   "slug": "schoneben-haideralm",
+   "reason": "Night skiing: Tuesday evenings on the Haideralm are for ski touring; no lift-served night skiing found."
+  },
+  {
+   "slug": "schwemmalm",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "speikboden",
+   "reason": "Night skiing: none found. The family lift in Weissenbach, on the same ticket, has evening hours (18:30 to 21:30), but its nights are not given."
+  },
+  {
+   "slug": "sulden",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "trafoi",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "val-di-funes",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "val-gardena",
+   "reason": "Night skiing: none found, only a ski school's guided sunset outing (Feb and Mar); its site does not say there is none."
+  },
+  {
+   "slug": "val-senales",
+   "reason": "Night skiing: nothing on the pages read, but its site does not say there is none."
+  },
+  {
+   "slug": "watles",
+   "reason": "Night skiing: evenings are for tobogganing; no night skiing found."
   }
  ]
 }
