@@ -232,6 +232,8 @@
     CTMS.stateLabel = stateLabel;
 
     function setCountry(next) {
+        // (Changing the country hides the lists on the page: each keeps its height until the new ones are in.)
+        document.querySelectorAll('[data-swap]').forEach(function (p) { p.style.minHeight = p.offsetHeight ? p.offsetHeight + 'px' : ''; });
         if (CHOICES.indexOf(next) !== -1) {
             document.documentElement.setAttribute('data-country', next);
         } else {
@@ -272,7 +274,13 @@
         again.textContent = 'Try again';
         again.addEventListener('click', loadCountry);
         p.appendChild(again);
-        places[0].parentNode.insertBefore(p, places[0]);
+        var menu = Array.prototype.filter.call(document.querySelectorAll('.country-filter'), function (e) { return e.offsetHeight; })[0];
+        var first = places.filter(function (e) { return e.parentNode.offsetHeight; })[0] || places[0];
+        if (menu) {
+            menu.parentNode.insertBefore(p, menu.nextSibling);
+        } else {
+            first.parentNode.insertBefore(p, first);
+        }
     }
     function loadCountry() {
         var places = Array.prototype.slice.call(document.querySelectorAll('[data-swap]'));
@@ -280,10 +288,18 @@
         var want = !c || c === 'us' || c === 'ca' ? 'home' : c;
         swapped.want = want;
         swapFailed(null);
+        // Said to the styles too: whether the lists on the page are the chosen country's (custom.css, space held).
+        function settled(yes) {
+            document.documentElement.toggleAttribute('data-lists-in', yes);
+            if (yes) {
+                places.forEach(function (p) { p.style.minHeight = ''; p.removeAttribute('aria-busy'); });
+            }
+        }
         if (!places.length || swapped.shown === want) {
-            places.forEach(function (p) { p.removeAttribute('aria-busy'); });
+            settled(true);
             return;
         }
+        settled(false);
         if (!swapped.kept[swapped.shown]) {
             swapped.kept[swapped.shown] = {};
             places.forEach(function (p) { swapped.kept[swapped.shown][p.getAttribute('data-swap')] = p.innerHTML; });
@@ -301,8 +317,8 @@
             swapFailed(null);
             places.forEach(function (p) {
                 p.innerHTML = parts[p.getAttribute('data-swap')] || '';
-                p.removeAttribute('aria-busy');
             });
+            settled(true);
             document.dispatchEvent(new CustomEvent('ctms:swapped'));
         }
         if (swapped.kept[want] && !states) {
@@ -329,7 +345,7 @@
             put(parts);
         }).catch(function () {
             if (swapped.want === want) {
-                places.forEach(function (p) { p.removeAttribute('aria-busy'); });
+                settled(true);
                 swapFailed(places);
             }
         });
@@ -777,7 +793,7 @@
         // How names are matched: "turoa" finds Tūroa, "mount baker" Mt. Baker, "st sauveur" Saint-Sauveur
         // (the server's matchResortName does the same).
         function plain(text) {
-            return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019]/g, '').replace(/-/g, ' ');
+            return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019]/g, '').replace(/\u00df/g, 'ss').replace(/sss/g, 'ss').replace(/-/g, ' ');
         }
         function fold(text) {
             return plain(text).replace(/\bmount\b|\bmt\b\.?/g, 'mt').replace(/\bsaint\b|\bst\b\.?/g, 'st').replace(/\bsainte\b|\bste\b\.?/g, 'ste');

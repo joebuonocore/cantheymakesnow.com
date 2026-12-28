@@ -53,7 +53,7 @@ class ResortHubTest extends PluginTestCase
             'wikidata' => ['id' => 'Q1', 'opened' => 1958, 'operator' => ['Powdr'], 'owner' => ['Powdr', 'Someone'], 'wikipedia' => 'https://en.wikipedia.org/wiki/Big_Peak', 'checked' => '2026-12-19'],
         ]);
         $this->assertSame([['Opened', '1958'], ['Operated by', 'Powdr'], ['Owned by', 'Someone']], $profile['facts']);
-        $this->assertSame(['total' => 5, 'byLength' => false, 'miles' => 2, 'byRating' => [
+        $this->assertSame(['total' => 5, 'byLength' => false, 'miles' => 1.99, 'byRating' => [
             ['key' => 'easy', 'label' => 'Beginner', 'symbol' => '●', 'n' => 3, 'share' => 60],
             ['key' => 'advanced', 'label' => 'Advanced', 'symbol' => '◆', 'n' => 2, 'share' => 40],
         ]], $profile['trails']);
@@ -232,6 +232,9 @@ class ResortHubTest extends PluginTestCase
         $alpine = ResortHub::profileFor([], ['stats' => $stats], null, [], true)['trails'];
         $this->assertSame([['Easy (blue)', 50], ['Intermediate (red)', 40], ['Difficult (black)', 10]], array_map(fn ($b) => [$b['label'], $b['share']], $alpine['byRating']));
         $this->assertEqualsWithDelta(30.88, $alpine['byRating'][0]['miles'], 0.01, '49.7 km; under half a kilometre of green is left out');
+        // At a small hill it may be half of all there is; and runs with no colour on the map get their own row, so the rows add up.
+        $small = ResortHub::profileFor([], ['stats' => ['runs' => ['novice' => 2], 'runCount' => 5, 'runKm' => 2.0, 'kmBy' => ['novice' => 0.4, 'easy' => 0.6]]], null, [], true)['trails'];
+        $this->assertSame([['Beginner (green)', 20], ['Easy (blue)', 30], ['No colour on the map', 50]], array_map(fn ($b) => [$b['label'], $b['share']], $small['byRating']));
         $american = ResortHub::profileFor([], ['stats' => $stats])['trails'];
         $this->assertSame([false, ['Beginner', 290]], [$american['byLength'], [$american['byRating'][0]['label'], $american['byRating'][0]['n']]]);
     }

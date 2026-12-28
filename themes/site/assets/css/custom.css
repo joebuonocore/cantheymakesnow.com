@@ -1657,7 +1657,8 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 /* Another country's visitor gets a page with North America's lists until theirs arrive. Those keep their
    space, unseen ([data-swap-hold]), and the long lists a screen's height, so nothing jumps. If theirs
    never come (data-swap-failed), a line says so in their place. */
-:root[data-country]:not([data-country="us"], [data-country="ca"], [data-swap-failed]) :is([data-swap="rows"], [data-swap="watch"]):has([data-cc="us"]) { min-height: 100vh; }
+:root[data-country]:not([data-country="us"], [data-country="ca"], [data-swap-failed], [data-lists-in]) :is([data-swap="rows"], [data-swap="watch"]):has([data-cc="us"]) { min-height: 100vh; }
+[data-swap="hero"] { display: flow-root; } /* (its height holds its line's margins too) */
 :root[data-swap-failed] [data-swap] { display: none; }
 .swap-note { margin: 0 0 1rem; font-size: 0.95rem; color: var(--text-muted); }
 .swap-note button { background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; cursor: pointer; font: inherit; }
@@ -1834,7 +1835,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .pass-all[open] summary { margin-bottom: 0.75rem; }
 .pass-best { margin: 0; }
 /* Home: the country bar, your resorts, best on your pass and the lists, a stack apart. */
-.home__top { display: flex; flex-direction: column; gap: var(--stack); }
+.home__top { display: flex; flex-direction: column; gap: var(--stack); min-width: 0; }
 .home__top > .country-filter { margin: 0; }
 @media (min-width: 992px) {
     :root:not([data-country]) .home__top > .country-filter { display: none; }
@@ -2176,6 +2177,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 [data-rating="advanced"] { --r: var(--r-advanced); --r-on: var(--r-on-advanced); }
 [data-rating="expert"] { --r: var(--r-expert); --r-on: var(--r-on-expert); }
 [data-rating="freeride"], [data-rating="park"] { --r: var(--r-freeride); --r-on: #fff; }
+[data-rating="unrated"] { --r: var(--text-muted); --r-on: #fff; }
 
 .hub-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr)); gap: 0.6rem; margin: 0 0 0.9rem; }
 .hub-tile { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); background: var(--tile); }

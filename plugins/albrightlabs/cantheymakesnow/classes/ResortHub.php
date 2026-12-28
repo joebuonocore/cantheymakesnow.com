@@ -291,15 +291,21 @@ class ResortHub
                 }
             }
             $rated = array_sum($counts);
+            // In the Alps the total has runs the map gives no colour: a row of their own, so the rows add up to it.
+            $unrated = $alpine ? max(0.0, (float) ($stats['runKm'] ?? 0) - $rated) : 0.0;
+            if ($rated && $unrated >= 0.5) {
+                $rated += $unrated;
+                $counts['unrated'] = $unrated;
+            }
             $byRating = [];
-            foreach ($alpine ? self::ALPINE_RATINGS : self::RATINGS as $key => [$label, $symbol]) {
-                // ("0 km" of a colour says nothing.)
-                if (!empty($counts[$key]) && (!$alpine || $counts[$key] >= 0.5)) {
+            foreach ($alpine ? self::ALPINE_RATINGS + ['unrated' => ['No colour on the map', '–']] : self::RATINGS as $key => [$label, $symbol]) {
+                // (A few hundred metres of a colour says nothing at a big resort, and may be half of a small one.)
+                if (!empty($counts[$key]) && (!$alpine || $counts[$key] >= 0.5 || $counts[$key] / $rated >= 0.01)) {
                     $byRating[] = ['key' => $key, 'label' => $label, 'symbol' => $symbol, 'n' => $counts[$key], 'share' => (int) round($counts[$key] / $rated * 100)]
                         + ($alpine ? ['miles' => $counts[$key] * 0.621371] : []);
                 }
             }
-            $trails = ['total' => (int) $stats['runCount'], 'byLength' => $alpine, 'miles' => !empty($stats['runKm']) ? (int) round($stats['runKm'] * 0.621371) : null, 'byRating' => $byRating];
+            $trails = ['total' => (int) $stats['runCount'], 'byLength' => $alpine, 'miles' => !empty($stats['runKm']) ? round($stats['runKm'] * 0.621371, 2) : null, 'byRating' => $byRating];
         }
         $lifts = null;
         if ($liftCensus) {
