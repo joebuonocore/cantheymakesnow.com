@@ -1,6 +1,7 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
 /**
@@ -191,18 +192,44 @@ class SnowBoard
         return $text;
     }
 
+    /** This request's rows, so a page with several lists works them out once. */
+    protected static ?\WeakMap $rows = null;
+
+    /**
+     * Every resort checked in the last FRESH_HOURS as ['row' => row(), 'at' => when it was checked].
+     * Most of a board's work, and a page has several boards: worked out once a request, and shared
+     * by everyone for up to a minute (the hourly job takes longer than that to go round).
+     */
+    protected static function fresh(Carbon $now): array
+    {
+        $make = fn () => Resort::isEnabled()->where('last_checked_at', '>=', $now->copy()->subHours(self::FRESH_HOURS))->get()
+            ->map(fn (Resort $r) => ['row' => self::row(self::attributes($r), $now), 'at' => $r->last_checked_at->getTimestamp()])->all();
+        $testing = app()->runningUnitTests();
+        if (app()->runningInConsole() && !$testing) {
+            return $make();
+        }
+        self::$rows ??= new \WeakMap();
+        $minute = $now->format('YmdHi');
+        $mine = self::$rows[request()] ?? [];
+        if (!isset($mine[$minute])) {
+            $mine[$minute] = $testing ? $make() : Cache::remember('board-rows:' . $minute, 60, $make);
+            self::$rows[request()] = $mine;
+        }
+        return $mine[$minute];
+    }
+
     protected static function board(?Carbon $now, string|array|null $state, callable $rank): array
     {
-        $now = $now ?: Carbon::now('UTC');
-        $query = Resort::isEnabled()->where('last_checked_at', '>=', $now->copy()->subHours(self::FRESH_HOURS));
-        $resorts = self::inStates($query, $state)->get();
-        $rows = $resorts->map(fn (Resort $resort) => self::row(self::attributes($resort), $now))->all();
-
-        $updatedAt = $resorts->min('last_checked_at');
+        $states = array_filter((array) $state);
+        $fresh = self::fresh($now ?: Carbon::now('UTC'));
+        if ($states) {
+            $fresh = array_filter($fresh, fn ($r) => in_array($r['row']['state'], $states, true));
+        }
+        $updatedAt = $fresh ? Carbon::createFromTimestampUTC(min(array_column($fresh, 'at'))) : null;
         return [
-            'rows' => $rank($rows),
+            'rows' => $rank(array_column($fresh, 'row')),
             'hours' => self::DEFAULT_HOURS,
-            'checked' => $resorts->count(),
+            'checked' => count($fresh),
             'updatedAt' => $updatedAt,
             'updatedLabel' => $updatedAt ? $updatedAt->diffForHumans() : null,
         ];
