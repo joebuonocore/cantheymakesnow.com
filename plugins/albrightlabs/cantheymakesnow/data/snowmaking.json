@@ -193,10 +193,10 @@
         },
         "autrans-meaudre": {
             "guns": 26,
-            "note": "At Méaudre; no figure is published for Autrans",
             "sources": [
                 "https://www.alpes-isere.com/sit/station-autrans-meaudre-domaine-de-ski-alpin-de-meaudre-251557/"
-            ]
+            ],
+            "note": "At Méaudre only"
         },
         "avoriaz": {
             "coveragePct": 47,
@@ -214,6 +214,22 @@
             "sources": [
                 "https://www.anmsm.fr/station/ax-3-domaines",
                 "https://www.ax.ski/fr/lastation"
+            ]
+        },
+        "bad-gastein": {
+            "coveragePct": 85,
+            "note": "The figure is for the whole Gastein ski region",
+            "sources": [
+                "https://www.salzburgerland.com/de/skiregion-gastein/"
+            ]
+        },
+        "bad-kleinkirchheim": {
+            "coveragePct": 81,
+            "coverageOf": "trails",
+            "note": "Counted from the resort's list: 25 of its 31 numbered runs are marked as having snowmaking",
+            "asOf": "2026",
+            "sources": [
+                "https://www.badkleinkirchheim.com/skigebiet/pisten-anlagen/"
             ]
         },
         "badger-pass": {
@@ -293,6 +309,15 @@
             ],
             "coveragePct": 30,
             "coverageOf": "terrain"
+        },
+        "berwang": {
+            "coveragePct": 80,
+            "coverageOf": "trails",
+            "note": "Share of the area of the runs",
+            "asOf": "2026",
+            "sources": [
+                "https://www.berwang.tirol/skiarena-berwang"
+            ]
         },
         "big-bear-mountain-resort": {
             "coveragePct": 100,
@@ -766,6 +791,13 @@
                 "https://www.cypressmountain.com/visitors-guide"
             ]
         },
+        "dachstein-west": {
+            "coveragePct": 90,
+            "note": "The figure is for the whole Dachstein West and Tennengau ski region",
+            "sources": [
+                "https://www.salzburgerland.com/de/skiregion-dachstein-west-tennengau/"
+            ]
+        },
         "dartmouth-skiway": {
             "acres": 60,
             "skiableAcres": 104,
@@ -871,6 +903,22 @@
                 "https://www.snowseekers.ca/britishcolumbia/fernie/stats"
             ]
         },
+        "fieberbrunn": {
+            "coveragePct": 90,
+            "coverageOf": "trails",
+            "note": "The figure is for the whole Skicircus Saalbach Hinterglemm Leogang Fieberbrunn",
+            "asOf": "2026",
+            "sources": [
+                "https://www.saalbach.com/en/service/stories/pure-snow_m_123346"
+            ]
+        },
+        "flachau-wagrain": {
+            "coveragePct": 95,
+            "note": "The figure is for the whole Salzburger Sportwelt ski region",
+            "sources": [
+                "https://www.salzburgerland.com/de/skiregion-salzburger-sportwelt/"
+            ]
+        },
         "font-romeu-pyrenees-2000": {
             "coveragePct": 83,
             "guns": 500,
@@ -904,6 +952,14 @@
             ],
             "coveragePct": 20,
             "coverageOf": "terrain"
+        },
+        "gerlitzen-alpe": {
+            "guns": 344,
+            "asOf": "2026",
+            "sources": [
+                "https://www.gerlitzen.com/de/beschneiung-pistenpraeparierung"
+            ],
+            "note": "124 snow cannons and 220 lances"
         },
         "giants-ridge": {
             "acres": 95,
@@ -989,6 +1045,13 @@
                 "https://www.anmsm.fr/station/greolieres-les-neiges"
             ]
         },
+        "grossarltal-dorfgastein": {
+            "coveragePct": 90,
+            "note": "The figure is for the Großarltal ski region",
+            "sources": [
+                "https://www.salzburgerland.com/de/skiregion-grossarltal/"
+            ]
+        },
         "grouse-mountain": {
             "coveragePct": 75,
             "coverageOf": "terrain",
@@ -1033,6 +1096,15 @@
                 "https://en.wikipedia.org/wiki/Hatley_Pointe"
             ]
         },
+        "hauser-kaibling": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "guns": 236,
+            "asOf": "2026",
+            "sources": [
+                "https://www.hauser-kaibling.at/de/aktivitaeten/skifahren/skigebiet"
+            ]
+        },
         "heavenly": {
             "coveragePct": 73,
             "coverageOf": "trails",
@@ -1071,6 +1143,22 @@
             "coverageOf": "trails",
             "sources": [
                 "https://www.hilltopskiarea.org/the-mountain"
+            ]
+        },
+        "hinterstoder": {
+            "coveragePct": 90,
+            "coverageOf": "trails",
+            "guns": 290,
+            "note": "100 snow cannons and 190 lances",
+            "asOf": "2026",
+            "sources": [
+                "https://skisport.com/hinterstoder/de/skigebiet"
+            ]
+        },
+        "hochkonig": {
+            "coveragePct": 92,
+            "sources": [
+                "https://www.salzburgerland.com/de/skiregion-hochkoenig/"
             ]
         },
         "holiday-mountain": {
@@ -1202,11 +1290,37 @@
                 "https://www.firsttracksonline.com/?p=34825"
             ]
         },
+        "kals-matrei": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.gg-resort.at/winter/lifte-und-pisten"
+            ]
+        },
+        "kasberg": {
+            "guns": 120,
+            "asOf": "2026",
+            "sources": [
+                "https://www.salzkammergut.at/oesterreich-poi/detail/200876/familienskigebiet-kasberg-almtal.html"
+            ]
+        },
         "katashina-kogen": {
             "note": "The resort uses machine-made snow",
             "asOf": "2026-12",
             "sources": [
                 "https://katashinakogen.co.jp/"
+            ]
+        },
+        "katschberg": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "guns": 1000,
+            "water": "5 reservoirs",
+            "note": "750 lances and 250 snow cannons",
+            "asOf": "2026",
+            "sources": [
+                "https://www.katschi.at/technik-am-berg"
             ]
         },
         "kelly-canyon": {
@@ -1270,11 +1384,39 @@
                 "https://www.kisofukushima-ski.com/event-news/"
             ]
         },
+        "kitzbuhel": {
+            "guns": 1260,
+            "water": "11 reservoirs holding 845,000 m³",
+            "asOf": "2026",
+            "sources": [
+                "https://aviation.direct/kitzski-startet-wintersaison-mit-schneegarantie-und-ki-gestuetztem-preissystem",
+                "https://www.meinbezirk.at/kitzbuehel/c-lokales/ein-bergsee-fuer-skifahrer-und-badegaeste_a8961462"
+            ],
+            "note": "The newest reservoir opened in fall 2026"
+        },
+        "kitzsteinhorn-kaprun": {
+            "coveragePct": 70,
+            "coverageOf": "trails",
+            "guns": 282,
+            "water": "Two ponds on the Kitzsteinhorn holding 119,000 and 28,000 m³",
+            "note": "43.5 of 62.5 km on the Kitzsteinhorn, Maiskogel and Lechnerberg",
+            "asOf": "2026",
+            "sources": [
+                "https://www.kitzsteinhorn.at/pressetexte/Unternehmensprofil/Gletscherbahnen-Kaprun-AG_Unternehmensprofil.pdf"
+            ]
+        },
         "kotobiki-forest-park": {
             "note": "Has both snow guns and a machine that makes snow regardless of temperature",
             "asOf": "2026-12",
             "sources": [
                 "https://ski.kotobiki.co.jp/"
+            ]
+        },
+        "kuhtai": {
+            "water": "Kaisersee reservoir at 2,303 m, 115,000 m³",
+            "asOf": "2026",
+            "sources": [
+                "https://www.kuehtai.info/service/nachhaltigkeit/"
             ]
         },
         "kuju-forest-park-snow-resort": {
@@ -1302,11 +1444,11 @@
         "la-clusaz": {
             "coveragePct": 32,
             "coverageOf": "trails",
-            "note": "Worked out by the Climsnow study: 76 of 237 hectares of runs",
             "asOf": "2025",
             "sources": [
                 "https://www.laclusaz.org/wp-content/uploads/2025/05/CLIMSNOW-PARTIE-2-La-Clusaz-resultats-et-analyses.pdf"
-            ]
+            ],
+            "note": "76 of 237 hectares of runs"
         },
         "la-colmiane": {
             "coveragePct": 85,
@@ -1344,11 +1486,11 @@
         "la-rosiere": {
             "coveragePct": 30,
             "guns": 192,
-            "note": "The share that can open on machine-made snow alone; 19 runs have snow guns",
             "asOf": "2025",
             "sources": [
                 "https://larosiere.ski/media/download/larosiereb2c/cms/media/RSE/neige%20culture/DSR%20-%20Plaquette%20Neige%20de%20culture%202025.pdf"
-            ]
+            ],
+            "note": "19 runs have snow guns"
         },
         "la-toussuire": {
             "guns": 622,
@@ -1455,6 +1597,15 @@
                 "https://www.leecanyonlv.com/mountain-statistics/"
             ]
         },
+        "leogang": {
+            "coveragePct": 90,
+            "coverageOf": "trails",
+            "note": "The figure is for the whole Skicircus Saalbach Hinterglemm Leogang Fieberbrunn",
+            "asOf": "2026",
+            "sources": [
+                "https://www.saalbach.com/en/service/stories/pure-snow_m_123346"
+            ]
+        },
         "les-2-alpes": {
             "coveragePct": 19,
             "coverageOf": "terrain",
@@ -1484,7 +1635,6 @@
         },
         "les-contamines": {
             "guns": 228,
-            "note": "The lift company's figure; the tourist office gives 218",
             "asOf": "2026",
             "sources": [
                 "https://www.lescontamines.net/ouverture_presentation.html",
@@ -1567,7 +1717,6 @@
         },
         "luchon-superbagneres": {
             "guns": 211,
-            "note": "The resort aims to keep more than 70% of its area under snow all season",
             "asOf": "2026",
             "sources": [
                 "https://www.haute-garonne-montagne.com/en/luchon-superbagneres-ski-resort/"
@@ -1655,6 +1804,14 @@
             "sources": [
                 "https://www.massresort.com/about/sustainability/"
             ]
+        },
+        "mayrhofen": {
+            "water": "5 reservoirs holding 470,000 m³",
+            "asOf": "2026",
+            "sources": [
+                "https://www.mayrhofen.at/de/stories/mountopolis-schneesicherheit"
+            ],
+            "note": "Snowmaking on Ahorn, Penken and Horberg"
         },
         "mcintyre-ski-area": {
             "coveragePct": 100,
@@ -2085,6 +2242,16 @@
                 "https://skinashoba.com/trail-map/"
             ]
         },
+        "nassfeld": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "guns": 540,
+            "asOf": "2026",
+            "sources": [
+                "https://www.nassfeld.at/de/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Skipasspreise/Familienermaessigung-Kids-surprise",
+                "https://www.nassfeld.at/de/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld"
+            ]
+        },
         "nekoma-mountain": {
             "note": "The resort's snow updates note that some runs include machine-made snow",
             "asOf": "2026-12",
@@ -2116,6 +2283,23 @@
             "coveragePct": 40,
             "sources": [
                 "https://oakmountainski.com/media-kit"
+            ]
+        },
+        "obergurgl-hochgurgl": {
+            "coveragePct": 90,
+            "coverageOf": "trails",
+            "water": "5 reservoirs",
+            "note": "The resort says more than 90%",
+            "asOf": "2026",
+            "sources": [
+                "https://www.gurgl.com/de/aktivitaeten/winter/skifahren-snowboarden/skigebietsinformationen",
+                "https://www.gurgl.com/en/activities/winter/skiing-snowboarding/ski-area-information"
+            ]
+        },
+        "obertauern": {
+            "coveragePct": 100,
+            "sources": [
+                "https://www.salzburgerland.com/de/skiregion-obertauern/"
             ]
         },
         "ohau": {
@@ -2380,6 +2564,14 @@
                 "https://www.redriverskiarea.com/winter/winter-mountain/hours-stats/"
             ]
         },
+        "reiteralm": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.reiteralm.at/de/info-und-service/das-unternehmen"
+            ]
+        },
         "risoul": {
             "coveragePct": 50,
             "coverageOf": "trails",
@@ -2403,6 +2595,16 @@
             "sources": [
                 "https://www.royalmountain.com/trail-map/stats",
                 "https://www.royalmountain.com/"
+            ]
+        },
+        "saalbach-hinterglemm": {
+            "coveragePct": 90,
+            "coverageOf": "trails",
+            "water": "13 reservoirs holding 1,162,600 m³",
+            "note": "The figure is for the whole Skicircus",
+            "asOf": "2026",
+            "sources": [
+                "https://www.saalbach.com/en/service/stories/pure-snow_m_123346"
             ]
         },
         "saddleback-maine": {
@@ -2482,6 +2684,25 @@
                 "https://suicide6.com/the-mountain/mountain-info"
             ]
         },
+        "schladming-planai-hochwurzen": {
+            "guns": 800,
+            "water": "Bruckmoos reservoir on the Planai, 200,000 m³",
+            "asOf": "2026",
+            "sources": [
+                "https://www.planai.at/de/info-service/ueber-uns",
+                "https://www.5min.at/steiermark/5202609302005/groesster-speicherteich-der-steiermark-auf-der-planai-eroeffnet/"
+            ],
+            "note": "About 800 snow cannons and lances"
+        },
+        "schmittenhohe": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "note": "The lift company's timeline dates full coverage to 2009",
+            "asOf": "2009",
+            "sources": [
+                "https://www.schmitten.at/de/Unternehmen/Chronik"
+            ]
+        },
         "schweitzer": {
             "acres": 200,
             "skiableAcres": 2900,
@@ -2502,6 +2723,17 @@
             "note": "14 fan guns, put in during the rebuild.",
             "sources": [
                 "https://www.technoalpin.com/en/success-stories/mt-selwyn/"
+            ]
+        },
+        "serfaus-fiss-ladis": {
+            "coveragePct": 80,
+            "coverageOf": "trails",
+            "guns": 1250,
+            "note": "The resort says over 80%",
+            "asOf": "2025",
+            "sources": [
+                "https://www.serfaus-fiss-ladis.at/Celum/03%20%C3%B6ffentlich/Website/PDFs/pistenplan-de.pdf",
+                "https://www.serfaus-fiss-ladis.at/de/winterurlaub/skigebiet-und-winteraktivitaeten"
             ]
         },
         "serre-chevalier": {
@@ -2566,6 +2798,14 @@
             "none": true,
             "sources": [
                 "https://www.skisilverstar.com/"
+            ]
+        },
+        "silvretta-montafon": {
+            "coveragePct": 80,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.silvretta-montafon.at/de/aktivitaeten/ski-snowboard"
             ]
         },
         "sipapu": {
@@ -2635,6 +2875,15 @@
                 "https://www.skicooper.com/"
             ]
         },
+        "ski-juwel-alpbachtal-wildschonau": {
+            "coveragePct": 85,
+            "coverageOf": "trails",
+            "guns": 410,
+            "asOf": "2026",
+            "sources": [
+                "https://www.skijuwel.com/de/winter/lifte-und-pisten"
+            ]
+        },
         "ski-martock": {
             "coveragePct": 100,
             "coverageOf": "trails",
@@ -2682,6 +2931,18 @@
             "sources": [
                 "https://en.wikipedia.org/wiki/Ski_Wentworth",
                 "https://www.skiwentworth.ca/about-the-mountain"
+            ]
+        },
+        "skiwelt": {
+            "coveragePct": 80,
+            "coverageOf": "trails",
+            "guns": 1880,
+            "water": "17 reservoirs holding 3,135,000 m³",
+            "note": "The share is from 2017. The guns are 1,051 snow cannons and 829 lances",
+            "asOf": "2017",
+            "sources": [
+                "https://www.skiwelt.at/de/verbesserung-und-optimierung-der-beschneiungsanlagen.html",
+                "https://www.skiwelt.at/en/skiwelt-snow-recipe.html"
             ]
         },
         "smokey-mountain-ski-club": {
@@ -2769,6 +3030,14 @@
                 "https://snowbrains.com/still-thinking-about-soda-springs-mountain-resort-ca/"
             ]
         },
+        "solden": {
+            "coveragePct": 77,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.soelden.com/de/aktivitaeten/winter/skifahren-snowboarden/schneesichere-skigebiete"
+            ]
+        },
         "soldier-mountain": {
             "guns": 30,
             "asOf": "2023",
@@ -2796,6 +3065,14 @@
                 "https://www.springvalley.co.jp/"
             ]
         },
+        "st-anton": {
+            "coveragePct": 88,
+            "coverageOf": "trails",
+            "asOf": "2024",
+            "sources": [
+                "https://www.wko.at/transport-verkehr/seilbahnen/kunstschnee-sauberer-als-die-natur"
+            ]
+        },
         "steamboat": {
             "acres": 443,
             "skiableAcres": 3741,
@@ -2804,6 +3081,14 @@
                 "https://www.coloradoski.com/resorts/steamboat/",
                 "https://en.wikipedia.org/wiki/Steamboat_Ski_Resort"
             ]
+        },
+        "steinplatte-winklmoosalm": {
+            "guns": 230,
+            "asOf": "2024",
+            "sources": [
+                "https://www.steinplatte.tirol/media/2024-02-21-steinplatte-klima-nachhaltigkeit-optimismus-zukunft-skisport-2.pdf"
+            ],
+            "note": "Snowmaking covers 120 hectares of runs"
         },
         "stowe-mountain-resort": {
             "coveragePct": 83,
@@ -2826,6 +3111,14 @@
             "sources": [
                 "https://blog.stratton.com/2020/02/the-science-of-snowmaking/",
                 "https://blog.stratton.com/2021/11/snowmaking-questions-youve-always-wanted-to-know/"
+            ]
+        },
+        "stuhleck": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.news.at/ausflugsziele/stuhleck-winter-2026-2027"
             ]
         },
         "sugadaira-kogen-pine-beak": {
@@ -3106,6 +3399,14 @@
                 "https://www.yamakei-online.com/journal/detail.php?id=8221"
             ]
         },
+        "turracher-hohe": {
+            "coveragePct": 100,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.turracherhoehe.at/de/winter/bahnen-und-pisten"
+            ]
+        },
         "tussey-mountain": {
             "water": "Holding pond at the base, by the pavilion",
             "note": "Meltwater refills the pond and is reused every winter",
@@ -3227,11 +3528,11 @@
         },
         "villard-de-lans-correncon": {
             "coveragePct": 60,
-            "note": "From the resort's undated press kit, from about 2021",
             "asOf": "2021",
             "sources": [
                 "https://cdn.heyzine.com/flip-book/pdf/1fbbcecd5c1c5cc685b5e33ec021a69fa446808a.pdf"
-            ]
+            ],
+            "note": "From a press kit of about 2021"
         },
         "wachusett-mountain": {
             "coveragePct": 100,
@@ -3332,6 +3633,15 @@
                 "https://en.wikipedia.org/wiki/Wildcat_Mountain_Ski_Area"
             ]
         },
+        "wildkogel-arena": {
+            "coveragePct": 80,
+            "coverageOf": "trails",
+            "note": "The resort says over 80%",
+            "asOf": "2026",
+            "sources": [
+                "https://www.wildkogel-arena.at/de/bergbahnen-wildkogel/bergbahnen-wildkogel-winter.html"
+            ]
+        },
         "willamette-pass": {
             "guns": 19,
             "note": "Snow gun fleet grew from 7 to 19 for 2026-27",
@@ -3393,6 +3703,15 @@
                 "https://en.wikipedia.org/wiki/Wisp_Ski_Resort"
             ]
         },
+        "wurzeralm": {
+            "coveragePct": 60,
+            "coverageOf": "trails",
+            "guns": 77,
+            "asOf": "2026",
+            "sources": [
+                "https://skisport.com/wurzeralm/de/skigebiet"
+            ]
+        },
         "yabuhara-kogen-snow-resort": {
             "note": "Snow guns are used to open courses",
             "asOf": "2026-12",
@@ -3412,6 +3731,21 @@
             "asOf": "2026-12",
             "sources": [
                 "http://www.zao-sarukura.co.jp/"
+            ]
+        },
+        "zauchensee": {
+            "coveragePct": 95,
+            "note": "The figure is for the whole Salzburger Sportwelt ski region",
+            "sources": [
+                "https://www.salzburgerland.com/de/skiregion-salzburger-sportwelt/"
+            ]
+        },
+        "zillertal-arena": {
+            "coveragePct": 88,
+            "coverageOf": "trails",
+            "asOf": "2026",
+            "sources": [
+                "https://www.zillertalarena.com/schneesicherheit/"
             ]
         }
     }

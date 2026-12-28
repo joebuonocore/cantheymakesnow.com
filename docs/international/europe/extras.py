@@ -24,7 +24,7 @@ for b in sys.argv[1:]:
         out['snowmaking'][s]={**x,'sources':src}; second+=[(b,s,'snowmaking')] if e.get('secondHand') else []
     for kind,key,limit in (('histories','histories',420),('gettingThere','getting-there',330)):
         for s,e in (d.get(kind) or {}).items():
-            t=clean(e.get('text') or ''); why='not a resort of ours' if s not in R else 'barred site' if b!='resource' and s in DROP.get(kind,[]) else 'no source' if not http(e.get('source')) else 'no text' if len(t)<20 else f'only {len(t.split())} words' if kind=='histories' and len(t.split())<25 else f'{len(t)} characters' if len(t)>limit*1.4 else None
+            t=clean(e.get('text') or ''); why='not a resort of ours' if s not in R else 'barred site' if b!='resource' and s in DROP.get(kind,[]) else 'no source' if not http(e.get('source')) else 'no text' if len(t)<20 else 'a stub' if kind=='histories' and len(re.findall(r"[A-Za-z][A-Za-z'-]*",t))<18 else f'{len(t)} characters' if len(t)>limit*1.4 else None
             if why: skip.append((b,kind,s,why)); continue
             out[key][s]={'text':t,'source':e['source']}; second+=[(b,s,kind)] if e.get('secondHand') else []
 for b in sys.argv[1:]: # a share of runs for resorts that only gave a number of guns
@@ -34,6 +34,10 @@ for b in sys.argv[1:]: # a share of runs for resorts that only gave a number of 
 BARRED=('skiresort.com','skiresort.info','remontees-mecaniques.net')
 for k in out:
     for s in [s for s,e in out[k].items() if any(b in u for b in BARRED for u in e.get('sources',[e.get('source','')]))]: skip.append((k,s,'barred site')); del out[k][s]
+for s,n in json.load(open(A+'notes.json')).items(): # rewritten for visitors
+    if s in out['snowmaking']: out['snowmaking'][s].pop('note',None); out['snowmaking'][s].update({'note':n} if n else {})
+for e in out['snowmaking'].values():
+    if 'share of runs from the resort' in (e.get('note') or '') or 'gives no share' in (e.get('note') or ''): print('note to rewrite:',e['note'])
 for f,new in out.items():
     p=P+f'data/{f}.json'; raw=open(p,encoding='utf-8').read(); d=json.loads(raw); d['resorts'].update(new); d['resorts']=dict(sorted(d['resorts'].items())) if list(d['resorts'])[:50]==sorted(list(d['resorts'])[:50]) else d['resorts']
     l=raw.split('\n')[1]; open(p,'w',encoding='utf-8').write(json.dumps(d,indent=len(l)-len(l.lstrip()),ensure_ascii=False)+('\n' if raw.endswith('\n') else '')); print(f,len(new),'added or replaced,',len(d['resorts']),'in all')

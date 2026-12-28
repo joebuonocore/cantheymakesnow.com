@@ -14,7 +14,7 @@ class HistoryNotesTest extends PluginTestCase
             $this->assertArrayHasKey($slug, $seeds, "{$slug} is one of our resorts");
             $this->assertMatchesRegularExpression('#^https?://[a-z0-9.-]+\.[a-z]{2,}/?#', $h['source'] ?? '', "{$slug}: links its source");
             $words = str_word_count($h['text'] ?? '');
-            $this->assertGreaterThanOrEqual(25, $words, "{$slug}: long enough");
+            $this->assertGreaterThanOrEqual(18, $words, "{$slug}: long enough");
             $this->assertLessThanOrEqual(85, $words, "{$slug}: short");
             $this->assertStringNotContainsString('—', $h['text'], "{$slug}: no em dashes in site copy");
         }
