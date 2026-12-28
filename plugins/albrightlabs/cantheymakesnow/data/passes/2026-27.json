@@ -5950,6 +5950,23 @@
      }
     },
     {
+     "slug": "passo-tonale-ponte-di-legno",
+     "name": "Passo Tonale - Ponte di Legno",
+     "state": "IT-25",
+     "source": "https://www.epicpass.com/regions/europe/italy/skirama-dolomiti.aspx",
+     "access": {
+      "epic": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Consecutive days; physical Epic Pass card and photo ID at a Skirama ticket office, €5 key card deposit",
+       "note": "7 consecutive days in total across the eight Skirama Dolomiti areas; no lodging requirement. Epic Local and Epic Day Passes are not included.",
+       "blackoutsUnstated": true,
+       "pool": "skirama-dolomiti"
+      }
+     }
+    },
+    {
      "slug": "folgaria",
      "name": "Folgaria",
      "state": "IT-TN",
@@ -12155,6 +12172,38 @@
      }
     },
     {
+     "slug": "alagna",
+     "name": "Alagna",
+     "state": "IT-21",
+     "source": "https://www.ikonpass.com/en/destinations/valle-daosta",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      }
+     }
+    },
+    {
      "slug": "breuil-cervinia",
      "name": "Breuil-Cervinia",
      "state": "IT-23",
@@ -12182,6 +12231,486 @@
        "usable": [
         "2026-11-01",
         "2027-05-31"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "champoluc",
+     "name": "Champoluc",
+     "state": "IT-23",
+     "source": "https://www.ikonpass.com/en/destinations/valle-daosta",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "courmayeur",
+     "name": "Courmayeur",
+     "state": "IT-23",
+     "source": "https://www.ikonpass.com/en/destinations/valle-daosta",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "gressoney-la-trinite",
+     "name": "Gressoney-La-Trinité",
+     "state": "IT-23",
+     "source": "https://www.ikonpass.com/en/destinations/valle-daosta",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "la-thuile",
+     "name": "La Thuile",
+     "state": "IT-23",
+     "source": "https://www.ikonpass.com/en/destinations/valle-daosta",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "pila",
+     "name": "Pila",
+     "state": "IT-23",
+     "source": "https://www.ikonpass.com/en/destinations/valle-daosta",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "valtournenche",
+     "name": "Valtournenche",
+     "state": "IT-23",
+     "source": "https://www.ikonpass.com/en/destinations/valle-daosta",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 1 to May 31, depending on opening dates; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the five Valle d'Aosta destinations; no blackout dates. Skiing over to Zermatt also uses a Zermatt day.",
+       "pool": "valle-daosta",
+       "usable": [
+        "2026-11-01",
+        "2027-05-31"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "arabba",
+     "name": "Arabba",
+     "state": "IT-34",
+     "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "auronzo-monte-agudo",
+     "name": "Auronzo (Monte Agudo)",
+     "state": "IT-34",
+     "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "cortina-dampezzo",
+     "name": "Cortina d'Ampezzo",
+     "state": "IT-34",
+     "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "falcade-san-pellegrino",
+     "name": "Falcade - San Pellegrino",
+     "state": "IT-34",
+     "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "marmolada",
+     "name": "Marmolada",
+     "state": "IT-34",
+     "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "misurina",
+     "name": "Misurina",
+     "state": "IT-34",
+     "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "padola-val-comelico",
+     "name": "Padola (Val Comelico)",
+     "state": "IT-34",
+     "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "san-vito-di-cadore",
+     "name": "San Vito di Cadore",
+     "state": "IT-34",
+     "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "ski-civetta",
+     "name": "Ski Civetta",
+     "state": "IT-34",
+     "source": "https://www.ikonpass.com/en/destinations/dolomiti-superski",
+     "access": {
+      "ikon": {
+       "days": 7,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "7 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
+       ]
+      },
+      "ikon-base": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "November 15 to April 15 only; liability insurance is required on the slopes in Italy",
+       "note": "5 days in total across the 12 Dolomiti Superski areas; no blackout dates.",
+       "pool": "dolomiti-superski",
+       "usable": [
+        "2026-11-15",
+        "2027-04-15"
        ]
       }
      }
@@ -19376,6 +19905,28 @@
        "pool": "portes-du-soleil"
       }
      }
+    },
+    {
+     "slug": "pila",
+     "name": "Pila",
+     "state": "IT-23",
+     "source": "https://www.indyskipass.com/our-resorts/pila",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day."
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day."
+      }
+     }
     }
    ]
   },
@@ -23230,21 +23781,154 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Arabba",
-    "Auronzo",
-    "Cortina Tofane",
-    "Cristallo - Faloria",
-    "Lagazuoi - 5 Torri",
-    "Marmolada",
-    "Misurina",
     "Nova Ponente and Monte San Pietro village lifts",
-    "Passo Lavazè",
-    "San Vito di Cadore",
-    "Ski Area San Pellegrino - Falcade",
-    "Ski Civetta",
-    "Val Comelico - Padola"
+    "Passo Lavazè"
    ],
    "resorts": [
+    {
+     "slug": "arabba",
+     "name": "Arabba",
+     "state": "IT-34",
+     "source": "https://www.dolomitisuperski.com/en/live-info/lifts",
+     "access": {
+      "dolomiti-superski-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "auronzo-monte-agudo",
+     "name": "Auronzo (Monte Agudo)",
+     "state": "IT-34",
+     "source": "https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo",
+     "access": {
+      "dolomiti-superski-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "cortina-dampezzo",
+     "name": "Cortina d'Ampezzo",
+     "state": "IT-34",
+     "source": "https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo",
+     "access": {
+      "dolomiti-superski-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "falcade-san-pellegrino",
+     "name": "Falcade - San Pellegrino",
+     "state": "IT-34",
+     "source": "https://www.dolomitisuperski.com/en/live-info/lifts",
+     "access": {
+      "dolomiti-superski-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "marmolada",
+     "name": "Marmolada",
+     "state": "IT-34",
+     "source": "https://www.dolomitisuperski.com/en/live-info/lifts",
+     "access": {
+      "dolomiti-superski-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "misurina",
+     "name": "Misurina",
+     "state": "IT-34",
+     "source": "https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo",
+     "access": {
+      "dolomiti-superski-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "padola-val-comelico",
+     "name": "Padola (Val Comelico)",
+     "state": "IT-34",
+     "source": "https://www.dolomitisuperski.com/en/live-info/lifts/3-zinnen",
+     "access": {
+      "dolomiti-superski-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "san-vito-di-cadore",
+     "name": "San Vito di Cadore",
+     "state": "IT-34",
+     "source": "https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo",
+     "access": {
+      "dolomiti-superski-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "ski-civetta",
+     "name": "Ski Civetta",
+     "state": "IT-34",
+     "source": "https://www.dolomitisuperski.com/en/live-info/lifts",
+     "access": {
+      "dolomiti-superski-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
     {
      "slug": "3-zinnen-dolomites",
      "name": "3 Zinnen Dolomites",
@@ -27473,9 +28157,6 @@
     "Also 5 discovery days at partner resorts in Haute-Savoie, one per resort."
    ],
    "saleNote": null,
-   "untracked": [
-    "Courmayeur"
-   ],
    "resorts": [
     {
      "slug": "champex-lac",
@@ -27715,6 +28396,22 @@
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "courmayeur",
+     "name": "Courmayeur",
+     "state": "IT-23",
+     "source": "https://forfait.megeve.com/hiver/en/best-deals/mbu-season-annual-offer/",
+     "access": {
+      "mont-blanc-unlimited-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "To May 31, subject to conditions",
        "note": null,
        "blackoutsUnstated": true
       }
@@ -28155,10 +28852,23 @@
     "Senior €960; super senior €800; junior €745."
    ],
    "saleNote": null,
-   "untracked": [
-    "Ponte di Legno - Passo Tonale"
-   ],
    "resorts": [
+    {
+     "slug": "passo-tonale-ponte-di-legno",
+     "name": "Passo Tonale - Ponte di Legno",
+     "state": "IT-25",
+     "source": "https://www.skirama.it/en/skipass-skirama/superskirama-season-ski-pass",
+     "access": {
+      "superskirama-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
     {
      "slug": "folgaria",
      "name": "Folgaria",
@@ -28343,24 +29053,9 @@
    "saleNote": null,
    "untracked": [
     "Alagna Valsesia",
-    "Antagnod",
-    "Brusson",
-    "Chamois",
-    "Champorcher",
-    "Cogne",
-    "Courmayeur",
-    "Crévacol",
-    "Gressoney-Saint-Jean",
     "La Magdeleine",
-    "La Thuile ski",
-    "Monterosa Ski",
     "Ollomont",
-    "Pila ski",
-    "Rhemes - Notre Dame",
-    "Skyway Monte Bianco",
-    "Torgnon",
-    "Valgrisenche Ski",
-    "Valtournenche"
+    "Skyway Monte Bianco"
    ],
    "resorts": [
     {
@@ -28505,8 +29200,382 @@
      }
     },
     {
+     "slug": "alagna",
+     "name": "Alagna",
+     "state": "IT-21",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "antagnod",
+     "name": "Antagnod",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
      "slug": "breuil-cervinia",
      "name": "Breuil-Cervinia",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "brusson",
+     "name": "Brusson",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "chamois",
+     "name": "Chamois",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "champoluc",
+     "name": "Champoluc",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "champorcher",
+     "name": "Champorcher",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "cogne",
+     "name": "Cogne",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "courmayeur",
+     "name": "Courmayeur",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "crevacol",
+     "name": "Crévacol",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "gressoney-la-trinite",
+     "name": "Gressoney-La-Trinité",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "gressoney-saint-jean",
+     "name": "Gressoney-Saint-Jean",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "la-thuile",
+     "name": "La Thuile",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "pila",
+     "name": "Pila",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "rhemes-notre-dame",
+     "name": "Rhêmes-Notre-Dame",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "torgnon",
+     "name": "Torgnon",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "valgrisenche",
+     "name": "Valgrisenche",
+     "state": "IT-23",
+     "source": "https://www.skilife.ski/en/skipass/regulation/",
+     "access": {
+      "valle-daosta-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      },
+      "valle-daosta-zermatt-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "valtournenche",
+     "name": "Valtournenche",
      "state": "IT-23",
      "source": "https://www.skilife.ski/en/skipass/regulation/",
      "access": {

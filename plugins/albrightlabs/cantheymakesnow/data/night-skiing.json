@@ -481,6 +481,85 @@
    "note": "From its night calendar: Saturdays, Sundays, holidays, Dec 24 to 30, Feb 5, 12 and 22, last ride 19:30. Dec 31 runs late, last ride 22:30.",
    "checked": "2026-12-28"
   },
+  "aprica": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "sat"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-26",
+     "days": [
+      "sat"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "days": [
+      "mon"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "days": [
+      "tue"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-02",
+     "days": [
+      "sat"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "sun"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "except": [
+    "2027-03-18"
+   ],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-03-20"
+   },
+   "source": "https://www.apricaonline.com/files/allegati/notturna%20Baradello%2026-27.pdf",
+   "note": "Superpanoramica del Baradello, 6 km, 19:30 to 23:00, last ride up 22:30. Fridays are for ski touring only.",
+   "checked": "2026-12-28"
+  },
   "arai-snow-resort": {
    "schedule": [
     {
@@ -8002,6 +8081,21 @@
    "source": "https://www.littleswitz.com/mountain-info/hours",
    "note": "Closed Dec 24-25."
   },
+  "livigno": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "22:30"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.valtellina.it/sci-notturno-in-valtellina",
+   "note": "From 20:30. From the Valtellina tourist office's 2026-27 calendar, which gives no first or last night; an older page of the same office names the Campo Scuola chairlift (no. 23). The resort's own pages read don't mention it.",
+   "checked": "2026-12-28"
+  },
   "lonesome-pine-trails": {
    "schedule": [
     {
@@ -9258,6 +9352,55 @@
    },
    "source": "https://www.skimontebondone.it/sci-notturno-sopra-le-luci-della-citta-monte-bondone/",
    "note": "20:00 to 22:30 on 5 km of lit runs at the Montesel lift. In the Christmas holidays on Saturdays and Tuesdays instead.",
+   "checked": "2026-12-28"
+  },
+  "monte-pora": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-13",
+     "to": "2027-01-13",
+     "days": [
+      "wed"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2027-01-22",
+     "to": "2027-01-22",
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-12",
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-17",
+     "to": "2027-02-17",
+     "days": [
+      "wed"
+     ],
+     "close": "22:30"
+    },
+    {
+     "from": "2027-03-05",
+     "to": "2027-03-05",
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.montepora.com/skipass/",
+   "note": "Termen chairlift and lit run. Jan 13 and Feb 17 from 19:30, Jan 22, Feb 12 and Mar 5 from 19:00. Nights on Dec 16 and 27 are past.",
    "checked": "2026-12-28"
   },
   "montgenevre": {
@@ -11202,6 +11345,77 @@
    "note": "Monte Nock chairlift in Ruffrè, from 16:30, own evening ticket. On Jan 2 only the black run after 17:00.",
    "checked": "2026-12-28"
   },
+  "passo-tonale-ponte-di-legno": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "thu"
+     ],
+     "close": "23:00"
+    },
+    {
+     "days": [
+      "wed",
+      "sat"
+     ],
+     "close": "22:50"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "days": [
+      "wed"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "days": [
+      "fri"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-04-01",
+     "to": "2027-04-01",
+     "days": [
+      "thu"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-04-06",
+     "to": "2027-04-06",
+     "days": [
+      "tue"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-04-08",
+     "to": "2027-04-08",
+     "days": [
+      "thu"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "except": [
+    "2026-12-29",
+    "2026-12-31"
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-31"
+   },
+   "source": "https://www.pontedilegnotonale.com/it/cosa-fare-ponte-di-legno-tonale/sport/sci-notturno-trentino/",
+   "note": "Valena run at Passo Tonale from 20:30: Dec 30 (moved from Dec 29), Jan 1, then Tuesdays and Thursdays Jan 5 to Apr 8. Valbione run at Ponte di Legno: Wednesdays from 20:30 and Saturdays from 20:00, Dec 26 to Mar 31.",
+   "checked": "2026-12-28"
+  },
   "pats-peak": {
    "schedule": [
     {
@@ -11954,6 +12168,39 @@
    "note": "17:00 to 21:00. These Fridays are named for its night tours; its other nights are only in a calendar image we could not read.",
    "checked": "2026-12-28",
    "partial": true
+  },
+  "santa-caterina-valfurva": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-30",
+     "to": "2027-01-30",
+     "days": [
+      "sat"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "days": [
+      "sat"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.bormioskipass.eu/ski-area/sci-notturno/",
+   "note": "Three Saturdays on the Deborah Compagnoni run, 20:00 to 23:00.",
+   "checked": "2026-12-28"
   },
   "santa-present-park": {
    "schedule": [
@@ -13057,6 +13304,26 @@
    "source": "https://skibrule.com/brule-mountain/snow-conditions/",
    "note": "Fri and Sat 4:30 to 7:30 PM on the tows, once snowmaking allows. Not running yet on Dec 27.",
    "checked": "2026-12-27"
+  },
+  "ski-civetta": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-13"
+   },
+   "source": "https://www.dolomitisuperski.com/it/esperienze/eventi/Civetta/2026/Sci-notturno",
+   "note": "Foppe and Cristelin runs at Pecol, Val di Zoldo, 19:30 to 23:00, own ticket or multi-day pass. The last night differs: Mar 13 on the Dolomiti Superski site (used here), Mar 14 and Mar 20 on two pages of the resort's own site. No page names a night off.",
+   "checked": "2026-12-28"
   },
   "ski-juwel-alpbachtal-wildschonau": {
    "schedule": [
