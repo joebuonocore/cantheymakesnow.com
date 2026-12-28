@@ -102,6 +102,11 @@ class Plugin extends PluginBase
      */
     public function boot()
     {
+        // Copies of public pages, for when the server is swamped (PageCopies).
+        if (!$this->app->runningInConsole() || $this->app->runningUnitTests()) {
+            $this->app->make(\Illuminate\Contracts\Http\Kernel::class)->prependMiddleware(\AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class);
+        }
+
         // Forge deploys each release into its own folder but shares storage/,
         // and October keys compiled Twig templates by theme path alone. A copy
         // compiled from the previous release just before the switch looks
