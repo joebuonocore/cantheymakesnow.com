@@ -292,95 +292,6 @@
    "source": "https://akakura-ski.com/",
    "note": "From a search result of the official top page; opening delayed for lack of snow."
   },
-  "alagna": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:45"
-   },
-   "weekend": {
-    "open": "08:00",
-    "close": "16:45"
-   },
-   "season": {
-    "from": "2026-11-28",
-    "to": "2027-04-11"
-   },
-   "source": "https://monterosaski.eu/orari-inverno-monterosa-ski-3-valli-19384",
-   "note": "Alagna - Pianalunga gondola. Last ride up for Gressoney 16:00, for Punta Indren 15:00. The small Wold lifts (09:00 to 17:00, Thursday to Monday, daily Dec 26 to Jan 6 and Feb 6 to 14) open when there is enough snow.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-11-30",
-    "2026-12-01",
-    "2026-12-02",
-    "2026-12-03",
-    "2026-12-04"
-   ],
-   "periods": [
-    {
-     "from": "2026-11-28",
-     "to": "2026-11-29",
-     "weekday": {
-      "open": "08:45",
-      "close": "16:45"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2026-12-05",
-     "to": "2026-12-08",
-     "weekday": {
-      "open": "08:00",
-      "close": "16:45"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2026-12-12",
-     "to": "2026-12-13",
-     "weekday": {
-      "open": "08:45",
-      "close": "16:45"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2026-12-19",
-     "to": "2026-12-20",
-     "weekday": {
-      "open": "08:45",
-      "close": "16:45"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2026-12-26",
-     "to": "2027-01-06",
-     "weekday": {
-      "open": "08:00",
-      "close": "16:45"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-02-06",
-     "to": "2027-02-14",
-     "weekday": {
-      "open": "08:00",
-      "close": "16:45"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-03-29",
-     "to": "2027-03-29",
-     "weekday": {
-      "open": "08:00",
-      "close": "16:45"
-     },
-     "weekend": null
-    }
-   ]
-  },
   "alberschwende": {
    "weekday": {
     "open": "09:00",
@@ -838,39 +749,6 @@
    "source": "https://www.annaberg.info/betriebszeiten",
    "note": null,
    "checked": "2026-12-28"
-  },
-  "antagnod": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:45"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-03-29"
-   },
-   "source": "https://monterosaski.eu/orari-antagnod-19417",
-   "note": "The Boudin chairlift is shut on weekdays from Jan 11 to 29; Pian Pera keeps running.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-12-09",
-    "2026-12-10",
-    "2026-12-11",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
-    "2026-12-18",
-    "2027-03-15",
-    "2027-03-16",
-    "2027-03-17",
-    "2027-03-18",
-    "2027-03-19",
-    "2027-03-22",
-    "2027-03-23",
-    "2027-03-24",
-    "2027-03-25"
-   ]
   },
   "antelope-butte": {
    "weekday": {
@@ -1642,20 +1520,6 @@
    },
    "source": "https://live.aten-altitude.com/alpehuez/",
    "note": "Auris Express and Sures chairlifts; the link to Alpe d'Huez stops at 16:20. From the lift company's live page on Dec 28. No timetable for the rest of the season was found, so the times may change after Jan 3.",
-   "checked": "2026-12-28"
-  },
-  "auron": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-04-11"
-   },
-   "source": "https://hiver.auron.com/bulletin-des-pistes/",
-   "note": "From its ski report for Dec 29; hours later in the season aren't published there. Blainon chairlift; the Télériou cable car runs 08:30 to 17:30, the Nabines chairlift to 17:15, most others to 16:00 or 16:15.",
    "checked": "2026-12-28"
   },
   "aussois": {
@@ -3699,39 +3563,6 @@
    "note": null,
    "checked": "2026-12-28"
   },
-  "brusson": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-03-29"
-   },
-   "source": "https://monterosaski.eu/orari-brusson-19415",
-   "note": "The Litteran chairlift runs 09:00 to 16:15 and is shut on weekdays from Jan 11 to 29.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-12-09",
-    "2026-12-10",
-    "2026-12-11",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
-    "2026-12-18",
-    "2027-03-15",
-    "2027-03-16",
-    "2027-03-17",
-    "2027-03-18",
-    "2027-03-19",
-    "2027-03-22",
-    "2027-03-23",
-    "2027-03-24",
-    "2027-03-25"
-   ]
-  },
   "bryce-resort": {
    "weekday": {
     "open": "10:00",
@@ -4699,20 +4530,6 @@
     }
    ]
   },
-  "chabanon": {
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-21"
-   },
-   "source": "https://www.selonnetchabanon-tourisme.fr/article-tarifs.563543.40304.html",
-   "note": "Hours of its day pass.",
-   "checked": "2026-12-28"
-  },
   "chaillol": {
    "weekday": {
     "open": "09:00",
@@ -4726,30 +4543,6 @@
    "source": "https://chaillol.digisnow.app/forecast/winter/true/fr",
    "note": "From the live lift list of Dec 27, while partly open; hours later in the season aren't published there. Both chairlifts.",
    "checked": "2026-12-28"
-  },
-  "chamois": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-03-29"
-   },
-   "source": "https://drive.google.com/file/d/1SXCz1UqLcLAvnhy5WhspdsuBbcPhgdpO/view",
-   "note": "Corgnolaz - Lago Lod chairlift; the two above run 09:00 to 16:00.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-12-09",
-    "2026-12-10",
-    "2026-12-11",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
-    "2026-12-18"
-   ]
   },
   "chamonix-balme": {
    "weekday": {
@@ -4918,51 +4711,6 @@
    "source": "https://www.saint-bernard.ch/fr/remontees-mecaniques/tarifs-et-horaires/tarifs-et-horaires-hiver-2026-27-48/",
    "note": "The Revers beginners' tow in the village runs weekends and Wednesday afternoons outside the holidays.",
    "checked": "2026-12-28"
-  },
-  "champoluc": {
-   "weekday": {
-    "open": "08:45",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-11-28",
-    "to": "2027-04-11"
-   },
-   "source": "https://monterosaski.eu/orari-inverno-monterosa-ski-3-valli-19384",
-   "note": "Champoluc - Crest gondola (last ride up 16:45) and Frachey funicular. The chairlifts start at 09:00 or 09:15 and stop at 16:30.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-11-30",
-    "2026-12-01",
-    "2026-12-02",
-    "2026-12-03",
-    "2026-12-04"
-   ]
-  },
-  "champorcher": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-04-04"
-   },
-   "source": "https://monterosaski.eu/orari-champorcher-19409",
-   "note": "Chardonney - Laris gondola; the lifts above run 09:00 to 16:15. The Laris chairlift and the Madeleine tow run only on Wednesdays, weekends and holidays.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-12-09",
-    "2026-12-10",
-    "2026-12-11",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
-    "2026-12-18"
-   ]
   },
   "chamrousse": {
    "weekday": {
@@ -5561,30 +5309,6 @@
     }
    ]
   },
-  "cogne": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-03-29"
-   },
-   "source": "https://www.visitcogne.it/wp-content/uploads/2026/10/Funivie-inverno-2627.pdf",
-   "note": "The Sylvenoire chairlift, the upper one, is shut on Wednesdays and Thursdays from Jan 7 to 22 and Mar 8 to 21.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-12-09",
-    "2026-12-10",
-    "2026-12-11",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
-    "2026-12-18"
-   ]
-  },
   "col-de-marcieu": {
    "weekday": {
     "open": "10:00",
@@ -5683,20 +5407,6 @@
      "weekend": null
     }
    ]
-  },
-  "col-de-rousset": {
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-14"
-   },
-   "source": "https://www.lesstationsdeladrome.fr/stations/col-du-rousset/",
-   "note": null,
-   "checked": "2026-12-28"
   },
   "col-dornon": {
    "weekday": {
@@ -5887,70 +5597,6 @@
    "source": "https://www.les3vallees.com/en/live/lifts-and-trails-opening/courchevel",
    "note": "From the live lift list of Dec 28; main lifts stop between 16:20 and 16:40. Les 3 Vallées says some lifts run to 17:00 from mid-February.",
    "checked": "2026-12-28"
-  },
-  "courmayeur": {
-   "weekday": {
-    "open": "08:45",
-    "close": "17:00"
-   },
-   "weekend": {
-    "open": "08:25",
-    "close": "17:00"
-   },
-   "season": {
-    "from": "2026-11-28",
-    "to": "2027-04-11"
-   },
-   "source": "https://www.courmayeur-montblanc.com/info-utili/accesso-orari-parcheggi-3/",
-   "note": "The Courmayeur cable car keeps running until midnight. Its page says the holiday periods are still being updated.",
-   "checked": "2026-12-28",
-   "periods": [
-    {
-     "from": "2026-12-05",
-     "to": "2026-12-08",
-     "weekday": {
-      "open": "08:25",
-      "close": "17:00"
-     },
-     "weekend": null
-    },
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2026-12-25",
-     "to": "2027-01-10",
-     "weekday": {
-      "open": "08:25",
-      "close": "17:00"
-     },
-     "weekend": null
-    },
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2027-02-06",
-     "to": "2027-03-07",
-     "weekday": {
-      "open": "08:25",
-      "close": "17:00"
-     },
-     "weekend": null
-    }
-   ]
   },
   "crabbe-mountain": {
    "weekday": {
@@ -7860,20 +7506,6 @@
     }
    ]
   },
-  "font-durle": {
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-14"
-   },
-   "source": "https://www.lesstationsdeladrome.fr/stations/font-durle/",
-   "note": null,
-   "checked": "2026-12-28"
-  },
   "formigueres": {
    "weekday": {
     "open": "09:00",
@@ -9164,20 +8796,6 @@
    "note": "Lift 1 (Rainbow) 9:00 to 16:30; lift 2 (Aurora) 9:00 to 16:00. Page does not say which season it is for.",
    "checked": "2026-12-26"
   },
-  "greolieres-les-neiges": {
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-07"
-   },
-   "source": "https://stations-greolieres-audibergue.com/",
-   "note": "Every day, says its site on Dec 28.",
-   "checked": "2026-12-28"
-  },
   "gresse-en-vercors": {
    "weekday": {
     "open": "09:00",
@@ -9231,60 +8849,6 @@
      },
      "weekend": null
     }
-   ]
-  },
-  "gressoney-la-trinite": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:45"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-11-28",
-    "to": "2027-04-11"
-   },
-   "source": "https://monterosaski.eu/orari-inverno-monterosa-ski-3-valli-19384",
-   "note": "Lifts at Staffal, last ride up 16:30. The Passo dei Salati gondola stops at 16:15, Punta Indren at 15:45.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-11-30",
-    "2026-12-01",
-    "2026-12-02",
-    "2026-12-03",
-    "2026-12-04"
-   ]
-  },
-  "gressoney-saint-jean": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-03-29"
-   },
-   "source": "https://monterosaski.eu/orari-gressoney-saint-jean-19398",
-   "note": "Weissmatten chairlift; the Ronken tow runs until 16:45. The Sonne Village beginner area is shut on weekdays from Jan 11 to 29.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-12-09",
-    "2026-12-10",
-    "2026-12-11",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
-    "2026-12-18",
-    "2027-03-15",
-    "2027-03-16",
-    "2027-03-17",
-    "2027-03-18",
-    "2027-03-19",
-    "2027-03-22",
-    "2027-03-23",
-    "2027-03-24",
-    "2027-03-25"
    ]
   },
   "grimentz-zinal": {
@@ -12726,20 +12290,6 @@
     "2027-01-01"
    ]
   },
-  "isola-2000": {
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-04-18"
-   },
-   "source": "https://isola2000.com/forfaits-ski/",
-   "note": "Hours of the ski area. On the live lift list of Dec 28 the gondola stops at 16:30 and most chairlifts between 15:45 and 16:45.",
-   "checked": "2026-12-28"
-  },
   "itoigawa-seaside-valley": {
    "weekday": {
     "open": "08:30",
@@ -15173,35 +14723,6 @@
    "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Main lifts start between 08:55 and 09:10 and stop between 16:15 and 16:45.",
    "checked": "2026-12-28"
   },
-  "la-colmiane": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:45"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-03-21"
-   },
-   "source": "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/domaine-skiable-de-la-colmiane-la-colmiane-valdeblore-fr-2878851/",
-   "note": "From the regional tourism site: weekends in early December, then every day from the Christmas holidays.",
-   "checked": "2026-12-28",
-   "periods": [
-    {
-     "days": [
-      "sat",
-      "sun"
-     ],
-     "from": "2026-12-05",
-     "to": "2026-12-18",
-     "weekday": {
-      "open": "08:45",
-      "close": "16:45"
-     },
-     "weekend": null
-    }
-   ]
-  },
   "la-forclaz-evolene": {
    "weekday": {
     "open": "09:15",
@@ -15346,69 +14867,6 @@
    },
    "source": "https://www.larosiere.ski/fr/ouvertures",
    "note": "From the live lift list of Dec 28; hours later in the season aren't published there.",
-   "checked": "2026-12-28"
-  },
-  "la-stass-de-chartreuse": {
-   "weekday": null,
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-07"
-   },
-   "source": "https://www.alpes-isere.com/sit/la-stass-de-chartreuse-7232887/",
-   "note": "From the Isère tourism site. The days it opens between Jan 6 and Feb 5 aren't clear, so they're left out.",
-   "checked": "2026-12-28",
-   "periods": [
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2026-12-19",
-     "to": "2027-01-03",
-     "weekday": {
-      "open": "09:30",
-      "close": "16:30"
-     },
-     "weekend": null
-    },
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2027-02-06",
-     "to": "2027-03-07",
-     "weekday": {
-      "open": "09:30",
-      "close": "16:30"
-     },
-     "weekend": null
-    }
-   ]
-  },
-  "la-thuile": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:45"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-11-28",
-    "to": "2027-04-11"
-   },
-   "source": "https://www.lathuile.it/it/piste-impianti",
-   "note": "The link lifts to La Rosière stop at 16:00, from Jan 30 at 16:15.",
    "checked": "2026-12-28"
   },
   "la-toussuire": {
@@ -16225,20 +15683,6 @@
      "weekend": null
     }
    ]
-  },
-  "le-sauze": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-29"
-   },
-   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=sauze&lang=fr&isSoir=false",
-   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Sauze and Brec chairlifts; some tows run to 16:50.",
-   "checked": "2026-12-28"
   },
   "le-semnoz": {
    "weekday": {
@@ -17542,20 +16986,6 @@
    },
    "source": "https://www.haute-garonne-montagne.com/en/luchon-superbagneres-ski-resort/",
    "note": "A few lifts close from 16:30 or 16:45. The gondola from Luchon runs 08:30 to 18:00, and to 19:00 from Feb 6 to Mar 7. The Baby and Lac runs stay open to 18:00 from Feb 15 to 20.",
-   "checked": "2026-12-28"
-  },
-  "lus-la-jarjatte": {
-   "weekday": {
-    "open": "09:30",
-    "close": "16:50"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-07"
-   },
-   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=lus-la-jarjatte&lang=fr&isSoir=false",
-   "note": "From its lift list of Dec 28, when all lifts were shut for lack of snow. Vachères tow; the others stop at 16:40 and 16:45.",
    "checked": "2026-12-28"
   },
   "lutsen-mountains": {
@@ -21189,61 +20619,6 @@
      "weekday": {
       "open": "09:30",
       "close": "16:00"
-     },
-     "weekend": null
-    }
-   ]
-  },
-  "montclar": {
-   "weekday": {
-    "open": "09:30",
-    "close": "16:30"
-   },
-   "weekend": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "season": {
-    "from": "2026-12-20",
-    "to": "2027-03-21"
-   },
-   "source": "https://www.blancheserreponcon-tourisme.com/sports-dhiver/montclar-les-2-vallees/",
-   "note": "From the tourist office: 09:00 to 17:00 at weekends and in the school holidays. The Ubaye side opens only then, to 16:30.",
-   "checked": "2026-12-28",
-   "periods": [
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2026-12-20",
-     "to": "2027-01-03",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null
-    },
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2027-02-06",
-     "to": "2027-03-07",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
      },
      "weekend": null
     }
@@ -25508,20 +24883,6 @@
     }
    ]
   },
-  "pila": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:45"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-04",
-    "to": "2027-04-11"
-   },
-   "source": "https://pila.it/comprensorio-sciistico/orari-di-apertura/",
-   "note": "Lifts at Pila; three chairlifts run 09:00 to 16:30. The gondola from Aosta runs 08:15 to 17:30, until 23:30 from Dec 26 to Jan 5.",
-   "checked": "2026-12-28"
-  },
   "pilatus-tateshina-snow-resort": {
    "weekday": {
     "open": "09:00",
@@ -26180,20 +25541,6 @@
    "note": "The gondola from Alba stops at 16:25.",
    "checked": "2026-12-28"
   },
-  "pra-loup": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:40"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-12",
-    "to": "2027-04-04"
-   },
-   "source": "https://praloup.digisnow.app/forecast/winter/true/fr",
-   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Costebelle, Molanès and Clappe lifts; the chairlifts stop between 16:10 and 16:30.",
-   "checked": "2026-12-28"
-  },
   "prabichl": {
    "weekday": {
     "open": "09:00",
@@ -26753,20 +26100,6 @@
    "source": "https://www.revelstokemountainresort.com/mountain/hours-of-operations/",
    "note": "Mid season gondola/Stoke/Stellar 09:00-15:30; late season 09:00-16:00. Opening day Dec 11 2026; end date not published."
   },
-  "rhemes-notre-dame": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:40"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-04-04"
-   },
-   "source": "https://rhemesexperiences.com/",
-   "note": "Chanavey chairlift; the carpet runs until 16:55.",
-   "checked": "2026-12-28"
-  },
   "rieseralm": {
    "weekday": {
     "open": "09:00",
@@ -27098,62 +26431,6 @@
    "source": "https://snow.myswitzerland.com/snow_reports/rothwald-wasenalp-292",
    "note": "From the Swiss Tourism snow report; its own site gives no hours.",
    "checked": "2026-12-28"
-  },
-  "roubion": {
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-28"
-   },
-   "source": "https://cotedazurfrance.fr/a-faire/activites-neige-ski/roubion-les-buisses/",
-   "note": "Hours from the Côte d'Azur tourism site; opening days also on its own site.",
-   "checked": "2026-12-28",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "periods": [
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2026-12-19",
-     "to": "2027-01-03",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null
-    },
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ],
-     "from": "2027-02-06",
-     "to": "2027-03-07",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null
-    }
-   ]
   },
   "roundhill": {
    "weekday": {
@@ -34802,62 +34079,6 @@
     }
    ]
   },
-  "torgnon": {
-   "weekday": {
-    "open": "08:45",
-    "close": "16:30"
-   },
-   "weekend": {
-    "open": "08:30",
-    "close": "16:30"
-   },
-   "season": {
-    "from": "2026-12-05",
-    "to": "2027-03-29"
-   },
-   "source": "https://drive.google.com/file/d/1SXCz1UqLcLAvnhy5WhspdsuBbcPhgdpO/view",
-   "note": "Mongnod - Chantorné gondola, last ride up 16:15; the chairlifts run 08:50 to 16:10 or 16:15. First ride 08:30 on weekends, holidays and race days.",
-   "checked": "2026-12-28",
-   "except": [
-    "2026-12-09",
-    "2026-12-10",
-    "2026-12-11",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
-    "2026-12-18"
-   ],
-   "periods": [
-    {
-     "from": "2026-12-05",
-     "to": "2026-12-08",
-     "weekday": {
-      "open": "08:30",
-      "close": "16:30"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2026-12-28",
-     "to": "2027-01-06",
-     "weekday": {
-      "open": "08:30",
-      "close": "16:30"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-03-29",
-     "to": "2027-03-29",
-     "weekday": {
-      "open": "08:30",
-      "close": "16:30"
-     },
-     "weekend": null
-    }
-   ]
-  },
   "torgon": {
    "weekday": {
     "open": "09:15",
@@ -35021,20 +34242,6 @@
      "weekend": null
     }
    ]
-  },
-  "turini-camp-dargent": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-28"
-   },
-   "source": "https://cotedazurfrance.fr/offres/turini-camp-dargent-la-bollene-vesubie-fr-3405240/",
-   "note": "From the Côte d'Azur tourism site.",
-   "checked": "2026-12-28"
   },
   "turmkogel": {
    "weekday": null,
@@ -35461,34 +34668,6 @@
     }
    ]
   },
-  "val-dallos-la-foux": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:45"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-12",
-    "to": "2027-04-04"
-   },
-   "source": "https://praloup.digisnow.app/forecast/winter/true/fr",
-   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Marin Pascal and Aiguille chairlifts; other chairlifts stop between 15:40 and 16:40.",
-   "checked": "2026-12-28"
-  },
-  "val-dallos-le-seignus": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:45"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-21",
-    "to": "2027-03-21"
-   },
-   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=seignus&lang=fr&isSoir=false",
-   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Clos Bertrand chairlift; Font Frède stops at 16:35, the Autapie tows at 16:30.",
-   "checked": "2026-12-28"
-  },
   "val-di-funes": {
    "weekday": {
     "open": "13:30",
@@ -35778,20 +34957,6 @@
     }
    ]
   },
-  "valberg": {
-   "weekday": {
-    "open": "09:00",
-    "close": "16:50"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-04-04"
-   },
-   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=valberg&lang=fr&isSoir=false",
-   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Croix du Sapet, Vasson and Clos de Maty chairlifts; Eguilles stops at 16:30, Barzès runs 09:30 to 15:45.",
-   "checked": "2026-12-28"
-  },
   "valfrejus": {
    "weekday": {
     "open": "09:00",
@@ -35961,20 +35126,6 @@
    },
    "source": "https://vals.ch/erleben/wintersport/ski-snowboard/",
    "note": "Gondola. The tows run 09:15 to 15:45.",
-   "checked": "2026-12-28"
-  },
-  "valtournenche": {
-   "weekday": {
-    "open": "08:40",
-    "close": "16:45"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-11-28",
-    "to": "2027-04-25"
-   },
-   "source": "https://drive.google.com/file/d/1SXCz1UqLcLAvnhy5WhspdsuBbcPhgdpO/view",
-   "note": "Valtournenche - Salette gondola: last ride up for skiers 16:00, last ride down 17:00. The chairlifts run from about 09:00 to between 15:45 and 16:30. Last ride up for Cervinia 14:45, for Zermatt 14:00.",
    "checked": "2026-12-28"
   },
   "vars": {
