@@ -21,5 +21,7 @@ for b in sys.argv[1:]:
         for e in p.get(k) or []:
             e['slug']=RENAME.get(e['slug'],[e['slug']])[0]
             if e['slug'] in DROPS.get(k,[]): e={'slug':e['slug'],'why':'only a daytime timetable, which proves nothing'}; out['unknown'].append(e); continue
+            # Open every day, with no times: nothing to show.
+            if k=='hours' and not any(e.get(x) for x in ('weekday','weekend','byDay')) and not any(p.get(x) for p in e.get('periods') or [] for x in ('weekday','weekend','byDay','days')) and len(e.get('days') or [])in(0,7): continue
             if e['slug'] in slugs: out[k].append(e)
 json.dump(out,open(R+'/proposed.json','w'),ensure_ascii=False,indent=1); print(len(rows),'resorts',n,'webcams',{k:len(v) for k,v in out.items() if isinstance(v,list)})
