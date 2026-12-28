@@ -48,8 +48,8 @@ class ResortFactsWorklist extends Command
             $season = SeasonStatus::recorded($r->slug);
             $need = [];
             $dates = array_filter([$season['opens'] ?? null, SeasonStatus::planned($r->slug)['closes'] ?? null]);
-            // (A notice a month old says nothing any more.)
-            if (($season['waiting'] ?? '') >= $today->copy()->subDays(30)->toDateString() || array_filter($dates, fn ($d) => $d >= $today->toDateString() && $d <= $soon)) {
+            // (Still waiting to open, however old the notice: its page can only say "check first" until someone looks.)
+            if (!empty(SeasonStatus::thisWinter($season, $today, Hemisphere::southern($r->state))['waiting']) || array_filter($dates, fn ($d) => $d >= $today->toDateString() && $d <= $soon)) {
                 $need[] = 'season-soon';
             }
             if (!$hours) {

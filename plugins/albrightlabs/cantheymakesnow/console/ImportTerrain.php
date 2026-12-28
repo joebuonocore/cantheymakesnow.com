@@ -93,7 +93,12 @@ class ImportTerrain extends Command
             $resort = Resort::find($resortId);
             // (Rounded only now: hundreds of short runs would drift.)
             $by = $stats['kmBy'] ?? [];
-            $resort->profile = ['stats' => array_filter(['runKm' => round(array_sum($by), 1), 'kmBy' => array_map(fn ($km) => round($km, 2), $by)]) + $stats] + (array) $resort->profile;
+            $resort->profile = ['statsFrom' => 'terrain', 'stats' => array_filter(['runKm' => round(array_sum($by), 1), 'kmBy' => array_map(fn ($km) => round($km, 2), $by)]) + $stats] + (array) $resort->profile;
+            $resort->forceSave();
+        }
+        // A resort that no longer gets anything extra goes back to its own area's totals (ctms:import-ski-areas).
+        foreach ($liftsOnly ? [] : Resort::whereIn('id', array_diff(array_values($areaToResort), array_keys($counted)))->where('profile', 'like', '%"statsFrom"%')->get() as $resort) {
+            $resort->profile = array_diff_key((array) $resort->profile, ['statsFrom' => 1]);
             $resort->forceSave();
         }
         $ids = array_merge(array_values($areaToResort), ...array_map('array_keys', array_values($shared)));
@@ -131,7 +136,7 @@ class ImportTerrain extends Command
     }
 
     /**
-     * Big linked areas on the map. Some runs and lifts are in one of these and in no resort's own area
+     * Big linked areas on the map. Some runs and lifts are in one of these and in no other area
      * (nine of Saint-François-Longchamp's twelve lifts are only in Le Grand Domaine): the nearest resort gets them.
      */
     const LINKED_AREAS = [
@@ -147,7 +152,9 @@ class ImportTerrain extends Command
 
     protected function fromLinkedArea(array $feature, array $ours): ?int
     {
-        if (!array_filter($feature['properties']['skiAreas'] ?? [], fn ($a) => isset(self::LINKED_AREAS[$a['properties']['id'] ?? '']))) {
+        // (In an area of its own too, it belongs to that one, tracked here or not.)
+        $areas = $feature['properties']['skiAreas'] ?? [];
+        if (!$areas || array_filter($areas, fn ($a) => !isset(self::LINKED_AREAS[$a['properties']['id'] ?? '']))) {
             return null;
         }
         // Every resort, even when only one is being imported: a lift nearer its neighbour is the neighbour's.

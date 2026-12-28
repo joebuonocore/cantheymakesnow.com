@@ -25,6 +25,8 @@ class SnowmakingFactsTest extends PluginTestCase
             SnowmakingFacts::use($entry((string) $asOf));
             $this->assertStringContainsString("(Published figures as of {$said}.)", SnowmakingFacts::sentence('test-peak', 'Test Peak'));
         }
+        SnowmakingFacts::use(['resorts' => ['test-peak' => ['coveragePct' => 80, 'coverageOf' => 'terrain', 'guns' => 260, 'note' => 'The 80% is for the upper ski area. Added 30 guns', 'sources' => ['https://example.com']]]]);
+        $this->assertStringContainsString('260 snow guns. The 80% is for the upper ski area. ', SnowmakingFacts::sentence('test-peak', 'Test Peak'));
         // Nor is a count for part of it.
         SnowmakingFacts::use(['resorts' => ['test-peak' => ['guns' => 26, 'note' => 'At Méaudre only', 'sources' => ['https://example.com']]]]);
         $this->assertStringContainsString('has 26 snow guns. At Méaudre only.', SnowmakingFacts::sentence('test-peak', 'Test Peak'));

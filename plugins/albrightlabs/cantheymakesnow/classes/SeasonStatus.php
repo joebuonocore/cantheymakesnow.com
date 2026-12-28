@@ -99,7 +99,7 @@ class SeasonStatus
     public static function thisWinter(?array $planned, Carbon $date, bool $south = false): ?array
     {
         $start = Hemisphere::seasonStart($date, $south)->toDateString();
-        foreach ($date->format('Y-m-d') >= $start ? ['opens', 'closes'] : [] as $key) {
+        foreach ($date->format('Y-m-d') >= $start ? ['opens', 'closes', 'waiting'] : [] as $key) {
             if (!empty($planned[$key]) && $planned[$key] < $start) {
                 $planned[$key] = null;
             }

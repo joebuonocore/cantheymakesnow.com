@@ -99,8 +99,8 @@ class SouthernHemisphereTest extends TestCase
 
     public function testThePassCardCountsResortsClosedForTheSeason()
     {
-        $closedDays = array_map(fn ($i) => ['date' => "2026-12-2{$i}", 'rating' => 'closed'], range(6, 9));
-        $openDays = array_map(fn ($i) => ['date' => "2026-12-2{$i}", 'rating' => 'good'], range(6, 9));
+        $days = fn (string $rating, int $n = 7) => array_map(fn ($i) => ['date' => date('Y-m-d', strtotime("2026-12-26 +{$i} days")), 'rating' => $rating], range(0, $n - 1));
+        [$closedDays, $openDays] = [$days('closed'), $days('good')];
         $row = fn ($slug, $cc, $days) => ['slug' => $slug, 'name' => ucfirst($slug), 'country' => $cc, 'days' => $days, 'goodDays' => 0,
             'windows' => [168 => ['snow' => 0.0, 'snowLabel' => null, 'sm' => 0, 'rough' => false]]];
         $best = ['rows' => [$row('gully', 'au', $closedDays), $row('basin', 'nz', $closedDays), $row('peak', 'us', $openDays)],
@@ -109,6 +109,10 @@ class SouthernHemisphereTest extends TestCase
         $this->assertSame([[], 1, true, 1], [$near['rows'], $near['closedCount'], $near['closedSouth'], $near['withinCount']]);
         $far = PassPages::within($best, 44.4, -72.7, 100, 20, 168);
         $this->assertSame([1, 0, false], [count($far['rows']), $far['closedCount'], $far['closedSouth']]);
+        // On the backup forecast only the days before its opening are kept: it isn't closed all week.
+        $best['rows'][0]['days'] = $days('closed', 3);
+        $near = PassPages::within($best, -36.4, 148.6, 300, 20, 168);
+        $this->assertSame([1, 0], [count($near['rows']), $near['closedCount']]);
     }
 
     public function testPassCoverageWording()

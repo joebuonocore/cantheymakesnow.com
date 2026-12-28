@@ -535,6 +535,13 @@ class DayVerdictRulesTest extends TestCase
         $this->assertSame([true, true, false], [DayVerdict::notOpen($kept), DayVerdict::notOpen(['days' => [['rating' => 'closed', 'kinds' => ['season']]]]), DayVerdict::notOpen(['days' => [['rating' => 'good', 'kinds' => ['check']]]])]);
         $this->assertSame('closed', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-04-02'))['state'], 'past its closing day');
         $this->assertArrayNotHasKey('check', SeasonStatus::on(['planned' => ['waiting' => null, 'opens' => '2027-01-02'] + $waiting], Carbon::parse('2027-01-06')));
+        // A day with only night skiing keeps the mark; a notice from last winter is gone by the next.
+        $evening = DayVerdict::build($this->input($this->morning('2027-01-13'), fn () => [], ['season' => ['planned' => $waiting],
+            'liftHours' => ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'weekend' => null, 'days' => ['thu', 'fri', 'sat', 'sun']],
+            'night' => ['schedule' => [['days' => ['wed'], 'close' => '21:00']], 'extra' => [], 'season' => null]]));
+        $this->assertStringContainsString('Evening only', json_encode($evening['days'][0]['reasons']));
+        $this->assertTrue(DayVerdict::unsure(DayVerdict::stored($evening)['days'][0]));
+        $this->assertSame('not-yet', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-10-20'))['state']);
         // On the backup forecast only the days before it opens are kept: nothing rated.
         $soon = ['opens' => '2027-01-11', 'closes' => '2027-03-28', 'source' => 'https://example.com/season'];
         $days = DayVerdict::closedDaysOnly(DayVerdict::build($this->input($this->morning('2027-01-09'), fn () => [], ['season' => ['planned' => $soon]])));

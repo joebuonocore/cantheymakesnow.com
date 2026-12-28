@@ -147,7 +147,8 @@ class SnowmakingFacts
         $text = "Yes. {$name} " . ($parts ? 'has ' . ResortHub::listWords(array_values($parts)) : 'makes snow');
         // A figure for a whole linked area says so.
         if ($parts && ($area = self::area($f))) {
-            $text .= ". The figure is for {$area}";
+            // "The 80% is for the upper ski area", where it's one of several figures.
+            $text .= '. ' . (preg_match('/^The \d+% is for /', $f['note'], $m) ? $m[0] : 'The figure is for ') . explode('. ', $area)[0];
         } elseif ($parts && preg_match('/^(The guns along|Guns on the|At )/', (string) $f['note'])) {
             $text .= '. ' . rtrim(explode('. ', $f['note'])[0], '.'); // part of the resort
         }

@@ -70,8 +70,8 @@ class ImportSkiAreas extends Command
                 if ($also) {
                     $ids['openskimapAlso'] = $also;
                 }
-                // One of several resorts in a mapped area: its own totals come from the terrain import.
-                if (!empty($overrides[$resort->slug]['village'])) {
+                // One of several resorts in a mapped area, or one given more than its own area has: its totals come from the terrain import.
+                if (!empty($overrides[$resort->slug]['village']) || ($oldStats && ($profile['statsFrom'] ?? null) === 'terrain')) {
                     $profile['stats'] = $oldStats;
                 }
                 [$profile['website'], $held] = ResortHub::reviewWebsite($oldWebsite, $facts['website'], $overrides[$resort->slug]['website'] ?? null);

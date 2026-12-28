@@ -627,11 +627,6 @@ class DayVerdict
             $kind = 'check';
             array_unshift($reasons, $both(fn () => LiftHours::checkText($ctx['liftHours'], $date)));
         }
-        // No word that it ever opened (SeasonStatus): the same.
-        if (!$running && !empty($season['check'])) {
-            $kind = 'unopened';
-            array_unshift($reasons, $both(fn () => $season['check']));
-        }
         // A late opening's rating already covers its evening.
         $night = $late ? null : self::night($date, $hours, $tz, $nowHour, $ctx, $windSome, $windClosed, $closeHour);
         // Only the evening that day: the evening is what there is to rate.
@@ -639,6 +634,11 @@ class DayVerdict
             $rating = $night['rating'];
             $kind = 'evening';
             $reasons = array_merge([$both(fn () => "Evening only: night skiing until {$night['close']}")], $night['reasons']);
+        }
+        // No word that it ever opened (SeasonStatus): it may not open, whatever the day would be like.
+        if (!$running && !empty($season['check'])) {
+            $kind = 'unopened';
+            array_unshift($reasons, $both(fn () => $season['check']));
         }
         return [
             'rating' => $rating, 'ratingLabel' => self::RATINGS[$rating], 'score' => self::SCORES[$rating], 'early' => $early, 'reasons' => $reasons,

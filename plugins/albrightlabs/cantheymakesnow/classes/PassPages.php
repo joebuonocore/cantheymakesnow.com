@@ -311,7 +311,8 @@ class PassPages
         }, $best['rows']);
         // Closed for the season through the whole window: left out (and counted, below, so the
         // card can say they're closed rather than that none have a forecast).
-        $isOpen = fn ($r) => !$r['days'] || array_filter($r['days'], fn ($d) => ($d['rating'] ?? null) !== 'closed');
+        // (Fewer days than the window has: on the backup forecast the days after its opening aren't rated. It isn't closed on those.)
+        $isOpen = fn ($r) => count($r['days']) < max(1, min(5, $dayCount - 1)) || array_filter($r['days'], fn ($d) => ($d['rating'] ?? null) !== 'closed');
         $closedRows = array_values(array_filter($rows, fn ($r) => !$isOpen($r)));
         $rows = array_values(array_filter($rows, $isOpen));
         // One that's blacked out on every day shown goes last: it isn't the best on their pass, whatever falls.
