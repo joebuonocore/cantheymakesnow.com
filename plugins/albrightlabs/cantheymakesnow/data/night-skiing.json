@@ -3123,6 +3123,50 @@
    "note": "Night tickets from 4 PM. Holidays to 10 PM; it names no dates, but its Dec 27 snow report shows them in use.",
    "checked": "2026-12-28"
   },
+  "diedamskopf": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2027-01-06",
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-08",
+     "to": "2027-01-29",
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-26",
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.diedamskopf.at/de/rodeln.html",
+   "note": "Not on the mountain itself: at the small Grunholz lift in Au, 19:00 to 22:00, on the same tickets. For now only tobogganing runs there; its page says night skiing is off until further notice for lack of snow.",
+   "checked": "2026-12-28"
+  },
   "dry-hill-ski-area": {
    "schedule": [
     {
@@ -3294,6 +3338,24 @@
    "season": null,
    "source": "https://www.threeriversparks.org/page/elm-creek-winter-recreation-area-hours-and-rates",
    "note": "Nightly to 9 PM, to 10 PM on New Year's Eve.",
+   "checked": "2026-12-28"
+  },
+  "faschina": {
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-02-25"
+   },
+   "source": "https://www.damuels-mellau.at/de/nachtskilauf.html",
+   "note": "Thursdays 18:00 to 21:00 on the Guggernülli lift. The page and the operator's timetable both print the first date as \"07. Jänner 2026\"; Jan 7, 2027 is a Thursday, so that is a slip.",
    "checked": "2026-12-28"
   },
   "font-romeu-pyrenees-2000": {
@@ -4107,6 +4169,26 @@
    },
    "source": "https://www.outdoor.ch/en/outdoor-ski-school/night-skiing-bodmi-arena",
    "note": "From 17:30 on the lit beginners' slope at Bodmi Arena, by drag lift, run by the ski school Outdoor. Not on the First runs.",
+   "checked": "2026-12-28"
+  },
+  "grollerkopf": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.3taeler.at/de/skiregion/schilifte-groellerkopf-uebersaxen.html",
+   "note": "Tuesday to Saturday, 19:00 to 21:00, from the 3TälerPass page, which does not say which winter. The lift has not opened yet.",
    "checked": "2026-12-28"
   },
   "grouse-mountain": {
@@ -6028,6 +6110,24 @@
    },
    "source": "https://www.kandatsu.com/price/",
    "note": "18:00 to 02:00 on Fridays, Saturdays and the day before a holiday, and five nights in a row Dec 29 to Jan 2. Only some lifts run.",
+   "checked": "2026-12-28"
+  },
+  "kanzelwand": {
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-16",
+    "to": "2027-03-10"
+   },
+   "source": "https://embed.kleinwalsertal.com/en/event/night-skiing-at-kessler-lift-and-snowpark-crystal-ground~3806",
+   "note": "Kessler lift in Riezlern, beside the Kanzelwand gondola, 19:00 to 21:00, if there is snow.",
    "checked": "2026-12-28"
   },
   "kartitsch": {
@@ -16205,6 +16305,14 @@
   },
   "salzstiegl": {
    "source": "https://www.salzstiegl.at/ski-rodelgebiet/skifahren",
+   "checked": "2026-12-28"
+  },
+  "sonnenkopf": {
+   "source": "https://sonnenkopf.com/de/preise-tarife/tageskarten.html",
+   "checked": "2026-12-28"
+  },
+  "laterns-gapfohl": {
+   "source": "https://www.laterns.net/winter/angebot/skigebiet",
    "checked": "2026-12-28"
   }
  }

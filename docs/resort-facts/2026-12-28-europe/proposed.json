@@ -2600,6 +2600,531 @@
    "note": "From Mar 1 it opens and closes an hour earlier."
   },
   {
+   "slug": "kanzelwand",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "Last ride to the Fellhorn 15:30 from the valley."
+  },
+  {
+   "slug": "hochlitten",
+   "weekday": {
+    "open": "13:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.skilifte-hochlitten.com/herzlich-willkommen/",
+   "note": "Daily 09:00 to 16:00 in the Christmas and carnival holidays, 13:00 to 16:00 Monday to Friday otherwise."
+  },
+  {
+   "slug": "silvretta-montafon",
+   "weekday": {
+    "open": "08:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.silvretta-montafon.at/en/info-service/opening-times",
+   "note": "Valisera and Versettla from 08:15, Zamang from 08:00, Hochjoch, Kapell and Grasjoch from 08:30. Last ride up between 15:45 and 16:30 by lift; last ride down 16:30."
+  },
+  {
+   "slug": "lech-zurs",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-02",
+    "to": "2027-04-18"
+   },
+   "source": "https://www.skiarlberg.at/en/lech-zuers/live-info/cable-cars-lifts",
+   "note": "Lift table read on Dec 28. Lifts open between 08:45 and 09:15 and close between 15:45 and 16:30: Schlosskopf 08:45 to 16:30, Schlegelkopf I 09:00 to 16:30, Rüfikopf 09:00 to 15:50, Zürsersee 09:00 to 16:00. Its page says some lifts run longer in February and March, without dates."
+  },
+  {
+   "slug": "damuls-mellau",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.damuels-mellau.at/de/betriebs-fahrzeiten.html",
+   "note": "The gondola in Mellau starts at 08:30 Monday to Friday and 08:00 on weekends; its last ride up is 15:30."
+  },
+  {
+   "slug": "walmendingerhorn",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-23",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "Cable car. The Zaferna chairlift runs 09:00 to 16:30."
+  },
+  {
+   "slug": "heuberg",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "Parsenn and Hubertus lifts from 08:00, the Heuberg chairlift from 08:30. Its Ifen page says Parsenn and Hubertus start at 07:45 \"from early February\" to the end of the season, without a date."
+  },
+  {
+   "slug": "warth-schrocken",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-04",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.skiarlberg.at/en/warth-schroecken/live-info/cable-cars-lifts",
+   "note": "Lift table read on Dec 28. The Falken lifts run to 16:30. The Ski Arlberg site says some lifts run longer in February and March, without dates."
+  },
+  {
+   "slug": "bodele",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.boedele.info/skigebietsinfos/betriebszeiten",
+   "note": "The Alpenblick lift runs to 15:40, Schanzenblick and Haglift to 16:00."
+  },
+  {
+   "slug": "brandnertal",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.vorarlberg-alpenregion.at/brandnertal/en/our-cable-cars/bergbahnen-brandnertal/operating-hours",
+   "note": null
+  },
+  {
+   "slug": "sonnenkopf",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-15",
+    "to": "2027-04-11"
+   },
+   "source": "https://sonnenkopf.com/de/preise-tarife/tageskarten.html",
+   "note": "Last gondola down 16:30."
+  },
+  {
+   "slug": "diedamskopf",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.diedamskopf.at/de/betriebszeiten.html",
+   "note": "Last ride up 15:45 from the valley, 16:00 from the middle station. Last ride down 16:15 from the top, 16:30 from the middle station."
+  },
+  {
+   "slug": "golm",
+   "weekday": {
+    "open": "08:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-05",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.golm.at/en/prices-service/opening-times",
+   "note": "Gondola from Vandans. The other lifts run 08:30 to 16:00, Außergolm and Innerbach from 09:00. Last gondola down 16:30."
+  },
+  {
+   "slug": "gargellen",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-11-27",
+    "to": "2027-04-11"
+   },
+   "source": "https://www.montafon.at/gargellen/en/plan-your-trip/opening-times",
+   "note": null
+  },
+  {
+   "slug": "laterns-gapfohl",
+   "weekday": {
+    "open": "08:45",
+    "close": "16:15"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-12",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.laterns.net/winter/tarife-betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "hochhaderich",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.alpenarena.com/de/skigebiet-hochhaederich-bregenzerwald",
+   "note": "Daily, page dated Dec 27."
+  },
+  {
+   "slug": "faschina",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.seilbahnen-faschina.at/de/winter/betriebszeiten.html",
+   "note": null
+  },
+  {
+   "slug": "schetteregg",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.schetteregg.at/saisonzeiten/",
+   "note": null
+  },
+  {
+   "slug": "ifen",
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "The Ifen page says the Olympia chairlift starts at 07:45 \"from early February\" to the end of the season, without a date."
+  },
+  {
+   "slug": "niedere",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:20"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-07"
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-10"
+    ],
+    [
+     "2027-01-29",
+     "2027-02-21"
+    ]
+   ],
+   "source": "https://www.seilbahn-bezau.at/informationen/",
+   "note": "Cable car times; last ride down 16:30. skiresort.com gives 09:00 to 16:00 for the ski area. The cable car runs daily from Dec 24 to Mar 7 for walkers and tobogganers, but the ski area opens only on these days, if there is snow."
+  },
+  {
+   "slug": "kristberg",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-11",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.montafon.at/kristberg/en/winter-time/alpine-skiing",
+   "note": "Ski lifts. The cable car up runs 07:45 to 18:15, to 18:45 Monday to Saturday."
+  },
+  {
+   "slug": "sonntag-stein",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-29"
+   },
+   "source": "https://www.walsertal.at/walsertal/en/experience-mobility/cable-cars/sonntag-stein-cable-cars",
+   "note": "Chairlift. The cable car from the valley runs 08:45 to 17:30."
+  },
+  {
+   "slug": "raggal",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-24",
+    "to": "2027-03-07"
+   },
+   "source": "https://www.walsertal.at/walsertal/en/experience-mobility/cable-cars/raggal-ski-lifts",
+   "note": "The Tobel lift and the conveyor belt only for now. The state tourist office says Friday to Sunday."
+  },
+  {
+   "slug": "hagenberg",
+   "weekday": {
+    "open": "12:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-20",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.bregenzerwald.at/aktivitaet/die-bregenzerwaelder-dorflifte/",
+   "note": "From the Bregenzerwald tourist office: 09:00 to 16:00 on weekends and in the holidays, 12:00 to 16:00 Monday to Friday, when there is snow. School holidays (Dec 24 to Jan 6, Feb 15 to 20) from the federal calendar at oesterreich.gv.at."
+  },
+  {
+   "slug": "alberschwende",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skiresort.com/en/ski-resort/alberschwende-brueggelekopf/",
+   "note": "From skiresort.com; its own site gives no lift hours."
+  },
+  {
+   "slug": "schuttannen",
+   "weekday": {
+    "open": "13:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "season": {
+    "from": "2026-12-18",
+    "to": "2027-03-14"
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "except": [
+    "2026-12-25",
+    "2027-01-01"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-18",
+     "to": "2026-12-23",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2026-12-24",
+     "to": "2027-01-06",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-20",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.sv-hohenems.at/liftbetriebschneebericht",
+   "note": "If there is snow: weekends, public holidays and school holidays 09:00 to 16:00, Fridays 13:00 to 16:00 from Jan 8. Closed Dec 25 and Jan 1. School holidays (Dec 24 to Jan 6, Feb 15 to 20) from the federal calendar at oesterreich.gv.at."
+  },
+  {
+   "slug": "grollerkopf",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.skiresort.com/en/ski-resort/groellerkopf-uebersaxen/",
+   "note": "From skiresort.com; the municipality's page gives no hours."
+  },
+  {
+   "slug": "krahenberg",
+   "weekday": {
+    "open": "09:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.bregenzerwald.at/aktivitaet/die-bregenzerwaelder-dorflifte/",
+   "note": "Daily when there is snow, from the Bregenzerwald tourist office. skiresort.com says shorter times during the week, without saying which."
+  },
+  {
+   "slug": "heumoserlift",
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "source": "https://www.bodensee-vorarlberg.com/skifahren-am-heumoeserlift-ebnit",
+   "note": "Planned for Saturdays and Sundays when there is snow, also Fridays in good conditions and more in the holidays. No times on the page."
+  },
+  {
    "slug": "ankogel-mallnitz",
    "weekday": {
     "open": "08:30",
@@ -10884,6 +11409,106 @@
    "note": "Wednesdays from 17:30: gondola until 21:00, last start from the middle station at 21:30. 4 km run at the Gaislachkogl."
   },
   {
+   "slug": "kanzelwand",
+   "schedule": [
+    {
+     "days": [
+      "wed"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2026-12-16",
+    "to": "2027-03-10"
+   },
+   "source": "https://embed.kleinwalsertal.com/en/event/night-skiing-at-kessler-lift-and-snowpark-crystal-ground~3806",
+   "note": "Kessler lift in Riezlern, beside the Kanzelwand gondola, 19:00 to 21:00, if there is snow."
+  },
+  {
+   "slug": "diedamskopf",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "days": [
+      "sun"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2027-01-06",
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-01-08",
+     "to": "2027-01-29",
+     "days": [
+      "fri"
+     ],
+     "close": "22:00"
+    },
+    {
+     "from": "2027-02-03",
+     "to": "2027-02-26",
+     "days": [
+      "wed",
+      "fri"
+     ],
+     "close": "22:00"
+    }
+   ],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.diedamskopf.at/de/rodeln.html",
+   "note": "Not on the mountain itself: at the small Grunholz lift in Au, 19:00 to 22:00, on the same tickets. For now only tobogganing runs there; its page says night skiing is off until further notice for lack of snow."
+  },
+  {
+   "slug": "faschina",
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-07",
+    "to": "2027-02-25"
+   },
+   "source": "https://www.damuels-mellau.at/de/nachtskilauf.html",
+   "note": "Thursdays 18:00 to 21:00 on the Guggernülli lift. The page and the operator's timetable both print the first date as \"07. Jänner 2026\"; Jan 7, 2027 is a Thursday, so that is a slip."
+  },
+  {
+   "slug": "grollerkopf",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "waiting": "2026-12-28",
+   "season": null,
+   "source": "https://www.3taeler.at/de/skiregion/schilifte-groellerkopf-uebersaxen.html",
+   "note": "Tuesday to Saturday, 19:00 to 21:00, from the 3TälerPass page, which does not say which winter. The lift has not opened yet."
+  },
+  {
    "slug": "bad-kleinkirchheim",
    "schedule": [
     {
@@ -13504,6 +14129,16 @@
    "source": "https://www.imster-bergbahnen.at/preise-zeiten/oeffnungszeiten/betrieb-winter/"
   },
   {
+   "slug": "sonnenkopf",
+   "source": "https://sonnenkopf.com/de/preise-tarife/tageskarten.html",
+   "note": "Its site says the slopes are closed every day from the end of lift operation at 16:30."
+  },
+  {
+   "slug": "laterns-gapfohl",
+   "source": "https://www.laterns.net/winter/angebot/skigebiet",
+   "note": "Its page says all slopes are closed from 17:00 without exception; on Wednesday evenings two are open for ski touring only."
+  },
+  {
    "slug": "annaberg-lower-austria",
    "source": "https://www.annaberg.info/betriebszeiten"
   },
@@ -14668,6 +15303,230 @@
    "waiting": null,
    "source": "https://www.katzenkopf-leutasch.at/de/",
    "note": "Closing day from skiresort.info; its own site says mid-March, depending on snow."
+  },
+  {
+   "slug": "kanzelwand",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": null
+  },
+  {
+   "slug": "hochlitten",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skilifte-hochlitten.com/herzlich-willkommen/",
+   "note": "Daily from Dec 26 with one lift; weekends may have run earlier."
+  },
+  {
+   "slug": "silvretta-montafon",
+   "opens": "2026-11-27",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.silvretta-montafon.at/en/info-service/opening-times",
+   "note": "Hochjoch, Kapell and Garfrescha run Dec 19 to Apr 4. The Grasjoch lift also runs on the weekend of Apr 17 and 18 for the \"Spring Session\"."
+  },
+  {
+   "slug": "lech-zurs",
+   "opens": "2026-12-02",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+   "note": "Some lifts may stay closed at the start and end."
+  },
+  {
+   "slug": "damuls-mellau",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.damuels-mellau.at/de/betriebs-fahrzeiten.html",
+   "note": null
+  },
+  {
+   "slug": "walmendingerhorn",
+   "opens": "2026-12-23",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "New cable car, opened Dec 23 (also vol.at). The Zaferna chairlift was to run from Dec 19."
+  },
+  {
+   "slug": "heuberg",
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "Parsenn chairlift from Dec 11, Heuberg chairlift from Dec 12."
+  },
+  {
+   "slug": "warth-schrocken",
+   "opens": "2026-12-04",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+   "note": "Some lifts may stay closed at the start and end."
+  },
+  {
+   "slug": "bodele",
+   "opens": null,
+   "closes": "2027-03-29",
+   "waiting": "2026-12-28",
+   "source": "https://www.boedele.info/skigebietsinfos/betriebszeiten",
+   "note": "Planned from Nov 14 if there was snow; the page still says no skiing is possible yet, and shows 0 of 10 lifts open. skiresort.com gives Jan 2 as the planned start."
+  },
+  {
+   "slug": "brandnertal",
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.vorarlberg-alpenregion.at/brandnertal/en/our-cable-cars/bergbahnen-brandnertal/operating-hours",
+   "note": "Dec 5 to 8 in Brand only, then daily from Dec 12."
+  },
+  {
+   "slug": "sonnenkopf",
+   "opens": "2026-12-15",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://sonnenkopf.com/de/preise-tarife/tageskarten.html",
+   "note": "Its price page starts the season on Dec 15, and so does the Ski Arlberg page about it. The Ski Arlberg season table and the state tourist office give Dec 11."
+  },
+  {
+   "slug": "diedamskopf",
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.diedamskopf.at/de/betriebszeiten.html",
+   "note": null
+  },
+  {
+   "slug": "golm",
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.golm.at/en/prices-service/opening-times",
+   "note": "The weekend of Nov 28 and 29, then daily from Dec 5."
+  },
+  {
+   "slug": "gargellen",
+   "opens": "2026-11-27",
+   "closes": "2027-04-11",
+   "waiting": null,
+   "source": "https://www.montafon.at/gargellen/en/plan-your-trip/opening-times",
+   "note": null
+  },
+  {
+   "slug": "laterns-gapfohl",
+   "opens": "2026-12-12",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.laterns.net/winter/tarife-betriebszeiten",
+   "note": null
+  },
+  {
+   "slug": "hochhaderich",
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.vorarlberg.travel/aktivitaet/betriebszeiten-skigebiete/",
+   "note": "Its own site gives no dates. Opening day from the state tourist office; closing day from skiresort.com, which starts the season on Dec 5."
+  },
+  {
+   "slug": "faschina",
+   "opens": "2026-12-18",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.seilbahnen-faschina.at/de/winter/betriebszeiten.html",
+   "note": null
+  },
+  {
+   "slug": "schetteregg",
+   "opens": "2026-12-12",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.schetteregg.at/saisonzeiten/",
+   "note": "Planned weekends Dec 12 and 13 and Dec 19 and 20, then daily from Dec 24. The first weekend, Dec 5 and 6, was called off for lack of snow."
+  },
+  {
+   "slug": "ifen",
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "The small Gaisbühl lift in the valley from Dec 4."
+  },
+  {
+   "slug": "niedere",
+   "opens": "2026-12-26",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.seilbahn-bezau.at/informationen/",
+   "note": "Ski area, if there is snow; the cable car from Dec 24."
+  },
+  {
+   "slug": "kristberg",
+   "opens": "2026-12-11",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.kristberg.at/schneezeit/fahrplan-der-montafoner-kristbergbahn.html",
+   "note": "Cable car dates, from the timetable on the Kristberg hotel site and the state tourist office. skiresort.com starts the skiing on Dec 18."
+  },
+  {
+   "slug": "sonntag-stein",
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "waiting": null,
+   "source": "https://www.walsertal.at/walsertal/en/experience-mobility/cable-cars/sonntag-stein-cable-cars",
+   "note": null
+  },
+  {
+   "slug": "gurtis-bazora",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-23",
+   "source": "https://www.schilift-bazora.at/",
+   "note": "The Bazora site says everything is ready but the snow is missing."
+  },
+  {
+   "slug": "raggal",
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "source": "https://www.walsertal.at/walsertal/en/experience-mobility/cable-cars/raggal-ski-lifts",
+   "note": "Dec 19 and 20, then daily from Dec 24. Closing day from skiresort.com."
+  },
+  {
+   "slug": "hagenberg",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skilifte-hagenberg.at/",
+   "note": "Its site shows both lifts closed; the state tourist office lists it as opening when there is snow."
+  },
+  {
+   "slug": "alberschwende",
+   "opens": "2026-12-19",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skilifte-alberschwende.at/",
+   "note": "Planned; its site says operation is \"possible from Dec 19\". Not confirmed as open."
+  },
+  {
+   "slug": "schuttannen",
+   "opens": "2026-12-18",
+   "closes": "2027-03-14",
+   "waiting": null,
+   "source": "https://www.sv-hohenems.at/liftbetriebschneebericht",
+   "note": "Planned, if there is snow. Not confirmed as open."
+  },
+  {
+   "slug": "grollerkopf",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-28",
+   "source": "https://www.skiresort.com/en/ski-resort/groellerkopf-uebersaxen/",
+   "note": "From skiresort.com, which shows it closed on Dec 28 and gives Jan 2 as the planned start, if there is snow."
   },
   {
    "slug": "ankogel-mallnitz",
@@ -17650,6 +18509,98 @@
   {
    "slug": "zoblen-schattwald",
    "reason": "Night skiing: nothing on its site either way."
+  },
+  {
+   "slug": "silvretta-montafon",
+   "reason": "Night skiing: none found on its site; skiresort.com marks it \"not available\", but its own site does not say."
+  },
+  {
+   "slug": "lech-zurs",
+   "reason": "Night skiing: nothing on the pages read; skiresort.com marks Ski Arlberg \"not available\". A single evening in Zürs on Dec 1 was a pre-season event."
+  },
+  {
+   "slug": "damuls-mellau",
+   "reason": "Night skiing: its night skiing page names only the Guggernülli lift in Faschina, which is its own entry; it does not say there is none in Damüls or Mellau."
+  },
+  {
+   "slug": "walmendingerhorn",
+   "reason": "Night skiing: nothing on its own page."
+  },
+  {
+   "slug": "heuberg",
+   "reason": "Night skiing: skiresort.com lists the Hubertus lift in Hirschegg on Thursdays, 20:00 to 22:00, with no season; the lift company names only the Kessler lift in Riezlern (Kanzelwand)."
+  },
+  {
+   "slug": "warth-schrocken",
+   "reason": "Night skiing: nothing on the pages read; skiresort.com marks Ski Arlberg \"not available\"."
+  },
+  {
+   "slug": "bodele",
+   "reason": "Night skiing: skiresort.com marks it \"not available\", but its own site does not say."
+  },
+  {
+   "slug": "brandnertal",
+   "reason": "Night skiing: its page says the slopes close at 17:00 except for ski touring evenings (Tuesday and Wednesday), but it also lists a guest slalom on Thursdays, 17:00 to 19:00. No public night skiing found."
+  },
+  {
+   "slug": "golm",
+   "reason": "Night skiing: its page says all slopes are closed after operating hours (08:30 to 16:00) and lists no evening skiing; skiresort.com marks it \"not available\". Nothing says so outright."
+  },
+  {
+   "slug": "gargellen",
+   "reason": "Night skiing: skiresort.com marks it \"not available\", but its own site does not say."
+  },
+  {
+   "slug": "hochhaderich",
+   "reason": "Night skiing: skiresort.com marks it \"not available\", but its own site does not say."
+  },
+  {
+   "slug": "schetteregg",
+   "reason": "Night skiing: skiresort.com marks it \"not available\", but its own site does not say."
+  },
+  {
+   "slug": "ifen",
+   "reason": "Night skiing: skiresort.com marks it \"not available\", but its own site does not say."
+  },
+  {
+   "slug": "niedere",
+   "reason": "Night skiing: skiresort.com marks it \"not available\", but its own site does not say."
+  },
+  {
+   "slug": "kristberg",
+   "reason": "Night skiing: skiresort.com marks it \"not available\", but its own site does not say."
+  },
+  {
+   "slug": "sonntag-stein",
+   "reason": "Night skiing: its page announces evenings called \"Sonne, Mond, Schnee\" as \"coming soon\", without saying what they are; skiresort.com marks it \"not available\"."
+  },
+  {
+   "slug": "gurtis-bazora",
+   "reason": "Hours: skiresort.com gives 10:00 to 16:00 with shorter times during the week, without saying which. Closing day: none found. Night skiing: nothing on either site."
+  },
+  {
+   "slug": "raggal",
+   "reason": "Night skiing: skiresort.com marks it \"not available\", but its own site does not say."
+  },
+  {
+   "slug": "hagenberg",
+   "reason": "Opening and closing day: not published. Night skiing: nothing on its site."
+  },
+  {
+   "slug": "alberschwende",
+   "reason": "Closing day: not published. Night skiing: nothing on its site."
+  },
+  {
+   "slug": "schuttannen",
+   "reason": "Night skiing: the club ran some evenings last winter and the regional tourist office says it is possible by arrangement; nothing about this winter."
+  },
+  {
+   "slug": "krahenberg",
+   "reason": "Season: open on Dec 28, but no opening or closing day is published. Night skiing: nothing on its site."
+  },
+  {
+   "slug": "heumoserlift",
+   "reason": "Season, lift times and night skiing: own site unreadable; the regional tourist office says only that skiing is possible from December if there is snow."
   },
   {
    "slug": "ankogel-mallnitz",

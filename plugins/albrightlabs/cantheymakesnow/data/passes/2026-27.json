@@ -5562,6 +5562,39 @@
      }
     },
     {
+     "slug": "lech-zurs",
+     "name": "Lech Zürs",
+     "state": "AT-8",
+     "source": "https://www.epicpass.com/regions/europe/austria/ski-arlberg.aspx",
+     "access": {
+      "epic": {
+       "days": 3,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": "Only with a stay booked directly at a participating lodging property, normally at least 3 consecutive nights",
+       "note": "3 consecutive days in total, once per season; some properties ask for longer stays. Epic Local and Epic Day Passes are not included.",
+       "blackoutsUnstated": true,
+       "pool": "ski-arlberg"
+      }
+     }
+    },
+    {
+     "slug": "silvretta-montafon",
+     "name": "Silvretta Montafon",
+     "state": "AT-8",
+     "source": "https://www.epicpass.com/regions/europe/austria/silvretta-montafon.aspx",
+     "access": {
+      "epic": {
+       "days": 5,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "5 days; no lodging requirement. Epic Local and Epic Day Passes are not included.",
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
      "slug": "disentis",
      "name": "Disentis",
      "state": "CH-GR",
@@ -18495,6 +18528,78 @@
      }
     },
     {
+     "slug": "heuberg",
+     "name": "Heuberg",
+     "state": "AT-8",
+     "source": "https://www.indyskipass.com/our-resorts/oberstdorf-kleinwalsertal-bergbahnen",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day, across seven areas in Austria and Germany; Indy names Ifen, Fellhorn/Kanzelwand and Nebelhorn, and the operator's site adds Walmendingerhorn and Heuberg.",
+       "pool": "oberstdorf-kleinwalsertal"
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day, across seven areas in Austria and Germany; Indy names Ifen, Fellhorn/Kanzelwand and Nebelhorn, and the operator's site adds Walmendingerhorn and Heuberg.",
+       "pool": "oberstdorf-kleinwalsertal"
+      }
+     }
+    },
+    {
+     "slug": "ifen",
+     "name": "Ifen",
+     "state": "AT-8",
+     "source": "https://www.indyskipass.com/our-resorts/oberstdorf-kleinwalsertal-bergbahnen",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day, across seven areas in Austria and Germany; Indy names Ifen, Fellhorn/Kanzelwand and Nebelhorn, and the operator's site adds Walmendingerhorn and Heuberg.",
+       "pool": "oberstdorf-kleinwalsertal"
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day, across seven areas in Austria and Germany; Indy names Ifen, Fellhorn/Kanzelwand and Nebelhorn, and the operator's site adds Walmendingerhorn and Heuberg.",
+       "pool": "oberstdorf-kleinwalsertal"
+      }
+     }
+    },
+    {
+     "slug": "walmendingerhorn",
+     "name": "Walmendingerhorn",
+     "state": "AT-8",
+     "source": "https://www.indyskipass.com/our-resorts/oberstdorf-kleinwalsertal-bergbahnen",
+     "access": {
+      "indy": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day, across seven areas in Austria and Germany; Indy names Ifen, Fellhorn/Kanzelwand and Nebelhorn, and the operator's site adds Walmendingerhorn and Heuberg.",
+       "pool": "oberstdorf-kleinwalsertal"
+      },
+      "indy-plus": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "2 days, plus 25% off a third day, across seven areas in Austria and Germany; Indy names Ifen, Fellhorn/Kanzelwand and Nebelhorn, and the operator's site adds Walmendingerhorn and Heuberg.",
+       "pool": "oberstdorf-kleinwalsertal"
+      }
+     }
+    },
+    {
      "slug": "engstligenalp",
      "name": "Engstligenalp",
      "state": "CH-BE",
@@ -23046,10 +23151,7 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Lech/Zürs",
-    "Lechtal village lifts",
-    "Sonnenkopf",
-    "Warth-Schröcken"
+    "Lechtal village lifts"
    ],
    "resorts": [
     {
@@ -23064,6 +23166,54 @@
        "blackouts": [],
        "restrictions": null,
        "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "lech-zurs",
+     "name": "Lech Zürs",
+     "state": "AT-8",
+     "source": "https://www.skiarlberg.at/en/tickets-season-times/prices-tickets-winter",
+     "access": {
+      "ski-arlberg-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "sonnenkopf",
+     "name": "Sonnenkopf",
+     "state": "AT-8",
+     "source": "https://www.skiarlberg.at/en/tickets-season-times/prices-tickets-winter",
+     "access": {
+      "ski-arlberg-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Lifts run December 11, 2026 to April 11, 2027.",
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "warth-schrocken",
+     "name": "Warth-Schröcken",
+     "state": "AT-8",
+     "source": "https://www.skiarlberg.at/en/tickets-season-times/prices-tickets-winter",
+     "access": {
+      "ski-arlberg-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Lifts run December 4, 2026 to April 11, 2027.",
        "blackoutsUnstated": true
       }
      }
@@ -30063,15 +30213,12 @@
     "Braunwald",
     "Brunni-Haggenegg",
     "Brunni-Holzegg-Rotenflue",
-    "Damüls",
     "Ebenalp-Horn",
     "Elm",
     "Flumserberg",
     "Hoher Kasten",
     "Ibergeregg-Handgruobi",
-    "Laterns-Gapfohl",
     "Malbun (Liechtenstein)",
-    "Mellau",
     "Pizol",
     "Sattel-Hochstuckli",
     "Skilifte Ibergeregg",
@@ -30080,6 +30227,38 @@
     "Wolzenalp"
    ],
    "resorts": [
+    {
+     "slug": "damuls-mellau",
+     "name": "Damüls-Mellau",
+     "state": "AT-8",
+     "source": "https://www.flumserberg.ch/en/information/Tickets-rates/Annual-pass",
+     "access": {
+      "meilenweiss-annual": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "laterns-gapfohl",
+     "name": "Laterns-Gapfohl",
+     "state": "AT-8",
+     "source": "https://www.flumserberg.ch/en/information/Tickets-rates/Annual-pass",
+     "access": {
+      "meilenweiss-annual": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
     {
      "slug": "grusch-danusa",
      "name": "Grüsch-Danusa",
@@ -30136,14 +30315,11 @@
     "Hüttegglift",
     "Kinderland Rinn",
     "Kolsassberg",
-    "Lech/Zürs",
     "Seefeld Birkenlift",
     "Skilift Trins",
     "Sonnenbahn Milders",
     "Sonnenberglift",
-    "Sonnenkopf",
     "Vögelsberg",
-    "Warth-Schröcken",
     "Wildstättlift Wattenberg"
    ],
    "resorts": [
@@ -30483,6 +30659,57 @@
        "blackoutsUnstated": true
       }
      }
+    },
+    {
+     "slug": "lech-zurs",
+     "name": "Lech Zürs",
+     "state": "AT-8",
+     "source": "https://www.freizeitticket.at/ski-arlberg/",
+     "access": {
+      "freizeitticket-tirol": {
+       "days": 3,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "3 visits in total across Ski Arlberg.",
+       "blackoutsUnstated": true,
+       "pool": "ski-arlberg"
+      }
+     }
+    },
+    {
+     "slug": "sonnenkopf",
+     "name": "Sonnenkopf",
+     "state": "AT-8",
+     "source": "https://www.freizeitticket.at/ski-arlberg/",
+     "access": {
+      "freizeitticket-tirol": {
+       "days": 3,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "3 visits in total across Ski Arlberg.",
+       "blackoutsUnstated": true,
+       "pool": "ski-arlberg"
+      }
+     }
+    },
+    {
+     "slug": "warth-schrocken",
+     "name": "Warth-Schröcken",
+     "state": "AT-8",
+     "source": "https://www.freizeitticket.at/ski-arlberg/",
+     "access": {
+      "freizeitticket-tirol": {
+       "days": 3,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "3 visits in total across Ski Arlberg.",
+       "blackoutsUnstated": true,
+       "pool": "ski-arlberg"
+      }
+     }
     }
    ]
   },
@@ -30521,40 +30748,21 @@
    ],
    "saleNote": null,
    "untracked": [
-    "Alberschwende",
     "Balderschwang, Steibis and Oberstaufen (Germany)",
     "Bizau",
     "Boden Bschlabs",
     "Buch",
-    "Bödele",
-    "Damüls",
     "Dornbirn Ebnit",
     "Elbigenalp",
     "Gramais",
-    "Gröllerkopf-Übersaxen",
-    "Gurtis",
-    "Hagenberg",
     "Hittisau",
     "Holzgau",
     "Häselgehr",
-    "Laterns-Gapfohl",
-    "Mellau",
     "Möggers",
-    "Raggal",
     "Reuthe",
     "Riefensberg Hochlitten",
-    "Schuttannen",
-    "Sibratsgfäll",
-    "Skigebiet Diedamskopf",
-    "Skigebiet Fontanella-Faschina",
-    "Skigebiet Hochhäderich",
-    "Skigebiet Niedere (Andelsbuch-Bezau)",
-    "Skigebiet Schetteregg",
-    "Sonnenkopf",
-    "Sonntag Stein",
     "Stanzach",
-    "Sulzberg",
-    "Warth-Schröcken"
+    "Sulzberg"
    ],
    "resorts": [
     {
@@ -30564,6 +30772,433 @@
      "source": "https://www.lechtaler-bergbahnen.at/de/3-taeler-pass-winter.html",
      "access": {
       "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "alberschwende",
+     "name": "Alberschwende",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "bodele",
+     "name": "Bödele",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "damuls-mellau",
+     "name": "Damüls-Mellau",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "diedamskopf",
+     "name": "Diedamskopf",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "faschina",
+     "name": "Faschina",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "grollerkopf",
+     "name": "Gröllerkopf",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "gurtis-bazora",
+     "name": "Gurtis-Bazora",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hagenberg",
+     "name": "Hagenberg",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "hochhaderich",
+     "name": "Hochhäderich",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "krahenberg",
+     "name": "Krähenberg",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "laterns-gapfohl",
+     "name": "Laterns-Gapfohl",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "niedere",
+     "name": "Niedere",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "raggal",
+     "name": "Raggal",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "schetteregg",
+     "name": "Schetteregg",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "schuttannen",
+     "name": "Schuttannen",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "sonnenkopf",
+     "name": "Sonnenkopf",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "sonntag-stein",
+     "name": "Sonntag-Stein",
+     "state": "AT-8",
+     "source": "https://www.3taeler.at/en/3-taeler-ski-areas.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "warth-schrocken",
+     "name": "Warth-Schröcken",
+     "state": "AT-8",
+     "source": "https://www.warth-schroecken.at/en/winter/prices-and-rates/tickets-3-valley-pass.html",
+     "access": {
+      "3-taeler-pass-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wildpass",
+   "name": "WildPass Montafon Brandnertal",
+   "operator": "Montafon Brandnertal Bergbahnen Pool",
+   "url": "https://www.wildpass.at/en/wildpass/season-pass",
+   "checkedOn": "2026-12-28",
+   "products": [
+    {
+     "id": "wildpass-winter-season",
+     "name": "WildPass Winter Season Pass",
+     "url": "https://www.wildpass.at/en/wildpass/season-pass",
+     "price": {
+      "adult": 1010,
+      "currency": "EUR"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": null,
+     "onSaleNow": true,
+     "notes": "Montafon, Brandnertal and Walgau. €777 until December 8.",
+     "lastPrice": {
+      "adult": 1010,
+      "currency": "EUR",
+      "from": false,
+      "asOf": "2026-12-28",
+      "source": "https://www.wildpass.at/en/wildpass/season-pass"
+     }
+    }
+   ],
+   "variants": [
+    "Monday to Friday version €798.",
+    "Senior €959; child €404.",
+    "Also 3 free days at each of the four AlpsPass areas."
+   ],
+   "saleNote": null,
+   "untracked": [
+    "Bazora",
+    "Muttersberg",
+    "Schnifisberg",
+    "Vermuntbahn"
+   ],
+   "resorts": [
+    {
+     "slug": "brandnertal",
+     "name": "Brandnertal",
+     "state": "AT-8",
+     "source": "https://www.wildpass.at/en/wildpass/season-pass",
+     "access": {
+      "wildpass-winter-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "gargellen",
+     "name": "Gargellen",
+     "state": "AT-8",
+     "source": "https://www.wildpass.at/en/wildpass/season-pass",
+     "access": {
+      "wildpass-winter-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "golm",
+     "name": "Golm",
+     "state": "AT-8",
+     "source": "https://www.wildpass.at/en/wildpass/season-pass",
+     "access": {
+      "wildpass-winter-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "gurtis-bazora",
+     "name": "Gurtis-Bazora",
+     "state": "AT-8",
+     "source": "https://www.wildpass.at/en/wildpass/season-pass",
+     "access": {
+      "wildpass-winter-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "kristberg",
+     "name": "Kristberg",
+     "state": "AT-8",
+     "source": "https://www.wildpass.at/en/wildpass/season-pass",
+     "access": {
+      "wildpass-winter-season": {
+       "days": "unlimited",
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null,
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "silvretta-montafon",
+     "name": "Silvretta Montafon",
+     "state": "AT-8",
+     "source": "https://www.wildpass.at/en/wildpass/season-pass",
+     "access": {
+      "wildpass-winter-season": {
        "days": "unlimited",
        "reservations": false,
        "blackouts": [],

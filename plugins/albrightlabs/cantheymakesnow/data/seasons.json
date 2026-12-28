@@ -80,6 +80,13 @@
    "note": "Opening-weekend prices ran Dec 26 and 27; the Dec 19 opening was postponed.",
    "checked": "2026-12-27"
   },
+  "alberschwende": {
+   "opens": "2026-12-19",
+   "closes": null,
+   "source": "https://www.skilifte-alberschwende.at/",
+   "note": "Planned; its site says operation is \"possible from Dec 19\". Not confirmed as open.",
+   "checked": "2026-12-28"
+  },
   "albiez-montrond": {
    "opens": "2026-12-19",
    "closes": "2027-03-21",
@@ -600,6 +607,14 @@
    "note": "Opens Monday, Dec 28 (10 AM to 9 PM).",
    "checked": "2026-12-27"
   },
+  "bodele": {
+   "opens": null,
+   "closes": "2027-03-29",
+   "source": "https://www.boedele.info/skigebietsinfos/betriebszeiten",
+   "note": "Planned from Nov 14 if there was snow; the page still says no skiing is possible yet, and shows 0 of 10 lifts open. skiresort.com gives Jan 2 as the planned start.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
   "bodental": {
    "opens": null,
    "closes": "2027-03-07",
@@ -649,6 +664,13 @@
    "closes": "2027-03-29",
    "source": "https://www.churbergbahnen.ch/de/Bergbahnen/Betriebszeiten-Tarife",
    "note": "Weekends and holidays Dec 5 to 13 and Mar 20 to 29, daily Dec 19 to Mar 14.",
+   "checked": "2026-12-28"
+  },
+  "brandnertal": {
+   "opens": "2026-12-05",
+   "closes": "2027-03-29",
+   "source": "https://www.vorarlberg-alpenregion.at/brandnertal/en/our-cable-cars/bergbahnen-brandnertal/operating-hours",
+   "note": "Dec 5 to 8 in Brand only, then daily from Dec 12.",
    "checked": "2026-12-28"
   },
   "brandywine": {
@@ -1126,6 +1148,13 @@
    "note": "Marked planned (予定) on the site.",
    "checked": "2026-12-26"
   },
+  "damuls-mellau": {
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "source": "https://www.damuels-mellau.at/de/betriebs-fahrzeiten.html",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "dartmouth-skiway": {
    "opens": "2027-01-02",
    "closes": null,
@@ -1166,6 +1195,13 @@
    "closes": "2027-05-02",
    "source": "https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten",
    "note": "Glacier skiing on Wednesdays and weekends Oct 24 to Nov 15, then closed; daily from Dec 19. Lagalb runs Dec 19 to Apr 4.",
+   "checked": "2026-12-28"
+  },
+  "diedamskopf": {
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "source": "https://www.diedamskopf.at/de/betriebszeiten.html",
+   "note": null,
    "checked": "2026-12-28"
   },
   "discovery-ski-area": {
@@ -1325,6 +1361,13 @@
    "opens": "2026-12-05",
    "closes": "2027-03-29",
    "source": "https://www.fanningberg.info/das-skigebiet-fanningberg.html",
+   "note": null,
+   "checked": "2026-12-28"
+  },
+  "faschina": {
+   "opens": "2026-12-18",
+   "closes": "2027-04-04",
+   "source": "https://www.seilbahnen-faschina.at/de/winter/betriebszeiten.html",
    "note": null,
    "checked": "2026-12-28"
   },
@@ -1510,6 +1553,13 @@
    "note": "Closing day from the Swiss Tourism snow report; its own site says weekends in April in good conditions.",
    "checked": "2026-12-28"
   },
+  "gargellen": {
+   "opens": "2026-11-27",
+   "closes": "2027-04-11",
+   "source": "https://www.montafon.at/gargellen/en/plan-your-trip/opening-times",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "gavarnie-gedre": {
    "opens": "2026-12-24",
    "closes": "2027-03-14",
@@ -1579,6 +1629,13 @@
    "closes": "2027-03-21",
    "source": "https://www.sportberg-goldeck.com/en/",
    "note": "Open Dec 5 to 8 and Dec 12 to 13, daily from Dec 18.",
+   "checked": "2026-12-28"
+  },
+  "golm": {
+   "opens": "2026-11-28",
+   "closes": "2027-04-04",
+   "source": "https://www.golm.at/en/prices-service/opening-times",
+   "note": "The weekend of Nov 28 and 29, then daily from Dec 5.",
    "checked": "2026-12-28"
   },
   "goulier": {
@@ -1694,6 +1751,14 @@
    "note": "Kleine Scheidegg side; reduced from Apr 4, when Männlichen (open Dec 12) closes. The price list had planned Nov 21, snow permitting.",
    "checked": "2026-12-28"
   },
+  "grollerkopf": {
+   "opens": null,
+   "closes": "2027-03-07",
+   "source": "https://www.skiresort.com/en/ski-resort/groellerkopf-uebersaxen/",
+   "note": "From skiresort.com, which shows it closed on Dec 28 and gives Jan 2 as the planned start, if there is snow.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
   "grossarltal-dorfgastein": {
    "opens": "2026-12-04",
    "closes": "2027-04-04",
@@ -1750,6 +1815,14 @@
    "note": "Saanenmöser - Saanerslochgrat and Hornberg. Schönried and Zweisimmen run Dec 19 to Mar 29, St. Stephan Dec 26 to Mar 29. The weekend of Nov 28 was planned if there was snow.",
    "checked": "2026-12-28"
   },
+  "gurtis-bazora": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.schilift-bazora.at/",
+   "note": "The Bazora site says everything is ready but the snow is missing.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-23"
+  },
   "guzet": {
    "opens": "2026-12-23",
    "closes": "2027-03-21",
@@ -1790,6 +1863,14 @@
    "closes": "2027-03-21",
    "source": "https://weathernews.jp/ski/spot/33303/",
    "note": "Listed as not open yet on Dec 28 (10 cm of snow), opening late December. The city page gives no opening day.",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-28"
+  },
+  "hagenberg": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.skilifte-hagenberg.at/",
+   "note": "Its site shows both lifts closed; the state tourist office lists it as opening when there is snow.",
    "checked": "2026-12-28",
    "waiting": "2026-12-28"
   },
@@ -1945,6 +2026,13 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "heuberg": {
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "Parsenn chairlift from Dec 11, Heuberg chairlift from Dec 12.",
+   "checked": "2026-12-28"
+  },
   "heutal": {
    "opens": "2026-12-25",
    "closes": "2027-03-07",
@@ -2072,6 +2160,13 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "hochhaderich": {
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "source": "https://www.vorarlberg.travel/aktivitaet/betriebszeiten-skigebiete/",
+   "note": "Its own site gives no dates. Opening day from the state tourist office; closing day from skiresort.com, which starts the season on Dec 5.",
+   "checked": "2026-12-28"
+  },
   "hochkar": {
    "opens": "2026-12-04",
    "closes": "2027-04-04",
@@ -2100,6 +2195,13 @@
    "note": "\"Still no operation, we have to wait with the start\"; no day given.",
    "checked": "2026-12-28",
    "waiting": "2026-12-28"
+  },
+  "hochlitten": {
+   "opens": "2026-12-26",
+   "closes": null,
+   "source": "https://www.skilifte-hochlitten.com/herzlich-willkommen/",
+   "note": "Daily from Dec 26 with one lift; weekends may have run earlier.",
+   "checked": "2026-12-28"
   },
   "hochoetz": {
    "opens": "2026-12-04",
@@ -2242,6 +2344,13 @@
    "closes": "2027-03-22",
    "source": "https://www.ibukinosato.co.jp/qa",
    "note": "Opened Dec 26.",
+   "checked": "2026-12-28"
+  },
+  "ifen": {
+   "opens": "2026-12-11",
+   "closes": "2027-04-04",
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "The small Gaisbühl lift in the valley from Dec 4.",
    "checked": "2026-12-28"
   },
   "iizuna-resort": {
@@ -2493,6 +2602,13 @@
    "closes": "2027-03-07",
    "source": "https://www.oeschinensee.ch/tarife-fahrplan/",
    "note": "Winter season of the gondola.",
+   "checked": "2026-12-28"
+  },
+  "kanzelwand": {
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": null,
    "checked": "2026-12-28"
   },
   "kappl": {
@@ -2777,6 +2893,13 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "kristberg": {
+   "opens": "2026-12-11",
+   "closes": "2027-03-29",
+   "source": "https://www.kristberg.at/schneezeit/fahrplan-der-montafoner-kristbergbahn.html",
+   "note": "Cable car dates, from the timetable on the Kristberg hotel site and the state tourist office. skiresort.com starts the skiing on Dec 18.",
+   "checked": "2026-12-28"
+  },
   "kronplatz": {
    "opens": "2026-11-28",
    "closes": "2027-04-11",
@@ -2998,6 +3121,13 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "laterns-gapfohl": {
+   "opens": "2026-12-12",
+   "closes": "2027-03-29",
+   "source": "https://www.laterns.net/winter/tarife-betriebszeiten",
+   "note": null,
+   "checked": "2026-12-28"
+  },
   "lauchernalp": {
    "opens": "2026-12-05",
    "closes": "2027-04-11",
@@ -3128,6 +3258,13 @@
    "note": "Slopes closed, waiting for natural snow; no opening day given.",
    "checked": "2026-12-27",
    "waiting": "2026-12-27"
+  },
+  "lech-zurs": {
+   "opens": "2026-12-02",
+   "closes": "2027-04-18",
+   "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+   "note": "Some lifts may stay closed at the start and end.",
+   "checked": "2026-12-28"
   },
   "lenk-betelberg": {
    "opens": "2026-12-19",
@@ -4158,6 +4295,13 @@
    "note": "Opening day from skiresort.com (Dec 5 was planned); the closing day is on its own site.",
    "checked": "2026-12-28"
   },
+  "niedere": {
+   "opens": "2026-12-26",
+   "closes": "2027-03-07",
+   "source": "https://www.seilbahn-bezau.at/informationen/",
+   "note": "Ski area, if there is snow; the cable car from Dec 24.",
+   "checked": "2026-12-28"
+  },
   "niederhorn": {
    "opens": null,
    "closes": "2027-03-07",
@@ -4735,6 +4879,13 @@
    "note": null,
    "checked": "2026-12-28"
   },
+  "raggal": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-07",
+   "source": "https://www.walsertal.at/walsertal/en/experience-mobility/cable-cars/raggal-ski-lifts",
+   "note": "Dec 19 and 20, then daily from Dec 24. Closing day from skiresort.com.",
+   "checked": "2026-12-28"
+  },
   "ramsau-am-dachstein": {
    "opens": "2026-12-04",
    "closes": "2027-03-29",
@@ -5180,6 +5331,13 @@
    "note": "Weekends and Wednesdays from Nov 28 if there was snow. Closed Mar 8 and 9.",
    "checked": "2026-12-28"
   },
+  "schetteregg": {
+   "opens": "2026-12-12",
+   "closes": "2027-03-29",
+   "source": "https://www.schetteregg.at/saisonzeiten/",
+   "note": "Planned weekends Dec 12 and 13 and Dec 19 and 20, then daily from Dec 24. The first weekend, Dec 5 and 6, was called off for lack of snow.",
+   "checked": "2026-12-28"
+  },
   "schladming-planai-hochwurzen": {
    "opens": "2026-11-20",
    "closes": "2027-04-04",
@@ -5208,6 +5366,14 @@
    "note": "Its page gives Dec 12 as the season start, then \"from Dec 26 lifts running\". Closing day from the tourism office.",
    "checked": "2026-12-28"
   },
+  "schneiderkopf": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.vorarlberg.travel/aktivitaet/betriebszeiten-skigebiete/",
+   "note": "The state tourist office lists it among the hills that open when there is snow (Dec 16).",
+   "checked": "2026-12-28",
+   "waiting": "2026-12-16"
+  },
   "schoneben-haideralm": {
    "opens": "2026-12-05",
    "closes": "2027-04-03",
@@ -5227,6 +5393,13 @@
    "closes": null,
    "source": "https://www.shantycreek.com/ski/conditions-cams/",
    "note": "Opened Dec 27.",
+   "checked": "2026-12-28"
+  },
+  "schuttannen": {
+   "opens": "2026-12-18",
+   "closes": "2027-03-14",
+   "source": "https://www.sv-hohenems.at/liftbetriebschneebericht",
+   "note": "Planned, if there is snow. Not confirmed as open.",
    "checked": "2026-12-28"
   },
   "schwabenbergarena-turnau": {
@@ -5435,6 +5608,13 @@
    "source": "https://www.skisilverstar.com/the-mountain/hours-of-operation/",
    "note": "Opening day from the resort's hours page.",
    "checked": "2026-12-25"
+  },
+  "silvretta-montafon": {
+   "opens": "2026-11-27",
+   "closes": "2027-04-11",
+   "source": "https://www.silvretta-montafon.at/en/info-service/opening-times",
+   "note": "Hochjoch, Kapell and Garfrescha run Dec 19 to Apr 4. The Grasjoch lift also runs on the weekend of Apr 17 and 18 for the \"Spring Session\".",
+   "checked": "2026-12-28"
   },
   "simonhohe": {
    "opens": "2026-12-05",
@@ -5683,6 +5863,20 @@
    "note": "Opening day \"just around the corner\", in a report dated Dec 20 that is still up.",
    "checked": "2026-12-28",
    "waiting": "2026-12-28"
+  },
+  "sonnenkopf": {
+   "opens": "2026-12-15",
+   "closes": "2027-04-11",
+   "source": "https://sonnenkopf.com/de/preise-tarife/tageskarten.html",
+   "note": "Its price page starts the season on Dec 15, and so does the Ski Arlberg page about it. The Ski Arlberg season table and the state tourist office give Dec 11.",
+   "checked": "2026-12-28"
+  },
+  "sonntag-stein": {
+   "opens": "2026-12-19",
+   "closes": "2027-03-29",
+   "source": "https://www.walsertal.at/walsertal/en/experience-mobility/cable-cars/sonntag-stein-cable-cars",
+   "note": null,
+   "checked": "2026-12-28"
   },
   "soyumura-229": {
    "opens": null,
@@ -6482,6 +6676,20 @@
    "source": "https://ooyaski.com/",
    "note": "Season OPEN news for Dec 26.",
    "checked": "2026-12-26"
+  },
+  "walmendingerhorn": {
+   "opens": "2026-12-23",
+   "closes": "2027-04-04",
+   "source": "https://www.ok-bergbahnen.com/info-service/oeffnungszeiten/",
+   "note": "New cable car, opened Dec 23 (also vol.at). The Zaferna chairlift was to run from Dec 19.",
+   "checked": "2026-12-28"
+  },
+  "warth-schrocken": {
+   "opens": "2026-12-04",
+   "closes": "2027-04-11",
+   "source": "https://www.skiarlberg.at/en/tickets-season-times/season-times-winter",
+   "note": "Some lifts may stay closed at the start and end.",
+   "checked": "2026-12-28"
   },
   "wasen": {
    "opens": null,
