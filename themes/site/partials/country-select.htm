@@ -1,0 +1,9 @@
+description = "The country switch: a menu of the choices in Scopes::MENU. site.js keeps every copy in step ([data-country-select]). Pass id (unique on the page) and label (its accessible name; a visible label can point at the id instead)."
+==
+<select class="form-select country-select" id="{{ id }}" data-country-select autocomplete="off"{% if label %} aria-label="{{ label }}"{% endif %}>
+    {% for group, keys in countryMenu() %}
+        <optgroup label="{{ group }}">
+            {% for c in keys %}<option value="{{ c.key == 'both' ? '' : c.key }}">{{ c.key == 'both' ? 'US and Canada' : c.name }}</option>{% endfor %}
+        </optgroup>
+    {% endfor %}
+</select>

@@ -203,7 +203,7 @@ class Passes
     {
         $resorts = array_filter($pass['resorts'] ?? [], fn ($r) => $product === null || isset($r['access'][$product]));
         $codes = array_unique(array_map(fn ($r) => strtolower(\AlbrightLabs\CanTheyMakeSnow\Models\Resort::countryOf($r['state'] ?? null)), array_values($resorts)));
-        return implode(' ', array_values(array_intersect(['us', 'ca', 'jp', 'au', 'nz'], $codes)));
+        return implode(' ', array_values(array_intersect(['us', 'ca', 'at', 'ch', 'fr', 'it', 'jp', 'au', 'nz'], $codes)));
     }
 
     /**

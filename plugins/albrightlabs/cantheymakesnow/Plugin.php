@@ -164,6 +164,10 @@ class Plugin extends PluginBase
 
         return [
             'functions' => [
+                // The country switch: its choices, in the menu's groups.
+                'countryChoices' => fn () => array_map([\AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::class, 'get'], array_keys(\AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::ALL)),
+                'countryMenu' => fn () => array_map(fn ($keys) => array_map([\AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::class, 'get'], $keys), \AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::MENU),
+                'pagePartial' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::partial(),
                 // Site-wide card for pages without a lookup result (null if it can't be drawn).
                 'defaultShareImage' => fn () => ShareImage::available() ? url('share.png') : null,
                 // Every state and province with an enabled resort, by name, for the footer's links.

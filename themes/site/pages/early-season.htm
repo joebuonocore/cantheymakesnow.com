@@ -7,14 +7,11 @@ meta_description = "Which US, Canadian, Japanese, Australian and New Zealand ski
 
 [Locations]
 ==
-{% set rows = Locations.seasonWatch() %}
-{# Chips: US states A–Z, then Canadian provinces and Japanese prefectures after a label (the country switch hides the other countries'). #}
-{% set caCodes = Locations.countryCodes('CA') %}
-{% set jpCodes = Locations.countryCodes('JP') %}
-{# Australia and New Zealand join in April, when their season starts (SeasonHistory::watch), and get chips then. #}
+{% set scopeCodes = Locations.scopeCodes() %}
+{% set rows = Locations.seasonWatch()|filter(r => r.state in scopeCodes) %}
+{# Chips: the states of the choice this page renders, by country (US states by code, the rest by name). Australia and New Zealand join in April, when their season starts (SeasonHistory::watch). #}
 {% set south = rows|filter(r => r.state|cc in ['au', 'nz'])|length > 0 %}
-{% set anzCodes = Locations.countryCodes('ANZ') %}
-{% set states = Locations.resortsByState()|filter(g => south or g.country not in ['AU', 'NZ'])|map(g => g.code)|sort %}
+{% set groups = Locations.resortsByState()|filter(g => g.code in scopeCodes and (south or g.country not in ['AU', 'NZ'])) %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page watch-page">
@@ -23,16 +20,15 @@ meta_description = "Which US, Canadian, Japanese, Australian and New Zealand ski
             <p class="prose">Resorts need cold, dry hours to build a base before natural snow arrives. This ranks every resort by how many hours it has been cold enough to make snow (wet-bulb below {{ (-2)|temp|raw }} at the base or summit) so far this season, plus how many more are forecast for the next 7 days. It says nothing about when a resort will open: that depends on water, crews and how much terrain they cover.</p>
 
             {% partial 'country-note' %}
+            <div data-swap="watch">
             {% if not south %}<p class="snowfall__none" data-scope="anz">Australia and New Zealand join this watch on April 1, with their first snowmaking weather. They ski from about June to early October.</p>{% endif %}
             <div class="watch-filter" role="group" aria-label="Show resorts in these states (pick one or more)">
                 <button type="button" class="saved__chip" data-state="" aria-pressed="true">All states</button>
-                {% for code in states %}{% if code not in caCodes and code not in jpCodes and code not in anzCodes %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="us" aria-pressed="false">{{ code }}</button>{% endif %}{% endfor %}
-                {% set provinces = states|filter(c => c in caCodes) %}
-                {% if provinces|length %}<span class="directory__country" data-cc="ca">Canada:</span>{% for code in provinces %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="ca" aria-pressed="false">{{ code }}</button>{% endfor %}{% endif %}
-                {% set prefectures = states|filter(c => c in jpCodes)|sort((a, b) => a|stateLabel <=> b|stateLabel) %}
-                {% if prefectures|length %}<span class="directory__country" data-cc="jp">Japan:</span>{% for code in prefectures %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="jp" aria-pressed="false">{{ code|stateLabel }}</button>{% endfor %}{% endif %}
-                {% set southern = states|filter(c => c in anzCodes)|sort((a, b) => a|stateLabel <=> b|stateLabel) %}
-                {% if southern|length %}<span class="directory__country" data-cc="nz">Australia and New Zealand:</span>{% for code in southern %}<button type="button" class="saved__chip" data-state="{{ code }}" data-cc="{{ code|cc }}" aria-pressed="false">{{ code|stateLabel }}</button>{% endfor %}{% endif %}
+                {% for g in groups|filter(g => g.country == 'US')|sort((a, b) => a.code <=> b.code) %}<button type="button" class="saved__chip" data-state="{{ g.code }}" data-cc="us" aria-pressed="false">{{ g.code }}</button>{% endfor %}
+                {% for cc, name in {CA: 'Canada', AT: 'Austria', CH: 'Switzerland', FR: 'France', IT: 'Italy', JP: 'Japan', AU: 'Australia', NZ: 'New Zealand'} %}
+                    {% set inCountry = groups|filter(g => g.country == cc)|sort((a, b) => a.code|stateLabel <=> b.code|stateLabel) %}
+                    {% if inCountry|length %}<span class="directory__country" data-cc="{{ cc|lower }}">{{ name }}:</span>{% for g in inCountry %}<button type="button" class="saved__chip" data-state="{{ g.code }}" data-cc="{{ cc|lower }}" aria-pressed="false">{{ g.code|stateLabel }}</button>{% endfor %}{% endif %}
+                {% endfor %}
             </div>
             <p class="snow-board__meta" data-watch-count aria-live="polite"></p>
 
@@ -53,6 +49,7 @@ meta_description = "Which US, Canadian, Japanese, Australian and New Zealand ski
                         {% endfor %}
                     </tbody>
                 </table>
+            </div>
             </div>
             <p class="snow-board__meta">"So far" counts hours since we started our hourly log on November 10, 2026 (resorts added since count from their first logged day), using the closest-to-real-time forecast for each hour. Forecasts are NOAA's in the US and Open-Meteo's everywhere else. See <a href="{{ 'how-it-works'|page }}">how it works</a>, and the <a href="{{ 'season'|page }}">season page</a> for daily totals and leaderboards.</p>
         </div>

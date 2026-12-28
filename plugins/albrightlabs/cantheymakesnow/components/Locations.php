@@ -270,6 +270,17 @@ class Locations extends ComponentBase
         return Resort::countryCodes($country);
     }
 
+    /** The country switch's choices this page renders (Scopes), and the states their rows cover. */
+    public function scopes(): array
+    {
+        return \AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::all();
+    }
+
+    public function scopeCodes(): array
+    {
+        return \AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::codes();
+    }
+
     /**
      * Resorts ranked by new snow (optionally in one state), for the snow
      * forecast page, the home page and state pages.

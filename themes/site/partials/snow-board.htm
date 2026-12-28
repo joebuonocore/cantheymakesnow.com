@@ -1,9 +1,8 @@
 description = "Snow forecast page: resorts ranked by new snow at the base in the next 24/48/72 hours (SnowBoard). Every resort with snow in any window is rendered; site.js re-sorts and hides rows when the window changes."
 ==
 {# The country switch: rows carry data-cc; the top 5, counts and the empty note come per country (data-scope). #}
-{% set scopes = [{key: 'both', codes: Locations.countryCodes('NA'), adj: ''}, {key: 'us', codes: Locations.countryCodes('US'), adj: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), adj: 'Canadian'}, {key: 'jp', codes: Locations.countryCodes('JP'), adj: 'Japanese'}, {key: 'anz', codes: Locations.countryCodes('ANZ'), adj: 'Australian and NZ'}] %}
-{% set caCodes = Locations.countryCodes('CA') %}
-{% set board = Locations.snowBoard() %}
+{% set scopes = Locations.scopes() %}
+{% set board = Locations.snowBoard(Locations.scopeCodes()) %}
 {% set hours = board.hours %}
 {% set visible = board.rows|filter(r => (r.totals[hours] ?? 0) >= 0.1)|length %}
 <div class="split__col">
@@ -12,6 +11,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
 <section class="list-card" aria-labelledby="bestTitle">
     <h2 class="section-title" id="bestTitle">Best snow conditions for skiing and snowboarding right now</h2>
     <p class="snow-board__intro">Resorts open for the season, ranked by new snow due in the next 24 hours, then whether they can make snow right now.</p>
+    <div data-swap="best">
     {% for scope in scopes %}
     {% set best = Locations.bestBoard(scope.codes).rows|slice(0, 5) %}
     <div data-scope="{{ scope.key }}">
@@ -34,7 +34,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
         {% endif %}
     </div>
     {% endfor %}
-
+    </div>
 </section>
 
 <section class="snow-board" aria-labelledby="snowListTitle">
@@ -48,7 +48,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
     </div>
     <p class="snow-board__intro">Ski resorts ranked by new snow in the forecast (NOAA in the US, Open-Meteo everywhere else) for the next <span data-hours-label>{{ hours }}</span> hours, at the base. Summits often get more.</p>
 
-    <ol class="snow-board__list">
+    <ol class="snow-board__list" data-swap="rows">
         {% for row in board.rows %}
             <li class="snow-board__row" data-cc="{{ row.state|cc }}" data-name="{{ row.name }}"{% for h in [24, 48, 72] %} data-in-{{ h }}="{{ h == 72 ? (row.totals[72] ?? row.totals[48] ?? 0) : (row.totals[h] ?? 0) }}"{% endfor %}{{ (row.totals[hours] ?? 0) < 0.1 ? ' hidden' }}>
                 <div class="snow-board__place">
@@ -67,12 +67,12 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
             </li>
         {% endfor %}
     </ol>
-    <p class="snow-board__empty"{{ visible ? ' hidden' }}>
-        No measurable snow is forecast at any of our <span data-scope="us">US </span><span data-scope="ca">Canadian </span><span data-scope="jp">Japanese </span><span data-scope="anz">Australian or New Zealand </span>resorts in the next <span data-hours-label>{{ hours }}</span> hours.
+    <p class="snow-board__empty" data-swap="empty"{{ visible ? ' hidden' }}>
+        No measurable snow is forecast at any of our {% for scope in scopes %}{% if scope.adj %}<span data-scope="{{ scope.key }}">{{ scope.key == 'anz' ? 'Australian or New Zealand' : scope.adj }} </span>{% endif %}{% endfor %}resorts in the next <span data-hours-label>{{ hours }}</span> hours.
         <a href="{{ 'resorts'|page }}">See every resort's snowmaking forecast</a>.
     </p>
 
-    {% if board.updatedLabel %}<p class="snow-board__meta">From NOAA and Open-Meteo forecasts for {{ board.checked }} resorts, updated {{ board.updatedLabel }}.</p>{% endif %}
+    <p class="snow-board__meta" data-swap="meta">{% if board.updatedLabel %}From NOAA and Open-Meteo forecasts for {{ board.checked }} resorts, updated {{ board.updatedLabel }}.{% endif %}</p>
 </section>
 
 {% partial 'alerts-area-form' %}

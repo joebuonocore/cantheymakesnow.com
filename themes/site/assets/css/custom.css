@@ -298,8 +298,7 @@ body.screen-root { display: flex; flex-direction: column; }
     .site-header__nav { gap: 0; }
     .site-header__nav a { padding-inline: 0.3rem; font-size: 0.85rem; }
     .site-header__tools { gap: 0.4rem; }
-    /* Five country choices since Australia and New Zealand joined. */
-    .country-toggle--bar button { padding-inline: 0.4rem; font-size: 0.82rem; }
+    .country-bar .country-select { max-width: 9rem; font-size: 0.82rem; }
 }
 @media (min-width: 992px) and (max-width: 1149.98px) {
     .site-header__brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1610,42 +1609,53 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 :root[data-country="ca"] .directory__country { margin-left: 0; }
 
 /* ---- Country switch (North America / US / Canada / Japan / Aus & NZ) ---------
-   Browsing lists render every country. Rows carry data-cc ("us"/"ca"/"jp"/"au"/"nz");
-   lists whose top N or counts differ by country render a version per choice with
-   data-scope ("both" = North America, "us", "ca", "jp", "anz"). <html data-country>
-   (set before paint) picks what shows. The default is North America: Japanese rows
-   show only with Japan chosen, Australian and NZ rows only with "anz". Links that
-   should always show (footer, directory, pickers) carry data-cc-keep; navigation to
-   Japan, Australia or New Zealand (footer, directory, region links) carries
-   data-cc-nav: shown by default, hidden when another single country is chosen.
-   Resort, state and region pages never carry either. */
-:root[data-country="us"] :is([data-cc="ca"], [data-cc="jp"], [data-cc="au"], [data-cc="nz"]):not([data-cc-keep]),
-:root[data-country="ca"] :is([data-cc="us"], [data-cc="jp"], [data-cc="au"], [data-cc="nz"]):not([data-cc-keep]),
-:root[data-country="jp"] :is([data-cc="us"], [data-cc="ca"], [data-cc="au"], [data-cc="nz"]):not([data-cc-keep]),
-:root[data-country="anz"] :is([data-cc="us"], [data-cc="ca"], [data-cc="jp"]):not([data-cc-keep]),
-:root:not([data-country]) :is([data-cc="jp"], [data-cc="au"], [data-cc="nz"]):not([data-cc-keep]):not([data-cc-nav]) { display: none !important; }
+   Rows carry data-cc ("us", "fr"); lists whose top N or counts differ by choice render a
+   version per choice with data-scope ("both" = the US and Canada, "us", "ca", "eu", "at",
+   "ch", "fr", "it", "jp", "anz"). <html data-country> (set before paint) picks what shows.
+   Pages arrive with the US and Canada; other choices are fetched into [data-swap]
+   (Scopes, site.js). Links that should always show carry data-cc-keep; navigation to the
+   other countries (footer, directory, region links) carries data-cc-nav: shown by default,
+   hidden when one country is chosen. Resort, state and region pages never carry either. */
+:root[data-country="us"] [data-cc]:not([data-cc="us"], [data-cc-keep]),
+:root[data-country="ca"] [data-cc]:not([data-cc="ca"], [data-cc-keep]),
+:root[data-country="jp"] [data-cc]:not([data-cc="jp"], [data-cc-keep]),
+:root[data-country="at"] [data-cc]:not([data-cc="at"], [data-cc="eu"], [data-cc-keep]),
+:root[data-country="ch"] [data-cc]:not([data-cc="ch"], [data-cc="eu"], [data-cc-keep]),
+:root[data-country="fr"] [data-cc]:not([data-cc="fr"], [data-cc="eu"], [data-cc-keep]),
+:root[data-country="it"] [data-cc]:not([data-cc="it"], [data-cc="eu"], [data-cc-keep]),
+:root[data-country="eu"] [data-cc]:not([data-cc="eu"], [data-cc="at"], [data-cc="ch"], [data-cc="fr"], [data-cc="it"], [data-cc-keep]),
+:root[data-country="anz"] [data-cc]:not([data-cc="au"], [data-cc="nz"], [data-cc-keep]),
+:root:not([data-country]) [data-cc]:not([data-cc="us"], [data-cc="ca"], [data-cc-keep], [data-cc-nav]) { display: none !important; }
 /* What spans several countries (a season pass): data-in lists them ("us ca jp"); it shows where any is chosen. */
 :root[data-country="us"] [data-in]:not([data-in~="us"], [data-cc-keep]),
 :root[data-country="ca"] [data-in]:not([data-in~="ca"], [data-cc-keep]),
 :root[data-country="jp"] [data-in]:not([data-in~="jp"], [data-cc-keep]),
+:root[data-country="at"] [data-in]:not([data-in~="at"], [data-cc-keep]),
+:root[data-country="ch"] [data-in]:not([data-in~="ch"], [data-cc-keep]),
+:root[data-country="fr"] [data-in]:not([data-in~="fr"], [data-cc-keep]),
+:root[data-country="it"] [data-in]:not([data-in~="it"], [data-cc-keep]),
+:root[data-country="eu"] [data-in]:not([data-in~="at"], [data-in~="ch"], [data-in~="fr"], [data-in~="it"], [data-cc-keep]),
 :root[data-country="anz"] [data-in]:not([data-in~="au"], [data-in~="nz"], [data-cc-keep]),
 :root:not([data-country]) [data-in]:not([data-in~="us"], [data-in~="ca"], [data-cc-keep]) { display: none !important; }
 :root[data-country] [data-scope="both"],
 :root:not([data-country="us"]) [data-scope="us"],
 :root:not([data-country="ca"]) [data-scope="ca"],
+:root:not([data-country="eu"]) [data-scope="eu"],
+:root:not([data-country="at"]) [data-scope="at"],
+:root:not([data-country="ch"]) [data-scope="ch"],
+:root:not([data-country="fr"]) [data-scope="fr"],
+:root:not([data-country="it"]) [data-scope="it"],
 :root:not([data-country="jp"]) [data-scope="jp"],
 :root:not([data-country="anz"]) [data-scope="anz"] { display: none !important; }
-.country-toggle button { padding-left: 0.55rem; padding-right: 0.55rem; }
-/* Five choices: short labels on narrow phones (N. Am. / US / CA / JP / AU/NZ), full names read out. */
-.country-toggle .cc-abbr { display: none; }
-@media (max-width: 479.98px) {
-    .country-toggle .cc-full { display: none; }
-    .country-toggle .cc-abbr { display: inline; }
-}
+/* The switch: one menu, as wide as what it says. Lists being fetched for it fade until they're in. */
+.country-select { width: auto; min-height: 44px; font-size: 0.9rem; }
+.country-bar .country-select { max-width: 11.5rem; min-height: 38px; text-overflow: ellipsis; }
+[data-swap][aria-busy="true"] { opacity: 0.45; transition: opacity 0.15s ease-out 0.15s; }
+@media (prefers-reduced-motion: reduce) { [data-swap][aria-busy="true"] { transition: none; } }
 .site-header__country { align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-.site-header__country > span { color: var(--text-muted); font-size: 0.9rem; }
+.site-header__country > label { color: var(--text-muted); font-size: 0.9rem; }
 /* The bar version shows on wide screens; on narrow ones it's in the menu panel. */
-@media (max-width: 991.98px) { .country-toggle--bar { display: none; } }
+@media (max-width: 991.98px) { .country-bar { display: none; } }
 @media (min-width: 992px) { .site-header__country { display: none !important; } }
 /* "Showing US resorts only · Show all" under a filtered page's heading. */
 /* The on-page country bar: the switch on phones (the header's is in the menu there),
@@ -1655,7 +1665,6 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .split__col > .country-filter { margin-bottom: 0 !important; }
 .country-filter__control { display: flex; align-items: center; gap: 0.6rem; }
 .country-filter__label { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
-.country-filter .country-toggle button { font-size: 0.85rem; min-height: 34px; padding-left: 0.8rem; padding-right: 0.8rem; }
 .country-note { display: none; margin: 0; font-size: 0.9rem; color: var(--text-muted); }
 @media (min-width: 992px) {
     .country-filter__control { display: none; }
@@ -1669,7 +1678,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
    so the country switch can hide a link without leaving a stray dot: with one country chosen, its
    last link (data-cc-last) ends the list. */
 .region-links a:not(:last-of-type)::after, .directory__regions a:not(:last-of-type)::after { content: "·"; display: inline-block; margin: 0 0 0 0.4em; color: var(--text-muted); text-decoration: none; }
-:root:is([data-country="us"], [data-country="ca"], [data-country="jp"]) :is(.region-links, .directory__regions) a[data-cc-last]::after { content: none; }
+:root:is([data-country="us"], [data-country="ca"], [data-country="jp"], [data-country="at"], [data-country="ch"], [data-country="fr"], [data-country="it"]) :is(.region-links, .directory__regions) a[data-cc-last]::after { content: none; }
 /* Map pins outside the chosen country (browsing pages): faded, no name. */
 .is-other-country { opacity: 0.22; }
 .is-other-country .map-label { display: none !important; }
@@ -2648,11 +2657,9 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 /* Inside a padded card on phones, the label goes above the five choices so they fit. */
 @media (max-width: 430px) {
     .snow-board .country-filter__control { flex-wrap: wrap; gap: 0.35rem; }
-    .snow-board .country-filter .country-toggle button { padding-inline: 0.55rem; }
 }
 /* The smallest phones: five country choices beside their label, without widening the page. */
 @media (max-width: 374.98px) {
-    .country-filter .country-toggle button { padding-inline: 0.4rem; font-size: 0.82rem; }
 }
 
 /* --- Privacy choices: the analytics question (partials/privacy-choice.htm) and the switch on /privacy.

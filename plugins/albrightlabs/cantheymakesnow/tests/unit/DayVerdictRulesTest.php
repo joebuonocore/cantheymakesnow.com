@@ -337,13 +337,22 @@ class DayVerdictRulesTest extends TestCase
         $this->assertSame(['closed', 'Not open on Dec 21'], [$v['days'][0]['rating'], $this->texts($v['days'][0])[0]]);
     }
 
-    public function testThePagesHoursAreTheOnesTheRatingsUse()
+    /** In quarters, so they can run side by side (phpunit --filter '#quarter 1$'). */
+    public static function quarters(): array
+    {
+        return ['quarter 1' => [0], 'quarter 2' => [1], 'quarter 3' => [2], 'quarter 4' => [3]];
+    }
+
+    /** @dataProvider quarters */
+    public function testThePagesHoursAreTheOnesTheRatingsUse(int $quarter)
     {
         // Every resort, every third day of the winter: what the sidebar says about today is what on(), runsOn()
         // and closeOn() say, whatever its dated hours.
         LiftHours::use(null);
         NightSkiing::use(null);
-        foreach (LiftHours::all()['resorts'] as $slug => $e) {
+        $resorts = array_filter(LiftHours::all()['resorts'], fn ($slug) => crc32($slug) % 4 === $quarter, ARRAY_FILTER_USE_KEY);
+        $this->assertGreaterThan(100, count($resorts));
+        foreach ($resorts as $slug => $e) {
             foreach (range(0, 99, 3) as $i) {
                 $day = Carbon::parse('2026-12-28')->addDays($i);
                 $where = "{$slug} on {$day->toDateString()}";

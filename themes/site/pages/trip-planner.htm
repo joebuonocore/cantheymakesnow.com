@@ -91,7 +91,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                     <ol class="snow-board__list trip-results">
                         {% for r in plan.results %}
                             {# A distance search follows the country switch; a state picked by hand always shows. #}
-                            <li class="snow-board__row" data-rank="{{ loop.index }}" data-cc="{{ r.state|cc }}"{% if plan.area.state is defined or r.state|cc in ['jp', 'au', 'nz'] %} data-cc-keep{% endif %}>
+                            <li class="snow-board__row" data-rank="{{ loop.index }}" data-cc="{{ r.state|cc }}"{% if plan.area.state is defined or r.state|cc not in ['us', 'ca'] %} data-cc-keep{% endif %}>
                                 <div class="snow-board__place">
                                     <a href="{{ r.url }}">{{ r.name }}</a> <span class="snow-board__state">{{ r.state|stateLabel }}{% if r.driveMinutes is not null %} · {{ r.driveMinutes >= 60 ? (r.driveMinutes // 60) ~ ' h' ~ (r.driveMinutes % 60 ? ' ' ~ (r.driveMinutes % 60) ~ ' min' : '') : r.driveMinutes ~ ' min' }} drive{% elseif r.distanceMi is not null %} · {{ r.distanceMi|distance|raw }}{% endif %}</span>
                                     {% if plan.onPasses[r.slug] is defined %}<span class="snow-board__detail trip-results__pass">On your {{ plan.onPasses[r.slug] }}</span>{% endif %}
@@ -126,13 +126,15 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                 <h2 class="section-title trip-results__title">Or start with a state</h2>
                 {% partial 'country-note' %}
                 {# The country switch: the biggest states, provinces or prefectures (North America by default, data-scope). #}
-                {% for scope in [{key: 'both', country: null}, {key: 'us', country: 'US'}, {key: 'ca', country: 'CA'}, {key: 'jp', country: 'JP'}, {key: 'anz', country: 'ANZ'}] %}
+                <div data-swap="states">
+                {% for scope in Locations.scopes() %}
                 <ul class="tiles" data-scope="{{ scope.key }}">
-                    {% for g in plan.states|filter(g => scope.country == 'ANZ' ? g.country in ['AU', 'NZ'] : (scope.country ? g.country == scope.country : g.country in ['US', 'CA']))|sort((a, b) => b.resorts|length <=> a.resorts|length)|slice(0, 8) %}
+                    {% for g in plan.states|filter(g => g.code in scope.codes)|sort((a, b) => b.resorts|length <=> a.resorts|length)|slice(0, 8) %}
                         <li><a href="{{ 'trip-planner'|page }}?state={{ g.code }}" rel="nofollow"><span class="tiles__name">{{ g.name }}</span> <span>{{ g.resorts|length }} {{ g.resorts|length == 1 ? 'resort' : 'resorts' }}</span></a></li>
                     {% endfor %}
                 </ul>
                 {% endfor %}
+                </div>
             {% endif %}
         </div>
     </section>

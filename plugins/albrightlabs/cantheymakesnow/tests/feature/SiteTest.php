@@ -333,8 +333,19 @@ class SiteTest extends PluginTestCase
             $this->get('/resorts/japan')->assertStatus(200)->assertSee('Japanese ski resorts: snow and snowmaking forecast');
             // Browsing lists: Japan has its own version and its rows are marked; the default (North America) leaves it out.
             $home = $this->get('/')->assertStatus(200)->getContent();
-            $this->assertStringContainsString('data-scope="jp"', $home);
-            $this->assertStringContainsString('data-country-choice="jp"', $home);
+            $this->assertStringNotContainsString('hero-brand__now" data-scope="jp"', $home, 'Fetched when Japan is chosen');
+            $this->assertStringContainsString('<option value="jp">Japan</option>', $home);
+            $japan = $this->get('/?cc=jp')->assertStatus(200)->assertSee('name="robots" content="noindex"', false)->getContent();
+            $this->assertStringContainsString('hero-brand__now" data-scope="jp"', $japan);
+            $this->assertStringNotContainsString('hero-brand__now" data-scope="us"', $japan);
+            $board = $this->get('/snowmaking-forecast?cc=jp')->assertStatus(200)->getContent();
+            $this->assertStringNotContainsString('snow-board__row" data-cc="us"', $board);
+            // Every part of the page the script replaces is in both.
+            preg_match_all('/data-swap="([a-z-]+)"/', $home, $a);
+            preg_match_all('/data-swap="([a-z-]+)"/', $japan, $b);
+            $this->assertSame($a[1], $b[1]);
+            $this->assertNotEmpty($a[1]);
+            $this->assertStringNotContainsString('hero-brand__now" data-scope="jp"', $this->get('/?cc=nowhere')->assertStatus(200)->getContent());
             $this->assertStringContainsString('Ski resorts in Japan', $home);
             $this->assertSame([$us->state], array_values(array_unique(array_column(\AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard::popular(10, null, Resort::countryCodes('NA')), 'state'))));
         } finally {
@@ -394,8 +405,8 @@ class SiteTest extends PluginTestCase
             $this->get('/resorts/australia')->assertStatus(200)->assertSee('Australian ski resorts');
             $this->get('/resorts/new-zealand')->assertStatus(200)->assertSee('New Zealand ski resorts');
             $home = $this->get('/')->assertStatus(200)->getContent();
-            $this->assertStringContainsString('data-scope="anz"', $home);
-            $this->assertStringContainsString('data-country-choice="anz"', $home);
+            $this->assertStringContainsString('<option value="anz">Australia and New Zealand</option>', $home);
+            $this->assertStringContainsString('hero-brand__now" data-scope="anz"', $this->get('/?cc=anz')->assertStatus(200)->getContent());
             $this->assertStringContainsString('Ski resorts in Australia', $home);
             $this->assertStringContainsString('Ski resorts in New Zealand', $home);
         } finally {
@@ -564,7 +575,8 @@ class SiteTest extends PluginTestCase
         foreach (['/', '/snow-forecast', '/snowmaking-forecast', '/season', '/resorts'] as $url) {
             $main = explode('<footer', explode('<main', $this->get($url)->getContent())[1])[0];
             $this->assertStringContainsString('class="country-filter"', $main, $url);
-            $this->assertStringContainsString('data-country-choice="ca"', $main, $url);
+            $this->assertStringContainsString('data-country-select', $main, $url);
+            $this->assertStringContainsString('<option value="fr">France</option>', $main, $url);
         }
 
         // Resort, state, province and region pages are never filtered (the footer and header aside).
@@ -573,7 +585,7 @@ class SiteTest extends PluginTestCase
             $this->assertStringNotContainsString('data-cc=', $main, $url);
             $this->assertStringNotContainsString('data-scope=', $main, $url);
             $this->assertStringNotContainsString('data-country-filter', $main, $url);
-            $this->assertStringNotContainsString('data-country-choice', $main, $url);
+            $this->assertStringNotContainsString('data-country-select', $main, $url);
         }
     }
 
@@ -1142,7 +1154,7 @@ class SiteTest extends PluginTestCase
 
         $label = $start->copy()->setTimezone('America/New_York')->format('D, M j');
         $this->get('/season')->assertStatus(200)
-            ->assertSee("On {$label}, 1 of 1 US and Canadian ski resorts (100%) could make snow for at least an hour", false)
+            ->assertSee("On {$label}, 1 of 1 North American ski resorts (100%) could make snow for at least an hour", false)
             ->assertSee('Test-peak, ND</a> (14 h)', false)
             ->assertSee('id="board-snowWeek"', false);
         $leaders = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::leaders('ND');

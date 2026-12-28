@@ -39,7 +39,8 @@ function onStart()
             <p class="prose">How many ski resorts in the US, Canada, Japan, Australia and New Zealand could make snow each day this season, which have had the most of it, and where the most new snow has fallen. Every number comes from our own hourly log of the forecasts at each resort's base and summit.</p>
             {% partial 'country-note' %}
             {# The country switch: the summary, index and leaderboards for North America, the US, Canada, Japan, Australia and New Zealand (data-scope). #}
-            {% for scope in [{key: 'both', codes: Locations.countryCodes('NA'), what: 'US and Canadian ski resorts'}, {key: 'us', codes: Locations.countryCodes('US'), what: 'US ski resorts'}, {key: 'ca', codes: Locations.countryCodes('CA'), what: 'Canadian ski resorts'}, {key: 'jp', codes: Locations.countryCodes('JP'), what: 'Japanese ski resorts'}, {key: 'anz', codes: Locations.countryCodes('ANZ'), what: 'ski resorts in Australia and New Zealand'}] %}
+            <div data-swap="season">
+            {% for scope in Locations.scopes() %}
             {% set index = Locations.seasonIndex(scope.codes) %}
             {% set boards = Locations.seasonLeaders(scope.codes) %}
             {% set latest = index.latest %}
@@ -138,6 +139,7 @@ function onStart()
             {% endfor %}
             </div>
             {% endfor %}
+            </div>
             {% set weeks = seasonWeeks() %}
             {% if weeks|length %}
                 <section class="season-group" id="weeks" aria-labelledby="weeksTitle">
@@ -147,7 +149,7 @@ function onStart()
                     </ul>
                 </section>
             {% endif %}
-            {% for c in [{code: 'JP', cc: 'jp', id: 'weeksJapan'}, {code: 'ANZ', cc: 'nz', id: 'weeksAnz'}] %}
+            {% for c in [{code: 'JP', cc: 'jp', id: 'weeksJapan'}, {code: 'ANZ', cc: 'nz', id: 'weeksAnz'}, {code: 'EU', cc: 'eu', id: 'weeksEurope'}] %}
             {% set countryWeeks = seasonWeeks(c.code) %}
             {% if countryWeeks|length %}
                 <section class="season-group" id="{{ c.id }}" aria-labelledby="{{ c.id }}Title" data-cc="{{ c.cc }}" data-cc-nav>

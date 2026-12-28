@@ -164,4 +164,21 @@ class RegionsTest extends TestCase
         $box = fn (float $lat, float $lon) => \AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport::inOpenMeteoBox($lat, $lon);
         $this->assertSame([true, true, true, true, false], [$box(46.02, 7.75), $box(45.92, 6.87), $box(42.4, 8.92), $box(37.75, 15.0), $box(44.3, -72.7)]);
     }
+
+    /** site.js names Europe's regions beside resorts, and the menu offers every choice its styles know. */
+    public function testTheScriptAndStylesKnowEveryChoice()
+    {
+        $js = file_get_contents(__DIR__ . '/../../../../../themes/site/assets/js/site.js');
+        preg_match("/var EUROPE = \{(.*?)\n    \};/s", $js, $m);
+        preg_match_all("/'([A-Z]{2}-\w+)': (?:'([^']*)'|\"([^\"]*)\")/u", $m[1], $names, PREG_SET_ORDER);
+        $this->assertSame(\AlbrightLabs\CanTheyMakeSnow\Classes\Europe::ALL, array_column(array_map(fn ($n) => [$n[1], $n[2] !== '' ? $n[2] : $n[3]], $names), 1, 0));
+        $css = file_get_contents(__DIR__ . '/../../../../../themes/site/assets/css/custom.css');
+        $menu = array_merge(...array_values(\AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::MENU));
+        $this->assertEqualsCanonicalizing(array_keys(\AlbrightLabs\CanTheyMakeSnow\Classes\Scopes::ALL), $menu);
+        foreach (array_diff($menu, ['both']) as $key) {
+            $this->assertStringContainsString(":root:not([data-country=\"{$key}\"]) [data-scope=\"{$key}\"]", $css);
+            $this->assertStringContainsString(":root[data-country=\"{$key}\"] [data-cc]", $css);
+            $this->assertStringContainsString("'{$key}'", substr($js, strpos($js, 'var CHOICES'), 120));
+        }
+    }
 }

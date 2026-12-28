@@ -5,10 +5,12 @@ description = "Title and introduction for the pages with a search (forecast boar
         <h1 class="page-title">Best snow conditions right now: where it's snowing</h1>
         <p>New snow at ski resorts in the US, Canada, Japan, Australia and New Zealand over the next three days, from NOAA's forecast (Open-Meteo's everywhere else).</p>
         {# One summary per country-switch choice (data-scope). #}
-        {% for scope in [{key: 'both', codes: Locations.countryCodes('NA'), label: 'North American'}, {key: 'us', codes: Locations.countryCodes('US'), label: 'US'}, {key: 'ca', codes: Locations.countryCodes('CA'), label: 'Canadian'}, {key: 'jp', codes: Locations.countryCodes('JP'), label: 'Japanese'}, {key: 'anz', codes: Locations.countryCodes('ANZ'), label: 'Australian and NZ'}] %}
+        <div data-swap="summary">
+        {% for scope in Locations.scopes() %}
             {% set summary = Locations.boardSummary(scope.codes, scope.label) %}
             {% if summary %}<p class="page-head__summary" data-scope="{{ scope.key }}">{{ summary }}</p>{% endif %}
         {% endfor %}
+        </div>
         {% partial 'board-switch' current='snow' %}
         {% partial 'region-links' %}
     {% elseif board == 'snowmaking' %}

@@ -1,19 +1,11 @@
-description = "At the top of a page's filtered lists. On phones: the country switch itself (Resorts in N. America / US / Canada / Japan / Aus & NZ; site.js wires every [data-country-choice]), since the header's copy is folded into the menu there. On desktop, where the header has the switch: a note when it's showing one country only, with a one-tap way back to North America (data-country-all). Pass passes=true on the passes page, whose list is of passes."
+description = "At the top of a page's filtered lists. On phones: the country switch itself (partials/country-select), since the header's copy is folded into the menu there. On desktop, where the header has the switch: a note when it's showing one country only, with a one-tap way back to North America (data-country-all). Pass passes=true on the passes page, whose list is of passes."
 ==
 <div class="country-filter">
     <div class="country-filter__control">
-        <span class="country-filter__label" aria-hidden="true">Resorts in</span>
-        <div class="seg-toggle country-toggle" role="group" aria-label="Show resorts in">
-            <button type="button" data-country-choice="" aria-pressed="true" aria-label="North America"><span class="cc-full">N. America</span><span class="cc-abbr" aria-hidden="true">N. Am.</span></button>
-            <button type="button" data-country-choice="us" aria-pressed="false">US</button>
-            <button type="button" data-country-choice="ca" aria-pressed="false" aria-label="Canada"><span class="cc-full">Canada</span><span class="cc-abbr" aria-hidden="true">CA</span></button>
-            <button type="button" data-country-choice="jp" aria-pressed="false" aria-label="Japan"><span class="cc-full">Japan</span><span class="cc-abbr" aria-hidden="true">JP</span></button>
-            <button type="button" data-country-choice="anz" aria-pressed="false" aria-label="Australia and New Zealand"><span class="cc-full">Aus &amp; NZ</span><span class="cc-abbr" aria-hidden="true">AU/NZ</span></button>
-        </div>
+        <label class="country-filter__label" for="countryPage">Resorts in</label>
+        {% partial 'country-select' id='countryPage' label=null %}
     </div>
     <p class="country-note" role="status">
-        {% if passes %}{# The passes page: whole passes, whose counts cover every country. #}<span data-scope="us">Showing passes good in the US.</span><span data-scope="ca">Showing passes good in Canada.</span><span data-scope="jp">Showing passes good in Japan.</span><span data-scope="anz">Showing passes good in Australia or New Zealand.</span> Counts are for every country.
-        {% else %}<span data-scope="us">Showing US resorts only.</span><span data-scope="ca">Showing Canadian resorts only.</span><span data-scope="jp">Showing Japanese resorts.</span><span data-scope="anz">Showing resorts in Australia and New Zealand.</span>
-        {% endif %}<button type="button" data-country-all>Show North America</button>
+        {% for c in countryChoices() %}{% if c.showing %}<span data-scope="{{ c.key }}">{{ passes ? 'Showing passes good in ' ~ c.passes ~ '.' : c.showing }}</span>{% endif %}{% endfor %}{{ passes ? ' Counts are for every country. ' : ' ' }}<button type="button" data-country-all>Show the US and Canada</button>
     </p>
 </div>
