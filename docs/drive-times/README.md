@@ -1,6 +1,6 @@
 # Drive times
 
-No-traffic drive times from every US ZIP area, Canadian postal area and town in Japan, Australia and New Zealand to each resort within 6 hours, for "drive time" instead of miles on the pass card and the trip planner. Computed once on a Mac from OpenStreetMap with OSRM, shipped in `plugins/albrightlabs/cantheymakesnow/data/drive-times/`, and loaded on deploy (`updates/seed_drive_times.php`, or `php artisan ctms:import-drive-times`). Read by `classes/DriveTimes.php`.
+No-traffic drive times from every US ZIP area, Canadian postal area and town in Japan, Australia and New Zealand to each resort within 6 hours (and from the larger towns around the Alps, below), for "drive time" instead of miles on the pass card and the trip planner. Computed once on a Mac from OpenStreetMap with OSRM, shipped in `plugins/albrightlabs/cantheymakesnow/data/drive-times/`, and loaded on deploy (`updates/seed_drive_times.php`, or `php artisan ctms:import-drive-times`). Read by `classes/DriveTimes.php`.
 
 ## Re-running (yearly, or when resorts are added)
 
@@ -41,3 +41,8 @@ Each country has its own graph, so the North American one stays as it is, and it
 - **Road data:** © OpenStreetMap contributors, under the Open Database License (ODbL). The drive-time table is a derived database: How it works credits OpenStreetMap and offers the table, and this folder is the means to recreate it.
 - **ZIP areas:** US Census Bureau, public domain.
 - **Canadian postal areas, and towns in Japan, Australia and New Zealand:** GeoNames (CC BY 4.0), credited on How it works.
+
+## Europe
+
+`alps.sh` builds one graph from Austria, Switzerland, France, Italy, Bavaria and Baden-Württemberg, at 0.9 of posted speeds: at full speed, 13 known drives came out 14% short, at 0.9 they come out 5% short with no traffic. Then `europe-matrix.py` works out every resort from towns of 5,000 people or more in those countries, Liechtenstein and southern Germany (about 5,800; origin codes start with E). About 40 minutes for 800 resorts. It replaces all of Europe's rows, so pass the whole of `updates/seeds/resorts-europe.json`.
+
