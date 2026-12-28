@@ -522,6 +522,13 @@ class Resort extends Model
         return str_starts_with($name, 'Canton of ') ? "the {$name}" : $name;
     }
 
+    /** Other ways to type its name: Europe::ALSO_KNOWN, and "Kitzbuehel" for Kitzbühel. */
+    public static function alsoTyped(string $slug, string $name): array
+    {
+        $spelled = strtr($name, ['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'Ae', 'Ö' => 'Oe', 'Ü' => 'Ue']);
+        return array_merge($spelled !== $name ? [$spelled] : [], Europe::ALSO_KNOWN[$slug] ?? []);
+    }
+
     /** For sorting groups by country (the US, Canada, Japan), then by name. */
     public static function countryRank(?string $country): int
     {

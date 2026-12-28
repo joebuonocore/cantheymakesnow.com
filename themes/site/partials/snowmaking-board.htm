@@ -24,7 +24,7 @@ description = "Snowmaking forecast page: resorts ranked by hours they can make s
     <div data-swap="empty">
     {% for scope in Locations.scopes() %}
         {% if not board.rows|filter(r => r.state in scope.codes)|length %}
-            <p class="snow-board__empty" data-scope="{{ scope.key }}">No {{ scope.label }} resort is forecast to be cold enough to make snow in the next 48 hours. <a href="{{ 'snow-forecast'|page }}">See where it's snowing</a>.</p>
+            <p class="snow-board__empty" data-scope="{{ scope.key }}">{% if Locations.snowBoard(scope.codes).checked %}No {{ scope.label }} resort is forecast to be cold enough to make snow in the next 48 hours. <a href="{{ 'snow-forecast'|page }}">See where it's snowing</a>.{% else %}Forecasts for these resorts aren't in yet. Check back within the hour.{% endif %}</p>
         {% endif %}
     {% endfor %}
     </div>

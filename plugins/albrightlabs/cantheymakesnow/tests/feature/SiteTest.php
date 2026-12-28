@@ -289,21 +289,98 @@ class SiteTest extends PluginTestCase
         }
     }
 
+    public function testWhereTheAreaEmailsSendPeople()
+    {
+        // Thursday, 4 PM. One hill opens on Saturday; two have given no opening day since Dec 28, one of them weekends only.
+        $this->travelTo(\Carbon\Carbon::parse('2027-01-14 16:05', 'America/New_York'));
+        $hours = ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'weekend' => null, 'source' => 'https://example.com'];
+        $waiting = ['opens' => null, 'closes' => null, 'waiting' => '2026-12-28', 'source' => 'https://example.com'];
+        \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(['resorts' => ['opens-saturday' => ['opens' => '2027-01-16', 'closes' => null, 'source' => 'https://example.com'], 'waiting-weekends' => $waiting, 'waiting-daily' => $waiting]]);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(['resorts' => ['waiting-weekends' => ['days' => ['sat', 'sun']] + $hours, 'waiting-daily' => $hours]]);
+        try {
+            Resort::query()->update(['is_enabled' => false]); // only these
+            foreach (['open-hill', 'opens-saturday', 'waiting-weekends', 'waiting-daily'] as $i => $slug) {
+                $this->resort($slug, -72.78 + $i / 50);
+            }
+            $sub = new Subscription();
+            $sub->subscriber_id = $this->subscriber(['confirmed_at' => now()])->id;
+            [$sub->weekend, $sub->powder, $sub->powder_threshold_in, $sub->area_label, $sub->area_lat, $sub->area_lon, $sub->area_radius_mi, $sub->confirmed_at] = [true, true, 6, 'Hanover, NH', 44.53, -72.7, 100, now()];
+            $sub->save();
+            Artisan::call('ctms:refresh-resorts');
+            $sent = [];
+            \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($event) use (&$sent) {
+                $sent[] = (string) $event->message->getHtmlBody();
+            });
+            Artisan::call('ctms:send-weekend');
+            $named = fn (string $body) => array_values(array_filter(['Open-hill', 'Opens-saturday', 'Waiting-weekends', 'Waiting-daily'], fn ($n) => str_contains($body, $n)));
+            $this->assertSame(['Open-hill', 'Opens-saturday'], $named($sent[0] ?? ''), 'the weekend email');
+            // A storm over all four: only the one that's open is a powder day.
+            Resort::whereIn('slug', ['open-hill', 'opens-saturday', 'waiting-weekends', 'waiting-daily'])->update(['last_storm_in' => 8, 'last_storm_start' => now()->addHours(5)->utc(), 'last_storm_end' => now()->addHours(20)->utc()]);
+            Artisan::call('ctms:send-alerts', ['--force' => true]);
+            $this->assertSame(['Open-hill'], $named($sent[1] ?? ''), 'powder near you');
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(null);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(null);
+        }
+    }
+
+    public function testNoForecastYetIsNotNoSnow()
+    {
+        Resort::query()->update(['last_checked_at' => null]);
+        $soon = "Forecasts for these resorts aren't in yet.";
+        foreach (['/', '/snow-forecast', '/snowmaking-forecast', '/resorts/tyrol'] as $url) {
+            $page = html_entity_decode($this->get($url)->assertStatus(200)->getContent(), ENT_QUOTES);
+            $this->assertStringContainsString($soon, $page, $url);
+            $this->assertStringNotContainsString('No measurable snow is forecast at any', $page, $url);
+            $this->assertStringNotContainsString('Too warm to make snow in the next 48 hours', $page, $url);
+        }
+    }
+
+    public function testAnAreaAlertListsTheBiggestStorms()
+    {
+        $command = app(\AlbrightLabs\CanTheyMakeSnow\Console\SendAlerts::class);
+        $command->setLaravel(app());
+        $storm = fn (int $i) => ['totalIn' => 20 - $i / 10, 'start' => now()->addHours(5), 'end' => now()->addHours(20), 'resort' => ['name' => "Hill {$i}", 'slug' => "hill-{$i}", 'state' => 'AT-7', 'timeZone' => 'Europe/Vienna']];
+        $storms = array_map($storm, range(1, 104));
+        $sub = new Subscription();
+        [$sub->area_label, $sub->area_radius_mi] = ['Zurich, Switzerland', 100];
+        $lines = null;
+        $compose = new \ReflectionMethod($command, 'composeArea');
+        try {
+            $weather = new \ReflectionProperty($command, 'weather');
+            $weather->setValue($command, new \AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService());
+        } catch (\ReflectionException $e) {
+        }
+        [$item] = $compose->invoke($command, ['subscription' => $sub, 'area' => $storms, 'powder' => ['storm' => $storms[0], 'update' => false]], 'c', now());
+        $this->assertCount(26, $item['lines']);
+        $this->assertStringStartsWith('Hill 1, ', $item['lines'][0]);
+        $this->assertSame('And 79 more resorts with enough snow coming: see the full forecast.', $item['lines'][25]);
+    }
+
     public function testTownsWhereAlpineTripsStartCanBeTyped()
     {
         config(['services.google_maps.server_key' => 'test']);
-        $at = ['Munich' => [48.14, 11.58, 'DE'], 'Vaduz' => [47.14, 9.52, 'LI'], 'Innsbruck' => [47.27, 11.39, 'AT'], 'Berlin' => [52.52, 13.40, 'DE'], 'Prague' => [50.08, 14.44, 'CZ']];
+        $at = ['Munich' => [48.14, 11.58, 'DE'], 'Vaduz' => [47.14, 9.52, 'LI'], 'Innsbruck' => [47.27, 11.39, 'AT'], 'Turin' => [45.07, 7.69, 'IT'], 'Berlin' => [52.52, 13.40, 'DE'], 'Prague' => [50.08, 14.44, 'CZ']];
         Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake(function ($request) use ($at) {
             parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $q);
             [$lat, $lon, $country] = $at[$q['address'] ?? ''] ?? [0, 0, 'XX'];
             return Http::response(['status' => 'OK', 'results' => [['geometry' => ['location' => ['lat' => $lat, 'lng' => $lon]],
-                'address_components' => [['types' => ['locality'], 'long_name' => $q['address'] ?? ''], ['types' => ['administrative_area_level_1'], 'short_name' => ['Munich' => 'BY'][$q['address'] ?? ''] ?? ($q['address'] ?? ''), 'long_name' => ['Munich' => 'Bavaria', 'Innsbruck' => 'Tyrol'][$q['address'] ?? ''] ?? ($q['address'] ?? '')], ['types' => ['country'], 'short_name' => $country, 'long_name' => ['DE' => 'Germany', 'LI' => 'Liechtenstein', 'AT' => 'Austria'][$country] ?? $country]]]]]);
+                'address_components' => [['types' => [($q['address'] ?? '') === 'Turin' ? 'administrative_area_level_3' : 'locality'], 'long_name' => $q['address'] ?? ''], ['types' => ['administrative_area_level_1'], 'short_name' => ['Munich' => 'BY'][$q['address'] ?? ''] ?? ($q['address'] ?? ''), 'long_name' => ['Munich' => 'Bavaria', 'Innsbruck' => 'Tyrol'][$q['address'] ?? ''] ?? ($q['address'] ?? '')], ['types' => ['country'], 'short_name' => $country, 'long_name' => ['DE' => 'Germany', 'LI' => 'Liechtenstein', 'AT' => 'Austria', 'IT' => 'Italy'][$country] ?? $country]]]]]);
         });
         $found = array_map(fn ($place) => \AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver::resolve($place, null, null), array_combine(array_keys($at), array_keys($at)));
         $this->assertSame([48.14, 11.58], [$found['Munich']['lat'], $found['Munich']['lon']]);
         $this->assertSame([47.14, 47.27], [$found['Vaduz']['lat'], $found['Innsbruck']['lat']]);
-        $this->assertSame(['Munich, Germany', 'Vaduz, Liechtenstein', 'Innsbruck, Austria'], array_column([$found['Munich'], $found['Vaduz'], $found['Innsbruck']], 'label'));
+        $this->assertSame(['Munich, Germany', 'Vaduz, Liechtenstein', 'Innsbruck, Austria', 'Turin, Italy'], array_column([$found['Munich'], $found['Vaduz'], $found['Innsbruck'], $found['Turin']], 'label'));
+        // Resorts by the other names people type.
+        $report = new \AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport();
+        foreach (['Kitzbuehel' => 'kitzbuhel', 'Soelden' => 'solden', 'Sankt Anton' => 'st-anton', 'Les Deux Alpes' => 'les-2-alpes', 'Flims, Switzerland' => 'laax', 'Kitzbühel' => 'kitzbuhel'] as $typed => $slug) {
+            $this->assertSame($slug, $report->matchResortName($typed)?->slug, $typed);
+        }
+        // A village suggests its resort, but typed out it's still a town.
+        $this->assertNull($report->matchResortName('Briançon'));
+        $list = array_column($this->get('/data/resorts.json')->assertStatus(200)->json(), 'also', 'slug');
+        $this->assertSame([['Flims', 'Falera'], ['Briançon'], ['Kitzbuehel']], [$list['laax'], $list['serre-chevalier'], $list['kitzbuhel']]);
         $this->assertArrayHasKey('error', $found['Berlin'], 'too far north for the Alps');
         $this->assertArrayHasKey('error', $found['Prague']);
         // Three weeks after its last "no opening day yet", a hill is in no list of open resorts.

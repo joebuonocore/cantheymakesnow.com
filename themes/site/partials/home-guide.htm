@@ -33,7 +33,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
                         {% endfor %}
                     </ol>
                 {% else %}
-                    <p>No measurable snow is forecast at any of our {{ scope.short }}.</p>
+                    <p>{% if Locations.snowBoard(scope.codes).checked %}No measurable snow is forecast at any of our {{ scope.short }}.{% else %}Forecasts for these resorts aren't in yet. Check back within the hour.{% endif %}</p>
                 {% endif %}
             </div>
             {% endfor %}
@@ -60,7 +60,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
                         {% endfor %}
                     </ol>
                 {% else %}
-                    <p>No {{ scope.key == 'both' ? '' : scope.adj ~ ' ' }}resort is cold enough to make snow in the next 48 hours.</p>
+                    <p>{% if Locations.snowBoard(scope.codes).checked %}No {{ scope.key == 'both' ? '' : scope.adj ~ ' ' }}resort is cold enough to make snow in the next 48 hours.{% else %}Forecasts for these resorts aren't in yet. Check back within the hour.{% endif %}</p>
                 {% endif %}
             </div>
             {% endfor %}

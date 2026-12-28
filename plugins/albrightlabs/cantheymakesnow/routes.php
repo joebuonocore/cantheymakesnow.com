@@ -216,8 +216,8 @@ Route::get('resorts/{slug}/terrain.json', function ($slug) {
  * search box (fetched on first use) and the map's points (fetched when the map starts).
  */
 Route::get('data/resorts.json', function () {
-    $list = Cache::remember('ctms:data:resorts', 3600, fn () => \AlbrightLabs\CanTheyMakeSnow\Components\Locations::resortsList()
-        ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'state' => $r->state])->values()->all());
+    $list = Cache::remember('ctms:data:resorts:also', 3600, fn () => \AlbrightLabs\CanTheyMakeSnow\Components\Locations::resortsList()
+        ->map(fn ($r) => ['slug' => $r->slug, 'name' => $r->name, 'state' => $r->state] + array_filter(['also' => array_merge(Resort::alsoTyped($r->slug, $r->name), \AlbrightLabs\CanTheyMakeSnow\Classes\Europe::VILLAGES[$r->slug] ?? [])]))->values()->all());
     return response()->json($list, 200, ['Cache-Control' => 'public, max-age=3600']);
 });
 Route::get('data/map-points.json', function () {

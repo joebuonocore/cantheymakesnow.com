@@ -418,6 +418,11 @@
      */
     function lookup(params, options) {
         options = options || {};
+        // Coordinates typed (or put there for a shared spot) are a point, not an address: one place, saved once.
+        var point = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(params.address || '');
+        if (point) {
+            params = { lat: String(parseFloat(point[1])), lon: String(parseFloat(point[2])) };
+        }
         // A resort always opens its own page (the same layout and map however you got there),
         // never an answer swapped into whatever page you were on.
         if (params.resort && /^[a-z0-9-]{1,80}$/.test(params.resort)) {
@@ -796,7 +801,7 @@
             return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019]/g, '').replace(/\u00df/g, 'ss').replace(/sss/g, 'ss').replace(/-/g, ' ');
         }
         function fold(text) {
-            return plain(text).replace(/\bmount\b|\bmt\b\.?/g, 'mt').replace(/\bsaint\b|\bst\b\.?/g, 'st').replace(/\bsainte\b|\bste\b\.?/g, 'ste');
+            return plain(text).replace(/\bmount\b|\bmt\b\.?/g, 'mt').replace(/\bsaint\b|\bsankt\b|\bst\b\.?/g, 'st').replace(/\bsainte\b|\bste\b\.?/g, 'ste');
         }
         var resortsLoading = null;
         function loadResorts() {
@@ -805,7 +810,8 @@
                     .then(function (response) { return response.ok ? response.json() : []; })
                     .then(function (list) {
                         resorts = list.map(function (r) {
-                            var all = r.name + ' ' + r.state + ' ' + stateLabel(r.state);
+                            // ('also': its other names, "Flims" for LAAX, "Kitzbuehel" for Kitzbühel.)
+                            var all = [r.name].concat(r.also || [], r.state, stateLabel(r.state)).join(' ');
                             return { type: 'resort', slug: r.slug, label: r.name, sub: r.state, plain: plain(all), hay: ' ' + fold(all) + ' ' };
                         });
                         if (input.value.trim() && document.activeElement === input) {

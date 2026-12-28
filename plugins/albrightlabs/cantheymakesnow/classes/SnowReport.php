@@ -33,7 +33,7 @@ class SnowReport
         'not_found' => "We couldn't find that location. Try another town, or add its state or country.",
         'over_limit' => 'Too many lookups right now. Please try again in a moment.',
         'rate_limited' => "You're checking a lot of places quickly. Please try again later.",
-        'outside_us' => "We forecast the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia and New Zealand so far, so we can't check that location yet.",
+        'outside_us' => "We forecast the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia and New Zealand so far, so we can't check that location yet. If you meant a place in one of these, add its country or state.",
         'weather_unavailable' => "We couldn't load the weather forecast for that location. Please try again shortly.",
     ];
 
@@ -349,7 +349,7 @@ class SnowReport
     {
         // Compared without accents, hyphens or apostrophes, and with Mount as Mt and Saint as St.
         $plain = fn (?string $s) => trim(preg_replace(
-            ['/[\'’]/u', '/[-\s]+/', '/\bmount\b|\bmt\b\.?/', '/\bsaint\b|\bst\b\.?/', '/\bsainte\b|\bste\b\.?/'],
+            ['/[\'’]/u', '/[-\s]+/', '/\bmount\b|\bmt\b\.?/', '/\bsaint\b|\bsankt\b|\bst\b\.?/', '/\bsainte\b|\bste\b\.?/'],
             ['', ' ', 'mt', 'st', 'ste'],
             strtolower(\Illuminate\Support\Str::ascii((string) $s))
         ));
@@ -373,9 +373,10 @@ class SnowReport
         $country = preg_match('/^(.+?)(?:\s*,\s*|\s+)(' . $one(array_keys($countries)) . ')$/', $typed, $c) ? $c : null;
         $names = array_filter([$typed, ...array_column($states, 1), $country[1] ?? null]);
         // Two of a name with nothing to tell them apart: the one people look up more.
-        $found = Resort::isEnabled()->orderByDesc('lookups')->orderBy('id')->get(['id', 'name', 'state'])
-            ->filter(fn (Resort $r) => in_array($plain($r->name), $names, true));
-        $named = fn (string $name) => $found->filter(fn (Resort $r) => $plain($r->name) === $name);
+        $found = Resort::isEnabled()->orderByDesc('lookups')->orderBy('id')->get(['id', 'slug', 'name', 'state']);
+        $called = $found->mapWithKeys(fn (Resort $r) => [$r->id => array_map($plain, [$r->name, ...Resort::alsoTyped($r->slug, $r->name)])]);
+        $found = $found->filter(fn (Resort $r) => (bool) array_intersect($called[$r->id], $names));
+        $named = fn (string $name) => $found->filter(fn (Resort $r) => in_array($name, $called[$r->id], true));
         // As typed first: Mount Baldy Ski Area is in Ontario, Mt. Baldy Ski Area in British Columbia.
         $match = $found->first(fn (Resort $r) => mb_strtolower($r->name) === mb_strtolower(trim($text))) ?? $named($typed)->first();
         foreach ($match ? [] : $states as $state) {
@@ -988,8 +989,11 @@ class SnowReport
                 $region = $component['short_name'] ?? null;
             }
         }
+        // Some cities aren't a "locality" to Google (Turin is a municipality, Tokyo a prefecture), nor is a place like the Dolomites.
+        $first = $result['address_components'][0] ?? [];
+        $city ??= array_intersect(['country', 'postal_code', 'plus_code', 'street_number', 'route'], $first['types'] ?? []) ? null : ($first['long_name'] ?? null);
         // Europe's towns by country, as travellers know them: "Munich, Germany", not "Munich, BY".
-        $region = in_array($country, ['AT', 'CH', 'FR', 'IT', 'DE', 'LI'], true) ? $nation ?? $region : $region;
+        $region = in_array($country, ['AT', 'CH', 'FR', 'IT', 'DE', 'LI'], true) || !$region || $region === $city ? $nation ?? $region : $region;
         return $city && $region ? "{$city}, {$region}" : null;
     }
 

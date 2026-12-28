@@ -277,7 +277,18 @@ class DayVerdict
     /** Not open for the season, or no word that it is (SeasonStatus 'check'): left out of emails and lists of open resorts. */
     public static function notOpen(?array $kept): bool
     {
-        return self::seasonClosed($kept) || in_array('unopened', $kept['days'][0]['kinds'] ?? [], true);
+        return self::seasonClosed($kept) || self::unconfirmed($kept);
+    }
+
+    /** No word that it has opened this season. (On any day kept: its first may just be a day of the week it doesn't run.) */
+    public static function unconfirmed(?array $kept): bool
+    {
+        foreach ($kept['days'] ?? [] as $day) {
+            if (in_array('unopened', $day['kinds'] ?? [], true)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Whether a kept verdict's first day is closed for the season (not just a day of the week it doesn't open). */

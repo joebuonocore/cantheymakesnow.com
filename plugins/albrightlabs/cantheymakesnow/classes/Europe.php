@@ -55,6 +55,34 @@ class Europe
     /** Two Juras: the French department keeps the plain address, the Swiss canton says it's one. */
     const SLUGS = ['CH-JU' => 'canton-of-jura'];
 
+    /** Other names of a resort, in the valley's other language or as people say it: they open it, like its own. */
+    const ALSO_KNOWN = [
+        'laax' => ['Flims'],
+        'les-2-alpes' => ['Les Deux Alpes'],
+        'kronplatz' => ['Plan de Corones'],
+        'val-gardena' => ['Gröden'],
+        'alpe-di-siusi' => ['Seiser Alm'],
+        '3-zinnen-dolomites' => ['Tre Cime', 'Drei Zinnen'],
+        'carezza' => ['Karersee'],
+        'val-senales' => ['Schnalstal'],
+        'gsieser-tal' => ['Val Casies'],
+        'val-di-funes' => ['Villnöss'],
+        'breuil-cervinia' => ['Cervinia'],
+        'zermatt' => ['Matterhorn'],
+    ];
+
+    /** Its villages: typed, they suggest the resort, but a village's own name still gets that place's forecast. */
+    const VILLAGES = [
+        'laax' => ['Falera'],
+        'val-gardena' => ['Selva', 'Ortisei', 'St. Ulrich', 'Wolkenstein'],
+        'alta-badia' => ['Corvara', 'San Cassiano', 'La Villa'],
+        '3-zinnen-dolomites' => ['Sesto', 'Sexten'],
+        'grindelwald-wengen' => ['Kleine Scheidegg'],
+        'serre-chevalier' => ['Briançon'],
+        'les-arcs' => ['Bourg-Saint-Maurice'],
+        'schladming-planai-hochwurzen' => ['Rohrmoos'],
+    ];
+
     /** The best-known resorts, first to last: a head start among the "popular" ones until visitors' own lookups decide (Resort::scopePopular). */
     const WELL_KNOWN = [
         'chamonix-brevent-flegere', 'zermatt', 'kitzbuhel', 'val-thorens', 'verbier', 'cortina-dampezzo', 'st-anton', 'courchevel', 'val-disere',

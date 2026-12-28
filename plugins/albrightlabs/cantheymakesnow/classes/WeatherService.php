@@ -764,7 +764,7 @@ class WeatherService
                 'date' => $date,
                 'highC' => !empty($period['isDaytime']) ? $tempC : null,
                 'lowC' => empty($period['isDaytime']) ? $tempC : null,
-                'icon' => $this->iconFromText($period['shortForecast'] ?? '') ?? $this->iconFromUrl($period['icon'] ?? ''),
+                'icon' => $this->iconFromText($period['shortForecast'] ?? '') ?? (empty($period['icon']) ? $this->skyFromText($period['shortForecast'] ?? '') : $this->iconFromUrl($period['icon'])),
                 'short' => $period['shortForecast'] ?? '',
                 'snow' => $snow,
                 'precipPct' => $precip,
@@ -834,6 +834,16 @@ class WeatherService
             $has('rain', 'showers', 'drizzle') => 'rain',
             $has('fog', 'haze', 'smoke') => 'fog',
             default => null,
+        };
+    }
+
+    /** Sun, sun and cloud, or cloud, for a forecast without NOAA's icon (everywhere outside the US). */
+    protected function skyFromText(string $short): string
+    {
+        return match (true) {
+            (bool) preg_match('/\b(partly|mostly (sunny|clear))\b/i', $short) => 'partly', // as NOAA's icons have it
+            (bool) preg_match('/\b(sunny|clear)\b/i', $short) => 'sun',
+            default => 'cloud',
         };
     }
 

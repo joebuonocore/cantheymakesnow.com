@@ -146,4 +146,11 @@ class OpenMeteoForecastTest extends TestCase
         $kept = \AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoForecast::fromToday($periods, '2027-01-10');
         $this->assertSame([14, '2027-01-16T18:00:00'], [count($kept), end($kept)['startTime']]);
     }
+
+    public function testADayWithoutNoaasIconGetsItsSky()
+    {
+        $day = fn (string $text, string $icon = '') => ['name' => 'Monday', 'startTime' => '2027-01-04T06:00:00', 'isDaytime' => true, 'temperature' => -3, 'temperatureUnit' => 'C', 'shortForecast' => $text] + ($icon ? ['icon' => $icon] : []);
+        $icon = fn (array $period) => (new \AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService())->parseOutlook(['properties' => ['periods' => [$period]]])[0]['icon'];
+        $this->assertSame(['sun', 'partly', 'partly', 'cloud', 'snow', 'sun'], [$icon($day('Sunny')), $icon($day('Mostly Sunny')), $icon($day('Partly Cloudy')), $icon($day('Cloudy')), $icon($day('Snow Showers')), $icon($day('Sunny', 'https://api.weather.gov/icons/land/day/few?size=medium'))]);
+    }
 }

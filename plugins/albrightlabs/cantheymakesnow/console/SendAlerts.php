@@ -27,6 +27,9 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
  */
 class SendAlerts extends Command
 {
+    /** The most resorts one "powder near you" email lists, the biggest storms first: a wide circle in the Alps holds hundreds. */
+    const AREA_LINES = 25;
+
     protected $signature = 'ctms:send-alerts
         {--dry-run : List alerts without sending or recording them}
         {--resort= : Only this resort slug}
@@ -347,6 +350,10 @@ class SendAlerts extends Command
                 }
             }
             $lines[] = $line;
+            if (count($lines) === self::AREA_LINES && ($more = count($hit['area']) - self::AREA_LINES) > 0) {
+                $lines[] = "And {$more} more " . ($more === 1 ? 'resort' : 'resorts') . ' with enough snow coming: see the full forecast.';
+                break;
+            }
         }
 
         $top = $hit['powder']['storm'];
