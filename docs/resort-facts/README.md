@@ -15,6 +15,6 @@ How the site keeps each resort's lift hours, night skiing and season dates curre
 `SeasonStatus` decides whether a resort is open for the season on a day:
 
 - **From its lift feed, where it has one (128 resorts):** lifts turning means open; every lift marked closed for the season, or no lifts for 7 days from March on (September in the south) after opening, or its published closing day, means closed; no opening logged this season means not yet.
-- **Otherwise, from the planned days here.** A resort that says it isn't open yet and gives no day has `waiting`, the date of that notice: it counts as not open for 10 days; after that its days are rated but marked "check first", and it's left out of emails and lists of open resorts. Each run looks again at those unchecked longest.
+- **Otherwise, from the planned days here.** A resort that says it isn't open yet and gives no day has `waiting`, the date of that notice: it counts as not open for 10 days; after that its days are rated but marked "check first", and it's left out of the weekend, good-day and area emails and lists of open resorts. Each run looks again at those unchecked longest.
 
 Days outside the season are rated "Closed" in "Should I go?". The pass card, trip planner and Thursday email leave a resort out when it's closed on every day they cover.

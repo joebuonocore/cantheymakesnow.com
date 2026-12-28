@@ -542,6 +542,7 @@ class DayVerdictRulesTest extends TestCase
         $this->assertStringContainsString('Evening only', json_encode($evening['days'][0]['reasons']));
         $this->assertTrue(DayVerdict::unsure(DayVerdict::stored($evening)['days'][0]));
         $this->assertSame('not-yet', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-10-20'))['state']);
+        $this->assertSame(['open', 'closed'], [SeasonStatus::on(['planned' => ['closes' => null] + $waiting], Carbon::parse('2027-04-20'))['state'], SeasonStatus::on(['planned' => ['closes' => null] + $waiting], Carbon::parse('2027-07-10'))['state']]);
         // On the backup forecast only the days before it opens are kept: nothing rated.
         $soon = ['opens' => '2027-01-11', 'closes' => '2027-03-28', 'source' => 'https://example.com/season'];
         $days = DayVerdict::closedDaysOnly(DayVerdict::build($this->input($this->morning('2027-01-09'), fn () => [], ['season' => ['planned' => $soon]])));

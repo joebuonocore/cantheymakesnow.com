@@ -4689,11 +4689,11 @@
                     var name = table.getAttribute('data-pass-name');
                     var current = document.querySelector('[data-pass-product="' + product() + '"]') || document.querySelector('[data-pass-select] option[value="' + product() + '"]');
                     var productName = current ? current.textContent.replace(/\s*\(\d+\)$/, '') : name;
-                    var site = "its website doesn't say whether it has blackout dates";
+                    var site = "it isn't clear from its website whether it has blackout dates";
                     summary.textContent = label + ': ' + (out.length
                         ? 'the ' + productName + (invalid === out.length ? " isn't valid at " : (invalid ? ' is blacked out or not valid at ' : ' is blacked out at ')) + (shown === 1 ? 'its one resort' : (out.length === shown ? (invalid === shown ? 'any of its ' : 'all ' + shown + ' of its ') + (invalid === shown ? shown + ' ' : '') : out.length + ' of its ' + shown + ' ') + 'resorts') + ' (faded below and on the map).' + (unsaid ? ' For ' + unsaid + ' more, ' + site + '.' : '')
                         : (unsaid === shown
-                            ? "the " + productName + "'s website doesn't say whether it has blackout dates, so check before you go."
+                            ? "it isn't clear from the " + productName + "'s website whether it has blackout dates, so check before you go."
                             : 'no blackout dates on the ' + productName + ' at ' + (shown === 1 ? 'its one resort' : (unsaid ? shown - unsaid + ' of its ' + shown : 'any of its ' + shown) + ' resorts') + '.' + (unsaid ? ' For the rest, ' + site + '.' : '')));
                 }
             }

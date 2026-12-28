@@ -234,7 +234,7 @@ class ResortHubTest extends PluginTestCase
         $this->assertEqualsWithDelta(30.88, $alpine['byRating'][0]['miles'], 0.01, '49.7 km; under half a kilometre of green is left out');
         // At a small hill it may be half of all there is; and runs with no colour on the map get their own row, so the rows add up.
         $small = ResortHub::profileFor([], ['stats' => ['runs' => ['novice' => 2], 'runCount' => 5, 'runKm' => 2.0, 'kmBy' => ['novice' => 0.4, 'easy' => 0.6]]], null, [], true)['trails'];
-        $this->assertSame([['Beginner (green)', 20], ['Easy (blue)', 30], ['No colour on the map', 50]], array_map(fn ($b) => [$b['label'], $b['share']], $small['byRating']));
+        $this->assertSame([['Beginner (green)', 20], ['Easy (blue)', 30], ['No difficulty on the map', 50]], array_map(fn ($b) => [$b['label'], $b['share']], $small['byRating']));
         $american = ResortHub::profileFor([], ['stats' => $stats])['trails'];
         $this->assertSame([false, ['Beginner', 290]], [$american['byLength'], [$american['byRating'][0]['label'], $american['byRating'][0]['n']]]);
     }
@@ -246,5 +246,11 @@ class ResortHubTest extends PluginTestCase
         $this->assertSame(7, \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::nearestResort($lift(45.415, 6.355, 45.42, 6.37), $places));
         $this->assertSame(8, \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::nearestResort($lift(45.459, 6.441, 45.45, 6.45), $places));
         $this->assertNull(\AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::nearestResort($lift(45.60, 6.60, 45.61, 6.61), $places), 'nobody within 3 km');
+    }
+
+    public function testLiftsTheMapOnlyNamesAsPlannedOrClosedAreLeftOut()
+    {
+        $working = fn (string $name) => \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::working(['properties' => ['name' => $name]]);
+        $this->assertSame([false, false, true, true], [$working('(progetto) Ciuk-La Rocca'), $working('Col Saurel (fermé)'), $working('Les Fermes'), $working('Projet')]);
     }
 }

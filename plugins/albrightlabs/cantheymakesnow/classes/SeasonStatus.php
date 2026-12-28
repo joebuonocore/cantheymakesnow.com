@@ -191,6 +191,10 @@ class SeasonStatus
         }
         // An older notice: it may have opened since, or not. Rated, but marked "check first" (DayVerdict::unsure).
         if ($waiting && !($opens && $opens > $waiting) && $day >= $waiting && !($closes && $day > $closes)) {
+            // (Past the end of the winter, one that never gave a day is shut like the rest.)
+            if ($south ? $date->month < 6 || $date->month > 10 : $date->month > 4 && $date->month < 10) {
+                return ['state' => 'closed', 'opens' => null, 'basis' => 'typical', 'source' => null, 'text' => 'Closed for the season'];
+            }
             $asOf = Carbon::parse($waiting)->format('M j');
             return ['check' => "May not be open: no opening day given as of {$asOf}", 'text' => "We can't confirm it's open: no opening day given as of {$asOf}. Check with the resort first."] + $result('open', 'planned');
         }

@@ -117,7 +117,7 @@ class PassPlannerTest extends TestCase
             'resorts' => [['slug' => 'alpha', 'name' => 'A', 'state' => 'CO', 'access' => $access(4)], ['slug' => 'bravo', 'name' => 'B', 'state' => 'CO', 'access' => $access(4)], ['slug' => 'charlie', 'name' => 'C', 'state' => 'CO', 'access' => $access('unlimited')]]]]]]);
         $core = PassPlanner::evaluate($this->rows('alpha:3@2026-12-27..2026-12-29,bravo:3,charlie:5'), $this->now)['results'][0];
         $this->assertSame([9, 3, 1, 5], [$core['covered'], $core['rows']['alpha']['covered'], $core['rows']['bravo']['covered'], $core['rows']['charlie']['covered']]);
-        $this->assertSame(["Its website doesn't say whether it has blackout dates", '4 days in total across its resorts with a day limit'], $core['caveats']);
+        $this->assertSame(["It isn't clear from its website whether it has blackout dates", '4 days in total across its resorts with a day limit'], $core['caveats']);
     }
 
     public function testParsesThePlanAndDropsBadParts()

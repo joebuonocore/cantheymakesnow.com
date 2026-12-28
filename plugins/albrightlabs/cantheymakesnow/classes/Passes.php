@@ -32,6 +32,12 @@ use Carbon\Carbon;
  */
 class Passes
 {
+    /** Whether a pass's short name already says what it is ("Südtirol Skipass", "SunnyCard"), so "passes" after it reads twice. Not Cardrona. */
+    public static function namesItself(string $name): bool
+    {
+        return (bool) preg_match('/pass|card(?!rona)|joker|ticket/i', $name);
+    }
+
     /** Display order: these four, then the regional passes as the file lists them. */
     const ORDER = ['epic', 'ikon', 'indy', 'mountain-collective'];
 

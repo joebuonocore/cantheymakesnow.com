@@ -140,7 +140,7 @@ class SendPassNews extends Command
     protected static function onSale(string $season, array $names): string
     {
         $list = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords($names, 'and');
-        return preg_grep('/pass|card|joker|ticket/i', $names) ? "On sale for {$season}: {$list}" : "{$season} {$list} passes are on sale";
+        return array_filter($names, [Passes::class, 'namesItself']) ? "On sale for {$season}: {$list}" : "{$season} {$list} passes are on sale";
     }
 
     /** The subject and the sections of one email. */

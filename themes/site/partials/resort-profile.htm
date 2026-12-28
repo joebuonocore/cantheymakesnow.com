@@ -138,7 +138,7 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
                             {% if col|length %}
                                 <ul class="lift-history__list">
                                     {% for l in col %}
-                                        <li><span class="lift-history__year">{{ l.year }}</span><span class="lift-history__name">{{ l.name }}{% if l.type %} <small>{{ l.type }}</small>{% endif %}{% if l.replaced %}<span class="lift-history__replaced">Replaced {{ l.replaced }}</span>{% endif %}</span></li>
+                                        <li><span class="lift-history__year">{{ l.year }}</span><span class="lift-history__name">{{ l.name }}{% if l.type %} <small>{{ l.type }}</small>{% endif %}{% if l.replaced %}<span class="lift-history__replaced">Replaced {{ l.replaced matches '/^\\d{4}$/' ? 'one from ' }}{{ l.replaced }}</span>{% endif %}</span></li>
                                     {% endfor %}
                                 </ul>
                             {% endif %}

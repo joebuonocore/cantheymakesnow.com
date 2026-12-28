@@ -106,7 +106,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                             </li>
                         {% endfor %}
                     </ol>
-                    {% if plan.results|length > 60 %}<p class="snow-board__meta">The best 60 of {{ plan.results|length }} resorts in range. Pick a shorter distance or your pass to narrow it down.</p>{% endif %}
+                    {% if plan.results|length > 60 %}<p class="snow-board__meta">The best 60 of {{ plan.results|length }} resorts{{ plan.area.state is defined ? '' : ' in range' }}.{% if plan.area.state is not defined %} Pick a shorter distance{{ plan.pass ? '' : ' or your pass' }} to narrow it down.{% elseif not plan.pass %} Pick your pass to narrow it down.{% endif %}</p>{% endif %}
                     {% if plan.blackedOut|length %}
                         <p class="trip-results__blacked">{{ plan.blackedOut|length }} more {{ plan.blackedOut|length == 1 ? 'resort' : 'resorts' }} on your {{ plan.passLabel }} {{ plan.blackedOut|length == 1 ? 'isn\'t' : 'aren\'t' }} covered on any of these days (blackout dates, or days it isn't valid): {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
                     {% endif %}

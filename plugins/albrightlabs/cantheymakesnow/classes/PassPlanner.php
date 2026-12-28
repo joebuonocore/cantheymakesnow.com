@@ -258,7 +258,7 @@ class PassPlanner
                 $caveats['restrictions'] = 'Restrictions at some resorts';
             }
             if ($r['from'] && !empty($access['blackoutsUnstated'])) {
-                $caveats['unstated'] = "Its website doesn't say whether it has blackout dates";
+                $caveats['unstated'] = "It isn't clear from its website whether it has blackout dates";
             }
         }
         $covered = array_sum(array_column($out, 'covered'));

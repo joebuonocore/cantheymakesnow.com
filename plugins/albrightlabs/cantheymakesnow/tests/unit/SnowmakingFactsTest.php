@@ -31,7 +31,7 @@ class SnowmakingFactsTest extends PluginTestCase
         SnowmakingFacts::use(['resorts' => ['test-peak' => ['guns' => 26, 'note' => 'At Méaudre only', 'sources' => ['https://example.com']]]]);
         $this->assertStringContainsString('has 26 snow guns. At Méaudre only.', SnowmakingFacts::sentence('test-peak', 'Test Peak'));
         SnowmakingFacts::use($entry('2026', 'For all of Les 3 Vallées, which has 2,838 snow guns'));
-        $this->assertSame('54% snowmaking coverage (whole linked area)', SnowmakingFacts::shortLine('test-peak'));
+        $this->assertSame('54% snowmaking coverage (whole region)', SnowmakingFacts::shortLine('test-peak'));
         // A figure for a whole linked area isn't passed off as the resort's own.
         foreach (['For all of Les 3 Vallées, which has 2,838 snow guns' => 'all of Les 3 Vallées, which has 2,838 snow guns', 'The figure is for the whole Skicircus' => 'the whole Skicircus', 'Figure for the whole linked Les Sybelles area' => 'the whole linked Les Sybelles area'] as $note => $said) {
             SnowmakingFacts::use($entry('2026', $note));

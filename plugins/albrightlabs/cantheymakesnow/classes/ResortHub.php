@@ -298,7 +298,7 @@ class ResortHub
                 $counts['unrated'] = $unrated;
             }
             $byRating = [];
-            foreach ($alpine ? self::ALPINE_RATINGS + ['unrated' => ['No colour on the map', '–']] : self::RATINGS as $key => [$label, $symbol]) {
+            foreach ($alpine ? self::ALPINE_RATINGS + ['unrated' => ['No difficulty on the map', '–']] : self::RATINGS as $key => [$label, $symbol]) {
                 // (A few hundred metres of a colour says nothing at a big resort, and may be half of a small one.)
                 if (!empty($counts[$key]) && (!$alpine || $counts[$key] >= 0.5 || $counts[$key] / $rated >= 0.01)) {
                     $byRating[] = ['key' => $key, 'label' => $label, 'symbol' => $symbol, 'n' => $counts[$key], 'share' => (int) round($counts[$key] / $rated * 100)]

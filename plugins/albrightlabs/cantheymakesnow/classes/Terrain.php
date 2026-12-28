@@ -80,10 +80,11 @@ class Terrain
         ], fn ($v) => $v !== null);
     }
 
-    /** Is a mapped run or lift in use? Closed, planned and half-built ones are on the map too. */
+    /** Is a mapped run or lift in use? Closed, planned and half-built ones are on the map too, some only by name: "Col Saurel (fermé)". */
     public static function working(array $feature): bool
     {
-        return ($feature['properties']['status'] ?? 'operating') === 'operating';
+        return ($feature['properties']['status'] ?? 'operating') === 'operating'
+            && !preg_match('/\((?:progetto|(?:en )?projet|fermée?|chius[oa]|dismess[oa]|geplant|stillgelegt|hors service)\)/iu', (string) ($feature['properties']['name'] ?? ''));
     }
 
     /**

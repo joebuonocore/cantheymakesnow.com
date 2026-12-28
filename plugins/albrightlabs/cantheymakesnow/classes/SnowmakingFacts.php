@@ -116,7 +116,7 @@ class SnowmakingFacts
             return 'No snowmaking (natural snow only)';
         }
         if ($f['pct'] !== null) {
-            $whole = str_contains((string) self::area($f), 'whole') || str_starts_with((string) self::area($f), 'all ') ? ' (whole linked area)' : '';
+            $whole = str_contains((string) self::area($f), 'whole') || str_starts_with((string) self::area($f), 'all ') ? ' (whole region)' : '';
             if (!$f['of']) {
                 return "{$f['pct']}% snowmaking coverage{$whole}";
             }

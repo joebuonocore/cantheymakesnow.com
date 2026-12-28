@@ -93,13 +93,18 @@ class Subscription extends Model
     /** "Epic and Ikon" for a pass-news subscription. */
     public function newsPassNames(): string
     {
+        return \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords($this->newsPassList(), 'and');
+    }
+
+    protected function newsPassList(): array
+    {
         $names = [];
         foreach (\AlbrightLabs\CanTheyMakeSnow\Classes\Passes::seasons() as $season) {
             foreach ($season['passes'] as $id => $pass) {
                 $names[$id] = preg_replace('/ Pass$/', '', $pass['name']);
             }
         }
-        return \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords(array_map(fn ($id) => $names[$id], $this->newsPassIds()), 'and');
+        return array_map(fn ($id) => $names[$id], $this->newsPassIds());
     }
 
     /** Event keys already sent (see SendPassNews). */
@@ -126,7 +131,7 @@ class Subscription extends Model
     public function placeLabel(): string
     {
         if ($this->isPassNews()) {
-            return $this->newsPassNames() . ' pass sales';
+            return $this->newsPassNames() . (array_filter($this->newsPassList(), [\AlbrightLabs\CanTheyMakeSnow\Classes\Passes::class, 'namesItself']) ? ' sales' : ' pass sales');
         }
         return $this->isArea()
             ? 'resorts within ' . self::radius((int) $this->area_radius_mi, $this->units()) . " of {$this->area_label}"
@@ -165,7 +170,7 @@ class Subscription extends Model
     public function describe(): string
     {
         if ($this->isPassNews()) {
-            return 'news about ' . $this->newsPassNames() . ': when passes go on sale and, where a pass gives its dates, a few days before prices rise and before sales end';
+            return 'when passes go on sale and, where a pass gives its dates, a few days before prices rise and before sales end';
         }
         $parts = [];
         if ($this->snowmaking) {

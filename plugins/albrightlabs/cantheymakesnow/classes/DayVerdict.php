@@ -196,7 +196,7 @@ class DayVerdict
         }
         $when = in_array($best['name'], ['Today', 'Tomorrow'], true) ? strtolower($best['name']) : $best['name'];
         $why = self::lead($best['reasons']);
-        $line = fn ($u) => 'Best day: ' . $when . ($best['rating'] === 'powder' ? ', a powder day' : '') . ($why && $why['kind'] !== 'calm' ? '. ' . $why[$u] : '');
+        $line = fn ($u) => 'Best day: ' . $when . (['powder' => ', a powder day', 'fair' => ', but only fair'][$best['rating']] ?? '') . ($why && $why['kind'] !== 'calm' ? '. ' . $why[$u] : '');
         return ['date' => $best['date'], 'rating' => $best['rating'], 'f' => $line('f'), 'c' => $line('c')];
     }
 

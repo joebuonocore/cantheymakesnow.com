@@ -101,8 +101,7 @@ function notFound()
                         <h2 class="section-title">What's left on the map</h2>
                         {% if area.lifts or area.runs %}
                             <p class="lost-facts">
-                                OpenStreetMap still shows {{ area.lifts }} {{ area.lifts == 1 ? 'lift' : 'lifts' }}{% if f.liftTypes|length %} ({% for t, n in f.liftTypes %}{{ n }} {{ t }}{{ n == 1 ? '' : 's' }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}
-                                and {{ area.runs }} {{ area.runs == 1 ? 'run' : 'runs' }}{% if f.runsByRating|length %} ({% for r in f.runsByRating %}{{ r.n }} {{ r.label|lower }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}{% if f.top %}, between {{ f.bottom|height|raw }} and {{ f.top|height|raw }}{% endif %}.{% if f.liftTypes['gondola'] ?? f.liftTypes['aerial tram'] ?? null %} Gondolas and trams here may still run for sightseers.{% endif %}
+                                OpenStreetMap still shows {% if area.lifts %}{{ area.lifts }} {{ area.lifts == 1 ? 'lift' : 'lifts' }}{% if f.liftTypes|length %} ({% for t, n in f.liftTypes %}{{ n }} {{ t }}{{ n == 1 ? '' : 's' }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}{% endif %}{% if area.lifts and area.runs %} and {% endif %}{% if area.runs %}{{ area.runs }} {{ area.runs == 1 ? 'run' : 'runs' }}{% if f.runsByRating|length %} ({% for r in f.runsByRating %}{{ r.n }} {{ r.label|lower }}{{ loop.last ? '' : ', ' }}{% endfor %}){% endif %}{% endif %}{% if f.top %}, between {{ f.bottom|height|raw }} and {{ f.top|height|raw }}{% endif %}.{% if f.liftTypes['gondola'] ?? f.liftTypes['aerial tram'] ?? null %} Gondolas and trams here may still run for sightseers.{% endif %}
                             </p>
                             {% if f.lifts|length %}
                                 <ul class="lost-lifts" role="list">
