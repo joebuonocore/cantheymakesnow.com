@@ -30,3 +30,6 @@ One or two plain sentences for `{"text", "source"}`: the nearest station and wha
 `extras.json`: `{"snowmaking": {slug: {...}}, "histories": {slug: {...}}, "gettingThere": {slug: {...}}, "none": {slug: "what you looked at and didn't find"}}`. It must parse, and every slug must be in your list. Keep temporary files in a `work` subfolder there, under 50 MB. Close your own browser with its own quit command before you report, and don't use commands that delete folders. Change nothing in the project.
 
 Report: counts of each, anything doubtful, sites you couldn't read, and choices a person should make.
+
+## Sites that ask AI crawlers to stay away
+Check a site's robots.txt before reading more than one page of it. If it disallows ClaudeBot, Claude-Web or anthropic-ai, don't read the site or cite it. Known ones: skiresort.com, skiresort.info, remontees-mecaniques.net.

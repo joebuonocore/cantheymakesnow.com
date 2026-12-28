@@ -29,3 +29,6 @@ Passes that cover several resorts, sold as a season pass for 2026-27, each confi
 - Keep temporary files in a `work` subfolder here, under 100 MB. Don't delete folders you didn't make. Change nothing in the project.
 
 Report: counts per pass, anything doubtful, sites you couldn't read, and choices a person should make.
+
+## Sites that ask AI crawlers to stay away
+Check a site's robots.txt before reading more than one page of it. If it disallows ClaudeBot, Claude-Web or anthropic-ai, don't read the site or cite it. Known ones: skiresort.com, skiresort.info, remontees-mecaniques.net.
