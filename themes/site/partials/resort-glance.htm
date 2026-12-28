@@ -13,7 +13,8 @@ description = "Resort page sidebar: the resort at a glance (R2): open lifts and 
     {% endif %}
     {# The headline figures. #}
     <div class="spec-strip">
-        {% if p.trails %}<div class="spec"><span class="spec__value">{{ p.trails.total }}</span><span class="spec__label">{{ p.trails.total == 1 ? 'trail' : 'trails' }}</span></div>{% endif %}
+        {# (Alpine runs are mapped in pieces, so their number says nothing: the length does.) #}
+        {% if p.trails and not p.trails.byLength %}<div class="spec"><span class="spec__value">{{ p.trails.total }}</span><span class="spec__label">{{ p.trails.total == 1 ? 'trail' : 'trails' }}</span></div>{% endif %}
         {% if p.lifts %}<div class="spec"><span class="spec__value">{{ p.lifts.total }}</span><span class="spec__label">{{ p.lifts.total == 1 ? 'lift' : 'lifts' }}</span></div>{% endif %}
         {% if vertical %}<div class="spec"><span class="spec__value">{{ vertical|height|unitSmall|raw }}</span><span class="spec__label">vertical</span></div>{% endif %}
         {% if p.trails and p.trails.miles %}<div class="spec"><span class="spec__value">{{ p.trails.miles|distance|unitSmall|raw }}</span><span class="spec__label">of runs</span></div>{% endif %}

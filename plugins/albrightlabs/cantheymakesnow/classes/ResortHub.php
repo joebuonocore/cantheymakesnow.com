@@ -181,16 +181,16 @@ class ResortHub
             $ids['wikidata'] = (string) $properties['wikidataID'];
         }
         $stats = $properties['statistics'] ?? [];
-        $runs = [];
-        $runKm = 0.0;
+        $runs = $kmBy = [];
         foreach (($stats['runs']['byActivity']['downhill']['byDifficulty'] ?? []) as $difficulty => $s) {
             $runs[$difficulty] = (int) ($s['count'] ?? 0);
-            $runKm += (float) ($s['lengthInKm'] ?? 0);
+            $kmBy[$difficulty] = round((float) ($s['lengthInKm'] ?? 0), 2);
         }
         $lifts = [];
         foreach (($stats['lifts']['byType'] ?? []) as $type => $s) {
             $lifts[$type] = (int) ($s['count'] ?? 0);
         }
+        $runKm = array_sum($kmBy);
         $top = $stats['maxElevation'] ?? null;
         $bottom = $stats['minElevation'] ?? null;
         return [
@@ -200,6 +200,7 @@ class ResortHub
                 'runs' => $runs ?: null,
                 'runCount' => array_sum($runs) ?: null,
                 'runKm' => $runKm ? round($runKm, 1) : null,
+                'kmBy' => $runKm ? $kmBy : null,
                 'lifts' => $lifts ?: null,
                 'liftCount' => array_sum($lifts) ?: null,
                 'topFt' => $top !== null ? (int) round($top / self::M_PER_FT) : null,
@@ -224,7 +225,7 @@ class ResortHub
         $of = fn (string $key, callable $f) => ($v = array_filter([$a[$key] ?? null, $b[$key] ?? null], fn ($x) => $x !== null)) ? $f($v) : null;
         return array_filter([
             'runs' => $add('runs'), 'runCount' => $of('runCount', 'array_sum'), 'runKm' => $of('runKm', fn ($v) => round(array_sum($v), 1)),
-            'lifts' => $add('lifts'), 'liftCount' => $of('liftCount', 'array_sum'), 'topFt' => $of('topFt', 'max'), 'bottomFt' => $of('bottomFt', 'min'),
+            'kmBy' => $add('kmBy'), 'lifts' => $add('lifts'), 'liftCount' => $of('liftCount', 'array_sum'), 'topFt' => $of('topFt', 'max'), 'bottomFt' => $of('bottomFt', 'min'),
         ], fn ($v) => $v !== null);
     }
 
@@ -245,6 +246,15 @@ class ResortHub
         'freeride' => ['Freeride', '▲'],
     ];
 
+    /** The same in the Alps, where runs go by colour (Terrain::ALPINE_DIFFICULTY). */
+    const ALPINE_RATINGS = [
+        'green' => ['Beginner (green)', '●'],
+        'blue' => ['Easy (blue)', '●'],
+        'red' => ['Intermediate (red)', '●'],
+        'black' => ['Difficult (black)', '●'],
+        'freeride' => ['Freeride', '▲'],
+    ];
+
     /** OpenSkiMap's difficulties as our ratings. */
     const RATING_OF = ['novice' => 'easy', 'easy' => 'easy', 'intermediate' => 'intermediate', 'advanced' => 'advanced', 'expert' => 'expert', 'extreme' => 'expert', 'freeride' => 'freeride'];
 
@@ -252,9 +262,10 @@ class ResortHub
      * A resort's profile for its page: trails (total, miles, by rating with
      * shares for the bar), lifts (total, by type), facts from Wikidata
      * (label, value), links (label, url) and where they're from; null
-     * without any. $overrides: overrides().
+     * without any. $overrides: overrides(). $alpine: runs by colour and length, not number: the
+     * map has long Alpine runs in many pieces, and resorts there quote kilometres.
      */
-    public static function profileFor(array $ids, array $profile, ?array $liftCensus = null, array $overrides = []): ?array
+    public static function profileFor(array $ids, array $profile, ?array $liftCensus = null, array $overrides = [], bool $alpine = false): ?array
     {
         $wd = $profile['wikidata'] ?? [];
         $stats = $profile['stats'] ?? [];
@@ -273,19 +284,21 @@ class ResortHub
         $trails = null;
         if (!empty($stats['runCount'])) {
             $counts = [];
-            foreach ($stats['runs'] ?? [] as $difficulty => $n) {
-                if ($key = self::RATING_OF[$difficulty] ?? null) {
-                    $counts[$key] = ($counts[$key] ?? 0) + (int) $n;
+            $alpine = $alpine && !empty($stats['kmBy']);
+            foreach ($alpine ? $stats['kmBy'] : $stats['runs'] ?? [] as $difficulty => $n) {
+                if ($key = ($alpine ? Terrain::ALPINE_DIFFICULTY : self::RATING_OF)[$difficulty] ?? null) {
+                    $counts[$key] = ($counts[$key] ?? 0) + $n;
                 }
             }
             $rated = array_sum($counts);
             $byRating = [];
-            foreach (self::RATINGS as $key => [$label, $symbol]) {
+            foreach ($alpine ? self::ALPINE_RATINGS : self::RATINGS as $key => [$label, $symbol]) {
                 if (!empty($counts[$key])) {
-                    $byRating[] = ['key' => $key, 'label' => $label, 'symbol' => $symbol, 'n' => $counts[$key], 'share' => (int) round($counts[$key] / $rated * 100)];
+                    $byRating[] = ['key' => $key, 'label' => $label, 'symbol' => $symbol, 'n' => $counts[$key], 'share' => (int) round($counts[$key] / $rated * 100)]
+                        + ($alpine ? ['miles' => $counts[$key] * 0.621371] : []);
                 }
             }
-            $trails = ['total' => (int) $stats['runCount'], 'miles' => !empty($stats['runKm']) ? (int) round($stats['runKm'] * 0.621371) : null, 'byRating' => $byRating];
+            $trails = ['total' => (int) $stats['runCount'], 'byLength' => $alpine, 'miles' => !empty($stats['runKm']) ? (int) round($stats['runKm'] * 0.621371) : null, 'byRating' => $byRating];
         }
         $lifts = null;
         if ($liftCensus) {

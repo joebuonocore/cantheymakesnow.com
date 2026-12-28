@@ -28,6 +28,9 @@ class Terrain
         'extreme' => 'expert',
     ];
 
+    /** In the Alps runs are green, blue, red and black: a red is their intermediate, not our blue. */
+    const ALPINE_DIFFICULTY = ['novice' => 'green', 'easy' => 'blue', 'intermediate' => 'red', 'advanced' => 'black', 'expert' => 'black', 'extreme' => 'black', 'freeride' => 'freeride'];
+
     public static function run(array $feature): ?array
     {
         $p = $feature['properties'] ?? [];
@@ -45,9 +48,10 @@ class Terrain
             return null;
         }
         $park = in_array('snow_park', $p['uses'] ?? [], true) && !in_array('downhill', $p['uses'] ?? [], true);
+        $ratings = in_array($p['places'][0]['iso3166_1Alpha2'] ?? '', Europe::COUNTRIES, true) ? self::ALPINE_DIFFICULTY : self::DIFFICULTY;
         return array_filter([
             'n' => $p['name'] ?? null,
-            'd' => $park ? 'park' : (self::DIFFICULTY[$p['difficulty'] ?? ''] ?? null),
+            'd' => $park ? 'park' : ($ratings[$p['difficulty'] ?? ''] ?? null),
             'g' => $p['grooming'] ?? null,
             's' => !empty($p['snowmaking']) ? true : null,
             'l' => $lines ?: null,
@@ -113,7 +117,7 @@ class Terrain
                 $km += ResortHub::km($line[$i - 1][1], $line[$i - 1][0], $line[$i][1], $line[$i][0]);
             }
         }
-        return ['runs' => [$p['difficulty'] ?? 'other' => 1], 'runCount' => 1, 'runKm' => $km] + $span;
+        return ['runs' => [$p['difficulty'] ?? 'other' => 1], 'runCount' => 1, 'kmBy' => [$p['difficulty'] ?? 'other' => $km]] + $span;
     }
 
     /** A resort's runs and lifts, or null when it has none. */

@@ -53,7 +53,7 @@ class ResortHubTest extends PluginTestCase
             'wikidata' => ['id' => 'Q1', 'opened' => 1958, 'operator' => ['Powdr'], 'owner' => ['Powdr', 'Someone'], 'wikipedia' => 'https://en.wikipedia.org/wiki/Big_Peak', 'checked' => '2026-12-19'],
         ]);
         $this->assertSame([['Opened', '1958'], ['Operated by', 'Powdr'], ['Owned by', 'Someone']], $profile['facts']);
-        $this->assertSame(['total' => 5, 'miles' => 2, 'byRating' => [
+        $this->assertSame(['total' => 5, 'byLength' => false, 'miles' => 2, 'byRating' => [
             ['key' => 'easy', 'label' => 'Beginner', 'symbol' => '●', 'n' => 3, 'share' => 60],
             ['key' => 'advanced', 'label' => 'Advanced', 'symbol' => '◆', 'n' => 2, 'share' => 40],
         ]], $profile['trails']);
@@ -217,6 +217,22 @@ class ResortHubTest extends PluginTestCase
         $this->assertSame(9, $terrain::nearestVillage($line([[[6.981, 45.449], [6.982, 45.450], [6.981, 45.449]]], [], 'Polygon'), $villages));
         $run = $line([[6.95, 45.45, 2800], [6.95, 45.459, 2300]], ['difficulty' => 'intermediate']);
         $stats = array_reduce([$terrain::tally($olympique, 'lifts'), $terrain::tally($run, 'runs')], [ResortHub::class, 'mergeStats'], []);
-        $this->assertSame([['cable_car' => 1], 1, ['intermediate' => 1], 1, 1.0, 9275, 6066], [$stats['lifts'], $stats['liftCount'], $stats['runs'], $stats['runCount'], $stats['runKm'], $stats['topFt'], $stats['bottomFt']]);
+        $this->assertSame([['cable_car' => 1], 1, ['intermediate' => 1], 1, 1.0, 9275, 6066], [$stats['lifts'], $stats['liftCount'], $stats['runs'], $stats['runCount'], round($stats['kmBy']['intermediate'], 1), $stats['topFt'], $stats['bottomFt']]);
+    }
+
+    /** Alpine runs go by colour and length: a red is an intermediate there, and the map has long runs in pieces. */
+    public function testAlpineRunsGoByColourAndLength()
+    {
+        $terrain = \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::class;
+        $run = fn (string $country, string $difficulty) => $terrain::run(['geometry' => ['type' => 'LineString', 'coordinates' => [[6.9, 45.4, 2100], [6.8, 45.5, 1800]]],
+            'properties' => ['uses' => ['downhill'], 'difficulty' => $difficulty, 'places' => [['iso3166_1Alpha2' => $country]]]])['d'];
+        $this->assertSame(['blue', 'red', 'black', 'green', 'easy', 'intermediate'], [$run('AT', 'easy'), $run('FR', 'intermediate'), $run('CH', 'expert'), $run('IT', 'novice'), $run('US', 'easy'), $run('JP', 'intermediate')]);
+
+        $stats = ['runs' => ['easy' => 290, 'intermediate' => 80, 'expert' => 1, 'advanced' => 12], 'runCount' => 383, 'runKm' => 100.0, 'kmBy' => ['easy' => 50.0, 'intermediate' => 40.0, 'expert' => 2.0, 'advanced' => 8.0]];
+        $alpine = ResortHub::profileFor([], ['stats' => $stats], null, [], true)['trails'];
+        $this->assertSame([['Easy (blue)', 50], ['Intermediate (red)', 40], ['Difficult (black)', 10]], array_map(fn ($b) => [$b['label'], $b['share']], $alpine['byRating']));
+        $this->assertEqualsWithDelta(31.07, $alpine['byRating'][0]['miles'], 0.01, '50 km');
+        $american = ResortHub::profileFor([], ['stats' => $stats])['trails'];
+        $this->assertSame([false, ['Beginner', 290]], [$american['byLength'], [$american['byRating'][0]['label'], $american['byRating'][0]['n']]]);
     }
 }

@@ -30,11 +30,15 @@ description = "Interactive map: resorts and looked-up cities coloured by last kn
         <span><i class="map-pin map-pin--unknown"></i>Town</span>
         <span><i class="map-pin map-pin--stale" data-tier="great"></i>Not checked in 3h</span>
     </div>
-    <div class="map-legend map-legend--terrain" data-legend="terrain" data-colour="difficulty" hidden>
-        <span class="map-legend__by-difficulty"><i class="map-line" style="--c: #21a038"></i>Beginner</span>
-        <span class="map-legend__by-difficulty"><i class="map-line" style="--c: #1f5fd6"></i>Intermediate</span>
-        <span class="map-legend__by-difficulty"><i class="map-line" style="--c: #111111"></i>Advanced</span>
-        <span class="map-legend__by-difficulty"><i class="map-line map-line--thick" style="--c: #111111"></i>Expert</span>
+    <div class="map-legend map-legend--terrain" data-legend="terrain" data-colour="difficulty"{{ alpineRuns ? ' data-runs="alpine"' }} hidden>
+        <span class="map-legend__by-difficulty map-legend__american"><i class="map-line" style="--c: #21a038"></i>Beginner</span>
+        <span class="map-legend__by-difficulty map-legend__american"><i class="map-line" style="--c: #1f5fd6"></i>Intermediate</span>
+        <span class="map-legend__by-difficulty map-legend__american"><i class="map-line" style="--c: #111111"></i>Advanced</span>
+        <span class="map-legend__by-difficulty map-legend__american"><i class="map-line map-line--thick" style="--c: #111111"></i>Expert</span>
+        <span class="map-legend__by-difficulty map-legend__alpine"><i class="map-line" style="--c: #21a038"></i>Beginner</span>
+        <span class="map-legend__by-difficulty map-legend__alpine"><i class="map-line" style="--c: #1f5fd6"></i>Easy</span>
+        <span class="map-legend__by-difficulty map-legend__alpine"><i class="map-line" style="--c: #d92626"></i>Intermediate</span>
+        <span class="map-legend__by-difficulty map-legend__alpine"><i class="map-line" style="--c: #111111"></i>Difficult</span>
         <span class="map-legend__by-difficulty"><i class="map-line" style="--c: #e5780b"></i>Park or freeride</span>
         <span class="map-legend__by-snowmaking"><i class="map-line map-line--thick" style="--c: #0b63f6"></i>Cold enough all night</span>
         <span class="map-legend__by-snowmaking"><i class="map-line" style="--c: #7fb2ff"></i>Part of the night</span>

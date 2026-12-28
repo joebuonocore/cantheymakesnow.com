@@ -87,7 +87,9 @@ class ImportTerrain extends Command
         // A part's totals are its own share's, not the whole area's.
         foreach ($liftsOnly ? [] : $this->tallies as $resortId => $stats) {
             $resort = Resort::find($resortId);
-            $resort->profile = ['stats' => $stats + array_filter(['runKm' => round($this->km[$resortId] ?? 0, 1)])] + (array) $resort->profile;
+            // (Rounded only now: hundreds of short runs would drift.)
+            $by = $stats['kmBy'] ?? [];
+            $resort->profile = ['stats' => array_filter(['runKm' => round(array_sum($by), 1), 'kmBy' => array_map(fn ($km) => round($km, 2), $by)]) + $stats] + (array) $resort->profile;
             $resort->forceSave();
         }
         $ids = array_merge(array_values($areaToResort), ...array_map('array_keys', array_values($shared)));
@@ -127,18 +129,13 @@ class ImportTerrain extends Command
     /** Areas several resorts share (area id => resort id => village), and what each has got so far. */
     protected array $shared = [];
     protected array $tallies = [];
-    protected array $km = [];
 
     protected function count(array $feature, string $kind, array $resortIds): void
     {
         $parts = array_replace([], ...array_values($this->shared));
         foreach ($resortIds as $id) {
             if (isset($parts[$id])) {
-                $one = Terrain::tally($feature, $kind);
-                // (Lengths are added up unrounded: hundreds of short runs would drift.)
-                $this->km[$id] = ($this->km[$id] ?? 0) + ($one['runKm'] ?? 0);
-                unset($one['runKm']);
-                $this->tallies[$id] = ResortHub::mergeStats($this->tallies[$id] ?? [], $one);
+                $this->tallies[$id] = ResortHub::mergeStats($this->tallies[$id] ?? [], Terrain::tally($feature, $kind));
             }
         }
     }

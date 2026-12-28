@@ -1830,12 +1830,15 @@
         // ---- "Runs & lifts": the resort's runs and lifts over Google's terrain (or
         // satellite) map, from /resorts/{slug}/terrain.json (OpenSkiMap). Runs are
         // coloured by difficulty or, from the page's runSnowmaking profile, by how
-        // much of tonight they're cold enough for snowmaking. Lifts are red lines
-        // with a dot at each end (or green/grey with live status, liftStatus()).
+        // much of tonight they're cold enough for snowmaking. Lifts are white
+        // (yellow or grey with live status, liftStyle()).
         var terrain = { slug: null, lines: [], data: {}, colorBy: 'difficulty', base: 'terrain', view: null, info: null };
         CTMS.terrain = terrain;
-        var RUN_COLOURS = { easy: '#21a038', intermediate: '#1f5fd6', advanced: '#111111', expert: '#111111', freeride: '#e5780b', park: '#e5780b' };
-        var RUN_WORDS = { easy: 'Beginner (green)', intermediate: 'Intermediate (blue)', advanced: 'Advanced (black)', expert: 'Expert (double black)', freeride: 'Freeride', park: 'Terrain park' };
+        var RUN_COLOURS = { easy: '#21a038', intermediate: '#1f5fd6', advanced: '#111111', expert: '#111111', freeride: '#e5780b', park: '#e5780b',
+            // The Alps: green, blue, red, black (Terrain::ALPINE_DIFFICULTY).
+            green: '#21a038', blue: '#1f5fd6', red: '#d92626', black: '#111111' };
+        var RUN_WORDS = { easy: 'Beginner (green)', intermediate: 'Intermediate (blue)', advanced: 'Advanced (black)', expert: 'Expert (double black)', freeride: 'Freeride', park: 'Terrain park',
+            green: 'Beginner (green)', blue: 'Easy (blue)', red: 'Intermediate (red)', black: 'Difficult (black)' };
 
         function feet(m) {
             return m === null || m === undefined ? null : m * 3.28084;
@@ -1974,6 +1977,10 @@
                     bounds.extend(ll);
                     return ll;
                 });
+            }
+            var key = document.querySelector('.map-legend--terrain');
+            if (key) {
+                key.setAttribute('data-runs', data.runs.some(function (r) { return ['green', 'blue', 'red', 'black'].indexOf(r.d) !== -1; }) ? 'alpine' : 'american');
             }
             var statusByName = liftStatusByName();
             // An edge under every line, so black runs show on the dark map and on satellite: thin and

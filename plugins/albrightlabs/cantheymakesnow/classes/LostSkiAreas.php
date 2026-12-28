@@ -259,7 +259,7 @@ class LostSkiAreas
         }
         $named = array_filter($lifts, fn ($l) => $l['name']);
         $byRating = [];
-        foreach (ResortHub::RATINGS as $key => [$label]) {
+        foreach (ResortHub::RATINGS + ResortHub::ALPINE_RATINGS as $key => [$label]) {
             $n = count(array_filter($terrain['runs'] ?? [], fn ($r) => ($r['d'] ?? null) === $key));
             if ($n) {
                 $byRating[] = ['label' => $label, 'n' => $n];

@@ -14,8 +14,8 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
     <div class="profile-blocks">
     {% if p.trails and p.trails.byRating|length %}
         <div class="hub-block">
-            <h3 class="hub-subtitle">Trails by difficulty</h3>
-            {# One row per rating, the same on every resort and at any width (like "Trails open by difficulty"
+            <h3 class="hub-subtitle">{{ p.trails.byLength ? 'Runs' : 'Trails' }} by difficulty</h3>
+            {# (In the Alps, by length and colour.) One row per rating, the same on every resort and at any width (like "Trails open by difficulty"
                under Lifts and trails): name, a bar against the biggest rating, then count and share. #}
             {% set most = max(p.trails.byRating|map(b => b.n)) %}
             <ul class="rating-open rating-rows" role="list">
@@ -23,7 +23,7 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
                     <li data-rating="{{ b.key }}">
                         <span class="rating-open__name"><span class="rating-symbol" aria-hidden="true">{{ b.symbol }}</span>{{ b.label }}</span>
                         <span class="rating-open__meter" aria-hidden="true"><span style="width: {{ (b.n / most * 100)|round(1) }}%;"></span></span>
-                        <span class="rating-open__n"><strong>{{ b.n }}</strong> · {{ b.share }}%</span>
+                        <span class="rating-open__n"><strong>{{ p.trails.byLength ? b.miles|distance|raw : b.n }}</strong> · {{ b.share }}%</span>
                     </li>
                 {% endfor %}
             </ul>

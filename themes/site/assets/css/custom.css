@@ -2095,6 +2095,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .map-line--lift::before { left: -4px; }
 .map-line--lift::after { right: -4px; }
 .map-line--closed { background: repeating-linear-gradient(90deg, var(--c) 0 4px, #0b0d10 4px 7px); }
+.map-legend--terrain[data-runs="alpine"] .map-legend__american, .map-legend--terrain:not([data-runs="alpine"]) .map-legend__alpine,
 .map-legend--terrain[data-colour="difficulty"] .map-legend__by-snowmaking,
 .map-legend--terrain[data-colour="snowmaking"] .map-legend__by-difficulty { display: none; }
 .map-legend--terrain:not([data-status]) .map-legend__by-status { display: none; }
@@ -2127,19 +2128,23 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .screen__map:has(.is-terrain) .map-hint { display: none; }
 
 /* --- Resort figures (About, Lifts and trails): tiles, the difficulty bar, open meters ---
-   Trail ratings keep the ski-map convention (green, blue, black); "black" is a dark grey
+   Trail ratings keep the ski-map convention (green, blue, black; green, blue, red, black in the Alps); "black" is a dark grey
    in light mode and a light grey in dark mode, and every use also shows the trail-map
    symbol (● ■ ◆ ◆◆), so colour is never the only cue. */
 :root {
-    --r-easy: #1f8f3a; --r-intermediate: #1f5fd6; --r-advanced: #7b8290; --r-expert: #212529; --r-freeride: #c76a0a; --r-park: #c76a0a;
+    --r-easy: #1f8f3a; --r-intermediate: #1f5fd6; --r-red: #c92a2a; --r-advanced: #7b8290; --r-expert: #212529; --r-freeride: #c76a0a; --r-park: #c76a0a;
     --r-on-advanced: #fff; --r-on-expert: #fff;
     --open: #1f8f3a;
 }
 :root[data-bs-theme="dark"] {
-    --r-easy: #2fa84f; --r-intermediate: #3b82f6; --r-advanced: #8a9098; --r-expert: #c9cdd2; --r-freeride: #e5780b; --r-park: #e5780b;
+    --r-easy: #2fa84f; --r-intermediate: #3b82f6; --r-red: #f05252; --r-advanced: #8a9098; --r-expert: #c9cdd2; --r-freeride: #e5780b; --r-park: #e5780b;
     --r-on-advanced: #111; --r-on-expert: #111;
     --open: #2fa84f;
 }
+[data-rating="green"] { --r: var(--r-easy); --r-on: #fff; }
+[data-rating="blue"] { --r: var(--r-intermediate); --r-on: #fff; }
+[data-rating="red"] { --r: var(--r-red); --r-on: #fff; }
+[data-rating="black"] { --r: var(--r-expert); --r-on: var(--r-on-expert); }
 [data-rating="easy"] { --r: var(--r-easy); --r-on: #fff; }
 [data-rating="intermediate"] { --r: var(--r-intermediate); --r-on: #fff; }
 [data-rating="advanced"] { --r: var(--r-advanced); --r-on: var(--r-on-advanced); }
