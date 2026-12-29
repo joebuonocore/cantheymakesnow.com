@@ -60,7 +60,7 @@ It also keeps a season log, because NOAA doesn't keep its past forecasts, so you
 
 It's free, with no ads and no account. I'd love to hear whether it matches what you see on the hill, and I'm happy to pull numbers for any mountain.
 
-### Boston.com newsroom (Joe sends: the site bars Claude, and its news-tip address is on boston.com/contact-us)
+### Boston.com newsroom: tips@boston.com (Joe's screenshot, December 29; the site bars Claude)
 
 **Subject:** Which New England ski areas have had the most snowmaking weather this season
 

@@ -12,6 +12,8 @@ Written December 29, 2026, from plan.md (December 17). Nothing built yet.
 
 ## Release 1: find out if people want it (one small release)
 
+**Built December 29, 2026** (partials/weekend-signup.htm; the sample is `Alerts::weekendSample()`). Joe agreed to grow the Thursday email. In GA4: `alert_signup` with `alert_type` weekend and `placement` home, snow, trip or season. Count confirmed sign-ups in the database four weeks after it goes live.
+
 1. **A sign-up people can see.** Today the weekend email is a tick-box inside the area alert form. Add a one-field card, "Where to ski this weekend, every Thursday": a town and an email. Place it on the home page, /snow-forecast, /trip-planner results and /season. It uses the same confirm-by-email step.
 2. **A sample.** /alerts shows last Thursday's email for a sample town, so people see what they'd get.
 3. **Count it.** `alert_signup` with `alert_type: weekend` is already a key event in GA4.
