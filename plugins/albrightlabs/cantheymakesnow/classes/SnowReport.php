@@ -239,6 +239,7 @@ class SnowReport
             $result['runSnowmaking'] = $hasTerrain ? RunSnowmaking::profile($result['zones'], $result['timeZone'], Carbon::now('UTC'), $this->weather) : null;
         }
         $result['answer'] = $this->weather->combineZones($result['zones'] ?? ['here' => $result]);
+        $result['nextWindow'] = $this->weather->nextWindow($result['zones'] ?? ['here' => $result], $result['answer'])['text'];
         $result['snowAnswer'] = $this->snowAnswerFor($result);
         // Day by day for the next week (either zone for snowmaking, base for snow and temperatures).
         $long = array_map(fn ($zone) => $zone['seriesLong'] ?? [], $result['zones'] ?? ['here' => $result]);
@@ -804,7 +805,7 @@ class SnowReport
             $where = self::whereText($answer['where']);
             $lead = $answer['snow'] ? "Snowmaking possible {$where} of {$result['place']}" : "Too warm to make snow at {$result['place']}";
             $parts = array_map(fn ($z) => strtolower($z['label']) . ' ' . $temp($z['now']['wetBulbC']), $zones);
-            return "{$lead}: " . implode(', ', $parts) . ' wet-bulb. ' . $zones[$answer['zone']]['windows']['text'];
+            return "{$lead}: " . implode(', ', $parts) . ' wet-bulb. ' . $this->weather->nextWindow($zones, $answer)['text'];
         }
         return ucfirst($result['place']) . ": {$temp($result['now']['wetBulbC'])} wet-bulb. {$result['now']['label']}. {$result['windows']['text']}";
     }
@@ -907,11 +908,8 @@ class SnowReport
         ]];
 
         $stats = $this->weather->snowmakingStats($zones);
-        $window = $zones[$answer['zone']]['windows']['text'] ?? null;
-        // The hours above are the base's or the summit's; the window is one of the two's.
-        if ($window && count($zones) > 1) {
-            $window = "At the {$answer['zone']}: " . lcfirst($window);
-        }
+        // The hours above are the base's or the summit's; the window is the one that comes first.
+        $window = $this->weather->nextWindow($zones, $answer)['text'];
         $next = [
             'q' => "When can {$name} make snow next?",
             'a' => ($stats['hours']

@@ -76,4 +76,21 @@ class ElevationTest extends TestCase
         $this->assertSame([], $single['where']);
         $this->assertSame('no_chance', $single['tier']);
     }
+
+    public function testTheNextWindowIsTheHeightsThatComesFirst()
+    {
+        $zone = fn (float $wetBulb, ?int $start, string $text) => ['now' => ['wetBulbC' => $wetBulb], 'windows' => ['start' => $start, 'text' => $text]];
+        $say = function (array $zones) {
+            $next = $this->service->nextWindow($zones, $this->service->combineZones($zones));
+            return [$next['zone'], $next['text']];
+        };
+        $none = 'No snowmaking window in the next 48 hours.';
+        // Monte Agudo: the base is the colder now, but only the summit has a window.
+        $this->assertSame(['summit', 'Next snowmaking window at the summit: tonight 9 PM – 3 PM.'], $say(['base' => $zone(-1.0, null, $none), 'summit' => $zone(0.5, 900, 'Next snowmaking window: tonight 9 PM – 3 PM.')]));
+        // Seven Springs: the summit is colder, the base's window is first.
+        $this->assertSame('base', $say(['base' => $zone(2.0, 800, 'Next snowmaking window: 8 AM – noon.'), 'summit' => $zone(1.0, 900, 'Next snowmaking window: 1 AM – 1 PM.')])[0]);
+        // Both now: the colder one, named only when they differ.
+        $this->assertSame(['summit', 'Snowmaking conditions now at the summit, until 3 PM.'], $say(['base' => $zone(-3.0, 100, 'Snowmaking conditions now, until 11 AM.'), 'summit' => $zone(-5.0, 100, 'Snowmaking conditions now, until 3 PM.')]));
+        $this->assertSame(['summit', $none], $say(['base' => $zone(5.0, null, $none), 'summit' => $zone(4.0, null, $none)]));
+    }
 }

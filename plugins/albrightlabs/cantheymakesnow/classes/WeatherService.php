@@ -432,7 +432,7 @@ class WeatherService
 
     /**
      * Describe the next snowmaking window in plain words, in the location's
-     * time zone. Returns ['state' => 'now'|'upcoming'|'none', 'text' => string].
+     * time zone. Returns ['state' => 'now'|'upcoming'|'none', 'text' => string, 'start' => its first hour from now (timestamp) or null].
      * $seriesEnd is when the forecast stops, so an open-ended window can say so.
      */
     public function describeWindows(array $windows, Carbon $now, string $timeZone, ?Carbon $seriesEnd = null): array
@@ -446,7 +446,7 @@ class WeatherService
         }
 
         if (!$next) {
-            return ['state' => 'none', 'text' => 'No snowmaking window in the next 48 hours.'];
+            return ['state' => 'none', 'text' => 'No snowmaking window in the next 48 hours.', 'start' => null];
         }
 
         $localNow = $now->copy()->setTimezone($timeZone);
@@ -458,14 +458,14 @@ class WeatherService
             $text = $openEnded
                 ? 'Snowmaking conditions now, lasting through the 48-hour forecast.'
                 : 'Snowmaking conditions now, until ' . $this->relativeTime($end, $localNow) . '.';
-            return ['state' => 'now', 'text' => $text];
+            return ['state' => 'now', 'text' => $text, 'start' => $now->timestamp];
         }
 
         // The end as a clock time when that's clear from the start; else named from today, like the start.
         $until = $this->relativeTime($end, $start, true);
         $until = preg_match('/^\d/', $until) ? $until : $this->relativeTime($end, $localNow);
         $text = 'Next snowmaking window: ' . $this->relativeTime($start, $localNow) . ($openEnded ? ' onward' : ' – ' . $until);
-        return ['state' => 'upcoming', 'text' => $text . '.'];
+        return ['state' => 'upcoming', 'text' => $text . '.', 'start' => $next['start']->timestamp];
     }
 
     /**
@@ -1052,6 +1052,23 @@ class WeatherService
             'tier' => $tier['tier'],
             'label' => $tier['label'],
         ];
+    }
+
+    /**
+     * The height whose next snowmaking window comes first (the coldest now, $answer's zone, when they
+     * start together or neither has one), and that window in words, naming the height where the two differ.
+     */
+    public function nextWindow(array $zones, array $answer): array
+    {
+        $first = $answer['zone'];
+        foreach ($zones as $key => $zone) {
+            if (($zone['windows']['start'] ?? INF) < ($zones[$first]['windows']['start'] ?? INF)) {
+                $first = $key;
+            }
+        }
+        $text = $zones[$first]['windows']['text'] ?? null;
+        $differ = count(array_unique(array_map(fn ($zone) => $zone['windows']['text'] ?? null, $zones))) > 1;
+        return ['zone' => $first, 'text' => $text && $differ ? preg_replace('/^(Next snowmaking window|Snowmaking conditions now)/', "$1 at the {$first}", $text) : $text];
     }
 
     /**

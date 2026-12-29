@@ -3972,6 +3972,7 @@
             outer.className = 't';
             return appendUnits(outer, label.f, label.c);
         }
+        var moveTo = null;
         function fill(data) {
             var c = country();
             var rows = data && data.rows ? data.rows.filter(function (r) { return ccShown(r.country); }).slice(0, SHOW_MAX) : [];
@@ -4062,14 +4063,18 @@
                 } else if (data && data.rows.length && !rows.length) {
                     // Resorts found, but none in the country the switch shows.
                     var names = { us: 'the US', ca: 'Canada', eu: 'Europe', at: 'Austria', ch: 'Switzerland', fr: 'France', it: 'Italy', jp: 'Japan', anz: 'Australia and New Zealand' };
-                    empty.textContent = 'The open resorts on your ' + word + (near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '') + ' are all outside ' + (names[country()] || 'North America') + '. ';
+                    var here = names[country()] || 'North America';
+                    var within = near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '';
+                    empty.textContent = (data.notIn || []).some(ccShown)
+                        ? "Forecasts for the resorts on your " + word + ' in ' + here + " aren't in yet. Check back within the hour. "
+                        : (data.rows.length === 1 ? 'The one open resort on your ' + word + within + ' is outside ' : 'The open resorts on your ' + word + within + ' are all outside ') + here + '. ';
                     // One tap to where the best of them is.
                     var there = data.rows[0].country;
                     there = there === 'au' || there === 'nz' ? 'anz' : there;
                     if (names[there]) {
                         var go = el('button', 'pass-best__link', 'Show ' + names[there]);
                         go.type = 'button';
-                        go.addEventListener('click', function () { setCountry(there); });
+                        go.addEventListener('click', function () { moveTo = card; setCountry(there); });
                         empty.appendChild(go);
                     }
                 }
@@ -4077,6 +4082,11 @@
                     empty.textContent = "We couldn't load your " + word + " just now. Try again in a minute.";
                 }
                 empty.hidden = rows.length > 0;
+                // The button that brought these is gone: the keyboard goes on from the first resort.
+                if (moveTo === card && rows.length) {
+                    list.querySelector('a').focus();
+                    moveTo = null;
+                }
                 // The week: say where its snow and later ratings come from.
                 var note = card.querySelector('.pass-best__note');
                 if (!note) {

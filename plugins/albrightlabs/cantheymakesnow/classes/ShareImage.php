@@ -53,8 +53,9 @@ class ShareImage
         $none = SnowmakingFacts::forSlug($result['resort']['slug'] ?? null)['none'] ?? false;
         $snow = $answer['snow'] && !$none;
         $zones = $result['zones'] ?? [];
-        // The zone that's closest to snowmaking drives the window text and bars.
-        $zone = count($zones) > 1 ? $zones[$answer['zone']] : $result;
+        // The height whose snowmaking window comes first drives the window text and bars.
+        $next = count($zones) > 1 ? (new WeatherService())->nextWindow($zones, $answer) : null;
+        $zone = $next ? $zones[$next['zone']] : $result;
         $contentWidth = self::WIDTH - self::PAD * 2;
 
         imagettftext($img, 128, 0, self::PAD - 5, 250, $snow ? $c['yes'] : $c['muted'], $font, $snow ? 'YES' : 'NO');
@@ -73,7 +74,7 @@ class ShareImage
             $line = $temps($answer['wetBulbC']) . ' wet-bulb' . ($none ? '' : ' · ' . $answer['label']);
         }
         $this->fitText($img, 26, self::PAD, 384, $contentWidth, $c['line'], $font, $line);
-        $this->fitText($img, 26, self::PAD, 432, $contentWidth, $c['text'], $font, $none ? 'No snowmaking here: natural snow only.' : $zone['windows']['text']);
+        $this->fitText($img, 26, self::PAD, 432, $contentWidth, $c['text'], $font, $none ? 'No snowmaking here: natural snow only.' : ($next['text'] ?? $zone['windows']['text']));
 
         $this->bars($img, $c, $zone['hourly'] ?? [], 470, 590);
         $chartLabel = count($zones) > 1 ? 'Next 48 hours at the ' . strtolower($zone['label']) : 'Next 48 hours';

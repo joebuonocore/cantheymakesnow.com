@@ -188,7 +188,9 @@ class PassPages
         $access = Passes::combinedAccess($ids, $now);
         $today = Passes::today($now);
         $weekEnd = Carbon::parse($today)->addDays(6)->toDateString();
-        $rows = array_values(array_filter(SnowBoard::forSlugs(array_keys($access), $now), fn ($r) => $r['fresh']));
+        $all = SnowBoard::forSlugs(array_keys($access), $now);
+        $rows = array_values(array_filter($all, fn ($r) => $r['fresh']));
+        $notIn = array_values(array_unique(array_map(fn ($r) => strtolower(Resort::countryOf($r['state'])), array_filter($all, fn ($r) => !$r['fresh']))));
         // Where each resort on the passes is, for within(): checked or not.
         $points = Resort::isEnabled()->whereIn('slug', array_keys($access))->get(['slug', 'lat', 'lon'])
             ->mapWithKeys(fn ($r) => [$r->slug => [(float) $r->lat, (float) $r->lon]])->all();
@@ -236,6 +238,8 @@ class PassPages
             'pass' => ['id' => $first['pass']['id'], 'name' => $first['pass']['name'], 'url' => url('passes/' . $first['pass']['id'])],
             'resortCount' => count($access),
             'rows' => $out,
+            // Countries with a resort on the passes whose forecast isn't in (a release's first hour, an outage).
+            'notIn' => $notIn,
             'points' => $points,
         ];
     }

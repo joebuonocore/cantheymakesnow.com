@@ -27,25 +27,50 @@ class LiftCensusTest extends TestCase
             array_map(fn ($t) => [$t['key'], $t['n'] . ' ' . $t['label']], $census['byType']));
     }
 
+    /** Which of these are one lift: pieces given as [type, name, from, to], points as [metres east, metres north, height]. */
+    private function counted(array ...$pieces): int
+    {
+        $at = fn (array $p) => [11 + $p[0] / (111195 * cos(deg2rad(46.5))), 46.5 + $p[1] / 111195, $p[2]];
+        return LiftCensus::count(array_map(fn ($p) => array_filter(['t' => $p[0], 'n' => $p[1], 'l' => [$at($p[2]), $at($p[3])]]), $pieces))['total'];
+    }
+
     public function testALiftDrawnInPiecesIsOneLift()
     {
-        $piece = fn (string $type, string $name, array $from, array $to) => ['n' => $name, 't' => $type, 'l' => [$from, $to]];
-        $census = LiftCensus::count([
-            // Three pieces of one funicular, end to end, out of order; its passing loop's two sides.
-            $piece('funicular', 'Raschötz', [11.6756, 46.5875, 1686], [11.6759, 46.5883, 1717]),
-            $piece('funicular', 'Raschötz', [11.6736, 46.5819, 1455], [11.6756, 46.5875, 1686]),
-            $piece('funicular', 'Raschötz', [11.6759, 46.5883, 1717], [11.6764, 46.5896, 1748]),
-            $piece('funicular', 'Raschötz', [11.6759, 46.5883, 1717], [11.6764, 46.5896, 1748]),
-            // Two short carpets of one name side by side.
-            $piece('magic_carpet', 'Magic Carpet', [11.60, 46.50, 1200], [11.60, 46.5005, 1206]),
-            $piece('magic_carpet', 'Magic Carpet', [11.60015, 46.50, 1200], [11.60015, 46.5005, 1206]),
-            // Twin tows side by side, and two lifts of one name that meet only at the top.
-            $piece('t-bar', 'Dorflift', [11.70, 46.50, 1200], [11.70, 46.505, 1350]),
-            $piece('t-bar', 'Dorflift', [11.70005, 46.50, 1200], [11.70005, 46.505, 1350]),
-            $piece('platter', 'Gipfel', [11.80, 46.50, 1200], [11.80, 46.505, 1350]),
-            $piece('platter', 'Gipfel', [11.80, 46.51, 1210], [11.80, 46.505, 1350]),
-        ]);
-        $this->assertSame([['funicular', 1], ['T-bars', 2], ['platter lifts', 2], ['magic carpets', 2]], array_map(fn ($t) => [$t['label'], $t['n']], $census['byType']));
+        // Val Gardena's Raschötz: out of order, with both sides of its passing loop, one piece unnamed, one a little apart.
+        $this->assertSame(1, $this->counted(
+            ['funicular', 'Raschötz', [0, 600, 1686], [0, 700, 1717]], ['funicular', 'Raschötz', [0, 0, 1455], [0, 600, 1686]],
+            ['funicular', null, [0, 700, 1717], [0, 800, 1748]], ['funicular', null, [0, 700, 1717], [5, 800, 1748]], ['funicular', 'Raschötz', [0, 817, 1750], [0, 900, 1800]],
+        ));
+        // Stoos: no piece has a name.
+        $this->assertSame(1, $this->counted(['funicular', null, [0, 0, 550], [0, 500, 900]], ['funicular', null, [0, 500, 900], [0, 900, 1302]]));
+        // Moléson: an unnamed passing loop halfway up.
+        $this->assertSame(1, $this->counted(['funicular', null, [8, 500, 1347], [8, 623, 1392]], ['funicular', 'Moléson-Plan Francey', [0, 0, 1112], [0, 1180, 1515]]));
+        // St. Moritz: two railways that meet, with an unnamed piece in the first.
+        $this->assertSame(2, $this->counted(
+            ['funicular', 'St. Moritz-Chantarella', [0, 0, 1800], [0, 300, 1900]], ['funicular', null, [0, 300, 1900], [0, 500, 1990]], ['funicular', 'Chantarella-Corviglia', [0, 560, 2000], [0, 1500, 2480]],
+        ));
+        // Engelberg's Trübsee-Hopper dips on its way; Grindelwald's Firstbahn turns at a mid-station; Männlichen's halves are 26 m apart.
+        $this->assertSame(1, $this->counted(['chair_lift', 'Hopper', [0, 0, 1800], [0, -546, 1816]], ['chair_lift', 'Hopper', [0, 0, 1800], [0, 244, 1841]]));
+        $this->assertSame(1, $this->counted(['gondola', 'Firstbahn', [0, 0, 1400], [0, -886, 1185]], ['gondola', 'Firstbahn', [0, 0, 1400], [1400, -700, 1790]]));
+        $this->assertSame(1, $this->counted(['gondola', 'Männlichenbahn', [0, 0, 950], [0, 2973, 1550]], ['gondola', 'Männlichenbahn', [0, 2999, 1551], [0, 6000, 2230]]));
+        // Les Saisies' Chardons: a carpet in three touching pieces. Fieberbrunn: a drag lift's, unnamed.
+        $this->assertSame(1, $this->counted(['magic_carpet', 'Chardons', [0, 0, 1600], [0, 113, 1616]], ['magic_carpet', 'Chardons', [0, 113, 1616], [0, 137, 1620]], ['magic_carpet', 'Chardons', [0, 137, 1620], [0, 192, 1625]]));
+        $this->assertSame(1, $this->counted(['drag_lift', null, [0, 0, 1600], [0, 65, 1614]], ['drag_lift', null, [0, 65, 1614], [0, 126, 1621]]));
+    }
+
+    public function testLiftsBesideEachOtherOrInARowStaySeparate()
+    {
+        // White Pass and Andermatt: carpets side by side, a few metres apart, starting level or not.
+        $this->assertSame(2, $this->counted(['magic_carpet', 'Carpet', [0, 0, 1400], [0, 60, 1405]], ['magic_carpet', 'Carpet', [27, 0, 1400], [40, 58, 1405]]));
+        $this->assertSame(2, $this->counted(['magic_carpet', 'Carpet', [0, 0, 1400], [0, 114, 1423]], ['magic_carpet', 'Carpet', [1.9, 0, 1400], [1.9, 114, 1423]]));
+        // Two carpets in a row with a gap, and two unnamed chairs in a row (Iwakisan Hyakuzawa).
+        $this->assertSame(2, $this->counted(['magic_carpet', 'Kinderland', [0, 0, 1400], [0, 60, 1405]], ['magic_carpet', 'Kinderland', [0, 76, 1406], [0, 140, 1412]]));
+        $this->assertSame(2, $this->counted(['chair_lift', null, [0, 0, 300], [0, 725, 516]], ['chair_lift', null, [0, 741, 517], [0, 1800, 720]]));
+        // Twin T-bars, and two platters that climb either side of a valley from one point (Mt Lyford).
+        $this->assertSame(2, $this->counted(['t-bar', 'Dorflift', [0, 0, 1200], [0, 550, 1350]], ['t-bar', 'Dorflift', [5, 0, 1200], [5, 550, 1350]]));
+        $this->assertSame(2, $this->counted(['drag_lift', 'Valley Platters', [0, 0, 1200], [0, 236, 1283]], ['drag_lift', 'Valley Platters', [0, 0, 1200], [0, -200, 1241]]));
+        // Two funiculars far apart, neither named.
+        $this->assertSame(2, $this->counted(['funicular', null, [0, 0, 550], [0, 500, 900]], ['funicular', null, [900, 0, 550], [900, 500, 900]]));
     }
 
     public function testLowerAndUpperMergeOnlyWhenTheyMeet()
