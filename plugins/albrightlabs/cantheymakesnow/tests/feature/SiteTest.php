@@ -455,68 +455,100 @@ class SiteTest extends PluginTestCase
         $this->travelBack();
     }
 
-    public function testSnowAwardsForACompletedMonth()
+    /** Resorts with a month (or more) in the daily log, for the snow awards: [slug, state, snow a day, great hours a day, coldest, days logged]. */
+    private function monthOfDays(array $rows, string $month, ?callable $snowOn = null): void
     {
-        $awards = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::class;
-        $history = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::class;
-        Resort::query()->update(['is_enabled' => false]);
-        // Twelve resorts in the Northeast and Colorado: [slug, state, snow a day, great hours a day, coldest, days logged].
-        $rows = [['big-snow', 'VT', 1.0, 10, -9.0, 31], ['new-hill', 'VT', 9.0, 24, -40.0, 20], ['cold-one', 'CO', 0.2, 24, -20.5, 31], ['cold-two', 'CO', 0.3, 24, -18.0, 28], ['m-and-m', 'CO', 0.4, 20, -15.0, 31]];
-        foreach (range(1, 7) as $i) {
-            $rows[] = ["filler-{$i}", 'NH', 0.1, $i, -5.0, 31];
-        }
         foreach ($rows as [$slug, $state, $snow, $great, $cold, $days]) {
-            $r = (new Resort())->fill(['name' => $slug === 'm-and-m' ? 'M & M "Peak"' : ucfirst($slug), 'slug' => $slug, 'state' => $state, 'lat' => 44, 'lon' => -72, 'is_enabled' => true]);
+            $r = Resort::where('slug', $slug)->first() ?: (new Resort())->fill(['name' => $slug === 'm-and-m' ? 'M & M "Peak"' : ucfirst($slug), 'slug' => $slug, 'state' => $state, 'lat' => 44, 'lon' => -72]);
+            $r->is_enabled = true;
+            $r->state = $state;
             $r->save();
             foreach (range(1, $days) as $d) {
-                // (Big Snow's storm: 14 inches on Saturday the 9th.)
-                \DB::table($history::DAYS_TABLE)->insert(['resort_id' => $r->id, 'date' => sprintf('2027-01-%02d', $d), 'sm_hours' => 24, 'great_hours' => $great, 'coldest_wb' => $d === 12 ? $cold : $cold + 3,
-                    'snow_in' => $slug === 'big-snow' && $d === 9 ? 14 : $snow, 'hours_logged' => 24, 'created_at' => now(), 'updated_at' => now()]);
+                \DB::table(\AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory::DAYS_TABLE)->insert(['resort_id' => $r->id, 'date' => sprintf('%s-%02d', $month, $d), 'sm_hours' => 24, 'great_hours' => $great,
+                    'coldest_wb' => $d === 12 ? $cold : $cold + 3, 'snow_in' => $snowOn ? $snowOn($slug, $d, $snow) : $snow, 'hours_logged' => 24, 'created_at' => now(), 'updated_at' => now()]);
             }
         }
-        $at = function (string $when) use ($history) {
-            \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse($when, 'UTC'));
-            $history::bumpCacheVersion();
-        };
+    }
+
+    public function testSnowAwardsAreSettledOnceAMonth()
+    {
+        $awards = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::class;
+        $first = fn (array $country) => array_map(fn ($a) => [$a['rows'][0]['slug'], $a['rows'][0]['value'], $a['ties']], array_column($country['awards'], null, 'key'));
+        Resort::query()->update(['is_enabled' => false]);
+        // Real slugs where what we know of their snowmaking matters: Stowe, Killington, Vail and Copper make snow, Mad River Glen's neighbours here are made up (nothing known).
+        $facts = \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::class;
+        $none = $facts::naturalSlugs()[0];
+        $this->assertNotEmpty($facts::forSlug('vail'));
+        $rows = [['big-snow', 'VT', 1.04, 10, -9.0, 31], ['new-hill', 'VT', 9.0, 24, -40.0, 27], ['vail', 'CO', 0.24, 24, -18.5, 31], ['copper-mountain', 'CO', 0.3, 24, -20.5, 28], ['m-and-m', 'CO', 0.44, 24, -22.0, 31],
+            [$none, 'CO', 0.1, 24, -30.0, 31], ['killington-resort', 'VT', 0.5, 12, -12.0, 31]];
+        foreach (range(1, 5) as $i) {
+            $rows[] = ["filler-{$i}", 'NH', 0.04, $i, -5.0, 31];
+        }
+        $this->monthOfDays($rows, '2027-01', fn ($slug, $d, $snow) => $slug === 'big-snow' && $d === 9 ? 14 : $snow); // a storm on Saturday the 9th
+        $at = fn (string $when) => \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse($when, 'UTC'));
         try {
-            // Not before the month is over everywhere, nor for a month before the first.
-            $at('2027-02-01 12:00');
-            $this->assertSame([], $awards::months());
+            // Not before the month is over everywhere.
+            $at('2027-02-01 17:59');
+            $this->assertSame([], $awards::settle());
             $this->get('/season/awards/2027-01')->assertStatus(404);
-            $at('2027-02-01 18:30');
-            $this->assertSame(['2027-01'], array_column($awards::published(), 'month'));
-            $this->get('/season/awards/2026-12')->assertStatus(404);
-            $this->get('/season/awards/nonsense')->assertStatus(404);
+            $this->get('/season/awards')->assertStatus(404);
+            $at('2027-02-01 18:55');
+            Artisan::call('ctms:season-awards');
+            $this->assertStringContainsString('2027-01', Artisan::output());
+            $this->assertSame([], $awards::settle(), 'Once');
+            \Illuminate\Support\Once::flush();
+            foreach (['2026-12', 'nonsense', '2027-13'] as $no) {
+                $this->get('/season/awards/' . $no)->assertStatus(404);
+            }
 
             $data = $awards::data('2027-01');
             [$na] = $data['countries'];
-            $first = array_map(fn ($a) => [$a['rows'][0]['slug'], $a['rows'][0]['value'], $a['ties']], array_column($na['awards'], null, 'key'));
-            // Twenty days logged isn't a month: New Hill, the snowiest and coldest by far, doesn't count.
-            $this->assertSame(11, $na['resorts']);
-            $this->assertSame(['big-snow', 44.0, 1], $first['snow']);
-            $this->assertSame(['big-snow', 14.0, 1], $first['day']);
+            $won = $first($na);
+            // 27 days logged isn't nearly a month (28 is): New Hill, the snowiest and coldest by far, isn't in the running.
+            $this->assertSame([28, 11], [$data['need'], $na['resorts']]);
+            // Added up first and rounded once: 30 days of 1.04 and 14 more.
+            $this->assertSame(['big-snow', 45.2, 1], $won['snow']);
+            $this->assertSame(['big-snow', 14.0, 1], $won['day']);
             $this->assertSame('2027-01-09', $na['awards'][1]['rows'][0]['date']);
-            $this->assertSame(['big-snow', 1, 1], $first['powder']);
-            $this->assertSame('big-snow', $first['weekend'][0]);
-            $this->assertSame(['cold-one', 744, 1], $first['snowmaking']);
-            $this->assertSame(['cold-one', -20.5, 1], $first['cold']);
-            // Each region's best, and a badge for each win once.
-            $this->assertSame(['Northeast' => 'big-snow', 'Rocky Mountains' => 'm-and-m'], array_map(fn ($r) => $r['snow']['slug'], array_column($na['regions'], null, 'name')));
-            $winners = $awards::winners($data);
-            $this->assertSame(['snow', 'day', 'powder', 'weekend', 'snowmaking-northeast'], array_keys($winners['big-snow']['badges']));
+            $this->assertSame(['big-snow', 1, 1], $won['powder']);
+            $this->assertSame('big-snow', $won['weekend'][0]);
+            // Every hour cold enough at four, but one has no snowmaking and we know nothing of M & M's: a tie of two, the colder first.
+            $this->assertSame(['copper-mountain', 100.0, 2], $won['snowmaking']);
+            $this->assertSame([$none, -30.0, 1], $won['cold']);
+            $regions = array_column($na['regions'], null, 'name');
+            $this->assertSame(['Northeast', 'Rocky Mountains'], array_keys($regions), 'The snowiest region first');
+            $this->assertSame(['m-and-m', 'killington-resort', 2], [$regions['Rocky Mountains']['snow']['slug'], $regions['Northeast']['snowmaking']['slug'], $regions['Rocky Mountains']['snowmaking']['ties']]);
+            $this->assertSame(['snow', 'day', 'powder', 'weekend'], array_keys($awards::winners($data)['big-snow']['badges']));
 
-            $this->get('/season/awards/2027-01')->assertStatus(200)->assertSee('Snow awards')->assertSee('11 resorts logged all month')->assertSee('Biggest snow day')->assertDontSee('New-hill')->assertDontSee('preview on this computer');
+            $page = $this->get('/season/awards/2027-01')->assertStatus(200)->assertSee('11 resorts in the running')->assertSee('2 tied')->assertDontSee('New-hill')->assertDontSee('preview on this computer')->getContent();
             $this->get('/season/awards')->assertRedirect('/season/awards/2027-01');
-            $this->get('/sitemap')->assertSee('/season/awards/2027-01');
-            $this->get('/season')->assertStatus(200)->assertSee('/season/awards/2027-01');
-            $this->get('/sitemap.xml')->assertSee('/season/awards/2027-01');
+            foreach (['/season', '/sitemap', '/sitemap.xml'] as $lists) {
+                $this->get($lists)->assertSee('/season/awards/2027-01');
+            }
+            // The code to paste is a sound link and image, even with an ampersand and quotes in the name; so is the badge.
+            $this->assertSame(1, preg_match('#<textarea id="badge-m-and-m-snow-rocky-mountains"[^>]*>(.*?)</textarea>#s', $page, $m));
+            $code = simplexml_load_string(str_replace('">' . '</a>', '"/></a>', html_entity_decode($m[1], ENT_QUOTES)));
+            $this->assertStringStartsWith('M & M "Peak": Most new snow, Rocky Mountains, January 2027', (string) $code->img['alt']);
             $svg = $this->get('/season/awards/2027-01/m-and-m/snow-rocky-mountains.svg')->assertStatus(200)->assertHeader('Content-Type', 'image/svg+xml')->getContent();
-            $this->assertNotFalse(simplexml_load_string($svg), 'Valid with an ampersand and quotes in the name');
+            $this->assertNotFalse(simplexml_load_string($svg));
             $this->get('/season/awards/2027-01/m-and-m/day.svg')->assertStatus(404);
             $this->get('/season/awards/2027-01/new-hill/snow.svg')->assertStatus(404);
+
+            // Kept as it was: a winner no longer listed keeps its badge. And in June, only the south; each month links to its neighbours.
+            Resort::where('slug', 'big-snow')->update(['is_enabled' => false]);
+            $this->get('/season/awards/2027-01/big-snow/snow.svg')->assertStatus(200);
+            $this->monthOfDays(array_map(fn ($i) => ["south-{$i}", 'NW', $i / 100, 5, -6.0, 30], range(1, 10)), '2027-06');
+            $this->monthOfDays(array_slice($rows, 7), '2027-06');
+            $at('2027-07-01 19:00');
+            $this->assertSame(['2027-06'], $awards::settle(), 'Nothing logged from February to May here');
+            \Illuminate\Support\Once::flush();
+            $june = $awards::data('2027-06');
+            $this->assertSame([['ANZ'], '2027-01', null], [array_column($june['countries'], 'code'), $june['prev']['month'], $june['next']]);
+            $this->assertSame(['south-10', 3.0, 1], $first($june['countries'][0])['snow']);
+            $this->assertSame('2027-06', $awards::data('2027-01')['next']['month']);
+            $this->get('/season/awards/2027-06')->assertStatus(200)->assertSee('Australia and New Zealand');
         } finally {
             \Carbon\Carbon::setTestNow();
-            $history::bumpCacheVersion();
         }
     }
 

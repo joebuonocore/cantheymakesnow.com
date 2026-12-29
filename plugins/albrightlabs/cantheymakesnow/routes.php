@@ -103,7 +103,7 @@ Route::get('season/awards', function () {
 
 /** A winner's badge from the monthly snow awards, for the resort's own site (SeasonAwards). */
 Route::get('season/awards/{month}/{slug}/{award}.svg', function (string $month, string $slug, string $award) {
-    $svg = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::badge($month, $slug, $award);
+    $svg = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::badge($month, $slug, $award, app()->environment('local'));
     abort_unless($svg !== null, 404);
     return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'public, max-age=86400', 'Access-Control-Allow-Origin' => '*']);
 })->where(['month' => '\d{4}-\d{2}', 'slug' => '[a-z0-9-]+', 'award' => '[a-z0-9-]+']);

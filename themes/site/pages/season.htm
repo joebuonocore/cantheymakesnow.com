@@ -143,7 +143,7 @@ function onStart()
             {% set awards = seasonAwards() %}
             {% if awards|length %}
                 <section class="season-group" id="awards" aria-labelledby="awardsTitle">
-                    <h2 class="section-title" id="awardsTitle">Snow awards <span>the best of each month, worldwide and by region</span></h2>
+                    <h2 class="section-title" id="awardsTitle">Snow awards <span>the best of each month, in each part of the world and by region</span></h2>
                     <ul class="season-weeks">
                         {% for m in awards %}<li><a href="{{ m.url }}">{{ m.label }}</a></li>{% endfor %}
                     </ul>

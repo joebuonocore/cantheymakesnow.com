@@ -1,7 +1,6 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
 
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
@@ -10,10 +9,13 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
  * hourly forecast log (resort_days): the best in North America, Europe, Japan, and Australia and New
  * Zealand, each in its own season (SeasonWeek::COUNTRIES), and in each of their regions. A resort
  * counts when nearly every day of the month was logged, so one added halfway can't win or lose by it.
+ * A month is settled once (ctms:season-awards, the evening after it ends) and kept in TABLE: a badge on
+ * a resort's site stays true whatever we correct later, and no page has to work a month out.
  * Every winner has a badge for its own site (/season/awards/2027-01/{slug}/{award}.svg).
  */
 class SeasonAwards
 {
+    const TABLE = 'albrightlabs_cantheymakesnow_season_awards';
     /** The first month with every resort logged. */
     const FIRST_MONTH = '2027-01';
     /** The share of the month's days a resort needs, each with SeasonHistory::INDEX_MIN_HOURS logged. */
@@ -22,40 +24,45 @@ class SeasonAwards
     const MIN_RESORTS = 10;
     const TOP = 5;
 
-    /** Tests, and the preview on a developer's machine: another first month. */
-    public static ?string $first = null;
-
-    /** The awards, in page order. 'guns': only resorts that make snow. 'low': the lowest value wins. */
+    /** The awards, in page order. 'guns': only resorts we know make snow (SnowmakingFacts). 'low': the lowest value wins. */
     const AWARDS = [
         'snow' => ['title' => 'Most new snow', 'sub' => 'at the base, all month'],
         'day' => ['title' => 'Biggest snow day', 'sub' => 'at the base, in one day'],
         'powder' => ['title' => 'Most powder days', 'sub' => 'days with 6 inches (15 cm) or more'],
         'weekend' => ['title' => 'Snowiest weekends', 'sub' => 'new snow on Saturdays and Sundays'],
-        'snowmaking' => ['title' => 'Best snowmaking', 'sub' => 'hours cold enough for great snow', 'guns' => true],
+        'snowmaking' => ['title' => 'Best snowmaking weather', 'sub' => 'share of hours cold enough for great snow', 'guns' => true],
         'cold' => ['title' => 'Coldest mountain', 'sub' => 'the lowest wet-bulb at the base or summit', 'low' => true],
     ];
 
-    /** Months with a page, newest first: month ('2027-01'), label ("January 2027"), url, preview. */
-    public static function months(?Carbon $now = null): array
+    /** Completed months from the first, newest first ('2027-01'), whether settled yet or not. */
+    public static function due(?Carbon $now = null): array
     {
         $now = ($now ?: Carbon::now('UTC'))->copy()->utc();
-        $local = app()->environment('local');
-        $first = self::$first ?? ($local ? '2026-12' : self::FIRST_MONTH);
         $months = [];
-        for ($m = Carbon::parse($first . '-01', 'UTC'); $m->lt($now); $m->addMonth()) {
-            // The last places' month (Alaska's) and its rollup are over by the evening of the 1st in Europe.
-            $done = $m->copy()->addMonth()->addHours(18)->lte($now);
-            if ($done || $local) {
-                $months[] = self::describe($m->format('Y-m')) + ['preview' => !$done];
-            }
+        // The last places' month (Alaska's) and its rollup are over by the evening of the 1st in Europe.
+        for ($m = Carbon::parse(self::FIRST_MONTH . '-01', 'UTC'); $m->copy()->addMonth()->addHours(18)->lte($now); $m->addMonth()) {
+            $months[] = $m->format('Y-m');
         }
         return array_reverse($months);
     }
 
-    /** Months whose page has something on it (the sitemap, /season and IndexNow), newest first. */
-    public static function published(?Carbon $now = null): array
+    /** Work out and keep every completed month that isn't kept yet. Returns the months added. */
+    public static function settle(?Carbon $now = null): array
     {
-        return array_values(array_filter(self::months($now), fn ($m) => (bool) self::data($m['month'], $now)));
+        $added = [];
+        foreach (array_diff(self::due($now), DB::table(self::TABLE)->pluck('month')->all()) as $month) {
+            $data = self::workOut($month);
+            if ($data['countries'] && DB::table(self::TABLE)->insertOrIgnore(['month' => $month, 'data' => json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION), 'created_at' => Carbon::now('UTC')])) {
+                $added[] = $month;
+            }
+        }
+        return $added;
+    }
+
+    /** Months with a page, newest first: month ('2027-01'), label ("January 2027"), url. */
+    public static function published(): array
+    {
+        return array_map([self::class, 'describe'], once(fn () => DB::table(self::TABLE)->orderByDesc('month')->pluck('month')->all()));
     }
 
     public static function describe(string $month): array
@@ -64,73 +71,88 @@ class SeasonAwards
     }
 
     /**
-     * Everything the page shows, or null for a month without one:
-     *  month (months()), prev and next (describe() or null), days (in the month),
-     *  countries: [code, in, adjective, group, cc, resorts (that count), awards: [key, title, sub, rows, ties],
-     *  regions: [name, url, resorts, snow (row), snowmaking (row)]],
-     * where a row is name, slug, state, url, value, date, coldest.
+     * Everything the page shows, or null for a month without one: month (describe()), prev and next
+     * (describe() or null), and what workOut() gives, each row and region with its url. $preview: a month
+     * that isn't settled, worked out now (the page asks for it on a developer's machine only).
      */
-    public static function data(string $month, ?Carbon $now = null): ?array
+    public static function data(string $month, bool $preview = false): ?array
     {
-        $months = array_column(self::months($now), null, 'month');
-        if (!isset($months[$month])) {
+        $kept = DB::table(self::TABLE)->where('month', $month)->value('data');
+        $data = $kept !== null ? json_decode($kept, true) : ($preview ? self::workOut($month) : null);
+        if (empty($data['countries'])) {
             return null;
         }
-        $data = Cache::remember(SeasonHistory::cacheKey('awards:' . $month), 86400, function () use ($month, $months) {
-            $start = Carbon::parse($month . '-01');
-            $days = $start->daysInMonth;
-            // (A preview of a month that isn't over needs its share of the days so far.)
-            $need = (int) ceil(self::MIN_SHARE * ($months[$month]['preview'] ? max(1, min($days, (int) Carbon::now('UTC')->day - 1)) : $days));
-            $countries = [];
-            foreach (SeasonWeek::COUNTRIES as $code => $c) {
-                if (!in_array($start->month, Hemisphere::months($c['south']), true)) {
-                    continue;
-                }
-                $rows = array_values(array_filter(self::resortMonth($start, $code), fn ($r) => $r['days'] >= $need));
-                if (count($rows) < self::MIN_RESORTS) {
-                    continue;
-                }
-                $awards = [];
-                foreach (self::AWARDS as $key => $award) {
-                    if ($ranked = self::rank($rows, $key)) {
-                        $awards[] = ['key' => $key, 'title' => $award['title'], 'sub' => $award['sub'], 'rows' => array_slice($ranked, 0, self::TOP),
-                            'ties' => count(array_filter($ranked, fn ($r) => $r['value'] == $ranked[0]['value']))];
-                    }
-                }
-                $regions = [];
-                foreach (Resort::groupsFor($code) as $region) {
-                    $in = array_values(array_filter($rows, fn ($r) => in_array($r['state'], $region['codes'], true)));
-                    // (A region of one or two is no contest.)
-                    if (count($in) >= 3) {
-                        $regions[] = ['name' => $region['name'], 'url' => $region['url'], 'resorts' => count($in), 'snow' => self::rank($in, 'snow')[0] ?? null, 'snowmaking' => self::rank($in, 'snowmaking')[0] ?? null];
-                    }
-                }
-                usort($regions, fn ($a, $b) => [$b['snow']['value'] ?? 0, $a['name']] <=> [$a['snow']['value'] ?? 0, $b['name']]); // the snowiest first
-                $countries[] = ['code' => $code, 'in' => $code === 'NA' ? 'the US and Canada' : trim(preg_replace('/^ in /', '', $c['in'])), 'adjective' => $c['adjective'], 'group' => $c['group'],
-                    'cc' => ['NA' => null, 'EU' => 'eu', 'JP' => 'jp', 'ANZ' => 'nz'][$code] ?? null, 'resorts' => count($rows), 'awards' => $awards, 'regions' => $regions];
+        $link = fn (?array $row) => $row ? $row + ['url' => Resort::urlFor($row['slug'])] : null;
+        foreach ($data['countries'] as &$c) {
+            foreach ($c['awards'] as &$award) {
+                $award['rows'] = array_map($link, $award['rows']);
             }
-            return ['days' => $days, 'need' => $need, 'countries' => $countries];
-        });
-        if (!$data['countries']) {
-            return null;
+            unset($award);
+            foreach ($c['regions'] as &$region) {
+                $region = ['url' => Resort::urlFor($region['slug']), 'snow' => $link($region['snow']), 'snowmaking' => $link($region['snowmaking'])] + $region;
+            }
+            unset($region);
         }
-        $step = fn (int $by) => ($other = Carbon::parse($month . '-01')->addMonths($by)->format('Y-m')) && isset($months[$other]) ? $months[$other] : null;
-        return $data + ['month' => $months[$month], 'prev' => $step(-1), 'next' => $step(1)];
+        unset($c);
+        $months = array_reverse(array_column(self::published(), 'month'));
+        $at = array_search($month, $months, true);
+        return $data + ['month' => self::describe($month), 'preview' => $kept === null,
+            'prev' => $at ? self::describe($months[$at - 1]) : null, 'next' => $at !== false && isset($months[$at + 1]) ? self::describe($months[$at + 1]) : null];
     }
 
     /**
-     * Rows with a value for an award, best first, ties by the colder, then by name.
+     * A month from the log: days (in the month), need (full days a resort had to have), and countries:
+     *  [code, in, group, resorts (that count), awards: [key, title, sub, rows, ties],
+     *   regions: [name, slug, resorts, snow and snowmaking (row or null, with ties)]],
+     * where a row is name, slug, state, value, date, snow.
      */
+    protected static function workOut(string $month): array
+    {
+        $start = Carbon::parse($month . '-01');
+        $days = $start->daysInMonth;
+        // (A preview of a month that isn't over needs its share of the days so far.)
+        $soFar = $start->isSameMonth(Carbon::now('UTC')) ? max(1, (int) Carbon::now('UTC')->day - 1) : $days;
+        $need = (int) ceil(self::MIN_SHARE * $soFar);
+        $countries = [];
+        foreach (SeasonWeek::COUNTRIES as $code => $c) {
+            if (!in_array($start->month, Hemisphere::months($c['south']), true)) {
+                continue;
+            }
+            $rows = array_values(array_filter(self::resortMonth($start, $code), fn ($r) => $r['days'] >= $need));
+            if (count($rows) < self::MIN_RESORTS) {
+                continue;
+            }
+            $awards = [];
+            foreach (self::AWARDS as $key => $award) {
+                if ($ranked = self::rank($rows, $key)) {
+                    $awards[] = ['key' => $key, 'title' => $award['title'], 'sub' => $award['sub'], 'rows' => array_slice($ranked, 0, self::TOP), 'ties' => $ranked[0]['ties']];
+                }
+            }
+            $regions = [];
+            foreach (Resort::groupsFor($code) as $region) {
+                $in = array_values(array_filter($rows, fn ($r) => in_array($r['state'], $region['codes'], true)));
+                // (A region of one or two is no contest.)
+                if (count($in) >= 3) {
+                    $regions[] = ['name' => $region['name'], 'slug' => basename($region['url']), 'resorts' => count($in), 'snow' => self::rank($in, 'snow')[0] ?? null, 'snowmaking' => self::rank($in, 'snowmaking')[0] ?? null];
+                }
+            }
+            usort($regions, fn ($a, $b) => [$b['snow']['value'] ?? 0, $a['name']] <=> [$a['snow']['value'] ?? 0, $b['name']]); // the snowiest first
+            $countries[] = ['code' => $code, 'in' => $code === 'NA' ? 'the US and Canada' : trim(preg_replace('/^ in /', '', $c['in'])), 'group' => $c['group'], 'resorts' => count($rows), 'awards' => $awards, 'regions' => $regions];
+        }
+        return ['days' => $days, 'need' => $need, 'countries' => $countries];
+    }
+
+    /** Rows with a value for an award, best first, ties by the colder (powder days: the snowier month), then by name. 'ties': how many share the first's value. */
     protected static function rank(array $rows, string $key): array
     {
         $award = self::AWARDS[$key];
         $low = !empty($award['low']);
-        $rows = array_values(array_filter($rows, fn ($r) => $low ? $r[$key] !== null : $r[$key] > 0 && !(!empty($award['guns']) && $r['natural'])));
-        // (Powder days tie easily: the snowier month first.)
+        $rows = array_values(array_filter($rows, fn ($r) => $low ? $r[$key] !== null : $r[$key] > 0 && (empty($award['guns']) || $r['guns'])));
         $then = fn ($r) => $key === 'powder' ? -$r['snow'] : ($r['cold'] ?? 99);
         usort($rows, fn ($a, $b) => [$low ? $a[$key] : -$a[$key], $then($a), $a['name']] <=> [$low ? $b[$key] : -$b[$key], $then($b), $b['name']]);
-        return array_map(fn ($r) => ['name' => $r['name'], 'slug' => $r['slug'], 'state' => $r['state'], 'url' => $r['url'], 'value' => $r[$key],
-            'date' => ['day' => $r['dayDate'], 'cold' => $r['coldDate']][$key] ?? null, 'coldest' => $r['cold'], 'snow' => $r['snow']], $rows);
+        $ties = $rows ? count(array_filter($rows, fn ($r) => $r[$key] == $rows[0][$key])) : 0;
+        return array_map(fn ($r) => ['name' => $r['name'], 'slug' => $r['slug'], 'state' => $r['state'], 'value' => $r[$key],
+            'date' => ['day' => $r['dayDate'], 'cold' => $r['coldDate']][$key] ?? null, 'snow' => $r['snow'], 'ties' => $ties], $rows);
     }
 
     /** Per enabled resort: full days logged, and what each award goes by. */
@@ -143,33 +165,44 @@ class SeasonAwards
             ->where('d.hours_logged', '>=', SeasonHistory::INDEX_MIN_HOURS)
             ->whereBetween('d.date', [$start->toDateString(), $start->copy()->endOfMonth()->toDateString()])
             ->orderBy('d.date')
-            ->get(['r.id', 'r.name', 'r.state', 'r.slug', 'd.date', 'd.great_hours', 'd.snow_in', 'd.coldest_wb']);
-        $natural = array_flip(SnowmakingFacts::naturalSlugs());
+            ->get(['r.id', 'r.name', 'r.state', 'r.slug', 'd.date', 'd.great_hours', 'd.hours_logged', 'd.snow_in', 'd.coldest_wb']);
+        // Saturdays and Sundays, by date (one lookup for 1,500 resorts' rows).
+        $weekend = [];
+        for ($d = $start->copy(); $d->month === $start->month; $d->addDay()) {
+            $weekend[$d->toDateString()] = $d->isWeekend();
+        }
         $out = [];
         foreach ($found as $row) {
-            $r = $out[$row->id] ?? ['name' => $row->name, 'slug' => $row->slug, 'state' => $row->state, 'url' => Resort::urlFor($row->slug), 'natural' => isset($natural[$row->slug]),
-                'days' => 0, 'snow' => 0.0, 'day' => 0.0, 'dayDate' => null, 'powder' => 0, 'weekend' => 0.0, 'snowmaking' => 0, 'cold' => null, 'coldDate' => null];
-            $date = Carbon::parse($row->date)->toDateString();
+            $out[$row->id] ??= ['name' => $row->name, 'slug' => $row->slug, 'state' => $row->state, 'days' => 0, 'snow' => 0.0, 'day' => 0.0, 'dayDate' => null,
+                'powder' => 0, 'weekend' => 0.0, 'great' => 0, 'hours' => 0, 'cold' => null, 'coldDate' => null];
+            $r = &$out[$row->id];
+            $date = substr((string) $row->date, 0, 10);
             $snow = (float) $row->snow_in;
             $r['days']++;
-            $r['snow'] = round($r['snow'] + $snow, 1);
+            $r['snow'] += $snow;
             $r['powder'] += $snow >= DayVerdict::POWDER_IN ? 1 : 0;
-            $r['weekend'] = round($r['weekend'] + (Carbon::parse($date)->isWeekend() ? $snow : 0), 1);
-            $r['snowmaking'] += (int) $row->great_hours;
+            $r['weekend'] += $weekend[$date] ? $snow : 0;
+            $r['great'] += (int) $row->great_hours;
+            $r['hours'] += (int) $row->hours_logged;
             if ($snow > $r['day']) {
-                [$r['day'], $r['dayDate']] = [round($snow, 1), $date];
+                [$r['day'], $r['dayDate']] = [$snow, $date];
             }
             if ($row->coldest_wb !== null && ($r['cold'] === null || (float) $row->coldest_wb < $r['cold'])) {
                 [$r['cold'], $r['coldDate']] = [(float) $row->coldest_wb, $date];
             }
-            $out[$row->id] = $r;
+            unset($r);
         }
-        return array_values($out);
+        // Rounded once, at the end. Snowmaking weather as a share of the hours logged, so neither a missing day nor the clock change counts.
+        return array_values(array_map(function ($r) {
+            $facts = SnowmakingFacts::forSlug($r['slug']);
+            return ['snow' => round($r['snow'], 1), 'day' => round($r['day'], 1), 'weekend' => round($r['weekend'], 1), 'snowmaking' => $r['hours'] ? round(100 * $r['great'] / $r['hours'], 1) : 0.0,
+                'guns' => $facts && empty($facts['none'])] + $r;
+        }, $out));
     }
 
     /**
-     * Every award won in a month, for the badges: [slug => ['name', 'state', 'badges' => [key => "Most new
-     * snow, the US and Canada"]]], a region's as "snow-northeast". A resort's overall win covers its region's.
+     * Every award won in a month, for the badges: [slug => ['name', 'state', 'badges' => [key => ['title',
+     * 'where']]]], a region's key as "snow-northeast". A resort's overall win covers its region's.
      */
     public static function winners(array $data): array
     {
@@ -189,35 +222,35 @@ class SeasonAwards
             foreach ($c['regions'] as $region) {
                 foreach (['snow', 'snowmaking'] as $key) {
                     if ($region[$key] && ($overall[$key] ?? null) !== $region[$key]['slug']) {
-                        $add($region[$key], $key . '-' . basename($region['url']), self::AWARDS[$key]['title'], $region['name']);
+                        $add($region[$key], $key . '-' . $region['slug'], self::AWARDS[$key]['title'], $region['name']);
                     }
                 }
             }
         }
-        uasort($out, fn ($a, $b) => $a['name'] <=> $b['name']);
+        uasort($out, fn ($a, $b) => strcasecmp(\Str::ascii($a['name']), \Str::ascii($b['name'])));
         return $out;
     }
 
     /** A winner's badge as SVG, or null for one nobody won. */
-    public static function badge(string $month, string $slug, string $award, ?Carbon $now = null): ?string
+    public static function badge(string $month, string $slug, string $award, bool $preview = false): ?string
     {
-        $data = self::data($month, $now);
+        $data = self::data($month, $preview);
         $winner = $data ? self::winners($data)[$slug] ?? null : null;
         $badge = $winner['badges'][$award] ?? null;
         if (!$badge) {
             return null;
         }
         $e = fn (string $s) => htmlspecialchars($s, ENT_XML1 | ENT_QUOTES, 'UTF-8');
-        // About 0.56 of the type size a letter, in the 196 px beside the flake.
-        $fit = fn (string $s, int $max) => max(9, min($max, (int) floor(196 / (max(1, mb_strlen($s)) * 0.56))));
+        // About 0.56 of the type size a letter, in the 238 px beside the flake.
+        $fit = fn (string $s, int $max) => max(8, min($max, (int) floor(238 / (max(1, mb_strlen($s)) * 0.56))));
         $where = $badge['where'] . ', ' . $data['month']['label'];
         $flake = implode('', array_map(fn ($a) => "<g transform=\"rotate({$a})\"><path d=\"M0 0V-23M0 -15l-6 -5M0 -15l6 -5\"/></g>", range(0, 300, 60)));
-        $label = $e("{$winner['name']}: {$badge['title']}, {$where}. Can They Make Snow?");
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="280" height="96" viewBox="0 0 280 96" role="img" aria-label="' . $label . '"><title>' . $label . '</title>'
-            . '<rect width="280" height="96" rx="12" fill="#15263d"/><g transform="translate(38 48)" fill="none" stroke="#7db8f5" stroke-width="3" stroke-linecap="round">' . $flake . '</g>'
+        $label = $e("{$winner['name']}: {$badge['title']}, {$where}, from Can They Make Snow?'s forecast log");
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="96" viewBox="0 0 320 96" role="img" aria-label="' . $label . '"><title>' . $label . '</title>'
+            . '<rect width="320" height="96" rx="12" fill="#15263d"/><g transform="translate(38 48)" fill="none" stroke="#7db8f5" stroke-width="3" stroke-linecap="round">' . $flake . '</g>'
             . '<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#fff"><text x="74" y="28" font-size="' . $fit($badge['title'], 17) . '" font-weight="700">' . $e($badge['title']) . '</text>'
             . '<text x="74" y="48" font-size="' . $fit($winner['name'], 14) . '">' . $e($winner['name']) . '</text>'
             . '<text x="74" y="65" font-size="' . $fit($where, 12) . '" fill="#b9cbe0">' . $e($where) . '</text>'
-            . '<text x="74" y="83" font-size="11" fill="#7db8f5">cantheymakesnow.com</text></g></svg>';
+            . '<text x="74" y="83" font-size="11" fill="#7db8f5">cantheymakesnow.com forecast log</text></g></svg>';
     }
 }

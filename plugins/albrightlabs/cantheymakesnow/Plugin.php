@@ -50,6 +50,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.rollup', \AlbrightLabs\CanTheyMakeSnow\Console\Rollup::class);
         $this->registerConsoleCommand('ctms.check-passes', \AlbrightLabs\CanTheyMakeSnow\Console\CheckPasses::class);
         $this->registerConsoleCommand('ctms.import-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportSkiAreas::class);
+        $this->registerConsoleCommand('ctms.season-awards', \AlbrightLabs\CanTheyMakeSnow\Console\SeasonAwards::class);
         $this->registerConsoleCommand('ctms.import-terrain', \AlbrightLabs\CanTheyMakeSnow\Console\ImportTerrain::class);
         $this->registerConsoleCommand('ctms.import-lost-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportLostSkiAreas::class);
         $this->registerConsoleCommand('ctms.refresh-stations', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStations::class);
@@ -82,6 +83,7 @@ class Plugin extends PluginBase
         // snowmaking line, snow due, most viewed), if not checked in the last 14 minutes.
         $schedule->command('ctms:refresh-resorts --priority')->cron('17,32,47 * * * *')->withoutOverlapping(14);
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
+        $schedule->command('ctms:season-awards')->hourlyAt(55)->withoutOverlapping(20);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
         $schedule->command('ctms:prune-cache')->dailyAt('08:40')->withoutOverlapping(30);
         // The latest weather station readings in Japan, Canada, Austria and Switzerland (StationReadings).

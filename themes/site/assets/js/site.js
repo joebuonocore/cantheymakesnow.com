@@ -5042,13 +5042,10 @@
             if (!field) {
                 return;
             }
-            var label = button.textContent;
-            var done = function () {
-                button.textContent = 'Copied';
-                setTimeout(function () { button.textContent = label; }, 2000);
-                track('badge_copy');
-            };
-            var byHand = function () { field.focus(); field.select(); };
+            var status = button.parentElement.querySelector('[role="status"]');
+            var say = function (text) { if (status) { status.textContent = text; } };
+            var done = function () { say('Copied.'); track('badge_copy'); };
+            var byHand = function () { field.focus(); field.select(); say('Selected: copy it with your keyboard.'); };
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(field.value).then(done, byHand);
             } else {
