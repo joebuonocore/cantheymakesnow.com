@@ -435,6 +435,14 @@ class SiteTest extends PluginTestCase
             return $board::row($attributes->invoke(null, Resort::whereKey($resort->id)->first($columns)), \Carbon\Carbon::now('UTC')->startOfHour());
         };
         $this->assertSame($rows(['*']), $rows($board::COLUMNS));
+        $this->assertFalse($rows($board::COLUMNS)['closed']);
+        $resort->newQuery()->whereKey($resort->id)->update(['last_verdict' => json_encode(['days' => [['date' => now()->toDateString(), 'rating' => 'closed'], ['date' => now()->addDay()->toDateString(), 'rating' => 'closed']]])]);
+        $this->assertTrue($rows(['*'])['closed']);
+        $this->assertTrue($rows($board::COLUMNS)['closed'], 'Closed for the season keeps a resort off the best list');
+        // The menus' resorts: their heights too, which the directory prints.
+        $resort->newQuery()->whereKey($resort->id)->update(['base_elev_ft' => 1200, 'summit_elev_ft' => 3000]);
+        $menu = collect((new \AlbrightLabs\CanTheyMakeSnow\Components\Locations())->resortsByState())->flatMap(fn ($g) => $g['resorts'])->firstWhere('slug', 'test-peak');
+        $this->assertSame([1200, 3000, $resort->url], [(int) $menu->base_elev_ft, (int) $menu->summit_elev_ft, $menu->url]);
         $this->assertSame(['great', 3.5, 20], [$rows($board::COLUMNS)['tier'], $rows($board::COLUMNS)['totals'][24], $rows($board::COLUMNS)['snowmaking']['hours']]);
         // Kept for a minute, then handed out at once and worked out again after the page is sent.
         $made = 0;
