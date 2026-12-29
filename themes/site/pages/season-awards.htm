@@ -1,0 +1,129 @@
+url = "/season/awards/:month"
+layout = "default"
+title = "Snow awards"
+description = "Snow awards, one page per completed month (SeasonAwards): the best in each part of the world for new snow, one day's snow, powder days, snowmaking and cold, the best in each region, and a badge for every winner. (/season/awards goes to the newest: routes.php.)"
+meta_title = "Snow Awards {month}: Snowiest & Coldest Ski Resorts | Can They Make Snow?"
+meta_description = "The ski resorts with the most new snow, the most powder days, the best snowmaking and the coldest nights of {month}, in North America, Europe and Japan and in every region, from our hourly forecast log."
+==
+<?php
+function onStart()
+{
+    $awards = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::class;
+    $month = (string) $this->param('month');
+    $data = preg_match('/^\d{4}-\d{2}$/', $month) ? $awards::data($month) : null;
+    if (!$data) {
+        $this->controller->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+    $this['a'] = $data;
+    $this['winners'] = $awards::winners($data);
+    $this['canonicalUrl'] = $data['month']['url'];
+    $this->page->meta_title = str_replace('{month}', $data['month']['label'], $this->page->meta_title);
+    $this->page->meta_description = str_replace('{month}', $data['month']['label'], $this->page->meta_description);
+}
+?>
+==
+{% set month = a.month %}
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'WebPage', 'name': 'Snow awards, ' ~ month.label, 'url': month.url },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Snowmaking season', 'item': 'https://cantheymakesnow.com/season' },
+            { '@type': 'ListItem', 'position': 3, 'name': 'Snow awards, ' ~ month.label, 'item': month.url }
+        ] }
+    ]
+}|jsonScript|raw }}</script>
+{% endput %}
+{% macro value(key, row) %}{% if key in ['snow', 'day', 'weekend'] %}{{ row.value|snow|raw }}{% elseif key == 'powder' %}{{ row.value }} {{ row.value == 1 ? 'day' : 'days' }}{% elseif key == 'cold' %}{{ row.value|temp|raw }}{% else %}{{ row.value }} h{% endif %}{% endmacro %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page season-page season-week season-awards">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ 'season'|page({}, false) }}">Snowmaking season</a> <span aria-hidden="true">›</span> Snow awards</nav>
+            <h1 class="page-title">Snow awards <span class="season-week__dates">{{ month.label }}{{ month.preview ? ' (so far: a preview on this computer only)' }}</span></h1>
+            <div class="prose season-week__summary">
+                {% for c in a.countries %}
+                    {% set snow = c.awards|filter(x => x.key == 'snow')|first %}
+                    {% set guns = c.awards|filter(x => x.key == 'snowmaking')|first %}
+                    {% if snow or guns %}<p>In {{ c.in }}, {% if snow %}{% set w = snow.rows|first %}<a href="{{ w.url }}">{{ w.name }}, {{ w.state|stateLabel }}</a> had the most new snow in {{ month.label }}: {{ w.value|snow|raw }} at the base{% endif %}{% if snow and guns %}. {% endif %}{% if guns %}{% set g = guns.rows|first %}{% if guns.ties > 1 %}{{ guns.ties }} resorts tied for the best snowmaking weather, with {{ g.value }} hours cold enough for great snow; <a href="{{ g.url }}">{{ g.name }}, {{ g.state|stateLabel }}</a> was the coldest of them{% else %}<a href="{{ g.url }}">{{ g.name }}, {{ g.state|stateLabel }}</a> had the best snowmaking weather: {{ g.value }} hours cold enough for great snow{% endif %}{% endif %}.</p>{% endif %}
+                {% endfor %}
+                <p>From our hourly forecast log, so these are forecasts for each hour made close to it, not measurements at the resorts.</p>
+            </div>
+
+            {% for c in a.countries %}
+            <section class="season-group" id="{{ c.code|lower }}" aria-labelledby="awards-{{ c.code }}">
+                <h2 class="section-title" id="awards-{{ c.code }}">{{ c.in|replace({'the US': 'The US'}) }} <span>{{ c.resorts }} resorts logged all month</span></h2>
+                <div class="season-boards">
+                    {% for award in c.awards %}
+                        {% set win = award.rows|first %}
+                        <section class="list-card award" aria-labelledby="award-{{ c.code }}-{{ award.key }}">
+                            <h3 class="section-title" id="award-{{ c.code }}-{{ award.key }}">{{ award.title }} <span>{{ award.sub }}</span></h3>
+                            <p class="award__winner"><a href="{{ win.url }}">{{ win.name }}</a> <span class="top-list__state">{{ win.state|stateLabel }}</span></p>
+                            <p class="award__value">{{ _self.value(award.key, win) }}{% if win.date %} <span>on {{ win.date|date('M j') }}</span>{% elseif award.key == 'powder' %} <span>and {{ win.snow|snow|raw }} in all</span>{% endif %}</p>
+                            {% if award.ties > 1 and award.key != 'cold' %}<p class="season-week__ties">{{ award.ties }} resorts tied; the {{ award.key == 'powder' ? 'snowiest' : 'coldest' }} of them first.</p>{% endif %}
+                            {% if award.rows|length > 1 %}
+                            <ol class="award__next" start="2">
+                                {% for row in award.rows|slice(1) %}<li><a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span> <strong>{{ _self.value(award.key, row) }}</strong></li>{% endfor %}
+                            </ol>
+                            {% endif %}
+                        </section>
+                    {% endfor %}
+                </div>
+                {% if c.regions|length > 1 %}
+                <div class="list-card season-awards__regions">
+                    <h3 class="section-title">The best in each {{ c.group }}</h3>
+                    <div class="state-table__scroll">
+                    <table class="state-table season-week__regions">
+                        <thead><tr><th scope="col">{{ c.group|capitalize }}</th><th scope="col">Resorts</th><th scope="col">Most new snow</th><th scope="col">Best snowmaking</th></tr></thead>
+                        <tbody>
+                            {% for r in c.regions %}
+                                <tr>
+                                    <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a></th>
+                                    <td>{{ r.resorts }}</td>
+                                    {% for key in ['snow', 'snowmaking'] %}<td>{% if r[key] %}<a href="{{ r[key].url }}">{{ r[key].name }}</a> <span class="top-list__state">{{ _self.value(key, r[key]) }}</span>{% else %}<span class="state-table__stale">None</span>{% endif %}</td>{% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+                {% endif %}
+            </section>
+            {% endfor %}
+
+            <section class="season-group" id="badges" aria-labelledby="badgesTitle">
+                <h2 class="section-title" id="badgesTitle">Did your mountain win? <span>a badge for your site</span></h2>
+                <div class="list-card">
+                    <p>Use the badge anywhere you like: it's free, and it's one small image with a link to this page. {{ winners|length }} resorts have one for {{ month.label }}.</p>
+                    <ul class="award-badges">
+                        {% for slug, w in winners %}{% for key, b in w.badges %}
+                            {% set src = month.url ~ '/' ~ slug ~ '/' ~ key ~ '.svg' %}
+                            <li>
+                                <details>
+                                    <summary>{{ w.name }}, {{ w.state|stateLabel }} <span class="top-list__state">{{ b.title }}, {{ b.where }}</span></summary>
+                                    <img src="{{ src }}" width="280" height="96" loading="lazy" alt="{{ w.name }}: {{ b.title }}, {{ b.where }}, {{ month.label }}">
+                                    <label for="badge-{{ slug }}-{{ key }}">Code for your page</label>
+                                    <textarea id="badge-{{ slug }}-{{ key }}" class="form-control award-badges__code" rows="3" readonly>&lt;a href="{{ month.url }}"&gt;&lt;img src="{{ src }}" width="280" height="96" alt="{{ w.name }}: {{ b.title }}, {{ b.where }}, {{ month.label }}. Can They Make Snow?"&gt;&lt;/a&gt;</textarea>
+                                    <button type="button" class="btn btn-primary" data-copy="badge-{{ slug }}-{{ key }}">Copy the code</button>
+                                </details>
+                            </li>
+                        {% endfor %}{% endfor %}
+                    </ul>
+                </div>
+            </section>
+
+            <nav class="season-week__pager" aria-label="Other months">
+                {% if a.prev %}<a href="{{ a.prev.url }}" rel="prev">← {{ a.prev.label }}</a>{% else %}<span></span>{% endif %}
+                <a href="{{ 'season'|page({}, false) }}">The season so far</a>
+                {% if a.next %}<a href="{{ a.next.url }}" rel="next">{{ a.next.label }} →</a>{% else %}<span></span>{% endif %}
+            </nav>
+            <p class="snow-board__meta">
+                How it works: every hour we save each resort's closest-to-real-time forecast, NOAA's in the US and Open-Meteo's everywhere else. A resort counts when at least {{ a.need }} of the month's {{ a.days }} days were logged, 20 hours or more of each. New snow is at the base; at the summit there's usually more. Great snowmaking hours are below a wet-bulb of {{ (-4)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>), and resorts with no snowmaking aren't in that award. A region needs three resorts to have a winner. <a href="{{ 'how-it-works'|page }}#fresh">More about the log</a>.
+            </p>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

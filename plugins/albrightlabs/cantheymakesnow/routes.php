@@ -94,6 +94,20 @@ Route::match(['get', 'post'], 'alerts/unsubscribe-now/{token}', function ($token
 // robots.txt and favicon.ico are static files in the web root: nginx serves
 // those two names itself and would 404 them before they reach the app.
 
+/** The newest month's snow awards. */
+Route::get('season/awards', function () {
+    $newest = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::published()[0] ?? null;
+    abort_unless($newest !== null, 404);
+    return redirect($newest['url']);
+});
+
+/** A winner's badge from the monthly snow awards, for the resort's own site (SeasonAwards). */
+Route::get('season/awards/{month}/{slug}/{award}.svg', function (string $month, string $slug, string $award) {
+    $svg = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::badge($month, $slug, $award);
+    abort_unless($svg !== null, 404);
+    return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'public, max-age=86400', 'Access-Control-Allow-Origin' => '*']);
+})->where(['month' => '\d{4}-\d{2}', 'slug' => '[a-z0-9-]+', 'award' => '[a-z0-9-]+']);
+
 Route::get('sitemap.xml', function () {
     return response(Sitemap::xml(), 200, ['Content-Type' => 'application/xml']);
 });

@@ -140,6 +140,15 @@ function onStart()
             </div>
             {% endfor %}
             </div>
+            {% set awards = seasonAwards() %}
+            {% if awards|length %}
+                <section class="season-group" id="awards" aria-labelledby="awardsTitle">
+                    <h2 class="section-title" id="awardsTitle">Snow awards <span>the best of each month, worldwide and by region</span></h2>
+                    <ul class="season-weeks">
+                        {% for m in awards %}<li><a href="{{ m.url }}">{{ m.label }}</a></li>{% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
             {% set weeks = seasonWeeks() %}
             {% if weeks|length %}
                 <section class="season-group" id="weeks" aria-labelledby="weeksTitle">

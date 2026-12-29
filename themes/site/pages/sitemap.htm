@@ -73,6 +73,17 @@ meta_description = "Every page on Can They Make Snow? in one place: snow and sno
                 </div>
             {% endif %}
 
+            {% set awards = seasonAwards() %}
+            {% if awards|length %}
+                <h2 class="sitemap-title"><a href="{{ 'season'|page({}, false) }}">Snow awards, month by month</a></h2>
+                <div class="directory__state sitemap-card">
+                    <ul class="resort-links sitemap-columns">
+                        {% for m in awards %}
+                            <li><a href="{{ m.url }}">Snow awards, {{ m.label }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
             {% set weeks = seasonWeeks()|merge(seasonWeeks('EU'))|merge(seasonWeeks('JP'))|merge(seasonWeeks('ANZ')) %}
             {% if weeks|length %}
                 <h2 class="sitemap-title"><a href="{{ 'season'|page({}, false) }}">State of the season, week by week</a></h2>

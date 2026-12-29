@@ -5034,7 +5034,31 @@
         update();
     }
 
+    // "Copy the code" (the awards' badges): data-copy names the field it copies.
+    function initCopyButtons() {
+        document.addEventListener('click', function (event) {
+            var button = event.target.closest && event.target.closest('[data-copy]');
+            var field = button && document.getElementById(button.getAttribute('data-copy'));
+            if (!field) {
+                return;
+            }
+            var label = button.textContent;
+            var done = function () {
+                button.textContent = 'Copied';
+                setTimeout(function () { button.textContent = label; }, 2000);
+                track('badge_copy');
+            };
+            var byHand = function () { field.focus(); field.select(); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(field.value).then(done, byHand);
+            } else {
+                byHand();
+            }
+        });
+    }
+
     function boot() {
+        initCopyButtons();
         syncUnitButtons();
         document.querySelectorAll('.units-toggle [data-units]').forEach(function (button) {
             button.addEventListener('click', function () { setUnits(button.getAttribute('data-units')); });
