@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Cache;
  */
 Route::get('share.png', function () {
     if (!ShareImage::available()) {
-        abort(404);
+        return response('', 404);
     }
 
     // Only what decides the result, so extra parameters can't force new images.
@@ -34,19 +34,19 @@ Route::get('share.png', function () {
             $png = (new ShareImage())->renderDefault();
         } else {
             if (!Throttle::attempt('share')) {
-                abort(429);
+                return response('', 429);
             }
             $report = (new SnowReport())->resolve($input['address'] ?? null, $input['lat'] ?? null, $input['lon'] ?? null, $input['resort'] ?? null);
             if (($report['error'] ?? null) === 'rate_limited') {
-                abort(429);
+                return response('', 429);
             }
             if (!$report || isset($report['error'])) {
-                abort(404);
+                return response('', 404);
             }
             $png = $snowMode ? (new ShareImage())->renderSnow($report['result']) : (new ShareImage())->render($report['result']);
         }
         if (!$png) {
-            abort(404);
+            return response('', 404);
         }
         Cache::put($cacheKey, base64_encode($png), $input ? 1800 : 86400);
     } else {
@@ -97,14 +97,15 @@ Route::match(['get', 'post'], 'alerts/unsubscribe-now/{token}', function ($token
 /** The newest month's snow awards. */
 Route::get('season/awards', function () {
     $newest = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::published()[0] ?? null;
-    abort_unless($newest !== null, 404);
-    return redirect($newest['url']);
+    return redirect($newest['url'] ?? url('season')); // (the season so far, until there are any)
 });
 
 /** A winner's badge from the monthly snow awards, for the resort's own site (SeasonAwards). */
 Route::get('season/awards/{month}/{slug}/{award}.svg', function (string $month, string $slug, string $award) {
     $svg = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::badge($month, $slug, $award, app()->environment('local'));
-    abort_unless($svg !== null, 404);
+    if ($svg === null) {
+        return response('', 404);
+    }
     return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'public, max-age=86400', 'Access-Control-Allow-Origin' => '*']);
 })->where(['month' => '\d{4}-\d{2}', 'slug' => '[a-z0-9-]+', 'award' => '[a-z0-9-]+']);
 

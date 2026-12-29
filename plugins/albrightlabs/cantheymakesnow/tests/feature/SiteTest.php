@@ -496,7 +496,7 @@ class SiteTest extends PluginTestCase
             $at('2027-02-01 17:59');
             $this->assertSame([], $awards::settle());
             $this->get('/season/awards/2027-01')->assertStatus(404);
-            $this->get('/season/awards')->assertStatus(404);
+            $this->get('/season/awards')->assertRedirect('/season');
             $at('2027-02-01 18:55');
             Artisan::call('ctms:season-awards');
             $this->assertStringContainsString('2027-01', Artisan::output());
@@ -561,6 +561,14 @@ class SiteTest extends PluginTestCase
         } finally {
             \Carbon\Carbon::setTestNow();
         }
+    }
+
+    /** In production October shows its own error page, with a 500, for an abort() in a plain route: they return their 404 or 429 themselves. */
+    public function testRoutesAnswerNotFoundThemselves()
+    {
+        $this->assertSame(0, preg_match('/\\babort(_if|_unless)?\\(/', file_get_contents(plugins_path('albrightlabs/cantheymakesnow/routes.php'))));
+        $this->get('/share.png?resort=no-such-hill')->assertStatus(404);
+        $this->get('/season/awards/2027-01/no-such-hill/snow.svg')->assertStatus(404);
     }
 
     public function testCopiesOfPagesCarryTheSiteThroughARush()
