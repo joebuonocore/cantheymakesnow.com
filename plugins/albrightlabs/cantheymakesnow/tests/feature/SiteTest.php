@@ -430,6 +430,10 @@ class SiteTest extends PluginTestCase
             $copies::$pretend = 6.0;
             $this->get('/resorts/test-peak')->assertStatus(200)->assertHeader('X-Page-Copy');
             $this->get('/snowmaking-guide')->assertStatus(503)->assertHeader('Retry-After', '30')->assertSee('very busy right now');
+            // Only for an instant (the server's timed jobs starting): nobody is turned away.
+            $copies::$pretendAgain = 1.5;
+            $this->get('/snowmaking-guide')->assertStatus(200);
+            $copies::$pretendAgain = null;
             // Nothing with a visitor's choices, an emailed link, data or a post is ever a copy, or turned away.
             $this->get('/compare?r=test-peak')->assertStatus(200)->assertHeaderMissing('X-Page-Copy');
             $this->get('/alerts/manage/nope')->assertHeaderMissing('X-Page-Copy');
@@ -441,7 +445,7 @@ class SiteTest extends PluginTestCase
                 $this->assertNull($copies::key(\Illuminate\Http\Request::create($url)), $url);
             }
         } finally {
-            $copies::$pretend = null;
+            $copies::$pretend = $copies::$pretendAgain = null;
         }
     }
 

@@ -33,8 +33,12 @@ class PageCopies
         . '|snow-forecast|snowmaking-forecast|will-it-snow|early-season|compare|trip-planner|my-resorts|features|how-it-works|privacy|embed|sitemap'
         . '|snowmaking-guide|snowmaking-science|snowmaking-history)$#';
 
-    /** Tests: a load to pretend, in running processes per core. */
+    /** How long after the first look the second one is, in microseconds. */
+    const LOOK_AGAIN = 200000;
+
+    /** Tests: a load to pretend, in running processes per core, and one for the second look (the same if null). */
     public static ?float $pretend = null;
+    public static ?float $pretendAgain = null;
 
     public function handle(Request $request, Closure $next)
     {
@@ -49,7 +53,8 @@ class PageCopies
                 return new Response((string) gzdecode($copy['html']), 200, ['Content-Type' => 'text/html; charset=UTF-8',
                     'Cache-Control' => 'no-cache, private', 'X-Page-Copy' => (string) (time() - $copy['at'])]);
             }
-            if ($load >= self::OVERLOADED) {
+            // Looked at twice: the count jumps for an instant whenever the server's timed jobs start, and that's no reason to turn a visitor away.
+            if ($load >= self::OVERLOADED && self::loadAgain() >= self::OVERLOADED) {
                 return new Response(self::busyPage(), 503, ['Content-Type' => 'text/html; charset=UTF-8', 'Retry-After' => '30', 'Cache-Control' => 'no-store']);
             }
         }
@@ -88,6 +93,15 @@ class PageCopies
         }
         $cores ??= max(1, preg_match_all('/^processor\s*:/m', (string) @file_get_contents('/proc/cpuinfo')));
         return (int) explode('/', explode(' ', $now)[3])[0] / $cores;
+    }
+
+    protected static function loadAgain(): float
+    {
+        if (self::$pretend !== null) {
+            return self::$pretendAgain ?? self::$pretend;
+        }
+        usleep(self::LOOK_AGAIN);
+        return self::load();
     }
 
     protected static function busyPage(): string
