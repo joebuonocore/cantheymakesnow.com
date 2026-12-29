@@ -198,17 +198,24 @@ class SnowBoard
             ->value('time_zone') ?: 'America/New_York') : 'America/New_York';
     }
 
+    /** How old the shared rows may be when a page is waiting for them. */
+    const STALE_SECONDS = 600;
+    /** What attributes() reads: not each resort's stored week, outlook and profile. */
+    const COLUMNS = ['id', 'slug', 'name', 'state', 'time_zone', 'last_checked_at', 'last_tier', 'last_snow_24h_in', 'last_snow_48h_in', 'last_snow_72h_in', 'last_storm_start', 'last_storm_end',
+        'last_sm_hours_48', 'last_sm_great_hours_48', 'last_sm_coldest_wb', 'last_sm_next_start', 'last_verdict'];
+
     /** This request's rows, so a page with several lists works them out once. */
     protected static ?\WeakMap $rows = null;
 
     /**
      * Every resort checked in the last FRESH_HOURS as ['row' => row(), 'at' => when it was checked].
      * Most of a board's work, and a page has several boards: worked out once a request, and shared
-     * by everyone for up to a minute (the hourly job takes longer than that to go round).
+     * by everyone for a minute. After that the next visitor still gets it at once (up to
+     * STALE_SECONDS old) and it's worked out again once their page is sent, by one request at a time.
      */
     protected static function fresh(Carbon $now): array
     {
-        $make = fn () => Resort::isEnabled()->where('last_checked_at', '>=', $now->copy()->subHours(self::FRESH_HOURS))->get()
+        $make = fn () => Resort::isEnabled()->where('last_checked_at', '>=', $now->copy()->subHours(self::FRESH_HOURS))->get(self::COLUMNS)
             ->map(fn (Resort $r) => ['row' => self::row(self::attributes($r), $now), 'at' => $r->last_checked_at->getTimestamp()])->all();
         $testing = app()->runningUnitTests();
         if (app()->runningInConsole() && !$testing) {
@@ -218,7 +225,7 @@ class SnowBoard
         $minute = $now->format('YmdHi');
         $mine = self::$rows[request()] ?? [];
         if (!isset($mine[$minute])) {
-            $mine[$minute] = $testing ? $make() : Cache::remember('board-rows', 60, $make); // One name: a file cache never clears old ones.
+            $mine[$minute] = $testing ? $make() : Cache::flexible('board-rows', [60, self::STALE_SECONDS], $make); // One name: a file cache never clears old ones.
             self::$rows[request()] = $mine;
         }
         return $mine[$minute];

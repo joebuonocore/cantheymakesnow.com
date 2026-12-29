@@ -109,7 +109,7 @@ class Locations extends ComponentBase
      */
     public function resortsByState(): array
     {
-        return Resort::isEnabled()->orderBy('name')->get()
+        return Resort::isEnabled()->orderBy('name')->get(['id', 'slug', 'name', 'state', 'base_elev_ft', 'summit_elev_ft']) // (without its forecast)
             ->groupBy('state')
             ->map(fn ($resorts, $code) => ['code' => $code, 'name' => Resort::SUBDIVISION_NAMES[$code] ?? $code, 'country' => Resort::countryOf($code), 'url' => Resort::stateUrl($code), 'resorts' => $resorts])
             ->sortBy(fn ($g) => Resort::countryRank($g['country']) . $g['name'])

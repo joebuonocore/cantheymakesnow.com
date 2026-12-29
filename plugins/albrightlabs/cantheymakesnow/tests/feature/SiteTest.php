@@ -422,6 +422,31 @@ class SiteTest extends PluginTestCase
         $this->assertLessThan(20, count($queries), implode("\n", $queries));
     }
 
+    public function testTheBoardsReadOnlyWhatTheyShow()
+    {
+        // The shared rows load a few columns; every one a row is made from has to be among them.
+        $board = \AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard::class;
+        $resort = $this->resort('test-peak');
+        $resort->newQuery()->whereKey($resort->id)->update(['last_checked_at' => now(), 'time_zone' => 'America/New_York', 'last_tier' => 'great', 'last_snow_24h_in' => 3.5, 'last_snow_48h_in' => 6, 'last_snow_72h_in' => 8,
+            'last_storm_start' => now()->addHours(5), 'last_storm_end' => now()->addHours(15), 'last_sm_hours_48' => 20, 'last_sm_great_hours_48' => 9, 'last_sm_coldest_wb' => -7.5, 'last_sm_next_start' => now()->addHours(3),
+            'last_verdict' => json_encode(['days' => [['date' => now()->toDateString(), 'rating' => 'good']]])]);
+        $rows = function (array $columns) use ($board, $resort) {
+            $attributes = new \ReflectionMethod($board, 'attributes');
+            return $board::row($attributes->invoke(null, Resort::whereKey($resort->id)->first($columns)), \Carbon\Carbon::now('UTC')->startOfHour());
+        };
+        $this->assertSame($rows(['*']), $rows($board::COLUMNS));
+        $this->assertSame(['great', 3.5, 20], [$rows($board::COLUMNS)['tier'], $rows($board::COLUMNS)['totals'][24], $rows($board::COLUMNS)['snowmaking']['hours']]);
+        // Kept for a minute, then handed out at once and worked out again after the page is sent.
+        $made = 0;
+        $get = function () use (&$made, $board) { return \Cache::flexible('test-rows', [60, $board::STALE_SECONDS], function () use (&$made) { return ++$made; }); };
+        $this->assertSame([1, 1], [$get(), $get()]);
+        $this->travel(90)->seconds();
+        $this->assertSame([1, 1], [$get(), $made], 'The visitor gets the last one');
+        \Illuminate\Support\defer()->invoke();
+        $this->assertSame([2, 2], [$get(), $made]);
+        $this->travelBack();
+    }
+
     public function testCopiesOfPagesCarryTheSiteThroughARush()
     {
         $copies = \AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class;
