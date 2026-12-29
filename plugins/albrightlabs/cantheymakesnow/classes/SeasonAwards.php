@@ -103,7 +103,7 @@ class SeasonAwards
     /**
      * A month from the log: days (in the month), need (full days a resort had to have), and countries:
      *  [code, in, group, resorts (that count), awards: [key, title, sub, rows, ties],
-     *   regions: [name, slug, resorts, snow and snowmaking (row or null, with ties)]],
+     *   regions: [name, slug, resorts, guns (how many we know make snow), snow and snowmaking (row or null, with ties)]],
      * where a row is name, slug, state, value, date, snow.
      */
     protected static function workOut(string $month): array
@@ -133,7 +133,7 @@ class SeasonAwards
                 $in = array_values(array_filter($rows, fn ($r) => in_array($r['state'], $region['codes'], true)));
                 // (A region of one or two is no contest.)
                 if (count($in) >= 3) {
-                    $regions[] = ['name' => $region['name'], 'slug' => basename($region['url']), 'resorts' => count($in), 'snow' => self::rank($in, 'snow')[0] ?? null, 'snowmaking' => self::rank($in, 'snowmaking')[0] ?? null];
+                    $regions[] = ['name' => $region['name'], 'slug' => basename($region['url']), 'resorts' => count($in), 'guns' => count(array_filter($in, fn ($r) => $r['guns'])), 'snow' => self::rank($in, 'snow')[0] ?? null, 'snowmaking' => self::rank($in, 'snowmaking')[0] ?? null];
                 }
             }
             usort($regions, fn ($a, $b) => [$b['snow']['value'] ?? 0, $a['name']] <=> [$a['snow']['value'] ?? 0, $b['name']]); // the snowiest first
@@ -194,9 +194,8 @@ class SeasonAwards
         }
         // Rounded once, at the end. Snowmaking weather as a share of the hours logged, so neither a missing day nor the clock change counts.
         return array_values(array_map(function ($r) {
-            $facts = SnowmakingFacts::forSlug($r['slug']);
             return ['snow' => round($r['snow'], 1), 'day' => round($r['day'], 1), 'weekend' => round($r['weekend'], 1), 'snowmaking' => $r['hours'] ? round(100 * $r['great'] / $r['hours'], 1) : 0.0,
-                'guns' => $facts && empty($facts['none'])] + $r;
+                'guns' => SnowmakingFacts::makesSnow($r['slug'])] + $r;
         }, $out));
     }
 

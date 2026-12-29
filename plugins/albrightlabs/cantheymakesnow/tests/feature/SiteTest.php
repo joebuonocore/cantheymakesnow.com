@@ -479,6 +479,11 @@ class SiteTest extends PluginTestCase
         $facts = \AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts::class;
         $none = $facts::naturalSlugs()[0];
         $this->assertNotEmpty($facts::forSlug('vail'));
+        // Known to make snow from a note alone (no figures to show): in the running all the same.
+        $this->assertNull($facts::forSlug('shiga-kogen'));
+        $this->assertSame([true, false, false], [$facts::makesSnow('shiga-kogen'), $facts::makesSnow($none), $facts::makesSnow('no-such-hill')]);
+        $this->assertSame(count(array_filter(json_decode(file_get_contents(plugins_path('albrightlabs/cantheymakesnow/data/snowmaking.json')), true)['resorts'], fn ($f) => empty($f['none']))),
+            count(array_filter(array_keys($facts::all()['resorts']), [$facts, 'makesSnow'])));
         $rows = [['big-snow', 'VT', 1.04, 10, -9.0, 31], ['new-hill', 'VT', 9.0, 24, -40.0, 27], ['vail', 'CO', 0.24, 24, -18.5, 31], ['copper-mountain', 'CO', 0.3, 24, -20.5, 28], ['m-and-m', 'CO', 0.44, 24, -22.0, 31],
             [$none, 'CO', 0.1, 24, -30.0, 31], ['killington-resort', 'VT', 0.5, 12, -12.0, 31]];
         foreach (range(1, 5) as $i) {
@@ -539,13 +544,19 @@ class SiteTest extends PluginTestCase
             $this->get('/season/awards/2027-01/big-snow/snow.svg')->assertStatus(200);
             $this->monthOfDays(array_map(fn ($i) => ["south-{$i}", 'NW', $i / 100, 5, -6.0, 30], range(1, 10)), '2027-06');
             $this->monthOfDays(array_slice($rows, 7), '2027-06');
+            // A month in Japan, where the best of the snowmakers is one of those.
+            $this->monthOfDays(array_merge([['shiga-kogen', 'NA', 0.5, 24, -20.0, 31], ['tsugaike-kogen', 'NA', 0.4, 20, -10.0, 31]], array_map(fn ($i) => ["japan-{$i}", $i < 5 ? 'NA' : 'HK', 0.2, 24, -19.0, 31], range(1, 9))), '2027-03');
             $at('2027-07-01 19:00');
-            $this->assertSame(['2027-06'], $awards::settle(), 'Nothing logged from February to May here');
+            $this->assertSame(['2027-06', '2027-03'], $awards::settle(), 'Nothing logged in the other months here');
             \Illuminate\Support\Once::flush();
             $june = $awards::data('2027-06');
-            $this->assertSame([['ANZ'], '2027-01', null], [array_column($june['countries'], 'code'), $june['prev']['month'], $june['next']]);
+            $japan = $awards::data('2027-03')['countries'][0];
+            $this->assertSame(['JP', ['shiga-kogen', 100.0, 1]], [$japan['code'], $first($japan)['snowmaking']]);
+            $this->assertSame(['Chubu' => 'shiga-kogen', 'Hokkaido' => null], array_map(fn ($r) => $r['snowmaking']['slug'] ?? null, array_column($japan['regions'], null, 'name')));
+            $this->get('/season/awards/2027-03')->assertStatus(200)->assertSee('Not known');
+            $this->assertSame([['ANZ'], '2027-03', null], [array_column($june['countries'], 'code'), $june['prev']['month'], $june['next']]);
             $this->assertSame(['south-10', 3.0, 1], $first($june['countries'][0])['snow']);
-            $this->assertSame('2027-06', $awards::data('2027-01')['next']['month']);
+            $this->assertSame('2027-03', $awards::data('2027-01')['next']['month']);
             $this->get('/season/awards/2027-06')->assertStatus(200)->assertSee('Australia and New Zealand');
         } finally {
             \Carbon\Carbon::setTestNow();

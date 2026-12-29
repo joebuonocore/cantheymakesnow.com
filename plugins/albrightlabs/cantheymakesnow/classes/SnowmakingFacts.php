@@ -93,6 +93,13 @@ class SnowmakingFacts
         return !empty(self::all()['resorts'][$slug ?? '']['none']);
     }
 
+    /** Whether we know it makes snow: any record but a "none", with figures or only a note (forSlug() is what a page can show). */
+    public static function makesSnow(?string $slug): bool
+    {
+        $f = self::all()['resorts'][$slug ?? ''] ?? null;
+        return $f && empty($f['none']);
+    }
+
     /** The resorts with no snowmaking at all (slugs), for the snowmaking rankings to leave out. */
     public static function naturalSlugs(): array
     {

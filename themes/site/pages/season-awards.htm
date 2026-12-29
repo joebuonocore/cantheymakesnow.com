@@ -62,7 +62,7 @@ function onStart()
                             <h3 class="section-title" id="award-{{ c.code }}-{{ award.key }}">{{ award.title }} <span>{{ award.sub }}</span></h3>
                             <p class="award__winner"><a href="{{ win.url }}">{{ win.name }}</a> <span class="top-list__state">{{ win.state|stateLabel }}</span></p>
                             <p class="award__value">{{ _self.value(award.key, win) }}{% if win.date %} <span>on {{ win.date|date('M j') }}</span>{% elseif award.key == 'powder' %} <span>and {{ win.snow|snow|raw }} in all</span>{% endif %}</p>
-                            {% if award.ties > 1 and award.key != 'cold' %}<p class="season-week__ties">{{ award.ties }} resorts tied; the {{ award.key == 'powder' ? 'snowiest' : 'coldest' }} of them first.</p>{% endif %}
+                            {% if award.ties > 1 %}<p class="season-week__ties">{{ award.ties }} resorts tied{{ award.key == 'cold' ? '.' : (award.key == 'powder' ? '; the snowiest of them first.' : '; the coldest of them first.') }}</p>{% endif %}
                             {% if award.rows|length > 1 %}
                             <ol class="award__next" start="2">
                                 {% for row in award.rows|slice(1) %}<li><a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span> <strong>{{ _self.value(award.key, row) }}</strong></li>{% endfor %}
@@ -82,7 +82,7 @@ function onStart()
                                 <tr>
                                     <th scope="row"><a href="{{ r.url }}">{{ r.name }}</a></th>
                                     <td>{{ r.resorts }}</td>
-                                    {% for key in ['snow', 'snowmaking'] %}<td>{% if r[key] %}<a href="{{ r[key].url }}">{{ r[key].name }}</a> <span class="top-list__state">{{ _self.value(key, r[key]) }}{% if r[key].ties > 1 %}, {{ r[key].ties }} tied{% endif %}</span>{% else %}<span class="state-table__stale">None</span>{% endif %}</td>{% endfor %}
+                                    {% for key in ['snow', 'snowmaking'] %}<td>{% if r[key] %}<a href="{{ r[key].url }}">{{ r[key].name }}</a> <span class="top-list__state">{{ _self.value(key, r[key]) }}{% if r[key].ties > 1 %}, {{ r[key].ties }} tied{% endif %}</span>{% else %}<span class="state-table__stale">{{ key == 'snowmaking' and not r.guns ? 'Not known' : 'None' }}</span>{% endif %}</td>{% endfor %}
                                 </tr>
                             {% endfor %}
                         </tbody>
@@ -122,7 +122,7 @@ function onStart()
                 {% if a.next %}<a href="{{ a.next.url }}" rel="next">{{ a.next.label }} →</a>{% else %}<span></span>{% endif %}
             </nav>
             <p class="snow-board__meta">
-                How it works: every hour we save each resort's closest-to-real-time forecast, NOAA's in the US and Open-Meteo's everywhere else. A resort counts when at least {{ a.need }} of the month's {{ a.days }} days were logged, 20 hours or more of each. New snow is at the base; at the summit there's usually more. Great snowmaking weather is a wet-bulb below {{ (-4)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>); that award is for resorts we know make snow, and says how often they could have, not how much they made. Ties go to the colder mountain, or for powder days the snowier. A region needs three resorts to have a winner. A month's awards are settled once and don't change afterwards. <a href="{{ 'how-it-works'|page }}#fresh">More about the log</a>.
+                How it works: every hour we save each resort's closest-to-real-time forecast, NOAA's in the US and Open-Meteo's everywhere else. A resort counts when at least {{ a.need }} of the month's {{ a.days }} days were logged, 20 hours or more of each. New snow is at the base; at the summit there's usually more. Great snowmaking weather is a wet-bulb below {{ (-4)|temp|raw }} at the base or summit (<a href="{{ 'snowmaking-guide'|page }}">why wet-bulb?</a>); that award is for resorts we know make snow, and says how often they could have, not how much they made. "Not known" means we haven't found which of a region's resorts make snow. Ties go to the colder mountain, or for powder days the snowier, and then by name. A region needs three resorts to have a winner. A month's awards are settled once and don't change afterwards. <a href="{{ 'how-it-works'|page }}#fresh">More about the log</a>.
             </p>
         </div>
     </section>
