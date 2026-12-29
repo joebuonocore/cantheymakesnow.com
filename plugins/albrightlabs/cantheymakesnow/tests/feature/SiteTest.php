@@ -2430,32 +2430,36 @@ class SiteTest extends PluginTestCase
         $this->assertSame(['not-yet', 'not-yet', 'not-yet', null], [$state('2026-12-20 18:00'), $state('2026-12-21 02:00'), $state('2026-12-21 06:05'), $state('2026-12-23 09:00')], 'Two days without a report: the feed says nothing');
     }
 
-    /** Many resorts' own reports stop on closing day, with that day's time and even its open lifts, and their feed goes on answering. */
+    /** Many resorts stop updating their report on closing day, and their feed goes on answering with it. */
     public function testAFeedThatGoesQuietInSpringMeansClosed()
     {
         [$status, $alerts, $seasons] = [\AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus::class, \AlbrightLabs\CanTheyMakeSnow\Classes\LiftAlerts::class, \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::class];
         $tz = 'America/Denver';
         $at = fn (string $t) => \Carbon\Carbon::parse($t, $tz);
-        // What the feed's last report ($reported) means at $now, the feed itself read at $read.
-        $state = function (string $now, string $reported, string $read, int $open = 3, ?array $planned = null) use ($status, $alerts, $seasons, $tz, $at) {
+        // At $now: the report's own time stopped at $stopped with $open lifts open, lifts last turned on $turned, and the feed was read at $read.
+        $state = function (string $now, string $stopped, string $turned, int $open = 0, ?array $planned = null, ?string $read = null) use ($status, $alerts, $seasons, $tz, $at) {
             $resort = $this->resort('spring-' . \Str::random(6));
+            $read = $at($read ?? $now);
             \DB::table($status::TABLE)->insert(['resort_id' => $resort->id, 'source' => 'x', 'lifts' => json_encode([['n' => 'A', 's' => $open ? 'open' : 'closed']]), 'trails' => '[]', 'lifts_open' => $open, 'lifts_total' => 9,
-                'reported_at' => $at($reported)->utc(), 'fetched_at' => $at($read)->utc(), 'failures' => 0, 'created_at' => now(), 'updated_at' => now()]);
-            // The log took each day's reading, the old report's open lifts included.
-            for ($d = $at($reported)->subDays(20); $d->lte($at($read)); $d->addDay()) {
-                \DB::table($alerts::TABLE)->insert(['resort_id' => $resort->id, 'date' => $d->toDateString(), 'open_lifts' => '[]', 'open_trails' => '[]', 'lifts_open_max' => $d->lte($at($reported)) ? 5 : $open, 'trails_open_max' => 0, 'created_at' => now(), 'updated_at' => now()]);
+                'reported_at' => $at($stopped)->utc(), 'fetched_at' => $read->copy()->utc(), 'failures' => 0, 'created_at' => now(), 'updated_at' => now()]);
+            for ($d = $at($turned)->subDays(12); $d->lte($read); $d->addDay()) {
+                \DB::table($alerts::TABLE)->insert(['resort_id' => $resort->id, 'date' => $d->toDateString(), 'open_lifts' => '[]', 'open_trails' => '[]', 'lifts_open_max' => $d->lte($at($turned)) ? 5 : $open, 'trails_open_max' => 0, 'created_at' => now(), 'updated_at' => now()]);
             }
             $facts = $seasons::feedFacts($resort->id, $status::forResort($resort->id, $tz, $at($now)), $tz, $at($now));
             return $seasons::on(['planned' => $planned, 'feed' => $facts], $at($now)->startOfDay())['state'] ?? null;
         };
-        $this->assertSame('open', $state('2027-04-14 12:00', '2027-04-11 17:00', '2027-04-14 11:30'), 'Three days: perhaps only midweek');
-        $this->assertSame('closed', $state('2027-04-22 12:00', '2027-04-11 17:00', '2027-04-22 11:30'));
-        $this->assertSame('closed', $state('2027-06-10 12:00', '2027-04-11 17:00', '2027-06-10 11:30', 0));
-        $this->assertSame('open', $state('2027-04-22 12:00', '2027-04-11 17:00', '2027-04-22 11:30', 3, ['opens' => null, 'closes' => '2027-05-02', 'source' => 'x']), 'Its closing day is still to come');
-        // March: only a report that ended with every lift shut. Midwinter, or a feed we can't read either: nothing.
-        $this->assertSame([null, 'closed'], [$state('2027-03-22 12:00', '2027-03-11 17:00', '2027-03-22 11:30'), $state('2027-03-22 12:00', '2027-03-11 17:00', '2027-03-22 11:30', 0)]);
-        $this->assertNull($state('2027-01-22 12:00', '2027-01-11 17:00', '2027-01-22 11:30', 0));
-        $this->assertNull($state('2027-04-22 12:00', '2027-04-11 17:00', '2027-04-12 11:30'));
+        $closes = fn (string $day) => ['opens' => null, 'closes' => $day, 'source' => 'x'];
+        // Shut for over a week in April or May: closed. For three days: nothing, as before.
+        $this->assertSame(['closed', 'closed', null], [$state('2027-04-22 12:00', '2027-04-11 17:00', '2027-04-11'), $state('2027-06-10 12:00', '2027-04-11 17:00', '2027-04-11'), $state('2027-04-14 12:00', '2027-04-11 17:00', '2027-04-11')]);
+        // Woodward Park City: the time is when a lift last changed, and both are running.
+        $this->assertNull($state('2027-04-22 12:00', '2027-04-11 17:00', '2027-04-22', 2));
+        // A feed that broke in January, all shut for the night; one in March; one that doesn't answer either.
+        $this->assertNull($state('2027-04-22 12:00', '2027-01-20 17:00', '2027-01-20'));
+        $this->assertNull($state('2027-03-22 12:00', '2027-03-11 17:00', '2027-03-11'));
+        $this->assertNull($state('2027-04-22 12:00', '2027-04-11 17:00', '2027-04-11', 0, null, '2027-04-12 11:30'));
+        // A published closing day decides: one still to come, and one just past, even if the lifts ran a day longer.
+        $this->assertSame('open', $state('2027-04-22 12:00', '2027-04-11 17:00', '2027-04-11', 0, $closes('2027-05-02')));
+        $this->assertSame(['closed', 'closed', 'closed'], [$state('2027-04-15 12:00', '2027-04-12 09:00', '2027-04-12', 1, $closes('2027-04-11')), $state('2027-04-15 12:00', '2027-04-12 17:00', '2027-04-12', 0, $closes('2027-04-11')), $state('2027-04-25 12:00', '2027-04-12 17:00', '2027-04-12', 0, $closes('2027-04-11'))]);
     }
 
     /** The hourly refresh asks for every due place in one request, and each resort gets its own forecast. */

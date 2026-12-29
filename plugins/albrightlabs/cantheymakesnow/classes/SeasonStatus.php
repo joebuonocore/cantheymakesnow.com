@@ -67,7 +67,7 @@ class SeasonStatus
 
     /**
      * What the lift feed says, for on(): ['today' => local Y-m-d, 'openedOn' => this season's
-     * first opening or null, 'silent' => its own time has stopped, 'lastOpen' => the last day lifts turned or null, 'allSeason' =>
+     * first opening or null, 'quiet' => its own time has stopped (feedFacts gives those only once they mean closed), 'lastOpen' => the last day lifts turned or null, 'allSeason' =>
      * every lift marked closed for the season in the latest report, 'days' => days of history].
      * Null without a feed read lately (not "stale": nothing is read overnight).
      */
@@ -76,16 +76,13 @@ class SeasonStatus
         if (!$status || ($status['liftsTotal'] ?? 0) <= 0) {
             return null;
         }
-        // A report from days ago says nothing, except late in the season: many resorts stop updating
-        // theirs on closing day, and it keeps that day's time (and even its open lifts) until autumn.
-        $silent = !empty($status['old']) ? $status['silentSince'] ?? null : null;
-        $late = Hemisphere::lateMonth(LiftStatus::south($now->copy()->setTimezone($timeZone)));
-        $month = (int) $now->copy()->setTimezone($timeZone)->month;
-        if (!empty($status['old']) && (!$silent || $month < $late || $month > $late + 4)) {
-            return null;
-        }
-        // (In its first month a feed can also just have broken: only one that ended with every lift shut.)
-        if ($silent && $month === $late && ($status['liftsOpen'] ?? 0) > 0) {
+        // A report whose own time is days old says nothing about today: with some feeds it's when a lift
+        // last changed, so its lifts can be running. Except in spring, when it still answers with every
+        // lift shut: many resorts stop updating theirs on closing day (below).
+        $quiet = !empty($status['old']);
+        $local = $now->copy()->setTimezone($timeZone);
+        $late = Hemisphere::lateMonth(LiftStatus::south($local));
+        if ($quiet && (empty($status['answers']) || ($status['liftsOpen'] ?? 0) > 0 || $local->month <= $late || $local->month > $late + 4)) {
             return null;
         }
         // A feed only just added has no history yet: it can't say "not open yet" until we've
@@ -94,19 +91,16 @@ class SeasonStatus
         if ($days < self::MIN_FEED_DAYS) {
             return null;
         }
-        $local = $now->copy()->setTimezone($timeZone);
         $opened = DB::table(LiftStatus::OPENINGS)->where('resort_id', $resortId)->where('season', LiftStatus::season($local))->value('opened_on');
         $last = DB::table(LiftAlerts::TABLE)->where('resort_id', $resortId)->where('lifts_open_max', '>', 0)->max('date');
         $lifts = $status['lifts'] ?? [];
-        if ($silent) {
-            // (Its last report counts as the last day they turned; one that never opened this winter stays unknown.)
-            $last = $last ? min(Carbon::parse($last)->toDateString(), $silent) : null;
-            if (!$last || $last < Hemisphere::seasonStart($local, LiftStatus::south($local))->toDateString()) {
-                return null;
-            }
+        // Quiet means closed only when we saw its lifts turn in this spring, and then none for over a week.
+        $lastDay = $last ? Carbon::parse($last)->toDateString() : '';
+        if ($quiet && ($lastDay < Carbon::create($local->year, $late, 1)->toDateString() || $lastDay >= $local->copy()->subDays(self::CLOSED_AFTER_DAYS)->toDateString())) {
+            return null;
         }
         return [
-            'silent' => (bool) $silent,
+            'quiet' => $quiet,
             'today' => $local->toDateString(),
             'days' => $days,
             'openedOn' => $opened ? Carbon::parse($opened)->toDateString() : null,
@@ -150,7 +144,7 @@ class SeasonStatus
         $opens = $planned['opens'] ?? null;
         $closes = $planned['closes'] ?? null;
         // A feed that has gone quiet doesn't outweigh a published closing day still to come.
-        if (!empty($feed['silent']) && $closes && $closes >= $feed['today']) {
+        if (!empty($feed['quiet']) && $closes && $closes >= $feed['today']) {
             $feed = null;
         }
         $lastWinter = !$opens && !$closes && (!empty($season['planned']['opens']) || !empty($season['planned']['closes']));
