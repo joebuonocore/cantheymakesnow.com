@@ -8,7 +8,7 @@ class ImportDriveTimes extends Command
 {
     protected $signature = 'ctms:import-drive-times {--dir= : Another folder with origins.csv.gz and times.csv.gz}';
 
-    protected $description = 'Load the drive times (US ZIP and Canadian postal areas to each resort) from data/drive-times';
+    protected $description = 'Load the drive times (postal areas to each resort) from data/drive-times';
 
     public function handle()
     {

@@ -22,7 +22,7 @@ class ImportLostSkiAreas extends Command
     protected $signature = 'ctms:import-lost-ski-areas
         {--skip-terrain : Only the list (not the runs and lifts files)}';
 
-    protected $description = 'Import closed ski areas in the US, Canada, Japan, Australia and New Zealand from OpenSkiMap';
+    protected $description = 'Import closed ski areas in every country we cover from OpenSkiMap';
 
     public function handle()
     {
