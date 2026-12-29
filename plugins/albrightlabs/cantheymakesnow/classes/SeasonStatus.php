@@ -67,13 +67,25 @@ class SeasonStatus
 
     /**
      * What the lift feed says, for on(): ['today' => local Y-m-d, 'openedOn' => this season's
-     * first opening or null, 'lastOpen' => the last day lifts turned or null, 'allSeason' =>
+     * first opening or null, 'silent' => its own time has stopped, 'lastOpen' => the last day lifts turned or null, 'allSeason' =>
      * every lift marked closed for the season in the latest report, 'days' => days of history].
      * Null without a feed read lately (not "stale": nothing is read overnight).
      */
     public static function feedFacts(int $resortId, ?array $status, string $timeZone, Carbon $now): ?array
     {
-        if (!$status || !empty($status['old']) || ($status['liftsTotal'] ?? 0) <= 0) {
+        if (!$status || ($status['liftsTotal'] ?? 0) <= 0) {
+            return null;
+        }
+        // A report from days ago says nothing, except late in the season: many resorts stop updating
+        // theirs on closing day, and it keeps that day's time (and even its open lifts) until autumn.
+        $silent = !empty($status['old']) ? $status['silentSince'] ?? null : null;
+        $late = Hemisphere::lateMonth(LiftStatus::south($now->copy()->setTimezone($timeZone)));
+        $month = (int) $now->copy()->setTimezone($timeZone)->month;
+        if (!empty($status['old']) && (!$silent || $month < $late || $month > $late + 4)) {
+            return null;
+        }
+        // (In its first month a feed can also just have broken: only one that ended with every lift shut.)
+        if ($silent && $month === $late && ($status['liftsOpen'] ?? 0) > 0) {
             return null;
         }
         // A feed only just added has no history yet: it can't say "not open yet" until we've
@@ -86,7 +98,15 @@ class SeasonStatus
         $opened = DB::table(LiftStatus::OPENINGS)->where('resort_id', $resortId)->where('season', LiftStatus::season($local))->value('opened_on');
         $last = DB::table(LiftAlerts::TABLE)->where('resort_id', $resortId)->where('lifts_open_max', '>', 0)->max('date');
         $lifts = $status['lifts'] ?? [];
+        if ($silent) {
+            // (Its last report counts as the last day they turned; one that never opened this winter stays unknown.)
+            $last = $last ? min(Carbon::parse($last)->toDateString(), $silent) : null;
+            if (!$last || $last < Hemisphere::seasonStart($local, LiftStatus::south($local))->toDateString()) {
+                return null;
+            }
+        }
         return [
+            'silent' => (bool) $silent,
             'today' => $local->toDateString(),
             'days' => $days,
             'openedOn' => $opened ? Carbon::parse($opened)->toDateString() : null,
@@ -129,6 +149,10 @@ class SeasonStatus
         $day = $date->format('Y-m-d');
         $opens = $planned['opens'] ?? null;
         $closes = $planned['closes'] ?? null;
+        // A feed that has gone quiet doesn't outweigh a published closing day still to come.
+        if (!empty($feed['silent']) && $closes && $closes >= $feed['today']) {
+            $feed = null;
+        }
         $lastWinter = !$opens && !$closes && (!empty($season['planned']['opens']) || !empty($season['planned']['closes']));
         $source = $planned['source'] ?? null;
         $result = function (string $state, string $basis) use ($opens, $source, $day) {

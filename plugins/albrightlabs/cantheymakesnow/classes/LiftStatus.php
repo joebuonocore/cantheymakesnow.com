@@ -702,6 +702,8 @@ class LiftStatus
             'stale' => $at->lt($now->copy()->subHours(self::STALE_HOURS)),
             // Too old to say anything about the season (SeasonStatus). Overnight nothing is read, so "stale" is normal then.
             'old' => $at->lt($now->copy()->subHours(self::OLD_HOURS)),
+            // The day the resort last reported, when its feed still answers but its own time has stopped (shut for the season: feedFacts).
+            'silentSince' => $at->lt($now->copy()->subHours(self::OLD_HOURS)) && Carbon::parse($row->fetched_at)->gte($now->copy()->subHours(self::OLD_HOURS)) ? $at->toDateString() : null,
             'today' => $at->isSameDay($now->copy()->setTimezone($timeZone)),
             'openedOn' => $opened ? Carbon::parse($opened)->format('M j') : null,
             // Name => open, for colouring lifts on the terrain map.
