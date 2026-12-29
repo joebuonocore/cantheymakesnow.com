@@ -8,7 +8,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 - Owner: ours (Albright Labs side project). Joe approves every change.
 - Tests don't hold product work (Joe, 2026-12-25): features and page changes ship when they're ready, even on pages under test. Log the overlap on the affected experiment rows, and log title or description changes as their own experiments.
 - Goal: readers who come back. Search and AI answers should bring people to resort forecasts, the guides and the tools; alert sign-ups are the only real conversion.
-- Page types: home; 813 resort pages (/resorts/{slug}: 353 US, 130 Canada, 299 Japan, 9 Australia, 22 New Zealand); state, province, prefecture and region hubs (/resorts/{state}), with country and region pages above them (/resorts/japan, /resorts/tohoku, /resorts/western-canada and others); /resorts index; season passes (/passes, 20 pass pages, /passes/planner); lost ski areas (/lost-ski-areas, state lists, 87 area pages); live rankings (/snow-forecast, /snowmaking-forecast, /early-season, /season); tools (/compare, /trip-planner, /will-it-snow, /embed widget, /alerts); guides (/snowmaking-guide, /snowmaking-science, /snowmaking-history, /how-it-works); /sitemap, /privacy.
+- Page types: home; 1,591 resort pages (/resorts/{slug}: 353 US, 130 Canada, 299 Japan, 215 Austria, 209 France, 190 Switzerland, 164 Italy, 9 Australia, 22 New Zealand); state, province, prefecture and region hubs (/resorts/{state}), with country and region pages above them (/resorts/japan, /resorts/tohoku, /resorts/western-canada and others); /resorts index; season passes (/passes, 51 pass pages, /passes/planner); lost ski areas (/lost-ski-areas, state lists, 87 area pages); live rankings (/snow-forecast, /snowmaking-forecast, /early-season, /season); tools (/compare, /trip-planner, /will-it-snow, /embed widget, /alerts); guides (/snowmaking-guide, /snowmaking-science, /snowmaking-history, /how-it-works); /sitemap, /privacy.
 - Seasons or peaks: November to March. Demand follows cold snaps: "can they make snow" searches fall in warm spells.
 - Local business: no.
 - Markets and languages: US, Canada (since 2026-12-16), Japan, Australia and New Zealand (since 2026-12-26), in English.
@@ -79,6 +79,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 | Date | Change | What it taught |
 | --- | --- | --- |
+| 2026-12-29 | The Alps: 778 resorts in Austria, France, Italy and Switzerland (3bbe37e, E-025) | Telling IndexNow about 2,025 pages at once brought a burst of crawling: 15 of 100 test loads got the busy page for a few minutes. Send big batches at a quiet hour |
 | 2026-12-19 | Resort hub releases (histories, snowmaking facts, lift status and history, webcams, sidebar layout), lost ski areas (R10), then a design, security and SEO pass: breadcrumbs and footer on the lost pages, thin lost pages given facts or folded into the index, no-snowmaking answers first, Canada named in titles and descriptions, info tips out of headings, Organization and breadcrumb data | — (E-009, E-010) |
 | 2026-12-16 | Canada: 61 resorts, provinces and /resorts/canada, forecast by Open-Meteo (2b35e4d); 10-day model snow outlook on resort pages (b00d7e3) | — |
 | 2026-12-16 | Region pages (6), /resorts?states= combined view (noindex), early-season ?states= filter (82f0bfe) | Built for a backlink request (NYSkiBlog asked for a NY + VT link) |
@@ -110,6 +111,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | 2027-01-13 | E-006: region pages indexed and getting impressions |
 | 2027-01-13 | E-007: Canadian pages indexed; Canadian clicks vs the Dec 6–12 baseline |
 | 2027-01-15 | E-008 read (overlapped: the planner and sale-alert links and the drive-time pass finder shipped 2026-12-25, E-018) |
+| 2027-01-26 | E-025 at 28 days: European pages indexed and getting impressions; Google's crawl rate and any 503s in Search Console's crawl stats after Dec 29 |
 | 2027-01-22 | E-017 (titles) and E-018 ("Should I go?" and the resort band) at 28 days |
 | 2027-01-20 | E-012: /passes/planner indexed and getting impressions |
 | When it happens | Star favorite_saved and pass_saved as GA4 key events once they first show (alert_signup marked 2026-12-19) |
