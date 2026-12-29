@@ -405,6 +405,23 @@ class SiteTest extends PluginTestCase
         rmdir($dir);
     }
 
+    public function testPagesDontLoadWhatTheyDontShow()
+    {
+        $this->resort('test-peak');
+        $this->get('/resorts/test-peak')->assertStatus(200);
+        $queries = [];
+        \DB::listen(function ($q) use (&$queries) { $queries[] = $q->sql; });
+        $this->get('/resorts/test-peak')->assertStatus(200);
+        $asked = fn (string $pattern) => count(preg_grep($pattern, $queries));
+        // The towns people have looked up are the map's (/data/map-points.json), not every page's.
+        $this->assertSame(0, $asked('/cantheymakesnow_locations/'));
+        // Which states have resorts: once, for the footer, the regions and the directory together.
+        $this->assertLessThanOrEqual(1, $asked('/select distinct .state./'));
+        // The hourly log: written by the first view, not again by the next.
+        $this->assertSame(0, $asked('/insert .*resort_hours/'));
+        $this->assertLessThan(20, count($queries), implode("\n", $queries));
+    }
+
     public function testCopiesOfPagesCarryTheSiteThroughARush()
     {
         $copies = \AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class;

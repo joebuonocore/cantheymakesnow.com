@@ -179,7 +179,7 @@ class Plugin extends PluginBase
                 // Site-wide card for pages without a lookup result (null if it can't be drawn).
                 'defaultShareImage' => fn () => ShareImage::available() ? url('share.png') : null,
                 // Every state and province with an enabled resort, by name, for the footer's links.
-                'resortStates' => fn () => Resort::isEnabled()->distinct()->pluck('state')
+                'resortStates' => fn () => collect(Resort::activeStates())
                     ->map(fn ($code) => ['name' => Resort::SUBDIVISION_NAMES[$code] ?? $code, 'country' => Resort::countryOf($code), 'url' => Resort::stateUrl($code)])
                     ->sortBy('name')->values()->all(),
                 // Regions with an enabled resort (Resort::REGIONS), for the footer and directory.

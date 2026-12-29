@@ -228,7 +228,7 @@ class SnowReport
                 'passSeason' => Passes::seasonText(Passes::current(), $resort->state),
                 'passChecked' => ($checked = array_map(fn ($e) => $e['pass']['checkedOn'], Passes::forResort($resort->slug))) ? Carbon::parse(min($checked))->format('M j, Y') : null,
                 // The two closest resorts in any state, for "Compare with nearby resorts".
-                'closest' => Resort::isEnabled()->where('id', '!=', $resort->id)->get(['slug', 'lat', 'lon'])
+                'closest' => Resort::isEnabled()->where('id', '!=', $resort->id)->toBase()->get(['slug', 'lat', 'lon'])
                     ->sortBy(fn ($r) => AreaAlerts::distanceMi((float) $resort->lat, (float) $resort->lon, (float) $r->lat, (float) $r->lon))
                     ->take(2)->pluck('slug')->values()->all(),
             ];

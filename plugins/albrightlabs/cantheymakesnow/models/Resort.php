@@ -253,6 +253,12 @@ class Resort extends Model
         return self::urlFor($slug);
     }
 
+    /** Codes with at least one enabled resort. Several parts of every page ask, so it's looked up once a request. */
+    public static function activeStates(): array
+    {
+        return once(fn () => self::isEnabled()->distinct()->pluck('state')->all());
+    }
+
     /**
      * Regions with at least one enabled resort, in REGIONS order, as
      * ['slug', 'name', 'url'], for the footer, directory and sitemap. For the country switch:
@@ -262,7 +268,7 @@ class Resort extends Model
      */
     public static function activeRegions(): array
     {
-        $states = self::isEnabled()->distinct()->pluck('state')->all();
+        $states = self::activeStates();
         $regions = [];
         foreach (self::REGIONS as $slug => $region) {
             if (array_intersect($region['codes'], $states)) {

@@ -3,6 +3,7 @@
 use Carbon\Carbon;
 use Cms\Classes\ComponentBase;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Session;
@@ -28,6 +29,8 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\SnowOutlook;
 class WeatherData extends ComponentBase
 {
     const LOOKUP_DEDUPE_SECONDS = 1800;
+    /** How often page views add to a resort's hourly log (each entry covers the next 3 hours too). */
+    const RECORD_SECONDS = 600;
 
     protected SnowReport $report;
 
@@ -389,7 +392,10 @@ class WeatherData extends ComponentBase
             ResortHistory::countLookup($resort->id, $resort->time_zone, Request::userAgent());
             $recent[$resort->slug] = time();
         }
-        ResortHistory::record($resort->id, $result);
+        // The scheduled refreshes keep the hourly log; page views add to it, but not on every one of a rush.
+        if (Cache::add("ctms:recorded:{$resort->id}", 1, self::RECORD_SECONDS)) {
+            ResortHistory::record($resort->id, $result);
+        }
 
         Session::put($sessionKey, $recent);
     }

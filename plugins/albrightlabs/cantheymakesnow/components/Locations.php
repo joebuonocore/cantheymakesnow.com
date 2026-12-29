@@ -27,9 +27,6 @@ class Locations extends ComponentBase
     /** Elevation the snowmaking guide's wet-bulb chart is worked out for. */
     const CHART_ELEVATION_FT = 3000;
 
-    public $locations;
-    public $resorts;
-
     public function componentDetails()
     {
         return [
@@ -103,17 +100,6 @@ class Locations extends ComponentBase
             }
         }
         return $reply(true, 'Thanks! We\'ll check it and fix the page.');
-    }
-
-    public function onRun()
-    {
-        $this->locations = $this->getLocations();
-        $this->page['locations'] = $this->locations;
-
-        $this->resorts = $this->getResorts();
-        $this->page['resorts'] = $this->resorts;
-
-        $this->page['mapPoints'] = $this->getMapPoints();
     }
 
     /**
@@ -474,19 +460,10 @@ class Locations extends ComponentBase
     }
 
     /**
-     * Resorts and looked-up cities as plain map points with their last
-     * known snowmaking tier and when it was checked (ISO 8601, or null).
-     * Resorts also carry their 48-hour new snow, pre-formatted in both
-     * unit systems for the map's snow mode.
-     */
-    public function getMapPoints(): array
-    {
-        return self::mapPoints($this->resorts, $this->locations);
-    }
-
-    /**
-     * Every resort and checked town for the map (/data/map-points.json; the map fetches it when
-     * it starts, so pages don't carry it).
+     * Every resort and checked town for the map, with its last known snowmaking tier and when it
+     * was checked (ISO 8601, or null). Resorts also carry their 48-hour new snow, pre-formatted in
+     * both unit systems for the map's snow mode. (/data/map-points.json; the map fetches it when
+     * it starts, so pages don't carry it.)
      */
     public static function mapPoints($resorts, $locations): array
     {
@@ -527,21 +504,11 @@ class Locations extends ComponentBase
         return $points;
     }
 
-    public function getResorts()
-    {
-        return self::resortsList();
-    }
-
     public static function resortsList()
     {
         return Resort::isEnabled()
             ->orderBy('name')
             ->get(['slug', 'name', 'state', 'lat', 'lon', 'last_wet_bulb', 'last_tier', 'last_checked_at', 'last_snow_48h_in']);
-    }
-
-    public function getLocations()
-    {
-        return self::locationsList();
     }
 
     public static function locationsList()
