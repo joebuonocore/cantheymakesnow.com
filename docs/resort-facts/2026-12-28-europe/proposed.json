@@ -5629,20 +5629,6 @@
    "note": "Open only when snow and weather are good."
   },
   {
-   "slug": "nax-mont-noble",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-31"
-   },
-   "source": "https://naxmontnoble.ch/",
-   "note": null
-  },
-  {
    "slug": "la-fouly",
    "weekday": {
     "open": "09:30",
@@ -7886,20 +7872,6 @@
    "note": "Panthiaz gondola, hours given for Dec 19 to Jan 2; later ones aren't published yet. The Crêt-Béni chairlift runs to 16:30."
   },
   {
-   "slug": "torgon",
-   "weekday": {
-    "open": "09:15",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-29"
-   },
-   "source": "https://www.chatel.com/skier/horaires-des-remontees-mecaniques/",
-   "note": "Tronchey chairlift, from Châtel's timetable for Dec 19 to Jan 2; later hours aren't published yet. The tows run to 16:15."
-  },
-  {
    "slug": "abondance",
    "weekday": {
     "open": "08:45",
@@ -9934,20 +9906,6 @@
    "note": "The cable car from Vigo stops at 16:00."
   },
   {
-   "slug": "valberg",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:50"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-04-04"
-   },
-   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=valberg&lang=fr&isSoir=false",
-   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Croix du Sapet, Vasson and Clos de Maty chairlifts; Eguilles stops at 16:30, Barzès runs 09:30 to 15:45."
-  },
-  {
    "slug": "auron",
    "weekday": {
     "open": "09:00",
@@ -10015,20 +9973,6 @@
     "to": "2027-03-14"
    },
    "source": "https://www.lesstationsdeladrome.fr/stations/font-durle/"
-  },
-  {
-   "slug": "greolieres-les-neiges",
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-07"
-   },
-   "source": "https://stations-greolieres-audibergue.com/",
-   "note": "Every day, says its site on Dec 28."
   },
   {
    "slug": "col-de-rousset",
@@ -10141,20 +10085,6 @@
    ],
    "source": "https://cotedazurfrance.fr/a-faire/activites-neige-ski/roubion-les-buisses/",
    "note": "Hours from the Côte d'Azur tourism site; opening days also on its own site."
-  },
-  {
-   "slug": "turini-camp-dargent",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-28"
-   },
-   "source": "https://cotedazurfrance.fr/offres/turini-camp-dargent-la-bollene-vesubie-fr-3405240/",
-   "note": "From the Côte d'Azur tourism site."
   },
   {
    "slug": "lus-la-jarjatte",
@@ -10320,72 +10250,6 @@
    },
    "source": "https://www.sancy.com/decouvrir/toutes-les-communes/chastreix/chastreix-sancy-station-de-ski-et-sports-hiver/",
    "note": "Every day."
-  },
-  {
-   "slug": "mont-lozere",
-   "weekday": null,
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-14"
-   },
-   "periods": [
-    {
-     "from": "2026-12-19",
-     "to": "2027-01-03",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null,
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ]
-    },
-    {
-     "from": "2027-02-06",
-     "to": "2027-03-07",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null,
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ]
-    }
-   ],
-   "source": "https://www.lemontlozere.com/ski-alpin/",
-   "note": "Every day in the school holidays, except Dec 25. Its site doesn't give the days it opens outside them.",
-   "except": [
-    "2026-12-25"
-   ]
-  },
-  {
-   "slug": "praboure",
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-14"
-   },
-   "source": "https://praboure.fr/infos-pratique-ski-alpin/",
-   "note": "Its site doesn't list closed days."
   },
   {
    "slug": "alagna",
@@ -11844,40 +11708,6 @@
    "note": "From its bulletin of Dec 28. Dawn skiing on lit runs from 06:00 on Saturdays, Sundays and in the school holidays, when it runs. Last winter the day ended at 17:30 from mid-January; this winter's change isn't published."
   },
   {
-   "slug": "la-bresse-lispach",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-07"
-   },
-   "periods": [
-    {
-     "from": "2027-01-15",
-     "to": "2027-03-07",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null,
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ]
-    }
-   ],
-   "source": "https://lispach.com/forfaits-alpin/",
-   "note": "Every day. To 17:00 from Jan 15."
-  },
-  {
    "slug": "gerardmer",
    "weekday": {
     "open": "09:00",
@@ -11892,20 +11722,6 @@
    "note": "Every day. From the 2026-27 day pass."
   },
   {
-   "slug": "xonrupt-le-poli",
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-02-28"
-   },
-   "source": "https://xonrupt.fr/decouvrir-xonrupt/activites/infos-neige-xonrupt/",
-   "note": "Its page doesn't say which days it opens."
-  },
-  {
    "slug": "bussang-larcenaire",
    "weekday": {
     "open": "09:00",
@@ -11918,20 +11734,6 @@
    },
    "source": "https://www.larcenaire.fr/",
    "note": "Every day. From Jan 4 to Feb 5 it closes for lunch, 12:00 to 14:00, from Monday to Friday."
-  },
-  {
-   "slug": "le-champ-du-feu",
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-14"
-   },
-   "source": "https://destination.montchampdufeu.com/fr/domaine-skiable-alpin/forfaits-ski-champ-du-feu.html",
-   "note": "If the weather allows. An undated skiinfo.fr page says from 11:00 on weekdays outside the school holidays."
   },
   {
    "slug": "ballon-dalsace",
@@ -11991,91 +11793,6 @@
    "note": "Every day in the Christmas and February holidays; Wednesdays, Saturdays and Sundays from Jan 4 to Feb 5. An older table on the same page gives other times for the days between."
   },
   {
-   "slug": "le-markstein",
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-07"
-   },
-   "source": "https://www.lemarkstein.net/fr/bouger-lhiver/station-du-markstein/ski-alpin/",
-   "note": "Every day."
-  },
-  {
-   "slug": "le-schnepfenried",
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-07"
-   },
-   "source": "https://www.leschnepf.com/ski-alpin",
-   "note": "Every day."
-  },
-  {
-   "slug": "la-planche-des-belles-filles",
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-02-28"
-   },
-   "days": [
-    "wed",
-    "sat",
-    "sun"
-   ],
-   "periods": [
-    {
-     "from": "2026-12-19",
-     "to": "2027-01-03",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null,
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ]
-    },
-    {
-     "from": "2027-02-13",
-     "to": "2027-02-28",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null,
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ]
-    }
-   ],
-   "source": "https://planchedesbellesfilles.fr/",
-   "note": "Wednesdays and weekends; every day in the school holidays, if there is snow. It doesn't say which holiday zone: the February weeks here are the local ones (zone A)."
-  },
-  {
    "slug": "metabief",
    "weekday": {
     "open": "09:00",
@@ -12108,20 +11825,6 @@
    ],
    "source": "https://www.station-metabief.com/fr/horaires",
    "note": "The chairlifts and upper lifts. The Pré-Midi and Berche tows at the bottom run to 17:00, and to 16:00 from Feb 6 to Mar 7, says its timetable. The live list has 10:00 for the Morond chairlift."
-  },
-  {
-   "slug": "les-fourgs",
-   "weekday": {
-    "open": "09:00",
-    "close": "17:00"
-   },
-   "weekend": null,
-   "season": {
-    "from": null,
-    "to": "2027-03-21"
-   },
-   "source": "https://station-lesfourgs.fr/la-station/",
-   "note": "Every day in season; may open only in part outside the school holidays."
   },
   {
    "slug": "entre-les-fourgs",
@@ -12240,40 +11943,6 @@
    ],
    "source": "https://www.doubs.travel/stations-ski-descente/combe-saint-pierre-hiver",
    "note": "If there is snow: Wednesday, Saturday and Sunday afternoons, and every day from 09:00 in the zone A school holidays. From the Doubs tourism site."
-  },
-  {
-   "slug": "bellefontaine",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2027-01-30",
-    "to": "2027-03-21"
-   },
-   "periods": [
-    {
-     "from": "2027-02-06",
-     "to": "2027-03-21",
-     "weekday": {
-      "open": "09:00",
-      "close": "17:00"
-     },
-     "weekend": null,
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-      "sun"
-     ]
-    }
-   ],
-   "source": "https://admin.gorgesdelabienne.com/wp-content/uploads/2026/12/Tarifs-communs-26.27.pdf",
-   "note": "From this winter's price sheet: 16:30, then 17:00 from Feb 6. The days it opens aren't published."
   },
   {
    "slug": "les-moussieres",
@@ -14659,25 +14328,6 @@
    "note": "Times from hdsports.org; the municipality's page gives no hours. Open only when there is enough snow."
   },
   {
-   "slug": "steinberg-am-rofan",
-   "weekday": {
-    "open": "09:00",
-    "close": "16:00"
-   },
-   "weekend": null,
-   "days": [
-    "fri",
-    "sat",
-    "sun"
-   ],
-   "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-01"
-   },
-   "source": "https://www.achensee.com/en/live/snow-report/",
-   "note": "Friday to Sunday only, from the Achensee tourist office's snow report."
-  },
-  {
    "slug": "tirolina",
    "weekday": {
     "open": "09:00",
@@ -15913,6 +15563,49 @@
    "note": "The chairlift runs 08:45 to 16:00. On Wednesdays the lifts stay open until 20:00 for sledging only."
   },
   {
+   "slug": "col-de-marcieu",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-03-28"
+   },
+   "periods": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-02-05",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "wed",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-03-08",
+     "to": "2027-03-28",
+     "weekday": {
+      "open": "10:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "days": [
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.alpes-isere.com/sit/domaine-alpin-du-col-de-marcieu-78477/",
+   "note": "From the Isère tourism site (Oct 9). The downhill runs weren't open yet on Dec 28."
+  },
+  {
    "slug": "alti-aigoual",
    "weekday": {
     "open": "09:00",
@@ -15921,7 +15614,7 @@
    "weekend": null,
    "season": {
     "from": null,
-    "to": "2027-03-05"
+    "to": null
    },
    "days": [
     "wed",
@@ -15970,47 +15663,354 @@
    "note": "Wednesdays and weekends; daily in Montpellier's school holidays."
   },
   {
-   "slug": "col-de-marcieu",
+   "slug": "la-planche-des-belles-filles",
    "weekday": {
-    "open": "10:00",
-    "close": "16:30"
+    "open": "09:00",
+    "close": "17:00"
    },
    "weekend": null,
    "season": {
-    "from": "2026-12-19",
-    "to": "2027-03-28"
+    "from": null,
+    "to": null
    },
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
    "periods": [
     {
-     "from": "2027-01-04",
-     "to": "2027-02-05",
+     "from": "2026-12-19",
+     "to": "2027-01-03",
      "weekday": {
-      "open": "10:00",
-      "close": "16:30"
+      "open": "09:00",
+      "close": "17:00"
      },
      "weekend": null,
      "days": [
+      "mon",
+      "tue",
       "wed",
+      "thu",
+      "fri",
       "sat",
       "sun"
      ]
     },
     {
-     "from": "2027-03-08",
-     "to": "2027-03-28",
+     "from": "2027-02-13",
+     "to": "2027-02-28",
      "weekday": {
-      "open": "10:00",
-      "close": "16:30"
+      "open": "09:00",
+      "close": "17:00"
      },
      "weekend": null,
      "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
       "sat",
       "sun"
      ]
     }
    ],
-   "source": "https://www.alpes-isere.com/sit/domaine-alpin-du-col-de-marcieu-78477/",
-   "note": "From the Isère tourism site (Oct 9). The downhill runs weren't open yet on Dec 28."
+   "source": "https://planchedesbellesfilles.fr/",
+   "note": "Wednesdays and weekends; every day in the school holidays, if there is snow. It doesn't say which holiday zone: the February weeks here are the local ones (zone A)."
+  },
+  {
+   "slug": "le-markstein",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://www.lemarkstein.net/fr/bouger-lhiver/station-du-markstein/ski-alpin/",
+   "note": "Every day."
+  },
+  {
+   "slug": "les-fourgs",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://station-lesfourgs.fr/la-station/",
+   "note": "Every day in season; may open only in part outside the school holidays."
+  },
+  {
+   "slug": "praboure",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://praboure.fr/infos-pratique-ski-alpin/",
+   "note": "Its site doesn't list closed days."
+  },
+  {
+   "slug": "xonrupt-le-poli",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://xonrupt.fr/decouvrir-xonrupt/activites/infos-neige-xonrupt/",
+   "note": "Its page doesn't say which days it opens."
+  },
+  {
+   "slug": "torgon",
+   "weekday": {
+    "open": "09:15",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "source": "https://www.chatel.com/skier/horaires-des-remontees-mecaniques/",
+   "note": "Tronchey chairlift, from Châtel's timetable for Dec 19 to Jan 2; later hours aren't published yet. The tows run to 16:15."
+  },
+  {
+   "slug": "turini-camp-dargent",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-19",
+    "to": null
+   },
+   "source": "https://cotedazurfrance.fr/offres/turini-camp-dargent-la-bollene-vesubie-fr-3405240/",
+   "note": "From the Côte d'Azur tourism site."
+  },
+  {
+   "slug": "bellefontaine",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://admin.gorgesdelabienne.com/wp-content/uploads/2026/12/Tarifs-communs-26.27.pdf",
+   "note": "From this winter's price sheet: 16:30, then 17:00 from Feb 6. The days it opens aren't published."
+  },
+  {
+   "slug": "mont-lozere",
+   "weekday": null,
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "from": "2026-12-19",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    {
+     "from": "2027-02-06",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://www.lemontlozere.com/ski-alpin/",
+   "note": "Every day in the school holidays, except Dec 25. Its site doesn't give the days it opens outside them.",
+   "except": [
+    "2026-12-25"
+   ]
+  },
+  {
+   "slug": "nax-mont-noble",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": "2027-03-31"
+   },
+   "source": "https://naxmontnoble.ch/",
+   "note": null
+  },
+  {
+   "slug": "la-bresse-lispach",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "periods": [
+    {
+     "from": "2027-01-15",
+     "to": "2027-03-07",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    }
+   ],
+   "source": "https://lispach.com/forfaits-alpin/",
+   "note": "Every day. To 17:00 from Jan 15."
+  },
+  {
+   "slug": "le-schnepfenried",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://www.leschnepf.com/ski-alpin",
+   "note": "Every day."
+  },
+  {
+   "slug": "valberg",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:50"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=valberg&lang=fr&isSoir=false",
+   "note": "From the live lift list of Dec 28; hours later in the season aren't published there. Croix du Sapet, Vasson and Clos de Maty chairlifts; Eguilles stops at 16:30, Barzès runs 09:30 to 15:45."
+  },
+  {
+   "slug": "greolieres-les-neiges",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://stations-greolieres-audibergue.com/",
+   "note": "Every day, says its site on Dec 28."
+  },
+  {
+   "slug": "le-champ-du-feu",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": null,
+    "to": null
+   },
+   "source": "https://destination.montchampdufeu.com/fr/domaine-skiable-alpin/forfaits-ski-champ-du-feu.html",
+   "note": "If the weather allows. An undated skiinfo.fr page says from 11:00 on weekdays outside the school holidays."
+  },
+  {
+   "slug": "steinberg-am-rofan",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "season": {
+    "from": "2026-12-19",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.achensee.com/en/live/snow-report/",
+   "note": "Friday to Sunday only, from the Achensee tourist office's snow report."
   },
   {
    "slug": "hintertuxer-gletscher",
@@ -16021,7 +16021,7 @@
    "weekend": null,
    "season": null,
    "source": "https://www.hintertuxergletscher.at/en/information/service/operating-hours/",
-   "note": "The lifts run every day of the year, until 16:30; skiing until 16:00, with a break in late summer."
+   "note": "The lifts run every day of the year, until 16:30; skiing until 16:00, from about October to mid-July."
   }
  ],
  "night": [
@@ -23098,14 +23098,6 @@
    "note": "First lifts from Dec 12, all of them from Dec 19."
   },
   {
-   "slug": "gspon",
-   "opens": "2026-12-19",
-   "closes": "2027-03-06",
-   "waiting": null,
-   "source": "https://www.staldenried-gspon.ch/skilifte/",
-   "note": null
-  },
-  {
    "slug": "munster-geschinen",
    "opens": "2026-12-19",
    "closes": "2027-03-29",
@@ -23144,14 +23136,6 @@
    "waiting": null,
    "source": "https://www.evolene-region.ch/fr/espace-dent-blanche-secteur-la-forclaz-fp42184",
    "note": null
-  },
-  {
-   "slug": "nax-mont-noble",
-   "opens": "2026-12-19",
-   "closes": "2027-03-31",
-   "waiting": null,
-   "source": "https://naxmontnoble.ch/activites/en-detail/vos-evenements-a-nax-tele-mont-noble",
-   "note": "Its own page gives Mar 31 as the end of the season. The opening day is from Skiinfo, which has the closing day as Mar 29."
   },
   {
    "slug": "la-fouly",
@@ -24010,14 +23994,6 @@
    "note": "Partly open from Dec 19, both sectors from Dec 25. The department's list says Mar 28."
   },
   {
-   "slug": "torgon",
-   "opens": "2026-12-19",
-   "closes": "2027-03-29",
-   "waiting": null,
-   "source": "https://www.torgon.ch/ouverture-pistes-meteo.html",
-   "note": "The opening day is on its own site; the closing day is from Skiinfo."
-  },
-  {
    "slug": "abondance",
    "opens": "2026-12-19",
    "closes": "2027-03-28",
@@ -24786,14 +24762,6 @@
    "note": null
   },
   {
-   "slug": "valberg",
-   "opens": "2026-12-19",
-   "closes": "2027-04-04",
-   "waiting": null,
-   "source": "https://www.skiinfo.fr/alpes-du-sud/valberg/bulletin-neige",
-   "note": "From skiinfo.fr."
-  },
-  {
    "slug": "pra-loup",
    "opens": "2026-12-12",
    "closes": "2027-04-04",
@@ -24837,14 +24805,6 @@
    "source": "https://www.lesstationsdeladrome.fr/stations/font-durle/"
   },
   {
-   "slug": "greolieres-les-neiges",
-   "opens": "2026-12-19",
-   "closes": "2027-03-07",
-   "waiting": null,
-   "source": "https://www.skiinfo.fr/alpes-du-sud/greolieres-audibergue/bulletin-neige",
-   "note": "From skiinfo.fr; its own site gives no dates."
-  },
-  {
    "slug": "col-de-rousset",
    "opens": "2026-12-19",
    "closes": "2027-03-14",
@@ -24858,22 +24818,6 @@
    "waiting": null,
    "source": "https://www.montclar.com/2026/12/17/cest-parti-pour-la-saison-2026-2027-a-montclar/",
    "note": "Closing day from the Blanche Serre-Ponçon tourist office."
-  },
-  {
-   "slug": "mont-serein",
-   "opens": null,
-   "closes": "2027-03-14",
-   "waiting": "2026-12-28",
-   "source": "https://capventouxexperiences.com/",
-   "note": "Its site: closed, no day given. skiinfo.fr has Jan 2 as the planned opening and Mar 14 as the closing day."
-  },
-  {
-   "slug": "laudibergue",
-   "opens": null,
-   "closes": "2027-03-07",
-   "waiting": "2026-12-28",
-   "source": "https://stations-greolieres-audibergue.com/",
-   "note": "Not open yet, no day given on its site. Closing day from skiinfo.fr."
   },
   {
    "slug": "val-dallos-le-seignus",
@@ -24897,14 +24841,6 @@
    "waiting": null,
    "source": "https://www.roubion.com/loisirs-dhiver/ski-alpin/le-domaine/",
    "note": "After Mar 7, weekends of March only; Mar 28 is the last one. Depends on snow."
-  },
-  {
-   "slug": "turini-camp-dargent",
-   "opens": "2026-12-19",
-   "closes": "2027-03-28",
-   "waiting": null,
-   "source": "https://www.skiinfo.fr/alpes-du-sud/turini-camp-dargent/bulletin-neige",
-   "note": "Planned dates, if there is enough snow. The Nice tourist office gives the same opening day; the Côte d'Azur tourism site says Dec 23 to Mar 31. Whether it opened isn't confirmed."
   },
   {
    "slug": "lus-la-jarjatte",
@@ -24936,14 +24872,6 @@
    "source": "https://www.lelioran.com/hiver/domaine-skiable/"
   },
   {
-   "slug": "alti-aigoual",
-   "opens": null,
-   "closes": "2027-03-05",
-   "waiting": "2026-12-28",
-   "source": "https://www.stationaltiaigoual.com/enneigement-et-ouverture-des-pistes-de-ski",
-   "note": "Its page shows the runs as closed and gives no day. skiinfo.fr has Jan 2 as the planned opening and Mar 5 as the closing day."
-  },
-  {
    "slug": "chalmazel",
    "opens": "2026-12-23",
    "closes": "2027-03-07",
@@ -24960,43 +24888,11 @@
    "note": "If there is enough natural snow."
   },
   {
-   "slug": "les-estables",
-   "opens": null,
-   "closes": "2027-03-14",
-   "waiting": "2026-12-28",
-   "source": "https://www.mezencloiremeygal.com/enneigements/domaine-alpin-des-estables/",
-   "note": "All lifts closed on Dec 28, no day given. Closing day from skiinfo.fr."
-  },
-  {
    "slug": "chastreix-sancy",
    "opens": "2026-12-23",
    "closes": "2027-03-21",
    "waiting": null,
    "source": "https://www.sancy.com/decouvrir/toutes-les-communes/chastreix/chastreix-sancy-station-de-ski-et-sports-hiver/"
-  },
-  {
-   "slug": "mont-lozere",
-   "opens": "2027-01-02",
-   "closes": "2027-03-14",
-   "waiting": null,
-   "source": "https://www.skiinfo.fr/massif-central/le-bleymard/bulletin-neige",
-   "note": "Planned dates from skiinfo.fr, which moves the opening day while snow is short. Its own site gives none."
-  },
-  {
-   "slug": "praboure",
-   "opens": null,
-   "closes": "2027-03-14",
-   "waiting": "2026-12-28",
-   "source": "https://praboure.fr/infos-pratique-ski-alpin/",
-   "note": "Closed again since Dec 27 for lack of snow, no day given. Closing day from skiinfo.fr."
-  },
-  {
-   "slug": "ghisoni-capanelle",
-   "opens": null,
-   "closes": "2027-03-21",
-   "waiting": "2026-12-28",
-   "source": "https://www.ghisoni.corsica/station-ghisoni-capanelle",
-   "note": "Closed on Dec 28, no day given. Closing day from skiinfo.fr."
   },
   {
    "slug": "alagna",
@@ -25471,36 +25367,12 @@
    "note": "Its own dates for 2026-27; opened in part on Dec 19."
   },
   {
-   "slug": "la-bresse-lispach",
-   "opens": "2026-12-19",
-   "closes": "2027-03-07",
-   "waiting": null,
-   "source": "https://www.skiinfo.fr/vosges/la-bresse-lispach/bulletin-neige",
-   "note": "From skiinfo.fr. Its own site only says it is open every day; partly open on Dec 28."
-  },
-  {
-   "slug": "la-bresse-brabant",
-   "opens": "2027-01-17",
-   "closes": "2027-03-07",
-   "waiting": null,
-   "source": "https://www.skiinfo.fr/vosges/la-bresse-brabant/bulletin-neige",
-   "note": "Planned dates from skiinfo.fr, if there is enough snow."
-  },
-  {
    "slug": "la-schlucht",
    "opens": null,
    "closes": "2027-03-09",
    "waiting": "2026-12-28",
    "source": "https://laschlucht.labellemontagne.com/fr/station/",
    "note": "Planned for Dec 19 to Mar 9, but the chairlift was closed on Dec 28 and no new day is given. skiinfo.fr says Mar 7 for closing."
-  },
-  {
-   "slug": "xonrupt-le-poli",
-   "opens": null,
-   "closes": "2027-02-28",
-   "waiting": "2026-12-28",
-   "source": "https://xonrupt.fr/decouvrir-xonrupt/activites/infos-neige-xonrupt/",
-   "note": "Closed, no day given. Closing day from skiinfo.fr."
   },
   {
    "slug": "bussang-larcenaire",
@@ -25511,14 +25383,6 @@
    "note": "Planned for Dec 19 to Mar 7; still marked closed on Dec 28, no new day given."
   },
   {
-   "slug": "le-champ-du-feu",
-   "opens": null,
-   "closes": "2027-03-14",
-   "waiting": "2026-12-28",
-   "source": "https://destination.montchampdufeu.com/fr/webcams-champ-du-feu.html",
-   "note": "Planned for Dec 18 or 19 (national lists); 0 of 9 lifts open on Dec 28 and no day given. Closing day from skiinfo.fr."
-  },
-  {
    "slug": "ballon-dalsace",
    "opens": null,
    "closes": "2027-03-07",
@@ -25527,44 +25391,12 @@
    "note": "Planned for Dec 19 to Mar 7; its site says the opening is put off until there is snow."
   },
   {
-   "slug": "le-markstein",
-   "opens": null,
-   "closes": "2027-03-07",
-   "waiting": "2026-12-28",
-   "source": "https://www.lemarkstein.net/fr/markstein/",
-   "note": "Waiting for enough snow, no day given. Closing day from skiinfo.fr."
-  },
-  {
-   "slug": "le-schnepfenried",
-   "opens": null,
-   "closes": "2027-03-07",
-   "waiting": null,
-   "source": "https://www.skiinfo.fr/vosges/le-schnepfenried/bulletin-neige",
-   "note": "Closing day from skiinfo.fr. Already open on Dec 28; its own site gives no dates, and a search result from guide-ski.fr says it opened on Dec 20."
-  },
-  {
-   "slug": "la-planche-des-belles-filles",
-   "opens": null,
-   "closes": "2027-02-28",
-   "waiting": "2026-12-28",
-   "source": "https://www.skiinfo.fr/vosges/rouge-gazon/bulletin-neige",
-   "note": "From skiinfo.fr, which had Dec 23 as the planned opening and still lists it as closed. Its own site gives no dates."
-  },
-  {
    "slug": "metabief",
    "opens": "2026-12-19",
    "closes": "2027-03-14",
    "waiting": null,
    "source": "https://www.station-metabief.com/fr/horaires",
    "note": "Its timetable runs from Dec 19 to Mar 14; skiinfo.fr says Mar 7 for closing. Opened in part on Dec 19."
-  },
-  {
-   "slug": "les-fourgs",
-   "opens": null,
-   "closes": "2027-03-21",
-   "waiting": "2026-12-28",
-   "source": "https://www.destination-haut-doubs.com/ouverture-des-pistes.html",
-   "note": "Opens as soon as there is enough snow, no day given. Closing day from skiinfo.fr."
   },
   {
    "slug": "entre-les-fourgs",
@@ -25583,28 +25415,12 @@
    "note": "Opens as soon as there is enough snow, no day given. Closing day from skiinfo.fr; its manager told Hebdo25 mid-March."
   },
   {
-   "slug": "la-combe-saint-pierre",
-   "opens": null,
-   "closes": "2027-03-07",
-   "waiting": "2026-12-28",
-   "source": "https://www.skiinfo.fr/jura/la-combe-saint-pierre/bulletin-neige",
-   "note": "From skiinfo.fr, which had Dec 5 as the planned opening and lists it as closed. Its own site gives no dates."
-  },
-  {
    "slug": "meix-musy",
    "opens": null,
    "closes": null,
    "waiting": "2026-12-28",
    "source": "https://www.espacenordiquejurassien.com/infos-live/bulletin-neige.html",
    "note": "Downhill skiing closed on Dec 28, waiting for snow. Staff are in place from Dec 1 to Mar 31."
-  },
-  {
-   "slug": "bellefontaine",
-   "opens": "2027-01-30",
-   "closes": "2027-03-21",
-   "waiting": null,
-   "source": "https://www.skiinfo.fr/jura/espace-alpin-bellefontaine/bulletin-neige",
-   "note": "Planned dates from skiinfo.fr; no date on any local page."
   },
   {
    "slug": "foncine-le-haut",
@@ -25621,14 +25437,6 @@
    "waiting": null,
    "source": "https://www.lesmoussieres.fr/actualites-ouverture-des-teleskis,1797950463.htm",
    "note": "No closing day found."
-  },
-  {
-   "slug": "plateau-de-retord",
-   "opens": null,
-   "closes": "2027-03-14",
-   "waiting": "2026-12-28",
-   "source": "https://www.plateauderetord.fr/",
-   "note": "Closed again since Dec 27 for lack of snow, no day given. Closing day from skiinfo.fr."
   },
   {
    "slug": "terre-ronde",
@@ -26685,14 +26493,6 @@
    "note": "Not from its own site. Opening day from 5min.at (Nov 27); closing day from grazjournal.at, which took it from the lift companies' sites on Dec 1. hdsports.org says Mar 14."
   },
   {
-   "slug": "steinberg-am-rofan",
-   "opens": "2026-12-19",
-   "closes": "2027-03-01",
-   "waiting": null,
-   "source": "https://www.achensee.com/en/live/snow-report/",
-   "note": "Season dates from the Achensee tourist office. It runs Friday to Sunday only, so its lifts were shut on Monday, Dec 28."
-  },
-  {
    "slug": "alpe-cermis",
    "opens": "2026-11-28",
    "closes": "2027-04-11",
@@ -27211,6 +27011,174 @@
    "waiting": "2026-12-28",
    "source": "https://snow.myswitzerland.com/snow_reports/degersheim-51/",
    "note": "The Swiss Tourism report gives Nov 20 to Mar 15, snow permitting, and shows none of its runs open."
+  },
+  {
+   "slug": "alti-aigoual",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.stationaltiaigoual.com/enneigement-et-ouverture-des-pistes-de-ski",
+   "note": "Its page shows the runs as closed and gives no day. skiinfo.fr has Jan 2 as the planned opening. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "ghisoni-capanelle",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.ghisoni.corsica/station-ghisoni-capanelle",
+   "note": "Closed on Dec 28, no day given. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "la-combe-saint-pierre",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skiinfo.fr/jura/la-combe-saint-pierre/bulletin-neige",
+   "note": "From skiinfo.fr, which had Dec 5 as the planned opening and lists it as closed. Its own site gives no dates. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "la-planche-des-belles-filles",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skiinfo.fr/vosges/rouge-gazon/bulletin-neige",
+   "note": "From skiinfo.fr, which had Dec 23 as the planned opening and still lists it as closed. Its own site gives no dates. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "laudibergue",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://stations-greolieres-audibergue.com/",
+   "note": "Not open yet, no day given on its site. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "le-markstein",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.lemarkstein.net/fr/markstein/",
+   "note": "Waiting for enough snow, no day given. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "les-estables",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.mezencloiremeygal.com/enneigements/domaine-alpin-des-estables/",
+   "note": "All lifts closed on Dec 28, no day given. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "les-fourgs",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.destination-haut-doubs.com/ouverture-des-pistes.html",
+   "note": "Opens as soon as there is enough snow, no day given. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "mont-serein",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://capventouxexperiences.com/",
+   "note": "Its site: closed, no day given. skiinfo.fr has Jan 2 as the planned opening. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "plateau-de-retord",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.plateauderetord.fr/",
+   "note": "Closed again since Dec 27 for lack of snow, no day given. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "praboure",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://praboure.fr/infos-pratique-ski-alpin/",
+   "note": "Closed again since Dec 27 for lack of snow, no day given. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "xonrupt-le-poli",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://xonrupt.fr/decouvrir-xonrupt/activites/infos-neige-xonrupt/",
+   "note": "Closed, no day given. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "torgon",
+   "opens": "2026-12-19",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.torgon.ch/ouverture-pistes-meteo.html",
+   "note": "The opening day is on its own site. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "turini-camp-dargent",
+   "opens": "2026-12-19",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.skiinfo.fr/alpes-du-sud/turini-camp-dargent/bulletin-neige",
+   "note": "Planned dates, if there is enough snow. The Nice tourist office gives the same opening day; the Côte d'Azur tourism site says Dec 23 to Mar 31. Whether it opened isn't confirmed. No closing day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "bellefontaine",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skiinfo.fr/jura/espace-alpin-bellefontaine/bulletin-neige",
+   "note": "Skiinfo lists it as closed on Dec 28; its planned dates (2027-01-30, 2027-03-21) are never used alone."
+  },
+  {
+   "slug": "la-bresse-brabant",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skiinfo.fr/vosges/la-bresse-brabant/bulletin-neige",
+   "note": "Skiinfo lists it as closed on Dec 28; its planned dates (2027-01-17, 2027-03-07) are never used alone."
+  },
+  {
+   "slug": "mont-lozere",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skiinfo.fr/massif-central/le-bleymard/bulletin-neige",
+   "note": "Skiinfo lists it as closed on Dec 28; its planned dates (2027-01-02, 2027-03-14) are never used alone."
+  },
+  {
+   "slug": "nax-mont-noble",
+   "opens": null,
+   "closes": "2027-03-31",
+   "waiting": null,
+   "source": "https://naxmontnoble.ch/activites/en-detail/vos-evenements-a-nax-tele-mont-noble",
+   "note": "Its own page gives Mar 31 as the end of the season. No opening day but Skiinfo's, which is never used alone."
+  },
+  {
+   "slug": "steinberg-am-rofan",
+   "opens": "2026-12-19",
+   "closes": "2027-02-28",
+   "waiting": null,
+   "source": "https://www.achensee.com/en/live/snow-report/",
+   "note": "Season dates from the Achensee tourist office. It runs Friday to Sunday only, so its lifts were shut on Monday, Dec 28. The office lists Mar 1, a Monday; its last ski day is the Sunday before."
+  },
+  {
+   "slug": "gspon",
+   "opens": null,
+   "closes": "2027-03-06",
+   "waiting": "2026-12-28",
+   "source": "https://www.magicpass.ch/en/stations/opening",
+   "note": "Its season was to start Dec 19; the Magic Pass list shows it closed on Dec 28, no day given."
+  },
+  {
+   "slug": "domobianca",
+   "opens": "2026-12-23",
+   "closes": null,
+   "waiting": null,
+   "source": "https://www.magicpass.ch/en/stations/opening",
+   "note": "Daily from Dec 23, closed Dec 25, on the Magic Pass list."
   }
  ],
  "unknown": [
@@ -28579,6 +28547,14 @@
    "reason": "Night skiing: none found here; fassa.com names only the Aloch run in Pozza."
   },
   {
+   "slug": "valberg",
+   "why": "only a daytime timetable, which proves nothing"
+  },
+  {
+   "slug": "greolieres-les-neiges",
+   "why": "only a daytime timetable, which proves nothing"
+  },
+  {
    "slug": "sainte-anne",
    "reason": "Lift hours: neither its pages nor its lift list give times."
   },
@@ -28911,6 +28887,18 @@
    "reason": "Closing day: not found. Night skiing: nothing found for this winter, but no page says there is none."
   },
   {
+   "slug": "la-bresse-lispach",
+   "why": "only a daytime timetable, which proves nothing"
+  },
+  {
+   "slug": "le-champ-du-feu",
+   "why": "only a daytime timetable, which proves nothing"
+  },
+  {
+   "slug": "le-schnepfenried",
+   "why": "only a daytime timetable, which proves nothing"
+  },
+  {
    "slug": "les-rousses",
    "reason": "Night skiing: no page seen says whether there is any."
   },
@@ -29180,10 +29168,6 @@
   },
   {
    "slug": "crissolo",
-   "why": "only a daytime timetable, which proves nothing"
-  },
-  {
-   "slug": "domobianca",
    "why": "only a daytime timetable, which proves nothing"
   },
   {
