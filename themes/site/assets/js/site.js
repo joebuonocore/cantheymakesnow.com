@@ -4061,8 +4061,17 @@
                     }
                 } else if (data && data.rows.length && !rows.length) {
                     // Resorts found, but none in the country the switch shows.
-                    var where = { us: 'the US', ca: 'Canada', eu: 'Europe', at: 'Austria', ch: 'Switzerland', fr: 'France', it: 'Italy', jp: 'Japan', anz: 'Australia or New Zealand' }[country()] || 'North America';
-                    empty.textContent = 'No resort on your ' + word + ' in ' + where + (near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '') + ' is open right now.'; // or there's none there
+                    var names = { us: 'the US', ca: 'Canada', eu: 'Europe', at: 'Austria', ch: 'Switzerland', fr: 'France', it: 'Italy', jp: 'Japan', anz: 'Australia and New Zealand' };
+                    empty.textContent = 'The open resorts on your ' + word + (near && hasLimit() ? ' within ' + limitText() + ' of ' + near.label : '') + ' are all outside ' + (names[country()] || 'North America') + '. ';
+                    // One tap to where the best of them is.
+                    var there = data.rows[0].country;
+                    there = there === 'au' || there === 'nz' ? 'anz' : there;
+                    if (names[there]) {
+                        var go = el('button', 'pass-best__link', 'Show ' + names[there]);
+                        go.type = 'button';
+                        go.addEventListener('click', function () { setCountry(there); });
+                        empty.appendChild(go);
+                    }
                 }
                 if (!data) {
                     empty.textContent = "We couldn't load your " + word + " just now. Try again in a minute.";

@@ -908,6 +908,10 @@ class SnowReport
 
         $stats = $this->weather->snowmakingStats($zones);
         $window = $zones[$answer['zone']]['windows']['text'] ?? null;
+        // The hours above are the base's or the summit's; the window is one of the two's.
+        if ($window && count($zones) > 1) {
+            $window = "At the {$answer['zone']}: " . lcfirst($window);
+        }
         $next = [
             'q' => "When can {$name} make snow next?",
             'a' => ($stats['hours']

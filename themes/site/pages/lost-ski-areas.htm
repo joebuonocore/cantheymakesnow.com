@@ -88,7 +88,7 @@ function notFound()
                     <h1 class="page-title">{{ area.displayName }}</h1>
                     <span class="lost-tag">Closed</span>
                 </div>
-                <p class="prose">A lost ski area {% if area.locality %}near {{ area.locality }}, {% else %}in {% endif %}{{ area.stateName }}{% if area.name != area.displayName and area.name != area.displayName|replace({' Ski Area': ''}) %}, listed as {{ area.name }}{% endif %}.{% if f.verticalFt %} Its mapped lifts and runs span {{ f.verticalFt|height|raw }} of vertical, from {{ f.bottom|height|raw }} to {{ f.top|height|raw }}.{% endif %}</p>
+                <p class="prose">A lost ski area {% if area.locality %}near {{ area.locality }}, {% else %}in {% endif %}{{ area.stateName }}{% if area.name != area.displayName and area.name != area.displayName|replace({' Ski Area': ''}) %}, listed as {{ area.name }}{% endif %}.{% if f.verticalFt %} Its mapped {{ area.lifts and area.runs ? 'lifts and runs' : (area.lifts ? 'lifts' : 'runs') }} span {{ f.verticalFt|height|raw }} of vertical, from {{ f.bottom|height|raw }} to {{ f.top|height|raw }}.{% endif %}</p>
             </header>
             {# Main column: the history and what's left; sidebar: open resorts and other lost areas nearby. #}
             <div class="resort-layout lost-layout">
