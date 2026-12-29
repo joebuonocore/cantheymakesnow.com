@@ -53,7 +53,7 @@ with ThreadPoolExecutor(40) as ex:
         for u,w in (cites.get(h) or {f'https://{h}/':set()}).items():
             q=urlparse(u); path=(q.path or '/')+('?'+q.query if q.query else ''); why=None
             mine=[r for a,r in G if any(n in a for n in NAMES)]; star=[x for a,r in G if '*' in a for x in r]
-            if any(blocked(r,path) for r in mine): why='names Claude'
+            if any(blocked(r,path) for r in mine): why='BARS CLAUDE (never read or cite):'
             elif not mine and blocked(star,path): why='all robots'
             if why: out.setdefault(h,{'why':why,'urls':{}})['urls'][u]=sorted(map(list,w))
 print(len(hosts),'hosts',dict(state)); c=collections.Counter()
