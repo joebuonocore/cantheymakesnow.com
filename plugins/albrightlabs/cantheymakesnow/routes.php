@@ -70,7 +70,11 @@ Route::post('alerts/confirm/{subscription}', function ($id) {
         return redirect('alerts?expired=1');
     }
     if (request()->query('add') === 'weekend') {
-        $subscription->weekend = true; // (signed: only the link we sent can ask)
+        // (Signed: only the link we sent can ask.) After stopping everything, it brings back this email and nothing else.
+        if ($subscription->subscriber->unsubscribed_at) {
+            $subscription->forceFill(['powder' => false, 'snowmaking' => false, 'lifts' => false, 'good_days' => null]);
+        }
+        $subscription->weekend = true;
     }
     $subscription->confirm();
 

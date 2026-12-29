@@ -767,10 +767,12 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .trip-results__signup { padding: 0.9rem 0; border-bottom: 1px solid var(--chart-grid); }
 .trip-results__signup .weekend-signup { background: none; border: 1px solid var(--chart-grid); }
 .trip-results__signup a::after { content: none; }
-@media (min-width: 1200px) {
-    .weekend-signup--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
+@media (min-width: 768px) {
     .weekend-signup--wide .weekend-signup__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
     .weekend-signup--wide .weekend-signup__form > p { grid-column: 1 / -1; }
+}
+@media (min-width: 1340px) {
+    .weekend-signup--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
 }
 .alerts-more > summary { padding: 0.5rem 0; cursor: pointer; }
 .alerts-more > .alerts-form { margin-top: 0.4rem; }

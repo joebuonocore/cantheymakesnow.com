@@ -72,7 +72,7 @@ class WeekendPicks
         uasort($days, fn ($a, $b) => DayVerdict::SCORES[$b['rating']] <=> DayVerdict::SCORES[$a['rating']]);
         $day = array_key_first($days);
         return ['when' => $local->isSunday() ? 'Next weekend' : 'This weekend', 'name' => $top['name'] . ', ' . Resort::stateLabel($top['state']), 'slug' => $top['slug'],
-            'says' => ['powder' => "{$day} looks like a powder day.", 'good' => "{$day} looks good.", 'fair' => "{$day} looks fair, the best around."][$days[$day]['rating']]];
+            'says' => ['powder' => "{$day} looks like a powder day.", 'good' => "{$day} looks good.", 'fair' => "{$day} looks fair."][$days[$day]['rating']]];
     }
 
     /** A link for an email, tagged so GA4 counts the visit as from that email. */

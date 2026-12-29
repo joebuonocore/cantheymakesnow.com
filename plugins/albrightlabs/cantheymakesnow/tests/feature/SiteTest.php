@@ -618,7 +618,7 @@ class SiteTest extends PluginTestCase
             $this->weekAhead([['sunday-hill', 'VT', 43.1, -71.6, 'America/New_York', null, 'fair']]);
             \Cache::forget('weekend-sample');
             \Cache::forget('weekend-teasers');
-            $this->get('/season')->assertSee('Next weekend near Boston')->assertSee('Saturday looks fair, the best around.');
+            $this->get('/season')->assertSee('Next weekend near Boston')->assertSee('Saturday looks fair.');
             $this->get('/alerts')->assertSee('weekend of Jan 23 and 24')->assertDontSee('n/a');
             // Nothing to pick from: no line, no sample and no link to one.
             Resort::query()->update(['last_checked_at' => null]);
@@ -638,12 +638,16 @@ class SiteTest extends PluginTestCase
     {
         Resort::query()->update(['is_enabled' => false]);
         $this->weekAhead([['near-hill', 'VT', 43.0, -71.5, 'America/New_York', 1.0, 'good'], ['far-hill', 'NW', -36.5, 148.3, 'Australia/Sydney', 0.0, 'good']]);
-        \Illuminate\Support\Facades\Mail::fake();
         $email = 'weekend-' . strtolower(\Str::random(5)) . '@example.com';
         $sent = [];
-        \Event::listen('mailer.beforeSend', function ($view, $data) use (&$sent) { $sent[] = [basename(str_replace('.', '/', is_array($view) ? reset($view) : $view)), $data]; });
+        // (The tests' mailer keeps mail in memory.)
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Mail\Events\MessageSending::class, function ($e) use (&$sent) { $sent[] = $e->message->getTextBody(); });
+        $mail = function () use (&$sent) { [$last, $sent] = [implode("\n---\n", $sent), []]; return $last; };
         $post = function (array $data) use ($email) {
-            \Illuminate\Support\Facades\RateLimiter::clear('ctms:subscribe:127.0.0.1');
+            foreach (['', ':hour', ':day'] as $part) {
+                \Illuminate\Support\Facades\RateLimiter::clear("ctms:subscribe{$part}:127.0.0.1");
+            }
+            \Illuminate\Support\Facades\RateLimiter::clear('ctms:mailto:' . sha1($data['email'] ?? $email));
             return $this->post('/season', $data + ['email' => $email, 'place' => '', 'lat' => '', 'lon' => '', 'radius' => 'auto', 'powder_threshold_in' => 6, 'powder' => 0, 'weekend' => 1, 'good_days' => '', 'passes' => '', 'website' => '', 'units' => 'f'],
                 ['X-AJAX-HANDLER' => 'Alerts::onSubscribeArea', 'X-Requested-With' => 'XMLHttpRequest'])->assertStatus(200)->json();
         };
@@ -654,29 +658,62 @@ class SiteTest extends PluginTestCase
         // Nowhere near a resort: told so, and nothing kept. A little further than usual (Sydney): 300 miles.
         $this->assertSame([false, true], [($r = $post(['lat' => '25.76', 'lon' => '-80.19']))['ok'], str_contains($r['message'], 'No ski resort we track is within 300 miles')]);
         $this->assertNull($sub());
+        $this->assertSame('', $mail());
         $this->assertTrue($post(['lat' => '-33.87', 'lon' => '151.21'])['ok']);
         $this->assertSame([true, false, 300, false], $has($sub()));
+        $mail();
 
         // The usual: this email only, 200 miles, not on until it's confirmed.
         $this->assertStringContainsString("Check {$email}", $post($boston)['message']);
         $this->assertSame([true, false, 200, false], $has($sub()));
+        $first = $mail();
+        $this->assertStringContainsString('a Thursday email on where to ski this weekend', $first);
+        $this->assertStringNotContainsString('powder', $first);
         // Then the page's other form, for powder: it adds to that, and a new email says so.
         $post($boston + ['weekend' => 0, 'powder' => 1, 'radius' => 200]);
         $this->assertSame([true, true, 200, false], $has($sub()));
-        $this->assertStringContainsString('powder', $sub()->describe());
-        $this->assertStringContainsString('Thursday email', $sub()->describe());
+        $second = $mail();
+        $this->assertStringContainsString('powder', $second);
+        $this->assertStringContainsString('Thursday email', $second);
+        // Asked for both and thought again within the hour: the full form is the whole choice.
+        $post($boston + ['weekend' => 0, 'powder' => 1, 'radius' => 200]);
+        $this->assertSame([false, true, 200, false], $has($sub()));
+        // The card adds its email to that. And a request from days ago, renewed by the card, is a new one for the other form too.
+        $post($boston);
+        $this->assertSame([true, true, 200, false], $has($sub()));
+        $this->travel(3)->days();
+        $post($boston);
+        $this->assertSame([true, false, 200, false], $has($sub()), 'Days later the card asks for its own email only');
+        $post($boston + ['weekend' => 0, 'powder' => 1, 'radius' => 200]);
+        $this->assertSame([true, true, 200, false], $has($sub()));
+        $this->travelBack();
+        $mail();
 
         // Someone who gets powder alerts there already: a link that adds the weekend email, and only that link does.
         $sub()->confirm();
         Subscription::whereKey($sub()->id)->update(['weekend' => false]);
         $this->assertTrue($post($boston)['ok']);
         $this->assertFalse((bool) $sub()->weekend, 'Not before the link is used');
+        $this->assertMatchesRegularExpression('#a Thursday email on where to ski this weekend.*add=weekend#s', $mail());
         $path = fn (?string $add) => str_replace(url('/'), '', $sub()->confirmUrl($add));
         $this->get($path('weekend'))->assertStatus(200)->assertSee('also get a Thursday email on where to ski this weekend')->assertSee('stay on');
         $this->post($path(null) . '&add=weekend');
         $this->assertFalse((bool) $sub()->weekend, 'An unsigned "add" is refused');
         $this->post($path('weekend'))->assertRedirect();
         $this->assertSame([true, true, 200, true], $has($sub()));
+        // The same link after stopping every email: it brings back that one email, and says no more than that.
+        Subscription::whereKey($sub()->id)->update(['weekend' => false]);
+        $sub()->subscriber->forceFill(['unsubscribed_at' => now()])->save();
+        $this->get($path('weekend'))->assertSee('get a Thursday email on where to ski this weekend')->assertDontSee('stay on.')->assertSee('will stay off');
+        $this->post($path('weekend'))->assertRedirect();
+        $this->assertSame([true, false, 200, true], $has($sub()));
+        $this->assertNull($sub()->subscriber->unsubscribed_at);
+
+        // A point that came with a resort's name is called by it, never by words that don't lead there.
+        $post(['email' => $other = 'named-' . $email, 'place' => 'Near-hill', 'lat' => '43.00', 'lon' => '-71.50']);
+        $this->assertStringContainsString('of Near-hill, VT', $mail());
+        $post(['email' => 'x' . $other, 'place' => 'Far-hill', 'lat' => '43.00', 'lon' => '-71.50']);
+        $this->assertStringNotContainsString('Far-hill', $mail());
 
         // A visitor's own starting point: the nearest good weekend, or nothing at all; never kept in an address.
         $this->postJson('/weekend/pick.json', ['lat' => 43.21, 'lon' => -71.49])->assertStatus(200)->assertJsonPath('pick.name', 'Near-hill, VT');

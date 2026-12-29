@@ -314,16 +314,16 @@ class Alerts extends ComponentBase
         if (!$subscription && $subscriber->subscriptions()->whereNull('confirmed_at')->count() >= self::MAX_PENDING) {
             return $this->reply(true, "Almost done. {$inbox}");
         }
-        // Asked for a moment ago and not confirmed yet (the page has two forms): this adds to it.
         $passes = Passes::parseProducts(self::text('passes'));
-        if ($subscription && !$subscription->confirmed_at && $subscription->created_at?->gte(now()->subHour())) {
-            if ($subscription->powder && !$powder) {
-                [$powder, $data['powder_threshold_in']] = [true, $subscription->powder_threshold_in];
-            }
-            $weekend = $weekend || $subscription->weekend;
-            $goodDays = $goodDays ?: $subscription->good_days;
+        // Asked for within the hour and not confirmed yet: the page has two forms, and the second adds to the first.
+        // The card asks for one email only, so the rest stays. The full form is the whole choice, except that a
+        // weekend email asked for alone (the card's) isn't undone by it.
+        if ($subscription && !$subscription->confirmed_at && $subscription->updated_at?->gte(now()->subHour())) {
             if ($auto) {
-                [$data['area_radius_mi'], $passes] = [$subscription->area_radius_mi, $subscription->passIds()];
+                [$powder, $goodDays, $passes] = [(bool) $subscription->powder, $subscription->good_days, $subscription->passIds()];
+                [$data['area_radius_mi'], $data['powder_threshold_in']] = [$subscription->area_radius_mi, $subscription->powder_threshold_in];
+            } elseif ($subscription->weekend && !$subscription->powder && !$subscription->good_days) {
+                $weekend = true;
             }
         }
         $subscription = $subscription ?: new Subscription();

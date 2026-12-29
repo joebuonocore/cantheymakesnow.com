@@ -2401,6 +2401,19 @@
         initWeekendPicks();
         // Area alerts start from the visitor's saved starting point, if they've set one.
         document.querySelectorAll('.alerts-area-form').forEach(function (form) { prefillNear(form, 'place'); });
+        // Changed or forgotten on this page since: a form still showing the old one follows. A town typed in stays.
+        document.addEventListener('ctms:near', function () {
+            document.querySelectorAll('.alerts-area-form').forEach(function (form) {
+                var el = form.elements;
+                if (el.place.value && !(form.hasAttribute('data-filled') && el.place.value === form.getAttribute('data-point'))) {
+                    return;
+                }
+                el.place.value = el.lat.value = el.lon.value = '';
+                form.removeAttribute('data-point');
+                form.removeAttribute('data-filled');
+                prefillNear(form, 'place');
+            });
+        });
         // Area alerts: the location button fills in the visitor's location, rounded to about a
         // kilometre before it leaves the browser; typing a place clears it.
         document.addEventListener('click', function (event) {
@@ -2414,6 +2427,7 @@
                 form.elements.lon.value = position.coords.longitude.toFixed(2);
                 form.elements.place.value = 'My location';
                 form.setAttribute('data-point', 'My location');
+                form.removeAttribute('data-filled');
             }, function () {
                 form.elements.place.focus();
             }, { maximumAge: 600000, timeout: 10000 });
@@ -2579,35 +2593,50 @@
             // (As the page came: a saved starting point is filled in after this.)
             card.weekendPlace = form.elements.lat.value ? { label: form.elements.place.value, lat: parseFloat(form.elements.lat.value), lon: parseFloat(form.elements.lon.value) } : null;
         });
+        // The big town's line again, for a visitor without a place or one we got no answer for.
+        function clear(card) {
+            card.querySelector('[data-pick="near"]').textContent = '';
+            card.classList.remove('is-finding', 'has-near');
+        }
         function fill(card, near) {
+            var ask = card.weekendAsk = (card.weekendAsk || 0) + 1; // only the newest question's answer counts
             card.classList.add('is-finding');
+            var late = setTimeout(function () { answer(null); }, 5000);
+            function answer(data) {
+                clearTimeout(late);
+                if (ask !== card.weekendAsk) {
+                    return;
+                }
+                card.weekendAsk++;
+                clear(card);
+                if (!data) {
+                    return;
+                }
+                card.classList.add('has-near');
+                if (!data.pick) {
+                    return;
+                }
+                var line = card.querySelector('[data-pick="near"]');
+                var link = document.createElement('a');
+                link.href = data.pick.url;
+                link.textContent = data.pick.name;
+                line.appendChild(document.createTextNode(data.pick.when + ' near ' + (/^(my location|your )/i.test(near.label) ? 'you' : near.label) + ': '));
+                line.appendChild(link);
+                line.appendChild(document.createTextNode('. ' + data.pick.says));
+            }
             fetch('/weekend/pick.json', { method: 'POST', body: new URLSearchParams({ lat: near.lat.toFixed(1), lon: near.lon.toFixed(1) }) })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .catch(function () { return null; })
-                .then(function (data) {
-                    card.classList.remove('is-finding');
-                    if (!data) {
-                        return; // the big town's stays
-                    }
-                    var line = card.querySelector('[data-pick="near"]');
-                    line.textContent = '';
-                    card.classList.add('has-near');
-                    if (!data.pick) {
-                        return;
-                    }
-                    var link = document.createElement('a');
-                    link.href = data.pick.url;
-                    link.textContent = data.pick.name;
-                    line.appendChild(document.createTextNode(data.pick.when + ' near ' + (/^(my location|your )/i.test(near.label) ? 'you' : near.label) + ': '));
-                    line.appendChild(link);
-                    line.appendChild(document.createTextNode('. ' + data.pick.says));
-                });
+                .then(answer);
         }
         function update() {
             cards.forEach(function (card) {
                 var near = card.weekendPlace || myNear();
                 if (near) {
                     fill(card, near);
+                } else {
+                    card.weekendAsk = (card.weekendAsk || 0) + 1;
+                    clear(card);
                 }
             });
         }
@@ -3338,6 +3367,7 @@
             el.lon.value = near.lon.toFixed(2);
         }
         form.setAttribute('data-point', near.label); // the name the point goes with
+        form.setAttribute('data-filled', '');
         var select = el.radius && el.radius.options ? el.radius : null; // (the weekend email's card has no distance to pick)
         var radius = myRadius();
         if (select && myUnit() === 'h' && myHours() && select.querySelector('option[value="h' + myHours() + '"]')) {

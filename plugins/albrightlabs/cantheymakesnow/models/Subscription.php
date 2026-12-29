@@ -160,7 +160,8 @@ class Subscription extends Model
         Db::transaction(function () {
             $subscriber = $this->subscriber;
             if ($subscriber->unsubscribed_at) {
-                $subscriber->subscriptions()->where('id', '!=', $this->id)->update(['confirmed_at' => null]);
+                // (Their own dates stay: a recent one means "asked for just now" to Alerts::onSubscribeArea.)
+                $subscriber->subscriptions()->where('id', '!=', $this->id)->toBase()->update(['confirmed_at' => null]);
             }
             $this->confirmed_at = $this->confirmed_at ?: now();
             $this->save();
