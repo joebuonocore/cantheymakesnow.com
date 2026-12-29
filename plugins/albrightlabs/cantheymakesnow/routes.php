@@ -132,7 +132,7 @@ Route::match(['get', 'post'], 'passes/best.json', function () {
     sort($key);
     // Every resort on them, ranked, cached once per set of passes; ?lat=&lon=&radius= (a visitor's
     // starting point, rounded, and a distance from TripPlanner::RADII or 0 for any) is applied after.
-    $data = $ids ? Cache::remember('pass-best:v2:' . implode(',', $key), 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($ids, PHP_INT_MAX)) : null;
+    $data = $ids ? Cache::remember('pass-best:v3:' . implode(',', $key), 600, fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\PassPages::best($ids, PHP_INT_MAX)) : null;
     if (!$data) {
         return response()->json(['error' => 'not_found'], 404);
     }

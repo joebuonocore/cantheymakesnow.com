@@ -53,9 +53,25 @@ class LiftCensusTest extends TestCase
         $this->assertSame(1, $this->counted(['chair_lift', 'Hopper', [0, 0, 1800], [0, -546, 1816]], ['chair_lift', 'Hopper', [0, 0, 1800], [0, 244, 1841]]));
         $this->assertSame(1, $this->counted(['gondola', 'Firstbahn', [0, 0, 1400], [0, -886, 1185]], ['gondola', 'Firstbahn', [0, 0, 1400], [1400, -700, 1790]]));
         $this->assertSame(1, $this->counted(['gondola', 'Männlichenbahn', [0, 0, 950], [0, 2973, 1550]], ['gondola', 'Männlichenbahn', [0, 2999, 1551], [0, 6000, 2230]]));
+        // Skyway Monte Bianco's mid-station is wider still. St. Moritz's Margun T-bar goes over a crest. Flégère's Floria is drawn twice.
+        $this->assertSame(1, $this->counted(['cable_car', 'Skyway', [0, 0, 1300], [0, 1533, 2170]], ['cable_car', 'Skyway', [0, 1564, 2173], [0, 3866, 3466]]));
+        $this->assertSame(1, $this->counted(['platter', 'Margun', [0, 0, 2600], [0, 589, 2717]], ['platter', 'Margun', [0, 589, 2717], [0, 726, 2687]]));
+        $this->assertSame(1, $this->counted(['platter', 'Floria', [0, 0, 2100], [0, 382, 2224]], ['platter', 'Floria', [0, 382, 2224], [0, 0, 2100]]));
+        // Alpe d'Huez: a 33 m station track with a name isn't a gondola; a short tram is one.
+        $this->assertSame(1, $this->counted(['gondola', 'Pic Blanc', [0, 0, 2700], [0, 33, 2700]], ['cable_car', 'Petit Moriond', [500, 0, 1600], [500, 145, 1650]]));
         // Les Saisies' Chardons: a carpet in three touching pieces. Fieberbrunn: a drag lift's, unnamed.
         $this->assertSame(1, $this->counted(['magic_carpet', 'Chardons', [0, 0, 1600], [0, 113, 1616]], ['magic_carpet', 'Chardons', [0, 113, 1616], [0, 137, 1620]], ['magic_carpet', 'Chardons', [0, 137, 1620], [0, 192, 1625]]));
         $this->assertSame(1, $this->counted(['drag_lift', null, [0, 0, 1600], [0, 65, 1614]], ['drag_lift', null, [0, 65, 1614], [0, 126, 1621]]));
+    }
+
+    public function testGermanStagesAreOneLift()
+    {
+        $names = fn (string ...$names) => LiftCensus::count(array_map(fn ($n, $k) => $this->lift('gondola', $n, 11.0 + $k / 10, 46.5, 1500), $names, array_keys($names)))['byType'][0]['names'];
+        $this->assertSame(['Millennium-Express'], $names('Millennium-Express Sektion II', 'Millennium-Express Sektion I', 'Millennium-Express Sektion III'));
+        $this->assertSame(['Wiedersbergerhornbahn'], $names('Wiedersbergerhornbahn (Sektion II)', 'Wiedersbergerhornbahn (Sektion I)'));
+        $this->assertSame(['Weisshornbahn'], $names('Weisshornbahn 1. Sektion', 'Weisshornbahn 2. Sektion'));
+        $this->assertSame(['SeeJet'], $names('SeeJet Sektion 1 (Unterterzen - Oberterzen)', 'SeeJet Sektion 2 (Oberterzen - Tannenboden)'));
+        $this->assertSame(['Dantercëpies I', 'Dantercëpies II'], $names('Dantercëpies I', 'Dantercëpies II'));
     }
 
     public function testLiftsBesideEachOtherOrInARowStaySeparate()
@@ -66,6 +82,9 @@ class LiftCensusTest extends TestCase
         // Two carpets in a row with a gap, and two unnamed chairs in a row (Iwakisan Hyakuzawa).
         $this->assertSame(2, $this->counted(['magic_carpet', 'Kinderland', [0, 0, 1400], [0, 60, 1405]], ['magic_carpet', 'Kinderland', [0, 76, 1406], [0, 140, 1412]]));
         $this->assertSame(2, $this->counted(['chair_lift', null, [0, 0, 300], [0, 725, 516]], ['chair_lift', null, [0, 741, 517], [0, 1800, 720]]));
+        // Twin chairlifts (Ryuoo). Two T-bars that meet at a top with a gap between.
+        $this->assertSame(2, $this->counted(['chair_lift', 'V4', [0, 0, 1000], [0, 395, 1072]], ['chair_lift', 'V4', [8, 0, 1000], [8, 395, 1072]]));
+        $this->assertSame(2, $this->counted(['t-bar', 'Gipfel', [0, 0, 1200], [0, 500, 1300]], ['t-bar', 'Gipfel', [0, 1015, 1200], [0, 515, 1300]]));
         // Twin T-bars, and two platters that climb either side of a valley from one point (Mt Lyford).
         $this->assertSame(2, $this->counted(['t-bar', 'Dorflift', [0, 0, 1200], [0, 550, 1350]], ['t-bar', 'Dorflift', [5, 0, 1200], [5, 550, 1350]]));
         $this->assertSame(2, $this->counted(['drag_lift', 'Valley Platters', [0, 0, 1200], [0, 236, 1283]], ['drag_lift', 'Valley Platters', [0, 0, 1200], [0, -200, 1241]]));

@@ -109,6 +109,9 @@ class SouthernHemisphereTest extends TestCase
         $this->assertSame([[], 1, true, 1], [$near['rows'], $near['closedCount'], $near['closedSouth'], $near['withinCount']]);
         $far = PassPages::within($best, 44.4, -72.7, 100, 20, 168);
         $this->assertSame([1, 0, false], [count($far['rows']), $far['closedCount'], $far['closedSouth']]);
+        // Resorts whose forecast isn't in: their countries, and only within the distance.
+        $waiting = $best + ['notIn' => ['gully' => 'au', 'peak' => 'us']];
+        $this->assertSame([['au', 'us'], ['au'], []], [PassPages::within($waiting)['notIn'], PassPages::within($waiting, -36.4, 148.6, 300)['notIn'], PassPages::within($best)['notIn']]);
         // On the backup forecast only the days before its opening are kept: it isn't closed all week.
         $best['rows'][0]['days'] = $days('closed', 3);
         $near = PassPages::within($best, -36.4, 148.6, 300, 20, 168);

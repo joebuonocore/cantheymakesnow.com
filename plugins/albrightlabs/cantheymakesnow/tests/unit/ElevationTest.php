@@ -89,7 +89,10 @@ class ElevationTest extends TestCase
         $this->assertSame(['summit', 'Next snowmaking window at the summit: tonight 9 PM – 3 PM.'], $say(['base' => $zone(-1.0, null, $none), 'summit' => $zone(0.5, 900, 'Next snowmaking window: tonight 9 PM – 3 PM.')]));
         // Seven Springs: the summit is colder, the base's window is first.
         $this->assertSame('base', $say(['base' => $zone(2.0, 800, 'Next snowmaking window: 8 AM – noon.'), 'summit' => $zone(1.0, 900, 'Next snowmaking window: 1 AM – 1 PM.')])[0]);
-        // Both now: the colder one, named only when they differ.
+        // Both on now, worked out a moment apart (the summit's forecast is fetched after the base's): still the colder one.
+        $on = fn (string $now, string $end) => $this->service->describeWindows([['start' => \Carbon\Carbon::parse('2026-12-29T10:00:00Z'), 'end' => \Carbon\Carbon::parse($end)]], \Carbon\Carbon::parse($now), 'UTC');
+        $this->assertSame('summit', $say(['base' => ['now' => ['wetBulbC' => -3.0], 'windows' => $on('2026-12-29T12:00:00Z', '2026-12-29T15:00:00Z')], 'summit' => ['now' => ['wetBulbC' => -5.0], 'windows' => $on('2026-12-29T12:00:02Z', '2026-12-29T20:00:00Z')]])[0]);
+        // Both now: named only when they differ.
         $this->assertSame(['summit', 'Snowmaking conditions now at the summit, until 3 PM.'], $say(['base' => $zone(-3.0, 100, 'Snowmaking conditions now, until 11 AM.'), 'summit' => $zone(-5.0, 100, 'Snowmaking conditions now, until 3 PM.')]));
         $this->assertSame(['summit', $none], $say(['base' => $zone(5.0, null, $none), 'summit' => $zone(4.0, null, $none)]));
     }

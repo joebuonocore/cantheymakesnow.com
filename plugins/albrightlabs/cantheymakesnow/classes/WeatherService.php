@@ -432,7 +432,7 @@ class WeatherService
 
     /**
      * Describe the next snowmaking window in plain words, in the location's
-     * time zone. Returns ['state' => 'now'|'upcoming'|'none', 'text' => string, 'start' => its first hour from now (timestamp) or null].
+     * time zone. Returns ['state' => 'now'|'upcoming'|'none', 'text' => string, 'start' => when it begins (timestamp; 0 for one that's on now, null for none)].
      * $seriesEnd is when the forecast stops, so an open-ended window can say so.
      */
     public function describeWindows(array $windows, Carbon $now, string $timeZone, ?Carbon $seriesEnd = null): array
@@ -458,7 +458,7 @@ class WeatherService
             $text = $openEnded
                 ? 'Snowmaking conditions now, lasting through the 48-hour forecast.'
                 : 'Snowmaking conditions now, until ' . $this->relativeTime($end, $localNow) . '.';
-            return ['state' => 'now', 'text' => $text, 'start' => $now->timestamp];
+            return ['state' => 'now', 'text' => $text, 'start' => 0];
         }
 
         // The end as a clock time when that's clear from the start; else named from today, like the start.

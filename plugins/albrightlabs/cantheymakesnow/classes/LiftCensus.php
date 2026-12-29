@@ -12,7 +12,8 @@ use Illuminate\Support\Facades\DB;
  *   "Upper" when the two lines meet);
  * - a lift the map draws in pieces, laid end to end, is one lift (the Raschötz
  *   funicular in Val Gardena is 26 pieces); two side by side, or in a row with a gap, stay two;
- * - an unnamed aerial "lift" shorter than 150 m is a mapping leftover (a station track);
+ * - an unnamed aerial "lift" shorter than 150 m is a mapping leftover (a station track), and so is a
+ *   gondola or tram shorter than 50 m, whatever its name;
  * - chairlifts get their seats (aerialway:occupancy) and, where OpenStreetMap or the
  *   resort's Wikipedia lift table says so, high-speed (detachable) or fixed-grip. Nothing is
  *   guessed from names: "Express" usually means detachable, but not always.
@@ -24,6 +25,8 @@ class LiftCensus
     /** Pieces of one lift share a point; across a mid-station they can be a little apart. */
     const TOUCH_M = 2;
     const JOIN_M = 30;
+    const MID_STATION_M = 50;
+    const STATION_TRACK_M = 50;
     const SEATS = [1 => 'single', 2 => 'double', 3 => 'triple', 4 => 'quad', 6 => 'six-pack', 8 => 'eight-pack'];
 
     /** Lift types (OpenSkiMap's liftType) as people say them, in the order they're listed. */
@@ -48,7 +51,7 @@ class LiftCensus
         if (!$row) {
             return null;
         }
-        return Cache::remember("ctms:lift-census:3:{$resortId}:" . md5((string) $row->imported_at . (LiftHistory::all()['checked'] ?? '')), 86400 * 7, function () use ($row, $slug) {
+        return Cache::remember("ctms:lift-census:4:{$resortId}:" . md5((string) $row->imported_at . (LiftHistory::all()['checked'] ?? '')), 86400 * 7, function () use ($row, $slug) {
             return self::count(json_decode((string) $row->lifts, true) ?: [], LiftHistory::forSlug($slug)['lifts'] ?? []);
         });
     }
@@ -67,7 +70,8 @@ class LiftCensus
                 continue;
             }
             $aerial = in_array(self::KINDS[$type][1], ['chair', 'gondola', 'tram'], true);
-            if ($aerial && empty($lift['n']) && self::length($lift['l'] ?? []) < self::ARTIFACT_M) {
+            $leftover = !empty($lift['n']) ? ($aerial && self::KINDS[$type][1] !== 'chair' ? self::STATION_TRACK_M : 0) : ($aerial ? self::ARTIFACT_M : 0);
+            if ($leftover && self::length($lift['l'] ?? []) < $leftover) {
                 continue;
             }
             $kept[] = $lift;
@@ -167,7 +171,7 @@ class LiftCensus
         $out = [];
         foreach ($lifts as $lift) {
             $name = (string) ($lift['n'] ?? '');
-            $staged = preg_replace('/\s*[-–,]?\s*\b(stage|section|phase)\s*(\d+|i{1,3}|iv|one|two|three)\b/i', '', $name);
+            $staged = self::stageless($name);
             $tiered = trim(preg_replace('/\s*[-–,]?\s*\b(lower|upper|bottom|top)\b\s*/i', ' ', $staged));
             $merged = false;
             foreach ($out as &$prev) {
@@ -175,7 +179,7 @@ class LiftCensus
                     continue;
                 }
                 $prevName = (string) ($prev['n'] ?? '');
-                $prevStaged = preg_replace('/\s*[-–,]?\s*\b(stage|section|phase)\s*(\d+|i{1,3}|iv|one|two|three)\b/i', '', $prevName);
+                $prevStaged = self::stageless($prevName);
                 $prevTiered = trim(preg_replace('/\s*[-–,]?\s*\b(lower|upper|bottom|top)\b\s*/i', ' ', $prevStaged));
                 $byStage = $staged !== $name && strcasecmp(trim($staged), trim($prevStaged)) === 0;
                 $byTier = $tiered !== trim($staged) && strcasecmp($tiered, $prevTiered) === 0 && self::meet($prev['l'] ?? [], $lift['l'] ?? []);
@@ -266,18 +270,22 @@ class LiftCensus
         $kind = self::KINDS[$type][1] ?? null;
         $touch = $gap <= self::TOUCH_M;
         // A gap (a mid-station) only in a lift with a name. Carpets and rope tows with one are two in a row.
-        if (!$touch && ($gap > self::JOIN_M || !$named || in_array($kind, ['carpet', 'rope'], true))) {
+        if (!$touch && ($gap > (in_array($kind, ['gondola', 'tram'], true) ? self::MID_STATION_M : self::JOIN_M) || !$named || in_array($kind, ['carpet', 'rope'], true))) {
             return false;
         }
         // In line, or turning at a mid-station.
         $turn = self::angle($p[$i], $p[1 - $i], $q[1 - $j]);
+        // The same line drawn twice, from the very same point: twins stand a few metres apart.
+        if ($named && $gap < 0.5 && $turn < 10) {
+            return true;
+        }
         if ($turn < ($touch ? 60 : 120)) {
             return false;
         }
-        // A chairlift can dip or cross a crest on its way. Two surface lifts that both climb from one point, or meet at the top, are two.
+        // A chairlift can dip or cross a crest on its way, and a T-bar a crest. Two surface lifts that both climb from one point are two.
         $up = ($p[1 - $i][2] ?? 0) - ($p[$i][2] ?? 0);
         $on = ($q[1 - $j][2] ?? 0) - ($q[$j][2] ?? 0);
-        return in_array($kind, ['chair', 'gondola', 'tram'], true) || !(($up > 10 && $on > 10) || ($up < -10 && $on < -10));
+        return in_array($kind, ['chair', 'gondola', 'tram'], true) || !(($up > 10 && $on > 10) || (!$touch && $up < -10 && $on < -10));
     }
 
     /** Metres from a point to the nearest part of a line. */
@@ -301,6 +309,12 @@ class LiftCensus
         [$ax, $ay, $bx, $by] = [($a[0] - $at[0]) * $cos, $a[1] - $at[1], ($b[0] - $at[0]) * $cos, $b[1] - $at[1]];
         $length = sqrt($ax ** 2 + $ay ** 2) * sqrt($bx ** 2 + $by ** 2);
         return $length ? rad2deg(acos(max(-1, min(1, ($ax * $bx + $ay * $by) / $length)))) : 0.0;
+    }
+
+    /** A lift's name without "Stage 2", "Section II", "Sektion 1 (Unterterzen - Oberterzen)" or "1. Sektion". */
+    protected static function stageless(string $name): string
+    {
+        return preg_replace('/\s*[-–,]?\s*\(?\b(?:(?:stage|section|phase|sektion)\s*(?:\d+|i{1,3}|iv|one|two|three)|\d\.\s*sektion)\b\)?(?:\s*\([^)]*\))?/iu', '', $name);
     }
 
     /** Do two lines meet (an end of one within MEET_M of an end of the other)? */

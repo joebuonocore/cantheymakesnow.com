@@ -190,7 +190,10 @@ class PassPages
         $weekEnd = Carbon::parse($today)->addDays(6)->toDateString();
         $all = SnowBoard::forSlugs(array_keys($access), $now);
         $rows = array_values(array_filter($all, fn ($r) => $r['fresh']));
-        $notIn = array_values(array_unique(array_map(fn ($r) => strtolower(Resort::countryOf($r['state'])), array_filter($all, fn ($r) => !$r['fresh']))));
+        $notIn = [];
+        foreach (array_filter($all, fn ($r) => !$r['fresh']) as $r) {
+            $notIn[$r['slug']] = strtolower(Resort::countryOf($r['state']));
+        }
         // Where each resort on the passes is, for within(): checked or not.
         $points = Resort::isEnabled()->whereIn('slug', array_keys($access))->get(['slug', 'lat', 'lon'])
             ->mapWithKeys(fn ($r) => [$r->slug => [(float) $r->lat, (float) $r->lon]])->all();
@@ -238,7 +241,7 @@ class PassPages
             'pass' => ['id' => $first['pass']['id'], 'name' => $first['pass']['name'], 'url' => url('passes/' . $first['pass']['id'])],
             'resortCount' => count($access),
             'rows' => $out,
-            // Countries with a resort on the passes whose forecast isn't in (a release's first hour, an outage).
+            // Resorts on the passes whose forecast isn't in (a release's first hour, an outage), and their countries, for within().
             'notIn' => $notIn,
             'points' => $points,
         ];
@@ -347,7 +350,9 @@ class PassPages
             $reach = fn ($r) => isset($miles[$r['slug']]) && (!$radiusMi || $miles[$r['slug']] <= $radiusMi)
                 && ($minutes === null || !$maxMinutes || (isset($minutes[$r['slug']]) && $minutes[$r['slug']] <= $maxMinutes));
             $closedRows = array_values(array_filter($closedRows, $reach));
+            $best['notIn'] = array_filter($best['notIn'] ?? [], fn ($slug) => $reach(['slug' => $slug]), ARRAY_FILTER_USE_KEY);
         }
+        $best['notIn'] = array_values(array_unique($best['notIn'] ?? []));
         $best['closedCount'] = count($closedRows);
         $best['closedOf'] = $best['withinCount'] ?? count($points);
         $best['closedSouth'] = $closedRows && !array_filter($closedRows, fn ($r) => !in_array($r['country'] ?? '', ['au', 'nz'], true));
