@@ -2408,11 +2408,25 @@
                 if (el.place.value && !(form.hasAttribute('data-filled') && el.place.value === form.getAttribute('data-point'))) {
                     return;
                 }
+                var near = myNear();
+                if (near && el.place.value === near.label && el.lat.value === near.lat.toFixed(2) && el.lon.value === near.lon.toFixed(2)) {
+                    return; // (only the distance changed, and this form has its own)
+                }
+                var distance = form.hasAttribute('data-distance') ? el.radius.value : '';
                 el.place.value = el.lat.value = el.lon.value = '';
                 form.removeAttribute('data-point');
                 form.removeAttribute('data-filled');
                 prefillNear(form, 'place');
+                if (distance) {
+                    el.radius.value = distance; // the visitor's own choice
+                }
             });
+        });
+        document.addEventListener('change', function (event) {
+            var form = event.target.name === 'radius' && event.target.form;
+            if (form && form.classList.contains('alerts-area-form')) {
+                form.setAttribute('data-distance', '');
+            }
         });
         // Area alerts: the location button fills in the visitor's location, rounded to about a
         // kilometre before it leaves the browser; typing a place clears it.

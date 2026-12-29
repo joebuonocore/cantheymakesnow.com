@@ -675,7 +675,11 @@ class SiteTest extends PluginTestCase
         $second = $mail();
         $this->assertStringContainsString('powder', $second);
         $this->assertStringContainsString('Thursday email', $second);
-        // Asked for both and thought again within the hour: the full form is the whole choice.
+        // The same again ("please try again in a few minutes"): still both.
+        $post($boston + ['weekend' => 0, 'powder' => 1, 'radius' => 200]);
+        $this->assertSame([true, true, 200, false], $has($sub()));
+        // Ticked in the full form, then unticked there: that's their choice.
+        $post($boston + ['weekend' => 1, 'powder' => 1, 'radius' => 200]);
         $post($boston + ['weekend' => 0, 'powder' => 1, 'radius' => 200]);
         $this->assertSame([false, true, 200, false], $has($sub()));
         // The card adds its email to that. And a request from days ago, renewed by the card, is a new one for the other form too.
@@ -708,6 +712,25 @@ class SiteTest extends PluginTestCase
         $this->post($path('weekend'))->assertRedirect();
         $this->assertSame([true, false, 200, true], $has($sub()));
         $this->assertNull($sub()->subscriber->unsubscribed_at);
+
+        // An older "add" link, used after stopping everything and then asking for powder there again: both, as the page says.
+        $sub()->forceFill(['weekend' => false, 'powder' => true])->save();
+        $sub()->subscriber->forceFill(['unsubscribed_at' => now()])->save();
+        $post($boston + ['weekend' => 0, 'powder' => 1, 'radius' => 200]);
+        $this->get($path('weekend'))->assertSee('powder (')->assertSee('and a Thursday email on where to ski this weekend');
+        $this->assertFalse((bool) $sub()->weekend, 'Looking at the page changes nothing');
+        $this->post($path('weekend'))->assertRedirect();
+        $this->assertSame([true, true, 200, true], $has($sub()));
+
+        // Powder they had, stopped along with everything before confirming another place: the card doesn't bring it back.
+        $first = $sub()->id;
+        $sub()->subscriber->forceFill(['unsubscribed_at' => now()])->save();
+        $post(['lat' => '43.10', 'lon' => '-71.60', 'weekend' => 0, 'powder' => 1, 'radius' => 100]);
+        $sub()->confirm();
+        $this->assertNull(Subscription::find($first)->confirmed_at);
+        $post($boston);
+        $this->assertSame([true, false, 200, false], $has(Subscription::find($first)));
+        $mail();
 
         // A point that came with a resort's name is called by it, never by words that don't lead there.
         $post(['email' => $other = 'named-' . $email, 'place' => 'Near-hill', 'lat' => '43.00', 'lon' => '-71.50']);

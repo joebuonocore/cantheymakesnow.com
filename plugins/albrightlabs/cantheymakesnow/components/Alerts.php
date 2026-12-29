@@ -62,6 +62,9 @@ class Alerts extends ComponentBase
             $this->page['subscription'] = $subscription;
             // A link that adds the weekend email to alerts already on (Subscription::confirmUrl).
             $this->page['adding'] = $subscription && $subscription->confirmed_at && get('add') === 'weekend';
+            if ($subscription && !$subscription->confirmed_at && get('add') === 'weekend') {
+                $subscription->weekend = true; // (not on any more: the button starts all of it, so the page names all of it; nothing is saved here)
+            }
             $this->page['linkExpired'] = !$subscription;
             return;
         }
@@ -294,7 +297,7 @@ class Alerts extends ComponentBase
         // The weekend email added to alerts they already get for that place: a link that adds just that.
         if ($active && $weekend && !$subscription->weekend && !$powder && !$goodDays) {
             $sent = $this->sendOnce("add-weekend:{$subscription->id}", 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
-                'resort' => $subscription->placeLabel(), 'what' => Subscription::WEEKEND_WORDS, 'confirmUrl' => $subscription->confirmUrl('weekend'), 'days' => Subscription::CONFIRM_LINK_DAYS,
+                'resort' => $subscription->placeLabel(), 'what' => $subscription->describeWeekend(), 'confirmUrl' => $subscription->confirmUrl('weekend'), 'days' => Subscription::CONFIRM_LINK_DAYS,
             ]);
             return $sent ? $this->reply(true, "Almost done. {$inbox}") : $this->reply(false, "We couldn't send email just now. Please try again in a few minutes.");
         }
@@ -315,16 +318,15 @@ class Alerts extends ComponentBase
             return $this->reply(true, "Almost done. {$inbox}");
         }
         $passes = Passes::parseProducts(self::text('passes'));
-        // Asked for within the hour and not confirmed yet: the page has two forms, and the second adds to the first.
-        // The card asks for one email only, so the rest stays. The full form is the whole choice, except that a
-        // weekend email asked for alone (the card's) isn't undone by it.
-        if ($subscription && !$subscription->confirmed_at && $subscription->updated_at?->gte(now()->subHour())) {
-            if ($auto) {
-                [$powder, $goodDays, $passes] = [(bool) $subscription->powder, $subscription->good_days, $subscription->passIds()];
-                [$data['area_radius_mi'], $data['powder_threshold_in']] = [$subscription->area_radius_mi, $subscription->powder_threshold_in];
-            } elseif ($subscription->weekend && !$subscription->powder && !$subscription->good_days) {
-                $weekend = true;
-            }
+        // Asked for within the hour and not confirmed yet (ASKED): the page has two forms, and the second adds to the
+        // first. The card asks for one email only, so the rest stays. The full form is the whole choice, except that
+        // leaving the weekend email unticked there doesn't undo the card's.
+        $asked = $subscription && !$subscription->confirmed_at ? Cache::get(Subscription::ASKED . $subscription->id) : null;
+        $card = $auto || ($asked === 'card' && !$weekend);
+        $weekend = $weekend || $card;
+        if ($asked && $auto) {
+            [$powder, $goodDays, $passes] = [(bool) $subscription->powder, $subscription->good_days, $subscription->passIds()];
+            [$data['area_radius_mi'], $data['powder_threshold_in']] = [$subscription->area_radius_mi, $subscription->powder_threshold_in];
         }
         $subscription = $subscription ?: new Subscription();
         $subscription->subscriber_id = $subscriber->id;
@@ -343,6 +345,7 @@ class Alerts extends ComponentBase
         $subscription->confirmed_at = null;
         $subscription->updated_at = now();
         $subscription->save();
+        Cache::put(Subscription::ASKED . $subscription->id, $card ? 'card' : 'form', 3600);
 
         // (Asked for something more since: the new words go out too.)
         $sent = $this->sendOnce("confirm:{$subscription->id}:" . md5($subscription->placeLabel() . $subscription->describe()), 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [

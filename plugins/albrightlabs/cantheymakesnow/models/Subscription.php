@@ -17,6 +17,8 @@ class Subscription extends Model
 
     const POWDER_THRESHOLDS = [3, 6, 12];
     const SNOWMAKING_TIERS = ['marginal', 'great'];
+    /** Cache key, with the id: which form asked for an area in the last hour ('card' or 'form'), until it's confirmed (Alerts::onSubscribeArea). */
+    const ASKED = 'area-asked:';
     /** The weekend email, as confirmations name it. */
     const WEEKEND_WORDS = 'a Thursday email on where to ski this weekend';
     const CONFIRM_LINK_DAYS = 7;
@@ -160,8 +162,7 @@ class Subscription extends Model
         Db::transaction(function () {
             $subscriber = $this->subscriber;
             if ($subscriber->unsubscribed_at) {
-                // (Their own dates stay: a recent one means "asked for just now" to Alerts::onSubscribeArea.)
-                $subscriber->subscriptions()->where('id', '!=', $this->id)->toBase()->update(['confirmed_at' => null]);
+                $subscriber->subscriptions()->where('id', '!=', $this->id)->update(['confirmed_at' => null]);
             }
             $this->confirmed_at = $this->confirmed_at ?: now();
             $this->save();
@@ -169,11 +170,17 @@ class Subscription extends Model
             $subscriber->unsubscribed_at = null;
             $subscriber->save();
         });
+        \Cache::forget(self::ASKED . $this->id);
     }
 
     public function describeWeekend(): string
     {
-        return self::WEEKEND_WORDS;
+        return $this->onPasses(self::WEEKEND_WORDS);
+    }
+
+    private function onPasses(string $text): string
+    {
+        return $this->isArea() && $this->passNames() ? $text . ' at resorts on your ' . $this->passNames() : $text;
     }
 
     public function describe(): string
@@ -199,7 +206,7 @@ class Subscription extends Model
             $parts[] = 'the evening before a Good or Powder day (' . implode(', ', $names) . ')';
         }
         $text = count($parts) > 1 ? implode(', ', array_slice($parts, 0, -1)) . ' and ' . end($parts) : ($parts[0] ?? 'nothing');
-        return $this->isArea() && $this->passNames() ? $text . ' at resorts on your ' . $this->passNames() : $text;
+        return $this->onPasses($text);
     }
 
     /**
