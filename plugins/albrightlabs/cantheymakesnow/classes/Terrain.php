@@ -28,6 +28,17 @@ class Terrain
         'extreme' => 'expert',
     ];
 
+    /** A lift's name as the map has it, tidied. */
+    public static function liftName(string $name): ?string
+    {
+        // A tag typed into the name on the map: "Baby Bois Méan (ESseasonal:summer=no".
+        $name = trim(preg_replace('/\s*\([^)]*$/u', '', $name));
+        // South Tyrol's names come twice: "Rotwand - Croda Rossa, Rotwand, Croda Rossa".
+        $parts = preg_split('/\s*,\s*/u', $name);
+        $rest = array_filter(array_slice($parts, 1), fn ($part) => $part !== '' && mb_stripos($parts[0], $part) === false);
+        return implode(', ', [$parts[0], ...$rest]) ?: null;
+    }
+
     /** In the Alps runs are green, blue, red and black: a red is their intermediate, not our blue. */
     const ALPINE_DIFFICULTY = ['novice' => 'green', 'easy' => 'blue', 'intermediate' => 'red', 'advanced' => 'black', 'expert' => 'black', 'extreme' => 'black', 'freeride' => 'freeride'];
 
@@ -72,8 +83,7 @@ class Terrain
         $p = $feature['properties'] ?? [];
         // Seats per carrier, detachable grips and bubbles (OpenStreetMap aerialway:* tags), for LiftCensus.
         return array_filter([
-            // (A tag typed into the name on the map: "Baby Bois Méan (ESseasonal:summer=no".)
-            'n' => isset($p['name']) ? (trim(preg_replace('/\s*\([^)]*$/u', '', $p['name'])) ?: null) : null, 't' => $p['liftType'] ?? null, 'l' => $line,
+            'n' => isset($p['name']) ? self::liftName($p['name']) : null, 't' => $p['liftType'] ?? null, 'l' => $line,
             'o' => is_numeric($p['occupancy'] ?? null) ? (int) $p['occupancy'] : null,
             'd' => is_bool($p['detachable'] ?? null) ? $p['detachable'] : null,
             'b' => ($p['bubble'] ?? null) === true ? true : null,

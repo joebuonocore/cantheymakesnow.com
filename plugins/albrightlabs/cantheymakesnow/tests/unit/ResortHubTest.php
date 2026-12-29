@@ -248,6 +248,12 @@ class ResortHubTest extends PluginTestCase
         $this->assertNull(\AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::nearestResort($lift(45.60, 6.60, 45.61, 6.61), $places), 'nobody within 3 km');
     }
 
+    public function testLiftNamesAreTidied()
+    {
+        $name = [\AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::class, 'liftName'];
+        $this->assertSame(['Rotwand - Croda Rossa', 'Baby Bois Méan', 'Lift 2, Nordseite', 'Snowdon Six'], [$name('Rotwand - Croda Rossa, Rotwand, Croda Rossa'), $name('Baby Bois Méan (ESseasonal:summer=no'), $name('Lift 2, Nordseite'), $name('Snowdon Six')]);
+    }
+
     public function testLiftsTheMapOnlyNamesAsPlannedOrClosedAreLeftOut()
     {
         $working = fn (string $name) => \AlbrightLabs\CanTheyMakeSnow\Classes\Terrain::working(['properties' => ['name' => $name]]);

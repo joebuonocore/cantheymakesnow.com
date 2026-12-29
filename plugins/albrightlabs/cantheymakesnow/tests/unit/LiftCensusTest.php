@@ -27,6 +27,27 @@ class LiftCensusTest extends TestCase
             array_map(fn ($t) => [$t['key'], $t['n'] . ' ' . $t['label']], $census['byType']));
     }
 
+    public function testALiftDrawnInPiecesIsOneLift()
+    {
+        $piece = fn (string $type, string $name, array $from, array $to) => ['n' => $name, 't' => $type, 'l' => [$from, $to]];
+        $census = LiftCensus::count([
+            // Three pieces of one funicular, end to end, out of order; its passing loop's two sides.
+            $piece('funicular', 'Raschötz', [11.6756, 46.5875, 1686], [11.6759, 46.5883, 1717]),
+            $piece('funicular', 'Raschötz', [11.6736, 46.5819, 1455], [11.6756, 46.5875, 1686]),
+            $piece('funicular', 'Raschötz', [11.6759, 46.5883, 1717], [11.6764, 46.5896, 1748]),
+            $piece('funicular', 'Raschötz', [11.6759, 46.5883, 1717], [11.6764, 46.5896, 1748]),
+            // Two short carpets of one name side by side.
+            $piece('magic_carpet', 'Magic Carpet', [11.60, 46.50, 1200], [11.60, 46.5005, 1206]),
+            $piece('magic_carpet', 'Magic Carpet', [11.60015, 46.50, 1200], [11.60015, 46.5005, 1206]),
+            // Twin tows side by side, and two lifts of one name that meet only at the top.
+            $piece('t-bar', 'Dorflift', [11.70, 46.50, 1200], [11.70, 46.505, 1350]),
+            $piece('t-bar', 'Dorflift', [11.70005, 46.50, 1200], [11.70005, 46.505, 1350]),
+            $piece('platter', 'Gipfel', [11.80, 46.50, 1200], [11.80, 46.505, 1350]),
+            $piece('platter', 'Gipfel', [11.80, 46.51, 1210], [11.80, 46.505, 1350]),
+        ]);
+        $this->assertSame([['funicular', 1], ['T-bars', 2], ['platter lifts', 2], ['magic carpets', 2]], array_map(fn ($t) => [$t['label'], $t['n']], $census['byType']));
+    }
+
     public function testLowerAndUpperMergeOnlyWhenTheyMeet()
     {
         $census = LiftCensus::count([

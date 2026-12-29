@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
  * From the lifts on the terrain map (OpenSkiMap, from OpenStreetMap; operating lifts only):
  * - the stages of one lift are one lift ("Skyeship Stage I" and "Stage II"; "Lower" and
  *   "Upper" when the two lines meet);
+ * - a lift the map draws in pieces, laid end to end under one name, is one lift (the Raschötz
+ *   funicular in Val Gardena is 26 pieces); two side by side with one name stay two;
  * - an unnamed aerial "lift" shorter than 150 m is a mapping leftover (a station track);
  * - chairlifts get their seats (aerialway:occupancy) and, where OpenStreetMap or the
  *   resort's Wikipedia lift table says so, high-speed (detachable) or fixed-grip. Nothing is
@@ -19,6 +21,8 @@ class LiftCensus
 {
     const ARTIFACT_M = 150;
     const MEET_M = 150;
+    /** How close the ends of two pieces of one lift are. */
+    const JOIN_M = 30;
     const SEATS = [1 => 'single', 2 => 'double', 3 => 'triple', 4 => 'quad', 6 => 'six-pack', 8 => 'eight-pack'];
 
     /** Lift types (OpenSkiMap's liftType) as people say them, in the order they're listed. */
@@ -43,7 +47,7 @@ class LiftCensus
         if (!$row) {
             return null;
         }
-        return Cache::remember("ctms:lift-census:{$resortId}:" . md5((string) $row->imported_at . (LiftHistory::all()['checked'] ?? '')), 86400 * 7, function () use ($row, $slug) {
+        return Cache::remember("ctms:lift-census:2:{$resortId}:" . md5((string) $row->imported_at . (LiftHistory::all()['checked'] ?? '')), 86400 * 7, function () use ($row, $slug) {
             return self::count(json_decode((string) $row->lifts, true) ?: [], LiftHistory::forSlug($slug)['lifts'] ?? []);
         });
     }
@@ -56,7 +60,7 @@ class LiftCensus
     public static function count(array $lifts, array $wiki = []): ?array
     {
         $kept = [];
-        foreach ($lifts as $lift) {
+        foreach (self::joinPieces($lifts) as $lift) {
             $type = $lift['t'] ?? null;
             if (!isset(self::KINDS[$type])) {
                 continue;
@@ -187,6 +191,69 @@ class LiftCensus
             }
         }
         return $out;
+    }
+
+    /** Pieces of one lift, end to end under the same name and type, as one from its lowest end to its highest. */
+    protected static function joinPieces(array $lifts): array
+    {
+        $lifts = array_values($lifts);
+        $groups = [];
+        foreach ($lifts as $i => $lift) {
+            if (!empty($lift['n']) && count($lift['l'] ?? []) >= 2) {
+                $groups[($lift['t'] ?? '') . '|' . mb_strtolower($lift['n'])][] = $i;
+            }
+        }
+        $drop = [];
+        foreach ($groups as $members) {
+            while (count($members) > 1) {
+                // Everything reached from the first piece, end to end.
+                $chain = [array_shift($members)];
+                for ($k = 0; $k < count($chain); $k++) {
+                    foreach ($members as $m => $i) {
+                        if (self::follows($lifts[$chain[$k]]['l'], $lifts[$i]['l'], $lifts[$i]['t'] ?? '')) {
+                            $chain[] = $i;
+                            unset($members[$m]);
+                        }
+                    }
+                }
+                if (count($chain) > 1) {
+                    $ends = array_merge(...array_map(fn ($i) => [$lifts[$i]['l'][0], $lifts[$i]['l'][count($lifts[$i]['l']) - 1]], $chain));
+                    usort($ends, fn ($a, $b) => ($a[2] ?? 0) <=> ($b[2] ?? 0));
+                    $whole = array_reduce($chain, fn ($all, $i) => $all + $lifts[$i], []);
+                    $lifts[$chain[0]] = ['l' => [$ends[0], end($ends)]] + $whole;
+                    $drop += array_flip(array_slice($chain, 1));
+                }
+            }
+        }
+        return array_values(array_diff_key($lifts, $drop));
+    }
+
+    /** Whether one piece carries on where the other ends: they share one end, not both (twins side by side share both), and don't leave it the same way, up or down. */
+    protected static function follows(array $a, array $b, string $type): bool
+    {
+        if ($type === 'funicular') {
+            return true; // one railway, however the map cuts it up
+        }
+        [$a, $b] = [[$a[0], $a[count($a) - 1]], [$b[0], $b[count($b) - 1]]];
+        $shared = [];
+        foreach ([0, 1] as $i) {
+            foreach ([0, 1] as $j) {
+                if (self::metres($a[$i], $b[$j]) <= self::JOIN_M) {
+                    $shared[] = [$i, $j];
+                }
+            }
+        }
+        // A piece too short to be a lift of its own belongs to whatever it touches. (Carpets and rope tows are that short.)
+        if ($shared && !in_array($type, ['magic_carpet', 'rope_tow'], true) && min(self::metres($a[0], $a[1]), self::metres($b[0], $b[1])) < self::ARTIFACT_M) {
+            return true;
+        }
+        if (count($shared) !== 1) {
+            return false;
+        }
+        [[$i, $j]] = $shared;
+        $up = (($a[1 - $i][2] ?? 0) - ($a[$i][2] ?? 0));
+        $on = (($b[1 - $j][2] ?? 0) - ($b[$j][2] ?? 0));
+        return !($up > 10 && $on > 10) && !($up < -10 && $on < -10);
     }
 
     /** Do two lines meet (an end of one within MEET_M of an end of the other)? */

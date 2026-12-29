@@ -68,7 +68,7 @@ class SnowmakingFacts
             'guns' => isset($f['guns']) && $f['guns'] > 0 ? (int) $f['guns'] : null,
             // Shown after "Water source:", so it starts with a capital.
             'water' => isset($f['water']) && $f['water'] !== '' ? ucfirst(rtrim($f['water'], '.')) : null,
-            'whole' => str_contains((string) self::area($f), 'whole') || str_starts_with((string) self::area($f), 'all '),
+            'whole' => str_contains((string) self::area($f), 'whole') || preg_match('/^all |\btogether\b/', (string) self::area($f)) === 1,
             'note' => isset($f['note']) && $f['note'] !== '' ? ucfirst(rtrim($f['note'], '.')) : null,
             'asOf' => self::asOf($f['asOf'] ?? null),
             'sources' => $sources,
@@ -116,7 +116,7 @@ class SnowmakingFacts
             return 'No snowmaking (natural snow only)';
         }
         if ($f['pct'] !== null) {
-            $whole = str_contains((string) self::area($f), 'whole') || str_starts_with((string) self::area($f), 'all ') ? ' (whole region)' : '';
+            $whole = str_contains((string) self::area($f), 'whole') || preg_match('/^all |\btogether\b/', (string) self::area($f)) === 1 ? ' (whole region)' : '';
             if (!$f['of']) {
                 return "{$f['pct']}% snowmaking coverage{$whole}";
             }
