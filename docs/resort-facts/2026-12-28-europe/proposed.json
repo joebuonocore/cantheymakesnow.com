@@ -15897,7 +15897,7 @@
    },
    "weekend": null,
    "season": {
-    "from": null,
+    "from": "2026-12-19",
     "to": "2027-03-31"
    },
    "source": "https://naxmontnoble.ch/",
@@ -27150,11 +27150,11 @@
   },
   {
    "slug": "nax-mont-noble",
-   "opens": null,
+   "opens": "2026-12-19",
    "closes": "2027-03-31",
    "waiting": null,
    "source": "https://naxmontnoble.ch/activites/en-detail/vos-evenements-a-nax-tele-mont-noble",
-   "note": "Its own page gives Mar 31 as the end of the season. No opening day but Skiinfo's, which is never used alone."
+   "note": "Opening day from the Magic Pass list (magicpass.ch/en/stations/opening), which also shows it open; its own page gives Mar 31 as the end."
   },
   {
    "slug": "steinberg-am-rofan",
@@ -27179,6 +27179,22 @@
    "waiting": null,
    "source": "https://www.magicpass.ch/en/stations/opening",
    "note": "Daily from Dec 23, closed Dec 25, on the Magic Pass list."
+  },
+  {
+   "slug": "le-champ-du-feu",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://destination.montchampdufeu.com/fr/webcams-champ-du-feu.html",
+   "note": "Its page gives no opening day and disagrees with itself on Dec 28: 1 of 9 lifts at the top, 0 of 9 in the detail, only the tubing marked open."
+  },
+  {
+   "slug": "eberschwang",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.ski-eberschwang.at/",
+   "note": "Its notice of Dec 28: no lifts running. No opening day given."
   }
  ],
  "unknown": [
@@ -28888,10 +28904,6 @@
   },
   {
    "slug": "la-bresse-lispach",
-   "why": "only a daytime timetable, which proves nothing"
-  },
-  {
-   "slug": "le-champ-du-feu",
    "why": "only a daytime timetable, which proves nothing"
   },
   {
