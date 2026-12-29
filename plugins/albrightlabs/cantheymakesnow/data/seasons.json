@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "resorts": {
   "3-zinnen-dolomites": {
    "opens": "2026-11-28",
@@ -89,10 +89,10 @@
   },
   "akakura-kanko": {
    "opens": "2026-12-26",
-   "closes": null,
-   "source": "https://akr-ski.com/news/post1394/",
-   "note": "Opening-weekend prices ran Dec 26 and 27; the Dec 19 opening was postponed.",
-   "checked": "2026-12-27"
+   "closes": "2027-05-05",
+   "source": "https://akr-ski.com/slope/",
+   "note": "Lift page gives the operating period as Dec 19 to May 5 (planned). The Dec 19 opening was postponed to Dec 26.",
+   "checked": "2026-12-29"
   },
   "alagna": {
    "opens": "2026-11-28",
@@ -2650,12 +2650,40 @@
    "note": "Opened Dec 26 (https://www.hgp.co.jp/cortina/ski/).",
    "checked": "2026-12-28"
   },
+  "hakuba-goryu": {
+   "opens": "2026-11-21",
+   "closes": "2027-05-05",
+   "source": "https://prtimes.jp/main/html/rd/p/000000070.000060409.html",
+   "note": "Planned operating period from the Hakuba Village tourism office's release. The resort's own ticket center page gives the same two days. The last weeks are on the upper Alps-daira slopes.",
+   "checked": "2026-12-29"
+  },
+  "hakuba-happo-one": {
+   "opens": null,
+   "closes": "2027-05-05",
+   "source": "https://www.happo-one.jp/ticket/seasonpass/",
+   "note": "Planned last day of the ski area, from the season pass terms.",
+   "checked": "2026-12-29"
+  },
+  "hakuba-iwatake": {
+   "opens": "2026-12-27",
+   "closes": "2027-03-28",
+   "source": "https://iwatake-mountain-resort.com/winter/rates",
+   "note": "Operating period from the resort's price page, Dec 18 to Mar 28. The slopes opened Dec 27.",
+   "checked": "2026-12-29"
+  },
   "hakuba-norikura": {
    "opens": "2026-12-26",
    "closes": "2027-04-04",
    "source": "https://www.hakunori.com/ticket/?id=open",
    "note": "Opened Dec 26 (https://www.hakunori.com/news/2905/). From Mar 22 only the Wakaguri side runs.",
    "checked": "2026-12-28"
+  },
+  "hakuba-sanosaka": {
+   "opens": "2026-12-23",
+   "closes": "2027-03-22",
+   "source": "https://sanosaka.jp/lift/",
+   "note": "Planned season Dec 18 to Mar 22. Lack of snow put the opening back to Dec 23, with one lift.",
+   "checked": "2026-12-29"
   },
   "hakusan-ichirino-onsen": {
    "opens": "2026-12-28",
@@ -3038,10 +3066,10 @@
   },
   "hunter-mountain-shiobara": {
    "opens": "2026-11-28",
-   "closes": null,
-   "source": "https://www.hunter.co.jp/winter/gelande/",
-   "note": "Opening day from the resort's hours page.",
-   "checked": "2026-12-25"
+   "closes": "2027-05-05",
+   "source": "https://www.hunter.co.jp/winter/ticket/",
+   "note": "Operating period from the resort's ticket page. May change with snow.",
+   "checked": "2026-12-29"
   },
   "hurricane-ridge": {
    "opens": null,
@@ -3139,10 +3167,10 @@
   },
   "ishiuchi-maruyama": {
    "opens": "2026-12-18",
-   "closes": null,
+   "closes": "2027-04-04",
    "source": "https://ishiuchi.or.jp/winter/ski/lift-course/",
-   "note": "Opening day from the resort's hours page.",
-   "checked": "2026-12-25"
+   "note": "Planned operating period. The north side is planned to close Mar 28.",
+   "checked": "2026-12-29"
   },
   "ishizuchi": {
    "opens": "2026-12-29",
@@ -3409,10 +3437,10 @@
   },
   "kashimayari-sports-village": {
    "opens": "2026-12-24",
-   "closes": null,
-   "source": "https://www.kashimayari.net/snow/",
-   "note": "News headline: 2026-27 season opens 12/24 (Thu). No closing day.",
-   "checked": "2026-12-26"
+   "closes": "2027-03-22",
+   "source": "https://www.kashimayari.net/snow/tickets/",
+   "note": "Operating period from the resort's price page. The planned Dec 12 opening moved to Dec 24.",
+   "checked": "2026-12-29"
   },
   "katashina-kogen": {
    "opens": "2026-12-26",
@@ -3508,10 +3536,10 @@
   },
   "kiroro-resort": {
    "opens": "2026-11-28",
-   "closes": null,
+   "closes": "2027-05-05",
    "source": "https://www.kiroro.co.jp/operating_hours/",
-   "note": "Opening day from the resort's hours page.",
-   "checked": "2026-12-25"
+   "note": "The resort's 2026-27 lift operation table runs from Nov 28 to May 5. Its price page marks these days as scheduled.",
+   "checked": "2026-12-29"
   },
   "kisofukushima": {
    "opens": "2026-12-26",
@@ -4590,10 +4618,10 @@
   },
   "madarao-kogen": {
    "opens": "2026-12-12",
-   "closes": null,
+   "closes": "2027-03-28",
    "source": "https://www.madarao.jp/information/14065",
-   "note": "Opening day from the resort's hours page.",
-   "checked": "2026-12-25"
+   "note": "Season dates from the resort. Some lifts stop Mar 22.",
+   "checked": "2026-12-29"
   },
   "madesimo": {
    "opens": "2026-11-27",
@@ -5533,10 +5561,10 @@
   },
   "nekoma-mountain": {
    "opens": "2026-11-28",
-   "closes": null,
-   "source": "https://hoshinoresorts.com/en/hotels/bandai/sp/nekomamountain/",
-   "note": "Opening day from the resort's hours page.",
-   "checked": "2026-12-25"
+   "closes": "2027-05-09",
+   "source": "https://www.nekoma.co.jp/liftguide/",
+   "note": "The North Area runs to May 9. The South Area closes Apr 4.",
+   "checked": "2026-12-29"
   },
   "nendaz": {
    "opens": "2026-11-28",
@@ -5629,10 +5657,10 @@
   },
   "niseko-united": {
    "opens": "2026-11-28",
-   "closes": null,
-   "source": "https://en.grand-hirafu.jp/snow/status/",
-   "note": "Opening day from the resort's hours page.",
-   "checked": "2026-12-25"
+   "closes": "2027-05-05",
+   "source": "https://www.niseko.ne.jp/ja/lift/",
+   "note": "Grand Hirafu and Annupuri run to May 5. Hanazono closes Apr 11 and Niseko Village Apr 4. May change.",
+   "checked": "2026-12-29"
   },
   "nitehawk": {
    "opens": "2026-12-26",
@@ -6657,10 +6685,10 @@
   },
   "ryuoo-ski-park": {
    "opens": "2026-12-05",
-   "closes": null,
+   "closes": "2027-04-04",
    "source": "https://ryuoo.com/winter/price_w/",
-   "note": "Opening day from the resort's hours page.",
-   "checked": "2026-12-25"
+   "note": "Operating period from the resort's hours page.",
+   "checked": "2026-12-29"
   },
   "saalbach-hinterglemm": {
    "opens": "2026-11-27",
@@ -7552,11 +7580,11 @@
    "checked": "2026-12-25"
   },
   "snowshoe-mountain": {
-   "opens": "2026-11-25",
-   "closes": null,
-   "source": "https://www.snowshoemtn.com/things-to-do/this-week-on-the-mountain",
-   "note": "Opening day from the resort's hours page.",
-   "checked": "2026-12-25"
+   "opens": "2026-12-18",
+   "closes": "2027-03-21",
+   "source": "https://wvmetronews.com/2026/12/16/snowshoe-mountain-opens-for-the-season-friday-dec-18/",
+   "note": "Opened Dec 18; season through Mar 21, weather dependent, as the resort told WV MetroNews. The resort's own site turns automated readers away.",
+   "checked": "2026-12-29"
   },
   "snowy-range-ski-area": {
    "opens": "2026-12-04",
@@ -7813,6 +7841,13 @@
    "source": "https://sugadaira-snowresort.com/article/1629/",
    "note": "Opened Nov 28 with the Ura-Taro slope. Open to about mid-April, no day given.",
    "checked": "2026-12-28"
+  },
+  "sugarbush-resort": {
+   "opens": null,
+   "closes": "2027-05-02",
+   "source": "https://www.sugarbush.com/plan-your-trip/season-passes",
+   "note": "Projected closing day, from the resort's season pass page. Mt. Ellen closes earlier: its closing day party is Mar 28.",
+   "checked": "2026-12-29"
   },
   "sugarloaf-provincial-park": {
    "opens": null,
@@ -8134,10 +8169,10 @@
   },
   "togari-onsen": {
    "opens": "2026-12-27",
-   "closes": null,
-   "source": "https://togari.jp/winter/1375/",
-   "note": "Opened Dec 27.",
-   "checked": "2026-12-28"
+   "closes": "2027-03-28",
+   "source": "https://togari.jp/winter/gelande/",
+   "note": "Operating period from the resort's map page, Dec 19 to Mar 28. Opened Dec 27.",
+   "checked": "2026-12-29"
   },
   "tomamu": {
    "opens": "2026-12-01",
@@ -8678,10 +8713,10 @@
   },
   "whistler-blackcomb": {
    "opens": "2026-11-20",
-   "closes": null,
-   "source": "https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Opening day from the resort's hours page.",
-   "checked": "2026-12-25"
+   "closes": "2027-05-16",
+   "source": "https://www.whistler.com/hours-of-operation/",
+   "note": "Planned closing day, from Tourism Whistler (the resort's own site refuses us). That is Blackcomb's last day; Whistler Mountain's is Apr 18. Subject to weather and conditions.",
+   "checked": "2026-12-29"
   },
   "white-hills": {
    "opens": null,
