@@ -30,7 +30,7 @@ Sources: [EDPB 3/2018](https://www.edpb.europa.eu/our-work-tools/our-documents/g
 |---|---|---|
 | Alert address, resorts, passes, days, units, area rounded to about a mile, what was sent and when | Our database (DigitalOcean, New York); emails go through Brevo | Until unsubscribed, then 30 days (`Subscription::prunePending`, daily). Never confirmed: about a week |
 | Corrections: message, optional email, hashed IP address | Our database, and emailed to us through Brevo | Until someone asks; no automatic limit yet |
-| Opens and clicks on our emails | Brevo, which adds the tracking itself (seen in a sent email, 2026-12-27). By reports it can't be turned off per email or on a standard plan; "anonymous" tracking in the account's settings stops it naming the person. To check with Joe | Brevo's own limits |
+| Opens and clicks on our emails | Brevo, which adds the tracking itself (seen in a sent email, 2026-12-27). By reports it can't be turned off per email or on a standard plan; "anonymous" tracking in the account's settings stops it naming the person. Checked with Joe's account 2026-12-29: that setting exists but covers the whole account, which also sends for client sites; /privacy tells people opens and clicks are recorded | Brevo's own limits |
 | Counts of lookups, sign-ups and corrections per IP address, to stop abuse (`Throttle`) | Our server's cache | A minute, an hour or a day |
 | Web server logs: IP address, page address, browser | Our server | 52 daily files (`/etc/logrotate.d/nginx`) |
 | Analytics | Google, property 463679309 | Events 2 months, users 14 months (read in Admin, 2026-12-27) |

@@ -116,6 +116,7 @@ The server runs Laravel's scheduler every minute (`* * * * * php artisan schedul
 | --- | --- | --- |
 | `ctms:refresh-resorts` | Hourly at :02, plus `--priority` at :17, :32 and :47 | Refreshes every resort's stored forecast; the extra runs cover resorts near the snowmaking line, with snow due, or most viewed |
 | `ctms:rollup` | Hourly at :50 | Rolls the hourly log up into daily totals and season bests |
+| `ctms:season-awards` | Hourly at :55 | Settles a completed month's snow awards, once (from January 2027) |
 | `ctms:refresh-status` | :08 and :38 | Live lift and trail status, 6 AM to 6 PM at each resort (Australia and New Zealand April to November) |
 | `ctms:refresh-stations` | :12 and :42 | The latest weather station readings in Japan, Canada, Austria and Switzerland |
 | `ctms:send-alerts` | Hourly | Snowmaking, powder and lift alerts |

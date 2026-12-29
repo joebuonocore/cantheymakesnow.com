@@ -72,21 +72,23 @@ It uses NOAA's hourly forecast at each resort's base and summit, logged every ho
 
 I'm happy to pull numbers for specific mountains or weekends. It's free, with no ads.
 
-### The Storm Skiing Journal (a reply to his newsletter, once Joe is subscribed)
+### The Storm Skiing Journal (Joe: reply to the next newsletter; subscribed free December 29)
+
+His About page says he covers multi-resort passes, lifts and the people who run mountains, and doesn't cover weather. So lead with the passes, not the forecast.
 
 Hi Stuart,
 
 In "8 Northeast ski websites to explore" you asked readers to tell you about others, so here's one I built: cantheymakesnow.com.
 
-It works out snowmaking conditions (the wet-bulb at the base and summit) for about 1,600 resorts: 483 in the US and Canada, plus the Alps, Japan, Australia and New Zealand. The early-season watch ranks every mountain by snowmaking hours so far plus the next 7 days: https://cantheymakesnow.com/early-season
+You don't cover weather, so here's the part that might suit you: a pass planner. You enter the mountains you'll ski and the days, and it works out which of 51 passes cover them, blackout dates included, and what each ski day costs, cheapest first: https://cantheymakesnow.com/passes/planner
 
-NOAA doesn't keep its past forecasts, so I've logged every resort's hourly since November 10 to build that history. There's also a pass planner that works out which of 51 passes covers the days you'll actually ski, cheapest first: https://cantheymakesnow.com/passes/planner
+Every resort also has a page with its lifts counted by type, a short history and the passes it's on, for 483 mountains in the US and Canada and about 1,600 in all. And because NOAA doesn't keep its past forecasts, I've logged every hour since November 10, so I can say which mountains have had the most snowmaking weather this season: https://cantheymakesnow.com/early-season
 
-If any of it is useful for the Journal, please use it. Happy to pull numbers for any mountain.
+It's free, with no ads. If any of it is useful for the Journal, please use it, and I'm happy to pull numbers for any mountain.
 
 ## Web form
 
-### NewEnglandSkiIndustry.com: newenglandskiindustry.com/submittip.php (Name, E-Mail Address, Comments)
+### NewEnglandSkiIndustry.com: newenglandskiindustry.com/submittip.php (submitted December 29; the site showed a blank page after, so not confirmed)
 
 A free tool your readers may like: cantheymakesnow.com ranks 61 New England resorts by snowmaking hours so far this season plus the next 7 days (https://cantheymakesnow.com/early-season), using NOAA's hourly forecast at each resort's base and summit. Each resort page has its season history, its lifts and a short history of the hill. It's free, with no ads and no sign-up. I built it, and I'm happy to answer questions or pull numbers. Joe Buonocore
 
