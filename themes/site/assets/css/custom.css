@@ -750,7 +750,8 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .weekend-signup { display: grid; gap: 0.75rem 2rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--surface); }
 .weekend-signup__about p { margin: 0; }
 .weekend-signup .section-title { margin: 0 0 0.35rem; }
-.weekend-signup .weekend-signup__form { display: grid; gap: 0.5rem; padding: 0; border: 0; background: none; }
+.weekend-signup .weekend-signup__form { display: grid; gap: 0.5rem; padding: 0; border: 0; }
+.weekend-signup form.weekend-signup__form.alerts-form { background: none; } /* (whatever it sits in gives forms) */
 .weekend-signup__form .input-group { margin: 0; }
 .weekend-signup__form > p { margin: 0; }
 .season-page .weekend-signup { margin-block: var(--stack); }
