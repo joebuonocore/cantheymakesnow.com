@@ -1666,7 +1666,9 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 :root[data-country]:not([data-country="us"], [data-country="ca"]) [data-swap-hold] [data-scope="both"] { visibility: hidden; }
 /* The switch: one menu, as wide as what it says. Lists being fetched for it fade until they're in. */
 .form-select.country-select { width: auto; min-height: 44px; font-size: 0.9rem; }
-.country-bar .form-select.country-select { max-width: 15rem; min-height: 38px; text-overflow: ellipsis; }
+/* In the header it's exactly as tall as the °F/°C switch beside it. */
+.country-bar { display: flex; align-self: stretch; }
+.country-bar .form-select.country-select { max-width: 15rem; min-height: 0; padding-block: 0; text-overflow: ellipsis; }
 [data-swap][aria-busy="true"] { opacity: 0.45; transition: opacity 0.15s ease-out 0.15s; }
 @media (prefers-reduced-motion: reduce) { [data-swap][aria-busy="true"] { transition: none; } }
 .site-header__country { align-items: center; gap: 0.75rem; flex-wrap: wrap; }
