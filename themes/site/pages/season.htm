@@ -6,6 +6,8 @@ meta_title = "Snowmaking Season {season}: Daily Index and Resort Leaderboards | 
 meta_description = "How many ski resorts in the US, Canada, the Alps, Japan, Australia and New Zealand could make snow each day this season, and which have had the most snowmaking, the most new snow, the longest windows and the coldest nights. From our hourly log of NOAA and Open-Meteo forecasts for {resorts} resorts."
 
 [Locations]
+
+[Alerts]
 ==
 <?php
 // The season ("2026–27") and resort count in the title and description stay current on their own.
@@ -140,6 +142,7 @@ function onStart()
             </div>
             {% endfor %}
             </div>
+            {% partial 'weekend-signup' placement='season' wide=true %}
             {% set awards = seasonAwards() %}
             {% if awards|length %}
                 <section class="season-group" id="awards" aria-labelledby="awardsTitle">

@@ -6,6 +6,8 @@ meta_title = "Ski & Snowboard Trip Planner: Best Snow This Week Near You | Can T
 meta_description = "Pick your days and where you're coming from. We rank nearby ski resorts in the US, Canada, the Alps, Japan, Australia and New Zealand by how good those days look: new snow, snowmaking, rain, wind and ice."
 
 [Locations]
+
+[Alerts]
 ==
 {% set plan = Locations.tripPlan() %}
 {% set q = plan.query %}
@@ -116,6 +118,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                     <p class="snow-board__meta">Ranked by how good your days look ("Should I go?": Powder, Good, Fair or Poor, from new snow, snowmaking, rain, wind and ice), then by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. The best day is the highest rated, then the one with the most new snow from 4 PM the day before to 2 PM (an inch or more), so an evening storm counts for the next day. Paler ratings are an early look, with snow from the weather models. A "?" means it may not be open: a holiday when it's usually shut, or no word yet that it has opened this season. From NOAA's forecast in the US and Open-Meteo's everywhere else, which get less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –.{% if q.hours %} Drive times assume no traffic or snow, from OpenStreetMap road data.{% endif %}</p>
                     </div>
                     </div>
+                    {% if plan.area.place is defined %}{% partial 'weekend-signup' placement='trip' wide=true place=plan.area.place lat=plan.area.lat|round(2) lon=plan.area.lon|round(2) %}{% else %}{% partial 'weekend-signup' placement='trip' wide=true %}{% endif %}
                 {% elseif plan.closed|length and plan.pass and plan.blackedOut|length %}
                     <p class="prose">No resort on your {{ plan.passLabel }} {{ areaText|raw }} is open to you on these days. Closed: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}. Not covered then: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.</p>
                 {% elseif plan.closed|length %}

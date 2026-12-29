@@ -72,6 +72,29 @@ meta_description = "Get an email when your ski resort can make snow, or when a p
                         </ul>
                         <p>At most one email per resort (or area) per alert type per day, never between 10 PM and 6 AM resort time. To sign up for a resort, look it up and tap <strong>{% partial 'icon' name='bell' %}Get alerts</strong>.</p>
                         <p><a href="{{ 'home'|page }}" class="btn btn-primary">Find a resort</a></p>
+                        {% set sample = Alerts.weekendSample() %}
+                        {% if sample %}
+                        <section class="weekend-sample" id="weekend-sample" aria-labelledby="weekendSampleTitle">
+                            <h2 class="section-title" id="weekendSampleTitle">The Thursday email <span>a sample from today's forecast, for Boston</span></h2>
+                            <div class="list-card">
+                                <p class="weekend-sample__subject">{{ sample.subject }}</p>
+                                <p>The best places to ski this weekend ({{ sample.weekend }}) within {{ sample.radius }} of {{ sample.place }}, from this afternoon's forecast.</p>
+                                <ol class="weekend-sample__rows">
+                                    {% for r in sample.rows|slice(0, 3) %}
+                                        <li><strong>{{ r.name }}, {{ r.state|stateLabel }}</strong>{% if r.distance %} ({{ r.distance }}){% endif %}
+                                            <ul>
+                                                {% if r.rateLine %}<li>Should I go? {{ r.rateLine }}</li>{% endif %}
+                                                <li>New snow: {{ r.snowLine }}</li>
+                                                {% if r.smLine %}<li>Cold enough to make snow: {{ r.smLine }}</li>{% endif %}
+                                                {% if r.bestLine %}<li>{{ r.bestLine }}</li>{% endif %}
+                                            </ul>
+                                        </li>
+                                    {% endfor %}
+                                </ol>
+                                {% if sample.rows|length > 3 %}<p class="snow-board__meta">And {{ sample.rows|length - 3 }} more, each with a link to its full forecast. Yours is for your town, in your units.</p>{% endif %}
+                            </div>
+                        </section>
+                        {% endif %}
                     </div>
                     <aside class="page-cols__aside">
                         <h2 class="section-title">Resorts near you</h2>

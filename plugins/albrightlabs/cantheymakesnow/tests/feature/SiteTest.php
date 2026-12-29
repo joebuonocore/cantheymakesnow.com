@@ -571,6 +571,40 @@ class SiteTest extends PluginTestCase
         $this->get('/season/awards/2027-01/no-such-hill/snow.svg')->assertStatus(404);
     }
 
+    /** The Thursday email's own sign-up: on four pages, for that email only, confirmed by email like the rest. */
+    public function testTheWeekendEmailHasItsOwnSignUp()
+    {
+        $daily = fn (?float $snow) => array_map(fn ($i) => ['date' => now('America/New_York')->addDays($i)->toDateString(), 'smHours' => 10, 'snowIn' => $snow], range(0, 8));
+        foreach (['near-hill' => 4.0, 'dry-hill' => null] as $slug => $snow) {
+            $r = $this->resort($slug);
+            $r->newQuery()->whereKey($r->id)->update(['lat' => 43.0, 'lon' => -71.5, 'time_zone' => 'America/New_York', 'last_checked_at' => now(), 'last_daily' => json_encode($daily($snow))]);
+        }
+        foreach (['/' => 'home', '/snow-forecast' => 'snow', '/season' => 'season', '/trip-planner?state=VT' => 'trip'] as $url => $placement) {
+            $page = $this->get($url)->assertStatus(200)->getContent();
+            $this->assertSame(1, substr_count($page, '<section class="weekend-signup'), $url);
+            $this->assertStringContainsString('data-placement="' . $placement . '"', $page);
+        }
+        // The trip planner's knows the place already, rounded as the form would.
+        $this->get('/trip-planner?near=Boston%2C+MA&lat=42.3601&lon=-71.0589&radius=200')->assertStatus(200)->assertSee('name="place" class="form-control" placeholder="Town or ski resort" aria-label="Town or ski resort" maxlength="120" value="Stowe, VT"', false) // (the tests' geocoder names every point that)
+            ->assertSee('<input type="hidden" name="lat" value="42.36"><input type="hidden" name="lon" value="-71.06">', false);
+
+        // What its button sends (site.js): the weekend email, and nothing else.
+        \Illuminate\Support\Facades\Mail::fake();
+        $email = 'weekend-' . strtolower(\Str::random(5)) . '@example.com';
+        $this->post('/season', ['email' => $email, 'place' => '', 'lat' => '42.36', 'lon' => '-71.06', 'radius' => 200, 'powder_threshold_in' => 6, 'powder' => 0, 'weekend' => 1, 'good_days' => '', 'passes' => '', 'website' => '', 'units' => 'f'],
+            ['X-AJAX-HANDLER' => 'Alerts::onSubscribeArea', 'X-Requested-With' => 'XMLHttpRequest'])->assertStatus(200)->assertSee('Check ' . $email);
+        $sub = Subscription::whereHas('subscriber', fn ($q) => $q->where('email', $email))->firstOrFail();
+        $this->assertSame([true, false, null, 200, null], [(bool) $sub->weekend, (bool) $sub->powder, $sub->good_days ?: null, (int) $sub->area_radius_mi, $sub->confirmed_at]);
+
+        // The sample on /alerts is the real email's text, for Boston; a week with no amounts yet says so once.
+        \Cache::forget('weekend-sample');
+        $this->get('/alerts')->assertStatus(200)->assertSee('id="weekend-sample"', false)->assertSee('Where to ski this weekend near Boston, MA: Near-hill')->assertSee('in the forecast by Thursday')->assertDontSee('Fri no amount yet');
+        // Nothing to pick from: no sample, and the page is fine.
+        Resort::query()->update(['last_checked_at' => null]);
+        \Cache::forget('weekend-sample');
+        $this->get('/alerts')->assertStatus(200)->assertDontSee('id="weekend-sample"', false);
+    }
+
     public function testCopiesOfPagesCarryTheSiteThroughARush()
     {
         $copies = \AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class;

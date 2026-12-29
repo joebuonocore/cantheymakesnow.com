@@ -746,6 +746,26 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .alerts-form__title { font-weight: 600; margin: 0 0 0.4rem; text-wrap: balance; }
 .alerts-area-form, .pass-news-form { margin: 0; max-width: none; }
 .alerts-area-form .input-group { margin-top: 0.2rem; }
+/* The weekend email's own sign-up: one card, words then fields; side by side where there's room for both. */
+.weekend-signup { display: grid; gap: 0.75rem 2rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--surface); }
+.weekend-signup__about p { margin: 0; }
+.weekend-signup .section-title { margin: 0 0 0.35rem; }
+.weekend-signup .weekend-signup__form { display: grid; gap: 0.5rem; padding: 0; border: 0; background: none; }
+.weekend-signup__form .input-group { margin: 0; }
+.weekend-signup__form > p { margin: 0; }
+.season-page .weekend-signup, .split + .weekend-signup { margin-block: var(--stack); }
+@media (min-width: 992px) {
+    .weekend-signup--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
+    .weekend-signup--wide .weekend-signup__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+    .weekend-signup--wide .weekend-signup__form > p { grid-column: 1 / -1; }
+}
+.alerts-more > summary { padding: 0.5rem 0; cursor: pointer; }
+.alerts-more > .alerts-form { margin-top: 0.4rem; }
+.weekend-sample { margin-top: 1.75rem; }
+.weekend-sample__subject { font-weight: 600; padding-bottom: 0.6rem; border-bottom: 1px solid var(--chart-grid); }
+.weekend-sample__rows { padding-left: 1.2rem; margin: 0; }
+.weekend-sample__rows > li { margin-bottom: 0.7rem; }
+.weekend-sample__rows ul { padding-left: 1.1rem; margin: 0.15rem 0 0; }
 .alerts-option { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; }
 .alerts-option .form-select { width: auto; display: inline-block; padding-top: 0.15rem; padding-bottom: 0.15rem; }
 .alerts-form__row { display: flex; gap: 0.5rem; margin-top: 0.6rem; }

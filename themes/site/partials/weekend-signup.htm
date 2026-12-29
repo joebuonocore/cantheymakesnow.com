@@ -1,0 +1,23 @@
+description = "The Thursday \"where to ski this weekend\" email's own sign-up: a town, an email and one button (the full area form, alerts-area-form, also has powder and good-day alerts). site.js submits it to Alerts::onSubscribeArea like that form; its two hidden boxes say which email. Pass placement (home, snow, trip or season, for GA4), wide where the card spans the page (words beside fields), and place, lat and lon when the page knows them."
+==
+<section class="weekend-signup{{ wide ? ' weekend-signup--wide' }}" aria-labelledby="weekendSignup-{{ placement }}">
+    <div class="weekend-signup__about">
+        <h2 class="section-title" id="weekendSignup-{{ placement }}">Where to ski this weekend, every Thursday</h2>
+        <p>One free email in ski season: the best resorts within {{ 200|radius|raw }} of you for Friday to Sunday, from that afternoon's forecast. <a href="{{ 'alerts'|page({}, false) }}#weekend-sample">See a sample</a></p>
+    </div>
+    <form class="alerts-form alerts-area-form weekend-signup__form" data-placement="{{ placement }}" novalidate>
+        <div class="input-group">
+            <button type="button" class="btn btn-outline-secondary" data-area-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
+            <input type="text" name="place" class="form-control" placeholder="Town or ski resort" aria-label="Town or ski resort" maxlength="120" value="{{ place }}">
+        </div>
+        <input type="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
+        <button type="submit" class="btn btn-primary">Send me the weekend email</button>
+        <input type="hidden" name="lat" value="{{ lat }}"><input type="hidden" name="lon" value="{{ lon }}">
+        <input type="hidden" name="radius" value="200"><input type="hidden" name="powder_threshold_in" value="6">
+        <input type="checkbox" name="weekend" checked autocomplete="off" hidden><input type="checkbox" name="powder" autocomplete="off" hidden>
+        <p class="alerts-form__message" role="status" hidden></p>
+        <p class="alerts-form__fine">We'll email a link to confirm first. Unsubscribe anytime. We keep the place rounded to about a mile. <a href="{{ 'privacy'|page({}, false) }}">Privacy</a></p>
+        {# Hidden from people; bots fill it in (Alerts ignores those sign-ups). #}
+        <span class="correction-form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
+    </form>
+</section>

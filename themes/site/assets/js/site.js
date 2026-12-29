@@ -2547,7 +2547,7 @@
                     data = data || {};
                     show(data.message || 'Check your inbox to confirm.', !!data.ok);
                     if (data.ok) {
-                        track('alert_signup', { alert_type: area ? (form.elements.weekend && form.elements.weekend.checked ? (form.elements.powder.checked ? 'area_weekend' : 'weekend') : 'area') : 'resort', good_day: goodDays ? 1 : 0 });
+                        track('alert_signup', { alert_type: area ? (form.elements.weekend && form.elements.weekend.checked ? (form.elements.powder.checked ? 'area_weekend' : 'weekend') : 'area') : 'resort', good_day: goodDays ? 1 : 0, placement: form.getAttribute('data-placement') || 'form' });
                         form.elements.email.value = '';
                     }
                 },

@@ -45,14 +45,7 @@ class SendWeekend extends Command
             return 0;
         }
 
-        $cutoff = Carbon::now()->subHours(SnowBoard::FRESH_HOURS);
-        $resorts = Resort::isEnabled()->get()->map(fn (Resort $r) => [
-            'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon, 'timeZone' => $r->time_zone,
-            // (No word that it has opened: not somewhere to send people. One that opens on Saturday is, though it's closed today.)
-            'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff) && !DayVerdict::unconfirmed(is_array($r->last_verdict) ? $r->last_verdict : null),
-            'daily' => $r->last_daily ?: [],
-            'verdict' => is_array($r->last_verdict) ? ($r->last_verdict['days'] ?? []) : [],
-        ])->all();
+        $resorts = self::resorts(Resort::isEnabled()->get());
 
         $sent = 0;
         foreach ($subs as $sub) {
@@ -95,6 +88,19 @@ class SendWeekend extends Command
         }
         $this->info(($dryRun ? 'Would send' : 'Sent') . " to " . ($dryRun ? $subs->count() : $sent) . ' subscriptions.');
         return 0;
+    }
+
+    /** Resort models as the picks need them (WeekendPicks::pick). */
+    public static function resorts($resorts): array
+    {
+        $cutoff = Carbon::now()->subHours(SnowBoard::FRESH_HOURS);
+        return $resorts->map(fn (Resort $r) => [
+            'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon, 'timeZone' => $r->time_zone,
+            // (No word that it has opened: not somewhere to send people. One that opens on Saturday is, though it's closed today.)
+            'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff) && !DayVerdict::unconfirmed(is_array($r->last_verdict) ? $r->last_verdict : null),
+            'daily' => $r->last_daily ?: [],
+            'verdict' => is_array($r->last_verdict) ? ($r->last_verdict['days'] ?? []) : [],
+        ])->all();
     }
 
     /** The subject and the resorts, in the subscriber's units. */

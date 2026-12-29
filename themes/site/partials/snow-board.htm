@@ -37,6 +37,9 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
     </div>
 </section>
 
+{# Above the long list, which runs to hundreds of resorts. #}
+{% partial 'weekend-signup' placement='snow' %}
+
 <section class="snow-board" aria-labelledby="snowListTitle">
     <div class="snow-board__head">
         <h2 class="section-title" id="snowListTitle">New snow by resort</h2>
@@ -77,5 +80,8 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
     <p class="snow-board__meta" data-swap="meta">{% if board.updatedLabel %}From NOAA and Open-Meteo forecasts for {{ board.checked }} resorts, updated {{ board.updatedLabel }}.{% endif %}</p>
 </section>
 
-{% partial 'alerts-area-form' %}
+<details class="alerts-more">
+    <summary>Or get powder and good-day alerts for the resorts near you</summary>
+    {% partial 'alerts-area-form' %}
+</details>
 </div>

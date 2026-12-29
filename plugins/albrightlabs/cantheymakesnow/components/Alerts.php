@@ -15,6 +15,8 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\Throttle;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
+use AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks;
+use AlbrightLabs\CanTheyMakeSnow\Console\SendWeekend;
 
 /**
  * Alerts Component
@@ -69,6 +71,37 @@ class Alerts extends ComponentBase
         $this->page['confirmedLabel'] = $subscriber && is_string(get('confirmed')) ? $this->confirmedLabel($subscriber, get('confirmed')) : null;
         $this->prepareManage($subscriber);
         $this->page->meta_title = 'Your alerts · Can They Make Snow?';
+    }
+
+    /** Where the sample weekend email on /alerts is for. */
+    const SAMPLE = ['label' => 'Boston, MA', 'lat' => 42.36, 'lon' => -71.06, 'radius' => 200];
+
+    /**
+     * What Thursday's "where to ski this weekend" email would say today for a sample town, for people deciding
+     * whether to sign up: SendWeekend::compose() (subject, rows, weekend), or null when there's nothing to
+     * pick from. Worked out once an hour, from the resorts around it only.
+     */
+    public function weekendSample(): ?array
+    {
+        return \Cache::remember('weekend-sample', 3600, function () {
+            [$lat, $lon] = [self::SAMPLE['lat'], self::SAMPLE['lon']];
+            $resorts = SendWeekend::resorts(\AlbrightLabs\CanTheyMakeSnow\Models\Resort::isEnabled()->whereBetween('lat', [$lat - 3.2, $lat + 3.2])->whereBetween('lon', [$lon - 4.2, $lon + 4.2])->get());
+            $dates = WeekendPicks::dates(\Carbon\Carbon::now('UTC'));
+            $picks = WeekendPicks::pick($resorts, ['lat' => $lat, 'lon' => $lon, 'radius' => self::SAMPLE['radius']], $dates);
+            if (!$picks) {
+                return ['email' => null];
+            }
+            $sub = new Subscription();
+            $sub->setRelation('subscriber', new Subscriber());
+            [$sub->area_label, $sub->area_lat, $sub->area_lon, $sub->area_radius_mi] = [self::SAMPLE['label'], $lat, $lon, self::SAMPLE['radius']];
+            $email = (new SendWeekend())->compose($sub, $picks, $dates);
+            // Early in the week NOAA has no amounts for the weekend yet; by Thursday it does.
+            foreach ($email['rows'] as &$row) {
+                $row['snowLine'] = substr_count($row['snowLine'], 'no amount yet') === 3 ? 'each day\'s amount, in the forecast by Thursday' : $row['snowLine'];
+            }
+            unset($row);
+            return ['email' => $email];
+        })['email'];
     }
 
     /**
