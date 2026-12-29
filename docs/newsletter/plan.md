@@ -1,6 +1,6 @@
 # Newsletter plan
 
-Saved 2026-12-17. Discussed with Joe; nothing built yet. Build only after Joe says go, and plan the build in plan mode first.
+**See build-plan.md (December 29, 2026) first: it replaces the build list below with a much smaller one.** Saved 2026-12-17. Discussed with Joe; nothing built yet. Build only after Joe says go, and plan the build in plan mode first.
 
 ## The idea
 

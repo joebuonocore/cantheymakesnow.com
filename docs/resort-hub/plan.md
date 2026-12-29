@@ -152,7 +152,7 @@ Each release goes live on its own and is useful without the ones after it. Later
 | R8 | **Snowmaking details** | Snowmaking coverage and water sources per resort, where published | R2 |
 | R9 | **History timelines** | Lift history (with Lift Blog as a partner or link) and trail maps by year, as one timeline | R2 |
 | R10 | **Lost ski areas** | History pages for closed resorts, with NELSAP and DCSki | R2, R9 |
-| R11 | **Opening-day predictor** | "Likely to open around…" from our snowmaking hours and past opening days; ties into the awards | R5, plus a season of opening days |
+| R11 | **Opening-day predictor** | (Checked 2026-12-29: docs/opening-day/plan.md. Build for autumn 2027.) "Likely to open around…" from our snowmaking hours and past opening days; ties into the awards | R5, plus a season of opening days |
 
 **R1 reworked (2026-12-18):** Joe found the first version of R1 (long tables of every pass, product and resort) not digestible or interactive enough. People arrive with their own question: where to ski on the pass they have, when they can't use it, and which pass to buy. So R1 now leads with the visitor's own pass, saved in the browser like °F/°C, and uses it to filter the live forecasts. The planned pass-family filter for lists and the map was replaced by this.
 
