@@ -332,6 +332,7 @@ class SiteTest extends PluginTestCase
             $page = html_entity_decode($this->get($url)->assertStatus(200)->getContent(), ENT_QUOTES);
             $this->assertStringContainsString($soon, $page, $url);
             $this->assertStringNotContainsString('No measurable snow is forecast at any', $page, $url);
+            $this->assertDoesNotMatchRegularExpression('/resort open for the season has new snow due/', $page, $url);
             $this->assertStringNotContainsString('Too warm to make snow in the next 48 hours', $page, $url);
         }
     }

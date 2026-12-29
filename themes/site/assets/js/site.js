@@ -1384,7 +1384,10 @@
             var fresh = !isStale(point);
             if (mode === 'snow' && point.type === 'resort') {
                 var snow = point.snow48;
-                return point.label + ' · ' + (snow && snowLevel(snow.in) ? snow[units()] + ' new snow' : 'No new snow') + ' in the next 48 h' + (fresh ? '' : ' when last checked');
+                if (!snow) {
+                    return point.label + ' · No snow amount yet'; // not checked yet, or on the backup forecast, which has none
+                }
+                return point.label + ' · ' + (snowLevel(snow.in) ? snow[units()] + ' new snow' : 'No new snow') + ' in the next 48 h' + (fresh ? '' : ' when last checked');
             }
             return point.label + (point.natural ? ' · No snowmaking' : point.tier ? ' · ' + TIER_NAMES[point.tier] + (fresh ? '' : ' when last checked') : '');
         }
@@ -1605,7 +1608,7 @@
             var fresh = !isStale(point);
             if (mode === 'snow' && resort) {
                 var snow = point.snow48;
-                status.textContent = (snow && snowLevel(snow.in) ? snow[units()] + ' of new snow' : 'No new snow') + ' in the next 48 hours' + (fresh ? '' : ', when last checked');
+                status.textContent = !snow ? 'No snow amount yet' : (snowLevel(snow.in) ? snow[units()] + ' of new snow' : 'No new snow') + ' in the next 48 hours' + (fresh ? '' : ', when last checked');
             } else if (point.natural) {
                 status.textContent = 'No snowmaking: natural snow only';
             } else if (point.tier) {

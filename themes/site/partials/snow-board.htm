@@ -30,7 +30,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
                 {% endfor %}
             </ol>
         {% else %}
-            <p class="top-list__empty">No {{ scope.adj ? scope.adj ~ ' ' }}resort open for the season has new snow due in the next 24 hours or can make snow right now.</p>
+            <p class="top-list__empty">{% if Locations.snowBoard(scope.codes).checked %}No {{ scope.adj ? scope.adj ~ ' ' }}resort open for the season has new snow due in the next 24 hours or can make snow right now.{% else %}Forecasts for these resorts aren't in yet. Check back within the hour.{% endif %}</p>
         {% endif %}
     </div>
     {% endfor %}
