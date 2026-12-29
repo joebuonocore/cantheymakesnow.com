@@ -2398,6 +2398,7 @@
             box.querySelector('[data-area-pass-names]').textContent = list.length > 1 ? list.slice(0, -1).join(', ') + ' or ' + list[list.length - 1] : (list[0] || 'passes');
             box.hidden = false;
         });
+        initWeekendPicks();
         // Area alerts start from the visitor's saved starting point, if they've set one.
         document.querySelectorAll('.alerts-area-form').forEach(function (form) { prefillNear(form, 'place'); });
         // Area alerts: the location button fills in the visitor's location, rounded to about a
@@ -2412,6 +2413,7 @@
                 form.elements.lat.value = position.coords.latitude.toFixed(2);
                 form.elements.lon.value = position.coords.longitude.toFixed(2);
                 form.elements.place.value = 'My location';
+                form.setAttribute('data-point', 'My location');
             }, function () {
                 form.elements.place.focus();
             }, { maximumAge: 600000, timeout: 10000 });
@@ -2505,7 +2507,12 @@
                 show('Pick at least one day for good-day alerts.', false);
                 return;
             }
-            if (area && !form.elements.place.value.trim() && !form.elements.lat.value) {
+            // The hidden point counts only for the name it came with: Back can bring a typed town back beside
+            // the page's own point. A name goes along for the email's wording; one that isn't a town's doesn't.
+            var place = area ? form.elements.place.value.trim() : '';
+            var point = area && form.elements.lat.value && (!place || place === form.getAttribute('data-point'));
+            var unnamed = /^(my location|your |a spot |the spot )/i.test(place);
+            if (area && !point && (!place || unnamed)) {
                 show('Enter a town or use your location.', false);
                 form.elements.place.focus();
                 return;
@@ -2519,9 +2526,9 @@
             oc.ajax(area ? 'Alerts::onSubscribeArea' : 'Alerts::onSubscribe', {
                 data: area ? {
                     email: email,
-                    place: form.elements.lat.value ? '' : form.elements.place.value.trim(),
-                    lat: form.elements.lat.value,
-                    lon: form.elements.lon.value,
+                    place: unnamed ? '' : place,
+                    lat: point ? form.elements.lat.value : '',
+                    lon: point ? form.elements.lon.value : '',
                     radius: form.elements.radius.value,
                     powder_threshold_in: form.elements.powder_threshold_in.value,
                     powder: !form.elements.powder || form.elements.powder.checked ? 1 : 0,
@@ -2560,6 +2567,52 @@
                 }
             });
         });
+    }
+
+    // The weekend email's card shows a real pick near a big town. Where the page is about a place (a trip's),
+    // or the visitor has a saved starting point, the one near there instead (posted, so the place stays out
+    // of the server's logs).
+    function initWeekendPicks() {
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.weekend-signup'));
+        cards.forEach(function (card) {
+            var form = card.querySelector('form');
+            // (As the page came: a saved starting point is filled in after this.)
+            card.weekendPlace = form.elements.lat.value ? { label: form.elements.place.value, lat: parseFloat(form.elements.lat.value), lon: parseFloat(form.elements.lon.value) } : null;
+        });
+        function fill(card, near) {
+            card.classList.add('is-finding');
+            fetch('/weekend/pick.json', { method: 'POST', body: new URLSearchParams({ lat: near.lat.toFixed(1), lon: near.lon.toFixed(1) }) })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; })
+                .then(function (data) {
+                    card.classList.remove('is-finding');
+                    if (!data) {
+                        return; // the big town's stays
+                    }
+                    var line = card.querySelector('[data-pick="near"]');
+                    line.textContent = '';
+                    card.classList.add('has-near');
+                    if (!data.pick) {
+                        return;
+                    }
+                    var link = document.createElement('a');
+                    link.href = data.pick.url;
+                    link.textContent = data.pick.name;
+                    line.appendChild(document.createTextNode(data.pick.when + ' near ' + (/^(my location|your )/i.test(near.label) ? 'you' : near.label) + ': '));
+                    line.appendChild(link);
+                    line.appendChild(document.createTextNode('. ' + data.pick.says));
+                });
+        }
+        function update() {
+            cards.forEach(function (card) {
+                var near = card.weekendPlace || myNear();
+                if (near) {
+                    fill(card, near);
+                }
+            });
+        }
+        update();
+        document.addEventListener('ctms:near', update);
     }
 
     // ---- Snow forecast page: 24/48/72-hour switch ------------------------------
@@ -3284,7 +3337,8 @@
             el.lat.value = near.lat.toFixed(2);
             el.lon.value = near.lon.toFixed(2);
         }
-        var select = el.radius;
+        form.setAttribute('data-point', near.label); // the name the point goes with
+        var select = el.radius && el.radius.options ? el.radius : null; // (the weekend email's card has no distance to pick)
         var radius = myRadius();
         if (select && myUnit() === 'h' && myHours() && select.querySelector('option[value="h' + myHours() + '"]')) {
             select.value = 'h' + myHours();
@@ -5074,35 +5128,17 @@
                 setCountry('');
             }
         });
-        initLookupForm();
-        initSearch();
-        initForecast();
-        initSaved();
-        initZones();
-        initAlerts();
-        initMenu();
-        initComparePicker();
-        initMyResorts();
-        initMyHome();
-        initMeasure();
-        initPlanner();
-        initTripPlanner();
-        initDistanceOptions();
-        initSeasonWatch();
-        initHistoryFilter();
-        initStatesPicker();
-        initInfoTips();
-        initPasses();
-        initPassProducts();
-        initPassTools();
-        initPassFinder();
-        initStripTips();
-        initPrivacy();
-        initCorrections();
-        initLostMap();
-        initSnowBoard();
-        initEmbedBuilder();
-        initMap();
+        // Each part starts by itself: one that fails can't keep the others from starting (its error still reaches the console).
+        [initLookupForm, initSearch, initForecast, initSaved, initZones, initAlerts, initMenu, initComparePicker,
+            initMyResorts, initMyHome, initMeasure, initPlanner, initTripPlanner, initDistanceOptions, initSeasonWatch,
+            initHistoryFilter, initStatesPicker, initInfoTips, initPasses, initPassProducts, initPassTools, initPassFinder,
+            initStripTips, initPrivacy, initCorrections, initLostMap, initSnowBoard, initEmbedBuilder, initMap].forEach(function (init) {
+            try {
+                init();
+            } catch (e) {
+                setTimeout(function () { throw e; });
+            }
+        });
     }
 
     if (document.readyState === 'loading') {

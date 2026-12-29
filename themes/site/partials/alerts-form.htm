@@ -1,6 +1,6 @@
 description = "Alert signup form for a resort result; toggled by the Get alerts button. Expects result (with resort)."
 ==
-<form class="alerts-form" id="alertsForm" data-resort="{{ result.resort.slug }}" hidden novalidate>
+<form method="post" class="alerts-form" id="alertsForm" data-resort="{{ result.resort.slug }}" hidden novalidate>
     <p class="alerts-form__title">Email me about {{ result.resort.name }} when…</p>
     {% if not (result.resort.snowmakingFacts.none ?? false) %}
     <label class="alerts-option">

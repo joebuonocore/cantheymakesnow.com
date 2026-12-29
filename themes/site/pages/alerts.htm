@@ -19,7 +19,7 @@ meta_description = "Get an email when your ski resort can make snow, or when a p
             {% elseif alertsAction == 'confirm' %}
                 <div class="message-page">
                     <h1 class="page-title">Confirm your alerts</h1>
-                    <p>We'll email {{ subscription.subscriber.email }} about <strong>{{ subscription.placeLabel() }}</strong>: {{ subscription.describe() }}.</p>
+                    <p>{% if adding %}You'll also get {{ subscription.describeWeekend() }} for <strong>{{ subscription.placeLabel() }}</strong>, at {{ subscription.subscriber.email }}. The alerts you have now stay on.{% else %}We'll email {{ subscription.subscriber.email }} about <strong>{{ subscription.placeLabel() }}</strong>: {{ subscription.describe() }}.{% endif %}</p>
                     {% if subscription.subscriber.unsubscribed_at %}<p>Only this alert will start. The ones you stopped will stay off.</p>{% endif %}
                     <form method="post">
                         <button type="submit" class="btn btn-primary">Confirm alerts</button>
@@ -78,20 +78,20 @@ meta_description = "Get an email when your ski resort can make snow, or when a p
                             <h2 class="section-title" id="weekendSampleTitle">The Thursday email <span>a sample from today's forecast, for Boston</span></h2>
                             <div class="list-card">
                                 <p class="weekend-sample__subject">{{ sample.subject }}</p>
-                                <p>The best places to ski this weekend ({{ sample.weekend }}) within {{ sample.radius }} of {{ sample.place }}, from this afternoon's forecast.</p>
+                                <p>The best places to ski on the weekend of {{ sample.weekend }}, within {{ sample.radius }} of {{ sample.place }}.</p>
                                 <ol class="weekend-sample__rows">
                                     {% for r in sample.rows|slice(0, 3) %}
                                         <li><strong>{{ r.name }}, {{ r.state|stateLabel }}</strong>{% if r.distance %} ({{ r.distance }}){% endif %}
                                             <ul>
                                                 {% if r.rateLine %}<li>Should I go? {{ r.rateLine }}</li>{% endif %}
-                                                <li>New snow: {{ r.snowLine }}</li>
+                                                {% if r.snowLine %}<li>New snow: {{ r.snowLine }}</li>{% endif %}
                                                 {% if r.smLine %}<li>Cold enough to make snow: {{ r.smLine }}</li>{% endif %}
                                                 {% if r.bestLine %}<li>{{ r.bestLine }}</li>{% endif %}
                                             </ul>
                                         </li>
                                     {% endfor %}
                                 </ol>
-                                {% if sample.rows|length > 3 %}<p class="snow-board__meta">And {{ sample.rows|length - 3 }} more, each with a link to its full forecast. Yours is for your town, in your units.</p>{% endif %}
+                                {% if sample.rows|length > 3 %}<p class="snow-board__meta">And {{ sample.rows|length - 3 }} more, each with a link to its full forecast. Yours is for your town, in your units, with each day's new snow where the forecast has it.</p>{% endif %}
                             </div>
                         </section>
                         {% endif %}

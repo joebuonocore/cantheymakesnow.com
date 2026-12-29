@@ -16,6 +16,8 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks;
+use AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner;
+use AlbrightLabs\CanTheyMakeSnow\Classes\AreaAlerts;
 use AlbrightLabs\CanTheyMakeSnow\Console\SendWeekend;
 
 /**
@@ -58,6 +60,8 @@ class Alerts extends ComponentBase
             $subscription = request()->hasValidSignature(false) ? Subscription::with(['subscriber', 'resort'])->find($this->param('token')) : null;
             $this->page['alertsAction'] = $subscription ? 'confirm' : null;
             $this->page['subscription'] = $subscription;
+            // A link that adds the weekend email to alerts already on (Subscription::confirmUrl).
+            $this->page['adding'] = $subscription && $subscription->confirmed_at && get('add') === 'weekend';
             $this->page['linkExpired'] = !$subscription;
             return;
         }
@@ -73,31 +77,52 @@ class Alerts extends ComponentBase
         $this->page->meta_title = 'Your alerts · Can They Make Snow?';
     }
 
-    /** Where the sample weekend email on /alerts is for. */
-    const SAMPLE = ['label' => 'Boston, MA', 'lat' => 42.36, 'lon' => -71.06, 'radius' => 200];
+    /** Big towns whose weekend picks stand for each part of the world on the sign-up card; the first is /alerts' sample. */
+    const TOWNS = ['us' => ['label' => 'Boston, MA', 'lat' => 42.36, 'lon' => -71.06], 'eu' => ['label' => 'Munich', 'lat' => 48.14, 'lon' => 11.58], 'jp' => ['label' => 'Tokyo', 'lat' => 35.68, 'lon' => 139.77]];
+    const TOWN_RADIUS = 200;
+
+    /** A place's picks for the coming weekend (WeekendPicks::pick), its days, and its time zone, from the resorts around it only. */
+    public static function weekendNear(float $lat, float $lon): array
+    {
+        $wide = 3.2 / max(0.3, cos(deg2rad($lat)));
+        $resorts = SendWeekend::resorts(Resort::isEnabled()->whereBetween('lat', [$lat - 3.2, $lat + 3.2])->whereBetween('lon', [$lon - $wide, $lon + $wide])->get());
+        $area = ['lat' => $lat, 'lon' => $lon, 'radius' => self::TOWN_RADIUS];
+        $timeZone = TripPlanner::timeZone($resorts, $area);
+        $dates = WeekendPicks::dates(\Carbon\Carbon::now('UTC'), $timeZone);
+        return [WeekendPicks::pick($resorts, $area, $dates), $dates, $timeZone];
+    }
+
+    /** The sign-up card's line for each of TOWNS ('us' => WeekendPicks::headline() and 'town'), without those that have none. Worked out once an hour. */
+    public function weekendTeasers(): array
+    {
+        return array_filter(Cache::remember('weekend-teasers', 3600, fn () => array_map(function ($town) {
+            [$picks, , $timeZone] = self::weekendNear($town['lat'], $town['lon']);
+            $line = WeekendPicks::headline($picks, \Carbon\Carbon::now('UTC'), $timeZone);
+            return $line ? $line + ['town' => preg_replace('/,.*/', '', $town['label'])] : null;
+        }, self::TOWNS)));
+    }
 
     /**
      * What Thursday's "where to ski this weekend" email would say today for a sample town, for people deciding
      * whether to sign up: SendWeekend::compose() (subject, rows, weekend), or null when there's nothing to
-     * pick from. Worked out once an hour, from the resorts around it only.
+     * pick from. Worked out once an hour.
      */
     public function weekendSample(): ?array
     {
-        return \Cache::remember('weekend-sample', 3600, function () {
-            [$lat, $lon] = [self::SAMPLE['lat'], self::SAMPLE['lon']];
-            $resorts = SendWeekend::resorts(\AlbrightLabs\CanTheyMakeSnow\Models\Resort::isEnabled()->whereBetween('lat', [$lat - 3.2, $lat + 3.2])->whereBetween('lon', [$lon - 4.2, $lon + 4.2])->get());
-            $dates = WeekendPicks::dates(\Carbon\Carbon::now('UTC'));
-            $picks = WeekendPicks::pick($resorts, ['lat' => $lat, 'lon' => $lon, 'radius' => self::SAMPLE['radius']], $dates);
+        return Cache::remember('weekend-sample', 3600, function () {
+            $town = self::TOWNS['us'];
+            [$picks, $dates] = self::weekendNear($town['lat'], $town['lon']);
             if (!$picks) {
                 return ['email' => null];
             }
             $sub = new Subscription();
             $sub->setRelation('subscriber', new Subscriber());
-            [$sub->area_label, $sub->area_lat, $sub->area_lon, $sub->area_radius_mi] = [self::SAMPLE['label'], $lat, $lon, self::SAMPLE['radius']];
+            [$sub->area_label, $sub->area_lat, $sub->area_lon, $sub->area_radius_mi] = [$town['label'], $town['lat'], $town['lon'], self::TOWN_RADIUS];
             $email = (new SendWeekend())->compose($sub, $picks, $dates);
-            // Early in the week NOAA has no amounts for the weekend yet; by Thursday it does.
+            // Shown any day of the week, so only the days it has numbers for: on a Tuesday none has its snow yet, on a Saturday Friday is over.
+            $known = fn (?string $line) => implode(' · ', array_filter(explode(' · ', (string) $line), fn ($part) => $part !== '' && !preg_match('/ (n\/a|no amount yet)$/', $part))) ?: null;
             foreach ($email['rows'] as &$row) {
-                $row['snowLine'] = substr_count($row['snowLine'], 'no amount yet') === 3 ? 'each day\'s amount, in the forecast by Thursday' : $row['snowLine'];
+                [$row['snowLine'], $row['smLine']] = [$known($row['snowLine']), $known($row['smLine'])];
             }
             unset($row);
             return ['email' => $email];
@@ -205,7 +230,8 @@ class Alerts extends ComponentBase
         $data = [
             'email' => trim(self::text('email')),
             'place' => trim(self::text('place')),
-            'area_radius_mi' => (int) post('radius', 200),
+            // 'auto': the weekend email's card, which doesn't ask (200 miles, or 300 where the nearest resort is further).
+            'area_radius_mi' => ($auto = self::text('radius') === 'auto') ? 200 : (int) post('radius', 200),
             'powder_threshold_in' => (int) post('powder_threshold_in', 6),
             'units' => post('units') === 'c' ? 'c' : 'f',
         ];
@@ -236,9 +262,18 @@ class Alerts extends ComponentBase
             return $this->reply(false, 'Too many signups from your connection. Please try again later.');
         }
 
-        $area = AreaResolver::resolve($data['place'], $hasCoords ? (float) post('lat') : null, $hasCoords ? (float) post('lon') : null);
+        $area = AreaResolver::named($data['place'], $hasCoords ? (float) post('lat') : null, $hasCoords ? (float) post('lon') : null);
         if (isset($area['error'])) {
             return $this->reply(false, $area['error']);
+        }
+        // Somewhere with no resort in reach would confirm and then never hear from us: say so now.
+        $nearest = Resort::isEnabled()->toBase()->get(['lat', 'lon'])->min(fn ($r) => AreaAlerts::distanceMi($area['lat'], $area['lon'], (float) $r->lat, (float) $r->lon));
+        if ($auto && $nearest > 200) {
+            $data['area_radius_mi'] = max(Subscription::RADII);
+        }
+        if ($nearest === null || $nearest > $data['area_radius_mi']) {
+            $within = Subscription::radius($data['area_radius_mi'], $data['units']);
+            return $this->reply(false, "No ski resort we track is within {$within} of {$area['label']}. Try " . ($data['area_radius_mi'] < max(Subscription::RADII) ? 'a wider distance.' : 'a town nearer the mountains.'));
         }
 
         $subscriber = Subscriber::firstOrNew(['email' => strtolower($data['email'])]);
@@ -255,8 +290,15 @@ class Alerts extends ComponentBase
         ])->first();
         $confirmedAreas = $subscriber->subscriptions()->areas()->whereNotNull('confirmed_at')->count();
 
-        // Already confirmed, or at the limit: send the owner their manage link instead.
         $active = $subscription && $subscription->confirmed_at && !$subscriber->unsubscribed_at;
+        // The weekend email added to alerts they already get for that place: a link that adds just that.
+        if ($active && $weekend && !$subscription->weekend && !$powder && !$goodDays) {
+            $sent = $this->sendOnce("add-weekend:{$subscription->id}", 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
+                'resort' => $subscription->placeLabel(), 'what' => Subscription::WEEKEND_WORDS, 'confirmUrl' => $subscription->confirmUrl('weekend'), 'days' => Subscription::CONFIRM_LINK_DAYS,
+            ]);
+            return $sent ? $this->reply(true, "Almost done. {$inbox}") : $this->reply(false, "We couldn't send email just now. Please try again in a few minutes.");
+        }
+        // Already confirmed, or at the limit: send the owner their manage link instead.
         if ($active || (!$subscription && $confirmedAreas >= Subscription::MAX_AREAS)) {
             $sent = $this->sendOnce("manage:{$subscriber->id}", 'albrightlabs.cantheymakesnow::mail.manage', $subscriber, [
                 'resort' => $active ? $subscription->placeLabel() : $area['label'],
@@ -272,7 +314,19 @@ class Alerts extends ComponentBase
         if (!$subscription && $subscriber->subscriptions()->whereNull('confirmed_at')->count() >= self::MAX_PENDING) {
             return $this->reply(true, "Almost done. {$inbox}");
         }
-                $subscription = $subscription ?: new Subscription();
+        // Asked for a moment ago and not confirmed yet (the page has two forms): this adds to it.
+        $passes = Passes::parseProducts(self::text('passes'));
+        if ($subscription && !$subscription->confirmed_at && $subscription->created_at?->gte(now()->subHour())) {
+            if ($subscription->powder && !$powder) {
+                [$powder, $data['powder_threshold_in']] = [true, $subscription->powder_threshold_in];
+            }
+            $weekend = $weekend || $subscription->weekend;
+            $goodDays = $goodDays ?: $subscription->good_days;
+            if ($auto) {
+                [$data['area_radius_mi'], $passes] = [$subscription->area_radius_mi, $subscription->passIds()];
+            }
+        }
+        $subscription = $subscription ?: new Subscription();
         $subscription->subscriber_id = $subscriber->id;
         $subscription->resort_id = null;
         $subscription->area_label = $area['label'];
@@ -285,13 +339,13 @@ class Alerts extends ComponentBase
         $subscription->good_days = $goodDays;
         $subscription->powder_threshold_in = $data['powder_threshold_in'];
         // Only resorts on the visitor's saved passes, when they ask for that (sent from the browser).
-        $passes = Passes::parseProducts(self::text('passes'));
         $subscription->passes = $passes ? implode(',', $passes) : null;
         $subscription->confirmed_at = null;
         $subscription->updated_at = now();
         $subscription->save();
 
-        $sent = $this->sendOnce("confirm:{$subscription->id}", 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
+        // (Asked for something more since: the new words go out too.)
+        $sent = $this->sendOnce("confirm:{$subscription->id}:" . md5($subscription->placeLabel() . $subscription->describe()), 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
             'resort' => $subscription->placeLabel(),
             'what' => $subscription->describe(),
             'confirmUrl' => $subscription->confirmUrl(),

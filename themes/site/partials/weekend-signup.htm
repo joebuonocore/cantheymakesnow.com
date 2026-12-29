@@ -3,9 +3,12 @@ description = "The Thursday \"where to ski this weekend\" email's own sign-up: a
 <section class="weekend-signup{{ wide ? ' weekend-signup--wide' }}" aria-labelledby="weekendSignup-{{ placement }}">
     <div class="weekend-signup__about">
         <h2 class="section-title" id="weekendSignup-{{ placement }}">Where to ski this weekend, every Thursday</h2>
-        <p>One free email in ski season: the best resorts within {{ 200|radius|raw }} of you for Friday to Sunday, from that afternoon's forecast. <a href="{{ 'alerts'|page({}, false) }}#weekend-sample">See a sample</a></p>
+        <p>One free email in ski season: the best resorts near you for Friday to Sunday, from that afternoon's forecast.{% if Alerts.weekendSample() %} <a href="{{ 'alerts'|page({}, false) }}#weekend-sample">See a sample</a>{% endif %}</p>
+        {# A real pick near a big town in the visitor's part of the world (custom.css shows the one that fits), or near their saved starting point (site.js). #}
+        {% for part, pick in Alerts.weekendTeasers() %}<p class="weekend-pick" data-pick="{{ part }}">{{ pick.when }} near {{ pick.town }}: <a href="{{ ('resorts/' ~ pick.slug)|app }}">{{ pick.name }}</a>. {{ pick.says }}</p>{% endfor %}
+        <p class="weekend-pick" data-pick="near" aria-live="polite"></p>
     </div>
-    <form class="alerts-form alerts-area-form weekend-signup__form" data-placement="{{ placement }}" novalidate>
+    <form method="post" class="alerts-form alerts-area-form weekend-signup__form" data-placement="{{ placement }}"{% if place and lat %} data-point="{{ place }}"{% endif %} novalidate>
         <div class="input-group">
             <button type="button" class="btn btn-outline-secondary" data-area-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
             <input type="text" name="place" class="form-control" placeholder="Town or ski resort" aria-label="Town or ski resort" maxlength="120" value="{{ place }}">
@@ -13,7 +16,7 @@ description = "The Thursday \"where to ski this weekend\" email's own sign-up: a
         <input type="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
         <button type="submit" class="btn btn-primary">Send me the weekend email</button>
         <input type="hidden" name="lat" value="{{ lat }}"><input type="hidden" name="lon" value="{{ lon }}">
-        <input type="hidden" name="radius" value="200"><input type="hidden" name="powder_threshold_in" value="6">
+        <input type="hidden" name="radius" value="auto"><input type="hidden" name="powder_threshold_in" value="6">
         <input type="checkbox" name="weekend" checked autocomplete="off" hidden><input type="checkbox" name="powder" autocomplete="off" hidden>
         <p class="alerts-form__message" role="status" hidden></p>
         <p class="alerts-form__fine">We'll email a link to confirm first. Unsubscribe anytime. We keep the place rounded to about a mile. <a href="{{ 'privacy'|page({}, false) }}">Privacy</a></p>

@@ -69,6 +69,9 @@ Route::post('alerts/confirm/{subscription}', function ($id) {
     if (!$subscription) {
         return redirect('alerts?expired=1');
     }
+    if (request()->query('add') === 'weekend') {
+        $subscription->weekend = true; // (signed: only the link we sent can ask)
+    }
     $subscription->confirm();
 
     $confirmed = $subscription->resort ? $subscription->resort->slug : ($subscription->isPassNews() ? 'news-' : 'area-') . $subscription->id;
@@ -93,6 +96,30 @@ Route::match(['get', 'post'], 'alerts/unsubscribe-now/{token}', function ($token
 
 // robots.txt and favicon.ico are static files in the web root: nginx serves
 // those two names itself and would 404 them before they reach the app.
+
+/**
+ * The sign-up card's line for a visitor's saved starting point: {pick: {when, name, url, says}} or {pick: null}.
+ * Posted, so the place stays out of the request logs; rounded to a tenth of a degree and kept an hour.
+ */
+Route::post('weekend/pick.json', function () {
+    [$lat, $lon] = [request()->input('lat'), request()->input('lon')];
+    if (!is_numeric($lat) || !is_numeric($lon) || abs((float) $lat) > 90 || abs((float) $lon) > 180) {
+        return response()->json(['error' => 'not_found'], 404);
+    }
+    [$lat, $lon] = [round((float) $lat, 1), round((float) $lon, 1)];
+    $key = "weekend-pick:{$lat}:{$lon}";
+    $kept = Cache::get($key);
+    if (!$kept) {
+        if (!Throttle::attempt('lookup')) {
+            return response()->json(['error' => 'rate_limited'], 429);
+        }
+        [$picks, , $timeZone] = \AlbrightLabs\CanTheyMakeSnow\Components\Alerts::weekendNear($lat, $lon);
+        $kept = ['pick' => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::headline($picks, \Carbon\Carbon::now('UTC'), $timeZone)];
+        Cache::put($key, $kept, 3600);
+    }
+    $pick = $kept['pick'];
+    return response()->json(['pick' => $pick ? ['when' => $pick['when'], 'name' => $pick['name'], 'says' => $pick['says'], 'url' => \AlbrightLabs\CanTheyMakeSnow\Models\Resort::urlFor($pick['slug'])] : null], 200, ['Cache-Control' => 'no-store']);
+});
 
 /** The newest month's snow awards. */
 Route::get('season/awards', function () {

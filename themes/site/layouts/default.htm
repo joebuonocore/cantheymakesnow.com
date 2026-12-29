@@ -55,7 +55,7 @@ description = "Default layout"
             // A page's address without the place that was looked up.
             function publicUrl(href) {
                 var url = new URL(href, location.href);
-                ['lat', 'lon', 'address', 'near', 'internal'].forEach(function (key) { url.searchParams.delete(key); });
+                ['lat', 'lon', 'address', 'near', 'place', 'email', 'internal'].forEach(function (key) { url.searchParams.delete(key); });
                 return url.href;
             }
             // ?internal=on marks this browser as the site owner's (GA4's "Internal traffic" filter drops it), ?internal=off undoes it.

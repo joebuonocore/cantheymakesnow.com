@@ -17,6 +17,8 @@ class Subscription extends Model
 
     const POWDER_THRESHOLDS = [3, 6, 12];
     const SNOWMAKING_TIERS = ['marginal', 'great'];
+    /** The weekend email, as confirmations name it. */
+    const WEEKEND_WORDS = 'a Thursday email on where to ski this weekend';
     const CONFIRM_LINK_DAYS = 7;
 
     /** Days an unsubscribed address is kept, so "undo" on the manage page works; then it is deleted. */
@@ -142,9 +144,10 @@ class Subscription extends Model
      * Signed on the relative path (checked with hasValidSignature(false)),
      * so http/https or host differences behind a proxy can't break it.
      */
-    public function confirmUrl(): string
+    public function confirmUrl(?string $add = null): string
     {
-        $path = URL::temporarySignedRoute('ctms.alerts.confirm', now()->addDays(self::CONFIRM_LINK_DAYS), ['subscription' => $this->id], false);
+        // ($add: 'weekend', for a link that adds that email to alerts already on.)
+        $path = URL::temporarySignedRoute('ctms.alerts.confirm', now()->addDays(self::CONFIRM_LINK_DAYS), ['subscription' => $this->id] + ($add ? ['add' => $add] : []), false);
         return url($path);
     }
 
@@ -167,6 +170,11 @@ class Subscription extends Model
         });
     }
 
+    public function describeWeekend(): string
+    {
+        return self::WEEKEND_WORDS;
+    }
+
     public function describe(): string
     {
         if ($this->isPassNews()) {
@@ -183,7 +191,7 @@ class Subscription extends Model
             $parts[] = 'lifts or new terrain opening';
         }
         if ($this->weekend) {
-            $parts[] = 'a Thursday email on where to ski this weekend';
+            $parts[] = self::WEEKEND_WORDS;
         }
         if ($days = $this->goodDays()) {
             $names = array_map(fn ($d) => ucfirst($d), $days);

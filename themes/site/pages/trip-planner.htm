@@ -106,6 +106,8 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                                 </div>
                                 <span class="snow-board__amount">{% if r.snowPartial and r.snowIn < 0.1 %}<span aria-hidden="true">–</span><span class="visually-hidden">No amount yet:</span>{% else %}{{ r.snowIn|snow|raw }}{% endif %} <small>new snow</small></span>
                             </li>
+                            {# The weekend email, once they've seen what it's made of. #}
+                            {% if loop.index == min(5, plan.results|length) %}<li class="trip-results__signup">{% if plan.area.place is defined %}{% partial 'weekend-signup' placement='trip' place=plan.area.place lat=plan.area.lat|round(2) lon=plan.area.lon|round(2) %}{% else %}{% partial 'weekend-signup' placement='trip' %}{% endif %}</li>{% endif %}
                         {% endfor %}
                     </ol>
                     {% if plan.results|length > 60 %}<p class="snow-board__meta">The best 60 of {{ plan.results|length }} resorts{{ plan.area.state is defined ? '' : ' in range' }}.{% if plan.area.state is not defined %} Pick a shorter distance{{ plan.pass ? '' : ' or your pass' }} to narrow it down.{% elseif not plan.pass %} Pick your pass to narrow it down.{% endif %}</p>{% endif %}
@@ -118,7 +120,6 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                     <p class="snow-board__meta">Ranked by how good your days look ("Should I go?": Powder, Good, Fair or Poor, from new snow, snowmaking, rain, wind and ice), then by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. The best day is the highest rated, then the one with the most new snow from 4 PM the day before to 2 PM (an inch or more), so an evening storm counts for the next day. Paler ratings are an early look, with snow from the weather models. A "?" means it may not be open: a holiday when it's usually shut, or no word yet that it has opened this season. From NOAA's forecast in the US and Open-Meteo's everywhere else, which get less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –.{% if q.hours %} Drive times assume no traffic or snow, from OpenStreetMap road data.{% endif %}</p>
                     </div>
                     </div>
-                    {% if plan.area.place is defined %}{% partial 'weekend-signup' placement='trip' wide=true place=plan.area.place lat=plan.area.lat|round(2) lon=plan.area.lon|round(2) %}{% else %}{% partial 'weekend-signup' placement='trip' wide=true %}{% endif %}
                 {% elseif plan.closed|length and plan.pass and plan.blackedOut|length %}
                     <p class="prose">No resort on your {{ plan.passLabel }} {{ areaText|raw }} is open to you on these days. Closed: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}. Not covered then: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.</p>
                 {% elseif plan.closed|length %}

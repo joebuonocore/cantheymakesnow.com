@@ -1,6 +1,7 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
 
 use Carbon\Carbon;
+use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
 /**
  * The Thursday "where to ski this weekend" email: the best resorts near a subscriber for
@@ -53,6 +54,25 @@ class WeekendPicks
         unset($r);
         usort($ranked, fn ($a, $b) => [$b['verdictScore'] ?? 0, $b['snowIn'], $b['smHours'], $a['distanceMi'] ?? 0, $a['name']] <=> [$a['verdictScore'] ?? 0, $a['snowIn'], $a['smHours'], $b['distanceMi'] ?? 0, $b['name']]);
         return array_slice($ranked, 0, self::TOP);
+    }
+
+    /**
+     * The first pick in a line, for the sign-up card: 'when' ("This weekend"), name, slug and 'says' ("Saturday
+     * looks good."). Null when its better day isn't at least Fair: no advert for a bad weekend.
+     */
+    public static function headline(array $picks, Carbon $now, string $timeZone): ?array
+    {
+        $local = $now->copy()->setTimezone($timeZone);
+        $top = $picks[0] ?? null;
+        // (On Saturday afternoon, Sunday is what's left; on Sunday, the picks are for the next one.)
+        $days = array_filter($top ? ['Saturday' => $local->isSaturday() && $local->hour >= 12 ? null : $top['sat'], 'Sunday' => $top['sun']] : [], fn ($d) => $d && in_array($d['rating'] ?? null, ['powder', 'good', 'fair'], true));
+        if (!$days) {
+            return null;
+        }
+        uasort($days, fn ($a, $b) => DayVerdict::SCORES[$b['rating']] <=> DayVerdict::SCORES[$a['rating']]);
+        $day = array_key_first($days);
+        return ['when' => $local->isSunday() ? 'Next weekend' : 'This weekend', 'name' => $top['name'] . ', ' . Resort::stateLabel($top['state']), 'slug' => $top['slug'],
+            'says' => ['powder' => "{$day} looks like a powder day.", 'good' => "{$day} looks good.", 'fair' => "{$day} looks fair, the best around."][$days[$day]['rating']]];
     }
 
     /** A link for an email, tagged so GA4 counts the visit as from that email. */

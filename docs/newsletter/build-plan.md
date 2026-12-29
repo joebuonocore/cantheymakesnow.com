@@ -47,3 +47,10 @@ Written December 29, 2026, from plan.md (December 17). Nothing built yet.
 | Go and park numbers | 25 and 10 confirmed, after 4 weeks |
 | Reply address | hello@ on this domain, forwarded to you |
 | Postal address | A PO box, if you'd rather not use the office's |
+
+## Notes from building release 1 (December 29, 2026)
+
+- The card shows a real pick near a big town (Boston, Munich or Tokyo, by the visitor's country), near the trip's town on the trip planner, or near their saved starting point (`/weekend/pick.json`). It shows none when the better day isn't at least Fair.
+- It asks only for a town. It covers 200 miles, or 300 where the nearest resort is further (Sydney), and says so when nothing is in reach (Miami, London) instead of confirming an email that would never come.
+- For someone who already gets other alerts at that place, the link we send adds the weekend email to them.
+- Before summer: a hill with an opening day and no closing day on file still counts as open in July, so a July email is possible near such hills. Add closing days in late February, or have the season rule close them after May.

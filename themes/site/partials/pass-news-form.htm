@@ -1,6 +1,6 @@
 description = "Pass sale alerts sign-up: tick passes, enter an email; site.js posts it to Alerts::onSubscribePassNews (double opt-in). Emails when they go on sale, a few days before prices rise and before sales end (ctms:send-pass-news). Needs the Alerts component on the page."
 ==
-<form class="alerts-form pass-news-form" novalidate>
+<form method="post" class="alerts-form pass-news-form" novalidate>
     <p class="alerts-form__title">{% partial 'icon' name='bell' %}Email me when these passes go on sale</p>
     <div class="pass-news-form__passes">
         {% for p in passChoices() %}

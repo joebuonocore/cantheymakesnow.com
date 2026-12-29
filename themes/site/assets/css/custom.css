@@ -753,8 +753,20 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .weekend-signup .weekend-signup__form { display: grid; gap: 0.5rem; padding: 0; border: 0; background: none; }
 .weekend-signup__form .input-group { margin: 0; }
 .weekend-signup__form > p { margin: 0; }
-.season-page .weekend-signup, .split + .weekend-signup { margin-block: var(--stack); }
-@media (min-width: 992px) {
+.season-page .weekend-signup { margin-block: var(--stack); }
+.weekend-signup__about .weekend-pick { margin-top: 0.4rem; }
+/* One pick at a time: Boston's for North America, Munich's for Europe, Tokyo's for Japan, none in Australia and New Zealand; a saved starting point's instead of any. */
+.weekend-pick:is([data-pick="eu"], [data-pick="jp"], :empty),
+:root[data-country]:not([data-country="us"], [data-country="ca"]) .weekend-pick[data-pick="us"],
+.weekend-signup.has-near .weekend-pick:not([data-pick="near"]) { display: none; }
+:root:is([data-country="eu"], [data-country="at"], [data-country="ch"], [data-country="fr"], [data-country="it"]) .weekend-signup:not(.has-near) .weekend-pick[data-pick="eu"],
+:root[data-country="jp"] .weekend-signup:not(.has-near) .weekend-pick[data-pick="jp"] { display: block; }
+.weekend-signup.is-finding .weekend-pick { visibility: hidden; }
+/* In the trip planner's list, after the fifth resort. (The list's links cover their rows; the card's don't.) */
+.trip-results__signup { padding: 0.9rem 0; border-bottom: 1px solid var(--chart-grid); }
+.trip-results__signup .weekend-signup { background: none; border: 1px solid var(--chart-grid); }
+.trip-results__signup a::after { content: none; }
+@media (min-width: 1200px) {
     .weekend-signup--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
     .weekend-signup--wide .weekend-signup__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
     .weekend-signup--wide .weekend-signup__form > p { grid-column: 1 / -1; }

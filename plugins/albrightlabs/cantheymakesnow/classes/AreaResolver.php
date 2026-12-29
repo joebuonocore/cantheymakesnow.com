@@ -56,4 +56,19 @@ class AreaResolver
         return ['label' => $label, 'lat' => round($lat, 2), 'lon' => round($lon, 2)];
     }
 
+    /**
+     * resolve() for a point that came with a name (a saved starting place, a trip's town): the name is looked
+     * up, and what we find there is used if it's where the point is, so an email can say "Zermatt" and not
+     * "your location". Never the words themselves, and the point when they don't lead there.
+     */
+    public static function named(string $place, ?float $lat, ?float $lon): array
+    {
+        if ($place !== '' && $lat !== null && $lon !== null) {
+            $found = self::resolve($place, null, null);
+            if (!isset($found['error']) && AreaAlerts::distanceMi($lat, $lon, $found['lat'], $found['lon']) <= 25) {
+                return $found;
+            }
+        }
+        return self::resolve($place, $lat, $lon);
+    }
 }
