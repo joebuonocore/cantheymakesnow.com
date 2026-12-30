@@ -27,7 +27,7 @@ Asked monthly in ChatGPT, Perplexity, Gemini, Copilot and Google AI Mode. Record
 
 ## Ten questions for the resort answers (added December 30, 2026)
 
-Joe asks these in ChatGPT by hand, each in a new chat, once before the resort answers ship and again 28 days after. Note every site it names as a source, and whether we're one of them.
+Joe asks these in ChatGPT by hand, each in a new chat, once before the resort answers shipped (December 30, 2026) and again 28 days after (January 27, 2027). Note every site it names as a source, and whether we're one of them.
 
 | # | Question | Before: sites named | After: sites named |
 | --- | --- | --- | --- |

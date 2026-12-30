@@ -79,6 +79,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 
 | Date | Change | What it taught |
 | --- | --- | --- |
+| 2026-12-30 | Resort facts as answers: quick answers on every resort page, open today, lift hours and nights on state and region pages, ten "which resorts" pages (b006d5d, E-026 to E-029); October CMS 4.4.16 earlier that day | IndexNow got only the 199 new and changed hub pages (the daily run sends the resort pages anyway): no rush of crawling, load under 1 |
 | 2026-12-29 | The Alps: 778 resorts in Austria, France, Italy and Switzerland (3bbe37e, E-025) | Telling IndexNow about 2,025 pages at once brought a burst of crawling: 15 of 100 test loads got the busy page for a few minutes. Send big batches at a quiet hour |
 | 2026-12-19 | Resort hub releases (histories, snowmaking facts, lift status and history, webcams, sidebar layout), lost ski areas (R10), then a design, security and SEO pass: breadcrumbs and footer on the lost pages, thin lost pages given facts or folded into the index, no-snowmaking answers first, Canada named in titles and descriptions, info tips out of headings, Organization and breadcrumb data | — (E-009, E-010) |
 | 2026-12-16 | Canada: 61 resorts, provinces and /resorts/canada, forecast by Open-Meteo (2b35e4d); 10-day model snow outlook on resort pages (b00d7e3) | — |
