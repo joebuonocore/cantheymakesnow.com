@@ -341,6 +341,18 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .resort-list__table--ski-by-train thead th:first-child { width: 28%; }
 .resort-list__table td.resort-list__text { white-space: normal; }
 .resort-list__how p { margin: 0 0 0.6rem; }
+@media (max-width: 767.98px) {
+    /* The tables fit a phone: every cell can wrap. */
+    .resort-list__table.resort-list__table { min-width: 0; }
+    .resort-list__table.resort-list__table :is(thead th, tbody th, td) { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+    .resort-list__table--open-now thead th:first-child { width: 33%; }
+    .resort-list__table--ski-by-train.resort-list__table--ski-by-train thead th:first-child { width: 38%; }
+    .resort-list__table:is(.resort-list__table--guns, .resort-list__table--cover) thead th:first-child { width: 44%; }
+    .resort-list__table--night-skiing thead th:nth-child(2) { width: 41%; }
+    /* The jump links in one row to swipe, not a screenful. */
+    .resort-list__jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 0.15rem var(--gutter); scrollbar-width: none; }
+    .resort-list__jump .link-chip { flex: none; }
+}
 .state-tables { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack); }
 .state-table--wide { table-layout: fixed; min-width: 52rem; }
 .state-table--wide thead th:first-child { width: 24%; }

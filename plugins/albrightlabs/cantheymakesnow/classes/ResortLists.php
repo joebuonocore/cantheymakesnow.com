@@ -259,11 +259,11 @@ class ResortLists
             'title' => "Ski Resorts by Train in {$place['title']}, and by Bus | Can They Make Snow?",
             'description' => "How to ski in {$place['where']} without a car: " . ResortHub::listWords(array_values(array_filter([$n['resort'] ? "{$n['resort']} resorts with a train to the village or the lifts" : null, $n['near'] ? "{$n['near']} by train and then bus" : null, $n['bus'] ? "{$n['bus']} by bus" : null]))) . '.',
             'heading' => "Which ski resorts in {$place['where']} can you reach by train?",
-            'summary' => 'As of ' . $now->format('M j, Y') . ', we have the way there without a car for ' . count($rows) . " ski resorts in {$place['where']}. " . ResortHub::listWords(array_values(array_filter([
+            'summary' => 'As of ' . $now->format('M j, Y') . ', we have the way there without a car for ' . count($rows) . " ski resorts in {$place['where']}. " . preg_replace_callback('/^\d+/', fn ($m) => ucfirst(self::number((int) $m[0])), ResortHub::listWords(array_values(array_filter([
                 $n['resort'] ? "{$n['resort']} " . ($n['resort'] === 1 ? 'has a train' : 'have a train') . ' to the village or the lifts' : null,
                 $n['near'] ? "{$n['near']} " . ($n['near'] === 1 ? 'takes' : 'take') . ' a train and then a bus or shuttle' : null,
                 $n['bus'] ? "{$n['bus']} " . ($n['bus'] === 1 ? 'has' : 'have') . ' a bus or shuttle' : null,
-            ]))) . '.',
+            ])))) . '.',
             'groups' => array_values(array_filter(array_map(fn ($k) => ['id' => $k, 'name' => $names[$k], 'url' => null, 'rows' => $by[$k]], array_keys($names)), fn ($g) => $g['rows'])),
         ];
     }
@@ -393,6 +393,6 @@ class ResortLists
 
     protected static function number(int $n): string
     {
-        return [2 => 'two', 3 => 'three', 4 => 'four', 5 => 'five', 6 => 'six', 7 => 'seven', 8 => 'eight', 9 => 'nine'][$n] ?? (string) $n;
+        return [1 => 'one', 2 => 'two', 3 => 'three', 4 => 'four', 5 => 'five', 6 => 'six', 7 => 'seven', 8 => 'eight', 9 => 'nine'][$n] ?? (string) $n;
     }
 }
