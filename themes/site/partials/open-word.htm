@@ -1,3 +1,3 @@
 description = "Whether a resort is open today, in a word, for tables: \"14 of 22 lifts\", \"Yes\", \"Should be\", \"Opens Jan 9\" (ResortLists word and kind). Expects r."
 ==
-{% if r.word %}<span class="open-word" data-open="{{ r.kind in ['running', 'open'] ? 'yes' : (r.kind in ['maybe', 'shut', 'unsure'] ? 'maybe' : 'no') }}">{{ r.word }}</span>{% else %}<span aria-hidden="true">–</span><span class="visually-hidden">not known</span>{% endif %}
+{% if r.word %}<span class="open-word" data-open="{{ r.kind in ['running', 'open'] ? 'yes' : (r.kind in ['idle', 'maybe', 'shut', 'unsure'] ? 'maybe' : 'no') }}">{{ r.word }}</span>{% else %}<span aria-hidden="true">–</span><span class="visually-hidden">not known</span>{% endif %}

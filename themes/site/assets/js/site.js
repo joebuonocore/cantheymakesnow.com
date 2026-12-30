@@ -251,6 +251,16 @@
     }
     CTMS.setCountry = setCountry;
 
+    // A "which resorts" page has an address per part of the world: picking a country opens its own.
+    document.addEventListener('ctms:country', function () {
+        var c = country();
+        var place = c === 'jp' ? 'JP' : (c === 'anz' ? 'ANZ' : (c === 'eu' || EU.indexOf(c) !== -1 ? 'EU' : 'NA'));
+        var go = document.querySelector('[data-places] a[data-place="' + place + '"]');
+        if (go) {
+            window.location.assign(go.href);
+        }
+    });
+
     // The lists of a choice the page didn't arrive with: fetched once from the page's own
     // address (?cc=fr), kept, and put into the matching [data-swap] places.
     // (A page opened at such an address arrives with that choice's lists: data-arrived.)

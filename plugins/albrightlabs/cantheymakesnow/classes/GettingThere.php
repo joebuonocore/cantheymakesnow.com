@@ -12,6 +12,10 @@
  * transit agency's page. In Australia and New Zealand, the ski bus or train, and the chain rule
  * or 4WD-only road, as the resort states them.
  *
+ * 'train' sorts each one for the lists: 'resort' (a station in the village, at the lifts or a short
+ * walk away), 'near' (a train, then a bus or shuttle), 'taxi' (a train, then a taxi: no bus listed),
+ * 'none' (no public transport named: only what a car needs), or absent (a bus or shuttle all the way).
+ *
  * File: {"checked": "Y-m-d", "resorts": {slug: {from, rail: {line, station, minutes} or null,
  * last: {mode, minutes} or null, total, source} or {text, source}}}
  */
@@ -45,7 +49,7 @@ class GettingThere
             return null;
         }
         if (!empty($e['text'])) {
-            return ['text' => $e['text'], 'total' => null, 'source' => $e['source']];
+            return ['text' => $e['text'], 'total' => null, 'source' => $e['source'], 'train' => $e['train'] ?? null];
         }
         $from = $e['from'] ?? null;
         $rail = $e['rail'] ?? null;
@@ -69,10 +73,11 @@ class GettingThere
             'text' => implode(', ', $parts),
             'total' => $total && !$sameAsLegs ? 'About ' . self::time($total) . ($from ? " from {$from}" : '') . ' in all' : null,
             'source' => $e['source'],
+            'train' => $e['train'] ?? null,
         ];
     }
 
-    /** By train: 'resort' (a station in the village, at the lifts or a short walk away), 'near' (then a bus or shuttle), or null (a bus only). */
+    /** By train: 'resort', 'near', 'taxi', 'none' or null (a bus or shuttle only); see above. */
     public static function train(?string $slug): ?string
     {
         return self::all()['resorts'][$slug ?? '']['train'] ?? null;

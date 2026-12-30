@@ -21,14 +21,14 @@ class GettingThereTest extends TestCase
             'd' => ['from' => 'Tokyo', 'rail' => null, 'last' => null, 'total' => null, 'source' => 'https://example.com/d'],
         ]]);
         // The total adds nothing when it's the two legs added up.
-        $this->assertSame(['text' => 'Hokuriku Shinkansen from Tokyo to Iiyama (1 h 40 min), then local bus (25 min)', 'total' => null, 'source' => 'https://example.com/a'], GettingThere::summary('a'));
+        $this->assertSame(['text' => 'Hokuriku Shinkansen from Tokyo to Iiyama (1 h 40 min), then local bus (25 min)', 'total' => null, 'source' => 'https://example.com/a', 'train' => null], GettingThere::summary('a'));
         $this->assertSame('About 2 h 50 min from Tokyo in all', GettingThere::summary('b')['total']);
-        $this->assertSame(['text' => 'Express bus (3 h 16 min) from New Chitose Airport', 'total' => null, 'source' => 'https://example.com/c'], GettingThere::summary('c'));
+        $this->assertSame(['text' => 'Express bus (3 h 16 min) from New Chitose Airport', 'total' => null, 'source' => 'https://example.com/c', 'train' => null], GettingThere::summary('c'));
         $this->assertNull(GettingThere::summary('d'));
         $this->assertNull(GettingThere::summary('nope'));
         // Australia and New Zealand: a sentence or two, as the resort states it.
         GettingThere::use(['resorts' => ['e' => ['text' => 'Snow chains must be carried at all times. A ski bus runs daily from Queenstown.', 'source' => 'https://example.com/e']]]);
-        $this->assertSame(['text' => 'Snow chains must be carried at all times. A ski bus runs daily from Queenstown.', 'total' => null, 'source' => 'https://example.com/e'], GettingThere::summary('e'));
+        $this->assertSame(['text' => 'Snow chains must be carried at all times. A ski bus runs daily from Queenstown.', 'total' => null, 'source' => 'https://example.com/e', 'train' => null], GettingThere::summary('e'));
     }
 
     public function testTheFileIsWellFormed()

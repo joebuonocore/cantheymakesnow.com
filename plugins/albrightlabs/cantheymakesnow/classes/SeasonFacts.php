@@ -39,6 +39,10 @@ class SeasonFacts
         if (($hours['now'] ?? null) === 'Closed today' && NightSkiing::closeFor($nights, $entry, $here, $resort->state)) {
             $hours['now'] = 'Evening only today';
         }
+        // Regular nights can't start before the hill does.
+        if ($night && $night['season'] && !empty($nights['season']['from']) && ($opens = $season['planned']['opens'] ?? null) && $opens > $nights['season']['from'] && $opens < ($nights['season']['to'] ?? '9')) {
+            $night['season'] = LiftHours::seasonText(['from' => $opens] + $nights['season']);
+        }
         // Put off with no new day: the planned dates beside it would say otherwise.
         if ($state === 'not-yet' && empty($on['opens'])) {
             foreach ([&$hours, &$night] as &$fact) {
@@ -59,16 +63,17 @@ class SeasonFacts
     }
 
     /**
-     * Open today, in a word: 'running' (lifts turning now, by its own report), 'open' (open for the season),
-     * 'maybe' (a holiday on a day it's usually shut), 'shut' (open for the season, not today), 'unsure' (an old
-     * notice that it hadn't opened), 'not-yet', 'closed', or null when we have nothing to go on.
+     * Open today, in a word: 'running' (lifts turning now, by its own report), 'idle' (open for the season, and
+     * its report shows none running in its hours), 'open' (open for the season), 'maybe' (a holiday on a day it's
+     * usually shut), 'shut' (open for the season, not today), 'unsure' (an old notice that it hadn't opened, or
+     * nothing that says it has), 'not-yet', 'closed', or null when we have nothing to go on.
      */
     public static function open(array $facts): ?string
     {
-        if (self::running($facts['status'])) {
+        $on = $facts['on'];
+        if (self::running($facts['status']) && self::lifts($facts)) {
             return 'running';
         }
-        $on = $facts['on'];
         if (!$on) {
             return null;
         }
@@ -79,17 +84,59 @@ class SeasonFacts
             return $on['state'];
         }
         $day = Carbon::parse($facts['date']);
+        // A closing day alone doesn't say it has opened, until deep in the winter.
+        $south = !empty($facts['season']['south']);
+        if ($on['basis'] === 'planned' && !self::dates($facts)['opens'] && ($south ? $day->month < 8 : $day->month > 7 || $day->month < 2)) {
+            return 'unsure';
+        }
         if (LiftHours::mayOpen($facts['entry'], $day, $facts['region'])) {
             return 'maybe';
         }
         // (An evening hill is open on a night it runs.)
-        return LiftHours::runsOn($facts['entry'], $day, $facts['region']) === false && ($facts['hours']['now'] ?? null) !== 'Evening only today' ? 'shut' : 'open';
+        if (LiftHours::runsOn($facts['entry'], $day, $facts['region']) === false && !self::eveningOnly($facts)) {
+            return 'shut';
+        }
+        return self::idle($facts) ? 'idle' : 'open';
     }
 
-    /** This winter's published opening and closing days: ['opens' => Y-m-d or null, 'closes' => ...]. */
+    /** Whether lifts turning today are skiing: out of season, or weeks before its planned opening, they're sightseeing rides. */
+    protected static function lifts(array $facts): bool
+    {
+        $on = $facts['on'];
+        return !$on || $on['state'] === 'open'
+            || ($on['state'] === 'not-yet' && $facts['date'] >= SeasonStatus::liftsCountFrom($facts['season']['planned']['opens'] ?? null, Carbon::parse($facts['date']), !empty($facts['season']['south'])));
+    }
+
+    /** Its own report from today, taken while its lifts should be running, shows none that are: wind, weather or a day off. */
+    protected static function idle(array $facts): bool
+    {
+        $s = $facts['status'];
+        if (!$s || !empty($s['stale']) || empty($s['today']) || ($s['liftsTotal'] ?? 0) <= 0 || ($s['liftsOpen'] ?? 0) > 0 || $facts['on']['basis'] !== 'feed') {
+            return false;
+        }
+        $today = LiftHours::on($facts['entry'], Carbon::parse($facts['date']));
+        [$from, $to] = $today ? [$today['open'][0] * 60 + $today['open'][1] + 30, $today['close'][0] * 60 + $today['close'][1]] : [600, 900];
+        $at = Carbon::parse($facts['date'] . ' ' . $s['at']);
+        $at = $at->hour * 60 + $at->minute;
+        return $at >= $from && $at < ($to < $from ? $to + 1440 : $to);
+    }
+
+    public static function eveningOnly(array $facts): bool
+    {
+        return ($facts['hours']['now'] ?? null) === 'Evening only today';
+    }
+
+    /**
+     * This winter's opening and closing days: ['opens' => Y-m-d or null, 'closes' => ..., 'say' => how each is
+     * known: ['opens' => 'published', 'tentative' (its page's own word) or 'hours' (the first or last day of
+     * its posted lift hours), 'closes' => ...]].
+     */
     public static function dates(array $facts): array
     {
         $planned = SeasonStatus::thisWinter($facts['season']['planned'], Carbon::parse($facts['date']), !empty($facts['season']['south']));
-        return ['opens' => !empty($planned['waiting']) ? null : ($planned['opens'] ?? null), 'closes' => $planned['closes'] ?? null];
+        $say = fn (string $k) => ($planned[$k . 'From'] ?? null) === 'hours' ? 'hours' : (in_array($k, $planned['tentative'] ?? [], true) ? 'tentative' : 'published');
+        $off = !empty($planned['off']);
+        return ['opens' => $off || !empty($planned['waiting']) ? null : ($planned['opens'] ?? null), 'closes' => $off ? null : $planned['closes'] ?? null,
+            'say' => ['opens' => $say('opens'), 'closes' => $say('closes')]];
     }
 }

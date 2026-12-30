@@ -331,6 +331,9 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .resort-list > :is(.crumbs, .page-title, .page-head__summary, .resort-list__places) { margin: 0; }
 .resort-list > .page-title { margin-top: -0.6rem; }
 .resort-list > .crumbs { justify-self: start; }
+.resort-list__jumps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.resort-list__jump-name { margin: 0.4rem 0 0; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+.resort-list__jump-name:first-child { margin-top: 0; }
 .resort-list__jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .resort-list__jump .link-chip { background: var(--surface); }
 .resort-list__group { scroll-margin-top: 5rem; }
@@ -354,10 +357,26 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     .resort-list__jump .link-chip { flex: none; }
 }
 .state-tables { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack); }
-.state-table--wide { table-layout: fixed; min-width: 52rem; }
-.state-table--wide thead th:first-child { width: 24%; }
-.state-table--wide thead th:nth-child(4) { width: 23%; }
-.state-table--wide .state-table__nights { white-space: normal; }
+/* Hours and nights wrap: "8:30 AM to 4 PM weekdays, ..." never runs into the next column. */
+.state-table--wide { table-layout: fixed; min-width: 56rem; }
+.state-table--wide thead th:first-child { width: 21%; }
+.state-table--wide thead th:nth-child(2) { width: 8%; }
+.state-table--wide thead th:nth-child(3) { width: 13%; }
+.state-table--wide thead th:nth-child(4) { width: 16%; }
+.state-table--wide thead th:nth-child(5) { width: 22%; }
+.state-table--wide.state-table--wide .state-table__wrap { white-space: normal; padding-right: 0.9rem; }
+@media (max-width: 991.98px) {
+    /* The name stays while the rest scrolls sideways, with the YES or NO beside it. */
+    .state-table--wide { min-width: 50rem; }
+    .state-table--wide :is(thead th:first-child, tbody th) { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+    .state-table--wide thead th:first-child { width: 9.5rem; }
+    .state-table--wide tbody th { overflow-wrap: anywhere; }
+}
+/* Links and lists for one part of the world (data-for), as the country switch has it. */
+:root:is(:not([data-country]), [data-country="us"], [data-country="ca"]) [data-for]:not([data-for~="NA"]),
+:root:is([data-country="eu"], [data-country="at"], [data-country="ch"], [data-country="fr"], [data-country="it"]) [data-for]:not([data-for~="EU"]),
+:root[data-country="jp"] [data-for]:not([data-for~="JP"]),
+:root[data-country="anz"] [data-for]:not([data-for~="ANZ"]) { display: none; }
 .open-word[data-open="yes"] { font-weight: 700; color: var(--answer-yes); }
 .open-word[data-open="no"] { color: var(--text-muted); }
 
@@ -903,7 +922,8 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 /* Two columns, read down the left first, where the section is wide enough for both. */
 .resort-faq { container-type: inline-size; }
 .resort-faq__list > div { break-inside: avoid; }
-.resort-faq__list > div:first-child h3 { margin-top: 0.2rem; }
+.resort-faq__list { margin-top: 0.2rem; }
+.resort-faq__list > div:first-child h3 { margin-top: 0; } /* (a column's first heading loses its margin; so does the list's) */
 @container (min-width: 42rem) {
     .resort-faq__list { columns: 2; column-gap: 2.25rem; }
 }

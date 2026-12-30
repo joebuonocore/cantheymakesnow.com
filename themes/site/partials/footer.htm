@@ -46,7 +46,8 @@ description = "Site footer on every page: about, forecast pages, tools and info,
         <nav class="site-footer__states" aria-labelledby="footerFind">
             <h2 id="footerFind">Find a ski resort</h2>
             <ul>
-                {% for topic, name in {'open-now': 'Open now', 'night-skiing': 'Night skiing', 'ski-by-train': 'By train or bus', 'most-snowmaking': 'Most snowmaking'} %}<li><a href="{{ ('/' ~ topic)|app }}">{{ name }}</a></li>{% endfor %}
+                {# One link per part of the world that has its own page; the country switch shows its own (data-for). #}
+                {% for l in findLinks() %}<li data-for="{{ l.for }}"><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}
             </ul>
         </nav>
         <nav class="site-footer__states" aria-labelledby="footerRegions">

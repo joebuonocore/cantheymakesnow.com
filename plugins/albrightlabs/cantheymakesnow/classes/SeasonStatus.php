@@ -13,8 +13,11 @@ use Illuminate\Support\Facades\DB;
  * File: {"checked": "Y-m-d", "resorts": {slug: {opens: "Y-m-d" or null, closes: "Y-m-d" or null,
  * source, note, checked, waiting: "Y-m-d"}}}. "waiting" is the day its site said it wasn't open
  * yet and gave no opening day (postponed for lack of snow); it counts for WAITING_DAYS.
- * "open" is a day its site showed it open for the season without saying since when; it holds
- * until spring (Hemisphere::lateMonth), when only a closing day or a lift feed can tell.
+ * With "opens" before it, it opened and closed again: "Closed for now".
+ * "open" is a day its site showed it open for the season without saying since when (on
+ * "openSource", when that isn't the entry's source); it holds until spring (lateOn()), when only a
+ * closing day or a lift feed can tell. "tentative" lists the days ("opens", "closes") its page calls
+ * tentative, and "off" is the day its site said it isn't running this season.
  */
 class SeasonStatus
 {
@@ -30,6 +33,9 @@ class SeasonStatus
     const SURE_FEED_DAYS = 7;
     /** "Not open yet, no date given" is believed for this long, then the hill is marked "check first"; the resort-facts run puts these first. */
     const WAITING_DAYS = 10;
+
+    /** How long a lift report can show nothing running past the planned opening day before we stop believing the day. */
+    const LATE_DAYS = 3;
 
     protected static ?array $data = null;
 
@@ -55,10 +61,10 @@ class SeasonStatus
         $hours = empty($entry['closes']) ? LiftHours::forSlug($slug) : null;
         // Its hours can say when they start, too, unless it's waiting to open.
         if (empty($entry['opens']) && empty($entry['waiting']) && ($from = LiftHours::forSlug($slug)['season']['from'] ?? null)) {
-            $entry = ['opens' => $from] + ($entry ?? ['closes' => null, 'source' => LiftHours::forSlug($slug)['source'] ?? null]);
+            $entry = ['opens' => $from, 'opensFrom' => 'hours'] + ($entry ?? ['closes' => null, 'source' => LiftHours::forSlug($slug)['source'] ?? null]);
         }
         // (Last winter's end, still on file next autumn, isn't this one's.)
-        return !empty($hours['season']['to']) && $hours['season']['to'] > ($entry['opens'] ?? '') ? ['closes' => $hours['season']['to']] + ($entry ?? ['opens' => null, 'source' => $hours['source'] ?? null]) : $entry;
+        return !empty($hours['season']['to']) && $hours['season']['to'] > ($entry['opens'] ?? '') ? ['closes' => $hours['season']['to'], 'closesFrom' => 'hours'] + ($entry ?? ['opens' => null, 'source' => $hours['source'] ?? null]) : $entry;
     }
 
     /** What data/seasons.json itself has, for the resort-facts run. */
@@ -115,12 +121,18 @@ class SeasonStatus
     public static function thisWinter(?array $planned, Carbon $date, bool $south = false): ?array
     {
         $start = Hemisphere::seasonStart($date, $south)->toDateString();
-        foreach ($date->format('Y-m-d') >= $start ? ['opens', 'closes', 'waiting', 'open'] : [] as $key) {
+        foreach ($date->format('Y-m-d') >= $start ? ['opens', 'closes', 'waiting', 'open', 'off'] : [] as $key) {
             if (!empty($planned[$key]) && $planned[$key] < $start) {
                 $planned[$key] = null;
             }
         }
         return $planned;
+    }
+
+    /** April in the north, October in the south: from here on "it was open" says little about today. */
+    public static function lateOn(int $month, bool $south): bool
+    {
+        return $south ? $month >= 10 || $month < 5 : $month >= 4 && $month < 10;
     }
 
     /** The first day (Y-m-d) lifts turning mean this winter's opening: before it, or weeks before the planned opening, they're sightseeing rides. */
@@ -198,23 +210,33 @@ class SeasonStatus
             }
             // Not opened yet this season: until the published opening day, if there is one (this season's).
             if ($opens && $day >= $opens && $opens >= Hemisphere::seasonStart(Carbon::parse($today), $south)->toDateString()) {
+                // Days past it and still nothing has turned: put off, or a report that isn't kept.
+                if ($today > Carbon::parse($opens)->addDays(self::LATE_DAYS)->toDateString() && ($feed['days'] ?? 0) > self::LATE_DAYS) {
+                    $on = Carbon::parse($opens)->format('M j');
+                    return ['check' => "May not be open: planned for {$on}, no lifts reported running yet", 'text' => "We can't confirm it's open: it planned to open {$on}, and its lift report hasn't shown a lift running. Check with the resort first."] + $result('open', 'planned');
+                }
                 return $result('open', 'planned');
             }
             // A new feed's first days can all be days it's shut.
             return !$opens && ($feed['days'] ?? self::SURE_FEED_DAYS) < self::SURE_FEED_DAYS ? null : $result('not-yet', $opens ? 'planned' : 'feed');
         }
 
+        // Its site says it isn't running this winter.
+        if (!empty($planned['off'])) {
+            return ['state' => 'closed', 'opens' => null, 'basis' => 'planned', 'source' => $source, 'text' => 'Not running this winter'];
+        }
+
         // Its own site showed it open, before or without a day we have for that, and winter isn't nearly over.
         $seen = $planned['open'] ?? null;
-        $winter = $south ? $date->month >= 5 && $date->month < Hemisphere::lateMonth(true) : $date->month >= 10 || $date->month < Hemisphere::lateMonth(false);
+        $winter = !self::lateOn($date->month, $south);
         if ($seen && $day >= $seen && !($opens && $day >= $opens) && ($closes ? $day <= $closes : $winter)) {
-            return ['seen' => $seen] + $result('open', 'seen');
+            return ['seen' => $seen, 'source' => $planned['openSource'] ?? $source] + $result('open', 'seen');
         }
 
         // Postponed with no new date, as of a recent notice (recent today, whichever day ahead is asked about).
         $waiting = $planned['waiting'] ?? null;
         if ($waiting && !($opens && $opens > $waiting) && $day >= $waiting && ($season['now'] ?? $day) <= Carbon::parse($waiting)->addDays(self::WAITING_DAYS)->toDateString()) {
-            return ['state' => 'not-yet', 'opens' => null, 'basis' => 'planned', 'source' => $source, 'text' => 'Not open yet: no opening day given as of ' . Carbon::parse($waiting)->format('M j')];
+            return ['state' => 'not-yet', 'opens' => null, 'basis' => 'planned', 'source' => $source, 'text' => ($opens ? 'Closed for now: no reopening day given as of ' : 'Not open yet: no opening day given as of ') . Carbon::parse($waiting)->format('M j')];
         }
         // An older notice: it may have opened since, or not. Rated, but marked "check first" (DayVerdict::unsure).
         if ($waiting && !($opens && $opens > $waiting) && $day >= $waiting && !($closes && $day > $closes)) {
@@ -223,7 +245,8 @@ class SeasonStatus
                 return ['state' => 'closed', 'opens' => null, 'basis' => 'typical', 'source' => null, 'text' => 'Closed for the season'];
             }
             $asOf = Carbon::parse($waiting)->format('M j');
-            return ['check' => "May not be open: no opening day given as of {$asOf}", 'text' => "We can't confirm it's open: no opening day given as of {$asOf}. Check with the resort first."] + $result('open', 'planned');
+            $given = $opens ? 'no reopening day given' : 'no opening day given';
+            return ['check' => "May not be open: {$given} as of {$asOf}", 'text' => "We can't confirm it's open: {$given} as of {$asOf}. Check with the resort first."] + $result('open', 'planned');
         }
         if ($opens || $closes) {
             if ($opens && $day < $opens) {
@@ -231,6 +254,13 @@ class SeasonStatus
             }
             if ($closes && $day > $closes) {
                 return $result('closed', 'planned');
+            }
+            // An opening day alone doesn't last all year: past the usual end of the winter we can't tell, then it's shut.
+            $month = $date->month;
+            if (!$closes && ($south ? $month >= 10 || $month < 6 : $month >= 5 && $month < 10)) {
+                return $month === ($south ? 10 : 5)
+                    ? ['check' => "May be closed: we haven't found its closing day", 'text' => "We can't confirm it's still open: we haven't found its closing day. Check with the resort first."] + $result('open', 'planned')
+                    : ['state' => 'closed', 'opens' => null, 'basis' => 'typical', 'source' => null, 'text' => 'Closed for the season'];
             }
             return $result('open', 'planned');
         }

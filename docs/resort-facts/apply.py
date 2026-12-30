@@ -176,25 +176,33 @@ def main(folder, write):
             continue
         opens = e.get('opens') if DATE.match(str(e.get('opens'))) else None
         closes = e.get('closes') if DATE.match(str(e.get('closes'))) else None
-        waiting = e.get('waiting') if DATE.match(str(e.get('waiting'))) and not opens else None
+        waiting = e.get('waiting') if DATE.match(str(e.get('waiting'))) and (not opens or opens <= e['waiting']) else None
+        off = e.get('off') is True  # not running this season
         # A day its own site showed it open, without saying since when (never a day to come).
         seen = e.get('open') if DATE.match(str(e.get('open'))) and str(e.get('open')) <= made and not waiting else None
-        if not opens and not closes and not waiting and not seen:
+        if not opens and not closes and not waiting and not seen and not off:
             bad.append((e['slug'], 'season', 'no dates'))
             continue
         old = seasons['resorts'].get(e['slug'], {})
         # Waiting for snow with no date: any opening day we had is off. It stays waiting until there's a day.
-        if not opens and not waiting and not seen:
+        if not opens and not waiting and not seen and not off:
             waiting = old.get('waiting')
-        if not seen and not waiting:
-            seen = old.get('open')
+        where = e.get('openSource') if str(e.get('openSource') or '').startswith('http') else None
+        if not seen and not waiting and not off and old.get('open'):
+            seen = old['open']
+            where = where or old.get('openSource') or old.get('source')  # the page that showed it open, not this one
         # A new season's opening day: last season's closing day is over.
         if opens and not closes and (old.get('closes') or '') < opens:
             old = {**old, 'closes': None}
-        entry = {'opens': None if waiting else opens or old.get('opens'), 'closes': closes or old.get('closes'), 'source': e['source'],
-                 'note': e.get('note') or None, 'checked': made, **({'waiting': waiting} if waiting else {}), **({'open': seen} if seen else {})}
-        if entry['opens'] and entry['closes'] and entry['opens'] > entry['closes']:
-            bad.append((e['slug'], 'season', 'opens after it closes'))
+        entry = {'opens': opens if waiting or off else opens or old.get('opens'), 'closes': closes or old.get('closes'), 'source': e['source'],
+                 'note': e.get('note') or None, 'checked': made, **({'waiting': waiting} if waiting else {}), **({'open': seen} if seen else {}),
+                 **({'openSource': where} if seen and where and where != e['source'] else {}), **({'off': made} if off else {})}
+        # A day the page calls tentative; an old day that's kept keeps its word.
+        loose = [k for k, new in (('opens', opens), ('closes', closes)) if entry[k] and k in ((e.get('tentative') or []) if new else (old.get('tentative') or []))]
+        if loose:
+            entry['tentative'] = loose
+        if entry['closes'] and max(entry['opens'] or '', seen or '') > entry['closes']:
+            bad.append((e['slug'], 'season', 'opens, or was seen open, after it closes'))
             continue
         changes.append(('season', e['slug'], 'new' if not old else 'changed', entry))
         seasons['resorts'][e['slug']] = entry

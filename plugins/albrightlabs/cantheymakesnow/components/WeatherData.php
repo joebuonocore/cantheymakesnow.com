@@ -287,7 +287,10 @@ class WeatherData extends ComponentBase
         $links = array_values(array_map(fn ($l) => $l[1], array_filter($r['profile']['links'] ?? [], fn ($l) => in_array($l[0], ['Official website', 'Wikipedia'], true))));
         $names = ['mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday'];
         $dates = $facts ? \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonFacts::dates($facts) : [];
-        $hours = $facts && $r['liftHours'] ? array_map(fn ($w) => ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array_map(fn ($d) => $names[$d], $w['days']), 'opens' => $w['opens'], 'closes' => $w['closes']]
+        // (Hours only for one that's open, or from the day it plans to open: a week with no dates reads as "open now".)
+        $kind = $facts ? \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonFacts::open($facts) : null;
+        $tell = in_array($kind, ['running', 'idle', 'open', 'maybe', 'shut'], true) || ($kind === 'not-yet' && ($dates['opens'] ?? '') > $facts['date']);
+        $hours = $tell && $r['liftHours'] ? array_map(fn ($w) => ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array_map(fn ($d) => $names[$d], $w['days']), 'opens' => $w['opens'], 'closes' => $w['closes']]
             + array_filter(['validFrom' => $dates['opens'] ?? null, 'validThrough' => $dates['closes'] ?? null]), \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::usualWeek($facts['entry'])) : [];
         $has = array_filter(['Night skiing' => !empty($r['nightSkiing']) ? true : null, 'Snowmaking' => isset($r['snowmakingFacts']['none']) ? !$r['snowmakingFacts']['none'] : null], fn ($v) => $v !== null);
         return array_filter([

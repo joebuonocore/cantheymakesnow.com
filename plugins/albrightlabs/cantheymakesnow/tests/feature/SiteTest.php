@@ -783,14 +783,14 @@ class SiteTest extends PluginTestCase
                 $this->assertStringContainsString(json_encode($q), $page, 'FAQ data');
             }
             $this->assertStringContainsString('"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday"', $page);
-            $this->assertStringContainsString('/night-skiing">More resorts with night skiing', $page);
+            $this->assertStringContainsString('/night-skiing">More night skiing in the US and Canada', $page);
             // One we know nothing about asks nothing.
             $this->get('/resorts/mystery-hill')->assertStatus(200)->assertDontSee('Is Mystery-hill open today?')->assertDontSee('Does Mystery-hill have night skiing?')->assertDontSee('openingHoursSpecification');
 
             // Its state's page: the same words in the table, and the state's own answers.
             $state = $this->get('/resorts/vermont')->assertStatus(200)->assertSee('What ski resorts are open in Vermont right now?')->getContent();
-            $this->assertMatchesRegularExpression('#open-hill">Open-hill</a></th>\s*<td><span class="open-word" data-open="yes">Should be</span></td>\s*<td>9 AM to 4 PM</td>\s*<td class="state-table__nights">Fri and Sat until 9 PM</td>#', $state);
-            $this->assertMatchesRegularExpression('#later-hill">Later-hill</a></th>\s*<td><span class="open-word" data-open="no">Opens Jan 9</span></td>\s*<td>–</td>#', $state);
+            $this->assertMatchesRegularExpression('#open-hill">Open-hill</a></th>\s*<td>.{0,120}</td>\s*<td><span class="open-word" data-open="yes">Should be</span></td>\s*<td class="state-table__wrap">9 AM to 4 PM</td>\s*<td class="state-table__wrap">Fri and Sat until 9 PM</td>#', $state);
+            $this->assertMatchesRegularExpression('#later-hill">Later-hill</a></th>\s*<td>.{0,120}</td>\s*<td><span class="open-word" data-open="no">Opens Jan 9</span></td>\s*<td class="state-table__wrap"><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
             $this->assertMatchesRegularExpression('#mystery-hill">Mystery-hill</a></th>\s*<td><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
             $this->assertStringContainsString('As of Jan 6, 2027, 1 of the 3 ski resorts we track in Vermont is open for the season. By published dates and ski reports: Open-hill. Not open yet: Later-hill (Jan 9). We can&#039;t confirm: Mystery-hill.', $state);
             $this->assertStringContainsString('Of the 2 with a published closing day, Open-hill plans to stay open longest, to Apr 4, 2027. Next: Later-hill (Mar 14).', $state);
@@ -811,6 +811,38 @@ class SiteTest extends PluginTestCase
                 $class::use(null);
             }
             $this->travelBack();
+        }
+    }
+
+    /** The lists' addresses follow the resort's part of the world, wherever they're linked from. */
+    public function testListsLinkToTheirOwnPartOfTheWorld()
+    {
+        $lists = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::class;
+        $url = fn (string $topic, string $state) => ($l = $lists::link($topic, $state, 'x in {place}')) ? [parse_url($l['url'], PHP_URL_PATH), $l['name']] : null;
+        $this->assertSame(['/open-now', 'x in the US and Canada'], $url('open-now', 'QC'));
+        $this->assertSame(['/night-skiing/japan', 'x in Japan'], $url('night-skiing', 'HK'));
+        $this->assertSame(['/ski-by-train/europe', 'x in the Alps and Pyrenees'], $url('ski-by-train', 'CH-VS'));
+        $this->assertNull($url('night-skiing', 'CB'), 'New Zealand has no list of its own');
+        // The footer has each part's own link, one shown at a time (data-for): every part of the world exactly once a list.
+        foreach (array_count_values(array_merge(...array_map(fn ($l) => array_map(fn ($p) => $l['name'] . ' ' . $p, explode(' ', $l['for'])), $lists::footer()))) as $what => $n) {
+            $this->assertSame(1, $n, $what);
+        }
+        $this->assertSame(16, array_sum(array_map(fn ($l) => count(explode(' ', $l['for'])), $lists::footer())));
+        // Built again without a gap, and kept when that fails.
+        \Illuminate\Support\Facades\Cache::put($lists::CACHE, ['old'], 60);
+        \AlbrightLabs\CanTheyMakeSnow\Classes\GettingThere::use(['resorts' => 'broken']);
+        try {
+            $lists::warm();
+            $this->fail('It should have thrown');
+        } catch (\Throwable $e) {
+            $this->assertNotInstanceOf(\PHPUnit\Framework\AssertionFailedError::class, $e);
+        } finally {
+            \AlbrightLabs\CanTheyMakeSnow\Classes\GettingThere::use(null);
+        }
+        $this->assertSame(['old'], \Illuminate\Support\Facades\Cache::get($lists::CACHE));
+        // And covered when the server is swamped, like the state pages.
+        foreach (['/open-now', '/night-skiing/japan', '/ski-by-train/europe', '/most-snowmaking'] as $path) {
+            $this->assertMatchesRegularExpression(\AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::PATHS, $path);
         }
     }
 
@@ -967,6 +999,9 @@ class SiteTest extends PluginTestCase
                 ->assertSee('https://example.com/night', false)
                 ->getContent();
             $this->assertStringNotContainsString(', HK', $page);
+            // Its questions lead to Japan's lists, not North America's.
+            $this->assertStringContainsString('/night-skiing/japan">More night skiing in Japan', $page);
+            $this->assertStringNotContainsString('/night-skiing">More', $page);
             $this->assertMatchesRegularExpression('/below −2°C \(28°F\)/u', $page, 'Metric first in the quick answers');
             $this->assertStringContainsString('wet-bulb at the base (257 m, 843 ft)', $page);
             $this->assertSame(0, $this->noaaRequests, 'NOAA is never asked about a Japanese resort');

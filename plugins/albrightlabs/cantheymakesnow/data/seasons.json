@@ -369,7 +369,11 @@
    "closes": "2027-04-11",
    "source": "https://arcticvalley.org/winter/lift-rates-hours/",
    "note": "Both days are marked tentative. The conditions page showed lifts open on Dec 27.",
-   "checked": "2026-12-30"
+   "checked": "2026-12-30",
+   "tentative": [
+    "opens",
+    "closes"
+   ]
   },
   "areches-beaufort": {
    "opens": "2026-12-19",
@@ -1375,7 +1379,11 @@
    "closes": "2027-10-10",
    "source": "https://cardrona-treblecone.com/mountains/opening-hours",
    "note": "Page says 'The tentative season dates for Winter 2027 are June 12 - October 10.'",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "tentative": [
+    "opens",
+    "closes"
+   ]
   },
   "carezza": {
    "opens": "2026-12-04",
@@ -2088,7 +2096,11 @@
    "closes": "2027-02-15",
    "source": "https://skiechovalley.com/schedule",
    "note": "Opening was tentatively planned for Dec 19. Closing target is Presidents Day weekend.",
-   "checked": "2026-12-28"
+   "checked": "2026-12-28",
+   "tentative": [
+    "opens",
+    "closes"
+   ]
   },
   "eggberge": {
    "opens": null,
@@ -2464,7 +2476,10 @@
    "closes": "2027-03-14",
    "source": "https://frostfirepark.org/trail-map-and-ski-days",
    "note": "Tentative last day of the season.",
-   "checked": "2026-12-28"
+   "checked": "2026-12-28",
+   "tentative": [
+    "closes"
+   ]
   },
   "fu-s-snow-area": {
    "opens": "2026-12-28",
@@ -3783,8 +3798,9 @@
    "opens": null,
    "closes": "2026-11-30",
    "source": "https://miaski-resort.com/",
-   "note": "Not running in 2026-27: notice of Oct 1, 2026 on its home page. The closing day here stands for that.",
-   "checked": "2026-12-27"
+   "note": "Not running in 2026-27: notice of Oct 1, 2026 on its home page.",
+   "checked": "2026-12-27",
+   "off": "2026-12-27"
   },
   "kaiserau": {
    "opens": "2026-12-25",
@@ -5737,7 +5753,10 @@
    "closes": "2027-04-11",
    "source": "https://abitibi-temiscamingue.org/attraits/centre-de-plein-air-mont-kanasuta/",
    "note": "Estimated closing day, from the regional tourist office.",
-   "checked": "2026-12-28"
+   "checked": "2026-12-28",
+   "tentative": [
+    "closes"
+   ]
   },
   "mont-lac-vert": {
    "opens": null,
@@ -6089,7 +6108,8 @@
    "source": "https://www.nhstateparks.org/NHStateParks/media/NHStateParks/PDFs/Committees/Mount%20Sunapee%20Commission/Mount-Sunapee-Resort-Annual-Operating-Plan-2026-2027.pdf",
    "note": "Closing day is the planned one in the resort's operating plan. Open: OnTheSnow showed 3 of 8 lifts on Dec 29.",
    "checked": "2026-12-30",
-   "open": "2026-12-29"
+   "open": "2026-12-29",
+   "openSource": "https://www.onthesnow.com/new-hampshire/mount-sunapee/skireport"
   },
   "mount-timothy": {
    "opens": null,
@@ -6196,7 +6216,10 @@
    "closes": null,
    "source": "https://www.mt-holiday.com/ski-snowboarding",
    "note": "Tentative opening day is Wednesday, Dec 30.",
-   "checked": "2026-12-27"
+   "checked": "2026-12-27",
+   "tentative": [
+    "opens"
+   ]
   },
   "mt-holly": {
    "opens": null,
@@ -6556,7 +6579,8 @@
    "source": "https://www.nordicvalley.ski/faqs/",
    "note": "FAQ gives the scheduled opening day. Open status from the Ski Utah report of Dec 29 (26 of 42 runs).",
    "checked": "2026-12-30",
-   "open": "2026-12-29"
+   "open": "2026-12-29",
+   "openSource": "https://www.skiutah.com/members/nordic-valley/snowreport"
   },
   "nordkette": {
    "opens": "2026-11-20",
@@ -8305,7 +8329,7 @@
    "opens": "2026-12-04",
    "closes": "2027-04-04",
    "source": "https://www.serfaus-fiss-ladis.at/de/winterurlaub/skipasspreise-saisonzeiten/saison-und-oeffnungszeiten",
-   "note": "The Serfaus lifts were planned to follow on Dec 12.",
+   "note": "Nearly all lifts were due to open Dec 4, the Königsleithebahn on Dec 12.",
    "checked": "2026-12-28"
   },
   "serlesbahnen": {
@@ -8569,7 +8593,10 @@
    "closes": "2027-04-04",
    "source": "https://www.skicooper.com/mountain-stats-map/",
    "note": "The closing day is listed as tentative.",
-   "checked": "2026-12-30"
+   "checked": "2026-12-30",
+   "tentative": [
+    "closes"
+   ]
   },
   "ski-juwel-alpbachtal-wildschonau": {
    "opens": "2026-12-04",
@@ -8698,7 +8725,8 @@
    "source": "https://snowkingmountain.com/mountain/hours-of-operations/",
    "note": "Closing day from a search result of its own hours page. Open now from SkiCentral, Dec 28, 7 of 8 lifts (https://www.skicentral.com/snowking-skireport.html).",
    "checked": "2026-12-30",
-   "open": "2026-12-28"
+   "open": "2026-12-28",
+   "openSource": "https://www.skicentral.com/snowking-skireport.html"
   },
   "snow-park-oze-tokura": {
    "opens": "2026-12-24",
@@ -9535,7 +9563,11 @@
    "closes": "2027-09-26",
    "source": "https://cardrona-treblecone.com/mountains/opening-hours",
    "note": "Page says 'The tentative season dates for Winter 2027 are June 26 - September 26.'",
-   "checked": "2026-12-26"
+   "checked": "2026-12-26",
+   "tentative": [
+    "opens",
+    "closes"
+   ]
   },
   "treetops": {
    "opens": "2026-12-26",

@@ -188,6 +188,7 @@ class Plugin extends PluginBase
                     ->sortBy('name')->values()->all(),
                 // Regions with an enabled resort (Resort::REGIONS), for the footer and directory.
                 'resortRegions' => fn () => Resort::activeRegions(),
+                'findLinks' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::footer(),
                 // This season's pass products, grouped by pass, for the "your pass" pickers.
                 'passChoices' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::choices(),
                 // Season strips (Nov–Apr, blackout days shaded): for a list of ranges, or for a whole product.

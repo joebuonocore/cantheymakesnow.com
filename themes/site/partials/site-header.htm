@@ -1,6 +1,6 @@
 description = "Site header bar on every page: the name (home link), main pages, the country switch (Both / US / Canada, which browsing lists follow; site.js setCountry) and the °F/°C toggle. Below 992px the pages and the country switch fold behind a Menu button (site.js initMenu)."
 ==
-{% set current = this.page.baseFileName in ['resort', 'resorts'] ? 'resorts' : this.page.baseFileName %}
+{% set current = this.page.baseFileName in ['resort', 'resorts', 'open-now', 'night-skiing', 'ski-by-train', 'most-snowmaking'] ? 'resorts' : this.page.baseFileName %}
 {% set links = [
     { page: 'snow-forecast', label: 'Snow forecast' },
     { page: 'snowmaking-forecast', label: 'Snowmaking' },

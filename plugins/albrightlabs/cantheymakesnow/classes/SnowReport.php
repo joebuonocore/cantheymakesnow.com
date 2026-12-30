@@ -901,11 +901,11 @@ class SnowReport
         ];
         // Is it open, its hours, its season, nights, the way there and its size, where we hold them (ResortAnswers).
         $known = isset($result['resort']['seasonFacts']) ? ResortAnswers::all($name, $result['resort']['slug'], $result['resort']['seasonFacts'], self::sizeWords($result['resort'], $two)) : [];
-        $add = function (string ...$keys) use (&$faq, $known) {
+        $add = function (string ...$keys) use (&$faq, $known, $result) {
             foreach ($keys as $key) {
                 if (isset($known[$key])) {
                     // On to the list it belongs to.
-                    $list = ['open' => ['open-now', 'Every resort open now'], 'night' => ['night-skiing', 'More resorts with night skiing'], 'transport' => ['ski-by-train', 'More resorts by train or bus']][$key] ?? null;
+                    $list = ['open' => ['open-now', 'Every resort open now in {place}'], 'night' => ['night-skiing', 'More night skiing in {place}'], 'transport' => ['ski-by-train', 'More resorts by train or bus in {place}']][$key] ?? null;
                     $faq[] = $known[$key] + ['more' => $list && !str_starts_with($known[$key]['a'], 'No. We found') ? ResortLists::link($list[0], $result['resort']['state'] ?? null, $list[1]) : null];
                 }
             }
@@ -962,6 +962,7 @@ class SnowReport
             'lifts' => $p['lifts']['total'] ?? null,
             // (Alpine runs are mapped in pieces, so their number says nothing: the length does.)
             'trails' => !empty($p['trails']) && empty($p['trails']['byLength']) ? $p['trails']['total'] : null,
+            'miles' => $miles,
             'runs' => $miles ? $two(fn ($u) => Units::length((float) $miles, $u)) : null,
         ];
     }

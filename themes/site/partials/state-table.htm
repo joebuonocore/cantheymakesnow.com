@@ -2,31 +2,32 @@ description = "Below the map and lists on a state's or region's page: every reso
 ==
 {% set facts = Locations.seasonFacts() %}
 {% set multi = statePage.multi %}
+{% set dash = '<span aria-hidden="true">–</span><span class="visually-hidden">not known</span>' %}
 <div class="state-tables">
     {% for state in statePage.states %}
     {% set resortRows = Locations.stateResorts(state.code) %}
     <section class="snow-board">
         <h2 class="section-title">All {% if multi %}<a href="{{ state.url }}">{{ state.name }}</a>{% else %}{{ state.name }}{% endif %} resorts</h2>
-        {% if loop.first %}<p class="state-table__note">Open today and lift hours are the resorts' own; "Should be" goes by the dates they publish. Snow guns: can they make snow now, then hours of snowmaking and new snow over the next 48 hours.</p>{% endif %}
+        {% if loop.first %}<p class="state-table__note">Snow guns: can they make snow now. Open today and lift hours are the resorts' own; "Should be" goes by the dates they publish or a ski report. Snowmaking hours and new snow are for the next 48 hours.</p>{% endif %}
         <div class="state-table__scroll">
             <table class="state-table state-table--wide">
                 <thead>
-                    <tr><th scope="col">Resort</th><th scope="col">Open today</th><th scope="col">Lifts today</th><th scope="col">Night skiing</th><th scope="col">Snow guns</th><th scope="col">Snowmaking</th><th scope="col">New snow</th></tr>
+                    <tr><th scope="col">Resort</th><th scope="col">Snow guns</th><th scope="col">Open today</th><th scope="col">Lifts today</th><th scope="col">Night skiing</th><th scope="col">Snowmaking</th><th scope="col">New snow</th></tr>
                 </thead>
                 <tbody>
                     {% for row in resortRows %}{% set f = facts[row.slug] ?? {} %}
                         <tr>
                             <th scope="row"><a href="{{ row.url }}">{{ row.name }}</a></th>
+                            {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
+                            <td>{% if row.fresh %}<span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span>{% else %}{{ dash|raw }}{% endif %}</td>
                             <td>{% partial 'open-word' r={word: f.word ?? null, kind: f.kind ?? null} %}</td>
-                            <td>{{ f.hours ?? null ?: '–' }}</td>
-                            <td class="state-table__nights">{{ f.night ?? null ?: (f.noNight ?? false ? 'None' : '–') }}</td>
+                            <td class="state-table__wrap">{{ f.hours ?? null ?: dash|raw }}</td>
+                            <td class="state-table__wrap">{{ f.night ?? null ?: (f.noNight ?? false ? 'None' : dash|raw) }}</td>
                             {% if row.fresh %}
-                                {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
-                                <td><span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span></td>
                                 <td>{{ row.snowmaking.hours ?? 0 }} h</td>
                                 <td>{{ row.totals[48] is null ? 'n/a' : row.totals[48]|snow|raw }}</td>
                             {% else %}
-                                <td colspan="3" class="state-table__stale">Not checked in the last few hours</td>
+                                <td colspan="2" class="state-table__stale state-table__wrap">Not checked in the last few hours</td>
                             {% endif %}
                         </tr>
                     {% endfor %}

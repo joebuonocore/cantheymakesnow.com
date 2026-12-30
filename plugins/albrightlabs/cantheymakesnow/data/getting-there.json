@@ -31,7 +31,7 @@
    "last": null,
    "total": null,
    "source": "https://www.nango-ski.com/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "akakura-kanko": {
    "from": "Tokyo",
@@ -43,7 +43,7 @@
    "last": null,
    "total": null,
    "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
-   "train": "near"
+   "train": "taxi"
   },
   "akakura-onsen": {
    "from": "Tokyo",
@@ -55,7 +55,7 @@
    "last": null,
    "total": null,
    "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
-   "train": "near"
+   "train": "taxi"
   },
   "aletsch-arena": {
    "text": "Trains stop in the valley right by the cable cars to the car-free villages of Riederalp, Bettmeralp and Fiescheralp. In winter the village roads up there are covered in snow.",
@@ -88,7 +88,8 @@
   },
   "alti-aigoual": {
    "text": "No bus runs to the resort in winter. It has a Facebook group for sharing rides.",
-   "source": "https://www.stationaltiaigoual.com/foire-aux-questions-hiver"
+   "source": "https://www.stationaltiaigoual.com/foire-aux-questions-hiver",
+   "train": "none"
   },
   "amihari-onsen": {
    "from": "Morioka",
@@ -347,7 +348,7 @@
    "source": "https://codot.gov/news/2026/december2026news/snowstang-service-begins-dec12"
   },
   "breuil-cervinia": {
-   "text": "Bus 503 runs from Châtillon train station to Valtournenche and Breuil-Cervinia. A free ski bus links the bus terminal, the parking lot by the tunnel and the village.",
+   "text": "Bus 503 runs from Châtillon to Valtournenche and Breuil-Cervinia. A free ski bus links the bus terminal, the parking lot by the tunnel and the village. While the railroad between Ivrea and Aosta is being rebuilt (until June 2027), take the train to Ivrea and a replacement bus from there.",
    "source": "https://aosta.arriva.it/en/?p=10594",
    "train": "near"
   },
@@ -361,7 +362,8 @@
   },
   "broken-river": {
    "text": "Carry chains even with 4WD. The 6 km road is unsealed and campervans are not allowed.",
-   "source": "https://brokenriver.co.nz/about-br/need-to-know/getting-here/"
+   "source": "https://brokenriver.co.nz/about-br/need-to-know/getting-here/",
+   "train": "none"
   },
   "buttermilk": {
    "text": "RFTA buses serve Buttermilk from Aspen and down valley, with free travel between the four Aspen Snowmass mountains.",
@@ -370,7 +372,7 @@
   "cambre-daze": {
    "text": "From Perpignan, take the train to Villefranche-de-Conflent, then the Train Jaune to Mont-Louis-La Cabanasse. From Toulouse, change to the Train Jaune at Latour-de-Carol.",
    "source": "https://www.trio-pyrenees.com/cambre-aze/acces-et-parkings/",
-   "train": "near"
+   "train": "taxi"
   },
   "campo-felice": {
    "text": "Take the Rome-Pescara train line to Avezzano, then a TUA bus to Rocca di Cambio.",
@@ -407,7 +409,7 @@
    "train": "resort"
   },
   "champoluc": {
-   "text": "Take a train on the line to Aosta as far as Verrès. The bus from the station to Saint-Jacques stops in Champoluc.",
+   "text": "The bus from Verrès to Saint-Jacques stops in Champoluc. While the railroad between Ivrea and Aosta is being rebuilt (until June 2027), take the train to Ivrea and a replacement bus from there.",
    "source": "https://monterosaski.eu/en/come-raggiungerci-30663",
    "train": "near"
   },
@@ -443,7 +445,7 @@
    },
    "total": null,
    "source": "https://koumi.chateraiseski.jp/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "chateraise-ski-valley-nobeyama": {
    "from": "Tokyo",
@@ -458,7 +460,7 @@
    },
    "total": null,
    "source": "https://nobeyama.chateraiseski.jp/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "copper-mountain": {
    "text": "Snowstang bus from Denver on weekends and holiday Mondays (book ahead), or the free Summit Stage bus from Frisco.",
@@ -612,7 +614,8 @@
   },
   "falls-creek": {
    "text": "All vehicles must carry diamond pattern chains at all times in the official snow season.",
-   "source": "https://www.skifalls.com.au/lessons-rentals/equipment-rental/snow-chain-hire"
+   "source": "https://www.skifalls.com.au/lessons-rentals/equipment-rental/snow-chain-hire",
+   "train": "none"
   },
   "fernie-alpine-resort": {
    "text": "Fernie Stoke Shuttle runs daily from downtown to the resort, $5 one way, December 14 to April 11; book and pay in its app.",
@@ -641,7 +644,7 @@
   "folgarida-marilleva": {
    "text": "The Dolomiti Express electric train runs from Trento to Val di Sole. It leaves from the Trento-Malè-Marilleva station, 200 m from Trento's main station.",
    "source": "https://www.ski.it/en/info/how-to-get-to-folgarida-marilleva",
-   "train": "near"
+   "train": "resort"
   },
   "font-romeu-pyrenees-2000": {
    "text": "Font-Romeu-Odeillo-Via station is 3 km from Font-Romeu, and the international station of Latour-de-Carol is 15 km away. A same-day ticket on a liO train or coach takes 30% off the lift pass.",
@@ -650,7 +653,8 @@
   },
   "fox-peak": {
    "text": "Chains must be carried. Access is usually open to all vehicles.",
-   "source": "https://www.foxpeak.co.nz/"
+   "source": "https://www.foxpeak.co.nz/",
+   "train": "none"
   },
   "fu-s-snow-area": {
    "from": "Sapporo",
@@ -692,7 +696,7 @@
    "last": null,
    "total": null,
    "source": "https://fujiwaraski.com/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "furano-ski-resort": {
    "from": "Sapporo",
@@ -704,7 +708,7 @@
    "last": null,
    "total": 120,
    "source": "https://www.snowfurano.com/en/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "gala-yuzawa": {
    "from": "Tokyo",
@@ -810,10 +814,10 @@
    },
    "total": 215,
    "source": "https://www.gp-onuma.com/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "gressoney-la-trinite": {
-   "text": "Take the train to Pont-Saint-Martin, or to Verrès from the Aosta side, and a bus up the Gressoney valley. Drivers must have snow tires and chains on board.",
+   "text": "Buses run up the Gressoney valley from Pont-Saint-Martin. While the railroad between Ivrea and Aosta is being rebuilt (until June 2027), take the train to Ivrea and a replacement bus from there. Drivers must have snow tires and chains on board.",
    "source": "https://monterosaski.eu/en/come-raggiungerci-30663",
    "train": "near"
   },
@@ -925,7 +929,7 @@
    "last": null,
    "total": 105,
    "source": "https://hakkai36.com/access_map/",
-   "train": "near"
+   "train": "taxi"
   },
   "hakkoda-international": {
    "from": "Aomori",
@@ -1217,7 +1221,7 @@
    "last": null,
    "total": null,
    "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
-   "train": "near"
+   "train": "taxi"
   },
   "inawashiro-minowa": {
    "from": "Fukushima",
@@ -1257,7 +1261,7 @@
    },
    "total": 240,
    "source": "https://iox-arosa.jp/access",
-   "train": "near"
+   "train": "taxi"
   },
   "ischgl": {
    "text": "Take the train to Landeck-Zams. Bus 260 goes straight on to Ischgl.",
@@ -1380,7 +1384,7 @@
    },
    "total": null,
    "source": "https://www.jeunesse-ski.com/05_annai/kotuannai.html",
-   "train": "near"
+   "train": "taxi"
   },
   "jiigatake": {
    "from": null,
@@ -1395,7 +1399,7 @@
    },
    "total": null,
    "source": "https://www.jiigatake.com/",
-   "train": "near"
+   "train": "taxi"
   },
   "kagura": {
    "from": "Tokyo",
@@ -1415,7 +1419,7 @@
   "kals-matrei": {
    "text": "The nearest train station is Lienz, about 35 km from Kals.",
    "source": "https://www.gg-resort.at/service/anreise",
-   "train": "near"
+   "train": "taxi"
   },
   "kamafuse-mountain": {
    "from": null,
@@ -1427,7 +1431,7 @@
    "last": null,
    "total": null,
    "source": "https://kamafuse-ski.mutsu-taikyo.jp/",
-   "train": "near"
+   "train": "taxi"
   },
   "kamui-ski-links": {
    "from": "Asahikawa",
@@ -1511,7 +1515,7 @@
    },
    "total": null,
    "source": "https://hiroshima-kenmori.com/",
-   "train": "near"
+   "train": "taxi"
   },
   "keystone": {
    "text": "Free Summit Stage buses run to Keystone from Frisco, Breckenridge and Silverthorne.",
@@ -1558,7 +1562,7 @@
    },
    "total": null,
    "source": "https://www.kiroro.co.jp/access-winter/",
-   "train": "near"
+   "train": "taxi"
   },
   "kisofukushima": {
    "from": null,
@@ -1638,7 +1642,7 @@
    },
    "total": 130,
    "source": "https://kurohime-kogen.co.jp/winter/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "kurumayama-kogen-skypark": {
    "from": "Tokyo (Shinjuku)",
@@ -2016,7 +2020,7 @@
    },
    "total": 185,
    "source": "https://www.town.aga.niigata.jp/kanko_rekishi/mikawa_onsenski/469.html",
-   "train": "near"
+   "train": "taxi"
   },
   "minakami-kogen": {
    "from": "Tokyo",
@@ -2046,7 +2050,7 @@
    },
    "total": 115,
    "source": "https://minenoharakogen.com/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "mineyama-kogen-resort-white-peak": {
    "from": "Himeji",
@@ -2100,7 +2104,8 @@
     "minutes": 20
    },
    "total": null,
-   "source": "https://www.montdeus.jp/"
+   "source": "https://www.montdeus.jp/",
+   "train": "taxi"
   },
   "mont-tremblant": {
    "text": "A coach runs from Montreal-Trudeau airport to Mont-Tremblant on select days from December 17 to April 4; book ahead.",
@@ -2163,7 +2168,8 @@
   },
   "mt-baw-baw": {
    "text": "All vehicles entering Mt Baw Baw must carry snow chains in the declared snow season.",
-   "source": "https://www.alpineresorts.vic.gov.au/the-resorts/wheel-chain-requirements"
+   "source": "https://www.alpineresorts.vic.gov.au/the-resorts/wheel-chain-requirements",
+   "train": "none"
   },
   "mt-buller": {
    "text": "All vehicles must carry diamond pattern chains in the declared snow season. Mansfield Mt Buller Bus Lines runs a bus from Mansfield.",
@@ -2171,7 +2177,8 @@
   },
   "mt-cheeseman": {
    "text": "Chains must be carried.",
-   "source": "https://www.mtcheeseman.co.nz/"
+   "source": "https://www.mtcheeseman.co.nz/",
+   "train": "none"
   },
   "mt-hood-meadows": {
    "text": "Weekend public bus from Hood River to Mt. Hood Meadows, starting January 2, 2027.",
@@ -2187,11 +2194,13 @@
   },
   "mt-hutt": {
    "text": "The access road is unsealed and snow chains may be needed.",
-   "source": "https://www.mthutt.co.nz/faqs"
+   "source": "https://www.mthutt.co.nz/faqs",
+   "train": "none"
   },
   "mt-lyford": {
    "text": "The access road is gravel and the resort does not hire chains. Bring your own.",
-   "source": "https://www.mtlyford.co.nz/access-road-shuttle"
+   "source": "https://www.mtlyford.co.nz/access-road-shuttle",
+   "train": "none"
   },
   "mt-norikura-snow-resort": {
    "from": "Matsumoto",
@@ -2214,7 +2223,8 @@
   },
   "mt-olympus": {
    "text": "Access needs a 4WD with clearance on a 5 km unsealed road.",
-   "source": "https://www.mtolympus.co.nz"
+   "source": "https://www.mtolympus.co.nz",
+   "train": "none"
   },
   "murren-schilthorn": {
    "text": "From Lauterbrunnen, a cable car goes up to Grütschalp and a small mountain railway on to car-free Mürren.",
@@ -2231,7 +2241,7 @@
    "last": null,
    "total": null,
    "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
-   "train": "near"
+   "train": "taxi"
   },
   "mythenregion": {
    "text": "Trains run to Schwyz, about 45 minutes from Zurich. Bus 503 goes from the station to the Rotenflue gondola, and bus 505 from the town center to Ibergeregg. From Einsiedeln, post bus 554 runs to Brunni-Alpthal.",
@@ -2266,7 +2276,7 @@
    },
    "total": 110,
    "source": "https://www.shiei-ski.com/access.html",
-   "train": "near"
+   "train": "taxi"
   },
   "naspa-ski-garden": {
    "from": "Tokyo",
@@ -2418,7 +2428,8 @@
   },
   "ohau": {
    "text": "Always carry chains on the 9.6 km unsealed access road.",
-   "source": "https://www.ohau.co.nz/ohau-snow-fields/snow"
+   "source": "https://www.ohau.co.nz/ohau-snow-fields/snow",
+   "train": "none"
   },
   "ojiro": {
    "from": "Osaka",
@@ -2482,7 +2493,7 @@
    },
    "total": 140,
    "source": "https://ontakeskijo.com/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "orcieres-merlette": {
    "text": "Trains stop at Gap, including a night train from Paris, and ZOU coaches go on to the resort. Winter tires or chains are required from November 1 to March 31.",
@@ -2522,7 +2533,7 @@
    },
    "total": null,
    "source": "https://www.owani-ski.com/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "paganella-andalo": {
    "text": "The nearest stations are Mezzocorona, 19 km away, and Trento, 40 km away. Trentino Trasporti buses run from both to Andalo.",
@@ -2572,9 +2583,9 @@
    "train": "near"
   },
   "pila": {
-   "text": "A cable car takes 18 minutes from Aosta to Pila. Its lower station is a 5-minute walk from Aosta train station.",
+   "text": "A cable car takes 18 minutes from Aosta to Pila. Its lower station is a 5-minute walk from Aosta train station. While the railroad between Ivrea and Aosta is being rebuilt (until June 2027), take the train to Ivrea and a replacement bus from there.",
    "source": "https://pila.it/en/location/how-to-get-to-us/",
-   "train": "resort"
+   "train": "near"
   },
   "pinzolo": {
    "text": "The FrecciaLink bus meets high-speed trains in Trento and goes to Pinzolo. In winter 2026-27 it runs daily over Christmas and Easter, and on Saturdays and Sundays from January 9 to March 21.",
@@ -2588,7 +2599,8 @@
   },
   "porters": {
    "text": "Check the snow report for chain days. A free shuttle runs from the chain-fitting area on the access road.",
-   "source": "https://portersalpineresort.com/about-us/getting-here/"
+   "source": "https://portersalpineresort.com/about-us/getting-here/",
+   "train": "none"
   },
   "powder-mountain": {
    "text": "UTA ski bus 674 runs to Powder Mountain daily in season.",
@@ -2635,7 +2647,7 @@
   "reiteralm": {
    "text": "Express trains stop in Schladming, 7 km away, and in Radstadt, 13 km away.",
    "source": "https://www.reiteralm.at/de/info-und-service/anreise",
-   "train": "near"
+   "train": "taxi"
   },
   "revelstoke-mountain-resort": {
    "text": "The Resort Shuttle runs daily between downtown Revelstoke and the mountain, $2 a ride.",
@@ -2672,7 +2684,8 @@
   },
   "roundhill": {
    "text": "Always carry chains. There is no public shuttle.",
-   "source": "https://www.roundhill.co.nz/plan-your-trip/getting-to-roundhill/"
+   "source": "https://www.roundhill.co.nz/plan-your-trip/getting-to-roundhill/",
+   "train": "none"
   },
   "rusutsu-resort": {
    "from": "New Chitose Airport",
@@ -2756,7 +2769,8 @@
     "minutes": 20
    },
    "total": 20,
-   "source": "https://www.bankei.co.jp/access"
+   "source": "https://www.bankei.co.jp/access",
+   "train": "taxi"
   },
   "sapporo-kokusai": {
    "from": "Sapporo",
@@ -2811,7 +2825,7 @@
   "schmittenhohe": {
    "text": "Trains run to Zell am See, including from Salzburg's main station.",
    "source": "https://www.schmitten.at/de/Service/Anreise",
-   "train": "near"
+   "train": "resort"
   },
   "schweitzer": {
    "text": "The free SPOT bus runs every half hour, daily, from the Red Barn lot at the foot of the mountain road to Schweitzer village.",
@@ -2827,7 +2841,7 @@
    "last": null,
    "total": null,
    "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
-   "train": "near"
+   "train": "taxi"
   },
   "sendai-izumigatake": {
    "from": "Sendai",
@@ -2879,7 +2893,7 @@
    "last": null,
    "total": null,
    "source": "https://www.shichinohe-kankou.jp/kazoku/ski",
-   "train": "near"
+   "train": "taxi"
   },
   "shiga-kogen": {
    "from": "Tokyo",
@@ -3062,7 +3076,7 @@
   "steinplatte-winklmoosalm": {
    "text": "The nearest train station is St. Johann in Tirol. The mountain road from Waidring requires snow chains when it snows.",
    "source": "https://www.steinplatte.tirol/de/anreise-steinplatte-triassic-park.html",
-   "train": "near"
+   "train": "taxi"
   },
   "stoos": {
    "text": "Trains run to Schwyz, where bus 501 goes to the Stoos funicular. Or take the train to Brunnen and bus 504 to the cable car in Morschach.",
@@ -3135,7 +3149,7 @@
    "last": null,
    "total": null,
    "source": "https://www.suhara-ski.com/access.html",
-   "train": "near"
+   "train": "taxi"
   },
   "sulden": {
    "text": "Bus 271 takes just over half an hour from Spondinig station and Prad to Sulden. It stops right at the cable car.",
@@ -3155,7 +3169,7 @@
    },
    "total": null,
    "source": "https://www.sunmeadows.co.jp/winter/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "sun-valley": {
    "text": "Free Mountain Rides buses link Ketchum and Sun Valley with the Bald and Dollar Mountain bases.",
@@ -3280,7 +3294,7 @@
   "thollon-les-memises": {
    "text": "The nearest train station is Évian-les-Bains, 12 km away.",
    "source": "https://hautesavoiemontblanc-tourisme.com/offres/domaine-skiable-thollon-les-memises-thollon-les-memises-fr-5888341/",
-   "train": "near"
+   "train": "taxi"
   },
   "thyon": {
    "text": "Bus 371 runs from Sion to Les Collons and Thyon 2000 every day of the year. Ski buses are added in winter.",
@@ -3323,7 +3337,7 @@
    },
    "total": null,
    "source": "https://www.togari.jp/",
-   "train": "near"
+   "train": "taxi"
   },
   "tomamu": {
    "from": "Sapporo",
@@ -3361,7 +3375,8 @@
   },
   "tukino": {
    "text": "Access is by off-road 4WD only.",
-   "source": "https://www.tukino.org/"
+   "source": "https://www.tukino.org/",
+   "train": "none"
   },
   "turoa": {
    "text": "Pack snow chains. Tūroa recommends Dempsey Buses from Ohakune on days when chains are required.",
@@ -3603,7 +3618,7 @@
    },
    "total": null,
    "source": "https://x-jam.jp/access",
-   "train": "near"
+   "train": "taxi"
   },
   "yabuhara-kogen-snow-resort": {
    "from": null,
@@ -3648,7 +3663,7 @@
    },
    "total": null,
    "source": "https://x-jam.jp/access",
-   "train": "near"
+   "train": "taxi"
   },
   "yonezawa-snow-world": {
    "from": "Tokyo",
@@ -3678,7 +3693,7 @@
    },
    "total": null,
    "source": "https://yunomaru.co.jp/access/",
-   "train": "near"
+   "train": "taxi"
   },
   "yuzawa-kogen": {
    "from": null,
@@ -3696,19 +3711,9 @@
    "train": "resort"
   },
   "yuzawa-nakazato-snow-resort": {
-   "from": "Tokyo",
-   "rail": {
-    "line": "Joetsu Shinkansen",
-    "station": "Echigo-Yuzawa",
-    "minutes": 70
-   },
-   "last": {
-    "mode": "shuttle bus",
-    "minutes": 15
-   },
-   "total": 85,
+   "text": "From Tokyo, the Joetsu Shinkansen takes about 1 h 10 min to Echigo-Yuzawa. From there the Joetsu Line takes about 10 min to Echigo-Nakazato, a station joined to the ski center, or a free shuttle bus runs about every 20 min.",
    "source": "https://www.yuzawa-nakazato.com/winter/access/",
-   "train": "near"
+   "train": "resort"
   },
   "yuzawa-park": {
    "from": "Tokyo",
@@ -3783,7 +3788,7 @@
   "zauchensee": {
    "text": "The nearest train stations are Altenmarkt and Radstadt. Direct trains from Germany stop in Bischofshofen.",
    "source": "https://www.bahn.de/angebot/urlaub/bahnreisen/winterrail/oesterreich/salzburg/altenmarkt-zauchensee",
-   "train": "near"
+   "train": "taxi"
   },
   "zermatt": {
    "text": "Trains run all the way to Zermatt, which is car-free. Drivers leave the car in Täsch and take the train or a taxi from there.",

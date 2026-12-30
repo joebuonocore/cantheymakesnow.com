@@ -55,6 +55,79 @@ class ResortAnswersTest extends PluginTestCase
         $this->assertNull($say('2027-01-06'));
     }
 
+    /** A lift report that shows nothing running in lift hours, and lifts turning out of season. */
+    public function testAReportWithNoLiftsAndLiftsInSummer()
+    {
+        $report = fn (int $open, string $at) => ['stale' => false, 'today' => true, 'liftsOpen' => $open, 'liftsTotal' => 12, 'at' => $at];
+        $with = function (array $status, array $on, string $day = '2027-01-06', array $season = []) {
+            $f = $this->facts($day, $season, status: $status);
+            return ['on' => $on + ['opens' => null, 'basis' => 'feed', 'source' => null, 'text' => null]] + $f;
+        };
+        $open = ['state' => 'open'];
+        // Wind, weather or a day off: never "yes".
+        $idle = $with($report(0, '12:10 PM'), $open);
+        $this->assertSame('idle', SeasonFacts::open($idle));
+        $this->assertSame("Not right now. No lifts at Test Hill were running at 12:10 PM, by its own lift report. It's open for the season, so check with the resort. (As of Jan 6, 2027.)", ResortAnswers::open('Test Hill', $idle));
+        // Before they start, and after they stop, none running is as it should be.
+        $this->assertSame(['open', 'open'], [SeasonFacts::open($with($report(0, '7:05 AM'), $open)), SeasonFacts::open($with($report(0, '5:30 PM'), $open))]);
+        $this->assertStringStartsWith('Yes. 1 of 12 lifts at Test Hill was running', ResortAnswers::open('Test Hill', $with($report(1, '12:10 PM'), $open)));
+        // Sightseeing rides, in July or months before the planned opening, aren't an open season.
+        $this->assertSame('not-yet', SeasonFacts::open($with($report(3, '12:10 PM'), ['state' => 'not-yet'], '2027-07-10', ['opens' => '2026-11-13'])));
+        $this->assertSame('closed', SeasonFacts::open($with($report(3, '12:10 PM'), ['state' => 'closed'], '2027-07-10')));
+        // The morning it opens a little ahead of its day, they are.
+        $this->assertSame('running', SeasonFacts::open($with($report(3, '12:10 PM'), ['state' => 'not-yet', 'opens' => '2027-01-09'], '2027-01-06', ['opens' => '2027-01-09'])));
+    }
+
+    /** What we call a published day is one: not the first of its posted hours, a tentative day, or a closing day alone. */
+    public function testOnlyPublishedDaysAreCalledThat()
+    {
+        $both = fn (string $day, array $season, ?array $hours = null) => [ResortAnswers::open('Test Hill', $f = $this->facts($day, $season, $hours ?? ['weekday' => null])), ResortAnswers::season('Test Hill', $f)];
+        // A closing day says nothing of whether it has opened, until February.
+        [$open, $season] = $both('2027-01-06', ['closes' => '2027-04-18']);
+        $this->assertSame("We can't confirm it. We found Test Hill's closing day, Apr 18, 2027, but nothing that says it has opened. (As of Jan 6, 2027.)", $open);
+        $this->assertSame("Test Hill's published closing day is Apr 18, 2027. Dates can move with the snow.", $season);
+        $this->assertStringStartsWith("It should be open: Test Hill's published closing day is Apr 18, 2027.", $both('2027-02-06', ['closes' => '2027-04-18'])[0]);
+        // Its hours' first and last days.
+        [$open, $season] = $both('2027-01-06', [], ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'season' => ['from' => '2026-12-26', 'to' => '2027-03-29']]);
+        $this->assertStringStartsWith("It should be open: Test Hill's posted lift hours run from Dec 26, 2026 to Mar 29, 2027. Its lifts run", $open);
+        $this->assertSame("Test Hill's posted lift hours run from Dec 26, 2026 to Mar 29, 2027. Dates can move with the snow.", $season);
+        $this->assertStringStartsWith("Test Hill's published opening day was Dec 12, 2026, and its posted lift hours run to Mar 29, 2027.", $both('2027-01-06', ['opens' => '2026-12-12'], ['weekday' => null, 'season' => ['from' => null, 'to' => '2027-03-29']])[1]);
+        // Its page's own "tentative".
+        $this->assertSame(['Not yet. Test Hill tentatively plans to open on Saturday, Jan 9, 2027. (As of Jan 6, 2027.)', "Test Hill's tentative season is Jan 9, 2027 to Mar 21, 2027. Dates can move with the snow."], $both('2027-01-06', ['opens' => '2027-01-09', 'closes' => '2027-03-21', 'tentative' => ['opens', 'closes']]));
+        $this->assertStringStartsWith("Test Hill's published opening day was Dec 12, 2026, and its tentative closing day is Mar 21, 2027.", $both('2027-01-06', ['opens' => '2026-12-12', 'closes' => '2027-03-21', 'tentative' => ['closes']])[1]);
+        // Opened and closed again; and not running at all.
+        $this->assertSame(['Not today. Test Hill opened this season and has closed again, with no reopening day given as of Jan 2. (As of Jan 6, 2027.)', null], $both('2027-01-06', ['opens' => '2026-12-12', 'waiting' => '2027-01-02']));
+        $this->assertSame(["No. Test Hill isn't running this winter, by a notice on its own site. (As of Jan 6, 2027.)", null], $both('2027-01-06', ['closes' => '2026-11-30', 'off' => '2026-12-27']));
+        // Seen open on another page than its closing day's.
+        $this->assertStringStartsWith("It should be open: SkiCentral's ski report for Test Hill showed it open on Dec 29, 2026.", $both('2027-01-06', ['open' => '2026-12-29', 'closes' => '2027-04-04', 'openSource' => 'https://www.skicentral.com/x'])[0]);
+    }
+
+    /** An opening day alone runs out: April asks, summer is shut. And "seen open" lasts through March. */
+    public function testAnOpeningDayAloneDoesntLastAllYear()
+    {
+        $kind = fn (string $day, array $season, string $state = 'VT', string $zone = 'America/New_York') => SeasonFacts::open($this->facts($day, $season, state: $state, zone: $zone));
+        $this->assertSame(['open', 'open', 'unsure', 'closed', 'closed'], array_map(fn ($d) => $kind($d, ['opens' => '2026-12-05']), ['2027-03-31', '2027-04-30', '2027-05-01', '2027-06-01', '2027-09-30']));
+        $this->assertSame(['open', 'open', 'unsure', 'closed'], array_map(fn ($d) => $kind($d, ['opens' => '2027-06-12'], 'NW', 'Australia/Sydney'), ['2027-06-12', '2027-09-30', '2027-10-01', '2027-11-01']));
+        $this->assertSame(['open', null], array_map(fn ($d) => $kind($d, ['open' => '2026-12-29']), ['2027-03-31', '2027-04-01']));
+        $this->assertStringContainsString("Test Hill's published opening day was Dec 5, 2026, and we haven't found its closing day.", ResortAnswers::open('Test Hill', $this->facts('2027-05-02', ['opens' => '2026-12-05'])));
+    }
+
+    /** Hours for a few dates only, days without times, and names two hills share. */
+    public function testHoursThatReadAsSentences()
+    {
+        $hours = fn (string $day, array $season, array $h) => ResortAnswers::hours('Test Hill', $this->facts($day, $season, $h));
+        $dated = ['weekday' => null, 'periods' => [['from' => '2027-01-31', 'to' => '2027-01-31', 'weekday' => ['open' => '09:00', 'close' => '17:00']]]];
+        $this->assertSame("Test Hill's lift hours for Jan 31, if it's open by then: 9 AM to 5 PM.", $hours('2027-01-06', ['waiting' => '2027-01-02'], $dated));
+        $this->assertSame("Test Hill's lift hours for Jan 31: 9 AM to 5 PM.", $hours('2027-01-06', ['opens' => '2026-12-12'], $dated));
+        // No word that it's open: its usual hours, and nothing about today.
+        $this->assertSame('Lifts at Test Hill usually run 9 AM to 4 PM weekdays, 8 AM to 4 PM weekends.', $hours('2027-01-06', [], ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'weekend' => ['open' => '08:00', 'close' => '16:00']]));
+        $names = array_count_values(array_column(json_decode(json_encode(\AlbrightLabs\CanTheyMakeSnow\Models\Resort::isEnabled()->get(['name'])->toArray()), true), 'name'));
+        $shared = array_keys(array_filter($names, fn ($n) => $n > 1));
+        $this->assertSame([], array_diff($shared, ResortAnswers::SHARED), 'Two resorts with one name: add it to SHARED');
+        $this->assertArrayHasKey('open', $all = ResortAnswers::all('Crystal Mountain', 'hill', $this->facts('2027-01-06', ['opens' => '2026-12-12'], state: 'MI')));
+        $this->assertSame('Is Crystal Mountain, Michigan, open today?', $all['open']['q']);
+    }
+
     public function testDaysAHillDoesntRun()
     {
         $weekends = ['weekday' => null, 'weekend' => ['open' => '09:00', 'close' => '16:00'], 'days' => ['sat', 'sun']];
@@ -78,7 +151,7 @@ class ResortAnswersTest extends PluginTestCase
     public function testHoursSeasonNightsAndTheWayThere()
     {
         $f = $this->facts('2027-01-06', ['opens' => '2026-11-28', 'closes' => '2027-04-04', 'checked' => '2026-12-28'], ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'weekend' => ['open' => '08:30', 'close' => '16:00'], 'checked' => '2026-12-27']);
-        $this->assertSame('Lifts at Test Hill usually run 9 AM to 4 PM weekdays, 8:30 AM to 4 PM weekends. Today: 9 AM to 4 PM. (Checked Dec 27, 2026.)', ResortAnswers::hours('Test Hill', $f));
+        $this->assertSame('Lifts at Test Hill usually run 9 AM to 4 PM weekdays, 8:30 AM to 4 PM weekends. On Jan 6: 9 AM to 4 PM. (Checked Dec 27, 2026.)', ResortAnswers::hours('Test Hill', $f));
         $this->assertSame("Test Hill's published season is Nov 28, 2026 to Apr 4, 2027. Dates can move with the snow. (Checked Dec 28, 2026.)", ResortAnswers::season('Test Hill', $f));
         $this->assertNull(ResortAnswers::season('Test Hill', $this->facts('2027-01-06')));
         $soon = $this->facts('2027-01-06', ['opens' => '2027-01-09', 'closes' => '2027-03-14']);
@@ -105,9 +178,9 @@ class ResortAnswersTest extends PluginTestCase
 
     public function testHowBigItIs()
     {
-        $size = ['vertical' => '678 ft (207 m)', 'base' => '473 ft (144 m)', 'summit' => '1,151 ft (351 m)', 'lifts' => 10, 'trails' => 27, 'runs' => '6.1 mi (9.8 km)'];
-        $this->assertSame('Test Hill has 678 ft (207 m) of vertical, 10 lifts, 27 trails and 6.1 mi (9.8 km) of runs. Its base is at 473 ft (144 m) and its summit at 1,151 ft (351 m).', ResortAnswers::size('Test Hill', $size));
-        $this->assertSame('Test Hill has 1 lift.', ResortAnswers::size('Test Hill', ['lifts' => 1]));
+        $size = ['vertical' => '678 ft (207 m)', 'base' => '473 ft (144 m)', 'summit' => '1,151 ft (351 m)', 'lifts' => 10, 'trails' => 27, 'miles' => 6.1, 'runs' => '6.1 mi (9.8 km)'];
+        $this->assertSame('Test Hill has 678 ft (207 m) of vertical, from 473 ft (144 m) at the base to 1,151 ft (351 m) at the summit. OpenStreetMap shows 10 lifts and 27 runs there, with 6.1 mi (9.8 km) of runs in all. The resort may count them differently.', ResortAnswers::size('Test Hill', $size));
+        $this->assertSame('OpenStreetMap shows 1 lift there. The resort may count them differently.', ResortAnswers::size('Test Hill', ['lifts' => 1]));
         $this->assertNull(ResortAnswers::size('Test Hill', ['vertical' => '678 ft (207 m)', 'base' => '473 ft (144 m)', 'summit' => '1,151 ft (351 m)']), 'Height alone is on the page already');
     }
 
@@ -124,12 +197,12 @@ class ResortAnswersTest extends PluginTestCase
     public function testTrainsAreSortedByHand()
     {
         foreach (GettingThere::all()['resorts'] as $slug => $e) {
-            $this->assertContains($e['train'] ?? null, ['resort', 'near', null], $slug);
+            $this->assertContains($e['train'] ?? null, ['resort', 'near', 'taxi', 'none', null], $slug);
             if (!empty($e['rail']['station']) && empty($e['text'])) {
                 $this->assertNotEmpty($e['train'] ?? null, "{$slug} has a station and no train");
             }
         }
         // Each page's part of the world has enough to list.
-        $this->assertSame(['NA', 'EU', 'JP', 'ANZ'], ResortLists::TOPICS['ski-by-train']['places']);
+        $this->assertSame(['NA', 'EU', 'JP'], ResortLists::TOPICS['ski-by-train']['places']);
     }
 }
