@@ -106,7 +106,7 @@ class SendPassNews extends Command
                 if (!$onSale) {
                     continue;
                 }
-                $base = ['pass' => $passId, 'passName' => preg_replace('/ Pass$/', '', $pass['name']), 'season' => $label, 'url' => $pass['url'] ?? null];
+                $base = ['pass' => $passId, 'passName' => $pass['short'] ?? preg_replace('/ Pass$/', '', $pass['name']), 'season' => $label, 'url' => $pass['url'] ?? null];
                 $line = fn ($p) => ['name' => $p['name'], 'price' => self::priceText($p, $now), 'url' => $p['url'] ?? null];
                 $events[] = $base + ['key' => "{$season['season']}:{$passId}:onsale", 'type' => 'onsale', 'date' => null, 'products' => array_values(array_map($line, $onSale))];
                 foreach (['rise' => 'priceRisesOn', 'ends' => 'onSaleUntil'] as $type => $field) {

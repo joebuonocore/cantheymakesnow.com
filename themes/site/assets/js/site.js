@@ -3564,6 +3564,11 @@
     }
     CTMS.setPasses = setPasses;
 
+    // "Epic" for the Epic Pass; the Snow Pass keeps its whole name ("Snow" reads as the weather).
+    function shortPass(name) {
+        return name === 'Snow Pass' ? name : name.replace(/ Pass$/, '');
+    }
+
     // The saved list, which another tab may have added to since this page loaded.
     function savedPasses() {
         try {
@@ -4204,7 +4209,7 @@
                     if (myPasses().length > 1 && r.on && r.on.length) {
                         var on = document.createElement('span');
                         on.className = 'pass-best__on';
-                        on.textContent = 'On ' + r.on.map(function (n) { return n.replace(/ Pass$/, ''); }).join(' or ');
+                        on.textContent = 'On ' + r.on.map(shortPass).join(' or ');
                         detail.insertBefore(on, detail.firstChild);
                     }
                     left.appendChild(detail);
@@ -4426,7 +4431,7 @@
             var mine = document.createElement('option');
             mine.value = ids.join(',');
             mine.setAttribute('data-trip-mine', '');
-            mine.textContent = 'Your passes: ' + ids.map(function (id) { return passName(id).replace(/ Pass$/, ''); }).join(' + ');
+            mine.textContent = 'Your passes: ' + ids.map(passName).map(shortPass).join(' + ');
             trip.options[0].insertAdjacentElement('afterend', mine);
         }
         if (trip && ids.length && !params.has('pass') && !params.has('near') && !params.has('state') && !params.has('lat')) {

@@ -64,7 +64,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                         <label>Season pass
                             <select name="pass" class="form-select" data-trip-pass>
                                 <option value="">Any resort</option>
-                                {% if plan.passes|length > 1 %}<option value="{{ q.pass }}" selected data-trip-mine>Your passes: {{ plan.passes|map(p => p.name|replace({' Pass': ''}))|join(' + ') }}</option>{% endif %}
+                                {% if plan.passes|length > 1 %}<option value="{{ q.pass }}" selected data-trip-mine>Your passes: {{ plan.passes|map(p => p.name == 'Snow Pass' ? p.name : p.name|replace({' Pass': ''}))|join(' + ') }}</option>{% endif %}
                                 {% for group in passChoices() %}
                                     <optgroup label="{{ group.name }}" data-in="{{ group.in }}"{{ group.products|filter(p => p.id in q.pass|split(','))|length ? ' data-cc-keep' }}>
                                         {% for p in group.products %}<option value="{{ p.id }}"{{ q.pass == p.id ? ' selected' }}>{{ p.name }}</option>{% endfor %}
