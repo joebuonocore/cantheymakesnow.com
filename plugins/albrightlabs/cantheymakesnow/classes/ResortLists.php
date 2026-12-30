@@ -33,6 +33,8 @@ class ResortLists
     /** How far ahead "opening soon" looks. */
     const SOON_DAYS = 14;
     const CACHE = 'resort-facts';
+    /** Tests: facts worked out once for several pages (null works them out each time). */
+    public static ?array $kept = null;
 
     /**
      * Every enabled resort, by slug: name, state, url; kind (SeasonFacts::open()), basis and word ("Yes",
@@ -43,7 +45,7 @@ class ResortLists
     public static function facts(): array
     {
         if (app()->runningUnitTests()) {
-            return self::work();
+            return self::$kept ?? self::work();
         }
         return Cache::flexible(self::CACHE, [600, 7200], fn () => self::work(), ['seconds' => 60]);
     }
@@ -203,7 +205,7 @@ class ResortLists
         $unknown = count($rows) - count($open) - $waiting - $closed;
         $by = array_filter([
             $reported ? "{$reported} by their own lift reports" : null,
-            count($open) - $reported ? (count($open) - $reported) . ' by the dates and notices they publish' : null,
+            count($open) - $reported ? (count($open) - $reported) . ' by published dates and ski reports' : null,
         ]);
         $rest = array_filter([
             $waiting ? "{$waiting} " . ($waiting === 1 ? "hasn't" : "haven't") . ' opened yet' : null,
@@ -211,7 +213,7 @@ class ResortLists
             $unknown ? "we can't confirm {$unknown}" : null,
         ]);
         $summary = 'As of ' . $now->format('g:i A T') . ' on ' . $now->format('M j, Y') . ', ' . ($open ? count($open) . ' of the ' . count($rows) : 'none of the ' . count($rows)) . " ski resorts we track in {$place['where']} "
-            . ($open ? 'are open for the season' . (count($by) === 1 ? ', ' . preg_replace('/^\d+ /', '', reset($by)) : ': ' . ResortHub::listWords(array_values($by))) : 'is open for the season') . '.'
+            . ($open ? (count($open) === 1 ? 'is' : 'are') . ' open for the season' . (count($by) === 1 ? ', ' . preg_replace('/^\d+ /', '', reset($by)) : ': ' . ResortHub::listWords(array_values($by))) : 'is open for the season') . '.'
             . ($rest ? ' ' . ucfirst(ResortHub::listWords(array_values($rest))) . '.' : '');
         $ahead = $now->copy()->addDays(self::SOON_DAYS)->toDateString();
         $soon = array_values(array_filter($rows, fn ($r) => $r['kind'] === 'not-yet' && $r['opens'] && $r['opens'] > $r['date'] && $r['opens'] <= $ahead));
@@ -331,7 +333,7 @@ class ResortLists
         if ($known) {
             $say = array_filter([
                 'By their own lift reports' => self::names(array_filter($open, fn ($r) => $r['kind'] === 'running' || $r['basis'] === 'feed')),
-                'By the dates and notices they publish' => self::names(array_filter($open, fn ($r) => $r['kind'] !== 'running' && $r['basis'] !== 'feed')),
+                'By published dates and ski reports' => self::names(array_filter($open, fn ($r) => $r['kind'] !== 'running' && $r['basis'] !== 'feed')),
                 'Not open yet' => self::names(array_filter($rows, fn ($r) => $r['kind'] === 'not-yet'), fn ($r) => $r['opens'] && $r['opens'] > $r['date'] ? Carbon::parse($r['opens'])->format('M j') : null),
                 'Closed for the season' => self::names(array_filter($rows, fn ($r) => $r['kind'] === 'closed')),
                 "We can't confirm" => self::names(array_filter($rows, fn ($r) => $r['kind'] === null || $r['kind'] === 'unsure')),

@@ -1,0 +1,1831 @@
+{
+    "made": "2026-12-30",
+    "resorts": [
+        {
+            "slug": "treetops",
+            "name": "Treetops",
+            "where": "Michigan",
+            "country": "US",
+            "website": "https://www.treetops.com/winter-getaway/skiing/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "asessippi-ski-area",
+            "name": "Asessippi Ski Area",
+            "where": "Manitoba",
+            "country": "CA",
+            "website": "https://www.asessippi.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://asessippi.com/bears-den/",
+                    "note": "From its own page: Sunday to Thursday 9:30 to 4:30, Friday and Saturday to 7. This holiday week 9:30 to 7 every day, from SkiCentral on Dec 27. New Year's Eve to midnight (Squirrel Chair), from its event page. Three late Fridays to 10 PM, from its night skiing page.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "fri": {
+                            "open": "09:30",
+                            "close": "19:00"
+                        },
+                        "sat": {
+                            "open": "09:30",
+                            "close": "19:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:30",
+                                "close": "00:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2026-12-28",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:30",
+                                "close": "19:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-29",
+                            "to": "2027-01-29",
+                            "weekday": {
+                                "open": "09:30",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-12",
+                            "to": "2027-02-12",
+                            "weekday": {
+                                "open": "09:30",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-12",
+                            "to": "2027-03-12",
+                            "weekday": {
+                                "open": "09:30",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [],
+                    "extra": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "days": [
+                                "thu"
+                            ],
+                            "close": "00:00"
+                        },
+                        {
+                            "from": "2027-01-29",
+                            "to": "2027-01-29",
+                            "days": [
+                                "fri"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "from": "2027-02-12",
+                            "to": "2027-02-12",
+                            "days": [
+                                "fri"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "from": "2027-03-12",
+                            "to": "2027-03-12",
+                            "days": [
+                                "fri"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://asessippi.com/night-skiing/",
+                    "note": "Three late Fridays to 10 PM, from its night skiing page, and New Year's Eve, when the Squirrel Chair runs to midnight (https://asessippi.com/event/nye-at-asessippi/).",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "bald-mountain-idaho",
+            "name": "Bald Mountain (Pierce)",
+            "where": "Idaho",
+            "country": "US",
+            "website": "https://skibaldmountain.com/about-us",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "15:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skibaldmountain.com/",
+                    "note": "Hours from the undated site. Ski Idaho's 2026-27 list had it opening Dec 26, not reported open yet.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "sat",
+                        "sun"
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "big-moose-mountain",
+            "name": "Big Moose Mountain",
+            "where": "Maine",
+            "country": "US",
+            "website": "https://skibigmoose.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skibigmoose.com/",
+                    "note": "Vacation week schedule; later days not posted.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "big-powderhorn-mountain",
+            "name": "Big Powderhorn Mountain",
+            "where": "Michigan",
+            "country": "US",
+            "website": "https://bigpowderhorn.net/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.uptravel.com/outdoors-recreation/winter-activities-sports/downhill-skiing-snowboarding/downhill-ski-report/",
+                    "note": "Open daily, from the Upper Peninsula tourism ski report.",
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "big-rock-mountain",
+            "name": "Big Rock Mountain",
+            "where": "Maine",
+            "country": "US",
+            "website": "https://www.bigrockmaine.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "14:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://bigrockmaine.com/plan-your-visit/hours-operations/",
+                    "note": "Wed-Fri 2-8pm afternoon/night skiing; Sat-Sun 9-4; Mon-Tue closed except holidays",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-13",
+                            "to": "2027-02-21",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu",
+                                "fri"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-30",
+                        "2026-12-31",
+                        "2027-01-01",
+                        "2027-02-17",
+                        "2027-02-18",
+                        "2027-02-19"
+                    ],
+                    "season": null,
+                    "source": "https://bigrockmaine.com/plan-your-visit/hours-operations/",
+                    "note": "Evening session 2-8 PM Wed-Fri, conditions permitting (read via search summary of the official page)",
+                    "checked": "2026-12-27"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "brundage-mountain",
+            "name": "Brundage Mountain",
+            "where": "Idaho",
+            "country": "US",
+            "website": "http://www.brundage.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://brundage.com/grooming-report/",
+                    "note": "From a search result on grooming report (Bluebird Express 9-4); no night skiing mentioned"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "jiminy-peak",
+            "name": "Jiminy Peak",
+            "where": "Massachusetts",
+            "country": "US",
+            "website": "http://www.jiminypeak.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "22:00"
+                    },
+                    "weekend": {
+                        "open": "08:30",
+                        "close": "22:00"
+                    },
+                    "season": null,
+                    "source": "https://www.jiminypeak.com/the-mountain/mountain-information/know-before-you-go/",
+                    "note": "Holiday hours from 8:30: Dec 25 to Jan 1, Jan 16 to 18, Feb 13 to 21.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-16",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-13",
+                            "to": "2027-02-21",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.jiminypeak.com/the-mountain/activities-things-to-do/night-skiing/",
+                    "note": "Twilight 3-10 PM, 7 nights; 25 lit trails; early-season hours vary"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "kelly-canyon",
+            "name": "Kelly Canyon",
+            "where": "Idaho",
+            "country": "US",
+            "website": "https://skikelly.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "13:00",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "21:00"
+                    },
+                    "season": null,
+                    "source": "https://kellycanyonresort.com/",
+                    "note": "Regular week from a search result quoting its hours page; its home page now shows only the holiday hours, and says night skiing runs Mon to Sat to 9 PM.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "fri": {
+                            "open": "09:00",
+                            "close": "21:00"
+                        },
+                        "sun": {
+                            "open": "09:00",
+                            "close": "16:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "byDay": {
+                                "sun": {
+                                    "open": "09:00",
+                                    "close": "16:00"
+                                }
+                            },
+                            "from": "2026-12-26",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://kellycanyonresort.com/",
+                    "note": "Regular week from a search result quoting its hours page; its home page now shows only the holiday hours, and says night skiing runs Mon to Sat to 9 PM.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "lonesome-pine-trails",
+            "name": "Lonesome Pine Trails",
+            "where": "Maine",
+            "country": "US",
+            "website": "https://www.lonesomepines.org/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "15:00",
+                        "close": "20:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.lonesomepines.org/rentals",
+                    "note": "School vacation hours are 10 AM to 4 PM; the site gives no dates, taken as Dec 28 to 31.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "wed",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "sat": {
+                            "open": "09:00",
+                            "close": "20:00"
+                        },
+                        "sun": {
+                            "open": "10:00",
+                            "close": "16:00"
+                        }
+                    },
+                    "except": [
+                        "2026-12-25"
+                    ],
+                    "periods": [
+                        {
+                            "from": "2026-12-24",
+                            "to": "2026-12-24",
+                            "weekday": {
+                                "open": "11:00",
+                                "close": "14:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "11:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "11:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-30",
+                        "2027-01-01"
+                    ],
+                    "season": null,
+                    "source": "https://www.lonesomepines.org/rentals",
+                    "note": "Three lit trails. None in school vacation (10 to 4). Its events page lists a 'Midnight Ski' on Jan 2 with no hours.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "lookout-pass",
+            "name": "Lookout Pass",
+            "where": "Idaho",
+            "country": "US",
+            "website": "http://www.skilookout.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://www.skilookout.com/",
+                    "note": "Holiday hours through Jan 3: key lifts 8:30 to 4 (Chair 2 9:00 to 3:30, Chair 5 9:30 to 3:15). After that 9 AM midweek, and 8:30 on most weekends and holiday periods (Jan 16 to 18, Feb 13 to 15).",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "magic-mountain-idaho",
+            "name": "Magic Mountain Idaho",
+            "where": "Idaho",
+            "country": "US",
+            "website": "https://magicmountainresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://magicmountainresort.com/",
+                    "note": "Closed Mondays and Tuesdays; Wednesdays by appointment only. Open daily Dec 28 to Jan 5. The page gives no year.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-28",
+                            "2027-01-05"
+                        ]
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "marquette-mountain",
+            "name": "Marquette Mountain",
+            "where": "Michigan",
+            "country": "US",
+            "website": "http://www.marquettemountain.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "21:00"
+                    },
+                    "season": null,
+                    "source": "https://www.marquettemountain.com/the-mountain/hours/",
+                    "note": null,
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "mon": {
+                            "open": "13:00",
+                            "close": "20:00"
+                        },
+                        "fri": {
+                            "open": "10:00",
+                            "close": "21:00"
+                        },
+                        "sun": {
+                            "open": "09:00",
+                            "close": "17:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-28",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "20:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2026-12-26",
+                            "days": [
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.marquettemountain.com/the-mountain/hours/",
+                    "note": "Sundays close 5 PM; homepage mentions night laps"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "mt-brighton",
+            "name": "Mt. Brighton",
+            "where": "Michigan",
+            "country": "US",
+            "website": "https://www.mtbrighton.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "22:00"
+                    },
+                    "season": null,
+                    "source": "https://www.mtbrighton.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From a search result quoting its hours page. Regular hours start Jan 1; Monday to Thursday after Jan 3 not seen.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "fri": {
+                            "open": "09:00",
+                            "close": "22:00"
+                        },
+                        "sun": {
+                            "open": "09:00",
+                            "close": "20:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-31",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.mtbrighton.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From a search result quoting its hours page. Monday to Thursday after Jan 3 not seen.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "mt-holly",
+            "name": "Mt. Holly",
+            "where": "Michigan",
+            "country": "US",
+            "website": "https://www.skimtholly.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "22:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skimtholly.com/hours/",
+                    "note": "Mon-Thu and Sat/Sun 9am-10pm; homepage says Sunday until 9pm; Friday ambiguous on page (only Christmas Day listed).",
+                    "byDay": {
+                        "sun": {
+                            "open": "09:00",
+                            "close": "21:00"
+                        }
+                    }
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-25",
+                            "to": "2026-12-25",
+                            "days": [
+                                "fri"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.skimtholly.com/",
+                    "note": "Hours page says Sat-Sun to 10 PM; homepage says Sun to 9 PM. Dec 21-Jan 1 holiday break hours 9-10 PM; closes ~5:30-6 PM for grooming on weekends/holidays"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "norway-mountain",
+            "name": "Norway Mountain",
+            "where": "Michigan",
+            "country": "US",
+            "website": null,
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.uptravel.com/outdoors-recreation/winter-activities-sports/downhill-skiing-snowboarding/downhill-ski-report/",
+                    "note": "From the Upper Peninsula tourism ski report; later days not posted.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-02",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "pebble-creek-ski-area",
+            "name": "Pebble Creek Ski Area",
+            "where": "Idaho",
+            "country": "US",
+            "website": "http://pebblecreekskiarea.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "http://pebblecreekskiarea.com/",
+                    "note": "Aspen lift 9-4 (Skyline 9:30-4); open 7 days from Dec 26; night Fri/Sat from Jan 1 to 9:30pm (not requested)"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:30"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2027-01-01",
+                        "to": null
+                    },
+                    "source": "https://pebblecreekskiarea.com/",
+                    "note": "Aspen Night 4 to 9:30 PM from Jan 1"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "perfect-north-slopes",
+            "name": "Perfect North Slopes",
+            "where": "Indiana",
+            "country": "US",
+            "website": "https://www.perfectnorth.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "21:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.perfectnorth.com/hours/",
+                    "note": "Fridays and Saturdays to midnight, and every night through Jan 1.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "fri": {
+                            "open": "09:30",
+                            "close": "23:59"
+                        },
+                        "sat": {
+                            "open": "09:30",
+                            "close": "23:59"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "09:30",
+                                "close": "23:59"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "sun",
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "21:30"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "00:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-01",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "00:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.perfectnorth.com/hours/",
+                    "note": "Fri/Sat to midnight; closed Dec 23-25"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "pine-knob",
+            "name": "Pine Knob",
+            "where": "Michigan",
+            "country": "US",
+            "website": "https://www.skipineknob.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "22:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skipineknob.com/hours/",
+                    "note": "The 3 PM to 9 PM on the page's Friday line is Christmas Day only; it gives no other Friday hours. On weekends and holidays the hill closes 5:30 to 6 PM for grooming.",
+                    "checked": "2026-12-28"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://skipineknob.com/hours/",
+                    "note": "The hill closes 5:30 to 6 PM on weekends and holidays for grooming. Friday hours are not listed apart from Christmas Day.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "pomerelle-mountain-resort",
+            "name": "Pomerelle Mountain Resort",
+            "where": "Idaho",
+            "country": "US",
+            "website": "http://www.pomerelle.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.indyskipass.com/our-resorts/pomerelle-mountain-resort",
+                    "note": "From its Indy Pass page: 9 to 4 daily, nights Tuesday to Saturday to 9. Its own site says open daily.",
+                    "checked": "2026-12-28"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": null
+                    },
+                    "source": "https://www.indyskipass.com/our-resorts/pomerelle-mountain-resort",
+                    "note": "From its Indy Pass page and Ski Idaho's Dec 22 news. Its own site says night skiing starts Dec 26.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "powder-ridge",
+            "name": "Powder Ridge",
+            "where": "Connecticut",
+            "country": "US",
+            "website": "https://powderridgepark.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "11:00",
+                        "close": "21:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://powderridgepark.com/hours-directions/",
+                    "note": "Closed Thursday and Friday. Hours change with conditions.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "mon",
+                        "tue",
+                        "wed",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "wed": {
+                            "open": "15:00",
+                            "close": "21:00"
+                        }
+                    }
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://powderridgepark.com/hours-directions/",
+                    "note": "Hours listed to 9 PM; closed Thu/Fri; site says night skiing on lit terrain; hours adjust with conditions"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "saddleback-maine",
+            "name": "Saddleback Maine",
+            "where": "Maine",
+            "country": "US",
+            "website": "https://www.saddlebackmaine.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "15:50"
+                    },
+                    "weekend": {
+                        "open": "08:30",
+                        "close": "15:50"
+                    },
+                    "season": null,
+                    "source": "https://www.saddlebackmaine.com/mountain-report/",
+                    "note": "Dec 28 from its lift report: 8:30 to 3:50, some lifts to 3:40. Weekday openings at 9 are from SkiCentral.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-28",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "15:50"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "silver-mountain",
+            "name": "Silver Mountain",
+            "where": "Idaho",
+            "country": "US",
+            "website": "https://www.silvermt.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "15:30"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://silvermt.com/hours-of-operation/",
+                    "note": "Chairlifts 9 to 3:30 Mon to Fri, 9 to 4 Sat and Sun; gondola from 8:15. Lifts to 6 PM on New Year's Eve and 7 PM on Feb 13. The calendar also marks a night ski on Mar 6, no hours given, and Apr 17 and 18 as the last two days.",
+                    "checked": "2026-12-28",
+                    "except": [
+                        "2027-04-12",
+                        "2027-04-13",
+                        "2027-04-14",
+                        "2027-04-15",
+                        "2027-04-16"
+                    ],
+                    "periods": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "18:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-13",
+                            "to": "2027-02-13",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "19:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [],
+                    "extra": [
+                        {
+                            "from": "2027-02-13",
+                            "to": "2027-02-13",
+                            "days": [
+                                "sat"
+                            ],
+                            "close": "19:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://silvermt.com/events/cupids-night-ski/",
+                    "note": "Cupid's Night Ski to 7 PM. New Year's Eve lifts stop at 6 PM. The calendar also marks a night ski on Mar 6, no hours given.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "sundown-mountain",
+            "name": "Sundown Mountain",
+            "where": "Iowa",
+            "country": "US",
+            "website": "https://sundownmtn.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "21:00"
+                    },
+                    "season": null,
+                    "source": "https://sundownmtn.com/hours-of-operation/",
+                    "note": "From Jan 4: Mon closed (select Mondays), Tue-Fri 10-9 (Fri to 11pm Jan 8-Feb 26), Sat 9-9, Sun 9-8",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "tue",
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "fri": {
+                            "open": "10:00",
+                            "close": "23:00"
+                        },
+                        "sun": {
+                            "open": "09:00",
+                            "close": "20:00"
+                        }
+                    },
+                    "also": [
+                        [
+                            "2026-12-26",
+                            "2027-01-03"
+                        ],
+                        [
+                            "2027-01-11",
+                            "2027-01-11"
+                        ],
+                        [
+                            "2027-01-18",
+                            "2027-01-18"
+                        ],
+                        [
+                            "2027-02-15",
+                            "2027-02-15"
+                        ]
+                    ],
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-16",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-13",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "byDay": {
+                                "sun": {
+                                    "open": "09:00",
+                                    "close": "20:00"
+                                }
+                            },
+                            "from": "2027-03-01",
+                            "to": "2027-03-31",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "21:00"
+                            },
+                            "weekend": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            }
+                        },
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-04-01",
+                            "to": "2027-04-30",
+                            "weekday": null,
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "days": [
+                                "fri"
+                            ],
+                            "close": "23:00"
+                        },
+                        {
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-03",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-01-11",
+                            "to": "2027-01-11",
+                            "days": [
+                                "mon"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-18",
+                            "days": [
+                                "sun",
+                                "mon"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-15",
+                            "days": [
+                                "sun",
+                                "mon"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-03-01",
+                            "to": "2027-03-31",
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-03-01",
+                            "to": "2027-03-31",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "season": {
+                        "from": "2027-01-04",
+                        "to": "2027-02-28"
+                    },
+                    "source": "https://sundownmtn.com/hours-of-operation/",
+                    "note": "Fridays to 11 PM Jan 8 to Feb 26.",
+                    "checked": "2026-12-27"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "tamarack-resort",
+            "name": "Tamarack Resort",
+            "where": "Idaho",
+            "country": "US",
+            "website": "https://tamarackidaho.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://tamarackidaho.com/the-mountain",
+                    "note": "Main lifts 9-4; some lifts close 2:30-3:30"
+                },
+                "night": {
+                    "schedule": [],
+                    "extra": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "days": [
+                                "thu"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-02-13",
+                            "to": "2027-02-13",
+                            "days": [
+                                "sat"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://tamarackidaho.com/events/new-years-eve-at-tamarack-resort-2026",
+                    "note": "Two event nights on the Discovery chair: New Year's Eve 5 to 9 PM and Disco on Disco, Feb 13, 5 to 8 PM.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "wachusett-mountain",
+            "name": "Wachusett Mountain",
+            "where": "Massachusetts",
+            "country": "US",
+            "website": "https://www.wachusett.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "21:30"
+                    },
+                    "weekend": {
+                        "open": "08:00",
+                        "close": "21:30"
+                    },
+                    "season": null,
+                    "source": "https://www.wachusett.com/the-mountain/your-visit/hours/",
+                    "note": "Opens at 8 AM on weekends, holidays and school break weeks. To 7 PM from Mar 14. Closed Dec 28 for rain, back at noon Dec 29 (snow report). New Year's Eve to midnight.",
+                    "checked": "2026-12-28",
+                    "except": [
+                        "2026-12-28"
+                    ],
+                    "periods": [
+                        {
+                            "from": "2026-12-29",
+                            "to": "2026-12-29",
+                            "weekday": {
+                                "open": "12:00",
+                                "close": "21:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2026-12-30",
+                            "to": "2026-12-30",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "21:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "23:59"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "21:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "21:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-22",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "21:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-03-14",
+                            "to": "2027-04-30",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "19:00"
+                            },
+                            "weekend": {
+                                "open": "08:00",
+                                "close": "19:00"
+                            }
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:30"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "days": [
+                                "thu"
+                            ],
+                            "close": "00:00"
+                        }
+                    ],
+                    "season": {
+                        "from": "2026-12-25",
+                        "to": "2027-03-13"
+                    },
+                    "source": "https://www.wachusett.com/the-mountain/your-visit/hours/",
+                    "note": "To 9:30 PM Dec 25 to Mar 13, midnight on New Year's Eve; lifts close at 7 PM from Mar 14.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "wolf-creek",
+            "name": "Wolf Creek",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://wolfcreekski.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://wolfcreekski.com/",
+                    "note": "Can open 9:00 early season or storm cycles"
+                },
+                "night": null,
+                "season": null
+            }
+        }
+    ]
+}

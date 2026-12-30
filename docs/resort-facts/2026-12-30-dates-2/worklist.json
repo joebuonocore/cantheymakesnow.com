@@ -1,0 +1,931 @@
+{
+    "made": "2026-12-30",
+    "resorts": [
+        {
+            "slug": "alta-sierra",
+            "name": "Alta Sierra",
+            "where": "California",
+            "country": "US",
+            "website": "https://altasierra.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mt-baldy-resort",
+            "name": "Mt. Baldy Resort",
+            "where": "California",
+            "country": "US",
+            "website": "https://mtbaldyresort.com/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "badger-pass",
+            "name": "Badger Pass",
+            "where": "California",
+            "country": "US",
+            "website": "https://www.travelyosemite.com/activities/winter/badger-pass-ski-area",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.travelyosemite.com/winter/badger-pass-ski-area/downhill-skiing-snowboarding",
+                    "note": "Open daily when operating. The page gives no 2026-27 dates, only mid-December to mid-March, conditions permitting.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "bear-valley",
+            "name": "Bear Valley",
+            "where": "California",
+            "country": "US",
+            "website": "https://www.bearvalley.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.bearvalley.com/hours",
+                    "note": "Open 7 days a week. The 10:30 start was Christmas Day only.",
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "beaver-creek",
+            "name": "Beaver Creek",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://www.beavercreek.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.beavercreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "2026/27; no lift season dates published."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "breckenridge",
+            "name": "Breckenridge",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://www.breckenridge.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.breckenridge.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "Chairlifts 08:30-16:00; gondola 08:00-17:00. No season dates."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "china-peak",
+            "name": "China Peak",
+            "where": "California",
+            "country": "US",
+            "website": "https://www.skichinapeak.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.skichinapeak.com/hours-of-operation",
+                    "note": "Daily through Jan 11, then Thu to Mon. Closing day not set.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "mon",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-27",
+                            "2027-01-11"
+                        ]
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "copper-mountain",
+            "name": "Copper Mountain",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://www.coppercolorado.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.coppercolorado.com/the-mountain/trail-lift-info/lift-hours/",
+                    "note": "Base area lifts 9-4; upper lifts close 2:30-3:30"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "coppervale",
+            "name": "Coppervale",
+            "where": "California",
+            "country": "US",
+            "website": "https://www.lassencollege.edu/about-us/about-the-area/coppervale",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "days": [
+                        "sat",
+                        "sun"
+                    ],
+                    "source": "https://www.lassencollege.edu/about-us/about-the-area/coppervale",
+                    "note": "Saturdays, Sundays and holidays only, when snow permits. The page is undated.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "crested-butte",
+            "name": "Crested Butte",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://www.skicb.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.skicb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "Open daily from Nov 25; page doesn't say lifts specifically"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "cuchara",
+            "name": "Cuchara",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://cucharamountainpark.org",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://cucharamountainpark.org/",
+                    "note": "Fri to Sun, daily through Jan 3. Skiing runs to 8:30 PM on New Year's Eve. It sells night tickets but the regular nights are not on the pages we could read.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "fri": {
+                            "open": "10:00",
+                            "close": "16:00"
+                        }
+                    },
+                    "also": [
+                        [
+                            "2026-12-27",
+                            "2027-01-03"
+                        ]
+                    ],
+                    "periods": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "20:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2026-12-27",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [],
+                    "extra": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:30"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://cucharamountainpark.org/",
+                    "note": "New Year's Eve only. It sells night tickets, but no regular nights were on the pages we could read.",
+                    "checked": "2026-12-27",
+                    "partial": true
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "dodge-ridge",
+            "name": "Dodge Ridge",
+            "where": "California",
+            "country": "US",
+            "website": "https://www.dodgeridge.com/site/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://dodgeridge.com/operating-hours/",
+                    "note": "Opening day Nov 21; page doesn't state the year or closing date."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "donner-ski-ranch",
+            "name": "Donner Ski Ranch",
+            "where": "California",
+            "country": "US",
+            "website": "https://www.donnerskiranch.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.donnerskiranch.com/",
+                    "note": "Season starts Dec 18; page doesn't state a year; no closing date."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "echo-mountain",
+            "name": "Echo Mountain",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://echomtn.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "17:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "17:00"
+                    },
+                    "season": null,
+                    "source": "https://snocountry.com/snow-report/colorado/echo-mountain/",
+                    "note": "As listed by SnoCountry on Dec 28. Night skiing, Wednesday to Saturday from 4:30 to 9 PM, is on OnTheSnow; no start date found.",
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "eldora-mountain",
+            "name": "Eldora Mountain",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://www.eldora.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://www.eldora.com/the-mountain/questions/hours-faq/",
+                    "note": "Page text looked partly stale"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "granby-ranch",
+            "name": "Granby Ranch",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://granbyranch.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.skicentral.com/solvista-skireport.html",
+                    "note": "From SkiCentral, Dec 27, weekdays and weekends; its own site gives no daytime lift hours. Night skiing has its own line.",
+                    "checked": "2026-12-28"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "sat"
+                            ],
+                            "close": "19:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-30",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed"
+                            ],
+                            "close": "19:00"
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-17",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "19:00"
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-14",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "19:00"
+                        }
+                    ],
+                    "season": {
+                        "from": "2026-12-19",
+                        "to": "2027-03-06"
+                    },
+                    "source": "https://granbyranch.com/events-activities/night-ski-2/",
+                    "note": "Saturdays 3:30 to 7 PM, plus bonus nights. New Year's Eve to 5:30 PM.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "heavenly",
+            "name": "Heavenly",
+            "where": "California",
+            "country": "US",
+            "website": "https://www.skiheavenly.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.skiheavenly.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "2026/27; no season dates published."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "homewood-mountain-resort",
+            "name": "Homewood Mountain Resort",
+            "where": "California",
+            "country": "US",
+            "website": "http://www.skihomewood.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skihomewood.com/snowreport/",
+                    "note": "From the snow report's listed hours for Dec 25 2026; opening day Dec 11 2026; no season dates."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "keystone",
+            "name": "Keystone",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://www.keystoneresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.keystoneresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "2026/27; no season dates published."
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "19:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-19",
+                            "to": "2027-01-02",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "19:00"
+                        },
+                        {
+                            "from": "2027-01-15",
+                            "to": "2027-01-18",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "19:00"
+                        },
+                        {
+                            "from": "2027-02-12",
+                            "to": "2027-02-15",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "19:00"
+                        }
+                    ],
+                    "season": {
+                        "from": "2026-11-26",
+                        "to": "2027-03-27"
+                    },
+                    "source": "https://www.keystoneresort.com/the-mountain/about-the-mountain/night-skiing-and-riding.aspx",
+                    "note": "From a search result quoting its night skiing page (the site refuses us): Dec 19 to Jan 2, Fri and Sat in Jan to Mar, Jan 15 to 18, Feb 12 to 15. River Run, to 7 PM. Last night Mar 27.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "kirkwood",
+            "name": "Kirkwood",
+            "where": "California",
+            "country": "US",
+            "website": "https://www.kirkwood.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.skicentral.com/kirkwood-skireport.html",
+                    "note": "From SkiCentral, Dec 27, weekdays and weekends; its own FAQ (in a search result) says lifts close at 4 daily. The resort site refuses us.",
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mt-shasta-ski-park",
+            "name": "Mt. Shasta Ski Park",
+            "where": "California",
+            "country": "US",
+            "website": "https://www.skipark.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "19:00"
+                    },
+                    "season": null,
+                    "byDay": {
+                        "fri": {
+                            "open": "09:00",
+                            "close": "19:00"
+                        },
+                        "sun": {
+                            "open": "09:00",
+                            "close": "16:00"
+                        }
+                    },
+                    "source": "https://www.skipark.com/winter/hours",
+                    "note": "Sun-Thu 09:00-16:00; Fri-Sat 09:00-19:00 (weekend column is Fri-Sat). Opens Dec 22 2026, closing date not listed."
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "19:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2026-12-22",
+                        "to": null
+                    },
+                    "source": "https://www.skipark.com/winter/hours",
+                    "note": "Lifts run to 7pm Fri-Sat, 4pm other days"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "northstar-california",
+            "name": "Northstar California",
+            "where": "California",
+            "country": "US",
+            "website": "http://northstarcalifornia.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From a search result: main lifts 09:00-16:00, Martis Camp Express 08:45. Night skiing not confirmed."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "purgatory-resort",
+            "name": "Purgatory Resort",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://www.purgatory.ski/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.purgatory.ski/",
+                    "note": "Daily winter hours"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "ski-cooper",
+            "name": "Ski Cooper",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://www.skicooper.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.skicooper.com/contact-us/",
+                    "note": "From a search result. Some lifts shorter"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sunlight-mountain",
+            "name": "Sunlight Mountain",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://sunlightmtn.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://sunlightmtn.com/",
+                    "note": "Mountain Status shows 9am-4pm"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "troll-ski-resort",
+            "name": "Troll Ski Resort",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://www.trollresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "days": [
+                        "mon",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-26",
+                            "2027-01-03"
+                        ]
+                    ],
+                    "source": "https://www.trollresort.com/faq",
+                    "note": "Closed Tue and Wed; open daily over Christmas break except Dec 25. Silver Lift from 11 AM, weekends and holidays only.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "vail",
+            "name": "Vail",
+            "where": "Colorado",
+            "country": "US",
+            "website": "https://www.vail.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "15:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.vail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "2026/27; no season dates published."
+                },
+                "night": null,
+                "season": null
+            }
+        }
+    ]
+}

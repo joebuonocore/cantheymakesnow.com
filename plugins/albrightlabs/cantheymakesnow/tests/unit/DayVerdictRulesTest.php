@@ -632,7 +632,10 @@ class DayVerdictRulesTest extends TestCase
         foreach (SeasonStatus::all()['resorts'] as $slug => $e) {
             $this->assertMatchesRegularExpression('/^[a-z0-9-]+$/', $slug);
             $this->assertStringStartsWith('http', $e['source'], $slug);
-            $this->assertTrue(!empty($e['opens']) || !empty($e['closes']) || !empty($e['waiting']), $slug);
+            $this->assertTrue(!empty($e['opens']) || !empty($e['closes']) || !empty($e['waiting']) || !empty($e['open']), $slug);
+            // (Seen open on a day that's past, never while it's waiting to open.)
+            $this->assertFalse(!empty($e['open']) && ($e['open'] > $e['checked'] || !empty($e['waiting'])), $slug);
+            $this->assertStringNotContainsString('threeriversparks', $e['source'], 'Its robots.txt bars Claude');
             $this->assertFalse(!empty($e['waiting']) && !empty($e['opens']), "{$slug} has a day, or is waiting for one");
         }
     }

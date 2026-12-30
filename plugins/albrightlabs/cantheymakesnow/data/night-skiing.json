@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "resorts": {
   "3-zinnen-dolomites": {
    "schedule": [
@@ -3679,15 +3679,13 @@
     }
    ],
    "extra": [],
-   "except": [
-    "2026-12-31",
-    "2027-01-01",
-    "2027-01-02"
-   ],
-   "season": null,
-   "source": "https://www.elkskier.com/",
-   "note": "Lights on until 9 PM Thu-Sat; opening Dec 26 tentative",
-   "checked": "2026-12-27"
+   "season": {
+    "from": "2027-01-07",
+    "to": null
+   },
+   "source": "https://www.elkskier.com/rates-hours/",
+   "note": "Night skiing begins Thursday, Jan 7.",
+   "checked": "2026-12-30"
   },
   "elm-creek-park-reserve": {
    "schedule": [
@@ -3727,6 +3725,49 @@
    "source": "https://www.damuels-mellau.at/de/nachtskilauf.html",
    "note": "Thursdays 18:00 to 21:00 on the Guggernülli lift. The page and the operator's timetable both print the first date as \"07. Jänner 2026\"; Jan 7, 2027 is a Thursday, so that is a slip.",
    "checked": "2026-12-28"
+  },
+  "fernie-alpine-resort": {
+   "schedule": [
+    {
+     "days": [
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-14",
+     "days": [
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-27"
+   },
+   "source": "https://skifernie.com/blog/eventara/night-skiing-on-the-mighty-moose-2026/",
+   "note": "4:30 to 9 PM on the Mighty Moose run: nightly Dec 26 to Jan 2 and Feb 12 to 14, and Saturdays to Mar 27.",
+   "checked": "2026-12-30"
   },
   "flumserberg": {
    "schedule": [
@@ -8867,6 +8908,95 @@
    "note": "18:00 to 20:45, planned Jan 4 to Mar 27.",
    "checked": "2026-12-28"
   },
+  "mcintyre-ski-area": {
+   "schedule": [
+    {
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "tue",
+      "sun"
+     ],
+     "close": "18:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-04",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-18",
+     "days": [
+      "sun",
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-15",
+     "days": [
+      "sun",
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-27",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "except": [
+    "2026-12-28",
+    "2027-01-05",
+    "2027-03-22",
+    "2027-03-23",
+    "2027-03-24",
+    "2027-03-25",
+    "2027-03-29",
+    "2027-03-30",
+    "2027-03-31"
+   ],
+   "season": null,
+   "source": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+   "note": "Closing times from its lift hours calendar; its home page says it skis day and night.",
+   "checked": "2026-12-30"
+  },
   "megahira": {
    "schedule": [
     {
@@ -10017,7 +10147,18 @@
    "checked": "2026-12-27"
   },
   "mount-pakenham": {
-   "schedule": [],
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
    "extra": [
     {
      "from": "2026-12-26",
@@ -10036,7 +10177,8 @@
    ],
    "season": null,
    "source": "https://shop.mountpakenham.com/",
-   "note": "Open 9 AM-9 PM Dec 26; night passes sold; full schedule not published"
+   "note": "Regular season hours, Tuesday to Saturday to 9 PM; night tickets 4 to 9 PM.",
+   "checked": "2026-12-30"
   },
   "mount-peter": {
    "schedule": [
@@ -14231,6 +14373,28 @@
    "source": "https://skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
    "note": "Not yet open for 2026-27; hours apply once open. Midnight Madness Jan 22 and Feb 19"
   },
+  "snow-king-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "18:30"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31"
+   ],
+   "season": null,
+   "source": "https://snowkingmountain.com/activities/jackson-hole-night-skiing/",
+   "note": "From a search result of its own pages (the site refuses us): 4 to 6:30 PM, Monday to Friday. An older line on one page says Tuesday to Saturday.",
+   "checked": "2026-12-30"
+  },
   "snow-ridge": {
    "schedule": [
     {
@@ -17580,6 +17744,58 @@
   "rittner-horn": {
    "source": "https://www.ritten.com/en/1505-price-list-winter",
    "checked": "2026-12-28"
+  },
+  "eldora-mountain": {
+   "source": "https://www.eldora.com/the-mountain/questions/hours-faq/",
+   "checked": "2026-12-30"
+  },
+  "bear-paw-ski-bowl": {
+   "source": "https://www.bearpawskibowl.org/",
+   "checked": "2026-12-30"
+  },
+  "black-mountain": {
+   "source": "http://www.blackmt.com/",
+   "checked": "2026-12-30"
+  },
+  "montana-snowbowl": {
+   "source": "https://montanasnowbowl.com/sbblog/hours/",
+   "checked": "2026-12-30"
+  },
+  "mount-sunapee": {
+   "source": "https://www.nhstateparks.org/NHStateParks/media/NHStateParks/PDFs/Committees/Mount%20Sunapee%20Commission/Mount-Sunapee-Resort-Annual-Operating-Plan-2026-2027.pdf",
+   "checked": "2026-12-30"
+  },
+  "ragged-mountain": {
+   "source": "https://www.raggedmountainresort.com/mountain-report-cams/",
+   "checked": "2026-12-30"
+  },
+  "canaan-valley-resort": {
+   "source": "https://www.canaanresort.com/trail-report",
+   "checked": "2026-12-30"
+  },
+  "mount-sima": {
+   "source": "https://www.mountsima.com/",
+   "checked": "2026-12-30"
+  },
+  "mount-snow": {
+   "source": "https://www.mountsnow.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "checked": "2026-12-30"
+  },
+  "okemo-mountain-resort": {
+   "source": "https://www.okemo.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "checked": "2026-12-30"
+  },
+  "saskadena-six": {
+   "source": "https://www.saskadenasix.com/winter/conditions",
+   "checked": "2026-12-30"
+  },
+  "stowe-mountain-resort": {
+   "source": "https://www.stowe.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "checked": "2026-12-30"
+  },
+  "whitecap-mountains": {
+   "source": "https://whitecapresort.com/winter/snow-report",
+   "checked": "2026-12-30"
   }
  }
 }

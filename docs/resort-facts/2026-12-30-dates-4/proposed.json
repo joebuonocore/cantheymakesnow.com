@@ -1,0 +1,453 @@
+{
+  "made": "2026-12-30",
+  "hours": [
+    {
+      "slug": "mcintyre-ski-area",
+      "weekday": {
+        "open": "10:00",
+        "close": "21:00"
+      },
+      "weekend": {
+        "open": "09:00",
+        "close": "21:00"
+      },
+      "season": null,
+      "byDay": {
+        "mon": {
+          "open": "10:00",
+          "close": "20:00"
+        },
+        "tue": {
+          "open": "10:00",
+          "close": "18:00"
+        },
+        "sun": {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      },
+      "except": [
+        "2026-12-28",
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25",
+        "2027-03-29",
+        "2027-03-30",
+        "2027-03-31"
+      ],
+      "periods": [
+        {
+          "from": "2026-12-26",
+          "to": "2027-01-04",
+          "weekday": {
+            "open": "09:00",
+            "close": "21:00"
+          },
+          "weekend": null
+        },
+        {
+          "from": "2027-01-05",
+          "to": "2027-01-05",
+          "weekday": {
+            "open": "09:00",
+            "close": "16:00"
+          },
+          "weekend": null
+        },
+        {
+          "from": "2027-01-17",
+          "to": "2027-01-18",
+          "weekday": {
+            "open": "09:00",
+            "close": "20:00"
+          },
+          "weekend": null
+        },
+        {
+          "from": "2027-02-14",
+          "to": "2027-02-15",
+          "weekday": {
+            "open": "09:00",
+            "close": "20:00"
+          },
+          "weekend": null
+        },
+        {
+          "from": "2027-02-20",
+          "to": "2027-02-27",
+          "weekday": {
+            "open": "09:00",
+            "close": "21:00"
+          },
+          "weekend": null
+        }
+      ],
+      "source": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+      "note": "From the season calendar. Mar 15 to 19 and Mar 26 to 28 are still to be decided."
+    }
+  ],
+  "night": [
+    {
+      "slug": "mcintyre-ski-area",
+      "schedule": [
+        {
+          "days": [
+            "mon"
+          ],
+          "close": "20:00"
+        },
+        {
+          "days": [
+            "wed",
+            "thu",
+            "fri",
+            "sat"
+          ],
+          "close": "21:00"
+        },
+        {
+          "days": [
+            "tue",
+            "sun"
+          ],
+          "close": "18:00"
+        }
+      ],
+      "extra": [
+        {
+          "from": "2026-12-26",
+          "to": "2027-01-04",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "close": "21:00"
+        },
+        {
+          "from": "2027-01-17",
+          "to": "2027-01-18",
+          "days": [
+            "sun",
+            "mon"
+          ],
+          "close": "20:00"
+        },
+        {
+          "from": "2027-02-14",
+          "to": "2027-02-15",
+          "days": [
+            "sun",
+            "mon"
+          ],
+          "close": "20:00"
+        },
+        {
+          "from": "2027-02-20",
+          "to": "2027-02-27",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "close": "21:00"
+        }
+      ],
+      "except": [
+        "2026-12-28",
+        "2027-01-05",
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25",
+        "2027-03-29",
+        "2027-03-30",
+        "2027-03-31"
+      ],
+      "season": null,
+      "source": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+      "note": "Closing times from its lift hours calendar; its home page says it skis day and night."
+    }
+  ],
+  "noNight": [
+    {
+      "slug": "bear-paw-ski-bowl",
+      "source": "https://www.bearpawskibowl.org/"
+    },
+    {
+      "slug": "black-mountain",
+      "source": "http://www.blackmt.com/"
+    },
+    {
+      "slug": "montana-snowbowl",
+      "source": "https://montanasnowbowl.com/sbblog/hours/"
+    },
+    {
+      "slug": "mount-sunapee",
+      "source": "https://www.nhstateparks.org/NHStateParks/media/NHStateParks/PDFs/Committees/Mount%20Sunapee%20Commission/Mount-Sunapee-Resort-Annual-Operating-Plan-2026-2027.pdf"
+    },
+    {
+      "slug": "ragged-mountain",
+      "source": "https://www.raggedmountainresort.com/mountain-report-cams/"
+    }
+  ],
+  "seasons": [
+    {
+      "slug": "afton-alps",
+      "opens": "2026-11-28",
+      "closes": null,
+      "waiting": null,
+      "open": null,
+      "source": "https://www.aftonalps.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+      "note": "Its hours page: open for the season as of Saturday, November 28."
+    },
+    {
+      "slug": "attitash-mountain-resort",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-30",
+      "source": "https://www.attitash.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+      "note": "Its hours page says it is open for the 2026/2027 season. OnTheSnow showed 3 of 8 lifts on Dec 29."
+    },
+    {
+      "slug": "bear-paw-ski-bowl",
+      "opens": null,
+      "closes": null,
+      "waiting": "2026-12-30",
+      "open": null,
+      "source": "https://www.bearpawskibowl.org/",
+      "note": "Opens Saturdays and Sundays after the new year, snow permitting. No day given."
+    },
+    {
+      "slug": "black-mountain",
+      "opens": "2026-11-25",
+      "closes": null,
+      "waiting": null,
+      "open": null,
+      "source": "https://www.nhpr.org/nh-news/2026-11-25/ski-season-kicks-off-in-nh-as-black-mountain-celebrates-opening-day",
+      "note": "From New Hampshire Public Radio."
+    },
+    {
+      "slug": "buck-hill",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://www.onthesnow.com/minnesota/buck-hill/skireport",
+      "note": "From OnTheSnow, updated Dec 29: 9 of 10 lifts open."
+    },
+    {
+      "slug": "coffee-mill-ski-area",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-30",
+      "source": "https://coffeemillskiarea.com/pages/mountain-report-lift-status",
+      "note": "Its lift status, undated, read Dec 30: a chair and a handle tow open."
+    },
+    {
+      "slug": "detroit-mountain",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://detroitmountain.com/",
+      "note": "Its home page listed Dec 29 as an operating day with lift hours."
+    },
+    {
+      "slug": "granite-gorge-mountain-park",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-30",
+      "source": "https://granitegorge.com/",
+      "note": "Home page: now open for the 2026/2027 winter season."
+    },
+    {
+      "slug": "hatley-pointe",
+      "opens": "2026-12-12",
+      "closes": null,
+      "waiting": null,
+      "open": null,
+      "source": "https://hatleypointe.com/hours/",
+      "note": "Planned opening day. OnTheSnow showed 3 of 4 lifts on Dec 29."
+    },
+    {
+      "slug": "huff-hills-ski-area",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-30",
+      "source": "https://www.huffhills.com/",
+      "note": "Home page: open for the season."
+    },
+    {
+      "slug": "hyland-hills",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://www.onthesnow.com/minnesota/hyland-ski-snowboard-area/skireport",
+      "note": "From OnTheSnow, updated Dec 29: 4 of 7 lifts open."
+    },
+    {
+      "slug": "lutsen-mountains",
+      "opens": "2026-12-05",
+      "closes": null,
+      "waiting": null,
+      "open": null,
+      "source": "https://www.lutsen.com/mountain-info/mountain-report",
+      "note": "From a search result of its own mountain report of Dec 5."
+    },
+    {
+      "slug": "mcintyre-ski-area",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-30",
+      "source": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+      "note": "Report of Dec 30: 2 of 4 lifts open."
+    },
+    {
+      "slug": "mont-farlagne",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-30",
+      "source": "https://republiknature.com/planifiez/",
+      "note": "Page dated Dec 30: quad and magic carpet open."
+    },
+    {
+      "slug": "montana-snowbowl",
+      "opens": "2026-12-11",
+      "closes": null,
+      "waiting": null,
+      "open": null,
+      "source": "https://montanasnowbowl.com/sbblog/hours/",
+      "note": "Announced opening day. OnTheSnow showed 4 of 5 lifts on Dec 29."
+    },
+    {
+      "slug": "mount-kato",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://www.onthesnow.com/minnesota/mount-kato-ski-area/skireport",
+      "note": "From OnTheSnow, updated Dec 29: 2 of 10 lifts open."
+    },
+    {
+      "slug": "mount-sunapee",
+      "opens": null,
+      "closes": "2027-04-04",
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://www.nhstateparks.org/NHStateParks/media/NHStateParks/PDFs/Committees/Mount%20Sunapee%20Commission/Mount-Sunapee-Resort-Annual-Operating-Plan-2026-2027.pdf",
+      "note": "Closing day is the planned one in the resort's operating plan. Open: OnTheSnow showed 3 of 8 lifts on Dec 29."
+    },
+    {
+      "slug": "pats-peak",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://www.onthesnow.com/new-hampshire/pats-peak/skireport",
+      "note": "From OnTheSnow, updated Dec 29: 6 of 11 lifts open."
+    },
+    {
+      "slug": "powder-ridge-mn",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://powderridge.com/",
+      "note": "Updated Dec 29: the ski hill is 100% open."
+    },
+    {
+      "slug": "ragged-mountain",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://www.raggedmountainresort.com/mountain-report-cams/",
+      "note": "Report of Dec 29: three lifts open."
+    },
+    {
+      "slug": "spirit-mountain",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://spiritmt.com/hours/",
+      "note": "Notice of Dec 29: Highline Chair running."
+    },
+    {
+      "slug": "sugar-mountain",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://skisugar.com/",
+      "note": "Report of Dec 29: 5 of 7 lifts open."
+    },
+    {
+      "slug": "tenney-mountain",
+      "opens": "2026-12-26",
+      "closes": null,
+      "waiting": null,
+      "open": null,
+      "source": "https://skitenney.com/",
+      "note": "Home page names Opening Day, Saturday, December 26th, and says it is now open daily."
+    },
+    {
+      "slug": "waterville-valley",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-29",
+      "source": "https://www.onthesnow.com/new-hampshire/waterville-valley/skireport",
+      "note": "From OnTheSnow, updated Dec 29: 5 of 10 lifts open."
+    },
+    {
+      "slug": "welch-village",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-28",
+      "source": "https://www.welchvillage.com/",
+      "note": "Post of Dec 28: runs opening daily."
+    },
+    {
+      "slug": "wild-mountain",
+      "opens": null,
+      "closes": null,
+      "waiting": null,
+      "open": "2026-12-30",
+      "source": "https://wildmountain.com/wild-mountain/mountain-info/snow-report",
+      "note": "Its snow report, undated, read Dec 30: 6 of 9 lifts open."
+    }
+  ],
+  "unknown": [
+    {
+      "slug": "attitash-mountain-resort",
+      "reason": "Night skiing: its hours page gives holiday lift hours to 3:30 and says nothing about night skiing."
+    },
+    {
+      "slug": "tenney-mountain",
+      "reason": "Night skiing: https://skitenney.com/ mentions lights for night laps in the terrain park but gives no nights or closing time."
+    },
+    {
+      "slug": "elm-creek-park-reserve",
+      "reason": "Removed after the run: threeriversparks.org's robots.txt bars Claude, so it isn't read or cited."
+    }
+  ]
+}

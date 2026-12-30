@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "resorts": {
   "3-zinnen-dolomites": {
    "weekday": {
@@ -8145,8 +8145,8 @@
    },
    "season": null,
    "source": "https://www.elkskier.com/rates-hours/",
-   "note": "Daytime Sun-Wed 8:30-16:30; Thu-Sat lifts run 8:30-21:00 with night skiing to 9pm. Opening Dec 26.",
-   "checked": "2026-12-27",
+   "note": "Sun to Wed 8:30 to 4:30, Thu to Sat 8:30 to 9. Night skiing begins Thursday, Jan 7; until then lifts stop at 4:30.",
+   "checked": "2026-12-30",
    "byDay": {
     "thu": {
      "open": "08:30",
@@ -8163,8 +8163,8 @@
    },
    "periods": [
     {
-     "from": "2026-12-31",
-     "to": "2027-01-02",
+     "from": "2026-12-26",
+     "to": "2027-01-06",
      "weekday": {
       "open": "08:30",
       "close": "16:30"
@@ -20463,7 +20463,7 @@
    "season": null,
    "source": "https://www.mcintyreskiarea.com/hours-mountain-report/",
    "note": "From the season calendar. Mar 15 to 19 and Mar 26 to 28 are still to be decided.",
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "byDay": {
     "mon": {
      "open": "10:00",
@@ -20491,10 +20491,19 @@
    "periods": [
     {
      "from": "2026-12-26",
-     "to": "2027-01-02",
+     "to": "2027-01-04",
      "weekday": {
       "open": "09:00",
       "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-05",
+     "to": "2027-01-05",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
      },
      "weekend": null
     },
@@ -24442,6 +24451,17 @@
     "2027-04-14",
     "2027-04-15"
    ]
+  },
+  "mt-baldy-resort": {
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://www.onthesnow.com/california/mt-baldy/skireport",
+   "note": "From OnTheSnow, updated Dec 29: 8 AM to 4:30 PM every day. The resort's own hours could not be read.",
+   "checked": "2026-12-30"
   },
   "mt-baldy-ski-area": {
    "weekday": {

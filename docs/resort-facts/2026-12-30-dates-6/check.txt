@@ -1,0 +1,30 @@
+changed  hours    elk-mountain  {"weekday": {"open": "08:30", "close": "16:30"}, "weekend": {"open": "08:30", "close": "21:00"}, "season": null, "source": "https://www.elkskier.com/rates-hours
+changed  night    elk-mountain  {"schedule": [{"days": ["thu", "fri", "sat"], "close": "21:00"}], "extra": [], "season": {"from": "2027-01-07", "to": null}, "source": "https://www.elkskier.com
+changed  night    mount-pakenham  {"schedule": [{"days": ["tue", "wed", "thu", "fri", "sat"], "close": "21:00"}], "extra": [{"from": "2026-12-26", "to": "2026-12-26", "days": ["mon", "tue", "wed
+new      season   belle-neige  {"opens": null, "closes": null, "source": "https://belleneige.com/ski-et-planche/conditions/", "note": "Snow report updated Dec 26: 2 of 4 lifts, 3 of 22 trails
+new      season   camelback-resort  {"opens": null, "closes": null, "source": "https://www.camelbackresort.com/", "note": "Homepage says skiing and boarding are open.", "checked": "2026-12-30", "o
+new      season   centre-vorlage  {"opens": null, "closes": null, "source": "https://centrevorlage.ca/winter/maps-and-conditions/", "note": "Conditions page updated Dec 29; night skiing began De
+new      season   elk-mountain  {"opens": null, "closes": null, "source": "https://www.elkskier.com/", "note": "Now open for the season; 3 of 3 lifts running.", "checked": "2026-12-30", "open"
+new      season   ferguson-ridge  {"opens": null, "closes": null, "source": "https://www.skifergi.com/", "note": "Weaker evidence: a holiday hours post dated Dec 27 says open daily Dec 26 to Jan
+new      season   hidden-valley-resort  {"opens": null, "closes": null, "source": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx", "note": "Snow repo
+changed  season   horseshoe-resort  {"opens": "2026-12-27", "closes": null, "source": "https://horseshoeresort.com/", "note": "Officially opening for skiing on December 27.", "checked": "2026-12-3
+new      season   lakeridge-resort  {"opens": null, "closes": null, "source": "https://ski-lakeridge.com/", "note": "Dec 30: Centre Chair and Magic Carpet running.", "checked": "2026-12-30", "open
+changed  season   le-relais  {"opens": "2026-12-18", "closes": null, "source": "https://www.skirelais.com/hiver/horaires/", "note": "Regular season opens Dec 18 at 4 PM.", "checked": "2026-
+new      season   loch-lomond  {"opens": null, "closes": null, "source": "https://www.lochlomond.ca/conditions/", "note": "Conditions page (undated) shows open trails; its hill hours list Dec
+new      season   mont-cascades  {"opens": null, "closes": null, "source": "https://montcascades.ca/", "note": "Dec 29 storm notice: only the World Cup side (Hogan trail) open.", "checked": "20
+changed  season   mont-edouard  {"opens": "2026-12-12", "closes": null, "source": "https://www.montedouard.com/", "note": "Homepage: station opening December 12 (no year printed).", "checked":
+new      season   mont-garceau  {"opens": null, "closes": null, "source": "https://skigarceau.com/", "note": "Homepage shows 7 of 37 trails open (undated).", "checked": "2026-12-30", "open": "
+new      season   mont-gleason  {"opens": null, "closes": null, "source": "https://www.montgleason.ca/", "note": "Conditions updated Dec 28 with runs open.", "checked": "2026-12-30", "open": "
+new      season   mont-grand-fonds  {"opens": null, "closes": null, "source": "https://montgrandfonds.com/fr/live", "note": "Dec 30: 12 of 27 trails open.", "checked": "2026-12-30", "open": "2026-
+new      season   mont-habitant  {"opens": null, "closes": null, "source": "https://www.skicentral.com/monthabitant.html", "note": "From SkiCentral (the resort's pages show no status): open as 
+new      season   mont-lac-vert  {"opens": null, "closes": null, "source": "https://www.montlacvert.com/fr/", "note": "Homepage (undated) shows 2 runs open and groomed.", "checked": "2026-12-30
+new      season   mont-orford  {"opens": null, "closes": null, "source": "https://montorford.com/fr-ca/hiver/conditions-ski/", "note": "Conditions page dated Dec 29 shows lifts open.", "check
+new      season   mont-rigaud  {"opens": null, "closes": null, "source": "https://montrigaud.com/horaire/", "note": "Dec 30: 9 AM to 9 PM, 4 runs open.", "checked": "2026-12-30", "open": "202
+new      season   mount-baldy-ski-area  {"opens": null, "closes": null, "source": "https://www.skimountbaldy.ca/", "note": "Homepage: chairlift and magic carpet open.", "checked": "2026-12-30", "open"
+new      season   mount-jamieson  {"opens": null, "closes": null, "source": "https://www.mountjamieson.ca/", "note": "Homepage says the season is coming soon.", "checked": "2026-12-30", "waiting
+changed  season   mount-pakenham  {"opens": "2026-12-19", "closes": null, "source": "https://shop.mountpakenham.com/", "note": "Official opening day of 2026-2027 was December 19.", "checked": "2
+changed  season   mount-st-louis-moonstone  {"opens": "2026-12-26", "closes": null, "source": "https://www.mountstlouis.com/", "note": "Homepage posts: the 26/27 season opened December 26.", "checked": "2
+changed  season   seven-springs  {"opens": "2026-12-26", "closes": null, "source": "https://www.7springs.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Opening day p
+new      season   timberline-lodge  {"opens": null, "closes": null, "source": "https://timberlinelodge.com/conditions/", "note": "Lift status of Dec 29 shows lifts scheduled to run.", "checked": "
+new      season   willamette-pass  {"opens": null, "closes": null, "source": "https://www.willamettepass.ski/weather-conditions-webcams/", "note": "5 of 6 lifts and 27 of 30 trails open.", "check
+29 changes, 0 skipped, 27 unknown.

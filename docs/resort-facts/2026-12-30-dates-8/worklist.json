@@ -1,0 +1,1764 @@
+{
+    "made": "2026-12-30",
+    "resorts": [
+        {
+            "slug": "meany-lodge",
+            "name": "Meany Lodge",
+            "where": "Washington",
+            "country": "US",
+            "website": "https://www.mountaineers.org/locations-lodges/meany-lodge",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "canaan-valley-resort",
+            "name": "Canaan Valley Resort",
+            "where": "West Virginia",
+            "country": "US",
+            "website": "https://www.canaanresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://www.canaanresort.com/winter-activities/mountain-rules-and-stats",
+                    "note": "Ski area hours, from Dec 26 reopening, weather permitting"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "cascade-mountain",
+            "name": "Cascade Mountain",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://www.cascademountain.com/index.php",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "22:00"
+                    },
+                    "season": null,
+                    "source": "https://www.cascademountain.com/hours-and-rates-calendar/",
+                    "note": "From a search result; Mon-Thu 10-8pm, Fri-Sat 9-10pm, Sun 9-8pm",
+                    "checked": "2026-12-27",
+                    "byDay": {
+                        "fri": {
+                            "open": "09:00",
+                            "close": "22:00"
+                        },
+                        "sun": {
+                            "open": "09:00",
+                            "close": "20:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-30",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "23:59"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-17",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "20:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-14",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "20:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-21",
+                            "to": "2027-03-21",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-30",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "days": [
+                                "thu"
+                            ],
+                            "close": "00:00"
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-17",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-14",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "except": [
+                        "2027-03-21"
+                    ],
+                    "season": null,
+                    "source": "https://www.cascademountain.com/hours-and-rates-calendar/",
+                    "note": "From a search result; regular hours run into the evening every day",
+                    "checked": "2026-12-27"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "crystal-ridge",
+            "name": "Crystal Ridge",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://crystalridge.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "16:00",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "10:00",
+                        "close": "21:00"
+                    },
+                    "season": null,
+                    "source": "https://crystalridge.com/mountain-info/hours",
+                    "note": "Mon-Thu 4-9pm, Fri 1-9pm, Sat 10-9pm, Sun 10am-8pm; holidays 10-9 daily",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "fri": {
+                            "open": "13:00",
+                            "close": "21:00"
+                        },
+                        "sun": {
+                            "open": "10:00",
+                            "close": "20:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-02",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-02",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://crystalridge.com/mountain-info/hours",
+                    "note": "Mon-Thu 4-9pm, Fri 1-9pm, Sat 10-9, Sun 10-8. Closed Dec 24-25."
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "devils-head-resort",
+            "name": "Devil's Head Resort",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://www.devilsheadresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "22:00"
+                    },
+                    "season": null,
+                    "source": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/lift-tickets/",
+                    "note": "Mon to Wed 10 to 9, Thu and Fri 10 to 10, Sat 9 to 10, Sun 9 to 9; holidays 9 to 10. It names no holiday dates; its Dec 27 snow report shows the holiday hours.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "thu": {
+                            "open": "10:00",
+                            "close": "22:00"
+                        },
+                        "fri": {
+                            "open": "10:00",
+                            "close": "22:00"
+                        },
+                        "sun": {
+                            "open": "09:00",
+                            "close": "21:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "days": [
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2027-01-01",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/lift-tickets/",
+                    "note": "Night tickets from 4 PM. Holidays to 10 PM; it names no dates, but its Dec 27 snow report shows them in use.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "leavenworth-winter-sports-club",
+            "name": "Leavenworth Winter Sports Club",
+            "where": "Washington",
+            "country": "US",
+            "website": "https://skileavenworth.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "15:30",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://skileavenworth.com/hours",
+                    "note": "Regular season hours are listed for Jan 4 to Feb 14. Every day through Jan 3 and Feb 15 to 19. Small hill with rope tows.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-26",
+                            "2027-01-03"
+                        ],
+                        [
+                            "2027-02-15",
+                            "2027-02-19"
+                        ]
+                    ],
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-19",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "days": [
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-02-20",
+                            "to": "2027-04-30",
+                            "weekday": null,
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu",
+                                "fri"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2027-01-04",
+                        "to": "2027-02-14"
+                    },
+                    "source": "https://skileavenworth.com/hours",
+                    "note": "Wed-Fri 3:30-8pm evening session during regular season; page doesn't use the term night skiing"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "little-switzerland",
+            "name": "Little Switzerland",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://www.littleswitz.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "16:00",
+                        "close": "21:30"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "21:30"
+                    },
+                    "season": null,
+                    "source": "https://www.littleswitz.com/mountain-info/hours",
+                    "note": "Mon-Thu 4-9:30pm, Fri 10am-9:30pm, Sat 9-9:30, Sun 9am-8:30pm; reopening Dec 26",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "fri": {
+                            "open": "10:00",
+                            "close": "21:30"
+                        },
+                        "sun": {
+                            "open": "09:00",
+                            "close": "20:30"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-02",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "21:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "21:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:30"
+                        },
+                        {
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:30"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-02",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:30"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.littleswitz.com/mountain-info/hours",
+                    "note": "Closed Dec 24-25."
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "mount-sima",
+            "name": "Mount Sima",
+            "where": "Yukon",
+            "country": "CA",
+            "website": "https://www.mountsima.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "11:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://mountsima.com/about-the-mountain/hours-of-operation/",
+                    "note": "Fridays 13:00 to 16:00. Open every day over Christmas break except Dec 25.",
+                    "checked": "2026-12-27",
+                    "byDay": {
+                        "fri": {
+                            "open": "13:00",
+                            "close": "16:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "13:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mount-snow",
+            "name": "Mount Snow",
+            "where": "Vermont",
+            "country": "US",
+            "website": "https://www.mountsnow.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": {
+                        "open": "08:00",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://www.mountsnow.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From search results of its own pages (the site refuses us). 8:00 on weekends and holidays. The hours page doesn't date the holidays: Christmas and Presidents weeks are from its childcare page. Some lifts close 15:00 to 15:30.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-18",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mt-la-crosse",
+            "name": "Mt La Crosse",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://www.mtlacrosse.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "12:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "10:00",
+                        "close": "20:00"
+                    },
+                    "season": null,
+                    "source": "https://mtlacrosse.com/",
+                    "note": "Holiday hours from the picture on its home page.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "fri": {
+                            "open": "10:00",
+                            "close": "20:00"
+                        },
+                        "sun": {
+                            "open": "10:00",
+                            "close": "19:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-30",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "20:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-02",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "20:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-03",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "19:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "19:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-31"
+                    ],
+                    "season": null,
+                    "source": "https://mtlacrosse.com/",
+                    "note": "Lifts run to 8 PM, 7 PM on Sundays; closes at 4 PM on New Year's Eve. The page doesn't use the words night skiing.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "mt-spokane",
+            "name": "Mt. Spokane",
+            "where": "Washington",
+            "country": "US",
+            "website": "http://www.mtspokane.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.mtspokane.com/",
+                    "note": "Open daily 9-4; Wed-Sat 9am-9pm with night ski through Mar 14"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": "2027-03-14"
+                    },
+                    "source": "https://www.mtspokane.com/",
+                    "note": "Nights 3-9pm"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "nordic-mountain",
+            "name": "Nordic Mountain",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://www.nordicmountain.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "21:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.nordicmountain.com/",
+                    "note": "Daily 9am-9:30pm; Christmas Day closed"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:30"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.nordicmountain.com/",
+                    "note": "Skiing daily 9am-9:30pm; closed Dec 25."
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "nutt-hill",
+            "name": "Nutt Hill",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://nutthillwinterpark.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "15:30",
+                        "close": "21:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://nutthillwinterpark.com/",
+                    "note": "Thu to Sun, daily through Jan 3.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "sat": {
+                            "open": "10:00",
+                            "close": "21:00"
+                        },
+                        "sun": {
+                            "open": "10:00",
+                            "close": "18:30"
+                        }
+                    },
+                    "also": [
+                        [
+                            "2026-12-27",
+                            "2027-01-03"
+                        ]
+                    ],
+                    "periods": [
+                        {
+                            "byDay": {
+                                "sun": {
+                                    "open": "09:00",
+                                    "close": "18:30"
+                                }
+                            },
+                            "from": "2026-12-27",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-23",
+                            "to": "2027-01-03",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://nutthillwinterpark.com/",
+                    "note": "Page doesn't label night skiing; Sun closes 6:30pm."
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "okemo-mountain-resort",
+            "name": "Okemo Mountain Resort",
+            "where": "Vermont",
+            "country": "US",
+            "website": "https://www.okemo.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": {
+                        "open": "08:00",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://www.okemo.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From search results quoting its own hours page (the site refuses us). 8:00 on weekends and holidays: Dec 26 to Jan 3, Jan 18, Feb 15 to 19. Upper mountain lifts close at 15:45.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-19",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "paul-bunyan-ski-hill",
+            "name": "Paul Bunyan Ski Hill",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://skipaulbunyan.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "17:00",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "10:00",
+                        "close": "21:00"
+                    },
+                    "season": null,
+                    "source": "https://skipaulbunyan.com/conditions",
+                    "note": "Wednesday and Friday are evenings only. The page is still being built.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "wed",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "sun": {
+                            "open": "10:00",
+                            "close": "16:00"
+                        }
+                    }
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://skipaulbunyan.com/conditions",
+                    "note": "Wed/Fri night only 5-9pm, Sat 10-9; page says status values are samples."
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "saskadena-six",
+            "name": "Saskadena Six",
+            "where": "Vermont",
+            "country": "US",
+            "website": "http://suicide6.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.saskadenasix.com/winter/lift-tickets-passes",
+                    "note": "The page says \"our operating schedule is Wed-Sun, daily during holiday periods\".",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-26",
+                            "2027-01-03"
+                        ],
+                        [
+                            "2027-01-16",
+                            "2027-01-18"
+                        ],
+                        [
+                            "2027-02-13",
+                            "2027-02-21"
+                        ]
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "snow-king-mountain",
+            "name": "Snow King Mountain",
+            "where": "Wyoming",
+            "country": "US",
+            "website": "http://www.snowkingmountain.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "18:30"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://snowkingmountain.com/mountain/hours-of-operations/",
+                    "note": "From a search result quoting its own hours page (the site refuses us). Rafferty and Cougar to 6:30 PM Mon to Fri; the gondola closes at 4. New Year's Eve 9 to 4.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "stowe-mountain-resort",
+            "name": "Stowe Mountain Resort",
+            "where": "Vermont",
+            "country": "US",
+            "website": "http://www.stowe.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.stowe.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "FourRunner Quad and Sunrise run 8 to 4 daily. The Mansfield Gondola starts at 9 on weekdays; Spruce Peak lifts start at 8:30 or 9.",
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sunburst",
+            "name": "Sunburst",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://skisunburst.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "21:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skisunburst.com/contact/",
+                    "note": "Open every day; Tue to Thu evenings only. These are the standard hours; no holiday hours are posted.",
+                    "checked": "2026-12-27",
+                    "byDay": {
+                        "tue": {
+                            "open": "16:00",
+                            "close": "21:30"
+                        },
+                        "wed": {
+                            "open": "16:00",
+                            "close": "21:30"
+                        },
+                        "thu": {
+                            "open": "16:00",
+                            "close": "21:30"
+                        },
+                        "sun": {
+                            "open": "09:30",
+                            "close": "20:00"
+                        }
+                    }
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:30"
+                        },
+                        {
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://skisunburst.com/contact/",
+                    "note": "Page lists evening ski hours without calling them night skiing. Sunday closes at 8 PM.",
+                    "checked": "2026-12-27"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "timberline-mountain",
+            "name": "Timberline Mountain",
+            "where": "West Virginia",
+            "country": "US",
+            "website": "https://timberlinemountain.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://timberlinemountain.com/hours/",
+                    "note": "Jan 3-Mar 7 Thu-Sat lifts run to 8pm; holiday week Dec 26-Jan 2 to 8pm; closed Dec 25"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "days": [
+                                "thu"
+                            ],
+                            "close": "22:45"
+                        },
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-02",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-17",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-14",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": "2027-03-07"
+                    },
+                    "source": "https://timberlinemountain.com/hours/",
+                    "note": "Thursday to Saturday Jan 3 to Mar 7, plus Jan 17 and Feb 14. The summit closes at 4:30 PM.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "trollhaugen",
+            "name": "Trollhaugen",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://www.trollhaugen.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "21:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "byDay": {
+                        "sun": {
+                            "open": "10:00",
+                            "close": "20:00"
+                        },
+                        "fri": {
+                            "open": "10:00",
+                            "close": "03:00"
+                        }
+                    },
+                    "source": "https://trollhaugen.com/hours-and-rates/",
+                    "note": "Mon-Thu and Sat 10-9pm; Fri 10am-3am; Sun 10am-8pm"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "days": [
+                                "fri"
+                            ],
+                            "close": "03:00"
+                        },
+                        {
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2026-12-26",
+                            "days": [
+                                "sat"
+                            ],
+                            "close": "01:00"
+                        },
+                        {
+                            "from": "2026-12-25",
+                            "to": "2026-12-25",
+                            "days": [
+                                "fri"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.trollhaugen.com/hours-and-rates/",
+                    "note": "Late Night Fridays run to 3 AM; night tickets valid from 3 PM"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "tyrol-basin",
+            "name": "Tyrol Basin",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://www.tyrolbasin.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "21:00"
+                    },
+                    "season": null,
+                    "source": "https://www.onthesnow.com/wisconsin/tyrol-basin/skireport",
+                    "note": "Usual hours from OnTheSnow. On Dec 28 SnoCountry listed a 9 AM start on weekdays too.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "sun": {
+                            "open": "09:00",
+                            "close": "17:00"
+                        }
+                    }
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.onthesnow.com/wisconsin/tyrol-basin/skireport",
+                    "note": "Monday to Saturday. OnTheSnow lists Friday to 11 PM, SnoCountry to 9 PM. Sundays close at 5 PM.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "white-pass",
+            "name": "White Pass",
+            "where": "Washington",
+            "country": "US",
+            "website": "http://www.skiwhitepass.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:45",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skiwhitepass.com/the-mountain/hours-and-lifts",
+                    "note": "Base area lifts; upper lifts close 15:15; open daily conditions permitting; night skiing 4-8pm on select dates"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "sat"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "days": [
+                                "thu"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-17",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": "2027-03-06"
+                    },
+                    "source": "https://skiwhitepass.com/events/sat-nightski",
+                    "note": "Saturdays to 8 PM, plus Sunday Jan 17; New Year's Eve to 9 PM.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "whitecap-mountains",
+            "name": "Whitecap Mountains",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://whitecapresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.skicentral.com/whitecapmountains-skireport.html",
+                    "note": "From SkiCentral, Dec 27, weekdays and weekends. Its own snow report of Dec 28 has 2 lifts open and gives no hours.",
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "wilmot-mountain",
+            "name": "Wilmot Mountain",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "http://www.wilmotmountain.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "21:00"
+                    },
+                    "season": null,
+                    "source": "https://www.wilmotmountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From a search result quoting its 26/27 hours page. Opens at 9 AM Dec 26 to Jan 1, Jan 18 and Feb 15.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.wilmotmountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "Closed Dec 23-24 for weather/snowmaking; reopens Dec 25 noon (to 6 PM); Dec 26-Jan 1 to 9 PM"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "winterplace",
+            "name": "Winterplace",
+            "where": "West Virginia",
+            "country": "US",
+            "website": "https://www.winterplace.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "21:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "byDay": {
+                        "tue": {
+                            "open": "09:00",
+                            "close": "16:00"
+                        },
+                        "wed": {
+                            "open": "09:00",
+                            "close": "16:00"
+                        }
+                    },
+                    "source": "https://winterplace.com/mountain/hours-of-operation",
+                    "note": "Mon, Thu-Sun 9am-9pm; Tue and Wed 9am-4pm; open early Dec to early March"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "sun",
+                                "mon",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.winterplace.com/mountain/hours-of-operation",
+                    "note": "No night skiing Tue/Wed; typically early Dec to early Mar"
+                },
+                "season": null
+            }
+        }
+    ]
+}

@@ -756,6 +756,102 @@ class SiteTest extends PluginTestCase
         $this->get('/weekend/picks.json?lat=43.2&lon=-71.5')->assertStatus(404);
     }
 
+    /** One set of facts: a resort's page, its state's page and the lists say the same thing. */
+    public function testResortStateAndListPagesAgree()
+    {
+        $lists = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::class;
+        $season = \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::class;
+        $hours = \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::class;
+        $night = \AlbrightLabs\CanTheyMakeSnow\Classes\NightSkiing::class;
+        $there = \AlbrightLabs\CanTheyMakeSnow\Classes\GettingThere::class;
+        Resort::query()->update(['is_enabled' => false]);
+        $this->travelTo(\Carbon\Carbon::parse('2027-01-06 11:00', 'America/New_York')); // a Wednesday
+        foreach (['open-hill' => -72.7, 'later-hill' => -72.6, 'mystery-hill' => -72.5] as $slug => $lon) {
+            $this->resort($slug, $lon);
+        }
+        $season::use(['resorts' => ['open-hill' => ['opens' => '2026-12-05', 'closes' => '2027-04-04', 'source' => 'https://example.com'], 'later-hill' => ['opens' => '2027-01-09', 'closes' => '2027-03-14', 'source' => 'https://example.com']]]);
+        $hours::use(['resorts' => ['open-hill' => ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'weekend' => null, 'season' => null, 'source' => 'https://example.com']]]);
+        $night::use(['resorts' => ['open-hill' => ['schedule' => [['days' => ['fri', 'sat'], 'close' => '21:00']], 'extra' => [], 'season' => null, 'source' => 'https://example.com']], 'none' => []]);
+        $there::use(['resorts' => ['open-hill' => ['text' => 'Trains stop at the lifts.', 'source' => 'https://example.com', 'train' => 'resort']]]);
+        try {
+            // The resort's page: the question, its answer and the same as FAQ data.
+            $page = $this->get('/resorts/open-hill')->assertStatus(200)->getContent();
+            foreach (['Is Open-hill open today?' => "It should be open: Open-hill's published season is Dec 5, 2026 to Apr 4, 2027. Its lifts run 9 AM to 4 PM today.",
+                'Does Open-hill have night skiing?' => 'Yes. Open-hill has night skiing Fri and Sat until 9 PM.', 'How do you get to Open-hill without a car?' => 'Trains stop at the lifts.'] as $q => $a) {
+                $this->assertStringContainsString("<h3>{$q}</h3>", $page);
+                $this->assertStringContainsString($a, html_entity_decode($page, ENT_QUOTES));
+                $this->assertStringContainsString(json_encode($q), $page, 'FAQ data');
+            }
+            $this->assertStringContainsString('"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday"', $page);
+            $this->assertStringContainsString('/night-skiing">More resorts with night skiing', $page);
+            // One we know nothing about asks nothing.
+            $this->get('/resorts/mystery-hill')->assertStatus(200)->assertDontSee('Is Mystery-hill open today?')->assertDontSee('Does Mystery-hill have night skiing?')->assertDontSee('openingHoursSpecification');
+
+            // Its state's page: the same words in the table, and the state's own answers.
+            $state = $this->get('/resorts/vermont')->assertStatus(200)->assertSee('What ski resorts are open in Vermont right now?')->getContent();
+            $this->assertMatchesRegularExpression('#open-hill">Open-hill</a></th>\s*<td><span class="open-word" data-open="yes">Should be</span></td>\s*<td>9 AM to 4 PM</td>\s*<td class="state-table__nights">Fri and Sat until 9 PM</td>#', $state);
+            $this->assertMatchesRegularExpression('#later-hill">Later-hill</a></th>\s*<td><span class="open-word" data-open="no">Opens Jan 9</span></td>\s*<td>–</td>#', $state);
+            $this->assertMatchesRegularExpression('#mystery-hill">Mystery-hill</a></th>\s*<td><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
+            $this->assertStringContainsString('As of Jan 6, 2027, 1 of the 3 ski resorts we track in Vermont is open for the season. By published dates and ski reports: Open-hill. Not open yet: Later-hill (Jan 9). We can&#039;t confirm: Mystery-hill.', $state);
+            $this->assertStringContainsString('Of the 2 with a published closing day, Open-hill plans to stay open longest, to Apr 4, 2027. Next: Later-hill (Mar 14).', $state);
+            $this->assertStringContainsString('"@type":"FAQPage"', $state);
+
+            // And the lists.
+            $open = $this->get('/open-now')->assertStatus(200)->assertSee('1 of the 3 ski resorts we track in the US and Canada is open for the season, by published dates and ski reports. 1 hasn')->getContent();
+            $this->assertMatchesRegularExpression('#Opening soon.*?Sat, Jan 9</strong> <a href="[^"]*/resorts/later-hill">#s', $open);
+            $this->assertMatchesRegularExpression('#open-hill">Open-hill</a></th><td><span class="open-word" data-open="yes">Should be</span></td><td>9 AM to 4 PM</td><td>Dec 5 to Apr 4</td>#', $open);
+            $this->get('/night-skiing')->assertStatus(200)->assertSee('Open-hill')->assertSee('Fri and Sat until 9 PM')->assertDontSee('Mystery-hill</a></th>', false);
+            $this->get('/ski-by-train')->assertStatus(200)->assertSee('Train to the resort')->assertSee('Trains stop at the lifts.');
+
+            // In April the same address asks who's still open, latest to close first.
+            $this->travelTo(\Carbon\Carbon::parse('2027-04-02 11:00', 'America/New_York'));
+            $this->get('/open-now')->assertStatus(200)->assertSee('Which ski resorts are still open in the US and Canada?')->assertSee('Open, latest to close first')->assertSee('Open-hill')->assertDontSee('later-hill">Later-hill</a></th>', false);
+        } finally {
+            foreach ([$season, $hours, $night, $there] as $class) {
+                $class::use(null);
+            }
+            $this->travelBack();
+        }
+    }
+
+    /** The "which resorts" pages: one per part of the world that has enough to list, each at its own address and in the sitemap. */
+    public function testWhichResortsPages()
+    {
+        $lists = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::class;
+        $xml = $this->get('/sitemap.xml')->getContent();
+        $lists::$kept = $lists::facts();
+        try {
+        foreach ($lists::TOPICS as $topic => $t) {
+            foreach ($t['places'] as $place) {
+                if (!$lists::has($topic, $place)) {
+                    continue;
+                }
+                $path = parse_url($lists::url($topic, $place), PHP_URL_PATH);
+                $page = $this->get($path)->assertStatus(200)->getContent();
+                $this->assertGreaterThanOrEqual(20, preg_match_all('#<th scope="row"><a href="[^"]+/resorts/#', $page), $path);
+                $this->assertStringContainsString('<link rel="canonical" href="https://cantheymakesnow.com' . $path . '"', $page);
+                $this->assertStringContainsString($path . '</loc>', $xml);
+                $this->assertStringNotContainsString('noindex', $page, $path);
+            }
+        }
+        $this->get('/night-skiing/australia-new-zealand')->assertStatus(404);
+        $this->get('/open-now/nowhere')->assertStatus(404);
+        // Australia and New Zealand's "open now" is a page in their winter only.
+        $this->travelTo(\Carbon\Carbon::parse('2027-01-10', 'UTC'));
+        $this->get('/open-now/australia-new-zealand')->assertStatus(404);
+        $this->travelTo(\Carbon\Carbon::parse('2027-07-10', 'UTC'));
+        $lists::$kept = null;
+        $this->get('/open-now/australia-new-zealand')->assertStatus(200)->assertSee('Thredbo');
+        } finally {
+            $lists::$kept = null;
+            $this->travelBack();
+        }
+        // A live next step on the guides and on Page not found.
+        foreach (['/snowmaking-guide', '/snowmaking-science', '/snowmaking-history', '/no-such-page'] as $path) {
+            $this->get($path)->assertSee('class="popular-resorts"', false);
+        }
+    }
+
     public function testCopiesOfPagesCarryTheSiteThroughARush()
     {
         $copies = \AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class;

@@ -1,0 +1,35 @@
+changed  hours    mcintyre-ski-area  {"weekday": {"open": "10:00", "close": "21:00"}, "weekend": {"open": "09:00", "close": "21:00"}, "season": null, "source": "https://www.mcintyreskiarea.com/hour
+new      night    mcintyre-ski-area  {"schedule": [{"days": ["mon"], "close": "20:00"}, {"days": ["wed", "thu", "fri", "sat"], "close": "21:00"}, {"days": ["tue", "sun"], "close": "18:00"}], "extra
+new      noNight  bear-paw-ski-bowl
+new      noNight  black-mountain
+new      noNight  montana-snowbowl
+new      noNight  mount-sunapee
+new      noNight  ragged-mountain
+changed  season   afton-alps  {"opens": "2026-11-28", "closes": null, "source": "https://www.aftonalps.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Its hours pa
+new      season   attitash-mountain-resort  {"opens": null, "closes": null, "source": "https://www.attitash.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Its hours page says i
+new      season   bear-paw-ski-bowl  {"opens": null, "closes": null, "source": "https://www.bearpawskibowl.org/", "note": "Opens Saturdays and Sundays after the new year, snow permitting. No day gi
+changed  season   black-mountain  {"opens": "2026-11-25", "closes": null, "source": "https://www.nhpr.org/nh-news/2026-11-25/ski-season-kicks-off-in-nh-as-black-mountain-celebrates-opening-day",
+new      season   buck-hill  {"opens": null, "closes": null, "source": "https://www.onthesnow.com/minnesota/buck-hill/skireport", "note": "From OnTheSnow, updated Dec 29: 9 of 10 lifts open
+new      season   coffee-mill-ski-area  {"opens": null, "closes": null, "source": "https://coffeemillskiarea.com/pages/mountain-report-lift-status", "note": "Its lift status, undated, read Dec 30: a c
+new      season   detroit-mountain  {"opens": null, "closes": null, "source": "https://detroitmountain.com/", "note": "Its home page listed Dec 29 as an operating day with lift hours.", "checked":
+new      season   elm-creek-park-reserve  {"opens": null, "closes": null, "source": "https://www.threeriversparks.org/location/elm-creek-winter-recreation-area", "note": "Updated Dec 28: Bunny Hill, hal
+new      season   granite-gorge-mountain-park  {"opens": null, "closes": null, "source": "https://granitegorge.com/", "note": "Home page: now open for the 2026/2027 winter season.", "checked": "2026-12-30", 
+changed  season   hatley-pointe  {"opens": "2026-12-12", "closes": null, "source": "https://hatleypointe.com/hours/", "note": "Planned opening day. OnTheSnow showed 3 of 4 lifts on Dec 29.", "c
+new      season   huff-hills-ski-area  {"opens": null, "closes": null, "source": "https://www.huffhills.com/", "note": "Home page: open for the season.", "checked": "2026-12-30", "open": "2026-12-30"
+new      season   hyland-hills  {"opens": null, "closes": null, "source": "https://www.onthesnow.com/minnesota/hyland-ski-snowboard-area/skireport", "note": "From OnTheSnow, updated Dec 29: 4 
+changed  season   lutsen-mountains  {"opens": "2026-12-05", "closes": null, "source": "https://www.lutsen.com/mountain-info/mountain-report", "note": "From a search result of its own mountain repo
+new      season   mcintyre-ski-area  {"opens": null, "closes": null, "source": "https://www.mcintyreskiarea.com/hours-mountain-report/", "note": "Report of Dec 30: 2 of 4 lifts open.", "checked": "
+new      season   mont-farlagne  {"opens": null, "closes": null, "source": "https://republiknature.com/planifiez/", "note": "Page dated Dec 30: quad and magic carpet open.", "checked": "2026-12
+changed  season   montana-snowbowl  {"opens": "2026-12-11", "closes": null, "source": "https://montanasnowbowl.com/sbblog/hours/", "note": "Announced opening day. OnTheSnow showed 4 of 5 lifts on 
+new      season   mount-kato  {"opens": null, "closes": null, "source": "https://www.onthesnow.com/minnesota/mount-kato-ski-area/skireport", "note": "From OnTheSnow, updated Dec 29: 2 of 10 
+new      season   mount-sunapee  {"opens": null, "closes": "2027-04-04", "source": "https://www.nhstateparks.org/NHStateParks/media/NHStateParks/PDFs/Committees/Mount%20Sunapee%20Commission/Mou
+new      season   pats-peak  {"opens": null, "closes": null, "source": "https://www.onthesnow.com/new-hampshire/pats-peak/skireport", "note": "From OnTheSnow, updated Dec 29: 6 of 11 lifts 
+new      season   powder-ridge-mn  {"opens": null, "closes": null, "source": "https://powderridge.com/", "note": "Updated Dec 29: the ski hill is 100% open.", "checked": "2026-12-30", "open": "20
+new      season   ragged-mountain  {"opens": null, "closes": null, "source": "https://www.raggedmountainresort.com/mountain-report-cams/", "note": "Report of Dec 29: three lifts open.", "checked"
+new      season   spirit-mountain  {"opens": null, "closes": null, "source": "https://spiritmt.com/hours/", "note": "Notice of Dec 29: Highline Chair running.", "checked": "2026-12-30", "open": "
+new      season   sugar-mountain  {"opens": null, "closes": null, "source": "https://skisugar.com/", "note": "Report of Dec 29: 5 of 7 lifts open.", "checked": "2026-12-30", "open": "2026-12-29"
+changed  season   tenney-mountain  {"opens": "2026-12-26", "closes": null, "source": "https://skitenney.com/", "note": "Home page names Opening Day, Saturday, December 26th, and says it is now op
+new      season   waterville-valley  {"opens": null, "closes": null, "source": "https://www.onthesnow.com/new-hampshire/waterville-valley/skireport", "note": "From OnTheSnow, updated Dec 29: 5 of 1
+new      season   welch-village  {"opens": null, "closes": null, "source": "https://www.welchvillage.com/", "note": "Post of Dec 28: runs opening daily.", "checked": "2026-12-30", "open": "2026
+new      season   wild-mountain  {"opens": null, "closes": null, "source": "https://wildmountain.com/wild-mountain/mountain-info/snow-report", "note": "Its snow report, undated, read Dec 30: 6 
+34 changes, 0 skipped, 2 unknown.

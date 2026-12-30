@@ -41,7 +41,7 @@ class ResortAnswers
             'running' => "Yes. {$facts['status']['liftsOpen']} of {$facts['status']['liftsTotal']} lifts at {$name} were running at {$facts['status']['at']}, by its own lift report.",
             'open' => match ($on['basis']) {
                 'feed' => "Yes. {$name} is open for the season, by its own lift report.",
-                'seen' => "It should be open: {$name}'s own site showed it open on " . self::date($on['seen']) . '.',
+                'seen' => 'It should be open: ' . self::seenBy($name, $on['source']) . ' showed it open on ' . self::date($on['seen']) . '.',
                 default => self::openByDates($name, $facts),
             },
             'maybe' => "It may be. {$name} usually" . substr(rtrim(LiftHours::checkText($entry, $day), '.'), strlen('Usually')) . '.',
@@ -58,6 +58,16 @@ class ResortAnswers
             $text .= ' Its lifts run ' . LiftHours::label($today['open']) . ' to ' . LiftHours::label($today['close']) . ' today.';
         }
         return $text . ' (As of ' . $day->format('M j, Y') . '.)';
+    }
+
+    /** Ski reports that stand in where a resort's own site says nothing or can't be read. */
+    const REPORTS = ['skicentral.com' => "SkiCentral's ski report", 'onthesnow.com' => "OnTheSnow's ski report", 'skiidaho.us' => 'Ski Idaho'];
+
+    /** Who showed it open: "OnTheSnow's ski report for Pats Peak", or "Pats Peak's own site". */
+    protected static function seenBy(string $name, ?string $source): string
+    {
+        $host = preg_replace('/^www\./', '', (string) parse_url((string) $source, PHP_URL_HOST));
+        return isset(self::REPORTS[$host]) ? self::REPORTS[$host] . " for {$name}" : "{$name}'s own site";
     }
 
     protected static function openByDates(string $name, array $facts): string
@@ -86,7 +96,9 @@ class ResortAnswers
             $h['now'] === null && preg_match('/ through [A-Z][a-z]{2} \d+$/', $h['text']) => "Lifts at {$name} run {$h['text']}",
             default => "Lifts at {$name} usually run {$h['text']}",
         };
-        return self::sentences([$text, $h['now'] && ctype_digit($h['now'][0]) ? "Right now: {$h['now']}" : $h['now'], $h['dates'], $h['access']]) . self::checked($facts['entry']['checked'] ?? null);
+        // "Today: 9 AM to 4 PM", or "Right now: 8 AM to 4 PM daily through Jan 3".
+        $now = $h['now'] && ctype_digit($h['now'][0]) ? (str_ends_with($h['now'], ' today') ? 'Today: ' . substr($h['now'], 0, -6) : "Right now: {$h['now']}") : $h['now'];
+        return self::sentences([$text, $now, $h['dates'], $h['access']]) . self::checked($facts['entry']['checked'] ?? null);
     }
 
     /** "Niseko United's published season is Nov 28, 2026 to May 5, 2027. Dates can move with the snow." */

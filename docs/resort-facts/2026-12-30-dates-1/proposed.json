@@ -1,0 +1,39 @@
+{
+  "made": "2026-12-30",
+  "hours": [],
+  "night": [
+    {"slug": "fernie-alpine-resort", "schedule": [{"days": ["sat"], "close": "21:00"}], "extra": [{"from": "2026-12-26", "to": "2027-01-02", "days": ["mon","tue","wed","thu","fri","sat","sun"], "close": "21:00"}, {"from": "2027-02-12", "to": "2027-02-14", "days": ["fri","sat","sun"], "close": "21:00"}], "except": [], "season": {"from": "2026-12-26", "to": "2027-03-27"}, "source": "https://skifernie.com/blog/eventara/night-skiing-on-the-mighty-moose-2026/", "note": "4:30 to 9 PM on the Mighty Moose run: nightly Dec 26 to Jan 2 and Feb 12 to 14, and Saturdays to Mar 27."}
+  ],
+  "noNight": [],
+  "seasons": [
+    {"slug": "alyeska-resort", "opens": "2026-11-28", "closes": "2027-04-25", "waiting": null, "open": null, "source": "https://www.alyeskaresort.com/about-the-mountain/", "note": "From search results of its own pages (the page could not be fetched): season Nov 28, 2026 to Apr 25, 2027, conditions permitting. One of its event listings shows Dec 4 as opening day."},
+    {"slug": "apex-mountain-resort", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://apexresort.com/", "note": "From a search result (the site refuses our visits): all four lifts open for 2026/27. Its pages disagree on the last day (Mar 21 or Mar 29), so none is recorded."},
+    {"slug": "arctic-valley", "opens": "2026-12-12", "closes": "2027-04-11", "waiting": null, "open": null, "source": "https://arcticvalley.org/winter/lift-rates-hours/", "note": "Both days are marked tentative. The conditions page showed lifts open on Dec 27."},
+    {"slug": "arizona-snowbowl", "opens": "2026-11-19", "closes": null, "waiting": null, "open": null, "source": "https://www.snowbowl.ski/2026-27-ski-season-opening-day/", "note": "From a search result: opened a day early, Nov 19."},
+    {"slug": "banff-sunshine-village", "opens": "2026-11-07", "closes": null, "waiting": null, "open": null, "source": "https://www.skibanff.com/events/events/events-calendar/opening-day-winter-2627", "note": "From a search result (the page refuses our visits): limited opening Nov 7. No 2027 closing day stated."},
+    {"slug": "canyon-ski-resort", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://canyonski.ca/hours", "note": "The calendar shows daily skiing this week. It has an opening day event on Nov 26, but another listing says Nov 27 to 29, so no opening day is recorded."},
+    {"slug": "fairmont-hot-springs", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area", "note": "The ski hill is officially open; carpet and platter running, chairs to follow."},
+    {"slug": "fernie-alpine-resort", "opens": "2026-12-14", "closes": null, "waiting": null, "open": null, "source": "https://skifernie.com/blog/eventara/winter-opening-day-dec-2026/", "note": "Opening day post for Monday Dec 14. Earlier pages had planned Dec 4."},
+    {"slug": "hudson-bay-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.hudsonbaymountain.com/snowreport", "note": "Report of Dec 29, open every day until Jan 3. A local news story says it opened Dec 5."},
+    {"slug": "manning-park-resort", "opens": "2026-12-19", "closes": null, "waiting": null, "open": null, "source": "https://manningpark.com/hours-of-operation/", "note": "Alpine opening day Dec 19, status open. The page gives no year; its shuttle schedule is headed 2026-2027."},
+    {"slug": "marmot-basin", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.skimarmot.com/new-updates/202627-season-updates/", "note": "Now open for the 2026-27 season."},
+    {"slug": "moose-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-27", "source": "https://shredthemoose.com/", "note": "Sunday Dec 27: open, day 14."},
+    {"slug": "mount-timothy", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://skitimothy.com/events-activities/opening-day/", "note": "Banner: now open, Dec 20 to Jan 3 except Christmas Day."},
+    {"slug": "mount-washington-alpine-resort", "opens": "2026-12-11", "closes": "2027-04-04", "waiting": null, "open": null, "source": "https://www.mountwashington.ca/purchase/season-passes/", "note": "Scheduled season dates, subject to conditions."},
+    {"slug": "mt-norquay", "opens": "2026-11-06", "closes": "2027-04-18", "waiting": null, "open": null, "source": "https://banffnorquay.com/lift-tickets/", "note": "The page gives a tentative Nov 1 to Apr 18. Nov 6 is from a search result of its ticket shop and matches news of the actual opening."},
+    {"slug": "mt-baldy-ski-area", "opens": null, "closes": null, "waiting": null, "open": "2026-12-23", "source": "https://baldyresort.com/mountain/", "note": "Page updated Dec 23, open 7 days a week until Jan 3. Another page says daily from Dec 11, not stated as opening day."},
+    {"slug": "purden-ski-village", "opens": null, "closes": null, "waiting": null, "open": "2026-12-26", "source": "https://www.purden.com/", "note": "From a search result: Saturday Dec 26, open today (the page shows no year)."},
+    {"slug": "revelstoke-mountain-resort", "opens": "2026-12-11", "closes": null, "waiting": null, "open": null, "source": "https://www.revelstokemountainresort.com/whats-happening/events/opening-day/", "note": "Opening Friday Dec 11. No closing day stated."},
+    {"slug": "skeetawk", "opens": null, "closes": null, "waiting": null, "open": "2026-12-28", "source": "https://skeetawk.com/", "note": "Updated Dec 28: we are open, limited runs."},
+    {"slug": "ski-land", "opens": null, "closes": null, "waiting": null, "open": "2026-12-25", "source": "https://skilandfairbanks.com/", "note": "Announces it is open Dec 25 to 28."},
+    {"slug": "sunridge-ski-area", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skisunridge.com/about-us/winter", "note": "Today, Tuesday Dec 29, open 9:30 AM to 9 PM."},
+    {"slug": "sunrise-park", "opens": null, "closes": null, "waiting": null, "open": "2026-12-24", "source": "https://sunrise.ski/winter/snow-report/", "note": "Snow report of Dec 24 with lifts open. The site gives both Dec 5 and Dec 11 as starts, so no opening day is recorded."},
+    {"slug": "vista-ridge", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://vistaridge.ab.ca/", "note": "Trail status shows the Wilson chairline open."}
+  ],
+  "unknown": [
+    {"slug": "hilltop-ski-area", "reason": "Its robots.txt bars ClaudeBot, so its site should not be read or cited. News reports say passholders started Dec 14 and the public Dec 15: https://www.youralaskalink.com/news/local/hilltop-ski-area-opens-season-after-fresh-snowfall-in-anchorage/article_27efff4f-e42c-4da3-982c-d7c6c4f65c56.html"},
+    {"slug": "misery-mountain", "reason": "No 2026-27 opening day or notice found. https://mightypeace.com/places/misery-mountain-ski-area/ gives only weekend hours."},
+    {"slug": "mt-eyak", "reason": "No 2026-27 dates or opening notice found. The pages at https://www.mteyak.org/ returned no readable text."},
+    {"slug": "phoenix-mountain", "reason": "No opening day or open notice on its own site. A Dec 9 news story said it was still closed: https://www.mykootenaynow.com/78762/news/community/kootenay-snow-resorts-ready-to-open/"}
+  ]
+}

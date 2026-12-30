@@ -1,0 +1,1621 @@
+{
+    "made": "2026-12-30",
+    "resorts": [
+        {
+            "slug": "alyeska-resort",
+            "name": "Alyeska Resort",
+            "where": "Alaska",
+            "country": "US",
+            "website": "http://www.alyeskaresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "17:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.alyeskaresort.com/lift-tickets/",
+                    "note": "From a search result (page could not be fetched directly): full-day ticket 10am-5pm; upper mountain lifts open 10:30."
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-18",
+                            "to": "2027-01-03",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-17",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-14",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-03-12",
+                            "to": "2027-03-20",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "except": [
+                        "2026-12-31"
+                    ],
+                    "season": {
+                        "from": "2026-12-18",
+                        "to": "2027-03-20"
+                    },
+                    "source": "https://www.alyeskaresort.com/night-skiing-riding/",
+                    "note": "From search results of its own pages: Thursday to Saturday to 8 PM, every day in the holiday break (to Jan 3) and Mar 12 to 20, plus Jan 17 and Feb 14. No night skiing on New Year's Eve: the mountain closes at 5 PM.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "apex-mountain-resort",
+            "name": "Apex Mountain Resort",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://apexresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://apexresort.com/",
+                    "note": "From a search result: homepage says Quad, Triple, T-Bar and Magic Carpet run daily 09:30-16:00. Night skiing (Fri/Sat 16:00-21:00 on an undated page) not confirmed for 2026-27, so not recorded."
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2026-12-30",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-02",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "except": [
+                        "2026-12-31"
+                    ],
+                    "season": null,
+                    "source": "https://apexresort.com/night-activities/",
+                    "note": "From search results of its own pages (the site refuses our visits): T-Bar and Magic Carpet, Friday and Saturday evenings to 9 PM, and nightly Dec 26 to Jan 2 except Dec 31.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "arctic-valley",
+            "name": "Arctic Valley",
+            "where": "Alaska",
+            "country": "US",
+            "website": "http://www.skiarctic.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:30",
+                        "close": "15:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://arcticvalley.org/winter/lift-rates-hours/",
+                    "note": "Closed Dec 28 and 29. Listed weekdays run the T-bar and Chair 1 only. Weekends 10:30-15:30 to Jan 18, closing later through the season. Tentative last day Apr 11.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-30",
+                            "2027-01-01"
+                        ],
+                        [
+                            "2027-01-18",
+                            "2027-01-18"
+                        ],
+                        [
+                            "2027-02-15",
+                            "2027-02-15"
+                        ],
+                        [
+                            "2027-02-26",
+                            "2027-02-26"
+                        ],
+                        [
+                            "2027-03-04",
+                            "2027-03-05"
+                        ],
+                        [
+                            "2027-03-11",
+                            "2027-03-12"
+                        ],
+                        [
+                            "2027-03-17",
+                            "2027-03-19"
+                        ],
+                        [
+                            "2027-03-25",
+                            "2027-03-26"
+                        ],
+                        [
+                            "2027-04-01",
+                            "2027-04-02"
+                        ],
+                        [
+                            "2027-04-08",
+                            "2027-04-09"
+                        ]
+                    ],
+                    "except": [
+                        "2026-12-28",
+                        "2026-12-29"
+                    ],
+                    "periods": [
+                        {
+                            "from": "2027-01-23",
+                            "to": "2027-01-24",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "days": [
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-01-30",
+                            "to": "2027-02-07",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-13",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "17:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-04",
+                            "to": "2027-03-05",
+                            "weekday": {
+                                "open": "13:00",
+                                "close": "18:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-11",
+                            "to": "2027-03-11",
+                            "weekday": {
+                                "open": "13:00",
+                                "close": "19:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-12",
+                            "to": "2027-03-12",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "17:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-17",
+                            "to": "2027-03-19",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "17:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-25",
+                            "to": "2027-03-26",
+                            "weekday": {
+                                "open": "13:00",
+                                "close": "19:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-04-01",
+                            "to": "2027-04-02",
+                            "weekday": {
+                                "open": "13:00",
+                                "close": "19:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-04-08",
+                            "to": "2027-04-09",
+                            "weekday": {
+                                "open": "13:00",
+                                "close": "19:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "days": [
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-02-20",
+                            "to": "2027-04-11",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "17:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "arizona-snowbowl",
+            "name": "Arizona Snowbowl",
+            "where": "Arizona",
+            "country": "US",
+            "website": "http://www.arizonasnowbowl.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.snowbowl.ski/the-mountain/hours-of-operation/",
+                    "note": "Open daily 2026/27 season; no season dates published."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "banff-sunshine-village",
+            "name": "Banff Sunshine Village",
+            "where": "Alberta",
+            "country": "CA",
+            "website": "https://www.skibanff.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.skibanff.com/the-mountain/mountain-report/hours-of-operation",
+                    "note": "Chairs and conveyors 09:30-16:30 daily; Jackrabbit chair to 17:00; gondola Sat-Thu 08:30-18:00, Fri to 22:30. No lift season dates published."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "canyon-ski-resort",
+            "name": "Canyon Ski Resort",
+            "where": "Alberta",
+            "country": "CA",
+            "website": "https://canyonski.ca/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "17:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "17:00"
+                    },
+                    "season": null,
+                    "days": [
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "source": "https://canyonski.ca/hours",
+                    "note": "From the dated hours calendar. Wed to Fri run 10:00 to 21:00 (evening is under night). January listings skip Mondays and Tuesdays. The general hours table says Friday 11:00 to 17:00, which disagrees with the calendar.",
+                    "checked": "2026-12-27",
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "17:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "11:00",
+                                "close": "17:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu",
+                                "fri"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-30",
+                        "2026-12-31",
+                        "2027-01-01"
+                    ],
+                    "season": null,
+                    "source": "https://canyonski.ca/hours",
+                    "note": "The calendar shows skiing until 21:00 Wed to Fri through January; the tickets page sells a Thursday 17:00 to 21:00 night ticket.",
+                    "checked": "2026-12-27"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "fairmont-hot-springs",
+            "name": "Fairmont Hot Springs",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://www.fairmonthotsprings.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area",
+                    "note": "Open 7 days a week. The carpet and platter are running; the chairs open soon.",
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "fernie-alpine-resort",
+            "name": "Fernie Alpine Resort",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://www.skifernie.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skifernie.com/hours/",
+                    "note": "Season dates not published on hours page. Polar Peak chair closed."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "hilltop-ski-area",
+            "name": "Hilltop Ski Area",
+            "where": "Alaska",
+            "country": "US",
+            "website": "https://www.hilltopskiarea.org/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "15:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "20:00"
+                    },
+                    "season": null,
+                    "source": "https://www.hilltopskiarea.org/hours-and-location",
+                    "note": "Mon-Thu 15:00-20:00, Fri-Sat 09:00-20:00, Sun 09:00-17:00. Page doesn't state the season year.",
+                    "checked": "2026-12-27",
+                    "byDay": {
+                        "fri": {
+                            "open": "09:00",
+                            "close": "20:00"
+                        },
+                        "sun": {
+                            "open": "09:00",
+                            "close": "17:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "byDay": {
+                                "sun": {
+                                    "open": "09:00",
+                                    "close": "17:00"
+                                }
+                            },
+                            "from": "2026-12-27",
+                            "to": "2026-12-30",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "20:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "17:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "12:00",
+                                "close": "17:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-31",
+                        "2027-01-01"
+                    ],
+                    "season": null,
+                    "source": "https://www.hilltopskiarea.org/hours-and-location",
+                    "note": "Lifts run until 20:00 Mon-Sat per hours page (lit evening skiing not named explicitly).",
+                    "checked": "2026-12-27"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "hudson-bay-mountain",
+            "name": "Hudson Bay Mountain",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://hudsonbaymountain.ca/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.hudsonbaymountain.com/calendar",
+                    "note": "From the mountain's own calendar. After Apr 11 only bonus weekends. Mar 29 and 30 (school break) are not marked open.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-26",
+                            "2027-01-03"
+                        ],
+                        [
+                            "2027-02-15",
+                            "2027-02-15"
+                        ],
+                        [
+                            "2027-03-22",
+                            "2027-03-23"
+                        ]
+                    ],
+                    "except": [
+                        "2027-04-14",
+                        "2027-04-15",
+                        "2027-04-16",
+                        "2027-04-21",
+                        "2027-04-22",
+                        "2027-04-23"
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "manning-park-resort",
+            "name": "Manning Park Resort",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://www.manningpark.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://manningpark.com/hours-of-operation/",
+                    "note": "Alpine lifts daily; opening day Dec 19, no closing date. Page doesn't state season year."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "marmot-basin",
+            "name": "Marmot Basin",
+            "where": "Alberta",
+            "country": "CA",
+            "website": "https://www.skimarmot.com",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.skimarmot.com/plan-your-visit/hours-operation/",
+                    "note": "From opening day until further notice: Eagle Express and Schoolhouse 10:00 to 16:30, Canadian Rockies Express 10:00 to 16:00. From Feb 8 to season close: 9:00 to 16:00.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2026-12-28",
+                            "to": "2027-02-07",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "misery-mountain",
+            "name": "Misery Mountain",
+            "where": "Alberta",
+            "country": "CA",
+            "website": "https://miserymountain.ca/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://mightypeace.com/places/misery-mountain-ski-area/",
+                    "note": "From a search result quoting the regional tourism page: Saturday 10 to 4, Sunday noon to 4. Its own site posts no schedule and does not say whether it has opened.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "sat": {
+                            "open": "10:00",
+                            "close": "16:00"
+                        },
+                        "sun": {
+                            "open": "12:00",
+                            "close": "16:00"
+                        }
+                    }
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "moose-mountain",
+            "name": "Moose Mountain",
+            "where": "Alaska",
+            "country": "US",
+            "website": "https://shredthemoose.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://shredthemoose.com/moose-mountain-calendar/",
+                    "note": "From the season calendar. Buses take skiers up: the first is at 10 AM, or 11 AM from mid February. The last one depends on daylight.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-31",
+                            "2026-12-31"
+                        ],
+                        [
+                            "2027-01-18",
+                            "2027-01-18"
+                        ],
+                        [
+                            "2027-02-15",
+                            "2027-02-15"
+                        ],
+                        [
+                            "2027-03-11",
+                            "2027-03-11"
+                        ]
+                    ],
+                    "except": [
+                        "2027-01-01"
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mount-timothy",
+            "name": "Mount Timothy",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://www.skitimothy.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "15:15"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "days": [
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-26",
+                            "2027-01-03"
+                        ]
+                    ],
+                    "source": "https://skitimothy.com/ski-resort/plan-your-visit/hours/",
+                    "note": "Thursday to Sunday. The home page also lists it open Dec 26 to Jan 3 without separate holiday hours.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mount-washington-alpine-resort",
+            "name": "Mount Washington Alpine Resort",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://www.mountwashington.ca/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.mountwashington.ca/hours/",
+                    "note": "09:30-16:00 Dec 11-25; Dec 26-Jan 4 open to 20:00 with night skiing 15:30-20:00. Hours after Jan 4 not yet posted."
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-02",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-14",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-03-28",
+                            "to": "2027-03-28",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "season": {
+                        "from": "2026-12-26",
+                        "to": "2027-03-28"
+                    },
+                    "source": "https://www.mountwashington.ca/night-skiing",
+                    "note": "3:30 to 8 PM; Thu-Sat from Jan 7"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "mt-eyak",
+            "name": "Mt Eyak",
+            "where": "Alaska",
+            "country": "US",
+            "website": "https://www.mteyak.org/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.mteyak.org/info",
+                    "note": "December to April on weekends and holidays, and on most powder days. It posts openings on Facebook and WhatsApp; no lift times given.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "sat",
+                        "sun"
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "mt-norquay",
+            "name": "Mt Norquay",
+            "where": "Alberta",
+            "country": "CA",
+            "website": "https://banffnorquay.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://banffnorquay.com/hours-of-operation/",
+                    "note": "Daytime winter operations run until 2027-04-18; Rundle carpet opens 10:30."
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:30"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2027-01-01",
+                        "to": "2027-03-13"
+                    },
+                    "source": "https://banffnorquay.com/night-skiing/",
+                    "note": "6 PM to 9:30 PM"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "mt-baldy-ski-area",
+            "name": "Mt. Baldy Ski Area",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://baldyresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "15:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://baldyresort.com/mountain/",
+                    "note": "Quad and Magic Carpet 09:30-15:30; Eagle chair 09:45-15:45 until Jan 3, opens Dec 18. Season dates not published; page doesn't state year directly."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "phoenix-mountain",
+            "name": "Phoenix Mountain",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://skiphoenix.ca/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skiphoenix.ca/index.php/hours/",
+                    "note": "Closed Wednesday and Thursday per an earlier version of the page, which now lists only the holiday dates.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "mon",
+                        "tue",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-27",
+                            "2026-12-31"
+                        ]
+                    ],
+                    "except": [
+                        "2027-01-01"
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "purden-ski-village",
+            "name": "Purden Ski Village",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://www.purden.com/skiabout.html",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "15:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.purden.com/skischedule.html",
+                    "note": "Fridays, weekends and most school holidays; one line on the hours page says only some Fridays after New Year. Its holiday plan is closed Dec 29 to 31 and for the week of Jan 4, reopening that weekend. Baker Creek chair 11:00 to 14:00, weekends and some holidays.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-28",
+                            "2026-12-28"
+                        ]
+                    ],
+                    "except": [
+                        "2026-12-25",
+                        "2026-12-29",
+                        "2026-12-30",
+                        "2026-12-31",
+                        "2027-01-08"
+                    ]
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "revelstoke-mountain-resort",
+            "name": "Revelstoke Mountain Resort",
+            "where": "British Columbia",
+            "country": "CA",
+            "website": "https://www.revelstokemountainresort.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "15:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.revelstokemountainresort.com/mountain/hours-of-operations/",
+                    "note": "Mid season gondola/Stoke/Stellar 09:00-15:30; late season 09:00-16:00. Opening day Dec 11 2026; end date not published."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "skeetawk",
+            "name": "Skeetawk",
+            "where": "Alaska",
+            "country": "US",
+            "website": "https://skeetawk.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:30",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://skeetawk.com/hours-events",
+                    "note": "From the hill's own calendar. Day skiing 10:30 to 4:30, night skiing 4 to 8 on Mondays and Fridays; days only on school holidays.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "mon",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "mon": {
+                            "open": "16:00",
+                            "close": "20:00"
+                        },
+                        "fri": {
+                            "open": "10:30",
+                            "close": "20:00"
+                        }
+                    },
+                    "also": [
+                        [
+                            "2026-12-26",
+                            "2027-01-03"
+                        ],
+                        [
+                            "2027-03-08",
+                            "2027-03-14"
+                        ]
+                    ],
+                    "except": [
+                        "2026-12-25"
+                    ],
+                    "periods": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2026-12-26",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-05",
+                            "to": "2027-03-05",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-03-08",
+                            "to": "2027-03-14",
+                            "weekday": {
+                                "open": "10:30",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "fri"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-28",
+                        "2027-01-01",
+                        "2027-01-18",
+                        "2027-02-15",
+                        "2027-03-05",
+                        "2027-03-08",
+                        "2027-03-12"
+                    ],
+                    "season": null,
+                    "source": "https://skeetawk.com/hours-events",
+                    "note": "4 to 8 PM on Mondays and Fridays; none on school holidays or Mar 5.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "ski-land",
+            "name": "Ski Land",
+            "where": "Alaska",
+            "country": "US",
+            "website": "https://skilandfairbanks.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "11:00",
+                        "close": "14:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "days": [
+                        "mon",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "source": "https://skilandfairbanks.com/",
+                    "note": "Open Fri-Mon; first chair 11:00, last chair 14:30. Typical season early December to end of April."
+                },
+                "night": null,
+                "season": null
+            }
+        },
+        {
+            "slug": "sunridge-ski-area",
+            "name": "Sunridge Ski Area",
+            "where": "Alberta",
+            "country": "CA",
+            "website": "https://www.sunridgeskiarea.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "09:30",
+                        "close": "17:00"
+                    },
+                    "season": null,
+                    "source": "https://www.skisunridge.com/about-us/winter",
+                    "note": "Regular season hours. New Year's Eve to 4 PM, Jan 1 noon to 5 PM, Feb 15 to 5 PM.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "12:00",
+                                "close": "17:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "09:30",
+                                "close": "17:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-31",
+                        "2027-01-01",
+                        "2027-02-15"
+                    ],
+                    "season": null,
+                    "source": "https://www.skisunridge.com/about-us/winter",
+                    "note": "Weekdays to 9 PM (the page doesn't call it night skiing); weekends and holidays close by 5 PM.",
+                    "checked": "2026-12-28"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "sunrise-park",
+            "name": "Sunrise Park",
+            "where": "Arizona",
+            "country": "US",
+            "website": "https://sunrise.ski/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://sunrise.ski/winter/",
+                    "note": "Open 7 days a week; season end not published."
+                },
+                "night": {
+                    "schedule": [],
+                    "extra": [
+                        {
+                            "from": "2026-12-31",
+                            "to": "2027-01-02",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-01-15",
+                            "to": "2027-01-17",
+                            "days": [
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "from": "2027-02-12",
+                            "to": "2027-02-14",
+                            "days": [
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://sunrise.ski/events/night-skiing-4/",
+                    "note": "Night skiing only on listed event dates 4:30-8pm, snow and weather permitting"
+                },
+                "season": null
+            }
+        },
+        {
+            "slug": "vista-ridge",
+            "name": "Vista Ridge",
+            "where": "Alberta",
+            "country": "CA",
+            "website": "https://www.vistaridge.ab.ca/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-29",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "16:00"
+                    },
+                    "weekend": {
+                        "open": "10:00",
+                        "close": "20:00"
+                    },
+                    "season": null,
+                    "source": "https://vistaridge.ab.ca/rates-hours/",
+                    "note": "Wednesdays and Sundays run to 20:00 from Jan 31.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "wed": {
+                            "open": "10:00",
+                            "close": "20:00"
+                        },
+                        "fri": {
+                            "open": "10:00",
+                            "close": "20:00"
+                        }
+                    },
+                    "also": [
+                        [
+                            "2026-12-27",
+                            "2027-01-04"
+                        ]
+                    ],
+                    "except": [
+                        "2027-01-01"
+                    ],
+                    "periods": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "byDay": {
+                                "fri": {
+                                    "open": "10:00",
+                                    "close": "20:00"
+                                },
+                                "sat": {
+                                    "open": "10:00",
+                                    "close": "20:00"
+                                }
+                            },
+                            "from": "2026-12-27",
+                            "to": "2027-01-30",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-27",
+                        "2026-12-30",
+                        "2027-01-01",
+                        "2027-01-03",
+                        "2027-01-06",
+                        "2027-01-10",
+                        "2027-01-13",
+                        "2027-01-17",
+                        "2027-01-20",
+                        "2027-01-24",
+                        "2027-01-27"
+                    ],
+                    "season": null,
+                    "source": "https://vistaridge.ab.ca/rates-hours/",
+                    "note": "Wednesday and Sunday evenings start Jan 31.",
+                    "checked": "2026-12-27"
+                },
+                "season": null
+            }
+        }
+    ]
+}

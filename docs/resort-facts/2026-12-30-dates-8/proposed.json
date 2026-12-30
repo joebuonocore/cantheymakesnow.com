@@ -1,0 +1,46 @@
+{
+  "made": "2026-12-30",
+  "hours": [],
+  "night": [
+    {"slug": "snow-king-mountain", "schedule": [{"days": ["mon","tue","wed","thu","fri"], "close": "18:30"}], "extra": [], "except": ["2026-12-31"], "season": null, "source": "https://snowkingmountain.com/activities/jackson-hole-night-skiing/", "note": "From a search result of its own pages (the site refuses us): 4 to 6:30 PM, Monday to Friday. An older line on one page says Tuesday to Saturday."}
+  ],
+  "noNight": [
+    {"slug": "canaan-valley-resort", "source": "https://www.canaanresort.com/trail-report"},
+    {"slug": "mount-sima", "source": "https://www.mountsima.com/"},
+    {"slug": "mount-snow", "source": "https://www.mountsnow.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"},
+    {"slug": "okemo-mountain-resort", "source": "https://www.okemo.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"},
+    {"slug": "saskadena-six", "source": "https://www.saskadenasix.com/winter/conditions"},
+    {"slug": "stowe-mountain-resort", "source": "https://www.stowe.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"},
+    {"slug": "whitecap-mountains", "source": "https://whitecapresort.com/winter/snow-report"}
+  ],
+  "seasons": [
+    {"slug": "canaan-valley-resort", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.canaanresort.com/trail-report", "note": "Trail report: open for the 26-27 season, 3 of 6 lifts."},
+    {"slug": "cascade-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skicentral.com/cascademountain-skireport.html", "note": "SkiCentral, 8 of 11 lifts. Its own site blocks the fetch."},
+    {"slug": "crystal-ridge", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://crystalridge.com/mountain-info/snow-report", "note": "Snow report shows lifts open."},
+    {"slug": "devils-head-resort", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/snow-report/", "note": "The 2026/27 season is underway; 5 lifts open."},
+    {"slug": "leavenworth-winter-sports-club", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://skileavenworth.com/conditions", "note": "Report of Dec 29: rope tows open."},
+    {"slug": "little-switzerland", "opens": null, "closes": null, "waiting": null, "open": "2026-12-28", "source": "https://www.littleswitz.com/mountain-info/snow-report", "note": "9 of 9 lifts open."},
+    {"slug": "mount-sima", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.mountsima.com/", "note": "Dec 22 notice: chairlift running again on normal hours."},
+    {"slug": "mount-snow", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skicentral.com/mountsnow-skireport.html", "note": "SkiCentral, 7 of 19 lifts."},
+    {"slug": "mt-la-crosse", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "http://mtlacrosse.com/", "note": "Home page lists this week's holiday hours, starting Dec 30."},
+    {"slug": "mt-spokane", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.mtspokane.com/", "note": "Open for the 2026-27 winter season."},
+    {"slug": "nordic-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.nordicmountain.com/", "note": "Home page: open daily, 14 of 16 trails open."},
+    {"slug": "okemo-mountain-resort", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skicentral.com/okemo-skireport.html", "note": "SkiCentral, 11 of 20 lifts."},
+    {"slug": "saskadena-six", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.saskadenasix.com/winter/conditions", "note": "2 of 2 lifts open, operating day 7."},
+    {"slug": "snow-king-mountain", "opens": null, "closes": "2027-03-21", "waiting": null, "open": "2026-12-28", "source": "https://snowkingmountain.com/mountain/hours-of-operations/", "note": "Closing day from a search result of its own hours page. Open now from SkiCentral, Dec 28, 7 of 8 lifts (https://www.skicentral.com/snowking-skireport.html)."},
+    {"slug": "stowe-mountain-resort", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skicentral.com/stowe-skireport.html", "note": "SkiCentral, 10 lifts open."},
+    {"slug": "sunburst", "opens": null, "closes": null, "waiting": null, "open": "2026-12-28", "source": "https://www.skicentral.com/sunburst-skireport.html", "note": "SkiCentral, 5 of 9 lifts. Its own site's robots.txt bars ClaudeBot."},
+    {"slug": "timberline-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://timberlinemountain.com/snow-report/", "note": "4 of 4 listed lifts open."},
+    {"slug": "trollhaugen", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://trollhaugen.com/snow-report/", "note": "7 of 8 lifts open; park news dated Dec 28."},
+    {"slug": "tyrol-basin", "opens": null, "closes": null, "waiting": null, "open": "2026-12-28", "source": "https://www.skicentral.com/tyrolbasin-skireport.html", "note": "SkiCentral, 5 of 5 lifts."},
+    {"slug": "white-pass", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skicentral.com/whitepass-skireport.html", "note": "SkiCentral, 8 of 8 lifts."},
+    {"slug": "whitecap-mountains", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://whitecapresort.com/winter/snow-report", "note": "Dec 30 report: 2 of 5 lifts open."},
+    {"slug": "wilmot-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-28", "source": "https://www.skicentral.com/wilmotmountain-skireport.html", "note": "SkiCentral, 2 of 11 lifts."},
+    {"slug": "winterplace", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://winterplace.com/mountain/snow-report", "note": "Dec 29 report: 9 of 11 lifts open."}
+  ],
+  "unknown": [
+    {"slug": "meany-lodge", "reason": "Lift hours, opening day and night skiing not found. mountaineers.org refused the page (403); search results show 2027 weekend and holiday week bookings but no lift days or times. https://www.mountaineers.org/locations-lodges/meany-lodge"},
+    {"slug": "nutt-hill", "reason": "page carried instructions (its robots.txt addresses AI agents). No proof yet that it is open: the home page shows hours only, and TMJ4 reported the Dec 10 opening moved to a Dec 19 target. https://nutthillwinterpark.com/"},
+    {"slug": "paul-bunyan-ski-hill", "reason": "Can't confirm it is open. Its conditions page says 'Closed now' but also that the statuses are sample values. https://skipaulbunyan.com/conditions"}
+  ]
+}
