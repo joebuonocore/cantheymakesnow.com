@@ -15,7 +15,8 @@ return [
     | nobody can know, a new one each time the site starts, and /admin is "Page not
     | found". To open it for a while: ADMIN_OPEN=true in .env (only "true" opens it),
     | with the two-factor plugin on (no DISABLE_PLUGINS line for it), then
-    | php artisan config:clear. Take the line out again to close it.
+    | php artisan config:clear and route:clear. To close it, take the line out and
+    | run both again.
     |
     */
 
