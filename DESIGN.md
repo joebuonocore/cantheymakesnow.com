@@ -132,6 +132,16 @@ The header switch is a `.seg-toggle`: "N. Am." (the default, US and Canada), "US
 
 The last block: our own notice ("© 2026 Albright Labs LLC") on a line of its own, then other people's data and the credits their licences ask for, one a line.
 
+### Quick answers (resort, state and region pages)
+
+`.resort-faq` with `.resort-faq__list`: a question in bold, its answer in one or two dated sentences that make sense quoted alone (they name the resort or state), two columns read down the left first from 42rem wide, one on phones. Resort pages have up to eleven, state and region pages up to five; a question we can't answer isn't shown. An answer can end with a link to the list it belongs to ("More resorts with night skiing →").
+
+### "Which resorts" pages and the state table
+
+`partials/resort-list.htm`: the question as the heading, a dated one-line answer (`.page-head__summary`), links to the other parts of the world, "Opening soon" where there is any, chips to jump to a state, then one `.list-card` table per state, and "How we know". The state and region pages' own table (`partials/state-table.htm`) sits full width under the map and lists.
+
+**Open today** is one word everywhere (`partials/open-word.htm`): "14 of 22 lifts" and "Yes" from its lift report and "Should be" from dates in the answer blue; "Check first", "Not today" and "Not confirmed" plain; "Opens Jan 9", "Not yet" and "Closed" muted; a dash (read out as "not known") where we have nothing. Colour is never the only sign.
+
 ### Lift hours and night skiing (resort sidebar)
 
 Two rows at the top of the glance card's `dl.resort-facts`, "Lifts" and "Night skiing". Each leads in bold with today when it isn't simply the usual hours ("9 AM to 3 PM daily through Dec 31", "Closed today", "Until 9 PM tonight"), then one muted line each (`.resort-facts__line`): "Usually …", the dates that differ in the next two weeks, who can ski there at a private club, and "Season …"; then a small "hours" link to where they came from: the resort's own page, or a ski report site where we couldn't read it (`.resort-facts__src`). Hills with only dated hours or nights read "If it's open by then: …" before they open, and "Nights posted so far: …" where more will follow. A hill that isn't open yet shows only its usual week, led by "Once it opens:" (or "In season:" once it's closed), with the private-club and season lines. Night skiing's dates read "Regular nights …", since holiday nights can fall outside them. `LiftHours::summary()` and `NightSkiing::summary()` work it out day by day from the rules the ratings use. Nothing shows when the resort publishes nothing; the sidebar appears for these rows even without a profile.
