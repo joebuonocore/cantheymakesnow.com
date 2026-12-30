@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\DB;
  * File: {"checked": "Y-m-d", "resorts": {slug: {opens: "Y-m-d" or null, closes: "Y-m-d" or null,
  * source, note, checked, waiting: "Y-m-d"}}}. "waiting" is the day its site said it wasn't open
  * yet and gave no opening day (postponed for lack of snow); it counts for WAITING_DAYS.
+ * "open" is a day its site showed it open for the season without saying since when; it holds
+ * until spring (Hemisphere::lateMonth), when only a closing day or a lift feed can tell.
  */
 class SeasonStatus
 {
@@ -113,7 +115,7 @@ class SeasonStatus
     public static function thisWinter(?array $planned, Carbon $date, bool $south = false): ?array
     {
         $start = Hemisphere::seasonStart($date, $south)->toDateString();
-        foreach ($date->format('Y-m-d') >= $start ? ['opens', 'closes', 'waiting'] : [] as $key) {
+        foreach ($date->format('Y-m-d') >= $start ? ['opens', 'closes', 'waiting', 'open'] : [] as $key) {
             if (!empty($planned[$key]) && $planned[$key] < $start) {
                 $planned[$key] = null;
             }
@@ -130,7 +132,7 @@ class SeasonStatus
 
     /**
      * The season on a day: ['state' => 'open' | 'not-yet' | 'closed', 'opens' => Y-m-d or null,
-     * 'basis' => 'feed' | 'planned', 'source' => URL or null, 'text' => what to say when it isn't
+     * 'basis' => 'feed' | 'planned' | 'seen' (its site showed it open, on 'seen') | 'typical', 'source' => URL or null, 'text' => what to say when it isn't
      * open], or null when we can't tell. 'check' says why an 'open' isn't sure (an old notice that it hadn't opened). $season: ['planned' => planned(), 'feed' => feedFacts(),
      * 'south' => in the southern hemisphere (basis 'typical' then covers November to May), 'now' =>
      * today there, Y-m-d (the day itself when left out)].
@@ -156,7 +158,7 @@ class SeasonStatus
             } elseif ($state === 'closed') {
                 $text = 'Closed for the season';
             }
-            return ['state' => $state, 'opens' => $opens, 'basis' => $basis, 'source' => $basis === 'planned' ? $source : null, 'text' => $text];
+            return ['state' => $state, 'opens' => $opens, 'basis' => $basis, 'source' => in_array($basis, ['planned', 'seen'], true) ? $source : null, 'text' => $text];
         };
 
         if ($feed) {
@@ -200,6 +202,13 @@ class SeasonStatus
             }
             // A new feed's first days can all be days it's shut.
             return !$opens && ($feed['days'] ?? self::SURE_FEED_DAYS) < self::SURE_FEED_DAYS ? null : $result('not-yet', $opens ? 'planned' : 'feed');
+        }
+
+        // Its own site showed it open, before or without a day we have for that, and winter isn't nearly over.
+        $seen = $planned['open'] ?? null;
+        $winter = $south ? $date->month >= 5 && $date->month < Hemisphere::lateMonth(true) : $date->month >= 10 || $date->month < Hemisphere::lateMonth(false);
+        if ($seen && $day >= $seen && !($opens && $day >= $opens) && ($closes ? $day <= $closes : $winter)) {
+            return ['seen' => $seen] + $result('open', 'seen');
         }
 
         // Postponed with no new date, as of a recent notice (recent today, whichever day ahead is asked about).

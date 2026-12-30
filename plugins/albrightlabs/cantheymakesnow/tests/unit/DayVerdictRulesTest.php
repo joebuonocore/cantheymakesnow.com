@@ -512,6 +512,21 @@ class DayVerdictRulesTest extends TestCase
         }
     }
 
+    /** A resort whose own site showed it open, without saying since when. */
+    public function testSeenOpenOnItsOwnSite()
+    {
+        $on = fn (array $planned, string $day, array $more = []) => SeasonStatus::on(['planned' => $planned + ['source' => 'https://example.com/report']] + $more, Carbon::parse($day));
+        $seen = $on(['open' => '2026-12-30'], '2027-01-15');
+        $this->assertSame(['open', 'seen', '2026-12-30', 'https://example.com/report'], [$seen['state'], $seen['basis'], $seen['seen'], $seen['source']]);
+        $this->assertNull($on(['open' => '2026-12-30'], '2027-04-02'), 'By April only a closing day or a feed can tell');
+        $this->assertSame('open', $on(['open' => '2026-12-30', 'closes' => '2027-04-11'], '2027-04-02')['state']);
+        $this->assertSame('closed', $on(['open' => '2026-12-30', 'closes' => '2027-04-11'], '2027-04-12')['state']);
+        $this->assertSame('open', $on(['open' => '2026-12-30', 'opens' => '2027-01-09'], '2027-01-02')['state'], 'Opened before its planned day');
+        $this->assertSame('planned', $on(['open' => '2026-12-30', 'opens' => '2027-01-09'], '2027-01-10')['basis']);
+        $this->assertNull($on(['open' => '2026-12-30'], '2027-12-01'), "Last winter's says nothing about this one");
+        $this->assertSame('open', $on(['open' => '2027-07-01'], '2027-08-01', ['south' => true])['state']);
+    }
+
     /** The same answer as the resort page's band: a title, a second line and the day for its calendar page. */
     public function testTheSeasonBand()
     {

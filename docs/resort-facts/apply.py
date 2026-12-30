@@ -177,18 +177,22 @@ def main(folder, write):
         opens = e.get('opens') if DATE.match(str(e.get('opens'))) else None
         closes = e.get('closes') if DATE.match(str(e.get('closes'))) else None
         waiting = e.get('waiting') if DATE.match(str(e.get('waiting'))) and not opens else None
-        if not opens and not closes and not waiting:
+        # A day its own site showed it open, without saying since when (never a day to come).
+        seen = e.get('open') if DATE.match(str(e.get('open'))) and str(e.get('open')) <= made and not waiting else None
+        if not opens and not closes and not waiting and not seen:
             bad.append((e['slug'], 'season', 'no dates'))
             continue
         old = seasons['resorts'].get(e['slug'], {})
         # Waiting for snow with no date: any opening day we had is off. It stays waiting until there's a day.
-        if not opens and not waiting:
+        if not opens and not waiting and not seen:
             waiting = old.get('waiting')
+        if not seen and not waiting:
+            seen = old.get('open')
         # A new season's opening day: last season's closing day is over.
         if opens and not closes and (old.get('closes') or '') < opens:
             old = {**old, 'closes': None}
         entry = {'opens': None if waiting else opens or old.get('opens'), 'closes': closes or old.get('closes'), 'source': e['source'],
-                 'note': e.get('note') or None, 'checked': made, **({'waiting': waiting} if waiting else {})}
+                 'note': e.get('note') or None, 'checked': made, **({'waiting': waiting} if waiting else {}), **({'open': seen} if seen else {})}
         if entry['opens'] and entry['closes'] and entry['opens'] > entry['closes']:
             bad.append((e['slug'], 'season', 'opens after it closes'))
             continue

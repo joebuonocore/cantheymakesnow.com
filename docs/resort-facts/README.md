@@ -12,6 +12,8 @@ How the site keeps each resort's lift hours, night skiing and season dates curre
 
 ## How the site uses the season dates
 
+`open` in `seasons.json` is a day the resort's own site showed it open without saying since when. It counts as open until April (September in the south), unless a closing day says otherwise.
+
 `SeasonStatus` decides whether a resort is open for the season on a day:
 
 - **From its lift feed, where it has one (128 resorts):** lifts turning means open; every lift marked closed for the season, or no lifts for 7 days from March on (September in the south) after opening, or its published closing day, means closed; no opening logged this season means not yet. A feed whose own time has stopped says nothing (with some, it's when a lift last changed), except from April (October in the south): still answering, every lift shut, and none seen open for a week, it means closed, unless a published closing day is still to come. So those are worth having.
