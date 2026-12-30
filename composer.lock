@@ -1658,16 +1658,16 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "4.0.5",
+            "version": "4.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102"
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/9bef884e12278a7b89b64adbfb9379c021d3c102",
-                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
                 "shasum": ""
             },
             "require": {
@@ -1713,7 +1713,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/4.0.5"
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.7"
             },
             "funding": [
                 {
@@ -1721,7 +1721,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-22T16:52:20+00:00"
+            "time": "2026-12-28T15:37:14+00:00"
         },
         {
             "name": "enshrined/svg-sanitize",
@@ -1903,22 +1903,22 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.19.1",
+            "version": "7.19.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
+                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
-                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/aa93127dc199759e92aaba876cea19f9d1631fd7",
+                "reference": "aa93127dc199759e92aaba876cea19f9d1631fd7",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "guzzlehttp/promises": "^2.6.2",
-                "guzzlehttp/psr7": "^2.13.8",
+                "guzzlehttp/promises": "^2.6.5",
+                "guzzlehttp/psr7": "^2.13.9",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -2011,7 +2011,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.2"
             },
             "funding": [
                 {
@@ -2027,20 +2027,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-17T00:46:39+00:00"
+            "time": "2026-12-26T16:10:38+00:00"
         },
         {
             "name": "guzzlehttp/promises",
-            "version": "2.6.2",
+            "version": "2.6.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/promises.git",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd"
+                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/promises/zipball/72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
-                "reference": "72e93ed2b1f3d8c09d1460c950bd5726face7ccd",
+                "url": "https://api.github.com/repos/guzzle/promises/zipball/293a170c8f93052adda4a6b96d56f50e434fa36e",
+                "reference": "293a170c8f93052adda4a6b96d56f50e434fa36e",
                 "shasum": ""
             },
             "require": {
@@ -2095,7 +2095,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/promises/issues",
-                "source": "https://github.com/guzzle/promises/tree/2.6.2"
+                "source": "https://github.com/guzzle/promises/tree/2.6.5"
             },
             "funding": [
                 {
@@ -2111,20 +2111,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-21T03:45:23+00:00"
+            "time": "2026-12-26T16:04:05+00:00"
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.8",
+            "version": "2.13.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3"
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
-                "reference": "18359f9bc85cd6827f5dc59fc820499fc2ddd9f3",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/028e99fa327daac5d032c42c70d2f2c3eee69886",
+                "reference": "028e99fa327daac5d032c42c70d2f2c3eee69886",
                 "shasum": ""
             },
             "require": {
@@ -2214,7 +2214,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.8"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.9"
             },
             "funding": [
                 {
@@ -2230,7 +2230,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:17:28+00:00"
+            "time": "2026-12-26T16:05:29+00:00"
         },
         {
             "name": "guzzlehttp/uri-template",
@@ -2645,16 +2645,16 @@
         },
         {
             "name": "laravel/framework",
-            "version": "v12.77.0",
+            "version": "v12.78.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "13b943329224ce9908dc72fadf34c1d4f90c07b9"
+                "reference": "ad0d93eb6fcfb2a3236fe6f524ff37b0c496ae82"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/13b943329224ce9908dc72fadf34c1d4f90c07b9",
-                "reference": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/ad0d93eb6fcfb2a3236fe6f524ff37b0c496ae82",
+                "reference": "ad0d93eb6fcfb2a3236fe6f524ff37b0c496ae82",
                 "shasum": ""
             },
             "require": {
@@ -2863,7 +2863,7 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-10T17:29:40+00:00"
+            "time": "2026-12-22T15:27:42+00:00"
         },
         {
             "name": "laravel/prompts",
@@ -3054,16 +3054,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.12.0",
+            "version": "2.12.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "10aa7e58cf977bd51c3207d9b2535681b1d3d0c6"
+                "reference": "debac104e997bfb9b4fa1d259ad0017fa71df393"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/10aa7e58cf977bd51c3207d9b2535681b1d3d0c6",
-                "reference": "10aa7e58cf977bd51c3207d9b2535681b1d3d0c6",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/debac104e997bfb9b4fa1d259ad0017fa71df393",
+                "reference": "debac104e997bfb9b4fa1d259ad0017fa71df393",
                 "shasum": ""
             },
             "require": {
@@ -3153,7 +3153,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-28T10:47:56+00:00"
+            "time": "2026-12-30T00:21:53+00:00"
         },
         {
             "name": "league/config",
@@ -3839,16 +3839,16 @@
         },
         {
             "name": "masterminds/html5",
-            "version": "2.13.0",
+            "version": "2.15.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Masterminds/html5-php.git",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd"
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/a0d4fa584963d60c6abef6606e1f11ad91df07fd",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd",
+                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/22508b6c6e2c2755476053289eb98a7241717519",
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519",
                 "shasum": ""
             },
             "require": {
@@ -3901,9 +3901,9 @@
             ],
             "support": {
                 "issues": "https://github.com/Masterminds/html5-php/issues",
-                "source": "https://github.com/Masterminds/html5-php/tree/2.13.0"
+                "source": "https://github.com/Masterminds/html5-php/tree/2.15.1"
             },
-            "time": "2026-12-08T21:56:46+00:00"
+            "time": "2026-12-28T19:30:37+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -4448,12 +4448,12 @@
         },
         {
             "name": "october/backend",
-            "version": "v4.4.15",
+            "version": "v4.4.16",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/backend/october-backend-v4.4.15-6fb0e4.zip",
-                "reference": "9487af3820b98b2e5efe84b8ff9fddf2adaf9d07",
-                "shasum": "bc25168fe35723106687fafaafd93bc248028d0f"
+                "url": "https://gateway.octobercms.com/composer/dist/october/backend/october-backend-v4.4.16-48ce4d.zip",
+                "reference": "2f4888b9d90807887192821904b5791651995bfd",
+                "shasum": "27a7e9c24b574fd575db22f3aa03d269784fe353"
             },
             "type": "october-module",
             "authors": [
@@ -4473,16 +4473,16 @@
                 "october",
                 "october cms"
             ],
-            "time": "2026-11-30T10:07:20+00:00"
+            "time": "2026-12-28T01:40:55+00:00"
         },
         {
             "name": "october/cms",
-            "version": "v4.4.15",
+            "version": "v4.4.16",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/cms/october-cms-v4.4.15-3c698c.zip",
-                "reference": "f4fbd318b0d77d2516fd68295066890dedd593e4",
-                "shasum": "58653080ffc3304416c45c816a203c179360f685"
+                "url": "https://gateway.octobercms.com/composer/dist/october/cms/october-cms-v4.4.16-69e800.zip",
+                "reference": "fcd702f7172f270b6cf4e12a4d14fb53f25049b3",
+                "shasum": "62d7de778a257719d73bb5af2b070344fea44911"
             },
             "type": "october-module",
             "authors": [
@@ -4502,16 +4502,16 @@
                 "october",
                 "october cms"
             ],
-            "time": "2026-11-23T10:24:14+00:00"
+            "time": "2026-12-20T01:00:21+00:00"
         },
         {
             "name": "october/dashboard",
-            "version": "v4.4.15",
+            "version": "v4.4.16",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/dashboard/october-dashboard-v4.4.15-1b8376.zip",
-                "reference": "e40f827c6c22b1dafb37b91e60d000ed47c15f0c",
-                "shasum": "4a8e303dc83feecb73f5e531143996374d718643"
+                "url": "https://gateway.octobercms.com/composer/dist/october/dashboard/october-dashboard-v4.4.16-8f66f4.zip",
+                "reference": "05a2f73ea8e14f4e8148a7d9c0312b64bde01565",
+                "shasum": "9c55277f9b5085afed796093d20c044f1e5a4d5a"
             },
             "type": "october-module",
             "authors": [
@@ -4531,16 +4531,16 @@
                 "october",
                 "october cms"
             ],
-            "time": "2026-11-15T02:47:33+00:00"
+            "time": "2026-12-12T22:09:55+00:00"
         },
         {
             "name": "october/editor",
-            "version": "v4.4.15",
+            "version": "v4.4.16",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/editor/october-editor-v4.4.15-713841.zip",
-                "reference": "04e10acc9d87dfe2dd501976ceaa67b20503d12e",
-                "shasum": "6d45b31b311c3679cd382a01dba7fff7d2eff7c2"
+                "url": "https://gateway.octobercms.com/composer/dist/october/editor/october-editor-v4.4.16-e26941.zip",
+                "reference": "65ab354606003199db980175d75f0b631f4b3175",
+                "shasum": "66634324ef89ee9fd55366e764c1a52ca2a0ee5a"
             },
             "type": "october-module",
             "authors": [
@@ -4560,16 +4560,16 @@
                 "october",
                 "october cms"
             ],
-            "time": "2026-10-20T20:23:09+00:00"
+            "time": "2026-12-28T01:40:55+00:00"
         },
         {
             "name": "october/media",
-            "version": "v4.4.15",
+            "version": "v4.4.16",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/media/october-media-v4.4.15-0a3e77.zip",
-                "reference": "ee7baee12200632742e2edb731e071c7a3f70a06",
-                "shasum": "36cbbe897abbdb3b5ae1fb34a6fb9074d2702772"
+                "url": "https://gateway.octobercms.com/composer/dist/october/media/october-media-v4.4.16-5ea509.zip",
+                "reference": "20fc79ae45766360ac7c957c89bcbe0bffc873a5",
+                "shasum": "6e2b3d811d77c8fa38175cb0bfb53570dc01f19d"
             },
             "type": "october-module",
             "authors": [
@@ -4589,20 +4589,20 @@
                 "october",
                 "october cms"
             ],
-            "time": "2026-11-27T22:51:41+00:00"
+            "time": "2026-12-12T23:10:40+00:00"
         },
         {
             "name": "october/rain",
-            "version": "v4.4.15",
+            "version": "v4.4.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/octobercms/library.git",
-                "reference": "51e86607d4bd2e955356114c3b50d09dbe4ab809"
+                "reference": "85d9d9bff3cc8f2f7d6e60541d33a3021ff69fb0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/octobercms/library/zipball/51e86607d4bd2e955356114c3b50d09dbe4ab809",
-                "reference": "51e86607d4bd2e955356114c3b50d09dbe4ab809",
+                "url": "https://api.github.com/repos/octobercms/library/zipball/85d9d9bff3cc8f2f7d6e60541d33a3021ff69fb0",
+                "reference": "85d9d9bff3cc8f2f7d6e60541d33a3021ff69fb0",
                 "shasum": ""
             },
             "require": {
@@ -4617,7 +4617,7 @@
                 "league/csv": "^9.27",
                 "linkorb/jsmin-php": "~1.0",
                 "php": "^8.2",
-                "scssphp/scssphp": "~1.0",
+                "scssphp/scssphp": "^2.1",
                 "symfony/html-sanitizer": "^6.1|^7.0",
                 "symfony/yaml": "^6.4|^7.0",
                 "twig/twig": "^3.26",
@@ -4668,18 +4668,18 @@
                 "rain"
             ],
             "support": {
-                "source": "https://github.com/octobercms/library/tree/v4.4.15"
+                "source": "https://github.com/octobercms/library/tree/v4.4.16"
             },
-            "time": "2026-11-30T10:48:45+00:00"
+            "time": "2026-12-20T00:59:33+00:00"
         },
         {
             "name": "october/system",
-            "version": "v4.4.15",
+            "version": "v4.4.16",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/system/october-system-v4.4.15-ee3738.zip",
-                "reference": "58ea53a7588a14ab09d4101baed8187ccdc149da",
-                "shasum": "fddfb841c1cf25088ac2197de9625a5b5ab3475d"
+                "url": "https://gateway.octobercms.com/composer/dist/october/system/october-system-v4.4.16-3bc300.zip",
+                "reference": "dcea4cadf5089564d0900c1eb5d925b71aa99169",
+                "shasum": "5a0d6125caf7ddf8f62179611d92d581df4cca00"
             },
             "type": "october-module",
             "authors": [
@@ -4699,16 +4699,16 @@
                 "october cms",
                 "system"
             ],
-            "time": "2026-11-30T10:10:37+00:00"
+            "time": "2026-12-28T00:00:42+00:00"
         },
         {
             "name": "october/tailor",
-            "version": "v4.4.15",
+            "version": "v4.4.16",
             "dist": {
                 "type": "zip",
-                "url": "https://gateway.octobercms.com/composer/dist/october/tailor/october-tailor-v4.4.15-4d1d35.zip",
-                "reference": "a3aaa554ca22ca1f854657ad4b8c2ccfc91cc773",
-                "shasum": "f09f0539cd0cc1ca837f034be648b423106e234a"
+                "url": "https://gateway.octobercms.com/composer/dist/october/tailor/october-tailor-v4.4.16-52f473.zip",
+                "reference": "5290daf4dc2183e5e3fe7995e63a793834cd2ab6",
+                "shasum": "904e9f59b6e3406c2d1699650a97fae980755aaf"
             },
             "type": "october-module",
             "authors": [
@@ -4728,7 +4728,7 @@
                 "october cms",
                 "tailor"
             ],
-            "time": "2026-11-29T20:54:13+00:00"
+            "time": "2026-12-20T01:00:21+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -5686,48 +5686,45 @@
         },
         {
             "name": "scssphp/scssphp",
-            "version": "v1.13.0",
+            "version": "v2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/scssphp/scssphp.git",
-                "reference": "63d1157457e5554edf00b0c1fabab4c1511d2520"
+                "reference": "d8450c2baf5fb07d00374999d0ea51276974d1b6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/scssphp/scssphp/zipball/63d1157457e5554edf00b0c1fabab4c1511d2520",
-                "reference": "63d1157457e5554edf00b0c1fabab4c1511d2520",
+                "url": "https://api.github.com/repos/scssphp/scssphp/zipball/d8450c2baf5fb07d00374999d0ea51276974d1b6",
+                "reference": "d8450c2baf5fb07d00374999d0ea51276974d1b6",
                 "shasum": ""
             },
             "require": {
                 "ext-ctype": "*",
                 "ext-json": "*",
-                "php": ">=5.6.0"
+                "ext-mbstring": "*",
+                "league/uri": "^7.6",
+                "league/uri-interfaces": "^7.6",
+                "php": ">=8.1",
+                "scssphp/source-span": "^1.1",
+                "symfony/filesystem": "^5.4 || ^6.0 || ^7.0 || ^8.0"
             },
             "require-dev": {
-                "bamarni/composer-bin-plugin": "^1.4",
-                "phpunit/phpunit": "^5.7 || ^6.5 || ^7.5 || ^8.3 || ^9.4",
+                "jgthms/bulma": "~0.9.4",
+                "jiripudil/phpstan-sealed-classes": "^1.3",
+                "phpstan/phpstan": "^2.1.31",
+                "phpstan/phpstan-deprecation-rules": "^2.0",
+                "phpunit/phpunit": "^9.5.6",
                 "sass/sass-spec": "*",
-                "squizlabs/php_codesniffer": "~3.5",
-                "symfony/phpunit-bridge": "^5.1",
+                "squizlabs/php_codesniffer": "^3.13",
+                "symfony/phpunit-bridge": "^7.3 || ^8.0",
+                "symfony/polyfill-php84": "^1.33",
+                "symfony/var-dumper": "^6.4 || ^7.3 || ^8.0",
                 "thoughtbot/bourbon": "^7.0",
-                "twbs/bootstrap": "~5.0",
+                "twbs/bootstrap": "^5.3",
                 "twbs/bootstrap4": "4.6.1",
                 "zurb/foundation": "~6.7.0"
             },
-            "suggest": {
-                "ext-iconv": "Can be used as fallback when ext-mbstring is not available",
-                "ext-mbstring": "For best performance, mbstring should be installed as it is faster than ext-iconv"
-            },
-            "bin": [
-                "bin/pscss"
-            ],
             "type": "library",
-            "extra": {
-                "bamarni-bin": {
-                    "bin-links": false,
-                    "forward-command": false
-                }
-            },
             "autoload": {
                 "psr-4": {
                     "ScssPhp\\ScssPhp\\": "src/"
@@ -5750,7 +5747,7 @@
                 }
             ],
             "description": "scssphp is a compiler for SCSS written in PHP.",
-            "homepage": "http://scssphp.github.io/scssphp/",
+            "homepage": "https://scssphp.github.io/scssphp/",
             "keywords": [
                 "css",
                 "less",
@@ -5760,9 +5757,68 @@
             ],
             "support": {
                 "issues": "https://github.com/scssphp/scssphp/issues",
-                "source": "https://github.com/scssphp/scssphp/tree/v1.13.0"
+                "source": "https://github.com/scssphp/scssphp/tree/v2.1.0"
             },
-            "time": "2024-08-17T21:02:11+00:00"
+            "time": "2025-11-21T17:27:59+00:00"
+        },
+        {
+            "name": "scssphp/source-span",
+            "version": "v1.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/scssphp/source-span.git",
+                "reference": "81d30215236485a153bac6f3de4bc229ff3c5d2a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/scssphp/source-span/zipball/81d30215236485a153bac6f3de4bc229ff3c5d2a",
+                "reference": "81d30215236485a153bac6f3de4bc229ff3c5d2a",
+                "shasum": ""
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "league/uri": "^7.6",
+                "league/uri-interfaces": "^7.6",
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.4",
+                "phpstan/phpstan-deprecation-rules": "^2.0.7",
+                "phpunit/phpunit": "^9.5.6",
+                "squizlabs/php_codesniffer": "~3.5",
+                "symfony/phpunit-bridge": "^6.4 || ^7.3 || ^8.0",
+                "symfony/var-dumper": "^6.4 || ^7.3 || ^8.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "SourceSpan\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Christophe Coevoet",
+                    "homepage": "https://github.com/stof"
+                }
+            ],
+            "description": "Provides a representation for source code locations and spans.",
+            "keywords": [
+                "parsing"
+            ],
+            "support": {
+                "issues": "https://github.com/scssphp/source-span/issues",
+                "source": "https://github.com/scssphp/source-span/tree/v1.1.1"
+            },
+            "time": "2026-12-18T09:23:33+00:00"
         },
         {
             "name": "seld/jsonlint",
@@ -9199,16 +9255,16 @@
         },
         {
             "name": "voku/portable-ascii",
-            "version": "2.1.1",
+            "version": "2.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/portable-ascii.git",
-                "reference": "8e1051fe39379367aecf014f41744ce7539a856f"
+                "reference": "50c513ec5ab7a47b81b6fce04a61eba791f37f55"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/8e1051fe39379367aecf014f41744ce7539a856f",
-                "reference": "8e1051fe39379367aecf014f41744ce7539a856f",
+                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/50c513ec5ab7a47b81b6fce04a61eba791f37f55",
+                "reference": "50c513ec5ab7a47b81b6fce04a61eba791f37f55",
                 "shasum": ""
             },
             "require": {
@@ -9245,7 +9301,7 @@
             ],
             "support": {
                 "issues": "https://github.com/voku/portable-ascii/issues",
-                "source": "https://github.com/voku/portable-ascii/tree/2.1.1"
+                "source": "https://github.com/voku/portable-ascii/tree/2.1.2"
             },
             "funding": [
                 {
@@ -9269,7 +9325,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-26T05:33:54+00:00"
+            "time": "2026-12-27T14:30:30+00:00"
         },
         {
             "name": "wikimedia/less.php",

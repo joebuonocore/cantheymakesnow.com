@@ -82,7 +82,7 @@ meta_description = "Get an email when your ski resort can make snow, or when a p
                                     <h3>Where to ski this weekend</h3>
                                     <p>{{ sample.weekend }}, within {{ sample.radius }} of {{ sample.place }}.</p>
                                 </div>
-                                {% partial 'weekend-table' where=('This weekend near ' ~ sample.place) rows=sample.table %}
+                                {% partial 'weekend-table' where=('This weekend near ' ~ sample.place) rows=sample.table satOver=sample.satOver %}
                             </div>
                             <p class="weekend-sample__note">Yours is for your town, in your units, with each day's new snow where the forecast has it.</p>
                         </section>
