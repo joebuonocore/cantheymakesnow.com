@@ -614,6 +614,13 @@ class SiteTest extends PluginTestCase
 
             // The sample on /alerts is the real email's text for Boston, with only the days it has numbers for.
             $this->get('/alerts')->assertStatus(200)->assertSee('id="weekend-sample"', false)->assertSee('Where to ski this weekend near Boston, MA: Near-hill')->assertSee('Jan 16 and 17, within 200 miles of Boston, MA.')->assertSee('<tr class="weekend-table__more">', false)->assertDontSee('no amount yet')->assertDontSee('n/a');
+            // On Saturday evening its Saturday is over, not still to come.
+            \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2027-01-16 18:00', 'America/New_York'));
+            $hill = Resort::where('slug', 'near-hill')->first();
+            $rest = array_values(array_filter($hill->last_verdict['days'], fn ($d) => $d['date'] > '2027-01-16'));
+            Resort::whereKey($hill->id)->update(['last_checked_at' => now(), 'last_verdict' => json_encode(['days' => $rest]), 'last_daily' => json_encode(array_values(array_filter($hill->last_daily, fn ($d) => $d['date'] > '2027-01-16')))]);
+            \Cache::forget('weekend-email-sample');
+            $this->get('/alerts')->assertSee('<span class="visually-hidden">over</span>', false)->assertDontSee('no forecast yet');
             // On a Sunday they're for the next one, whose Sunday isn't forecast yet.
             \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2027-01-17 10:00', 'America/New_York'));
             Resort::query()->update(['is_enabled' => false]);
@@ -2319,7 +2326,7 @@ class SiteTest extends PluginTestCase
         $rows = fn (string $html) => preg_match_all('#<td class="wk-name"[^>]*>\s*<a [^>]*>([^<]+)</a>\s*<span[^>]*>([^<]+)</span>\s*</td>\s*<td class="wk-rate"[^>]*>(.*?)</td>\s*<td class="wk-rate"[^>]*>(.*?)</td>#s', $html, $m, PREG_SET_ORDER)
             ? array_map(fn ($r) => [$r[1], $said($r[2]), $said($r[3]), $said($r[4])], $m) : [];
         $this->assertSame([['Test-ridge', 'Good', '–'], ['Test-peak', '–', '–']], array_map(fn ($r) => [$r[0], $r[2], $r[3]], $rows($body)));
-        $this->assertStringStartsWith("VT ·\u{A0}", $rows($body)[0][1]);
+        $this->assertStringStartsWith("VT\u{A0}·\u{A0}", $rows($body)[0][1], 'The distance never starts a line with its dot');
         // Long names and places can break, so the email never outgrows a phone; only the rating pills can't.
         $this->assertMatchesRegularExpression('#<td class="wk-name" style="[^"]*overflow-wrap: ?anywhere#', $body);
         $this->assertDoesNotMatchRegularExpression('#class="wk-state" style="[^"]*nowrap#', $body);

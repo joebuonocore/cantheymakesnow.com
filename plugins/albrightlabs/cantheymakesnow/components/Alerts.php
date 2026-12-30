@@ -114,7 +114,7 @@ class Alerts extends ComponentBase
     {
         return Cache::remember('weekend-email-sample', 3600, function () {
             $town = self::TOWNS['us'];
-            [$picks, $dates] = self::weekendNear($town['lat'], $town['lon']);
+            [$picks, $dates, $timeZone] = self::weekendNear($town['lat'], $town['lon']);
             if (!$picks) {
                 return ['email' => null];
             }
@@ -128,9 +128,11 @@ class Alerts extends ComponentBase
                 [$row['snowLine'], $row['smLine']] = [$known($row['snowLine']), $known($row['smLine'])];
             }
             unset($row);
+            // (On a Saturday, one without a rating is over, not still to come.)
+            $email['satOver'] = \Carbon\Carbon::now($timeZone)->isSaturday();
             // The same rows as the site's table shows them (partials/weekend-table.htm).
             $email['table'] = array_map(fn ($r, $p) => [
-                'name' => $r['name'], 'state' => Resort::stateLabel($r['state']) . ($r['distance'] ? " ·\u{A0}" . str_replace(' ', "\u{A0}", $r['distance']) : ''), 'url' => $p['url'], 'sat' => $r['days']['sat']['rating'], 'sun' => $r['days']['sun']['rating'],
+                'name' => $r['name'], 'state' => Resort::stateLabel($r['state']) . ($r['distance'] ? "\u{A0}·\u{A0}" . str_replace(' ', "\u{A0}", $r['distance']) : ''), 'url' => $p['url'], 'sat' => $r['days']['sat']['rating'], 'sun' => $r['days']['sun']['rating'],
                 'more' => array_values(array_filter([$r['snowLine'] ? 'New snow: ' . $r['snowLine'] : null, $r['smLine'] ? 'Cold enough to make snow: ' . $r['smLine'] : null, $r['bestLine']])),
             ], $email['rows'], $picks);
             return ['email' => $email];
