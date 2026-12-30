@@ -10,22 +10,16 @@ return [
     | Specifies the URL name used for accessing backend pages.
     | For example: admin -> http://localhost/admin
     |
-    */
-
-    'uri' => env('BACKEND_URI', 'admin'),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Admin area on or off
-    |--------------------------------------------------------------------------
-    |
-    | Off here and on the live site: nothing on this site is run from it. Off, its
-    | address is "Page not found" (Plugin::closeAdmin). To open it for a while, put
-    | ADMIN_OPEN=true in .env and turn the two-factor plugin on.
+    | The admin area is off, here and on the live site: nothing on this site is run
+    | from it. October's pages need its module loaded, so its routes get an address
+    | nobody can know, a new one each time the site starts, and /admin is "Page not
+    | found". To open it for a while: ADMIN_OPEN=true in .env (only "true" opens it),
+    | with the two-factor plugin on (no DISABLE_PLUGINS line for it), then
+    | php artisan config:clear. Take the line out again to close it.
     |
     */
 
-    'open' => env('ADMIN_OPEN', false),
+    'uri' => env('ADMIN_OPEN') === true ? env('BACKEND_URI', 'admin') : 'off-' . bin2hex(random_bytes(20)),
 
     /*
     |--------------------------------------------------------------------------
