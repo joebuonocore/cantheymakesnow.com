@@ -16,6 +16,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Admin area on or off
+    |--------------------------------------------------------------------------
+    |
+    | Off here and on the live site: nothing on this site is run from it. Off, its
+    | address is "Page not found" (Plugin::closeAdmin). To open it for a while, put
+    | ADMIN_OPEN=true in .env and turn the two-factor plugin on.
+    |
+    */
+
+    'open' => env('ADMIN_OPEN', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Backend Skin
     |--------------------------------------------------------------------------
     |

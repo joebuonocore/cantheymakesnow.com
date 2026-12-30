@@ -106,6 +106,8 @@ class Plugin extends PluginBase
      */
     public function boot()
     {
+        self::closeAdmin();
+
         // Copies of public pages, for when the server is swamped (PageCopies).
         if (!$this->app->runningInConsole() || $this->app->runningUnitTests()) {
             $this->app->make(\Illuminate\Contracts\Http\Kernel::class)->prependMiddleware(\AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class);
@@ -121,6 +123,18 @@ class Plugin extends PluginBase
             $class::extend(function ($object) use ($release) {
                 $object->bindEvent('cmsObject.getTwigCacheKey', fn ($key) => "{$key}@{$release}");
             });
+        }
+    }
+
+    /**
+     * The admin area is off unless ADMIN_OPEN=true (config/backend.php). October's pages need its module
+     * loaded, so its routes move to an address nobody can know, a new one each time the site starts:
+     * /admin is then "Page not found" like any other address that isn't there.
+     */
+    public static function closeAdmin(): void
+    {
+        if (!config('backend.open')) {
+            config(['backend.uri' => 'off-' . \Illuminate\Support\Str::random(40)]);
         }
     }
 

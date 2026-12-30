@@ -180,6 +180,18 @@ class SiteTest extends PluginTestCase
         $this->get('/resorts/test-peak')->assertStatus(503)->assertHeader('Retry-After', '600');
     }
 
+    /** The admin area is off: its addresses are missing pages like any other, and nothing gives away where its routes went. */
+    public function testTheAdminAreaIsOff()
+    {
+        $this->assertFalse(config('backend.open'));
+        foreach (['/admin', '/admin/backend/auth/signin', '/admin/backend/auth/restore', '/admin/albrightlabs/cantheymakesnow/subscribers', '/admin/service-worker.js', '/backend', '/off-'] as $path) {
+            $this->get($path)->assertStatus(404)->assertSee('Page not found')->assertDontSee('name="login"', false);
+        }
+        $this->assertContains($this->post('/admin/backend/auth/signin', ['login' => 'x', 'password' => 'x', 'postback' => 1])->getStatusCode(), [404, 405, 419]);
+        $this->assertMatchesRegularExpression('/^off-\w{40}$/', config('backend.uri'));
+        $this->get('/privacy')->assertOk()->assertDontSee(config('backend.uri'));
+    }
+
     public function testNoaaFallsBackOnceThenWaitsToRetry()
     {
         $this->assertTrue((new NoaaClient())->points(44.53, -72.78)['ok']);

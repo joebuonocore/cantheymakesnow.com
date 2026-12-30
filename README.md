@@ -95,7 +95,7 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
   - `data/`: hand-kept data (passes, snowmaking facts, lift history, histories, webcams, the snowmaking timeline, the features list).
   - `models/`: `Resort`, `ResortHour` (the hourly forecast log), `Location`, `Subscriber`, `Subscription`.
   - `views/mail/`: the email templates.
-  - Backend: the **Locations** menu, with lookup locations and the **Resorts** list (base and summit coordinates are editable), and the **Subscribers** menu for alerts.
+  - Backend: the **Locations** menu, with lookup locations and the **Resorts** list (base and summit coordinates are editable), and the **Subscribers** menu for alerts. Off everywhere since December 30, 2026 (`/admin` is "Page not found"); `ADMIN_OPEN=true` in `.env` opens it.
 - `themes/site`: the pages, partials, `assets/css/custom.css` and `assets/js/site.js`. There's no build step.
 - `DESIGN.md`: the site's design rules (layout, spacing, copy).
 - `docs/`: plans and records, not served by the site.
