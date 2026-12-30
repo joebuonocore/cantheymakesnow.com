@@ -21375,6 +21375,701 @@
    ]
   },
   {
+   "id": "snow-pass",
+   "name": "Snow Pass",
+   "operator": "Snow Partners",
+   "url": "https://mysnowpass.com/",
+   "checkedOn": "2026-12-30",
+   "intro": "New this winter from Snow Partners: the Snow Pass gives you 2 days at each of 14 ski areas, and the Snow Triple Play gives you 3 days in all across 23.",
+   "untracked": [
+    "Blue Hills in Massachusetts",
+    "the indoor Big SNOW American Dream in New Jersey"
+   ],
+   "products": [
+    {
+     "id": "snow-pass",
+     "name": "Snow Pass",
+     "url": "https://mysnowpass.com/snow-pass",
+     "price": {
+      "adult": 399.99,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": "2026-12-31",
+     "onSaleNow": true,
+     "notes": "2 days at each of 14 ski areas, then 30% off lift tickets there, plus processing fees. Blackout dates at some. Non-refundable.",
+     "lastPrice": {
+      "adult": 399.99,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-30",
+      "source": "https://mysnowpass.com/snow-pass"
+     }
+    },
+    {
+     "id": "snow-triple-play",
+     "name": "Snow Triple Play",
+     "url": "https://mysnowpass.com/snow-triple-play",
+     "price": {
+      "adult": 199.99,
+      "currency": "USD"
+     },
+     "priceRisesOn": null,
+     "onSaleUntil": "2026-12-31",
+     "onSaleNow": true,
+     "notes": "3 days in all across 23 ski areas, at most 2 at any one, plus processing fees. Blackout dates at some. Non-refundable.",
+     "totalDays": 3,
+     "lastPrice": {
+      "adult": 199.99,
+      "currency": "USD",
+      "from": false,
+      "asOf": "2026-12-30",
+      "source": "https://mysnowpass.com/snow-triple-play"
+     }
+    }
+   ],
+   "variants": [],
+   "saleNote": "On sale through December 31, 2026.",
+   "resorts": [
+    {
+     "slug": "belleayre-mountain",
+     "name": "Belleayre Mountain",
+     "state": "NY",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-25",
+         "2027-01-01"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-21"
+        ]
+       ],
+       "restrictions": "Monday to Friday, not on holidays",
+       "note": "30% off lift tickets after your 2 days.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-25",
+         "2027-01-01"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-21"
+        ]
+       ],
+       "restrictions": "Monday to Friday, not on holidays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "bromont",
+     "name": "Bromont, montagne d'expériences",
+     "state": "QC",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "Its blackout dates are still to be decided.",
+       "blackoutsUnstated": true
+      }
+     }
+    },
+    {
+     "slug": "cranmore-mountain",
+     "name": "Cranmore Mountain",
+     "state": "NH",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "gore-mountain",
+     "name": "Gore Mountain",
+     "state": "NY",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-25",
+         "2027-01-01"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-21"
+        ]
+       ],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-25",
+         "2027-01-01"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-21"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "holimont",
+     "name": "HoliMont",
+     "state": "NY",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-25",
+         "2027-01-01"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-21"
+        ]
+       ],
+       "restrictions": "Monday to Friday, not on holidays",
+       "note": "30% off lift tickets after your 2 days.",
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-25",
+         "2027-01-01"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-21"
+        ]
+       ],
+       "restrictions": "Monday to Friday, not on holidays",
+       "note": null,
+       "offDays": [
+        "sat",
+        "sun"
+       ]
+      }
+     }
+    },
+    {
+     "slug": "holiday-mountain",
+     "name": "Holiday Mountain",
+     "state": "NY",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-27"
+        ],
+        [
+         "2027-01-02",
+         "2027-01-02"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "jiminy-peak",
+     "name": "Jiminy Peak",
+     "state": "MA",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2027-01-16",
+         "2027-01-17"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-14"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "kissing-bridge",
+     "name": "Kissing Bridge",
+     "state": "NY",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "monarch-mountain",
+     "name": "Monarch Mountain",
+     "state": "CO",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      }
+     }
+    },
+    {
+     "slug": "mount-southington",
+     "name": "Mount Southington",
+     "state": "CT",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "mountain-creek",
+     "name": "Mountain Creek",
+     "state": "NJ",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "oak-mountain",
+     "name": "Oak Mountain",
+     "state": "NY",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-26"
+        ],
+        [
+         "2026-12-31",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-16"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-13"
+        ]
+       ],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2026-12-26"
+        ],
+        [
+         "2026-12-31",
+         "2026-12-31"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-16"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-13"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "plattekill-mountain",
+     "name": "Plattekill Mountain",
+     "state": "NY",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-26",
+         "2027-01-02"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-15"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "shawnee-peak",
+     "name": "Pleasant Mountain",
+     "state": "ME",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "ski-butternut",
+     "name": "Ski Butternut",
+     "state": "MA",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-15"
+        ]
+       ],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-15"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "ski-martock",
+     "name": "Ski Martock",
+     "state": "NS",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "snow-king-mountain",
+     "name": "Snow King Mountain",
+     "state": "WY",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      }
+     }
+    },
+    {
+     "slug": "sommet-edelweiss",
+     "name": "Sommet Edelweiss",
+     "state": "QC",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "sommet-gabriel",
+     "name": "Sommet Gabriel",
+     "state": "QC",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "sommet-morin-heights",
+     "name": "Sommet Morin Heights",
+     "state": "QC",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "sommet-olympia",
+     "name": "Sommet Olympia",
+     "state": "QC",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "sommet-saint-sauveur",
+     "name": "Sommet Saint-Sauveur",
+     "state": "QC",
+     "source": "https://mysnowpass.com/snow-triple-play",
+     "access": {
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    },
+    {
+     "slug": "whiteface-mountain",
+     "name": "Whiteface Mountain",
+     "state": "NY",
+     "source": "https://mysnowpass.com/snow-pass",
+     "access": {
+      "snow-pass": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-25",
+         "2027-01-01"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-21"
+        ]
+       ],
+       "restrictions": null,
+       "note": "30% off lift tickets after your 2 days."
+      },
+      "snow-triple-play": {
+       "days": 2,
+       "reservations": false,
+       "blackouts": [
+        [
+         "2026-12-25",
+         "2027-01-01"
+        ],
+        [
+         "2027-01-16",
+         "2027-01-18"
+        ],
+        [
+         "2027-02-13",
+         "2027-02-21"
+        ]
+       ],
+       "restrictions": null,
+       "note": null
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "new-england-pass",
    "name": "New England Pass",
    "operator": "Boyne Resorts",

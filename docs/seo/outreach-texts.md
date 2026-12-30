@@ -72,19 +72,19 @@ It uses NOAA's hourly forecast at each resort's base and summit, logged every ho
 
 I'm happy to pull numbers for specific mountains or weekends. It's free, with no ads.
 
-### The Storm Skiing Journal (Joe: reply to the next newsletter; subscribed free December 29)
+### The Storm Skiing Journal (Joe: reply to "The State of U.S. Ski Passes, 2026", December 30, once the Snow Pass is live)
 
-His About page says he covers multi-resort passes, lifts and the people who run mountains, and doesn't cover weather. So lead with the passes, not the forecast.
+His About page says he covers multi-resort passes, lifts and the people who run mountains, and doesn't cover weather. So lead with the passes, not the forecast. Rewritten December 30 for that newsletter.
 
 Hi Stuart,
 
-In "8 Northeast ski websites to explore" you asked readers to tell you about others, so here's one I built: cantheymakesnow.com.
+Your State of U.S. Ski Passes post sent me back to check my own list, and I was missing the Snow Pass. It's in now, so thank you.
 
-You don't cover weather, so here's the part that might suit you: a pass planner. You enter the mountains you'll ski and the days, and it works out which of 51 passes cover them, blackout dates included, and what each ski day costs, cheapest first: https://cantheymakesnow.com/passes/planner
+The list is behind a pass planner I built at cantheymakesnow.com. You enter the mountains you'll ski and how many days, and it works out which of 52 passes cover them, blackout dates included, and what each ski day costs. Two days each at Gore and Whiteface, for example, come out best on the Snow Pass, at about $100 a day: https://cantheymakesnow.com/passes/planner?plan=gore-mountain:2,whiteface-mountain:2
 
-Every resort also has a page with its lifts counted by type, a short history and the passes it's on, for 483 mountains in the US and Canada and about 1,600 in all. And because NOAA doesn't keep its past forecasts, I've logged every hour since November 10, so I can say which mountains have had the most snowmaking weather this season: https://cantheymakesnow.com/early-season
+You also asked readers in "8 Northeast ski websites to explore" to tell you about others. Mine has a page for each of 483 mountains in the US and Canada, with its lifts counted by type, a short history and the passes it's on.
 
-It's free, with no ads. If any of it is useful for the Journal, please use it, and I'm happy to pull numbers for any mountain.
+It's free, with no ads. If any of it is useful for the Journal, please use it, and I'm happy to pull numbers for any mountain or pass.
 
 ## Web form
 

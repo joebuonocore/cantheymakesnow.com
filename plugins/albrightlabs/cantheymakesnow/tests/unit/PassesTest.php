@@ -272,4 +272,16 @@ class PassesTest extends TestCase
         );
         $this->assertSame("For the 2026–27 season, Other Hill isn't on any of the season passes we compare (Epic, Ikon, Indy, Mountain Collective and regional passes).", Passes::sentence('other-hill', 'Other Hill', $now));
     }
+
+    /** The Snow Pass and the Triple Play cover different ski areas: with the two we have no page for, the 14 and 23 their site counts. */
+    public function testTheSnowPassCountsAddUp()
+    {
+        Passes::useSeasons(null);
+        $file = json_decode(file_get_contents(__DIR__ . '/../../data/passes/2026-27.json'), true);
+        $pass = array_values(array_filter($file['passes'], fn ($p) => $p['id'] === 'snow-pass'))[0];
+        $on = fn (string $product) => count(array_filter($pass['resorts'], fn ($r) => isset($r['access'][$product])));
+        $this->assertSame([14, 23], [$on('snow-pass') + count($pass['untracked']), $on('snow-triple-play') + count($pass['untracked'])]);
+        $this->assertStringContainsString('each of 14 ski areas', $pass['intro']);
+        $this->assertStringContainsString('across 23', $pass['intro']);
+    }
 }

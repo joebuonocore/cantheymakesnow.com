@@ -8,6 +8,9 @@ use Carbon\Carbon;
  * cover each resort, for how many days, and the blackout dates. A pass shows
  * wherever it covers a resort (countries()), so the country switch needs no list.
  *
+ * (A pass's 'intro' replaces its page's first sentence, where its products cover different resorts;
+ * 'untracked' names the ones we have no page for.)
+ *
  * The data is curated by hand from the pass websites, one file per
  * season in data/passes/ (e.g. 2026-27.json), refreshed each spring when
  * the next season's passes go on sale and checked again in the fall.
