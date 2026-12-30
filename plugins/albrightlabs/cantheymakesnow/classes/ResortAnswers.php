@@ -49,7 +49,7 @@ class ResortAnswers
             'idle' => "Not right now. No lifts at {$name} were running at {$facts['status']['at']}, by its own lift report. It's open for the season, so check with the resort.",
             'open' => match ($on['basis']) {
                 'feed' => "Yes. {$name} is open for the season, by its own lift report.",
-                'seen' => 'It should be open: ' . self::seenBy($name, $on['source']) . ' showed it open on ' . self::date($on['seen']) . '.',
+                'seen' => 'It should be open: ' . self::seenBy($name, $on['source'], $facts['season']['planned']['source'] ?? null) . ' showed it open on ' . self::date($on['seen']) . '.',
                 default => self::openByDates($name, $facts),
             },
             'maybe' => "It may be. {$name} usually" . substr(rtrim(LiftHours::checkText($entry, $day), '.'), strlen('Usually')) . '.',
@@ -78,13 +78,15 @@ class ResortAnswers
 
     /** Ski reports that stand in where a resort's own site says nothing or can't be read. */
     const REPORTS = ['skicentral.com' => "SkiCentral's ski report", 'onthesnow.com' => "OnTheSnow's ski report", 'skiidaho.us' => 'Ski Idaho', 'skiutah.com' => "Ski Utah's report",
-        'uptravel.com' => "the Upper Peninsula tourism office's ski report"];
+        'hauteurdeneige.com' => "Hauteur de Neige's ski report", 'uptravel.com' => "the Upper Peninsula tourism office's ski report"];
 
     /** Who showed it open: "OnTheSnow's ski report for Pats Peak", or "Pats Peak's own site". */
-    protected static function seenBy(string $name, ?string $source): string
+    protected static function seenBy(string $name, ?string $source, ?string $datesFrom = null): string
     {
-        $host = preg_replace('/^www\./', '', (string) parse_url((string) $source, PHP_URL_HOST));
-        return isset(self::REPORTS[$host]) ? self::REPORTS[$host] . " for {$name}" : "{$name}'s own site";
+        $of = fn (?string $url) => preg_replace('/^www\./', '', (string) parse_url((string) $url, PHP_URL_HOST));
+        $host = $of($source);
+        // (Another site than its dates', and none we know: a newspaper, say.)
+        return isset(self::REPORTS[$host]) ? self::REPORTS[$host] . " for {$name}" : ($datesFrom && $of($datesFrom) !== $host ? "a report on {$name}" : "{$name}'s own site");
     }
 
     protected static function openByDates(string $name, array $facts): string
@@ -247,9 +249,10 @@ class ResortAnswers
         if (!$parts) {
             return null;
         }
-        $height = !empty($size['vertical']) ? "{$name} has {$size['vertical']} of vertical" . (!empty($size['base']) && !empty($size['summit']) ? ", from {$size['base']} at the base to {$size['summit']} at the summit" : '') . '. ' : '';
+        // (Heights are the map's at the two points we forecast for: a resort's own vertical drop can be more.)
+        $height = !empty($size['vertical']) && !empty($size['base']) && !empty($size['summit']) ? "By map elevations, {$name} rises {$size['vertical']}, from {$size['base']} at the base to {$size['summit']} at the summit. " : '';
         return $height . "OpenStreetMap shows " . ResortHub::listWords(array_values($parts))
-            . ' there' . ($trails && $mapped && !empty($size['runs']) ? ", with {$size['runs']} of runs in all" : '') . '. The resort may count them differently.';
+            . ' there' . ($trails && $mapped && !empty($size['runs']) ? ", with {$size['runs']} of runs in all" : '') . '. The resort may give other figures.';
     }
 
     protected static function sentences(array $parts): string

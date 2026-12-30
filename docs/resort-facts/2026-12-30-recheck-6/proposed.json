@@ -1,0 +1,462 @@
+{
+ "made": "2026-12-30",
+ "hours": [
+  {
+   "slug": "antoine-mountain",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "source": "https://antoinemountain.ca/pages/hours-of-operation",
+   "note": "Chair lift Friday to Sunday only."
+  },
+  {
+   "slug": "ski-butternut",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:15",
+    "close": "16:00"
+   },
+   "season": null,
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "weekday": {
+      "open": "08:15",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2026-12-25",
+     "weekday": {
+      "open": "10:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:15",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:15",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "08:15",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://skibutternut.com/tickets-passes/lift-tickets",
+   "note": "From the lift ticket page. Weekends and holiday periods open at 8:15 AM."
+  },
+  {
+   "slug": "hidden-valley-highlands",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "days": [
+    "mon",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "thu": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "fri": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "sat": {
+     "open": "09:00",
+     "close": "21:00"
+    }
+   },
+   "also": [
+    [
+     "2026-12-26",
+     "2027-01-03"
+    ],
+    [
+     "2027-03-14",
+     "2027-03-21"
+    ]
+   ],
+   "except": [
+    "2027-03-22",
+    "2027-03-25",
+    "2027-03-26"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://skihiddenvalley.ca/explore/hours-of-operation/",
+   "note": "Closed Mar 22 to 26; may open Mar 27 and 28 if weather allows. The page has some wrong years in its March and December rows."
+  }
+ ],
+ "night": [],
+ "noNight": [],
+ "seasons": [
+  {
+   "slug": "antoine-mountain",
+   "opens": "2027-01-08",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://antoinemountain.ca/pages/hours-of-operation",
+   "note": "2026-27 season opening January 8 (moved from January 1)."
+  },
+  {
+   "slug": "massif-du-sud",
+   "opens": "2027-01-02",
+   "closes": "2027-04-04",
+   "tentative": [
+    "opens"
+   ],
+   "off": false,
+   "source": "https://massifdusud.net/fr/calendrier-operation",
+   "note": "Home page still says opening planned Jan 2; the calendar runs to Apr 4."
+  },
+  {
+   "slug": "ski-big-bear-at-masthope",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://www.ski-bigbear.com/",
+   "note": "Not open yet; ticket sales are suspended Dec 26 to Jan 3."
+  },
+  {
+   "slug": "ski-butternut",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://skibutternut.com/",
+   "note": "Opening day is still to be announced; no lifts running."
+  },
+  {
+   "slug": "ski-sundown",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://skisundown.com/",
+   "note": "Opening day to be decided."
+  },
+  {
+   "slug": "snow-creek",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Not yet open for 2026-27."
+  },
+  {
+   "slug": "thunder-ridge",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://thunderridgeski.com/",
+   "note": "Not yet open, no opening day given."
+  },
+  {
+   "slug": "tussey-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://tusseymountain.com/",
+   "note": "Closed, with opening day news to come."
+  },
+  {
+   "slug": "whitetail-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://www.skiwhitetail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opening day not announced yet."
+  },
+  {
+   "slug": "willard-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://www.willardmountain.com/",
+   "note": "No lifts running."
+  },
+  {
+   "slug": "skaneateles-ski-club",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://www.iskiny.com/mountains/skaneateles-ski-club/",
+   "note": "The New York ski areas association lists it as planning to open soon, no trails open."
+  },
+  {
+   "slug": "ski-sawmill",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://skisawmill.com/",
+   "note": "The site says it is not open yet and has no date."
+  },
+  {
+   "slug": "song-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://www.skicny.com/song/ski-report/",
+   "note": "No lifts open in its report, which is dated Dec 20."
+  },
+  {
+   "slug": "whaleback",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "off": false,
+   "source": "https://www.skicentral.com/whalebackskiarea-skireport.html",
+   "note": "Listed on Dec 28 as closed, opening soon. Its own site gives no status."
+  },
+  {
+   "slug": "woods-valley",
+   "opens": null,
+   "closes": "2027-04-04",
+   "waiting": "2026-12-30",
+   "off": false,
+   "source": "https://www.woodsvalleyskiarea.com/mountain-report/",
+   "note": "Still making snow on Dec 30, no opening date. Closing day from its calendar."
+  },
+  {
+   "slug": "cape-smokey",
+   "opens": "2026-12-26",
+   "closes": null,
+   "off": false,
+   "source": "https://www.capesmokey.ca/mountain/",
+   "note": "The page says the winter season opened December 26, 2026."
+  },
+  {
+   "slug": "mission-ridge-winter-park",
+   "opens": null,
+   "closes": "2027-04-04",
+   "open": "2026-12-29",
+   "openSource": "https://www.cjme.com/2026/12/29/saskatchewan-ski-hills-rebound-after-mild-december/",
+   "off": false,
+   "source": "https://missionridge.ca/hours-of-operation/",
+   "note": "Last day on its calendar. Open: a Dec 29 news interview with its manager, who said it opened Dec 21."
+  },
+  {
+   "slug": "mont-saint-mathieu",
+   "opens": "2026-12-28",
+   "closes": "2027-04-18",
+   "tentative": [
+    "closes"
+   ],
+   "off": false,
+   "source": "https://montstmathieu.com/wp-content/uploads/2026/12/Calendrier_ouverture_ski_2026-2027-1-scaled.png",
+   "note": "Calendar runs to Apr 18; April 17 and 18 only if conditions allow."
+  },
+  {
+   "slug": "pin-rouge",
+   "opens": null,
+   "closes": "2027-04-04",
+   "open": "2026-12-30",
+   "openSource": "https://www.pinrouge.com/conditions",
+   "off": false,
+   "source": "https://www.pinrouge.com/skialpin",
+   "note": "Last day on its calendar. Its conditions page showed 3 of 28 runs open (page undated)."
+  },
+  {
+   "slug": "sugarloaf-provincial-park",
+   "opens": null,
+   "closes": "2027-03-28",
+   "open": "2026-12-30",
+   "openSource": "https://parcsugarloafpark.ca/conditions/",
+   "off": false,
+   "source": "https://parcsugarloafpark.ca/hours/",
+   "note": "Conditions report dated Dec 30: 5 of 14 alpine runs open by day."
+  },
+  {
+   "slug": "powder-king",
+   "opens": null,
+   "closes": "2027-04-04",
+   "open": "2026-12-29",
+   "openSource": "https://www.powderking.com/",
+   "off": false,
+   "source": "https://www.powderking.com/mountain/hours",
+   "note": "Last open day on its calendar. Front page on Dec 29 showed lifts spinning."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "antoine-mountain",
+   "reason": "closing day and night skiing not stated"
+  },
+  {
+   "slug": "mont-ti-basse",
+   "reason": "no change: calendar is images only and no page confirms lifts ran on Dec 30, its first calendar day"
+  },
+  {
+   "slug": "ski-butternut",
+   "reason": "night skiing not stated on the pages read"
+  },
+  {
+   "slug": "tussey-mountain",
+   "reason": "no 2026-27 lift hours or night skiing nights posted (the mountain info page now returns 404)"
+  },
+  {
+   "slug": "willard-mountain",
+   "reason": "no lift hours posted: the front page lists Saturday and Sunday with no times"
+  },
+  {
+   "slug": "skaneateles-ski-club",
+   "reason": "hours and night skiing not posted"
+  },
+  {
+   "slug": "ski-sawmill",
+   "reason": "no skiing hours posted yet (its weekday 9-4 lines read as office hours); night skiing not stated"
+  },
+  {
+   "slug": "cape-smokey",
+   "reason": "closing day and night skiing not stated"
+  },
+  {
+   "slug": "hidden-valley-highlands",
+   "reason": "no firm closing day (may open Mar 27 and 28 if weather allows)"
+  },
+  {
+   "slug": "mont-orignal",
+   "reason": "closing day not stated"
+  },
+  {
+   "slug": "nitehawk",
+   "reason": "closing day not stated (usually last weekend of March or first week of April); Christmas hours for Dec 28 to Jan 3 not listed by day"
+  },
+  {
+   "slug": "pass-powderkeg",
+   "reason": "opening day not stated; snow report is last season's, so it could not be confirmed open"
+  },
+  {
+   "slug": "horseshoe-resort",
+   "reason": "closing day not stated"
+  },
+  {
+   "slug": "mount-st-louis-moonstone",
+   "reason": "closing day not stated (only that night skiing ends Mar 21)"
+  },
+  {
+   "slug": "hidden-valley-alberta",
+   "reason": "no change: the resort's Alberta Parks pages were cut off before the hours; a Dec 17 news report matches what the site has"
+  },
+  {
+   "slug": "spring-mountain",
+   "reason": "Its hours left out after review: springmountainadventures.com bars Claude in robots.txt."
+  },
+  {
+   "slug": "spring-mountain",
+   "reason": "Its night left out after review: springmountainadventures.com bars Claude in robots.txt."
+  },
+  {
+   "slug": "spring-mountain",
+   "reason": "Its seasons left out after review: springmountainadventures.com bars Claude in robots.txt."
+  }
+ ]
+}

@@ -1062,14 +1062,14 @@
    },
    "weekend": null,
    "season": null,
+   "source": "https://antoinemountain.ca/pages/hours-of-operation",
+   "note": "Chair lift Friday to Sunday only.",
+   "checked": "2026-12-30",
    "days": [
     "fri",
     "sat",
     "sun"
-   ],
-   "source": "https://antoinemountain.ca/pages/hours-of-operation",
-   "note": "Chair lift Friday to Sunday only.",
-   "checked": "2026-12-27"
+   ]
   },
   "anzere": {
    "weekday": {
@@ -2775,6 +2775,49 @@
     }
    ]
   },
+  "big-boulder": {
+   "weekday": {
+    "open": "15:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "20:00"
+   },
+   "season": null,
+   "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Regular hours from Jan 4. Holiday hours Dec 27 to Jan 3, Jan 16 to 18 and Feb 13 to 15.",
+   "checked": "2026-12-30",
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "big-moose-mountain": {
    "weekday": null,
    "weekend": null,
@@ -3180,14 +3223,32 @@
    "weekend": null,
    "season": null,
    "source": "https://www.skibluemt.com/",
-   "note": "Opening day only so far; pass holders from 9 AM. Night tickets run from 4 PM.",
-   "checked": "2026-12-28",
+   "note": "Holiday hours through Jan 3; regular lift hours after that not found.",
+   "checked": "2026-12-30",
    "periods": [
     {
      "from": "2026-12-28",
      "to": "2026-12-28",
      "weekday": {
       "open": "10:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:00",
       "close": "21:00"
      },
      "weekend": null
@@ -3905,6 +3966,25 @@
     {
      "from": "2026-12-31",
      "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
+  "bristol-mountain": {
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://www.bristolmountain.com/conditions/",
+   "note": "Opening day hours, for advanced skiers and riders only. Later hours are not posted yet.",
+   "checked": "2026-12-30",
+   "periods": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
      "weekday": {
       "open": "09:00",
       "close": "16:00"
@@ -12151,7 +12231,13 @@
     "close": "16:00"
    },
    "weekend": null,
-   "season": null,
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-28"
+   },
+   "source": "https://skihiddenvalley.ca/explore/hours-of-operation/",
+   "note": "Closed Mar 22 to 26; may open Mar 27 and 28 if weather allows. The page has some wrong years in its March and December rows.",
+   "checked": "2026-12-30",
    "days": [
     "mon",
     "thu",
@@ -12159,15 +12245,100 @@
     "sat",
     "sun"
    ],
+   "byDay": {
+    "thu": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "fri": {
+     "open": "09:00",
+     "close": "21:00"
+    },
+    "sat": {
+     "open": "09:00",
+     "close": "21:00"
+    }
+   },
    "also": [
     [
      "2026-12-26",
      "2027-01-03"
+    ],
+    [
+     "2027-03-14",
+     "2027-03-21"
     ]
    ],
-   "source": "https://skihiddenvalley.ca/explore/hours-of-operation/",
-   "note": "Daytime hours. From Jan 4: closed Tuesday and Wednesday; Thursday to Saturday run to 21:00.",
-   "checked": "2026-12-27"
+   "except": [
+    "2027-03-22",
+    "2027-03-25",
+    "2027-03-26"
+   ],
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-03",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-14",
+     "to": "2027-03-21",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-27",
+     "to": "2027-03-28",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
   },
   "hidden-valley-resort": {
    "weekday": {
@@ -13933,9 +14104,18 @@
    "checked": "2026-12-26"
   },
   "jack-frost": {
-   "weekday": null,
-   "weekend": null,
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
    "season": null,
+   "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Regular hours from Jan 4. Holiday hours Dec 26 to Jan 3, Jan 16 to 18 and Feb 13 to 15.",
+   "checked": "2026-12-30",
    "periods": [
     {
      "from": "2026-12-26",
@@ -13945,10 +14125,26 @@
       "close": "16:00"
      },
      "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
     }
-   ],
-   "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Holiday week hours only so far; regular season hours to come."
+   ]
   },
   "jackson-hole": {
    "weekday": {
@@ -17060,6 +17256,102 @@
    "source": "https://www.loetschental.ch/en/info-service/timetables-lauchernalp-bergbahnen-178",
    "note": "Lauchernalp - Stafel chairlift. The lifts above it stop at 16:00. The cable car up from Wiler runs about every 20 minutes from 07:25.",
    "checked": "2026-12-28"
+  },
+  "laurel-mountain": {
+   "weekday": {
+    "open": "12:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": {
+    "from": "2026-12-30",
+    "to": null
+   },
+   "source": "https://www.laurelmountainski.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Closed Mondays apart from holidays.",
+   "checked": "2026-12-30",
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "fri": {
+     "open": "10:00",
+     "close": "21:00"
+    },
+    "sun": {
+     "open": "09:00",
+     "close": "19:00"
+    }
+   },
+   "also": [
+    [
+     "2027-01-04",
+     "2027-01-04"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ],
+    [
+     "2027-02-15",
+     "2027-02-15"
+    ]
+   ],
+   "periods": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "weekday": {
+      "open": "12:00",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "09:00",
+      "close": "19:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "19:00"
+     },
+     "weekend": null
+    }
+   ]
   },
   "lavarone": {
    "weekday": {
@@ -25026,6 +25318,28 @@
    "source": "https://banffnorquay.com/hours-of-operation/",
    "note": "Daytime winter operations run until 2027-04-18; Rundle carpet opens 10:30."
   },
+  "mt-pisgah": {
+   "weekday": {
+    "open": "15:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "10:00",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://www.saranaclake.com/alpine-skiing/mt-pisgah-recreation-center",
+   "note": "From the Saranac Lake tourism site; the village page gives no hours. Not open yet.",
+   "checked": "2026-12-30",
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ]
+  },
   "mt-rose": {
    "weekday": {
     "open": "09:00",
@@ -25938,6 +26252,29 @@
       "close": "16:30"
      }
     }
+   ]
+  },
+  "northeast-slopes": {
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "http://northeastslopes.org/contact/",
+   "note": "From a search result: open weekends, school vacations and every Wednesday afternoon. Vacation dates and times are not given. The front page has an MLK Friday and Monday special.",
+   "checked": "2026-12-30",
+   "days": [
+    "wed",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-01-15",
+     "2027-01-15"
+    ],
+    [
+     "2027-01-18",
+     "2027-01-18"
+    ]
    ]
   },
   "northern-arc-resort": {
@@ -33602,6 +33939,67 @@
     }
    ]
   },
+  "ski-butternut": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:15",
+    "close": "16:00"
+   },
+   "season": null,
+   "source": "https://skibutternut.com/tickets-passes/lift-tickets",
+   "note": "From the lift ticket page. Weekends and holiday periods open at 8:15 AM.",
+   "checked": "2026-12-30",
+   "periods": [
+    {
+     "from": "2026-12-24",
+     "to": "2026-12-24",
+     "weekday": {
+      "open": "08:15",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-25",
+     "to": "2026-12-25",
+     "weekday": {
+      "open": "10:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:15",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-16",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:15",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "08:15",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
+  },
   "ski-chantecler": {
    "weekday": {
     "open": "09:00",
@@ -36416,35 +36814,6 @@
    "source": "https://www.sunvalley.com/the-mountain/mountain-report",
    "note": "River Run, Flying Squirrel and Dollar Mountain lifts 9 to 4; Baldy lifts to the top close at 3:45.",
    "checked": "2026-12-28"
-  },
-  "sunburst": {
-   "weekday": {
-    "open": "09:30",
-    "close": "21:30"
-   },
-   "weekend": null,
-   "season": null,
-   "source": "https://skisunburst.com/contact/",
-   "note": "Open every day; Tue to Thu evenings only. These are the standard hours; no holiday hours are posted.",
-   "checked": "2026-12-27",
-   "byDay": {
-    "tue": {
-     "open": "16:00",
-     "close": "21:30"
-    },
-    "wed": {
-     "open": "16:00",
-     "close": "21:30"
-    },
-    "thu": {
-     "open": "16:00",
-     "close": "21:30"
-    },
-    "sun": {
-     "open": "09:30",
-     "close": "20:00"
-    }
-   }
   },
   "sundance-mountain-resort": {
    "weekday": {
@@ -39484,10 +39853,13 @@
     "open": "12:00",
     "close": "18:00"
    },
-   "season": null,
-   "source": "https://www.skithevets.org/",
-   "note": "Small volunteer hill. Expects to open Jan 2.",
-   "checked": "2026-12-28",
+   "season": {
+    "from": "2027-01-09",
+    "to": null
+   },
+   "source": "https://www.skithevets.org/skiing-and-snowboarding",
+   "note": "Small volunteer hill. Expects to open Jan 9.",
+   "checked": "2026-12-30",
    "days": [
     "thu",
     "sat",
@@ -39498,14 +39870,7 @@
      "open": "10:00",
      "close": "16:00"
     }
-   },
-   "except": [
-    "2026-12-28",
-    "2026-12-29",
-    "2026-12-30",
-    "2026-12-31",
-    "2027-01-01"
-   ]
+   }
   },
   "veysonnaz": {
    "weekday": {
@@ -41215,6 +41580,87 @@
       "close": "16:00"
      },
      "weekend": null
+    }
+   ]
+  },
+  "wisp-resort": {
+   "weekday": null,
+   "weekend": null,
+   "season": null,
+   "source": "https://www.wispresort.com/hours/",
+   "note": "From the weekly schedules posted so far, through Jan 17. All hours are tentative, weather permitting.",
+   "checked": "2026-12-30",
+   "periods": [
+    {
+     "byDay": {
+      "sun": {
+       "open": "09:00",
+       "close": "17:00"
+      }
+     },
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "byDay": {
+      "wed": {
+       "open": "09:00",
+       "close": "20:30"
+      },
+      "thu": {
+       "open": "09:00",
+       "close": "20:30"
+      },
+      "fri": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sun": {
+       "open": "09:00",
+       "close": "17:00"
+      }
+     },
+     "from": "2027-01-04",
+     "to": "2027-01-10",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "21:00"
+     }
+    },
+    {
+     "byDay": {
+      "wed": {
+       "open": "09:00",
+       "close": "20:30"
+      },
+      "thu": {
+       "open": "09:00",
+       "close": "20:30"
+      },
+      "fri": {
+       "open": "09:00",
+       "close": "21:00"
+      }
+     },
+     "from": "2027-01-11",
+     "to": "2027-01-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "21:00"
+     }
     }
    ]
   },

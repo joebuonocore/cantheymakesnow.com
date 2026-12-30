@@ -192,10 +192,10 @@
   "alpine-valley": {
    "opens": null,
    "closes": null,
-   "source": "https://www.skicentral.com/alpinevalley-skireport.html",
-   "note": "Listed as opening soon on Dec 27, and its own page in a search result says not open. The resort site refuses us.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-27"
+   "source": "https://www.alpinevalleyohio.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opening day not announced yet.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "alta": {
    "opens": null,
@@ -265,8 +265,13 @@
    "opens": null,
    "closes": "2027-03-27",
    "source": "https://www.andestowerhills.com/calendar",
-   "note": "Last day on its calendar.",
-   "checked": "2026-12-27"
+   "note": "Lift status shows lifts open. Mar 27 is the tentative last day on its calendar.",
+   "checked": "2026-12-30",
+   "open": "2026-12-30",
+   "openSource": "https://www.andestowerhills.com/downhill-conditions",
+   "tentative": [
+    "closes"
+   ]
   },
   "ankogel-mallnitz": {
    "opens": "2026-12-18",
@@ -304,11 +309,11 @@
    "checked": "2026-12-28"
   },
   "antoine-mountain": {
-   "opens": "2027-01-01",
+   "opens": "2027-01-08",
    "closes": null,
    "source": "https://antoinemountain.ca/pages/hours-of-operation",
-   "note": "2026-27 season opening January 1, weather dependent.",
-   "checked": "2026-12-27"
+   "note": "2026-27 season opening January 8 (moved from January 1).",
+   "checked": "2026-12-30"
   },
   "anzere": {
    "opens": "2026-12-04",
@@ -474,8 +479,8 @@
    "closes": null,
    "source": "https://www.ascutneyoutdoors.org/",
    "note": "Closed for skiing for lack of snow; no day given.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-28"
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "asessippi-ski-area": {
    "opens": null,
@@ -671,10 +676,10 @@
   "bear-creek-mountain-resort": {
    "opens": null,
    "closes": null,
-   "source": "https://www.bcmountainresort.com/activities/ski-snowboarding/ski-conditions/",
+   "source": "https://www.bcmountainresort.com/",
    "note": "Snowmaking is under way; no opening date yet.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "bear-paw-ski-bowl": {
    "opens": null,
@@ -842,7 +847,7 @@
    "closes": null,
    "source": "https://www.jfbb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
    "note": "From a search result quoting its own snow report of Dec 27: opening day at Big Boulder.",
-   "checked": "2026-12-28"
+   "checked": "2026-12-30"
   },
   "big-moose-mountain": {
    "opens": null,
@@ -912,9 +917,9 @@
    "opens": null,
    "closes": null,
    "source": "https://skiblackmountain.org/mountain-report",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Opening day postponed. The hill hopes to open by the weekend.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-29"
   },
   "blacktail-mountain": {
    "opens": "2026-12-12",
@@ -934,9 +939,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skicentral.com/blueknob-skireport.html",
-   "note": "Listed on Dec 27 as closed, opening soon. The resort site refuses us.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-27"
+   "note": "SkiCentral listed it on Dec 28 as closed, opening soon.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-28"
   },
   "blue-mountain-ontario": {
    "opens": null,
@@ -950,8 +955,8 @@
    "opens": "2026-12-28",
    "closes": null,
    "source": "https://www.skibluemt.com/",
-   "note": "Opens Monday, Dec 28 (10 AM to 9 PM).",
-   "checked": "2026-12-27"
+   "note": "Opened Monday, Dec 28.",
+   "checked": "2026-12-30"
   },
   "bodele": {
    "opens": null,
@@ -1014,10 +1019,10 @@
   "boston-mills": {
    "opens": null,
    "closes": null,
-   "source": "https://www.skicentral.com/bostonmills-brandywine-skireport.html",
-   "note": "Listed on Dec 27 as closed, opening soon. The resort site refuses us.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-27"
+   "source": "https://www.bmbw.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opening day not announced yet.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "bottineau-winter-park": {
    "opens": "2026-12-18",
@@ -1038,8 +1043,8 @@
    "closes": null,
    "source": "https://bousquetmountain.com/hours-location/",
    "note": "Opening date to be announced.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "brambruesch": {
    "opens": "2026-12-05",
@@ -1058,10 +1063,10 @@
   "brandywine": {
    "opens": null,
    "closes": null,
-   "source": "https://www.skicentral.com/bostonmills-brandywine-skireport.html",
-   "note": "Listed on Dec 27 as closed, opening soon. The resort site refuses us.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-27"
+   "source": "https://www.bmbw.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opening day not announced yet.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "breckenridge": {
    "opens": "2026-11-11",
@@ -1099,12 +1104,11 @@
    "checked": "2026-12-28"
   },
   "bristol-mountain": {
-   "opens": null,
+   "opens": "2026-12-30",
    "closes": null,
    "source": "https://www.bristolmountain.com/conditions/",
-   "note": "Not open: all lifts closed on Dec 27, waiting for colder weather to make snow.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Opens Dec 30, for advanced skiers and riders only.",
+   "checked": "2026-12-30"
   },
   "bromley-mountain": {
    "opens": null,
@@ -1125,9 +1129,9 @@
    "opens": null,
    "closes": "2027-03-07",
    "source": "https://www.clarkcountywi.gov/brucemound",
-   "note": "Only the tubing hill may open for now; no skiing yet and no date for it.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Open for tubing only; no date yet for skiing.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "brundage-mountain": {
    "opens": "2026-11-28",
@@ -1186,8 +1190,8 @@
    "closes": null,
    "source": "https://www.buffaloskicenter.com/trail-conditions/",
    "note": "All lifts closed on Dec 26 while snow is being made; no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "checked": "2026-12-30",
+   "waiting": "2026-12-26"
   },
   "bugnenets-savagnieres": {
    "opens": "2026-12-25",
@@ -1275,9 +1279,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skicentral.com/camp10skinsnowboard-skireport.html",
-   "note": "Listed on Dec 27 as closed, opening soon. The town page gives only the usual season.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-27"
+   "note": "SkiCentral, Dec 28: closed, opening soon.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-28"
   },
   "camp-fortune": {
    "opens": "2026-12-19",
@@ -1289,10 +1293,10 @@
   "campgaw-mountain": {
    "opens": null,
    "closes": null,
-   "source": "https://www.skicampgaw.com/",
+   "source": "https://www.skicampgaw.com/hours-of-operation",
    "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "campitello-matese": {
    "opens": null,
@@ -1375,7 +1379,7 @@
    "closes": null,
    "source": "https://www.capesmokey.ca/mountain/",
    "note": "The page says the winter season opened December 26, 2026.",
-   "checked": "2026-12-27"
+   "checked": "2026-12-30"
   },
   "cardrona": {
    "opens": "2027-06-12",
@@ -1421,9 +1425,9 @@
    "opens": null,
    "closes": null,
    "source": "https://catamountski.com/the-resort/catamount-resort/hours-of-operation",
-   "note": "Not open yet; an opening date is to come.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Not yet open for 2026/27; no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "cauterets": {
    "opens": "2026-12-19",
@@ -1437,8 +1441,8 @@
    "closes": null,
    "source": "https://skicaz.com/conditions-report/",
    "note": "Waiting for snow, as of Dec 26.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "checked": "2026-12-30",
+   "waiting": "2026-12-26"
   },
   "ceillac": {
    "opens": "2026-12-18",
@@ -1620,6 +1624,14 @@
    "checked": "2026-12-30",
    "open": "2026-12-29"
   },
+  "chestnut-mountain": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.chestnutmtn.com/",
+   "note": "Says slopes are open for the season; 4 lifts open.",
+   "checked": "2026-12-30",
+   "open": "2026-12-30"
+  },
   "chikusa-kogen": {
    "opens": "2026-12-28",
    "closes": "2027-03-28",
@@ -1639,8 +1651,13 @@
    "opens": null,
    "closes": "2027-03-21",
    "source": "https://www.christiemountain.com/hours-of-operation",
-   "note": "Last day on its calendar.",
-   "checked": "2026-12-27"
+   "note": "Trail report of Dec 29 shows runs open. Mar 21 is called a tentative closing.",
+   "checked": "2026-12-30",
+   "open": "2026-12-29",
+   "openSource": "https://www.christiemountain.com/trail-map",
+   "tentative": [
+    "closes"
+   ]
   },
   "christlum": {
    "opens": "2026-12-04",
@@ -1736,11 +1753,11 @@
    "checked": "2026-12-28"
   },
   "cooper-spur-ski-area": {
-   "opens": null,
+   "opens": "2026-12-26",
    "closes": "2027-03-07",
    "source": "https://cooperspur.com/downhill-riding/",
-   "note": "Last day on its calendar.",
-   "checked": "2026-12-27"
+   "note": "Season Saturday, Dec 26 to Mar 7; says it is open for the season.",
+   "checked": "2026-12-30"
   },
   "cordon": {
    "opens": "2026-12-19",
@@ -1914,7 +1931,7 @@
    "closes": null,
    "source": "https://dartmouthskiway.com/",
    "note": "Opening day is Saturday, Jan 2.",
-   "checked": "2026-12-27"
+   "checked": "2026-12-30"
   },
   "davos-jakobshorn": {
    "opens": "2026-11-27",
@@ -2059,9 +2076,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skidryhill.com/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Not open this weekend; no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "durrnberg": {
    "opens": "2026-12-12",
@@ -2074,9 +2091,9 @@
    "opens": null,
    "closes": "2027-04-11",
    "source": "https://skieaglecrest.com/conditions/",
-   "note": "The Dec 12 opening was put off. Mountain report of Dec 27: still waiting for first chair, lifts not operating, \"Opening Day TBD\". Calendar ends Sunday, Apr 11.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-27"
+   "note": "Mountain report of Dec 29: lifts closed, \"Opening Day TBD\".",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-29"
   },
   "ebenalp-horn": {
    "opens": "2026-12-03",
@@ -2484,8 +2501,10 @@
    "opens": null,
    "closes": "2027-03-14",
    "source": "https://frostfirepark.org/trail-map-and-ski-days",
-   "note": "Tentative last day of the season.",
-   "checked": "2026-12-28",
+   "note": "Home page shows lifts open Dec 28 to Jan 3. Mar 14 is the tentative last day.",
+   "checked": "2026-12-30",
+   "open": "2026-12-30",
+   "openSource": "https://frostfirepark.org/",
    "tentative": [
     "closes"
    ]
@@ -2639,6 +2658,13 @@
    "checked": "2026-12-28",
    "waiting": "2026-12-28"
   },
+  "giants-ridge": {
+   "opens": "2026-12-04",
+   "closes": null,
+   "source": "https://www.giantsridge.com/hours-of-operation-winter/",
+   "note": "From a search result of its own hours page: early-season days start Dec 4.",
+   "checked": "2026-12-30"
+  },
   "gitschberg-jochtal": {
    "opens": "2026-12-04",
    "closes": "2027-04-04",
@@ -2774,8 +2800,8 @@
    "opens": "2026-12-28",
    "closes": null,
    "source": "https://www.greatbearpark.com/",
-   "note": "Opening day is Monday, Dec 28.",
-   "checked": "2026-12-27"
+   "note": "Opened; the home page shows 25% open.",
+   "checked": "2026-12-30"
   },
   "great-divide": {
    "opens": "2026-11-22",
@@ -2920,6 +2946,13 @@
    "source": "https://bergbahnen-gstaad.ch/live-info",
    "note": "Saanenmöser - Saanerslochgrat and Hornberg. Schönried and Zweisimmen run Dec 19 to Mar 29.",
    "checked": "2026-12-28"
+  },
+  "gunstock-mountain-resort": {
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "source": "https://www.gunstock.com/discover/hours-of-operation/operation-hours/",
+   "note": "Opening day Dec 4. The page says it closes Saturday, April 4, but Apr 4, 2027 is a Sunday.",
+   "checked": "2026-12-30"
   },
   "gurtis-bazora": {
    "opens": null,
@@ -3450,9 +3483,9 @@
   "holiday-mountain": {
    "opens": null,
    "closes": null,
-   "source": "https://snocountry.com/snow-report/new-york/holiday-mountain/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-28",
+   "source": "https://www.skicentral.com/holidaymountain-skireport.html",
+   "note": "SkiCentral, Dec 28: closed, opening soon.",
+   "checked": "2026-12-30",
    "waiting": "2026-12-28"
   },
   "holiday-valley": {
@@ -3548,8 +3581,9 @@
    "opens": null,
    "closes": "2027-03-28",
    "source": "https://www.hurricaneridge.com/",
-   "note": "Weekends through March; Mar 28 is the last open day on its calendar.",
-   "checked": "2026-12-28"
+   "note": "Its mountain update says opening is delayed and the Poma is not open.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-29"
   },
   "hyland-hills": {
    "opens": null,
@@ -3700,8 +3734,8 @@
    "opens": "2026-12-26",
    "closes": null,
    "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Opening day Saturday, December 26 at 8:30am. No closing date listed.",
-   "checked": "2026-12-26"
+   "note": "Opened Dec 26. No closing date listed.",
+   "checked": "2026-12-30"
   },
   "jam-fukui-katsuyama-mountain-resort": {
    "opens": "2026-12-19",
@@ -4477,9 +4511,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skicny.com/labrador/ski-report/",
-   "note": "Opening day \"just around the corner\", in a report dated Dec 20 that is still up.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-28"
+   "note": "Ski report shows no lifts open; no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "lachtal": {
    "opens": "2026-11-28",
@@ -4562,12 +4596,11 @@
    "waiting": "2026-12-28"
   },
   "laurel-mountain": {
-   "opens": null,
+   "opens": "2026-12-30",
    "closes": null,
-   "source": "https://triblive.com/local/westmoreland/seven-springs-hidden-valley-to-open-slopes/",
-   "note": "News of Dec 24: no opening date for Laurel Mountain yet.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-24"
+   "source": "https://www.laurelmountainski.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opening day announced for Wednesday, Dec 30 at noon.",
+   "checked": "2026-12-30"
   },
   "lavarone": {
    "opens": "2026-12-05",
@@ -5048,10 +5081,10 @@
   "liberty-mountain-resort": {
    "opens": null,
    "closes": null,
-   "source": "https://www.libertymountainresort.com/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "source": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "note": "Closed; an opening day is to be announced.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "limone-piemonte-riserva-bianca": {
    "opens": "2026-12-05",
@@ -5203,10 +5236,10 @@
   "mad-river-mountain": {
    "opens": null,
    "closes": null,
-   "source": "https://www.skicentral.com/madrivermountain.html",
-   "note": "Listed as opening soon on Dec 27, and its own page in a search result says not open. The resort site refuses us.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-27"
+   "source": "https://www.skimadriver.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "note": "No lifts open; no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "madarao-kogen": {
    "opens": "2026-12-12",
@@ -5287,12 +5320,14 @@
    "checked": "2026-12-28"
   },
   "maple-ski-ridge": {
-   "opens": null,
+   "opens": "2027-01-01",
    "closes": null,
    "source": "https://www.mapleskiridge.com/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "\"Hopeful for a January 1 opening\". Its hours page still lists Jan 1 as closed.",
+   "checked": "2026-12-30",
+   "tentative": [
+    "opens"
+   ]
   },
   "marbachegg": {
    "opens": null,
@@ -5351,8 +5386,11 @@
    "opens": "2027-01-02",
    "closes": "2027-04-04",
    "source": "https://massifdusud.net/fr/calendrier-operation",
-   "note": "Opening planned Jan 2; the calendar runs to Apr 4.",
-   "checked": "2026-12-27"
+   "note": "Home page still says opening planned Jan 2; the calendar runs to Apr 4.",
+   "checked": "2026-12-30",
+   "tentative": [
+    "opens"
+   ]
   },
   "matsudai-family": {
    "opens": "2026-12-27",
@@ -5387,7 +5425,7 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skicentral.com/mccauleymountain-skireport.html",
-   "note": "From SkiCentral, updated Dec 29: closed, reopen TBA, 0 of 5 lifts. The resort's own site shows no status.",
+   "note": "From SkiCentral, updated Dec 29: closed, reopen TBA. The resort's own site shows no status.",
    "checked": "2026-12-30",
    "waiting": "2026-12-29"
   },
@@ -5402,9 +5440,9 @@
   "meadowlark-ski-lodge": {
    "opens": "2026-12-27",
    "closes": "2027-04-04",
-   "source": "https://visitmeadowlark.com/mountain",
-   "note": "Calendar lists Meadowlark Opening Day and Closing Day.",
-   "checked": "2026-12-27"
+   "source": "https://visitmeadowlark.com/mountain/events",
+   "note": "Opening week starts Dec 27; Apr 4 is listed as closing day.",
+   "checked": "2026-12-30"
   },
   "megahira": {
    "opens": "2026-12-18",
@@ -5554,8 +5592,10 @@
    "opens": null,
    "closes": "2027-04-04",
    "source": "https://missionridge.ca/hours-of-operation/",
-   "note": "Last day on its calendar.",
-   "checked": "2026-12-27"
+   "note": "Last day on its calendar. Open: a Dec 29 news interview with its manager, who said it opened Dec 21.",
+   "checked": "2026-12-30",
+   "open": "2026-12-29",
+   "openSource": "https://www.cjme.com/2026/12/29/saskatchewan-ski-hills-rebound-after-mild-december/"
   },
   "misurina": {
    "opens": "2026-12-19",
@@ -5597,9 +5637,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.mohawkmtn.com/",
-   "note": "Not open yet; an opening day is to be announced.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "From a search result: not yet open, opening day announcement to come.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "moleson": {
    "opens": "2026-12-19",
@@ -5810,12 +5850,23 @@
    "checked": "2026-12-30",
    "open": "2026-12-30"
   },
+  "mont-ripley": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.mtu.edu/mont-ripley/",
+   "note": "The snow report of Dec 27 showed a lift and runs open.",
+   "checked": "2026-12-30",
+   "open": "2026-12-27"
+  },
   "mont-saint-mathieu": {
    "opens": "2026-12-28",
-   "closes": null,
-   "source": "https://montstmathieu.com/",
-   "note": "Home page says closed, opens Dec 28 at 9:00. The calendar had shown Dec 26.",
-   "checked": "2026-12-27"
+   "closes": "2027-04-18",
+   "source": "https://montstmathieu.com/wp-content/uploads/2026/12/Calendrier_ouverture_ski_2026-2027-1-scaled.png",
+   "note": "Calendar runs to Apr 18; April 17 and 18 only if conditions allow.",
+   "checked": "2026-12-30",
+   "tentative": [
+    "closes"
+   ]
   },
   "mont-sainte-anne": {
    "opens": "2026-12-19",
@@ -5873,9 +5924,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.montagemountainresorts.com/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Not open yet; no official opening date announced.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "montana-snowbowl": {
    "opens": "2026-12-11",
@@ -6058,17 +6109,17 @@
    "opens": null,
    "closes": null,
    "source": "https://mtpeter.com/snow-report/",
-   "note": "Still making snow; an opening date is to come.",
-   "checked": "2026-12-27",
+   "note": "Dec 27: no skiing opening date set; still making snow.",
+   "checked": "2026-12-30",
    "waiting": "2026-12-27"
   },
   "mount-pleasant-of-edinboro": {
    "opens": null,
    "closes": null,
    "source": "https://www.skimountpleasant.com/",
-   "note": "Still on preseason hours, with no slopes open; no opening day given.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-28"
+   "note": "No slopes open and still on preseason hours; no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "mount-racey": {
    "opens": "2026-12-05",
@@ -6104,9 +6155,9 @@
    "opens": null,
    "closes": null,
    "source": "https://mountsouthington.com/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "No trails or lifts open; no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "mount-st-louis-moonstone": {
    "opens": "2026-12-26",
@@ -6143,9 +6194,9 @@
    "opens": null,
    "closes": null,
    "source": "https://mountaincreek.com/skiing-riding/mountain-report/snow-overview/",
-   "note": "Still making snow; no opening day given as of Dec 25.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Report of Dec 28: every lift closed, no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-28"
   },
   "mouthe": {
    "opens": null,
@@ -6166,9 +6217,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.mtabram.com/winter/mountain-report/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Closed while storm damage is repaired; no new opening date set.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "mt-ashland": {
    "opens": "2026-12-28",
@@ -6185,11 +6236,11 @@
    "checked": "2026-12-28"
   },
   "mt-baker": {
-   "opens": null,
+   "opens": "2026-12-19",
    "closes": "2027-04-18",
    "source": "https://www.mtbaker.us/the-mountain/operations-hours/",
-   "note": "Last day on its calendar.",
-   "checked": "2026-12-27"
+   "note": "Opening day Dec 19 on its calendar. Apr 18 is kept from the last check; April did not load this time.",
+   "checked": "2026-12-30"
   },
   "mt-baldy-resort": {
    "opens": null,
@@ -6211,8 +6262,8 @@
    "opens": null,
    "closes": null,
    "source": "https://www.mtbohemia.com/current-conditions/",
-   "note": "Dec 27: \"we are not able to open yet\", more snow needed.",
-   "checked": "2026-12-28",
+   "note": "Dec 27: \"not able to open yet\", more snow needed.",
+   "checked": "2026-12-30",
    "waiting": "2026-12-27"
   },
   "mt-brighton": {
@@ -6224,14 +6275,12 @@
    "open": "2026-12-29"
   },
   "mt-holiday": {
-   "opens": "2026-12-30",
+   "opens": null,
    "closes": null,
-   "source": "https://www.mt-holiday.com/ski-snowboarding",
-   "note": "Tentative opening day is Wednesday, Dec 30.",
-   "checked": "2026-12-27",
-   "tentative": [
-    "opens"
-   ]
+   "source": "https://mt-holiday.com/",
+   "note": "Not yet open for skiing; no new date given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "mt-holly": {
    "opens": null,
@@ -6252,8 +6301,13 @@
    "opens": null,
    "closes": "2027-04-18",
    "source": "https://skibowl.com/about-winter/operating-schedule/",
-   "note": "Last operating day on the projected calendar picture.",
-   "checked": "2026-12-28"
+   "note": "Says it is officially open for the season. Last day is from the projected calendar.",
+   "checked": "2026-12-30",
+   "open": "2026-12-30",
+   "openSource": "https://skibowl.com/winter/",
+   "tentative": [
+    "closes"
+   ]
   },
   "mt-hutt": {
    "opens": "2027-06-11",
@@ -6274,9 +6328,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skithelemmon.com/are-we-skiing-yet",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Not skiing yet, no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "mt-norikura-snow-resort": {
    "opens": "2026-12-24",
@@ -6296,9 +6350,9 @@
    "opens": null,
    "closes": null,
    "source": "https://saranaclakeny.gov/mt-pisgah/",
-   "note": "Season opening still to be decided.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Opening day yet to be announced.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "mt-shasta-ski-park": {
    "opens": "2026-12-22",
@@ -6421,9 +6475,9 @@
    "opens": null,
    "closes": null,
    "source": "https://skinashoba.com/hours/",
-   "note": "Making snow; an opening day is to be announced.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Making snow; an opening date is to be announced.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "naspa-ski-garden": {
    "opens": "2026-12-29",
@@ -6615,9 +6669,9 @@
    "opens": null,
    "closes": null,
    "source": "https://northeastslopes.org/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Opening day TBD.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "northern-arc-resort": {
    "opens": "2026-12-19",
@@ -6656,11 +6710,11 @@
    "checked": "2026-12-25"
   },
   "nubs-nob": {
-   "opens": null,
+   "opens": "2026-12-19",
    "closes": "2027-04-04",
-   "source": "https://www.nubsnob.com/calendar/",
-   "note": "Calendar: Apr 4, final scheduled day of the season.",
-   "checked": "2026-12-28"
+   "source": "https://www.nubsnob.com/december-19-at-nubs-nob-4/",
+   "note": "Its post of Dec 19: opening day, the first lift at noon. Its calendar has Apr 4 as the final scheduled day.",
+   "checked": "2026-12-30"
   },
   "nukabira-gensenkyo": {
    "opens": "2026-12-30",
@@ -6968,10 +7022,10 @@
   "paoli-peaks": {
    "opens": null,
    "closes": null,
-   "source": "https://www.skicentral.com/paolipeaks-skireport.html",
-   "note": "Listed on Dec 27 as closed, opening soon. The resort site refuses us.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-27"
+   "source": "https://www.paolipeaks.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "note": "Closed; an opening day is to be announced.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "park-city-mountain": {
    "opens": "2026-11-25",
@@ -7208,8 +7262,10 @@
    "opens": null,
    "closes": "2027-04-04",
    "source": "https://www.pinrouge.com/skialpin",
-   "note": "Last day on its calendar.",
-   "checked": "2026-12-27"
+   "note": "Last day on its calendar. Its conditions page showed 3 of 28 runs open (page undated).",
+   "checked": "2026-12-30",
+   "open": "2026-12-30",
+   "openSource": "https://www.pinrouge.com/conditions"
   },
   "pine-creek": {
    "opens": "2026-12-18",
@@ -7311,9 +7367,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.michigan.gov/skitheporkies",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "From a search result: an official opening date is still to be announced.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "porte-puymorens": {
    "opens": "2026-12-18",
@@ -7333,8 +7389,10 @@
    "opens": null,
    "closes": "2027-04-04",
    "source": "https://www.powderking.com/mountain/hours",
-   "note": "Last open day on its calendar.",
-   "checked": "2026-12-28"
+   "note": "Last open day on its calendar. Front page on Dec 29 showed lifts spinning.",
+   "checked": "2026-12-30",
+   "open": "2026-12-29",
+   "openSource": "https://www.powderking.com/"
   },
   "powder-mountain": {
    "opens": null,
@@ -7469,12 +7527,14 @@
    "checked": "2026-12-28"
   },
   "quechee-ski-hill": {
-   "opens": null,
+   "opens": "2027-01-08",
    "closes": "2027-03-21",
    "source": "https://quecheeclub.com/skiquechee-hours-of-operation",
-   "note": "The Dec 26 opening was postponed; a new date is to come.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Dec 29 update: new tentative opening Friday, Jan 8, weather permitting.",
+   "checked": "2026-12-30",
+   "tentative": [
+    "opens"
+   ]
   },
   "radstadt-altenmarkt": {
    "opens": "2026-12-18",
@@ -7750,10 +7810,10 @@
   "roundtop-mountain-resort": {
    "opens": null,
    "closes": null,
-   "source": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "source": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+   "note": "Dec 28: closed, waiting for colder weather; no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-28"
   },
   "royal-mountain": {
    "opens": null,
@@ -8076,8 +8136,10 @@
    "opens": null,
    "closes": "2027-03-07",
    "source": "https://skisapphirevalley.com/hours-ski-sapphire-valley-nc.html",
-   "note": "Last day on its calendar.",
-   "checked": "2026-12-27"
+   "note": "OnTheSnow shows all 3 lifts open. Last day is from the calendar, kept from the last check.",
+   "checked": "2026-12-30",
+   "open": "2026-12-29",
+   "openSource": "https://www.onthesnow.com/north-carolina/sapphire-valley/skireport"
   },
   "sapporo-bankei": {
    "opens": "2026-12-11",
@@ -8449,7 +8511,7 @@
    "closes": "2027-03-08",
    "source": "https://shiramine-ss.com/biz_guide.html",
    "note": "Opening may change with snow.",
-   "checked": "2026-12-26"
+   "checked": "2026-12-30"
   },
   "shizukuishi": {
    "opens": "2026-12-19",
@@ -8534,9 +8596,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.iskiny.com/mountains/skaneateles-ski-club/",
-   "note": "The New York ski areas association lists it as planning to open soon, no trails open. Its own site says nothing.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-28"
+   "note": "The New York ski areas association lists it as planning to open soon, no trails open.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "skeetawk": {
    "opens": null,
@@ -8566,9 +8628,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.ski-bigbear.com/",
-   "note": "Too warm to open; ticket sales are suspended Dec 26 to Jan 3 and plans are checked daily.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Not open yet; ticket sales are suspended Dec 26 to Jan 3.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "ski-bluewood": {
    "opens": null,
@@ -8588,9 +8650,9 @@
    "opens": null,
    "closes": null,
    "source": "https://skibutternut.com/",
-   "note": "Opening day is still to be announced; all lifts closed.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Opening day is still to be announced; no lifts running.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "ski-civetta": {
    "opens": "2026-12-05",
@@ -8675,16 +8737,16 @@
    "closes": null,
    "source": "https://skisawmill.com/",
    "note": "The site says it is not open yet and has no date.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-28"
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "ski-sundown": {
    "opens": null,
    "closes": null,
    "source": "https://skisundown.com/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Opening day to be decided.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "ski-vallee-bleue": {
    "opens": null,
@@ -8727,10 +8789,10 @@
   "snow-creek": {
    "opens": null,
    "closes": null,
-   "source": "https://www.skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "source": "https://skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Not yet open for 2026-27.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "snow-cruise-onze": {
    "opens": "2026-12-18",
@@ -8756,11 +8818,14 @@
    "checked": "2026-12-28"
   },
   "snow-ridge": {
-   "opens": "2027-01-01",
+   "opens": "2027-01-02",
    "closes": null,
    "source": "https://snowridge.com/",
-   "note": "Aiming for a Jan 1 opening day.",
-   "checked": "2026-12-27"
+   "note": "Targeting a Jan 2 opening day (was Jan 1).",
+   "checked": "2026-12-30",
+   "tentative": [
+    "opens"
+   ]
   },
   "snow-trails": {
    "opens": "2026-12-27",
@@ -8823,8 +8888,8 @@
    "opens": "2026-12-30",
    "closes": null,
    "source": "https://www.sol-fa.com/",
-   "note": "Family course opens Dec 30, from the banner on its home page.",
-   "checked": "2026-12-27"
+   "note": "Its Dec 30 status shows the family course open; the other courses are closed.",
+   "checked": "2026-12-30"
   },
   "solden": {
    "opens": "2026-10-09",
@@ -8884,9 +8949,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skicny.com/song/ski-report/",
-   "note": "Opening day \"just around the corner\", in a report dated Dec 20 that is still up.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-28"
+   "note": "No lifts open in its report, which is dated Dec 20.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "sonnenkopf": {
    "opens": "2026-12-15",
@@ -9151,8 +9216,10 @@
    "opens": null,
    "closes": "2027-03-28",
    "source": "https://parcsugarloafpark.ca/hours/",
-   "note": "The page says only December for the opening.",
-   "checked": "2026-12-27"
+   "note": "Conditions report dated Dec 30: 5 of 14 alpine runs open by day.",
+   "checked": "2026-12-30",
+   "open": "2026-12-30",
+   "openSource": "https://parcsugarloafpark.ca/conditions/"
   },
   "suhara": {
    "opens": null,
@@ -9194,7 +9261,7 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skicentral.com/sunburst-skireport.html",
-   "note": "SkiCentral, 5 of 9 lifts. Its own site's robots.txt bars ClaudeBot.",
+   "note": "SkiCentral, 5 of 9 lifts. Its own site is not read (it bars Claude).",
    "checked": "2026-12-30",
    "open": "2026-12-28"
   },
@@ -9307,9 +9374,9 @@
   "takasu-snow-park": {
    "opens": "2026-12-29",
    "closes": null,
-   "source": "https://www.takasu.gr.jp/news/2026/12/26/10667/",
-   "note": "Planned open Dec 29.",
-   "checked": "2026-12-26"
+   "source": "https://www.takasu.gr.jp/",
+   "note": "Opened Dec 29; open Dec 30.",
+   "checked": "2026-12-30"
   },
   "takatsue": {
    "opens": null,
@@ -9387,8 +9454,8 @@
    "opens": "2026-12-29",
    "closes": "2027-03-28",
    "source": "https://www.tazawako-ski.com/post-5897/",
-   "note": "Confirmed Dec 28: opens Dec 29 with some courses. Closing day from https://www.tazawako-ski.com/lif/",
-   "checked": "2026-12-28"
+   "note": "Lifts running Dec 30. Closing day from https://www.tazawako-ski.com/lif/",
+   "checked": "2026-12-30"
   },
   "teichalm": {
    "opens": "2026-11-28",
@@ -9454,15 +9521,19 @@
    "opens": null,
    "closes": "2027-04-11",
    "source": "https://www.skitetonmt.com/plan.html",
-   "note": "Closing day Sunday, April 11, 2027.",
-   "checked": "2026-12-27"
+   "note": "Says it is open for the 2026-27 season. Closing day April 11.",
+   "checked": "2026-12-30",
+   "open": "2026-12-30",
+   "openSource": "https://www.skitetonmt.com/conditions.html"
   },
   "the-homestead": {
    "opens": "2026-12-27",
    "closes": "2027-03-07",
    "source": "https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski",
-   "note": "Projected opening day, and snow sports to Mar 7, weather permitting. The page does not say whether it has opened.",
-   "checked": "2026-12-28"
+   "note": "SkiCentral lists it as opened Dec 27. Snow sports to Mar 7, weather permitting.",
+   "checked": "2026-12-30",
+   "open": "2026-12-27",
+   "openSource": "https://www.skicentral.com/virginia-skireport.html"
   },
   "the-remarkables": {
    "opens": "2027-06-19",
@@ -9503,9 +9574,9 @@
    "opens": null,
    "closes": null,
    "source": "https://thunderridgeski.com/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Not yet open, no opening day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "thunderhill": {
    "opens": null,
@@ -9698,8 +9769,8 @@
    "closes": null,
    "source": "https://tusseymountain.com/",
    "note": "Closed, with opening day news to come.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "tyrol-basin": {
    "opens": null,
@@ -9755,11 +9826,12 @@
    "waiting": "2026-12-28"
   },
   "ushidake-onsen": {
-   "opens": "2026-12-30",
+   "opens": null,
    "closes": "2027-03-07",
    "source": "https://ushidake.com/ski/index.php",
-   "note": "Dec 30 is only a target; the resort says it may slip and will confirm the day.",
-   "checked": "2026-12-27"
+   "note": "Notice of Dec 29: the Dec 30 opening is put off for lack of snow. No new day given.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-29"
   },
   "utopia-saioto": {
    "opens": "2026-12-25",
@@ -9976,11 +10048,14 @@
    "checked": "2026-12-28"
   },
   "veterans-memorial-recreation-area": {
-   "opens": "2027-01-02",
+   "opens": "2027-01-09",
    "closes": null,
-   "source": "https://www.skithevets.org/",
-   "note": "Expects to open Jan 2.",
-   "checked": "2026-12-27"
+   "source": "https://www.skithevets.org/skiing-and-snowboarding",
+   "note": "Expects to open Jan 9.",
+   "checked": "2026-12-30",
+   "tentative": [
+    "opens"
+   ]
   },
   "veysonnaz": {
    "opens": "2026-11-28",
@@ -10191,9 +10266,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skicentral.com/whalebackskiarea-skireport.html",
-   "note": "Listed on Dec 27 as closed, opening soon. Its own site gives no status.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-27"
+   "note": "Listed on Dec 28 as closed, opening soon. Its own site gives no status.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-28"
   },
   "whispering-pines": {
    "opens": null,
@@ -10273,9 +10348,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.skiwhitetail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "Opening day not announced yet.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "whitewater-ski-resort": {
    "opens": "2026-12-11",
@@ -10326,9 +10401,9 @@
    "opens": null,
    "closes": null,
    "source": "https://www.willardmountain.com/",
-   "note": "No lifts or trails open; only the shops are open Dec 26 to Jan 1.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-27"
+   "note": "No lifts running.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "wilmot-mountain": {
    "opens": null,
@@ -10423,10 +10498,10 @@
   "woods-valley": {
    "opens": null,
    "closes": "2027-04-04",
-   "source": "https://woodsvalleyskiarea.com/google-calendar/",
-   "note": "Last lift day on its calendar. Season not started yet.",
-   "checked": "2026-12-28",
-   "waiting": "2026-12-28"
+   "source": "https://www.woodsvalleyskiarea.com/mountain-report/",
+   "note": "Still making snow on Dec 30, no opening date. Closing day from its calendar.",
+   "checked": "2026-12-30",
+   "waiting": "2026-12-30"
   },
   "woodward-park-city": {
    "opens": null,
@@ -10572,8 +10647,8 @@
    "opens": "2026-12-29",
    "closes": "2027-03-28",
    "source": "https://www.zaoliza.co.jp/wntr/lift/",
-   "note": "Opens Dec 29 with one lift.",
-   "checked": "2026-12-28"
+   "note": "Its front page shows lifts running Dec 30.",
+   "checked": "2026-12-30"
   },
   "zao-sarukura": {
    "opens": "2026-12-27",

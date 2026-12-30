@@ -1,0 +1,39 @@
+new      hours    laurel-mountain  {"weekday": {"open": "12:00", "close": "20:00"}, "weekend": {"open": "09:00", "close": "21:00"}, "season": {"from": "2026-12-30", "to": null}, "source": "https:
+new      hours    northeast-slopes  {"weekday": null, "weekend": null, "season": null, "source": "http://northeastslopes.org/contact/", "note": "From a search result: open weekends, school vacatio
+new      hours    mt-pisgah  {"weekday": {"open": "15:00", "close": "20:00"}, "weekend": {"open": "10:00", "close": "16:00"}, "season": null, "source": "https://www.saranaclake.com/alpine-s
+new      night    laurel-mountain  {"schedule": [{"days": ["tue", "wed", "thu"], "close": "20:00"}, {"days": ["fri", "sat"], "close": "21:00"}, {"days": ["sun"], "close": "19:00"}], "extra": [{"f
+new      night    mt-pisgah  {"schedule": [{"days": ["tue", "wed", "thu", "fri"], "close": "20:00"}], "extra": [], "season": null, "source": "https://www.saranaclake.com/alpine-skiing/mt-pi
+new      noNight  mt-abram
+new      noNight  mt-lemmon-ski-valley
+new      noNight  eaglecrest
+changed  season   laurel-mountain  {"opens": "2026-12-30", "closes": null, "source": "https://www.laurelmountainski.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Open
+changed  season   quechee-ski-hill  {"opens": "2027-01-08", "closes": "2027-03-21", "source": "https://quecheeclub.com/skiquechee-hours-of-operation", "note": "Dec 29 update: new tentative opening
+changed  season   maple-ski-ridge  {"opens": "2027-01-01", "closes": null, "source": "https://www.mapleskiridge.com/", "note": "\"Hopeful for a January 1 opening\". Its hours page still lists Jan
+changed  season   buffalo-ski-club  {"opens": null, "closes": null, "source": "https://www.buffaloskicenter.com/trail-conditions/", "note": "All lifts closed on Dec 26 while snow is being made; no
+changed  season   campgaw-mountain  {"opens": null, "closes": null, "source": "https://www.skicampgaw.com/hours-of-operation", "note": "Not open yet, no opening day given.", "checked": "2026-12-30
+changed  season   catamount-mountain  {"opens": null, "closes": null, "source": "https://catamountski.com/the-resort/catamount-resort/hours-of-operation", "note": "Not yet open for 2026/27; no openi
+changed  season   cazenovia-ski-club  {"opens": null, "closes": null, "source": "https://skicaz.com/conditions-report/", "note": "Waiting for snow, as of Dec 26.", "checked": "2026-12-30", "waiting"
+changed  season   dry-hill-ski-area  {"opens": null, "closes": null, "source": "https://www.skidryhill.com/", "note": "Not open this weekend; no opening day given.", "checked": "2026-12-30", "waiti
+changed  season   liberty-mountain-resort  {"opens": null, "closes": null, "source": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx", "note": "Closed
+changed  season   mohawk-mountain  {"opens": null, "closes": null, "source": "https://www.mohawkmtn.com/", "note": "From a search result: not yet open, opening day announcement to come.", "checke
+changed  season   montage-mountain  {"opens": null, "closes": null, "source": "https://www.montagemountainresorts.com/", "note": "Not open yet; no official opening date announced.", "checked": "20
+changed  season   mount-peter  {"opens": null, "closes": null, "source": "https://mtpeter.com/snow-report/", "note": "Dec 27: no skiing opening date set; still making snow.", "checked": "2026
+changed  season   mount-southington  {"opens": null, "closes": null, "source": "https://mountsouthington.com/", "note": "No trails or lifts open; no opening day given.", "checked": "2026-12-30", "w
+changed  season   mountain-creek  {"opens": null, "closes": null, "source": "https://mountaincreek.com/skiing-riding/mountain-report/snow-overview/", "note": "Report of Dec 28: every lift closed
+changed  season   mt-abram  {"opens": null, "closes": null, "source": "https://www.mtabram.com/winter/mountain-report/", "note": "Closed while storm damage is repaired; no new opening date
+changed  season   mt-lemmon-ski-valley  {"opens": null, "closes": null, "source": "https://www.skithelemmon.com/are-we-skiing-yet", "note": "Not skiing yet, no opening day given.", "checked": "2026-12
+changed  season   mt-pisgah  {"opens": null, "closes": null, "source": "https://saranaclakeny.gov/mt-pisgah/", "note": "Opening day yet to be announced.", "checked": "2026-12-30", "waiting"
+changed  season   nashoba-valley  {"opens": null, "closes": null, "source": "https://skinashoba.com/hours/", "note": "Making snow; an opening date is to be announced.", "checked": "2026-12-30", 
+changed  season   northeast-slopes  {"opens": null, "closes": null, "source": "https://northeastslopes.org/", "note": "Opening day TBD.", "checked": "2026-12-30", "waiting": "2026-12-30"}
+changed  season   porcupine-mountains  {"opens": null, "closes": null, "source": "https://www.michigan.gov/skitheporkies", "note": "From a search result: an official opening date is still to be annou
+changed  season   roundtop-mountain-resort  {"opens": null, "closes": null, "source": "https://www.skiroundtop.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx", "note": "Dec 28: closed, 
+changed  season   camp-10-ski-area  {"opens": null, "closes": null, "source": "https://www.skicentral.com/camp10skinsnowboard-skireport.html", "note": "SkiCentral, Dec 28: closed, opening soon.", 
+changed  season   eaglecrest  {"opens": null, "closes": "2027-04-11", "source": "https://skieaglecrest.com/conditions/", "note": "Mountain report of Dec 29: lifts closed, \"Opening Day TBD\"
+changed  season   holiday-mountain  {"opens": null, "closes": null, "source": "https://www.skicentral.com/holidaymountain-skireport.html", "note": "SkiCentral, Dec 28: closed, opening soon.", "che
+changed  season   labrador-mountain  {"opens": null, "closes": null, "source": "https://www.skicny.com/labrador/ski-report/", "note": "Ski report shows no lifts open; no opening day given.", "check
+changed  season   mad-river-mountain  {"opens": null, "closes": null, "source": "https://www.skimadriver.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx", "note": "No lifts open; n
+changed  season   mount-pleasant-of-edinboro  {"opens": null, "closes": null, "source": "https://www.skimountpleasant.com/", "note": "No slopes open and still on preseason hours; no opening day given.", "ch
+changed  season   mt-bohemia  {"opens": null, "closes": null, "source": "https://www.mtbohemia.com/current-conditions/", "note": "Dec 27: \"not able to open yet\", more snow needed.", "check
+changed  season   paoli-peaks  {"opens": null, "closes": null, "source": "https://www.paolipeaks.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx", "note": "Closed; an openin
+changed  season   mccauley-mountain  {"opens": null, "closes": null, "source": "https://www.skicentral.com/mccauleymountain-skireport.html", "note": "From SkiCentral, updated Dec 29: closed, reopen
+38 changes, 0 skipped, 13 unknown.

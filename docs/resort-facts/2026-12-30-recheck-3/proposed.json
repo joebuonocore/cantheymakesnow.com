@@ -1,0 +1,589 @@
+{
+ "made": "2026-12-30",
+ "hours": [
+  {
+   "slug": "big-boulder",
+   "weekday": {
+    "open": "15:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "20:00"
+   },
+   "periods": [
+    {
+     "from": "2026-12-27",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "08:30",
+      "close": "20:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Regular hours from Jan 4. Holiday hours Dec 27 to Jan 3, Jan 16 to 18 and Feb 13 to 15."
+  },
+  {
+   "slug": "jack-frost",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Regular hours from Jan 4. Holiday hours Dec 26 to Jan 3, Jan 16 to 18 and Feb 13 to 15."
+  },
+  {
+   "slug": "blue-mountain-resort",
+   "weekday": null,
+   "weekend": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-28",
+     "weekday": {
+      "open": "10:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-29",
+     "to": "2026-12-29",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2026-12-30",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "08:00",
+      "close": "21:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.skibluemt.com/",
+   "note": "Holiday hours through Jan 3; regular lift hours after that not found."
+  }
+ ],
+ "night": [
+  {
+   "slug": "big-boulder",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.jfbb.com/the-mountain/about-the-mountain/night-skiing-and-riding.aspx",
+   "note": "Night skiing runs all season at Big Boulder, from 3 PM (from a search result of its own night page). Closing time from its hours page."
+  },
+  {
+   "slug": "blue-mountain-resort",
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "partial": true,
+   "source": "https://www.skibluemt.com/",
+   "note": "Holiday week only so far. Night tickets run from 4 PM to close."
+  },
+  {
+   "slug": "andes-tower-hills",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-06",
+     "days": [
+      "sat"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-03-25",
+    "2027-03-26"
+   ],
+   "season": null,
+   "source": "https://www.andestowerhills.com/calendar",
+   "note": "Taken from the calendar hours already on file (Thu and Fri to 8 PM). The calendar does not use the words night skiing; OnTheSnow also lists it."
+  }
+ ],
+ "noNight": [
+  {
+   "slug": "jack-frost",
+   "source": "https://www.jfbb.com/the-mountain/about-the-mountain/night-skiing-and-riding.aspx"
+  },
+  {
+   "slug": "takasu-snow-park",
+   "source": "https://www.takasu.gr.jp/charge/"
+  }
+ ],
+ "seasons": [
+  {
+   "slug": "shiramine-alpen-kyogijo",
+   "opens": "2027-01-03",
+   "closes": "2027-03-08",
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://shiramine-ss.com/biz_guide.html",
+   "note": "Opening may change with snow."
+  },
+  {
+   "slug": "dartmouth-skiway",
+   "opens": "2027-01-02",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://dartmouthskiway.com/",
+   "note": "Opening day is Saturday, Jan 2."
+  },
+  {
+   "slug": "sol-fa-oda",
+   "opens": "2026-12-30",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.sol-fa.com/",
+   "note": "Its Dec 30 status shows the family course open; the other courses are closed."
+  },
+  {
+   "slug": "ushidake-onsen",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-29",
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://ushidake.com/ski/index.php",
+   "note": "Notice of Dec 29: the Dec 30 opening is put off for lack of snow. No new day given."
+  },
+  {
+   "slug": "big-boulder",
+   "opens": "2026-12-27",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.jfbb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+   "note": "From a search result quoting its own snow report of Dec 27: opening day at Big Boulder."
+  },
+  {
+   "slug": "jack-frost",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opened Dec 26. No closing date listed."
+  },
+  {
+   "slug": "takasu-snow-park",
+   "opens": "2026-12-29",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.takasu.gr.jp/",
+   "note": "Opened Dec 29; open Dec 30."
+  },
+  {
+   "slug": "andes-tower-hills",
+   "opens": null,
+   "closes": "2027-03-27",
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": "https://www.andestowerhills.com/downhill-conditions",
+   "tentative": [
+    "closes"
+   ],
+   "off": false,
+   "source": "https://www.andestowerhills.com/calendar",
+   "note": "Lift status shows lifts open. Mar 27 is the tentative last day on its calendar."
+  },
+  {
+   "slug": "blue-mountain-resort",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.skibluemt.com/",
+   "note": "Opened Monday, Dec 28."
+  },
+  {
+   "slug": "christie-mountain",
+   "opens": null,
+   "closes": "2027-03-21",
+   "waiting": null,
+   "open": "2026-12-29",
+   "openSource": "https://www.christiemountain.com/trail-map",
+   "tentative": [
+    "closes"
+   ],
+   "off": false,
+   "source": "https://www.christiemountain.com/hours-of-operation",
+   "note": "Trail report of Dec 29 shows runs open. Mar 21 is called a tentative closing."
+  },
+  {
+   "slug": "cooper-spur-ski-area",
+   "opens": "2026-12-26",
+   "closes": "2027-03-07",
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://cooperspur.com/downhill-riding/",
+   "note": "Season Saturday, Dec 26 to Mar 7; says it is open for the season."
+  },
+  {
+   "slug": "great-bear-ski-valley",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.greatbearpark.com/",
+   "note": "Opened; the home page shows 25% open."
+  },
+  {
+   "slug": "mt-baker",
+   "opens": "2026-12-19",
+   "closes": "2027-04-18",
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.mtbaker.us/the-mountain/operations-hours/",
+   "note": "Opening day Dec 19 on its calendar. Apr 18 is kept from the last check; April did not load this time."
+  },
+  {
+   "slug": "sapphire-valley",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": null,
+   "open": "2026-12-29",
+   "openSource": "https://www.onthesnow.com/north-carolina/sapphire-valley/skireport",
+   "tentative": [],
+   "off": false,
+   "source": "https://skisapphirevalley.com/hours-ski-sapphire-valley-nc.html",
+   "note": "OnTheSnow shows all 3 lifts open. Last day is from the calendar, kept from the last check."
+  },
+  {
+   "slug": "teton-pass-ski-area",
+   "opens": null,
+   "closes": "2027-04-11",
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": "https://www.skitetonmt.com/conditions.html",
+   "tentative": [],
+   "off": false,
+   "source": "https://www.skitetonmt.com/plan.html",
+   "note": "Says it is open for the 2026-27 season. Closing day April 11."
+  },
+  {
+   "slug": "frost-fire-park",
+   "opens": null,
+   "closes": "2027-03-14",
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": "https://frostfirepark.org/",
+   "tentative": [
+    "closes"
+   ],
+   "off": false,
+   "source": "https://frostfirepark.org/trail-map-and-ski-days",
+   "note": "Home page shows lifts open Dec 28 to Jan 3. Mar 14 is the tentative last day."
+  },
+  {
+   "slug": "hurricane-ridge",
+   "opens": null,
+   "closes": "2027-03-28",
+   "waiting": "2026-12-29",
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.hurricaneridge.com/",
+   "note": "Its mountain update says opening is delayed and the Poma is not open."
+  },
+  {
+   "slug": "mt-hood-skibowl",
+   "opens": null,
+   "closes": "2027-04-18",
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": "https://skibowl.com/winter/",
+   "tentative": [
+    "closes"
+   ],
+   "off": false,
+   "source": "https://skibowl.com/about-winter/operating-schedule/",
+   "note": "Says it is officially open for the season. Last day is from the projected calendar."
+  },
+  {
+   "slug": "nubs-nob",
+   "opens": null,
+   "closes": "2027-04-04",
+   "waiting": null,
+   "open": "2026-12-29",
+   "openSource": "https://www.nubsnob.com/",
+   "tentative": [],
+   "off": false,
+   "source": "https://www.nubsnob.com/calendar/",
+   "note": "Open per its Dec 29 post. Apr 4 is the last scheduled day."
+  },
+  {
+   "slug": "chestnut-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.chestnutmtn.com/",
+   "note": "Says slopes are open for the season; 4 lifts open."
+  },
+  {
+   "slug": "giants-ridge",
+   "opens": "2026-12-04",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.giantsridge.com/hours-of-operation-winter/",
+   "note": "From a search result of its own hours page: early-season days start Dec 4."
+  },
+  {
+   "slug": "gunstock-mountain-resort",
+   "opens": "2026-12-04",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.gunstock.com/discover/hours-of-operation/operation-hours/",
+   "note": "Opening day Dec 4. The page says it closes Saturday, April 4, but Apr 4, 2027 is a Sunday."
+  },
+  {
+   "slug": "tazawako",
+   "opens": "2026-12-29",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.tazawako-ski.com/post-5897/",
+   "note": "Lifts running Dec 30. Closing day from https://www.tazawako-ski.com/lif/"
+  },
+  {
+   "slug": "zao-liza-world",
+   "opens": "2026-12-29",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.zaoliza.co.jp/wntr/lift/",
+   "note": "Its front page shows lifts running Dec 30."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "dartmouth-skiway",
+   "reason": "closing day not stated on https://dartmouthskiway.com/"
+  },
+  {
+   "slug": "sol-fa-oda",
+   "reason": "closing day not stated on https://www.sol-fa.com/"
+  },
+  {
+   "slug": "big-boulder",
+   "reason": "closing day not stated on https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+  },
+  {
+   "slug": "jack-frost",
+   "reason": "closing day not stated on https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+  },
+  {
+   "slug": "takasu-snow-park",
+   "reason": "no exact closing day; https://www.takasu.gr.jp/charge/ gives no season dates for the resort"
+  },
+  {
+   "slug": "blue-mountain-resort",
+   "reason": "closing day and regular hours after Jan 3 not found on https://www.skibluemt.com/"
+  },
+  {
+   "slug": "great-bear-ski-valley",
+   "reason": "closing day not stated on https://www.greatbearpark.com/"
+  },
+  {
+   "slug": "hidden-valley",
+   "reason": "closing day not found; nothing new since the pause of Dec 28 to Jan 1 (search only, the site refuses fetches)"
+  },
+  {
+   "slug": "chestnut-mountain",
+   "reason": "closing day not stated on https://www.chestnutmtn.com/hours-of-operation/"
+  },
+  {
+   "slug": "giants-ridge",
+   "reason": "closing day not stated as the last day; https://www.giantsridge.com/hours-of-operation-winter/ refuses fetches"
+  },
+  {
+   "slug": "big-powderhorn-mountain",
+   "reason": "closing day not stated on https://bigpowderhorn.net/"
+  },
+  {
+   "slug": "big-rock-mountain",
+   "reason": "closing day not stated on https://bigrockmaine.com/plan-your-visit/hours-operations/"
+  },
+  {
+   "slug": "echo-mountain",
+   "reason": "closing day not stated on https://echomtn.com/hours"
+  },
+  {
+   "slug": "takanbo",
+   "reason": "https://gokayama-kankou.com/ refused the fetch (403). SURF&SNOW https://surfsnow.jp/guide/htm/r0816s.htm shows planned Dec 25 to Mar 7, 8:00 to 16:00, undated all runs open, no night skiing mentioned. Old facts left as they are."
+  },
+  {
+   "slug": "echo-mountain",
+   "reason": "Its hours left out after review: echomtn.com bars Claude in robots.txt."
+  },
+  {
+   "slug": "echo-mountain",
+   "reason": "Its night left out after review: echomtn.com bars Claude in robots.txt."
+  },
+  {
+   "slug": "laguiole",
+   "reason": "Its seasons left out after review: www.tourisme-aveyron.com bars Claude in robots.txt."
+  }
+ ]
+}

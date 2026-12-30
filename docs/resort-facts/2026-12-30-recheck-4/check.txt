@@ -1,0 +1,24 @@
+new      hours    bristol-mountain  {"weekday": null, "weekend": null, "season": null, "source": "https://www.bristolmountain.com/conditions/", "note": "Opening day hours, for advanced skiers and 
+new      hours    wisp-resort  {"weekday": null, "weekend": null, "season": null, "source": "https://www.wispresort.com/hours/", "note": "From the weekly schedules posted so far, through Jan 
+changed  hours    veterans-memorial-recreation-area  {"weekday": {"open": "17:00", "close": "20:00"}, "weekend": {"open": "12:00", "close": "18:00"}, "season": {"from": "2027-01-09", "to": null}, "source": "https:
+new      night    wisp-resort  {"schedule": [{"days": ["wed", "thu"], "close": "20:30"}, {"days": ["fri", "sat"], "close": "21:00"}], "extra": [{"from": "2026-12-28", "to": "2027-01-02", "day
+changed  night    snow-ridge  {"schedule": [{"days": ["thu", "fri"], "close": "21:00"}], "extra": [], "except": ["2026-12-31", "2027-01-01"], "season": null, "source": "https://snowridge.com
+changed  night    veterans-memorial-recreation-area  {"schedule": [{"days": ["thu"], "close": "20:00"}], "extra": [], "season": {"from": "2027-01-09", "to": null}, "source": "https://www.skithevets.org/skiing-and-
+changed  season   bear-creek-mountain-resort  {"opens": null, "closes": null, "source": "https://www.bcmountainresort.com/", "note": "Snowmaking is under way; no opening date yet.", "checked": "2026-12-30",
+changed  season   black-mountain-of-maine  {"opens": null, "closes": null, "source": "https://skiblackmountain.org/mountain-report", "note": "Opening day postponed. The hill hopes to open by the weekend.
+changed  season   bousquet-mountain  {"opens": null, "closes": null, "source": "https://bousquetmountain.com/hours-location/", "note": "Opening date to be announced.", "checked": "2026-12-30", "wai
+changed  season   bristol-mountain  {"opens": "2026-12-30", "closes": null, "source": "https://www.bristolmountain.com/conditions/", "note": "Opens Dec 30, for advanced skiers and riders only.", "
+changed  season   bruce-mound-winter-sports-area  {"opens": null, "closes": "2027-03-07", "source": "https://www.clarkcountywi.gov/brucemound", "note": "Open for tubing only; no date yet for skiing.", "checked"
+changed  season   mt-holiday  {"opens": null, "closes": null, "source": "https://mt-holiday.com/", "note": "Not yet open for skiing; no new date given.", "checked": "2026-12-30", "waiting": 
+changed  season   snow-ridge  {"opens": "2027-01-02", "closes": null, "source": "https://snowridge.com/", "note": "Targeting a Jan 2 opening day (was Jan 1).", "checked": "2026-12-30", "tent
+changed  season   veterans-memorial-recreation-area  {"opens": "2027-01-09", "closes": null, "source": "https://www.skithevets.org/skiing-and-snowboarding", "note": "Expects to open Jan 9.", "checked": "2026-12-30
+changed  season   alpine-valley  {"opens": null, "closes": null, "source": "https://www.alpinevalleyohio.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Opening day n
+changed  season   ascutney-outdoors  {"opens": null, "closes": null, "source": "https://www.ascutneyoutdoors.org/", "note": "Closed for skiing for lack of snow; no day given.", "checked": "2026-12-
+changed  season   blue-knob  {"opens": null, "closes": null, "source": "https://www.skicentral.com/blueknob-skireport.html", "note": "SkiCentral listed it on Dec 28 as closed, opening soon.
+changed  season   boston-mills  {"opens": null, "closes": null, "source": "https://www.bmbw.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Opening day not announced
+changed  season   brandywine  {"opens": null, "closes": null, "source": "https://www.bmbw.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Opening day not announced
+changed  season   bear-paw-ski-bowl  {"opens": null, "closes": null, "source": "https://www.bearpawskibowl.org/", "note": "Opens Saturdays and Sundays after the new year, snow permitting. No day gi
+new      season   mont-ripley  {"opens": null, "closes": null, "source": "https://www.mtu.edu/mont-ripley/", "note": "The snow report of Dec 27 showed a lift and runs open.", "checked": "2026
+changed  season   meadowlark-ski-lodge  {"opens": "2026-12-27", "closes": "2027-04-04", "source": "https://visitmeadowlark.com/mountain/events", "note": "Opening week starts Dec 27; Apr 4 is listed as
+changed  season   the-homestead  {"opens": "2026-12-27", "closes": "2027-03-07", "source": "https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski", "note": "SkiCentral lists it 
+23 changes, 0 skipped, 30 unknown.

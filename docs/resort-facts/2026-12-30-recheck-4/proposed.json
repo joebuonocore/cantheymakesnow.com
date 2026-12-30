@@ -1,0 +1,480 @@
+{
+ "made": "2026-12-30",
+ "hours": [
+  {
+   "slug": "bristol-mountain",
+   "weekday": null,
+   "weekend": null,
+   "periods": [
+    {
+     "from": "2026-12-30",
+     "to": "2026-12-30",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.bristolmountain.com/conditions/",
+   "note": "Opening day hours, for advanced skiers and riders only. Later hours are not posted yet."
+  },
+  {
+   "slug": "wisp-resort",
+   "weekday": null,
+   "weekend": null,
+   "periods": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "sun": {
+       "open": "09:00",
+       "close": "17:00"
+      }
+     }
+    },
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-10",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "byDay": {
+      "wed": {
+       "open": "09:00",
+       "close": "20:30"
+      },
+      "thu": {
+       "open": "09:00",
+       "close": "20:30"
+      },
+      "fri": {
+       "open": "09:00",
+       "close": "21:00"
+      },
+      "sun": {
+       "open": "09:00",
+       "close": "17:00"
+      }
+     }
+    },
+    {
+     "from": "2027-01-11",
+     "to": "2027-01-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": {
+      "open": "09:00",
+      "close": "21:00"
+     },
+     "byDay": {
+      "wed": {
+       "open": "09:00",
+       "close": "20:30"
+      },
+      "thu": {
+       "open": "09:00",
+       "close": "20:30"
+      },
+      "fri": {
+       "open": "09:00",
+       "close": "21:00"
+      }
+     }
+    }
+   ],
+   "source": "https://www.wispresort.com/hours/",
+   "note": "From the weekly schedules posted so far, through Jan 17. All hours are tentative, weather permitting."
+  },
+  {
+   "slug": "veterans-memorial-recreation-area",
+   "weekday": {
+    "open": "17:00",
+    "close": "20:00"
+   },
+   "weekend": {
+    "open": "12:00",
+    "close": "18:00"
+   },
+   "season": {
+    "from": "2027-01-09",
+    "to": null
+   },
+   "days": [
+    "thu",
+    "sat",
+    "sun"
+   ],
+   "byDay": {
+    "sun": {
+     "open": "10:00",
+     "close": "16:00"
+    }
+   },
+   "source": "https://www.skithevets.org/skiing-and-snowboarding",
+   "note": "Small volunteer hill. Expects to open Jan 9."
+  }
+ ],
+ "night": [
+  {
+   "slug": "wisp-resort",
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu"
+     ],
+     "close": "20:30"
+    },
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.wispresort.com/lift-tickets/",
+   "note": "Night skiing Wednesday to Saturday from January. Longer hours in the holiday week, from the posted weekly schedule."
+  },
+  {
+   "slug": "snow-ridge",
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2026-12-31",
+    "2027-01-01"
+   ],
+   "season": null,
+   "source": "https://snowridge.com/",
+   "note": "Thursdays and Fridays in peak season, 4 to 9 PM. Opening day is planned for Jan 2."
+  },
+  {
+   "slug": "veterans-memorial-recreation-area",
+   "schedule": [
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": {
+    "from": "2027-01-09",
+    "to": null
+   },
+   "source": "https://www.skithevets.org/skiing-and-snowboarding",
+   "note": "Thursday evenings 5 to 8 PM; expected opening Jan 9."
+  }
+ ],
+ "noNight": [],
+ "seasons": [
+  {
+   "slug": "bear-creek-mountain-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.bcmountainresort.com/",
+   "note": "Snowmaking is under way; no opening date yet."
+  },
+  {
+   "slug": "black-mountain-of-maine",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-29",
+   "source": "https://skiblackmountain.org/mountain-report",
+   "note": "Opening day postponed. The hill hopes to open by the weekend."
+  },
+  {
+   "slug": "bousquet-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://bousquetmountain.com/hours-location/",
+   "note": "Opening date to be announced."
+  },
+  {
+   "slug": "bristol-mountain",
+   "opens": "2026-12-30",
+   "closes": null,
+   "source": "https://www.bristolmountain.com/conditions/",
+   "note": "Opens Dec 30, for advanced skiers and riders only."
+  },
+  {
+   "slug": "bruce-mound-winter-sports-area",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-30",
+   "source": "https://www.clarkcountywi.gov/brucemound",
+   "note": "Open for tubing only; no date yet for skiing."
+  },
+  {
+   "slug": "mt-holiday",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://mt-holiday.com/",
+   "note": "Not yet open for skiing; no new date given."
+  },
+  {
+   "slug": "snow-ridge",
+   "opens": "2027-01-02",
+   "closes": null,
+   "tentative": [
+    "opens"
+   ],
+   "source": "https://snowridge.com/",
+   "note": "Targeting a Jan 2 opening day (was Jan 1)."
+  },
+  {
+   "slug": "veterans-memorial-recreation-area",
+   "opens": "2027-01-09",
+   "closes": null,
+   "tentative": [
+    "opens"
+   ],
+   "source": "https://www.skithevets.org/skiing-and-snowboarding",
+   "note": "Expects to open Jan 9."
+  },
+  {
+   "slug": "alpine-valley",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.alpinevalleyohio.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opening day not announced yet."
+  },
+  {
+   "slug": "ascutney-outdoors",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.ascutneyoutdoors.org/",
+   "note": "Closed for skiing for lack of snow; no day given."
+  },
+  {
+   "slug": "blue-knob",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skicentral.com/blueknob-skireport.html",
+   "note": "SkiCentral listed it on Dec 28 as closed, opening soon."
+  },
+  {
+   "slug": "boston-mills",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.bmbw.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opening day not announced yet."
+  },
+  {
+   "slug": "brandywine",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.bmbw.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+   "note": "Opening day not announced yet."
+  },
+  {
+   "slug": "bear-paw-ski-bowl",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.bearpawskibowl.org/",
+   "note": "Opens Saturdays and Sundays after the new year, snow permitting. No day given."
+  },
+  {
+   "slug": "mont-ripley",
+   "opens": null,
+   "closes": null,
+   "open": "2026-12-27",
+   "source": "https://www.mtu.edu/mont-ripley/",
+   "note": "The snow report of Dec 27 showed a lift and runs open."
+  },
+  {
+   "slug": "meadowlark-ski-lodge",
+   "opens": "2026-12-27",
+   "closes": "2027-04-04",
+   "source": "https://visitmeadowlark.com/mountain/events",
+   "note": "Opening week starts Dec 27; Apr 4 is listed as closing day."
+  },
+  {
+   "slug": "the-homestead",
+   "opens": "2026-12-27",
+   "closes": "2027-03-07",
+   "open": "2026-12-27",
+   "openSource": "https://www.skicentral.com/virginia-skireport.html",
+   "source": "https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski",
+   "note": "SkiCentral lists it as opened Dec 27. Snow sports to Mar 7, weather permitting."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "badger-mountain",
+   "reason": "Own site not readable (certificate error), and no 2026-27 opening or closing day found elsewhere; night skiing not checked. http://www.nwwintersportsman.com/BadgerMt/index2.htm"
+  },
+  {
+   "slug": "bear-creek-mountain-resort",
+   "reason": "No lift hours, closing day or night skiing schedule published. https://www.bcmountainresort.com/"
+  },
+  {
+   "slug": "black-mountain-of-maine",
+   "reason": "No opening or closing day given. https://skiblackmountain.org/mountain-report"
+  },
+  {
+   "slug": "bousquet-mountain",
+   "reason": "No daytime lift hours, opening day or closing day published. https://bousquetmountain.com/hours-location/"
+  },
+  {
+   "slug": "bristol-mountain",
+   "reason": "No closing day, regular hours or night skiing times published for this season. https://www.bristolmountain.com/operating-hours/"
+  },
+  {
+   "slug": "bruce-mound-winter-sports-area",
+   "reason": "No ski opening day; night skiing not stated. https://www.clarkcountywi.gov/brucemound"
+  },
+  {
+   "slug": "mt-holiday",
+   "reason": "No opening day, closing day, lift hours or night skiing published. https://www.mt-holiday.com/ski-snowboarding"
+  },
+  {
+   "slug": "snow-ridge",
+   "reason": "No daytime lift hours or closing day published. https://snowridge.com/trail-conditions/"
+  },
+  {
+   "slug": "veterans-memorial-recreation-area",
+   "reason": "No closing day published. https://www.skithevets.org/skiing-and-snowboarding"
+  },
+  {
+   "slug": "alpine-valley",
+   "reason": "No opening day, closing day or night schedule published. https://www.alpinevalleyohio.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+  },
+  {
+   "slug": "ascutney-outdoors",
+   "reason": "No opening or closing day; night skiing not stated. https://www.ascutneyoutdoors.org/"
+  },
+  {
+   "slug": "blue-knob",
+   "reason": "No opening or closing day published. https://blueknob.com/hours/"
+  },
+  {
+   "slug": "boston-mills",
+   "reason": "No opening day, closing day, lift hours or night hours published. https://www.bmbw.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+  },
+  {
+   "slug": "brandywine",
+   "reason": "No opening day, closing day, lift hours or night hours published. https://www.bmbw.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+  },
+  {
+   "slug": "bear-paw-ski-bowl",
+   "reason": "No opening or closing day given. https://www.bearpawskibowl.org/"
+  },
+  {
+   "slug": "wisp-resort",
+   "reason": "No closing day published; hours after Jan 17 not posted yet. https://www.wispresort.com/hours/"
+  },
+  {
+   "slug": "treetops",
+   "reason": "No dated lift hours, closing day or night skiing published. The conditions page shows only an undated \"Today's Hours 9am-8pm\". https://www.treetops.com/live/"
+  },
+  {
+   "slug": "lost-valley",
+   "reason": "No last day of the season stated; only that the regular season schedule runs to Mar 28. https://www.lostvalleyski.com/winter-operating-schedule/"
+  },
+  {
+   "slug": "loup-loup-ski-bowl",
+   "reason": "No closing day published; no night skiing mentioned. https://skitheloup.org/"
+  },
+  {
+   "slug": "snow-trails",
+   "reason": "No closing day published. https://www.snowtrails.com/snow-report"
+  },
+  {
+   "slug": "thrill-hills",
+   "reason": "No closing day published; no night skiing mentioned. https://skithrillhills.com/"
+  },
+  {
+   "slug": "pine-mountain",
+   "reason": "No closing day published. https://www.pinemountainresort.com/skiing/"
+  },
+  {
+   "slug": "schuss-mountain-at-shanty-creek",
+   "reason": "Closing day listed as TBD. https://www.shantycreek.com/ski/hours-of-operation/"
+  },
+  {
+   "slug": "mont-ripley",
+   "reason": "No last day of the season stated; the spring schedule runs to Apr 4. https://www.mtu.edu/mont-ripley/contact/hours/"
+  },
+  {
+   "slug": "pebble-creek-ski-area",
+   "reason": "No closing day published. https://pebblecreekskiarea.com/"
+  },
+  {
+   "slug": "seven-springs",
+   "reason": "No closing day published. https://www.7springs.com/explore-the-resort/about-the-resort/hours-of-operation.aspx"
+  },
+  {
+   "slug": "tenney-mountain",
+   "reason": "No closing day. Night skiing unclear: the site lists a lit rope tow and terrain park with two conflicting schedules, one marked temporarily closed. https://skitenney.com/about/mountain-information/"
+  },
+  {
+   "slug": "meadowlark-ski-lodge",
+   "reason": "Night skiing is not mentioned either way. Operating days unchanged. https://visitmeadowlark.com/mountain/events"
+  },
+  {
+   "slug": "mt-ashland",
+   "reason": "Asked recheck: the operating calendar's colors could not be read, so hours, twilight nights and dates are left as they are. The mountain report shows it closed on Dec 29 for wind. https://www.mtashland.com/operating-schedule/"
+  },
+  {
+   "slug": "the-homestead",
+   "reason": "Own site refused the fetch (403), so hours are unchanged; no 2026-27 night skiing schedule found. https://www.omnihotels.com/hotels/homestead-virginia/things-to-do/ski"
+  }
+ ]
+}

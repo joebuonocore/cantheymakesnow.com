@@ -1,0 +1,29 @@
+note     hours    hidden-valley-highlands: a period without days means open daily in it
+changed  hours    antoine-mountain  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://antoinemountain.ca/pages/hours-of-operation", "note": "Chai
+new      hours    ski-butternut  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:15", "close": "16:00"}, "season": null, "source": "https://skibutternut.com/tickets-pas
+new      hours    spring-mountain  {"weekday": {"open": "10:00", "close": "21:00"}, "weekend": {"open": "09:00", "close": "21:00"}, "season": null, "source": "https://springmountainadventures.com
+changed  hours    hidden-valley-highlands  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://skihiddenvalley.ca/explore/hours-of-operation/", "note": "C
+new      night    spring-mountain  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat"], "close": "21:00"}, {"days": ["sun"], "close": "20:00"}], "extra": [], "season": null, "source
+changed  season   antoine-mountain  {"opens": "2027-01-08", "closes": null, "source": "https://antoinemountain.ca/pages/hours-of-operation", "note": "2026-27 season opening January 8 (moved from J
+changed  season   massif-du-sud  {"opens": "2027-01-02", "closes": "2027-04-04", "source": "https://massifdusud.net/fr/calendrier-operation", "note": "Home page still says opening planned Jan 2
+changed  season   ski-big-bear-at-masthope  {"opens": null, "closes": null, "source": "https://www.ski-bigbear.com/", "note": "Not open yet; ticket sales are suspended Dec 26 to Jan 3.", "checked": "2026-
+changed  season   ski-butternut  {"opens": null, "closes": null, "source": "https://skibutternut.com/", "note": "Opening day is still to be announced; no lifts running.", "checked": "2026-12-30
+changed  season   ski-sundown  {"opens": null, "closes": null, "source": "https://skisundown.com/", "note": "Opening day to be decided.", "checked": "2026-12-30", "waiting": "2026-12-30"}
+changed  season   snow-creek  {"opens": null, "closes": null, "source": "https://skisnowcreek.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Not yet open for 2026
+changed  season   thunder-ridge  {"opens": null, "closes": null, "source": "https://thunderridgeski.com/", "note": "Not yet open, no opening day given.", "checked": "2026-12-30", "waiting": "20
+changed  season   tussey-mountain  {"opens": null, "closes": null, "source": "https://tusseymountain.com/", "note": "Closed, with opening day news to come.", "checked": "2026-12-30", "waiting": "
+changed  season   whitetail-resort  {"opens": null, "closes": null, "source": "https://www.skiwhitetail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Opening day not a
+changed  season   willard-mountain  {"opens": null, "closes": null, "source": "https://www.willardmountain.com/", "note": "No lifts running.", "checked": "2026-12-30", "waiting": "2026-12-30"}
+changed  season   skaneateles-ski-club  {"opens": null, "closes": null, "source": "https://www.iskiny.com/mountains/skaneateles-ski-club/", "note": "The New York ski areas association lists it as plan
+changed  season   ski-sawmill  {"opens": null, "closes": null, "source": "https://skisawmill.com/", "note": "The site says it is not open yet and has no date.", "checked": "2026-12-30", "wait
+changed  season   song-mountain  {"opens": null, "closes": null, "source": "https://www.skicny.com/song/ski-report/", "note": "No lifts open in its report, which is dated Dec 20.", "checked": "
+changed  season   spring-mountain  {"opens": null, "closes": null, "source": "https://springmountainadventures.com/rates-hours/hours/", "note": "Not yet open for skiing.", "checked": "2026-12-30"
+changed  season   whaleback  {"opens": null, "closes": null, "source": "https://www.skicentral.com/whalebackskiarea-skireport.html", "note": "Listed on Dec 28 as closed, opening soon. Its o
+changed  season   woods-valley  {"opens": null, "closes": "2027-04-04", "source": "https://www.woodsvalleyskiarea.com/mountain-report/", "note": "Still making snow on Dec 30, no opening date. 
+changed  season   cape-smokey  {"opens": "2026-12-26", "closes": null, "source": "https://www.capesmokey.ca/mountain/", "note": "The page says the winter season opened December 26, 2026.", "c
+changed  season   mission-ridge-winter-park  {"opens": null, "closes": "2027-04-04", "source": "https://missionridge.ca/hours-of-operation/", "note": "Last day on its calendar. Open: a Dec 29 news intervie
+changed  season   mont-saint-mathieu  {"opens": "2026-12-28", "closes": "2027-04-18", "source": "https://montstmathieu.com/wp-content/uploads/2026/12/Calendrier_ouverture_ski_2026-2027-1-scaled.png"
+changed  season   pin-rouge  {"opens": null, "closes": "2027-04-04", "source": "https://www.pinrouge.com/skialpin", "note": "Last day on its calendar. Its conditions page showed 3 of 28 run
+changed  season   sugarloaf-provincial-park  {"opens": null, "closes": "2027-03-28", "source": "https://parcsugarloafpark.ca/hours/", "note": "Conditions report dated Dec 30: 5 of 14 alpine runs open by da
+changed  season   powder-king  {"opens": null, "closes": "2027-04-04", "source": "https://www.powderking.com/mountain/hours", "note": "Last open day on its calendar. Front page on Dec 29 show
+27 changes, 0 skipped, 15 unknown.

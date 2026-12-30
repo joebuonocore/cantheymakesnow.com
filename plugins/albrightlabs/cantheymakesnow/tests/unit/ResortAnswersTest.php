@@ -100,6 +100,8 @@ class ResortAnswersTest extends PluginTestCase
         $this->assertSame(["No. Test Hill isn't running this winter, by a notice on its own site. (As of Jan 6, 2027.)", null], $both('2027-01-06', ['closes' => '2026-11-30', 'off' => '2026-12-27']));
         // Seen open on another page than its closing day's.
         $this->assertStringStartsWith("It should be open: SkiCentral's ski report for Test Hill showed it open on Dec 29, 2026.", $both('2027-01-06', ['open' => '2026-12-29', 'closes' => '2027-04-04', 'openSource' => 'https://www.skicentral.com/x'])[0]);
+        $this->assertStringStartsWith("It should be open: a report on Test Hill showed it open on Dec 29, 2026.", $both('2027-01-06', ['open' => '2026-12-29', 'openSource' => 'https://news.example.com/x'])[0]);
+        $this->assertStringStartsWith("It should be open: Test Hill's own site showed it open on Dec 29, 2026.", $both('2027-01-06', ['open' => '2026-12-29', 'openSource' => 'https://www.example.com/another-page'])[0]);
     }
 
     /** An opening day alone runs out: April asks, summer is shut. And "seen open" lasts through March. */
@@ -179,8 +181,8 @@ class ResortAnswersTest extends PluginTestCase
     public function testHowBigItIs()
     {
         $size = ['vertical' => '678 ft (207 m)', 'base' => '473 ft (144 m)', 'summit' => '1,151 ft (351 m)', 'lifts' => 10, 'trails' => 27, 'miles' => 6.1, 'runs' => '6.1 mi (9.8 km)'];
-        $this->assertSame('Test Hill has 678 ft (207 m) of vertical, from 473 ft (144 m) at the base to 1,151 ft (351 m) at the summit. OpenStreetMap shows 10 lifts and 27 runs there, with 6.1 mi (9.8 km) of runs in all. The resort may count them differently.', ResortAnswers::size('Test Hill', $size));
-        $this->assertSame('OpenStreetMap shows 1 lift there. The resort may count them differently.', ResortAnswers::size('Test Hill', ['lifts' => 1]));
+        $this->assertSame('By map elevations, Test Hill rises 678 ft (207 m), from 473 ft (144 m) at the base to 1,151 ft (351 m) at the summit. OpenStreetMap shows 10 lifts and 27 runs there, with 6.1 mi (9.8 km) of runs in all. The resort may give other figures.', ResortAnswers::size('Test Hill', $size));
+        $this->assertSame('OpenStreetMap shows 1 lift there. The resort may give other figures.', ResortAnswers::size('Test Hill', ['lifts' => 1]));
         $this->assertNull(ResortAnswers::size('Test Hill', ['vertical' => '678 ft (207 m)', 'base' => '473 ft (144 m)', 'summit' => '1,151 ft (351 m)']), 'Height alone is on the page already');
     }
 

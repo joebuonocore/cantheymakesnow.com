@@ -1,0 +1,1765 @@
+{
+    "made": "2026-12-30",
+    "resorts": [
+        {
+            "slug": "buffalo-ski-club",
+            "name": "Buffalo Ski Club",
+            "where": "New York",
+            "country": "US",
+            "website": "https://www.buffaloskicenter.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.buffaloskicenter.com/trail-conditions/",
+                    "note": "All lifts closed on Dec 26 while snow is being made; no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "campgaw-mountain",
+            "name": "Campgaw Mountain",
+            "where": "New Jersey",
+            "country": "US",
+            "website": "https://www.skicampgaw.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "14:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "08:30",
+                        "close": "22:00"
+                    },
+                    "season": null,
+                    "source": "https://www.skicampgaw.com/hours-of-operation",
+                    "note": "Not open yet.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "fri": {
+                            "open": "13:00",
+                            "close": "22:00"
+                        },
+                        "sun": {
+                            "open": "08:30",
+                            "close": "20:00"
+                        }
+                    }
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.skicampgaw.com/hours-of-operation",
+                    "note": "From a search result; evening skiing every day, 80% lit; aims to open mid-December"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skicampgaw.com/",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "catamount-mountain",
+            "name": "Catamount Mountain",
+            "where": "New York",
+            "country": "US",
+            "website": "https://www.catamountski.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": null,
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://catamountski.com/winter/tickets-passes/lift-tickets",
+                    "note": "Night skiing when conditions allow; often starts late Dec/Jan"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://catamountski.com/the-resort/catamount-resort/hours-of-operation",
+                    "note": "Not open yet; an opening date is to come.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "cazenovia-ski-club",
+            "name": "Cazenovia Ski Club",
+            "where": "New York",
+            "country": "US",
+            "website": "https://skicaz.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "https://skicaz.com/",
+                    "note": "Private club: guests must come with a member. Open Saturdays and Sundays in the regular season.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "sat",
+                        "sun"
+                    ],
+                    "access": "Private club: guests must come with a member"
+                },
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://skicaz.com/conditions-report/",
+                    "note": "Waiting for snow, as of Dec 26.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "dry-hill-ski-area",
+            "name": "Dry Hill Ski Area",
+            "where": "New York",
+            "country": "US",
+            "website": "https://skidryhill.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "16:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "10:00",
+                        "close": "21:00"
+                    },
+                    "season": {
+                        "from": "2026-12-30",
+                        "to": "2027-03-14"
+                    },
+                    "source": "https://www.skidryhill.com/winter/tickets",
+                    "note": "From the dated ticket sessions it sells, Dec 30 to Mar 14; none for Dec 31 or Jan 1. Not open yet.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "fri": {
+                            "open": "12:00",
+                            "close": "21:00"
+                        },
+                        "sun": {
+                            "open": "10:00",
+                            "close": "18:00"
+                        }
+                    },
+                    "except": [
+                        "2026-12-28",
+                        "2026-12-29",
+                        "2026-12-31",
+                        "2027-01-01",
+                        "2027-01-18",
+                        "2027-02-15",
+                        "2027-02-16"
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-31",
+                        "2027-01-01"
+                    ],
+                    "season": {
+                        "from": "2026-12-30",
+                        "to": "2027-03-13"
+                    },
+                    "source": "https://www.skidryhill.com/winter/tickets",
+                    "note": "From the dated ticket sessions it sells, Dec 30 to Mar 14; none for Dec 31 or Jan 1. Not open yet.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skidryhill.com/",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "liberty-mountain-resort",
+            "name": "Liberty Mountain Resort",
+            "where": "Pennsylvania",
+            "country": "US",
+            "website": "https://www.libertymountainresort.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "08:00",
+                        "close": "22:00"
+                    },
+                    "season": null,
+                    "source": "https://www.libertymountainresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From a search result quoting its own hours page (the site refuses us). Mon to Wed 9 to 8, Thu 9 to 9, Fri 9 to 10, Sat 8 to 10, Sun 8 to 8. Opening day not announced yet. Presidents' Day opens at 8; the closing time was cut off, so its usual Monday 8 PM.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "thu": {
+                            "open": "09:00",
+                            "close": "21:00"
+                        },
+                        "fri": {
+                            "open": "09:00",
+                            "close": "22:00"
+                        },
+                        "sun": {
+                            "open": "08:00",
+                            "close": "20:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-02",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-17",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "20:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-14",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "22:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "20:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "thu"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-26",
+                            "to": "2027-01-02",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-17",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-14",
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.libertymountainresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From a search result quoting its own hours page (the site refuses us). Opening day not announced yet.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.libertymountainresort.com/",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "maple-ski-ridge",
+            "name": "Maple Ski Ridge",
+            "where": "New York",
+            "country": "US",
+            "website": "https://www.mapleskiridge.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "15:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "18:00"
+                    },
+                    "season": null,
+                    "source": "https://www.mapleskiridge.com/hours-info",
+                    "note": "Lifts Wed to Fri 3 to 8, weekends 9 to 6. Dec 28 to 30 are rentals only. Not open yet.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "except": [
+                        "2026-12-28",
+                        "2026-12-29",
+                        "2026-12-30",
+                        "2026-12-31",
+                        "2027-01-01"
+                    ],
+                    "periods": [
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-16",
+                            "to": "2027-02-19",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "18:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu",
+                                "fri"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [],
+                    "except": [
+                        "2026-12-30",
+                        "2026-12-31",
+                        "2027-01-01",
+                        "2027-02-17",
+                        "2027-02-18",
+                        "2027-02-19"
+                    ],
+                    "season": null,
+                    "source": "https://www.mapleskiridge.com/hours-info",
+                    "note": "Lifts 3-8pm Wed-Fri; weekends 9-6; Mon Nordic Nights no lifts; not yet open as of page.",
+                    "checked": "2026-12-27"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.mapleskiridge.com/",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "mohawk-mountain",
+            "name": "Mohawk Mountain",
+            "where": "Connecticut",
+            "country": "US",
+            "website": "https://www.mohawkmtn.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "08:30",
+                        "close": "21:30"
+                    },
+                    "season": null,
+                    "source": "https://www.mohawkmtn.com/hours-of-operation/",
+                    "note": "In-season hours; not open yet. Holiday periods are listed without hours.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "mon": {
+                            "open": "12:00",
+                            "close": "20:00"
+                        },
+                        "fri": {
+                            "open": "10:00",
+                            "close": "21:30"
+                        },
+                        "sun": {
+                            "open": "08:30",
+                            "close": "16:00"
+                        }
+                    }
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:30"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.mohawkmtn.com/night-skiing/",
+                    "note": "From 4 PM.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.mohawkmtn.com/",
+                    "note": "Not open yet; an opening day is to be announced.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "montage-mountain",
+            "name": "Montage Mountain",
+            "where": "Pennsylvania",
+            "country": "US",
+            "website": "https://www.montagemountainresorts.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "21:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.montagemountainresorts.com/dailyrates/",
+                    "note": "From its 2026-27 tickets: full day 9 AM to 9 PM, night 4 to 9 PM. Not open yet.",
+                    "checked": "2026-12-28"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.montagemountainresorts.com/dailyrates/",
+                    "note": "Night ticket 4 to 9 PM. Not open yet.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.montagemountainresorts.com/",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "mount-peter",
+            "name": "Mount Peter",
+            "where": "New York",
+            "country": "US",
+            "website": "https://www.mtpeter.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:00",
+                        "close": "20:00"
+                    },
+                    "weekend": {
+                        "open": "08:30",
+                        "close": "20:00"
+                    },
+                    "season": null,
+                    "source": "https://mtpeter.com/hours-directions/",
+                    "note": "Fridays to 9 PM through February. Closed Dec 28 and 29 (snow report).",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "tue",
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "byDay": {
+                        "sun": {
+                            "open": "08:30",
+                            "close": "18:00"
+                        },
+                        "mon": {
+                            "open": "08:30",
+                            "close": "18:00"
+                        },
+                        "fri": {
+                            "open": "10:00",
+                            "close": "21:00"
+                        }
+                    },
+                    "also": [
+                        [
+                            "2027-01-18",
+                            "2027-01-18"
+                        ],
+                        [
+                            "2027-02-15",
+                            "2027-02-15"
+                        ]
+                    ],
+                    "except": [
+                        "2026-12-28",
+                        "2026-12-29"
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "sat"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "fri"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://mtpeter.com/mountain-info/",
+                    "note": "Night skiing Tue-Sat, 80% lit; Friday 9 PM through February"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://mtpeter.com/snow-report/",
+                    "note": "Still making snow; an opening date is to come.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "mount-southington",
+            "name": "Mount Southington",
+            "where": "Connecticut",
+            "country": "US",
+            "website": "https://mountsouthington.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": null,
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "days": [
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2027-01-17",
+                            "to": "2027-01-18",
+                            "days": [
+                                "sun",
+                                "mon"
+                            ],
+                            "close": "22:00"
+                        },
+                        {
+                            "from": "2027-02-14",
+                            "to": "2027-02-15",
+                            "days": [
+                                "sun",
+                                "mon"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "except": [
+                        "2026-12-28",
+                        "2026-12-29",
+                        "2026-12-30",
+                        "2026-12-31",
+                        "2027-01-01",
+                        "2027-01-02"
+                    ],
+                    "season": null,
+                    "source": "https://mountsouthington.com/night-skiing",
+                    "note": "Its hours page says closed for skiing Dec 23 to Jan 2 (the same table also lists Jan 1 to 10 PM). Holiday weekends run to 10 PM, Sundays included; the hours page's dates for them look like last season's.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://mountsouthington.com/",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "mountain-creek",
+            "name": "Mountain Creek",
+            "where": "New Jersey",
+            "country": "US",
+            "website": "https://mountaincreek.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://mountaincreek.com/skiing-riding/mountain-report/snow-overview/",
+                    "note": "Still making snow; no opening day given as of Dec 25.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "mt-abram",
+            "name": "Mt. Abram",
+            "where": "Maine",
+            "country": "US",
+            "website": "https://www.mtabram.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.mtabram.com/winter/hours-info/",
+                    "note": "Thu to Sun, daily through Jan 3 and Feb 11 to 21, plus Jan 18.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-27",
+                            "2027-01-03"
+                        ],
+                        [
+                            "2027-01-18",
+                            "2027-01-18"
+                        ],
+                        [
+                            "2027-02-11",
+                            "2027-02-21"
+                        ]
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.mtabram.com/winter/mountain-report/",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "mt-lemmon-ski-valley",
+            "name": "Mt. Lemmon Ski Valley",
+            "where": "Arizona",
+            "country": "US",
+            "website": "http://www.skithelemmon.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "days": [
+                        "mon",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "source": "https://www.skithelemmon.com/new-page-1",
+                    "note": "All-day ski ticket hours. Closed Tuesday and Wednesday. The site says skiing has not started yet.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skithelemmon.com/are-we-skiing-yet",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "mt-pisgah",
+            "name": "Mt. Pisgah",
+            "where": "New York",
+            "country": "US",
+            "website": "https://saranaclakeny.gov/mt-pisgah/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://saranaclakeny.gov/mt-pisgah/",
+                    "note": "Season opening still to be decided.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "nashoba-valley",
+            "name": "Nashoba Valley",
+            "where": "Massachusetts",
+            "country": "US",
+            "website": "http://www.skinashoba.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://skinashoba.com/hours/",
+                    "note": "Making snow; an opening day is to be announced.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "northeast-slopes",
+            "name": "Northeast Slopes",
+            "where": "Vermont",
+            "country": "US",
+            "website": "https://www.northeastslopes.org/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://northeastslopes.org/",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "porcupine-mountains",
+            "name": "Porcupine Mountains",
+            "where": "Michigan",
+            "country": "US",
+            "website": "https://www.michigan.gov/skitheporkies",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "17:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "days": [
+                        "mon",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "source": "https://www.michigan.gov/skitheporkies",
+                    "note": "Friday to Monday, Eastern time. From a search result (the site refused a direct fetch).",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.michigan.gov/skitheporkies",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "quechee-ski-hill",
+            "name": "Quechee Ski Hill",
+            "where": "Vermont",
+            "country": "US",
+            "website": "https://quecheeclub.com/web/pages/skiquechee",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://quecheeclub.com/skiquechee-hours-of-operation",
+                    "note": "From the proposed 2026-27 ski calendar, which runs to Mar 21. An updated calendar is promised once an opening day is set. Hours are not on the page.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-28",
+                            "2026-12-31"
+                        ],
+                        [
+                            "2027-01-18",
+                            "2027-01-18"
+                        ],
+                        [
+                            "2027-02-15",
+                            "2027-02-18"
+                        ],
+                        [
+                            "2027-02-22",
+                            "2027-02-22"
+                        ],
+                        [
+                            "2027-02-25",
+                            "2027-02-25"
+                        ]
+                    ],
+                    "except": [
+                        "2027-03-12",
+                        "2027-03-19"
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": "2027-03-21",
+                    "source": "https://quecheeclub.com/skiquechee-hours-of-operation",
+                    "note": "The Dec 26 opening was postponed; a new date is to come.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "roundtop-mountain-resort",
+            "name": "Roundtop Mountain Resort",
+            "where": "Pennsylvania",
+            "country": "US",
+            "website": "https://www.skiroundtop.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "08:00",
+                        "close": "21:00"
+                    },
+                    "season": null,
+                    "source": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From a search result quoting its hours page. Monday and Tuesday to 6 PM; to 9 PM Dec 28 to 31 and Jan 18. Opening date pending.",
+                    "checked": "2026-12-28",
+                    "byDay": {
+                        "mon": {
+                            "open": "09:00",
+                            "close": "18:00"
+                        },
+                        "tue": {
+                            "open": "09:00",
+                            "close": "18:00"
+                        }
+                    },
+                    "periods": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-31",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "21:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-15",
+                            "to": "2027-02-15",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "18:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue"
+                            ],
+                            "close": "18:00"
+                        },
+                        {
+                            "days": [
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2026-12-28",
+                            "to": "2026-12-31",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-01-18",
+                            "to": "2027-01-18",
+                            "days": [
+                                "mon"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "From a search result quoting its hours page. Opening day not announced yet.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-27",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "camp-10-ski-area",
+            "name": "Camp 10 Ski Area",
+            "where": "Wisconsin",
+            "country": "US",
+            "website": "https://www.townofharrisonwisconsin.com/pg/ski",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.townofharrisonwisconsin.com/pg/ski",
+                    "note": "Weekends Dec-mid March; daily Dec 27-Jan 1; call or check Facebook",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-27",
+                            "2027-01-01"
+                        ]
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skicentral.com/camp10skinsnowboard-skireport.html",
+                    "note": "Listed on Dec 27 as closed, opening soon. The town page gives only the usual season.",
+                    "checked": "2026-12-28",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "eaglecrest",
+            "name": "Eaglecrest",
+            "where": "Alaska",
+            "country": "US",
+            "website": "https://skieaglecrest.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "15:00"
+                    },
+                    "weekend": null,
+                    "season": {
+                        "from": "2026-12-12",
+                        "to": "2027-04-11"
+                    },
+                    "source": "https://skieaglecrest.com/calendar/",
+                    "note": "Wed to Sun, daily Dec 18 to Jan 3 and Mar 17 to 28, then Fri to Sun in April. Closed Jan 1.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-27",
+                            "2027-01-03"
+                        ],
+                        [
+                            "2027-01-18",
+                            "2027-01-18"
+                        ],
+                        [
+                            "2027-02-15",
+                            "2027-02-15"
+                        ],
+                        [
+                            "2027-03-17",
+                            "2027-03-28"
+                        ]
+                    ],
+                    "except": [
+                        "2027-01-01"
+                    ],
+                    "periods": [
+                        {
+                            "days": [
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-02-22",
+                            "to": "2027-03-28",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-03-29",
+                            "to": "2027-04-11",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": "2027-04-11",
+                    "source": "https://skieaglecrest.com/conditions/",
+                    "note": "The Dec 12 opening was put off. Mountain report of Dec 27: still waiting for first chair, lifts not operating, \"Opening Day TBD\". Calendar ends Sunday, Apr 11.",
+                    "checked": "2026-12-28",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "holiday-mountain",
+            "name": "Holiday Mountain",
+            "where": "New York",
+            "country": "US",
+            "website": "https://skiholidaymtn.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://snocountry.com/snow-report/new-york/holiday-mountain/",
+                    "note": "Not open yet, no opening day given.",
+                    "checked": "2026-12-28",
+                    "waiting": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "labrador-mountain",
+            "name": "Labrador Mountain",
+            "where": "New York",
+            "country": "US",
+            "website": "https://www.skicny.com/labrador/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skicny.com/labrador/ski-report/",
+                    "note": "Opening day \"just around the corner\", in a report dated Dec 20 that is still up.",
+                    "checked": "2026-12-28",
+                    "waiting": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "laurel-mountain",
+            "name": "Laurel Mountain",
+            "where": "Pennsylvania",
+            "country": "US",
+            "website": "https://www.laurelmountainski.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://triblive.com/local/westmoreland/seven-springs-hidden-valley-to-open-slopes/",
+                    "note": "News of Dec 24: no opening date for Laurel Mountain yet.",
+                    "checked": "2026-12-28",
+                    "waiting": "2026-12-24"
+                }
+            }
+        },
+        {
+            "slug": "mad-river-mountain",
+            "name": "Mad River Mountain",
+            "where": "Ohio",
+            "country": "US",
+            "website": "https://www.skimadriver.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skicentral.com/madrivermountain.html",
+                    "note": "Listed as opening soon on Dec 27, and its own page in a search result says not open. The resort site refuses us.",
+                    "checked": "2026-12-28",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "mount-pleasant-of-edinboro",
+            "name": "Mount Pleasant of Edinboro",
+            "where": "Pennsylvania",
+            "country": "US",
+            "website": "https://www.skimountpleasant.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "15:30",
+                        "close": "21:00"
+                    },
+                    "weekend": {
+                        "open": "09:30",
+                        "close": "22:00"
+                    },
+                    "season": null,
+                    "source": "https://www.skimountpleasant.com/pricing",
+                    "note": "Monday to Thursday tickets say 3:30 PM to close; 9 PM comes from the rental hours.",
+                    "checked": "2026-12-27",
+                    "byDay": {
+                        "fri": {
+                            "open": "11:00",
+                            "close": "22:00"
+                        }
+                    }
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "days": [
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://www.skimountpleasant.com/pricing",
+                    "note": "Most trails are lit. The Monday to Thursday close comes from the rental hours.",
+                    "checked": "2026-12-27"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skimountpleasant.com/",
+                    "note": "Still on preseason hours, with no slopes open; no opening day given.",
+                    "checked": "2026-12-28",
+                    "waiting": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "mt-bohemia",
+            "name": "Mt. Bohemia",
+            "where": "Michigan",
+            "country": "US",
+            "website": "http://www.mtbohemia.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "10:30",
+                        "close": "16:30"
+                    },
+                    "weekend": {
+                        "open": "09:30",
+                        "close": "20:00"
+                    },
+                    "season": null,
+                    "byDay": {
+                        "thu": {
+                            "open": "10:30",
+                            "close": "20:00"
+                        },
+                        "fri": {
+                            "open": "10:30",
+                            "close": "20:00"
+                        },
+                        "sun": {
+                            "open": "09:30",
+                            "close": "17:00"
+                        }
+                    },
+                    "source": "https://www.mtbohemia.com/tickets-passes/",
+                    "note": "Mon-Wed 10:30-4:30, Thu/Fri 10:30-8, Sat 9:30-8 (season pass only), Sun 9:30-5. Weekday shown is Mon-Wed; weekend is Saturday.",
+                    "access": "Saturdays are for season pass holders: no day tickets",
+                    "periods": [
+                        {
+                            "from": "2027-03-13",
+                            "to": "2027-04-30",
+                            "weekday": null,
+                            "weekend": null
+                        },
+                        {
+                            "from": "2026-12-28",
+                            "to": "2027-01-07",
+                            "weekday": null,
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "thu"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2027-01-08",
+                        "to": "2027-03-12"
+                    },
+                    "source": "https://www.mtbohemia.com/tickets-passes/",
+                    "note": "Thursday Night Skiing under the lights until 8 pm"
+                },
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.mtbohemia.com/current-conditions/",
+                    "note": "Dec 27: \"we are not able to open yet\", more snow needed.",
+                    "checked": "2026-12-28",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "paoli-peaks",
+            "name": "Paoli Peaks",
+            "where": "Indiana",
+            "country": "US",
+            "website": "https://www.paolipeaks.com/",
+            "need": [
+                "season-soon",
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skicentral.com/paolipeaks-skireport.html",
+                    "note": "Listed on Dec 27 as closed, opening soon. The resort site refuses us.",
+                    "checked": "2026-12-28",
+                    "waiting": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "mccauley-mountain",
+            "name": "McCauley Mountain",
+            "where": "New York",
+            "country": "US",
+            "website": "https://mccauleyny.com/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-30",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:15"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://mccauleyny.com/rates.html",
+                    "note": "The page says it opens 7 days in holiday weeks.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "mon",
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-28",
+                            "2027-01-01"
+                        ],
+                        [
+                            "2027-02-15",
+                            "2027-02-19"
+                        ]
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": null,
+                    "source": "https://www.skicentral.com/mccauleymountain-skireport.html",
+                    "note": "From SkiCentral, updated Dec 29: closed, reopen TBA, 0 of 5 lifts. The resort's own site shows no status.",
+                    "checked": "2026-12-30",
+                    "waiting": "2026-12-29"
+                }
+            }
+        }
+    ]
+}

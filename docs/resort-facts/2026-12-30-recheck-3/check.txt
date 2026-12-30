@@ -1,0 +1,37 @@
+new      hours    big-boulder  {"weekday": {"open": "15:00", "close": "20:00"}, "weekend": {"open": "08:30", "close": "20:00"}, "season": null, "source": "https://www.jfbb.com/explore-the-res
+changed  hours    jack-frost  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": {"open": "08:30", "close": "16:00"}, "season": null, "source": "https://www.jfbb.com/explore-the-res
+changed  hours    blue-mountain-resort  {"weekday": null, "weekend": null, "season": null, "source": "https://www.skibluemt.com/", "note": "Holiday hours through Jan 3; regular lift hours after that n
+changed  hours    echo-mountain  {"weekday": {"open": "10:00", "close": "17:00"}, "weekend": {"open": "09:00", "close": "17:00"}, "season": null, "source": "https://echomtn.com/hours", "note": 
+new      night    big-boulder  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "20:00"}], "extra": [], "season": null, "source": "https://www.jfbb.com/the-m
+changed  night    blue-mountain-resort  {"schedule": [], "extra": [{"from": "2026-12-28", "to": "2027-01-03", "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}], "partial": 
+new      night    andes-tower-hills  {"schedule": [{"days": ["thu", "fri"], "close": "20:00"}], "extra": [{"from": "2027-02-27", "to": "2027-02-27", "days": ["sat"], "close": "23:00"}, {"from": "20
+new      night    echo-mountain  {"schedule": [{"days": ["wed", "thu", "fri", "sat"], "close": "21:00"}], "extra": [], "waiting": "2026-12-30", "season": null, "source": "https://echomtn.com/ni
+new      noNight  jack-frost
+new      noNight  takasu-snow-park
+changed  season   shiramine-alpen-kyogijo  {"opens": "2027-01-03", "closes": "2027-03-08", "source": "https://shiramine-ss.com/biz_guide.html", "note": "Opening may change with snow.", "checked": "2026-1
+changed  season   dartmouth-skiway  {"opens": "2027-01-02", "closes": null, "source": "https://dartmouthskiway.com/", "note": "Opening day is Saturday, Jan 2.", "checked": "2026-12-30"}
+changed  season   sol-fa-oda  {"opens": "2026-12-30", "closes": null, "source": "https://www.sol-fa.com/", "note": "Its Dec 30 status shows the family course open; the other courses are clos
+changed  season   ushidake-onsen  {"opens": null, "closes": "2027-03-07", "source": "https://ushidake.com/ski/index.php", "note": "Notice of Dec 29: the Dec 30 opening is put off for lack of sno
+changed  season   big-boulder  {"opens": "2026-12-27", "closes": null, "source": "https://www.jfbb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx", "note": "From a search r
+changed  season   jack-frost  {"opens": "2026-12-26", "closes": null, "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx", "note": "Opened Dec 26. No
+changed  season   takasu-snow-park  {"opens": "2026-12-29", "closes": null, "source": "https://www.takasu.gr.jp/", "note": "Opened Dec 29; open Dec 30.", "checked": "2026-12-30"}
+changed  season   andes-tower-hills  {"opens": null, "closes": "2027-03-27", "source": "https://www.andestowerhills.com/calendar", "note": "Lift status shows lifts open. Mar 27 is the tentative las
+changed  season   blue-mountain-resort  {"opens": "2026-12-28", "closes": null, "source": "https://www.skibluemt.com/", "note": "Opened Monday, Dec 28.", "checked": "2026-12-30"}
+changed  season   christie-mountain  {"opens": null, "closes": "2027-03-21", "source": "https://www.christiemountain.com/hours-of-operation", "note": "Trail report of Dec 29 shows runs open. Mar 21
+changed  season   cooper-spur-ski-area  {"opens": "2026-12-26", "closes": "2027-03-07", "source": "https://cooperspur.com/downhill-riding/", "note": "Season Saturday, Dec 26 to Mar 7; says it is open 
+changed  season   great-bear-ski-valley  {"opens": "2026-12-28", "closes": null, "source": "https://www.greatbearpark.com/", "note": "Opened; the home page shows 25% open.", "checked": "2026-12-30"}
+changed  season   mt-baker  {"opens": "2026-12-19", "closes": "2027-04-18", "source": "https://www.mtbaker.us/the-mountain/operations-hours/", "note": "Opening day Dec 19 on its calendar. 
+changed  season   sapphire-valley  {"opens": null, "closes": "2027-03-07", "source": "https://skisapphirevalley.com/hours-ski-sapphire-valley-nc.html", "note": "OnTheSnow shows all 3 lifts open. 
+changed  season   teton-pass-ski-area  {"opens": null, "closes": "2027-04-11", "source": "https://www.skitetonmt.com/plan.html", "note": "Says it is open for the 2026-27 season. Closing day April 11.
+changed  season   frost-fire-park  {"opens": null, "closes": "2027-03-14", "source": "https://frostfirepark.org/trail-map-and-ski-days", "note": "Home page shows lifts open Dec 28 to Jan 3. Mar 1
+changed  season   hurricane-ridge  {"opens": null, "closes": "2027-03-28", "source": "https://www.hurricaneridge.com/", "note": "Its mountain update says opening is delayed and the Poma is not op
+changed  season   laguiole  {"opens": null, "closes": "2027-03-15", "source": "https://www.tourisme-aveyron.com/fr/diffusio/activites/station-de-ski-de-laguiole-laguiole_TFO020711048813", 
+changed  season   mt-hood-skibowl  {"opens": null, "closes": "2027-04-18", "source": "https://skibowl.com/about-winter/operating-schedule/", "note": "Says it is officially open for the season. La
+changed  season   nubs-nob  {"opens": null, "closes": "2027-04-04", "source": "https://www.nubsnob.com/calendar/", "note": "Open per its Dec 29 post. Apr 4 is the last scheduled day.", "ch
+new      season   chestnut-mountain  {"opens": null, "closes": null, "source": "https://www.chestnutmtn.com/", "note": "Says slopes are open for the season; 4 lifts open.", "checked": "2026-12-30",
+changed  season   giants-ridge  {"opens": "2026-12-04", "closes": null, "source": "https://www.giantsridge.com/hours-of-operation-winter/", "note": "From a search result of its own hours page:
+new      season   gunstock-mountain-resort  {"opens": "2026-12-04", "closes": "2027-04-04", "source": "https://www.gunstock.com/discover/hours-of-operation/operation-hours/", "note": "Opening day Dec 4. T
+changed  season   tazawako  {"opens": "2026-12-29", "closes": "2027-03-28", "source": "https://www.tazawako-ski.com/post-5897/", "note": "Lifts running Dec 30. Closing day from https://www
+changed  season   zao-liza-world  {"opens": "2026-12-29", "closes": "2027-03-28", "source": "https://www.zaoliza.co.jp/wntr/lift/", "note": "Its front page shows lifts running Dec 30.", "checked
+skipped  night    nubs-nob: no usable nights
+35 changes, 1 skipped, 14 unknown.

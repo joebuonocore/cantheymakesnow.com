@@ -7,6 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 P='plugins/albrightlabs/cantheymakesnow/data/'
 NAMES=('claudebot','claude-user','claude-web','claude-searchbot','anthropic-ai','anthropic')
 LINKS=('webcams','resort-ids') # only links for visitors, nothing read from them for the page
+# Seen to bar Claude (RUN.md lists them too): barred whatever their robots.txt answers today, or if it doesn't.
+KNOWN=re.compile(r'(^|\.)(skiresort\.(com|info|de|at|ch|fr|it)|bergfex\.[a-z.]+|remontees-mecaniques\.net|threeriversparks\.org|echomtn\.com|springmountainadventures\.com|tourisme-en-aubrac\.com|hunthollow\.com|kanasuta\.com|skisunburst\.com|snoway\.jp|niigata-nippo\.co\.jp|france3-regions\.franceinfo\.fr)$')
 cites=collections.defaultdict(lambda: collections.defaultdict(set))
 def walk(o,f,who):
     if isinstance(o,dict):
@@ -48,6 +50,8 @@ out={}; state=collections.Counter()
 with ThreadPoolExecutor(40) as ex:
     for h,s,t in ex.map(get,hosts):
         state[s if s in('ok','html','404','403','no answer') else 'other']+=1
+        if KNOWN.search(h):
+            out[h]={'why':'BARS CLAUDE (never read or cite):','urls':{u:sorted(map(list,w)) for u,w in (cites.get(h) or {f'https://{h}/':set()}).items()}}; continue
         if s!='ok': continue
         G=rules(t)
         for u,w in (cites.get(h) or {f'https://{h}/':set()}).items():

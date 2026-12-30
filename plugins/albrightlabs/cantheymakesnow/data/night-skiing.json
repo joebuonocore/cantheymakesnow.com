@@ -313,6 +313,45 @@
    "note": "From search results of its own pages: Thursday to Saturday to 8 PM, every day in the holiday break (to Jan 3) and Mar 12 to 20, plus Jan 17 and Feb 14. No night skiing on New Year's Eve: the mountain closes at 5 PM.",
    "checked": "2026-12-28"
   },
+  "andes-tower-hills": {
+   "schedule": [
+    {
+     "days": [
+      "thu",
+      "fri"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-02-27",
+     "to": "2027-02-27",
+     "days": [
+      "sat"
+     ],
+     "close": "23:00"
+    },
+    {
+     "from": "2027-03-06",
+     "to": "2027-03-06",
+     "days": [
+      "sat"
+     ],
+     "close": "23:00"
+    }
+   ],
+   "except": [
+    "2026-12-31",
+    "2027-01-01",
+    "2027-03-25",
+    "2027-03-26"
+   ],
+   "season": null,
+   "source": "https://www.andestowerhills.com/calendar",
+   "note": "Taken from the calendar hours already on file (Thu and Fri to 8 PM). The calendar does not use the words night skiing; OnTheSnow also lists it.",
+   "checked": "2026-12-30"
+  },
   "apex-mountain-resort": {
    "schedule": [
     {
@@ -1093,6 +1132,27 @@
    "note": "At Snow Summit only, on its own night ticket after 6 PM. Fridays and Saturdays to Feb 27, then Saturdays Mar 6 and 13, plus the holiday nights on its calendar.",
    "checked": "2026-12-28"
   },
+  "big-boulder": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.jfbb.com/the-mountain/about-the-mountain/night-skiing-and-riding.aspx",
+   "note": "Night skiing runs all season at Big Boulder, from 3 PM (from a search result of its own night page). Closing time from its hours page.",
+   "checked": "2026-12-30"
+  },
   "big-rock-mountain": {
    "schedule": [
     {
@@ -1448,18 +1508,24 @@
    "extra": [
     {
      "from": "2026-12-28",
-     "to": "2026-12-28",
+     "to": "2027-01-03",
      "days": [
-      "mon"
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
      ],
      "close": "21:00"
     }
    ],
+   "partial": true,
    "season": null,
    "source": "https://www.skibluemt.com/",
-   "note": "Opening day only so far. Night tickets run from 4 PM to close.",
-   "checked": "2026-12-28",
-   "partial": true
+   "note": "Holiday week only so far. Night tickets run from 4 PM to close.",
+   "checked": "2026-12-30"
   },
   "bogus-basin": {
    "schedule": [
@@ -7676,6 +7742,80 @@
    "note": "19:30 to 22:00 on the lit run when there's enough snow; in very good snow Tuesday to Friday.",
    "checked": "2026-12-28"
   },
+  "laurel-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "20:00"
+    },
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-04",
+     "to": "2027-01-04",
+     "days": [
+      "mon"
+     ],
+     "close": "20:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-18",
+     "to": "2027-01-18",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "days": [
+      "mon"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "season": {
+    "from": "2026-12-30",
+    "to": null
+   },
+   "source": "https://www.laurelmountainski.com/the-mountain/about-the-mountain/night-skiing-and-riding.aspx",
+   "note": "Night skiing from 3 PM, Tuesday to Sunday and select holidays (from a search result). Closing times are the slope hours on its 2026-27 hours page.",
+   "checked": "2026-12-30"
+  },
   "le-collet-dallevard": {
    "schedule": [],
    "extra": [
@@ -10859,6 +10999,24 @@
    },
    "source": "https://banffnorquay.com/night-skiing/",
    "note": "6 PM to 9:30 PM"
+  },
+  "mt-pisgah": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "20:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.saranaclake.com/alpine-skiing/mt-pisgah-recreation-center",
+   "note": "From the Saranac Lake tourism site, which says there are lights for night skiing.",
+   "checked": "2026-12-30"
   },
   "mt-shasta-ski-park": {
    "schedule": [
@@ -14534,12 +14692,13 @@
    ],
    "extra": [],
    "except": [
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
    ],
    "season": null,
    "source": "https://snowridge.com/",
-   "note": "Thursdays and Fridays in peak season, 4 to 9 PM. Opening day is planned for Jan 1.",
-   "checked": "2026-12-28"
+   "note": "Thursdays and Fridays in peak season, 4 to 9 PM. Opening day is planned for Jan 2.",
+   "checked": "2026-12-30"
   },
   "snow-trails": {
    "schedule": [
@@ -15334,32 +15493,6 @@
    "season": null,
    "source": "https://parcsugarloafpark.ca/hours/",
    "note": "Lift runs to 9 PM Thu to Sat, and Mon to Sat Mar 1 to 6. On Dec 26 none of the 14 night runs were open yet.",
-   "checked": "2026-12-27"
-  },
-  "sunburst": {
-   "schedule": [
-    {
-     "days": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat"
-     ],
-     "close": "21:30"
-    },
-    {
-     "days": [
-      "sun"
-     ],
-     "close": "20:00"
-    }
-   ],
-   "extra": [],
-   "season": null,
-   "source": "https://skisunburst.com/contact/",
-   "note": "Page lists evening ski hours without calling them night skiing. Sunday closes at 8 PM.",
    "checked": "2026-12-27"
   },
   "sundance-mountain-resort": {
@@ -16583,11 +16716,12 @@
    ],
    "extra": [],
    "season": {
-    "from": "2027-01-02",
+    "from": "2027-01-09",
     "to": null
    },
    "source": "https://www.skithevets.org/skiing-and-snowboarding",
-   "note": "Thursday evenings 5-8 PM; expected opening Jan 2"
+   "note": "Thursday evenings 5 to 8 PM; expected opening Jan 9.",
+   "checked": "2026-12-30"
   },
   "victor-constant-ski-area": {
    "schedule": [
@@ -17300,6 +17434,51 @@
    "note": "18:00 to 22:00, in good weather. On Saturday Dec 26 instead of Dec 25, says interlaken.swiss.",
    "checked": "2026-12-28"
   },
+  "wisp-resort": {
+   "schedule": [
+    {
+     "days": [
+      "wed",
+      "thu"
+     ],
+     "close": "20:30"
+    },
+    {
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2027-01-02",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "season": null,
+   "source": "https://www.wispresort.com/lift-tickets/",
+   "note": "Night skiing Wednesday to Saturday from January. Longer hours in the holiday week, from the posted weekly schedule.",
+   "checked": "2026-12-30"
+  },
   "woods-valley": {
    "schedule": [
     {
@@ -17987,6 +18166,26 @@
   },
   "yuzawa-nakazato-snow-resort": {
    "source": "https://weathernews.jp/ski/spot/35411/",
+   "checked": "2026-12-30"
+  },
+  "jack-frost": {
+   "source": "https://www.jfbb.com/the-mountain/about-the-mountain/night-skiing-and-riding.aspx",
+   "checked": "2026-12-30"
+  },
+  "takasu-snow-park": {
+   "source": "https://www.takasu.gr.jp/charge/",
+   "checked": "2026-12-30"
+  },
+  "mt-abram": {
+   "source": "https://www.mtabram.com/winter-faq/",
+   "checked": "2026-12-30"
+  },
+  "mt-lemmon-ski-valley": {
+   "source": "https://www.skithelemmon.com/new-page-1",
+   "checked": "2026-12-30"
+  },
+  "eaglecrest": {
+   "source": "https://skieaglecrest.com/calendar/",
    "checked": "2026-12-30"
   }
  }
