@@ -15,16 +15,20 @@ class ResortAnswers
     /** Every answer we have: [key => ['q' => question, 'a' => answer]]. $size: see size(). */
     public static function all(string $name, string $slug, array $facts, array $size = []): array
     {
-        // (Two hills with one name: the questions say which.)
-        $which = in_array($name, self::SHARED, true) ? $name . ', ' . (Resort::SUBDIVISION_NAMES[$facts['region']] ?? $facts['region']) . ',' : $name;
         return array_filter([
-            'open' => self::pair("Is {$which} open today?", self::open($name, $facts)),
-            'hours' => self::pair('What time do the lifts run at ' . rtrim($which, ',') . '?', self::hours($name, $facts)),
-            'season' => self::pair("When does {$which} open and close for the season?", self::season($name, $facts)),
-            'night' => self::pair("Does {$which} have night skiing?", self::night($name, $slug, $facts)),
-            'transport' => self::pair("How do you get to {$which} without a car?", self::transport($facts)),
-            'size' => self::pair('How big is ' . rtrim($which, ',') . '?', self::size($name, $size)),
+            'open' => self::pair("Is {$name} open today?", self::open($name, $facts)),
+            'hours' => self::pair("What time do the lifts run at {$name}?", self::hours($name, $facts)),
+            'season' => self::pair("When does {$name} open and close for the season?", self::season($name, $facts)),
+            'night' => self::pair("Does {$name} have night skiing?", self::night($name, $slug, $facts)),
+            'transport' => self::pair("How do you get to {$name} without a car?", self::transport($facts)),
+            'size' => self::pair("How big is {$name}?", self::size($name, $size)),
         ]);
+    }
+
+    /** Its name in questions and answers: "Crystal Mountain (Michigan)" where two hills share one. */
+    public static function name(string $name, ?string $state): string
+    {
+        return in_array($name, self::SHARED, true) ? $name . ' (' . (Resort::SUBDIVISION_NAMES[$state ?? ''] ?? $state) . ')' : $name;
     }
 
     /** Names two resorts share (a test keeps this right). */
@@ -53,11 +57,11 @@ class ResortAnswers
                 default => self::openByDates($name, $facts),
             },
             'maybe' => "It may be. {$name} usually" . substr(rtrim(LiftHours::checkText($entry, $day), '.'), strlen('Usually')) . '.',
-            'shut' => ($shut = LiftHours::closedText($entry, $day)) === 'Not open on ' . $day->format('M j') ? "Not today. {$name} is open for the season, but its lifts aren't running on " . $day->format('M j') . '.' : "Not today. {$shut}. {$name} is open for the season.",
+            'shut' => ($shut = LiftHours::closedText($entry, $day)) === 'Not open on ' . $day->format('M j') ? "Not today. {$name} is in season, but its lifts aren't running on " . $day->format('M j') . '.' : "Not today. {$shut}. {$name} is in season.",
             'unsure' => "We can't confirm it. " . self::unsure($name, $facts),
             'not-yet' => !empty($on['opens']) && $on['opens'] > $facts['date'] ? "Not yet. {$name} " . ($say['opens'] === 'tentative' ? 'tentatively plans' : 'plans') . ' to open on ' . Carbon::parse($on['opens'])->format('l, M j, Y') . '.'
                 : (preg_match('/^(Closed for now|Not open yet).* as of (\w{3} \d+)$/', (string) $on['text'], $m)
-                    ? ($m[1] === 'Closed for now' ? "Not today. {$name} opened this season and has closed again, with no reopening day given as of {$m[2]}." : "Not yet. {$name} had given no opening day as of {$m[2]}.")
+                    ? ($m[1] === 'Closed for now' ? "Not today. {$name} opened this season and has closed again. As of {$m[2]} we found no reopening day." : "Not yet. {$name} hadn't opened as of {$m[2]}, and we found no opening day still to come.")
                     : "Not yet. {$name} hasn't opened for the season."),
             'closed' => match (true) {
                 str_contains((string) $on['text'], 'usually opens') => "No. {$name} is closed for the season, and usually opens in June or July.",
@@ -70,8 +74,9 @@ class ResortAnswers
         }
         if (in_array($kind, ['running', 'open'], true) && SeasonFacts::eveningOnly($facts)) {
             $text .= ' It runs in the evening only today.';
-        } elseif (in_array($kind, ['running', 'open'], true) && ($today = LiftHours::on($entry, $day))) {
-            $text .= ' Its lifts run ' . LiftHours::label($today['open']) . ' to ' . LiftHours::label($today['close']) . ' today.';
+        } elseif (in_array($kind, ['running', 'open'], true) && LiftHours::dated($entry, $day) && ($today = LiftHours::on($entry, $day))) {
+            // (Only hours posted for this very day: the usual ones are the next question's.)
+            $text .= ' Its posted lift hours today are ' . LiftHours::label($today['open']) . ' to ' . LiftHours::label($today['close']) . '.';
         }
         return $text . ' (As of ' . $day->format('M j, Y') . '.)';
     }
@@ -100,9 +105,10 @@ class ResortAnswers
         $check = (string) ($facts['on']['check'] ?? '');
         $d = SeasonFacts::dates($facts);
         return match (true) {
-            (bool) preg_match('/(no \w+ day given) as of (\w{3} \d+)/', $check, $m) => "{$name} had given " . substr($m[1], 0, -6) . " as of {$m[2]}, so check with the resort first.",
+            (bool) preg_match('/found (no \w+ day) as of (\w{3} \d+)/', $check, $m) => "As of {$m[2]} we found {$m[1]} for {$name}, so check with the resort first.",
             str_contains($check, 'no lifts reported') => "{$name} planned to open on " . self::date($d['opens']) . ", and its lift report hasn't shown a lift running yet.",
             str_contains($check, 'closing day') => self::when($name, $facts) . ", and we haven't found its closing day.",
+            !$d['closes'] => "We found nothing that says {$name} has opened, so check with the resort first.",
             default => 'We found ' . ($d['say']['closes'] === 'hours' ? "the end of {$name}'s posted lift hours" : "{$name}'s closing day") . ', ' . self::date($d['closes']) . ', but nothing that says it has opened.',
         };
     }
@@ -149,14 +155,14 @@ class ResortAnswers
         }
         $kind = SeasonFacts::open($facts);
         $today = Carbon::parse($facts['date']);
-        [$lead, $rest] = preg_match("/^(Once it opens|In season|If it's open by then|If it's open): (.*)$/", $h['text'], $m) ? [$m[1], $m[2]] : [null, $h['text']];
+        [$lead, $rest] = preg_match("/^(Once it (?:re)?opens|In season|If it's open by then|If it's open): (.*)$/", $h['text'], $m) ? [$m[1], $m[2]] : [null, $h['text']];
         // Days without times: "daily through Jan 10 (times not published)".
         $rest = preg_replace('/^(.*?); times not published(.*)$/', '$1$2 (times not published)', $rest);
         // Hours for a few dates only: "Mar 5 to Mar 7: 9 AM to 4 PM".
         [$dates, $rest] = str_contains($rest, ': ') ? explode(': ', $rest, 2) : [null, $rest];
         $text = match (true) {
             $dates !== null => "{$name}'s lift hours for {$dates}" . ($lead && $lead !== 'In season' ? ", if it's open by then" : '') . ": {$rest}",
-            $lead === 'Once it opens' => "Once {$name} opens, its lifts run {$rest}",
+            str_starts_with((string) $lead, 'Once it') => 'Once ' . $name . substr($lead, strlen('Once it')) . ", its lifts run {$rest}",
             $lead === 'In season' => "In season, {$name}'s lifts run {$rest}",
             $lead !== null => "If {$name} is open, its lifts run {$rest}",
             $h['now'] === null && preg_match('/ through [A-Z][a-z]{2} \d+( \(|$)/', $rest) => "Lifts at {$name} run {$rest}",
@@ -164,7 +170,9 @@ class ResortAnswers
         };
         // (Nothing about today where we can't say it's open, unless these are its hours for this very day.)
         $now = in_array($kind, [null, 'unsure'], true) && !LiftHours::dated($facts['entry'], $today) ? null : self::dated($h['now'], $today);
-        return self::sentences([$text, $now, $h['dates'], $h['access']]) . self::checked($facts['entry']['checked'] ?? null);
+        // (One lift can start later or stop sooner, and few resorts date every holiday week.)
+        $care = !$dates ? 'Single lifts and holiday weeks can differ' : null;
+        return self::sentences([$text, $now, $h['dates'], $h['access'], $care]) . self::checked($facts['entry']['checked'] ?? null);
     }
 
     /** Today's line with its date, so it stays true when it's quoted: "9 AM to 4 PM today" as "On Dec 30: 9 AM to 4 PM". */
@@ -216,20 +224,28 @@ class ResortAnswers
         $now = in_array(SeasonFacts::open($facts), [null, 'unsure'], true) ? null : self::dated($n['now'], Carbon::parse($facts['date']));
         $nights = fn (string $t) => preg_replace('/^Nightly\b/', 'nightly', $t);
         $lead = match (true) {
-            str_starts_with($text, 'Once it opens: ') => "Yes. Once it opens, {$name} has night skiing " . $nights(substr($text, strlen('Once it opens: '))),
+            (bool) preg_match('/^(Once it (?:re)?opens): (.*)$/', $text, $m) => "Yes. {$m[1]}, {$name} has night skiing " . $nights($m[2]),
+            (bool) preg_match('/^(Off for now|Not started yet), as of (\w{3} \d+)\. (.*)$/', $text, $m) => "Yes, but {$name}'s night skiing " . ($m[1] === 'Off for now' ? 'was off for now' : "hadn't started") . " as of {$m[2]}. {$m[3]}",
             str_starts_with($text, 'In season: ') => "Yes. In season, {$name} has night skiing " . $nights(substr($text, strlen('In season: '))),
             str_starts_with($text, 'Select nights: ') => "Yes. {$name} has night skiing on select nights: " . substr($text, strlen('Select nights: ')),
             (bool) preg_match('/^(Nights posted|If it|In season|Not started)/', $text) => "Yes. {$name} has night skiing. {$text}",
             default => "Yes. {$name} has night skiing " . $nights($text),
         };
-        return self::sentences([$lead, $now, $n['dates'], $n['season'] ? "Regular nights run {$n['season']}" : null]) . $checked;
+        return self::sentences([$lead, $now, $n['dates'], $n['season'] ? "Regular nights run {$n['season']}" . self::notOn(NightSkiing::forSlug($slug), $facts['date']) : null]) . $checked;
+    }
+
+    /** ", except Jan 23, Jan 30 and Feb 6": the nights still to come that it won't run, when they're few enough to name. */
+    protected static function notOn(?array $entry, string $today): string
+    {
+        $off = array_values(array_filter($entry['except'] ?? [], fn ($d) => $d >= $today));
+        return $off && count($off) <= 6 ? ', except ' . ResortHub::listWords(array_map(fn ($d) => Carbon::parse($d)->format('M j'), $off)) : '';
     }
 
     public static function transport(array $facts): ?string
     {
         $t = $facts['transport'];
-        // (Some entries only say what a car needs on the road up.)
-        return $t && ($t['train'] ?? null) !== 'none' ? self::sentences([$t['text'], $t['total']]) : null;
+        // (Some entries only say what a car needs on the road up, or name a bus and not where it leaves from.)
+        return $t && $t['public'] ? $t['public'] : null;
     }
 
     /**

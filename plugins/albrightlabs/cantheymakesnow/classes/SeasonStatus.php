@@ -121,8 +121,10 @@ class SeasonStatus
     public static function thisWinter(?array $planned, Carbon $date, bool $south = false): ?array
     {
         $start = Hemisphere::seasonStart($date, $south)->toDateString();
+        // (A glacier can open for this winter in the summer before it.)
+        $summer = Carbon::parse($start)->subMonths(3)->toDateString();
         foreach ($date->format('Y-m-d') >= $start ? ['opens', 'closes', 'waiting', 'open', 'off'] : [] as $key) {
-            if (!empty($planned[$key]) && $planned[$key] < $start) {
+            if (!empty($planned[$key]) && $planned[$key] < ($key === 'opens' ? $summer : $start)) {
                 $planned[$key] = null;
             }
         }
@@ -236,7 +238,7 @@ class SeasonStatus
         // Postponed with no new date, as of a recent notice (recent today, whichever day ahead is asked about).
         $waiting = $planned['waiting'] ?? null;
         if ($waiting && !($opens && $opens > $waiting) && $day >= $waiting && ($season['now'] ?? $day) <= Carbon::parse($waiting)->addDays(self::WAITING_DAYS)->toDateString()) {
-            return ['state' => 'not-yet', 'opens' => null, 'basis' => 'planned', 'source' => $source, 'text' => ($opens ? 'Closed for now: no reopening day given as of ' : 'Not open yet: no opening day given as of ') . Carbon::parse($waiting)->format('M j')];
+            return ['state' => 'not-yet', 'opens' => null, 'basis' => 'planned', 'source' => $source, 'text' => ($opens ? 'Closed for now: we found no reopening day as of ' : 'Not open yet: we found no opening day as of ') . Carbon::parse($waiting)->format('M j')];
         }
         // An older notice: it may have opened since, or not. Rated, but marked "check first" (DayVerdict::unsure).
         if ($waiting && !($opens && $opens > $waiting) && $day >= $waiting && !($closes && $day > $closes)) {
@@ -245,7 +247,7 @@ class SeasonStatus
                 return ['state' => 'closed', 'opens' => null, 'basis' => 'typical', 'source' => null, 'text' => 'Closed for the season'];
             }
             $asOf = Carbon::parse($waiting)->format('M j');
-            $given = $opens ? 'no reopening day given' : 'no opening day given';
+            $given = $opens ? 'we found no reopening day' : 'we found no opening day';
             return ['check' => "May not be open: {$given} as of {$asOf}", 'text' => "We can't confirm it's open: {$given} as of {$asOf}. Check with the resort first."] + $result('open', 'planned');
         }
         if ($opens || $closes) {

@@ -159,7 +159,7 @@ def main(folder, write):
         if not isinstance(off, list) or any(not DATE.match(str(d)) for d in off):
             bad.append((e['slug'], 'night', 'except must be a list of dates'))
             continue
-        entry = {'schedule': sched, 'extra': extra, **({'except': off} if off else {}), **({'partial': True} if e.get('partial') is True and not sched else {}), **({'waiting': e['waiting']} if DATE.match(str(e.get('waiting'))) else {}), 'season': e.get('season') if season(e.get('season')) else None,
+        entry = {'schedule': sched, 'extra': extra, **({'except': off} if off else {}), **({'partial': True} if e.get('partial') is True and not sched else {}), **({k: e[k] for k in ('waiting', 'off') if DATE.match(str(e.get(k)))}), 'season': e.get('season') if season(e.get('season')) else None,
                  'source': e['source'], 'note': e.get('note') or None, 'checked': made}
         changes.append(('night', e['slug'], 'new' if not old else 'changed', entry))
         night['resorts'][e['slug']] = entry

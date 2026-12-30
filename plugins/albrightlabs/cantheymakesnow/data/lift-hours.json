@@ -13441,18 +13441,9 @@
    },
    "season": null,
    "source": "https://www.huntermtn.com/explore-the-resort/about-the-resort/hours-of-operation.aspx",
-   "note": "From a search result of its own hours page: weekends and holidays from 8:30. Its other holiday dates are not listed.",
+   "note": "Weekends, Jan 18 and Feb 15 from 8:30, by its own hours page.",
    "checked": "2026-12-28",
    "periods": [
-    {
-     "from": "2027-01-01",
-     "to": "2027-01-01",
-     "weekday": {
-      "open": "08:30",
-      "close": "16:00"
-     },
-     "weekend": null
-    },
     {
      "from": "2027-01-18",
      "to": "2027-01-18",
@@ -21923,7 +21914,7 @@
   "miyagi-zao-eboshi-resort": {
    "weekday": {
     "open": "09:00",
-    "close": "17:00"
+    "close": "16:30"
    },
    "weekend": {
     "open": "08:30",
@@ -21931,7 +21922,7 @@
    },
    "season": null,
    "source": "https://eboshi.co.jp/winter/",
-   "note": "From the calendar on that page. It has 22:00 on Jan 2 and 3 too, but night skiing is off until those slopes open (notice of Dec 28).",
+   "note": "From the calendar on that page, whose 17:00 is the resort's own closing: its notice for Dec 30 has the last lifts at 16:30.",
    "checked": "2026-12-28",
    "periods": [
     {
@@ -21939,7 +21930,7 @@
      "to": "2026-12-30",
      "weekday": {
       "open": "08:30",
-      "close": "17:00"
+      "close": "16:30"
      },
      "weekend": null
     },
@@ -21948,7 +21939,7 @@
      "to": "2027-01-01",
      "weekday": {
       "open": "09:00",
-      "close": "17:00"
+      "close": "16:30"
      },
      "weekend": null
     },
@@ -21957,7 +21948,7 @@
      "to": "2027-01-03",
      "weekday": {
       "open": "08:30",
-      "close": "17:00"
+      "close": "16:30"
      },
      "weekend": null
     },
@@ -22020,7 +22011,7 @@
      "to": "2027-03-28",
      "weekday": {
       "open": "09:00",
-      "close": "17:00"
+      "close": "16:30"
      },
      "weekend": null
     }
@@ -30065,20 +30056,6 @@
      "weekend": null
     }
    ]
-  },
-  "roccaraso": {
-   "weekday": {
-    "open": "07:30",
-    "close": "16:30"
-   },
-   "weekend": null,
-   "season": {
-    "from": "2026-12-05",
-    "to": null
-   },
-   "source": "https://roccaraso.net/i-a",
-   "note": "Runs at Aremogna. Monte Pratello 08:00 to 16:30, Pizzalto 07:00 to 16:45. Times shown on its live run page on Dec 28.",
-   "checked": "2026-12-28"
   },
   "rochers-de-naye": {
    "weekday": {

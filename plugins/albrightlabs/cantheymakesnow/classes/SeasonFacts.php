@@ -43,6 +43,15 @@ class SeasonFacts
         if ($night && $night['season'] && !empty($nights['season']['from']) && ($opens = $season['planned']['opens'] ?? null) && $opens > $nights['season']['from'] && $opens < ($nights['season']['to'] ?? '9')) {
             $night['season'] = LiftHours::seasonText(['from' => $opens] + $nights['season']);
         }
+        // Opened, and closed again for now.
+        if (str_starts_with((string) ($on['text'] ?? ''), 'Closed for now') || str_contains((string) ($on['check'] ?? ''), 'reopening')) {
+            foreach ([&$hours, &$night] as &$fact) {
+                if ($fact) {
+                    $fact['text'] = str_replace('Once it opens', 'Once it reopens', (string) $fact['text']);
+                }
+            }
+            unset($fact);
+        }
         // Put off with no new day: the planned dates beside it would say otherwise.
         if ($state === 'not-yet' && empty($on['opens'])) {
             foreach ([&$hours, &$night] as &$fact) {
@@ -136,7 +145,8 @@ class SeasonFacts
         $planned = SeasonStatus::thisWinter($facts['season']['planned'], Carbon::parse($facts['date']), !empty($facts['season']['south']));
         $say = fn (string $k) => ($planned[$k . 'From'] ?? null) === 'hours' ? 'hours' : (in_array($k, $planned['tentative'] ?? [], true) ? 'tentative' : 'published');
         $off = !empty($planned['off']);
-        return ['opens' => $off || !empty($planned['waiting']) ? null : ($planned['opens'] ?? null), 'closes' => $off ? null : $planned['closes'] ?? null,
+        $waiting = !empty($planned['waiting']) && $planned['waiting'] <= $facts['date'];
+        return ['opens' => $off || $waiting ? null : ($planned['opens'] ?? null), 'closes' => $off ? null : $planned['closes'] ?? null,
             'say' => ['opens' => $say('opens'), 'closes' => $say('closes')]];
     }
 }

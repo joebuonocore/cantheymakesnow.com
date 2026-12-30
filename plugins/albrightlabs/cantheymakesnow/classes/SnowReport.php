@@ -860,7 +860,7 @@ class SnowReport
         if (empty($result['resort'])) {
             return [];
         }
-        $name = $result['resort']['name'];
+        $name = ResortAnswers::name($result['resort']['name'], $result['resort']['state'] ?? null);
         $now = ($now ?? Carbon::now())->copy()->setTimezone($result['timeZone'] ?? 'America/New_York');
         $asOf = 'As of ' . $now->format('g:i A T') . ' on ' . $now->format('M j, Y');
         $two = self::bothUnits($result);

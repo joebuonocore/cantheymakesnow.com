@@ -37,16 +37,16 @@ description = "A \"which resorts\" page (/open-now, /night-skiing, /ski-by-train
 
             {% if list.groups|length > 3 %}
                 <nav class="resort-list__jumps" aria-label="Jump to a state or region">
-                    {% for c in list.jumps %}
+                    {% for c in list.jumps %}<div data-group="{{ c.code|lower }}">
                         {% if list.jumps|length > 1 %}<p class="resort-list__jump-name" id="jump{{ loop.index }}">{{ c.name }}</p>{% endif %}
                         <div class="resort-list__jump"{% if list.jumps|length > 1 %} role="group" aria-labelledby="jump{{ loop.index }}"{% endif %}>{% for g in c.groups %}<a class="link-chip" href="#{{ g.id }}">{{ g.name }}</a>{% endfor %}</div>
-                    {% endfor %}
+                    </div>{% endfor %}
                 </nav>
             {% endif %}
 
             {% for g in list.groups %}
                 {% set show = g.show ?? t %}
-                <section class="list-card resort-list__group" id="{{ g.id }}" aria-labelledby="{{ g.id }}Title">
+                <section class="list-card resort-list__group" id="{{ g.id }}"{% if g.country ?? null %} data-group="{{ g.country|lower }}"{% endif %} aria-labelledby="{{ g.id }}Title">
                     <h2 class="section-title" id="{{ g.id }}Title">{% if g.url %}<a href="{{ g.url }}">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %} <span>{{ g.count ?? (g.rows|length ~ (g.rows|length == 1 ? ' resort' : ' resorts')) }}</span></h2>
                     {% if show == 'none' %}
                         <ul class="resort-links">{% for r in g.rows %}<li><a href="{{ r.url }}">{{ r.name }}</a></li>{% endfor %}</ul>
@@ -63,7 +63,7 @@ description = "A \"which resorts\" page (/open-now, /night-skiing, /ski-by-train
                             </tr></thead>
                             <tbody>
 {# (On one line: hundreds of rows.) #}
-{% for r in g.rows %}<tr><th scope="row"><a href="{{ r.url }}">{{ r.name }}</a>{% if not g.url %} <span class="top-list__state">{{ r.state|stateLabel }}</span>{% endif %}</th>{% if show == 'open-now' %}<td>{% partial 'open-word' r=r %}</td><td>{{ r.hours ?: dash|raw }}</td><td>{% if r.opens and r.closes %}{{ r.opens|date('M j', false) }} to {{ r.closes|date('M j', false) }}{% elseif r.closes %}To {{ r.closes|date('M j', false) }}{% elseif r.opens %}From {{ r.opens|date('M j', false) }}{% else %}{{ dash|raw }}{% endif %}</td>{% elseif show == 'night-skiing' %}<td class="resort-list__text">{{ r.night }}</td><td>{{ r.nights ?: dash|raw }}</td>{% elseif show == 'ski-by-train' %}<td class="resort-list__text">{{ r.way }}</td>{% elseif show == 'guns' %}<td><strong>{{ r.guns|number_format }}</strong></td><td>{{ r.cover ?: dash|raw }}</td>{% else %}<td><strong>{{ r.pct }}%</strong>{% if r.whole %} <span class="top-list__state">whole region</span>{% endif %}</td><td>{{ r.guns ? r.guns|number_format : dash|raw }}</td>{% endif %}</tr>
+{% for r in g.rows %}<tr><th scope="row"><a href="{{ r.url }}">{{ r.name }}</a>{% if not g.url %} <span class="top-list__state">{{ r.state|stateLabel }}</span>{% endif %}</th>{% if show == 'open-now' %}<td>{% partial 'open-word' r=r %}</td><td>{{ r.hours ? r.hours|replace({' AM': ' AM', ' PM': ' PM'}) : dash|raw }}</td><td>{% if r.opens and r.closes %}{{ r.opens|date('M j', false) }} to {{ r.closes|date('M j', false) }}{% elseif r.closes %}To {{ r.closes|date('M j', false) }}{% elseif r.opens %}From {{ r.opens|date('M j', false) }}{% else %}{{ dash|raw }}{% endif %}</td>{% elseif show == 'night-skiing' %}<td class="resort-list__text">{{ r.night }}</td><td>{{ r.nights ?: dash|raw }}</td>{% elseif show == 'ski-by-train' %}<td class="resort-list__text">{{ r.way }}</td>{% elseif show == 'guns' %}<td><strong>{{ r.guns|number_format }}</strong></td><td>{{ r.cover ?: dash|raw }}</td>{% else %}<td><strong>{{ r.pct }}%</strong>{% if r.whole %} <span class="top-list__state">whole region</span>{% endif %}</td><td>{{ r.guns ? r.guns|number_format : dash|raw }}</td>{% endif %}</tr>
 {% endfor %}                            </tbody>
                         </table>
                     </div>

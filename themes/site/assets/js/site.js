@@ -251,6 +251,27 @@
     }
     CTMS.setCountry = setCountry;
 
+    // On those pages the chosen country's groups and jump links come first (Canada's before the US's, France's before Austria's).
+    function ownCountryFirst() {
+        document.querySelectorAll('.resort-list, .resort-list__jumps').forEach(function (box) {
+            var groups = Array.prototype.filter.call(box.children, function (el) { return el.hasAttribute('data-group'); });
+            if (groups.length < 2) {
+                return;
+            }
+            // (Their own order, kept to go back to.)
+            groups.forEach(function (el, i) { if (!el.hasAttribute('data-at')) { el.setAttribute('data-at', i); } });
+            var c = country();
+            var after = document.createComment('');
+            box.insertBefore(after, groups[groups.length - 1].nextSibling);
+            groups.sort(function (a, b) {
+                return (b.getAttribute('data-group') === c) - (a.getAttribute('data-group') === c) || a.getAttribute('data-at') - b.getAttribute('data-at');
+            }).forEach(function (el) { box.insertBefore(el, after); });
+            after.remove();
+        });
+    }
+    ownCountryFirst();
+    document.addEventListener('ctms:country', ownCountryFirst);
+
     // A "which resorts" page has an address per part of the world: picking a country opens its own.
     document.addEventListener('ctms:country', function () {
         var c = country();
@@ -3800,6 +3821,20 @@
             line.hidden = !out.length;
             line.textContent = !out.length ? '' : whyOut(out, date) + (fine.length ? '; fine on your ' + passList(fine) : '');
         });
+        // The line that names the best day says so too.
+        var best = document.querySelector('.verdict__summary[data-date]');
+        if (best) {
+            var tile = document.querySelector('.verdict-day.is-blacked-out[data-date="' + best.getAttribute('data-date') + '"]');
+            var word = best.querySelector('.verdict__summary-pass');
+            if (tile && !word) {
+                word = document.createElement('span');
+                word.className = 'verdict__summary-pass';
+                best.appendChild(word);
+            }
+            if (word) {
+                word.textContent = tile ? ' (not on your pass that day)' : '';
+            }
+        }
         // The early-look days: hatched when every saved pass that covers the resort is blacked out.
         document.querySelectorAll('[data-verdict-later] li[data-date]').forEach(function (cell) {
             var date = cell.getAttribute('data-date');

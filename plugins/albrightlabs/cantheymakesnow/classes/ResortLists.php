@@ -73,22 +73,34 @@ class ResortLists
             $dates = SeasonFacts::dates($f);
             $evening = SeasonFacts::eveningOnly($f);
             $today = in_array($kind, ['running', 'open', 'maybe'], true) && !$evening ? LiftHours::on($f['entry'], Carbon::parse($f['date'])) : null;
-            $way = ($f['transport']['train'] ?? null) !== 'none' ? $f['transport'] : null;
+            $way = $f['transport']['public'] ?? null;
             $snow = SnowmakingFacts::forSlug($r->slug);
             $rows[$r->slug] = [
                 'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => Resort::urlFor($r->slug), 'date' => $f['date'], 'rank' => $rank[$r->slug] ?? 9999,
                 'kind' => $kind, 'basis' => $f['on']['basis'] ?? null, 'word' => self::word($kind, $f),
                 'hours' => $today ? LiftHours::label($today['open']) . ' to ' . LiftHours::label($today['close']) : ($evening && $kind !== null ? 'Evening only' : null),
                 'opens' => $dates['opens'], 'closes' => $dates['closes'],
-                'night' => $f['night'] && $f['night']['now'] !== 'Over for this season' ? ucfirst(preg_replace('/^(Once it opens|In season): /', '', (string) $f['night']['text'])) : null,
+                'night' => self::nights($f['night']),
                 'nights' => $f['night']['season'] ?? null, 'nightChecked' => $f['night'] ? (NightSkiing::forSlug($r->slug)['checked'] ?? null) : null,
                 'noNight' => !$f['night'] && isset(NightSkiing::all()['none'][$r->slug]),
-                'train' => $way['train'] ?? null,
-                'way' => $way ? rtrim($way['text'], '.') . '.' . ($way['total'] ? ' ' . rtrim($way['total'], '.') . '.' : '') : null,
+                'train' => $way ? ($f['transport']['train'] ?? null) : null, 'way' => $way,
                 'pct' => $snow['pct'] ?? null, 'cover' => $snow['coverage'] ?? null, 'whole' => $snow['whole'] ?? false, 'guns' => $snow['guns'] ?? null, 'none' => $snow['none'] ?? false,
             ];
         }
         return $rows;
+    }
+
+    /** Which nights, for a list: "Wed to Sat until 9 PM", "Nightly until 9 PM, once it opens", "Over for this season". */
+    protected static function nights(?array $night): ?string
+    {
+        if (!$night) {
+            return null;
+        }
+        if ($night['now'] === 'Over for this season') {
+            return $night['now'];
+        }
+        preg_match('/^(?:(Once it (?:re)?opens|In season): )?(.*)$/s', (string) $night['text'], $m);
+        return ucfirst($m[2]) . (str_starts_with($m[1], 'Once') ? ', ' . lcfirst($m[1]) : '');
     }
 
     /** "14 of 22 lifts", "Yes", "Should be", "Opens Jan 9": the "Open today" column. Null when we can't say. */
@@ -116,6 +128,12 @@ class ResortLists
     public static function isOpen(array $r): bool
     {
         return in_array($r['kind'], ['running', 'idle', 'open', 'maybe', 'shut'], true);
+    }
+
+    /** Its lifts run today, or should: not one that's shut on this day of the week, or shows none running. */
+    public static function runsToday(array $r): bool
+    {
+        return in_array($r['kind'], ['running', 'open'], true);
     }
 
     /** The address of a topic's page for a part of the world. */
@@ -197,7 +215,7 @@ class ResortLists
         $jumps = [];
         foreach ($page['groups'] as $g) {
             $c = $g['country'] ?? '';
-            $jumps[$c] ??= ['name' => LostSkiAreas::COUNTRY_NAMES[$c] ?? $c, 'groups' => []];
+            $jumps[$c] ??= ['code' => $c, 'name' => LostSkiAreas::COUNTRY_NAMES[$c] ?? $c, 'groups' => []];
             $jumps[$c]['groups'][] = ['id' => $g['id'], 'name' => $g['name']];
         }
         $more = ['open-now' => 'ski resorts open now', 'night-skiing' => 'night skiing', 'ski-by-train' => 'skiing by train or bus', 'most-snowmaking' => 'the most snowmaking'];
@@ -227,23 +245,25 @@ class ResortLists
         $south = SeasonWeek::COUNTRIES[$country]['south'];
         // From April (October in the south) the question is who's still open, and until when.
         $spring = SeasonStatus::lateOn($now->month, $south) && ($south ? $now->month === 10 : $now->month <= 6);
-        $open = array_values(array_filter($rows, [self::class, 'isOpen']));
-        $reported = count(array_filter($open, fn ($r) => self::reported($r)));
-        $waiting = count(array_filter($rows, fn ($r) => $r['kind'] === 'not-yet'));
-        $closed = count(array_filter($rows, fn ($r) => $r['kind'] === 'closed'));
+        $open = array_values(array_filter($rows, [self::class, 'isOpen'])); // (in season, shut today or not)
+        $today = array_filter($open, [self::class, 'runsToday']);
+        $reported = count(array_filter($today, [self::class, 'reported']));
+        $dated = count($today) - $reported;
+        $kinds = fn (string ...$k) => count(array_filter($rows, fn ($r) => in_array($r['kind'], $k, true)));
+        [$shut, $maybe, $waiting, $closed] = [$kinds('shut', 'idle'), $kinds('maybe'), $kinds('not-yet'), $kinds('closed')];
         $unknown = count($rows) - count($open) - $waiting - $closed;
-        $by = array_filter([
-            $reported ? "{$reported} by their own lift reports" : null,
-            count($open) - $reported ? (count($open) - $reported) . ' by published dates and ski reports' : null,
-        ]);
         $rest = array_filter([
+            $shut ? "{$shut} more " . ($shut === 1 ? 'is' : 'are') . ' in season but not running' . ($maybe ? '' : ' today') : null,
+            $maybe ? "{$maybe} may open for the holidays" : null,
             $waiting ? "{$waiting} " . ($waiting === 1 ? "hasn't" : "haven't") . ' opened yet' : null,
             $closed ? "{$closed} " . ($closed === 1 ? 'has' : 'have') . ' closed for the season' : null,
             $unknown ? "we can't confirm {$unknown}" : null,
         ]);
-        $summary = 'As of ' . $now->format('g:i A T') . ' on ' . $now->format('M j, Y') . ', ' . ($open ? count($open) . ' of the ' . count($rows) : 'none of the ' . count($rows)) . " ski resorts we track in {$place['where']} "
-            . ($open ? (count($open) === 1 ? 'is' : 'are') . ' open for the season' . (count($by) === 1 ? ', ' . preg_replace('/^\d+ /', '', reset($by)) : ': ' . ResortHub::listWords(array_values($by))) : 'is open for the season') . '.'
-            . ($rest ? ' ' . ucfirst(ResortHub::listWords(array_values($rest))) . '.' : '');
+        $summary = 'As of ' . $now->format('g:i A T') . ' on ' . $now->format('M j, Y') . ', ' . match (true) {
+            !$today => 'none of the ' . count($rows) . " ski resorts we track in {$place['where']} is confirmed open today",
+            default => count($today) . ' of the ' . count($rows) . " ski resorts we track in {$place['where']} " . self::openWords($reported, $dated) . ' open today'
+                . ($reported && $dated ? ": {$reported} by their own lift reports and {$dated} by published dates and ski reports" : ($reported ? ', by their own lift reports' : ', by published dates and ski reports')),
+        } . '.' . ($rest ? ' ' . ucfirst(ResortHub::listWords(array_values($rest))) . '.' : '');
         $ahead = $now->copy()->addDays(self::SOON_DAYS)->toDateString();
         $soon = array_values(array_filter($rows, fn ($r) => $r['kind'] === 'not-yet' && $r['opens'] && $r['opens'] > $r['date'] && $r['opens'] <= $ahead));
         usort($soon, fn ($a, $b) => [$a['opens'], $a['name']] <=> [$b['opens'], $b['name']]);
@@ -258,8 +278,14 @@ class ResortLists
             'heading' => ($spring ? 'Which ski resorts are still open in ' : 'Which ski resorts are open now in ') . $place['where'] . '?',
             'summary' => $summary,
             'soon' => $soon,
-            'groups' => $spring ? [['id' => 'open', 'name' => 'Open, latest to close first', 'url' => null, 'rows' => $open]] : self::byState($rows, $country, fn ($a, $b) => [self::isOpen($b), $a['name']] <=> [self::isOpen($a), $b['name']]),
+            'groups' => $spring ? [['id' => 'open', 'name' => 'Open, latest to close first', 'url' => null, 'rows' => $open]] : self::byState($rows, $country, fn ($a, $b) => [self::runsToday($b), self::isOpen($b), $a['name']] <=> [self::runsToday($a), self::isOpen($a), $b['name']]),
         ];
+    }
+
+    /** "are", "should be", or both: as sure as the reports ($reported) and dates ($dated) behind them. */
+    protected static function openWords(int $reported, int $dated): string
+    {
+        return $reported && $dated ? 'are or should be' : ($dated ? 'should be' : ($reported === 1 ? 'is' : 'are'));
     }
 
     protected static function pageNightSkiing(array $rows, string $country, array $place, Carbon $now): array
@@ -270,7 +296,7 @@ class ResortLists
             'title' => "Night Skiing in {$place['title']}: " . count($rows) . ' Resorts, Nights and Hours | Can They Make Snow?',
             'description' => count($rows) . " ski resorts in {$place['where']} with night skiing: which nights each one runs and until when, {$place['by']}, with where each one says so.",
             'heading' => "Which ski resorts have night skiing in {$place['where']}?",
-            'summary' => 'As of ' . $now->format('M j, Y') . ', ' . count($rows) . " ski resorts we track in {$place['where']} run night skiing this season" . ($late ? ', and ' . count($late) . ' of them ' . (count($late) === 1 ? 'stays' : 'stay') . ' open until 10 PM or later on some nights' : '') . '.'
+            'summary' => 'As of ' . $now->format('M j, Y') . ', ' . count($rows) . " ski resorts we track in {$place['where']} have night skiing" . ($late ? ', and ' . count($late) . ' of them ' . (count($late) === 1 ? 'stays' : 'stay') . ' open until 10 PM or later on some nights' : '') . '.'
                 . ($none ? " {$none} more " . ($none === 1 ? 'lists' : 'list') . " none. We haven't found an answer for the rest." : ''),
             'groups' => self::byState($rows, $country),
         ];
@@ -312,14 +338,15 @@ class ResortLists
         usort($guns, fn ($a, $b) => [$b['guns'], $a['name']] <=> [$a['guns'], $b['name']]);
         $guns = array_slice($guns, 0, 25); // (the heading says "the top 25")
         $full = count(array_filter($cover, fn ($r) => $r['pct'] >= 100));
+        // ("Every trail" is for the ones that say trails.)
         $top = $guns[0] ?? null;
         return [
             'where' => 'the world',
             'title' => 'Ski Resorts With the Most Snowmaking: Coverage and Snow Guns | Can They Make Snow?',
-            'description' => "{$full} ski resorts can make snow on every trail." . ($top ? " {$top['name']} has the most snow guns we've found, " . number_format($top['guns']) . '.' : '') . ' Published snowmaking coverage and snow guns, resort by resort, and the ones we know make no snow at all.',
+            'description' => "{$full} ski resorts publish snowmaking on all of their terrain or trails." . ($top ? " {$top['name']} has the most snow guns we've found, " . number_format($top['guns']) . '.' : '') . ' Published snowmaking coverage and snow guns, resort by resort, and the ones we know make no snow at all.',
             'heading' => 'Which ski resorts have the most snowmaking?',
             'summary' => 'As of ' . $now->format('M j, Y') . ', ' . count($cover) . " ski resorts we track publish how much of their terrain or trails snowmaking covers, and {$full} of them cover all of it."
-                . ($top ? " {$top['name']} has the most snow guns we've found: " . number_format($top['guns']) . '.' : '') . ($none ? ' ' . count($none) . ' that we know of make no snow at all.' : ''),
+                . ($top ? " {$top['name']} has the most snow guns we've found: " . number_format($top['guns']) . '.' : '') . ($none ? ' ' . count($none) . ' ski resorts that we know of make no snow at all.' : ''),
             'groups' => array_values(array_filter([
                 ['id' => 'snow-guns', 'name' => 'Most snow guns', 'url' => null, 'rows' => $guns, 'show' => 'guns', 'count' => 'the top ' . count($guns)],
                 ['id' => 'coverage', 'name' => 'Share of terrain or trails covered', 'url' => null, 'rows' => $cover, 'show' => 'cover'],
@@ -359,61 +386,76 @@ class ResortLists
         }
         $asOf = Carbon::parse(max(array_column($rows, 'date')))->format('M j, Y');
         $n = count($rows);
-        $of = $n === 1 ? "the one ski resort we track in {$where}" : "the {$n} ski resorts we track in {$where}";
         $one = $rows[0];
         $soon = fn ($r) => $r['opens'] && $r['opens'] > $r['date'];
         $more = fn (string $topic, string $name) => self::link($topic, $codes[0], $name);
         $out = [];
 
-        $open = array_filter($rows, [self::class, 'isOpen']);
         $known = array_filter($rows, fn ($r) => $r['kind'] !== null);
         if ($known) {
+            $of = fn (callable $test) => array_filter($rows, $test);
+            $today = $of([self::class, 'runsToday']);
+            [$reported, $dated] = [array_filter($today, [self::class, 'reported']), array_filter($today, fn ($r) => !self::reported($r))];
             $say = array_filter([
-                'By their own lift reports' => self::names(array_filter($open, [self::class, 'reported'])),
-                'By published dates and ski reports' => self::names(array_filter($open, fn ($r) => !self::reported($r))),
-                'Not open yet' => self::names(array_filter($rows, fn ($r) => $r['kind'] === 'not-yet' && $r['word'] !== 'Closed for now'), fn ($r) => $soon($r) ? Carbon::parse($r['opens'])->format('M j') : null),
-                'Closed for now' => self::names(array_filter($rows, fn ($r) => $r['word'] === 'Closed for now')),
-                'Closed for the season' => self::names(array_filter($rows, fn ($r) => $r['kind'] === 'closed')),
-                "We can't confirm" => self::names(array_filter($rows, fn ($r) => $r['kind'] === null || $r['kind'] === 'unsure')),
+                'By their own lift reports' => self::names($reported),
+                'By published dates and ski reports' => self::names($dated),
+                'In season, but not running today' => self::names($of(fn ($r) => in_array($r['kind'], ['shut', 'idle'], true))),
+                'May open for the holidays, so check first' => self::names($of(fn ($r) => $r['kind'] === 'maybe')),
+                'Not open yet' => self::names($of(fn ($r) => $r['kind'] === 'not-yet' && $r['word'] !== 'Closed for now'), fn ($r) => $soon($r) ? Carbon::parse($r['opens'])->format('M j') : null),
+                'Closed for now' => self::names($of(fn ($r) => $r['word'] === 'Closed for now')),
+                'Closed for the season' => self::names($of(fn ($r) => $r['kind'] === 'closed')),
+                "We can't confirm" => self::names($of(fn ($r) => $r['kind'] === null || $r['kind'] === 'unsure')),
             ]);
+            $words = self::openWords(count($reported), count($dated));
             $lead = "As of {$asOf}, " . match (true) {
-                $n === 1 && $open => "{$one['name']}, {$of}, is open for the season, " . (self::reported($one) ? 'by its own lift report' : 'by published dates or a ski report'),
-                $n === 1 => "{$one['name']}, {$of}, " . match (true) {
-                    $one['word'] === 'Closed for now' => 'is closed for now',
-                    $one['kind'] === 'not-yet' => $soon($one) ? 'plans to open on ' . Carbon::parse($one['opens'])->format('M j, Y') : "hasn't opened yet",
-                    $one['kind'] === 'closed' => 'is closed for the season',
+                $n === 1 => "{$one['name']}, the one ski resort we track in {$where}, " . match ($one['word'] === 'Closed for now' ? 'paused' : $one['kind']) {
+                    'running', 'open' => "{$words} open" . ($reported ? ', by its own lift report' : ', by its published dates or a ski report'),
+                    'shut', 'idle' => "is in season but isn't running today",
+                    'maybe' => 'may be open for the holidays, so check first',
+                    'paused' => 'is closed for now',
+                    'not-yet' => $soon($one) ? 'plans to open on ' . Carbon::parse($one['opens'])->format('M j, Y') : "hasn't opened yet",
+                    'closed' => 'is closed for the season',
                     default => "may or may not be open: we can't confirm it",
                 },
-                count($open) === $n => ($n === 2 ? 'both' : "all {$n}") . " ski resorts we track in {$where} are open for the season",
-                !$open => ($n === 2 ? "neither of the two ski resorts we track in {$where}" : "none of {$of}") . ' is confirmed open for the season',
-                default => count($open) . " of {$of} " . (count($open) === 1 ? 'is' : 'are') . ' open for the season',
+                count($today) === $n => ($n === 2 ? 'both' : "all {$n}") . " ski resorts we track in {$where} {$words} open",
+                !$today => ($n === 2 ? 'neither of the two' : "none of the {$n}") . " ski resorts we track in {$where} is confirmed open today",
+                default => count($today) . " of the {$n} ski resorts we track in {$where} {$words} open",
             } . '.';
             $out[] = ['q' => "What ski resorts are open in {$where} right now?", 'a' => $lead . ($n > 1 ? ' ' . implode(' ', array_map(fn ($k, $v) => "{$k}: {$v}.", array_keys($say), $say)) : ''), 'more' => $more('open-now', 'Every resort open now in {place}')];
         }
 
         $night = array_values(array_filter($rows, fn ($r) => $r['night']));
         if ($night) {
-            $few = count($night) <= 6;
+            $m = count($night);
+            $few = $m <= 6;
             $checked = array_filter(array_column($night, 'nightChecked'));
             $days = $checked ? array_map(fn ($d) => Carbon::parse($d), array_unique([min($checked), max($checked)])) : [];
-            $out[] = ['q' => "Which ski resorts in {$where} have night skiing?", 'a' => (count($night) === 1 ? "{$night[0]['name']}: {$night[0]['night']}" : ucfirst(self::number(count($night))) . ' of them: ' . self::names($night, $few ? fn ($r) => preg_replace_callback('/^(Nightly|Nights|Select|Not|If)\b/', fn ($m) => lcfirst($m[0]), $r['night']) : null, $few ? 6 : 12)) . '.'
-                . ($days ? ' (Checked ' . (count($days) === 1 ? $days[0]->format('M j, Y') : $days[0]->format('M j') . ' to ' . $days[1]->format('M j, Y')) . ". Each resort's page names its source.)" : ''), 'more' => $more('night-skiing', 'Night skiing across {place}')];
+            // Only the ones we found: the rest may well run nights.
+            $silent = array_filter($rows, fn ($r) => !$r['night'] && !$r['noNight']);
+            $which = fn ($r) => preg_replace_callback('/^(Nightly|Nights|Select|Not|Off|Over|If)\b/', fn ($m) => lcfirst($m[0]), str_replace([': ', '. Planned'], [' ', '; planned'], $r['night']));
+            $out[] = ['q' => "Which ski resorts in {$where} have night skiing?", 'a' => ($m === 1 ? "In {$where}, {$night[0]['name']} has night skiing: " . $which($night[0])
+                    : ($m === $n ? ($n === 2 ? 'Both' : "All {$n}") : ucfirst(self::number($m))) . " ski resorts we track in {$where} have night skiing: " . self::names($night, $few ? $which : null, $few ? 6 : 12)) . '.'
+                . ($silent ? " We haven't found an answer for " . self::names($silent, null, 4) . '.' : '')
+                . ($days ? ' (Checked ' . (count($days) === 1 ? $days[0]->format('M j, Y') : $days[0]->format('M j') . ' to ' . $days[1]->format('M j, Y')) . '.)' : ''), 'more' => $more('night-skiing', 'Night skiing across {place}')];
         }
 
-        $closing = array_values(array_filter($rows, fn ($r) => $r['closes'] && $r['closes'] >= $r['date'] && self::isOpen($r) || ($r['closes'] && $r['kind'] === 'not-yet')));
+        $closing = array_values(array_filter($rows, fn ($r) => $r['closes'] && $r['closes'] >= $r['date'] && (self::isOpen($r) || $r['kind'] === 'not-yet')));
         if (count($closing) >= 2) {
             usort($closing, fn ($a, $b) => [$b['closes'], $a['name']] <=> [$a['closes'], $b['name']]);
-            $last = array_values(array_filter($closing, fn ($r) => $r['closes'] === $closing[0]['closes']));
-            $next = array_slice($closing, count($last), 3);
-            $out[] = ['q' => "Which ski resorts in {$where} stay open latest?", 'a' => (count($last) === count($closing)
-                    ? (count($closing) === $n ? '' : 'Of the ones with a published closing day, ') . self::names($last) . (count($last) === 2 ? ' both' : ' all') . ' plan to stay open to ' . Carbon::parse($last[0]['closes'])->format('M j, Y') . '.'
-                    : 'Of the ' . count($closing) . ' with a published closing day, ' . self::names($last) . (count($last) === 1 ? ' plans' : ' plan') . ' to stay open longest, to ' . Carbon::parse($last[0]['closes'])->format('M j, Y') . '.')
-                . ($next ? ' Next: ' . self::names($next, fn ($r) => Carbon::parse($r['closes'])->format('M j')) . '.' : '') . ' Dates can move with the snow.', 'more' => null];
+            $on = fn (string $day) => array_values(array_filter($closing, fn ($r) => $r['closes'] === $day));
+            $last = $on($closing[0]['closes']);
+            // (Everyone who closes on the next day down, so no tie is cut in two.)
+            $next = isset($closing[count($last)]) ? $on($closing[count($last)]['closes']) : [];
+            $to = fn (array $r) => Carbon::parse($r[0]['closes'])->format('M j, Y');
+            $out[] = ['q' => "Which ski resorts in {$where} stay open latest?", 'a' => 'By the closing days and lift hours that ' . (count($closing) === $n ? '' : self::number(count($closing)) . ' of ') . "the {$n} ski resorts we track in {$where} have posted, " . self::names($last) . (count($last) === 1 ? ' runs' : ' run') . " latest, to {$to($last)}."
+                . ($next ? ' Then ' . self::names($next) . ", to {$to($next)}." : '') . ' Dates can move with the snow.', 'more' => null];
         }
 
-        $by = ['Train to the village or the lifts' => array_filter($rows, fn ($r) => $r['train'] === 'resort'), 'Train, then a bus or shuttle' => array_filter($rows, fn ($r) => $r['train'] === 'near'), 'Train, then a taxi' => array_filter($rows, fn ($r) => $r['train'] === 'taxi'), 'Bus or shuttle' => array_filter($rows, fn ($r) => $r['way'] && !$r['train'])];
-        if (array_filter($by)) {
-            $out[] = ['q' => "Can you ski in {$where} without a car?", 'a' => 'Yes. ' . implode(' ', array_map(fn ($k, $v) => "{$k}: " . self::names($v) . '.', array_keys(array_filter($by)), array_filter($by))), 'more' => $more('ski-by-train', 'How to get to each one')];
+        $by = array_filter(array_map(fn ($k) => array_filter($rows, fn ($r) => $r['way'] && ($r['train'] ?? 'bus') === $k), array_combine(array_keys(self::WAYS), array_keys(self::WAYS))));
+        if ($by) {
+            $m = array_sum(array_map('count', $by));
+            $names = ['resort' => 'Train to the village or the lifts'] + self::WAYS;
+            $out[] = ['q' => "Can you ski in {$where} without a car?", 'a' => "Yes, at " . self::number($m) . ($m === 1 ? ' ski resort' : ' ski resorts') . " we've found in {$where}. " . implode(' ', array_map(fn ($k, $v) => "{$names[$k]}: " . self::names($v) . '.', array_keys($by), $by)), 'more' => $more('ski-by-train', 'How to get to each one')];
         }
 
         $cover = array_values(array_filter($rows, fn ($r) => $r['pct'] !== null && !$r['none']));
@@ -422,11 +464,10 @@ class ResortLists
             // Everyone that covers all of it ties for first.
             $full = array_values(array_filter($cover, fn ($r) => $r['pct'] >= 100));
             $rest = array_slice($cover, count($full));
-            $out[] = ['q' => "Which ski resorts in {$where} have the most snowmaking?", 'a' => 'By the share of terrain or trails it covers, of the ' . count($cover) . ' that publish it: '
-                . implode(' ', array_filter([
-                    $full ? self::names($full, null, 8, true) . (count($full) === 1 ? ' covers' : ' cover') . ' all of it.' : null,
-                    $rest && count($full) < 8 ? ($full ? 'Next: ' : '') . self::names(array_slice($rest, 0, 4), fn ($r) => "{$r['pct']}%", 4, true) . '.' : null,
-                ])), 'more' => $more('most-snowmaking', 'The most snowmaking anywhere')];
+            $lead = ($n === count($cover) ? "Of the {$n}" : 'Of the ' . self::number(count($cover))) . " ski resorts in {$where} that publish how much of their terrain or trails snowmaking covers, ";
+            $out[] = ['q' => "Which ski resorts in {$where} have the most snowmaking?", 'a' => $full
+                ? $lead . self::names($full, null, 8, true) . (count($full) === 1 ? ' covers' : ' cover') . ' all of it.' . ($rest && count($full) < 8 ? ' Next: ' . self::names($rest, fn ($r) => "{$r['pct']}%", 4, true) . '.' : '')
+                : $lead . 'the most is at ' . self::names($rest, fn ($r) => "{$r['pct']}%", 4, true) . '.', 'more' => $more('most-snowmaking', 'The most snowmaking anywhere')];
         }
         return $out;
     }

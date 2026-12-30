@@ -534,8 +534,8 @@ class DayVerdictRulesTest extends TestCase
         $this->assertSame(['title' => 'Not open yet: opens Saturday, Jan 9', 'detail' => 'The resort’s planned opening day, in 12 days', 'date' => ['month' => 'Jan', 'day' => '9']], $band(['opens' => '2027-01-09'], '2026-12-28'));
         $this->assertSame('The resort’s planned opening day, tomorrow', $band(['opens' => '2027-01-09'], '2027-01-08')['detail']);
         $this->assertSame('The resort’s planned opening day', $band(['opens' => '2027-06-12'], '2026-12-28')['detail'], 'Months away: no count');
-        $this->assertSame(['title' => 'Not open yet', 'detail' => 'No opening day given as of Dec 27', 'date' => null], $band(['waiting' => '2026-12-27'], '2026-12-28'));
-        $this->assertSame(['title' => "We can't confirm it's open", 'detail' => 'No opening day given as of Dec 7. Check with the resort first.', 'date' => null], $band(['waiting' => '2026-12-07'], '2026-12-28'));
+        $this->assertSame(['title' => 'Not open yet', 'detail' => 'We found no opening day as of Dec 27', 'date' => null], $band(['waiting' => '2026-12-27'], '2026-12-28'));
+        $this->assertSame(['title' => "We can't confirm it's open", 'detail' => 'We found no opening day as of Dec 7. Check with the resort first.', 'date' => null], $band(['waiting' => '2026-12-07'], '2026-12-28'));
         $this->assertSame(['title' => 'Closed for the season', 'detail' => null, 'date' => null], $band(['opens' => '2026-12-01', 'closes' => '2027-03-28'], '2027-04-02'));
     }
 
@@ -566,10 +566,10 @@ class DayVerdictRulesTest extends TestCase
         $this->assertNull(SeasonStatus::on(['planned' => null, 'feed' => null], $day), 'No feed, no dates: we can\'t tell');
         // Postponed with no new date: not open, for a while after the notice.
         $waiting = ['opens' => null, 'closes' => '2027-03-28', 'waiting' => '2026-12-26', 'source' => 'https://example.com/season'];
-        $this->assertSame(['not-yet', 'Not open yet: no opening day given as of Dec 26'], array_values(array_intersect_key(SeasonStatus::on(['planned' => $waiting], $day), array_flip(['state', 'text']))));
+        $this->assertSame(['not-yet', 'Not open yet: we found no opening day as of Dec 26'], array_values(array_intersect_key(SeasonStatus::on(['planned' => $waiting], $day), array_flip(['state', 'text']))));
         $this->assertSame('open', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-01-06'))['state'], 'An old notice says nothing');
         // ...so its days are rated, but it's never called open: "check first", and no alert or best day.
-        $this->assertSame('May not be open: no opening day given as of Dec 26', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-01-06'))['check']);
+        $this->assertSame('May not be open: we found no opening day as of Dec 26', SeasonStatus::on(['planned' => $waiting], Carbon::parse('2027-01-06'))['check']);
         $old = DayVerdict::build($this->input($this->morning('2027-01-09'), fn () => [], ['season' => ['planned' => $waiting]]));
         $this->assertStringContainsString("We can't confirm it's open", $old['season']['text']);
         $kept = DayVerdict::stored($old);

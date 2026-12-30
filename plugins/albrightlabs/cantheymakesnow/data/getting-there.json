@@ -1480,7 +1480,8 @@
   },
   "kasberg": {
    "text": "Take the Almtalbahn from Linz or Wels to Grünau im Almtal. A free ski bus goes on to the lifts.",
-   "source": "https://www.salzkammergut.at/oesterreich-poi/detail/200876/familienskigebiet-kasberg-almtal.html"
+   "source": "https://www.salzkammergut.at/oesterreich-poi/detail/200876/familienskigebiet-kasberg-almtal.html",
+   "train": "near"
   },
   "katashina-kogen": {
    "from": "Tokyo",
@@ -2071,7 +2072,7 @@
    "from": "Sendai",
    "rail": null,
    "last": {
-    "mode": "direct day-trip bus, Shirokuma, reserved, 19 Dec-14 Mar",
+    "mode": "direct day-trip bus, Shirokuma, some days, reserved, 19 Dec-14 Mar",
     "minutes": null
    },
    "total": null,
@@ -2385,8 +2386,7 @@
   },
   "nordkette": {
    "text": "The Hungerburg funicular leaves from the Altstadt station, 5 minutes on foot from Innsbruck's Golden Roof or the Museumstraße tram and bus stop.",
-   "source": "https://nordkette.com/service/anfahrt/",
-   "train": "near"
+   "source": "https://nordkette.com/service/anfahrt/"
   },
   "northstar-california": {
    "text": "Free TART buses on Highway 267 run between Truckee and Crystal Bay, with stops near Northstar Village.",
@@ -3217,21 +3217,6 @@
    "source": "https://www.tambara.co.jp/winter/access/train/",
    "train": "near"
   },
-  "tangram-ski-circus": {
-   "from": "Tokyo",
-   "rail": {
-    "line": "Hokuriku Shinkansen (Nagano or Iiyama)",
-    "station": "Iiyama / Kurohime",
-    "minutes": null
-   },
-   "last": {
-    "mode": "shuttle bus, Tangram Madarao bus line",
-    "minutes": null
-   },
-   "total": null,
-   "source": "https://www.tangram.jp/access/",
-   "train": "near"
-  },
   "tanigawadake-tenjindaira": {
    "from": "Tokyo",
    "rail": {
@@ -3456,9 +3441,8 @@
    "train": "near"
   },
   "val-senales": {
-   "text": "Bus 261 runs every hour between Naturns and the Schnals valley. Change in Naturns for the train or bus 251 to Merano.",
-   "source": "https://suedtirolmobil.info/en/news/details/merano-meran-and-surroundings-venosta-vinschgau",
-   "train": "near"
+   "text": "Bus 261 runs every hour from Merano to Kurzras, where the lifts start.",
+   "source": "https://www.schnalstal.com/de/anfahrt-schnalstal-suedtirol"
   },
   "val-thorens": {
    "text": "Trains stop at Moûtiers, and bus S63 runs from the station to Val Thorens all year, more often in winter.",

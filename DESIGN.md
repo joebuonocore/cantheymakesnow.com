@@ -134,7 +134,7 @@ The last block: our own notice ("© 2026 Albright Labs LLC") on a line of its ow
 
 ### Quick answers (resort, state and region pages)
 
-`.resort-faq` with `.resort-faq__list`: a question in bold, its answer in one or two dated sentences that make sense quoted alone (they name the resort or state), two columns read down the left first from 42rem wide, one on phones. Resort pages have up to eleven, state and region pages up to five; a question we can't answer isn't shown. An answer can end with a link to the list for its own part of the world ("More night skiing in Japan →"). Days are given as dates, never "today" alone, so an answer stays true when it's quoted; size counts name OpenStreetMap.
+`.resort-faq` with `.resort-faq__list`: a question in bold, its answer in one or two dated sentences that make sense quoted alone (they name the resort or state), two columns read down the left first from 42rem wide, one on phones. Resort pages have up to eleven, state and region pages up to five; a question we can't answer isn't shown. An answer can end with a link to the list for its own part of the world ("More night skiing in Japan →"). Days are given as dates, never "today" alone, so an answer stays true when it's quoted; a state's or list's lead says "are open" only for lift reports and "should be open" for dates, names the hills shut today, and says which ones we found no answer for; size counts name OpenStreetMap.
 
 ### "Which resorts" pages and the state table
 

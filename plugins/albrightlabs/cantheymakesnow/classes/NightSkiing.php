@@ -12,7 +12,8 @@ use Carbon\Carbon;
  * extra: [{from, to, days, close}], except: ["Y-m-d"] (nights it doesn't run), season: {from, to}
  * or null, partial: true when only these nights are posted yet, waiting: "Y-m-d" (the day its
  * site said the regular nights hadn't started and gave no date; believed for
- * SeasonStatus::WAITING_DAYS), source, note}}}
+ * SeasonStatus::WAITING_DAYS), off: "Y-m-d" (the day it said night skiing was off for now, planned
+ * dates and all; believed as long), source, note}}}
  */
 class NightSkiing
 {
@@ -53,7 +54,7 @@ class NightSkiing
         }
         $day = self::DAYS[$date->dayOfWeek];
         $ymd = $date->format('Y-m-d');
-        if (in_array($ymd, $entry['except'] ?? [], true)) {
+        if (in_array($ymd, $entry['except'] ?? [], true) || self::off($entry, $ymd)) {
             return null;
         }
         foreach ($entry['extra'] ?? [] as $x) {
@@ -83,6 +84,12 @@ class NightSkiing
         return $since && $ymd >= $since && $ymd <= Carbon::parse($since)->addDays(SeasonStatus::WAITING_DAYS)->toDateString();
     }
 
+    /** Whether its night skiing was called off for now, in a word recent enough to believe on a date (Y-m-d). */
+    public static function off(?array $entry, string $ymd): bool
+    {
+        return self::waiting(['waiting' => $entry['off'] ?? null], $ymd);
+    }
+
     /**
      * When night skiing closes on a date, from its own entry or, where that has nothing for the
      * night, from lifts that run to 8 PM or later (LiftHours): the two always agree. Like closeOn().
@@ -90,7 +97,7 @@ class NightSkiing
     public static function closeFor(?array $entry, ?array $lifts, Carbon $date, ?string $region = null): ?array
     {
         $ymd = $date->format('Y-m-d');
-        if (in_array($ymd, array_merge($entry['except'] ?? [], $lifts['except'] ?? []), true)) {
+        if (in_array($ymd, array_merge($entry['except'] ?? [], $lifts['except'] ?? []), true) || self::off($entry, $ymd)) {
             return null;
         }
         if ($close = self::closeOn($entry, $date)) {
@@ -119,6 +126,10 @@ class NightSkiing
     public static function summary(?array $entry, ?Carbon $today = null, string $season = 'open', ?array $lifts = null, ?string $region = null): ?array
     {
         $today = Carbon::parse(($today ?? Carbon::now())->format('Y-m-d'));
+        if ($season === 'open' && self::off($entry, $today->format('Y-m-d'))) {
+            $plan = self::summary(array_diff_key($entry, ['off' => 1, 'waiting' => 1]), $today, 'open', $lifts, $region);
+            return $plan ? ['now' => null, 'text' => 'Off for now, as of ' . Carbon::parse($entry['off'])->format('M j') . '. Planned: ' . preg_replace(['/^(Select nights|Nights posted so far): /', '/^Nightly/'], ['', 'nightly'], (string) $plan['text']), 'dates' => null, 'season' => null] + $plan : null;
+        }
         $order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
         // The usual week: its nights, and the days its lifts usually run late.
         $week = ['weekday' => $lifts['weekday'] ?? null, 'weekend' => $lifts['weekend'] ?? null, 'byDay' => $lifts['byDay'] ?? null, 'days' => $lifts['days'] ?? null];
@@ -174,7 +185,7 @@ class NightSkiing
             return $text ? ['now' => null, 'text' => $lead . ': ' . $text, 'dates' => null, 'season' => null] + $around : null;
         }
         if ($season === 'open' && self::waiting($entry, $today->format('Y-m-d')) && !$actual($today)) {
-            return ['now' => null, 'text' => 'Not started yet, as of ' . Carbon::parse($entry['waiting'])->format('M j') . '. Planned: ' . str_replace('Nightly', 'nightly', implode(', ', $parts)), 'dates' => null] + $around;
+            return ['now' => null, 'text' => 'Not started yet, as of ' . Carbon::parse($entry['waiting'])->format('M j') . '. Planned: ' . str_replace('Nightly', 'nightly', implode(', ', $parts)), 'dates' => null, 'season' => null] + $around;
         }
         $runs = $season === 'open' ? LiftHours::runs($today, $actual, $usual, null) : [];
         $now = null;
@@ -200,6 +211,9 @@ class NightSkiing
     {
         $order = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
         $on = array_values(array_intersect($order, $days));
+        if ($on === ['mon', 'sun']) {
+            return 'Sun and Mon';
+        }
         // A run across the week's end (Thursday to Monday) reads better from its first day.
         if (count($on) >= 3 && count($on) < 7) {
             foreach (range(1, 6) as $i) {

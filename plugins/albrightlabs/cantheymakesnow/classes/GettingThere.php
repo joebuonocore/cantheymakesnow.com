@@ -49,7 +49,7 @@ class GettingThere
             return null;
         }
         if (!empty($e['text'])) {
-            return ['text' => $e['text'], 'total' => null, 'source' => $e['source'], 'train' => $e['train'] ?? null];
+            return ['text' => $e['text'], 'total' => null, 'source' => $e['source'], 'train' => $e['train'] ?? null, 'public' => self::public($e['text'], $e['train'] ?? null)];
         }
         $from = $e['from'] ?? null;
         $rail = $e['rail'] ?? null;
@@ -69,12 +69,26 @@ class GettingThere
         $legs = array_filter([(int) ($rail['minutes'] ?? 0), (int) ($last['minutes'] ?? 0)]);
         $total = (int) ($e['total'] ?? 0);
         $sameAsLegs = $total && (count($legs) === (int) !empty($rail['line']) + (int) !empty($last['mode'])) && array_sum($legs) === $total;
-        return [
-            'text' => implode(', ', $parts),
-            'total' => $total && !$sameAsLegs ? 'About ' . self::time($total) . ($from ? " from {$from}" : '') . ' in all' : null,
-            'source' => $e['source'],
-            'train' => $e['train'] ?? null,
-        ];
+        $text = implode(', ', $parts);
+        $total = $total && !$sameAsLegs ? 'About ' . self::time($total) . ($from ? " from {$from}" : '') . ' in all' : null;
+        // A last leg alone, from who knows where, gets nobody there.
+        $whole = $from || $rail || str_contains($last['mode'] ?? '', ' from ');
+        return ['text' => $text, 'total' => $total, 'source' => $e['source'], 'train' => $e['train'] ?? null,
+            'public' => $whole ? self::public($text . '.' . ($total ? " {$total}." : ''), $e['train'] ?? null) : null];
+    }
+
+    /**
+     * The way there without a car, in sentences, or null when the text only says what a car needs: without
+     * its lines on chains, winter tires and parking, and saying so when no bus is listed on from the station.
+     */
+    protected static function public(string $text, ?string $train): ?string
+    {
+        if ($train === 'none') {
+            return null;
+        }
+        $keep = array_filter(preg_split('/(?<=[.!?])\s+(?=[\p{Lu}])/u', trim($text)), fn ($s) => !preg_match('/\b(chains?|(snow|winter) (tires|gear)|4WD|Drivers|parking lot)\b/i', $s) || preg_match('/\b(bus(es)?|shuttles?|trains?|coach(es)?)\b/i', $s));
+        $text = rtrim(implode(' ', $keep), '.') . '.';
+        return $text === '.' ? null : $text . ($train === 'taxi' && !preg_match('/taxi/i', $text) ? ' We found no bus on from there.' : '');
     }
 
     /** By train: 'resort', 'near', 'taxi', 'none' or null (a bus or shuttle only); see above. */

@@ -26,7 +26,8 @@ For every resort in `worklist.json`, most urgent first (the file is already in t
 - **`need` includes `hours`, or the current hours look out of date:** its regular daytime lift hours:
   - opening and closing time of the lifts;
   - weekend hours when they differ;
-  - dated hours (a holiday week, early or late season) as `periods`.
+  - the hours skiers can ride, not the resort's business hours or one gondola's: where lifts differ, take the main ones and say so in the note;
+  - dated hours (a holiday week, school holidays, early or late season) as `periods`: this week's are the ones people ask about.
 - **`checkNight` is true:** whether it runs night skiing this season (lit, lift-served, open to the public), which nights and the closing time; or that it doesn't.
 
 Rules:
@@ -64,7 +65,7 @@ Rules:
 ```
 
 - A night entry with no `schedule`, only `extra` dates, reads "Select nights: ...". When those are just the ones posted so far (this week's, the opening day's), add `"partial": true` and it reads "Nights posted so far: ...".
-- When a resort is open but says its night skiing hasn't started and gives no date, put the day of that notice in the night entry's `"waiting"`. The page says "Not started yet, as of" that day, for ten days. Don't list single nights in `except` for this.
+- When a resort is open but says its night skiing hasn't started and gives no date, put the day of that notice in the night entry's `"waiting"`. The page says "Not started yet, as of" that day, for ten days. Don't list single nights in `except` for this. When it says night skiing is off for now, planned dates and all (no snow, slopes not open), put that day in the entry's `"off"` instead: the page says "Off for now, as of" that day and rates no evening until the notice is old.
 - Check both holiday Mondays (Jan 18 and Feb 15, 2027 in the US), and put every change of hours later in the season in `periods`, not only in the note.
 
 - **Times:** 24-hour local "HH:MM". Night skiing that ends at midnight is "00:00", at 1 AM "01:00"; lift hours use the same times (midnight "00:00", 1 AM "01:00", 3 AM "03:00").

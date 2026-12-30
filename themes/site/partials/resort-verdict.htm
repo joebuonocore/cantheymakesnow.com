@@ -20,7 +20,7 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
             {% if v.season.basis != 'feed' and v.season.source %}<a class="link-chip" href="{{ v.season.source }}" target="_blank" rel="noopener nofollow">{{ v.season.opens ? 'Season dates' : 'Source' }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (where this comes from, opens in a new tab)</span></a>{% endif %}
         </div>
     {% endif %}
-    {% if v.summary %}<p class="verdict__summary" data-rating="{{ v.summary.rating }}">{{ m.text(v.summary) }}</p>{% endif %}
+    {% if v.summary %}<p class="verdict__summary" data-rating="{{ v.summary.rating }}" data-date="{{ v.summary.date }}">{{ m.text(v.summary) }}</p>{% endif %}
     {% if v.today|length %}
         <dl class="verdict__today">
             {% for fact in v.today %}
