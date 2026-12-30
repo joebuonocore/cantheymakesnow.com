@@ -130,7 +130,7 @@ The header switch is a `.seg-toggle`: "N. Am." (the default, US and Canada), "US
 
 ### Footer
 
-The last block is two rows: our own notice ("© 2026 Albright Labs LLC"), then other people's data and the credits their licences ask for.
+The last block: our own notice ("© 2026 Albright Labs LLC") on a line of its own, then other people's data and the credits their licences ask for, one a line.
 
 ### Lift hours and night skiing (resort sidebar)
 

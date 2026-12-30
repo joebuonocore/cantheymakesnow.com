@@ -344,10 +344,10 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .site-footer__about a { text-decoration: underline; }
 /* The rule above the copyright runs full width, like the footer's top border. */
 .site-footer__bottom { border-top: 1px solid var(--chart-grid); }
-/* Two rows: our own notice, then other people's data and its credits. */
+/* Our own notice, then other people's data and its credits, one a line. */
 .site-footer__bottom > .page-width { display: grid; gap: 0.5rem; padding-block: 1.1rem 1.4rem; font-size: 0.8rem; }
 .site-footer__copyright { margin: 0; font-weight: 600; }
-.site-footer .site-footer__credits { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; color: var(--text-muted); }
+.site-footer .site-footer__credits { gap: 0.4rem; color: var(--text-muted); }
 
 .hero-howto {
     position: relative;
