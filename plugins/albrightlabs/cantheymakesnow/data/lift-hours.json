@@ -2212,7 +2212,7 @@
    "weekend": null,
    "season": null,
    "source": "https://banshu-tokura.com/price/",
-   "note": "Lifts end 16:00 to 17:00, depending on the lift. Opening postponed for lack of snow, no new date.",
+   "note": "Lifts end 16:00 to 17:00, depending on the lift.",
    "checked": "2026-12-27",
    "days": [
     "sat",
@@ -35665,7 +35665,10 @@
     "close": "22:00"
    },
    "weekend": null,
-   "season": null,
+   "season": {
+    "from": null,
+    "to": "2027-05-24"
+   },
    "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
    "note": "From the posted schedule, which runs to May 24.",
    "checked": "2026-12-30",
