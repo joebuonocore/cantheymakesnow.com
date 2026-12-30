@@ -106,7 +106,7 @@ class ResortAnswers
         $d = SeasonFacts::dates($facts);
         return match (true) {
             (bool) preg_match('/found (no \w+ day) as of (\w{3} \d+)/', $check, $m) => "As of {$m[2]} we found {$m[1]} for {$name}, so check with the resort first.",
-            str_contains($check, 'no lifts reported') => "{$name} planned to open on " . self::date($d['opens']) . ", and its lift report hasn't shown a lift running yet.",
+            str_contains($check, 'no lifts reported') => "{$name} planned to open on " . self::date($facts['season']['planned']['opens']) . ", and its lift report hasn't shown a lift running yet.",
             str_contains($check, 'closing day') => self::when($name, $facts) . ", and we haven't found its closing day.",
             !$d['closes'] => "We found nothing that says {$name} has opened, so check with the resort first.",
             default => 'We found ' . ($d['say']['closes'] === 'hours' ? "the end of {$name}'s posted lift hours" : "{$name}'s closing day") . ', ' . self::date($d['closes']) . ', but nothing that says it has opened.',

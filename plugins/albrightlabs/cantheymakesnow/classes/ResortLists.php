@@ -250,10 +250,11 @@ class ResortLists
         $reported = count(array_filter($today, [self::class, 'reported']));
         $dated = count($today) - $reported;
         $kinds = fn (string ...$k) => count(array_filter($rows, fn ($r) => in_array($r['kind'], $k, true)));
-        [$shut, $maybe, $waiting, $closed] = [$kinds('shut', 'idle'), $kinds('maybe'), $kinds('not-yet'), $kinds('closed')];
+        [$shut, $idle, $maybe, $waiting, $closed] = [$kinds('shut'), $kinds('idle'), $kinds('maybe'), $kinds('not-yet'), $kinds('closed')];
         $unknown = count($rows) - count($open) - $waiting - $closed;
         $rest = array_filter([
             $shut ? "{$shut} more " . ($shut === 1 ? 'is' : 'are') . ' in season but not running' . ($maybe ? '' : ' today') : null,
+            $idle ? "{$idle} showed no lifts running at " . ($idle === 1 ? 'its' : 'their') . ' last report' : null,
             $maybe ? "{$maybe} may open for the holidays" : null,
             $waiting ? "{$waiting} " . ($waiting === 1 ? "hasn't" : "haven't") . ' opened yet' : null,
             $closed ? "{$closed} " . ($closed === 1 ? 'has' : 'have') . ' closed for the season' : null,
@@ -399,7 +400,8 @@ class ResortLists
             $say = array_filter([
                 'By their own lift reports' => self::names($reported),
                 'By published dates and ski reports' => self::names($dated),
-                'In season, but not running today' => self::names($of(fn ($r) => in_array($r['kind'], ['shut', 'idle'], true))),
+                'In season, but not running today' => self::names($of(fn ($r) => $r['kind'] === 'shut')),
+                'No lifts running at their last report' => self::names($of(fn ($r) => $r['kind'] === 'idle')),
                 'May open for the holidays, so check first' => self::names($of(fn ($r) => $r['kind'] === 'maybe')),
                 'Not open yet' => self::names($of(fn ($r) => $r['kind'] === 'not-yet' && $r['word'] !== 'Closed for now'), fn ($r) => $soon($r) ? Carbon::parse($r['opens'])->format('M j') : null),
                 'Closed for now' => self::names($of(fn ($r) => $r['word'] === 'Closed for now')),
@@ -410,7 +412,8 @@ class ResortLists
             $lead = "As of {$asOf}, " . match (true) {
                 $n === 1 => "{$one['name']}, the one ski resort we track in {$where}, " . match ($one['word'] === 'Closed for now' ? 'paused' : $one['kind']) {
                     'running', 'open' => "{$words} open" . ($reported ? ', by its own lift report' : ', by its published dates or a ski report'),
-                    'shut', 'idle' => "is in season but isn't running today",
+                    'shut' => "is in season but isn't running today",
+                    'idle' => 'is in season but showed no lifts running at its last report',
                     'maybe' => 'may be open for the holidays, so check first',
                     'paused' => 'is closed for now',
                     'not-yet' => $soon($one) ? 'plans to open on ' . Carbon::parse($one['opens'])->format('M j, Y') : "hasn't opened yet",

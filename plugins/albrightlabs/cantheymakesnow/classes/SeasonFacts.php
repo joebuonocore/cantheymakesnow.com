@@ -25,8 +25,8 @@ class SeasonFacts
         $here = $now->copy()->setTimezone($resort->time_zone ?: $timeZone);
         $season = ['planned' => SeasonStatus::planned($resort->slug), 'feed' => SeasonStatus::feedFacts($resort->id, $status, $timeZone, $now), 'south' => Hemisphere::southern($resort->state)];
         $on = SeasonStatus::on($season + ['now' => $here->toDateString()], $here->copy()->startOfDay());
-        // (No word that it has opened: its hours read "Once it opens", not "today".)
-        $state = !empty($on['check']) ? 'not-yet' : ($on['state'] ?? 'open');
+        // (No word that it has opened: its hours read "Once it opens", not "today". Not so in May, when it's no word that it has closed.)
+        $state = !empty($on['check']) && empty($on['ending']) ? 'not-yet' : ($on['state'] ?? 'open');
         $entry = LiftHours::forSlug($resort->slug);
         $nights = NightSkiing::forSlug($resort->slug);
         $recorded = SeasonStatus::recorded($resort->slug);
@@ -40,7 +40,7 @@ class SeasonFacts
             $hours['now'] = 'Evening only today';
         }
         // Regular nights can't start before the hill does.
-        if ($night && $night['season'] && !empty($nights['season']['from']) && ($opens = $season['planned']['opens'] ?? null) && $opens > $nights['season']['from'] && $opens < ($nights['season']['to'] ?? '9')) {
+        if ($night && !empty($nights['season']['from']) && ($opens = $season['planned']['opens'] ?? null) && $opens > $nights['season']['from'] && $opens < ($nights['season']['to'] ?? '9')) {
             $night['season'] = LiftHours::seasonText(['from' => $opens] + $nights['season']);
         }
         // Opened, and closed again for now.
@@ -120,7 +120,7 @@ class SeasonFacts
     protected static function idle(array $facts): bool
     {
         $s = $facts['status'];
-        if (!$s || !empty($s['stale']) || empty($s['today']) || ($s['liftsTotal'] ?? 0) <= 0 || ($s['liftsOpen'] ?? 0) > 0 || $facts['on']['basis'] !== 'feed') {
+        if (!$s || !empty($s['stale']) || empty($s['today']) || ($s['liftsTotal'] ?? 0) <= 0 || ($s['liftsOpen'] ?? 0) > 0 || $facts['on']['basis'] !== 'feed' || self::eveningOnly($facts)) {
             return false;
         }
         $today = LiftHours::on($facts['entry'], Carbon::parse($facts['date']));

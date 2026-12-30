@@ -188,13 +188,15 @@ def main(folder, write):
         if not opens and not waiting and not seen and not off:
             waiting = old.get('waiting')
         where = e.get('openSource') if str(e.get('openSource') or '').startswith('http') else None
-        if not seen and not waiting and not off and old.get('open'):
+        # (A day still to come, opening or opening again: that it was open before is over.)
+        if not seen and not waiting and not off and old.get('open') and not (opens and opens > made):
             seen = old['open']
             where = where or old.get('openSource') or old.get('source')  # the page that showed it open, not this one
         # A new season's opening day: last season's closing day is over.
         if opens and not closes and (old.get('closes') or '') < opens:
             old = {**old, 'closes': None}
-        entry = {'opens': opens if waiting or off else opens or old.get('opens'), 'closes': closes or old.get('closes'), 'source': e['source'],
+        said = waiting and e.get('waiting')  # its new word is that it's waiting: any day we had is off, unless it gives the day it opened
+        entry = {'opens': opens if said or off else opens or old.get('opens'), 'closes': closes or old.get('closes'), 'source': e['source'],
                  'note': e.get('note') or None, 'checked': made, **({'waiting': waiting} if waiting else {}), **({'open': seen} if seen else {}),
                  **({'openSource': where} if seen and where and where != e['source'] else {}), **({'off': made} if off else {})}
         # A day the page calls tentative; an old day that's kept keeps its word.

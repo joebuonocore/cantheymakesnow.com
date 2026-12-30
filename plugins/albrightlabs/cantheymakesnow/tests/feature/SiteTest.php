@@ -825,6 +825,12 @@ class SiteTest extends PluginTestCase
             // One we know nothing about asks nothing.
             $this->get('/resorts/mystery-hill')->assertStatus(200)->assertDontSee('Is Mystery-hill open today?')->assertDontSee('Does Mystery-hill have night skiing?')->assertDontSee('openingHoursSpecification');
 
+            // One that hasn't opened gives its hours only from the day it plans to; one waiting with no day gives none.
+            $hours::use(['resorts' => ['later-hill' => ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'weekend' => null, 'season' => null, 'source' => 'https://example.com'], 'mystery-hill' => ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'weekend' => null, 'season' => null, 'source' => 'https://example.com']]]);
+            $this->get('/resorts/later-hill')->assertStatus(200)->assertSee('"validFrom":"2027-01-09"', false);
+            $this->get('/resorts/mystery-hill')->assertStatus(200)->assertDontSee('openingHoursSpecification');
+            $hours::use(['resorts' => ['open-hill' => ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'weekend' => null, 'season' => null, 'source' => 'https://example.com']]]);
+
             // Its state's page: the same words in the table, and the state's own answers.
             $state = $this->get('/resorts/vermont')->assertStatus(200)->assertSee('What ski resorts are open in Vermont right now?')->getContent();
             $this->assertMatchesRegularExpression('#open-hill">Open-hill</a></th>\s*<td>.{0,120}</td>\s*<td><span class="open-word" data-open="yes">Should\x{a0}be</span></td>\s*<td class="state-table__wrap">9 AM to 4 PM</td>\s*<td class="state-table__wrap">Fri and Sat until 9 PM</td>#u', $state);

@@ -358,6 +358,12 @@ class PassPlannerTest extends TestCase
             // Waiting for snow: said for a trip within days, not for one in February.
             $soon = $this->now->copy()->addDay()->toDateString();
             $this->assertSame([['alpha'], []], [array_column($plan("alpha:1@{$soon}..{$soon}")['waiting'], 'slug'), $plan('alpha:1@2027-02-04..2027-02-04')['waiting']]);
+            $this->assertFalse($plan("alpha:1@{$soon}..{$soon}")['waiting'][0]['paused']);
+            // Opened, and closed again: "closed for now", not "isn't open yet". And one not running this winter is closed every day.
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(['resorts' => ['alpha' => ['opens' => $this->now->copy()->subDays(9)->toDateString(), 'closes' => null, 'waiting' => $this->now->toDateString(), 'source' => 'x']]]);
+            $this->assertTrue($plan("alpha:1@{$soon}..{$soon}")['waiting'][0]['paused']);
+            \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(['resorts' => ['alpha' => ['opens' => null, 'closes' => null, 'off' => $this->now->toDateString(), 'source' => 'x']]]);
+            $this->assertSame([['alpha'], []], [array_column($plan('alpha:2@2027-02-05..2027-02-06')['shut'], 'slug'), $plan('alpha:2@2027-02-05..2027-02-06')['results']]);
         } finally {
             \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonStatus::use(null);
             \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::use(null);

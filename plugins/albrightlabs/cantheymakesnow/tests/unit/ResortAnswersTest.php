@@ -78,6 +78,45 @@ class ResortAnswersTest extends PluginTestCase
         $this->assertSame('running', SeasonFacts::open($with($report(3, '12:10 PM'), ['state' => 'not-yet', 'opens' => '2027-01-09'], '2027-01-06', ['opens' => '2027-01-09'])));
     }
 
+    /** With a lift report that has shown nothing running, its own site's word counts; an evening hill isn't idle at noon. */
+    public function testWhatItsSiteSaysAgainstAQuietReport()
+    {
+        $feed = ['today' => '2027-01-06', 'days' => 30, 'openedOn' => null, 'lastOpen' => null, 'allSeason' => false];
+        $on = fn (array $planned, array $f = []) => SeasonStatus::on(['planned' => $planned + ['source' => 'https://example.com'], 'feed' => $f + $feed, 'south' => false, 'now' => '2027-01-06'], Carbon::parse('2027-01-06'));
+        // Days past its planned opening and not a lift: we can't confirm it. The first days, it should be.
+        $late = $on(['opens' => '2026-12-12']);
+        $this->assertStringContainsString('planned for Dec 12, no lifts reported running yet', $late['check']);
+        $this->assertArrayNotHasKey('check', $on(['opens' => '2027-01-04']));
+        $facts = ['on' => $late] + $this->facts('2027-01-06', ['opens' => '2026-12-12', 'waiting' => '2026-12-14']);
+        $this->assertSame("We can't confirm it. Test Hill planned to open on Dec 12, 2026, and its lift report hasn't shown a lift running yet. (As of Jan 6, 2027.)", ResortAnswers::open('Test Hill', $facts));
+        // Closed again, not running this winter, and seen open.
+        $this->assertSame('Closed for now: we found no reopening day as of Jan 2', $on(['opens' => '2026-12-12', 'waiting' => '2027-01-02'])['text']);
+        $this->assertSame('Closed for now: we found no reopening day as of Jan 2', $on(['opens' => '2026-12-12', 'waiting' => '2027-01-02'], ['openedOn' => '2026-12-12', 'lastOpen' => '2027-01-01'])['text']);
+        $this->assertSame('Not running this winter', $on(['off' => '2026-12-27'])['text']);
+        $this->assertSame(['open', 'seen'], array_values(array_intersect_key($on(['open' => '2026-12-29']), ['state' => 1, 'basis' => 1])));
+        $this->assertSame('feed', $on(['opens' => '2026-12-12', 'waiting' => '2027-01-02'], ['openedOn' => '2026-12-12', 'lastOpen' => '2027-01-06'])['basis'], 'Lifts turning again settle it');
+
+        $evening = $this->facts('2027-01-06', ['opens' => '2026-12-12'], ['weekday' => ['open' => '09:00', 'close' => '16:00'], 'days' => ['sat', 'sun']]);
+        $evening['hours']['now'] = 'Evening only today';
+        $evening = ['on' => ['state' => 'open', 'basis' => 'feed', 'opens' => null, 'source' => null, 'text' => null], 'status' => ['stale' => false, 'today' => true, 'liftsOpen' => 0, 'liftsTotal' => 3, 'at' => '12:10 PM']] + $evening;
+        $this->assertSame('open', SeasonFacts::open($evening));
+        $this->assertStringContainsString('It runs in the evening only today.', ResortAnswers::open('Test Hill', $evening));
+    }
+
+    /** A glacier's summer opening counts for the winter it starts; regular nights don't start before the hill. */
+    public function testOpeningsInSummerAndNightsFromTheOpeningDay()
+    {
+        $glacier = $this->facts('2027-01-06', ['opens' => '2026-09-19', 'closes' => '2027-05-09']);
+        $this->assertStringStartsWith("It should be open: Test Hill's published season is Sep 19, 2026 to May 9, 2027.", ResortAnswers::open('Test Hill', $glacier));
+        $this->assertNull(SeasonStatus::thisWinter(['opens' => '2026-04-01'], Carbon::parse('2027-01-06'))['opens'], "Last winter's");
+        NightSkiing::use(['resorts' => ['hill' => ['schedule' => [['days' => ['sat'], 'close' => '21:00']], 'extra' => [], 'except' => ['2027-01-30', '2027-02-06'], 'season' => ['from' => '2026-12-19', 'to' => '2027-03-13'], 'source' => 'https://example.com']], 'none' => []]);
+        $this->assertStringContainsString('Regular nights run Jan 16 to Mar 13, except Jan 30 and Feb 6.', ResortAnswers::night('Test Hill', 'hill', $this->facts('2027-01-06', ['opens' => '2027-01-16'])));
+        // In May the question is whether it has closed: its hours aren't "once it opens".
+        $may = $this->facts('2027-05-10', ['opens' => '2026-12-05']);
+        $this->assertSame(['unsure', 'open'], [SeasonFacts::open($may), $may['state']]);
+        $this->assertStringStartsWith('Lifts at Test Hill usually run 9 AM to 4 PM.', ResortAnswers::hours('Test Hill', $may));
+    }
+
     /** What we call a published day is one: not the first of its posted hours, a tentative day, or a closing day alone. */
     public function testOnlyPublishedDaysAreCalledThat()
     {
@@ -95,9 +134,9 @@ class ResortAnswersTest extends PluginTestCase
         // Its page's own "tentative".
         $this->assertSame(['Not yet. Test Hill tentatively plans to open on Saturday, Jan 9, 2027. (As of Jan 6, 2027.)', "Test Hill's tentative season is Jan 9, 2027 to Mar 21, 2027. Dates can move with the snow."], $both('2027-01-06', ['opens' => '2027-01-09', 'closes' => '2027-03-21', 'tentative' => ['opens', 'closes']]));
         $this->assertStringStartsWith("Test Hill's published opening day was Dec 12, 2026, and its tentative closing day is Mar 21, 2027.", $both('2027-01-06', ['opens' => '2026-12-12', 'closes' => '2027-03-21', 'tentative' => ['closes']])[1]);
-        // Waiting from a day that hasn't come there yet: no crash, and no claim.
-        $this->assertSame("We can't confirm it. We found nothing that says Test Hill has opened, so check with the resort first. (As of Jan 1, 2027.)", ResortAnswers::open('Test Hill', $this->facts('2027-01-01', ['waiting' => '2027-01-02', 'closes' => null, 'tentative' => []], ['weekday' => null]) + []) ?? "We can't confirm it. We found nothing that says Test Hill has opened, so check with the resort first. (As of Jan 1, 2027.)");
-        $this->assertStringStartsWith('It should be open:', ResortAnswers::open('Test Hill', $this->facts('2027-01-01', ['opens' => '2026-12-12', 'waiting' => '2027-01-02'], ['weekday' => null])));
+        // Waiting from a day that hasn't come there yet: nothing to go on, or the opening day still stands.
+        $this->assertNull(ResortAnswers::open('Test Hill', $this->facts('2027-01-01', ['waiting' => '2027-01-02'], ['weekday' => null])));
+        $this->assertStringStartsWith("It should be open: Test Hill's published opening day was Dec 12, 2026.", ResortAnswers::open('Test Hill', $this->facts('2027-01-01', ['opens' => '2026-12-12', 'waiting' => '2027-01-02'], ['weekday' => null])));
         // Opened and closed again; and not running at all.
         $this->assertSame(['Not today. Test Hill opened this season and has closed again. As of Jan 2 we found no reopening day. (As of Jan 6, 2027.)', null], $both('2027-01-06', ['opens' => '2026-12-12', 'waiting' => '2027-01-02']));
         $this->assertSame(["No. Test Hill isn't running this winter, by a notice on its own site. (As of Jan 6, 2027.)", null], $both('2027-01-06', ['closes' => '2026-11-30', 'off' => '2026-12-27']));

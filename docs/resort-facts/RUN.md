@@ -21,7 +21,7 @@ For every resort in `worklist.json`, most urgent first (the file is already in t
   - When the page calls a day tentative, a target or an estimate, give it and name it in `tentative`: `["opens"]`, `["closes"]` or both. A members-only opening isn't the opening day: give the first public day.
   - If the site shows it's open for the season now (a snow report or lift status with lifts running, "now open", tickets for today) and doesn't say since when, set `open` to the date of that report (or today) and leave `opens` null. Undated words like "open daily" in a general hours page don't count: they may be last year's.
   - If that day was seen on another page than `source` (a ski report, while the closing day is from its own site), put that page's link in `openSource`.
-  - If it opened and has closed again for lack of snow with no new day, set `waiting` to the date of that notice and also give `opens`, the day it opened: the page then says "Closed for now".
+  - If it opened and has closed again for lack of snow with no new day, set `waiting` to the date of that notice and also give `opens`, the day it opened: the page then says "Closed for now". With a day it opens again, give that day as `opens`, leave `open` out, and say so in the note.
   - If it says the opening is postponed, or that it isn't open yet, and gives no day, set `waiting` to the date of that notice (or today) and leave `opens` null. The page then says "Not open yet" for 10 days, and after that "We can't confirm it's open" with its days marked "?". Each run takes the longest-unchecked of these first (40 a run).
 - **`need` includes `hours`, or the current hours look out of date:** its regular daytime lift hours:
   - opening and closing time of the lifts;
