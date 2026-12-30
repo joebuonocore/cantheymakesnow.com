@@ -37102,12 +37102,18 @@
    ]
   },
   "table-mountain": {
-   "weekday": null,
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
    "weekend": null,
-   "season": null,
+   "season": {
+    "from": "2026-12-30",
+    "to": null
+   },
    "source": "https://www.tablemountain.ca/lifts-rentals/",
-   "note": "The site gives no clock times. Closed Mondays January to March, daily Feb 13 to 21. Christmas break days are still to be set, and it will not open before Dec 29.",
-   "checked": "2026-12-27",
+   "note": "Lifts 10 to 4:30. Christmas break Dec 30 to Jan 3. Closed Mondays January to March and Tuesday, Jan 5; open daily Feb 13 to 21.",
+   "checked": "2026-12-30",
    "days": [
     "tue",
     "wed",
@@ -37123,8 +37129,7 @@
     ]
    ],
    "except": [
-    "2026-12-27",
-    "2026-12-28"
+    "2027-01-05"
    ]
   },
   "tahoe-donner": {
@@ -41362,11 +41367,30 @@
     "to": "2027-04-04"
    },
    "source": "https://www.winsport.ca/explore-winsport/general-information/hours-of-operation/",
-   "note": "Winter hill hours Jan 4-Apr 4 (weekdays 11-21, weekends/holidays 9-17). Dec 19-Jan 3 daily 9-17, closed Dec 25.",
+   "note": "Jan 4 to Apr 4: weekdays 11 to 9, weekends and holidays 9 to 5. Dec 19 to Jan 3: daily 9 to 5, closed Dec 25. Feb 15 and Mar 26 are taken as holidays; the page doesn't name them.",
+   "checked": "2026-12-30",
    "periods": [
     {
      "from": "2026-12-26",
      "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-26",
+     "to": "2027-03-26",
      "weekday": {
       "open": "09:00",
       "close": "17:00"

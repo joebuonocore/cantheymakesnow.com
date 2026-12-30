@@ -1,0 +1,422 @@
+{
+ "made": "2026-12-30",
+ "hours": [
+  {
+   "slug": "table-mountain",
+   "weekday": {
+    "open": "10:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-30",
+    "to": null
+   },
+   "days": [
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "also": [
+    [
+     "2027-02-13",
+     "2027-02-21"
+    ]
+   ],
+   "except": [
+    "2027-01-05"
+   ],
+   "source": "https://www.tablemountain.ca/lifts-rentals/",
+   "note": "Lifts 10 to 4:30. Christmas break Dec 30 to Jan 3. Closed Mondays January to March and Tuesday, Jan 5; open daily Feb 13 to 21."
+  },
+  {
+   "slug": "winsport-canada-olympic-park",
+   "weekday": {
+    "open": "11:00",
+    "close": "21:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-04-04"
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-03",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-15",
+     "to": "2027-02-15",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-03-26",
+     "to": "2027-03-26",
+     "weekday": {
+      "open": "09:00",
+      "close": "17:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.winsport.ca/explore-winsport/general-information/hours-of-operation/",
+   "note": "Jan 4 to Apr 4: weekdays 11 to 9, weekends and holidays 9 to 5. Dec 19 to Jan 3: daily 9 to 5, closed Dec 25. Feb 15 and Mar 26 are taken as holidays; the page doesn't name them."
+  }
+ ],
+ "night": [
+  {
+   "slug": "winsport-canada-olympic-park",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "except": [
+    "2027-02-15",
+    "2027-03-26"
+   ],
+   "season": {
+    "from": "2027-01-04",
+    "to": "2027-04-04"
+   },
+   "source": "https://www.winsport.ca/explore-winsport/general-information/hours-of-operation/",
+   "note": "Weekdays 11 AM to 9 PM from Jan 4; holidays to 5 PM (page doesn't call it night skiing)."
+  }
+ ],
+ "noNight": [
+  {
+   "slug": "val-direne",
+   "source": "https://valdi.ski/en/"
+  }
+ ],
+ "seasons": [
+  {
+   "slug": "table-mountain",
+   "opens": "2026-12-30",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.tablemountain.ca/",
+   "note": "Front page banner: opening day Dec 30. Not confirmed that lifts ran today."
+  },
+  {
+   "slug": "sir-sams-ski-ride",
+   "opens": "2026-12-31",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.sirsams.ca/resort-information",
+   "note": "\"Opening Day is December 31st!\" The notice gives no year or posting date."
+  },
+  {
+   "slug": "ski-la-tuque",
+   "opens": "2027-01-02",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [
+    "opens"
+   ],
+   "off": false,
+   "source": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales",
+   "note": "Postponed; provisional date, could move again if there isn't enough snow."
+  },
+  {
+   "slug": "summit-lake",
+   "opens": "2026-12-26",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://skisummitlake.com/events/",
+   "note": "Opening day Dec 26, posted Dec 24."
+  },
+  {
+   "slug": "fairview-ski-hill",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.skifairview.com/hours",
+   "note": "Every December day marked closed; hours to come."
+  },
+  {
+   "slug": "glen-eden",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://gleneden.on.ca/",
+   "note": "Not open yet, no opening day given."
+  },
+  {
+   "slug": "hockley-valley-resort",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://hockley.com/ski-snowboarding/",
+   "note": "Opening date to be decided; the warm weather has limited snowmaking."
+  },
+  {
+   "slug": "le-valinouet",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://valinouet.qc.ca/",
+   "note": "Slopes closed; no opening day given."
+  },
+  {
+   "slug": "mont-castor",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.montcastor.ca/",
+   "note": "Opening postponed for lack of snow, no new date."
+  },
+  {
+   "slug": "mont-ste-marie",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://montstemarie.com/blogs/news/mont-ste-marie-mountain-opening-update-and-holiday-activities",
+   "note": "Opening day to be announced."
+  },
+  {
+   "slug": "mont-belu",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.montbelu.com/horaire-tarifs",
+   "note": "Closed today; the season schedule is still to be published."
+  },
+  {
+   "slug": "mont-comi",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://mont-comi.ca/horaire/",
+   "note": "Chairlift closed until further notice; no opening day set."
+  },
+  {
+   "slug": "mount-dufour",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.mountdufour.com/index.php/the-mountain/hours-of-operation",
+   "note": "Every day listed as closed on the hours page."
+  },
+  {
+   "slug": "murray-ridge-ski-area",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.murrayridge.com/",
+   "note": "\"CLOSED, still need some snow\"; no opening day given."
+  },
+  {
+   "slug": "poley-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://poleymountain.com/",
+   "note": "Opening day TBA."
+  },
+  {
+   "slug": "ski-ben-eoin",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.skibeneoin.com/",
+   "note": "Still showing preseason hours; no opening day given."
+  },
+  {
+   "slug": "ski-wentworth",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://skiwentworth.ca/hours-of-operation",
+   "note": "Closed; opening date to be announced."
+  },
+  {
+   "slug": "val-direne",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://valdi.ski/en/",
+   "note": "Opening postponed until there is more snow; new date to come."
+  },
+  {
+   "slug": "whispering-pines",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.skiworsley.com/calendar",
+   "note": "Opening day to be announced."
+  },
+  {
+   "slug": "white-hills",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.whitehillsresort.com/snow-report",
+   "note": "Snow report shows everything closed; no opening day given."
+  },
+  {
+   "slug": "crabbe-mountain",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-28",
+   "source": "https://www.skicentral.com/crabbemountain.html",
+   "note": "SkiCentral (report of Dec 28): opening soon, no lifts open. The resort's own mountain report was last updated Nov 6."
+  },
+  {
+   "slug": "mount-jamieson",
+   "opens": null,
+   "closes": null,
+   "waiting": "2026-12-30",
+   "source": "https://www.mountjamieson.ca/",
+   "note": "Homepage says the season is coming soon."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "fairview-ski-hill",
+   "reason": "Opening and closing days, lift hours and night skiing not published."
+  },
+  {
+   "slug": "glen-eden",
+   "reason": "Opening and closing days not published."
+  },
+  {
+   "slug": "hockley-valley-resort",
+   "reason": "Opening and closing days and lift hours not published. A night ticket window (5 to 9 PM) is listed, but not which nights."
+  },
+  {
+   "slug": "le-valinouet",
+   "reason": "Opening and closing days not published. Night skiing not mentioned."
+  },
+  {
+   "slug": "mont-castor",
+   "reason": "Opening day not set after the postponement."
+  },
+  {
+   "slug": "mont-ste-marie",
+   "reason": "Opening and closing days not published. The hours page doesn't settle night skiing."
+  },
+  {
+   "slug": "mont-belu",
+   "reason": "Season schedule, lift hours and night skiing hours not published (an evening ticket is priced)."
+  },
+  {
+   "slug": "mont-comi",
+   "reason": "Opening day not set; night skiing not mentioned."
+  },
+  {
+   "slug": "mount-dufour",
+   "reason": "Opening and closing days and night skiing not published."
+  },
+  {
+   "slug": "murray-ridge-ski-area",
+   "reason": "Opening and closing days not published; night skiing not mentioned."
+  },
+  {
+   "slug": "poley-mountain",
+   "reason": "Opening and closing days not published. Night skiing not stated (the rental shop is listed to 9 PM on Saturdays)."
+  },
+  {
+   "slug": "ski-ben-eoin",
+   "reason": "Opening and closing days not published; preseason hours image could not be read; night skiing not stated."
+  },
+  {
+   "slug": "ski-la-tuque",
+   "reason": "Closing day not published."
+  },
+  {
+   "slug": "ski-wentworth",
+   "reason": "Opening and closing days not published."
+  },
+  {
+   "slug": "table-mountain",
+   "reason": "Closing day not published."
+  },
+  {
+   "slug": "thunderhill",
+   "reason": "Opening day not published. The site says it is open every day of the Christmas break, weather permitting, with no dates or year, so it is left as is."
+  },
+  {
+   "slug": "val-direne",
+   "reason": "New opening day not given. Its homepage also showed 2 of 36 trails open on Dec 28, beside the postponed notice."
+  },
+  {
+   "slug": "whispering-pines",
+   "reason": "Opening and closing days not published; night skiing not mentioned."
+  },
+  {
+   "slug": "white-hills",
+   "reason": "Opening and closing days not published."
+  },
+  {
+   "slug": "crabbe-mountain",
+   "reason": "Opening and closing days not published."
+  },
+  {
+   "slug": "mont-bechervaise",
+   "reason": "No status or opening day on its own site, and the ski areas association page refused the fetch (403). Night skiing not mentioned. Left as is."
+  },
+  {
+   "slug": "sir-sams-ski-ride",
+   "reason": "Closing day and night skiing not published."
+  },
+  {
+   "slug": "mount-jamieson",
+   "reason": "Opening and closing days and regular hours from Jan 5 not published; night skiing not mentioned."
+  },
+  {
+   "slug": "salmo-ski-hill",
+   "reason": "Not confirmed open. The site still lists Dec 26 as opening day but also carries an undated post saying more snow is needed. Left as is."
+  },
+  {
+   "slug": "summit-lake",
+   "reason": "Closing day not published. The front page has an undated post announcing an opening on Monday, December 28 (possibly an old year). Friday night skiing is mentioned with no closing time."
+  },
+  {
+   "slug": "ski-chantecler",
+   "reason": "Season opening day and last day not stated; its schedule lists today as open but no page showed lifts running. The schedule closes at 4 PM every day, but another listing mentions lit trails, so night skiing is left unsettled."
+  },
+  {
+   "slug": "sasquatch-mountain-resort",
+   "reason": "Night skiing start not confirmed: the hours page lists Friday and Saturday to 8 PM, the snow report doesn't say whether it has started. Left as is."
+  }
+ ]
+}

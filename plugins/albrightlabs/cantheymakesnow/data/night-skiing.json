@@ -17331,12 +17331,17 @@
     }
    ],
    "extra": [],
+   "except": [
+    "2027-02-15",
+    "2027-03-26"
+   ],
    "season": {
     "from": "2027-01-04",
     "to": "2027-04-04"
    },
    "source": "https://www.winsport.ca/explore-winsport/general-information/hours-of-operation/",
-   "note": "Weekdays 11 AM to 9 PM from Jan 4; daily to 5 PM before that (page doesn't call it night skiing)"
+   "note": "Weekdays 11 AM to 9 PM from Jan 4; holidays to 5 PM (page doesn't call it night skiing).",
+   "checked": "2026-12-30"
   },
   "wintergreen-resort": {
    "schedule": [
@@ -18186,6 +18191,10 @@
   },
   "eaglecrest": {
    "source": "https://skieaglecrest.com/calendar/",
+   "checked": "2026-12-30"
+  },
+  "val-direne": {
+   "source": "https://valdi.ski/en/",
    "checked": "2026-12-30"
   }
  }

@@ -1,0 +1,27 @@
+changed  hours    table-mountain  {"weekday": {"open": "10:00", "close": "16:30"}, "weekend": null, "season": {"from": "2026-12-30", "to": null}, "source": "https://www.tablemountain.ca/lifts-re
+changed  hours    winsport-canada-olympic-park  {"weekday": {"open": "11:00", "close": "21:00"}, "weekend": {"open": "09:00", "close": "17:00"}, "season": {"from": "2026-12-26", "to": "2027-04-04"}, "source":
+changed  night    winsport-canada-olympic-park  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri"], "close": "21:00"}], "extra": [], "except": ["2027-02-15", "2027-03-26"], "season": {"from": "2027-01
+new      noNight  val-direne
+changed  season   table-mountain  {"opens": "2026-12-30", "closes": null, "source": "https://www.tablemountain.ca/", "note": "Front page banner: opening day Dec 30. Not confirmed that lifts ran 
+changed  season   sir-sams-ski-ride  {"opens": "2026-12-31", "closes": null, "source": "https://www.sirsams.ca/resort-information", "note": "\"Opening Day is December 31st!\" The notice gives no ye
+changed  season   ski-la-tuque  {"opens": "2027-01-02", "closes": null, "source": "https://www.ville.latuque.qc.ca/fr/loisirs-et-culture/ski-la-tuque/informations-generales", "note": "Postpone
+changed  season   summit-lake  {"opens": "2026-12-26", "closes": null, "source": "https://skisummitlake.com/events/", "note": "Opening day Dec 26, posted Dec 24.", "checked": "2026-12-30"}
+changed  season   fairview-ski-hill  {"opens": null, "closes": null, "source": "https://www.skifairview.com/hours", "note": "Every December day marked closed; hours to come.", "checked": "2026-12-3
+changed  season   glen-eden  {"opens": null, "closes": null, "source": "https://gleneden.on.ca/", "note": "Not open yet, no opening day given.", "checked": "2026-12-30", "waiting": "2026-12
+changed  season   hockley-valley-resort  {"opens": null, "closes": null, "source": "https://hockley.com/ski-snowboarding/", "note": "Opening date to be decided; the warm weather has limited snowmaking.
+changed  season   le-valinouet  {"opens": null, "closes": null, "source": "https://valinouet.qc.ca/", "note": "Slopes closed; no opening day given.", "checked": "2026-12-30", "waiting": "2026-
+changed  season   mont-castor  {"opens": null, "closes": "2027-04-11", "source": "https://www.montcastor.ca/", "note": "Opening postponed for lack of snow, no new date.", "checked": "2026-12-
+changed  season   mont-ste-marie  {"opens": null, "closes": null, "source": "https://montstemarie.com/blogs/news/mont-ste-marie-mountain-opening-update-and-holiday-activities", "note": "Opening 
+changed  season   mont-belu  {"opens": null, "closes": null, "source": "https://www.montbelu.com/horaire-tarifs", "note": "Closed today; the season schedule is still to be published.", "che
+changed  season   mont-comi  {"opens": null, "closes": "2027-05-02", "source": "https://mont-comi.ca/horaire/", "note": "Chairlift closed until further notice; no opening day set.", "checke
+changed  season   mount-dufour  {"opens": null, "closes": null, "source": "https://www.mountdufour.com/index.php/the-mountain/hours-of-operation", "note": "Every day listed as closed on the ho
+changed  season   murray-ridge-ski-area  {"opens": null, "closes": null, "source": "https://www.murrayridge.com/", "note": "\"CLOSED, still need some snow\"; no opening day given.", "checked": "2026-12
+changed  season   poley-mountain  {"opens": null, "closes": null, "source": "https://poleymountain.com/", "note": "Opening day TBA.", "checked": "2026-12-30", "waiting": "2026-12-30"}
+changed  season   ski-ben-eoin  {"opens": null, "closes": null, "source": "https://www.skibeneoin.com/", "note": "Still showing preseason hours; no opening day given.", "checked": "2026-12-30"
+changed  season   ski-wentworth  {"opens": null, "closes": null, "source": "https://skiwentworth.ca/hours-of-operation", "note": "Closed; opening date to be announced.", "checked": "2026-12-30"
+changed  season   val-direne  {"opens": null, "closes": "2027-04-18", "source": "https://valdi.ski/en/", "note": "Opening postponed until there is more snow; new date to come.", "checked": "
+changed  season   whispering-pines  {"opens": null, "closes": null, "source": "https://www.skiworsley.com/calendar", "note": "Opening day to be announced.", "checked": "2026-12-30", "waiting": "20
+changed  season   white-hills  {"opens": null, "closes": null, "source": "https://www.whitehillsresort.com/snow-report", "note": "Snow report shows everything closed; no opening day given.", 
+changed  season   crabbe-mountain  {"opens": null, "closes": null, "source": "https://www.skicentral.com/crabbemountain.html", "note": "SkiCentral (report of Dec 28): opening soon, no lifts open.
+changed  season   mount-jamieson  {"opens": null, "closes": null, "source": "https://www.mountjamieson.ca/", "note": "Homepage says the season is coming soon.", "checked": "2026-12-30", "waiting
+26 changes, 0 skipped, 27 unknown.
