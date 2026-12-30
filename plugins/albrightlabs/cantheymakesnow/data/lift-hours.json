@@ -20169,8 +20169,8 @@
    },
    "season": null,
    "source": "https://www.massresort.com/snow-sports/hours-rates/",
-   "note": "From its 2026-27 slope calendar (a PDF on that page), which runs to Feb 28.",
-   "checked": "2026-12-28",
+   "note": "From its 2026-27 slope calendar (a PDF on that page, version of Dec 30), which runs to Feb 28.",
+   "checked": "2026-12-30",
    "byDay": {
     "mon": {
      "open": "09:00",
@@ -20183,11 +20183,20 @@
    },
    "periods": [
     {
-     "from": "2026-12-27",
+     "from": "2026-12-28",
      "to": "2026-12-31",
      "weekday": {
       "open": "09:00",
-      "close": "17:00"
+      "close": "21:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:30"
      },
      "weekend": null
     },

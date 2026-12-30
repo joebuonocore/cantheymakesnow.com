@@ -1,0 +1,22 @@
+{
+  "made": "2026-12-30",
+  "hours": [
+    {"slug": "massanutten-resort", "weekday": {"open": "09:00", "close": "17:00"}, "weekend": {"open": "09:00", "close": "21:00"}, "season": null,
+     "byDay": {"mon": {"open": "09:00", "close": "21:00"}, "fri": {"open": "09:00", "close": "21:00"}},
+     "periods": [
+       {"from": "2026-12-28", "to": "2026-12-31", "weekday": {"open": "09:00", "close": "21:00"}, "weekend": null},
+       {"from": "2027-01-01", "to": "2027-01-01", "weekday": {"open": "09:00", "close": "20:30"}, "weekend": null},
+       {"from": "2027-01-15", "to": "2027-01-15", "weekday": {"open": "09:00", "close": "20:30"}, "weekend": null},
+       {"from": "2027-02-12", "to": "2027-02-12", "weekday": {"open": "09:00", "close": "20:30"}, "weekend": null}],
+     "source": "https://www.massresort.com/snow-sports/hours-rates/", "note": "From its 2026-27 slope calendar (a PDF on that page, version of Dec 30), which runs to Feb 28."}
+  ],
+  "night": [
+    {"slug": "massanutten-resort", "schedule": [{"days": ["mon", "fri", "sat", "sun"], "close": "21:00"}],
+     "extra": [{"from": "2026-12-28", "to": "2026-12-31", "days": ["mon", "tue", "wed", "thu"], "close": "21:00"}, {"from": "2027-01-01", "to": "2027-01-01", "days": ["fri"], "close": "20:30"},
+       {"from": "2027-01-15", "to": "2027-01-15", "days": ["fri"], "close": "20:30"}, {"from": "2027-02-12", "to": "2027-02-12", "days": ["fri"], "close": "20:30"}],
+     "season": null, "source": "https://www.massresort.com/snow-sports/hours-rates/", "note": "Evenings in its 2026-27 slope calendar, which runs to Feb 28."}
+  ],
+  "noNight": [],
+  "seasons": [{"slug": "massanutten-resort", "opens": "2026-12-19", "closes": null, "waiting": null, "source": "https://www.massresort.com/snow-sports/hours-rates/", "note": "The first open day in its slope calendar; closed Dec 23 to 26."}],
+  "unknown": []
+}

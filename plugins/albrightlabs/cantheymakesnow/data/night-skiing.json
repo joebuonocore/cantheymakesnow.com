@@ -8943,6 +8943,25 @@
    ],
    "extra": [
     {
+     "from": "2026-12-28",
+     "to": "2026-12-31",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu"
+     ],
+     "close": "21:00"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "days": [
+      "fri"
+     ],
+     "close": "20:30"
+    },
+    {
      "from": "2027-01-15",
      "to": "2027-01-15",
      "days": [
@@ -8959,12 +8978,9 @@
      "close": "20:30"
     }
    ],
-   "season": {
-    "from": "2027-01-01",
-    "to": "2027-02-28"
-   },
+   "season": null,
    "source": "https://www.massresort.com/snow-sports/hours-rates/",
-   "note": "Evenings from the 2026-27 slope calendar hours.",
+   "note": "Evenings in its 2026-27 slope calendar, which runs to Feb 28.",
    "checked": "2026-12-30"
   },
   "matsudai-family": {
