@@ -1,4 +1,4 @@
-description = "Site footer on every page: about, forecast pages, tools and info, then every state with resorts (so each state page is linked from every page). On map pages it ends the scrolling left panel (after the map on phones)."
+description = "Site footer on every page: about, forecast pages, tools and info, then every state with resorts (so each state page is linked from every page). On map pages it ends the scrolling left panel (after the map on phones). fixed=true leaves out the lists that come from the database (the error page)."
 ==
 <footer class="site-footer">
     <div class="site-footer__grid page-width">
@@ -43,6 +43,7 @@ description = "Site footer on every page: about, forecast pages, tools and info,
                 <li><a href="https://albrightlabs.com/contact" target="_blank" rel="noopener">Contact {% partial 'icon' name='external' %}<span class="visually-hidden">(opens in a new tab)</span></a></li>
             </ul>
         </nav>
+        {% if not fixed %}
         <nav class="site-footer__states" aria-labelledby="footerFind">
             <h2 id="footerFind">Find a ski resort</h2>
             <ul>
@@ -90,6 +91,7 @@ description = "Site footer on every page: about, forecast pages, tools and info,
         </nav>
         {% endif %}
         {% endfor %}
+        {% endif %}
     </div>
     <div class="site-footer__bottom">
         <div class="page-width">

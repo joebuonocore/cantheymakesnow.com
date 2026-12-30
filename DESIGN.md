@@ -148,7 +148,7 @@ Two rows at the top of the glance card's `dl.resort-facts`, "Lifts" and "Night s
 
 ### Page not found and the error page
 
-`.lost`: the site's question and its big answer ("Can we find that page? NO"), the search box, and a trail signpost (`partials/trail-sign.htm`) to four main pages, each marked like a run: green circle, blue square, black diamond, double diamond. Page not found adds the popular resorts. The error page says "NOT NOW", offers "Try again", and uses `layouts/plain.htm`: nothing on it may ask the database, which can be what broke.
+`.lost`: the site's question and its big answer ("Can we find that page? NO"), the search box, and a trail signpost (`partials/trail-sign.htm`) to four main pages, each marked like a run: green circle, blue square, black diamond, double diamond. Page not found adds the popular resorts. The error page says "NOT NOW", offers "Try again", and uses `layouts/plain.htm`: nothing on it may ask the database, which can be what broke, so its footer has only the fixed links (`footer` with `fixed=true`).
 
 ### Your pass on a day card ("Should I go?")
 

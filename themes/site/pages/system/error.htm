@@ -1,7 +1,7 @@
 url = "/error"
 layout = "plain"
 title = "Error page (500)"
-description = "When something breaks. Nothing here may ask the database, which can be what broke: its layout is plain.htm, and its links are fixed. October answers /error itself with Page not found on the live site."
+description = "When something breaks. Nothing here may ask the database, which can be what broke: its layout is plain.htm, and its links are fixed (the footer's too: fixed=true). October answers /error itself with Page not found on the live site."
 meta_title = "Something went wrong | Can They Make Snow?"
 meta_description = "Something went wrong on our side. Please try again in a minute."
 ==
@@ -17,4 +17,6 @@ meta_description = "Something went wrong on our side. Please try again in a minu
             {% partial 'trail-sign' %}
         </div>
     </section>
+
+    {% partial 'footer' fixed=true %}
 </main>

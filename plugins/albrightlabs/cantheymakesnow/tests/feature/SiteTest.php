@@ -197,6 +197,8 @@ class SiteTest extends PluginTestCase
         $html = is_string($error) ? $error : $error->getContent();
         $this->assertStringContainsString('Can we show this page?</span> <strong>Not now</strong>', $html);
         $this->assertStringContainsString('class="trail-sign"', $html);
+        $this->assertStringContainsString('<footer class="site-footer">', $html);
+        $this->assertStringNotContainsString('footerStates', $html);
         $ours = array_filter(array_column(\DB::getQueryLog(), 'query'), fn ($q) => str_contains($q, 'albrightlabs'));
         \DB::disableQueryLog();
         $this->assertSame([], array_values($ours));
