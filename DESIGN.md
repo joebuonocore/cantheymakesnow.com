@@ -134,17 +134,25 @@ The last block: our own notice ("© 2026 Albright Labs LLC") on a line of its ow
 
 ### Quick answers (resort, state and region pages)
 
-`.resort-faq` with `.resort-faq__list`: a question in bold, its answer in one or two dated sentences that make sense quoted alone (they name the resort or state), two columns read down the left first from 42rem wide, one on phones. Resort pages have up to eleven, state and region pages up to five; a question we can't answer isn't shown. An answer can end with a link to the list it belongs to ("More resorts with night skiing →").
+`.resort-faq` with `.resort-faq__list`: a question in bold, its answer in one or two dated sentences that make sense quoted alone (they name the resort or state), two columns read down the left first from 42rem wide, one on phones. Resort pages have up to eleven, state and region pages up to five; a question we can't answer isn't shown. An answer can end with a link to the list for its own part of the world ("More night skiing in Japan →"). Days are given as dates, never "today" alone, so an answer stays true when it's quoted; size counts name OpenStreetMap.
 
 ### "Which resorts" pages and the state table
 
-`partials/resort-list.htm`: the question as the heading, a dated one-line answer (`.page-head__summary`), links to the other parts of the world, "Opening soon" where there is any, chips to jump to a state, then one `.list-card` table per state, and "How we know". The state and region pages' own table (`partials/state-table.htm`) sits full width under the map and lists.
+`partials/resort-list.htm`: the question as the heading, a dated one-line answer (`.page-head__summary`), links to the other parts of the world, "Opening soon" where there is any, chips to jump to a state (a row per country), then one `.list-card` table per state, and "How we know". The state and region pages' own table (`partials/state-table.htm`) sits full width under the map and lists: whether they can make snow comes right after the name, hours and nights wrap, and below 992px the name stays put while the rest scrolls sideways. Picking a country in the switch opens that part of the world's own page (`data-place`); a link or list for one part of the world carries `data-for` ("NA", "EU", "JP", "ANZ") and shows only for it.
 
-**Open today** is one word everywhere (`partials/open-word.htm`): "14 of 22 lifts" and "Yes" from its lift report and "Should be" from dates in the answer blue; "Check first", "Not today" and "Not confirmed" plain; "Opens Jan 9", "Not yet" and "Closed" muted; a dash (read out as "not known") where we have nothing. Colour is never the only sign.
+**Open today** is one word everywhere (`partials/open-word.htm`): "14 of 22 lifts" and "Yes" from its lift report and "Should be" from dates in the answer blue; "0 of 12 lifts" in lift hours, "Check first", "Not today" and "Not confirmed" plain; "Opens Jan 9", "Not yet", "Closed for now" and "Closed" muted; a dash (read out as "not known") where we have nothing. Colour is never the only sign.
 
 ### Lift hours and night skiing (resort sidebar)
 
 Two rows at the top of the glance card's `dl.resort-facts`, "Lifts" and "Night skiing". Each leads in bold with today when it isn't simply the usual hours ("9 AM to 3 PM daily through Dec 31", "Closed today", "Until 9 PM tonight"), then one muted line each (`.resort-facts__line`): "Usually …", the dates that differ in the next two weeks, who can ski there at a private club, and "Season …"; then a small "hours" link to where they came from: the resort's own page, or a ski report site where we couldn't read it (`.resort-facts__src`). Hills with only dated hours or nights read "If it's open by then: …" before they open, and "Nights posted so far: …" where more will follow. A hill that isn't open yet shows only its usual week, led by "Once it opens:" (or "In season:" once it's closed), with the private-club and season lines. Night skiing's dates read "Regular nights …", since holiday nights can fall outside them. `LiftHours::summary()` and `NightSkiing::summary()` work it out day by day from the rules the ratings use. Nothing shows when the resort publishes nothing; the sidebar appears for these rows even without a profile.
+
+### Page not found and the error page
+
+`.lost`: the site's question and its big answer ("Can we find that page? NO"), the search box, and a trail signpost (`partials/trail-sign.htm`) to four main pages, each marked like a run: green circle, blue square, black diamond, double diamond. Page not found adds the popular resorts. The error page says "NOT NOW", offers "Try again", and uses `layouts/plain.htm`: nothing on it may ask the database, which can be what broke.
+
+### Your pass on a day card ("Should I go?")
+
+`.verdict-day__pass`: a strip along the foot of the card, edge to edge, with a calendar icon. In the red of a poor day when none of the visitor's passes work, in the notice blue when another one does. No rules (lines) inside cards: a tint or space separates.
 
 ## States
 

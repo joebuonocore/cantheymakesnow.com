@@ -1,0 +1,22 @@
+description = "A trail signpost: where to go from Page not found and the error page. Fixed links only (nothing from the database, which may be what broke)."
+==
+<nav class="trail-sign" aria-label="Where to next">
+    <ul>
+        {% for s in [
+            { mark: 'easy', url: '/snow-forecast', name: 'Snow forecast', says: 'Where new snow is coming' },
+            { mark: 'intermediate', url: '/snowmaking-forecast', name: 'Snowmaking forecast', says: 'Where they can make snow now' },
+            { mark: 'advanced', url: '/resorts', name: 'Ski resorts', says: 'Every resort, state by state' },
+            { mark: 'expert', url: '/trip-planner', name: 'Trip planner', says: 'Which day, and which mountain' }
+        ] %}
+            <li><a href="{{ s.url|app }}">
+                <svg class="trail-sign__mark" data-mark="{{ s.mark }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    {% if s.mark == 'easy' %}<circle cx="12" cy="12" r="9"/>
+                    {% elseif s.mark == 'intermediate' %}<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/>
+                    {% elseif s.mark == 'advanced' %}<path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/>
+                    {% else %}<path d="M7 4.5 13 12l-6 7.5L1 12zM17 4.5 23 12l-6 7.5L11 12z"/>{% endif %}
+                </svg>
+                <span><strong>{{ s.name }}</strong> <span>{{ s.says }}</span></span>
+            </a></li>
+        {% endfor %}
+    </ul>
+</nav>

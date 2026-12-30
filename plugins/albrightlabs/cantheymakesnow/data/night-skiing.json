@@ -3207,6 +3207,25 @@
    "note": "19:00 to 22:00 on more than 1 km of lit runs, when there's snow.",
    "checked": "2026-12-28"
   },
+  "crotched-mountain": {
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.crotchedmtn.com/the-mountain/about-the-mountain/mountain-info.aspx",
+   "note": "From a search result quoting its own site: until 9 PM Tuesday to Saturday, with Midnight Madness on select Saturdays (no dates found).",
+   "checked": "2026-12-30"
+  },
   "crystal-mountain": {
    "schedule": [
     {
@@ -6059,13 +6078,14 @@
     }
    ],
    "extra": [],
+   "waiting": "2026-12-28",
    "season": {
     "from": "2027-01-02",
     "to": "2027-03-06"
    },
-   "source": "https://iizunaresort.com/",
-   "note": "18:00 to 22:00, Tuesday to Saturday, from the calendar on its home page. The first night has been put off for lack of snow and is not set yet (notice of Dec 28).",
-   "checked": "2026-12-28"
+   "source": "https://iizunaresort.com/news/1370/",
+   "note": "18:00 to 22:00, Tuesday to Saturday, from the calendar on its home page. The first night is not set yet (notice of Dec 28).",
+   "checked": "2026-12-30"
   },
   "inawashiro-snow-paradise": {
    "schedule": [
@@ -12434,16 +12454,24 @@
       "mon",
       "tue",
       "wed",
+      "fri",
       "sat",
       "sun"
      ],
      "close": "21:00"
+    },
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "19:00"
     }
    ],
    "extra": [],
    "season": null,
    "source": "https://powderridgepark.com/hours-directions/",
-   "note": "Hours listed to 9 PM; closed Thu/Fri; site says night skiing on lit terrain; hours adjust with conditions"
+   "note": "From its winter hours. Hours change with conditions.",
+   "checked": "2026-12-30"
   },
   "powder-ridge-mn": {
    "schedule": [
@@ -17599,7 +17627,7 @@
   },
   "memuro": {
    "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html",
-   "checked": "2026-12-27"
+   "checked": "2026-12-30"
   },
   "oku-kannabe": {
    "source": "https://okukan.com/gelande/",
@@ -17951,6 +17979,14 @@
   },
   "terry-peak": {
    "source": "https://terrypeak.com/",
+   "checked": "2026-12-30"
+  },
+  "sky-valley": {
+   "source": "https://weathernews.jp/ski/spot/36309/",
+   "checked": "2026-12-30"
+  },
+  "yuzawa-nakazato-snow-resort": {
+   "source": "https://weathernews.jp/ski/spot/35411/",
    "checked": "2026-12-30"
   }
  }

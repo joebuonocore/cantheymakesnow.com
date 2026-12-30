@@ -180,6 +180,28 @@ class SiteTest extends PluginTestCase
         $this->get('/resorts/test-peak')->assertStatus(503)->assertHeader('Retry-After', '600');
     }
 
+    /** Page not found answers like the rest of the site, with the search box and the way on; the error page needs nothing from the database. */
+    public function testPageNotFoundAndTheErrorPage()
+    {
+        $page = $this->get('/no-such-page')->assertStatus(404)->assertSee('Can we find that page?</span> <strong>No</strong>', false)->assertSee('Page not found.')->getContent();
+        $this->assertStringContainsString('<form id="lookupForm"', $page);
+        $this->assertStringContainsString('id="suggestions"', $page);
+        foreach (['/snow-forecast', '/snowmaking-forecast', '/resorts', '/trip-planner'] as $path) {
+            $this->get($path)->assertStatus(200);
+            $this->assertMatchesRegularExpression('#<nav class="trail-sign".*?href="[^"]*' . $path . '"#s', $page);
+        }
+
+        \DB::enableQueryLog();
+        \DB::flushQueryLog();
+        $error = (new \Cms\Classes\Controller())->run('/error');
+        $html = is_string($error) ? $error : $error->getContent();
+        $this->assertStringContainsString('Can we show this page?</span> <strong>Not now</strong>', $html);
+        $this->assertStringContainsString('class="trail-sign"', $html);
+        $ours = array_filter(array_column(\DB::getQueryLog(), 'query'), fn ($q) => str_contains($q, 'albrightlabs'));
+        \DB::disableQueryLog();
+        $this->assertSame([], array_values($ours));
+    }
+
     /** The admin area is off: its addresses are missing pages like any other, and nothing gives away where its routes went. */
     public function testTheAdminAreaIsOff()
     {
@@ -805,7 +827,7 @@ class SiteTest extends PluginTestCase
             $state = $this->get('/resorts/vermont')->assertStatus(200)->assertSee('What ski resorts are open in Vermont right now?')->getContent();
             $this->assertMatchesRegularExpression('#open-hill">Open-hill</a></th>\s*<td>.{0,120}</td>\s*<td><span class="open-word" data-open="yes">Should be</span></td>\s*<td class="state-table__wrap">9 AM to 4 PM</td>\s*<td class="state-table__wrap">Fri and Sat until 9 PM</td>#', $state);
             $this->assertMatchesRegularExpression('#later-hill">Later-hill</a></th>\s*<td>.{0,120}</td>\s*<td><span class="open-word" data-open="no">Opens Jan 9</span></td>\s*<td class="state-table__wrap"><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
-            $this->assertMatchesRegularExpression('#mystery-hill">Mystery-hill</a></th>\s*<td><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
+            $this->assertMatchesRegularExpression('#mystery-hill">Mystery-hill</a></th>\s*<td>.{0,120}</td>\s*<td><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
             $this->assertStringContainsString('As of Jan 6, 2027, 1 of the 3 ski resorts we track in Vermont is open for the season. By published dates and ski reports: Open-hill. Not open yet: Later-hill (Jan 9). We can&#039;t confirm: Mystery-hill.', $state);
             $this->assertStringContainsString('Of the 2 with a published closing day, Open-hill plans to stay open longest, to Apr 4, 2027. Next: Later-hill (Mar 14).', $state);
             $this->assertStringContainsString('"@type":"FAQPage"', $state);

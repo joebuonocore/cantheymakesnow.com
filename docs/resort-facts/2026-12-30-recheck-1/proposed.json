@@ -1,0 +1,661 @@
+{
+ "made": "2026-12-30",
+ "hours": [
+  {
+   "slug": "moya-hills",
+   "weekday": {
+    "open": "09:00",
+    "close": "17:00"
+   },
+   "weekend": null,
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ],
+   "source": "https://www.moyahills.jp/",
+   "note": "From the day ticket hours. Some courses close at 15:30. On Dec 31, the first day, it closes at 16:00."
+  },
+  {
+   "slug": "hakkoda-international",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "source": "https://aomori-tourism.com/spot/detail_4316.html",
+   "note": "From the Aomori prefecture tourism site."
+  },
+  {
+   "slug": "caberfae-peaks",
+   "weekday": {
+    "open": "10:00",
+    "close": "17:00"
+   },
+   "weekend": {
+    "open": "09:00",
+    "close": "21:00"
+   },
+   "season": {
+    "from": "2026-12-26",
+    "to": "2027-03-27"
+   },
+   "byDay": {
+    "wed": {
+     "open": "10:00",
+     "close": "20:00"
+    },
+    "thu": {
+     "open": "10:00",
+     "close": "20:00"
+    },
+    "fri": {
+     "open": "10:00",
+     "close": "21:00"
+    },
+    "sun": {
+     "open": "10:00",
+     "close": "17:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2026-12-26",
+     "to": "2027-01-02",
+     "weekday": {
+      "open": "10:00",
+      "close": "20:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "wed": {
+       "open": "10:00",
+       "close": "20:00"
+      },
+      "thu": {
+       "open": "10:00",
+       "close": "20:00"
+      },
+      "fri": {
+       "open": "10:00",
+       "close": "20:00"
+      },
+      "sun": {
+       "open": "10:00",
+       "close": "20:00"
+      }
+     }
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "sun": {
+       "open": "09:00",
+       "close": "20:00"
+      }
+     }
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "09:00",
+      "close": "20:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "sun": {
+       "open": "09:00",
+       "close": "20:00"
+      }
+     }
+    },
+    {
+     "from": "2027-03-07",
+     "to": "2027-03-21",
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "weekday": {
+      "open": "10:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "wed": {
+       "open": "10:00",
+       "close": "17:00"
+      },
+      "thu": {
+       "open": "10:00",
+       "close": "17:00"
+      },
+      "fri": {
+       "open": "10:00",
+       "close": "17:00"
+      },
+      "sun": {
+       "open": "10:00",
+       "close": "17:00"
+      }
+     }
+    },
+    {
+     "from": "2027-03-22",
+     "to": "2027-03-27",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "weekday": {
+      "open": "10:00",
+      "close": "17:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "fri": {
+       "open": "10:00",
+       "close": "17:00"
+      }
+     }
+    }
+   ],
+   "source": "https://caberfaepeaks.com/home/operating-hours/",
+   "note": "Jan 3 to Mar 6: Sat 9 to 9, Sun to Tue 10 to 5, Wed and Thu 10 to 8, Fri 10 to 9. Mar 7 to 21 daily 10 to 5, then Mar 26 and 27."
+  },
+  {
+   "slug": "winghills-shiratori-resort",
+   "weekday": {
+    "open": "08:00",
+    "close": "16:30"
+   },
+   "weekend": null,
+   "byDay": {
+    "sat": {
+     "open": "08:00",
+     "close": "18:00"
+    }
+   },
+   "periods": [
+    {
+     "from": "2027-01-10",
+     "to": "2027-01-10",
+     "weekday": {
+      "open": "08:00",
+      "close": "18:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-13",
+     "to": "2027-02-13",
+     "weekday": {
+      "open": "08:00",
+      "close": "19:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "sat": {
+       "open": "08:00",
+       "close": "19:00"
+      }
+     }
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "weekday": {
+      "open": "07:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-20",
+     "to": "2027-02-20",
+     "weekday": {
+      "open": "08:00",
+      "close": "19:00"
+     },
+     "weekend": null,
+     "byDay": {
+      "sat": {
+       "open": "08:00",
+       "close": "19:00"
+      }
+     }
+    },
+    {
+     "from": "2027-02-21",
+     "to": "2027-02-21",
+     "weekday": {
+      "open": "07:00",
+      "close": "16:30"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-02-28",
+     "to": "2027-03-22",
+     "weekday": {
+      "open": "08:00",
+      "close": "16:30"
+     },
+     "weekend": null,
+     "byDay": {
+      "sat": {
+       "open": "08:00",
+       "close": "16:30"
+      }
+     }
+    }
+   ],
+   "source": "https://winghills.net/snow/lift/",
+   "note": "No. 1 quad. To 18:00 on Saturdays until Feb 27 and on Jan 10, 19:00 on Feb 13 and 20; from 7:00 on Feb 14 and 21."
+  },
+  {
+   "slug": "powder-ridge",
+   "weekday": {
+    "open": "11:00",
+    "close": "21:00"
+   },
+   "weekend": null,
+   "byDay": {
+    "thu": {
+     "open": "11:00",
+     "close": "19:00"
+    }
+   },
+   "source": "https://powderridgepark.com/hours-directions/",
+   "note": "Hours change with conditions."
+  },
+  {
+   "slug": "steinberg-am-rofan",
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2027-01-09",
+    "to": "2027-02-28"
+   },
+   "days": [
+    "fri",
+    "sat",
+    "sun"
+   ],
+   "source": "https://www.achensee.com/en/live/snow-report/",
+   "note": "Friday to Sunday only, from the Achensee tourist office's snow report."
+  }
+ ],
+ "night": [
+  {
+   "slug": "crotched-mountain",
+   "schedule": [
+    {
+     "days": [
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.crotchedmtn.com/the-mountain/about-the-mountain/mountain-info.aspx",
+   "note": "From a search result quoting its own site: until 9 PM Tuesday to Saturday, with Midnight Madness on select Saturdays (no dates found)."
+  },
+  {
+   "slug": "powder-ridge",
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    },
+    {
+     "days": [
+      "thu"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://powderridgepark.com/hours-directions/",
+   "note": "From its winter hours. Hours change with conditions."
+  }
+ ],
+ "noNight": [
+  {
+   "slug": "sky-valley",
+   "source": "https://weathernews.jp/ski/spot/36309/"
+  },
+  {
+   "slug": "yuzawa-nakazato-snow-resort",
+   "source": "https://weathernews.jp/ski/spot/35411/"
+  }
+ ],
+ "seasons": [
+  {
+   "slug": "koide",
+   "opens": null,
+   "closes": "2027-03-07",
+   "waiting": "2026-12-30",
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.sp-koide.org/",
+   "note": "Still put off on Dec 30, 8:00, with no new day. Closing day from its earlier notice."
+  },
+  {
+   "slug": "moya-hills",
+   "opens": "2026-12-31",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.moyahills.jp/",
+   "note": "Its news says the ski area opens Dec 31, with limited snow."
+  },
+  {
+   "slug": "urabandai",
+   "opens": "2026-12-31",
+   "closes": "2027-03-22",
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.urabandai-ski.jp/",
+   "note": "Notice of Dec 30: opens Dec 31."
+  },
+  {
+   "slug": "west-mountain",
+   "opens": "2027-01-04",
+   "closes": null,
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [
+    "opens"
+   ],
+   "off": false,
+   "source": "https://westmountain.com/hours/",
+   "note": "Update of Dec 29: now expects to open Jan 4, weather permitting."
+  },
+  {
+   "slug": "hakkoda-international",
+   "opens": null,
+   "closes": "2027-05-06",
+   "waiting": null,
+   "open": "2026-12-29",
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.hakkouda-p.com/cn21/pg110.html",
+   "note": "Its report of Dec 29 says it has been operating since Saturday. Season passes run to the last day, May 6."
+  },
+  {
+   "slug": "sky-valley",
+   "opens": "2026-12-28",
+   "closes": null,
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://skyvalley.jp/",
+   "note": "Open: all runs but one on Dec 29."
+  },
+  {
+   "slug": "yuzawa-nakazato-snow-resort",
+   "opens": "2026-12-27",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://weathernews.jp/ski/spot/35411/",
+   "note": "Season dates from Weathernews. The resort's own notice of Dec 26 gave the Dec 27 opening."
+  },
+  {
+   "slug": "les-angles",
+   "opens": "2026-12-12",
+   "closes": "2027-04-04",
+   "waiting": null,
+   "open": "2026-12-29",
+   "openSource": "https://www.hauteurdeneige.com/hauteur-de-neige/les-angles.html",
+   "tentative": [],
+   "off": false,
+   "source": "https://lesangles.com/infos-pistes/",
+   "note": "Closing day from its own site. Opening day and lifts running (20 of 23 on Dec 29) from Hauteur de Neige."
+  },
+  {
+   "slug": "miyagi-zao-eboshi-resort",
+   "opens": "2026-12-01",
+   "closes": "2027-03-28",
+   "waiting": null,
+   "open": null,
+   "openSource": "https://surfsnow.jp/open/",
+   "tentative": [],
+   "off": false,
+   "source": "https://eboshi.co.jp/winter/",
+   "note": "Last day from its calendar. Opening day from SURF&SNOW."
+  },
+  {
+   "slug": "winghills-shiratori-resort",
+   "opens": "2026-12-18",
+   "closes": "2027-03-22",
+   "waiting": null,
+   "open": null,
+   "openSource": "https://surfsnow.jp/open/",
+   "tentative": [],
+   "off": false,
+   "source": "https://surfsnow.jp/guide/htm/r0199s.htm",
+   "note": "Opening day from SURF&SNOW; planned closing day."
+  },
+  {
+   "slug": "kazawa-snow-area",
+   "opens": "2026-11-21",
+   "closes": "2027-04-07",
+   "waiting": null,
+   "open": null,
+   "openSource": "https://surfsnow.jp/open/",
+   "tentative": [],
+   "off": false,
+   "source": "https://weathernews.jp/ski/spot/34214/",
+   "note": "Season dates from Weathernews; SURF&SNOW shows it opened Nov 21 and was partly open on Dec 30. Its own site's certificate has expired."
+  },
+  {
+   "slug": "sommet-edelweiss",
+   "opens": null,
+   "closes": null,
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.sommets.com/en/ski-mountains/sommet-edelweiss/",
+   "note": "Open on Dec 30, 2 of 5 lifts."
+  },
+  {
+   "slug": "sommet-gabriel",
+   "opens": null,
+   "closes": null,
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.sommets.com/en/discover-les-sommets/sommet-gabriel/",
+   "note": "Open on Dec 30, 3 of 5 lifts."
+  },
+  {
+   "slug": "sommet-morin-heights",
+   "opens": null,
+   "closes": null,
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.sommets.com/en/discover-les-sommets/sommet-morin-heights-winter/",
+   "note": "Open on Dec 30, 3 of 5 day lifts."
+  },
+  {
+   "slug": "sommet-olympia",
+   "opens": null,
+   "closes": null,
+   "waiting": null,
+   "open": "2026-12-30",
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.sommets.com/en/discover-les-sommets/sommet-olympia/",
+   "note": "Open on Dec 30, 2 of 6 lifts."
+  },
+  {
+   "slug": "steinberg-am-rofan",
+   "opens": "2027-01-09",
+   "closes": "2027-02-28",
+   "waiting": null,
+   "open": null,
+   "openSource": null,
+   "tentative": [],
+   "off": false,
+   "source": "https://www.achensee.com/en/live/snow-report/",
+   "note": "The Achensee tourist office now gives Jan 9 to Mar 1, with no lifts open on Dec 30. It runs Friday to Sunday, so the last ski day is Sunday, Feb 28."
+  }
+ ],
+ "unknown": [
+  {
+   "slug": "hunt-hollow-ski-club",
+   "reason": "No closing day or night hours found. Its own site's robots.txt now bars ClaudeBot, so it was not used; the stored Jan 2 opening still matches iSkiNY."
+  },
+  {
+   "slug": "west-mountain",
+   "reason": "No closing day, daily hours or regular night schedule posted for this season. Its events page only says skiing until 9 PM on Feb 13."
+  },
+  {
+   "slug": "moya-hills",
+   "reason": "No closing day posted."
+  },
+  {
+   "slug": "hakkoda-international",
+   "reason": "Night skiing: no page read says either way."
+  },
+  {
+   "slug": "mont-kanasuta",
+   "reason": "No daytime hours, and nothing confirms it has opened. Its own site's robots.txt bars ClaudeBot."
+  },
+  {
+   "slug": "sky-valley",
+   "reason": "No closing day: SURF&SNOW and Weathernews say only mid or late March."
+  },
+  {
+   "slug": "sky-tavern",
+   "reason": "No closing day or night skiing statement on its calendar."
+  },
+  {
+   "slug": "col-dornon",
+   "reason": "No page read confirms it has opened or been put off."
+  },
+  {
+   "slug": "crotched-mountain",
+   "reason": "No closing day. SkiCentral on Dec 29 planned a Dec 30 reopening; its own pages, from search results, showed Dec 30 hours as TBA. Not confirmed either way."
+  },
+  {
+   "slug": "la-berra",
+   "reason": "Open, but the real opening day was not found. No statement on night skiing."
+  },
+  {
+   "slug": "little-ski-hill",
+   "reason": "No closing day posted, and the day it opened is not stated."
+  },
+  {
+   "slug": "turini-camp-dargent",
+   "reason": "No page read confirms it has opened or been put off. No closing day from a usable source."
+  },
+  {
+   "slug": "bryce-resort",
+   "reason": "No closing day posted."
+  },
+  {
+   "slug": "kirchschlag-bei-linz",
+   "reason": "Its site could not be read (certificate error) and no other source gave this season's dates."
+  },
+  {
+   "slug": "powder-ridge",
+   "reason": "No closing day or current open status posted."
+  },
+  {
+   "slug": "sommet-edelweiss",
+   "reason": "No closing day posted; the schedule to Mar 29 is not stated as the season end."
+  },
+  {
+   "slug": "sommet-gabriel",
+   "reason": "No closing day posted."
+  },
+  {
+   "slug": "sommet-morin-heights",
+   "reason": "No closing day posted."
+  },
+  {
+   "slug": "sommet-olympia",
+   "reason": "No closing day posted."
+  },
+  {
+   "slug": "kazawa-snow-area",
+   "reason": "Night skiing: its own site could not be read, and the usable pages do not say."
+  },
+  {
+   "slug": "yunomaru",
+   "reason": "Nothing new. Night skiing: no usable page says either way."
+  },
+  {
+   "slug": "winghills-shiratori-resort",
+   "reason": "Night skiing: the Saturday twilight hours are not called night skiing on its site."
+  },
+  {
+   "slug": "moya-hills",
+   "reason": "Night skiing left out after review: its site gives 16:30 to 21:00 and names no nights."
+  },
+  {
+   "slug": "mont-kanasuta",
+   "reason": "Night skiing left out after review: only an undated tourist office page."
+  }
+ ]
+}

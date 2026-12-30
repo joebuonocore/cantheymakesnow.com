@@ -1,0 +1,64 @@
+{
+  "made": "2026-12-30",
+  "hours": [
+    {"slug": "mont-deus-hida-kuraiyama-snow-park", "weekday": {"open": "08:30", "close": "16:00"}, "weekend": null, "season": {"from": "2026-12-29", "to": "2027-03-07"}, "source": "https://weathernews.jp/ski/spot/35217/", "note": "From Weathernews, which lists it as Takayama Municipal Ski Area. Only the beginner conveyor area was open on Dec 30."},
+    {"slug": "onikoube", "weekday": {"open": "09:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://www.onikoube.com/snow/2026/12/1061/", "note": "Chairlifts; gondola 10:00 to 15:00. Not every lift was running on Dec 30."},
+    {"slug": "hakusan-seymour", "weekday": {"open": "08:30", "close": "16:00"}, "weekend": {"open": "08:00", "close": "16:00"}, "season": null,
+     "periods": [
+       {"from": "2026-12-31", "to": "2027-01-01", "weekday": {"open": "08:30", "close": "16:00"}, "weekend": null},
+       {"from": "2027-01-02", "to": "2027-01-03", "weekday": {"open": "08:00", "close": "16:00"}, "weekend": null},
+       {"from": "2027-01-11", "to": "2027-01-11", "weekday": {"open": "08:00", "close": "16:00"}, "weekend": null},
+       {"from": "2027-02-11", "to": "2027-02-11", "weekday": {"open": "08:00", "close": "16:00"}, "weekend": null},
+       {"from": "2027-02-23", "to": "2027-02-23", "weekday": {"open": "08:00", "close": "16:00"}, "weekend": null},
+       {"from": "2027-03-22", "to": "2027-03-22", "weekday": {"open": "08:00", "close": "16:00"}, "weekend": null}
+     ],
+     "source": "https://www.sam-hakusan.com/information/p43959/", "note": "Closing time from the New Year notice of Dec 30. Earlier weekend and holiday opening from the course page."}
+  ],
+  "night": [
+    {"slug": "iizuna-resort", "schedule": [{"days": ["tue","wed","thu","fri","sat"], "close": "22:00"}], "extra": [], "season": {"from": "2027-01-02", "to": "2027-03-06"}, "waiting": "2026-12-28", "source": "https://iizunaresort.com/news/1370/", "note": "18:00 to 22:00, Tuesday to Saturday, from the calendar on its home page. The first night is not set yet (notice of Dec 28)."}
+  ],
+  "noNight": [
+    {"slug": "memuro", "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html"}
+  ],
+  "seasons": [
+    {"slug": "chausuyama-kogen", "opens": "2026-12-31", "closes": null, "tentative": ["opens"], "source": "https://www.chausuyama.jp/exercise/2014022119103644.html", "note": "Dec 30: family slope being prepared to open from Dec 31. Only the sled and snow play area is open."},
+    {"slug": "daikura", "opens": "2027-01-02", "closes": "2027-03-22", "tentative": ["opens"], "source": "https://daikura.net/2026/12/30/2026-2027%e3%82%b7%e3%83%bc%e3%82%ba%e3%83%b3-%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%e4%ba%88%e5%ae%9a-%e4%bf%ae%e6%ad%a3/", "note": "Postponed from Dec 30 for lack of snow. Planned closing day from SURF&SNOW (https://surfsnow.jp/close/)."},
+    {"slug": "komagane-kogen", "opens": "2026-12-31", "closes": "2027-03-07", "source": "https://komaganeski.com/open-1231/", "note": "Notice of Dec 29: opens Dec 31 at 8:30. Closing day from the season period on its home page."},
+    {"slug": "nomugitoge", "opens": "2026-12-30", "closes": "2027-03-28", "tentative": ["closes"], "source": "https://surfsnow.jp/guide/htm/r0229s.htm", "note": "SURF&SNOW shows it partly skiable on Dec 30; the resort's notice of Dec 25 set that day. Closing day depends on snow."},
+    {"slug": "nukabira-gensenkyo", "opens": "2026-12-30", "closes": null, "tentative": ["opens"], "source": "https://ichida54.wixsite.com/nukabiraskijyo", "note": "Scheduled, may change with snow. SURF&SNOW still showed it not open on Dec 30."},
+    {"slug": "shibetsu-kanayama", "opens": "2027-01-01", "closes": null, "source": "https://www.shibetsutown.jp/administration/?content=261", "note": "Town page: open Jan 1 to about late February. The page is not dated for this season."},
+    {"slug": "aizu-kogen-nango", "opens": "2027-01-02", "closes": "2027-03-22", "tentative": ["opens"], "source": "https://www.nango-ski.com/information/3802/", "note": "Postponed from Dec 30 for lack of snow (notice of Dec 29). Closing day from its business page."},
+    {"slug": "hidaka-kokusai", "opens": "2026-12-30", "closes": "2027-03-07", "source": "https://weathernews.jp/ski/spot/32201/", "note": "Planned for Dec 30; no page read confirms it opened. SURF&SNOW gives the same day."},
+    {"slug": "iizuna-resort", "opens": "2026-12-30", "closes": "2027-03-22", "source": "https://iizunaresort.com/news/1370/", "note": "Opens Dec 30, daytime only, one lift (notice of Dec 28). Closing day is planned."},
+    {"slug": "sendai-izumigatake", "opens": "2026-12-30", "closes": "2027-03-07", "source": "https://www.izumigatake.info/news/12-30%E6%B0%B4%E6%9B%9C-%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E6%B1%BA%E5%AE%9A%EF%BC%81/", "note": "Notice of Dec 28: opens Dec 30. Planned closing day from SURF&SNOW (https://surfsnow.jp/close/)."},
+    {"slug": "mont-deus-hida-kuraiyama-snow-park", "opens": "2026-12-29", "closes": "2027-03-07", "source": "https://montdeus.jp/%e5%96%b6%e6%a5%ad%e9%96%8b%e5%a7%8b%e3%81%ae%e3%81%8a%e3%81%97%e3%82%89%e3%81%9b/", "note": "Beginner conveyor area only; chairlifts open when snow allows. Closing day from Weathernews (https://weathernews.jp/ski/spot/35217/)."},
+    {"slug": "hida-kawai", "opens": "2026-12-29", "closes": null, "source": "https://www.hidakawai.com/", "note": "Running on Dec 30 with the No. 4 lift only. Closes mid-March; no exact day."},
+    {"slug": "jibuzaka-kogen", "opens": "2026-12-29", "closes": "2027-03-25", "source": "https://www.jibuzaka.co.jp/", "note": "Opened Dec 29. Planned closing day from SURF&SNOW (https://surfsnow.jp/close/)."},
+    {"slug": "fukui-izumi", "opens": "2026-12-29", "closes": "2027-03-28", "source": "https://www.fukuiizumi.com/", "note": "Open. Planned closing day from SURF&SNOW (https://surfsnow.jp/close/)."},
+    {"slug": "hirugano-kogen", "opens": "2026-12-29", "closes": "2027-03-22", "source": "https://www.hiruganokogen.com/", "note": "Open from Dec 29. Planned closing day from SURF&SNOW (https://surfsnow.jp/close/)."},
+    {"slug": "miyagi-zao-shiroishi", "opens": "2026-12-29", "closes": null, "source": "https://www.nposki.com/", "note": "Open on Dec 30 with the Family lift only."},
+    {"slug": "onikoube", "opens": "2026-12-29", "closes": "2027-03-22", "source": "https://www.onikoube.com/snow/2026/12/1176/", "note": "Open on Dec 30. Planned closing day from SURF&SNOW (https://surfsnow.jp/close/)."},
+    {"slug": "naspa-ski-garden", "opens": "2026-12-29", "closes": "2027-03-28", "source": "https://www.naspa.co.jp/ski/", "note": "Open on Dec 30, one course. Planned closing day from SURF&SNOW (https://surfsnow.jp/close/)."},
+    {"slug": "oirase-keiryu-onsen", "opens": "2026-12-29", "closes": null, "source": "https://skihppg.exblog.jp/", "note": "Resort blog: open Dec 29 and 30, 9:00 to 16:00. Night skiing on hold."},
+    {"slug": "santo-stefano-daveto", "opens": null, "closes": "2027-03-29", "source": "https://impiantivaldaveto.it/inverno-index", "note": "Its calendar runs to Mar 29, only if there is enough snow; no page read says the runs have opened."},
+    {"slug": "geihoku-kogen-osa", "opens": "2026-12-29", "closes": "2027-02-28", "source": "https://osaski.co.jp/", "note": "Open on Dec 30; not every lift is running."},
+    {"slug": "greenpia-onuma", "opens": "2026-12-29", "closes": "2027-03-07", "source": "https://www.gp-onuma.com/ski/", "note": "Lift 1 running; lift 2 suspended."},
+    {"slug": "memuro", "opens": "2026-12-29", "closes": "2027-03-14", "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html", "note": "Opens Dec 29 with part of the A course and the tour course. Closing day is planned."},
+    {"slug": "hachimantai-resort-shimokura", "opens": "2026-12-29", "closes": "2027-03-22", "source": "https://www.hachimantai.co.jp/winter/shimokura/status/", "note": "Open from Dec 29."},
+    {"slug": "hakusan-seymour", "opens": "2026-12-29", "closes": "2027-03-22", "source": "https://www.sam-hakusan.com/seymour/", "note": "Open. Planned closing day from SURF&SNOW (https://surfsnow.jp/guide/htm/r0267s.htm)."},
+    {"slug": "hida-takayama", "opens": "2026-12-29", "closes": "2027-03-31", "source": "https://www.hidatakayama.or.jp/spot/detail_1193.html", "note": "Partly skiable. Closing day from Weathernews."},
+    {"slug": "ishizuchi", "opens": "2026-12-29", "closes": "2027-03-07", "source": "https://www.ishizuchi.com/winter/", "note": "Beginner area first, from 9:00. Closed January 1."},
+    {"slug": "itoigawa-seaside-valley", "opens": "2026-12-29", "closes": "2027-03-22", "source": "https://seasidevalley.com/", "note": "Open on Dec 30. Closing day from the Niigata tourism page."},
+    {"slug": "listel-ski-fantasia", "opens": "2026-12-29", "closes": "2027-03-28", "source": "https://www.listel-inawashiro.jp/snow_season/", "note": "Open on Dec 30, beginner run only. Closing day from Weathernews."},
+    {"slug": "ookuradake-kogen", "opens": "2026-12-29", "closes": "2027-03-21", "source": "https://komatsu-ccf.com/sports/ookuradake_kogen_ski_resort/news/", "note": "Open on Dec 30 from 8:30."}
+  ],
+  "unknown": [
+    {"slug": "chausuyama-kogen", "reason": "No closing day; night skiing not mentioned. https://www.chausuyama.jp/exercise/2014022119103644.html"},
+    {"slug": "nukabira-gensenkyo", "reason": "Closing is given only as mid-March. https://surfsnow.jp/guide/htm/r0606s.htm"},
+    {"slug": "shibetsu-kanayama", "reason": "Nothing posted for this winter; no closing day. https://www.shibetsutown.jp/culture/?category=39"},
+    {"slug": "hida-kawai", "reason": "Closing is given only as mid-March. https://www.hidakawai.com/"},
+    {"slug": "miyagi-zao-shiroishi", "reason": "No closing day announced. https://surfsnow.jp/close/"},
+    {"slug": "oirase-keiryu-onsen", "reason": "Closing is given only as mid-March. Night skiing is on hold; Weathernews lists 17:00 to 22:00 but no page read says which days. https://weathernews.jp/ski/spot/33110/"},
+    {"slug": "santo-stefano-daveto", "reason": "No opening day or lift times; night skiing not mentioned. https://impiantivaldaveto.it/"}
+  ]
+}

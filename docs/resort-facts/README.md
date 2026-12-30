@@ -12,7 +12,7 @@ How the site keeps each resort's lift hours, night skiing and season dates curre
 
 ## How the site uses the season dates
 
-`open` in `seasons.json` is a day the resort's own site (or a dated ski report, by its source) showed it open without saying since when. A new ski report host goes in `ResortAnswers::REPORTS`, so the page names it. It counts as open until April (September in the south), unless a closing day says otherwise.
+`open` in `seasons.json` is a day the resort's own site (or a dated ski report, by its source) showed it open without saying since when. A new ski report host goes in `ResortAnswers::REPORTS`, so the page names it. It counts as open until April (October in the south), unless a closing day says otherwise. `openSource` is the page that showed it, when that isn't the entry's `source`; `tentative` lists the days (`opens`, `closes`) its page calls tentative; `off` is the day its site said it isn't running this season; `waiting` with an earlier `opens` means it opened and closed again ("Closed for now").
 
 `SeasonStatus` decides whether a resort is open for the season on a day:
 

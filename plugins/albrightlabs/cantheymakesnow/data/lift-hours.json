@@ -4192,14 +4192,11 @@
    ]
   },
   "bryce-resort": {
-   "weekday": {
-    "open": "10:00",
-    "close": "16:30"
-   },
+   "weekday": null,
    "weekend": null,
    "season": null,
    "source": "https://bryceresort.com/mountain-info/hours",
-   "note": "Daily 10 to 4:30; holiday hours as dated on the page.",
+   "note": "Only the dated holiday hours: the page no longer gives the usual ones.",
    "checked": "2026-12-30",
    "periods": [
     {
@@ -4506,8 +4503,8 @@
     "to": "2027-03-27"
    },
    "source": "https://caberfaepeaks.com/home/operating-hours/",
-   "note": "Jan 3-Mar 6: Sat 9-9, Sun-Tue 10-5, Wed/Thu 10-8, Fri 10-9; Mar 7-21 daily 10-5. Weekend shown is Saturday; Sunday is 10-5.",
-   "checked": "2026-12-27",
+   "note": "Jan 3 to Mar 6: Sat 9 to 9, Sun to Tue 10 to 5, Wed and Thu 10 to 8, Fri 10 to 9. Mar 7 to 21 daily 10 to 5, then Mar 26 and 27.",
+   "checked": "2026-12-30",
    "byDay": {
     "wed": {
      "open": "10:00",
@@ -4528,6 +4525,24 @@
    },
    "periods": [
     {
+     "byDay": {
+      "wed": {
+       "open": "10:00",
+       "close": "20:00"
+      },
+      "thu": {
+       "open": "10:00",
+       "close": "20:00"
+      },
+      "fri": {
+       "open": "10:00",
+       "close": "20:00"
+      },
+      "sun": {
+       "open": "10:00",
+       "close": "20:00"
+      }
+     },
      "from": "2026-12-26",
      "to": "2027-01-02",
      "weekday": {
@@ -4537,6 +4552,12 @@
      "weekend": null
     },
     {
+     "byDay": {
+      "sun": {
+       "open": "09:00",
+       "close": "20:00"
+      }
+     },
      "from": "2027-01-17",
      "to": "2027-01-17",
      "weekday": {
@@ -4546,6 +4567,12 @@
      "weekend": null
     },
     {
+     "byDay": {
+      "sun": {
+       "open": "09:00",
+       "close": "20:00"
+      }
+     },
      "from": "2027-02-14",
      "to": "2027-02-14",
      "weekday": {
@@ -4564,6 +4591,24 @@
       "sat",
       "sun"
      ],
+     "byDay": {
+      "wed": {
+       "open": "10:00",
+       "close": "17:00"
+      },
+      "thu": {
+       "open": "10:00",
+       "close": "17:00"
+      },
+      "fri": {
+       "open": "10:00",
+       "close": "17:00"
+      },
+      "sun": {
+       "open": "10:00",
+       "close": "17:00"
+      }
+     },
      "from": "2027-03-07",
      "to": "2027-03-21",
      "weekday": {
@@ -4577,6 +4622,12 @@
       "fri",
       "sat"
      ],
+     "byDay": {
+      "fri": {
+       "open": "10:00",
+       "close": "17:00"
+      }
+     },
      "from": "2027-03-22",
      "to": "2027-03-27",
      "weekday": {
@@ -11177,6 +11228,17 @@
    "note": "Ropeway 8:30 to 16:00, last ride up 15:00. It stopped on the afternoon of Dec 28 with a fault, no restart time given yet.",
    "checked": "2026-12-28"
   },
+  "hakkoda-international": {
+   "weekday": {
+    "open": "09:00",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": null,
+   "source": "https://aomori-tourism.com/spot/detail_4316.html",
+   "note": "From the Aomori prefecture tourism site.",
+   "checked": "2026-12-30"
+  },
   "hakkoda-ropeway": {
    "weekday": {
     "open": "09:00",
@@ -11370,32 +11432,32 @@
   "hakusan-seymour": {
    "weekday": {
     "open": "08:30",
-    "close": "16:30"
+    "close": "16:00"
    },
    "weekend": {
     "open": "08:00",
-    "close": "16:30"
+    "close": "16:00"
    },
    "season": null,
-   "source": "https://www.sam-hakusan.com/seymour/course/",
-   "note": "Weekend hours also on holidays. Opening day, Dec 29, starts at 9:00, last ride 16:00.",
-   "checked": "2026-12-28",
+   "source": "https://www.sam-hakusan.com/information/p43959/",
+   "note": "Closing time from the New Year notice of Dec 30. Earlier weekend and holiday opening from the course page.",
+   "checked": "2026-12-30",
    "periods": [
     {
-     "from": "2026-12-29",
-     "to": "2026-12-29",
+     "from": "2026-12-31",
+     "to": "2027-01-01",
      "weekday": {
-      "open": "09:00",
+      "open": "08:30",
       "close": "16:00"
      },
      "weekend": null
     },
     {
-     "from": "2027-01-01",
-     "to": "2027-01-01",
+     "from": "2027-01-02",
+     "to": "2027-01-03",
      "weekday": {
       "open": "08:00",
-      "close": "16:30"
+      "close": "16:00"
      },
      "weekend": null
     },
@@ -11404,7 +11466,7 @@
      "to": "2027-01-11",
      "weekday": {
       "open": "08:00",
-      "close": "16:30"
+      "close": "16:00"
      },
      "weekend": null
     },
@@ -11413,7 +11475,7 @@
      "to": "2027-02-11",
      "weekday": {
       "open": "08:00",
-      "close": "16:30"
+      "close": "16:00"
      },
      "weekend": null
     },
@@ -11422,7 +11484,7 @@
      "to": "2027-02-23",
      "weekday": {
       "open": "08:00",
-      "close": "16:30"
+      "close": "16:00"
      },
      "weekend": null
     },
@@ -11431,7 +11493,7 @@
      "to": "2027-03-22",
      "weekday": {
       "open": "08:00",
-      "close": "16:30"
+      "close": "16:00"
      },
      "weekend": null
     }
@@ -15690,12 +15752,9 @@
     "open": "09:00",
     "close": "16:00"
    },
-   "season": {
-    "from": "2026-12-29",
-    "to": "2027-03-07"
-   },
+   "season": null,
    "source": "https://www.sp-koide.org/ski/lift_info",
-   "note": "Weekend hours also apply on holidays. Lifts 1 and 2; lift 3 runs shorter.",
+   "note": "Weekend hours also apply on holidays. Lifts 1 and 2; lift 3 runs shorter. The opening planned for Dec 29 was put off.",
    "checked": "2026-12-28",
    "periods": [
     {
@@ -22292,6 +22351,20 @@
     ]
    ]
   },
+  "mont-deus-hida-kuraiyama-snow-park": {
+   "weekday": {
+    "open": "08:30",
+    "close": "16:00"
+   },
+   "weekend": null,
+   "season": {
+    "from": "2026-12-29",
+    "to": "2027-03-07"
+   },
+   "source": "https://weathernews.jp/ski/spot/35217/",
+   "note": "From Weathernews, which lists it as Takayama Municipal Ski Area. Only the beginner conveyor area was open on Dec 30.",
+   "checked": "2026-12-30"
+  },
   "mont-edouard": {
    "weekday": {
     "open": "09:00",
@@ -24325,9 +24398,20 @@
    },
    "weekend": null,
    "season": null,
-   "source": "https://www.moyahills.jp/winter/winter.html",
-   "note": "From the day ticket hours. Some courses close at 15:30.",
-   "checked": "2026-12-27"
+   "source": "https://www.moyahills.jp/",
+   "note": "From the day ticket hours. Some courses close at 15:30. On Dec 31, the first day, it closes at 16:00.",
+   "checked": "2026-12-30",
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    }
+   ]
   },
   "mt-abram": {
    "weekday": {
@@ -26800,8 +26884,8 @@
    "weekend": null,
    "season": null,
    "source": "https://www.onikoube.com/snow/2026/12/1061/",
-   "note": "Chairlifts; gondola 10:00-15:00. Opening has since been postponed.",
-   "checked": "2026-12-27"
+   "note": "Chairlifts; gondola 10:00 to 15:00. Not every lift was running on Dec 30.",
+   "checked": "2026-12-30"
   },
   "ontake": {
    "weekday": {
@@ -28675,19 +28759,12 @@
    "weekend": null,
    "season": null,
    "source": "https://powderridgepark.com/hours-directions/",
-   "note": "Closed Thursday and Friday. Hours change with conditions.",
-   "checked": "2026-12-27",
-   "days": [
-    "mon",
-    "tue",
-    "wed",
-    "sat",
-    "sun"
-   ],
+   "note": "Hours change with conditions.",
+   "checked": "2026-12-30",
    "byDay": {
-    "wed": {
-     "open": "15:00",
-     "close": "21:00"
+    "thu": {
+     "open": "11:00",
+     "close": "19:00"
     }
    }
   },
@@ -35783,12 +35860,12 @@
    },
    "weekend": null,
    "season": {
-    "from": "2026-12-19",
+    "from": "2027-01-09",
     "to": "2027-02-28"
    },
    "source": "https://www.achensee.com/en/live/snow-report/",
    "note": "Friday to Sunday only, from the Achensee tourist office's snow report.",
-   "checked": "2026-12-28",
+   "checked": "2026-12-30",
    "days": [
     "fri",
     "sat",
@@ -40824,7 +40901,7 @@
    "season": null,
    "source": "https://winghills.net/snow/lift/",
    "note": "No. 1 quad. To 18:00 on Saturdays until Feb 27 and on Jan 10, 19:00 on Feb 13 and 20; from 7:00 on Feb 14 and 21.",
-   "checked": "2026-12-28",
+   "checked": "2026-12-30",
    "byDay": {
     "sat": {
      "open": "08:00",
@@ -40842,6 +40919,12 @@
      "weekend": null
     },
     {
+     "byDay": {
+      "sat": {
+       "open": "08:00",
+       "close": "19:00"
+      }
+     },
      "from": "2027-02-13",
      "to": "2027-02-13",
      "weekday": {
@@ -40860,6 +40943,12 @@
      "weekend": null
     },
     {
+     "byDay": {
+      "sat": {
+       "open": "08:00",
+       "close": "19:00"
+      }
+     },
      "from": "2027-02-20",
      "to": "2027-02-20",
      "weekday": {
@@ -40878,6 +40967,12 @@
      "weekend": null
     },
     {
+     "byDay": {
+      "sat": {
+       "open": "08:00",
+       "close": "16:30"
+      }
+     },
      "from": "2027-02-28",
      "to": "2027-03-22",
      "weekday": {
@@ -41670,12 +41765,30 @@
    "weekend": null,
    "season": null,
    "source": "https://yunomaru.co.jp/",
-   "note": "From 8:00 on Dec 29 to 31, per its December calendar.",
-   "checked": "2026-12-28",
+   "note": "From its December and January calendars: to 16:00 until Jan 1, to 16:30 from Jan 2.",
+   "checked": "2026-12-30",
    "periods": [
     {
      "from": "2026-12-29",
      "to": "2026-12-31",
+     "weekday": {
+      "open": "08:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "08:30",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
+    {
+     "from": "2027-01-02",
+     "to": "2027-01-03",
      "weekday": {
       "open": "08:00",
       "close": "16:30"

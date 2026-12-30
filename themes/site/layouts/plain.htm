@@ -1,0 +1,32 @@
+description = "For the error page: the site's look with nothing from the database, and no scripts but the color scheme's."
+==
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="referrer" content="strict-origin" />
+        <meta name="robots" content="noindex" />
+        <script>
+            // Follow the system's color scheme, as the default layout does.
+            document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        </script>
+        <title>{{ this.page.meta_title }}</title>
+        <meta name="description" content="{{ this.page.meta_description }}" />
+        <link rel="stylesheet" href="{{ ['assets/css/custom.css']|theme }}" />
+        <link rel="stylesheet" href="{{ ['assets/css/tw.css']|theme }}" />
+        <link rel="stylesheet" href="{{ ['assets/vendor/bootstrap-5.3.3.min.css']|theme }}" />
+        <link rel="icon" href="{{ 'assets/images/icons/favicon.svg'|theme }}" type="image/svg+xml" />
+    </head>
+    <body class="screen-root">
+        <header class="site-header">
+            <div class="site-header__inner page-width">
+                <a class="site-header__brand" href="{{ '/'|app }}">
+                    <img src="{{ 'assets/images/icons/favicon.svg'|theme }}" alt="" width="28" height="28" />
+                    <span>Can they make snow?</span>
+                </a>
+            </div>
+        </header>
+        {% page %}
+    </body>
+</html>

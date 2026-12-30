@@ -632,11 +632,14 @@ class DayVerdictRulesTest extends TestCase
         foreach (SeasonStatus::all()['resorts'] as $slug => $e) {
             $this->assertMatchesRegularExpression('/^[a-z0-9-]+$/', $slug);
             $this->assertStringStartsWith('http', $e['source'], $slug);
-            $this->assertTrue(!empty($e['opens']) || !empty($e['closes']) || !empty($e['waiting']) || !empty($e['open']), $slug);
+            $this->assertTrue(!empty($e['opens']) || !empty($e['closes']) || !empty($e['waiting']) || !empty($e['open']) || !empty($e['off']), $slug);
             // (Seen open on a day that's past, never while it's waiting to open.)
             $this->assertFalse(!empty($e['open']) && ($e['open'] > $e['checked'] || !empty($e['waiting'])), $slug);
             $this->assertStringNotContainsString('threeriversparks', $e['source'], 'Its robots.txt bars Claude');
-            $this->assertFalse(!empty($e['waiting']) && !empty($e['opens']), "{$slug} has a day, or is waiting for one");
+            // (Both only when it opened, then closed again with no new day.)
+            $this->assertFalse(!empty($e['waiting']) && !empty($e['opens']) && $e['opens'] > $e['waiting'], "{$slug} has a day, or is waiting for one");
+            $this->assertSame([], array_values(array_filter($e['tentative'] ?? [], fn ($k) => !in_array($k, ['opens', 'closes'], true) || empty($e[$k]))), "{$slug}: tentative names a day it has");
+            $this->assertFalse(!empty($e['closes']) && max($e['opens'] ?? '', $e['open'] ?? '') > $e['closes'], "{$slug} closes after it opens");
         }
     }
 

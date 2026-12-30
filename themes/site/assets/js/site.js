@@ -446,6 +446,11 @@
         if (busy && options.fromHistory) {
             pending = params; // Back again before the last answer came: that place next
         }
+        // Page not found has the search box and nowhere to put an answer: the home page has.
+        if (!document.getElementById('result')) {
+            window.location.assign('/?' + new URLSearchParams(params));
+            return;
+        }
         if (busy || !window.oc) {
             return;
         }

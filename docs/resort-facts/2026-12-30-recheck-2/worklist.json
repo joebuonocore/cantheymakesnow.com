@@ -1,0 +1,1633 @@
+{
+    "made": "2026-12-30",
+    "resorts": [
+        {
+            "slug": "chausuyama-kogen",
+            "name": "Chausuyama Kogen",
+            "where": "Aichi",
+            "country": "JP",
+            "website": "https://www.chausuyama.jp/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.chausuyama.jp/hours/2014030311122628.html",
+                    "note": "Ski season lift and belt conveyor hours; the page mentions 2026-27 fee changes.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-31",
+                    "closes": null,
+                    "source": "https://www.chausuyama.jp/blog/2026122808305312.html",
+                    "note": "Notice of Dec 28: ski slope planned for Dec 31. Dec 29 opens the sled and snow play area only.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "daikura",
+            "name": "Daikura",
+            "where": "Fukushima",
+            "country": "JP",
+            "website": "https://daikura.net/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://daikura.net/skislope/",
+                    "note": "Some lifts run 9:00 to 15:00 or 15:30. One lift runs irregularly on weekends and holidays only.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-30",
+                    "closes": null,
+                    "source": "https://daikura.net/2026/12/27/2026-2027%e3%82%b7%e3%83%bc%e3%82%ba%e3%83%b3-%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%e4%ba%88%e5%ae%9a/",
+                    "note": "Target date, depends on snow.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "komagane-kogen",
+            "name": "Komagane Kogen",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://komaganeski.com/",
+            "need": [
+                "season-soon"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://komaganeski.com/",
+                    "note": "From the resort's social post embedded on its homepage.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-31",
+                    "closes": "2027-03-07",
+                    "source": "https://komaganeski.com/open-enki/",
+                    "note": "Opening target moved to Dec 31 (updated Dec 27), not yet final. Closing Mar 7 is from the season period on the homepage.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "nomugitoge",
+            "name": "Nomugitoge",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "http://gakutoresort.jp/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "season": null,
+                    "source": "http://gakutoresort.jp/facility/",
+                    "note": "Weekend hours also on holidays and Dec 30 to Jan 3. The Sky Rabbit lift ends 15:45. Opens in stages from Dec 30.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-30",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-11",
+                            "to": "2027-01-11",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-11",
+                            "to": "2027-02-11",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-23",
+                            "to": "2027-02-23",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-22",
+                            "to": "2027-03-22",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-30",
+                    "closes": null,
+                    "source": "http://gakutoresort.jp/",
+                    "note": "From a search result: Dec 25 notice moved opening from Dec 28 to Dec 30.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "nukabira-gensenkyo",
+            "name": "Nukabira Gensenkyo",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.kamishihoro.jp/place/00000005",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "15:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://weathernews.jp/ski/spot/32002/",
+                    "note": null,
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-30",
+                    "closes": null,
+                    "source": "https://ichida54.wixsite.com/nukabiraskijyo",
+                    "note": "Scheduled, may change with snow.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "shibetsu-kanayama",
+            "name": "Shibetsu Kanayama",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.shibetsutown.jp/administration/?content=261",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.shibetsutown.jp/administration/?content=261",
+                    "note": "Listed hours 9:00 to 16:00; the page was last updated 2026-03-29, so it may be last season's.",
+                    "checked": "2026-12-26"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2027-01-01",
+                    "closes": null,
+                    "source": "https://www.shibetsutown.jp/administration/?content=261",
+                    "note": "Town page: open Jan 1 to about late February. The page is not dated for this season.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "aizu-kogen-nango",
+            "name": "Aizu Kogen Nango",
+            "where": "Fukushima",
+            "country": "JP",
+            "website": "https://www.nango-ski.com/",
+            "need": [
+                "season-soon"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.nango-ski.com/lift/",
+                    "note": "No. 5 pair lift starts at 9:00. May change with weather.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-30",
+                    "closes": "2027-03-22",
+                    "source": "https://www.nango-ski.com/management/",
+                    "note": "Season on its business page; opening planned Dec 30 (notice of Dec 28).",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "hidaka-kokusai",
+            "name": "Hidaka Kokusai",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.town.hidaka.hokkaido.jp/site/ski/",
+            "need": [
+                "season-soon"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://weathernews.jp/ski/spot/32201/",
+                    "note": null,
+                    "checked": "2026-12-28"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri"
+                            ],
+                            "close": "20:00"
+                        },
+                        {
+                            "days": [
+                                "sat"
+                            ],
+                            "close": "18:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": null,
+                    "source": "https://weathernews.jp/ski/spot/32201/",
+                    "note": "From 16:00. None on Sundays and Mondays. Two winters ago it started a week after opening day.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": "2026-12-30",
+                    "closes": "2027-03-07",
+                    "source": "https://weathernews.jp/ski/spot/32201/",
+                    "note": "Not open yet. SURF&SNOW gives the same days; the town's own page has nothing for this winter.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "iizuna-resort",
+            "name": "Iizuna Resort",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://iizunaresort.com/",
+            "need": [
+                "season-soon"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://iizunaresort.com/reservation/",
+                    "note": "Daytime hours, the same every day. Opens Dec 30 with one lift.",
+                    "checked": "2026-12-28"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "22:00"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2027-01-02",
+                        "to": "2027-03-06"
+                    },
+                    "source": "https://iizunaresort.com/",
+                    "note": "18:00 to 22:00, Tuesday to Saturday, from the calendar on its home page. The first night has been put off for lack of snow and is not set yet (notice of Dec 28).",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": "2026-12-30",
+                    "closes": "2027-03-22",
+                    "source": "https://iizunaresort.com/news/1370/",
+                    "note": "Opens Dec 30, daytime only, one lift (notice of Dec 28). Closing day is planned.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "sendai-izumigatake",
+            "name": "Sendai Izumigatake",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://izumigatake.info/",
+            "need": [
+                "season-soon",
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": {
+                        "open": "09:00",
+                        "close": "16:30"
+                    },
+                    "season": null,
+                    "source": "https://izumigatake.info/",
+                    "note": "Second pair lift. The long lift runs 9:00 to 15:00 on weekdays and to 16:00 on weekends and holidays. Opens Dec 30 with the second pair lift only.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-30",
+                            "to": "2026-12-30",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-11",
+                            "to": "2027-01-11",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-11",
+                            "to": "2027-02-11",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-23",
+                            "to": "2027-02-23",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-22",
+                            "to": "2027-03-22",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-30",
+                    "closes": null,
+                    "source": "https://www.izumigatake.info/news/12-30%E6%B0%B4%E6%9B%9C-%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E6%B1%BA%E5%AE%9A%EF%BC%81/",
+                    "note": "Notice of Dec 28: opens Dec 30, second pair lift only.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "mont-deus-hida-kuraiyama-snow-park",
+            "name": "Mont Deus Hida-kuraiyama Snow Park",
+            "where": "Gifu",
+            "country": "JP",
+            "website": "https://www.montdeus.jp/",
+            "need": [
+                "hours",
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": null,
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": null,
+                    "source": "https://montdeus.jp/%e5%96%b6%e6%a5%ad%e9%96%8b%e5%a7%8b%e3%81%ae%e3%81%8a%e3%81%97%e3%82%89%e3%81%9b/",
+                    "note": "Beginner conveyor area only; chairlifts open when snow allows.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "hida-kawai",
+            "name": "Hida Kawai",
+            "where": "Gifu",
+            "country": "JP",
+            "website": "https://www.hidakawai.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-26",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://hidakawai.com/charge/",
+                    "note": "Season planned Dec 29 to mid-March. Lift 2 is not running this season.",
+                    "checked": "2026-12-27",
+                    "days": [
+                        "mon",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2026-12-29",
+                            "2027-01-04"
+                        ]
+                    ],
+                    "except": [
+                        "2027-02-09",
+                        "2027-02-10",
+                        "2027-02-23"
+                    ],
+                    "periods": [
+                        {
+                            "days": [
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-03-01",
+                            "to": "2027-03-31",
+                            "weekday": {
+                                "open": "08:30",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": null,
+                    "source": "https://hidakawai.com/charge/",
+                    "note": "Charge page says Dec 29 to mid-March; the top page has not announced an opening. No exact closing day.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "jibuzaka-kogen",
+            "name": "Jibuzaka Kogen",
+            "where": "Nagano",
+            "country": "JP",
+            "website": "https://jibuzaka.co.jp/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-26",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:30"
+                    },
+                    "weekend": {
+                        "open": "08:15",
+                        "close": "16:30"
+                    },
+                    "season": null,
+                    "source": "https://www.jibuzaka.co.jp/hours-map",
+                    "note": "Weekends, holidays and Dec 29 to Jan 3 from 8:15.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-29",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "08:15",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-11",
+                            "to": "2027-01-11",
+                            "weekday": {
+                                "open": "08:15",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-11",
+                            "to": "2027-02-11",
+                            "weekday": {
+                                "open": "08:15",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-23",
+                            "to": "2027-02-23",
+                            "weekday": {
+                                "open": "08:15",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-22",
+                            "to": "2027-03-22",
+                            "weekday": {
+                                "open": "08:15",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": null,
+                    "source": "https://www.jibuzaka.co.jp/post/2026-2027シーズン12月29日火オープン予定",
+                    "note": "Planned opening 12/29, may change with weather and snow. Season given only as December to March.",
+                    "checked": "2026-12-26"
+                }
+            }
+        },
+        {
+            "slug": "fukui-izumi",
+            "name": "Fukui Izumi",
+            "where": "Fukui",
+            "country": "JP",
+            "website": "https://www.fukuiizumi.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:30"
+                    },
+                    "weekend": {
+                        "open": "08:00",
+                        "close": "16:30"
+                    },
+                    "season": null,
+                    "source": "https://fukuiizumi.com/ryoukin/",
+                    "note": "Weekend hours also on holidays. Dec 29 opens at 8:00 (home page); Dec 29 to Jan 4 are charged as holidays, so the same hours are used for them.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-29",
+                            "to": "2027-01-04",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-11",
+                            "to": "2027-01-11",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-11",
+                            "to": "2027-02-11",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-23",
+                            "to": "2027-02-23",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-22",
+                            "to": "2027-03-22",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": null,
+                    "source": "https://www.fukuiizumi.com/",
+                    "note": "Pre-opening Dec 29 with one lift.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "hirugano-kogen",
+            "name": "Hirugano Kogen",
+            "where": "Gifu",
+            "country": "JP",
+            "website": "https://www.hiruganokogen.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:30"
+                    },
+                    "weekend": {
+                        "open": "08:00",
+                        "close": "16:30"
+                    },
+                    "season": null,
+                    "source": "https://www.hiruganokogen.com/price/",
+                    "note": "Weekend hours also on holidays and at New Year (Dec 29 to Jan 3).",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-29",
+                            "to": "2027-01-03",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-11",
+                            "to": "2027-01-11",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-11",
+                            "to": "2027-02-11",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-23",
+                            "to": "2027-02-23",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-22",
+                            "to": "2027-03-22",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": null,
+                    "source": "https://www.hiruganokogen.com/",
+                    "note": null,
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "miyagi-zao-shiroishi",
+            "name": "Miyagi Zao Shiroishi",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://www.nposki.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.nposki.com/lift/",
+                    "note": "All lifts. Opens Dec 29 at 10:00 with the Family lift only. In March the Family and No. 3 lifts do not run on weekdays.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-29",
+                            "to": "2026-12-29",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": null,
+                    "source": "https://www.nposki.com/",
+                    "note": "Notice of Dec 28: opens Dec 29.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "onikoube",
+            "name": "Onikoube",
+            "where": "Miyagi",
+            "country": "JP",
+            "website": "https://www.onikoube.com/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.onikoube.com/snow/2026/12/1061/",
+                    "note": "Chairlifts; gondola 10:00-15:00. Opening has since been postponed.",
+                    "checked": "2026-12-27"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": null,
+                    "source": "https://www.onikoube.com/snow/2026/12/1150/",
+                    "note": "Notice of Dec 28: opens Dec 29.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "naspa-ski-garden",
+            "name": "NASPA Ski Garden",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://naspa.co.jp/ski/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "17:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.naspa.co.jp/ski/lift/",
+                    "note": "Pre-opening Dec 29 on the No. 4 lift, 10:00 to 16:45; some lifts and courses open later as snow allows.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-29",
+                            "to": "2026-12-29",
+                            "weekday": {
+                                "open": "10:00",
+                                "close": "16:45"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [],
+                    "extra": [
+                        {
+                            "from": "2027-01-09",
+                            "to": "2027-01-10",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "19:30"
+                        },
+                        {
+                            "from": "2027-02-20",
+                            "to": "2027-02-20",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "20:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://www.naspa.co.jp/ski/events/",
+                    "note": "Night First Track, 18:00 to 19:30 (Feb 20: 17:30 to 20:00). Separate ticket.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": null,
+                    "source": "https://www.naspa.co.jp/ski/news/news/entry-1162.html",
+                    "note": "Notice of Dec 28: pre-opening Dec 29 at 10:00, one lift.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "oirase-keiryu-onsen",
+            "name": "Oirase Keiryu Onsen",
+            "where": "Aomori",
+            "country": "JP",
+            "website": "https://www.oirase.or.jp/ski/ski.htm",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://weathernews.jp/ski/spot/33110/",
+                    "note": null,
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": null,
+                    "source": "https://weathernews.jp/ski/spot/33110/",
+                    "note": "Not running on Dec 28, opens Dec 29, also in the resort's own blog (from search results).",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "santo-stefano-daveto",
+            "name": "Santo Stefano d'Aveto",
+            "where": "Liguria",
+            "country": "IT",
+            "website": "https://impiantivaldaveto.it/",
+            "need": [
+                "season"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": null,
+                    "weekend": null,
+                    "season": {
+                        "from": null,
+                        "to": "2027-03-29"
+                    },
+                    "source": "https://impiantivaldaveto.it/inverno-index",
+                    "note": "From its season calendar, which gives no times: weekends, every day from Dec 26 to Jan 6, and Mar 25 to 29. Skiing only if there is enough snow.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "sat",
+                        "sun"
+                    ],
+                    "periods": [
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2026-12-26",
+                            "to": "2027-01-06",
+                            "weekday": null,
+                            "weekend": null
+                        },
+                        {
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-03-25",
+                            "to": "2027-03-29",
+                            "weekday": null,
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": null,
+                    "closes": "2027-03-29",
+                    "source": "https://impiantivaldaveto.it/inverno-index",
+                    "note": "Its calendar runs from Dec 6 to Mar 29, only if there is enough snow; no page read says the runs have opened.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "geihoku-kogen-osa",
+            "name": "Geihoku Kogen Osa",
+            "where": "Hiroshima",
+            "country": "JP",
+            "website": "https://osaski.co.jp/",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:00",
+                        "close": "17:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://osaski.co.jp/6029/",
+                    "note": "Second lift 8:30 to 16:30.",
+                    "checked": "2026-12-28"
+                },
+                "night": {
+                    "schedule": [],
+                    "extra": [
+                        {
+                            "from": "2027-01-30",
+                            "to": "2027-01-30",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-02-13",
+                            "to": "2027-02-13",
+                            "days": [
+                                "mon",
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "season": null,
+                    "source": "https://weathernews.jp/ski/spot/36703/",
+                    "note": "Two nights only, if there is enough snow.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-02-28",
+                    "source": "https://osaski.co.jp/",
+                    "note": null,
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "greenpia-onuma",
+            "name": "Greenpia Onuma",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.gp-onuma.com/winter/",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.gp-onuma.com/ski/ski_lift/",
+                    "note": "Lift 1 (Rainbow) 9:00 to 16:30; lift 2 (Aurora) 9:00 to 16:00. Page does not say which season it is for.",
+                    "checked": "2026-12-26"
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "20:45"
+                        }
+                    ],
+                    "extra": [],
+                    "season": {
+                        "from": "2026-12-29",
+                        "to": "2027-03-07"
+                    },
+                    "source": "https://www.gp-onuma.com/ski/",
+                    "note": "Fridays and Saturdays, 17:00 to 21:00; last lift 20:45. Lift 1 only.",
+                    "checked": "2026-12-28"
+                },
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-03-07",
+                    "source": "https://www.gp-onuma.com/news/2026/12/postid_2341/",
+                    "note": "Notice of Dec 28: opens Dec 29, lift 1 only.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "memuro",
+            "name": "Memuro",
+            "where": "Hokkaido",
+            "country": "JP",
+            "website": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-27",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": {
+                        "from": "2026-12-29",
+                        "to": "2027-03-14"
+                    },
+                    "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html",
+                    "note": "Business hours; no separate lift hours given.",
+                    "checked": "2026-12-27",
+                    "except": [
+                        "2026-12-31",
+                        "2027-01-01"
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-03-14",
+                    "source": "https://www.memuro.net/administration/soshiki/kankyoudoboku/shin-arashiyama/2025-1112-1623-114.html",
+                    "note": "Opens Dec 29 with part of the A course and the tour course. Closing day is planned.",
+                    "checked": "2026-12-27"
+                }
+            }
+        },
+        {
+            "slug": "hachimantai-resort-shimokura",
+            "name": "Hachimantai Resort Shimokura",
+            "where": "Iwate",
+            "country": "JP",
+            "website": "https://www.hachimantai.co.jp/",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:40",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.hachimantai.co.jp/winter/shimokura/status/",
+                    "note": null,
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-03-22",
+                    "source": "https://www.hachimantai.co.jp/winter/shimokura/status/",
+                    "note": "Opens Dec 29.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "hakusan-seymour",
+            "name": "Hakusan Seymour",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://sam-hakusan.com/seymour/",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:30"
+                    },
+                    "weekend": {
+                        "open": "08:00",
+                        "close": "16:30"
+                    },
+                    "season": null,
+                    "source": "https://www.sam-hakusan.com/seymour/course/",
+                    "note": "Weekend hours also on holidays. Opening day, Dec 29, starts at 9:00, last ride 16:00.",
+                    "checked": "2026-12-28",
+                    "periods": [
+                        {
+                            "from": "2026-12-29",
+                            "to": "2026-12-29",
+                            "weekday": {
+                                "open": "09:00",
+                                "close": "16:00"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-01",
+                            "to": "2027-01-01",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-01-11",
+                            "to": "2027-01-11",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-11",
+                            "to": "2027-02-11",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-02-23",
+                            "to": "2027-02-23",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        },
+                        {
+                            "from": "2027-03-22",
+                            "to": "2027-03-22",
+                            "weekday": {
+                                "open": "08:00",
+                                "close": "16:30"
+                            },
+                            "weekend": null
+                        }
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-03-22",
+                    "source": "https://www.sam-hakusan.com/area_info/2026/43920/",
+                    "note": "Notice of Dec 28: opens Dec 29 at 9:00. Planned closing day from SURF&SNOW (https://surfsnow.jp/guide/htm/r0267s.htm).",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "hida-takayama",
+            "name": "Hida Takayama",
+            "where": "Gifu",
+            "country": "JP",
+            "website": "https://www.hida.jp/english/touristattractions/takayamacity/outdoor/4000132.html",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.hidatakayama.or.jp/spot/detail_1193.html",
+                    "note": "From the city's tourism page; one lift.",
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-03-31",
+                    "source": "https://www.hidatakayama.or.jp/spot/detail_1193.html",
+                    "note": "Part of the slopes from Dec 29. Closing day from Weathernews.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "ishizuchi",
+            "name": "Ishizuchi",
+            "where": "Ehime",
+            "country": "JP",
+            "website": "https://www.ishizuchi.com/",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "09:00",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": {
+                        "from": "2026-12-29",
+                        "to": "2027-03-07"
+                    },
+                    "source": "https://www.ishizuchi.com/winter/",
+                    "note": "Ski area hours, every day of the season. Closed January 1. The ropeway up runs 8:40 to 17:00.",
+                    "checked": "2026-12-28",
+                    "except": [
+                        "2027-01-01"
+                    ]
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-03-07",
+                    "source": "https://www.ishizuchi.com/winter/",
+                    "note": "Beginner area first, from 9:00. Closed January 1.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "itoigawa-seaside-valley",
+            "name": "Itoigawa Seaside Valley",
+            "where": "Niigata",
+            "country": "JP",
+            "website": "https://www.seasidevalley.com/",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:00"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://seasidevalley.com/gelande/",
+                    "note": null,
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-03-22",
+                    "source": "https://seasidevalley.com/",
+                    "note": "Notice of Dec 28: opens Dec 29 at 8:30. Closing day from the Niigata tourism page.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "listel-ski-fantasia",
+            "name": "Listel Ski Fantasia",
+            "where": "Fukushima",
+            "country": "JP",
+            "website": "https://www.listel-inawashiro.jp/snow_season/",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": true,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "16:30"
+                    },
+                    "weekend": null,
+                    "season": null,
+                    "source": "https://www.listel-inawashiro.jp/snow_season/price.php",
+                    "note": null,
+                    "checked": "2026-12-28"
+                },
+                "night": null,
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-03-28",
+                    "source": "https://www.listel-inawashiro.jp/snow_season/",
+                    "note": "Put off; now aiming for Dec 29. Closing day from Weathernews.",
+                    "checked": "2026-12-28"
+                }
+            }
+        },
+        {
+            "slug": "ookuradake-kogen",
+            "name": "Ookuradake Kogen",
+            "where": "Ishikawa",
+            "country": "JP",
+            "website": "https://komatsu-ccf.com/sports/ookuradake_kogen_ski_resort/",
+            "need": [
+                "asked"
+            ],
+            "checked": "2026-12-28",
+            "checkNight": false,
+            "current": {
+                "hours": {
+                    "weekday": {
+                        "open": "08:30",
+                        "close": "17:00"
+                    },
+                    "weekend": null,
+                    "season": {
+                        "from": "2026-12-29",
+                        "to": "2027-03-21"
+                    },
+                    "source": "https://komatsu-ccf.com/data_file/2026111311555319b0file01.pdf",
+                    "note": "Day session. In March the weekdays are evening only.",
+                    "checked": "2026-12-28",
+                    "days": [
+                        "tue",
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                    ],
+                    "also": [
+                        [
+                            "2027-01-04",
+                            "2027-01-04"
+                        ],
+                        [
+                            "2027-01-11",
+                            "2027-01-11"
+                        ]
+                    ],
+                    "except": [
+                        "2026-12-28",
+                        "2027-01-05",
+                        "2027-01-12",
+                        "2027-02-08"
+                    ],
+                    "periods": [
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat",
+                                "sun"
+                            ],
+                            "from": "2027-03-01",
+                            "to": "2027-03-21",
+                            "weekday": {
+                                "open": "17:00",
+                                "close": "21:00"
+                            },
+                            "weekend": {
+                                "open": "08:30",
+                                "close": "17:00"
+                            }
+                        }
+                    ]
+                },
+                "night": {
+                    "schedule": [
+                        {
+                            "days": [
+                                "tue",
+                                "wed",
+                                "thu",
+                                "fri",
+                                "sat"
+                            ],
+                            "close": "21:00"
+                        }
+                    ],
+                    "extra": [
+                        {
+                            "from": "2027-01-03",
+                            "to": "2027-01-03",
+                            "close": "21:00"
+                        },
+                        {
+                            "from": "2027-01-10",
+                            "to": "2027-01-10",
+                            "close": "21:00"
+                        }
+                    ],
+                    "except": [
+                        "2027-01-05",
+                        "2027-01-12"
+                    ],
+                    "season": {
+                        "from": "2026-12-22",
+                        "to": "2027-03-20"
+                    },
+                    "source": "https://komatsu-ccf.com/data_file/2026111311555319b0file01.pdf",
+                    "note": "From the winter calendar.",
+                    "checked": "2026-12-27"
+                },
+                "season": {
+                    "opens": "2026-12-29",
+                    "closes": "2027-03-21",
+                    "source": "https://komatsu-ccf.com/sports/ookuradake_kogen_ski_resort/news/",
+                    "note": "Notice of Dec 27: opens Dec 29 at 8:30.",
+                    "checked": "2026-12-28"
+                }
+            }
+        }
+    ]
+}

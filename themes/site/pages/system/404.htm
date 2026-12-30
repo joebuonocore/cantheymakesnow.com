@@ -1,21 +1,25 @@
 url = "/404"
 layout = "default"
 title = "Page not found (404)"
-description = "We're sorry, but the page you requested cannot be found."
-meta_title = "Page not found"
-meta_description = "We're sorry, but the page you requested cannot be found."
+description = "Any address that isn't there. The site's own question and answer, the search box, a signpost to the main pages (partials/trail-sign.htm) and the popular resorts."
+meta_title = "Page not found | Can They Make Snow?"
+meta_description = "We couldn't find that page. Search for a ski resort or town, or pick up the trail from here."
 
 [Locations]
 ==
 <main class="screen screen--page">
     <section class="screen__content page-width">
-        <div class="message-page">
-            <h1 class="page-title">Page not found</h1>
-            <p>We couldn't find that page. You can still check whether they can make snow in the US, Canada, the Alps, Japan, Australia or New Zealand.</p>
-            <p class="message-page__actions">
-                <a href="{{ 'home'|page }}" class="btn btn-primary">Check a location</a>
-                <a href="{{ 'resorts'|page }}" class="btn btn-outline-secondary">Browse ski resorts</a>
-            </p>
+        <div class="lost">
+            <div class="lost__answer">
+                <h1><span>Can we find that page?</span> <strong>No</strong></h1>
+                <p>Page not found. It may have moved, or the address may have a typo.</p>
+                <form id="lookupForm" action="{{ 'home'|page }}" method="get" autocomplete="off">
+                    <label for="address">Find a ski resort or town</label>
+                    {% partial 'search' query=null %}
+                </form>
+                <p id="formNotice" class="hero-alert" role="alert" hidden></p>
+            </div>
+            {% partial 'trail-sign' %}
         </div>
         {# (US and Canadian resorts: nothing here for someone who has chosen another country.) #}
         <div class="guide-next" data-for="NA">{% partial 'popular-resorts' id='popularTitle' %}</div>

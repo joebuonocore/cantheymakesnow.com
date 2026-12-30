@@ -1,0 +1,29 @@
+changed  hours    moya-hills  {"weekday": {"open": "09:00", "close": "17:00"}, "weekend": null, "season": null, "source": "https://www.moyahills.jp/", "note": "From the day ticket hours. Som
+new      hours    hakkoda-international  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": null, "source": "https://aomori-tourism.com/spot/detail_4316.html", "note": "From th
+changed  hours    caberfae-peaks  {"weekday": {"open": "10:00", "close": "17:00"}, "weekend": {"open": "09:00", "close": "21:00"}, "season": {"from": "2026-12-26", "to": "2027-03-27"}, "source":
+changed  hours    winghills-shiratori-resort  {"weekday": {"open": "08:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://winghills.net/snow/lift/", "note": "No. 1 quad. To 18:00 on
+changed  hours    powder-ridge  {"weekday": {"open": "11:00", "close": "21:00"}, "weekend": null, "season": null, "source": "https://powderridgepark.com/hours-directions/", "note": "Hours chan
+changed  hours    steinberg-am-rofan  {"weekday": {"open": "09:00", "close": "16:00"}, "weekend": null, "season": {"from": "2027-01-09", "to": "2027-02-28"}, "source": "https://www.achensee.com/en/l
+changed  night    moya-hills  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "21:00"}], "extra": [{"from": "2027-01-30", "to": "2027-01-30", "days": ["mon
+new      night    mont-kanasuta  {"schedule": [{"days": ["fri", "sat"], "close": "21:00"}], "extra": [], "season": null, "source": "https://tourismerouyn-noranda.ca/en/repertoire/what-to-do/cen
+new      night    crotched-mountain  {"schedule": [{"days": ["tue", "wed", "thu", "fri", "sat"], "close": "21:00"}], "extra": [], "season": null, "source": "https://www.crotchedmtn.com/the-mountain
+changed  night    powder-ridge  {"schedule": [{"days": ["mon", "tue", "wed", "fri", "sat", "sun"], "close": "21:00"}, {"days": ["thu"], "close": "19:00"}], "extra": [], "season": null, "source
+new      noNight  sky-valley
+new      noNight  yuzawa-nakazato-snow-resort
+changed  season   koide  {"opens": null, "closes": "2027-03-07", "source": "https://www.sp-koide.org/", "note": "Still put off on Dec 30, 8:00, with no new day. Closing day from its ear
+changed  season   moya-hills  {"opens": "2026-12-31", "closes": null, "source": "https://www.moyahills.jp/", "note": "Its news says the ski area opens Dec 31, with limited snow.", "checked":
+changed  season   urabandai  {"opens": "2026-12-31", "closes": "2027-03-22", "source": "https://www.urabandai-ski.jp/", "note": "Notice of Dec 30: opens Dec 31.", "checked": "2026-12-30"}
+changed  season   west-mountain  {"opens": "2027-01-04", "closes": null, "source": "https://westmountain.com/hours/", "note": "Update of Dec 29: now expects to open Jan 4, weather permitting.",
+changed  season   hakkoda-international  {"opens": null, "closes": "2027-05-06", "source": "https://www.hakkouda-p.com/cn21/pg110.html", "note": "Its report of Dec 29 says it has been operating since S
+changed  season   sky-valley  {"opens": "2026-12-28", "closes": null, "source": "https://skyvalley.jp/", "note": "Open: all runs but one on Dec 29.", "checked": "2026-12-30", "open": "2026-1
+changed  season   yuzawa-nakazato-snow-resort  {"opens": "2026-12-27", "closes": "2027-03-28", "source": "https://weathernews.jp/ski/spot/35411/", "note": "Season dates from Weathernews. The resort's own not
+changed  season   les-angles  {"opens": "2026-12-12", "closes": "2027-04-04", "source": "https://lesangles.com/infos-pistes/", "note": "Closing day from its own site. Opening day and lifts r
+changed  season   miyagi-zao-eboshi-resort  {"opens": "2026-12-01", "closes": "2027-03-28", "source": "https://eboshi.co.jp/winter/", "note": "Last day from its calendar. Opening day from SURF&SNOW.", "ch
+changed  season   winghills-shiratori-resort  {"opens": "2026-12-18", "closes": "2027-03-22", "source": "https://surfsnow.jp/guide/htm/r0199s.htm", "note": "Opening day from SURF&SNOW; planned closing day."
+changed  season   kazawa-snow-area  {"opens": "2026-11-21", "closes": "2027-04-07", "source": "https://weathernews.jp/ski/spot/34214/", "note": "Season dates from Weathernews; SURF&SNOW shows it o
+new      season   sommet-edelweiss  {"opens": null, "closes": null, "source": "https://www.sommets.com/en/ski-mountains/sommet-edelweiss/", "note": "Open on Dec 30, 2 of 5 lifts.", "checked": "202
+new      season   sommet-gabriel  {"opens": null, "closes": null, "source": "https://www.sommets.com/en/discover-les-sommets/sommet-gabriel/", "note": "Open on Dec 30, 3 of 5 lifts.", "checked":
+new      season   sommet-morin-heights  {"opens": null, "closes": null, "source": "https://www.sommets.com/en/discover-les-sommets/sommet-morin-heights-winter/", "note": "Open on Dec 30, 3 of 5 day li
+new      season   sommet-olympia  {"opens": null, "closes": null, "source": "https://www.sommets.com/en/discover-les-sommets/sommet-olympia/", "note": "Open on Dec 30, 2 of 6 lifts.", "checked":
+changed  season   steinberg-am-rofan  {"opens": "2027-01-09", "closes": "2027-02-28", "source": "https://www.achensee.com/en/live/snow-report/", "note": "The Achensee tourist office now gives Jan 9 
+28 changes, 0 skipped, 22 unknown.
