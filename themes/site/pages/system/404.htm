@@ -4,6 +4,8 @@ title = "Page not found (404)"
 description = "We're sorry, but the page you requested cannot be found."
 meta_title = "Page not found"
 meta_description = "We're sorry, but the page you requested cannot be found."
+
+[Locations]
 ==
 <main class="screen screen--page">
     <section class="screen__content page-width">
@@ -15,6 +17,7 @@ meta_description = "We're sorry, but the page you requested cannot be found."
                 <a href="{{ 'resorts'|page }}" class="btn btn-outline-secondary">Browse ski resorts</a>
             </p>
         </div>
+        <div class="guide-next">{% partial 'popular-resorts' id='popularTitle' %}</div>
     </section>
 
     {% partial 'footer' %}

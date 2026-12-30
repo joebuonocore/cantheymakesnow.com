@@ -1,0 +1,23 @@
+url = "/ski-by-train/:country?"
+layout = "default"
+title = "Ski by train or bus"
+description = "How to reach each resort without a car: a train to the resort, a train then a bus, or a bus. (ResortLists; the page is partials/resort-list.htm. A version per part of the world: /ski-by-train/europe, /japan.)"
+meta_title = "Ski by train or bus | Can They Make Snow?"
+meta_description = "How to reach each resort without a car: a train to the resort, a train then a bus, or a bus."
+==
+<?php
+function onStart()
+{
+    $list = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::page('ski-by-train', $this->param('country'));
+    if (!$list) {
+        $this->controller->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+    $this['list'] = $list;
+    $this['canonicalUrl'] = str_replace(rtrim(url('/'), '/'), 'https://cantheymakesnow.com', $list['url']);
+    $this->page->meta_title = $list['title'];
+    $this->page->meta_description = $list['description'];
+}
+?>
+==
+{% partial 'resort-list' %}

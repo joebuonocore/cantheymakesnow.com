@@ -1,0 +1,23 @@
+url = "/most-snowmaking"
+layout = "default"
+title = "Most snowmaking"
+description = "Resorts ranked by snow guns and by the share of terrain or trails snowmaking covers, and those that make no snow. (ResortLists; the page is partials/resort-list.htm.)"
+meta_title = "Most snowmaking | Can They Make Snow?"
+meta_description = "Resorts ranked by snow guns and by the share of terrain or trails snowmaking covers, and those that make no snow."
+==
+<?php
+function onStart()
+{
+    $list = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::page('most-snowmaking', $this->param('country'));
+    if (!$list) {
+        $this->controller->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+    $this['list'] = $list;
+    $this['canonicalUrl'] = str_replace(rtrim(url('/'), '/'), 'https://cantheymakesnow.com', $list['url']);
+    $this->page->meta_title = $list['title'];
+    $this->page->meta_description = $list['description'];
+}
+?>
+==
+{% partial 'resort-list' %}

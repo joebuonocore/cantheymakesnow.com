@@ -1,4 +1,4 @@
-description = "A state's page (/resorts/vermont), or several states together (/resorts?states=NY,VT): resorts ranked by new snow and snowmaking hours, every resort's current forecast (one table per state), and area powder alerts. Expects statePage; with several states the lists name each resort's state."
+description = "A state's page (/resorts/vermont), or several states together (/resorts?states=NY,VT): resorts ranked by new snow and snowmaking hours, the season so far and area powder alerts, beside the map. Every resort's table and the questions follow below, full width (partials/state-table.htm). Expects statePage; with several states the lists name each resort's state."
 ==
 {% set codes = statePage.codes %}
 {% set multi = statePage.multi %}
@@ -31,45 +31,6 @@ description = "A state's page (/resorts/vermont), or several states together (/r
             {% endif %}
         </section>
     </div>
-
-    {% for state in statePage.states %}
-    {% set resortRows = Locations.stateResorts(state.code) %}
-    <section class="snow-board">
-    <h2 class="section-title">All {% if multi %}<a href="{{ state.url }}">{{ state.name }}</a>{% else %}{{ state.name }}{% endif %} resorts</h2>
-    {% if loop.first %}<p class="state-table__note">Can they make snow now, then hours of snowmaking and new snow over the next 48 hours.</p>{% endif %}
-    <div class="state-table__scroll">
-        <table class="state-table">
-            <thead>
-                <tr><th scope="col">Resort</th><th scope="col">Now</th><th scope="col">Snowmaking</th><th scope="col">New snow</th></tr>
-            </thead>
-            <tbody>
-                {% for row in resortRows %}
-                    <tr>
-                        <th scope="row"><a href="{{ row.url }}">{{ row.name }}</a></th>
-                        {% if row.fresh %}
-                            {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
-                            <td><span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span></td>
-                            <td>{{ row.snowmaking.hours ?? 0 }} h</td>
-                            <td>{{ row.totals[48] is null ? 'n/a' : row.totals[48]|snow|raw }}</td>
-                        {% else %}
-                            <td colspan="3" class="state-table__stale">Not checked in the last few hours</td>
-                        {% endif %}
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-    {% set lostUrl = lostSkiAreasUrl(state.code) %}
-    {% if lostUrl %}
-        {% set lostPages = lostSkiAreaPages(state.code) %}
-        <p class="snow-board__meta"><a href="{{ lostUrl }}">Lost ski areas in {{ state.name }} →</a>{% if lostPages|length %} Including {% for p in lostPages|slice(0, 6) %}<a href="{{ p.url }}">{{ p.name }}</a>{{ loop.last ? '' : ', ' }}{% endfor %}{% if lostPages|length > 6 %} and more{% endif %}.{% endif %}</p>
-    {% endif %}
-
-    </section>
-    {% endfor %}
-    {% if statePage.lostExtra ?? [] %}
-        <p class="snow-board__meta">Places with no resorts left: {% for x in statePage.lostExtra %}<a href="{{ x.url }}">Lost ski areas in {{ x.name }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %}</p>
-    {% endif %}
 
     {% set seasonBoards = Locations.seasonLeaders(codes, 5) %}
     {% if seasonBoards.share|length or seasonBoards.window|length %}

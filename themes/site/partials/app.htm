@@ -61,6 +61,7 @@ description = "The app: search, saved places, result, an optional section below 
                     {% if board == 'snowmaking' %}{% partial 'snowmaking-board' %}{% endif %}
                     {% if board == 'state' %}{% partial 'state-board' %}{% endif %}
                 </div>
+                {% if board == 'state' %}{% partial 'state-table' %}{% endif %}
             {% elseif not guide %}
                 <section class="screen__map compare-map" aria-label="Map">
                     {% partial 'map' mapMode='tiers' countryFilter=(board in ['directory', 'willsnow'] and not resortPage) alpineRuns=result.resort.profile.trails.byLength ?? false %}

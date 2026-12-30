@@ -1,0 +1,23 @@
+url = "/open-now/:country?"
+layout = "default"
+title = "Ski resorts open now"
+description = "Which ski resorts are open today, state by state: from their own lift reports and published dates, with today's lift hours and what opens soon. From April: which are still open. (ResortLists; the page is partials/resort-list.htm. A version per part of the world: /open-now/europe, /japan.)"
+meta_title = "Ski resorts open now | Can They Make Snow?"
+meta_description = "Which ski resorts are open today, state by state: from their own lift reports and published dates, with today's lift hours and what opens soon. From April: which are still open."
+==
+<?php
+function onStart()
+{
+    $list = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::page('open-now', $this->param('country'));
+    if (!$list) {
+        $this->controller->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+    $this['list'] = $list;
+    $this['canonicalUrl'] = str_replace(rtrim(url('/'), '/'), 'https://cantheymakesnow.com', $list['url']);
+    $this->page->meta_title = $list['title'];
+    $this->page->meta_description = $list['description'];
+}
+?>
+==
+{% partial 'resort-list' %}

@@ -21,6 +21,12 @@ class Sitemap
             '/early-season' => 'Early-season watch',
             '/season' => 'Snowmaking season',
         ],
+        'Find a resort' => [
+            '/open-now' => 'Ski resorts open now',
+            '/night-skiing' => 'Night skiing',
+            '/ski-by-train' => 'Ski by train or bus',
+            '/most-snowmaking' => 'Most snowmaking',
+        ],
         'Tools' => [
             '/trip-planner' => 'Trip planner',
             '/compare' => 'Compare resorts',
@@ -42,7 +48,7 @@ class Sitemap
     ];
 
     /** Pages (besides state and resort pages) whose content changes with the forecast. */
-    const FORECAST_PATHS = ['/', '/snow-forecast', '/snowmaking-forecast', '/early-season', '/season'];
+    const FORECAST_PATHS = ['/', '/snow-forecast', '/snowmaking-forecast', '/early-season', '/season', '/open-now'];
 
     /**
      * Every public page: the pages above, the resort directory, each region
@@ -52,7 +58,7 @@ class Sitemap
     {
         $paths = array_merge(...array_map('array_keys', array_values(self::PAGES)));
         return array_merge(self::absolute([...$paths, '/resorts']), self::passUrls(), self::regionUrls(), self::stateUrls(), self::resortUrls(),
-            LostSkiAreas::stateUrls(), LostSkiAreas::pageUrls(), array_column(SeasonWeek::allWeeks(), 'url'), array_column(SeasonAwards::published(), 'url'));
+            self::listUrls(), LostSkiAreas::stateUrls(), LostSkiAreas::pageUrls(), array_column(SeasonWeek::allWeeks(), 'url'), array_column(SeasonAwards::published(), 'url'));
     }
 
     /**
@@ -88,6 +94,12 @@ class Sitemap
     public static function passUrls(): array
     {
         return self::absolute(array_map(fn ($id) => '/passes/' . $id, array_keys(Passes::current()['passes'] ?? [])));
+    }
+
+    /** The "which resorts" pages for the other parts of the world (/night-skiing/japan); North America's are in PAGES. */
+    public static function listUrls(): array
+    {
+        return array_values(array_diff(array_keys(ResortLists::pages()), array_map(fn ($t) => ResortLists::url($t), array_keys(ResortLists::TOPICS))));
     }
 
     /**

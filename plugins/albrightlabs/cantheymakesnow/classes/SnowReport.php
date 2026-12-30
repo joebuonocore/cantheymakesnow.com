@@ -250,30 +250,11 @@ class SnowReport
         $result['snowmakingHoursBy'] = $this->weather->snowmakingHoursWithin($long, Carbon::now('UTC'), [24, 72]);
         if ($resort) {
             // Open for the season today, there? And what the page says about its lifts and nights, as of that date.
-            $here = Carbon::now($resort->time_zone ?: $result['timeZone']);
-            $season = ['planned' => SeasonStatus::planned($resort->slug), 'feed' => SeasonStatus::feedFacts($resort->id, $result['resort']['status'] ?? null, $result['timeZone'], Carbon::now('UTC')), 'south' => Hemisphere::southern($resort->state)];
-            $seasonNow = SeasonStatus::on($season + ['now' => $here->toDateString()], $here->copy()->startOfDay());
-            // (No word that it has opened: its hours read "Once it opens", not "today".)
-            $state = !empty($seasonNow['check']) ? 'not-yet' : ($seasonNow['state'] ?? 'open');
-            $hours = LiftHours::forSlug($resort->slug);
-            $result['resort']['liftHours'] = LiftHours::summary($hours, $here, $state, $resort->state, SeasonStatus::recorded($resort->slug)['opens'] ?? null, SeasonStatus::recorded($resort->slug)['closes'] ?? null);
-            // Its lift feed shows it running after all.
-            $feed = $result['resort']['status'] ?? null;
-            if ($feed && empty($feed['stale']) && !empty($feed['today']) && ($feed['liftsOpen'] ?? 0) > 0 && preg_match('/^(Closed|May open)/', (string) ($result['resort']['liftHours']['now'] ?? ''))) {
-                $result['resort']['liftHours']['now'] = null;
-            }
-            $result['resort']['nightSkiing'] = NightSkiing::summary(NightSkiing::forSlug($resort->slug), $here, $state, $hours, $resort->state);
-            if (($result['resort']['liftHours']['now'] ?? null) === 'Closed today' && NightSkiing::closeFor(NightSkiing::forSlug($resort->slug), $hours, $here, $resort->state)) {
-                $result['resort']['liftHours']['now'] = 'Evening only today';
-            }
-            // Put off with no new day: the planned dates beside it would say otherwise.
-            if ($state === 'not-yet' && empty($seasonNow['opens'])) {
-                foreach (['liftHours', 'nightSkiing'] as $key) {
-                    if ($result['resort'][$key]) {
-                        $result['resort'][$key]['season'] = null;
-                    }
-                }
-            }
+            $facts = SeasonFacts::today($resort, $result['resort']['status'] ?? null, Carbon::now('UTC'), $result['timeZone']);
+            $season = $facts['season'];
+            $result['resort']['liftHours'] = $facts['hours'];
+            $result['resort']['nightSkiing'] = $facts['night'];
+            $result['resort']['seasonFacts'] = $facts;
             // "Should I go?": the next seven ski days (resort pages show three), and today's facts.
             $result['resort']['verdict'] = DayVerdict::build([
                 'timeZone' => $result['timeZone'],
@@ -918,6 +899,18 @@ class SnowReport
                 : "{$src}'s hourly forecast has no snowmaking weather at {$name} in the next 48 hours. ")
                 . ($stats['hours'] && $window ? $window . ' ' : '') . "({$asOf}.)",
         ];
+        // Is it open, its hours, its season, nights, the way there and its size, where we hold them (ResortAnswers).
+        $known = isset($result['resort']['seasonFacts']) ? ResortAnswers::all($name, $result['resort']['slug'], $result['resort']['seasonFacts'], self::sizeWords($result['resort'], $two)) : [];
+        $add = function (string ...$keys) use (&$faq, $known) {
+            foreach ($keys as $key) {
+                if (isset($known[$key])) {
+                    // On to the list it belongs to.
+                    $list = ['open' => ['open-now', 'Every resort open now'], 'night' => ['night-skiing', 'More resorts with night skiing'], 'transport' => ['ski-by-train', 'More resorts by train or bus']][$key] ?? null;
+                    $faq[] = $known[$key] + ['more' => $list && !str_starts_with($known[$key]['a'], 'No. We found') ? ResortLists::link($list[0], $result['resort']['state'] ?? null, $list[1]) : null];
+                }
+            }
+        };
+        $add('open', 'hours');
         // Not a question for a resort with no snow guns.
         if (!$noSnowmaking) {
             $faq[] = $next;
@@ -942,6 +935,7 @@ class SnowReport
             ];
         }
 
+        $add('season', 'night');
         if (!empty($result['resort']['slug']) && ($facts = SnowmakingFacts::sentence($result['resort']['slug'], $name))) {
             $faq[] = ['q' => "Does {$name} have snowmaking?", 'a' => $facts];
         }
@@ -950,7 +944,26 @@ class SnowReport
             $on = array_column(array_column(Passes::forResort($result['resort']['slug'], $now), 'pass'), 'id');
             $faq[] = ['q' => in_array($result['resort']['country'] ?? 'US', ['US', 'CA'], true) && (!$on || array_intersect($on, Passes::ORDER)) ? "Is {$name} on the Epic, Ikon, Indy or Mountain Collective pass?" : "Which season passes include {$name}?", 'a' => $passes];
         }
+        $add('transport', 'size');
         return $faq;
+    }
+
+    /** A resort's size in words, for ResortAnswers::size(): the figures its sidebar shows. $two: bothUnits(). */
+    protected static function sizeWords(array $r, \Closure $two): array
+    {
+        $p = $r['profile'] ?? null;
+        $height = fn (?float $ft) => $ft === null ? null : $two(fn ($u) => Units::height($ft, $u));
+        [$base, $summit] = [$r['baseFt'] ?? null, $r['summitFt'] ?? null];
+        $miles = $p['trails']['miles'] ?? null;
+        return [
+            'vertical' => $base && $summit && $summit > $base ? $height($summit - $base) : null,
+            'base' => $height($base),
+            'summit' => $height($summit),
+            'lifts' => $p['lifts']['total'] ?? null,
+            // (Alpine runs are mapped in pieces, so their number says nothing: the length does.)
+            'trails' => !empty($p['trails']) && empty($p['trails']['byLength']) ? $p['trails']['total'] : null,
+            'runs' => $miles ? $two(fn ($u) => Units::length((float) $miles, $u)) : null,
+        ];
     }
 
     /**

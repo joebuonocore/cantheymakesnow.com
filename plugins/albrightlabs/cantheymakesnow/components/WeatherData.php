@@ -258,6 +258,8 @@ class WeatherData extends ComponentBase
         if ($multi && !$region) {
             return;
         }
+        // Questions about skiing there, answered from its resorts: shown on the page and as FAQ data.
+        $this->page['stateFaq'] = $faq = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::answers($codes, $this->page['statePage']['where']);
         $home = rtrim(url('/'), '/') . '/';
         // Ski resorts › (Regions ›) State: each state page sits under its regions.
         $trail = [['name' => 'Can They Make Snow?', 'item' => $home], ['name' => 'Ski resorts', 'item' => $home . 'resorts']];
@@ -273,8 +275,32 @@ class WeatherData extends ComponentBase
                     fn ($step, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $step['name'], 'item' => $step['item']],
                     $trail, array_keys($trail)
                 )],
+                ...self::faqData($faq),
             ],
         ];
+    }
+
+    /** The rest of a resort's data, each only where its page shows it: links, usual lift hours in season, night skiing and snowmaking. */
+    protected static function resortData(array $r): array
+    {
+        $facts = $r['seasonFacts'] ?? null;
+        $links = array_values(array_map(fn ($l) => $l[1], array_filter($r['profile']['links'] ?? [], fn ($l) => in_array($l[0], ['Official website', 'Wikipedia'], true))));
+        $names = ['mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday'];
+        $dates = $facts ? \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonFacts::dates($facts) : [];
+        $hours = $facts && $r['liftHours'] ? array_map(fn ($w) => ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array_map(fn ($d) => $names[$d], $w['days']), 'opens' => $w['opens'], 'closes' => $w['closes']]
+            + array_filter(['validFrom' => $dates['opens'] ?? null, 'validThrough' => $dates['closes'] ?? null]), \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::usualWeek($facts['entry'])) : [];
+        $has = array_filter(['Night skiing' => !empty($r['nightSkiing']) ? true : null, 'Snowmaking' => isset($r['snowmakingFacts']['none']) ? !$r['snowmakingFacts']['none'] : null], fn ($v) => $v !== null);
+        return array_filter([
+            'sameAs' => $links,
+            'openingHoursSpecification' => $hours,
+            'amenityFeature' => array_map(fn ($k, $v) => ['@type' => 'LocationFeatureSpecification', 'name' => $k, 'value' => $v], array_keys($has), $has),
+        ]);
+    }
+
+    /** FAQ data for the questions a page shows, so the two can't drift: a list of one, or empty. */
+    protected static function faqData(array $faq): array
+    {
+        return $faq ? [['@type' => 'FAQPage', 'mainEntity' => array_map(fn ($item) => ['@type' => 'Question', 'name' => $item['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']]], $faq)]] : [];
     }
 
     /**
@@ -296,8 +322,9 @@ class WeatherData extends ComponentBase
                     'name' => $r['name'],
                     'url' => $r['url'],
                     'address' => ['@type' => 'PostalAddress', 'addressRegion' => Resort::stateLabel($r['state']), 'addressCountry' => $r['country'] ?? 'US'],
-                    'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $result['pinLat'], 'longitude' => $result['pinLon']],
-                ],
+                    'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $result['pinLat'], 'longitude' => $result['pinLon']]
+                        + (!empty($r['baseFt']) ? ['elevation' => round($r['baseFt'] / 3.28084) . ' m'] : []),
+                ] + self::resortData($r),
                 [
                     '@type' => 'BreadcrumbList',
                     // Ski resorts › (Regions ›) State › Resort.
@@ -313,14 +340,7 @@ class WeatherData extends ComponentBase
                         array_keys($trail)
                     ),
                 ],
-                ...($faq ? [[
-                    '@type' => 'FAQPage',
-                    'mainEntity' => array_map(fn ($item) => [
-                        '@type' => 'Question',
-                        'name' => $item['q'],
-                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
-                    ], $faq),
-                ]] : []),
+                ...self::faqData($faq),
             ],
         ];
     }

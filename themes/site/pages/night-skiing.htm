@@ -1,0 +1,23 @@
+url = "/night-skiing/:country?"
+layout = "default"
+title = "Night skiing"
+description = "Every resort with night skiing we know of: which nights and until when, state by state. (ResortLists; the page is partials/resort-list.htm. A version per part of the world: /night-skiing/europe, /japan.)"
+meta_title = "Night skiing | Can They Make Snow?"
+meta_description = "Every resort with night skiing we know of: which nights and until when, state by state."
+==
+<?php
+function onStart()
+{
+    $list = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::page('night-skiing', $this->param('country'));
+    if (!$list) {
+        $this->controller->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+    $this['list'] = $list;
+    $this['canonicalUrl'] = str_replace(rtrim(url('/'), '/'), 'https://cantheymakesnow.com', $list['url']);
+    $this->page->meta_title = $list['title'];
+    $this->page->meta_description = $list['description'];
+}
+?>
+==
+{% partial 'resort-list' %}

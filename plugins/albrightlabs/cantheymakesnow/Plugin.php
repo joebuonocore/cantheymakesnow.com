@@ -83,6 +83,8 @@ class Plugin extends PluginBase
         // snowmaking line, snow due, most viewed), if not checked in the last 14 minutes.
         $schedule->command('ctms:refresh-resorts --priority')->cron('17,32,47 * * * *')->withoutOverlapping(14);
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
+        // Who's open, their hours, nights and dates, for state pages and the "which resorts" lists.
+        $schedule->call(fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::warm())->name('ctms-resort-facts')->everyTenMinutes()->withoutOverlapping(5);
         $schedule->command('ctms:season-awards')->hourlyAt(55)->withoutOverlapping(20);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
         $schedule->command('ctms:prune-cache')->dailyAt('08:40')->withoutOverlapping(30);

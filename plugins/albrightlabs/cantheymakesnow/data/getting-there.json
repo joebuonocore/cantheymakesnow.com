@@ -3,7 +3,8 @@
  "resorts": {
   "3-zinnen-dolomites": {
    "text": "Take a train to Fortezza and change to the local train through Val Pusteria, which stops at Toblach, Innichen and Vierschach/Helm. Buses run from Innichen to Sexten.",
-   "source": "https://www.dreizinnen.com/en/info-service/getting-there/train"
+   "source": "https://www.dreizinnen.com/en/info-service/getting-there/train",
+   "train": "resort"
   },
   "adatara-kogen": {
    "from": "Nihonmatsu",
@@ -17,7 +18,8 @@
   },
   "adelboden-lenk": {
    "text": "For Adelboden, trains run to Frutigen, where a bus goes on to the lifts. For Lenk, trains run by way of Zweisimmen right to the village.",
-   "source": "https://www.adelboden-lenk.ch/de/Service/Anreise"
+   "source": "https://www.adelboden-lenk.ch/de/Service/Anreise",
+   "train": "resort"
   },
   "aizu-kogen-nango": {
    "from": "Tokyo (Asakusa)",
@@ -28,7 +30,8 @@
    },
    "last": null,
    "total": null,
-   "source": "https://www.nango-ski.com/access/"
+   "source": "https://www.nango-ski.com/access/",
+   "train": "near"
   },
   "akakura-kanko": {
    "from": "Tokyo",
@@ -39,7 +42,8 @@
    },
    "last": null,
    "total": null,
-   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
+   "train": "near"
   },
   "akakura-onsen": {
    "from": "Tokyo",
@@ -50,23 +54,28 @@
    },
    "last": null,
    "total": null,
-   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
+   "train": "near"
   },
   "aletsch-arena": {
    "text": "Trains stop in the valley right by the cable cars to the car-free villages of Riederalp, Bettmeralp and Fiescheralp. In winter the village roads up there are covered in snow.",
-   "source": "https://www.aletscharena.ch/en/planning-booking/travel-mobility"
+   "source": "https://www.aletscharena.ch/en/planning-booking/travel-mobility",
+   "train": "resort"
   },
   "alpe-dhuez": {
    "text": "From Grenoble station, regional coaches take about 1 hour 30 minutes, with line T75 and then line T76.",
-   "source": "https://www.alpedhuez.com/fr/faq/comment-venir-depuis-grenoble/"
+   "source": "https://www.alpedhuez.com/fr/faq/comment-venir-depuis-grenoble/",
+   "train": "near"
   },
   "alpe-di-siusi": {
    "text": "Long-distance trains stop in Bolzano and Bressanone, and regional trains also in Ponte Gardena (Waidbruck). Direct buses take 30 to 50 minutes from Bolzano or Bressanone to the villages below the plateau.",
-   "source": "https://www.seiseralm.it/en/info-service/mobility/location-directions.html"
+   "source": "https://www.seiseralm.it/en/info-service/mobility/location-directions.html",
+   "train": "near"
   },
   "alpe-du-grand-serre": {
    "text": "The nearest stations are Grenoble and Jarrie-Vizille. In winter a direct Transaltitude coach runs from Grenoble to the resort.",
-   "source": "https://www.matheysine-tourisme.com/fr/alpedugrandserre/contact-et-acces/"
+   "source": "https://www.matheysine-tourisme.com/fr/alpedugrandserre/contact-et-acces/",
+   "train": "near"
   },
   "alta": {
    "text": "UTA ski bus 994 runs from the Salt Lake Valley to Snowbird and Alta every day of the ski season.",
@@ -74,7 +83,8 @@
   },
   "alta-badia": {
    "text": "The nearest station is Brunico, about 30 km away. Public buses run from there to Alta Badia several times a day.",
-   "source": "https://www.altabadia.org/it/alta-badia-come-arrivare-e-spostarsi"
+   "source": "https://www.altabadia.org/it/alta-badia-come-arrivare-e-spostarsi",
+   "train": "near"
   },
   "alti-aigoual": {
    "text": "No bus runs to the resort in winter. It has a Facebook group for sharing rides.",
@@ -92,7 +102,8 @@
   },
   "ancelle": {
    "text": "The nearest station is Gap, about 20 km away, served by the night train from Paris. The seasonal ZOU 527 bus runs from Gap to Ancelle.",
-   "source": "https://www.champsaur-valgaudemar.com/a-voir-a-faire/infos-pratiques/comment-venir/"
+   "source": "https://www.champsaur-valgaudemar.com/a-voir-a-faire/infos-pratiques/comment-venir/",
+   "train": "near"
   },
   "ani-ski-resort-mt-moriyoshi": {
    "from": null,
@@ -106,7 +117,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://www.aniski.jp/access/"
+   "source": "https://www.aniski.jp/access/",
+   "train": "near"
   },
   "appi-kogen": {
    "from": "Tokyo",
@@ -120,15 +132,18 @@
     "minutes": 60
    },
    "total": null,
-   "source": "https://www.japan.travel/en/sports/snow/top-recommendations/appi-kogen/"
+   "source": "https://www.japan.travel/en/sports/snow/top-recommendations/appi-kogen/",
+   "train": "near"
   },
   "aprica": {
    "text": "Take the train from Milan to Tresenda or Sondrio and a bus to Aprica. From Brescia, take the train to Edolo and a bus.",
-   "source": "https://www.apricaonline.com/en/how-to-reach-aprica"
+   "source": "https://www.apricaonline.com/en/how-to-reach-aprica",
+   "train": "near"
   },
   "arabba": {
    "text": "Take the train to Belluno, then the bus from the square outside the station through Agordo, Alleghe and Caprile to Arabba.",
-   "source": "https://www.trenitalia.com/it/regionale/collegamenti-regionale/alleghe-link.html"
+   "source": "https://www.trenitalia.com/it/regionale/collegamenti-regionale/alleghe-link.html",
+   "train": "near"
   },
   "arai-snow-resort": {
    "from": "Tokyo",
@@ -142,7 +157,8 @@
     "minutes": 35
    },
    "total": null,
-   "source": "https://app.lottehotel.com/arai-resort/en/facilities/shuttle-bus-service"
+   "source": "https://app.lottehotel.com/arai-resort/en/facilities/shuttle-bus-service",
+   "train": "near"
   },
   "arapahoe-basin": {
    "text": "Snowstang bus from Denver Union Station on weekends and holiday Mondays (book ahead), or free Summit Stage buses from around Summit County.",
@@ -150,7 +166,8 @@
   },
   "areches-beaufort": {
    "text": "Take the train to Albertville, then coach line 21 to Arêches-Beaufort. Free ski buses link Beaufort, Arêches and the Planay slopes in winter.",
-   "source": "https://www.areches-beaufort.com/pratique/comment-venir/"
+   "source": "https://www.areches-beaufort.com/pratique/comment-venir/",
+   "train": "near"
   },
   "arizona-snowbowl": {
    "text": "Free Mountain Express buses run from downtown Flagstaff over the holidays and on some winter weekends; check the days.",
@@ -158,7 +175,8 @@
   },
   "arosa": {
    "text": "Trains run to Chur and on to Arosa. The stretch from Chur is included in every ski pass.",
-   "source": "https://freizeit.sbb.ch/de/stories/snownrail-arosa-lenzerheide"
+   "source": "https://freizeit.sbb.ch/de/stories/snownrail-arosa-lenzerheide",
+   "train": "resort"
   },
   "asahidake": {
    "from": "Asahikawa",
@@ -190,19 +208,23 @@
   },
   "auron": {
    "text": "From Nice train station, take tram lines 1 and 2, then bus 91 to Saint-Étienne-de-Tinée and Auron.",
-   "source": "https://hiver.auron.com/acces-transports-parkings/"
+   "source": "https://hiver.auron.com/acces-transports-parkings/",
+   "train": "near"
   },
   "autrans-meaudre": {
    "text": "Transaltitude coaches take about an hour and a half from Valence TGV station to Autrans-Méaudre, and others leave from the Grenoble bus station.",
-   "source": "https://station.autrans-meaudre.fr/fr/comment-venir-2/cars/"
+   "source": "https://station.autrans-meaudre.fr/fr/comment-venir-2/cars/",
+   "train": "near"
   },
   "avoriaz": {
    "text": "Trains run to Cluses and Thonon-les-Bains, and buses go on from there. The village is car-free: park at the entrance, or at Les Prodains and take the cable car up. Winter tires, chains or snow socks are required from November through March.",
-   "source": "https://www.avoriaz.com/sejourner/acces-et-transport/venir-a-avoriaz/"
+   "source": "https://www.avoriaz.com/sejourner/acces-et-transport/venir-a-avoriaz/",
+   "train": "near"
   },
   "ax-3-domaines": {
    "text": "Trains from Toulouse and a night train from Paris stop at Ax-les-Thermes. A free road train runs from the station to the town center, where a gondola goes up to the slopes.",
-   "source": "https://www.ax.ski/fr/venir-en-train"
+   "source": "https://www.ax.ski/fr/venir-en-train",
+   "train": "near"
   },
   "axamer-lizum": {
    "text": "A free ski bus runs several times a day from Innsbruck through Axams right to the lifts.",
@@ -210,11 +232,13 @@
   },
   "bad-gastein": {
    "text": "Bad Gastein's station connects directly to the bottom of the Stubnerkogel gondola, with Railjet and InterCity trains. Bad Hofgastein and Dorfgastein have stations too.",
-   "source": "https://www.skigastein.com/info/anreise-parken/"
+   "source": "https://www.skigastein.com/info/anreise-parken/",
+   "train": "resort"
   },
   "bad-kleinkirchheim": {
    "text": "The nearest stations are Spittal-Millstättersee and Feldkirchen, each about 30 km away, and Villach, about 35 km away. Buses and shuttles go on from there.",
-   "source": "https://www.badkleinkirchheim.com/anreise/"
+   "source": "https://www.badkleinkirchheim.com/anreise/",
+   "train": "near"
   },
   "badger-pass": {
    "text": "A free daily shuttle runs from Yosemite Valley, which YARTS buses reach from Merced, to Badger Pass when conditions allow.",
@@ -226,7 +250,8 @@
   },
   "bardonecchia": {
    "text": "Bardonecchia has its own train station. Frecciarossa high-speed trains run there directly, or you can change in Turin to a regional train.",
-   "source": "https://www.trenitalia.com/it/i-partner/comprensori-vialattea-e-bardonecchia.html"
+   "source": "https://www.trenitalia.com/it/i-partner/comprensori-vialattea-e-bardonecchia.html",
+   "train": "resort"
   },
   "beaver-creek": {
    "text": "Bustang buses from Denver stop in Avon, where free town and resort shuttles connect up to Beaver Creek Village.",
@@ -234,11 +259,13 @@
   },
   "bernex": {
    "text": "The nearest station is Évian. The EVAD shuttle bus or a taxi takes about 15 minutes to Bernex.",
-   "source": "https://www.bernexstation.fr/fr/"
+   "source": "https://www.bernexstation.fr/fr/",
+   "train": "near"
   },
   "berwang": {
    "text": "Bichlbach station is right at the bottom of the Almkopfbahn, on the line from Innsbruck through Garmisch to Reutte. A Postbus runs between Reutte, Bichlbach and Berwang.",
-   "source": "https://www.berwang.tirol/anreise"
+   "source": "https://www.berwang.tirol/anreise",
+   "train": "resort"
   },
   "big-bear-mountain-resort": {
    "text": "The Big Bear Trolley's Red Line runs from around Big Bear Lake to Snow Summit and Bear Mountain.",
@@ -264,7 +291,8 @@
     "minutes": 20
    },
    "total": 68,
-   "source": "https://www.hakodateyama.com/winter/access/"
+   "source": "https://www.hakodateyama.com/winter/access/",
+   "train": "near"
   },
   "biwako-valley": {
    "from": "Kyoto",
@@ -278,7 +306,8 @@
     "minutes": 10
    },
    "total": null,
-   "source": "https://www.biwako-valley.com/all_season/access"
+   "source": "https://www.biwako-valley.com/all_season/access",
+   "train": "near"
   },
   "blanche-takayama": {
    "from": null,
@@ -292,7 +321,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://blanche-ski.com/winter/access/"
+   "source": "https://blanche-ski.com/winter/access/",
+   "train": "near"
   },
   "bodele": {
    "text": "Buses run up to the Bödele from Dornbirn and Schwarzenberg. They're free with a ski pass and ski gear.",
@@ -304,11 +334,13 @@
   },
   "bormio": {
    "text": "A direct train takes about 2 hours 30 minutes from Milan to Tirano. Bus A070 goes on to Bormio.",
-   "source": "https://www.bormioski.eu/en/how-to-get-to-the-ski-lifts/"
+   "source": "https://www.bormioski.eu/en/how-to-get-to-the-ski-lifts/",
+   "train": "near"
   },
   "brandnertal": {
    "text": "Trains stop in Bludenz, where a public bus goes on into the Brandnertal.",
-   "source": "https://www.news.at/ausflugsziele/brandnertal"
+   "source": "https://www.news.at/ausflugsziele/brandnertal",
+   "train": "near"
   },
   "breckenridge": {
    "text": "Snowstang bus from Denver on weekends and holiday Mondays (book ahead), or free Summit Stage buses from around Summit County.",
@@ -316,7 +348,8 @@
   },
   "breuil-cervinia": {
    "text": "Bus 503 runs from Châtillon train station to Valtournenche and Breuil-Cervinia. A free ski bus links the bus terminal, the parking lot by the tunnel and the village.",
-   "source": "https://aosta.arriva.it/en/?p=10594"
+   "source": "https://aosta.arriva.it/en/?p=10594",
+   "train": "near"
   },
   "bridger-bowl": {
    "text": "Bridger Bowl runs a free winter ski bus from Bozeman, including a stop at Montana State University.",
@@ -336,15 +369,18 @@
   },
   "cambre-daze": {
    "text": "From Perpignan, take the train to Villefranche-de-Conflent, then the Train Jaune to Mont-Louis-La Cabanasse. From Toulouse, change to the Train Jaune at Latour-de-Carol.",
-   "source": "https://www.trio-pyrenees.com/cambre-aze/acces-et-parkings/"
+   "source": "https://www.trio-pyrenees.com/cambre-aze/acces-et-parkings/",
+   "train": "near"
   },
   "campo-felice": {
    "text": "Take the Rome-Pescara train line to Avezzano, then a TUA bus to Rocca di Cambio.",
-   "source": "https://www.campofelice.it/"
+   "source": "https://www.campofelice.it/",
+   "train": "near"
   },
   "canazei": {
    "text": "Direct buses run to Val di Fassa from the train stations in Trento, Ora and Bolzano. The one from Ora runs on Saturdays and Sundays from December to March.",
-   "source": "https://www.fassa.com/it/come-arrivare/in-bus"
+   "source": "https://www.fassa.com/it/come-arrivare/in-bus",
+   "train": "near"
   },
   "cardrona": {
    "text": "Snow chains must be carried at all times on the mountain road. Ski buses run from Queenstown and Wānaka.",
@@ -352,27 +388,33 @@
   },
   "carezza": {
    "text": "Take the train to Bolzano. Public buses run from there to all the villages of the Val d'Ega.",
-   "source": "https://eggental.com/it/info-service/come-arrivare/in-treno"
+   "source": "https://eggental.com/it/info-service/come-arrivare/in-treno",
+   "train": "near"
   },
   "cauterets": {
    "text": "TGV trains run to Lourdes, and the liO 965 bus takes about 45 minutes to Cauterets. Free shuttles in the village go to the Lys gondola.",
-   "source": "https://www.cauterets.com/organiser-son-sejour/venir-a-cauterets/"
+   "source": "https://www.cauterets.com/organiser-son-sejour/venir-a-cauterets/",
+   "train": "near"
   },
   "chamonix-balme": {
    "text": "The Mont-Blanc Express train stops at Vallorcine, at the edge of the ski area. It keeps running through its tunnel even when snow blocks the road.",
-   "source": "https://en.chamonix.com/sites/default/files/media/brochures/DP_CHAMONIX_UK_Winter20262027.pdf"
+   "source": "https://en.chamonix.com/sites/default/files/media/brochures/DP_CHAMONIX_UK_Winter20262027.pdf",
+   "train": "resort"
   },
   "chamonix-brevent-flegere": {
    "text": "The Mont-Blanc Express train stops at Chamonix-Mont-Blanc for Le Brévent and at Les Praz for La Flégère. With the guest card from your lodging, it's free between Servoz and Vallorcine.",
-   "source": "https://en.chamonix.com/sites/default/files/media/brochures/DP_CHAMONIX_UK_Winter20262027.pdf"
+   "source": "https://en.chamonix.com/sites/default/files/media/brochures/DP_CHAMONIX_UK_Winter20262027.pdf",
+   "train": "resort"
   },
   "champoluc": {
    "text": "Take a train on the line to Aosta as far as Verrès. The bus from the station to Saint-Jacques stops in Champoluc.",
-   "source": "https://monterosaski.eu/en/come-raggiungerci-30663"
+   "source": "https://monterosaski.eu/en/come-raggiungerci-30663",
+   "train": "near"
   },
   "chamrousse": {
    "text": "The nearest station is Grenoble, 30 km away, and the bus from there to Chamrousse takes about an hour.",
-   "source": "https://www.chamrousse.com/acces-station-train.html"
+   "source": "https://www.chamrousse.com/acces-station-train.html",
+   "train": "near"
   },
   "charlotte-pass": {
    "text": "In winter there is no car access. Over-snow transport runs from the Perisher Valley Skitube terminal, about 40 to 45 minutes each way.",
@@ -380,11 +422,13 @@
   },
   "chaserrugg": {
    "text": "From Zurich, take the train to Wattwil with a change in Rapperswil. Post buses go on to the lifts in Unterwasser and Alt St. Johann.",
-   "source": "https://www.chaeserrugg.ch/en/information/info-contact/directions-contact"
+   "source": "https://www.chaeserrugg.ch/en/information/info-contact/directions-contact",
+   "train": "near"
   },
   "chatel": {
    "text": "Bus 12 runs from Thonon-les-Bains station to Châtel, and in season the VEX bus runs from Évian-les-Bains station. Free shuttles serve the village.",
-   "source": "https://www.chatel.com/nos-labels/le-label-flocon-vert/"
+   "source": "https://www.chatel.com/nos-labels/le-label-flocon-vert/",
+   "train": "near"
   },
   "chateraise-ski-valley-koumi": {
    "from": "Tokyo",
@@ -398,7 +442,8 @@
     "minutes": 20
    },
    "total": null,
-   "source": "https://koumi.chateraiseski.jp/access/"
+   "source": "https://koumi.chateraiseski.jp/access/",
+   "train": "near"
   },
   "chateraise-ski-valley-nobeyama": {
    "from": "Tokyo",
@@ -412,7 +457,8 @@
     "minutes": 5
    },
    "total": null,
-   "source": "https://nobeyama.chateraiseski.jp/access/"
+   "source": "https://nobeyama.chateraiseski.jp/access/",
+   "train": "near"
   },
   "copper-mountain": {
    "text": "Snowstang bus from Denver on weekends and holiday Mondays (book ahead), or the free Summit Stage bus from Frisco.",
@@ -420,7 +466,8 @@
   },
   "corno-alle-scale": {
    "text": "The Corno Express ticket combines the 7:17 am train from Bologna to Porretta Terme, a bus that reaches the slopes at 9:50 am, and a ski pass. It runs daily from December 24, 2026 to March 31, 2027.",
-   "source": "https://www.bolognawelcome.com/en/experiences/350079/Corno-Express-%E2%80%93-from-Bologna-to-the-slopes-for-a-day-s-skiing"
+   "source": "https://www.bolognawelcome.com/en/experiences/350079/Corno-Express-%E2%80%93-from-Bologna-to-the-slopes-for-a-day-s-skiing",
+   "train": "near"
   },
   "coronet-peak": {
    "text": "Snow chains must be carried at all times. A ski bus runs from 9 Duke St, Queenstown, and needs booking.",
@@ -428,11 +475,13 @@
   },
   "cortina-dampezzo": {
    "text": "Take the train to Calalzo, then the bus from the square outside the station to Cortina.",
-   "source": "https://www.trenitalia.com/it/regionale/collegamenti-regionale/cortina-link.html"
+   "source": "https://www.trenitalia.com/it/regionale/collegamenti-regionale/cortina-link.html",
+   "train": "near"
   },
   "courchevel": {
    "text": "Trains stop at Moûtiers, and bus S65 runs from the station to Courchevel all year, more often in winter.",
-   "source": "https://www.altibus.com/en/top-destinations/courchevel/"
+   "source": "https://www.altibus.com/en/top-destinations/courchevel/",
+   "train": "near"
   },
   "courmayeur": {
    "text": "Bus 581 takes about an hour from the bus station in Aosta to Piazzale Monte Bianco in the center of Courmayeur. Town buses go on to the lifts.",
@@ -440,11 +489,13 @@
   },
   "crans-montana": {
    "text": "Trains run to Sierre, where a funicular takes 13 minutes up to Crans-Montana.",
-   "source": "https://www.cie-smc.ch/"
+   "source": "https://www.cie-smc.ch/",
+   "train": "resort"
   },
   "crest-voland": {
    "text": "TGV trains run to Albertville, and a bus takes about 40 minutes to the Val d'Arly villages. A free ski bus links Crest-Voland and Le Cernix during the Christmas and February holidays.",
-   "source": "https://www.valdarly-montblanc.com/sejourner/se-deplacer/"
+   "source": "https://www.valdarly-montblanc.com/sejourner/se-deplacer/",
+   "train": "near"
   },
   "crested-butte": {
    "text": "The free RTA bus runs from Gunnison up to Crested Butte and Mt. Crested Butte.",
@@ -462,7 +513,8 @@
     "minutes": 25
    },
    "total": null,
-   "source": "https://www.yukidaruma-kogen.com/winter/access.html"
+   "source": "https://www.yukidaruma-kogen.com/winter/access.html",
+   "train": "near"
   },
   "cypress-mountain": {
    "text": "Cypress Coach Lines' shuttle bus runs from stops in Vancouver; reach them by SkyTrain, SeaBus or bus.",
@@ -470,7 +522,8 @@
   },
   "dachstein-west": {
    "text": "Take the train to Golling-Abtenau. Buses go on to Annaberg, Russbach and Gosau, and free ski buses run within the area.",
-   "source": "https://www.dachstein.at/en/service/arrival"
+   "source": "https://www.dachstein.at/en/service/arrival",
+   "train": "near"
   },
   "daikura": {
    "from": null,
@@ -484,7 +537,8 @@
     "minutes": 30
    },
    "total": null,
-   "source": "https://daikura.net/access/"
+   "source": "https://daikura.net/access/",
+   "train": "near"
   },
   "daisetsuzan-sounkyo-kurodake": {
    "from": "Kamikawa",
@@ -498,15 +552,18 @@
   },
   "damuls-mellau": {
    "text": "The nearest station to Damüls is Bludenz, 30 km away. Take bus 560 or 570 from there, or bus 851 from Au in the Bregenzerwald.",
-   "source": "https://www.damuels.at/de/anreise.html"
+   "source": "https://www.damuels.at/de/anreise.html",
+   "train": "near"
   },
   "davos-jakobshorn": {
    "text": "Trains run to Landquart, where you change to the Rhaetian Railway for Davos.",
-   "source": "https://www.davosklostersmountains.ch/en/mountains/contact-arrival"
+   "source": "https://www.davosklostersmountains.ch/en/mountains/contact-arrival",
+   "train": "resort"
   },
   "davos-klosters-parsenn": {
    "text": "Trains run to Landquart, where you change to the Rhaetian Railway for Klosters or Davos.",
-   "source": "https://www.davosklostersmountains.ch/en/mountains/contact-arrival"
+   "source": "https://www.davosklostersmountains.ch/en/mountains/contact-arrival",
+   "train": "resort"
   },
   "deer-valley": {
    "text": "Park City's free buses serve Deer Valley, with a direct 8 Express from Richardson Flat to Snow Park Lodge from December 6.",
@@ -514,7 +571,8 @@
   },
   "disentis": {
    "text": "Trains run all the way to Disentis.",
-   "source": "https://freizeit.sbb.ch/de/stories/snownrail-andermatt-sedrun-disentis"
+   "source": "https://freizeit.sbb.ch/de/stories/snownrail-andermatt-sedrun-disentis",
+   "train": "resort"
   },
   "dogoyama-kogen": {
    "from": "Hiroshima",
@@ -528,7 +586,8 @@
     "minutes": 15
    },
    "total": null,
-   "source": "https://www.dogoyamakogen.com/"
+   "source": "https://www.dogoyamakogen.com/",
+   "train": "near"
   },
   "donner-ski-ranch": {
    "text": "A free public shuttle runs daily from Truckee to Donner Ski Ranch and Sugar Bowl, December 7 to April 18.",
@@ -544,7 +603,8 @@
   },
   "engelberg-titlis": {
    "text": "Trains run to Lucerne. From there a direct train reaches Engelberg in 45 minutes.",
-   "source": "https://www.engelberg.ch/lage-anreise/"
+   "source": "https://www.engelberg.ch/lage-anreise/",
+   "train": "resort"
   },
   "falcade-san-pellegrino": {
    "text": "Bus B123 leaves Moena in Val di Fassa at 5 pm and reaches Falcade at 5:37 pm over Passo San Pellegrino, once a day on workdays from December 23, 2026 to March 14, 2027. The trip back leaves Falcade at 7:35 am.",
@@ -560,27 +620,33 @@
   },
   "fieberbrunn": {
    "text": "Fieberbrunn has its own train station. Local buses go on from there.",
-   "source": "https://www.fieberbrunn.com/de/service/anfahrt/Anreise%20mit%20der%20Bahn"
+   "source": "https://www.fieberbrunn.com/de/service/anfahrt/Anreise%20mit%20der%20Bahn",
+   "train": "resort"
   },
   "flachau-wagrain": {
    "text": "For Flachau, take the train to Radstadt, about 12 km away. In high season a free ski bus runs in Flachau and between Flachau, Wagrain and St. Johann.",
-   "source": "https://www.snow-space.com/de/winter/region/anreise/flachau"
+   "source": "https://www.snow-space.com/de/winter/region/anreise/flachau",
+   "train": "near"
   },
   "flumserberg": {
    "text": "Trains run direct from Zurich to Unterterzen in 58 minutes. The gondola across from the station takes 20 minutes up to Tannenboden.",
-   "source": "https://www.flumserberg.ch/en/information/Getting-here/by-train"
+   "source": "https://www.flumserberg.ch/en/information/Getting-here/by-train",
+   "train": "resort"
   },
   "folgaria": {
    "text": "The nearest station is Rovereto on the Brenner line, 18 km from Folgaria. Trento station is 30 km away. Buses go up to the plateau.",
-   "source": "https://www.alpecimbra.it/en/menu/how-to-reach-us/20-0.html"
+   "source": "https://www.alpecimbra.it/en/menu/how-to-reach-us/20-0.html",
+   "train": "near"
   },
   "folgarida-marilleva": {
    "text": "The Dolomiti Express electric train runs from Trento to Val di Sole. It leaves from the Trento-Malè-Marilleva station, 200 m from Trento's main station.",
-   "source": "https://www.ski.it/en/info/how-to-get-to-folgarida-marilleva"
+   "source": "https://www.ski.it/en/info/how-to-get-to-folgarida-marilleva",
+   "train": "near"
   },
   "font-romeu-pyrenees-2000": {
    "text": "Font-Romeu-Odeillo-Via station is 3 km from Font-Romeu, and the international station of Latour-de-Carol is 15 km away. A same-day ticket on a liO train or coach takes 30% off the lift pass.",
-   "source": "https://www.altiservice.com/font-romeu-pyrenees-2000/hiver/comment-venir"
+   "source": "https://www.altiservice.com/font-romeu-pyrenees-2000/hiver/comment-venir",
+   "train": "near"
   },
   "fox-peak": {
    "text": "Chains must be carried. Access is usually open to all vehicles.",
@@ -625,7 +691,8 @@
    },
    "last": null,
    "total": null,
-   "source": "https://fujiwaraski.com/access/"
+   "source": "https://fujiwaraski.com/access/",
+   "train": "near"
   },
   "furano-ski-resort": {
    "from": "Sapporo",
@@ -636,7 +703,8 @@
    },
    "last": null,
    "total": 120,
-   "source": "https://www.snowfurano.com/en/access/"
+   "source": "https://www.snowfurano.com/en/access/",
+   "train": "near"
   },
   "gala-yuzawa": {
    "from": "Tokyo",
@@ -647,15 +715,18 @@
    },
    "last": null,
    "total": 71,
-   "source": "https://gala.co.jp/winter/en/access/"
+   "source": "https://gala.co.jp/winter/en/access/",
+   "train": "resort"
   },
   "gerardmer": {
    "text": "The nearest TGV station is Remiremont, and a bus takes about 35 minutes to Gérardmer.",
-   "source": "https://www.sncf-connect.com/article/gerardmer-paradis-du-ski-de-fond-67958"
+   "source": "https://www.sncf-connect.com/article/gerardmer-paradis-du-ski-de-fond-67958",
+   "train": "near"
   },
   "gerlitzen-alpe": {
    "text": "Annenheim, at the foot of the mountain, has its own ski train stop. With a season pass, 20-hour pass or a day pass from the online shop, the S-Bahn there is free from all over Carinthia if you're in ski gear.",
-   "source": "https://www.gerlitzen.com/de/anreise-mit-der-bahn"
+   "source": "https://www.gerlitzen.com/de/anreise-mit-der-bahn",
+   "train": "resort"
   },
   "geto-kogen": {
    "from": "Tokyo",
@@ -669,19 +740,23 @@
     "minutes": 50
    },
    "total": 200,
-   "source": "https://www.japan.travel/en/experiences-in-japan/1933"
+   "source": "https://www.japan.travel/en/experiences-in-japan/1933",
+   "train": "near"
   },
   "gitschberg-jochtal": {
    "text": "Take a Brenner line train to Fortezza and change to the local Val Pusteria train to Rio di Pusteria (Mühlbach). Buses go on to the villages.",
-   "source": "https://www.riopusteria.it/it/pianificazione-vacanza/lage-anreise"
+   "source": "https://www.riopusteria.it/it/pianificazione-vacanza/lage-anreise",
+   "train": "near"
   },
   "glacier-3000": {
    "text": "Trains run to Les Diablerets by way of Aigle and to Gstaad by way of Zweisimmen. Post buses go on from both to the cable car at Col du Pillon.",
-   "source": "https://www.glacier3000.ch/en/access-and-hours"
+   "source": "https://www.glacier3000.ch/en/access-and-hours",
+   "train": "near"
   },
   "grachen": {
    "text": "Trains run to Visp, where a bus goes direct to Grächen. Or change in Visp for the train to St. Niklaus and take the bus from there.",
-   "source": "https://graechen.ch/en/Info-service/Getting-here-public-transport"
+   "source": "https://graechen.ch/en/Info-service/Getting-here-public-transport",
+   "train": "near"
   },
   "grand-targhee": {
    "text": "Grand Targhee's daily shuttle runs up from Driggs and Victor, Idaho.",
@@ -689,7 +764,8 @@
   },
   "grand-tourmalet": {
    "text": "Trains run to Tarbes and Lourdes. Regional coaches go on from there, to La Mongie on one side and Barèges on the other. The Tourmalet road between the two is closed all winter.",
-   "source": "https://www.n-py.com/fr/grand-tourmalet/acces-transport"
+   "source": "https://www.n-py.com/fr/grand-tourmalet/acces-transport",
+   "train": "near"
   },
   "grandeco": {
    "from": "Tokyo",
@@ -703,7 +779,8 @@
     "minutes": 100
    },
    "total": 180,
-   "source": "https://resort.en-hotel.com/grandeco/snow/access"
+   "source": "https://resort.en-hotel.com/grandeco/snow/access",
+   "train": "near"
   },
   "gransnow-okuibuki": {
    "from": "Nagoya",
@@ -717,7 +794,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://www.okuibuki.co.jp/access/public_transport/"
+   "source": "https://www.okuibuki.co.jp/access/public_transport/",
+   "train": "near"
   },
   "greenpia-onuma": {
    "from": "Sapporo",
@@ -731,19 +809,23 @@
     "minutes": 15
    },
    "total": 215,
-   "source": "https://www.gp-onuma.com/access/"
+   "source": "https://www.gp-onuma.com/access/",
+   "train": "near"
   },
   "gressoney-la-trinite": {
    "text": "Take the train to Pont-Saint-Martin, or to Verrès from the Aosta side, and a bus up the Gressoney valley. Drivers must have snow tires and chains on board.",
-   "source": "https://monterosaski.eu/en/come-raggiungerci-30663"
+   "source": "https://monterosaski.eu/en/come-raggiungerci-30663",
+   "train": "near"
   },
   "grimentz-zinal": {
    "text": "Trains run to Sierre, where bus 451 goes to Vissoie. Change there to bus 452 for Grimentz or bus 453 for Zinal.",
-   "source": "https://static.mycity.travel/manage/uploads/9/76/604938/1/annivers-h25-web-1.pdf"
+   "source": "https://static.mycity.travel/manage/uploads/9/76/604938/1/annivers-h25-web-1.pdf",
+   "train": "near"
   },
   "grindelwald-wengen": {
    "text": "Trains stop at Grindelwald Terminal, where the Eiger Express gondola reaches the slopes at Eigergletscher in 15 minutes.",
-   "source": "https://www.jungfrau.ch/de-ch/anreise-bahnhoefe-parking/bahnhof-grindelwald-terminal/"
+   "source": "https://www.jungfrau.ch/de-ch/anreise-bahnhoefe-parking/bahnhof-grindelwald-terminal/",
+   "train": "resort"
   },
   "grossarltal-dorfgastein": {
    "text": "Bus 540 runs from St. Johann im Pongau to Großarl, and buses 550 and 555 run from St. Johann to Dorfgastein.",
@@ -755,15 +837,18 @@
   },
   "gschwandtkopf": {
    "text": "Seefeld in Tirol has a station on the line between Munich, Garmisch and Innsbruck. The lifts are about 15 minutes away on foot.",
-   "source": "https://skigebiet-seefeld.at/kontakt-2"
+   "source": "https://skigebiet-seefeld.at/kontakt-2",
+   "train": "resort"
   },
   "gstaad-zweisimmen-schonried": {
    "text": "Trains stop at Zweisimmen, Saanenmöser and Schönried, all a few minutes' walk from a gondola. From the station in Zweisimmen it's 5 minutes.",
-   "source": "https://bergbahnen-gstaad.ch/anreise-parken"
+   "source": "https://bergbahnen-gstaad.ch/anreise-parken",
+   "train": "resort"
   },
   "guzet": {
    "text": "The nearest station is Boussens, with trains from Toulouse. The liO 452 coach goes on to Guzet in about 2 hours 10 minutes.",
-   "source": "https://www.guzet.ski/fr/transports"
+   "source": "https://www.guzet.ski/fr/transports",
+   "train": "near"
   },
   "hachi-kita": {
    "from": "Osaka",
@@ -777,7 +862,8 @@
     "minutes": 60
    },
    "total": null,
-   "source": "https://www.hachi-hachikita.co.jp/hachikita/access_train.html"
+   "source": "https://www.hachi-hachikita.co.jp/hachikita/access_train.html",
+   "train": "near"
   },
   "hachi-kogen": {
    "from": "Osaka",
@@ -791,7 +877,8 @@
     "minutes": 55
    },
    "total": null,
-   "source": "https://www.hachi-hachikita.co.jp/hachi/access_train.html"
+   "source": "https://www.hachi-hachikita.co.jp/hachi/access_train.html",
+   "train": "near"
   },
   "hachimantai-resort-panorama": {
    "from": "Morioka",
@@ -815,7 +902,8 @@
     "minutes": 15
    },
    "total": null,
-   "source": "https://www.city.hachimantai.lg.jp/soshiki/shisho-a/2021.html"
+   "source": "https://www.city.hachimantai.lg.jp/soshiki/shisho-a/2021.html",
+   "train": "resort"
   },
   "hagurosan": {
    "from": "Tsuruoka",
@@ -836,7 +924,8 @@
    },
    "last": null,
    "total": 105,
-   "source": "https://hakkai36.com/access_map/"
+   "source": "https://hakkai36.com/access_map/",
+   "train": "near"
   },
   "hakkoda-international": {
    "from": "Aomori",
@@ -860,7 +949,8 @@
     "minutes": 60
    },
    "total": null,
-   "source": "https://www.tohokukanko.jp/en/attractions/detail_1672.html"
+   "source": "https://www.tohokukanko.jp/en/attractions/detail_1672.html",
+   "train": "near"
   },
   "hakodate-nanae-snowpark": {
    "from": "Hakodate",
@@ -884,7 +974,8 @@
     "minutes": null
    },
    "total": 170,
-   "source": "https://www.hakubavalley.com/access/"
+   "source": "https://www.hakubavalley.com/access/",
+   "train": "near"
   },
   "hakuba-cortina": {
    "from": "Tokyo",
@@ -898,7 +989,8 @@
     "minutes": null
    },
    "total": 170,
-   "source": "https://www.hakubavalley.com/access/"
+   "source": "https://www.hakubavalley.com/access/",
+   "train": "near"
   },
   "hakuba-goryu": {
    "from": "Tokyo",
@@ -912,7 +1004,8 @@
     "minutes": null
    },
    "total": 170,
-   "source": "https://www.hakubavalley.com/access/"
+   "source": "https://www.hakubavalley.com/access/",
+   "train": "near"
   },
   "hakuba-happo-one": {
    "from": "Tokyo",
@@ -926,7 +1019,8 @@
     "minutes": null
    },
    "total": 170,
-   "source": "https://www.hakubavalley.com/access/"
+   "source": "https://www.hakubavalley.com/access/",
+   "train": "near"
   },
   "hakuba-iwatake": {
    "from": "Tokyo",
@@ -940,7 +1034,8 @@
     "minutes": null
    },
    "total": 170,
-   "source": "https://www.hakubavalley.com/access/"
+   "source": "https://www.hakubavalley.com/access/",
+   "train": "near"
   },
   "hakuba-norikura": {
    "from": "Tokyo",
@@ -954,7 +1049,8 @@
     "minutes": null
    },
    "total": 170,
-   "source": "https://www.hakubavalley.com/access/"
+   "source": "https://www.hakubavalley.com/access/",
+   "train": "near"
   },
   "hakusan-ichirino-onsen": {
    "from": "Kanazawa",
@@ -988,7 +1084,8 @@
     "minutes": 45
    },
    "total": null,
-   "source": "https://obanazawa-ski.jp/access2/access2.html"
+   "source": "https://obanazawa-ski.jp/access2/access2.html",
+   "train": "near"
   },
   "hanmer-springs": {
    "text": "Carry chains at all times. Ski Gear Direct runs a shuttle from Hanmer Springs.",
@@ -1004,15 +1101,18 @@
   },
   "heiligenblut": {
    "text": "Take the train to Lienz, 38 km away, and public transport from there. Mallnitz station is about 60 km away.",
-   "source": "https://skisport.com/grossglockner/de/service/anreise-parken"
+   "source": "https://skisport.com/grossglockner/de/service/anreise-parken",
+   "train": "near"
   },
   "hinterstoder": {
    "text": "Hinterstoder station, a little over an hour from Linz, is 15 km from the village. In winter a free ski bus runs from the station to the bottom of the lifts; bus 431 runs too.",
-   "source": "https://skisport.com/hinterstoder/de/service/anreise-parken"
+   "source": "https://skisport.com/hinterstoder/de/service/anreise-parken",
+   "train": "near"
   },
   "hintertuxer-gletscher": {
    "text": "Take the train to Jenbach and the Zillertalbahn to Mayrhofen. Bus 4104 goes on to the bottom of the glacier lifts in a little over half an hour.",
-   "source": "https://www.tirol.at/aktivitaeten/sport/skifahren/skigebiete/hintertuxer-gletscher"
+   "source": "https://www.tirol.at/aktivitaeten/sport/skifahren/skigebiete/hintertuxer-gletscher",
+   "train": "near"
   },
   "hirmentaz": {
    "text": "Buses run to the village of Bellevaux from Thonon (line Y03) and from Annemasse (line Y04).",
@@ -1030,19 +1130,23 @@
   },
   "hochfugen": {
    "text": "Take the train to Jenbach, the Zillertalbahn to Fügen, and the ski bus up to Hochfügen. The bus stops right by the slope.",
-   "source": "https://www.hochfuegenski.com/hinkommen/anreise/ohne-auto-skibus-oeffis/"
+   "source": "https://www.hochfuegenski.com/hinkommen/anreise/ohne-auto-skibus-oeffis/",
+   "train": "near"
   },
   "hochkonig": {
    "text": "The nearest stations are Saalfelden, Lend and Bischofshofen. Bus 620 runs from Saalfelden to Maria Alm, Hinterthal and Dienten, and bus 590 from Bischofshofen to Mühlbach.",
-   "source": "https://www.hochkoenig.at/de/anreise/lage-und-anreise.html"
+   "source": "https://www.hochkoenig.at/de/anreise/lage-und-anreise.html",
+   "train": "near"
   },
   "hochoetz": {
    "text": "Take the train to Ötztal-Bahnhof. Buses go on into the valley every half hour.",
-   "source": "https://www.oetztal.com/de/regionen-orte/anreise/bahn"
+   "source": "https://www.oetztal.com/de/regionen-orte/anreise/bahn",
+   "train": "near"
   },
   "hochzillertal": {
    "text": "Take the train to Jenbach and change to the Zillertalbahn for Ried, Kaltenbach or Aschau.",
-   "source": "https://www.hochzillertal.com/service/anreise"
+   "source": "https://www.hochzillertal.com/service/anreise",
+   "train": "resort"
   },
   "hodaigi-mountain-resort": {
    "from": null,
@@ -1056,7 +1160,8 @@
     "minutes": 45
    },
    "total": null,
-   "source": "https://hodaigi.jp/access/"
+   "source": "https://hodaigi.jp/access/",
+   "train": "near"
   },
   "hokkaido-pippu": {
    "from": "Asahikawa",
@@ -1070,7 +1175,8 @@
     "minutes": 15
    },
    "total": 45,
-   "source": "https://www.town.pippu.hokkaido.jp/ski/access.html"
+   "source": "https://www.town.pippu.hokkaido.jp/ski/access.html",
+   "train": "near"
   },
   "honokidaira": {
    "from": "Takayama",
@@ -1098,7 +1204,8 @@
     "minutes": 50
    },
    "total": 130,
-   "source": "https://www.hyounosen.jp/access/"
+   "source": "https://www.hyounosen.jp/access/",
+   "train": "near"
   },
   "ikenotaira-onsen": {
    "from": "Tokyo",
@@ -1109,7 +1216,8 @@
    },
    "last": null,
    "total": null,
-   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
+   "train": "near"
   },
   "inawashiro-minowa": {
    "from": "Fukushima",
@@ -1133,7 +1241,8 @@
     "minutes": 15
    },
    "total": null,
-   "source": "https://www.inawashiro-ski.com/access/"
+   "source": "https://www.inawashiro-ski.com/access/",
+   "train": "near"
   },
   "iox-arosa": {
    "from": "Osaka",
@@ -1147,11 +1256,13 @@
     "minutes": null
    },
    "total": 240,
-   "source": "https://iox-arosa.jp/access"
+   "source": "https://iox-arosa.jp/access",
+   "train": "near"
   },
   "ischgl": {
    "text": "Take the train to Landeck-Zams. Bus 260 goes straight on to Ischgl.",
-   "source": "https://www.ischgl.com/de/reise-planen/anreise"
+   "source": "https://www.ischgl.com/de/reise-planen/anreise",
+   "train": "near"
   },
   "ishiuchi-maruyama": {
    "from": "Tokyo",
@@ -1165,7 +1276,8 @@
     "minutes": 10
    },
    "total": 90,
-   "source": "https://ishiuchi.or.jp/en/access"
+   "source": "https://ishiuchi.or.jp/en/access",
+   "train": "near"
   },
   "ishizuchi": {
    "from": null,
@@ -1179,7 +1291,8 @@
     "minutes": 54
    },
    "total": null,
-   "source": "https://www.ishizuchi.com/access/"
+   "source": "https://www.ishizuchi.com/access/",
+   "train": "near"
   },
   "isola-2000": {
    "text": "From Nice, bus line 92 and the 100% Neige ski buses climb the Tinée valley to the resort.",
@@ -1217,7 +1330,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://iwa-ppara.com/access/"
+   "source": "https://iwa-ppara.com/access/",
+   "train": "near"
   },
   "iwate-kogen-snow-park": {
    "from": "Tokyo",
@@ -1231,7 +1345,8 @@
     "minutes": 45
    },
    "total": 195,
-   "source": "https://iwatekogen.jp/"
+   "source": "https://iwatekogen.jp/",
+   "train": "near"
   },
   "jackson-hole": {
    "text": "START buses run frequently from the town of Jackson to the base of the mountain at Teton Village.",
@@ -1249,7 +1364,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://jamresort.jp/"
+   "source": "https://jamresort.jp/",
+   "train": "near"
   },
   "jeunesse-kurikoma": {
    "from": "Akita",
@@ -1263,7 +1379,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://www.jeunesse-ski.com/05_annai/kotuannai.html"
+   "source": "https://www.jeunesse-ski.com/05_annai/kotuannai.html",
+   "train": "near"
   },
   "jiigatake": {
    "from": null,
@@ -1277,7 +1394,8 @@
     "minutes": 15
    },
    "total": null,
-   "source": "https://www.jiigatake.com/"
+   "source": "https://www.jiigatake.com/",
+   "train": "near"
   },
   "kagura": {
    "from": "Tokyo",
@@ -1291,11 +1409,13 @@
     "minutes": 30
    },
    "total": null,
-   "source": "https://www.japan.travel/en/spot/277/"
+   "source": "https://www.japan.travel/en/spot/277/",
+   "train": "near"
   },
   "kals-matrei": {
    "text": "The nearest train station is Lienz, about 35 km from Kals.",
-   "source": "https://www.gg-resort.at/service/anreise"
+   "source": "https://www.gg-resort.at/service/anreise",
+   "train": "near"
   },
   "kamafuse-mountain": {
    "from": null,
@@ -1306,7 +1426,8 @@
    },
    "last": null,
    "total": null,
-   "source": "https://kamafuse-ski.mutsu-taikyo.jp/"
+   "source": "https://kamafuse-ski.mutsu-taikyo.jp/",
+   "train": "near"
   },
   "kamui-ski-links": {
    "from": "Asahikawa",
@@ -1330,11 +1451,13 @@
     "minutes": 7
    },
    "total": 76,
-   "source": "https://www.kandatsu.com/"
+   "source": "https://www.kandatsu.com/",
+   "train": "near"
   },
   "kanzelwand": {
    "text": "Take the train to Oberstdorf in Germany, 10 km away. The Walserbus runs from there every 10 or 20 minutes in high season and takes 15 to 40 minutes, depending on your stop.",
-   "source": "https://www.bahn.de/angebot/urlaub/bahnreisen/winterrail/oesterreich/vorarlberg/kleinwalsertal"
+   "source": "https://www.bahn.de/angebot/urlaub/bahnreisen/winterrail/oesterreich/vorarlberg/kleinwalsertal",
+   "train": "near"
   },
   "karuizawa-snow-park": {
    "from": "Tokyo",
@@ -1348,7 +1471,8 @@
     "minutes": 45
    },
    "total": 100,
-   "source": "https://karuizawa-snowpark.com/access/"
+   "source": "https://karuizawa-snowpark.com/access/",
+   "train": "near"
   },
   "kasberg": {
    "text": "Take the Almtalbahn from Linz or Wels to Grünau im Almtal. A free ski bus goes on to the lifts.",
@@ -1366,11 +1490,13 @@
     "minutes": 100
    },
    "total": 170,
-   "source": "https://katashinakogen.co.jp/access-way/"
+   "source": "https://katashinakogen.co.jp/access-way/",
+   "train": "near"
   },
   "katschberg": {
    "text": "Take the train to Spittal an der Drau, Tamsweg or Radstadt, then a bus or taxi. In the Lungau the ski bus is free with a ski pass.",
-   "source": "https://www.katschi.at/anreise-und-parken"
+   "source": "https://www.katschi.at/anreise-und-parken",
+   "train": "near"
   },
   "kenmin-no-mori": {
    "from": null,
@@ -1384,7 +1510,8 @@
     "minutes": 20
    },
    "total": null,
-   "source": "https://hiroshima-kenmori.com/"
+   "source": "https://hiroshima-kenmori.com/",
+   "train": "near"
   },
   "keystone": {
    "text": "Free Summit Stage buses run to Keystone from Frisco, Breckenridge and Silverthorne.",
@@ -1406,11 +1533,13 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://kijima.snowpark.jp/snow/access/"
+   "source": "https://kijima.snowpark.jp/snow/access/",
+   "train": "near"
   },
   "killington-resort": {
    "text": "Amtrak's Ethan Allen Express reaches Rutland, where The Bus runs to Killington seven days a week.",
-   "source": "https://thebus.com/routes/rutland-killington-commuter/"
+   "source": "https://thebus.com/routes/rutland-killington-commuter/",
+   "train": "near"
   },
   "kimberley-alpine-resort": {
    "text": "Free city shuttle between downtown Kimberley and the resort base, December 27, 2026 to April 4, 2027.",
@@ -1428,7 +1557,8 @@
     "minutes": 40
    },
    "total": null,
-   "source": "https://www.kiroro.co.jp/access-winter/"
+   "source": "https://www.kiroro.co.jp/access-winter/",
+   "train": "near"
   },
   "kisofukushima": {
    "from": null,
@@ -1442,27 +1572,33 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://kisofukushima-ski.com/access/"
+   "source": "https://kisofukushima-ski.com/access/",
+   "train": "near"
   },
   "kitzbuhel": {
    "text": "The Streifzug train stops at Kitzbühel-Hahnenkamm, coming from St. Johann in Tirol or Westendorf. It's free with ski clothes and a valid ski pass from November 28, 2026 to April 4, 2027. Free ski buses link the lift stations.",
-   "source": "https://www.kitzski.at/de/aktuelle-info/bus-zug.html"
+   "source": "https://www.kitzski.at/de/aktuelle-info/bus-zug.html",
+   "train": "resort"
   },
   "kitzsteinhorn-kaprun": {
    "text": "Take the train to Zell am See, then bus 660 to Kaprun and the Kitzsteinhorn. It runs every 15 minutes for most of the day from December 19, 2026 to April 4, 2027.",
-   "source": "https://www.kitzsteinhorn.at/de/winter/informationen/skibus"
+   "source": "https://www.kitzsteinhorn.at/de/winter/informationen/skibus",
+   "train": "near"
   },
   "klewenalp-stockhutte": {
    "text": "Trains run from Lucerne to Stans, where post bus 311 goes to Beckenried and Emmetten. A boat also runs from Lucerne to Beckenried.",
-   "source": "https://www.klewenalp.ch/informationen/anreise-karte"
+   "source": "https://www.klewenalp.ch/informationen/anreise-karte",
+   "train": "near"
   },
   "kronplatz": {
    "text": "The Ski Pustertal Express train stops at Percha, where the Ried gondola leaves right from the station. The same train links Kronplatz with the 3 Zinnen slopes at Vierschach.",
-   "source": "https://www.kronplatz.com/en/planning-booking/local-mobility/ski-train"
+   "source": "https://www.kronplatz.com/en/planning-booking/local-mobility/ski-train",
+   "train": "resort"
   },
   "kuhtai": {
    "text": "Bus 420 runs from Innsbruck, and bus 4196 from Ötztal station. A free ski bus links Kühtai with Hochoetz.",
-   "source": "https://www.kuehtai.info/winter/skibus/"
+   "source": "https://www.kuehtai.info/winter/skibus/",
+   "train": "near"
   },
   "kuju-forest-park-snow-resort": {
    "from": "Fukuoka",
@@ -1476,7 +1612,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://www.kujyuski.co.jp/facility/access"
+   "source": "https://www.kujyuski.co.jp/facility/access",
+   "train": "near"
   },
   "kurobushi-kogen-snow-park-jangle-jungle": {
    "from": null,
@@ -1500,7 +1637,8 @@
     "minutes": 10
    },
    "total": 130,
-   "source": "https://kurohime-kogen.co.jp/winter/access/"
+   "source": "https://kurohime-kogen.co.jp/winter/access/",
+   "train": "near"
   },
   "kurumayama-kogen-skypark": {
    "from": "Tokyo (Shinjuku)",
@@ -1514,7 +1652,8 @@
     "minutes": 60
    },
    "total": 190,
-   "source": "https://kurumayama.com/tourism/"
+   "source": "https://kurumayama.com/tourism/",
+   "train": "near"
   },
   "kusatsu-onsen": {
    "from": "Tokyo",
@@ -1528,43 +1667,53 @@
     "minutes": 25
    },
    "total": 165,
-   "source": "https://www.visit-gunma.jp/en/plan-your-trip/access-guide/how-to-get-to-kusatsu/"
+   "source": "https://www.visit-gunma.jp/en/plan-your-trip/access-guide/how-to-get-to-kusatsu/",
+   "train": "near"
   },
   "la-bresse-hohneck": {
    "text": "From Paris, the TGV takes 2 hours 50 minutes to Remiremont, and a regional coach 54 minutes to La Bresse. The winter bus then reaches the slopes in 34 minutes, on school holidays and some weekends.",
-   "source": "https://labresse.labellemontagne.com/fr/station/acces-et-transports/"
+   "source": "https://labresse.labellemontagne.com/fr/station/acces-et-transports/",
+   "train": "near"
   },
   "la-chapelle-dabondance": {
    "text": "The VEX bus runs from Évian-les-Bains station to La Chapelle d'Abondance, on its way to Châtel.",
-   "source": "https://www.altibus.com/en/arriving-by-train/evian-les-bains/"
+   "source": "https://www.altibus.com/en/arriving-by-train/evian-les-bains/",
+   "train": "near"
   },
   "la-clusaz": {
    "text": "The nearest station is Annecy, 32 km away, with TGV trains from many large cities. Coaches go on to La Clusaz.",
-   "source": "https://www.laclusaz.com/la-station/informations-pratiques/acces-station-et-transports/"
+   "source": "https://www.laclusaz.com/la-station/informations-pratiques/acces-station-et-transports/",
+   "train": "near"
   },
   "la-norma": {
    "text": "Take the train to Modane, then a bus up to La Norma.",
-   "source": "https://www.la-norma.ski/"
+   "source": "https://www.la-norma.ski/",
+   "train": "near"
   },
   "la-plagne": {
    "text": "Trains stop at Aime-la-Plagne, where bus S71 goes up to La Plagne and S70 to Montalbert. For Montchavin-Les Coches, take bus S72 from Landry station; for Champagny, S66 from Moûtiers.",
-   "source": "https://www.la-plagne.com/decouvrir-la-plagne/pratique/comment-venir"
+   "source": "https://www.la-plagne.com/decouvrir-la-plagne/pratique/comment-venir",
+   "train": "near"
   },
   "la-rosiere": {
    "text": "Trains run to Bourg-Saint-Maurice, 20 km away, and shuttles run every day from the station to La Rosière. Winter gear is required on cars from November through March.",
-   "source": "https://www.larosiere.net/acces-a-la-rosiere/"
+   "source": "https://www.larosiere.net/acces-a-la-rosiere/",
+   "train": "near"
   },
   "la-thuile": {
    "text": "The nearest station is Aosta, 42 km away, with regular buses to La Thuile. While the railroad is being rebuilt, take the train to Ivrea and a replacement bus from there.",
-   "source": "https://www.lathuile.it/en/how-to-reach-us"
+   "source": "https://www.lathuile.it/en/how-to-reach-us",
+   "train": "near"
   },
   "la-toussuire": {
    "text": "Trains, including TGVs, stop at Saint-Jean-de-Maurienne. In winter the S31 shuttle bus runs from there to Le Corbier and La Toussuire.",
-   "source": "https://www.saintsorlindarves.com/gare-sncf"
+   "source": "https://www.saintsorlindarves.com/gare-sncf",
+   "train": "near"
   },
   "laax": {
    "text": "Trains run to Chur, where express post buses on line 080 go direct to Laax.",
-   "source": "https://fahrplanwechsel1.postauto.ch/de/graubuenden"
+   "source": "https://fahrplanwechsel1.postauto.ch/de/graubuenden",
+   "train": "near"
   },
   "lake-louise-ski-resort": {
    "text": "Free SkiBig3 ski buses from Banff hotels, included with SkiBig3 tickets and passes, Ikon and Mountain Collective.",
@@ -1572,31 +1721,38 @@
   },
   "lans-en-vercors": {
    "text": "The nearest station is Grenoble, 30 km away. Regional buses T64 and T65 run to the village, and a free shuttle goes on to the slopes.",
-   "source": "https://skipass.lansenvercors.com/fr/acces-navettes"
+   "source": "https://skipass.lansenvercors.com/fr/acces-navettes",
+   "train": "near"
   },
   "le-collet-dallevard": {
    "text": "Bus N86 takes 1 hour 5 minutes to Allevard from the Grenoble bus station, near the train station. In winter, bus N86bis goes on to Le Collet on weekends and in school vacations.",
-   "source": "https://www.lecollet.com/pratique/venir-au-collet/"
+   "source": "https://www.lecollet.com/pratique/venir-au-collet/",
+   "train": "near"
   },
   "le-corbier": {
    "text": "Trains, including direct TGVs from Paris, stop at Saint-Jean-de-Maurienne, about 30 minutes away. A bus runs from there every day in winter; book it by noon the day before.",
-   "source": "https://www.le-corbier.com/comment-venir/"
+   "source": "https://www.le-corbier.com/comment-venir/",
+   "train": "near"
   },
   "le-devoluy": {
    "text": "The nearest station is Veynes-Dévoluy, 25 km away. The seasonal ZOU 515 coach links it with the resorts.",
-   "source": "https://www.ledevoluy.com/hiver/jimagine-mon-sejour/comment-venir/"
+   "source": "https://www.ledevoluy.com/hiver/jimagine-mon-sejour/comment-venir/",
+   "train": "near"
   },
   "le-grand-bornand": {
    "text": "Bus Y62/63 runs from Annecy station to Le Grand-Bornand all year, and takes about 1 hour 10 minutes.",
-   "source": "https://www.altibus.com/en/top-destinations/le-grand-bornand/"
+   "source": "https://www.altibus.com/en/top-destinations/le-grand-bornand/",
+   "train": "near"
   },
   "le-lioran": {
    "text": "Le Lioran has its own train station at the foot of the slopes, a few steps from a drag lift and the free shuttles to the resort.",
-   "source": "https://www.lelioran.com/hiver/transport-et-acces/"
+   "source": "https://www.lelioran.com/hiver/transport-et-acces/",
+   "train": "resort"
   },
   "le-mont-dore": {
    "text": "Take the train to Clermont-Ferrand, then bus line P46 to Le Mont-Dore. Free shuttles run from the town to the slopes in winter.",
-   "source": "https://www.sancy.com/decouvrir/toutes-les-communes/le-mont-dore/mont-dore-station-ski-et-sports-hiver/comment-venir-se-deplacer/"
+   "source": "https://www.sancy.com/decouvrir/toutes-les-communes/le-mont-dore/mont-dore-station-ski-et-sports-hiver/comment-venir-se-deplacer/",
+   "train": "near"
   },
   "le-sauze": {
    "text": "On weekends in the school vacations, Navette Blanche coaches run to Le Sauze and Super-Sauze from Marseille airport. Seats must be booked.",
@@ -1604,23 +1760,28 @@
   },
   "lech-zurs": {
    "text": "The nearest stations are Langen am Arlberg and St. Anton am Arlberg. Bus 750 takes 20 minutes from Langen, and bus 760 takes 30 minutes from St. Anton.",
-   "source": "https://www.skiarlberg.at/de/lech-zuers/anreise-parken"
+   "source": "https://www.skiarlberg.at/de/lech-zuers/anreise-parken",
+   "train": "near"
   },
   "lenzerheide": {
    "text": "Trains run to Chur, Davos or Tiefencastel, and post buses go on to Lenzerheide. The buses from Chur and Tiefencastel are included in the ski pass.",
-   "source": "https://arosalenzerheide.swiss/en/Lenzerheide/Region/Getting-there"
+   "source": "https://arosalenzerheide.swiss/en/Lenzerheide/Region/Getting-there",
+   "train": "near"
   },
   "leogang": {
    "text": "Leogang has two train stops, Leogang and Leogang Steinberge, and Saalfelden has a station too.",
-   "source": "https://www.saalfelden-leogang.com/de/service-info/anreise"
+   "source": "https://www.saalfelden-leogang.com/de/service-info/anreise",
+   "train": "resort"
   },
   "les-2-alpes": {
    "text": "Take the train to Grenoble, then a regional coach from the city's bus station. The coaches run all year.",
-   "source": "https://www.les2alpes.com/hiver/preparer-son-sejour/infos-pratiques/acceder-a-la-station/"
+   "source": "https://www.les2alpes.com/hiver/preparer-son-sejour/infos-pratiques/acceder-a-la-station/",
+   "train": "near"
   },
   "les-7-laux": {
    "text": "The nearest TGV station is Grenoble, 35 km away. In winter, Skibus coaches run to the slopes from Grenoble, Uriage and Brignoud. Cars must have winter gear.",
-   "source": "https://www.les7laux.com/pratique/venir-aux-7-laux/"
+   "source": "https://www.les7laux.com/pratique/venir-aux-7-laux/",
+   "train": "near"
   },
   "les-angles": {
    "text": "liO coaches between Formiguères and Mont-Louis stop at Les Angles, about a 5-minute walk from the resort office.",
@@ -1628,35 +1789,43 @@
   },
   "les-arcs": {
    "text": "Trains run to Bourg-Saint-Maurice, and from the station a funicular takes 7 minutes to Arc 1600. It's free in winter with a train ticket. Free shuttles go on to Arc 1800, 1950 and 2000.",
-   "source": "https://www.lesarcs.com/fr/venir-aux-arcs"
+   "source": "https://www.lesarcs.com/fr/venir-aux-arcs",
+   "train": "resort"
   },
   "les-carroz": {
    "text": "The nearest station is Cluses, 1 hour 30 minutes from Geneva on the Léman Express. The Les Carroz Flaine Express bus goes on from there; you have to book it.",
-   "source": "https://www.lescarroz.com/acces-transport/"
+   "source": "https://www.lescarroz.com/acces-transport/",
+   "train": "near"
   },
   "les-contamines": {
    "text": "The Y84 bus runs from Sallanches to Les Contamines-Montjoie by way of Saint-Gervais and its train station.",
-   "source": "https://www.saintgervais.com/je-minforme/acces-saint-gervais/"
+   "source": "https://www.saintgervais.com/je-minforme/acces-saint-gervais/",
+   "train": "near"
   },
   "les-crosets-champoussin": {
    "text": "Bus 81 runs from the train station in Val-d'Illiez to Champoussin and Les Crosets.",
-   "source": "https://www.regiondentsdumidi.ch/fr/services/transport/deplacements-sur-place/navettes-bus-21294/"
+   "source": "https://www.regiondentsdumidi.ch/fr/services/transport/deplacements-sur-place/navettes-bus-21294/",
+   "train": "near"
   },
   "les-gets": {
    "text": "The nearest station is Cluses, 22 km away, and the Y92 bus goes on to Les Gets. Once there, you can get around on foot and by shuttle.",
-   "source": "https://www.lesgets.com/acces/"
+   "source": "https://www.lesgets.com/acces/",
+   "train": "near"
   },
   "les-houches": {
    "text": "The Mont-Blanc Express train stops at Les Houches, between Chamonix and Saint-Gervais-Le Fayet, where it meets the TGV and the Léman Express.",
-   "source": "https://en.chamonix.com/usual-information-services/transports/public-transports"
+   "source": "https://en.chamonix.com/usual-information-services/transports/public-transports",
+   "train": "resort"
   },
   "les-karellis": {
    "text": "Direct TGVs from Paris and other trains stop at Saint-Jean-de-Maurienne. Shuttle S34 takes about 30 minutes from there and must be booked by the day before. The resort is car-free.",
-   "source": "https://www.karellis.com/guide/comment-venir-aux-karellis/"
+   "source": "https://www.karellis.com/guide/comment-venir-aux-karellis/",
+   "train": "near"
   },
   "les-menuires": {
    "text": "The nearest station is Moûtiers, 27 km away. Coaches run from there to the resort, and free shuttles link its districts.",
-   "source": "https://lesmenuires.com/fr/acces-transports"
+   "source": "https://lesmenuires.com/fr/acces-transports",
+   "train": "near"
   },
   "les-monts-dolmes": {
    "text": "A shuttle runs to the slopes from Mirepoix and Laroque-d'Olmes every weekend of the season, and every day in the zone C school vacations.",
@@ -1664,23 +1833,28 @@
   },
   "les-mosses-la-lecherette": {
    "text": "Trains run from Aigle to Le Sépey. The bus from Leysin to Château-d'Oex goes on from there over the Col des Mosses.",
-   "source": "https://tpc.ch/horaires-et-plans-tpc-trains-bus-mobichablais/horaires-a-telecharger/"
+   "source": "https://tpc.ch/horaires-et-plans-tpc-trains-bus-mobichablais/horaires-a-telecharger/",
+   "train": "near"
   },
   "les-orres": {
    "text": "Trains stop at Embrun, including the night train from Paris, and ZOU bus 560 goes up to Les Orres. Winter tires, chains or snow socks are required from November through March.",
-   "source": "https://www.lesorres.com/infos-pratiques/acces-a-la-station-des-orres"
+   "source": "https://www.lesorres.com/infos-pratiques/acces-a-la-station-des-orres",
+   "train": "near"
   },
   "les-rousses": {
    "text": "About 15 trains a day run from Geneva by way of Nyon to La Cure, on the Swiss border 3 km from Les Rousses. A ski bus goes on from there to the slopes.",
-   "source": "https://www.jurasurleman.com/informations-pratiques/navettes-station-skibus/"
+   "source": "https://www.jurasurleman.com/informations-pratiques/navettes-station-skibus/",
+   "train": "near"
   },
   "les-saisies": {
    "text": "Trains stop at Albertville, where coaches meet the main trains and take about an hour and a half to Les Saisies. Cars must have winter tires or carry chains.",
-   "source": "https://www.lessaisies.com/organiser-mon-sejour/comment-venir-aux-saisies/"
+   "source": "https://www.lessaisies.com/organiser-mon-sejour/comment-venir-aux-saisies/",
+   "train": "near"
   },
   "limone-piemonte-riserva-bianca": {
    "text": "Limone has its own train station. Buses run from the station to the lifts at Limonetto and Limone 1400, with extra trips on winter weekends, and a ski shuttle goes to the Bottero gondola.",
-   "source": "https://riservabianca.it/news_da-limone-piemonte-alle-piste-della-riserva-bianca-tutti-gli-orari-delle-navette_128"
+   "source": "https://riservabianca.it/news_da-limone-piemonte-alle-piste-della-riserva-bianca-tutti-gli-orari-delle-navette_128",
+   "train": "resort"
   },
   "listel-ski-fantasia": {
    "from": null,
@@ -1694,11 +1868,13 @@
     "minutes": 15
    },
    "total": 126,
-   "source": "https://www.listel-inawashiro.jp/access/"
+   "source": "https://www.listel-inawashiro.jp/access/",
+   "train": "near"
   },
   "livigno": {
    "text": "Take the train from Milan to Tirano, then a bus to Livigno with a change in Bormio. From the north, take the train to Zernez in Switzerland and a bus from there. Both run all year.",
-   "source": "https://www.skipasslivigno.com/en/getting-to/"
+   "source": "https://www.skipasslivigno.com/en/getting-to/",
+   "train": "near"
   },
   "loveland-ski-area": {
    "text": "CDOT's Snowstang bus runs from Denver Union Station on Saturdays, Sundays and holiday Mondays; buy tickets ahead at RideBustang.com.",
@@ -1706,7 +1882,8 @@
   },
   "luchon-superbagneres": {
    "text": "Trains run from Toulouse to Luchon. A free shuttle links the station with the gondola on weekends and in school holidays, and you can be on the slopes within 15 minutes of leaving the train.",
-   "source": "https://www.haute-garonne-montagne.com/luchon-superbagneres-hiver/luchon-superbagneres-acces-station/"
+   "source": "https://www.haute-garonne-montagne.com/luchon-superbagneres-hiver/luchon-superbagneres-acces-station/",
+   "train": "resort"
   },
   "madarao-kogen": {
    "from": "Tokyo",
@@ -1720,15 +1897,18 @@
     "minutes": 30
    },
    "total": 140,
-   "source": "https://www.madarao.jp/en/location-access"
+   "source": "https://www.madarao.jp/en/location-access",
+   "train": "near"
   },
   "madesimo": {
    "text": "Take the train from Milan to Chiavenna, with a change in Colico. Buses timed with the trains go the last 20 km to Madesimo.",
-   "source": "https://www.madesimo.eu/it/informazioni-utili/info-mobilita/"
+   "source": "https://www.madesimo.eu/it/informazioni-utili/info-mobilita/",
+   "train": "near"
   },
   "madonna-di-campiglio": {
    "text": "The FrecciaLink bus meets high-speed trains in Trento and goes to Madonna di Campiglio. In winter 2026-27 it runs daily over Christmas and Easter, and on Saturdays and Sundays from January 9 to March 21.",
-   "source": "https://www.campigliodolomiti.it/en/how-to-arrive/by-freccialink"
+   "source": "https://www.campigliodolomiti.it/en/how-to-arrive/by-freccialink",
+   "train": "near"
   },
   "maiko-snow-resort": {
    "from": "Tokyo",
@@ -1742,7 +1922,8 @@
     "minutes": 30
    },
    "total": 100,
-   "source": "https://www.maiko-resort.com/winter/access.html"
+   "source": "https://www.maiko-resort.com/winter/access.html",
+   "train": "near"
   },
   "mammoth-mountain": {
    "text": "The free Red Line bus runs from town to Mammoth's Main Lodge, every 20 minutes, seven days a week.",
@@ -1760,11 +1941,13 @@
     "minutes": 28
    },
    "total": null,
-   "source": "https://www.manba-ski.jp/access/"
+   "source": "https://www.manba-ski.jp/access/",
+   "train": "near"
   },
   "manigod": {
    "text": "From Annecy station, take regional bus Y62/63 to Thônes, then line M to Manigod, the Col de la Croix Fry and the Col de Merdassier.",
-   "source": "https://www.manigod.com/comment-venir-sans-voiture-a-manigod.html"
+   "source": "https://www.manigod.com/comment-venir-sans-voiture-a-manigod.html",
+   "train": "near"
   },
   "marmot-basin": {
    "text": "Marmot Basin's ski shuttle runs from Jasper townsite three times a day, from December 19.",
@@ -1782,15 +1965,18 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://www.visit-gunma.jp/en/plan-your-trip/access-guide/how-to-get-to-mt-nikko-shirane/"
+   "source": "https://www.visit-gunma.jp/en/plan-your-trip/access-guide/how-to-get-to-mt-nikko-shirane/",
+   "train": "near"
   },
   "mayrhofen": {
    "text": "Express trains stop in Jenbach. From there the Zillertalbahn or a bus leaves every half hour for Mayrhofen.",
-   "source": "https://www.mayrhofen.at/de/anreise/bahn"
+   "source": "https://www.mayrhofen.at/de/anreise/bahn",
+   "train": "resort"
   },
   "megeve": {
    "text": "The nearest station is Sallanches-Combloux-Megève, about 12 km away, with shuttles and taxis to the village. Free Meg-Bus shuttles run in Megève.",
-   "source": "https://www.megeve-tourisme.fr/organiser-mon-sejour/acces-et-mobilite/"
+   "source": "https://www.megeve-tourisme.fr/organiser-mon-sejour/acces-et-mobilite/",
+   "train": "near"
   },
   "meiho-snow-resort": {
    "from": null,
@@ -1804,15 +1990,18 @@
   },
   "meiringen-hasliberg": {
    "text": "Trains run to Meiringen, with a free ski bus from the station to the cable car until March 7, 2027. Or get off at Brünig-Hasliberg, where a bus goes to the lifts at Twing and Reuti.",
-   "source": "https://freizeit.sbb.ch/de/stories/snownrail-meiringen-hasliberg"
+   "source": "https://freizeit.sbb.ch/de/stories/snownrail-meiringen-hasliberg",
+   "train": "near"
   },
   "meribel": {
    "text": "Trains run to Moûtiers, including direct Eurostar Snow trains on Saturdays in season, and a coach takes about 50 minutes up to Méribel. The free Méribus covers the resort.",
-   "source": "https://www.meribel.net/venir-a-meribel-international/"
+   "source": "https://www.meribel.net/venir-a-meribel-international/",
+   "train": "near"
   },
   "metabief": {
    "text": "The TGV from Paris takes about 2 hours 45 minutes to Frasne, 25 km away, with a connecting shuttle bus. Closer stations are Vallorbe in Switzerland, 10 km away, and Pontarlier, 20 km away, which has a Mobigo bus.",
-   "source": "https://www.station-metabief.com/fr/acces"
+   "source": "https://www.station-metabief.com/fr/acces",
+   "train": "near"
   },
   "mikawa-onsen": {
    "from": null,
@@ -1826,7 +2015,8 @@
     "minutes": 5
    },
    "total": 185,
-   "source": "https://www.town.aga.niigata.jp/kanko_rekishi/mikawa_onsenski/469.html"
+   "source": "https://www.town.aga.niigata.jp/kanko_rekishi/mikawa_onsenski/469.html",
+   "train": "near"
   },
   "minakami-kogen": {
    "from": "Tokyo",
@@ -1840,7 +2030,8 @@
     "minutes": 70
    },
    "total": 132,
-   "source": "https://www.minakami-ski.jp/access/"
+   "source": "https://www.minakami-ski.jp/access/",
+   "train": "near"
   },
   "minenohara-kogen-snow-resort": {
    "from": "Tokyo",
@@ -1854,7 +2045,8 @@
     "minutes": 35
    },
    "total": 115,
-   "source": "https://minenoharakogen.com/access/"
+   "source": "https://minenoharakogen.com/access/",
+   "train": "near"
   },
   "mineyama-kogen-resort-white-peak": {
    "from": "Himeji",
@@ -1868,7 +2060,8 @@
     "minutes": 46
    },
    "total": 87,
-   "source": "https://mineyama-kogen-resort.com/access/"
+   "source": "https://mineyama-kogen-resort.com/access/",
+   "train": "near"
   },
   "miyagi-zao-eboshi-resort": {
    "from": "Sendai",
@@ -1892,7 +2085,8 @@
   },
   "molines-saint-veran": {
    "text": "Trains stop at Mont-Dauphin-Guillestre, and ZOU shuttles run from the station to Molines and Saint-Véran. Book ahead.",
-   "source": "https://lequeyras.com/navettes-queyras-guillestrois/"
+   "source": "https://lequeyras.com/navettes-queyras-guillestrois/",
+   "train": "near"
   },
   "monarch-mountain": {
    "text": "Bustang's daily Outrider bus on the Crested Butte to Denver route stops at Monarch all ski season; book ahead.",
@@ -1918,11 +2112,13 @@
   },
   "montgenevre": {
    "text": "Altigo buses run up from Briançon station. From Oulx station in Italy, on the line from Paris and Lyon, take ZOU bus 76, which must be booked online at least 48 hours ahead.",
-   "source": "https://montgenevre.com/acces-transports"
+   "source": "https://montgenevre.com/acces-transports",
+   "train": "near"
   },
   "morzine": {
    "text": "Take the train to Cluses and then the Y92 bus, or the train to Thonon-les-Bains and then the Y91 bus. Free shuttles run in the village in winter.",
-   "source": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/"
+   "source": "https://www.morzine-avoriaz.com/sejourner/pratique/venir-a-morzine/",
+   "train": "near"
   },
   "mount-racey": {
    "from": "Sapporo",
@@ -1936,7 +2132,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://yubari-resort.co.jp/access/"
+   "source": "https://yubari-resort.co.jp/access/",
+   "train": "near"
   },
   "mount-seymour": {
    "text": "Mt Seymour's winter shuttle runs from Parkgate in North Vancouver and near Rupert SkyTrain station; buy tickets ahead.",
@@ -2008,7 +2205,8 @@
     "minutes": 60
    },
    "total": 90,
-   "source": "https://www.brnorikura.jp/access/"
+   "source": "https://www.brnorikura.jp/access/",
+   "train": "near"
   },
   "mt-norquay": {
    "text": "Free SkiBig3 ski buses from Banff hotels, included with SkiBig3 tickets and passes, Ikon and Mountain Collective.",
@@ -2020,7 +2218,8 @@
   },
   "murren-schilthorn": {
    "text": "From Lauterbrunnen, a cable car goes up to Grütschalp and a small mountain railway on to car-free Mürren.",
-   "source": "https://www.jungfrau.ch/de-ch/anreise-bahnhoefe-parking/bahnhof-muerren/"
+   "source": "https://www.jungfrau.ch/de-ch/anreise-bahnhoefe-parking/bahnhof-muerren/",
+   "train": "resort"
   },
   "myoko-suginohara": {
    "from": "Tokyo",
@@ -2031,11 +2230,13 @@
    },
    "last": null,
    "total": null,
-   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
+   "train": "near"
   },
   "mythenregion": {
    "text": "Trains run to Schwyz, about 45 minutes from Zurich. Bus 503 goes from the station to the Rotenflue gondola, and bus 505 from the town center to Ibergeregg. From Einsiedeln, post bus 554 runs to Brunni-Alpthal.",
-   "source": "https://www.mythenregion.ch/winter/info/anreise/"
+   "source": "https://www.mythenregion.ch/winter/info/anreise/",
+   "train": "near"
   },
   "naeba": {
    "from": "Tokyo",
@@ -2049,7 +2250,8 @@
     "minutes": 50
    },
    "total": null,
-   "source": "https://www.japan.travel/en/spot/1447/"
+   "source": "https://www.japan.travel/en/spot/1447/",
+   "train": "near"
   },
   "nagaoka-city": {
    "from": "Tokyo",
@@ -2063,7 +2265,8 @@
     "minutes": 20
    },
    "total": 110,
-   "source": "https://www.shiei-ski.com/access.html"
+   "source": "https://www.shiei-ski.com/access.html",
+   "train": "near"
   },
   "naspa-ski-garden": {
    "from": "Tokyo",
@@ -2077,15 +2280,18 @@
     "minutes": 3
    },
    "total": 83,
-   "source": "https://www.naspa.co.jp/access/"
+   "source": "https://www.naspa.co.jp/access/",
+   "train": "near"
   },
   "nassfeld": {
    "text": "The S4 train runs every hour from Villach to Hermagor. In winter a ski bus goes from the station straight to the Millennium-Express gondola in Tröpolach.",
-   "source": "https://www.nassfeld.at/de/Service/Anreise-Mobilitaet"
+   "source": "https://www.nassfeld.at/de/Service/Anreise-Mobilitaet",
+   "train": "near"
   },
   "nauders": {
    "text": "Take the train to Landeck. The direct bus 273 runs 14 times a day to Nauders in under an hour, timed to the Railjet trains.",
-   "source": "https://www.nauders.com/anreise-direktbus"
+   "source": "https://www.nauders.com/anreise-direktbus",
+   "train": "near"
   },
   "nayoro-piyashiri": {
    "from": "Nayoro",
@@ -2109,11 +2315,13 @@
     "minutes": 90
    },
    "total": 210,
-   "source": "https://en.nekoma.co.jp/access/"
+   "source": "https://en.nekoma.co.jp/access/",
+   "train": "near"
   },
   "nendaz": {
    "text": "Buses run from the train station in Sion to Haute-Nendaz more than 20 times a day.",
-   "source": "https://www.nendaz.org/fr/infos-pratiques/mobilite/cars-postaux-501/"
+   "source": "https://www.nendaz.org/fr/infos-pratiques/mobilite/cars-postaux-501/",
+   "train": "near"
   },
   "new-greenpia-tsunan": {
    "from": "Tokyo",
@@ -2127,7 +2335,8 @@
     "minutes": 50
    },
    "total": 123,
-   "source": "https://new-greenpia.com/access/"
+   "source": "https://new-greenpia.com/access/",
+   "train": "near"
   },
   "ninox-snow-park": {
    "from": "Niigata",
@@ -2141,7 +2350,8 @@
     "minutes": 30
    },
    "total": 75,
-   "source": "https://www.ninox.co.jp/access/"
+   "source": "https://www.ninox.co.jp/access/",
+   "train": "near"
   },
   "niseko-moiwa": {
    "from": "New Chitose Airport",
@@ -2165,7 +2375,8 @@
   },
   "nordkette": {
    "text": "The Hungerburg funicular leaves from the Altstadt station, 5 minutes on foot from Innsbruck's Golden Roof or the Museumstraße tram and bus stop.",
-   "source": "https://nordkette.com/service/anfahrt/"
+   "source": "https://nordkette.com/service/anfahrt/",
+   "train": "near"
   },
   "northstar-california": {
    "text": "Free TART buses on Highway 267 run between Truckee and Crystal Bay, with stops near Northstar Village.",
@@ -2173,7 +2384,8 @@
   },
   "notre-dame-de-bellecombe": {
    "text": "TGV trains run to Albertville, and a bus takes about 40 minutes to the Val d'Arly villages. Free shuttles link the hamlets of Notre-Dame-de-Bellecombe.",
-   "source": "https://www.valdarly-montblanc.com/sejourner/se-deplacer/"
+   "source": "https://www.valdarly-montblanc.com/sejourner/se-deplacer/",
+   "train": "near"
   },
   "nozawa-onsen": {
    "from": "Tokyo",
@@ -2187,11 +2399,13 @@
     "minutes": 25
    },
    "total": 125,
-   "source": "https://www.jreast.co.jp/en/jrewcc/en_nozawa/"
+   "source": "https://www.jreast.co.jp/en/jrewcc/en_nozawa/",
+   "train": "near"
   },
   "obergurgl-hochgurgl": {
    "text": "Take the train to Ötztal-Bahnhof at the mouth of the valley. Buses go on to Gurgl every half hour.",
-   "source": "https://www.gurgl.com/de/region-orte/anreise/bahn"
+   "source": "https://www.gurgl.com/de/region-orte/anreise/bahn",
+   "train": "near"
   },
   "obersaxen-mundaun": {
    "text": "Post buses run from Ilanz to Obersaxen and to the villages of the Lumnezia valley. They're free for everyone from December 18, 2026, to April 4, 2027.",
@@ -2199,7 +2413,8 @@
   },
   "obertauern": {
    "text": "The nearest station is Radstadt, 20 km away; go on by Postbus or taxi. A free village shuttle runs in Obertauern from December 19, 2026 to March 29, 2027.",
-   "source": "https://www.obertauern.com/service-info/anreise/bahn-postbus-taxi.html"
+   "source": "https://www.obertauern.com/service-info/anreise/bahn-postbus-taxi.html",
+   "train": "near"
   },
   "ohau": {
    "text": "Always carry chains on the 9.6 km unsealed access road.",
@@ -2217,7 +2432,8 @@
     "minutes": 60
    },
    "total": 180,
-   "source": "https://www.ojiro.or.jp/access"
+   "source": "https://www.ojiro.or.jp/access",
+   "train": "near"
   },
   "okemo-mountain-resort": {
    "text": "Free MOOver Route 61 runs from the Ludlow area to Okemo on weekends and holidays, late December to late March.",
@@ -2235,7 +2451,8 @@
     "minutes": 10
    },
    "total": 50,
-   "source": "https://www.okunakayamakogen.jp/access"
+   "source": "https://www.okunakayamakogen.jp/access",
+   "train": "near"
   },
   "okutone-snow-park": {
    "from": null,
@@ -2249,7 +2466,8 @@
     "minutes": 15
    },
    "total": null,
-   "source": "https://okutone.jp/"
+   "source": "https://okutone.jp/",
+   "train": "near"
   },
   "ontake": {
    "from": "Nagoya",
@@ -2263,11 +2481,13 @@
     "minutes": 60
    },
    "total": 140,
-   "source": "https://ontakeskijo.com/access/"
+   "source": "https://ontakeskijo.com/access/",
+   "train": "near"
   },
   "orcieres-merlette": {
    "text": "Trains stop at Gap, including a night train from Paris, and ZOU coaches go on to the resort. Winter tires or chains are required from November 1 to March 31.",
-   "source": "https://www.orcieres.com/sejourner/acces-et-transports/"
+   "source": "https://www.orcieres.com/sejourner/acces-et-transports/",
+   "train": "near"
   },
   "otaru-tenguyama": {
    "from": "Sapporo",
@@ -2281,11 +2501,13 @@
     "minutes": 17
    },
    "total": 57,
-   "source": "https://tenguyama.ckk.chuo-bus.co.jp/access/"
+   "source": "https://tenguyama.ckk.chuo-bus.co.jp/access/",
+   "train": "near"
   },
   "ovindoli": {
    "text": "The nearest stations are Celano and Avezzano, and TUA buses run to Ovindoli from both and from Rome. A day coach with ski pass included also leaves from Rome.",
-   "source": "https://ovindolimagnola.it/dove-siamo-1-2/"
+   "source": "https://ovindolimagnola.it/dove-siamo-1-2/",
+   "train": "near"
   },
   "owani-onsen-international-area": {
    "from": null,
@@ -2299,11 +2521,13 @@
     "minutes": 5
    },
    "total": null,
-   "source": "https://www.owani-ski.com/access/"
+   "source": "https://www.owani-ski.com/access/",
+   "train": "near"
   },
   "paganella-andalo": {
    "text": "The nearest stations are Mezzocorona, 19 km away, and Trento, 40 km away. Trentino Trasporti buses run from both to Andalo.",
-   "source": "https://www.paganella.net/en/info-e-contatti/how-to-get-here"
+   "source": "https://www.paganella.net/en/info-e-contatti/how-to-get-here",
+   "train": "near"
   },
   "palisades-tahoe": {
    "text": "Free TART buses on Highway 89 run from Truckee and Tahoe City to Olympic Valley.",
@@ -2311,7 +2535,8 @@
   },
   "pampeago": {
    "text": "Buses to Cavalese in Val di Fiemme run from Trento, Bolzano and Ora train station. Ski buses link the valley's villages with the lifts.",
-   "source": "https://www.visitfiemme.it/it/territorio/mobilita/arrivare-e-muoversi"
+   "source": "https://www.visitfiemme.it/it/territorio/mobilita/arrivare-e-muoversi",
+   "train": "near"
   },
   "panorama-mountain-resort": {
    "text": "Free daily Mountain Valley Shuttle from Invermere, about 30 minutes, December 4 to April 11.",
@@ -2323,35 +2548,43 @@
   },
   "passo-tonale-ponte-di-legno": {
    "text": "From Brescia, take the train to Edolo and a bus to Ponte di Legno. From Trento, take the Trento-Malè railroad to Malè and a bus to Passo Tonale.",
-   "source": "https://www.pontedilegnotonale.com/en/sleep-and-eat/how-to-get-here/"
+   "source": "https://www.pontedilegnotonale.com/en/sleep-and-eat/how-to-get-here/",
+   "train": "near"
   },
   "peisey-vallandry": {
    "text": "The nearest station is Landry, 10 km away. In winter an Altibus bus runs up from there, and seats must be booked. A free shuttle links the parts of the resort.",
-   "source": "https://www.peisey-vallandry.com/acces-transports.html"
+   "source": "https://www.peisey-vallandry.com/acces-transports.html",
+   "train": "near"
   },
   "perisher": {
    "text": "The Skitube railway runs from Bullocks Flat to Perisher Valley and on to Blue Cow.",
-   "source": "https://shop.perisher.com.au/skitube"
+   "source": "https://shop.perisher.com.au/skitube",
+   "train": "resort"
   },
   "peyragudes": {
    "text": "Lannemezan and Tarbes are the stations for the Peyresourde side, and Luchon for Les Agudes. From Loudenvielle in the valley, the Skyvall gondola goes straight up to the slopes.",
-   "source": "https://www.n-py.com/fr/peyragudes/acces-transport"
+   "source": "https://www.n-py.com/fr/peyragudes/acces-transport",
+   "train": "near"
   },
   "pico-mountain": {
    "text": "The Bus's Rutland to Killington route runs seven days a week and passes Pico, from Rutland's Amtrak train.",
-   "source": "https://thebus.com/routes/rutland-killington-commuter/"
+   "source": "https://thebus.com/routes/rutland-killington-commuter/",
+   "train": "near"
   },
   "pila": {
    "text": "A cable car takes 18 minutes from Aosta to Pila. Its lower station is a 5-minute walk from Aosta train station.",
-   "source": "https://pila.it/en/location/how-to-get-to-us/"
+   "source": "https://pila.it/en/location/how-to-get-to-us/",
+   "train": "resort"
   },
   "pinzolo": {
    "text": "The FrecciaLink bus meets high-speed trains in Trento and goes to Pinzolo. In winter 2026-27 it runs daily over Christmas and Easter, and on Saturdays and Sundays from January 9 to March 21.",
-   "source": "https://www.campigliodolomiti.it/en/how-to-arrive/by-freccialink"
+   "source": "https://www.campigliodolomiti.it/en/how-to-arrive/by-freccialink",
+   "train": "near"
   },
   "pizol": {
    "text": "Trains run to Sargans, where buses 429 and 430 go to the gondola in Wangs, and to Bad Ragaz, where post bus 456 goes to the gondola there. The Bad Ragaz bus is included in the ski pass.",
-   "source": "https://pizol.com/planen-buchen/anreise/"
+   "source": "https://pizol.com/planen-buchen/anreise/",
+   "train": "near"
   },
   "porters": {
    "text": "Check the snow report for chain days. A free shuttle runs from the chain-fitting area on the access road.",
@@ -2363,27 +2596,33 @@
   },
   "pozza-di-fassa": {
    "text": "Direct buses run to Val di Fassa from the train stations in Trento, Ora and Bolzano. The one from Ora runs on Saturdays and Sundays from December to March.",
-   "source": "https://www.fassa.com/it/come-arrivare/in-bus"
+   "source": "https://www.fassa.com/it/come-arrivare/in-bus",
+   "train": "near"
   },
   "pra-loup": {
    "text": "Trains stop at Gap, including the night train from Paris, and buses go on to Barcelonnette. Free shuttles climb from there to Pra Loup, up to five round trips a day in winter and ten in school vacations.",
-   "source": "https://www.praloup.com/sorganiser/venir-praloup-ecoresponsable/venir-en-train-ou-en-avion/"
+   "source": "https://www.praloup.com/sorganiser/venir-praloup-ecoresponsable/venir-en-train-ou-en-avion/",
+   "train": "near"
   },
   "pralognan-la-vanoise": {
    "text": "The nearest station is Moûtiers-Salins-Brides-les-Bains, 27 km away, and bus S66 runs from there to Pralognan. Cars must have winter tires or carry chains or snow socks from November through March.",
-   "source": "https://www.pralognan.com/reservez-votre-sejour/transports/"
+   "source": "https://www.pralognan.com/reservez-votre-sejour/transports/",
+   "train": "near"
   },
   "praz-de-lys-sommand": {
    "text": "Trains stop at Cluses and Annemasse, and buses go on to Taninges and Mieussy. From both villages a shuttle runs up to the resort every day in winter.",
-   "source": "https://www.prazdelys-sommand.com/venir-a-praz-de-lys-sommand-navettes/"
+   "source": "https://www.prazdelys-sommand.com/venir-a-praz-de-lys-sommand-navettes/",
+   "train": "near"
   },
   "praz-sur-arly": {
    "text": "The nearest station is Sallanches, 17 km away, and a regular bus runs from there to Praz-sur-Arly.",
-   "source": "https://www.prazsurarly.com/fr/venir-en-train"
+   "source": "https://www.prazsurarly.com/fr/venir-en-train",
+   "train": "near"
   },
   "puy-saint-vincent": {
    "text": "The nearest station is L'Argentière-les-Écrins. The Skibus shuttle or ZOU bus 543 goes on to Puy Saint Vincent. Cars must have winter tires or carry chains or snow socks.",
-   "source": "https://www.puysaintvincent.com/acces-station-transports/"
+   "source": "https://www.puysaintvincent.com/acces-station-transports/",
+   "train": "near"
   },
   "red-mountain-resort": {
    "text": "BC Transit's Route 48 ski bus runs once a day on weekends and school holidays, December 12 to April 4.",
@@ -2395,7 +2634,8 @@
   },
   "reiteralm": {
    "text": "Express trains stop in Schladming, 7 km away, and in Radstadt, 13 km away.",
-   "source": "https://www.reiteralm.at/de/info-und-service/anreise"
+   "source": "https://www.reiteralm.at/de/info-und-service/anreise",
+   "train": "near"
   },
   "revelstoke-mountain-resort": {
    "text": "The Resort Shuttle runs daily between downtown Revelstoke and the mountain, $2 a ride.",
@@ -2403,7 +2643,8 @@
   },
   "risoul": {
    "text": "Trains stop at Mont-Dauphin-Guillestre, and ZOU shuttles run from the station up to the resort.",
-   "source": "https://www.risoul.com/risoul/navettes-gare-sncf-risoul.html"
+   "source": "https://www.risoul.com/risoul/navettes-gare-sncf-risoul.html",
+   "train": "near"
   },
   "roc-denfer": {
    "text": "Bus Y91 runs from Thonon-les-Bains to Saint-Jean-d'Aulps, on its way to Morzine and Avoriaz.",
@@ -2421,11 +2662,13 @@
     "minutes": 20
    },
    "total": 140,
-   "source": "https://kijimadaira-ski.com/access/"
+   "source": "https://kijimadaira-ski.com/access/",
+   "train": "near"
   },
   "rosshutte": {
    "text": "It's about 15 minutes on foot from Seefeld train station to the bottom of the Rosshütte. In winter the free ski buses (Yellow and Blue lines) take about 5 minutes.",
-   "source": "https://www.seefeld.com/en/rosshuette-winter.html"
+   "source": "https://www.seefeld.com/en/rosshuette-winter.html",
+   "train": "resort"
   },
   "roundhill": {
    "text": "Always carry chains. There is no public shuttle.",
@@ -2443,11 +2686,13 @@
   },
   "saalbach-hinterglemm": {
    "text": "The nearest train stations are Zell am See and Maishofen-Saalbach. Bus 680 runs from Zell am See to Saalbach and Hinterglemm.",
-   "source": "https://www.saalbach.com/de/service/anreise/oeffentliche-anreise"
+   "source": "https://www.saalbach.com/de/service/anreise/oeffentliche-anreise",
+   "train": "near"
   },
   "saas-fee": {
    "text": "Trains run to Visp. From there bus 511 goes to Saas-Fee every half hour.",
-   "source": "https://www.saas-fee.ch/de/anreise/anreise-ins-saastal"
+   "source": "https://www.saas-fee.ch/de/anreise/anreise-ins-saastal",
+   "train": "near"
   },
   "sahoro-resort": {
    "from": "New Chitose Airport",
@@ -2461,11 +2706,13 @@
   },
   "saint-gervais": {
    "text": "Trains stop at Saint-Gervais-les-Bains-Le Fayet, about 6 km from the resort. The Y84 bus links the station with the center.",
-   "source": "https://www.saintgervais.com/je-minforme/acces-saint-gervais/"
+   "source": "https://www.saintgervais.com/je-minforme/acces-saint-gervais/",
+   "train": "near"
   },
   "saint-lary": {
    "text": "Take a regional train to Lannemezan, then a connecting SNCF bus to Saint-Lary. SkiGo buses also run day trips from Toulouse.",
-   "source": "https://www.altiservice.com/saint-lary/hiver/comment-venir"
+   "source": "https://www.altiservice.com/saint-lary/hiver/comment-venir",
+   "train": "near"
   },
   "saint-luc-chandolin": {
    "text": "From Sierre, take post bus 451 to Vissoie and bus 454 to Saint-Luc, where a funicular goes up to Tignousa.",
@@ -2473,19 +2720,23 @@
   },
   "saint-sorlin-darves": {
    "text": "Take the train to Saint-Jean-de-Maurienne. From December to April a coach runs every day from the station to the resort; you have to book it.",
-   "source": "https://www.saintsorlindarves.com/liaison-gare-station"
+   "source": "https://www.saintsorlindarves.com/liaison-gare-station",
+   "train": "near"
   },
   "samnaun": {
    "text": "Trains run by way of Landquart to Scuol-Tarasp, where a post bus leaves for Samnaun every hour. From Austria, take the train to Landeck-Zams and change buses in Pfunds or Martina.",
-   "source": "https://www.samnaun.ch/de/angebote-buchen/anreise-mobilitaet-ort"
+   "source": "https://www.samnaun.ch/de/angebote-buchen/anreise-mobilitaet-ort",
+   "train": "near"
   },
   "samoens": {
    "text": "Bus Y94 runs from Cluses to Samoëns. It leaves from the bus station just outside the train station.",
-   "source": "https://www.altibus.com/en/arriving-by-train/cluses"
+   "source": "https://www.altibus.com/en/arriving-by-train/cluses",
+   "train": "near"
   },
   "san-martino-di-castrozza": {
    "text": "Take the train to Feltre, 45 km away, where Trentino Trasporti buses leave right outside the station. You can also take the train to Borgo Valsugana and go on by bus.",
-   "source": "https://www.sanmartino.com/it/pianifica-la-tua-vacanza/come-arrivare"
+   "source": "https://www.sanmartino.com/it/pianifica-la-tua-vacanza/come-arrivare",
+   "train": "near"
   },
   "santa-present-park": {
    "from": "Asahikawa",
@@ -2529,7 +2780,8 @@
     "minutes": 15
    },
    "total": null,
-   "source": "https://www.sapporo-moiwa.jp/access"
+   "source": "https://www.sapporo-moiwa.jp/access",
+   "train": "near"
   },
   "sapporo-teine": {
    "from": "Sapporo",
@@ -2543,19 +2795,23 @@
     "minutes": 12
    },
    "total": 40,
-   "source": "https://sapporo-teine.com/snow/lang/en/?p=23"
+   "source": "https://sapporo-teine.com/snow/lang/en/?p=23",
+   "train": "near"
   },
   "sauze-doulx": {
    "text": "Take the train to Oulx. Buses to Sestriere, Sauze d'Oulx, Cesana and Claviere leave from the square in front of the station.",
-   "source": "https://www.trenitalia.com/it/regionale/collegamenti-regionale/vialattea-link.html"
+   "source": "https://www.trenitalia.com/it/regionale/collegamenti-regionale/vialattea-link.html",
+   "train": "near"
   },
   "schladming-planai-hochwurzen": {
    "text": "Schladming's train station is a 5-minute walk from the Planai's west base, with direct trains from Graz, Salzburg, Linz and Vienna.",
-   "source": "https://www.planai.at/de/info-service/anreise"
+   "source": "https://www.planai.at/de/info-service/anreise",
+   "train": "resort"
   },
   "schmittenhohe": {
    "text": "Trains run to Zell am See, including from Salzburg's main station.",
-   "source": "https://www.schmitten.at/de/Service/Anreise"
+   "source": "https://www.schmitten.at/de/Service/Anreise",
+   "train": "near"
   },
   "schweitzer": {
    "text": "The free SPOT bus runs every half hour, daily, from the Red Barn lot at the foot of the mountain road to Schweitzer village.",
@@ -2570,7 +2826,8 @@
    },
    "last": null,
    "total": null,
-   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html"
+   "source": "https://www.env.go.jp/en/nature/nps/park/myokotogakushi/access/index.html",
+   "train": "near"
   },
   "sendai-izumigatake": {
    "from": "Sendai",
@@ -2584,19 +2841,23 @@
     "minutes": 40
    },
    "total": 56,
-   "source": "https://izumigatake.info/"
+   "source": "https://izumigatake.info/",
+   "train": "near"
   },
   "serfaus-fiss-ladis": {
    "text": "The nearest station is Landeck-Zams, about 30 km away, with regular regional buses to the villages.",
-   "source": "https://www.serfaus-fiss-ladis.at/de/region-und-anreise/anreise-und-mobilitaet/anreise"
+   "source": "https://www.serfaus-fiss-ladis.at/de/region-und-anreise/anreise-und-mobilitaet/anreise",
+   "train": "near"
   },
   "serre-chevalier": {
    "text": "A night train runs from Paris to Briançon. From Oulx in Italy, where the Paris TGV stops, the ZOU 76 coach connects to Briançon and Serre Chevalier; book it at least 48 hours ahead.",
-   "source": "https://www.serre-chevalier.com/fr/station/transport-venir"
+   "source": "https://www.serre-chevalier.com/fr/station/transport-venir",
+   "train": "near"
   },
   "sestriere": {
    "text": "Take the train to Oulx. Buses to Sestriere, Sauze d'Oulx, Cesana and Claviere leave from the square in front of the station.",
-   "source": "https://www.trenitalia.com/it/regionale/collegamenti-regionale/vialattea-link.html"
+   "source": "https://www.trenitalia.com/it/regionale/collegamenti-regionale/vialattea-link.html",
+   "train": "near"
   },
   "shibetsu-hinata": {
    "from": "Shibetsu",
@@ -2617,7 +2878,8 @@
    },
    "last": null,
    "total": null,
-   "source": "https://www.shichinohe-kankou.jp/kazoku/ski"
+   "source": "https://www.shichinohe-kankou.jp/kazoku/ski",
+   "train": "near"
   },
   "shiga-kogen": {
    "from": "Tokyo",
@@ -2631,7 +2893,8 @@
     "minutes": 70
    },
    "total": 160,
-   "source": "https://www.shigakogen.gr.jp/english/access/index.html"
+   "source": "https://www.shigakogen.gr.jp/english/access/index.html",
+   "train": "near"
   },
   "shirakabako-royalhill": {
    "from": "Tokyo (Shinjuku)",
@@ -2645,7 +2908,8 @@
     "minutes": 50
    },
    "total": 170,
-   "source": "https://royalhill.co.jp/"
+   "source": "https://royalhill.co.jp/",
+   "train": "near"
   },
   "shiramine-alpen-kyogijo": {
    "from": "Kanazawa",
@@ -2669,7 +2933,8 @@
     "minutes": 50
    },
    "total": null,
-   "source": "https://iwatetabi.jp/en/spots/81169"
+   "source": "https://iwatetabi.jp/en/spots/81169",
+   "train": "near"
   },
   "silver-mountain": {
    "text": "Greyhound buses stop in Kellogg across the street from the gondola village; book ahead.",
@@ -2681,23 +2946,28 @@
   },
   "silvretta-montafon": {
    "text": "The REX 1 train runs several times a day from Friedrichshafen through Lindau to Schruns. The Hochjoch Bahn is a few minutes' walk from the station, and buses go on to the other lifts.",
-   "source": "https://www.silvretta-montafon.at/de/info-service/ueber-uns/anreise-mobilitaet"
+   "source": "https://www.silvretta-montafon.at/de/info-service/ueber-uns/anreise-mobilitaet",
+   "train": "resort"
   },
   "ski-civetta": {
    "text": "The nearest station is Belluno. Dolomitibus coaches run from there to Alleghe, Caprile and Selva di Cadore, and from Longarone to Val di Zoldo. Drivers need winter tires or chains from November 15 to April 15.",
-   "source": "https://skicivetta.com/en/getting-here/come-arrivare"
+   "source": "https://skicivetta.com/en/getting-here/come-arrivare",
+   "train": "near"
   },
   "ski-juwel-alpbachtal-wildschonau": {
    "text": "The nearest stations are Jenbach, Brixlegg and Wörgl. Regional buses take about 20 minutes from there.",
-   "source": "https://www.skijuwel.com/de/info-service/anreise"
+   "source": "https://www.skijuwel.com/de/info-service/anreise",
+   "train": "near"
   },
   "ski-santa-fe": {
    "text": "Free NCRTD Blue Bus route 255 runs daily from Santa Fe's South Capitol rail station up to Ski Santa Fe.",
-   "source": "https://www.ncrtd.org/ski-bus/"
+   "source": "https://www.ncrtd.org/ski-bus/",
+   "train": "near"
   },
   "skiwelt": {
    "text": "Hopfgarten, Westendorf and Brixen im Thale have their own train stations; Hopfgarten's is right at the lift. For Söll, Scheffau, Ellmau, Going and Itter, take a bus from the stations in Wörgl, Kufstein or St. Johann in Tirol.",
-   "source": "https://www.skiwelt.at/en/arrival-by-train.html"
+   "source": "https://www.skiwelt.at/en/arrival-by-train.html",
+   "train": "resort"
   },
   "sky-valley": {
    "from": null,
@@ -2743,7 +3013,8 @@
   },
   "solden": {
    "text": "Take the train to Ötztal-Bahnhof at the mouth of the valley. Buses go on to Sölden every half hour.",
-   "source": "https://www.soelden.com/de/region-orte/anreise/bahn"
+   "source": "https://www.soelden.com/de/region-orte/anreise/bahn",
+   "train": "near"
   },
   "solitude": {
    "text": "UTA ski bus 972 runs up Big Cottonwood Canyon from the Salt Lake Valley to Brighton and Solitude daily in season.",
@@ -2751,7 +3022,8 @@
   },
   "sorenberg": {
    "text": "Trains between Lucerne and Bern stop in Schüpfheim, where you change to the post bus to Sörenberg.",
-   "source": "https://www.soerenberg.ch/de/infos-service/planung/anreise-mobilitaet/oeffentlicher-verkehr-1"
+   "source": "https://www.soerenberg.ch/de/infos-service/planung/anreise-mobilitaet/oeffentlicher-verkehr-1",
+   "train": "near"
   },
   "spring-valley-sendai-izumi": {
    "from": "Sendai",
@@ -2765,19 +3037,23 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://www.springvalley.co.jp/"
+   "source": "https://www.springvalley.co.jp/",
+   "train": "near"
   },
   "st-anton": {
    "text": "St. Anton am Arlberg has its own station in the village center, with Railjet and EuroCity trains. The lifts are a few minutes' walk away.",
-   "source": "https://www.skiarlberg.at/de/st-anton/anreise-parken"
+   "source": "https://www.skiarlberg.at/de/st-anton/anreise-parken",
+   "train": "resort"
   },
   "st-moritz-corvatsch": {
    "text": "From the St. Moritz train station, bus 601 takes about 30 minutes to the Corvatsch cable car in Surlej and about 40 to the Furtschellas lift in Sils.",
-   "source": "https://engadinbus.ch/wp-content/uploads/2026/11/neu-261027-low-winterfahrplan-2026-27.pdf"
+   "source": "https://engadinbus.ch/wp-content/uploads/2026/11/neu-261027-low-winterfahrplan-2026-27.pdf",
+   "train": "near"
   },
   "st-moritz-corviglia": {
    "text": "The Rhaetian Railway runs to St. Moritz from Chur, or from Landquart by way of Klosters and the Vereina tunnel.",
-   "source": "https://www.mountains.ch/en/arrival"
+   "source": "https://www.mountains.ch/en/arrival",
+   "train": "resort"
   },
   "steamboat": {
    "text": "Free Steamboat Springs Transit buses link town with the resort base all winter.",
@@ -2785,11 +3061,13 @@
   },
   "steinplatte-winklmoosalm": {
    "text": "The nearest train station is St. Johann in Tirol. The mountain road from Waidring requires snow chains when it snows.",
-   "source": "https://www.steinplatte.tirol/de/anreise-steinplatte-triassic-park.html"
+   "source": "https://www.steinplatte.tirol/de/anreise-steinplatte-triassic-park.html",
+   "train": "near"
   },
   "stoos": {
    "text": "Trains run to Schwyz, where bus 501 goes to the Stoos funicular. Or take the train to Brunnen and bus 504 to the cable car in Morschach.",
-   "source": "https://www.stoos.ch/en/pages/arrival-by-public-transport"
+   "source": "https://www.stoos.ch/en/pages/arrival-by-public-transport",
+   "train": "near"
   },
   "stowe-mountain-resort": {
    "text": "The free Mountain Road Shuttle runs from Stowe village to the lifts and Spruce Peak, November 27 to April 4.",
@@ -2801,11 +3079,13 @@
   },
   "stubaier-gletscher": {
    "text": "Take the train to Innsbruck, then a bus or the Stubaitalbahn into the valley.",
-   "source": "https://www.stubai.at/info-service/anreise/bahn/"
+   "source": "https://www.stubai.at/info-service/anreise/bahn/",
+   "train": "near"
   },
   "stuhleck": {
    "text": "Take the train to Mürzzuschlag. A Postbus leaves from the bus station, 3 minutes' walk away, and stops right at the Stuhleckbahn in Spital am Semmering.",
-   "source": "https://www.stuhleck.at/de/infos/anreise/anreise-bahn"
+   "source": "https://www.stuhleck.at/de/infos/anreise/anreise-bahn",
+   "train": "near"
   },
   "sugadaira-kogen-pine-beak": {
    "from": "Tokyo",
@@ -2819,7 +3099,8 @@
     "minutes": 55
    },
    "total": 125,
-   "source": "https://pinebeak.jp/access/"
+   "source": "https://pinebeak.jp/access/",
+   "train": "near"
   },
   "sugadaira-kogen-taro": {
    "from": "Tokyo",
@@ -2833,7 +3114,8 @@
     "minutes": 50
    },
    "total": 140,
-   "source": "https://sugadaira-snowresort.com/access/"
+   "source": "https://sugadaira-snowresort.com/access/",
+   "train": "near"
   },
   "sugar-bowl": {
    "text": "A free public shuttle runs daily from Truckee to Donner Ski Ranch and Sugar Bowl, December 7 to April 18.",
@@ -2852,11 +3134,13 @@
    },
    "last": null,
    "total": null,
-   "source": "https://www.suhara-ski.com/access.html"
+   "source": "https://www.suhara-ski.com/access.html",
+   "train": "near"
   },
   "sulden": {
    "text": "Bus 271 takes just over half an hour from Spondinig station and Prad to Sulden. It stops right at the cable car.",
-   "source": "https://www.vinschgau.net/en/ortles-holiday-area/mountain-holidays/hiking-mountain-tours/lift-facilities/121146224-cable-car-solda.html"
+   "source": "https://www.vinschgau.net/en/ortles-holiday-area/mountain-holidays/hiking-mountain-tours/lift-facilities/121146224-cable-car-solda.html",
+   "train": "near"
   },
   "sun-meadows-kiyosato": {
    "from": "Tokyo",
@@ -2870,7 +3154,8 @@
     "minutes": 5
    },
    "total": null,
-   "source": "https://www.sunmeadows.co.jp/winter/access/"
+   "source": "https://www.sunmeadows.co.jp/winter/access/",
+   "train": "near"
   },
   "sun-valley": {
    "text": "Free Mountain Rides buses link Ketchum and Sun Valley with the Bald and Dollar Mountain bases.",
@@ -2886,7 +3171,8 @@
   },
   "super-besse": {
    "text": "In the winter school vacations, bus P74 runs from Clermont-Ferrand station to Super-Besse on Wednesdays, Saturdays and Sundays, and takes 1 hour 15 minutes.",
-   "source": "https://www.sancy.com/fr/fiche/commerce-et-service/ligne-p74-clermont-ferrand-besse-super-besse-station-super-besse_TFO4844371/"
+   "source": "https://www.sancy.com/fr/fiche/commerce-et-service/ligne-p74-clermont-ferrand-besse-super-besse-station-super-besse_TFO4844371/",
+   "train": "near"
   },
   "takasu-snow-park": {
    "from": "Nagoya",
@@ -2914,7 +3200,8 @@
     "minutes": 60
    },
    "total": null,
-   "source": "https://www.tambara.co.jp/winter/access/train/"
+   "source": "https://www.tambara.co.jp/winter/access/train/",
+   "train": "near"
   },
   "tangram-ski-circus": {
    "from": "Tokyo",
@@ -2928,7 +3215,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://www.tangram.jp/access/"
+   "source": "https://www.tangram.jp/access/",
+   "train": "near"
   },
   "tanigawadake-tenjindaira": {
    "from": "Tokyo",
@@ -2942,15 +3230,18 @@
     "minutes": 50
    },
    "total": 130,
-   "source": "https://www.japan.travel/en/spot/666"
+   "source": "https://www.japan.travel/en/spot/666",
+   "train": "near"
   },
   "tarvisio": {
    "text": "Trains from Udine, Trieste, Venice, Villach and Klagenfurt stop at Tarvisio Boscoverde, about 4 km from the center. Buses go on into town.",
-   "source": "https://www.tarvisiano.org/en/Info-Service/How%20to%20get%20there"
+   "source": "https://www.tarvisiano.org/en/Info-Service/How%20to%20get%20there",
+   "train": "near"
   },
   "tauplitz": {
    "text": "Tauplitz has a train station 1 km from the lifts. A shuttle runs between the two in winter, free with a ski pass for half a day or more.",
-   "source": "https://www.dietauplitz.com/de/service/anreise.php"
+   "source": "https://www.dietauplitz.com/de/service/anreise.php",
+   "train": "resort"
   },
   "tazawako": {
    "from": "Tokyo",
@@ -2964,7 +3255,8 @@
     "minutes": 30
    },
    "total": null,
-   "source": "https://www.city.semboku.akita.jp/en/sightseeing/spot/03_skitazawako.html"
+   "source": "https://www.city.semboku.akita.jp/en/sightseeing/spot/03_skitazawako.html",
+   "train": "near"
   },
   "tengendai-kogen": {
    "from": null,
@@ -2978,7 +3270,8 @@
     "minutes": 40
    },
    "total": null,
-   "source": "https://www.tengendai.jp/access"
+   "source": "https://www.tengendai.jp/access",
+   "train": "near"
   },
   "the-remarkables": {
    "text": "Drivers must carry snow chains at all times. A ski bus runs daily from Queenstown and Frankton.",
@@ -2986,7 +3279,8 @@
   },
   "thollon-les-memises": {
    "text": "The nearest train station is Évian-les-Bains, 12 km away.",
-   "source": "https://hautesavoiemontblanc-tourisme.com/offres/domaine-skiable-thollon-les-memises-thollon-les-memises-fr-5888341/"
+   "source": "https://hautesavoiemontblanc-tourisme.com/offres/domaine-skiable-thollon-les-memises-thollon-les-memises-fr-5888341/",
+   "train": "near"
   },
   "thyon": {
    "text": "Bus 371 runs from Sion to Les Collons and Thyon 2000 every day of the year. Ski buses are added in winter.",
@@ -2994,7 +3288,8 @@
   },
   "tignes": {
    "text": "Trains run to Bourg-Saint-Maurice, the end of the line, where bus S83 goes straight up to Tignes.",
-   "source": "https://www.tignes.net/guide-station/mobilite/acces-station/venir-en-bus"
+   "source": "https://www.tignes.net/guide-station/mobilite/acces-station/venir-en-bus",
+   "train": "near"
   },
   "timberline-lodge": {
    "text": "The Mt. Hood Express public bus runs from Sandy through Government Camp to Timberline, $2 each way.",
@@ -3012,7 +3307,8 @@
     "minutes": 60
    },
    "total": 165,
-   "source": "https://www.go-nagano.net/en/trip-idea/ski-resort-access-from-nagano-city"
+   "source": "https://www.go-nagano.net/en/trip-idea/ski-resort-access-from-nagano-city",
+   "train": "near"
   },
   "togari-onsen": {
    "from": "Iiyama",
@@ -3026,7 +3322,8 @@
     "minutes": 5
    },
    "total": null,
-   "source": "https://www.togari.jp/"
+   "source": "https://www.togari.jp/",
+   "train": "near"
   },
   "tomamu": {
    "from": "Sapporo",
@@ -3040,7 +3337,8 @@
     "minutes": 5
    },
    "total": 105,
-   "source": "https://www.snowtomamu.jp/winter/en/access/useful.php"
+   "source": "https://www.snowtomamu.jp/winter/en/access/useful.php",
+   "train": "near"
   },
   "treble-cone": {
    "text": "Snow chains must be carried at all times on the mountain road. A ski bus runs daily from Wānaka.",
@@ -3058,7 +3356,8 @@
     "minutes": null
    },
    "total": 170,
-   "source": "https://www.hakubavalley.com/access/"
+   "source": "https://www.hakubavalley.com/access/",
+   "train": "near"
   },
   "tukino": {
    "text": "Access is by off-road 4WD only.",
@@ -3070,7 +3369,8 @@
   },
   "turracher-hohe": {
    "text": "Bus 5234 runs from Feldkirchen station to Ebene Reichenau and on to the pass, where it stops right by the Panoramabahn.",
-   "source": "https://www.turracherhoehe.at/de/info/anreise"
+   "source": "https://www.turracherhoehe.at/de/info/anreise",
+   "train": "near"
   },
   "unazuki-snow-park": {
    "from": null,
@@ -3084,7 +3384,8 @@
     "minutes": 5
    },
    "total": null,
-   "source": "https://www.unazuki-snowpark.com/"
+   "source": "https://www.unazuki-snowpark.com/",
+   "train": "resort"
   },
   "up-kannabe": {
    "from": "Osaka",
@@ -3098,7 +3399,8 @@
     "minutes": 30
    },
    "total": null,
-   "source": "https://kannabe.co.jp/access"
+   "source": "https://kannabe.co.jp/access",
+   "train": "near"
   },
   "ushidake-onsen": {
    "from": "Tokyo",
@@ -3112,7 +3414,8 @@
     "minutes": 35
    },
    "total": null,
-   "source": "https://ushidake.com/ski/access/"
+   "source": "https://ushidake.com/ski/access/",
+   "train": "near"
   },
   "vail": {
    "text": "Bustang's West Line bus from Denver stops at Vail Transportation Center, where Vail's free town buses serve the lifts.",
@@ -3120,7 +3423,8 @@
   },
   "val-cenis": {
    "text": "Trains stop at Modane, and bus S53 runs from there to Val Cenis in the winter and summer seasons. Free shuttles run in the resort.",
-   "source": "https://www.altibus.com/en/top-destinations/val-cenis/"
+   "source": "https://www.altibus.com/en/top-destinations/val-cenis/",
+   "train": "near"
   },
   "val-dallos-la-foux": {
    "text": "Free ski shuttles link Allos village, Le Seignus and La Foux during the season.",
@@ -3128,55 +3432,68 @@
   },
   "val-disere": {
    "text": "Trains run to Bourg-Saint-Maurice, and buses take about 40 minutes from the station to Val d'Isère.",
-   "source": "https://www.valdisere.com/preparer-mon-sejour/comment-venir/"
+   "source": "https://www.valdisere.com/preparer-mon-sejour/comment-venir/",
+   "train": "near"
   },
   "val-gardena": {
    "text": "The closest stations are Ponte Gardena, 18 km away, Chiusa, Bressanone and Bolzano. Bus 350 runs to the valley from Bolzano, Ponte Gardena and Bressanone.",
-   "source": "https://www.valgardena.it/en/holidays-dolomites/arrival/by-train/"
+   "source": "https://www.valgardena.it/en/holidays-dolomites/arrival/by-train/",
+   "train": "near"
   },
   "val-senales": {
    "text": "Bus 261 runs every hour between Naturns and the Schnals valley. Change in Naturns for the train or bus 251 to Merano.",
-   "source": "https://suedtirolmobil.info/en/news/details/merano-meran-and-surroundings-venosta-vinschgau"
+   "source": "https://suedtirolmobil.info/en/news/details/merano-meran-and-surroundings-venosta-vinschgau",
+   "train": "near"
   },
   "val-thorens": {
    "text": "Trains stop at Moûtiers, and bus S63 runs from the station to Val Thorens all year, more often in winter.",
-   "source": "https://www.altibus.com/en/top-destinations/val-thorens/"
+   "source": "https://www.altibus.com/en/top-destinations/val-thorens/",
+   "train": "near"
   },
   "valloire": {
    "text": "Trains stop at Saint-Michel-Valloire, 17 km away, and direct coaches go on to the resort in winter.",
-   "source": "https://www.valloire.net/preparer-son-sejour/infos-pratiques/comment-venir/"
+   "source": "https://www.valloire.net/preparer-son-sejour/infos-pratiques/comment-venir/",
+   "train": "near"
   },
   "valmeinier": {
    "text": "Trains stop at Saint-Michel-de-Maurienne, and bus S41 runs from there to Valmeinier in the winter and summer seasons.",
-   "source": "https://www.altibus.com/en/top-destinations/valmeinier/"
+   "source": "https://www.altibus.com/en/top-destinations/valmeinier/",
+   "train": "near"
   },
   "valmorel": {
    "text": "The nearest stations are Moûtiers and Notre-Dame-de-Briançon. Shuttles run from Moûtiers station to the resort.",
-   "source": "https://www.valmorel.com/guide-et-infos-pratiques/acces/"
+   "source": "https://www.valmorel.com/guide-et-infos-pratiques/acces/",
+   "train": "near"
   },
   "vars": {
    "text": "Trains, including a night train from Paris, stop at Mont-Dauphin-Guillestre, 15 km away. Regular shuttles go on to the villages of Vars. Winter tires or chains are required from November 1 to March 31.",
-   "source": "https://www.vars.com/fr/preparer-mon-sejour/comment-venir/"
+   "source": "https://www.vars.com/fr/preparer-mon-sejour/comment-venir/",
+   "train": "near"
   },
   "vaujany": {
    "text": "Trains run to Grenoble, about 3 hours from Paris by TGV. Direct coaches go on to Vaujany during some of the winter school holidays.",
-   "source": "https://www.vaujany.com/fr/station-village/acces-station-ski-vaujany/"
+   "source": "https://www.vaujany.com/fr/station-village/acces-station-ski-vaujany/",
+   "train": "near"
   },
   "verbier": {
    "text": "Trains run by way of Martigny to Le Châble, where a cable car goes up to Verbier. The Verbier Express runs direct from Geneva Airport on weekends and public holidays.",
-   "source": "https://verbier4vallees.ch/en/useful-information/getting-to-verbier"
+   "source": "https://verbier4vallees.ch/en/useful-information/getting-to-verbier",
+   "train": "resort"
   },
   "villard-de-lans-correncon": {
    "text": "The nearest station is Grenoble, 30 km away. Regional bus T64 runs all year from Grenoble to Villard-de-Lans and Corrençon. Winter gear is required on cars from November through March.",
-   "source": "https://www.villarddelans-correnconenvercors.com/sejourner-pratique/pratique/commentvenir/"
+   "source": "https://www.villarddelans-correnconenvercors.com/sejourner-pratique/pratique/commentvenir/",
+   "train": "near"
   },
   "villars-gryon": {
    "text": "Trains run from Bex up to Villars, and a second train climbs from Villars to the slopes at Bretaye. Buses also run from Aigle to Villars.",
-   "source": "https://tpc.ch/vgd/"
+   "source": "https://tpc.ch/vgd/",
+   "train": "resort"
   },
   "wachusett-mountain": {
    "text": "MBTA commuter trains from Boston's North Station meet Wachusett's ski train shuttle at Wachusett station on weekends and select days.",
-   "source": "https://www.wachusett.com/the-mountain/your-visit/skitrain/"
+   "source": "https://www.wachusett.com/the-mountain/your-visit/skitrain/",
+   "train": "near"
   },
   "wakasa-hyonosen": {
    "from": "Osaka",
@@ -3190,7 +3507,8 @@
     "minutes": 20
    },
    "total": 210,
-   "source": "https://www.hyounosen.co.jp/contents/access.html"
+   "source": "https://www.hyounosen.co.jp/contents/access.html",
+   "train": "near"
   },
   "warth-schrocken": {
    "text": "The road between Lech and Warth is closed all winter, so come through the Bregenzerwald or the Lechtal. Ski buses run within Warth-Schröcken.",
@@ -3234,7 +3552,8 @@
   },
   "wildkogel-arena": {
    "text": "Bramberg's train station is about a 5-minute walk from the Smaragdbahn gondola. In Neukirchen the ski bus stops are right by the Wildkogelbahn.",
-   "source": "https://www.wildkogel-arena.at/de/bergbahnen-wildkogel/skibus.html"
+   "source": "https://www.wildkogel-arena.at/de/bergbahnen-wildkogel/skibus.html",
+   "train": "resort"
   },
   "windsor-snow-village": {
    "from": "New Chitose Airport",
@@ -3248,7 +3567,8 @@
     "minutes": 40
    },
    "total": 124,
-   "source": "https://www.windsor-hotels.co.jp/ja/access/"
+   "source": "https://www.windsor-hotels.co.jp/ja/access/",
+   "train": "near"
   },
   "winghills-shiratori-resort": {
    "from": "Nagoya",
@@ -3262,11 +3582,13 @@
   },
   "winter-park-resort": {
    "text": "Amtrak's Winter Park Express train runs from Denver Union Station Thursdays to Sundays, about two and a quarter hours; book ahead.",
-   "source": "https://www.codot.gov/news/2026/december2026news/winter-park-express-train-departs-dec10"
+   "source": "https://www.codot.gov/news/2026/december2026news/winter-park-express-train-departs-dec10",
+   "train": "resort"
   },
   "wurzeralm": {
    "text": "Take the train to Hinterstoder station, a little over an hour from Linz. In winter a free ski bus goes on from there, first to the Hinterstoder lifts and then to the Wurzeralm.",
-   "source": "https://skisport.com/wurzeralm/de/service/anreise-parken"
+   "source": "https://skisport.com/wurzeralm/de/service/anreise-parken",
+   "train": "near"
   },
   "x-jam-takaifuji": {
    "from": "Nagano",
@@ -3280,7 +3602,8 @@
     "minutes": 20
    },
    "total": null,
-   "source": "https://x-jam.jp/access"
+   "source": "https://x-jam.jp/access",
+   "train": "near"
   },
   "yabuhara-kogen-snow-resort": {
    "from": null,
@@ -3294,7 +3617,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "https://www.yabuhara-kogen.jp/access/"
+   "source": "https://www.yabuhara-kogen.jp/access/",
+   "train": "near"
   },
   "yamaboku-wild-snow-park": {
    "from": "Tokyo",
@@ -3308,7 +3632,8 @@
     "minutes": 10
    },
    "total": null,
-   "source": "https://yamaboku.co.jp/access/"
+   "source": "https://yamaboku.co.jp/access/",
+   "train": "near"
   },
   "yomase-onsen": {
    "from": "Nagano",
@@ -3322,7 +3647,8 @@
     "minutes": 12
    },
    "total": null,
-   "source": "https://x-jam.jp/access"
+   "source": "https://x-jam.jp/access",
+   "train": "near"
   },
   "yonezawa-snow-world": {
    "from": "Tokyo",
@@ -3336,7 +3662,8 @@
     "minutes": null
    },
    "total": null,
-   "source": "http://yonezawa-ski.co.jp/access.html"
+   "source": "http://yonezawa-ski.co.jp/access.html",
+   "train": "near"
   },
   "yunomaru": {
    "from": null,
@@ -3350,7 +3677,8 @@
     "minutes": 30
    },
    "total": null,
-   "source": "https://yunomaru.co.jp/access/"
+   "source": "https://yunomaru.co.jp/access/",
+   "train": "near"
   },
   "yuzawa-kogen": {
    "from": null,
@@ -3364,7 +3692,8 @@
     "minutes": 8
    },
    "total": null,
-   "source": "https://www.yuzawakogen.com/"
+   "source": "https://www.yuzawakogen.com/",
+   "train": "resort"
   },
   "yuzawa-nakazato-snow-resort": {
    "from": "Tokyo",
@@ -3378,7 +3707,8 @@
     "minutes": 15
    },
    "total": 85,
-   "source": "https://www.yuzawa-nakazato.com/winter/access/"
+   "source": "https://www.yuzawa-nakazato.com/winter/access/",
+   "train": "near"
   },
   "yuzawa-park": {
    "from": "Tokyo",
@@ -3392,7 +3722,8 @@
     "minutes": 10
    },
    "total": 80,
-   "source": "https://www.park-resort.com/"
+   "source": "https://www.park-resort.com/",
+   "train": "near"
   },
   "zao-liza-world": {
    "from": "Tokyo",
@@ -3406,7 +3737,8 @@
     "minutes": 30
    },
    "total": 190,
-   "source": "https://www.zaoliza.co.jp/wntr/access/"
+   "source": "https://www.zaoliza.co.jp/wntr/access/",
+   "train": "near"
   },
   "zao-onsen": {
    "from": "Tokyo",
@@ -3420,7 +3752,8 @@
     "minutes": 40
    },
    "total": 182,
-   "source": "https://media.jreast.co.jp/articles/5597"
+   "source": "https://media.jreast.co.jp/articles/5597",
+   "train": "near"
   },
   "zao-sarukura": {
    "from": "Tokyo",
@@ -3434,7 +3767,8 @@
     "minutes": 19
    },
    "total": 160,
-   "source": "https://www.zao-sarukura.co.jp/access/index.html"
+   "source": "https://www.zao-sarukura.co.jp/access/index.html",
+   "train": "near"
   },
   "zao-sumikawa": {
    "from": "Sendai",
@@ -3448,15 +3782,18 @@
   },
   "zauchensee": {
    "text": "The nearest train stations are Altenmarkt and Radstadt. Direct trains from Germany stop in Bischofshofen.",
-   "source": "https://www.bahn.de/angebot/urlaub/bahnreisen/winterrail/oesterreich/salzburg/altenmarkt-zauchensee"
+   "source": "https://www.bahn.de/angebot/urlaub/bahnreisen/winterrail/oesterreich/salzburg/altenmarkt-zauchensee",
+   "train": "near"
   },
   "zermatt": {
    "text": "Trains run all the way to Zermatt, which is car-free. Drivers leave the car in Täsch and take the train or a taxi from there.",
-   "source": "https://zermatt.swiss/en/plan-book/arrival"
+   "source": "https://zermatt.swiss/en/plan-book/arrival",
+   "train": "resort"
   },
   "zillertal-arena": {
    "text": "Take the train to Jenbach and change to the Zillertalbahn, which runs every half hour up the valley to Mayrhofen, or take a public bus.",
-   "source": "https://www.zillertalarena.com/info-service/service/lage-anreise/"
+   "source": "https://www.zillertalarena.com/info-service/service/lage-anreise/",
+   "train": "near"
   }
  }
 }

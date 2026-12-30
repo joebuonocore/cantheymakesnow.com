@@ -72,6 +72,12 @@ class GettingThere
         ];
     }
 
+    /** By train: 'resort' (a station in the village, at the lifts or a short walk away), 'near' (then a bus or shuttle), or null (a bus only). */
+    public static function train(?string $slug): ?string
+    {
+        return self::all()['resorts'][$slug ?? '']['train'] ?? null;
+    }
+
     /** "45 min", "1 h 45 min", "2 h". */
     public static function time(int $minutes): string
     {

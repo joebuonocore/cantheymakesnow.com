@@ -128,6 +128,12 @@ class Locations extends ComponentBase
         foreach (Sitemap::PAGES as $section => $paths) {
             foreach ($paths as $path => $name) {
                 $pages[$section][$path] = $name;
+                // And each "which resorts" page's versions for the other parts of the world.
+                foreach (\AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::pages() as $url => $title) {
+                    if (str_starts_with($url, url($path) . '/') && $path !== '/') {
+                        $pages[$section][parse_url($url, PHP_URL_PATH)] = $title;
+                    }
+                }
                 if ($path === '/passes') {
                     foreach (Passes::current()['passes'] ?? [] as $id => $pass) {
                         $pages[$section]['/passes/' . $id] = $pass['name'];
@@ -449,6 +455,12 @@ class Locations extends ComponentBase
     public function boardSummary(string|array|null $state = null, ?string $label = null): ?string
     {
         return SnowBoard::summary($state, null, $label);
+    }
+
+    /** Every resort's season facts today, by slug (ResortLists::facts), for the state page table. */
+    public function seasonFacts(): array
+    {
+        return \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::facts();
     }
 
     /**

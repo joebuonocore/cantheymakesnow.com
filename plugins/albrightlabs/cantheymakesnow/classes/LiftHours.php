@@ -306,6 +306,21 @@ class LiftHours
         return $text ? $text . ($days ? ", {$days}" : '') : ($days ? "{$days}; times not published" : null);
     }
 
+    /** Its usual week as [[days ('mon'...), 'opens' => "09:00", 'closes' => "16:00"]], one entry for each different span, for search engines; empty without times. */
+    public static function usualWeek(?array $entry): array
+    {
+        $usual = array_diff_key($entry ?? [], ['periods' => 1, 'also' => 1, 'except' => 1, 'season' => 1]);
+        $spans = [];
+        foreach (range(0, 6) as $i) {
+            $d = Carbon::parse('2026-11-30')->addDays($i); // a plain week, from Monday
+            $key = NightSkiing::DAYS[$d->dayOfWeek];
+            if (($t = self::on($usual, $d)) && (empty($usual['days']) || in_array($key, $usual['days'], true))) {
+                $spans[sprintf('%02d:%02d', ...$t['open']) . '-' . sprintf('%02d:%02d', $t['close'][0] % 24, $t['close'][1])][] = $key;
+            }
+        }
+        return array_map(fn ($span, $days) => ['days' => $days, 'opens' => explode('-', $span)[0], 'closes' => explode('-', $span)[1]], array_keys($spans), $spans);
+    }
+
     /** "Nov 27 to Apr 11", or null. */
     public static function seasonText(?array $season): ?string
     {

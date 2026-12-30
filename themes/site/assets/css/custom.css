@@ -214,9 +214,12 @@ body.screen-root { display: flex; flex-direction: column; }
 .list-card { display: flex; flex-direction: column; min-width: 0; padding: 1.1rem 1.25rem 1.2rem; background: var(--surface); border-radius: var(--radius); }
 .home__more { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: auto !important; font-size: 0.9rem; }
 .home .home__head h2 { font-size: clamp(1.35rem, 2vw, 1.6rem); }
+.guide-next { margin-top: 3rem; padding-bottom: 1rem; }
+.popular-resorts :is(h2, p) { margin: 0; }
+.guide-next h2 { font-size: clamp(1.35rem, 2vw, 1.6rem); font-weight: 700; text-wrap: balance; }
 .home__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
 .home__head a { font-size: 0.9rem; }
-.home .home__intro { margin: 0.4rem 0 1rem; color: var(--text-muted); }
+:is(.home, .guide-next) .home__intro { margin: 0.4rem 0 1rem; color: var(--text-muted); }
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
 .tiles a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; height: 100%; padding: 0.7rem 0.9rem; background: var(--surface); border-radius: var(--radius-sm); color: inherit; text-decoration: none; }
 .tiles a:focus-visible { outline: 2px solid var(--answer-yes); outline-offset: 2px; }
@@ -322,6 +325,29 @@ html.ios-app .site-header { position: sticky; top: 0; }
 html.ios-app { scroll-padding-top: 60px; }
 /* There the header is pinned, so a menu taller than the screen (a phone on its side) scrolls by itself. */
 html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 60px); overflow-y: auto; }
+
+/* --- "Which resorts" pages (partials/resort-list.htm) and the same words in the state tables --- */
+.resort-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack); }
+.resort-list > :is(.crumbs, .page-title, .page-head__summary, .resort-list__places) { margin: 0; }
+.resort-list > .page-title { margin-top: -0.6rem; }
+.resort-list > .crumbs { justify-self: start; }
+.resort-list__jump { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.resort-list__jump .link-chip { background: var(--surface); }
+.resort-list__group { scroll-margin-top: 5rem; }
+.resort-list__soon { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.35rem 1.5rem; margin: 0; padding: 0; font-size: 0.9rem; }
+.resort-list__soon strong { display: inline-block; min-width: 5.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.resort-list__table { table-layout: fixed; min-width: 34rem; }
+.resort-list__table thead th:first-child { width: 34%; }
+.resort-list__table--ski-by-train thead th:first-child { width: 28%; }
+.resort-list__table td.resort-list__text { white-space: normal; }
+.resort-list__how p { margin: 0 0 0.6rem; }
+.state-tables { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack); }
+.state-table--wide { table-layout: fixed; min-width: 52rem; }
+.state-table--wide thead th:first-child { width: 24%; }
+.state-table--wide thead th:nth-child(4) { width: 23%; }
+.state-table--wide .state-table__nights { white-space: normal; }
+.open-word[data-open="yes"] { font-weight: 700; color: var(--answer-yes); }
+.open-word[data-open="no"] { color: var(--text-muted); }
 
 /* --- Footer --- */
 .site-footer { border-top: 1px solid var(--chart-grid); font-size: 0.85rem; }
@@ -862,6 +888,13 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .resort-about .section-title { margin-top: 1.1rem; }
 .resort-about .section-title:first-child { margin-top: 0; }
 .resort-faq h3 { margin: 0.9rem 0 0.25rem; font-size: 0.95rem; font-weight: 600; }
+/* Two columns, read down the left first, where the section is wide enough for both. */
+.resort-faq { container-type: inline-size; }
+.resort-faq__list > div { break-inside: avoid; }
+.resort-faq__list > div:first-child h3 { margin-top: 0.2rem; }
+@container (min-width: 42rem) {
+    .resort-faq__list { columns: 2; column-gap: 2.25rem; }
+}
 /* Each top-five list's closing link shouldn't add to the gap the grid already leaves. */
 .top-lists > div > p:last-child { margin-bottom: 0; }
 /* Row gap matters when the two lists stack on a phone. */

@@ -1,0 +1,87 @@
+description = "A \"which resorts\" page (/open-now, /night-skiing, /ski-by-train, /most-snowmaking): the question, a dated answer, the other parts of the world, then every resort in groups. Expects list (ResortLists::page)."
+==
+{% set t = list.topic %}
+{% put head %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'CollectionPage', 'name': list.heading, 'description': list.summary, 'url': canonicalUrl },
+        { '@type': 'BreadcrumbList', 'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Can They Make Snow?', 'item': 'https://cantheymakesnow.com/' },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Ski resorts', 'item': 'https://cantheymakesnow.com/resorts' },
+            { '@type': 'ListItem', 'position': 3, 'name': list.heading, 'item': canonicalUrl }
+        ] }
+    ]
+}|jsonScript|raw }}</script>
+{% endput %}
+<main class="screen screen--page">
+    <section class="screen__content page-width">
+        <div class="wide-page resort-list">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ 'resorts'|page({}, false) }}">Ski resorts</a> <span aria-hidden="true">›</span> {{ {'open-now': list.spring ? 'Still open' : 'Open now', 'night-skiing': 'Night skiing', 'ski-by-train': 'By train or bus', 'most-snowmaking': 'Most snowmaking'}[t] }}</nav>
+            <h1 class="page-title">{{ list.heading }}</h1>
+            <p class="page-head__summary">{{ list.summary }}</p>
+            {% if list.places|length > 1 %}
+                <p class="resort-list__places">{% for p in list.places %}{% if p.current %}<strong aria-current="page">{{ p.name }}</strong>{% else %}<a href="{{ p.url }}">{{ p.name }}</a>{% endif %}{{ loop.last ? '' : ' · ' }}{% endfor %}</p>
+            {% endif %}
+
+            {% if list.soon ?? [] %}
+                <section class="list-card" aria-labelledby="listSoonTitle">
+                    <h2 class="section-title" id="listSoonTitle">Opening soon <span>planned days in the next two weeks</span></h2>
+                    <ul class="resort-list__soon">
+                        {% for r in list.soon|slice(0, 24) %}<li><strong>{{ r.opens|date('D, M j', false) }}</strong> <a href="{{ r.url }}">{{ r.name }}</a> <span class="top-list__state">{{ r.state|stateLabel }}</span></li>{% endfor %}
+                    </ul>
+                    {% if list.soon|length > 24 %}<p class="snow-board__meta">And {{ list.soon|length - 24 }} more below, state by state.</p>{% endif %}
+                </section>
+            {% endif %}
+
+            {% if list.groups|length > 3 %}
+                <nav class="resort-list__jump" aria-label="Jump to a state or region">
+                    {% for g in list.groups %}<a class="link-chip" href="#{{ g.id }}">{{ g.name }}</a>{% endfor %}
+                </nav>
+            {% endif %}
+
+            {% for g in list.groups %}
+                {% set show = g.show ?? t %}
+                <section class="list-card resort-list__group" id="{{ g.id }}" aria-labelledby="{{ g.id }}Title">
+                    <h2 class="section-title" id="{{ g.id }}Title">{% if g.url %}<a href="{{ g.url }}">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %} <span>{{ g.rows|length }} {{ g.rows|length == 1 ? 'resort' : 'resorts' }}</span></h2>
+                    {% if show == 'none' %}
+                        <ul class="resort-links">{% for r in g.rows %}<li><a href="{{ r.url }}">{{ r.name }}</a></li>{% endfor %}</ul>
+                    {% else %}
+                    <div class="state-table__scroll">
+                        <table class="state-table resort-list__table resort-list__table--{{ show }}">
+                            <thead><tr>
+                                <th scope="col">Resort</th>
+                                {% if show == 'open-now' %}<th scope="col">Open today</th><th scope="col">Lifts today</th><th scope="col">Season</th>
+                                {% elseif show == 'night-skiing' %}<th scope="col">Nights</th><th scope="col">Regular nights run</th>
+                                {% elseif show == 'ski-by-train' %}<th scope="col">Getting there</th>
+                                {% elseif show == 'guns' %}<th scope="col">Snow guns</th><th scope="col">Coverage</th>
+                                {% else %}<th scope="col">Coverage</th><th scope="col">Snow guns</th>{% endif %}
+                            </tr></thead>
+                            <tbody>
+{# (On one line: hundreds of rows.) #}
+{% for r in g.rows %}<tr><th scope="row"><a href="{{ r.url }}">{{ r.name }}</a>{% if not g.url %} <span class="top-list__state">{{ r.state|stateLabel }}</span>{% endif %}</th>{% if show == 'open-now' %}<td>{% partial 'open-word' r=r %}</td><td>{{ r.hours ?: '–' }}</td><td>{% if r.opens and r.closes %}{{ r.opens|date('M j', false) }} to {{ r.closes|date('M j', false) }}{% elseif r.closes %}To {{ r.closes|date('M j', false) }}{% elseif r.opens %}From {{ r.opens|date('M j', false) }}{% else %}–{% endif %}</td>{% elseif show == 'night-skiing' %}<td class="resort-list__text">{{ r.night }}</td><td>{{ r.nights ?: '–' }}</td>{% elseif show == 'ski-by-train' %}<td class="resort-list__text">{{ r.way }}</td>{% elseif show == 'guns' %}<td><strong>{{ r.guns|number_format }}</strong></td><td>{{ r.cover ?: '–' }}</td>{% else %}<td><strong>{{ r.pct }}%</strong>{% if r.whole %} <span class="top-list__state">whole region</span>{% endif %}</td><td>{{ r.guns ? r.guns|number_format : '–' }}</td>{% endif %}</tr>
+{% endfor %}                            </tbody>
+                        </table>
+                    </div>
+                    {% endif %}
+                </section>
+            {% endfor %}
+
+            <section class="resort-list__how" aria-labelledby="listHowTitle">
+                <h2 class="section-title" id="listHowTitle">How we know</h2>
+                {% if t == 'open-now' %}
+                    <p>"14 of 22 lifts" and "Yes" come from the resort's own lift report, read through the day. "Should be" means today is inside the season it published, or its own site showed it open. "–" means we found neither, so check with the resort. "Not today" is a hill that's open for the season and shut on this day of the week.</p>
+                {% elseif t == 'night-skiing' %}
+                    <p>Nights and closing times come from each resort's own site, and its page here links to where. We count lit, lift-served skiing that runs to 7 PM or later. A resort that doesn't say isn't listed, which doesn't mean it has none.</p>
+                {% elseif t == 'ski-by-train' %}
+                    <p>From the resorts' and the transit agencies' own pages; each resort's page here links to its source. "Train to the resort" means a station in the village, at the lifts or a short walk away. Times and routes change, so check them before you travel.</p>
+                {% else %}
+                    <p>These are the resorts' own published figures and local reports, with the source on each resort's page. Some count trails and some count acres, so compare them loosely. Whether a resort can use its snow guns depends on the weather: see <a href="{{ 'snowmaking-forecast'|page({}, false) }}">where they can make snow now</a>.</p>
+                {% endif %}
+                <p>More ways to choose: {% for topic, name in {'open-now': 'ski resorts open now', 'night-skiing': 'night skiing', 'ski-by-train': 'skiing by train or bus', 'most-snowmaking': 'the most snowmaking'}|filter((n, k) => k != t) %}<a href="{{ ('/' ~ topic)|app }}">{{ name }}</a>{{ loop.last ? '' : ' · ' }}{% endfor %} · <a href="{{ 'trip-planner'|page({}, false) }}">trip planner</a></p>
+            </section>
+        </div>
+    </section>
+
+    {% partial 'footer' %}
+</main>

@@ -1,0 +1,25 @@
+description = "Popular ski resorts, each with its live YES or NO: on the home page, the guides and Page not found. Needs the Locations component. Pass id (the heading's) and swap (true where the country switch can fetch this page's other versions; without it, one list for everyone, as on Page not found)."
+==
+{% set scopes = swap ? Locations.scopes() : Locations.scopes()|slice(0, 1) %}
+<section class="popular-resorts" aria-labelledby="{{ id }}">
+    <div class="home__head">
+        <h2 id="{{ id }}">Snowmaking forecasts for popular ski resorts</h2>
+        <a href="{{ 'resorts'|page({}, false) }}">See all ski resorts by state →</a>
+    </div>
+    <p class="home__intro">YES or NO is whether they can make snow right now. Pick a resort for its live answer at the base and the summit, the next snowmaking window, new snow and the 7-day outlook.</p>
+    <div{% if swap %} data-swap="popular" data-swap-hold{% endif %}>
+    {% for scope in scopes %}
+    <ul class="tiles"{% if swap %} data-scope="{{ scope.key }}"{% endif %}>
+        {% for row in Locations.popularResorts(12, scope.codes) %}
+            {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
+            <li>
+                <a href="{{ row.url }}">
+                    <span class="tiles__name">{{ row.name }} <span>{{ row.state|stateLabel }}</span></span>
+                    {% if row.fresh %}<span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span>{% endif %}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+    {% endfor %}
+    </div>
+</section>
