@@ -588,7 +588,7 @@ class SiteTest extends PluginTestCase
     public function testTheWeekendEmailHasItsOwnSignUp()
     {
         Resort::query()->update(['is_enabled' => false]);
-        foreach (['weekend-sample', 'weekend-teasers'] as $key) {
+        foreach (['weekend-sample', 'weekend-previews'] as $key) {
             \Cache::forget($key);
         }
         try {
@@ -599,8 +599,15 @@ class SiteTest extends PluginTestCase
                 $this->assertSame(1, substr_count($page, '<section class="weekend-signup'), $url);
                 $this->assertStringContainsString('data-placement="' . $placement . '"', $page);
                 // With a real pick for each part of the world that has one, and the way to the sample.
-                $this->assertMatchesRegularExpression('#data-pick="us">This weekend near Boston: <a href="[^"]*/resorts/near-hill">Near-hill, VT</a>\. Saturday looks good\.#', $page);
-                $this->assertMatchesRegularExpression('#data-pick="eu">This weekend near Munich: <a href="[^"]*/resorts/bayern-berg">Bayern-berg, Tyrol</a>\. Saturday looks like a powder day\.#', $page);
+                if (in_array($placement, ['home', 'season'], true)) {
+                    // Across the page: the email's first picks, both days rated.
+                    $this->assertMatchesRegularExpression('#data-pick="us">\s*<table>\s*<caption>This weekend near Boston</caption>\s*<thead><tr><th scope="col"><span>This weekend near Boston</span></th>.*?/resorts/near-hill">Near-hill</a> <span>VT</span></th>(<td><span class="verdict-pill verdict-pill--sm" data-rating="good">.*?Good</span></td>){2}</tr>\s*</tbody>#s', $page);
+                    $this->assertMatchesRegularExpression('#data-pick="eu">\s*<table>\s*<caption>This weekend near Munich</caption>\s*<thead><tr><th scope="col"><span>This weekend near Munich</span></th>.*?/resorts/bayern-berg">Bayern-berg</a> <span>Tyrol</span>#s', $page);
+                } else {
+                    $this->assertMatchesRegularExpression('#data-pick="us">This weekend near Boston: <a href="[^"]*/resorts/near-hill">Near-hill, VT</a>\. Saturday looks good\.#', $page);
+                    $this->assertMatchesRegularExpression('#data-pick="eu">This weekend near Munich: <a href="[^"]*/resorts/bayern-berg">Bayern-berg, Tyrol</a>\. Saturday looks like a powder day\.#', $page);
+                }
+                $this->assertStringContainsString('data-has="us eu"', $page);
                 $this->assertStringNotContainsString('data-pick="jp"', $page);
                 $this->assertStringContainsString('/alerts#weekend-sample', $page);
                 // An email must never end up in an address, whatever fails in the browser.
@@ -617,19 +624,20 @@ class SiteTest extends PluginTestCase
             Resort::query()->update(['is_enabled' => false]);
             $this->weekAhead([['sunday-hill', 'VT', 43.1, -71.6, 'America/New_York', null, 'fair']]);
             \Cache::forget('weekend-sample');
-            \Cache::forget('weekend-teasers');
-            $this->get('/season')->assertSee('Next weekend near Boston')->assertSee('Saturday looks fair.');
+            \Cache::forget('weekend-previews');
+            $this->get('/season')->assertSee('Next weekend near Boston')->assertSee('Fair</span></td><td><span aria-hidden="true">–</span><span class="visually-hidden">no forecast yet</span></td>', false);
+            $this->get('/snow-forecast')->assertSee('Next weekend near Boston')->assertSee('Saturday looks fair.');
             $this->get('/alerts')->assertSee('weekend of Jan 23 and 24')->assertDontSee('n/a');
             // Nothing to pick from: no line, no sample and no link to one.
             Resort::query()->update(['last_checked_at' => null]);
             \Cache::forget('weekend-sample');
-            \Cache::forget('weekend-teasers');
-            $this->get('/season')->assertStatus(200)->assertSee('every Thursday')->assertDontSee('data-pick="us"', false)->assertDontSee('#weekend-sample');
+            \Cache::forget('weekend-previews');
+            $this->get('/season')->assertStatus(200)->assertSee('every Thursday')->assertDontSee('data-pick="us"', false)->assertDontSee('#weekend-sample')->assertSee('data-has=""', false)->assertSee('In every email');
             $this->get('/alerts')->assertStatus(200)->assertDontSee('id="weekend-sample"', false);
         } finally {
             \Carbon\Carbon::setTestNow();
             \Cache::forget('weekend-sample');
-            \Cache::forget('weekend-teasers');
+            \Cache::forget('weekend-previews');
         }
     }
 
@@ -739,7 +747,8 @@ class SiteTest extends PluginTestCase
         $this->assertStringNotContainsString('Far-hill', $mail());
 
         // A visitor's own starting point: the nearest good weekend, or nothing at all; never kept in an address.
-        $this->postJson('/weekend/pick.json', ['lat' => 43.21, 'lon' => -71.49])->assertStatus(200)->assertJsonPath('pick.name', 'Near-hill, VT');
+        $this->postJson('/weekend/pick.json', ['lat' => 43.21, 'lon' => -71.49])->assertStatus(200)->assertJsonPath('pick.name', 'Near-hill, VT')
+            ->assertJsonPath('pick.rows', [['name' => 'Near-hill', 'state' => 'VT', 'sat' => 'good', 'sun' => 'good', 'url' => url('/resorts/near-hill')]]);
         $this->postJson('/weekend/pick.json', ['lat' => 25.76, 'lon' => -80.19])->assertStatus(200)->assertJsonPath('pick', null);
         $this->postJson('/weekend/pick.json', ['lat' => 'x', 'lon' => 200])->assertStatus(404);
         $this->get('/weekend/pick.json?lat=43.2&lon=-71.5')->assertStatus(404);
@@ -912,7 +921,8 @@ class SiteTest extends PluginTestCase
                 ->assertSee('href="' . url('/resorts/australia') . '">Australia</a>', false)
                 ->getContent();
             $this->assertSame(['closed'], array_values(array_unique(array_column(Resort::find($au->id)->last_verdict['days'], 'rating'))));
-            $this->assertStringNotContainsString('season dates', $page, 'No source link for the usual season');
+            $this->assertStringContainsString('<strong>Closed for the season</strong> <span>Usually opens in June or July</span>', $page);
+            $this->assertStringNotContainsString('where this comes from', $page, 'No source link for the usual season');
             $this->get('/resorts/test-basin')->assertStatus(200)->assertSee('Test Basin Snow Forecast &amp; Snow Report, Otago', false);
             // The trip planner says they're closed for the season, not that there are none.
             $this->get('/trip-planner?lat=-36.40&lon=148.60&radius=150')->assertStatus(200)
@@ -2200,6 +2210,8 @@ class SiteTest extends PluginTestCase
             // The band says so on top, with the source, and its days are Closed.
             $page = $this->get('/resorts/test-peak')->assertStatus(200)
                 ->assertSee('class="verdict__season"', false)
+                ->assertSee('<strong>Not open yet: opens ' . \Carbon\Carbon::parse($tomorrow)->format('l, M j') . '</strong> <span>The resort’s planned opening day, in 30 days</span>', false)
+                ->assertSee('Season dates')
                 ->assertSee('Not open yet: opens ' . \Carbon\Carbon::parse($tomorrow)->format('M j') . ' (planned)')
                 ->assertSee('https://example.com/season', false)
                 ->assertSee('class="verdict-pill" data-rating="closed"', false)

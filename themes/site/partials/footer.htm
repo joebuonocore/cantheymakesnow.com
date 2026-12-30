@@ -85,6 +85,13 @@ description = "Site footer on every page: about, forecast pages, tools and info,
         {% endfor %}
     </div>
     <div class="site-footer__bottom">
-        <p class="page-width">&copy; {{ "now"|date("Y") }} Albright Labs LLC &middot; Forecasts from NOAA's National Weather Service and <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> (CC BY 4.0), or <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> (CC BY 4.0) when it's down &middot; Runs, lifts and drive times from data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        <div class="page-width">
+        <p class="site-footer__copyright">&copy; {{ "now"|date("Y") }} Albright Labs LLC</p>
+        {# Other people's data, and the credit their licences ask for: apart from our own notice. #}
+        <ul class="site-footer__credits">
+            <li>Forecasts from NOAA's National Weather Service and <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> (CC BY 4.0), or <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> (CC BY 4.0) when it's down</li>
+            <li>Runs, lifts and drive times from data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+        </div>
     </div>
 </footer>

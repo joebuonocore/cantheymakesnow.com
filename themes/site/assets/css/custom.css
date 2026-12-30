@@ -203,13 +203,17 @@ body.screen-root { display: flex; flex-direction: column; }
 .app-page--home .lookup .search :is(.form-control, .btn) { min-height: 3.25rem; padding-inline: 1.1rem; font-size: 1.05rem; }
 .app-page--home .hero-howto { text-align: center; }
 .app-page--home .hero-howto[open] .how-it-works-body { left: 50%; transform: translateX(-50%); }
-.home { display: grid; gap: clamp(2rem, 4vw, 3.25rem); margin-top: clamp(0.5rem, 2vh, 1.5rem); }
+/* Three groups (search, live cards, guide), told apart by the gap: --section between them, --stack or less than half of it inside. */
+.app-page--home { --section: clamp(3.5rem, 7vw, 6rem); }
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section); margin-top: calc(var(--section) - 2.5rem); padding-bottom: calc(var(--section) - 2rem); }
+.home__guide { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 3.5vw, 2.75rem); }
 .home p { margin: 0; }
 .home h2 { margin: 0; font-size: 1.25rem; font-weight: 700; text-wrap: balance; }
 .home .section-title { margin-bottom: 0.4rem; font-size: 1.05rem; font-weight: 600; }
 .home__now { display: grid; gap: 1.25rem; }
 .list-card { display: flex; flex-direction: column; min-width: 0; padding: 1.1rem 1.25rem 1.2rem; background: var(--surface); border-radius: var(--radius); }
 .home__more { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: auto !important; font-size: 0.9rem; }
+.home .home__head h2 { font-size: clamp(1.35rem, 2vw, 1.6rem); }
 .home__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
 .home__head a { font-size: 0.9rem; }
 .home .home__intro { margin: 0.4rem 0 1rem; color: var(--text-muted); }
@@ -340,7 +344,14 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .site-footer__about a { text-decoration: underline; }
 /* The rule above the copyright runs full width, like the footer's top border. */
 .site-footer__bottom { border-top: 1px solid var(--chart-grid); }
-.site-footer__bottom p { margin-block: 0; padding-block: 0.9rem 1.25rem; font-size: 0.8rem; color: var(--text-muted); }
+/* Our own notice, then other people's data and its credits, apart: side by side on the footer's own columns where there's room. */
+.site-footer__bottom > .page-width { display: grid; gap: 0.9rem 2rem; padding-block: 1.1rem 1.4rem; font-size: 0.8rem; }
+.site-footer__copyright { margin: 0; font-weight: 600; }
+.site-footer .site-footer__credits { gap: 0.3rem; color: var(--text-muted); }
+@media (min-width: 992px) {
+    .site-footer__bottom > .page-width { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .site-footer .site-footer__credits { grid-column: 2 / -1; }
+}
 
 .hero-howto {
     position: relative;
@@ -746,33 +757,72 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .alerts-form__title { font-weight: 600; margin: 0 0 0.4rem; text-wrap: balance; }
 .alerts-area-form, .pass-news-form { margin: 0; max-width: none; }
 .alerts-area-form .input-group { margin-top: 0.2rem; }
-/* The weekend email's own sign-up: one card, words then fields; side by side where there's room for both. */
-.weekend-signup { display: grid; gap: 0.75rem 2rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--surface); }
+/* The weekend email's own sign-up: the one card on the brand's tint, so it stands apart from the forecast cards. Words,
+   then fields; the wide one adds what this week's email would say (or, with nothing worth going for, what's in it). */
+.weekend-signup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 2.5rem; padding: 1.25rem; border-radius: var(--radius); background: var(--notice); }
+:is(.weekend-signup, .verdict__season) { --tile: var(--notice-tile); }
+:root[data-bs-theme="dark"] .weekend-signup :is(.weekend-signup__about, .weekend-signup__form) a { color: var(--brand-strong); } /* (--brand is too faint on the dark notice: 3.9:1) */
 .weekend-signup__about p { margin: 0; }
-.weekend-signup .section-title { margin: 0 0 0.35rem; }
+.weekend-signup h2 { margin: 0 0 0.4rem; font-size: 1.2rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
 .weekend-signup .weekend-signup__form { display: grid; gap: 0.5rem; padding: 0; border: 0; }
 .weekend-signup form.weekend-signup__form.alerts-form { background: none; } /* (whatever it sits in gives forms) */
 .weekend-signup__form .input-group { margin: 0; }
 .weekend-signup__form > p { margin: 0; }
 .season-page .weekend-signup { margin-block: var(--stack); }
 .weekend-signup__about .weekend-pick { margin-top: 0.4rem; }
-/* One pick at a time: Boston's for North America, Munich's for Europe, Tokyo's for Japan, none in Australia and New Zealand; a saved starting point's instead of any. */
-.weekend-pick:is([data-pick="eu"], [data-pick="jp"], :empty),
-:root[data-country]:not([data-country="us"], [data-country="ca"]) .weekend-pick[data-pick="us"],
-.weekend-signup.has-near .weekend-pick:not([data-pick="near"]) { display: none; }
+.weekend-preview { display: grid; gap: 0.6rem; align-content: center; padding: 0.95rem 1.1rem; border-radius: var(--radius-sm); background: var(--tile); }
+.weekend-preview table { width: 100%; font-size: 0.95rem; }
+.weekend-preview :is(th, td) { padding: 0.4rem 0 0.4rem 0.75rem; font-weight: 400; vertical-align: middle; white-space: nowrap; }
+.weekend-preview :is(th, td):first-child { width: 100%; padding-left: 0; white-space: normal; }
+.weekend-preview thead th { padding-top: 0; vertical-align: bottom; font-size: 0.78rem; color: var(--text-muted); }
+.weekend-preview caption { display: none; }
+.weekend-preview :is(caption, thead th:first-child, h3) { margin: 0; font-size: 1rem; font-weight: 700; color: var(--bs-body-color); text-wrap: balance; }
+.weekend-preview h3 { margin-bottom: 0.6rem; }
+.weekend-preview tbody tr { border-top: 1px solid var(--chart-grid); }
+.weekend-preview tbody th a { font-weight: 600; }
+.weekend-preview tbody th span { font-size: 0.82rem; color: var(--text-muted); }
+.weekend-preview .verdict-pill { width: 100%; }
+.weekend-preview ul { list-style: none; display: grid; gap: 0.45rem; margin: 0; padding: 0; }
+.weekend-preview li { display: flex; gap: 0.5rem; }
+.weekend-preview li .icon { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.2em; color: var(--brand); }
+.weekend-preview .weekend-preview__more { margin: 0; font-size: 0.9rem; }
+/* One pick at a time: Boston's for North America, Munich's for Europe, Tokyo's for Japan; a saved starting point's instead
+   of any; and the wide card's list of what's in the email where none of those has one. (data-has: the towns with a pick.) */
+.weekend-pick { display: none; }
+.weekend-pick[data-pick="none"],
+:root:is(:not([data-country]), [data-country="us"], [data-country="ca"]) .weekend-signup:not(.has-near) .weekend-pick[data-pick="us"],
 :root:is([data-country="eu"], [data-country="at"], [data-country="ch"], [data-country="fr"], [data-country="it"]) .weekend-signup:not(.has-near) .weekend-pick[data-pick="eu"],
-:root[data-country="jp"] .weekend-signup:not(.has-near) .weekend-pick[data-pick="jp"] { display: block; }
+:root[data-country="jp"] .weekend-signup:not(.has-near) .weekend-pick[data-pick="jp"],
+.weekend-signup.has-near .weekend-pick[data-pick="near"]:not(:empty) { display: block; }
+:root:is(:not([data-country]), [data-country="us"], [data-country="ca"]) .weekend-signup[data-has~="us"]:not(.has-near) .weekend-pick[data-pick="none"],
+:root:is([data-country="eu"], [data-country="at"], [data-country="ch"], [data-country="fr"], [data-country="it"]) .weekend-signup[data-has~="eu"]:not(.has-near) .weekend-pick[data-pick="none"],
+:root[data-country="jp"] .weekend-signup[data-has~="jp"]:not(.has-near) .weekend-pick[data-pick="none"],
+.weekend-signup.has-near .weekend-pick[data-pick="near"]:not(:empty) ~ .weekend-pick[data-pick="none"] { display: none; }
 .weekend-signup.is-finding .weekend-pick { visibility: hidden; }
 /* In the trip planner's list, after the fifth resort. (The list's links cover their rows; the card's don't.) */
 .trip-results__signup { padding: 0.9rem 0; border-bottom: 1px solid var(--chart-grid); }
-.trip-results__signup .weekend-signup { background: none; border: 1px solid var(--chart-grid); }
 .trip-results__signup a::after { content: none; }
-@media (min-width: 768px) {
-    .weekend-signup--wide .weekend-signup__form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
-    .weekend-signup--wide .weekend-signup__form > p { grid-column: 1 / -1; }
+@media (max-width: 575.98px) {
+    .weekend-preview caption { display: table-caption; caption-side: top; padding: 0 0 0.2rem; text-align: left; }
+    .weekend-preview thead th:first-child span { display: none; }
+    .site-footer .site-footer__credits { gap: 0.6rem; }
 }
-@media (min-width: 1340px) {
-    .weekend-signup--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
+@media (max-width: 399.98px) {
+    .weekend-signup { padding: 1rem; }
+    .weekend-preview { padding: 0.8rem; }
+    .weekend-preview table { font-size: 0.88rem; }
+    .weekend-preview :is(th, td) { padding-left: 0.4rem; }
+    .weekend-preview tbody th { overflow-wrap: anywhere; }
+}
+@media (min-width: 576px) {
+    .weekend-signup--wide .weekend-signup__form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .weekend-signup--wide .weekend-signup__form > :is(p, .btn) { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+    .weekend-signup--wide { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-rows: auto 1fr; padding: 1.75rem; }
+    .weekend-signup--wide h2 { font-size: clamp(1.4rem, 2vw, 1.65rem); }
+    .weekend-signup--wide .weekend-preview { grid-column: 2; grid-row: 1 / -1; }
+    .weekend-signup--wide .weekend-signup__form { align-content: end; }
 }
 .alerts-more > summary { padding: 0.5rem 0; cursor: pointer; }
 .alerts-more > .alerts-form { margin-top: 0.4rem; }
@@ -1268,6 +1318,9 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 :root {
     --brand: #1f63b8;
     --brand-strong: #174f95;
+    --brand-ink: #fff; /* on --brand */
+    --notice: color-mix(in srgb, var(--brand) 13%, #fff); /* a card or band that has to be noticed */
+    --notice-tile: #fff;
     --surface: #f3f5f8;
     --tile: #fff;
     --radius: 12px;
@@ -1280,6 +1333,9 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 :root[data-bs-theme="dark"] {
     --brand: #5b9be6;
     --brand-strong: #7db0ec;
+    --brand-ink: #10233a;
+    --notice: color-mix(in srgb, var(--brand) 20%, #212529);
+    --notice-tile: color-mix(in srgb, var(--brand) 7%, #1d2125); /* tiles and fields on --notice: the grey --tile looks muddy on it */
     --surface: #262a2f;
     --tile: #31363c;
 }
@@ -2536,10 +2592,21 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .verdict__note { margin: 0.8rem 0 0; font-size: 0.78rem; color: var(--text-muted); text-wrap: pretty; }
 /* The best day in a line, above the facts. */
 .verdict__summary { margin: -0.2rem 0 0.75rem; font-size: 1rem; font-weight: 600; }
-/* Not open for the season: a plain line on top, the source after it. */
-.verdict__season { margin: -0.2rem 0 0.75rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); background: var(--tile); font-weight: 600; }
-.verdict__season span, .verdict__season a { font-weight: 400; font-size: 0.85rem; }
-.verdict__season span { color: var(--text-muted); }
+/* Not open for the season: the card's first answer, on the brand's tint so it can't pass for a day tile. A calendar
+   page with the opening day (hatched like every Closed mark without one), two lines, then the source. */
+.verdict__season { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.6rem 0.95rem; margin: 0.7rem 0 1.15rem; padding: 0.8rem 0.95rem; border-radius: var(--radius-sm); background: var(--notice); }
+.verdict__season p { margin: 0; line-height: 1.35; }
+.verdict__season p strong { display: block; font-size: 1.15rem; font-weight: 700; text-wrap: balance; }
+.verdict__season p span { font-size: 0.88rem; color: var(--text-muted); }
+.verdict__season .link-chip { white-space: nowrap; }
+.date-leaf { display: grid; grid-template-rows: auto 1fr; width: 3rem; height: 3.1rem; border-radius: 6px; overflow: hidden; background: var(--tile); text-align: center; line-height: 1; }
+.date-leaf > span { padding: 0.2rem 0 0.18rem; background: var(--brand); color: var(--brand-ink); font-size: 0.68rem; font-weight: 700; }
+.date-leaf > b { align-self: center; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.date-leaf--closed { background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--bs-body-color) 16%, transparent) 5px 10px), var(--tile); }
+@media (max-width: 575.98px) {
+    .verdict__season { grid-template-columns: auto minmax(0, 1fr); }
+    .verdict__season .link-chip { grid-column: 2; justify-self: start; }
+}
 .verdict-day__crowds { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
 /* Hour by hour, 9 AM to 4 PM: an hour label, a cell coloured by what the hour looks like, the temperature. */
 .hour-strip { display: grid; grid-template-columns: repeat(var(--hours, 7), minmax(0, 1fr)); gap: 2px; list-style: none; margin: 0.1rem 0 0; padding: 0; text-align: center; font-variant-numeric: tabular-nums; }

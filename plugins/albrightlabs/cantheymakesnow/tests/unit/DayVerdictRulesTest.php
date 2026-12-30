@@ -512,6 +512,32 @@ class DayVerdictRulesTest extends TestCase
         }
     }
 
+    /** The same answer as the resort page's band: a title, a second line and the day for its calendar page. */
+    public function testTheSeasonBand()
+    {
+        $band = fn (array $planned, string $today, array $more = []) => SeasonStatus::band(SeasonStatus::on(['planned' => $planned + ['source' => 'https://example.com']] + $more, Carbon::parse($today)), $today);
+        $this->assertSame(['title' => 'Not open yet: opens Saturday, Jan 9', 'detail' => 'The resort’s planned opening day, in 12 days', 'date' => ['month' => 'Jan', 'day' => '9']], $band(['opens' => '2027-01-09'], '2026-12-28'));
+        $this->assertSame('The resort’s planned opening day, tomorrow', $band(['opens' => '2027-01-09'], '2027-01-08')['detail']);
+        $this->assertSame('The resort’s planned opening day', $band(['opens' => '2027-06-12'], '2026-12-28')['detail'], 'Months away: no count');
+        $this->assertSame(['title' => 'Not open yet', 'detail' => 'No opening day given as of Dec 27', 'date' => null], $band(['waiting' => '2026-12-27'], '2026-12-28'));
+        $this->assertSame(['title' => "We can't confirm it's open", 'detail' => 'No opening day given as of Dec 7. Check with the resort first.', 'date' => null], $band(['waiting' => '2026-12-07'], '2026-12-28'));
+        $this->assertSame(['title' => 'Closed for the season', 'detail' => null, 'date' => null], $band(['opens' => '2026-12-01', 'closes' => '2027-03-28'], '2027-04-02'));
+    }
+
+    /** The sign-up card's preview: the first picks worth going for, and only days that are left. */
+    public function testTheWeekendPreview()
+    {
+        $pick = fn (string $name, ?string $sat, ?string $sun) => ['name' => $name, 'state' => 'VT', 'slug' => strtolower($name), 'sat' => $sat ? ['rating' => $sat] : null, 'sun' => $sun ? ['rating' => $sun] : null];
+        $picks = [$pick('A', 'good', 'poor'), $pick('B', 'poor', 'poor'), $pick('C', 'poor', 'fair'), $pick('D', 'fair', null), $pick('E', 'good', 'good')];
+        $line = fn (string $at) => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::headline($picks, Carbon::parse($at, 'America/New_York'), 'America/New_York');
+        $rows = fn (string $at) => array_map(fn ($r) => [$r['name'], $r['sat'], $r['sun']], $line($at)['rows'] ?? []);
+        $this->assertSame([['A', 'good', 'poor'], ['C', 'poor', 'fair'], ['D', 'fair', null]], $rows('2027-01-13 12:00'));
+        // Saturday afternoon: Sunday is what's left, and the first pick isn't worth it.
+        $this->assertNull($line('2027-01-16 13:00'));
+        $picks = array_reverse($picks);
+        $this->assertSame([['E', null, 'good'], ['C', null, 'fair']], array_map(fn ($r) => [$r['name'], $r['sat'], $r['sun']], \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::headline($picks, Carbon::parse('2027-01-16 13:00', 'America/New_York'), 'America/New_York')['rows']));
+    }
+
     public function testSeasonStatusFromTheFeedAndPlannedDates()
     {
         $day = Carbon::parse('2026-12-28');

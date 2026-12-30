@@ -12,6 +12,8 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 class WeekendPicks
 {
     const TOP = 5;
+    /** How many the sign-up card's preview shows. */
+    const ROWS = 3;
 
     /** When it goes out, where the subscriber is: Thursday from this hour, in the next few if a run was missed. */
     const HOUR = 16;
@@ -56,23 +58,34 @@ class WeekendPicks
         return array_slice($ranked, 0, self::TOP);
     }
 
+    /** Saturday's and Sunday's ratings for one pick, only the days worth going (Fair or better) and not over: on Saturday afternoon, Sunday is what's left. */
+    private static function goodDays(array $pick, Carbon $local): array
+    {
+        $days = ['Saturday' => $local->isSaturday() && $local->hour >= 12 ? null : $pick['sat'], 'Sunday' => $pick['sun']];
+        return array_filter(array_map(fn ($d) => in_array($d['rating'] ?? null, ['powder', 'good', 'fair'], true) ? $d['rating'] : null, $days));
+    }
+
     /**
      * The first pick in a line, for the sign-up card: 'when' ("This weekend"), name, slug and 'says' ("Saturday
-     * looks good."). Null when its better day isn't at least Fair: no advert for a bad weekend.
+     * looks good."), and 'rows': the first ROWS picks, each with name, state, slug and its rating for 'sat' and
+     * 'sun' (null: that day is over or has no forecast yet). Null when the first pick's better day isn't at least
+     * Fair: no advert for a bad weekend.
      */
     public static function headline(array $picks, Carbon $now, string $timeZone): ?array
     {
         $local = $now->copy()->setTimezone($timeZone);
         $top = $picks[0] ?? null;
-        // (On Saturday afternoon, Sunday is what's left; on Sunday, the picks are for the next one.)
-        $days = array_filter($top ? ['Saturday' => $local->isSaturday() && $local->hour >= 12 ? null : $top['sat'], 'Sunday' => $top['sun']] : [], fn ($d) => $d && in_array($d['rating'] ?? null, ['powder', 'good', 'fair'], true));
+        $days = $top ? self::goodDays($top, $local) : [];
         if (!$days) {
             return null;
         }
-        uasort($days, fn ($a, $b) => DayVerdict::SCORES[$b['rating']] <=> DayVerdict::SCORES[$a['rating']]);
+        uasort($days, fn ($a, $b) => DayVerdict::SCORES[$b] <=> DayVerdict::SCORES[$a]);
         $day = array_key_first($days);
+        $over = $local->isSaturday() && $local->hour >= 12; // (on Sunday, the picks are for the next weekend)
+        $rows = array_map(fn ($p) => ['name' => $p['name'], 'state' => Resort::stateLabel($p['state']), 'slug' => $p['slug'], 'sat' => $over ? null : ($p['sat']['rating'] ?? null), 'sun' => $p['sun']['rating'] ?? null],
+            array_slice(array_values(array_filter($picks, fn ($p) => self::goodDays($p, $local))), 0, self::ROWS));
         return ['when' => $local->isSunday() ? 'Next weekend' : 'This weekend', 'name' => $top['name'] . ', ' . Resort::stateLabel($top['state']), 'slug' => $top['slug'],
-            'says' => ['powder' => "{$day} looks like a powder day.", 'good' => "{$day} looks good.", 'fair' => "{$day} looks fair."][$days[$day]['rating']]];
+            'says' => ['powder' => "{$day} looks like a powder day.", 'good' => "{$day} looks good.", 'fair' => "{$day} looks fair."][$days[$day]], 'rows' => $rows];
     }
 
     /** A link for an email, tagged so GA4 counts the visit as from that email. */

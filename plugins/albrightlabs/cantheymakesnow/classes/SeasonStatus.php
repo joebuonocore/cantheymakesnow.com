@@ -236,4 +236,24 @@ class SeasonStatus
         }
         return null;
     }
+
+    /**
+     * on()'s answer in two lines for the resort page: ['title', 'detail' => a second line or null, 'date' =>
+     * ['month' => 'Dec', 'day' => '31'] when it has an opening day ahead]. $today: Y-m-d there.
+     */
+    public static function band(array $season, string $today): array
+    {
+        $opens = $season['opens'] ?? null;
+        if ($season['state'] === 'not-yet' && $opens && $opens > $today) {
+            $date = Carbon::parse($opens);
+            $days = (int) round(Carbon::parse($today)->diffInDays($date));
+            return [
+                'title' => 'Not open yet: opens ' . $date->format('l, M j'),
+                'detail' => 'The resort’s planned opening day' . ($days === 1 ? ', tomorrow' : ($days <= 60 ? ", in {$days} days" : '')),
+                'date' => ['month' => $date->format('M'), 'day' => $date->format('j')],
+            ];
+        }
+        [$title, $detail] = array_pad(explode(': ', (string) $season['text'], 2), 2, null);
+        return ['title' => $title, 'detail' => $detail ? ucfirst($detail) : null, 'date' => null];
+    }
 }

@@ -2,6 +2,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
 ==
 {# The country switch: each list in a version per choice (data-scope), so every view gets a full top 5. #}
 {% set scopes = Locations.scopes() %}
+{# Three groups, a wide gap apart: the search above, the live cards, then the guide. #}
 <div class="home">
     {# The country bar and the lists share one grid cell, so the bar sits close above them, not a section gap away. #}
     <div class="home__top">
@@ -71,10 +72,10 @@ description = "Home page sections: the resorts with the most new snow and snowma
             {% partial 'map' mapMode='tiers' countryFilter=true %}
         </section>
     </div>
+    {% partial 'weekend-signup' placement='home' wide=true %}
     </div>
 
-    {% partial 'weekend-signup' placement='home' wide=true %}
-
+    <div class="home__guide">
     <section aria-labelledby="homeResortsTitle">
         <div class="home__head">
             <h2 id="homeResortsTitle">Snowmaking forecasts for popular ski resorts</h2>
@@ -126,6 +127,7 @@ description = "Home page sections: the resorts with the most new snow and snowma
         temperature is calculated for every hour of the next two days, and the 7-day outlook and snowfall totals come from the
         same forecast. You can also <a href="{{ 'alerts'|page }}">get an email</a> when a resort can make snow or a powder day is coming.
     </p>
+    </div>
     </div>
     </div>
 </div>

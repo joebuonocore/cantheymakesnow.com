@@ -98,7 +98,7 @@ class Alerts extends ComponentBase
     /** The sign-up card's line for each of TOWNS ('us' => WeekendPicks::headline() and 'town'), without those that have none. Worked out once an hour. */
     public function weekendTeasers(): array
     {
-        return array_filter(Cache::remember('weekend-teasers', 3600, fn () => array_map(function ($town) {
+        return array_filter(Cache::remember('weekend-previews', 3600, fn () => array_map(function ($town) {
             [$picks, , $timeZone] = self::weekendNear($town['lat'], $town['lon']);
             $line = WeekendPicks::headline($picks, \Carbon\Carbon::now('UTC'), $timeZone);
             return $line ? $line + ['town' => preg_replace('/,.*/', '', $town['label'])] : null;

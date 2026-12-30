@@ -2612,6 +2612,54 @@
             card.querySelector('[data-pick="near"]').textContent = '';
             card.classList.remove('is-finding', 'has-near');
         }
+        function resortLink(resort) {
+            var link = document.createElement('a');
+            link.href = resort.url;
+            link.textContent = resort.name;
+            return link;
+        }
+        // The wide card's preview, as partials/weekend-signup.htm draws it.
+        function table(where, rows) {
+            var box = document.createElement('table');
+            box.createCaption().textContent = where;
+            var head = box.createTHead().insertRow();
+            [where, 'Sat', 'Sun'].forEach(function (label) {
+                var th = document.createElement('th');
+                th.scope = 'col';
+                th.appendChild(document.createElement('span')).textContent = label;
+                head.appendChild(th);
+            });
+            var body = box.createTBody();
+            rows.forEach(function (row) {
+                var tr = body.insertRow();
+                var th = document.createElement('th');
+                th.scope = 'row';
+                th.appendChild(resortLink(row));
+                var state = document.createElement('span');
+                state.textContent = row.state;
+                th.appendChild(document.createTextNode(' '));
+                th.appendChild(state);
+                tr.appendChild(th);
+                [row.sat, row.sun].forEach(function (rating) {
+                    var cell = tr.insertCell();
+                    if (!rating) {
+                        cell.innerHTML = '<span aria-hidden="true">–</span><span class="visually-hidden">no forecast yet</span>';
+                        return;
+                    }
+                    var pill = document.createElement('span');
+                    pill.className = 'verdict-pill verdict-pill--sm';
+                    pill.setAttribute('data-rating', rating);
+                    var swatch = document.createElement('span');
+                    swatch.className = 'rating-key__cell';
+                    swatch.setAttribute('aria-hidden', 'true');
+                    swatch.appendChild(ratingBar(rating, false));
+                    pill.appendChild(swatch);
+                    pill.appendChild(document.createTextNode(rating.charAt(0).toUpperCase() + rating.slice(1)));
+                    cell.appendChild(pill);
+                });
+            });
+            return box;
+        }
         function fill(card, near) {
             var ask = card.weekendAsk = (card.weekendAsk || 0) + 1; // only the newest question's answer counts
             card.classList.add('is-finding');
@@ -2630,13 +2678,15 @@
                 if (!data.pick) {
                     return;
                 }
-                var line = card.querySelector('[data-pick="near"]');
-                var link = document.createElement('a');
-                link.href = data.pick.url;
-                link.textContent = data.pick.name;
-                line.appendChild(document.createTextNode(data.pick.when + ' near ' + (/^(my location|your )/i.test(near.label) ? 'you' : near.label) + ': '));
-                line.appendChild(link);
-                line.appendChild(document.createTextNode('. ' + data.pick.says));
+                var spot = card.querySelector('[data-pick="near"]');
+                var where = data.pick.when + ' near ' + (/^(my location|your )/i.test(near.label) ? 'you' : near.label);
+                if (card.classList.contains('weekend-signup--wide')) {
+                    spot.appendChild(table(where, data.pick.rows || []));
+                    return;
+                }
+                spot.appendChild(document.createTextNode(where + ': '));
+                spot.appendChild(resortLink(data.pick));
+                spot.appendChild(document.createTextNode('. ' + data.pick.says));
             }
             fetch('/weekend/pick.json', { method: 'POST', body: new URLSearchParams({ lat: near.lat.toFixed(1), lon: near.lon.toFixed(1) }) })
                 .then(function (r) { return r.ok ? r.json() : null; })

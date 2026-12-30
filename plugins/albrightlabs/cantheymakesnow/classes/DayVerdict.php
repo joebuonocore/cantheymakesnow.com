@@ -150,7 +150,7 @@ class DayVerdict
             'days' => $days,
             'today' => self::today($in, $hours, $tz, $nowHour, $local, $summitGusts, self::liftWindow($ctx, $local)),
             // Today, when the resort isn't open for the season (the band says so on top).
-            'season' => ($season = SeasonStatus::on($ctx['season'], $local->copy()->startOfDay())) && ($season['state'] !== 'open' || !empty($season['check'])) ? $season : null,
+            'season' => ($season = SeasonStatus::on($ctx['season'], $local->copy()->startOfDay())) && ($season['state'] !== 'open' || !empty($season['check'])) ? $season + ['band' => SeasonStatus::band($season, $today)] : null,
             'notes' => array_filter($notes),
             'summary' => self::summary($days),
         ];

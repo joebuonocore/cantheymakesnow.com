@@ -23,6 +23,7 @@ The site is a tool (Operate mode): people come to answer a question ("can they m
 | `--brand-strong` | `#174f95` | `#7db0ec` | Hover and pressed |
 | `--surface` | `#f3f5f8` | `#262a2f` | Section cards |
 | `--tile` | `#fff` | `#31363c` | Tiles inside cards, toggles' pressed state |
+| `--notice` / `--notice-tile` | brand 13% on white / `#fff` | brand 20% on the page / near-black blue | The few things that have to be noticed: the season band on resort pages and the weekend email's card. Tiles and fields on it use `--notice-tile` (set `--tile` to it there); the grey `--tile` looks muddy on blue. In dark mode, links right on it are `--brand-strong` |
 | `--text-muted` | 62% black | 68% white | Secondary text, labels, units |
 | `--chart-grid` | 12% black | 14% white | Hairlines, meter tracks, table rules |
 | `--answer-yes` / `--answer-no` | `#2a78d6` / `#6b6a64` | `#6da7ec` / `#a9a8a1` | The snowmaking answer |
@@ -49,6 +50,7 @@ The site is a tool (Operate mode): people come to answer a question ("can they m
 - `--radius: 12px` for cards, `--radius-sm: 8px` for tiles, inputs and buttons; filter and toggle pills are fully round, but rating badges use 4px corners, the same as the day-bar swatch boxes.
 - Card padding `1.1rem 1.25rem 1.2rem`; tiles `0.6rem` apart.
 - **Stacking rhythm:** stacked cards are `--stack` (1.25rem, 20px) apart, on every page and at every width. A group heading that introduces cards sits `--stack-group` (2rem) below the card above it and 0.6rem above its own cards. Cards and maps carry **no outer margins**: the parent spaces its children with `gap: var(--stack)` (flex or grid), or, in plain block flow, the second of two adjacent cards gets `margin-top: var(--stack)`. A margin on a card adds to its parent's gap, which is how the uneven gaps crept in before.
+- **Groups on the home page:** three (search, live cards, guide), told apart by the gap alone: `--section` (3.5 to 6rem) between them, `--stack` between the cards inside, 2 to 2.75rem inside the guide. The live cards keep their card backgrounds and the other two have none; don't add bands or divider lines.
 - To check: paste `docs/design/spacing-audit.js` into the console on any local page and run `await spacingAudit([...pages], 390)` (then 768). Every gap between two cards with nothing between them should be 20; the report lists any that aren't, and the gaps that have a heading or text in between.
 - Meters are 6px tall, 3px radius, on a `--chart-grid` track.
 - Breakpoints (Bootstrap's): 576, 768, 992, 1200, 1400. Most layouts change at 992 (one column below).
@@ -108,7 +110,7 @@ The same ratings in three forms:
 
 Saved resorts sort the same way on the home card and My resorts ("Saved"): a small "Sort by" menu at the right of the heading (`.resort-sort`, wrapping under it on phones), with Your order, Best conditions (the next three days' scores, then snow), Nearest (only once a starting point is set; drive time in hours mode, else miles), Most new snow and A to Z, kept in `ctms.resortSort`. With a starting point each resort shows its distance after the state, kept on one line with it. The home card shows the top six by the chosen sort.
 - **Rating words** (`.day-rating`) in Compare's 7-day table.
-- **Closed** (a day outside the resort's season, `SeasonStatus`): the pill and rating word are plain grey (`--tile` and muted text), the bar is an empty hatched cell like a blacked-out day, and the resort page's band opens with a `.verdict__season` line ("Not open yet: opens Dec 19 (planned)" with its source, or "Closed for the season").
+- **Closed** (a day outside the resort's season, `SeasonStatus`): the pill and rating word are plain grey (`--tile` and muted text), the bar is an empty hatched cell like a blacked-out day, and the resort page's card opens with the season band (`.verdict__season`, `SeasonStatus::band()`): a calendar page with the opening day (`.date-leaf`; hatched like every Closed mark when there's no day), the answer in bold ("Not open yet: opens Saturday, Dec 19"), a muted second line ("The resort's planned opening day, in 3 days", or "From Vail's lift report"), and its source as a link chip at the right (under the text on phones). It sits on `--notice` so it can't be taken for a day tile.
 
 On the pass card each resort reads the same way in every card: name, then state and distance on their own line (never split), then "On [pass]" (muted, with more than one pass), one detail line, then the day bars across the foot of the tile, so a row of tiles lines them up. The number on the right is new snow over the window, labelled "new snow" under it as on the trip planner. Home tiles are at least 17rem wide (two across on a tablet). The card holds up to 12 resorts and shows one row of tiles (three rows in a list) until "View more (N)", a quiet full-width button under them that becomes "View less".
 
@@ -119,6 +121,16 @@ Distance is one menu, not a second switch: "Miles" (or "Distance" in km for °C)
 ### Country switch, Japan, Australia and New Zealand
 
 The header switch is a `.seg-toggle`: "N. Am." (the default, US and Canada), "US", "CA", "JP", "AU/NZ"; in the phone menu and the on-page `.country-filter` it reads "N. America / US / Canada / Japan / Aus & NZ". Browsing lists render every country with `data-cc` on each row ("au" and "nz" both belong to the "anz" choice), and lists with their own top five or counts render a version per choice (`data-scope="both"`, `"us"`, `"ca"`, `"jp"`, `"anz"`). With no choice, Japanese, Australian and New Zealand rows stay hidden; navigation to them (footer, directory, region links, pickers) carries `data-cc-nav` so it always shows. A Japanese resort shows its prefecture's name where a US resort shows its state code ("Niseko United Hokkaido"), a New Zealand one its region ("Coronet Peak Otago") and an Australian one its state's short form ("Thredbo NSW"; Twig `stateLabel`, site.js `stateLabel()`). Canada and Japan are pages with regions under them (`Resort::REGIONS` with a `parent`): their regions' links show once the country is chosen (Canada's always), and the last visible link of a country (`data-cc-last`) has no separator after it. Heights, distances and areas follow the °F/°C switch like temperatures do (Twig `height`, `distance`, `area`; `<option data-mi>` in lists). A first visit with a Japanese, Australian or New Zealand time zone, and nothing saved, opens on that choice in °C (inline script in `layouts/default.htm`); any pick is saved and wins from then on.
+
+### The weekend email's card
+
+`.weekend-signup` (`partials/weekend-signup.htm`): the only card on `--notice`, and the only one with a heading larger than a card title, since it's the one thing on the page we ask for. Two forms:
+- **Wide** (home, season): words and form on the left, and beside them what this week's email would say, the first three picks near the visitor with Saturday and Sunday rated (`.weekend-preview`, the usual rating pills). Where nothing's worth going for, or there's no forecast, the same box says what's in every email, so the card never changes shape.
+- **Compact** (the snow forecast's column, the trip planner's list): the same words, one pick as a sentence, then the form.
+
+### Footer
+
+The last row keeps our own notice ("© 2026 Albright Labs LLC") apart from other people's data and the credits their licences ask for: left column, then the other two columns with one credit a line (stacked on phones).
 
 ### Lift hours and night skiing (resort sidebar)
 

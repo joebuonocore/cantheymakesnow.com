@@ -103,7 +103,7 @@ Route::match(['get', 'post'], 'alerts/unsubscribe-now/{token}', function ($token
 // those two names itself and would 404 them before they reach the app.
 
 /**
- * The sign-up card's line for a visitor's saved starting point: {pick: {when, name, url, says}} or {pick: null}.
+ * The sign-up card's picks for a visitor's saved starting point: {pick: {when, name, url, says, rows: [{name, state, url, sat, sun}]}} or {pick: null}.
  * Posted, so the place stays out of the request logs; rounded to a tenth of a degree and kept an hour.
  */
 Route::post('weekend/pick.json', function () {
@@ -112,7 +112,7 @@ Route::post('weekend/pick.json', function () {
         return response()->json(['error' => 'not_found'], 404);
     }
     [$lat, $lon] = [round((float) $lat, 1), round((float) $lon, 1)];
-    $key = "weekend-pick:{$lat}:{$lon}";
+    $key = "weekend-preview:{$lat}:{$lon}";
     $kept = Cache::get($key);
     if (!$kept) {
         if (!Throttle::attempt('lookup')) {
@@ -123,7 +123,8 @@ Route::post('weekend/pick.json', function () {
         Cache::put($key, $kept, 3600);
     }
     $pick = $kept['pick'];
-    return response()->json(['pick' => $pick ? ['when' => $pick['when'], 'name' => $pick['name'], 'says' => $pick['says'], 'url' => \AlbrightLabs\CanTheyMakeSnow\Models\Resort::urlFor($pick['slug'])] : null], 200, ['Cache-Control' => 'no-store']);
+    $linked = fn ($r) => array_diff_key($r, ['slug' => 1]) + ['url' => \AlbrightLabs\CanTheyMakeSnow\Models\Resort::urlFor($r['slug'])];
+    return response()->json(['pick' => $pick ? ['rows' => array_map($linked, $pick['rows'])] + $linked($pick) : null], 200, ['Cache-Control' => 'no-store']);
 });
 
 /** The newest month's snow awards. */
