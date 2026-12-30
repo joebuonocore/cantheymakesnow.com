@@ -9,7 +9,7 @@ use Carbon\Carbon;
  * wherever it covers a resort (countries()), so the country switch needs no list.
  *
  * (A pass's 'intro' replaces its page's first sentence, where its products cover different resorts;
- * 'untracked' names the ones we have no page for.)
+ * 'untracked' names ones we have no page for; 'short' is its short name, where "Snow" alone won't do.)
  *
  * The data is curated by hand from the pass websites, one file per
  * season in data/passes/ (e.g. 2026-27.json), refreshed each spring when
@@ -232,7 +232,7 @@ class Passes
         foreach (self::current($now)['passes'] ?? [] as $pass) {
             $out[] = [
                 'id' => $pass['id'],
-                'name' => preg_replace('/ Pass$/', '', $pass['name']),
+                'name' => $pass['short'] ?? preg_replace('/ Pass$/', '', $pass['name']),
                 'in' => self::countries($pass),
                 'products' => array_values(array_map(fn ($p) => ['id' => $p['id'], 'name' => $p['name']], $pass['products'])),
             ];

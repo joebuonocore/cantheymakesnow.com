@@ -80,9 +80,9 @@ Hi Stuart,
 
 Your State of U.S. Ski Passes post sent me back to check my own list, and I was missing the Snow Pass. It's in now, so thank you.
 
-The list is behind a pass planner I built at cantheymakesnow.com. You enter the mountains you'll ski and how many days, and it works out which of 52 passes cover them, blackout dates included, and what each ski day costs. Two days each at Gore and Whiteface, for example, come out best on the Snow Pass, at about $100 a day: https://cantheymakesnow.com/passes/planner?plan=gore-mountain:2,whiteface-mountain:2
+The list is behind a pass planner I built at cantheymakesnow.com. You enter the mountains you'll ski and your dates, and it works out which of 52 passes cover them, blackout dates included, and what each ski day costs. Two midweek days each at Gore, Whiteface, Belleayre and Butternut, for example, come out best on the Snow Pass, at about $50 a day before its 5% fee: https://cantheymakesnow.com/passes/planner?plan=gore-mountain:2@2027-01-20..2027-01-21,whiteface-mountain:2@2027-01-27..2027-01-28,belleayre-mountain:2@2027-02-03..2027-02-04,ski-butternut:2@2027-02-10..2027-02-11
 
-You also asked readers in "8 Northeast ski websites to explore" to tell you about others. Mine has a page for each of 483 mountains in the US and Canada, with its lifts counted by type, a short history and the passes it's on.
+You also asked readers in "8 Northeast ski websites to explore" to tell you about others. Mine covers 483 mountains in the US and Canada, with a page for each: things like its lifts, the passes it's on and whether it's open.
 
 It's free, with no ads. If any of it is useful for the Journal, please use it, and I'm happy to pull numbers for any mountain or pass.
 

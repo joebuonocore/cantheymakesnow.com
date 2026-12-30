@@ -31,7 +31,7 @@ function onStart()
 ?>
 ==
 {% set pass = p.pass %}
-{% set family = pass.name|replace({' Pass': ''}) %}
+{% set family = pass.short ?? pass.name|replace({' Pass': ''}) %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page pass-layout">
@@ -153,7 +153,7 @@ function onStart()
                                     <tr><th scope="row">{{ set.text }}{% partial 'pass-strip' strip=passStrip(set.ranges) %}</th><td>{% for r in set.resorts %}{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
                                 {% endfor %}
                                 {% if b.none %}<tr><th scope="row"><span class="pass-none">None</span></th><td>The other {{ b.none }} {{ b.none == 1 ? 'resort' : 'resorts' }}</td></tr>{% endif %}
-                                {% if b.unstated %}<tr><th scope="row"><span class="pass-none">Not stated</span></th><td>{{ b.unstated }} {{ b.unstated == 1 ? 'resort' : 'resorts' }} with unlimited days: the website doesn't say whether these dates apply there</td></tr>{% endif %}
+                                {% if b.unstated %}<tr><th scope="row"><span class="pass-none">Not stated</span></th><td>{{ b.unstated }} {{ b.unstated == 1 ? 'resort' : 'resorts' }}: the website doesn't say whether these dates apply there</td></tr>{% endif %}
                             </tbody>
                         </table>
                     {% endfor %}

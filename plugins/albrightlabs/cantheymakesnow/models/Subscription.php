@@ -105,7 +105,7 @@ class Subscription extends Model
         $names = [];
         foreach (\AlbrightLabs\CanTheyMakeSnow\Classes\Passes::seasons() as $season) {
             foreach ($season['passes'] as $id => $pass) {
-                $names[$id] = preg_replace('/ Pass$/', '', $pass['name']);
+                $names[$id] = $pass['short'] ?? preg_replace('/ Pass$/', '', $pass['name']);
             }
         }
         return array_map(fn ($id) => $names[$id], $this->newsPassIds());

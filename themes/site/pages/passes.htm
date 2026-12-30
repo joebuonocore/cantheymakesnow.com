@@ -128,7 +128,7 @@ function onStart()
                     </thead>
                     {% for pass in o.passes %}
                         <tbody data-in="{{ pass.in }}">
-                            <tr class="pass-table__group"><th scope="colgroup" colspan="{{ prices ? 7 : 6 }}"><a class="pass-group__name" href="{{ pass.pageUrl }}">{{ pass.name|replace({' Pass': ''}) }}</a> {% set op = pass.operator != pass.name|replace({' Pass': ''}) ? pass.operator : '' %}<span class="pass-group__meta">{{ op }}{% if op and pass.saleNote %} · {% endif %}{{ pass.saleNote }}</span></th></tr>
+                            <tr class="pass-table__group"><th scope="colgroup" colspan="{{ prices ? 7 : 6 }}"><a class="pass-group__name" href="{{ pass.pageUrl }}">{{ (pass.short ?? pass.name|replace({' Pass': ''})) }}</a> {% set op = pass.operator != (pass.short ?? pass.name|replace({' Pass': ''})) ? pass.operator : '' %}<span class="pass-group__meta">{{ op }}{% if op and pass.saleNote %} · {% endif %}{{ pass.saleNote }}</span></th></tr>
                             {% for p in pass.products %}
                                 <tr data-product="{{ p.id }}" data-in="{{ p.in }}">
                                     <th scope="row" class="pt-name">{{ p.name }}<span class="pass-yours" data-yours hidden>Yours</span>{% if p.notes %}<span class="pass-note">{{ p.notes }}</span>{% endif %}</th>
@@ -141,7 +141,7 @@ function onStart()
                                 </tr>
                             {% endfor %}
                             {% if pass.localProducts|length %}
-                                <tr class="pass-compare__more" data-in="{{ pass.localProducts|map(p => p.in)|join(' ') }}"><td colspan="{{ prices ? 7 : 6 }}"><a href="{{ pass.pageUrl }}">Plus {{ pass.localProducts|length }} more {{ pass.name|replace({' Pass': ''}) }} {{ pass.localProducts|length == 1 ? 'pass' : 'passes' }} →</a></td></tr>
+                                <tr class="pass-compare__more" data-in="{{ pass.localProducts|map(p => p.in)|join(' ') }}"><td colspan="{{ prices ? 7 : 6 }}"><a href="{{ pass.pageUrl }}">Plus {{ pass.localProducts|length }} more {{ (pass.short ?? pass.name|replace({' Pass': ''})) }} {{ pass.localProducts|length == 1 ? 'pass' : 'passes' }} →</a></td></tr>
                             {% endif %}
                         </tbody>
                     {% endfor %}
@@ -151,7 +151,7 @@ function onStart()
             {# Grouped by the day each pass was last checked (the weekly check moves most of them on). #}
             {% set byDate = {} %}
             {% for pass in o.passes %}{% set byDate = byDate|merge({(pass.checkedOn): (byDate[pass.checkedOn] ?? [])|merge([pass])}) %}{% endfor %}
-            <p class="pass-source">Checked against the passes' own websites, or a member resort's or ski guide's where we couldn't read the pass's: {% for date, list in byDate %}{% for pass in list %}<a href="{{ pass.url }}" target="_blank" rel="noopener">{{ pass.name|replace({' Pass': ''}) }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %} on {{ date|date('M j, Y') }}{{ loop.last ? '.' : '; ' }}{% endfor %}<br>Days, blackout dates and prices can change, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
+            <p class="pass-source">Checked against the passes' own websites, or a member resort's or ski guide's where we couldn't read the pass's: {% for date, list in byDate %}{% for pass in list %}<a href="{{ pass.url }}" target="_blank" rel="noopener">{{ (pass.short ?? pass.name|replace({' Pass': ''})) }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if not loop.last %}{{ loop.revindex0 == 1 ? ' and ' : ', ' }}{% endif %}{% endfor %} on {{ date|date('M j, Y') }}{{ loop.last ? '.' : '; ' }}{% endfor %}<br>Days, blackout dates and prices can change, so check the pass's own site before you buy. We aren't affiliated with any pass.</p>
             {% else %}
                 <p>Season pass details are on their way.</p>
             {% endif %}

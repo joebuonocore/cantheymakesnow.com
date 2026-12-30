@@ -280,7 +280,10 @@ class PassesTest extends TestCase
         $file = json_decode(file_get_contents(__DIR__ . '/../../data/passes/2026-27.json'), true);
         $pass = array_values(array_filter($file['passes'], fn ($p) => $p['id'] === 'snow-pass'))[0];
         $on = fn (string $product) => count(array_filter($pass['resorts'], fn ($r) => isset($r['access'][$product])));
-        $this->assertSame([14, 23], [$on('snow-pass') + count($pass['untracked']), $on('snow-triple-play') + count($pass['untracked'])]);
+        $this->assertSame([14, 23], [$on('snow-pass') + 2, $on('snow-triple-play') + 2]);
+        $this->assertStringContainsString('Blue Hills in Massachusetts and the indoor Big SNOW', $pass['intro']);
+        // Its short name stays whole: "Snow" alone reads as the weather.
+        $this->assertSame('Snow Pass', array_column(Passes::choices(Carbon::parse('2027-01-06')), 'name', 'id')['snow-pass']);
         $this->assertStringContainsString('each of 14 ski areas', $pass['intro']);
         $this->assertStringContainsString('across 23', $pass['intro']);
     }

@@ -21377,14 +21377,11 @@
   {
    "id": "snow-pass",
    "name": "Snow Pass",
+   "short": "Snow Pass",
    "operator": "Snow Partners",
    "url": "https://mysnowpass.com/",
    "checkedOn": "2026-12-30",
-   "intro": "New this winter from Snow Partners: the Snow Pass gives you 2 days at each of 14 ski areas, and the Snow Triple Play gives you 3 days in all across 23.",
-   "untracked": [
-    "Blue Hills in Massachusetts",
-    "the indoor Big SNOW American Dream in New Jersey"
-   ],
+   "intro": "New this winter from Snow Partners, the Snow Pass gives you 2 days at each of 14 ski areas. Its smaller Snow Triple Play gives you 3 days in all across 23. Both counts include Blue Hills in Massachusetts and the indoor Big SNOW American Dream in New Jersey, which have no page here.",
    "products": [
     {
      "id": "snow-pass",
@@ -21397,7 +21394,7 @@
      "priceRisesOn": null,
      "onSaleUntil": "2026-12-31",
      "onSaleNow": true,
-     "notes": "2 days at each of 14 ski areas, then 30% off lift tickets there, plus processing fees. Blackout dates at some. Non-refundable.",
+     "notes": "2 days at each of 14 ski areas, then 30% off lift tickets there. Plus a 5% processing fee. Use it by April 30, 2027. Non-refundable.",
      "lastPrice": {
       "adult": 399.99,
       "currency": "USD",
@@ -21417,7 +21414,7 @@
      "priceRisesOn": null,
      "onSaleUntil": "2026-12-31",
      "onSaleNow": true,
-     "notes": "3 days in all across 23 ski areas, at most 2 at any one, plus processing fees. Blackout dates at some. Non-refundable.",
+     "notes": "3 days in all across 23 ski areas, at most 2 at any one; you can buy more than one. Plus a 5% processing fee. Use it by April 30, 2027. Non-refundable.",
      "totalDays": 3,
      "lastPrice": {
       "adult": 199.99,
@@ -21429,13 +21426,13 @@
     }
    ],
    "variants": [],
-   "saleNote": "On sale through December 31, 2026.",
+   "saleNote": null,
    "resorts": [
     {
      "slug": "belleayre-mountain",
      "name": "Belleayre Mountain",
      "state": "NY",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/belleayre/",
      "access": {
       "snow-pass": {
        "days": 2,
@@ -21491,15 +21488,14 @@
      "slug": "bromont",
      "name": "Bromont, montagne d'expériences",
      "state": "QC",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/bromont/",
      "access": {
       "snow-triple-play": {
        "days": 2,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "Its blackout dates are still to be decided.",
-       "blackoutsUnstated": true
+       "note": "You need a reloadable Bromont card ($5 refundable deposit)."
       }
      }
     },
@@ -21507,7 +21503,7 @@
      "slug": "cranmore-mountain",
      "name": "Cranmore Mountain",
      "state": "NH",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/cranmore/",
      "access": {
       "snow-triple-play": {
        "days": 2,
@@ -21531,7 +21527,7 @@
      "slug": "gore-mountain",
      "name": "Gore Mountain",
      "state": "NY",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/gore/",
      "access": {
       "snow-pass": {
        "days": 2,
@@ -21579,7 +21575,7 @@
      "slug": "holimont",
      "name": "HoliMont",
      "state": "NY",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/holimont/",
      "access": {
       "snow-pass": {
        "days": 2,
@@ -21635,7 +21631,7 @@
      "slug": "holiday-mountain",
      "name": "Holiday Mountain",
      "state": "NY",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/holiday-mountain/",
      "access": {
       "snow-triple-play": {
        "days": 2,
@@ -21667,7 +21663,7 @@
      "slug": "jiminy-peak",
      "name": "Jiminy Peak",
      "state": "MA",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/jiminy-peak/",
      "access": {
       "snow-triple-play": {
        "days": 2,
@@ -21691,7 +21687,7 @@
      "slug": "kissing-bridge",
      "name": "Kissing Bridge",
      "state": "NY",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/kissing-bridge/",
      "access": {
       "snow-triple-play": {
        "days": 2,
@@ -21706,7 +21702,7 @@
      "slug": "monarch-mountain",
      "name": "Monarch Mountain",
      "state": "CO",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/monarch-mountain/",
      "access": {
       "snow-pass": {
        "days": 2,
@@ -21721,7 +21717,7 @@
      "slug": "mount-southington",
      "name": "Mount Southington",
      "state": "CT",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/mountsouthington/",
      "access": {
       "snow-pass": {
        "days": 2,
@@ -21743,14 +21739,14 @@
      "slug": "mountain-creek",
      "name": "Mountain Creek",
      "state": "NJ",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/mountaincreek/",
      "access": {
       "snow-pass": {
        "days": 2,
        "reservations": false,
        "blackouts": [],
        "restrictions": null,
-       "note": "30% off lift tickets after your 2 days."
+       "note": "30% off lift tickets after your 2 days, and early lifts from 8 AM on Saturdays and Sundays."
       },
       "snow-triple-play": {
        "days": 2,
@@ -21765,11 +21761,11 @@
      "slug": "oak-mountain",
      "name": "Oak Mountain",
      "state": "NY",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/oak/",
      "access": {
       "snow-pass": {
        "days": 2,
-       "reservations": false,
+       "reservations": true,
        "blackouts": [
         [
          "2026-12-26",
@@ -21793,7 +21789,7 @@
       },
       "snow-triple-play": {
        "days": 2,
-       "reservations": false,
+       "reservations": true,
        "blackouts": [
         [
          "2026-12-26",
@@ -21821,11 +21817,11 @@
      "slug": "plattekill-mountain",
      "name": "Plattekill Mountain",
      "state": "NY",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/plattekill/",
      "access": {
       "snow-triple-play": {
        "days": 2,
-       "reservations": false,
+       "reservations": true,
        "blackouts": [
         [
          "2026-12-26",
@@ -21840,8 +21836,14 @@
          "2027-02-15"
         ]
        ],
-       "restrictions": null,
-       "note": null
+       "restrictions": "Friday to Sunday, not on holidays",
+       "note": null,
+       "offDays": [
+        "mon",
+        "tue",
+        "wed",
+        "thu"
+       ]
       }
      }
     },
@@ -21849,7 +21851,7 @@
      "slug": "shawnee-peak",
      "name": "Pleasant Mountain",
      "state": "ME",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/pleasantmountain/",
      "access": {
       "snow-pass": {
        "days": 2,
@@ -21871,7 +21873,7 @@
      "slug": "ski-butternut",
      "name": "Ski Butternut",
      "state": "MA",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/skibutternut/",
      "access": {
       "snow-pass": {
        "days": 2,
@@ -21911,7 +21913,7 @@
      "slug": "ski-martock",
      "name": "Ski Martock",
      "state": "NS",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/ski-martock/",
      "access": {
       "snow-pass": {
        "days": 2,
@@ -21933,7 +21935,7 @@
      "slug": "snow-king-mountain",
      "name": "Snow King Mountain",
      "state": "WY",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/snow-king/",
      "access": {
       "snow-pass": {
        "days": 2,
@@ -21948,7 +21950,7 @@
      "slug": "sommet-edelweiss",
      "name": "Sommet Edelweiss",
      "state": "QC",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/sommet-edelweiss/",
      "access": {
       "snow-triple-play": {
        "days": 2,
@@ -21963,7 +21965,7 @@
      "slug": "sommet-gabriel",
      "name": "Sommet Gabriel",
      "state": "QC",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/sommet-gabriel/",
      "access": {
       "snow-triple-play": {
        "days": 2,
@@ -21978,7 +21980,7 @@
      "slug": "sommet-morin-heights",
      "name": "Sommet Morin Heights",
      "state": "QC",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/sommet-morin-heights/",
      "access": {
       "snow-triple-play": {
        "days": 2,
@@ -21993,7 +21995,7 @@
      "slug": "sommet-olympia",
      "name": "Sommet Olympia",
      "state": "QC",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/sommet-olympia/",
      "access": {
       "snow-triple-play": {
        "days": 2,
@@ -22008,7 +22010,7 @@
      "slug": "sommet-saint-sauveur",
      "name": "Sommet Saint-Sauveur",
      "state": "QC",
-     "source": "https://mysnowpass.com/snow-triple-play",
+     "source": "https://mysnowpass.com/sommet-saint-sauveur/",
      "access": {
       "snow-triple-play": {
        "days": 2,
@@ -22023,7 +22025,7 @@
      "slug": "whiteface-mountain",
      "name": "Whiteface Mountain",
      "state": "NY",
-     "source": "https://mysnowpass.com/snow-pass",
+     "source": "https://mysnowpass.com/whiteface/",
      "access": {
       "snow-pass": {
        "days": 2,
