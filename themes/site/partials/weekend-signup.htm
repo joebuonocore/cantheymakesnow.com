@@ -1,46 +1,29 @@
-description = "The Thursday \"where to ski this weekend\" email's own sign-up: a town, an email and one button (the full area form, alerts-area-form, also has powder and good-day alerts). site.js submits it to Alerts::onSubscribeArea like that form; its two hidden boxes say which email. Pass placement (home, snow, trip or season, for GA4), wide where the card spans the page (it then shows the email's first three picks beside the form, not one line), and place, lat and lon when the page knows them."
+description = "The Thursday \"where to ski this weekend\" email's own sign-up: a town, an email and one button (the full area form, alerts-area-form, also has powder and good-day alerts). site.js submits it to Alerts::onSubscribeArea like that form; its two hidden boxes say which email. Pass placement (home, snow, trip or season, for GA4), wide where the card spans the page (the preview then sits beside the form), and place, lat and lon when the page knows them."
 ==
-{% macro day(rating) %}{% if rating %}<span class="verdict-pill verdict-pill--sm" data-rating="{{ rating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ rating }}"></span></span>{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[rating] }}</span>{% else %}<span aria-hidden="true">–</span><span class="visually-hidden">no forecast yet</span>{% endif %}{% endmacro %}
-{% import _self as m %}
 {# Real picks near a big town in the visitor's part of the world (custom.css shows the one that fits), or near their saved starting point (site.js). #}
 {% set picks = Alerts.weekendTeasers() %}
 {% set sample = Alerts.weekendSample() %}
 <section class="weekend-signup{{ wide ? ' weekend-signup--wide' }}" aria-labelledby="weekendSignup-{{ placement }}" data-has="{{ picks|keys|join(' ') }}">
     <div class="weekend-signup__about">
         <h2 id="weekendSignup-{{ placement }}">Where to ski this weekend, in your inbox every Thursday</h2>
-        <p>One free email in ski season: the best resorts near you for Friday to Sunday, from that afternoon's forecast.{% if sample and not wide %} <a href="{{ 'alerts'|page({}, false) }}#weekend-sample">See a sample</a>{% endif %}</p>
-        {% if not wide %}
-            {% for part, pick in picks %}<p class="weekend-pick" data-pick="{{ part }}">{{ pick.when }} near {{ pick.town }}: <a href="{{ ('resorts/' ~ pick.slug)|app }}">{{ pick.name }}</a>. {{ pick.says }}</p>{% endfor %}
-            <p class="weekend-pick" data-pick="near" aria-live="polite"></p>
-        {% endif %}
+        <p>One free email in ski season: the best resorts near you for Friday to Sunday, from that afternoon's forecast.</p>
     </div>
-    {% if wide %}
-        <div class="weekend-preview">
-            {% for part, pick in picks %}
-                <div class="weekend-pick" data-pick="{{ part }}">
-                    <table>
-                        {# On phones the place gets a line of its own; wider, it shares the days' line. #}
-                        <caption>{{ pick.when }} near {{ pick.town }}</caption>
-                        <thead><tr><th scope="col"><span>{{ pick.when }} near {{ pick.town }}</span></th><th scope="col">Sat</th><th scope="col">Sun</th></tr></thead>
-                        <tbody>
-                            {% for row in pick.rows %}<tr><th scope="row"><a href="{{ ('resorts/' ~ row.slug)|app }}">{{ row.name }}</a> <span>{{ row.state }}</span></th><td>{{ m.day(row.sat) }}</td><td>{{ m.day(row.sun) }}</td></tr>{% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-            {% endfor %}
-            <div class="weekend-pick" data-pick="near" aria-live="polite"></div>
-            {# Where there's nothing worth going for (or no forecast): what the email has. #}
-            <div class="weekend-pick" data-pick="none">
-                <h3>In every email</h3>
-                <ul>
-                    <li>{% partial 'icon' name='check' %}Up to five resorts near you, the best first</li>
-                    <li>{% partial 'icon' name='check' %}Saturday and Sunday rated, from Poor to Powder day</li>
-                    <li>{% partial 'icon' name='check' %}New snow and snowmaking hours for each day</li>
-                </ul>
-            </div>
-            {% if sample %}<p class="weekend-preview__more"><a href="{{ 'alerts'|page({}, false) }}#weekend-sample">See a sample email →</a></p>{% endif %}
+    <div class="weekend-preview">
+        {% for part, pick in picks %}
+            <div class="weekend-pick" data-pick="{{ part }}">{% partial 'weekend-table' where=(pick.when ~ ' near ' ~ pick.town) rows=pick.rows|map(r => r|merge({url: ('resorts/' ~ r.slug)|app})) %}</div>
+        {% endfor %}
+        <div class="weekend-pick" data-pick="near" aria-live="polite"></div>
+        {# Where there's nothing worth going for (or no forecast): what the email has. #}
+        <div class="weekend-pick" data-pick="none">
+            <h3>In every email</h3>
+            <ul>
+                <li>{% partial 'icon' name='check' %}Up to five resorts near you, the best first</li>
+                <li>{% partial 'icon' name='check' %}Saturday and Sunday rated, from Poor to Powder day</li>
+                <li>{% partial 'icon' name='check' %}New snow and snowmaking hours for each day</li>
+            </ul>
         </div>
-    {% endif %}
+        {% if sample %}<p class="weekend-preview__more"><a href="{{ 'alerts'|page({}, false) }}#weekend-sample">See a sample email →</a></p>{% endif %}
+    </div>
     <form method="post" class="alerts-form alerts-area-form weekend-signup__form" data-placement="{{ placement }}"{% if place and lat %} data-point="{{ place }}"{% endif %} novalidate>
         <div class="input-group">
             <button type="button" class="btn btn-outline-secondary" data-area-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>

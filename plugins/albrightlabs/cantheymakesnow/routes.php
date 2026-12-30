@@ -103,10 +103,10 @@ Route::match(['get', 'post'], 'alerts/unsubscribe-now/{token}', function ($token
 // those two names itself and would 404 them before they reach the app.
 
 /**
- * The sign-up card's picks for a visitor's saved starting point: {pick: {when, name, url, says, rows: [{name, state, url, sat, sun}]}} or {pick: null}.
+ * The sign-up card's picks for a visitor's saved starting point: {pick: {when, rows: [{name, state, url, sat, sun}]}} or {pick: null}.
  * Posted, so the place stays out of the request logs; rounded to a tenth of a degree and kept an hour.
  */
-Route::post('weekend/pick.json', function () {
+Route::post('weekend/picks.json', function () {
     [$lat, $lon] = [request()->input('lat'), request()->input('lon')];
     if (!is_numeric($lat) || !is_numeric($lon) || abs((float) $lat) > 90 || abs((float) $lon) > 180) {
         return response()->json(['error' => 'not_found'], 404);
@@ -119,12 +119,12 @@ Route::post('weekend/pick.json', function () {
             return response()->json(['error' => 'rate_limited'], 429);
         }
         [$picks, , $timeZone] = \AlbrightLabs\CanTheyMakeSnow\Components\Alerts::weekendNear($lat, $lon);
-        $kept = ['pick' => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::headline($picks, \Carbon\Carbon::now('UTC'), $timeZone)];
+        $kept = ['pick' => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::preview($picks, \Carbon\Carbon::now('UTC'), $timeZone)];
         Cache::put($key, $kept, 3600);
     }
     $pick = $kept['pick'];
     $linked = fn ($r) => array_diff_key($r, ['slug' => 1]) + ['url' => \AlbrightLabs\CanTheyMakeSnow\Models\Resort::urlFor($r['slug'])];
-    return response()->json(['pick' => $pick ? ['rows' => array_map($linked, $pick['rows'])] + $linked($pick) : null], 200, ['Cache-Control' => 'no-store']);
+    return response()->json(['pick' => $pick ? ['rows' => array_map($linked, $pick['rows'])] + $pick : null], 200, ['Cache-Control' => 'no-store']);
 });
 
 /** The newest month's snow awards. */

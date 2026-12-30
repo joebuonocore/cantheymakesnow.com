@@ -66,26 +66,22 @@ class WeekendPicks
     }
 
     /**
-     * The first pick in a line, for the sign-up card: 'when' ("This weekend"), name, slug and 'says' ("Saturday
-     * looks good."), and 'rows': the first ROWS picks, each with name, state, slug and its rating for 'sat' and
-     * 'sun' (null: that day is over or has no forecast yet). Null when the first pick's better day isn't at least
-     * Fair: no advert for a bad weekend.
+     * The sign-up card's preview of the email: 'when' ("This weekend") and 'rows', the first ROWS picks worth going
+     * for, each with name, state, slug and its rating for 'sat' and 'sun' (null: that day is over or has no forecast
+     * yet). Null when the first pick's better day isn't at least Fair: no advert for a bad weekend.
      */
-    public static function headline(array $picks, Carbon $now, string $timeZone): ?array
+    public static function preview(array $picks, Carbon $now, string $timeZone): ?array
     {
         $local = $now->copy()->setTimezone($timeZone);
-        $top = $picks[0] ?? null;
-        $days = $top ? self::goodDays($top, $local) : [];
-        if (!$days) {
+        if (!$picks || !self::goodDays($picks[0], $local)) {
             return null;
         }
-        uasort($days, fn ($a, $b) => DayVerdict::SCORES[$b] <=> DayVerdict::SCORES[$a]);
-        $day = array_key_first($days);
         $over = $local->isSaturday() && $local->hour >= 12; // (on Sunday, the picks are for the next weekend)
-        $rows = array_map(fn ($p) => ['name' => $p['name'], 'state' => Resort::stateLabel($p['state']), 'slug' => $p['slug'], 'sat' => $over ? null : ($p['sat']['rating'] ?? null), 'sun' => $p['sun']['rating'] ?? null],
-            array_slice(array_values(array_filter($picks, fn ($p) => self::goodDays($p, $local))), 0, self::ROWS));
-        return ['when' => $local->isSunday() ? 'Next weekend' : 'This weekend', 'name' => $top['name'] . ', ' . Resort::stateLabel($top['state']), 'slug' => $top['slug'],
-            'says' => ['powder' => "{$day} looks like a powder day.", 'good' => "{$day} looks good.", 'fair' => "{$day} looks fair."][$days[$day]], 'rows' => $rows];
+        $worth = array_values(array_filter($picks, fn ($p) => self::goodDays($p, $local)));
+        return ['when' => $local->isSunday() ? 'Next weekend' : 'This weekend', 'rows' => array_map(fn ($p) => [
+            'name' => $p['name'], 'state' => Resort::stateLabel($p['state']), 'slug' => $p['slug'],
+            'sat' => $over ? null : ($p['sat']['rating'] ?? null), 'sun' => $p['sun']['rating'] ?? null,
+        ], array_slice($worth, 0, self::ROWS))];
     }
 
     /** A link for an email, tagged so GA4 counts the visit as from that email. */

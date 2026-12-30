@@ -1,0 +1,14 @@
+description = "The weekend email's table: resorts, best first, with Saturday and Sunday rated. On the sign-up card (site.js builds the same for a visitor's own place) and, with more under each resort, in the sample on /alerts; the email itself is views/mail/weekend.htm. Pass where (\"This weekend near Boston\") and rows (name, state, url, sat, sun, and more: lines for under the name)."
+==
+{% macro day(rating) %}{% if rating %}<span class="verdict-pill verdict-pill--sm" data-rating="{{ rating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ rating }}"></span></span>{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[rating] }}</span>{% else %}<span aria-hidden="true">–</span><span class="visually-hidden">no forecast yet</span>{% endif %}{% endmacro %}
+{% import _self as m %}
+<table class="weekend-table">
+    {# On phones the place gets a line of its own; wider, it shares the days' line. #}
+    <caption>{{ where }}</caption>
+    <thead><tr><th scope="col"><span>{{ where }}</span></th><th scope="col">Sat</th><th scope="col">Sun</th></tr></thead>
+    <tbody>
+        {% for row in rows %}<tr><th scope="row"><a href="{{ row.url }}">{{ row.name }}</a> <span>{{ row.state }}</span></th><td>{{ m.day(row.sat) }}</td><td>{{ m.day(row.sun) }}</td></tr>
+        {% if row.more %}<tr class="weekend-table__more"><td colspan="3">{% for line in row.more %}<span>{{ line }}</span>{% endfor %}</td></tr>{% endif %}
+        {% endfor %}
+    </tbody>
+</table>

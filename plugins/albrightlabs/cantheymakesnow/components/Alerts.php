@@ -95,13 +95,13 @@ class Alerts extends ComponentBase
         return [WeekendPicks::pick($resorts, $area, $dates), $dates, $timeZone];
     }
 
-    /** The sign-up card's line for each of TOWNS ('us' => WeekendPicks::headline() and 'town'), without those that have none. Worked out once an hour. */
+    /** The sign-up card's preview for each of TOWNS ('us' => WeekendPicks::preview() and 'town'), without those that have none. Worked out once an hour. */
     public function weekendTeasers(): array
     {
         return array_filter(Cache::remember('weekend-previews', 3600, fn () => array_map(function ($town) {
             [$picks, , $timeZone] = self::weekendNear($town['lat'], $town['lon']);
-            $line = WeekendPicks::headline($picks, \Carbon\Carbon::now('UTC'), $timeZone);
-            return $line ? $line + ['town' => preg_replace('/,.*/', '', $town['label'])] : null;
+            $preview = WeekendPicks::preview($picks, \Carbon\Carbon::now('UTC'), $timeZone);
+            return $preview ? $preview + ['town' => preg_replace('/,.*/', '', $town['label'])] : null;
         }, self::TOWNS)));
     }
 
@@ -112,7 +112,7 @@ class Alerts extends ComponentBase
      */
     public function weekendSample(): ?array
     {
-        return Cache::remember('weekend-sample', 3600, function () {
+        return Cache::remember('weekend-email-sample', 3600, function () {
             $town = self::TOWNS['us'];
             [$picks, $dates] = self::weekendNear($town['lat'], $town['lon']);
             if (!$picks) {
@@ -123,11 +123,16 @@ class Alerts extends ComponentBase
             [$sub->area_label, $sub->area_lat, $sub->area_lon, $sub->area_radius_mi] = [$town['label'], $town['lat'], $town['lon'], self::TOWN_RADIUS];
             $email = (new SendWeekend())->compose($sub, $picks, $dates);
             // Shown any day of the week, so only the days it has numbers for: on a Tuesday none has its snow yet, on a Saturday Friday is over.
-            $known = fn (?string $line) => implode(' · ', array_filter(explode(' · ', (string) $line), fn ($part) => $part !== '' && !preg_match('/ (n\/a|no amount yet)$/', $part))) ?: null;
+            $known = fn (?string $line) => implode(' · ', array_filter(explode(' · ', (string) $line), fn ($part) => $part !== '' && !preg_match('/ (n\/a|no amount yet)$|^no amounts yet$/', $part))) ?: null;
             foreach ($email['rows'] as &$row) {
                 [$row['snowLine'], $row['smLine']] = [$known($row['snowLine']), $known($row['smLine'])];
             }
             unset($row);
+            // The same rows as the site's table shows them (partials/weekend-table.htm).
+            $email['table'] = array_map(fn ($r, $p) => [
+                'name' => $r['name'], 'state' => Resort::stateLabel($r['state']) . ($r['distance'] ? ' · ' . $r['distance'] : ''), 'url' => $p['url'], 'sat' => $r['days']['sat']['rating'], 'sun' => $r['days']['sun']['rating'],
+                'more' => array_values(array_filter([$r['snowLine'] ? 'New snow: ' . $r['snowLine'] : null, $r['smLine'] ? 'Cold enough to make snow: ' . $r['smLine'] : null, $r['bestLine']])),
+            ], $email['rows'], $picks);
             return ['email' => $email];
         })['email'];
     }

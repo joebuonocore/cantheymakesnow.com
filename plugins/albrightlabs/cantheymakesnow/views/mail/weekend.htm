@@ -25,3 +25,22 @@ The best places to ski this weekend ({{ weekend }}) within {{ radius }} of {{ pl
 You're getting this because you asked for the Thursday weekend email at cantheymakesnow.com. Forecasts come from NOAA (Open-Meteo outside the US) and can change by the weekend.
 
 [Manage alerts]({{ manageUrl }}) · [Unsubscribe]({{ unsubscribeUrl }})
+==
+{% macro day(d) %}{% set looks = {powder: ['Powder', 14, '#1f63b8'], good: ['Good', 10, '#2f8a4a'], fair: ['Fair', 6, '#a87b00'], poor: ['Poor', 3, '#c2463a'], closed: ['Closed', 0, '#c9ced5']} %}{% if d.off %}<span class="wk-pill wk-pill-off">{{ d.off }}</span>{% elseif d.rating and looks[d.rating] is defined %}{% set look = looks[d.rating] %}<span class="wk-pill"><span class="wk-bar" style="height:{{ look[1] }}px;border-top-width:{{ 14 - look[1] }}px;background-color:{{ look[2] }};">&#8203;</span>{{ look[0] }}</span>{% else %}<span class="wk-none">&ndash;</span>{% endif %}{% endmacro %}
+{% import _self as m %}
+<table class="wk-head" width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td class="wk-head-cell">
+<h1>Where to ski this weekend</h1>
+<p>{{ weekend|e }}, within {{ radius|e }} of {{ place|e }}{% if passNames %}, on your {{ passNames|e }}{% endif %}. From this afternoon's forecast. Friday counts, since Friday's snow is what Saturday skis on.</p>
+</td></tr></table>
+<table class="wk" width="100%" cellpadding="0" cellspacing="0">
+<tr><th class="wk-place" align="left" scope="col">This weekend near {{ place|e }}</th><th class="wk-day" align="left" scope="col">Sat</th><th class="wk-day" align="left" scope="col">Sun</th></tr>
+{% for r in rows %}<tr><td class="wk-name"><a href="{{ r.link|e }}">{{ r.name|e }}</a> <span class="wk-state">{{ r.state|stateLabel|e }}{% if r.distance %} &middot; {{ r.distance|e }}{% endif %}</span></td><td class="wk-rate">{{ m.day(r.days.sat) }}</td><td class="wk-rate">{{ m.day(r.days.sun) }}</td></tr>
+<tr><td class="wk-more" colspan="3">New snow: {{ r.snowLine|e }}<br />{% if r.smLine %}Cold enough to make snow: {{ r.smLine|e }}{% else %}No snowmaking (natural snow only){% endif %}{% if r.bestLine %}<br />{{ r.bestLine|e }}{% endif %}{% if r.blackoutLine %}<br /><strong>{{ r.blackoutLine|e }}</strong>{% endif %}</td></tr>
+{% endfor %}</table>
+<p class="action"><a class="button" href="{{ planUrl|e }}">Plan a different trip</a></p>
+
+---
+
+You're getting this because you asked for the Thursday weekend email at cantheymakesnow.com. Forecasts come from NOAA (Open-Meteo outside the US) and can change by the weekend.
+
+[Manage alerts]({{ manageUrl }}) · [Unsubscribe]({{ unsubscribeUrl }})

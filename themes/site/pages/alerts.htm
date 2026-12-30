@@ -76,23 +76,15 @@ meta_description = "Get an email when your ski resort can make snow, or when a p
                         {% if sample %}
                         <section class="weekend-sample" id="weekend-sample" aria-labelledby="weekendSampleTitle">
                             <h2 class="section-title" id="weekendSampleTitle">The Thursday email <span>a sample from today's forecast, for Boston</span></h2>
-                            <div class="list-card">
-                                <p class="weekend-sample__subject">{{ sample.subject }}</p>
-                                <p>The best places to ski on the weekend of {{ sample.weekend }}, within {{ sample.radius }} of {{ sample.place }}.</p>
-                                <ol class="weekend-sample__rows">
-                                    {% for r in sample.rows|slice(0, 3) %}
-                                        <li><strong>{{ r.name }}, {{ r.state|stateLabel }}</strong>{% if r.distance %} ({{ r.distance }}){% endif %}
-                                            <ul>
-                                                {% if r.rateLine %}<li>Should I go? {{ r.rateLine }}</li>{% endif %}
-                                                {% if r.snowLine %}<li>New snow: {{ r.snowLine }}</li>{% endif %}
-                                                {% if r.smLine %}<li>Cold enough to make snow: {{ r.smLine }}</li>{% endif %}
-                                                {% if r.bestLine %}<li>{{ r.bestLine }}</li>{% endif %}
-                                            </ul>
-                                        </li>
-                                    {% endfor %}
-                                </ol>
-                                {% if sample.rows|length > 3 %}<p class="snow-board__meta">And {{ sample.rows|length - 3 }} more, each with a link to its full forecast. Yours is for your town, in your units, with each day's new snow where the forecast has it.</p>{% endif %}
+                            <div class="weekend-sample__email">
+                                <p class="weekend-sample__subject"><span>Subject</span> {{ sample.subject }}</p>
+                                <div class="weekend-sample__head">
+                                    <h3>Where to ski this weekend</h3>
+                                    <p>{{ sample.weekend }}, within {{ sample.radius }} of {{ sample.place }}.</p>
+                                </div>
+                                {% partial 'weekend-table' where=('This weekend near ' ~ sample.place) rows=sample.table %}
                             </div>
+                            <p class="weekend-sample__note">Yours is for your town, in your units, with each day's new snow where the forecast has it.</p>
                         </section>
                         {% endif %}
                     </div>

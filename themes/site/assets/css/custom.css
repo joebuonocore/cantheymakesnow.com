@@ -344,14 +344,10 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .site-footer__about a { text-decoration: underline; }
 /* The rule above the copyright runs full width, like the footer's top border. */
 .site-footer__bottom { border-top: 1px solid var(--chart-grid); }
-/* Our own notice, then other people's data and its credits, apart: side by side on the footer's own columns where there's room. */
-.site-footer__bottom > .page-width { display: grid; gap: 0.9rem 2rem; padding-block: 1.1rem 1.4rem; font-size: 0.8rem; }
+/* Two rows: our own notice, then other people's data and its credits. */
+.site-footer__bottom > .page-width { display: grid; gap: 0.5rem; padding-block: 1.1rem 1.4rem; font-size: 0.8rem; }
 .site-footer__copyright { margin: 0; font-weight: 600; }
-.site-footer .site-footer__credits { gap: 0.3rem; color: var(--text-muted); }
-@media (min-width: 992px) {
-    .site-footer__bottom > .page-width { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .site-footer .site-footer__credits { grid-column: 2 / -1; }
-}
+.site-footer .site-footer__credits { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; color: var(--text-muted); }
 
 .hero-howto {
     position: relative;
@@ -757,6 +753,20 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .alerts-form__title { font-weight: 600; margin: 0 0 0.4rem; text-wrap: balance; }
 .alerts-area-form, .pass-news-form { margin: 0; max-width: none; }
 .alerts-area-form .input-group { margin-top: 0.2rem; }
+/* The weekend email's table (partials/weekend-table.htm; in the email itself, .wk in views/mail/layout-ctms.htm): resorts, best first, Saturday and Sunday rated. */
+.weekend-table { width: 100%; font-size: 0.95rem; }
+.weekend-table :is(th, td) { padding: 0.4rem 0 0.4rem 0.75rem; font-weight: 400; vertical-align: middle; white-space: nowrap; }
+.weekend-table :is(th, td):first-child { width: 100%; padding-left: 0; white-space: normal; }
+.weekend-table thead th { padding-top: 0; vertical-align: bottom; font-size: 0.78rem; color: var(--text-muted); }
+.weekend-table caption { display: none; }
+.weekend-table :is(caption, thead th:first-child) { font-size: 1rem; font-weight: 700; color: var(--bs-body-color); text-wrap: balance; }
+.weekend-table tbody tr { border-top: 1px solid var(--chart-grid); }
+.weekend-table tbody th a { font-weight: 600; }
+.weekend-table tbody th span { display: inline-block; font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; }
+.weekend-table .verdict-pill { width: 100%; }
+.weekend-table tbody .weekend-table__more { border-top: 0; }
+.weekend-table .weekend-table__more td { padding: 0 0 0.6rem; font-size: 0.85rem; line-height: 1.5; color: var(--text-muted); }
+.weekend-table__more span { display: block; }
 /* The weekend email's own sign-up: the one card on the brand's tint, so it stands apart from the forecast cards. Words,
    then fields; the wide one adds what this week's email would say (or, with nothing worth going for, what's in it). */
 .weekend-signup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 2.5rem; padding: 1.25rem; border-radius: var(--radius); background: var(--notice); }
@@ -769,19 +779,8 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .weekend-signup__form .input-group { margin: 0; }
 .weekend-signup__form > p { margin: 0; }
 .season-page .weekend-signup { margin-block: var(--stack); }
-.weekend-signup__about .weekend-pick { margin-top: 0.4rem; }
 .weekend-preview { display: grid; gap: 0.6rem; align-content: center; padding: 0.95rem 1.1rem; border-radius: var(--radius-sm); background: var(--tile); }
-.weekend-preview table { width: 100%; font-size: 0.95rem; }
-.weekend-preview :is(th, td) { padding: 0.4rem 0 0.4rem 0.75rem; font-weight: 400; vertical-align: middle; white-space: nowrap; }
-.weekend-preview :is(th, td):first-child { width: 100%; padding-left: 0; white-space: normal; }
-.weekend-preview thead th { padding-top: 0; vertical-align: bottom; font-size: 0.78rem; color: var(--text-muted); }
-.weekend-preview caption { display: none; }
-.weekend-preview :is(caption, thead th:first-child, h3) { margin: 0; font-size: 1rem; font-weight: 700; color: var(--bs-body-color); text-wrap: balance; }
-.weekend-preview h3 { margin-bottom: 0.6rem; }
-.weekend-preview tbody tr { border-top: 1px solid var(--chart-grid); }
-.weekend-preview tbody th a { font-weight: 600; }
-.weekend-preview tbody th span { font-size: 0.82rem; color: var(--text-muted); }
-.weekend-preview .verdict-pill { width: 100%; }
+.weekend-preview h3 { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 700; }
 .weekend-preview ul { list-style: none; display: grid; gap: 0.45rem; margin: 0; padding: 0; }
 .weekend-preview li { display: flex; gap: 0.5rem; }
 .weekend-preview li .icon { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.2em; color: var(--brand); }
@@ -803,16 +802,15 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .trip-results__signup { padding: 0.9rem 0; border-bottom: 1px solid var(--chart-grid); }
 .trip-results__signup a::after { content: none; }
 @media (max-width: 575.98px) {
-    .weekend-preview caption { display: table-caption; caption-side: top; padding: 0 0 0.2rem; text-align: left; }
-    .weekend-preview thead th:first-child span { display: none; }
-    .site-footer .site-footer__credits { gap: 0.6rem; }
+    .weekend-table caption { display: table-caption; caption-side: top; padding: 0 0 0.2rem; text-align: left; }
+    .weekend-table thead th:first-child span { display: none; }
 }
 @media (max-width: 399.98px) {
     .weekend-signup { padding: 1rem; }
     .weekend-preview { padding: 0.8rem; }
-    .weekend-preview table { font-size: 0.88rem; }
-    .weekend-preview :is(th, td) { padding-left: 0.4rem; }
-    .weekend-preview tbody th { overflow-wrap: anywhere; }
+    .weekend-table { font-size: 0.88rem; }
+    .weekend-table :is(th, td) { padding-left: 0.4rem; }
+    .weekend-table tbody th { overflow-wrap: anywhere; }
 }
 @media (min-width: 576px) {
     .weekend-signup--wide .weekend-signup__form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -827,10 +825,14 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .alerts-more > summary { padding: 0.5rem 0; cursor: pointer; }
 .alerts-more > .alerts-form { margin-top: 0.4rem; }
 .weekend-sample { margin-top: 1.75rem; }
-.weekend-sample__subject { font-weight: 600; padding-bottom: 0.6rem; border-bottom: 1px solid var(--chart-grid); }
-.weekend-sample__rows { padding-left: 1.2rem; margin: 0; }
-.weekend-sample__rows > li { margin-bottom: 0.7rem; }
-.weekend-sample__rows ul { padding-left: 1.1rem; margin: 0.15rem 0 0; }
+/* The sample on /alerts, drawn as the email is: its subject, the tinted head, then the table. */
+.weekend-sample__email { padding: 1.1rem 1.25rem 0.6rem; border-radius: var(--radius); background: var(--surface); }
+.weekend-sample .weekend-sample__subject { margin: 0 0 0.9rem; font-weight: 600; }
+.weekend-sample__subject span { margin-right: 0.35rem; font-weight: 400; color: var(--text-muted); }
+.weekend-sample__head { margin: 0 0 1rem; padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); background: var(--notice); }
+.weekend-sample__head h3 { margin: 0 0 0.2rem; font-size: 1.2rem; font-weight: 700; }
+.weekend-sample .weekend-sample__head p { margin: 0; }
+.weekend-sample .weekend-sample__note { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
 .alerts-option { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.4rem; }
 .alerts-option .form-select { width: auto; display: inline-block; padding-top: 0.15rem; padding-bottom: 0.15rem; }
 .alerts-form__row { display: flex; gap: 0.5rem; margin-top: 0.6rem; }

@@ -107,7 +107,6 @@ class SendWeekend extends Command
     public function compose(Subscription $sub, array $picks, array $dates): array
     {
         $u = $sub->subscriber->units === 'c' ? 'c' : 'f';
-        $day = fn (?array $d) => $d === null ? null : $d;
         $snowDay = fn (?array $d, string $name) => $name . ' ' . ($d === null ? 'n/a' : (($d['snowIn'] ?? null) === null ? 'no amount yet' : Units::snow((float) $d['snowIn'], $u)));
         $smDay = fn (?array $d, string $name) => $name . ' ' . ($d === null ? 'n/a' : $d['smHours'] . ' h');
         $rateDay = fn (?array $d, string $name) => $d && !empty($d['rating']) ? $name . ' ' . (DayVerdict::RATINGS[$d['rating']] ?? $d['rating']) : null;
@@ -120,9 +119,12 @@ class SendWeekend extends Command
                 'name' => $p['name'],
                 'state' => $p['state'],
                 'distance' => $p['distanceMi'] === null ? null : Units::distance($p['distanceMi'], $u),
-                // "Should I go?" for Saturday and Sunday, where the resort has a rating.
+                // "Should I go?" for Saturday and Sunday, where the resort has a rating: each day's for the table, and in words.
+                'days' => array_map(fn ($d) => ['rating' => $d['rating'] ?? null, 'off' => empty($d['blackedOut']) ? null : (empty($d['notValid']) ? 'Blackout' : 'Not valid')], ['sat' => $p['sat'], 'sun' => $p['sun']]),
                 'rateLine' => implode(' · ', array_filter([$rateDay($p['sat'], 'Saturday'), $rateDay($p['sun'], 'Sunday')])) ?: null,
-                'snowLine' => implode(' · ', [$snowDay($p['fri'], 'Fri'), $snowDay($p['sat'], 'Sat'), $snowDay($p['sun'], 'Sun')]),
+                // (Amounts reach about three days ahead: before Thursday there may be none at all, said once.)
+                'snowLine' => array_filter([$p['fri'], $p['sat'], $p['sun']], fn ($d) => ($d['snowIn'] ?? null) !== null)
+                    ? implode(' · ', [$snowDay($p['fri'], 'Fri'), $snowDay($p['sat'], 'Sat'), $snowDay($p['sun'], 'Sun')]) : 'no amounts yet',
                 'smLine' => SnowmakingFacts::natural($p['slug'] ?? null) ? null : implode(' · ', [$smDay($p['fri'], 'Fri'), $smDay($p['sat'], 'Sat'), $smDay($p['sun'], 'Sun')]),
                 'bestLine' => $p['best'] ? 'Best day: ' . Carbon::parse($p['best']['date'])->format('l') : null,
                 'blackoutLine' => $out ? ($off === count($out) ? 'Not valid ' : ($off ? 'Not covered ' : 'Blacked out ')) . implode(' and ', array_map(fn ($d) => Carbon::parse($d['date'])->format('l'), $out)) . ' on your ' . $passNames : null,

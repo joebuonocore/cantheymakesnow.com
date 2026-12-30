@@ -124,13 +124,13 @@ The header switch is a `.seg-toggle`: "N. Am." (the default, US and Canada), "US
 
 ### The weekend email's card
 
-`.weekend-signup` (`partials/weekend-signup.htm`): the only card on `--notice`, and the only one with a heading larger than a card title, since it's the one thing on the page we ask for. Two forms:
-- **Wide** (home, season): words and form on the left, and beside them what this week's email would say, the first three picks near the visitor with Saturday and Sunday rated (`.weekend-preview`, the usual rating pills). Where nothing's worth going for, or there's no forecast, the same box says what's in every email, so the card never changes shape.
-- **Compact** (the snow forecast's column, the trip planner's list): the same words, one pick as a sentence, then the form.
+`.weekend-signup` (`partials/weekend-signup.htm`): the only card on `--notice`, and the only one with a heading larger than a card title, since it's the one thing on the page we ask for. Words, a preview of this week's email (the first three picks near the visitor), then the form; `wide` (home, season) puts the preview beside the form from 1200px. Where nothing's worth going for, or there's no forecast, the preview says what's in every email, so the card never changes shape.
+
+**One table everywhere:** the preview, the sample on /alerts and the email itself show the same thing, a resort a row with Saturday and Sunday rated (`.weekend-table`, `partials/weekend-table.htm`; site.js builds it for a visitor's own place). The email (`views/mail/weekend.htm`, `.wk-*` in `layout-ctms.htm`) redraws it with what email apps support: the rating mark is a small box whose top border is the empty part. Change one, change all three. The email also has a plain-text part.
 
 ### Footer
 
-The last row keeps our own notice ("© 2026 Albright Labs LLC") apart from other people's data and the credits their licences ask for: left column, then the other two columns with one credit a line (stacked on phones).
+The last block is two rows: our own notice ("© 2026 Albright Labs LLC"), then other people's data and the credits their licences ask for.
 
 ### Lift hours and night skiing (resort sidebar)
 

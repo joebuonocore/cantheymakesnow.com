@@ -2618,9 +2618,10 @@
             link.textContent = resort.name;
             return link;
         }
-        // The wide card's preview, as partials/weekend-signup.htm draws it.
+        // The preview, as partials/weekend-table.htm draws it.
         function table(where, rows) {
             var box = document.createElement('table');
+            box.className = 'weekend-table';
             box.createCaption().textContent = where;
             var head = box.createTHead().insertRow();
             [where, 'Sat', 'Sun'].forEach(function (label) {
@@ -2680,15 +2681,9 @@
                 }
                 var spot = card.querySelector('[data-pick="near"]');
                 var where = data.pick.when + ' near ' + (/^(my location|your )/i.test(near.label) ? 'you' : near.label);
-                if (card.classList.contains('weekend-signup--wide')) {
-                    spot.appendChild(table(where, data.pick.rows || []));
-                    return;
-                }
-                spot.appendChild(document.createTextNode(where + ': '));
-                spot.appendChild(resortLink(data.pick));
-                spot.appendChild(document.createTextNode('. ' + data.pick.says));
+                spot.appendChild(table(where, data.pick.rows));
             }
-            fetch('/weekend/pick.json', { method: 'POST', body: new URLSearchParams({ lat: near.lat.toFixed(1), lon: near.lon.toFixed(1) }) })
+            fetch('/weekend/picks.json', { method: 'POST', body: new URLSearchParams({ lat: near.lat.toFixed(1), lon: near.lon.toFixed(1) }) })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .catch(function () { return null; })
                 .then(answer);

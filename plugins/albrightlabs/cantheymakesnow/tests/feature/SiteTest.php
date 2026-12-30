@@ -588,7 +588,7 @@ class SiteTest extends PluginTestCase
     public function testTheWeekendEmailHasItsOwnSignUp()
     {
         Resort::query()->update(['is_enabled' => false]);
-        foreach (['weekend-sample', 'weekend-previews'] as $key) {
+        foreach (['weekend-email-sample', 'weekend-previews'] as $key) {
             \Cache::forget($key);
         }
         try {
@@ -599,14 +599,9 @@ class SiteTest extends PluginTestCase
                 $this->assertSame(1, substr_count($page, '<section class="weekend-signup'), $url);
                 $this->assertStringContainsString('data-placement="' . $placement . '"', $page);
                 // With a real pick for each part of the world that has one, and the way to the sample.
-                if (in_array($placement, ['home', 'season'], true)) {
-                    // Across the page: the email's first picks, both days rated.
-                    $this->assertMatchesRegularExpression('#data-pick="us">\s*<table>\s*<caption>This weekend near Boston</caption>\s*<thead><tr><th scope="col"><span>This weekend near Boston</span></th>.*?/resorts/near-hill">Near-hill</a> <span>VT</span></th>(<td><span class="verdict-pill verdict-pill--sm" data-rating="good">.*?Good</span></td>){2}</tr>\s*</tbody>#s', $page);
-                    $this->assertMatchesRegularExpression('#data-pick="eu">\s*<table>\s*<caption>This weekend near Munich</caption>\s*<thead><tr><th scope="col"><span>This weekend near Munich</span></th>.*?/resorts/bayern-berg">Bayern-berg</a> <span>Tyrol</span>#s', $page);
-                } else {
-                    $this->assertMatchesRegularExpression('#data-pick="us">This weekend near Boston: <a href="[^"]*/resorts/near-hill">Near-hill, VT</a>\. Saturday looks good\.#', $page);
-                    $this->assertMatchesRegularExpression('#data-pick="eu">This weekend near Munich: <a href="[^"]*/resorts/bayern-berg">Bayern-berg, Tyrol</a>\. Saturday looks like a powder day\.#', $page);
-                }
+                // The email's first picks, both days rated, the same table on every card.
+                $this->assertMatchesRegularExpression('#data-pick="us">\s*<table class="weekend-table">.*?<caption>This weekend near Boston</caption>.*?/resorts/near-hill">Near-hill</a> <span>VT</span></th>(<td><span class="verdict-pill verdict-pill--sm" data-rating="good">.*?Good</span></td>){2}</tr>#s', $page);
+                $this->assertMatchesRegularExpression('#data-pick="eu">\s*<table class="weekend-table">.*?<caption>This weekend near Munich</caption>.*?/resorts/bayern-berg">Bayern-berg</a> <span>Tyrol</span>#s', $page);
                 $this->assertStringContainsString('data-has="us eu"', $page);
                 $this->assertStringNotContainsString('data-pick="jp"', $page);
                 $this->assertStringContainsString('/alerts#weekend-sample', $page);
@@ -618,25 +613,25 @@ class SiteTest extends PluginTestCase
                 ->assertSee('data-placement="trip" data-point="Stowe, VT"', false)->assertSee('<input type="hidden" name="lat" value="42.36"><input type="hidden" name="lon" value="-71.06">', false); // (the tests' geocoder names every point that)
 
             // The sample on /alerts is the real email's text for Boston, with only the days it has numbers for.
-            $this->get('/alerts')->assertStatus(200)->assertSee('id="weekend-sample"', false)->assertSee('Where to ski this weekend near Boston, MA: Near-hill')->assertSee('weekend of Jan 16 and 17')->assertDontSee('no amount yet')->assertDontSee('n/a');
+            $this->get('/alerts')->assertStatus(200)->assertSee('id="weekend-sample"', false)->assertSee('Where to ski this weekend near Boston, MA: Near-hill')->assertSee('Jan 16 and 17, within 200 miles of Boston, MA.')->assertSee('<tr class="weekend-table__more">', false)->assertDontSee('no amount yet')->assertDontSee('n/a');
             // On a Sunday they're for the next one, whose Sunday isn't forecast yet.
             \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2027-01-17 10:00', 'America/New_York'));
             Resort::query()->update(['is_enabled' => false]);
             $this->weekAhead([['sunday-hill', 'VT', 43.1, -71.6, 'America/New_York', null, 'fair']]);
-            \Cache::forget('weekend-sample');
+            \Cache::forget('weekend-email-sample');
             \Cache::forget('weekend-previews');
             $this->get('/season')->assertSee('Next weekend near Boston')->assertSee('Fair</span></td><td><span aria-hidden="true">–</span><span class="visually-hidden">no forecast yet</span></td>', false);
-            $this->get('/snow-forecast')->assertSee('Next weekend near Boston')->assertSee('Saturday looks fair.');
-            $this->get('/alerts')->assertSee('weekend of Jan 23 and 24')->assertDontSee('n/a');
+            $this->get('/snow-forecast')->assertSee('Next weekend near Boston');
+            $this->get('/alerts')->assertSee('Jan 23 and 24, within')->assertDontSee('n/a');
             // Nothing to pick from: no line, no sample and no link to one.
             Resort::query()->update(['last_checked_at' => null]);
-            \Cache::forget('weekend-sample');
+            \Cache::forget('weekend-email-sample');
             \Cache::forget('weekend-previews');
             $this->get('/season')->assertStatus(200)->assertSee('every Thursday')->assertDontSee('data-pick="us"', false)->assertDontSee('#weekend-sample')->assertSee('data-has=""', false)->assertSee('In every email');
             $this->get('/alerts')->assertStatus(200)->assertDontSee('id="weekend-sample"', false);
         } finally {
             \Carbon\Carbon::setTestNow();
-            \Cache::forget('weekend-sample');
+            \Cache::forget('weekend-email-sample');
             \Cache::forget('weekend-previews');
         }
     }
@@ -747,11 +742,11 @@ class SiteTest extends PluginTestCase
         $this->assertStringNotContainsString('Far-hill', $mail());
 
         // A visitor's own starting point: the nearest good weekend, or nothing at all; never kept in an address.
-        $this->postJson('/weekend/pick.json', ['lat' => 43.21, 'lon' => -71.49])->assertStatus(200)->assertJsonPath('pick.name', 'Near-hill, VT')
+        $this->postJson('/weekend/picks.json', ['lat' => 43.21, 'lon' => -71.49])->assertStatus(200)->assertJsonPath('pick.when', fn ($when) => in_array($when, ['This weekend', 'Next weekend'], true))
             ->assertJsonPath('pick.rows', [['name' => 'Near-hill', 'state' => 'VT', 'sat' => 'good', 'sun' => 'good', 'url' => url('/resorts/near-hill')]]);
-        $this->postJson('/weekend/pick.json', ['lat' => 25.76, 'lon' => -80.19])->assertStatus(200)->assertJsonPath('pick', null);
-        $this->postJson('/weekend/pick.json', ['lat' => 'x', 'lon' => 200])->assertStatus(404);
-        $this->get('/weekend/pick.json?lat=43.2&lon=-71.5')->assertStatus(404);
+        $this->postJson('/weekend/picks.json', ['lat' => 25.76, 'lon' => -80.19])->assertStatus(200)->assertJsonPath('pick', null);
+        $this->postJson('/weekend/picks.json', ['lat' => 'x', 'lon' => 200])->assertStatus(404);
+        $this->get('/weekend/picks.json?lat=43.2&lon=-71.5')->assertStatus(404);
     }
 
     public function testCopiesOfPagesCarryTheSiteThroughARush()
@@ -2318,13 +2313,25 @@ class SiteTest extends PluginTestCase
         $this->assertStringStartsWith('Where to ski this weekend near ', $sent[0]->getSubject());
         $this->assertStringContainsString('Test-ridge, 15″ of new snow', $sent[0]->getSubject());
         $body = (string) $sent[0]->getHtmlBody();
-        $this->assertStringContainsString('1. Test-ridge, VT', $body);
-        $this->assertStringContainsString('2. Test-peak, VT', $body);
+        // The sample's table: best first, each day rated, its details under it. (Styles are inlined, and nothing is left as Markdown.)
+        $this->assertStringContainsString('<h1', $body);
+        $said = fn (string $cell) => preg_replace('/^[\s\x{200B}]+|[\s\x{200B}]+$/u', '', html_entity_decode(strip_tags($cell)));
+        $rows = fn (string $html) => preg_match_all('#<td class="wk-name"[^>]*>\s*<a [^>]*>([^<]+)</a>\s*<span[^>]*>([^<]+)</span>\s*</td>\s*<td class="wk-rate"[^>]*>(.*?)</td>\s*<td class="wk-rate"[^>]*>(.*?)</td>#s', $html, $m, PREG_SET_ORDER)
+            ? array_map(fn ($r) => [$r[1], $said($r[2]), $said($r[3]), $said($r[4])], $m) : [];
+        $this->assertSame([['Test-ridge', 'Good', '–'], ['Test-peak', '–', '–']], array_map(fn ($r) => [$r[0], $r[2], $r[3]], $rows($body)));
+        $this->assertStringStartsWith('VT · ', $rows($body)[0][1]);
+        $this->assertMatchesRegularExpression('#<span class="wk-bar" style="[^"]*height: ?10px#', $body);
+        $this->assertDoesNotMatchRegularExpression('#\*\*|&lt;(td|span|table)|<(pre|code)#', $body);
+        // The plain version for apps without HTML.
+        $text = (string) $sent[0]->getTextBody();
+        $this->assertStringContainsString('1. Test-ridge, VT', $text);
+        $this->assertStringContainsString('2. Test-peak, VT', $text);
+        $this->assertStringContainsString('Should I go? Saturday Good', $text);
+        $this->assertDoesNotMatchRegularExpression('#<(td|span|table|p)\b#', $text);
         $this->assertStringNotContainsString('Test-far', $body);
         $this->assertStringContainsString('Sun no amount yet', $body);
         $this->assertDoesNotMatchRegularExpression('/ h-|h- (Best|Should)/', $body, 'each line of its own');
-        $this->assertMatchesRegularExpression('#<li[^>]*>\s*Cold enough to make snow: [^<]*</li>#', $body);
-        $this->assertStringContainsString('Should I go? Saturday Good', $body);
+        $this->assertMatchesRegularExpression('#<br ?/?>Cold enough to make snow: [^<]*<br#', $body);
         $this->assertStringContainsString('utm_campaign=weekend', $body);
         $this->assertSame(now('America/New_York')->toDateString(), (string) Subscription::find($sub->id)->last_weekend_sent_on);
 
@@ -2356,6 +2363,7 @@ class SiteTest extends PluginTestCase
             $this->assertStringContainsString('on your Ikon Base Pass', $body);
             $this->assertStringNotContainsString('Test-ridge', $body);
             $this->assertStringContainsString('Blacked out Saturday on your Ikon Base Pass', $body);
+            $this->assertSame([['Test-peak', 'Blackout', '–']], array_map(fn ($r) => [$r[0], $r[2], $r[3]], $rows($body)));
         } finally {
             \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);
         }
