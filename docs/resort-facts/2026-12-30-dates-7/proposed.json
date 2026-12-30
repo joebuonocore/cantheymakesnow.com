@@ -1,0 +1,85 @@
+{
+  "made": "2026-12-30",
+  "hours": [
+    {"slug": "bryce-resort", "weekday": {"open": "10:00", "close": "16:30"}, "weekend": null, "season": null,
+     "periods": [
+       {"from": "2026-12-26", "to": "2026-12-30", "weekday": {"open": "09:00", "close": "20:30"}, "weekend": null},
+       {"from": "2026-12-31", "to": "2026-12-31", "weekday": {"open": "09:00", "close": "16:30"}, "weekend": null},
+       {"from": "2027-01-01", "to": "2027-01-02", "weekday": {"open": "09:00", "close": "20:30"}, "weekend": null},
+       {"from": "2027-01-17", "to": "2027-01-17", "weekday": {"open": "09:00", "close": "20:30"}, "weekend": null},
+       {"from": "2027-01-18", "to": "2027-01-18", "weekday": {"open": "09:00", "close": "16:30"}, "weekend": null},
+       {"from": "2027-02-14", "to": "2027-02-14", "weekday": {"open": "09:00", "close": "20:30"}, "weekend": null},
+       {"from": "2027-02-15", "to": "2027-02-15", "weekday": {"open": "09:00", "close": "16:30"}, "weekend": null}
+     ],
+     "source": "https://bryceresort.com/mountain-info/hours",
+     "note": "Daily 10 to 4:30; holiday hours as dated on the page."}
+  ],
+  "night": [
+    {"slug": "bryce-resort", "schedule": [],
+     "extra": [
+       {"from": "2026-12-28", "to": "2026-12-30", "days": ["mon", "tue", "wed"], "close": "20:30"},
+       {"from": "2027-01-01", "to": "2027-01-02", "days": ["fri", "sat"], "close": "20:30"},
+       {"from": "2027-01-17", "to": "2027-01-17", "days": ["sun"], "close": "20:30"},
+       {"from": "2027-02-14", "to": "2027-02-14", "days": ["sun"], "close": "20:30"}
+     ],
+     "season": null, "partial": true,
+     "source": "https://bryceresort.com/mountain-info/hours",
+     "note": "Night tickets start at 4:30 PM. Regular-season night closing times are not posted."},
+    {"slug": "massanutten-resort",
+     "schedule": [{"days": ["mon", "fri", "sat", "sun"], "close": "21:00"}],
+     "extra": [
+       {"from": "2027-01-15", "to": "2027-01-15", "days": ["fri"], "close": "20:30"},
+       {"from": "2027-02-12", "to": "2027-02-12", "days": ["fri"], "close": "20:30"}
+     ],
+     "season": {"from": "2027-01-01", "to": "2027-02-28"},
+     "source": "https://www.massresort.com/snow-sports/hours-rates/",
+     "note": "Evenings from the 2026-27 slope calendar hours."},
+    {"slug": "woodward-park-city",
+     "schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "19:00"}],
+     "extra": [], "season": null,
+     "source": "https://www.woodwardparkcity.com/tickets/ski-ride/",
+     "note": "Hot Laps lift and select terrain are lit."}
+  ],
+  "noNight": [
+    {"slug": "bromley-mountain", "source": "https://www.bromley.com/snow-report"},
+    {"slug": "burke-mountain", "source": "https://www.skiburke.com/the-mountain/weather-conditions"},
+    {"slug": "jay-peak-resort", "source": "https://jaypeakresort.com/trip-planning/hours-operation"},
+    {"slug": "mont-sutton", "source": "https://montsutton.com/la-montagne/conditions-de-ski/"},
+    {"slug": "owls-head", "source": "https://owlshead.com/conditions-de-ski/"},
+    {"slug": "ski-la-reserve", "source": "https://skilareserve.com/calendrier/"},
+    {"slug": "ski-vallee-bleue", "source": "https://www.valleebleue.com/"},
+    {"slug": "snowbasin", "source": "https://www.snowbasin.com/the-mountain/mountain-report/"},
+    {"slug": "terry-peak", "source": "https://terrypeak.com/"}
+  ],
+  "seasons": [
+    {"slug": "beaver-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skiutah.com/members/beaver-mountain/snowreport", "note": "Ski Utah report: lifts open. The resort's own site shows no lift status."},
+    {"slug": "bromley-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.bromley.com/snow-report", "note": "Snow report: 2 of 8 lifts open."},
+    {"slug": "bryce-resort", "opens": "2026-12-19", "closes": null, "waiting": null, "open": "2026-12-28", "source": "https://bryceresort.com/alerts/opening-day-saturday-12-19-26", "note": "Opening day from a search result (the alert page returns 404 now). Conditions page of Dec 28: 3 of 5 lifts open."},
+    {"slug": "burke-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.skiburke.com/the-mountain/weather-conditions", "note": "Undated report, read Dec 30: Mid-Burke Express spinning 9 to 4."},
+    {"slug": "cherry-peak", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skiutah.com/members/cherry/snowreport", "note": "Ski Utah report: 5 of 38 runs open. The resort's own report is undated and shows 2 of 4 lifts open."},
+    {"slug": "jay-peak-resort", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://digital.jaypeakresort.com/conditions/snow-report/snow-report/", "note": "Snow report: 6 of 9 lifts open."},
+    {"slug": "magic-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.magicmtn.com/snow-report", "note": "Snow report: only the Abracadabra tow is open."},
+    {"slug": "massanutten-resort", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.onthesnow.com/virginia/massanutten/skireport", "note": "OnTheSnow report: 6 of 8 lifts open. The resort's own status pages load no data."},
+    {"slug": "mont-sutton", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://montsutton.com/la-montagne/conditions-de-ski/", "note": "Conditions report: 1 of 7 lifts open."},
+    {"slug": "nordic-valley", "opens": "2026-12-17", "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.nordicvalley.ski/faqs/", "note": "FAQ gives the scheduled opening day. Open status from the Ski Utah report of Dec 29 (26 of 42 runs)."},
+    {"slug": "ober-gatlinburg", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.obergatlinburg.com/slope-report", "note": "Slope report: 5 slopes open."},
+    {"slug": "owls-head", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://owlshead.com/conditions-de-ski/", "note": "Conditions for Dec 30: 2 of 6 lifts open."},
+    {"slug": "powder-mountain", "opens": null, "closes": null, "waiting": null, "open": "2026-12-28", "source": "https://powdermountain.com/conditions", "note": "Report of Dec 28: lifts running."},
+    {"slug": "ski-la-reserve", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://skilareserve.com/conditions/", "note": "Undated conditions page, read Dec 30: 2 of 40 trails open."},
+    {"slug": "ski-saint-bruno", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://skisaintbruno.ca/conditions/", "note": "Today's conditions: 3 of 8 lifts open."},
+    {"slug": "ski-vallee-bleue", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.valleebleue.com/", "note": "Read Dec 30: open 9 to 4, 3 of 3 lifts."},
+    {"slug": "snowbasin", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.snowbasin.com/the-mountain/mountain-report/", "note": "Mountain report: 11 of 13 lifts open."},
+    {"slug": "sommet-saint-sauveur", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.sommets.com/en/ski-mountains/sommet-saint-sauveur/", "note": "Page shows We're open, 6 of 9 lifts."},
+    {"slug": "stoneham", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skicentral.com/stoneham.html", "note": "SkiCentral report: open, 4 lifts. The resort's own conditions page is not readable as text."},
+    {"slug": "sundance-mountain-resort", "opens": "2026-12-04", "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.sundanceresort.com/events/opening-day", "note": "Open status from the mountain report of Dec 29."},
+    {"slug": "terry-peak", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://terrypeak.com/", "note": "Home page, read Dec 30: lifts open daily, 4 of 5."},
+    {"slug": "val-saint-come", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.valsaintcome.com/en/conditions-and-schedule", "note": "Today's conditions: 3 of 4 lifts open."},
+    {"slug": "vallee-du-parc", "opens": null, "closes": null, "waiting": null, "open": "2026-12-30", "source": "https://www.valleeduparc.com/conditions", "note": "Live conditions, read Dec 30: 2 of 3 chairlifts open."},
+    {"slug": "wintergreen-resort", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.wintergreenresort.com/", "note": "Mountain update on the home page: skiing under way."},
+    {"slug": "woodward-park-city", "opens": null, "closes": null, "waiting": null, "open": "2026-12-29", "source": "https://www.skiutah.com/members/woodward-park-city/snowreport", "note": "Ski Utah report: Hot Laps chair spinning."}
+  ],
+  "unknown": [
+    {"slug": "lyndon-outing-club", "reason": "No statement dated this season that it is open, and no opening or closing day, on https://www.skilyndon.com/ or SkiCentral."},
+    {"slug": "petit-chamonix", "reason": "No opening day or current status. The site says Dec 20 to Jan 6 only if snow allows (https://petitchamonix.com/2026/) and its conditions page was last updated for last season. Night skiing also not confirmed."}
+  ]
+}

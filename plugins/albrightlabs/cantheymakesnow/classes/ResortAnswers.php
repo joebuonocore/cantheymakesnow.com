@@ -61,7 +61,7 @@ class ResortAnswers
     }
 
     /** Ski reports that stand in where a resort's own site says nothing or can't be read. */
-    const REPORTS = ['skicentral.com' => "SkiCentral's ski report", 'onthesnow.com' => "OnTheSnow's ski report", 'skiidaho.us' => 'Ski Idaho'];
+    const REPORTS = ['skicentral.com' => "SkiCentral's ski report", 'onthesnow.com' => "OnTheSnow's ski report", 'skiidaho.us' => 'Ski Idaho', 'skiutah.com' => "Ski Utah's report"];
 
     /** Who showed it open: "OnTheSnow's ski report for Pats Peak", or "Pats Peak's own site". */
     protected static function seenBy(string $name, ?string $source): string

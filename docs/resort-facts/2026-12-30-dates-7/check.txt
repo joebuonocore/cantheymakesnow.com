@@ -1,0 +1,39 @@
+changed  hours    bryce-resort  {"weekday": {"open": "10:00", "close": "16:30"}, "weekend": null, "season": null, "source": "https://bryceresort.com/mountain-info/hours", "note": "Daily 10 to 
+new      night    bryce-resort  {"schedule": [], "extra": [{"from": "2026-12-28", "to": "2026-12-30", "days": ["mon", "tue", "wed"], "close": "20:30"}, {"from": "2027-01-01", "to": "2027-01-02
+new      night    massanutten-resort  {"schedule": [{"days": ["mon", "fri", "sat", "sun"], "close": "21:00"}], "extra": [{"from": "2027-01-15", "to": "2027-01-15", "days": ["fri"], "close": "20:30"}
+new      night    woodward-park-city  {"schedule": [{"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "close": "19:00"}], "extra": [], "season": null, "source": "https://www.woodwardparkci
+new      noNight  bromley-mountain
+new      noNight  burke-mountain
+new      noNight  jay-peak-resort
+new      noNight  mont-sutton
+new      noNight  owls-head
+new      noNight  ski-la-reserve
+new      noNight  ski-vallee-bleue
+new      noNight  snowbasin
+new      noNight  terry-peak
+new      season   beaver-mountain  {"opens": null, "closes": null, "source": "https://www.skiutah.com/members/beaver-mountain/snowreport", "note": "Ski Utah report: lifts open. The resort's own s
+new      season   bromley-mountain  {"opens": null, "closes": null, "source": "https://www.bromley.com/snow-report", "note": "Snow report: 2 of 8 lifts open.", "checked": "2026-12-30", "open": "20
+changed  season   bryce-resort  {"opens": "2026-12-19", "closes": null, "source": "https://bryceresort.com/alerts/opening-day-saturday-12-19-26", "note": "Opening day from a search result (the
+new      season   burke-mountain  {"opens": null, "closes": null, "source": "https://www.skiburke.com/the-mountain/weather-conditions", "note": "Undated report, read Dec 30: Mid-Burke Express sp
+new      season   cherry-peak  {"opens": null, "closes": null, "source": "https://www.skiutah.com/members/cherry/snowreport", "note": "Ski Utah report: 5 of 38 runs open. The resort's own rep
+new      season   jay-peak-resort  {"opens": null, "closes": null, "source": "https://digital.jaypeakresort.com/conditions/snow-report/snow-report/", "note": "Snow report: 6 of 9 lifts open.", "c
+new      season   magic-mountain  {"opens": null, "closes": null, "source": "https://www.magicmtn.com/snow-report", "note": "Snow report: only the Abracadabra tow is open.", "checked": "2026-12-
+new      season   massanutten-resort  {"opens": null, "closes": null, "source": "https://www.onthesnow.com/virginia/massanutten/skireport", "note": "OnTheSnow report: 6 of 8 lifts open. The resort's
+new      season   mont-sutton  {"opens": null, "closes": null, "source": "https://montsutton.com/la-montagne/conditions-de-ski/", "note": "Conditions report: 1 of 7 lifts open.", "checked": "
+changed  season   nordic-valley  {"opens": "2026-12-17", "closes": null, "source": "https://www.nordicvalley.ski/faqs/", "note": "FAQ gives the scheduled opening day. Open status from the Ski U
+new      season   ober-gatlinburg  {"opens": null, "closes": null, "source": "https://www.obergatlinburg.com/slope-report", "note": "Slope report: 5 slopes open.", "checked": "2026-12-30", "open"
+new      season   owls-head  {"opens": null, "closes": null, "source": "https://owlshead.com/conditions-de-ski/", "note": "Conditions for Dec 30: 2 of 6 lifts open.", "checked": "2026-12-30
+new      season   powder-mountain  {"opens": null, "closes": null, "source": "https://powdermountain.com/conditions", "note": "Report of Dec 28: lifts running.", "checked": "2026-12-30", "open": 
+new      season   ski-la-reserve  {"opens": null, "closes": null, "source": "https://skilareserve.com/conditions/", "note": "Undated conditions page, read Dec 30: 2 of 40 trails open.", "checked
+new      season   ski-saint-bruno  {"opens": null, "closes": null, "source": "https://skisaintbruno.ca/conditions/", "note": "Today's conditions: 3 of 8 lifts open.", "checked": "2026-12-30", "op
+new      season   ski-vallee-bleue  {"opens": null, "closes": null, "source": "https://www.valleebleue.com/", "note": "Read Dec 30: open 9 to 4, 3 of 3 lifts.", "checked": "2026-12-30", "open": "2
+new      season   snowbasin  {"opens": null, "closes": null, "source": "https://www.snowbasin.com/the-mountain/mountain-report/", "note": "Mountain report: 11 of 13 lifts open.", "checked":
+new      season   sommet-saint-sauveur  {"opens": null, "closes": null, "source": "https://www.sommets.com/en/ski-mountains/sommet-saint-sauveur/", "note": "Page shows We're open, 6 of 9 lifts.", "che
+new      season   stoneham  {"opens": null, "closes": null, "source": "https://www.skicentral.com/stoneham.html", "note": "SkiCentral report: open, 4 lifts. The resort's own conditions pag
+changed  season   sundance-mountain-resort  {"opens": "2026-12-04", "closes": null, "source": "https://www.sundanceresort.com/events/opening-day", "note": "Open status from the mountain report of Dec 29."
+new      season   terry-peak  {"opens": null, "closes": null, "source": "https://terrypeak.com/", "note": "Home page, read Dec 30: lifts open daily, 4 of 5.", "checked": "2026-12-30", "open"
+new      season   val-saint-come  {"opens": null, "closes": null, "source": "https://www.valsaintcome.com/en/conditions-and-schedule", "note": "Today's conditions: 3 of 4 lifts open.", "checked"
+new      season   vallee-du-parc  {"opens": null, "closes": null, "source": "https://www.valleeduparc.com/conditions", "note": "Live conditions, read Dec 30: 2 of 3 chairlifts open.", "checked":
+new      season   wintergreen-resort  {"opens": null, "closes": null, "source": "https://www.wintergreenresort.com/", "note": "Mountain update on the home page: skiing under way.", "checked": "2026-
+new      season   woodward-park-city  {"opens": null, "closes": null, "source": "https://www.skiutah.com/members/woodward-park-city/snowreport", "note": "Ski Utah report: Hot Laps chair spinning.", 
+38 changes, 0 skipped, 2 unknown.

@@ -2050,6 +2050,51 @@
    "note": "70 lit runs. Nuits Blanches to 1 AM (Village side): Jan 2, 9 and 23, Feb 6, 20 and 27, from its event pages. Some sectors close earlier.",
    "checked": "2026-12-28"
   },
+  "bryce-resort": {
+   "schedule": [],
+   "extra": [
+    {
+     "from": "2026-12-28",
+     "to": "2026-12-30",
+     "days": [
+      "mon",
+      "tue",
+      "wed"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-01-01",
+     "to": "2027-01-02",
+     "days": [
+      "fri",
+      "sat"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-01-17",
+     "to": "2027-01-17",
+     "days": [
+      "sun"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-14",
+     "to": "2027-02-14",
+     "days": [
+      "sun"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "partial": true,
+   "season": null,
+   "source": "https://bryceresort.com/mountain-info/hours",
+   "note": "Night tickets start at 4:30 PM. Regular-season night closing times are not posted.",
+   "checked": "2026-12-30"
+  },
   "buck-hill": {
    "schedule": [
     {
@@ -8883,6 +8928,44 @@
    "source": "https://www.town.mashike.hokkaido.jp/menu/kanko/ski/syoski.html",
    "note": "Night 17:00 to 21:00, Fridays and Saturdays in January and February. In March it runs weekdays and Saturdays (weekdays from 13:00). The page is not dated for this season.",
    "checked": "2026-12-27"
+  },
+  "massanutten-resort": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "21:00"
+    }
+   ],
+   "extra": [
+    {
+     "from": "2027-01-15",
+     "to": "2027-01-15",
+     "days": [
+      "fri"
+     ],
+     "close": "20:30"
+    },
+    {
+     "from": "2027-02-12",
+     "to": "2027-02-12",
+     "days": [
+      "fri"
+     ],
+     "close": "20:30"
+    }
+   ],
+   "season": {
+    "from": "2027-01-01",
+    "to": "2027-02-28"
+   },
+   "source": "https://www.massresort.com/snow-sports/hours-rates/",
+   "note": "Evenings from the 2026-27 slope calendar hours.",
+   "checked": "2026-12-30"
   },
   "matsudai-family": {
    "schedule": [
@@ -17208,6 +17291,27 @@
    "note": "Wednesday to Saturday to Mar 13, plus Dec 28 and 29; New Year's Eve closes at 4 PM.",
    "checked": "2026-12-28"
   },
+  "woodward-park-city": {
+   "schedule": [
+    {
+     "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ],
+     "close": "19:00"
+    }
+   ],
+   "extra": [],
+   "season": null,
+   "source": "https://www.woodwardparkcity.com/tickets/ski-ride/",
+   "note": "Hot Laps lift and select terrain are lit.",
+   "checked": "2026-12-30"
+  },
   "yashima": {
    "schedule": [],
    "extra": [
@@ -17795,6 +17899,42 @@
   },
   "whitecap-mountains": {
    "source": "https://whitecapresort.com/winter/snow-report",
+   "checked": "2026-12-30"
+  },
+  "bromley-mountain": {
+   "source": "https://www.bromley.com/snow-report",
+   "checked": "2026-12-30"
+  },
+  "burke-mountain": {
+   "source": "https://www.skiburke.com/the-mountain/weather-conditions",
+   "checked": "2026-12-30"
+  },
+  "jay-peak-resort": {
+   "source": "https://jaypeakresort.com/trip-planning/hours-operation",
+   "checked": "2026-12-30"
+  },
+  "mont-sutton": {
+   "source": "https://montsutton.com/la-montagne/conditions-de-ski/",
+   "checked": "2026-12-30"
+  },
+  "owls-head": {
+   "source": "https://owlshead.com/conditions-de-ski/",
+   "checked": "2026-12-30"
+  },
+  "ski-la-reserve": {
+   "source": "https://skilareserve.com/calendrier/",
+   "checked": "2026-12-30"
+  },
+  "ski-vallee-bleue": {
+   "source": "https://www.valleebleue.com/",
+   "checked": "2026-12-30"
+  },
+  "snowbasin": {
+   "source": "https://www.snowbasin.com/the-mountain/mountain-report/",
+   "checked": "2026-12-30"
+  },
+  "terry-peak": {
+   "source": "https://terrypeak.com/",
    "checked": "2026-12-30"
   }
  }
