@@ -2619,7 +2619,7 @@
             return link;
         }
         // The preview, as partials/weekend-table.htm draws it.
-        function table(where, rows) {
+        function table(where, rows, satOver) {
             var box = document.createElement('table');
             box.className = 'weekend-table';
             box.createCaption().textContent = where;
@@ -2641,10 +2641,10 @@
                 th.appendChild(document.createTextNode(' '));
                 th.appendChild(state);
                 tr.appendChild(th);
-                [row.sat, row.sun].forEach(function (rating) {
+                [row.sat, row.sun].forEach(function (rating, i) {
                     var cell = tr.insertCell();
                     if (!rating) {
-                        cell.innerHTML = '<span aria-hidden="true">–</span><span class="visually-hidden">no forecast yet</span>';
+                        cell.innerHTML = '<span aria-hidden="true">–</span><span class="visually-hidden">' + (satOver && i === 0 ? 'over' : 'no forecast yet') + '</span>';
                         return;
                     }
                     var pill = document.createElement('span');
@@ -2681,7 +2681,7 @@
                 }
                 var spot = card.querySelector('[data-pick="near"]');
                 var where = data.pick.when + ' near ' + (/^(my location|your )/i.test(near.label) ? 'you' : near.label);
-                spot.appendChild(table(where, data.pick.rows));
+                spot.appendChild(table(where, data.pick.rows, data.pick.satOver));
             }
             fetch('/weekend/picks.json', { method: 'POST', body: new URLSearchParams({ lat: near.lat.toFixed(1), lon: near.lon.toFixed(1) }) })
                 .then(function (r) { return r.ok ? r.json() : null; })

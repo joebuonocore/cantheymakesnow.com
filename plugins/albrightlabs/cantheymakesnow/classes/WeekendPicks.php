@@ -66,7 +66,7 @@ class WeekendPicks
     }
 
     /**
-     * The sign-up card's preview of the email: 'when' ("This weekend") and 'rows', the first ROWS picks worth going
+     * The sign-up card's preview of the email: 'when' ("This weekend"), 'satOver' (Saturday afternoon: only Sunday is left) and 'rows', the first ROWS picks worth going
      * for, each with name, state, slug and its rating for 'sat' and 'sun' (null: that day is over or has no forecast
      * yet). Null when the first pick's better day isn't at least Fair: no advert for a bad weekend.
      */
@@ -78,7 +78,7 @@ class WeekendPicks
         }
         $over = $local->isSaturday() && $local->hour >= 12; // (on Sunday, the picks are for the next weekend)
         $worth = array_values(array_filter($picks, fn ($p) => self::goodDays($p, $local)));
-        return ['when' => $local->isSunday() ? 'Next weekend' : 'This weekend', 'rows' => array_map(fn ($p) => [
+        return ['when' => $local->isSunday() ? 'Next weekend' : 'This weekend', 'satOver' => $over, 'rows' => array_map(fn ($p) => [
             'name' => $p['name'], 'state' => Resort::stateLabel($p['state']), 'slug' => $p['slug'],
             'sat' => $over ? null : ($p['sat']['rating'] ?? null), 'sun' => $p['sun']['rating'] ?? null,
         ], array_slice($worth, 0, self::ROWS))];

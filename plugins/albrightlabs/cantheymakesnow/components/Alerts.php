@@ -130,7 +130,7 @@ class Alerts extends ComponentBase
             unset($row);
             // The same rows as the site's table shows them (partials/weekend-table.htm).
             $email['table'] = array_map(fn ($r, $p) => [
-                'name' => $r['name'], 'state' => Resort::stateLabel($r['state']) . ($r['distance'] ? ' · ' . $r['distance'] : ''), 'url' => $p['url'], 'sat' => $r['days']['sat']['rating'], 'sun' => $r['days']['sun']['rating'],
+                'name' => $r['name'], 'state' => Resort::stateLabel($r['state']) . ($r['distance'] ? " ·\u{A0}" . str_replace(' ', "\u{A0}", $r['distance']) : ''), 'url' => $p['url'], 'sat' => $r['days']['sat']['rating'], 'sun' => $r['days']['sun']['rating'],
                 'more' => array_values(array_filter([$r['snowLine'] ? 'New snow: ' . $r['snowLine'] : null, $r['smLine'] ? 'Cold enough to make snow: ' . $r['smLine'] : null, $r['bestLine']])),
             ], $email['rows'], $picks);
             return ['email' => $email];

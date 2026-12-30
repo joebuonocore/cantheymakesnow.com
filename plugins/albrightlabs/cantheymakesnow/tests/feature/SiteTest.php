@@ -2319,9 +2319,12 @@ class SiteTest extends PluginTestCase
         $rows = fn (string $html) => preg_match_all('#<td class="wk-name"[^>]*>\s*<a [^>]*>([^<]+)</a>\s*<span[^>]*>([^<]+)</span>\s*</td>\s*<td class="wk-rate"[^>]*>(.*?)</td>\s*<td class="wk-rate"[^>]*>(.*?)</td>#s', $html, $m, PREG_SET_ORDER)
             ? array_map(fn ($r) => [$r[1], $said($r[2]), $said($r[3]), $said($r[4])], $m) : [];
         $this->assertSame([['Test-ridge', 'Good', '–'], ['Test-peak', '–', '–']], array_map(fn ($r) => [$r[0], $r[2], $r[3]], $rows($body)));
-        $this->assertStringStartsWith('VT · ', $rows($body)[0][1]);
+        $this->assertStringStartsWith("VT ·\u{A0}", $rows($body)[0][1]);
+        // Long names and places can break, so the email never outgrows a phone; only the rating pills can't.
+        $this->assertMatchesRegularExpression('#<td class="wk-name" style="[^"]*overflow-wrap: ?anywhere#', $body);
+        $this->assertDoesNotMatchRegularExpression('#class="wk-state" style="[^"]*nowrap#', $body);
         $this->assertMatchesRegularExpression('#<span class="wk-bar" style="[^"]*height: ?10px#', $body);
-        $this->assertDoesNotMatchRegularExpression('#\*\*|&lt;(td|span|table)|<(pre|code)#', $body);
+        $this->assertDoesNotMatchRegularExpression('#\*\*|&lt;(td|span|table)|&amp;nbsp|<(pre|code)#', $body);
         // The plain version for apps without HTML.
         $text = (string) $sent[0]->getTextBody();
         $this->assertStringContainsString('1. Test-ridge, VT', $text);

@@ -14,8 +14,8 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
         {% set band = v.season.band ?? {title: v.season.text, detail: null, date: null} %}
         {% set detail = v.season.basis == 'feed' ? 'From ' ~ r.name ~ '’s lift report' : band.detail %}
         <div class="verdict__season">
-            {# A page of the calendar with the opening day, or the hatching that means Closed everywhere. #}
-            <span class="date-leaf{{ band.date ? '' : ' date-leaf--closed' }}" aria-hidden="true">{% if band.date %}<span>{{ band.date.month }}</span><b>{{ band.date.day }}</b>{% endif %}</span>
+            {# A page of the calendar with the opening day, the hatching that means Closed everywhere, or a question mark where we can't tell. #}
+            <span class="date-leaf{{ band.date ? '' : (v.season.check ?? null ? ' date-leaf--unsure' : ' date-leaf--closed') }}" aria-hidden="true">{% if band.date %}<span>{{ band.date.month }}</span><b>{{ band.date.day }}</b>{% elseif v.season.check ?? null %}<b>?</b>{% endif %}</span>
             <p><strong>{{ band.title }}</strong>{% if detail %} <span>{{ detail }}</span>{% endif %}</p>
             {% if v.season.basis != 'feed' and v.season.source %}<a class="link-chip" href="{{ v.season.source }}" target="_blank" rel="noopener nofollow">{{ v.season.opens ? 'Season dates' : 'Source' }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (where this comes from, opens in a new tab)</span></a>{% endif %}
         </div>

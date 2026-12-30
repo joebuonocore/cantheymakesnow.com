@@ -97,11 +97,11 @@ body, .body {
 .wk-head-cell { padding: 18px 20px 16px; background-color: #e2ebf6; border-radius: 8px; }
 .wk-head-cell p { margin: 0; }
 .wk { margin: 0 0 20px; border-collapse: collapse; }
-.wk-place { width: 100%; padding: 0 0 8px; font-size: 16px; font-weight: 700; }
+.wk-place { width: 100%; padding: 0 0 8px; font-size: 16px; font-weight: 700; word-break: break-word; overflow-wrap: anywhere; }
 .wk-day { padding: 0 0 8px 12px; font-size: 13px; font-weight: 400; color: #5f646b; vertical-align: bottom; }
-.wk-name { padding: 12px 0 0; border-top: 1px solid #dde2e8; font-size: 16px; }
+.wk-name { padding: 12px 0 0; border-top: 1px solid #dde2e8; font-size: 16px; word-break: break-word; overflow-wrap: anywhere; } /* (long names and places break, so the table never outgrows a phone) */
 .content .wk-name a { font-weight: 600; }
-.wk-state { display: inline-block; font-size: 13px; color: #5f646b; white-space: nowrap; }
+.wk-state { font-size: 13px; color: #5f646b; }
 .wk-rate { padding: 12px 0 0 12px; border-top: 1px solid #dde2e8; vertical-align: top; white-space: nowrap; }
 .wk-more { padding: 4px 0 12px; font-size: 14px; line-height: 1.55; color: #5f646b; }
 .wk-more strong { color: #1d2125; }

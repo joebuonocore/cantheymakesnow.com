@@ -532,10 +532,12 @@ class DayVerdictRulesTest extends TestCase
         $line = fn (string $at) => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::preview($picks, Carbon::parse($at, 'America/New_York'), 'America/New_York');
         $rows = fn (string $at) => array_map(fn ($r) => [$r['name'], $r['sat'], $r['sun']], $line($at)['rows'] ?? []);
         $this->assertSame([['A', 'good', 'poor'], ['C', 'poor', 'fair'], ['D', 'fair', null]], $rows('2027-01-13 12:00'));
+        $this->assertFalse($line('2027-01-13 12:00')['satOver']);
         // Saturday afternoon: Sunday is what's left, and the first pick isn't worth it.
         $this->assertNull($line('2027-01-16 13:00'));
         $picks = array_reverse($picks);
         $this->assertSame([['E', null, 'good'], ['C', null, 'fair']], array_map(fn ($r) => [$r['name'], $r['sat'], $r['sun']], \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::preview($picks, Carbon::parse('2027-01-16 13:00', 'America/New_York'), 'America/New_York')['rows']));
+        $this->assertSame([false, true], array_map(fn ($at) => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::preview($picks, Carbon::parse($at, 'America/New_York'), 'America/New_York')['satOver'], ['2027-01-16 11:59', '2027-01-16 13:00']));
     }
 
     public function testSeasonStatusFromTheFeedAndPlannedDates()

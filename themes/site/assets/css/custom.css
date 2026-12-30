@@ -762,7 +762,8 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .weekend-table :is(caption, thead th:first-child) { font-size: 1rem; font-weight: 700; color: var(--bs-body-color); text-wrap: balance; }
 .weekend-table tbody tr { border-top: 1px solid var(--chart-grid); }
 .weekend-table tbody th a { font-weight: 600; }
-.weekend-table tbody th span { display: inline-block; font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; }
+.weekend-table tbody th { overflow-wrap: anywhere; }
+.weekend-table tbody th span { font-size: 0.82rem; color: var(--text-muted); }
 .weekend-table .verdict-pill { width: 100%; }
 .weekend-table tbody .weekend-table__more { border-top: 0; }
 .weekend-table .weekend-table__more td { padding: 0 0 0.6rem; font-size: 0.85rem; line-height: 1.5; color: var(--text-muted); }
@@ -809,8 +810,8 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     .weekend-signup { padding: 1rem; }
     .weekend-preview { padding: 0.8rem; }
     .weekend-table { font-size: 0.88rem; }
+    .weekend-table .verdict-pill { gap: 0.25rem; padding: 0.15rem 0.35rem 0.15rem 0.25rem; font-size: 0.72rem; } /* (room for the names) */
     .weekend-table :is(th, td) { padding-left: 0.4rem; }
-    .weekend-table tbody th { overflow-wrap: anywhere; }
 }
 @media (min-width: 576px) {
     .weekend-signup--wide .weekend-signup__form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2604,6 +2605,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .date-leaf { display: grid; grid-template-rows: auto 1fr; width: 3rem; height: 3.1rem; border-radius: 6px; overflow: hidden; background: var(--tile); text-align: center; line-height: 1; }
 .date-leaf > span { padding: 0.2rem 0 0.18rem; background: var(--brand); color: var(--brand-ink); font-size: 0.68rem; font-weight: 700; }
 .date-leaf > b { align-self: center; font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.date-leaf--unsure { grid-template-rows: 1fr; }
 .date-leaf--closed { background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--bs-body-color) 16%, transparent) 5px 10px), var(--tile); }
 @media (max-width: 575.98px) {
     .verdict__season { grid-template-columns: auto minmax(0, 1fr); }

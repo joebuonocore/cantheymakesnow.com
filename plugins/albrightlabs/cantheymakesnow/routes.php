@@ -103,7 +103,7 @@ Route::match(['get', 'post'], 'alerts/unsubscribe-now/{token}', function ($token
 // those two names itself and would 404 them before they reach the app.
 
 /**
- * The sign-up card's picks for a visitor's saved starting point: {pick: {when, rows: [{name, state, url, sat, sun}]}} or {pick: null}.
+ * The sign-up card's picks for a visitor's saved starting point: {pick: {when, satOver, rows: [{name, state, url, sat, sun}]}} or {pick: null}.
  * Posted, so the place stays out of the request logs; rounded to a tenth of a degree and kept an hour.
  */
 Route::post('weekend/picks.json', function () {

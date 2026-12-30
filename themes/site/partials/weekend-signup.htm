@@ -10,7 +10,7 @@ description = "The Thursday \"where to ski this weekend\" email's own sign-up: a
     </div>
     <div class="weekend-preview">
         {% for part, pick in picks %}
-            <div class="weekend-pick" data-pick="{{ part }}">{% partial 'weekend-table' where=(pick.when ~ ' near ' ~ pick.town) rows=pick.rows|map(r => r|merge({url: ('resorts/' ~ r.slug)|app})) %}</div>
+            <div class="weekend-pick" data-pick="{{ part }}">{% partial 'weekend-table' where=(pick.when ~ ' near ' ~ pick.town) satOver=pick.satOver rows=pick.rows|map(r => r|merge({url: ('resorts/' ~ r.slug)|app})) %}</div>
         {% endfor %}
         <div class="weekend-pick" data-pick="near" aria-live="polite"></div>
         {# Where there's nothing worth going for (or no forecast): what the email has. #}
