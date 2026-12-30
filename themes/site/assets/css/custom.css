@@ -761,7 +761,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
    then fields; the wide one adds what this week's email would say (or, with nothing worth going for, what's in it). */
 .weekend-signup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem 2.5rem; padding: 1.25rem; border-radius: var(--radius); background: var(--notice); }
 :is(.weekend-signup, .verdict__season) { --tile: var(--notice-tile); }
-:root[data-bs-theme="dark"] .weekend-signup :is(.weekend-signup__about, .weekend-signup__form) a { color: var(--brand-strong); } /* (--brand is too faint on the dark notice: 3.9:1) */
+:root[data-bs-theme="dark"] .weekend-signup .weekend-signup__about a { color: var(--brand-strong); } /* (--brand is too faint on the dark notice: 3.9:1) */
 .weekend-signup__about p { margin: 0; }
 .weekend-signup h2 { margin: 0 0 0.4rem; font-size: 1.2rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
 .weekend-signup .weekend-signup__form { display: grid; gap: 0.5rem; padding: 0; border: 0; }
