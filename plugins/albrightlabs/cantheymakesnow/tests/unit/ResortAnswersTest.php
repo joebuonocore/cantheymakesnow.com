@@ -217,6 +217,9 @@ class ResortAnswersTest extends PluginTestCase
         NightSkiing::use(['resorts' => ['hill' => $off], 'none' => []]);
         $this->assertSame("Yes, but Test Hill's night skiing was off for now as of Jan 4. Planned: Jan 6 until 10 PM; Jan 8 until 10 PM. (Checked Jan 4, 2027.)", $night('hill', $this->facts('2027-01-06', ['opens' => '2026-11-28'])));
         $this->assertNull(NightSkiing::closeFor($off, null, Carbon::parse('2027-01-06')));
+        // (Nor "regular nights run", on a hill that opened after its first planned night.)
+        NightSkiing::use(['resorts' => ['hill' => ['schedule' => [['days' => ['sat'], 'close' => '21:00']], 'extra' => [], 'season' => ['from' => '2026-12-19', 'to' => '2027-03-13']] + $off], 'none' => []]);
+        $this->assertSame("Yes, but Test Hill's night skiing was off for now as of Jan 4. Planned: Sat until 9 PM. (Checked Jan 4, 2027.)", $night('hill', $this->facts('2027-01-06', ['opens' => '2026-12-26'])));
         $this->assertSame('10 PM', NightSkiing::closeFor(['off' => '2026-12-20'] + $off, null, Carbon::parse('2027-01-06'))['label'], 'An old notice no longer counts');
 
         GettingThere::use(['resorts' => ['hill' => ['text' => 'Trains stop at Test Town, and a free bus goes on', 'source' => 'https://example.com', 'train' => 'near']]]);

@@ -847,6 +847,15 @@ class SiteTest extends PluginTestCase
             $this->get('/night-skiing')->assertStatus(200)->assertSee('Open-hill')->assertSee('Fri and Sat until 9 PM')->assertDontSee('Mystery-hill</a></th>', false);
             $this->get('/ski-by-train')->assertStatus(200)->assertSee('Train to the resort')->assertSee('Trains stop at the lifts.');
 
+            // One that isn't running this winter hasn't "closed for the season".
+            $season::use(['resorts' => ['open-hill' => ['opens' => '2026-12-05', 'closes' => '2027-04-04', 'source' => 'https://example.com'], 'later-hill' => ['opens' => null, 'closes' => null, 'off' => '2026-12-27', 'source' => 'https://example.com']]]);
+            $this->get('/resorts/vermont')->assertSee('Not running this winter: Later-hill.')->assertDontSee('Closed for the season: Later-hill');
+            $this->get('/open-now')->assertSee("1 isn't running this winter")->assertSee('Not this winter');
+            // And nights of a hill that has closed say when they're on.
+            $season::use(['resorts' => ['open-hill' => ['opens' => '2026-12-05', 'closes' => '2027-01-03', 'source' => 'https://example.com']]]);
+            $this->get('/night-skiing')->assertSee('Fri and Sat until 9 PM, in season');
+            $season::use(['resorts' => ['open-hill' => ['opens' => '2026-12-05', 'closes' => '2027-04-04', 'source' => 'https://example.com'], 'later-hill' => ['opens' => '2027-01-09', 'closes' => '2027-03-14', 'source' => 'https://example.com']]]);
+
             // In April the same address asks who's still open, latest to close first.
             $this->travelTo(\Carbon\Carbon::parse('2027-04-02 11:00', 'America/New_York'));
             $this->get('/open-now')->assertStatus(200)->assertSee('Which ski resorts are still open in the US and Canada?')->assertSee('Open, latest to close first')->assertSee('Open-hill')->assertDontSee('later-hill">Later-hill</a></th>', false);

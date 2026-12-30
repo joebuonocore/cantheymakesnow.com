@@ -1585,11 +1585,11 @@
    "weekend": null,
    "season": {
     "from": "2026-12-11",
-    "to": "2027-03-31"
+    "to": "2027-04-30"
    },
    "source": "https://www.asahidake.hokkaido.jp/",
    "note": "Ropeway, first ride up to last ride down. To 15:40 through February, 16:00 from Mar 1, 17:00 from Mar 16.",
-   "checked": "2026-12-28",
+   "checked": "2026-12-30",
    "periods": [
     {
      "from": "2027-03-01",
@@ -1602,7 +1602,7 @@
     },
     {
      "from": "2027-03-16",
-     "to": "2027-03-31",
+     "to": "2027-04-30",
      "weekday": {
       "open": "09:00",
       "close": "17:00"
@@ -1983,7 +1983,7 @@
   },
   "axalp": {
    "weekday": {
-    "open": "09:30",
+    "open": "09:15",
     "close": "16:15"
    },
    "weekend": null,
@@ -1993,7 +1993,7 @@
    },
    "source": "https://www.axalp.ch/besucherinfo/%C3%B6ffnungszeiten/",
    "note": "Windegg chairlift. The Hüttboden and Dotzweg tows run 09:15 to 16:00, from February 09:00 to 16:15.",
-   "checked": "2026-12-28",
+   "checked": "2026-12-30",
    "periods": [
     {
      "days": [
@@ -6246,21 +6246,12 @@
     "to": "2027-03-22"
    },
    "source": "https://inaski.com/parkinfo",
-   "note": "The longer table is weekends and holidays. Its home page showed 8:30 to 17:00 on Monday Dec 28, so the days to Jan 3 may run longer too.",
-   "checked": "2026-12-28",
+   "note": "The longer table is weekends, holidays and Dec 26 to Jan 5.",
+   "checked": "2026-12-30",
    "periods": [
     {
-     "from": "2026-12-28",
-     "to": "2026-12-28",
-     "weekday": {
-      "open": "08:30",
-      "close": "17:00"
-     },
-     "weekend": null
-    },
-    {
-     "from": "2027-01-01",
-     "to": "2027-01-01",
+     "from": "2026-12-26",
+     "to": "2027-01-05",
      "weekday": {
       "open": "08:30",
       "close": "17:00"
@@ -9195,7 +9186,18 @@
    "season": null,
    "source": "https://www.fujino-yagai-sports.jp/archives/news/19605",
    "note": "Night skiing is off for now for lack of snow (notice of Dec 28).",
-   "checked": "2026-12-28"
+   "checked": "2026-12-30",
+   "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2027-01-01",
+     "weekday": {
+      "open": "09:00",
+      "close": "15:00"
+     },
+     "weekend": null
+    }
+   ]
   },
   "fujimi-kogen": {
    "weekday": {
@@ -34741,14 +34743,14 @@
   },
   "snow-park-oze-tokura": {
    "weekday": {
-    "open": "08:30",
+    "open": "08:15",
     "close": "16:00"
    },
    "weekend": null,
    "season": null,
    "source": "https://ozetokura.co.jp/snowpark/",
-   "note": "Hours for now (Dec 28). Weathernews has 8:00 to 16:30 for the season. Closed days from SURF&SNOW (https://surfsnow.jp/guide/htm/r0115s.htm).",
-   "checked": "2026-12-28",
+   "note": "Hours for now (notice of Dec 31). Closed days from SURF&SNOW (https://surfsnow.jp/guide/htm/r0115s.htm).",
+   "checked": "2026-12-30",
    "except": [
     "2027-01-07",
     "2027-01-19",
@@ -35201,7 +35203,7 @@
    },
    "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
    "note": "Closed Tuesdays from Jan 4, except Mar 2 and Mar 16. The schedule posted so far runs to Mar 29.",
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "days": [
     "mon",
     "wed",
@@ -35228,6 +35230,15 @@
     "2027-03-09"
    ],
    "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
     {
      "byDay": {
       "wed": {
@@ -35361,7 +35372,7 @@
    },
    "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
    "note": "Closed Mondays and Tuesdays from Jan 4, except the school break week, Mar 1 to 7. The schedule posted so far runs to Mar 29.",
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "days": [
     "wed",
     "thu",
@@ -35370,6 +35381,15 @@
     "sun"
    ],
    "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
     {
      "from": "2026-12-27",
      "to": "2026-12-27",
@@ -35429,7 +35449,7 @@
    },
    "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
    "note": "Closed Tuesdays and Wednesdays from Jan 4, except the school break week, Mar 1 to 7. The schedule posted so far runs to Mar 29.",
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "days": [
     "mon",
     "thu",
@@ -35455,6 +35475,15 @@
     "2027-03-22"
    ],
    "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
     {
      "byDay": {
       "thu": {
@@ -35531,7 +35560,7 @@
    },
    "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
    "note": "Closed Tuesdays and Wednesdays from Jan 4, except the school break week, Mar 1 to 7. The schedule posted so far runs to Mar 29.",
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "days": [
     "mon",
     "thu",
@@ -35557,6 +35586,15 @@
     "2027-03-22"
    ],
    "periods": [
+    {
+     "from": "2026-12-31",
+     "to": "2026-12-31",
+     "weekday": {
+      "open": "09:00",
+      "close": "16:00"
+     },
+     "weekend": null
+    },
     {
      "byDay": {
       "thu": {
@@ -35630,11 +35668,11 @@
    "season": null,
    "source": "https://www.sommets.com/en/what-to-do/skiing-snowboarding/schedules-skiing-snowboarding/",
    "note": "From the posted schedule, which runs to May 24.",
-   "checked": "2026-12-28",
+   "checked": "2026-12-30",
    "periods": [
     {
      "from": "2026-12-26",
-     "to": "2027-01-02",
+     "to": "2027-01-08",
      "weekday": {
       "open": "09:00",
       "close": "22:00"
@@ -36041,8 +36079,12 @@
     "to": "2027-03-14"
    },
    "source": "https://www.steiermark.com/en/Oststeiermark/Plan-your-holiday/Excursion-destinations/Familyskimountain-St.Jakob-imm-Walde_isd_305296",
-   "note": "From the Styrian tourist office, which also has an undated notice that it opens only on weekends for now.",
-   "checked": "2026-12-28"
+   "note": "From the Styrian tourist office, whose notice says only weekends for now.",
+   "checked": "2026-12-30",
+   "days": [
+    "sat",
+    "sun"
+   ]
   },
   "st-johann-in-tirol": {
    "weekday": {
@@ -42405,7 +42447,10 @@
     "close": "16:50"
    },
    "weekend": null,
-   "season": null,
+   "season": {
+    "from": "2026-11-01",
+    "to": "2027-05-02"
+   },
    "source": "https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-winter/2026-2027/fahrplan_winter%202026_27.pdf",
    "note": "Winter timetable 2026-11-01 to 2027-05-02. Matterhorn Express from Zermatt to Furi. The glacier lifts stop around 15:30 (16:00 from Jan 30). The Sunnegga funicular runs 08:30 to 16:20, to 17:00 from Jan 30 and 17:30 from Mar 6, and closes for work from Apr 12. The Gornergrat railway has its own timetable.",
    "checked": "2026-12-28",

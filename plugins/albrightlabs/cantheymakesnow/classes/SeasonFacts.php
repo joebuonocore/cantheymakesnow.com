@@ -40,7 +40,7 @@ class SeasonFacts
             $hours['now'] = 'Evening only today';
         }
         // Regular nights can't start before the hill does.
-        if ($night && !empty($nights['season']['from']) && ($opens = $season['planned']['opens'] ?? null) && $opens > $nights['season']['from'] && $opens < ($nights['season']['to'] ?? '9')) {
+        if ($night && !preg_match('/^(Off for now|Not started)/', (string) $night['text']) && !empty($nights['season']['from']) && ($opens = $season['planned']['opens'] ?? null) && $opens > $nights['season']['from'] && $opens < ($nights['season']['to'] ?? '9')) {
             $night['season'] = LiftHours::seasonText(['from' => $opens] + $nights['season']);
         }
         // Opened, and closed again for now.

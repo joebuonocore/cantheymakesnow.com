@@ -987,7 +987,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     .state-board .state-table { table-layout: fixed; }
     .state-board .state-table thead th:first-child { width: 46%; }
 }
-.state-table__scroll { overflow-x: auto; margin: 0 0 0.5rem; }
+.state-table__scroll { position: relative; overflow-x: auto; margin: 0 0 0.5rem; } /* (relative: the words for screen readers inside it stay inside it) */
 .state-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .state-table th, .state-table td { padding: 0.4rem 0.5rem 0.4rem 0; border-bottom: 1px solid var(--chart-grid); text-align: left; vertical-align: baseline; }
 .state-table thead th { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }

@@ -30,6 +30,8 @@ class ResortLists
         'ANZ' => ['name' => 'Australia and New Zealand', 'title' => 'Australia and New Zealand', 'where' => 'Australia and New Zealand', 'by' => 'region by region'],
     ];
 
+    /** The word for a hill whose site says it isn't running this season. */
+    const IDLE_YEAR = 'Not this winter';
     /** How far ahead "opening soon" looks. */
     const SOON_DAYS = 14;
     const CACHE = 'resort-facts';
@@ -90,7 +92,7 @@ class ResortLists
         return $rows;
     }
 
-    /** Which nights, for a list: "Wed to Sat until 9 PM", "Nightly until 9 PM, once it opens", "Over for this season". */
+    /** Which nights, for a list: "Wed to Sat until 9 PM", "Nightly until 9 PM, once it opens" (or ", in season"), "Over for this season". */
     protected static function nights(?array $night): ?string
     {
         if (!$night) {
@@ -100,7 +102,7 @@ class ResortLists
             return $night['now'];
         }
         preg_match('/^(?:(Once it (?:re)?opens|In season): )?(.*)$/s', (string) $night['text'], $m);
-        return ucfirst($m[2]) . (str_starts_with($m[1], 'Once') ? ', ' . lcfirst($m[1]) : '');
+        return ucfirst($m[2]) . ($m[1] !== '' ? ', ' . lcfirst($m[1]) : '');
     }
 
     /** "14 of 22 lifts", "Yes", "Should be", "Opens Jan 9": the "Open today" column. Null when we can't say. */
@@ -113,7 +115,7 @@ class ResortLists
             'shut' => 'Not today',
             'unsure' => 'Not confirmed',
             'not-yet' => !empty($facts['on']['opens']) && $facts['on']['opens'] > $facts['date'] ? 'Opens ' . Carbon::parse($facts['on']['opens'])->format('M j') : (str_starts_with((string) $facts['on']['text'], 'Closed for now') ? 'Closed for now' : 'Not yet'),
-            'closed' => $facts['on']['text'] === 'Not running this winter' ? 'Not this winter' : 'Closed',
+            'closed' => $facts['on']['text'] === 'Not running this winter' ? self::IDLE_YEAR : 'Closed',
             default => null,
         };
     }
@@ -251,13 +253,15 @@ class ResortLists
         $dated = count($today) - $reported;
         $kinds = fn (string ...$k) => count(array_filter($rows, fn ($r) => in_array($r['kind'], $k, true)));
         [$shut, $idle, $maybe, $waiting, $closed] = [$kinds('shut'), $kinds('idle'), $kinds('maybe'), $kinds('not-yet'), $kinds('closed')];
+        $off = count(array_filter($rows, fn ($r) => $r['word'] === self::IDLE_YEAR));
         $unknown = count($rows) - count($open) - $waiting - $closed;
         $rest = array_filter([
             $shut ? "{$shut} more " . ($shut === 1 ? 'is' : 'are') . ' in season but not running' . ($maybe ? '' : ' today') : null,
             $idle ? "{$idle} showed no lifts running at " . ($idle === 1 ? 'its' : 'their') . ' last report' : null,
             $maybe ? "{$maybe} may open for the holidays" : null,
             $waiting ? "{$waiting} " . ($waiting === 1 ? "hasn't" : "haven't") . ' opened yet' : null,
-            $closed ? "{$closed} " . ($closed === 1 ? 'has' : 'have') . ' closed for the season' : null,
+            $closed - $off ? ($closed - $off) . ' ' . ($closed - $off === 1 ? 'has' : 'have') . ' closed for the season' : null,
+            $off ? "{$off} " . ($off === 1 ? "isn't" : "aren't") . ' running this winter' : null,
             $unknown ? "we can't confirm {$unknown}" : null,
         ]);
         $summary = 'As of ' . $now->format('g:i A T') . ' on ' . $now->format('M j, Y') . ', ' . match (true) {
@@ -405,7 +409,8 @@ class ResortLists
                 'May open for the holidays, so check first' => self::names($of(fn ($r) => $r['kind'] === 'maybe')),
                 'Not open yet' => self::names($of(fn ($r) => $r['kind'] === 'not-yet' && $r['word'] !== 'Closed for now'), fn ($r) => $soon($r) ? Carbon::parse($r['opens'])->format('M j') : null),
                 'Closed for now' => self::names($of(fn ($r) => $r['word'] === 'Closed for now')),
-                'Closed for the season' => self::names($of(fn ($r) => $r['kind'] === 'closed')),
+                'Closed for the season' => self::names($of(fn ($r) => $r['kind'] === 'closed' && $r['word'] !== self::IDLE_YEAR)),
+                'Not running this winter' => self::names($of(fn ($r) => $r['word'] === self::IDLE_YEAR)),
                 "We can't confirm" => self::names($of(fn ($r) => $r['kind'] === null || $r['kind'] === 'unsure')),
             ]);
             $words = self::openWords(count($reported), count($dated));
@@ -417,7 +422,7 @@ class ResortLists
                     'maybe' => 'may be open for the holidays, so check first',
                     'paused' => 'is closed for now',
                     'not-yet' => $soon($one) ? 'plans to open on ' . Carbon::parse($one['opens'])->format('M j, Y') : "hasn't opened yet",
-                    'closed' => 'is closed for the season',
+                    'closed' => $one['word'] === self::IDLE_YEAR ? "isn't running this winter" : 'is closed for the season',
                     default => "may or may not be open: we can't confirm it",
                 },
                 count($today) === $n => ($n === 2 ? 'both' : "all {$n}") . " ski resorts we track in {$where} {$words} open",

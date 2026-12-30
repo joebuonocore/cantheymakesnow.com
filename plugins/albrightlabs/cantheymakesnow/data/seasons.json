@@ -651,12 +651,14 @@
    "waiting": "2026-12-28"
   },
   "banshu-tokura": {
-   "opens": null,
+   "opens": "2027-01-02",
    "closes": null,
    "source": "https://banshu-tokura.com/",
-   "note": "Not open yet, no opening day given.",
-   "checked": "2026-12-27",
-   "waiting": "2026-12-28"
+   "note": "Notice of Dec 30: aiming for Jan 2, to be confirmed once it snows.",
+   "checked": "2026-12-30",
+   "tentative": [
+    "opens"
+   ]
   },
   "bardonecchia": {
    "opens": "2026-12-05",
@@ -10704,6 +10706,14 @@
    "source": "https://www.zuozski.ch/",
    "note": null,
    "checked": "2026-12-28"
+  },
+  "hintertuxer-gletscher": {
+   "opens": null,
+   "closes": null,
+   "source": "https://www.hintertuxergletscher.at/en/",
+   "note": "Open 365 days a year, says its home page; skiing from about October to mid-July.",
+   "checked": "2026-12-30",
+   "open": "2026-12-28"
   }
  }
 }
