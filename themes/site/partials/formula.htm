@@ -1,14 +1,14 @@
-description = "An equation and what its parts stand for, with the parts coloured (Formula, .formula). Pass main (the equation) and where: a list of {name, is (its own equation, without the equals sign), note (in words, may hold <var>)}."
+description = "An equation, typeset (Formula: MathML with stacked fractions, .formula), and what its parts stand for. Pass main (the equation on one line, as Formula reads it) and where: a list of {name, is (its own equation, from the equals sign on), note (in words, may hold <var>)}."
 ==
 <div class="formula">
-    <p class="formula__main"><code>{{ main|formula }}</code></p>
+    <p class="formula__main">{{ main|formula }}</p>
     {% if where %}
         <p class="formula__word">where</p>
         <dl class="formula__where">
             {% for w in where %}
                 <div>
-                    <dt><code>{{ w.name|formula }}</code></dt>
-                    <dd><code><span class="fx-op">=</span> {{ w.is|formula }}</code>{% if w.note %}<span class="formula__note">{{ w.note|raw }}</span>{% endif %}</dd>
+                    <dt>{{ w.name|formula }}</dt>
+                    <dd><span class="formula__is"><span class="formula__equals">=</span>{{ w.is|formula }}</span>{% if w.note %}<span class="formula__note">{{ w.note|raw }}</span>{% endif %}</dd>
                 </div>
             {% endfor %}
         </dl>

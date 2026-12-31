@@ -1158,7 +1158,6 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .features__name { margin: 0 0 0.25rem; font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
 .features__item p { margin: 0; font-size: 0.85rem; color: var(--text-muted); text-wrap: pretty; }
 .how-body code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--surface); color: inherit; }
-.how-body .formula code { padding: 0; background: none; }
 .how-body section { scroll-margin-top: 1rem; }
 .how-body h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.6rem; }
 .how-body section:first-child h2 { margin-top: 0; }
@@ -1175,41 +1174,47 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .guide-chart__key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; list-style: none; padding: 0; font-size: 0.85rem; }
 .guide-chart__key .guide-tiers__key { background: color-mix(in srgb, var(--tier) 50%, transparent); }
 .guide-note { font-size: 0.85rem; color: var(--text-muted); }
-/* Equations (partials/formula.htm, the formula filter): what each part is, by colour and, for variables, italics. Green, purple
-   and amber: 4.9:1 or better on the card and the page in both themes, and apart from each other to colour-blind eyes. */
+/* Equations (partials/formula.htm, Formula): typeset by the browser (MathML), each part told apart by colour and, for variables,
+   italics. Green, purple and amber: 4.9:1 or better on the card and the page in both themes, and apart to colour-blind eyes. */
 :root { --fx-var: #0a7a5c; --fx-fn: #6b3fb5; --fx-num: #a34700; }
 :root[data-bs-theme="dark"] { --fx-var: #5fd0a8; --fx-fn: #c0a2f5; --fx-num: #f2b06b; }
-.how-body var { color: var(--fx-var); }
-.fx-fn { color: var(--fx-fn); }
-.fx-num { color: var(--fx-num); }
-.fx-op { color: var(--text-muted); }
-.fx-group, .fx-num { white-space: nowrap; }
-.formula { margin: 0 0 1rem; padding: 1rem 1.25rem; border-radius: var(--radius-sm); background: var(--surface); container-type: inline-size; }
+.how-body var, .formula .fx-var { color: var(--fx-var); }
+.how-body var sub { line-height: 0; }
+.formula .fx-fn { color: var(--fx-fn); }
+.formula mn { color: var(--fx-num); }
+.formula :is(mo, .formula__equals) { color: var(--text-muted); }
+.formula mfrac { color: var(--text-muted); } /* (its line) */
+.formula { margin: 0 0 1rem; padding: 1.25rem 1.5rem; border-radius: var(--radius-sm); background: var(--surface); container-type: inline-size; overflow-x: auto; } /* (scrolls only for large text on a phone: maths doesn't wrap) */
 .formula p { margin: 0; }
-.formula code { padding: 0; background: none; font-size: 0.95rem; }
-.formula .formula__main code { font-size: 1.1rem; }
-.formula .formula__word { margin: 0.8rem 0 0.35rem; font-size: 0.85rem; color: var(--text-muted); }
-.formula__where { display: grid; gap: 0.6rem; margin: 0; }
-.formula__where > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: baseline; }
+.formula math { font-size: 1.3rem; math-style: normal; }
+.formula .formula__main math { font-size: 1.65rem; }
+.formula msup mfrac > * { math-depth: 1; } /* (a fraction in a power stays readable) */
+.formula .formula__word { margin: 1rem 0 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+.formula__where { display: grid; gap: 1rem; margin: 0; }
+.formula__where > div { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: baseline; }
 .formula__where dt { font-weight: 400; }
 .formula__where dd { margin: 0; }
-.formula__note { display: block; font-size: 0.85rem; color: var(--text-muted); }
+.formula__is { white-space: nowrap; }
+.formula__equals { margin-right: 0.45rem; font-size: 1.2rem; }
+.formula__note { display: block; margin-top: 0.25rem; font-size: 0.85rem; color: var(--text-muted); }
 @container (max-width: 24rem) {
-    /* Phones: smaller, so a bracket and its power fit on a line. */
-    .formula code { font-size: 0.84rem; }
-    .formula .formula__main code { font-size: 1rem; }
-    .formula__where > div { grid-template-columns: 3.4rem minmax(0, 1fr); }
+    .formula math { font-size: 1rem; }
+    .formula .formula__main math { font-size: 1.2rem; }
+    .formula__where > div { grid-template-columns: 2.6rem minmax(0, 1fr); }
+    .formula__equals { margin-right: 0.35rem; font-size: 1rem; }
 }
-@container (max-width: 14.9rem) {
-    .formula .fx-group { white-space: normal; } /* (the smallest phones) */
+@container (max-width: 18rem) {
+    /* The smallest phones: an equation too long to sit beside its name goes under it. */
+    .formula math { font-size: 0.88rem; }
+    .formula .formula__main math { font-size: 0.98rem; }
+    .formula__where > div { display: block; }
+    .formula__where dt { display: inline-block; margin-right: 0.35rem; }
+    .formula__where dd, .formula__is { display: inline; white-space: normal; }
 }
-@container (max-width: 10rem) {
-    .formula .fx-num { white-space: normal; } /* (and large text on them) */
-}
-@container (min-width: 46rem) {
-    /* The three equations share one column, and so do the words beside them. */
-    .formula__where dd { display: grid; grid-template-columns: 25rem minmax(0, 1fr); align-items: baseline; gap: 1.5rem; }
-    .formula__note { font-size: 0.9rem; }
+@container (min-width: 42rem) {
+    /* The equations share one column, and so do the words beside them. */
+    .formula__where dd { display: grid; grid-template-columns: 23rem minmax(0, 1fr); align-items: baseline; gap: 1.5rem; }
+    .formula__note { margin: 0; font-size: 0.9rem; }
 }
 @media (max-width: 991.98px) {
     .how-layout { grid-template-columns: minmax(0, 1fr); }

@@ -156,7 +156,7 @@ Where, what, email, top to bottom. "Near" and "Within" are labelled fields of on
 
 ### Equations (`partials/formula.htm`, the `formula` Twig filter)
 
-Every equation goes through `Formula`, which marks its parts and leaves its text alone: variables green and in italics (`<var>`, the same in the sentences around it on How it works), functions purple, numbers amber, signs muted (`--fx-var`, `--fx-fn`, `--fx-num`; 4.9:1 or better in both themes and apart to colour-blind eyes). The main equation leads, larger; then "where", one row for each thing it uses: its name, its own equation, and what it is in words, beside it where the card has 46rem and under it where it hasn't. Innermost brackets stay on one line. A new equation: `{% partial 'formula' main='…' where=[…] %}`, or `{{ '…'|formula }}` inside `<code>` in a sentence.
+Typeset, never a line of code or a picture: `Formula` reads an equation written on one line and gives MathML, which the browser draws itself, so fractions stack, powers are raised, and it stays sharp, follows the theme and can be read aloud. Variables are green (and in italics, the same as `<var>` in the sentences around it on How it works), functions purple, numbers amber, signs muted (`--fx-var`, `--fx-fn`, `--fx-num`; 4.9:1 or better in both themes and apart to colour-blind eyes). The main equation leads, larger; then "where", one row for each thing it uses: its name, its own equation, and what it is in words, beside it where the card has 42rem and under it where it hasn't. A new equation: `{% partial 'formula' main='…' where=[…] %}`; anything it can't read is an error, and a test works the page's equations out.
 
 ### Page not found and the error page
 
