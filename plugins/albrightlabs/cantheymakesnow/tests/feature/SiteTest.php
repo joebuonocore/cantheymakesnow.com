@@ -950,8 +950,8 @@ class SiteTest extends PluginTestCase
         $culture::use(['resorts' => [
             $rv->slug => ['overnight' => ['lot' => 'yes', 'rv' => true, 'booking' => true] + $from, 'uphill' => ['allowed' => 'limited', 'pass' => true] + $from],
             $no->slug => ['overnight' => ['lot' => 'no', 'detail' => 'Vehicles left overnight are towed.'] + $from, 'uphill' => ['allowed' => 'no'] + $from],
-            $silent->slug => ['dogs' => ['allowed' => 'no'] + $from],
-        ]]);
+            $silent->slug => ['dogs' => ['allowed' => 'no'] + $from, 'uphill' => ['allowed' => 'limited', 'pass' => true, 'paused' => true] + $from],
+        ]], ['checked' => $from['checked'], 'resorts' => [$unread->slug => [['name' => 'Old Mill Hostel', 'miles' => 4, 'url' => 'https://www.openstreetmap.org/node/1']]]]);
         $text = fn (string $path) => html_entity_decode(preg_replace('/\s+/', ' ', strip_tags($this->get($path)->assertStatus(200)->getContent())), ENT_QUOTES);
         try {
             $page = $text('/resorts/' . $rv->slug);
@@ -959,10 +959,13 @@ class SiteTest extends PluginTestCase
             $this->assertStringContainsString("Can you sleep in the parking lot at {$rv->name}? Yes. {$rv->name} lets you stay overnight in an RV or camper van, with a booking.", $page);
             $this->assertStringContainsString('Vehicles left overnight are towed.', $text('/resorts/' . $no->slug));
             $page = $text('/resorts/' . $silent->slug);
-            $this->assertStringContainsString("We don't have a current rule we're sure of for sleeping in the lot or uphill skiing. Ask the resort.", $page);
+            $this->assertStringContainsString("We don't have a current rule we're sure of for sleeping in the lot. Ask the resort.", $page);
             $this->assertStringNotContainsString("Can you sleep in the parking lot at", $page);
-            // One we know nothing about has no section.
-            $this->get('/resorts/' . $unread->slug)->assertDontSee('id="resortRulesTitle"', false)->assertDontSee('current rule we');
+            // With only a hostel from the map, the section is about that, and says nobody checked it.
+            $page = $text('/resorts/' . $unread->slug);
+            $this->assertStringContainsString('Hostels nearby', $page);
+            $this->assertStringContainsString("On the map, not checked by us. Make sure it's open in winter.", $page);
+            $this->assertStringNotContainsString('Parking, camping and house rules', preg_replace('/Parking, camping or house rules/', '', $page));
 
             $state = $text('/resorts/vermont');
             $this->assertStringContainsString("By their own rules: in an RV or camper van, {$rv->name}. Ask first about an ordinary car. {$no->name} says no. We don't have a rule we're sure of for ", $state);
@@ -972,7 +975,9 @@ class SiteTest extends PluginTestCase
             $this->assertStringContainsString('An RV or camper van (ask about cars)', $page);
             $this->assertStringContainsString("We don't have a rule we're sure of for ", $page);
             $page = $text('/uphill-skiing');
-            $this->assertStringContainsString('Vermont 1 resort', $page);
+            $this->assertStringContainsString('Vermont 2 resorts', $page);
+            // A suspended policy isn't counted as allowing it.
+            $this->assertStringContainsString('1 ski resort we track in the US and Canada has a policy that allows uphill skiing, and one of them asks for a pass or ticket. One more had suspended it when we checked.', $page);
             $this->assertStringContainsString('Not allowed 1 resort', $page);
             // Not offered where they say nothing: the footer's links for Japan, and Japan's other lists.
             foreach ($lists::footer() as $link) {

@@ -142,9 +142,10 @@
    "skim": {
     "name": "Shovel Races",
     "date": "2027-01-29",
-    "detail": "January 29 and 30. The resort says more information is coming.",
+    "detail": "The resort says more information is coming.",
     "page": "2026-27",
     "source": "https://www.angelfireresort.com/event/shovel-races/",
+    "ends": "2027-01-30",
     "checked": "2026-12-30"
    }
   },
@@ -179,21 +180,13 @@
    ]
   },
   "appalachian-ski-mtn": {
-   "overnight": {
-    "lot": "yes",
-    "rv": true,
-    "booking": true,
-    "hookups": true,
-    "detail": "Six powered motorhome spots, no sewer dump. The page's rules still carry dates from winter 2024-25, so call for this winter's price and nights.",
-    "source": "https://appskimtn.com/rv-motorhome",
-    "checked": "2026-12-30"
-   },
    "skim": {
     "name": "Meltdown Games pond skim",
     "date": "2027-03-13",
-    "detail": "March 13 and 14, with a costume contest, in the Meltdown Games. Needs a ski ticket.",
+    "detail": "With a costume contest, in the Meltdown Games. Needs a ski ticket.",
     "page": "2026-27",
     "source": "https://appskimtn.com/event/meltdown-games-6",
+    "ends": "2027-03-14",
     "checked": "2026-12-30"
    }
   },
@@ -881,7 +874,7 @@
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "cost": "$20 midweek, $40 peak weekends",
+    "cost": "$20 a day midweek, $40 on peak weekends",
     "costSeason": "2025-26",
     "when": "Timberline route closed 9 PM to 5 AM",
     "detail": "Day ticket or season pass needed at all times. Two set routes only, never to the top of Vista Peak.",
@@ -1200,10 +1193,10 @@
    },
    "uphill": {
     "allowed": "limited",
-    "cost": "$10",
+    "cost": "$10 for the guided tour",
     "costSeason": "2025-26",
-    "when": "Fridays 6 to 8:30 AM, January to mid-March last winter",
-    "detail": "Guided tour; register online first. No lift access. Dates listed are for last winter.",
+    "when": "Last winter, Fridays 6 to 8:30 AM from January to mid-March",
+    "detail": "By guided tour only; register online first. No lift access.",
     "page": "2025-26",
     "source": "https://buckhill.com/skiing-snowboarding/uphill-access/",
     "checked": "2026-12-30"
@@ -1331,9 +1324,10 @@
    "skim": {
     "name": "U.S. National Toboggan Championships",
     "date": "2027-02-05",
-    "detail": "The 36th annual event runs February 5 to 7.",
+    "detail": "The 36th annual event.",
     "page": "2026-27",
     "source": "https://camdensnowbowl.com/events/",
+    "ends": "2027-02-07",
     "checked": "2026-12-30"
    }
   },
@@ -1581,7 +1575,7 @@
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "detail": "Register and wear the armband; free with Copper or Ikon pass. Notices conflict, so check the route report.",
+    "detail": "Register and wear the armband; free with a Copper or Ikon pass. Each route has its own status, so check the route report.",
     "status": "https://www.coppercolorado.com/the-mountain/trail-lift-info/uphill-routes-report/",
     "page": "2026-27",
     "source": "https://www.coppercolorado.com/events-activities/winter-activities/uphill-access/",
@@ -2057,7 +2051,7 @@
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "cost": "$40",
+    "cost": "$40 for an uphill pass",
     "costSeason": "2026-27",
     "when": "6 AM to 7 PM",
     "detail": "Sign a waiver, buy the pass at the ticket window and wear the armband. One marked route. Dogs only outside lift hours, on a leash.",
@@ -2158,8 +2152,8 @@
     "checked": "2026-12-30"
    },
    "overnight": {
-    "lot": "park",
-    "detail": "Call ahead for management's approval.",
+    "lot": "ask",
+    "detail": "Call ahead (406-449-3746) for management's approval to park overnight. The page doesn't mention sleeping in a vehicle.",
     "source": "https://www.skigd.com/directions-parking",
     "checked": "2026-12-30"
    }
@@ -2362,7 +2356,7 @@
     "checked": "2026-12-30"
    },
    "dogs": {
-    "allowed": "no",
+    "allowed": "limited",
     "detail": "Pets are not permitted on the trails.",
     "source": "https://www.holidayvalley.com/policies/",
     "checked": "2026-12-30"
@@ -2475,8 +2469,8 @@
   "hudson-bay-mountain": {
    "uphill": {
     "allowed": "limited",
-    "when": "Patrolled runs only outside operating days and hours",
-    "detail": "On operating days, tour outside the boundary. If a Ptarmigan uptrack is built, get an uptrack ticket from the box by the Skyline Chair.",
+    "when": "Only on the Ptarmigan uptrack, when one is built, or outside the ski area boundary",
+    "detail": "On operating days, tour outside the marked boundary on the Prairie side. The uptrack needs a ticket from the box by the Skyline Chair.",
     "source": "https://www.hudsonbaymountain.com/safetyandrisk",
     "checked": "2026-12-30"
    },
@@ -3017,7 +3011,7 @@
    },
    "uphill": {
     "allowed": "limited",
-    "when": "Restricted during operating hours; late access 5 PM to 3 AM on lift days",
+    "when": "Not while the lifts run. On lift days, 5 PM to 3 AM only",
     "detail": "When lifts aren't running, go up and back by the Saddle Mountain Up Hill Route.",
     "source": "https://losttrail.com/uphill-policy/",
     "checked": "2026-12-30"
@@ -3033,7 +3027,7 @@
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "cost": "$15",
+    "cost": "$15 for an uphill pass",
     "costSeason": "2026-27",
     "when": "During operating hours only; last start 15 minutes before the lifts close",
     "detail": "Stick to terrain the trail report allows. No pre-season or late spring trips, and no dogs while the area is operating.",
@@ -3069,7 +3063,7 @@
    "parking": {
     "cost": "free",
     "costSeason": "2026-27",
-    "detail": "Free shuttles run between the Basin and Valley areas.",
+    "detail": "Shuttles between the Basin and Valley areas are free too.",
     "page": "2026-27",
     "source": "https://skiloveland.com/plan-your-trip/faq/",
     "checked": "2026-12-30"
@@ -3080,10 +3074,11 @@
     "cost": "$50 a season",
     "costSeason": "2025-26",
     "when": "Outside operating hours only (not 8 AM to 4:30 PM)",
-    "detail": "Get a physical uphill pass and stay on the marked route. Season passes include access.",
+    "detail": "Closed for snowmaking when we checked; the resort expected to reopen it in mid to late December. Normally outside operating hours only, with an uphill pass or season pass.",
     "status": "https://skiloveland.com/the-mountain/uphill-access/",
     "page": "2026-27",
     "source": "https://skiloveland.com/the-mountain/uphill-access/",
+    "paused": true,
     "checked": "2026-12-30"
    },
    "dogs": {
@@ -3194,10 +3189,10 @@
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "cost": "$79",
+    "cost": "$79 a season",
     "costSeason": "2026-27",
     "when": "Only during ski area operating hours",
-    "detail": "Designated routes only, with a season uphill pass and armband. Routes close for avalanche work.",
+    "detail": "Designated routes only, with the season uphill pass and armband.",
     "status": "https://www.mammothmountain.com/things-to-do/activities/uphill-access",
     "page": "2026-27",
     "source": "https://www.mammothmountain.com/things-to-do/activities/uphill-access",
@@ -3300,7 +3295,7 @@
     "allowed": "limited",
     "pass": true,
     "when": "Daily from 7 AM until the lifts open",
-    "detail": "Climb only on the far right of Rocket Run. Park in the Tbar lot and use the gate west of the Tbar. Not allowed when the mountain is closed.",
+    "detail": "Climb only on the far right of Rocket Run, looking up. Park in the Tbar lot and use the gate west of the Tbar. Not allowed when the mountain is closed.",
     "source": "https://www.marquettemountain.com/the-mountain/faqs/",
     "only": "season",
     "checked": "2026-12-30"
@@ -3320,9 +3315,10 @@
    "skim": {
     "name": "Spring Carnival",
     "date": "2027-03-19",
-    "detail": "Runs March 19 to 21. No schedule is posted yet.",
+    "detail": "No schedule is posted yet.",
     "page": "2026-27",
     "source": "https://www.marquettemountain.com/calendar/spring-carnvial/",
+    "ends": "2027-03-21",
     "checked": "2026-12-30"
    }
   },
@@ -3476,7 +3472,7 @@
   "monarch-mountain": {
    "overnight": {
     "lot": "no",
-    "detail": "No sleeping in the ski area lots. The resort says winter camping is allowed at Monarch Crest, on top of Monarch Pass.",
+    "detail": "No overnight parking or camping in the ski area lots. Cars can be towed. The resort says winter camping is allowed at Monarch Crest, on top of Monarch Pass.",
     "page": "2026-27",
     "source": "https://skimonarch.com/parking/",
     "checked": "2026-12-30"
@@ -3495,7 +3491,7 @@
     "pass": true,
     "cost": "$79 a season",
     "costSeason": "2026-27",
-    "when": "6-9 AM one route; 9 AM-4 PM five marked routes; 4-10 PM other frontside trails not closed; none 10 PM-6 AM",
+    "when": "6 to 9 AM on Little Mo only; 9 AM to 4 PM on five marked routes; 4 to 10 PM on front side trails. Nobody 10 PM to 6 AM",
     "detail": "Free for season passholders. Sign a waiver, wear the pass, and leave dogs behind. Grooming starts at 4:30 PM.",
     "page": "2026-27",
     "source": "https://skimonarch.com/uphill-travel/",
@@ -3509,7 +3505,7 @@
    },
    "grills": {
     "allowed": "yes",
-    "detail": "Tailgating is allowed. Check in with Base Services on arrival; you may be asked to move as the lot fills.",
+    "detail": "Tailgating is allowed; the page doesn't mention grills. Check in with Base Services on arrival; you may be asked to move as the lot fills.",
     "source": "https://skimonarch.com/parking/",
     "checked": "2026-12-30"
    },
@@ -3559,6 +3555,9 @@
   "mont-castor": {
    "uphill": {
     "allowed": "limited",
+    "pass": true,
+    "cost": "C$12.99 a day or C$57.99 a season, plus tax",
+    "costSeason": "2026-27",
     "detail": "Only on the snowshoe trail, and the resort says details are still to come.",
     "source": "https://www.montcastor.ca/",
     "checked": "2026-12-30"
@@ -3731,12 +3730,9 @@
   },
   "mont-rigaud": {
    "overnight": {
-    "lot": "yes",
-    "rv": true,
-    "booking": true,
-    "detail": "By reservation only. There's no set area for vans, and the page doesn't say how it works in winter, so ask.",
+    "lot": "ask",
+    "detail": "Overnight parking is by reservation, with no set area for vans. The page doesn't mention winter.",
     "source": "https://montrigaud.com/en/faqs/",
-    "vanOnly": true,
     "checked": "2026-12-30"
    },
    "parking": {
@@ -4515,9 +4511,10 @@
    "skim": {
     "name": "Hawaiian Weekend pond skim",
     "date": "2027-03-13",
-    "detail": "Skims run March 13 and 14, from 1 to 3 PM.",
+    "detail": "Skims run from 1 to 3 PM both days.",
     "page": "2026-27",
     "source": "https://www.nordicmountain.com/mountain-info/events-calendar",
+    "ends": "2027-03-14",
     "checked": "2026-12-30"
    }
   },
@@ -4729,7 +4726,7 @@
     "allowed": "limited",
     "cost": "free",
     "when": "6 PM to 8 AM",
-    "detail": "Homerun only, up to Angle Station. Text 'uphill' first. Morning parking faces Lowell Ave; leave by 8:20. No pets.",
+    "detail": "Homerun only, up to Angle Station. Text 'uphill' first. In the morning, park in the row facing Lowell Ave and leave by 8:20 AM. No pets.",
     "status": "435-244-7169",
     "page": "2026-27",
     "source": "https://www.parkcitymountain.com/the-mountain/about-the-mountain/safety/our-multi-use-mountain/uphill-access-policy.aspx",
@@ -4796,7 +4793,7 @@
     "pass": true,
     "cost": "C$6.75 a day",
     "costSeason": "2026-27",
-    "when": "8 AM to 9 PM in station hours; 4 PM to 9 PM unguided on lift days",
+    "when": "8 AM to 9 PM in station hours. Outside them, 4 PM to 9 PM on days the lift runs, 8 AM to 9 PM on days it doesn't",
     "detail": "Buy day access or a season membership. When lifts run, climb only on the marked routes.",
     "source": "https://www.pinrouge.com/randonneealpine",
     "checked": "2026-12-30"
@@ -4911,7 +4908,7 @@
    },
    "uphill": {
     "allowed": "no",
-    "detail": "The resort's equipment rules say uphill travel is prohibited, in the line about telemark skis.",
+    "detail": "The resort's equipment rules say uphill travel is prohibited.",
     "source": "https://powderridge.com/safety/",
     "checked": "2026-12-30"
    },
@@ -5010,7 +5007,7 @@
     "checked": "2026-12-30"
    },
    "dogs": {
-    "allowed": "no",
+    "allowed": "limited",
     "detail": "Dogs and other pets are not allowed on the slopes or in event areas.",
     "source": "https://www.raggedmountainresort.com/policies-and-etiquette/",
     "checked": "2026-12-30"
@@ -5333,9 +5330,10 @@
    "skim": {
     "name": "Kermodei Banked Slalom",
     "date": "2027-03-13",
-    "detail": "A two day banked slalom, March 13 and 14.",
+    "detail": "A two day banked slalom.",
     "page": "2026-27",
     "source": "https://mymountaincoop.ca/event/kermodi-banked-slalom/",
+    "ends": "2027-03-14",
     "checked": "2026-12-30"
    }
   },
@@ -5498,7 +5496,7 @@
     "rv": true,
     "car": true,
     "booking": true,
-    "cost": "$15 plus a checkout fee",
+    "cost": "$15 camping fee plus a checkout fee",
     "costSeason": "2026-27",
     "nights": 4,
     "toilets": false,
@@ -5644,9 +5642,10 @@
    "skim": {
     "name": "Winter Carnival",
     "date": "2027-03-06",
-    "detail": "Pond skimming is part of the carnival weekend, March 6 and 7. No time for it is posted.",
+    "detail": "Pond skimming is part of the carnival weekend. No time for it is posted.",
     "page": "2026-27",
     "source": "https://skisawmill.com/events/winter-carnival/",
+    "ends": "2027-03-07",
     "checked": "2026-12-30"
    }
   },
@@ -6007,10 +6006,9 @@
     "allowed": "limited",
     "pass": true,
     "when": "Before operating hours; be off the trails by 9:30 AM",
-    "detail": "Show an alpine or Nordic pass and use only the posted trails. No dogs.",
+    "detail": "Show an alpine or Nordic pass, start from the Grand Avenue Chalet and use only the posted trails. No dogs.",
     "page": "2026-27",
     "source": "https://spiritmt.com/winter/uphill-travel/",
-    "only": "season",
     "checked": "2026-12-30"
    },
    "lunch": {
@@ -6154,7 +6152,7 @@
     "pass": true,
     "cost": "free",
     "when": "Lincoln Peak: 4 to 7 AM and 5 to 10 PM",
-    "detail": "Get the pass from the online store. Set routes, listed open. Mt. Ellen has its own hours. No dogs.",
+    "detail": "Get the pass from the online store. Set routes only. Mt. Ellen has its own hours. No dogs.",
     "source": "https://www.sugarbush.com/mountain/terrain-and-maps/uphill-travel",
     "checked": "2026-12-30"
    },
@@ -6220,9 +6218,10 @@
    "skim": {
     "name": "Reggae Festival",
     "date": "2027-04-09",
-    "detail": "The 39th festival, April 9 to 11. Self-contained vehicles can stay overnight in Lot E.",
+    "detail": "The 39th festival. Self-contained vehicles can stay overnight in Lot E.",
     "page": "2026-27",
     "source": "https://www.sugarloaf.com/events/reggae-festival",
+    "ends": "2027-04-11",
     "checked": "2026-12-30"
    }
   },
@@ -6572,7 +6571,7 @@
    "parking": {
     "cost": "$25 all day on paid days",
     "costSeason": "2026-27",
-    "detail": "Paid Fri to Sun and holidays, Nov 20 to Apr 30. Five hours is $15. Free for lift and Nordic passholders, and for four or more in the carpool lots until 10 AM.",
+    "detail": "Paid Fri to Sun and holidays, Nov 20 to Apr 30, and daily Dec 18 to Jan 3. Five hours is $15. Free for lift and Nordic passholders, and four or more in the carpool lots until 10 AM.",
     "page": "2026-27",
     "source": "https://www.summitatsnoqualmie.com/parking-guide",
     "checked": "2026-12-30"
@@ -7142,8 +7141,8 @@
    },
    "skim": {
     "name": "Midwest Pond Skimming Championship",
-    "usual": "spring",
-    "detail": "A spring pond skim, with a party for season pass and X3 card holders.",
+    "usual": "in spring",
+    "detail": "With a party for season pass and X3 card holders.",
     "source": "https://wildmountain.com/season-passes/skisb-season-pass-benefits",
     "checked": "2026-12-30"
    }
@@ -7202,7 +7201,7 @@
     "checked": "2026-12-30"
    },
    "dogs": {
-    "allowed": "no",
+    "allowed": "limited",
     "detail": "Pets are not allowed on lifts, ski terrain or in guest buildings.",
     "source": "https://www.willamettepass.ski/mountain-safety/",
     "checked": "2026-12-30"

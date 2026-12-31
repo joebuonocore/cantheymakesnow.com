@@ -1,6 +1,6 @@
 {
  "ski-bluewood/overnight/1": {
-  "cost": "$15 plus a checkout fee",
+  "cost": "$15 camping fee plus a checkout fee",
   "costSeason": "2026-27",
   "detail": "15 RV spaces and 15 for vans, trucks and cars, in the main lot. Print your reservation and display it. No water, and no restrooms outside operating hours."
  },
@@ -16,5 +16,20 @@
  },
  "lake-louise-ski-resort/parking/1": {
   "detail": "Free in most lots. Paid and priority parking are closest to the Lodge of Ten Peaks."
+ },
+ "loveland-ski-area/uphill/1": {
+  "paused": true,
+  "detail": "Closed for snowmaking when we checked; the resort expected to reopen it in mid to late December. Normally outside operating hours only, with an uphill pass or season pass."
+ },
+ "loveland-ski-area/parking/1": {
+  "detail": "Shuttles between the Basin and Valley areas are free too."
+ },
+ "mammoth-mountain/uphill/1": {
+  "cost": "$79 a season",
+  "detail": "Designated routes only, with the season uphill pass and armband."
+ },
+ "sugarloaf/skim/1": {
+  "ends": "2027-04-11",
+  "detail": "The 39th festival. Self-contained vehicles can stay overnight in Lot E."
  }
 }

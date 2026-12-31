@@ -27,7 +27,7 @@ FIELDS = {
     'parking': {'cost', 'costSeason', 'reserve', 'detail'},
     'uphill': {'allowed', 'only', 'paused', 'pass', 'cost', 'costSeason', 'when', 'detail', 'status'},
     'dogs': {'allowed', 'detail'}, 'lunch': {'allowed', 'detail'}, 'grills': {'allowed', 'detail'},
-    'skim': {'name', 'date', 'usual', 'detail'},
+    'skim': {'name', 'date', 'ends', 'usual', 'detail'},
     'stays': {'name', 'kind', 'by', 'miles', 'winter', 'cost', 'costSeason', 'detail'},
 }
 ONE_OF = {('overnight', 'lot'): {'yes', 'no', 'ask', 'park'}, ('uphill', 'only'): {'season', 'uphill', None}, ('camp', 'by'): {'resort', 'near'}, ('parking', 'reserve'): {'always', 'some', 'none', None},
@@ -121,6 +121,8 @@ def problem(kind, f, bars):
             return 'no name or date'
         if f.get('date') and not real_day(f['date']):
             return 'not a real date'
+        if f.get('ends') and not (f.get('date') and real_day(f['ends']) and f['ends'] > f['date']):
+            return 'ends before it starts'
     return None
 
 
@@ -182,8 +184,9 @@ def main(folder, step):
             slug, kind = k.split('/')[:2]
             f = f and {**raw.get(k, {}), **f}  # (one the check dropped, corrected)
             if f and k not in {g['id'] for g in good}:
-                if slug not in known or problem(kind, f, barred([urlparse(f.get('source') or '').netloc])):
-                    print(f"{k}: can't be added ({problem(kind, f, set())})")
+                why = problem(kind, f, barred([urlparse(f.get('source') or '').netloc]))
+                if slug not in known or why:
+                    print(f"{k}: can't be added ({why or 'not in the worklist'})")
                     return 1
                 good.append({'id': k, 'slug': slug, 'fact': kind, 'says': f})
         made = p['made'] if real_day(p.get('made')) else date.today().isoformat()
@@ -192,7 +195,8 @@ def main(folder, step):
             v = verdicts.get(g['id'], {}).get('verdict')
             if g['id'] in settled:
                 g['says'] = {**g['says'], **(settled[g['id']] or {})}
-                v = 'dropped by hand' if settled[g['id']] is None else problem(g['fact'], g['says'], set()) or 'confirmed'
+                moved = barred([urlparse(settled[g['id']]['source']).netloc]) if (settled[g['id']] or {}).get('source') else set()
+                v = 'dropped by hand' if settled[g['id']] is None else problem(g['fact'], g['says'], moved) or 'confirmed'
             if v == 'confirmed':
                 f = {k: x for k, x in g['says'].items() if x is not None and k != 'where'} | {'checked': made}
                 kept.setdefault(g['slug'], {}).setdefault(g['fact'], []).append(f)
@@ -205,6 +209,10 @@ def main(folder, step):
             v = verdicts.get(g['id'], {}).get('verdict')
             if (settled[g['id']] is None if g['id'] in settled else v in ('wrong', 'missing')) and g['fact'] not in kept.get(g['slug'], {}) and data['resorts'].get(g['slug'], {}).pop(g['fact'], None):
                 print('  removed the old', g['slug'], g['fact'])
+        for k, f in settled.items():
+            slug, kind = k.split('/')[:2]
+            if f is None and kind not in kept.get(slug, {}) and data['resorts'].get(slug, {}).pop(kind, None):
+                print('  removed the old', slug, kind)
         for s in sorted(known):
             old = [k for k, f in data['resorts'].get(s, {}).items() if k not in kept.get(s, {})]
             if old:

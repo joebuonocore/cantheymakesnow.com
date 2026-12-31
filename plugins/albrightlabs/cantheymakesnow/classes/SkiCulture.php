@@ -14,7 +14,7 @@ use Carbon\Carbon;
  *    says nothing about sleeping ('park') isn't a yes;
  *  - uphill is a policy, never "open";
  *  - a price names its season and goes after 12 months without a recheck, the whole fact after 18;
- *  - a pond skim goes the day after it.
+ *  - a pond skim goes the day after it ('ends', when it runs for days).
  *
  * File: {"resorts": {slug: {overnight, camp: [...], parking, uphill, dogs, lunch, grills, skim, stays: [...]}}},
  * each with its source and checked (Y-m-d); fields as in RUN-CULTURE.md. Hostels from OpenStreetMap are
@@ -22,6 +22,8 @@ use Carbon\Carbon;
  */
 class SkiCulture
 {
+    /** How long "suspended" leads the answer: after that the policy does, and the text still gives the day it was suspended. */
+    const PAUSED_DAYS = 21;
     const PRICE_MONTHS = 12;
     const FACT_MONTHS = 18;
     const SILENT = ['overnight' => 'sleeping in the lot', 'uphill' => 'uphill skiing'];
@@ -59,8 +61,11 @@ class SkiCulture
         $since = fn (int $months) => Carbon::parse($today)->subMonthsNoOverflow($months)->toDateString();
         [$prices, $facts] = [$since(self::PRICE_MONTHS), $since(self::FACT_MONTHS)];
         $keep = function (array $f) use ($prices, $facts, $today) {
-            if (empty($f['source']) || ($f['checked'] ?? '') < $facts || (!empty($f['date']) && $f['date'] < $today)) {
+            if (empty($f['source']) || ($f['checked'] ?? '') < $facts || (!empty($f['date']) && ($f['ends'] ?? $f['date']) < $today)) {
                 return null;
+            }
+            if (!empty($f['paused']) && $f['checked'] < Carbon::parse($today)->subDays(self::PAUSED_DAYS)->toDateString()) {
+                unset($f['paused']);
             }
             if ($f['checked'] < $prices) {
                 if (($f['cost'] ?? 'free') !== 'free') {
@@ -150,7 +155,9 @@ class SkiCulture
      */
     protected static function lead(?string $answer, ?string $text): array
     {
-        $same = ['No' => '/^No(ne|t|)\b/', 'Not allowed' => '/^No(ne|t|)\b/', 'Not inside' => '/^No(ne|t|)\b/', 'Free' => '/^Free\b/'][strtok((string) $answer, ',(') ?: ''] ?? null;
+        $no = '/^(No(ne|t|)\b|[^.;]*\b(not|never) (allowed|permitted)\b|[^.;]*\b(banned|prohibited|forbidden|barred)\b)/i';
+        $same = ['No' => $no, 'Not allowed' => $no, 'Not inside' => $no, 'Free' => '/^Free (in|at|on|for|all|except|parking|day|with|until|after|lots?|everywhere)\b|^[^.;]*\b(is|are) free\b/',
+            'Allowed' => '/^[^.;]*\b(is|are) (allowed|welcome|permitted)\b/i'][strtok((string) $answer, ',(') ?: ''] ?? null;
         if ($same && $text && !str_contains($answer, ',') && preg_match($same, $text)) {
             [$first, $rest] = self::firstSentence($text);
             return ['answer' => rtrim($first, '.'), 'text' => $rest];
@@ -234,7 +241,7 @@ class SkiCulture
     public static function campText(array $p): string
     {
         $who = self::who($p);
-        return lcfirst(self::join([
+        return self::afterName(self::join([
             ($p['by'] === 'resort' ? 'At the resort' : (!empty($p['miles']) ? 'About ' . self::miles($p['miles']) . ' away' : 'Nearby')) . ($who ? ", for {$who}" : '') . (($p['booking'] ?? null) === true ? ', with a booking' : ''),
             self::cost($p), $p['detail'] ?? null, self::comforts($p), self::season($p)]));
     }
@@ -244,7 +251,13 @@ class SkiCulture
         // ("Hostel" only when neither its name nor the rest says so.)
         $kind = preg_match('/\b' . $p['kind'] . '|\bhostel|\bauberge/iu', $p['name'] . ' ' . ($p['detail'] ?? '')) ? null : $p['kind'];
         $where = $p['by'] === 'resort' ? 'run by the resort' : (!empty($p['miles']) ? 'about ' . self::miles($p['miles']) . ' away' : null);
-        return lcfirst((string) self::join([implode(', ', array_filter([$kind, $where])) ?: null, self::cost($p), $p['detail'] ?? null, self::season($p)]));
+        return self::afterName((string) self::join([implode(', ', array_filter([$kind, $where])) ?: null, self::cost($p), $p['detail'] ?? null, self::season($p)]));
+    }
+
+    /** After a colon: our own opening words in lower case; anything else may start with a name. */
+    protected static function afterName(string $text): string
+    {
+        return preg_match('/^(At the resort|Nearby|About \d|Run by the resort|Hostel|Bunkhouse|Dorm|Lodge)\b/', $text) ? lcfirst($text) : $text;
     }
 
     /** A hostel's name without what varies: "The Urban Retreat Hostel" and "Urban Retreat Hostel" are one. */
@@ -266,8 +279,10 @@ class SkiCulture
     {
         $reserve = ['always' => 'reservation needed', 'some' => 'reservation needed on some days or in some lots', 'none' => 'no reservation needed'][$f['reserve'] ?? ''] ?? null;
         $cost = self::cost($f);
-        $answer = $cost && $reserve ? "{$cost}, {$reserve}" : ($cost ?? ($reserve ? ucfirst($reserve) : null));
-        $text = self::join([$f['detail'] ?? null, self::season($f)]);
+        // (A long price takes the bold alone; the reservation starts the text.)
+        $apart = $cost && $reserve && mb_strlen($cost) > 40;
+        $answer = $cost && $reserve && !$apart ? "{$cost}, {$reserve}" : ($cost ?? ($reserve ? ucfirst($reserve) : null));
+        $text = self::join([$apart ? ['always' => 'You need a reservation', 'some' => 'Some days or lots need a reservation', 'none' => 'No reservation needed'][$f['reserve']] : null, $f['detail'] ?? null, self::season($f)]);
         return $answer || $text ? self::lead($answer, $text) : null;
     }
 
@@ -324,7 +339,7 @@ class SkiCulture
                 'yes' => ["Yes. {$name} lets you stay overnight in " . self::who($f) . (($f['booking'] ?? null) === true ? ', with a booking' : '') . (!empty($f['nights']) ? ', for up to ' . self::nights($f['nights']) : ''),
                     ($cost = self::cost($f)) ? (preg_match('/^(C?\$)/', $cost) ? "It costs {$cost}" : $cost) : null, self::whoNot($f)],
                 'ask' => ["Only with permission from {$name}", $why],
-                'park' => ["Ask first. {$name} lets you leave a vehicle overnight, but doesn't say you may sleep in it"],
+                'park' => ["Ask first. {$name} lets you leave a vehicle overnight, but doesn't say you may sleep in it", self::cost($f), $first],
                 default => ["No, {$name} doesn't allow it", $why],
             });
         }
@@ -370,7 +385,10 @@ class SkiCulture
 
     protected static function skim(array $f): array
     {
-        return ['answer' => $f['name'] . (!empty($f['date']) ? ', ' . Carbon::parse($f['date'])->format('M j, Y') : ''),
+        // "Slush Cup, Mar 20, 2027", "Spring Carnival, Mar 19 to 21, 2027".
+        $from = !empty($f['date']) ? Carbon::parse($f['date']) : null;
+        $to = !empty($f['ends']) ? Carbon::parse($f['ends']) : null;
+        return ['answer' => $f['name'] . ($from ? ', ' . $from->format('M j') . ($to ? ' to ' . $to->format($to->isSameMonth($from) ? 'j' : 'M j') : '') . $from->format(', Y') : ''),
             'text' => self::join([empty($f['date']) ? 'Usually ' . $f['usual'] : null, $f['detail'] ?? null])];
     }
 
@@ -385,7 +403,9 @@ class SkiCulture
     protected static function units(string $text): string
     {
         $m = fn (string $ft) => ($v = (float) $ft * 0.3048) < 3 ? rtrim(rtrim(number_format($v, 1), '0'), '.') : (string) round($v);
-        $text = preg_replace_callback('/\b(?:(\d+) by )?(\d+)([ -])(ft|feet|foot)\b(?! ?\()/', fn ($x) => $x[0] . ' (' . ($x[1] !== '' ? $m($x[1]) . ' by ' : '') . $m($x[2]) . ' m)', $text);
-        return preg_replace_callback('/\b(\d{1,2}(?::\d\d)?) ?([ap])\.?m\b\.?/i', fn ($x) => $x[1] . ' ' . strtoupper($x[2]) . 'M' . (str_ends_with($x[0], '.') ? '.' : ''), $text);
+        $text = preg_replace_callback('/(?<![\d.,])(?:(\d+) by )?(\d+)([ -])(ft|feet|foot)\b(?! ?[()])/', fn ($x) => $x[0] . ' (' . ($x[1] !== '' ? $m($x[1]) . ' by ' : '') . $m($x[2]) . ' m)', $text);
+        // ("7 a.m. for grooming" keeps no full stop; "by 7 a.m. Dogs stay home" does.)
+        $text = preg_replace_callback('/\b(\d{1,2}(?::\d\d)?) ?([ap])\.m\.(?=(\s+\p{Lu}|\s*$)?)/u', fn ($x) => $x[1] . ' ' . strtoupper($x[2]) . 'M' . (isset($x[3]) ? '.' : ''), $text);
+        return preg_replace_callback('/\b(\d{1,2}(?::\d\d)?) ?([ap])m\b/i', fn ($x) => $x[1] . ' ' . strtoupper($x[2]) . 'M', $text);
     }
 }

@@ -36,7 +36,7 @@ description = "A \"which resorts\" page (/open-now, /night-skiing, /ski-by-train
             {% endif %}
 
             {% if list.groups|length > 3 %}
-                <nav class="resort-list__jumps" aria-label="Jump to a state or region">
+                <nav class="resort-list__jumps" aria-label="{{ t == 'overnight-parking' ? 'Jump to an answer' : 'Jump to a state or region' }}">
                     {% for c in list.jumps %}<div data-group="{{ c.code|lower }}">
                         {% if list.jumps|length > 1 %}<p class="resort-list__jump-name" id="jump{{ loop.index }}">{{ c.name }}</p>{% endif %}
                         <div class="resort-list__jump"{% if list.jumps|length > 1 %} role="group" aria-labelledby="jump{{ loop.index }}"{% endif %}>{% for g in c.groups %}<a class="link-chip" href="#{{ g.id }}">{{ g.name }}</a>{% endfor %}</div>

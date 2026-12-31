@@ -48,6 +48,9 @@ class SkiCultureTest extends TestCase
         $listed = SkiCulture::listed(['lot' => self::RV]);
         $this->assertSame('An RV or camper van', $listed['who']);
         $this->assertSame('ask about cars', $listed['cars']);
+        $this->assertSame('ask about RVs and cars', SkiCulture::listed(['lot' => ['vanOnly' => true] + self::RV])['cars']);
+        $this->assertStringEndsWith('From its 2025–26 page.', SkiCulture::listed(['lot' => ['page' => '2025-26'] + self::RV])['text']);
+        $this->assertArrayNotHasKey('who', SkiCulture::listed(['lot' => ['lot' => 'park'] + self::RV]));
         $this->assertSame('not in a car', SkiCulture::listed(['lot' => ['car' => false] + self::RV])['cars']);
         $this->assertNull(SkiCulture::listed(['lot' => ['car' => true] + self::RV])['cars']);
     }
@@ -86,8 +89,16 @@ class SkiCultureTest extends TestCase
         $no = fn (string $detail) => $this->row(['overnight' => ['lot' => 'no', 'detail' => $detail, 'source' => 'https://hill.com/p', 'checked' => '2026-12-30']], 'overnight');
         $this->assertSame(['No overnight parking in any lot', 'Vehicles are towed.'], array_values(array_intersect_key($no('No overnight parking in any lot. Vehicles are towed.'), ['answer' => 1, 'text' => 1])));
         $this->assertSame('No', $no('Vehicles are towed after 11 pm.')['answer']);
+        $this->assertSame('Camping is not allowed in the lots', $no('Camping is not allowed in the lots. Ask at the desk.')['answer']);
+        $parking = fn (string $detail) => $this->row(['parking' => ['cost' => 'free', 'detail' => $detail, 'source' => 'https://hill.com/p', 'checked' => '2026-12-30']], 'parking')['answer'];
+        $this->assertSame('Free in most lots', $parking('Free in most lots. Lot A is paid.'));
+        $this->assertSame('Free', $parking('Free shuttles run between the lots.'));
+        $this->assertSame('The main lot is free', $parking('The main lot is free. Lot B is paid.'));
         // Feet get metres, and times one form.
         $this->assertSame('Vehicles up to 27 ft (8 m) are towed after 11 PM.', $no('Vehicles up to 27 ft are towed after 11 pm.')['text']);
+        $this->assertSame('Towed from 2 AM to 7 AM for grooming, 150 m (490 ft) uphill.', $no('Towed from 2 a.m. to 7 a.m. for grooming, 150 m (490 ft) uphill.')['text']);
+        $this->assertSame('Out by 7 AM. Dogs stay home.', $no('Out by 7 a.m. Dogs stay home.')['text']);
+        $this->assertSame('Towed above 1,891 ft or 8.5 ft wide.', $no('Towed above 1,891 ft or 8.5 ft wide.')['text']);
     }
 
     public function testUphillIsAPolicyNeverOpen()
@@ -106,6 +117,13 @@ class SkiCultureTest extends TestCase
         $this->assertSame('Allowed with limits, with a free uphill pass', $answer(['cost' => 'free']));
         $this->assertSame('Only with permission', $answer(['allowed' => 'ask']));
         $this->assertSame('Suspended when we checked, on Dec 30, 2026', $answer(['paused' => true]));
+        // For three weeks: then the policy leads again.
+        $this->assertStringStartsWith('Suspended', $this->row(['uphill' => ['paused' => true] + self::UP], 'uphill', '2027-01-20')['answer']);
+        $this->assertStringStartsWith('Allowed', $this->row(['uphill' => ['paused' => true] + self::UP], 'uphill', '2027-01-21')['answer']);
+        // Suspended, it gives no hours or price; and every quick answer ends with the check to make.
+        $this->assertStringNotContainsString('8:30', $this->row(['uphill' => ['paused' => true] + self::UP], 'uphill')['text']);
+        $this->assertStringEndsWith('so check before every trip.', SkiCulture::quick('uphill', self::UP, 'Test Hill'));
+        $this->assertSame('Permission', SkiCulture::listed(['skin' => ['allowed' => 'ask'] + self::UP])['up']['pass']);
         $this->assertSame('Suspended', SkiCulture::listed(['skin' => ['paused' => true] + self::UP])['up']['pass']);
         $this->assertStringStartsWith('Not when we checked, on Dec 30, 2026: Test Hill had suspended it.', SkiCulture::quick('uphill', ['paused' => true] + self::UP, 'Test Hill'));
         $this->assertSame([['name' => "Today's status", 'url' => 'https://hill.com/uphill', 'text' => null]], $row['links']);
@@ -123,6 +141,7 @@ class SkiCultureTest extends TestCase
         $lot = ['parking' => ['cost' => 'free', 'detail' => 'The Main Lot is $20 a day. Lot B is free.', 'source' => 'https://hill.com/p', 'checked' => '2026-12-30']];
         $this->assertStringContainsString('$20', $this->row($lot, 'parking')['text']);
         $this->assertSame('Lot B is free.', $this->row($lot, 'parking', '2028-01-15')['text']);
+        $this->assertStringNotContainsString('$', $this->row(['uphill' => ['when' => 'Tuesdays, $10 at the door'] + self::UP], 'uphill', '2028-01-15')['text']);
         $this->assertNotNull($say('2028-06-30'));
         $this->assertNull($say('2028-07-01'));
         // "Free" isn't a price that goes out of date by itself.
@@ -137,6 +156,10 @@ class SkiCultureTest extends TestCase
         $skim = ['skim' => ['name' => 'Slush Cup', 'date' => '2027-04-10', 'source' => 'https://hill.com/e', 'checked' => '2026-12-30']];
         $this->assertSame('Slush Cup, Apr 10, 2027', $this->row($skim, 'skim', '2027-04-10')['answer']);
         $this->assertNull($this->row($skim, 'skim', '2027-04-11'));
+        // One that runs for days stays to its last.
+        $skim['skim']['ends'] = '2027-04-12';
+        $this->assertSame('Slush Cup, Apr 10 to 12, 2027', $this->row($skim, 'skim', '2027-04-12')['answer']);
+        $this->assertNull($this->row($skim, 'skim', '2027-04-13'));
         $usual = $this->row(['skim' => ['name' => 'Slush Cup', 'usual' => 'early April', 'source' => 'https://hill.com/e', 'checked' => '2026-12-30']], 'skim');
         $this->assertSame('Usually early April.', $usual['text']);
     }

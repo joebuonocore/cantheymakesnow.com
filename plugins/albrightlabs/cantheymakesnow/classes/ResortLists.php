@@ -402,14 +402,17 @@ class ResortLists
         $no = $by('no');
         $allowed = array_values(array_filter($rows, fn ($r) => $r['skin']['allowed'] !== 'no'));
         $ask = count(array_filter($allowed, fn ($r) => $r['skin']['allowed'] === 'ask'));
-        $ok = count($allowed) - $ask;
-        $pass = count(array_filter($allowed, fn ($r) => ($r['skin']['pass'] ?? null) === true));
+        $paused = count(array_filter($allowed, fn ($r) => !empty($r['skin']['paused'])));
+        // What the numbers say: allowed today by the policy, not by permission alone and not suspended.
+        $open = array_filter($allowed, fn ($r) => $r['skin']['allowed'] !== 'ask' && empty($r['skin']['paused']));
+        $ok = count($open);
+        $pass = count(array_filter($open, fn ($r) => ($r['skin']['pass'] ?? null) === true));
         $silent = count(array_filter(self::in(Resort::countryCodes($country)), fn ($r) => !$r['skin']));
         return [
             'title' => "Uphill Skiing at Ski Resorts: {$ok} That Allow It, Passes and Hours | Can They Make Snow?",
             'description' => "Which ski resorts in {$place['where']} let you skin up: {$ok} that allow it, whether you need an uphill pass, what it costs and when. And the " . count($no) . " that don't.",
             'heading' => 'Which ski resorts allow uphill skiing?',
-            'summary' => 'As of ' . $now->format('M j, Y') . ", {$ok} ski " . ($ok === 1 ? 'resort' : 'resorts') . " we track in {$place['where']} " . ($ok === 1 ? 'has' : 'have') . " a policy that allows uphill skiing, and " . self::number($pass) . ' of them ' . ($pass === 1 ? 'asks' : 'ask') . ' for a pass or ticket. ' . ($ask ? ucfirst(self::number($ask)) . ' more ' . ($ask === 1 ? 'allows' : 'allow') . ' it only with permission. ' : '')
+            'summary' => 'As of ' . $now->format('M j, Y') . ", {$ok} ski " . ($ok === 1 ? 'resort' : 'resorts') . " we track in {$place['where']} " . ($ok === 1 ? 'has' : 'have') . " a policy that allows uphill skiing, and " . self::number($pass) . ' of them ' . ($pass === 1 ? 'asks' : 'ask') . ' for a pass or ticket. ' . ($paused ? ucfirst(self::number($paused)) . ' more had suspended it when we checked. ' : '') . ($ask ? ucfirst(self::number($ask)) . ' more ' . ($ask === 1 ? 'allows' : 'allow') . ' it only with permission. ' : '')
                 . ucfirst(self::number(count($no))) . " " . (count($no) === 1 ? "doesn't" : "don't") . ' allow it.' . ($silent ? " We don't have a policy we're sure of for {$silent} more, so ask them first." : '') . ' Routes close without notice, so check with the resort before every trip.',
             // (Nearly every policy that allows it has limits, so by state, not by answer.)
             'groups' => [...array_map(fn ($g) => $g + ['show' => 'skin'], self::byState($allowed, $country)),

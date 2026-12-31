@@ -6,8 +6,8 @@
  "donner-ski-ranch/parking/1": null,
  "spirit-mountain/uphill/1": {
   "status": null,
-  "only": "season",
-  "detail": "Show an alpine or Nordic pass and use only the posted trails. No dogs."
+  "only": null,
+  "detail": "Show an alpine or Nordic pass, start from the Grand Avenue Chalet and use only the posted trails. No dogs."
  },
  "showdown-montana/parking/1": null,
  "mount-cain/stays/1": {
@@ -34,5 +34,9 @@
  },
  "sasquatch-mountain-resort/parking/1": {
   "detail": "Four lots, each a short walk from the day lodge. You must carry chains on the road up."
+ },
+ "shames-mountain/skim/1": {
+  "ends": "2027-03-14",
+  "detail": "A two day banked slalom."
  }
 }
