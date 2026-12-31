@@ -1531,7 +1531,6 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .forecast { padding-bottom: 0.85rem; }
 .alerts-form:not(.alerts-area-form, .pass-news-form) { max-width: 520px; }
 .section-title, .forecast__title { font-size: 1.05rem; text-wrap: balance; }
-.season .info-tip { top: -2px; }
 
 /* Tiles inside cards: base/summit, snow totals, season totals and charts */
 .snowfall__total, .season-chart {
@@ -2666,10 +2665,13 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 
 .hero-brand__asof { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: var(--text-muted); }
 
-/* A heading with its info tip beside it (outside the heading). */
-.heading-tip { display: flex; align-items: flex-start; }
-.heading-tip > .info-tip { top: 0; margin-top: 0.28em; }
-.heading-tip > h1 + .info-tip { margin-top: 0.75em; }
+/* A heading with its info tip after its last word (outside the heading), wherever it wraps, level with the middle of the capitals.
+   --size is the heading's own. */
+.heading-tip { --size: 1.05rem; margin-bottom: 0.5rem; line-height: 1.2; text-wrap: balance; }
+.heading-tip:has(> h1) { --size: clamp(1.75rem, 3vw, 2.4rem); margin: calc(var(--size) * -0.16) 0 0.6rem; line-height: 1.15; }
+.heading-tip > :is(h1, h2) { display: inline; }
+.heading-tip > .info-tip.info-tip { top: 0; margin-left: 0.15rem; line-height: 0; vertical-align: calc(var(--size) * 0.36 - 0.19rem); } /* (line-height: the icon mustn't make its line taller) */
+.heading-tip .info-tip__body { line-height: 1.4; }
 
 /* "Should I go?" (resort pages): today's facts in one line, then three day tiles of equal
    size, each with a rating pill and its reasons. Rating colours: Powder day is the brand
