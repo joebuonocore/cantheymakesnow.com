@@ -1,0 +1,16 @@
+description = "An equation and what its parts stand for, with the parts coloured (Formula, .formula). Pass main (the equation) and where: a list of {name, is (its own equation, without the equals sign), note (in words, may hold <var>)}."
+==
+<div class="formula">
+    <p class="formula__main"><code>{{ main|formula }}</code></p>
+    {% if where %}
+        <p class="formula__word">where</p>
+        <dl class="formula__where">
+            {% for w in where %}
+                <div>
+                    <dt><code>{{ w.name|formula }}</code></dt>
+                    <dd><code><span class="fx-op">=</span> {{ w.is|formula }}</code>{% if w.note %}<span class="formula__note">{{ w.note|raw }}</span>{% endif %}</dd>
+                </div>
+            {% endfor %}
+        </dl>
+    {% endif %}
+</div>

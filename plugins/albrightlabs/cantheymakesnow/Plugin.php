@@ -244,6 +244,8 @@ class Plugin extends PluginBase
                 'md' => fn ($text) => preg_replace('/([\\\\`\[\]!])/', '\\\\$1', trim(preg_replace('#\b(?:https?://|www\.)\S+#i', '', (string) $text))),
                 // JSON for <script> blocks: < > and & as \u escapes, so no value from outside (a name with
                 // "<!--" or "</script>") can end the block or change how the page parses.
+                // An equation with its variables, functions and numbers marked (Formula).
+                'formula' => [fn ($text) => \AlbrightLabs\CanTheyMakeSnow\Classes\Formula::html((string) $text), 'options' => ['is_safe' => ['html']]],
                 'jsonScript' => fn ($value) => json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP),
             ],
         ];

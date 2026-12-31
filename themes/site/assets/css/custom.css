@@ -1158,7 +1158,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .features__name { margin: 0 0 0.25rem; font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
 .features__item p { margin: 0; font-size: 0.85rem; color: var(--text-muted); text-wrap: pretty; }
 .how-body code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--surface); color: inherit; }
-.how-body .how-formula code { padding: 0; background: none; }
+.how-body .formula code { padding: 0; background: none; }
 .how-body section { scroll-margin-top: 1rem; }
 .how-body h2 { font-size: 1.15rem; font-weight: 700; margin: 2rem 0 0.6rem; }
 .how-body section:first-child h2 { margin-top: 0; }
@@ -1175,7 +1175,42 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .guide-chart__key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; list-style: none; padding: 0; font-size: 0.85rem; }
 .guide-chart__key .guide-tiers__key { background: color-mix(in srgb, var(--tier) 50%, transparent); }
 .guide-note { font-size: 0.85rem; color: var(--text-muted); }
-.how-formula { margin: 0 0 1rem; padding: 0.9rem 1rem; background: var(--chart-night); border: 1px solid var(--chart-grid); font-size: 0.85rem; overflow-x: auto; }
+/* Equations (partials/formula.htm, the formula filter): what each part is, by colour and, for variables, italics. Green, purple
+   and amber: 4.9:1 or better on the card and the page in both themes, and apart from each other to colour-blind eyes. */
+:root { --fx-var: #0a7a5c; --fx-fn: #6b3fb5; --fx-num: #a34700; }
+:root[data-bs-theme="dark"] { --fx-var: #5fd0a8; --fx-fn: #c0a2f5; --fx-num: #f2b06b; }
+.how-body var { color: var(--fx-var); }
+.fx-fn { color: var(--fx-fn); }
+.fx-num { color: var(--fx-num); }
+.fx-op { color: var(--text-muted); }
+.fx-group, .fx-num { white-space: nowrap; }
+.formula { margin: 0 0 1rem; padding: 1rem 1.25rem; border-radius: var(--radius-sm); background: var(--surface); container-type: inline-size; }
+.formula p { margin: 0; }
+.formula code { padding: 0; background: none; font-size: 0.95rem; }
+.formula .formula__main code { font-size: 1.1rem; }
+.formula .formula__word { margin: 0.8rem 0 0.35rem; font-size: 0.85rem; color: var(--text-muted); }
+.formula__where { display: grid; gap: 0.6rem; margin: 0; }
+.formula__where > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: baseline; }
+.formula__where dt { font-weight: 400; }
+.formula__where dd { margin: 0; }
+.formula__note { display: block; font-size: 0.85rem; color: var(--text-muted); }
+@container (max-width: 24rem) {
+    /* Phones: smaller, so a bracket and its power fit on a line. */
+    .formula code { font-size: 0.84rem; }
+    .formula .formula__main code { font-size: 1rem; }
+    .formula__where > div { grid-template-columns: 3.4rem minmax(0, 1fr); }
+}
+@container (max-width: 14.9rem) {
+    .formula .fx-group { white-space: normal; } /* (the smallest phones) */
+}
+@container (max-width: 10rem) {
+    .formula .fx-num { white-space: normal; } /* (and large text on them) */
+}
+@container (min-width: 46rem) {
+    /* The three equations share one column, and so do the words beside them. */
+    .formula__where dd { display: grid; grid-template-columns: 25rem minmax(0, 1fr); align-items: baseline; gap: 1.5rem; }
+    .formula__note { font-size: 0.9rem; }
+}
 @media (max-width: 991.98px) {
     .how-layout { grid-template-columns: minmax(0, 1fr); }
     .how-toc { position: static; }
@@ -1614,8 +1649,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     background-color: var(--tile);
     border-color: var(--tile);
 }
-.how-formula, .my-card__days li { background: var(--tile); border: 0; border-radius: var(--radius-sm); }
-.how-body .how-formula { background: var(--surface); }
+.my-card__days li { background: var(--tile); border: 0; border-radius: var(--radius-sm); }
 .my-card__days li { border-radius: 6px; }
 .compare-map { border: 0; border-radius: var(--radius); overflow: hidden; }
 .compare-days td.is-best { border-radius: 6px; }

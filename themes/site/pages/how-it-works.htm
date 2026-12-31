@@ -69,13 +69,15 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                     <section id="math">
                         <h2>The wet-bulb math</h2>
                         <p>We solve for the wet-bulb temperature <var>Tw</var> directly, from the air temperature <var>T</var> (°C), relative humidity <var>RH</var> (%) and the air pressure <var>p</var> (hPa) at the forecast's elevation. It's the temperature at which evaporation from a wet surface balances the heat the air brings to it (the psychrometric equation):</p>
-                        <pre class="how-formula"><code>e_s(Tw) − γ · (T − Tw) = RH/100 · e_s(T)
-e_s(t) = 6.1094 · e^(17.625·t / (243.04 + t))     saturation vapor pressure, hPa
-γ      = 1005 · p / (0.622 · 2,501,000)          ≈ 0.65 hPa/°C at sea level
-p      = 1013.25 · (1 − 2.25577×10⁻⁵ · z)^5.25588   standard atmosphere, z in meters</code></pre>
+                        {% partial 'formula' main='e_s(Tw) − γ · (T − Tw) = RH/100 · e_s(T)' where=[
+                            {name: 'e_s(t)', is: '6.1094 · e^(17.625·t / (243.04 + t))', note: 'saturation vapor pressure at a temperature <var>t</var>, in hPa'},
+                            {name: 'γ', is: '1005 · p / (0.622 · 2,501,000)', note: 'the psychrometric constant, about 0.65 hPa/°C at sea level'},
+                            {name: 'p', is: '1013.25 · (1 − 2.25577×10⁻⁵ · z)^5.25588', note: 'air pressure in the standard atmosphere, <var>z</var> in meters'}
+                        ] %}
                         <p>The equation is solved numerically to a tiny fraction of a degree. Its answers stay within 0.05 °C of ASHRAE's full psychrometric equations from {{ (-10)|temp|raw }} to {{ 5|temp|raw }} and sea level to 3,000 m (about 10,000 ft). The elevation <var>z</var> is the one NOAA's forecast is for: the grid square's average elevation, or the summit's for a summit estimate, or the weather station's for a station reading. Thinner air lets water evaporate faster, so the same temperature and humidity give a slightly colder wet-bulb up high: at {{ 0|temp|raw }} and 50% it's {{ (-2.90)|temp(1)|raw }} at sea level and {{ (-3.62)|temp(1)|raw }} at 3,000 m.</p>
                         <p>Until December 2026 we used Roland Stull's 2011 approximation (<em>Journal of Applied Meteorology and Climatology</em>, "Wet-Bulb Temperature from Relative Humidity and Air Temperature"), which assumes sea-level pressure. Near freezing in humid air it reads about half a degree colder than the full calculation, so it found a few too many marginal snowmaking hours, mostly at lower resorts. The <a href="{{ 'season'|page }}">season page</a>'s logged hours since then were recalculated where we had the temperature and humidity.</p>
-                        <p>Where we need humidity from a dewpoint (for the summit estimate below) we use the Magnus formula: <code>RH = 100 · e^(17.625·Td / (243.04 + Td)) / e^(17.625·T / (243.04 + T))</code>.</p>
+                        <p>Where we need humidity from a dewpoint (for the summit estimate below) we use the Magnus formula, with <var>Td</var> the dewpoint:</p>
+                        {% partial 'formula' main='RH = 100 · e^(17.625·Td / (243.04 + Td)) / e^(17.625·T / (243.04 + T))' %}
                     </section>
 
                     <section id="data">

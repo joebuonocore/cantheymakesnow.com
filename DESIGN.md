@@ -154,6 +154,10 @@ Two rows at the top of the glance card's `dl.resort-facts`, "Lifts" and "Night s
 
 Where, what, email, top to bottom. "Near" and "Within" are labelled fields of one height (as in the trip planner), on the same two columns (2 to 1) as the email and its button, so all the edges line up (`.alerts-columns`); stacked where the card is under 27rem. Between them one even row for each kind of email: a tick, its name in bold, a few words, then its own choice, which drops under the words on phones. The days of the week are seven equal chips in one row there. Never a sentence with a small dropdown in the middle and a full-width box after it.
 
+### Equations (`partials/formula.htm`, the `formula` Twig filter)
+
+Every equation goes through `Formula`, which marks its parts and leaves its text alone: variables green and in italics (`<var>`, the same in the sentences around it on How it works), functions purple, numbers amber, signs muted (`--fx-var`, `--fx-fn`, `--fx-num`; 4.9:1 or better in both themes and apart to colour-blind eyes). The main equation leads, larger; then "where", one row for each thing it uses: its name, its own equation, and what it is in words, beside it where the card has 46rem and under it where it hasn't. Innermost brackets stay on one line. A new equation: `{% partial 'formula' main='…' where=[…] %}`, or `{{ '…'|formula }}` inside `<code>` in a sentence.
+
 ### Page not found and the error page
 
 `.lost`: the site's question and its big answer ("Can we find that page? NO"), the search box, and a trail signpost (`partials/trail-sign.htm`) to four main pages, each marked like a run: green circle, blue square, black diamond, double diamond. Page not found adds the popular resorts. The error page says "NOT NOW", offers "Try again", and uses `layouts/plain.htm`: nothing on it may ask the database, which can be what broke, so its footer has only the fixed links (`footer` with `fixed=true`).
