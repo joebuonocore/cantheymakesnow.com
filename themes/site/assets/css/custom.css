@@ -953,7 +953,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .alerts-form__row { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
 .alerts-form__row .form-control { min-width: 0; }
 .alerts-form__row .btn { flex: 0 0 auto; white-space: nowrap; }
-.alerts-form__message { margin: 0.5rem 0 0; font-weight: 500; }
+.alerts-form__message { margin: 0.5rem 0 0; font-weight: 500; overflow-wrap: anywhere; }
 .alerts-form__message.is-error { color: var(--bs-danger-text-emphasis, #b02a37); }
 .alerts-form__fine { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
 .alerts-form__fine a { color: inherit; }
@@ -1667,6 +1667,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     .state-table :is(th, td) { padding-block: 0.6rem; }
     .alerts-option input:is([type="checkbox"], [type="radio"]), .alerts-pick input[type="checkbox"] { width: 1.5rem; height: 1.5rem; flex: none; }
     .alerts-area-form { --tick: 1.5rem; }
+    .alerts-area-form .alerts-area-form__what .alerts-good__day span { padding-block: 0.3rem; }
     .alerts-area-form :is(.alerts-area-form__what, .alerts-area-form__passes) .form-check-input { margin-top: 0; }
     .info-tip summary::after { content: ""; position: absolute; inset: -0.75rem; }
     .saved__chip, .directory__states a { padding-block: 0.4rem; }
@@ -2855,23 +2856,20 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .alerts-field .input-group { flex-wrap: nowrap; margin: 0; }
 .alerts-field .input-group > .btn { padding-inline: 0.75rem 0.4rem; }
 .alerts-field .input-group > .form-control { padding-left: 0.4rem; }
-.alerts-area-form__what { display: grid; gap: 0.35rem; margin: 1rem 0 0; }
+.alerts-area-form__what { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; margin: 1rem 0 0; }
 .alerts-area-form .alerts-area-form__passes { gap: 0.6rem; margin: 0.75rem 0 0; }
-.alerts-area-form__what > :is(.alerts-pick, .alerts-good) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; min-height: 2.1rem; margin: 0; }
-.alerts-area-form__what :is(.alerts-pick > label, .alerts-good__toggle) { display: flex; align-items: flex-start; gap: 0.6rem; min-width: 0; margin: 0; }
+.alerts-area-form__what > :is(.alerts-pick, .alerts-good) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; min-height: 2.1rem; margin: 0; padding-left: var(--indent); }
+/* (A hanging indent: whatever wraps, at any width or text size, lands under the words, not under the tick.) */
+.alerts-area-form__what { --indent: calc(var(--tick, 1em) + 0.6rem); }
+.alerts-area-form__what :is(.alerts-pick > label, .alerts-good__toggle) { display: flex; align-items: flex-start; gap: 0.6rem; min-width: 0; margin: 0 0 0 calc(-1 * var(--indent)); }
 :is(.alerts-area-form__what, .alerts-area-form__passes) .form-check-input { flex: none; margin-top: 0.2em; }
 .alerts-area-form .alerts-area-form__passes > span { padding-top: 0; }
-.alerts-pick .form-select { width: auto; }
+.alerts-pick .form-select { width: auto; max-width: 100%; }
 .alerts-area-form__what strong { font-weight: 600; }
 .alerts-area-form__what .alerts-good__day span { padding: 0.15rem 0.6rem; }
-@container (max-width: 33.99rem) {
-    .alerts-area-form__what .alerts-good__days { flex-basis: 100%; margin-left: calc(var(--tick, 1em) + 0.6rem); }
-}
 @container (max-width: 26.99rem) {
-    .alerts-pick:has(.form-select) > label { flex-basis: 100%; }
-    .alerts-pick > .form-select { margin-left: calc(var(--tick, 1em) + 0.6rem); }
     /* The whole week in one row, each day as wide as the next. */
-    .alerts-area-form__what .alerts-good__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-left: 0; }
+    .alerts-area-form__what .alerts-good__days { display: grid; flex-basis: calc(100% + var(--indent)); grid-template-columns: repeat(auto-fit, minmax(1.95rem, 1fr)); margin-left: calc(-1 * var(--indent)); }
     .alerts-area-form__what .alerts-good__day span { display: block; padding: 0.3rem 0; text-align: center; }
 }
 @container (min-width: 27rem) {
