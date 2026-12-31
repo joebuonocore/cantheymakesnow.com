@@ -186,7 +186,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
                         {% if season %}<li><a href="#seasonTitle">This season</a></li>{% endif %}
                         <li><a href="#resortProfileTitle">About {{ r.name }}</a></li>
                         {% if r.passSeason %}<li><a href="#resortPassesTitle">Season passes</a></li>{% endif %}
-                        {% if r.culture %}<li><a href="#resortRulesTitle">Parking, camping and rules</a></li>{% endif %}
+                        {% if r.culture %}<li><a href="#resortRulesTitle">{{ r.culture.rows|length ? 'Parking, camping and rules' : 'Hostels nearby' }}</a></li>{% endif %}
                         {% if faq %}<li><a href="#resortFaqTitle">Quick answers</a></li>{% endif %}
                         <li><a href="#resortAboutTitle">About this forecast</a></li>
                     </ul>

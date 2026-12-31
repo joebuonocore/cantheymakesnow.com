@@ -384,6 +384,8 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .resort-list__lead { display: none; } /* (on phones, the two narrow columns lead the last one instead) */
 .resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin) thead th:first-child { width: 24%; }
 .resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin) thead th:is(:nth-child(2), :nth-child(3)) { width: 17%; }
+.resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin, .resort-list__table--camp, .resort-list__table--says, .resort-list__table--no-skin) :is(tbody th, td) { vertical-align: top; }
+.resort-list__table td svg { width: 0.7em; height: 0.7em; margin-left: 0.15em; vertical-align: baseline; }
 .resort-list__how p { margin: 0 0 0.6rem; }
 @media (max-width: 767.98px) {
     /* The tables fit a phone: every cell can wrap. */
@@ -396,7 +398,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     .resort-list__table--night-skiing thead th:nth-child(2) { width: 41%; }
     .resort-list__table .resort-list__wide { display: none; }
     .resort-list__lead { display: inline; }
-    .resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin, .resort-list__table--camp, .resort-list__table--no).resort-list__table thead th:first-child { width: 34%; }
+    .resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin, .resort-list__table--camp, .resort-list__table--says, .resort-list__table--no-skin).resort-list__table thead th:first-child { width: 34%; }
     /* The jump links in one row to swipe, not a screenful. */
     .resort-list__jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 0.15rem var(--gutter); scrollbar-width: none; }
     .resort-list__jump .link-chip { flex: none; }

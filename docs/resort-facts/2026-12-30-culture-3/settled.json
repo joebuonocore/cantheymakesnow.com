@@ -1,14 +1,14 @@
 {
  "mt-bachelor/stays/1": null,
  "beaver-creek/uphill/1": {
-  "detail": "Set routes only, and some close for the season. It can be barred while the lifts run. No dogs."
+  "detail": "Only the west side routes, Bachelor Gulch and Arrowhead: the Main Mountain routes are closed for the season. It can be barred while the lifts run. No dogs."
  },
  "breckenridge/stays/1": {
   "detail": "A small hostel with dorm beds and private rooms."
  },
  "deer-valley/parking/1": {
   "page": null,
-  "detail": "Snow Park and East Village parking is free. The premium lot at the Jordanelle gondola is paid."
+  "detail": "Free at Snow Park and East Village. The premium lot at the Jordanelle gondola is paid."
  },
  "palisades-tahoe/parking/1": {
   "cost": "Mostly free; $30 for a paid weekend spot",
@@ -21,5 +21,19 @@
  },
  "vail/parking/1": {
   "page": null
+ },
+ "vail/uphill/1": {
+  "when": "Not during normal daytime operations",
+  "detail": "Designated routes only, and come down the way you went up. Hours change, so call the hotline first. No dogs."
+ },
+ "sunday-river/uphill/1": {
+  "when": "From an hour before the lifts start; everyone off by 3:30 PM",
+  "detail": "Approved routes only. Ikon and Mountain Collective holders must buy an uphill ticket. No skiing down until 10 minutes after the lifts start."
+ },
+ "breckenridge/overnight/1": {
+  "detail": "No overnight or oversized parking in resort lots. The Town of Breckenridge sells overnight parking permits."
+ },
+ "whistler-blackcomb/parking/1": {
+  "detail": "Some lots need a reservation on weekend and holiday mornings. Parts of Lot 6 and Creekside are first come, first served."
  }
 }

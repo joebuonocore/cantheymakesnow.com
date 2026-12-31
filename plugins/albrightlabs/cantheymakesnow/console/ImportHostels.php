@@ -16,6 +16,12 @@ class ImportHostels extends Command
 {
     const MILES = 20;
     const MOST = 3;
+    /**
+     * Known not to be there for a winter guest, by name (December 2026): closed or for sale, only open in summer, for hikers
+     * or cyclists on a trail, or the same place as one we've confirmed.
+     */
+    const SKIP = '/hik(er|ing)|Edith Cavell|Whiskey Jack|HI Shuswap|North Fork Hostel|Campbellton|Weisel|C&N Backpackers|Bacon Bike|^Burlington Hostel|Fireweed|Hostelling International Syracuse|Purcell House|Stagecoach Stop'
+        . '|Jackass|Piano Bar|Burnaby Rentals|Rattle River|Grand Canyon International|Kincora|Boots Off|Standing Bear|Laurel Hostel|Nolichucky|Greasy Creek|Natures Inn|Treasure State|Magog-Orford|HI Mont-Tremblant/iu';
     /** Half of what's tagged as a hostel is a youth camp, a retreat or a shelter: only what calls itself one. */
     const HOSTEL = '/hostel|hostal|auberges? (de |pour )?(la )?jeunesse|auberge internation|bunk|backpack|\bHI\b/iu';
 
@@ -41,7 +47,7 @@ class ImportHostels extends Command
             $near = array_slice(array_values(array_column(array_reverse($near), null, 'name')), -self::MOST * 5);
             usort($near, fn ($a, $b) => [$a['miles'], $a['name']] <=> [$b['miles'], $b['name']]);
             if ($near) {
-                $out[$r->slug] = array_map(fn ($h) => array_filter($h), array_slice($near, 0, self::MOST));
+                $out[$r->slug] = array_map(fn ($h) => array_filter($h, fn ($v) => $v !== null), array_slice($near, 0, self::MOST));
             }
         }
         file_put_contents(dirname(__DIR__) . '/data/map-hostels.json', json_encode(['source' => 'OpenStreetMap contributors (ODbL), openstreetmap.org/copyright', 'checked' => Carbon::now()->toDateString(), 'resorts' => $out], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
@@ -62,9 +68,11 @@ class ImportHostels extends Command
             return null;
         }
         $url = trim((string) ($t['website'] ?? $t['contact:website'] ?? $t['url'] ?? ''));
-        if (!preg_match(self::HOSTEL, $name) && !preg_match('/hostel/i', $url)) {
+        if ((!preg_match(self::HOSTEL, $name) && !preg_match('/hostel/i', $url)) || preg_match(self::SKIP, $name)) {
             return null;
         }
-        return ['name' => $name, 'lat' => (float) $lat, 'lon' => (float) $lon, 'url' => preg_match('#^https?://[^\s"<>]+$#', $url) ? $url : null];
+        return ['name' => $name, 'lat' => (float) $lat, 'lon' => (float) $lon, 
+            // Its place on the map, not the website written there: several of those now belong to someone else (one to a betting site).
+            'url' => in_array($e['type'] ?? '', ['node', 'way', 'relation'], true) && !empty($e['id']) ? "https://www.openstreetmap.org/{$e['type']}/" . (int) $e['id'] : null];
     }
 }

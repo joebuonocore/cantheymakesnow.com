@@ -7,7 +7,7 @@ Run from the project root: python3 -I docs/resort-facts/apply-culture.py docs/re
   --write    merge what the second read confirmed (verdicts.json) into data/ski-culture.json. Where the two
              reads disagree, settled.json decides: {"id": {corrected fields}} after someone read the page,
              or null to drop it. Without that, the fact is left out.
-             An id nobody proposed adds a whole fact, read by hand
+             An id that was dropped or never proposed can be added this way too, once someone read the page
 Exit status 1 when a file is missing or doesn't parse, or nothing in it is valid.
 """
 import json, os, re, subprocess, sys
@@ -20,18 +20,18 @@ OUT = os.path.join(ROOT, 'plugins', 'albrightlabs', 'cantheymakesnow', 'data', '
 FACTS = ('overnight', 'camp', 'parking', 'uphill', 'dogs', 'lunch', 'grills', 'skim', 'stays')
 LISTS = {'camp': 2, 'stays': 3}
 WHO = ('rv', 'car', 'tent')
-YESNO = {'vanOnly', 'booking', 'toilets', 'showers', 'hookups', 'pass', 'winter', *WHO}
+YESNO = {'vanOnly', 'paused', 'booking', 'toilets', 'showers', 'hookups', 'pass', 'winter', *WHO}
 FIELDS = {
     'overnight': {'lot', *WHO, 'vanOnly', 'booking', 'cost', 'costSeason', 'nights', 'toilets', 'showers', 'hookups', 'detail'},
     'camp': {'name', 'by', 'miles', 'winter', *WHO, 'vanOnly', 'booking', 'cost', 'costSeason', 'toilets', 'showers', 'hookups', 'detail'},
     'parking': {'cost', 'costSeason', 'reserve', 'detail'},
-    'uphill': {'allowed', 'pass', 'cost', 'costSeason', 'when', 'detail', 'status'},
+    'uphill': {'allowed', 'only', 'paused', 'pass', 'cost', 'costSeason', 'when', 'detail', 'status'},
     'dogs': {'allowed', 'detail'}, 'lunch': {'allowed', 'detail'}, 'grills': {'allowed', 'detail'},
     'skim': {'name', 'date', 'usual', 'detail'},
     'stays': {'name', 'kind', 'by', 'miles', 'winter', 'cost', 'costSeason', 'detail'},
 }
-ONE_OF = {('overnight', 'lot'): {'yes', 'no'}, ('camp', 'by'): {'resort', 'near'}, ('parking', 'reserve'): {'always', 'some', 'none', None},
-          ('uphill', 'allowed'): {'yes', 'limited', 'no'}, ('dogs', 'allowed'): {'yes', 'limited', 'no'}, ('lunch', 'allowed'): {'yes', 'limited', 'no'},
+ONE_OF = {('overnight', 'lot'): {'yes', 'no', 'ask', 'park'}, ('uphill', 'only'): {'season', 'uphill', None}, ('camp', 'by'): {'resort', 'near'}, ('parking', 'reserve'): {'always', 'some', 'none', None},
+          ('uphill', 'allowed'): {'yes', 'limited', 'no', 'ask'}, ('dogs', 'allowed'): {'yes', 'limited', 'no'}, ('lunch', 'allowed'): {'yes', 'limited', 'no'},
           ('grills', 'allowed'): {'yes', 'limited', 'no'}, ('stays', 'kind'): {'hostel', 'bunkhouse', 'dorm', 'lodge'}, ('stays', 'by'): {'resort', 'own'}}
 SEASON = re.compile(r'^20\d\d-\d\d$')
 # Never a source: anyone can write there, or it only repeats others.
@@ -110,7 +110,7 @@ def problem(kind, f, bars):
     if kind in LISTS and (not f.get('name') or f.get('winter') is not True):
         return "no name, or not said to be open in winter"
     if kind == 'uphill':
-        if re.search(r'\b(is|are|now|currently) open\b|\bopen (today|now)\b', ' '.join(str(f.get(k) or '') for k in ('detail', 'when')), re.I):
+        if re.search(r'\b(is|are|now|currently) open\b|\bopen (today|now|daily)\b|^opens?\b|\b(trails?|routes?|uphill|access|track) opens?\b', ' '.join(str(f.get(k) or '') for k in ('detail', 'when')), re.I):
             return 'says uphill is open'
         if f.get('status') and not re.match(r'^https?://|^[\d\-\(\) .+]{7,20}$', str(f['status'])):
             return 'status is neither a link nor a number'
@@ -129,7 +129,7 @@ def valid(folder):
     known = {r['slug'] for r in read(folder, 'worklist.json')['resorts']}
     each = [(r, k, f) for r in p.get('resorts') or [] for k in FACTS if r.get(k) for f in (r[k] if k in LISTS and isinstance(r[k], list) else [r[k]])]
     bars = barred(urlparse(str(f.get('source') or '')).netloc for _, _, f in each if isinstance(f, dict))
-    good, bad, count = [], [], {}
+    good, bad, count, raw = [], [], {}, {}
     for r in p.get('resorts') or []:
         if r.get('slug') not in known:
             bad.append(f"{r.get('slug')}: not in the worklist")
@@ -139,12 +139,13 @@ def valid(folder):
         if r.get('slug') not in known:
             continue
         n = count[(r['slug'], k)] = count.get((r['slug'], k), 0) + 1
+        raw[f"{r['slug']}/{k}/{n}"] = f
         why = problem(k, f, bars) or (f'more than {LISTS[k]}' if k in LISTS and n > LISTS[k] else None)
         if why:
             bad.append(f"{r['slug']} {k}: {why}")
         else:
             good.append({'id': f"{r['slug']}/{k}/{n}", 'slug': r['slug'], 'fact': k, 'says': f})
-    return p, known, good, bad
+    return p, known, good, bad, raw
 
 
 def main(folder, step):
@@ -157,7 +158,7 @@ def main(folder, step):
             put(os.path.join(folder, 'worklist.json'), w)
             print(len(w['resorts']), 'resorts;', 'barred:', ', '.join(s for s, h in hosts.items() if h in bars) or 'none')
             return 0
-        p, known, good, bad = valid(folder)
+        p, known, good, bad, raw = valid(folder)
     except (OSError, ValueError, KeyError, AttributeError, TypeError) as e:
         print(f'Not usable: {folder} ({e!r})')
         return 1
@@ -179,6 +180,7 @@ def main(folder, step):
             return 1
         for k, f in settled.items():
             slug, kind = k.split('/')[:2]
+            f = f and {**raw.get(k, {}), **f}  # (one the check dropped, corrected)
             if f and k not in {g['id'] for g in good}:
                 if slug not in known or problem(kind, f, barred([urlparse(f.get('source') or '').netloc])):
                     print(f"{k}: can't be added ({problem(kind, f, set())})")
@@ -198,9 +200,17 @@ def main(folder, step):
                 left.append(f"{g['id']}: {v or 'no verdict'}")
         for slug, facts in kept.items():
             data['resorts'].setdefault(slug, {}).update({k: v if k in LISTS else v[0] for k, v in facts.items()})
-        # Whose site was read at all: only there may the page say that nothing is published.
-        shut = {r['slug'] for r in read(folder, 'worklist.json')['resorts'] if r.get('barred')} | {u.get('slug') for u in p.get('unknown') or [] if re.search(r'refus|barred|bars claude|blocked|instructions|could not be read', str(u.get('reason')), re.I)}
-        data['looked'] = dict(sorted(({**(data.get('looked') or {}), **{s: made for s in known if s not in shut or s in kept}}).items()))
+        # A fact the second read found wrong or gone, or that was dropped by hand, doesn't stay from an earlier year.
+        for g in good:
+            v = verdicts.get(g['id'], {}).get('verdict')
+            if (settled[g['id']] is None if g['id'] in settled else v in ('wrong', 'missing')) and g['fact'] not in kept.get(g['slug'], {}) and data['resorts'].get(g['slug'], {}).pop(g['fact'], None):
+                print('  removed the old', g['slug'], g['fact'])
+        for s in sorted(known):
+            old = [k for k, f in data['resorts'].get(s, {}).items() if k not in kept.get(s, {})]
+            if old:
+                print('  not found again, still from an earlier read:', s, ', '.join(old))
+        data.pop('looked', None)
+        data['resorts'] = {s: f for s, f in data['resorts'].items() if f}
         data['resorts'] = dict(sorted(data['resorts'].items()))
         put(OUT, data)
         print(f'written: {sum(len(v) for f in kept.values() for v in f.values())} facts for {len(kept)} resorts; left out {len(left)}')

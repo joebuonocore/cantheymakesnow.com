@@ -220,7 +220,7 @@ class SnowReport
                 // The train or bus there, where one runs (data/getting-there.json).
                 'gettingThere' => GettingThere::summary($resort->slug),
                 // Sleeping in the lot, parking, uphill, dogs and the like, as the resort publishes them (data/ski-culture.json).
-                'culture' => SkiCulture::summary($resort->slug),
+                'culture' => SkiCulture::summary($resort->slug, Carbon::now($resort->time_zone ?: 'America/New_York')),
                 'rulesPlace' => ResortLists::placeOf($resort->state),
                 // Live lift and trail status, where the resort publishes a feed we read (R5).
                 'status' => LiftStatus::forResort($resort->id, $resort->time_zone ?: ($result['timeZone'] ?? 'America/New_York')),

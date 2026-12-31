@@ -21,8 +21,8 @@ class ResortAnswers
             'season' => self::pair("When does {$name} open and close for the season?", self::season($name, $facts)),
             'night' => self::pair("Does {$name} have night skiing?", self::night($name, $slug, $facts)),
             'transport' => self::pair("How do you get to {$name} without a car?", self::transport($facts)),
-            'overnight' => self::pair("Can you sleep in the parking lot at {$name}?", self::culture('overnight', $slug, $facts)),
-            'uphill' => self::pair("Can you ski uphill at {$name}?", self::culture('uphill', $slug, $facts)),
+            'overnight' => self::pair("Can you sleep in the parking lot at {$name}?", self::culture('overnight', $name, $slug, $facts)),
+            'uphill' => self::pair("Can you ski uphill at {$name}?", self::culture('uphill', $name, $slug, $facts)),
             'size' => self::pair("How big is {$name}?", self::size($name, $size)),
         ]);
     }
@@ -250,15 +250,14 @@ class ResortAnswers
         return $t && $t['public'] ? $t['public'] : null;
     }
 
-    /** Sleeping in the lot or skiing uphill: the resort's own rule in the words of the page's list (SkiCulture), only where there is one. */
-    protected static function culture(string $key, string $slug, array $facts): ?string
+    /** Sleeping in the lot or skiing uphill: the resort's own rule in a sentence or two (SkiCulture), only where there is one. */
+    protected static function culture(string $key, string $name, string $slug, array $facts): ?string
     {
         $f = SkiCulture::facts($slug, Carbon::parse($facts['date']))[$key] ?? null;
         if (!$f) {
             return null;
         }
-        $say = SkiCulture::{$key}($f);
-        return rtrim($say['answer'], '.') . '.' . ($say['text'] ? ' ' . $say['text'] : '') . self::checked($f['checked']);
+        return SkiCulture::quick($key, $f, $name) . self::checked($f['checked']);
     }
 
     /**

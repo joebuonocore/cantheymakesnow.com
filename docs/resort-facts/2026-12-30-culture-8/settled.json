@@ -24,5 +24,35 @@
  "wintergreen-resort/uphill/1": {
   "when": null,
   "detail": "You need a lift pass and a check-in with Ski Patrol. The resort's page contradicts itself on the hours, so ask first."
+ },
+ "manning-park-resort/uphill/1": {
+  "detail": "Set backcountry routes only, with a ticket or pass (the backcountry ticket is free). A headlamp and reflective clothing are required."
+ },
+ "sunlight-mountain/parking/1": {
+  "detail": "First come, first served."
+ },
+ "beaver-mountain/parking/1": {
+  "detail": null
+ },
+ "hudson-bay-mountain/parking/1": null,
+ "bolton-valley/skim/1": {
+  "usual": "at the end of the ski season"
+ },
+ "sunlight-mountain/overnight/1": {
+  "lot": "no",
+  "detail": "No camping in the ski area. You can leave a vehicle for two nights at most, where attendants direct you.",
+  "source": "https://sunlightmtn.com/faqs/"
+ },
+ "beaver-mountain/overnight/1": {
+  "lot": "ask",
+  "detail": "Camping in the lot is allowed if you check in at the ticket counter first. Otherwise overnight parking is barred.",
+  "source": "https://www.skithebeav.com/faq-2/"
+ },
+ "hudson-bay-mountain/overnight/1": {
+  "lot": "park",
+  "nights": 5,
+  "hookups": false,
+  "detail": "The high side of lot P2.",
+  "source": "https://www.hudsonbaymountain.com/connect"
  }
 }

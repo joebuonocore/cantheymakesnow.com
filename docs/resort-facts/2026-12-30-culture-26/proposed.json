@@ -1,0 +1,52 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "ascutney-outdoors",
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": null,
+        "detail": "Uphill skiers must stay on the marked skin track from the Outdoors Center. Skiers without a lift ticket are asked to limit downhill use of groomed slopes.",
+        "status": null, "page": null, "source": "https://www.ascutneyoutdoors.org/backcountry/", "where": "Winter > Backcountry"}
+    },
+    {
+      "slug": "mont-castor",
+      "uphill": {"allowed": "limited", "pass": null, "cost": "free", "costSeason": null, "when": null,
+        "detail": "Uphill is only on the 3.7 km snowshoe trail. The resort asks you to stop at the ticket office first, and says more details are coming.",
+        "status": null, "page": null, "source": "https://www.montcastor.ca/", "where": "Randonnée alpine section"}
+    },
+    {
+      "slug": "asessippi-ski-area",
+      "dogs": {"allowed": "no", "detail": "Pets are not allowed anywhere on the property. Service animals are welcome.", "page": null, "source": "https://asessippi.com/policies/", "where": "Pets & Service Animals"},
+      "lunch": {"allowed": "yes", "detail": "Microwaves are in the basement and there is plenty of table space.", "page": null, "source": "https://asessippi.com/faqs/", "where": "Can I bring my own lunch to Asessippi Ski Resort?"}
+    },
+    {
+      "slug": "belle-neige",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$25 a day", "costSeason": "2026-27", "when": "Last ascent must start before 3 PM, and only during operating hours",
+        "detail": "Ascent trails are for ticket or pass holders only. Lifts are not included in the day ticket. Climb single file and come down only the marked runs.",
+        "status": "https://belleneige.com/randonnee-alpine/", "page": "2026-27", "source": "https://belleneige.com/randonnee-alpine/", "where": "Randonnée alpine, Saison 2026-2027"}
+    },
+    {
+      "slug": "ferguson-ridge",
+      "parking": {"cost": null, "costSeason": null, "reserve": null,
+        "detail": "No Oregon Sno-Park pass is needed. The lot is about half a mile past the last turn on the access road.",
+        "page": null, "source": "https://www.skifergi.com/", "where": "Getting to Fergi"}
+    },
+    {
+      "slug": "mont-habitant",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "During the mountain's operating hours",
+        "detail": "Uphill only on the marked route, single file. Coming down the uphill trail is not allowed. A valid access ticket or pass is required.",
+        "status": null, "page": null, "source": "https://www.monthabitant.com/randonnee-alpine", "where": "Règlements randonnée alpine"}
+    }
+  ],
+  "unknown": [
+    {"slug": "antoine-mountain", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its getting here, accommodation or safety pages; no FAQ page; lodging listed is inns, cottages and B&Bs only"},
+    {"slug": "ascutney-outdoors", "facts": ["overnight", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "location page only describes small trailhead lots; the dog line is in the uphill rules"},
+    {"slug": "mont-castor", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "campground page is for summer 2027 only (June to September), no winter opening stated"},
+    {"slug": "meany-lodge", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site barred"},
+    {"slug": "asessippi-ski-area", "facts": ["overnight", "camp", "parking", "uphill", "grills", "skim", "stays"], "reason": "uphill page only says unauthorized uphill travel is not allowed; parking and overnight not on getting here, FAQ or policies; lodging page lists no hostel and only summer camping"},
+    {"slug": "bald-mountain-idaho", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its about page and home page say nothing on these; no FAQ page"},
+    {"slug": "belle-neige", "facts": ["overnight", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "FAQ covers tickets, rentals and lessons only; the dog rule is in the uphill rules; lodging page lists partner chalets and an inn with no hostel or dorm"},
+    {"slug": "ferguson-ridge", "facts": ["overnight", "parking cost", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home or area info pages; no FAQ page found"},
+    {"slug": "misery-mountain", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home or about pages"},
+    {"slug": "mont-habitant", "facts": ["overnight", "parking", "dogs", "lunch", "grills", "skim", "stays", "uphill price"], "reason": "uphill page gives no price; code of conduct says nothing on these; the animal line is in the uphill rules"}
+  ]
+}

@@ -1,9 +1,10 @@
 {
  "burke-mountain/uphill/1": {
-  "detail": "Yellow-disc routes only, never Warren's Way. Sign the waiver, even with a season pass. No patrol outside lift hours."
+  "detail": "Yellow-disc routes only, never Warren's Way. Sign the waiver, even with a season pass. After hours you need a headlamp and reflective gear, and there's no patrol.",
+  "when": "Some routes are for lift hours only, some for after hours"
  },
  "cypress-mountain/parking/1": {
-  "detail": "Overnight parking is in Lot 3B only. The page doesn't say you may sleep there. Season passholders park free once their plate is registered."
+  "detail": "Season passholders park free once their plate is registered."
  },
  "pebble-creek-ski-area/skim/1": {
   "date": "2027-03-27",
@@ -22,5 +23,20 @@
   "cost": "$20 a night",
   "costSeason": "2026-27",
   "detail": "No pull-behind campers or vehicles over 27 ft. Pay at the office. If it's closed, stay with your vehicle: plows can start at 3 AM."
+ },
+ "cypress-mountain/uphill/1": {
+  "allowed": "no",
+  "pass": null,
+  "when": null,
+  "detail": "Not allowed in the alpine area. Only on the Nordic trails, in their hours, with a cross-country or snowshoe ticket on display."
+ },
+ "cypress-mountain/overnight/1": {
+  "lot": "park",
+  "cost": "free",
+  "detail": "Lot 3B only.",
+  "source": "https://www.cypressmountain.com/parking-faqs"
+ },
+ "massanutten-resort/uphill/1": {
+  "when": "Operating hours only"
  }
 }

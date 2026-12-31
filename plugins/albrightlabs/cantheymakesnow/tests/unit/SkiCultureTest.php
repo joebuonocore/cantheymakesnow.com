@@ -28,45 +28,66 @@ class SkiCultureTest extends TestCase
     public function testAnRvRuleNeverReadsAsOneForCars()
     {
         $row = $this->row(['overnight' => self::RV], 'overnight');
-        $this->assertSame('Yes, in an RV or van, with a booking', $row['answer']);
-        $this->assertSame("It doesn't mention sleeping in an ordinary car, so ask first. $49 a night (2026–27). Up to 7 nights. Toilets, no hookups.", $row['text']);
+        $this->assertSame('Yes, in an RV or camper van, with a booking', $row['answer']);
+        $this->assertSame("The rule doesn't say you can sleep in an ordinary car, so ask first. $49 a night (2026–27). Up to 7 nights. Toilets, no hookups.", $row['text']);
         $this->assertSame('hill.com', $row['host']);
         // Said to be no, it's said as no; and only a true makes it yes.
         $this->assertStringStartsWith('Not in an ordinary car.', $this->row(['overnight' => ['car' => false] + self::RV], 'overnight')['text']);
         $this->assertStringStartsWith('Not in an ordinary car or a tent.', $this->row(['overnight' => ['car' => false, 'tent' => false] + self::RV], 'overnight')['text']);
         $both = $this->row(['overnight' => ['car' => true, 'booking' => null] + self::RV], 'overnight');
-        $this->assertSame('Yes, in a car, RV or van', $both['answer']);
+        $this->assertSame('Yes, in a car, RV or camper van', $both['answer']);
         $this->assertStringNotContainsString('ask first', $both['text']);
         // A place for vans only doesn't invite RVs, nor one for cars.
         $van = $this->row(['overnight' => ['vanOnly' => true, 'booking' => null] + self::RV], 'overnight');
         $this->assertSame('Yes, in a camper van', $van['answer']);
-        $this->assertStringStartsWith("It doesn't mention RVs or ordinary cars, so ask first.", $van['text']);
+        $this->assertStringStartsWith("The rule doesn't mention RVs or ordinary cars, so ask first.", $van['text']);
         $car = $this->row(['overnight' => ['rv' => null, 'car' => true, 'booking' => null] + self::RV], 'overnight');
         $this->assertSame('Yes, in a car', $car['answer']);
-        $this->assertStringStartsWith("It doesn't mention RVs, so ask first.", $car['text']);
+        $this->assertStringStartsWith("The rule doesn't mention RVs, so ask first.", $car['text']);
         // The list page says the same.
         $listed = SkiCulture::listed(['lot' => self::RV]);
-        $this->assertSame('An RV or van', $listed['who']);
+        $this->assertSame('An RV or camper van', $listed['who']);
         $this->assertSame('ask about cars', $listed['cars']);
         $this->assertSame('not in a car', SkiCulture::listed(['lot' => ['car' => false] + self::RV])['cars']);
         $this->assertNull(SkiCulture::listed(['lot' => ['car' => true] + self::RV])['cars']);
     }
 
-    public function testNothingPublishedIsNeitherYesNorNo()
+    public function testNoRuleIsNeitherYesNorNo()
     {
         $dogs = ['dogs' => ['allowed' => 'no', 'source' => 'https://hill.com/faq', 'checked' => '2026-12-30']];
-        foreach (['overnight', 'uphill'] as $key) {
-            $row = $this->row($dogs, $key, '2027-01-15', ['looked' => ['hill' => '2026-12-30']]);
-            $this->assertNull($row['answer']);
-            $this->assertSame(SkiCulture::ASK, $row['text']);
-            // Not when its site was never read, or too long ago.
-            $this->assertNull($this->row($dogs, $key));
-            $this->assertNull($this->row($dogs, $key, '2028-01-15', ['looked' => ['hill' => '2026-01-30']]));
-        }
-        // A resort with nothing at all has no section, and one we never looked at neither.
-        SkiCulture::use(['resorts' => [], 'looked' => ['hill' => '2026-12-30']]);
+        $row = $this->row($dogs, 'silent');
+        $this->assertNull($row['answer']);
+        $this->assertSame("We don't have a current rule we're sure of for sleeping in the lot or uphill skiing. Ask the resort.", $row['text']);
+        // Only for what's missing, and last.
+        $this->assertSame("We don't have a current rule we're sure of for sleeping in the lot. Ask the resort.", $this->row($dogs + ['uphill' => self::UP], 'silent')['text']);
+        SkiCulture::use(['resorts' => ['hill' => $dogs]]);
+        $this->assertSame('silent', collect(SkiCulture::summary('hill', Carbon::parse('2027-01-15'))['rows'])->last()['key']);
+        $this->assertNull($this->row(['overnight' => self::RV, 'uphill' => self::UP], 'silent'));
+        // A resort with nothing at all has no section.
+        SkiCulture::use(['resorts' => []]);
         $this->assertNull(SkiCulture::summary('hill', Carbon::parse('2027-01-15')));
         $this->assertNull(SkiCulture::summary(null));
+    }
+
+    public function testLeavingAVehicleIsNotSleepingInIt()
+    {
+        $park = $this->row(['overnight' => ['lot' => 'park', 'nights' => 5] + array_intersect_key(self::RV, ['source' => 1, 'checked' => 1])], 'overnight');
+        $this->assertSame('Ask first', $park['answer']);
+        $this->assertSame("You can leave a vehicle overnight, but the resort doesn't say you may sleep in it. Up to 5 nights.", $park['text']);
+        $this->assertSame('Only with permission', $this->row(['overnight' => ['lot' => 'ask'] + self::RV], 'overnight')['answer']);
+        foreach (['park', 'ask', 'no'] as $lot) {
+            $this->assertStringStartsNotWith('Yes', SkiCulture::quick('overnight', ['lot' => $lot] + self::RV, 'Test Hill'));
+        }
+        $this->assertStringStartsWith('Yes. Test Hill lets you stay overnight in an RV or camper van, with a booking, for up to 7 nights. It costs $49 a night (2026–27). The rule doesn\'t say you can sleep in an ordinary car, so ask first.', SkiCulture::quick('overnight', self::RV, 'Test Hill'));
+    }
+
+    public function testAnswersAreNotSaidTwice()
+    {
+        $no = fn (string $detail) => $this->row(['overnight' => ['lot' => 'no', 'detail' => $detail, 'source' => 'https://hill.com/p', 'checked' => '2026-12-30']], 'overnight');
+        $this->assertSame(['No overnight parking in any lot', 'Vehicles are towed.'], array_values(array_intersect_key($no('No overnight parking in any lot. Vehicles are towed.'), ['answer' => 1, 'text' => 1])));
+        $this->assertSame('No', $no('Vehicles are towed after 11 pm.')['answer']);
+        // Feet get metres, and times one form.
+        $this->assertSame('Vehicles up to 27 ft (8 m) are towed after 11 PM.', $no('Vehicles up to 27 ft are towed after 11 pm.')['text']);
     }
 
     public function testUphillIsAPolicyNeverOpen()
@@ -78,6 +99,15 @@ class SkiCultureTest extends TestCase
         }
         $row = $this->row(['uphill' => self::UP], 'uphill');
         $this->assertSame('Allowed with limits, with a pass or ticket', $row['answer']);
+        // Who may go is said when it isn't everyone with a ticket, and a suspension outweighs the policy.
+        $answer = fn (array $more) => $this->row(['uphill' => $more + self::UP], 'uphill')['answer'];
+        $this->assertSame('Allowed with limits, for season pass holders only', $answer(['only' => 'season']));
+        $this->assertSame("Allowed with limits, with an uphill ticket (a lift ticket doesn't count)", $answer(['only' => 'uphill']));
+        $this->assertSame('Allowed with limits, with a free uphill pass', $answer(['cost' => 'free']));
+        $this->assertSame('Only with permission', $answer(['allowed' => 'ask']));
+        $this->assertSame('Suspended when we checked, on Dec 30, 2026', $answer(['paused' => true]));
+        $this->assertSame('Suspended', SkiCulture::listed(['skin' => ['paused' => true] + self::UP])['up']['pass']);
+        $this->assertStringStartsWith('Not when we checked, on Dec 30, 2026: Test Hill had suspended it.', SkiCulture::quick('uphill', ['paused' => true] + self::UP, 'Test Hill'));
         $this->assertSame([['name' => "Today's status", 'url' => 'https://hill.com/uphill', 'text' => null]], $row['links']);
         // A phone line is given as it is.
         $this->assertStringEndsWith('check before every trip: 406-555-0100.', $this->row(['uphill' => ['status' => '406-555-0100'] + self::UP], 'uphill')['text']);
@@ -89,6 +119,10 @@ class SkiCultureTest extends TestCase
         $this->assertStringContainsString('$49 a night (2026–27)', $say('2027-12-30'));
         $this->assertStringNotContainsString('$', $say('2027-12-31'));
         $this->assertStringContainsString('It charges for this, so check the price.', $say('2027-12-31'));
+        // And a price written into the words.
+        $lot = ['parking' => ['cost' => 'free', 'detail' => 'The Main Lot is $20 a day. Lot B is free.', 'source' => 'https://hill.com/p', 'checked' => '2026-12-30']];
+        $this->assertStringContainsString('$20', $this->row($lot, 'parking')['text']);
+        $this->assertSame('Lot B is free.', $this->row($lot, 'parking', '2028-01-15')['text']);
         $this->assertNotNull($say('2028-06-30'));
         $this->assertNull($say('2028-07-01'));
         // "Free" isn't a price that goes out of date by itself.
@@ -104,18 +138,18 @@ class SkiCultureTest extends TestCase
         $this->assertSame('Slush Cup, Apr 10, 2027', $this->row($skim, 'skim', '2027-04-10')['answer']);
         $this->assertNull($this->row($skim, 'skim', '2027-04-11'));
         $usual = $this->row(['skim' => ['name' => 'Slush Cup', 'usual' => 'early April', 'source' => 'https://hill.com/e', 'checked' => '2026-12-30']], 'skim');
-        $this->assertSame("Usually early April. This year's date isn't out yet.", $usual['text']);
+        $this->assertSame('Usually early April.', $usual['text']);
     }
 
     public function testMapHostelsStayApartFromConfirmedOnes()
     {
         $stay = ['name' => 'Snow Bunk', 'kind' => 'hostel', 'by' => 'own', 'miles' => 4, 'winter' => true, 'source' => 'https://snowbunk.com', 'checked' => '2026-12-30'];
         SkiCulture::use(['resorts' => ['hill' => ['stays' => [$stay]]]], ['checked' => '2026-12-30', 'resorts' => ['hill' => [
-            ['name' => 'snow bunk', 'miles' => 4.1], ['name' => 'Old Mill Hostel', 'miles' => 9.6, 'url' => 'https://oldmill.com']]]]);
+            ['name' => 'The Snow Bunk Hostel', 'miles' => 4.1], ['name' => 'Old Mill Hostel', 'miles' => 9.6, 'url' => 'https://oldmill.com']]]]);
         $c = SkiCulture::summary('hill', Carbon::parse('2027-01-15'));
         $this->assertSame(['Snow Bunk'], array_column(collect($c['rows'])->firstWhere('key', 'stays')['links'], 'name'));
-        $this->assertSame('Hostel, about 4 miles (6 km) away.', collect($c['rows'])->firstWhere('key', 'stays')['links'][0]['text']);
-        $this->assertSame([['name' => 'Old Mill Hostel', 'miles' => 9.6, 'url' => 'https://oldmill.com', 'away' => 'About 10 miles (15 km) away']], $c['map']);
+        $this->assertSame('hostel, about 4 miles (6 km) away.', collect($c['rows'])->firstWhere('key', 'stays')['links'][0]['text']);
+        $this->assertSame([['name' => 'Old Mill Hostel', 'miles' => 9.6, 'url' => 'https://oldmill.com', 'away' => 'about 10 miles (16 km) away']], $c['map']);
     }
 
     /** The data file itself: every fact sourced, dated and complete, the way apply-culture.py lets them in. */
@@ -123,6 +157,12 @@ class SkiCultureTest extends TestCase
     {
         $all = SkiCulture::all();
         $this->assertGreaterThan(200, count($all['resorts']));
+        // Links to unchecked hostels go to the map only: some of the websites it names now belong to someone else.
+        foreach (SkiCulture::hostels()['resorts'] as $slug => $near) {
+            foreach ($near as $h) {
+                $this->assertMatchesRegularExpression('#^https://www\.openstreetmap\.org/(node|way|relation)/\d+$#', $h['url'] ?? 'https://www.openstreetmap.org/node/1', $slug);
+            }
+        }
         foreach ($all['resorts'] as $slug => $facts) {
             foreach ($facts as $key => $f) {
                 foreach (array_is_list($f) ? $f : [$f] as $one) {
@@ -137,6 +177,8 @@ class SkiCultureTest extends TestCase
             }
             $words = json_encode(SkiCulture::summary($slug, Carbon::parse('2027-01-15')), JSON_UNESCAPED_UNICODE);
             $this->assertStringNotContainsString('—', $words, $slug);
+            $up = ($facts['uphill']['when'] ?? '') . ' | ' . ($facts['uphill']['detail'] ?? '');
+            $this->assertDoesNotMatchRegularExpression('/\b(is|are|now|currently) open\b|\bopen (today|now|daily)\b|^opens?\b|\b(trails?|routes?|uphill|access|track) opens?\b/i', $up, "{$slug}: uphill is a policy, never open");
         }
     }
 }

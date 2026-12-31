@@ -947,7 +947,7 @@ class SiteTest extends PluginTestCase
         $this->assertCount(4, $in);
         [$rv, $no, $silent, $unread] = $in;
         $from = ['source' => 'https://hill.example/rules', 'checked' => \Carbon\Carbon::now()->toDateString()];
-        $culture::use(['looked' => [$rv->slug => $from['checked'], $no->slug => $from['checked'], $silent->slug => $from['checked']], 'resorts' => [
+        $culture::use(['resorts' => [
             $rv->slug => ['overnight' => ['lot' => 'yes', 'rv' => true, 'booking' => true] + $from, 'uphill' => ['allowed' => 'limited', 'pass' => true] + $from],
             $no->slug => ['overnight' => ['lot' => 'no', 'detail' => 'Vehicles left overnight are towed.'] + $from, 'uphill' => ['allowed' => 'no'] + $from],
             $silent->slug => ['dogs' => ['allowed' => 'no'] + $from],
@@ -955,22 +955,22 @@ class SiteTest extends PluginTestCase
         $text = fn (string $path) => html_entity_decode(preg_replace('/\s+/', ' ', strip_tags($this->get($path)->assertStatus(200)->getContent())), ENT_QUOTES);
         try {
             $page = $text('/resorts/' . $rv->slug);
-            $this->assertStringContainsString("Yes, in an RV or van, with a booking. It doesn't mention sleeping in an ordinary car, so ask first.", $page);
-            $this->assertStringContainsString("Can you sleep in the parking lot at {$rv->name}? Yes, in an RV or van, with a booking.", $page);
+            $this->assertStringContainsString("Yes, in an RV or camper van, with a booking. The rule doesn't say you can sleep in an ordinary car, so ask first.", $page);
+            $this->assertStringContainsString("Can you sleep in the parking lot at {$rv->name}? Yes. {$rv->name} lets you stay overnight in an RV or camper van, with a booking.", $page);
             $this->assertStringContainsString('Vehicles left overnight are towed.', $text('/resorts/' . $no->slug));
             $page = $text('/resorts/' . $silent->slug);
-            $this->assertStringContainsString($culture::ASK, $page);
+            $this->assertStringContainsString("We don't have a current rule we're sure of for sleeping in the lot or uphill skiing. Ask the resort.", $page);
             $this->assertStringNotContainsString("Can you sleep in the parking lot at", $page);
-            // Its site was never read: nothing is said either way.
-            $this->get('/resorts/' . $unread->slug)->assertDontSee('id="resortRulesTitle"', false)->assertDontSee('No published rule');
+            // One we know nothing about has no section.
+            $this->get('/resorts/' . $unread->slug)->assertDontSee('id="resortRulesTitle"', false)->assertDontSee('current rule we');
 
             $state = $text('/resorts/vermont');
-            $this->assertStringContainsString("By their own rules: in an RV or van, {$rv->name}. {$no->name} says no. We found no published rule for one other, so ask first.", $state);
+            $this->assertStringContainsString("By their own rules: in an RV or camper van, {$rv->name}. Ask first about an ordinary car. {$no->name} says no. We don't have a rule we're sure of for ", $state);
             $page = $text('/overnight-parking');
-            $this->assertStringContainsString('You can sleep in the lot 1 resort', $page);
+            $this->assertStringContainsString('You can sleep in an RV or camper van 1 resort', $page);
             $this->assertStringContainsString('1 ski resort we track in the US and Canada says you can stay overnight in its parking lots.', $page);
-            $this->assertStringContainsString('An RV or van (ask about cars)', $page);
-            $this->assertStringContainsString('We found no published rule for 1 more', $page);
+            $this->assertStringContainsString('An RV or camper van (ask about cars)', $page);
+            $this->assertStringContainsString("We don't have a rule we're sure of for ", $page);
             $page = $text('/uphill-skiing');
             $this->assertStringContainsString('Vermont 1 resort', $page);
             $this->assertStringContainsString('Not allowed 1 resort', $page);

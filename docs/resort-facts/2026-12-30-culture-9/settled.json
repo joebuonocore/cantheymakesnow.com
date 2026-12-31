@@ -3,15 +3,11 @@
   "cost": "$15 a day, $89 a season",
   "when": "From 6:30 AM until the lifts stop. Before they start, only Chief and Exhibition"
  },
- "donner-ski-ranch/parking/1": {
-  "cost": "free",
-  "costSeason": null,
-  "page": null,
-  "source": "https://www.donnerskiranch.com/",
-  "detail": "Free all season."
- },
+ "donner-ski-ranch/parking/1": null,
  "spirit-mountain/uphill/1": {
-  "status": null
+  "status": null,
+  "only": "season",
+  "detail": "Show an alpine or Nordic pass and use only the posted trails. No dogs."
  },
  "showdown-montana/parking/1": null,
  "mount-cain/stays/1": {
@@ -32,5 +28,11 @@
   "toilets": true,
   "costSeason": "2026-27",
   "detail": "Lower lot only, vehicles up to 24 ft, with a pass from the ticket office. Be ready for the plow by 5 AM. If the road closes, everyone leaves, day or night."
+ },
+ "stoneham/uphill/1": {
+  "when": "From 8:30 AM; last ascent 2:30 PM on La Caillou, 8 PM on L'Erablière"
+ },
+ "sasquatch-mountain-resort/parking/1": {
+  "detail": "Four lots, each a short walk from the day lodge. You must carry chains on the road up."
  }
 }

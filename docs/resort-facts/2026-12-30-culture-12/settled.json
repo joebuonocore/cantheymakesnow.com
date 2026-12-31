@@ -3,21 +3,29 @@
   "detail": "Overnight stays on the mountain aren't permitted."
  },
  "mission-ridge/uphill/1": {
-  "when": "Not 7 AM to 5 PM on operating days. Wed to Sat evenings to 8:30 PM",
+  "when": "Not 7 AM to 5 PM on operating days (7 PM on extended Fridays and Saturdays). Wed to Sat evenings to 8:30 PM",
   "detail": "Register and sign a waiver first. Set routes only, and no dogs. It can shut around the clock for snowmaking."
  },
  "mission-ridge/overnight/1": {
   "cost": "$40 a night, $30 for truck campers under 22 ft",
   "costSeason": "2026-27",
   "hookups": false,
-  "detail": "Self-contained, and only on nights before the mountain runs. 15 RV spots, booked online a day ahead. Someone must stay with the vehicle overnight."
+  "detail": "Self-contained, and only on nights before the mountain runs. 15 RV spots, booked online a day ahead. Someone must stay with the vehicle overnight.",
+  "booking": true
  },
  "big-rock-mountain/overnight/1": {
-  "lot": "yes",
+  "lot": "ask",
   "rv": true,
-  "booking": true,
+  "booking": null,
   "cost": "free",
-  "detail": "Self-contained vehicles only, in the lower lot, for guests with a ticket or pass. Get permission and a free camping pass from Guest Services first.",
+  "detail": "Self-contained vehicles only, in the lower lot, for guests with a ticket or pass. Get approval and a free camping pass from Guest Services first.",
   "source": "https://bigrockmaine.com/plan-your-visit/faqs/"
+ },
+ "angel-fire/uphill/1": {
+  "allowed": "ask",
+  "detail": "Ask in writing at least a week ahead. None is given before the mountain opens or after it closes."
+ },
+ "angel-fire/camp/1": {
+  "tent": false
  }
 }

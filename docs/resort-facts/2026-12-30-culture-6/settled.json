@@ -10,12 +10,14 @@
   "detail": "Skinning only. Check in with Ski Patrol before you climb and take the route they approve. No dogs, hiking or snowshoes."
  },
  "seven-springs/parking/1": {
-  "detail": "The East, North and Northeast lots are free. The preferred Blitzen Lot is $30 a day, Fri to Sun and peak days."
+  "detail": "The East, North and Northeast lots are free. Blitzen also charges on peak days.",
+  "cost": "Free in most lots; Blitzen Lot $30 a day Fri to Sun",
+  "costSeason": "2026-27"
  },
  "schweitzer/overnight/1": {
   "car": null,
   "hookups": false,
-  "detail": "Self-contained RVs at the fire station lot by the roundabout only, with an RV pass from Guest Services. Someone must stay in it each night. Quiet hours 10 PM to 7 AM."
+  "detail": "Self-contained RVs at the fire station lot by the roundabout only. The FAQ asks for an RV pass from Guest Services. Someone must stay in it each night."
  },
  "china-peak/overnight/1": {
   "cost": "$77 a night, $86 on holidays, plus a 2% fee",
@@ -28,7 +30,8 @@
   "cost": "$60 a night",
   "costSeason": "2026-27",
   "hookups": false,
-  "detail": "Self-contained, along the northwest wall of the Motherlode Lot only. Season parking permits don't cover overnight."
+  "detail": "Self-contained, along the northwest wall of the Motherlode Lot only. The preferred parking page says four nights at most. Season permits don't cover it.",
+  "nights": null
  },
  "silver-mountain/overnight/1": {
   "cost": "$30 a night",
@@ -43,5 +46,10 @@
   "cost": "free",
   "costSeason": null,
   "hookups": false
+ },
+ "seven-springs/uphill/1": {
+  "only": "season",
+  "when": "From 2 hours before the slopes open; summit by 9 AM weekdays, 8 AM weekends",
+  "detail": "Set routes only, starting from resort parking areas; none on the North Face."
  }
 }

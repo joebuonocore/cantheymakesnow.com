@@ -3,10 +3,19 @@
   "detail": "No uphill travel during regular hours."
  },
  "mountain-creek/uphill/1": {
-  "detail": "Season passholders only, on Vernon Peak by the set route. It's sometimes suspended, and the policy page says when."
+  "detail": "Suspended from December 28, 2026 until further notice. Normally for season pass holders, on Vernon Peak by the set route.",
+  "only": "season",
+  "paused": true
  },
  "mont-rigaud/overnight/1": {
   "vanOnly": true,
   "detail": "By reservation only. There's no set area for vans, and the page doesn't say how it works in winter, so ask."
+ },
+ "red-river/uphill/1": {
+  "allowed": "ask",
+  "detail": "Ask the resort first, for any kind of uphill traffic."
+ },
+ "diamond-peak/uphill/1": {
+  "detail": "Also needs a season or IVGID Picture Pass ($25 fee with both). No dogs. No morning uphill after 2 inches (5 cm) of new snow."
  }
 }

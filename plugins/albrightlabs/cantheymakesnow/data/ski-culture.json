@@ -113,6 +113,7 @@
      "by": "near",
      "winter": true,
      "rv": true,
+     "tent": false,
      "hookups": true,
      "detail": "Oct 13 to May 1 you can't stay hooked to water or sewer. RVs need their own bathroom and kitchen.",
      "source": "https://angelfirervresort.com/policies/",
@@ -127,8 +128,8 @@
     "checked": "2026-12-30"
    },
    "uphill": {
-    "allowed": "limited",
-    "detail": "Needs written permission, requested at least a week ahead. None is given before the mountain opens or after it closes.",
+    "allowed": "ask",
+    "detail": "Ask in writing at least a week ahead. None is given before the mountain opens or after it closes.",
     "source": "https://www.angelfireresort.com/policies-safety/",
     "checked": "2026-12-30"
    },
@@ -182,17 +183,15 @@
     "lot": "yes",
     "rv": true,
     "booking": true,
-    "cost": "$30 a night",
-    "costSeason": "2026-27",
     "hookups": true,
-    "detail": "Six powered motorhome spots, no sewer dump. Weekend and holiday nights need a reserved spot, and some holidays may be barred, so call first.",
+    "detail": "Six powered motorhome spots, no sewer dump. The page's rules still carry dates from winter 2024-25, so call for this winter's price and nights.",
     "source": "https://appskimtn.com/rv-motorhome",
     "checked": "2026-12-30"
    },
    "skim": {
     "name": "Meltdown Games pond skim",
-    "usual": "the season's last weekend",
-    "detail": "Pond skim and costume contest in the Meltdown Games, listed for March 13 and 14. Needs a ski ticket.",
+    "date": "2027-03-13",
+    "detail": "March 13 and 14, with a costume contest, in the Meltdown Games. Needs a ski ticket.",
     "page": "2026-27",
     "source": "https://appskimtn.com/event/meltdown-games-6",
     "checked": "2026-12-30"
@@ -244,7 +243,7 @@
   "arctic-valley": {
    "uphill": {
     "allowed": "no",
-    "detail": "Not allowed inside the ski area during the operating season. Allowed before it opens and after it closes, with no patrol.",
+    "detail": "Not allowed inside the ski area at any hour in the season. Allowed only before opening day and after closing day, with no patrol.",
     "source": "https://arcticvalley.org/winter/policies/",
     "checked": "2026-12-30"
    }
@@ -263,6 +262,28 @@
     "status": "https://www.snowbowl.ski/the-mountain/uphill-access/",
     "page": "2026-27",
     "source": "https://www.snowbowl.ski/the-mountain/uphill-access/",
+    "checked": "2026-12-30"
+   }
+  },
+  "ascutney-outdoors": {
+   "uphill": {
+    "allowed": "limited",
+    "detail": "Uphill skiers must stay on the marked skin track from the Outdoors Center. Skiers without a lift ticket are asked to limit downhill use of groomed slopes.",
+    "source": "https://www.ascutneyoutdoors.org/backcountry/",
+    "checked": "2026-12-30"
+   }
+  },
+  "asessippi-ski-area": {
+   "dogs": {
+    "allowed": "no",
+    "detail": "Pets are not allowed anywhere on the property. Service animals are welcome.",
+    "source": "https://asessippi.com/policies/",
+    "checked": "2026-12-30"
+   },
+   "lunch": {
+    "allowed": "yes",
+    "detail": "Microwaves are in the basement and there is plenty of table space.",
+    "source": "https://asessippi.com/faqs/",
     "checked": "2026-12-30"
    }
   },
@@ -462,7 +483,7 @@
    },
    "uphill": {
     "allowed": "limited",
-    "detail": "Set routes only, and some close for the season. It can be barred while the lifts run. No dogs.",
+    "detail": "Only the west side routes, Bachelor Gulch and Arrowhead: the Main Mountain routes are closed for the season. It can be barred while the lifts run. No dogs.",
     "status": "(970) 754-5907",
     "source": "https://www.beavercreek.com/the-mountain/about-the-mountain/safety/our-multi-use-mountain/uphill-access-policy.aspx",
     "checked": "2026-12-30"
@@ -482,7 +503,6 @@
   "beaver-mountain": {
    "parking": {
     "cost": "free",
-    "detail": "The FAQ bars overnight parking but allows camping in the lot with permission. Check in at the ticket counter first.",
     "source": "https://www.skithebeav.com/faq-2/",
     "checked": "2026-12-30"
    },
@@ -496,6 +516,12 @@
    "dogs": {
     "allowed": "limited",
     "detail": "Never on the hill or in any building. Leashed dogs are allowed in the parking lot.",
+    "source": "https://www.skithebeav.com/faq-2/",
+    "checked": "2026-12-30"
+   },
+   "overnight": {
+    "lot": "ask",
+    "detail": "Camping in the lot is allowed if you check in at the ticket counter first. Otherwise overnight parking is barred.",
     "source": "https://www.skithebeav.com/faq-2/",
     "checked": "2026-12-30"
    }
@@ -520,6 +546,20 @@
     "checked": "2026-12-30"
    }
   },
+  "belle-neige": {
+   "uphill": {
+    "allowed": "limited",
+    "pass": true,
+    "cost": "C$25 a day",
+    "costSeason": "2026-27",
+    "when": "Last ascent must start before 3 PM, and only during operating hours",
+    "detail": "Ascent trails are for ticket or pass holders only. Lifts are not included in the day ticket. Climb single file and come down only the marked runs.",
+    "status": "https://belleneige.com/randonnee-alpine/",
+    "page": "2026-27",
+    "source": "https://belleneige.com/randonnee-alpine/",
+    "checked": "2026-12-30"
+   }
+  },
   "berkshire-east": {
    "uphill": {
     "allowed": "limited",
@@ -541,6 +581,15 @@
    }
   },
   "big-bear-mountain-resort": {
+   "overnight": {
+    "lot": "park",
+    "cost": "$75 a night",
+    "costSeason": "2026-27",
+    "detail": "An RV or oversize spot, 6 PM to 7 AM, through an attendant on arrival. Tents, tailgating and fires aren't allowed.",
+    "page": "2026-27",
+    "source": "https://www.bigbearmountainresort.com/transportation/parking",
+    "checked": "2026-12-30"
+   },
    "parking": {
     "cost": "$30 to $40 a day on paid dates",
     "costSeason": "2026-27",
@@ -643,11 +692,11 @@
     "checked": "2026-12-30"
    },
    "overnight": {
-    "lot": "yes",
+    "lot": "ask",
     "rv": true,
-    "booking": true,
     "cost": "free",
-    "detail": "Self-contained vehicles only, in the lower lot, for guests with a ticket or pass. Get permission and a free camping pass from Guest Services first.",
+    "costSeason": "2026-27",
+    "detail": "Self-contained vehicles only, in the lower lot, for guests with a ticket or pass. Get approval and a free camping pass from Guest Services first.",
     "source": "https://bigrockmaine.com/plan-your-visit/faqs/",
     "checked": "2026-12-30"
    }
@@ -681,7 +730,7 @@
     "rv": true,
     "nights": 7,
     "hookups": false,
-    "detail": "Happy Valley long-term lot, by permit from Mountain Check-In. Seven nights is the most in a season. Cars without a permit are towed.",
+    "detail": "Happy Valley long-term lot, by permit from Mountain Check-In. The seven nights are for the whole season. Cars without a permit are towed.",
     "source": "http://www.bigwhite.com/explore/transport/driving-big-white-day-parking-free",
     "cost": "C$50 a night",
     "costSeason": "2026-27",
@@ -772,6 +821,12 @@
    }
   },
   "blacktail-mountain": {
+   "overnight": {
+    "lot": "park",
+    "detail": "The lower lots only. Plows may be working early.",
+    "source": "https://adventure.blacktailmountain.com/mountain-policies/",
+    "checked": "2026-12-30"
+   },
    "uphill": {
     "allowed": "yes",
     "detail": "Sign the uphill waiver first. Headlamp from dusk to dawn. Stay on the edge of groomed runs.",
@@ -837,7 +892,7 @@
    },
    "skim": {
     "name": "Spring Thing Pond Skim",
-    "usual": "end of the ski season",
+    "usual": "at the end of the ski season",
     "detail": "Ages 12 and up. Register online ahead and have a lift ticket or pass.",
     "page": "2025-26",
     "source": "https://www.boltonvalley.com/springthing/",
@@ -929,7 +984,7 @@
   "breckenridge": {
    "overnight": {
     "lot": "no",
-    "detail": "No overnight or oversized parking in resort lots. Overnight permits come from the Town of Breckenridge.",
+    "detail": "No overnight or oversized parking in resort lots. The Town of Breckenridge sells overnight parking permits.",
     "source": "https://www.breckenridge.com/explore-the-resort/about-the-resort/getting-here.aspx",
     "checked": "2026-12-30"
    },
@@ -1029,8 +1084,8 @@
     "checked": "2026-12-30"
    },
    "overnight": {
-    "lot": "no",
-    "detail": "Camping and trailers in the lot need prior authorization from the transportation department (parking@bridgerbowl.com).",
+    "lot": "ask",
+    "detail": "Camping and trailers in the lot need approval first from the transportation department (parking@bridgerbowl.com).",
     "source": "https://bridgerbowl.com/mountain/getting-here",
     "checked": "2026-12-30"
    },
@@ -1166,8 +1221,8 @@
     "pass": true,
     "cost": "$15 a day, $50 a season",
     "costSeason": "2026-27",
-    "when": "Operating hours 8 AM to 5 PM; non-operating hours 5 PM to 8 AM",
-    "detail": "Yellow-disc routes only, never Warren's Way. Sign the waiver, even with a season pass. No patrol outside lift hours.",
+    "when": "Some routes are for lift hours only, some for after hours",
+    "detail": "Yellow-disc routes only, never Warren's Way. Sign the waiver, even with a season pass. After hours you need a headlamp and reflective gear, and there's no patrol.",
     "page": "2026-27",
     "source": "https://skiburke.com/the-mountain/uphill",
     "checked": "2026-12-30"
@@ -1518,7 +1573,7 @@
    "parking": {
     "cost": "free",
     "costSeason": "2026-27",
-    "detail": "Alpine and Far East lots are free. Overnight parking is Alpine lot only, $20 from 10 PM to 5 AM.",
+    "detail": "Free in the Alpine and Far East lots.",
     "page": "2026-27",
     "source": "https://www.coppercolorado.com/the-mountain/getting-to-around-copper/parking/",
     "checked": "2026-12-30"
@@ -1530,6 +1585,14 @@
     "status": "https://www.coppercolorado.com/the-mountain/trail-lift-info/uphill-routes-report/",
     "page": "2026-27",
     "source": "https://www.coppercolorado.com/events-activities/winter-activities/uphill-access/",
+    "checked": "2026-12-30"
+   },
+   "overnight": {
+    "lot": "park",
+    "cost": "$20 from 10 PM to 5 AM",
+    "costSeason": "2026-27",
+    "detail": "The Alpine lot only.",
+    "source": "https://www.coppercolorado.com/the-mountain/getting-to-around-copper/parking/",
     "checked": "2026-12-30"
    }
   },
@@ -1592,9 +1655,9 @@
     "checked": "2026-12-30"
    },
    "parking": {
-    "cost": "free",
+    "cost": "Free in some lots; Main Lot $20 to $30 a day",
     "costSeason": "2026-27",
-    "detail": "Snowmass and Matterhorn lots are free. The Main Lot is $20 Mon to Thu, $30 Fri to Sun and holidays.",
+    "detail": "The Snowmass and Matterhorn lots are free. The Main Lot is $20 Mon to Thu, $30 Fri to Sun and holidays.",
     "page": "2026-27",
     "source": "https://www.parkcrestedbutte.com/crestedbuttemountainresort",
     "checked": "2026-12-30"
@@ -1669,16 +1732,14 @@
    "parking": {
     "cost": "C$10 a day, C$15 in Lot 1A; Lot 3B is free",
     "costSeason": "2026-27",
-    "detail": "Overnight parking is in Lot 3B only. The page doesn't say you may sleep there. Season passholders park free once their plate is registered.",
+    "detail": "Season passholders park free once their plate is registered.",
     "page": "2026-27",
     "source": "https://www.cypressmountain.com/parking-faqs",
     "checked": "2026-12-30"
    },
    "uphill": {
-    "allowed": "limited",
-    "pass": true,
-    "when": "Nordic area posted operating hours",
-    "detail": "Never in the alpine area. Allowed on Nordic trails with a cross country or snowshoe trail ticket on display.",
+    "allowed": "no",
+    "detail": "Not allowed in the alpine area. Only on the Nordic trails, in their hours, with a cross-country or snowshoe ticket on display.",
     "source": "https://www.cypressmountain.com/policies/uphill-policy",
     "checked": "2026-12-30"
    },
@@ -1686,6 +1747,13 @@
     "allowed": "no",
     "detail": "No dogs or cats on ski or snowshoe trails.",
     "source": "https://www.cypressmountain.com/winter-faqs",
+    "checked": "2026-12-30"
+   },
+   "overnight": {
+    "lot": "park",
+    "cost": "free",
+    "detail": "Lot 3B only.",
+    "source": "https://www.cypressmountain.com/parking-faqs",
     "checked": "2026-12-30"
    }
   },
@@ -1716,7 +1784,7 @@
    },
    "parking": {
     "cost": "free",
-    "detail": "Snow Park and East Village parking is free. The premium lot at the Jordanelle gondola is paid.",
+    "detail": "Free at Snow Park and East Village. The premium lot at the Jordanelle gondola is paid.",
     "source": "https://www.deervalley.com/explore-the-mountain/guest-services",
     "checked": "2026-12-30"
    },
@@ -1756,7 +1824,7 @@
     "cost": "$50 a season",
     "costSeason": "2026-27",
     "when": "5:30 to 9 AM and 4:30 to 7 PM",
-    "detail": "Also needs a season or IVGID Picture Pass ($25 fee with both). No dogs. No morning uphill after 2 inches of new snow.",
+    "detail": "Also needs a season or IVGID Picture Pass ($25 fee with both). No dogs. No morning uphill after 2 inches (5 cm) of new snow.",
     "status": "https://www.diamondpeak.com/the-mountain/uphilling/",
     "page": "2026-27",
     "source": "https://www.diamondpeak.com/the-mountain/uphilling/",
@@ -1810,9 +1878,8 @@
     "rv": true,
     "cost": "$60 a night",
     "costSeason": "2026-27",
-    "nights": 4,
     "hookups": false,
-    "detail": "Self-contained, along the northwest wall of the Motherlode Lot only. Season parking permits don't cover overnight.",
+    "detail": "Self-contained, along the northwest wall of the Motherlode Lot only. The preferred parking page says four nights at most. Season permits don't cover it.",
     "source": "https://dodgeridge.com/how-to-get-here/",
     "checked": "2026-12-30"
    },
@@ -1829,14 +1896,6 @@
     "allowed": "limited",
     "detail": "Leashed in The Plaza and parking lots. Not on ski runs or lifts, even carried, or in buildings.",
     "source": "https://dodgeridge.com/mountain-safety/dogs-at-dodge-ridge/",
-    "checked": "2026-12-30"
-   }
-  },
-  "donner-ski-ranch": {
-   "parking": {
-    "cost": "free",
-    "detail": "Free all season.",
-    "source": "https://www.donnerskiranch.com/",
     "checked": "2026-12-30"
    }
   },
@@ -1946,6 +2005,13 @@
     "checked": "2026-12-30"
    }
   },
+  "ferguson-ridge": {
+   "parking": {
+    "detail": "No Oregon Sno-Park pass is needed. The lot is about half a mile past the last turn on the access road.",
+    "source": "https://www.skifergi.com/",
+    "checked": "2026-12-30"
+   }
+  },
   "fernie-alpine-resort": {
    "camp": [
     {
@@ -1957,7 +2023,7 @@
      "booking": true,
      "toilets": true,
      "hookups": true,
-     "detail": "Sold as a whole-season site, not by the night. 30 amp power; washrooms are about 150 m uphill.",
+     "detail": "Sold as a whole-season site, not by the night. 30 amp power; washrooms are about 150 m (490 ft) uphill.",
      "source": "https://skircr.com/product/fernie-rv-parking/",
      "checked": "2026-12-30"
     }
@@ -2079,7 +2145,7 @@
   },
   "great-divide": {
    "parking": {
-    "detail": "Call ahead for management approval before leaving a vehicle overnight. Holidays and powder weekends can fill the lots.",
+    "detail": "Holidays and powder weekends can fill the lots.",
     "source": "https://www.skigd.com/directions-parking",
     "checked": "2026-12-30"
    },
@@ -2089,6 +2155,12 @@
     "detail": "Designated route only; headlamp at night. No uphill on some party nights or before 6:30 PM on race training Wednesdays.",
     "page": "2026-27",
     "source": "https://www.skigd.com/uphill-travel",
+    "checked": "2026-12-30"
+   },
+   "overnight": {
+    "lot": "park",
+    "detail": "Call ahead for management's approval.",
+    "source": "https://www.skigd.com/directions-parking",
     "checked": "2026-12-30"
    }
   },
@@ -2269,7 +2341,7 @@
     "allowed": "limited",
     "pass": true,
     "when": "Outside normal operating hours",
-    "detail": "During operating hours, only at scheduled events. A pass is needed and an armband is recommended. Some routes may close.",
+    "detail": "During operating hours, only at scheduled events. Needs a pass, an armband and a signed waiver. Some routes may close.",
     "source": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/faqs.php",
     "checked": "2026-12-30"
    }
@@ -2401,11 +2473,6 @@
    }
   },
   "hudson-bay-mountain": {
-   "parking": {
-    "detail": "Overnight parking up to 5 nights on the high side of lot P2, with no power.",
-    "source": "https://www.hudsonbaymountain.com/connect",
-    "checked": "2026-12-30"
-   },
    "uphill": {
     "allowed": "limited",
     "when": "Patrolled runs only outside operating days and hours",
@@ -2417,6 +2484,14 @@
     "allowed": "limited",
     "detail": "Leash and clean up in the base area. No dogs on any lift.",
     "source": "https://www.hudsonbaymountain.com/safetyandrisk",
+    "checked": "2026-12-30"
+   },
+   "overnight": {
+    "lot": "park",
+    "nights": 5,
+    "hookups": false,
+    "detail": "The high side of lot P2.",
+    "source": "https://www.hudsonbaymountain.com/connect",
     "checked": "2026-12-30"
    }
   },
@@ -2551,9 +2626,10 @@
     "checked": "2026-12-30"
    },
    "parking": {
-    "cost": "free",
-    "detail": "Free day lots include River Run. Mountain House West A is $27 Fri to Sun and peak days, $16 other days.",
+    "cost": "Free in most lots; Mountain House West A $16 to $27 a day",
+    "detail": "Free day lots include River Run. West A is $27 Fri to Sun and peak days, $16 other days.",
     "source": "https://www.keystoneresort.com/explore-the-resort/about-the-resort/getting-here.aspx",
+    "costSeason": "2026-27",
     "checked": "2026-12-30"
    },
    "uphill": {
@@ -2694,7 +2770,7 @@
    ],
    "parking": {
     "cost": "free",
-    "detail": "Most lots are free. Paid and priority parking are closest to the Lodge of Ten Peaks.",
+    "detail": "Free in most lots. Paid and priority parking are closest to the Lodge of Ten Peaks.",
     "source": "https://www.skilouise.com/faq/",
     "checked": "2026-12-30"
    },
@@ -2758,7 +2834,6 @@
   },
   "le-massif-de-charlevoix": {
    "parking": {
-    "reserve": "some",
     "detail": "A reserved section at the summit needs a season parking pass. Spaces in it are first come, first served.",
     "page": "2026-27",
     "source": "https://www.lemassif.com/en/mountain-services/winter/parking-and-lockers",
@@ -2772,9 +2847,10 @@
     "cost": "C$15 a day plus tax",
     "costSeason": "2026-27",
     "when": "Wed to Sat 8:30 AM to 9 PM, Sun to 7 PM, Mon and Tue to 4:30 PM. Not on public holidays or during snowmaking",
-    "detail": "Touring ticket needed, not part of season passes. Last climb an hour before closing. Two marked routes, no dogs.",
+    "detail": "Not part of season passes either. Last climb an hour before closing. Two marked routes, no dogs.",
     "status": "https://www.skirelais.com/en/winter/trails-snow-conditions/",
     "source": "https://www.skirelais.com/en/winter/alpine-touring/",
+    "only": "uphill",
     "checked": "2026-12-30"
    }
   },
@@ -3163,7 +3239,7 @@
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "detail": "Set backcountry routes only, with a ticket or pass (backcountry ticket is free). Back after 4:30 PM? Park at Strawberry Flats.",
+    "detail": "Set backcountry routes only, with a ticket or pass (the backcountry ticket is free). A headlamp and reflective clothing are required.",
     "source": "https://manningpark.com/winter-activities/",
     "checked": "2026-12-30"
    },
@@ -3224,8 +3300,9 @@
     "allowed": "limited",
     "pass": true,
     "when": "Daily from 7 AM until the lifts open",
-    "detail": "Season pass holders only. Park in the Tbar lot and use the gate west of the Tbar. Not allowed when the mountain is closed.",
+    "detail": "Climb only on the far right of Rocket Run. Park in the Tbar lot and use the gate west of the Tbar. Not allowed when the mountain is closed.",
     "source": "https://www.marquettemountain.com/the-mountain/faqs/",
+    "only": "season",
     "checked": "2026-12-30"
    },
    "dogs": {
@@ -3260,7 +3337,7 @@
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "when": "Open trails during ski area operating hours",
+    "when": "Operating hours only",
     "detail": "Skis or splitboards with skins only. No hiking, snowshoes or nordic skis, and some trails are off limits.",
     "source": "https://www.massresort.com/about/safety/snow-sports-safety/",
     "checked": "2026-12-30"
@@ -3362,6 +3439,7 @@
    "overnight": {
     "lot": "yes",
     "rv": true,
+    "booking": true,
     "cost": "$40 a night, $30 for truck campers under 22 ft",
     "costSeason": "2026-27",
     "nights": 7,
@@ -3375,7 +3453,7 @@
     "pass": true,
     "cost": "$10 a day or $50 a season",
     "costSeason": "2026-27",
-    "when": "Not 7 AM to 5 PM on operating days. Wed to Sat evenings to 8:30 PM",
+    "when": "Not 7 AM to 5 PM on operating days (7 PM on extended Fridays and Saturdays). Wed to Sat evenings to 8:30 PM",
     "detail": "Register and sign a waiver first. Set routes only, and no dogs. It can shut around the clock for snowmaking.",
     "status": "https://www.missionridge.com/mountain-report/",
     "source": "https://www.missionridge.com/uphill-policy/",
@@ -3478,6 +3556,14 @@
     "checked": "2026-12-30"
    }
   },
+  "mont-castor": {
+   "uphill": {
+    "allowed": "limited",
+    "detail": "Only on the snowshoe trail, and the resort says details are still to come.",
+    "source": "https://www.montcastor.ca/",
+    "checked": "2026-12-30"
+   }
+  },
   "mont-edouard": {
    "overnight": {
     "lot": "yes",
@@ -3507,7 +3593,6 @@
   "mont-garceau": {
    "parking": {
     "cost": "free",
-    "detail": "Overnight parking, RVs and camping need approval in advance.",
     "source": "https://skigarceau.com/infos-pratiques/",
     "checked": "2026-12-30"
    },
@@ -3524,6 +3609,12 @@
    "lunch": {
     "allowed": "yes",
     "detail": "You can bring a snack or a meal and eat it in the areas allowed for that.",
+    "source": "https://skigarceau.com/infos-pratiques/",
+    "checked": "2026-12-30"
+   },
+   "overnight": {
+    "lot": "ask",
+    "detail": "Overnight parking, RVs and camping all need approval in advance.",
     "source": "https://skigarceau.com/infos-pratiques/",
     "checked": "2026-12-30"
    }
@@ -3566,6 +3657,16 @@
    "lunch": {
     "allowed": "yes",
     "source": "https://montgrandfonds.com/en/Questions%20fr%C3%A9quentes%20sur%20le%20Mont%20Grand-Fonds",
+    "checked": "2026-12-30"
+   }
+  },
+  "mont-habitant": {
+   "uphill": {
+    "allowed": "limited",
+    "pass": true,
+    "when": "During the mountain's operating hours",
+    "detail": "Uphill only on the marked route, single file. Coming down the uphill trail is not allowed. A valid access ticket or pass is required.",
+    "source": "https://www.monthabitant.com/randonnee-alpine",
     "checked": "2026-12-30"
    }
   },
@@ -3662,6 +3763,30 @@
     "detail": "Leashed dogs are welcome, but not on the chairlift or in dining areas.",
     "source": "https://montrigaud.com/en/faqs/",
     "checked": "2026-12-30"
+   }
+  },
+  "mont-saint-mathieu": {
+   "uphill": {
+    "allowed": "yes",
+    "pass": true,
+    "cost": "C$10.36 a day",
+    "costSeason": "2026-27",
+    "detail": "A touring ticket or uphill pass is needed. Taxes are extra.",
+    "page": "2026-27",
+    "source": "https://montstmathieu.com/ski/tarification/",
+    "checked": "2026-12-31"
+   },
+   "dogs": {
+    "allowed": "no",
+    "detail": "Dogs are not accepted on site, in winter or summer.",
+    "source": "https://montstmathieu.com/faq/",
+    "checked": "2026-12-31"
+   },
+   "lunch": {
+    "allowed": "yes",
+    "detail": "You can eat your own lunch in the second floor dining room or on the outdoor terrace.",
+    "source": "https://montstmathieu.com/faq/",
+    "checked": "2026-12-31"
    }
   },
   "mont-sainte-anne": {
@@ -3979,10 +4104,12 @@
     "allowed": "limited",
     "pass": true,
     "when": "Sunrise to 9 AM weekdays, sunrise to 8 AM weekends",
-    "detail": "Season passholders only, on Vernon Peak by the set route. It's sometimes suspended, and the policy page says when.",
+    "detail": "Suspended from December 28, 2026 until further notice. Normally for season pass holders, on Vernon Peak by the set route.",
     "status": "https://mountaincreek.com/uphill-policy/",
     "page": "2026-27",
     "source": "https://mountaincreek.com/uphill-policy/",
+    "only": "season",
+    "paused": true,
     "checked": "2026-12-30"
    }
   },
@@ -4016,9 +4143,10 @@
     "allowed": "limited",
     "pass": true,
     "when": "5 AM to 9 PM",
-    "detail": "Designated routes only. Headlamp after dark. All uphill travel was suspended after the Christmas storm, so check first.",
+    "detail": "Closed to all uphill travel until further notice, by a notice of December 23, 2026. Normally on set routes, with a headlamp after dark.",
     "status": "https://www.mtabram.com/opening-day-2026/",
     "source": "https://www.mtabram.com/safety-responsibility/",
+    "paused": true,
     "checked": "2026-12-30"
    },
    "dogs": {
@@ -4109,7 +4237,6 @@
    "overnight": {
     "lot": "yes",
     "rv": true,
-    "car": true,
     "tent": false,
     "booking": true,
     "nights": 7,
@@ -4377,7 +4504,7 @@
      "cost": "C$45 to C$50 a night plus tax",
      "costSeason": "2026-27",
      "hookups": true,
-     "detail": "Book and pay ahead, plus a C$10 fee.",
+     "detail": "Book and pay ahead, plus a C$10 fee. Water is off October to April, with delivery to trailers on Thursdays.",
      "page": "2026-27",
      "source": "https://gonitehawk.com/camping/year-round-rving/",
      "checked": "2026-12-30"
@@ -4396,10 +4523,11 @@
   },
   "nordic-valley": {
    "uphill": {
-    "allowed": "no",
-    "detail": "The resort lists uphill access as closed until further notice.",
+    "allowed": "limited",
+    "detail": "The policy page says uphill access is closed until further notice.",
     "status": "https://www.nordicvalley.ski/nordic-valley-uphill-access-policy/",
     "source": "https://www.nordicvalley.ski/nordic-valley-uphill-access-policy/",
+    "paused": true,
     "checked": "2026-12-30"
    },
    "dogs": {
@@ -4418,10 +4546,10 @@
     "checked": "2026-12-30"
    },
    "parking": {
-    "cost": "free",
+    "cost": "Free at Castle Peak; preferred lot $25 to $50 a day",
     "costSeason": "2026-27",
     "reserve": "some",
-    "detail": "Castle Peak is free. Preferred lot is $25 weekdays, $50 weekends and peak. Village View needs weekend booking.",
+    "detail": "The preferred lot is $25 weekdays, $50 weekends and peak. Village View needs a weekend booking.",
     "page": "2026-27",
     "source": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/getting-here.aspx",
     "checked": "2026-12-30"
@@ -4700,7 +4828,7 @@
     "toilets": true,
     "showers": true,
     "hookups": false,
-    "detail": "RVs and campers only, in the hostel lot. Register at the hostel desk by 8 PM and show the parking pass. You can use its washrooms and showers.",
+    "detail": "RVs and campers only, in the hostel lot. Register at the hostel desk by 8 PM. The hostel opens Wednesdays at 3 PM, so call first for other nights.",
     "source": "https://www.powderking.com/lodging/hostel",
     "checked": "2026-12-30"
    },
@@ -4972,8 +5100,8 @@
     "checked": "2026-12-30"
    },
    "uphill": {
-    "allowed": "no",
-    "detail": "No uphill traffic of any kind without prior permission from the resort.",
+    "allowed": "ask",
+    "detail": "Ask the resort first, for any kind of uphill traffic.",
     "source": "https://www.redriverskiarea.com/explore/plan-your-escape/faqs/",
     "checked": "2026-12-30"
    }
@@ -5085,7 +5213,7 @@
   "sasquatch-mountain-resort": {
    "parking": {
     "cost": "free",
-    "detail": "Four lots, each a short walk from the day lodge.",
+    "detail": "Four lots, each a short walk from the day lodge. You must carry chains on the road up.",
     "source": "https://sasquatchmountain.ca/getting-here/",
     "checked": "2026-12-30"
    },
@@ -5111,7 +5239,7 @@
     "costSeason": "2026-27",
     "nights": 3,
     "hookups": false,
-    "detail": "Self-contained RVs at the fire station lot by the roundabout only, with an RV pass from Guest Services. Someone must stay in it each night. Quiet hours 10 PM to 7 AM.",
+    "detail": "Self-contained RVs at the fire station lot by the roundabout only. The FAQ asks for an RV pass from Guest Services. Someone must stay in it each night.",
     "page": "2026-27",
     "source": "https://www.schweitzer.com/mountain-info/shuttles-parking",
     "checked": "2026-12-30"
@@ -5158,17 +5286,19 @@
     "checked": "2026-12-30"
    },
    "parking": {
-    "cost": "free",
-    "detail": "The East, North and Northeast lots are free. The preferred Blitzen Lot is $30 a day, Fri to Sun and peak days.",
+    "cost": "Free in most lots; Blitzen Lot $30 a day Fri to Sun",
+    "costSeason": "2026-27",
+    "detail": "The East, North and Northeast lots are free. Blitzen also charges on peak days.",
     "source": "https://www.7springs.com/explore-the-resort/about-the-resort/getting-here.aspx",
     "checked": "2026-12-30"
    },
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "when": "Opens 2 hours before the slopes; summit by 9 AM weekdays, 8 AM weekends",
-    "detail": "Season pass required. Set routes only, starting from resort parking areas; none on the North Face.",
+    "when": "From 2 hours before the slopes open; summit by 9 AM weekdays, 8 AM weekends",
+    "detail": "Set routes only, starting from resort parking areas; none on the North Face.",
     "source": "https://www.7springs.com/the-mountain/about-the-mountain/trail-map.aspx",
+    "only": "season",
     "checked": "2026-12-30"
    }
   },
@@ -5210,15 +5340,6 @@
    }
   },
   "shawnee-peak": {
-   "uphill": {
-    "allowed": "limited",
-    "pass": true,
-    "when": "6 AM to 4 PM daily in ski season, once the lower trails open",
-    "detail": "One route only: Lower Kancamagus to Jack Spratt to Summit. Uphill pass required, free to season passholders.",
-    "status": "https://www.pleasantmountain.com/mountain-report",
-    "source": "https://www.pleasantmountain.com/winter-activities/uphill-skiing",
-    "checked": "2026-12-30"
-   },
    "dogs": {
     "allowed": "no",
     "detail": "Dogs are not allowed on the mountain at any time.",
@@ -5356,14 +5477,8 @@
     "source": "https://skeetawk.com/info",
     "checked": "2026-12-30"
    },
-   "parking": {
-    "cost": "free",
-    "detail": "Backcountry users park free when the gate is open; donations welcome. Don't park at the gates or you may be towed.",
-    "source": "https://skeetawk.com/backcountry-access",
-    "checked": "2026-12-30"
-   },
    "uphill": {
-    "allowed": "limited",
+    "allowed": "no",
     "detail": "No uphill travel inside the ski area boundary. Backcountry travelers may use the designated uphill route.",
     "source": "https://skeetawk.com/backcountry-access",
     "checked": "2026-12-30"
@@ -5843,8 +5958,9 @@
     "allowed": "limited",
     "pass": true,
     "when": "Operating hours only; leave by 4 PM or an hour before lifts close",
-    "detail": "A lift ticket doesn't cover it. Climb the marked Hurtubise trail, ski down marked runs. Season pass holders sign a form.",
+    "detail": "Climb the marked Hurtubise trail and ski down marked runs. Season pass holders sign a form.",
     "source": "https://www.sommets.com/en/what-to-do/ski-touring/",
+    "only": "uphill",
     "checked": "2026-12-30"
    },
    "dogs": {
@@ -5859,8 +5975,9 @@
     "allowed": "limited",
     "pass": true,
     "when": "Only during operating hours; be off by 4 PM or an hour before the lifts close",
-    "detail": "Lift tickets don't count: get touring access. Climb marked trails only, never ski down them, and leave dogs behind.",
+    "detail": "Climb marked trails only, never ski down them, and leave dogs behind.",
     "source": "https://www.sommets.com/en/what-to-do/ski-touring/",
+    "only": "uphill",
     "checked": "2026-12-30"
    },
    "dogs": {
@@ -5890,9 +6007,10 @@
     "allowed": "limited",
     "pass": true,
     "when": "Before operating hours; be off the trails by 9:30 AM",
-    "detail": "Show an alpine or Nordic season pass and use only the posted trails. No dogs.",
+    "detail": "Show an alpine or Nordic pass and use only the posted trails. No dogs.",
     "page": "2026-27",
     "source": "https://spiritmt.com/winter/uphill-travel/",
+    "only": "season",
     "checked": "2026-12-30"
    },
    "lunch": {
@@ -5940,7 +6058,7 @@
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "when": "Trails open 8:30 AM; last ascent 2:30 PM on La Caillou, 8 PM on L'Erablière",
+    "when": "From 8:30 AM; last ascent 2:30 PM on La Caillou, 8 PM on L'Erablière",
     "detail": "Two marked trails only, never the ski runs. Get a ticket at the main chalet, and check that the season has started.",
     "source": "https://ski-stoneham.com/en/alpine-touring/",
     "checked": "2026-12-30"
@@ -6207,7 +6325,7 @@
     "checked": "2026-12-30"
    },
    "dogs": {
-    "allowed": "no",
+    "allowed": "limited",
     "detail": "Pets are not allowed on chairlifts, trails or ski runs.",
     "source": "https://www.sundanceresort.com/contact/",
     "checked": "2026-12-30"
@@ -6233,8 +6351,9 @@
    "uphill": {
     "allowed": "limited",
     "pass": true,
-    "detail": "Approved routes only, with a season pass, lift ticket or uphill day pass.",
+    "detail": "Approved routes only. Ikon and Mountain Collective holders must buy an uphill ticket. No skiing down until 10 minutes after the lifts start.",
     "source": "https://www.sundayriver.com/policies-and-safety/resort-policies",
+    "when": "From an hour before the lifts start; everyone off by 3:30 PM",
     "checked": "2026-12-30"
    },
    "dogs": {
@@ -6255,7 +6374,7 @@
   "sunlight-mountain": {
    "parking": {
     "cost": "free",
-    "detail": "Winter overnight parking: 2 nights max, first come, ask attendants where. Camping is banned in the ski area.",
+    "detail": "First come, first served.",
     "source": "https://sunlightmtn.com/faqs/",
     "checked": "2026-12-30"
    },
@@ -6275,6 +6394,12 @@
    "lunch": {
     "allowed": "yes",
     "detail": "You can bring your own food and non-alcoholic drinks. No outside alcohol.",
+    "source": "https://sunlightmtn.com/faqs/",
+    "checked": "2026-12-30"
+   },
+   "overnight": {
+    "lot": "no",
+    "detail": "No camping in the ski area. You can leave a vehicle for two nights at most, where attendants direct you.",
     "source": "https://sunlightmtn.com/faqs/",
     "checked": "2026-12-30"
    }
@@ -6308,8 +6433,8 @@
   },
   "tahoe-donner": {
    "uphill": {
-    "allowed": "no",
-    "detail": "Only with written permission from ski area management for specific events or access.",
+    "allowed": "ask",
+    "detail": "In writing from ski area management, for specific events or access.",
     "source": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/safety/other-safety-information/",
     "checked": "2026-12-30"
    },
@@ -6509,8 +6634,7 @@
     "checked": "2026-12-30"
    },
    "parking": {
-    "cost": "free",
-    "detail": "Day visitors use the lower lots, which fill on winter weekends. Sno-Park permits apply Nov 1 to Apr 30.",
+    "detail": "You need an Oregon Sno-Park permit from Nov 1 to Apr 30, sold at the ticket windows. Day visitors use the lower lots, which fill on winter weekends.",
     "source": "https://timberlinelodge.com/plan-your-trip/parking-ev-charging/",
     "checked": "2026-12-30"
    },
@@ -6559,10 +6683,10 @@
   },
   "tussey-mountain": {
    "uphill": {
-    "allowed": "limited",
+    "allowed": "ask",
     "pass": true,
     "when": "Weekdays only, first 2 hours of the day",
-    "detail": "Ask the Ticket Office first; permission is given day by day. Carry a pass or lift ticket and stay far left on Deer Run.",
+    "detail": "Ask the Ticket Office, day by day. Carry a pass or lift ticket and stay far left on Deer Run.",
     "source": "https://tusseymountain.com/responsibility-code",
     "checked": "2026-12-30"
    }
@@ -6577,8 +6701,8 @@
    },
    "uphill": {
     "allowed": "limited",
-    "when": "4 to 8:30 AM weekdays, 4 to 7:30 AM weekends",
-    "detail": "Designated routes only, and come down the way you went up. No dogs.",
+    "when": "Not during normal daytime operations",
+    "detail": "Designated routes only, and come down the way you went up. Hours change, so call the hotline first. No dogs.",
     "status": "(970) 754-1023",
     "source": "https://www.vail.com/the-mountain/about-the-mountain/safety/our-multi-use-mountain/uphill-access-policy.aspx",
     "checked": "2026-12-30"
@@ -6627,6 +6751,18 @@
     "detail": "There is a lunch box area with lockers.",
     "source": "https://www.valsaintcome.com/cafeteria/",
     "checked": "2026-12-30"
+   }
+  },
+  "vallee-du-parc": {
+   "uphill": {
+    "allowed": "limited",
+    "pass": true,
+    "cost": "C$18.95 a day",
+    "costSeason": "2026-27",
+    "when": "During the resort's opening hours, depending on snow",
+    "detail": "Stay on the marked uphill routes and never on closed runs. The day ticket isn't needed with an all-season pass.",
+    "source": "https://www.valleeduparc.com/randonnee-alpine",
+    "checked": "2026-12-31"
    }
   },
   "veterans-memorial-recreation-area": {
@@ -6790,7 +6926,7 @@
     "cost": "C$11 to C$19.50 a day in Day Lots; Blackcomb Lots 6 to 8 free",
     "costSeason": "2026-27",
     "reserve": "some",
-    "detail": "Lots 6, 7 and Creekside need a reservation on weekend and holiday mornings.",
+    "detail": "Some lots need a reservation on weekend and holiday mornings. Parts of Lot 6 and Creekside are first come, first served.",
     "page": "2026-27",
     "source": "https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/getting-here.aspx",
     "checked": "2026-12-30"
@@ -6864,7 +7000,7 @@
     "lot": "yes",
     "car": true,
     "hookups": false,
-    "detail": "Dry car camping in the parking area, so no hookups. Winter nights get very cold.",
+    "detail": "Dry car camping in the parking area. Winter nights get very cold.",
     "page": "2026-27",
     "source": "https://www.whitepineresort.com/plan",
     "checked": "2026-12-30"
@@ -6968,7 +7104,7 @@
      "toilets": true,
      "showers": true,
      "hookups": true,
-     "detail": "10 self-contained RV sites, some with 30 amp power, no water or sewer hookups. Up to 35 ft and 14 nights in a row.",
+     "detail": "10 self-contained RV sites, some with 30 amp power, no water or sewer. Up to 35 ft and 14 nights in a row.",
      "source": "https://whitewatermountainresort.com/accommodation/camping-at-whitewater/",
      "checked": "2026-12-30"
     }
@@ -7051,7 +7187,6 @@
     "rv": true,
     "car": false,
     "tent": false,
-    "booking": true,
     "cost": "$15 a night, $30 with power",
     "costSeason": "2026-27",
     "toilets": false,
@@ -7086,8 +7221,9 @@
     "allowed": "limited",
     "pass": true,
     "when": "Only outside operating hours, not in early season",
-    "detail": "Season pass holders only. Check with Guest Services first. Closed trails and terrain parks are off limits.",
+    "detail": "Check with Guest Services first. Closed trails and terrain parks are off limits.",
     "source": "https://www.willardmountain.com/compliance-and-policies",
+    "only": "season",
     "checked": "2026-12-30"
    }
   },
@@ -7162,7 +7298,7 @@
   "winter-park-resort": {
    "overnight": {
     "lot": "no",
-    "detail": "RVs are generally not permitted either; ask Security at 970-726-1500 about limited upper G Lot exceptions.",
+    "detail": "No overnight parking. RVs are generally not permitted either, but Security (970-726-1500) can tell you about the few exceptions in the upper G Lot.",
     "page": "2026-27",
     "source": "https://www.winterparkresort.com/plan-your-trip/getting-here/resort-parking",
     "checked": "2026-12-30"
@@ -7230,409 +7366,34 @@
     "source": "https://www.wispresort.com/safety_stats/",
     "checked": "2026-12-30"
    }
+  },
+  "woods-valley": {
+   "uphill": {
+    "allowed": "no",
+    "detail": "Walking up the hill is not permitted at any time of year.",
+    "source": "https://woodsvalleyskiarea.com/policies-and-faqs/",
+    "checked": "2026-12-31"
+   },
+   "lunch": {
+    "allowed": "limited",
+    "detail": "Your own food is fine in the downstairs seating, but not in the upstairs restaurant and bar.",
+    "source": "https://woodsvalleyskiarea.com/policies-and-faqs/",
+    "checked": "2026-12-31"
+   },
+   "grills": {
+    "allowed": "no",
+    "detail": "Tailgating in the lot is not allowed because the area is a licensed premises.",
+    "source": "https://woodsvalleyskiarea.com/policies-and-faqs/",
+    "checked": "2026-12-31"
+   }
+  },
+  "woodward-park-city": {
+   "dogs": {
+    "allowed": "limited",
+    "detail": "Pets are not allowed in the activity areas.",
+    "source": "https://www.woodwardparkcity.com/faq",
+    "checked": "2026-12-31"
+   }
   }
- },
- "looked": {
-  "49-degrees-north": "2026-12-30",
-  "afton-alps": "2026-12-30",
-  "alta": "2026-12-30",
-  "alyeska-resort": "2026-12-30",
-  "andes-tower-hills": "2026-12-30",
-  "angel-fire": "2026-12-30",
-  "antelope-butte": "2026-12-30",
-  "apex-mountain-resort": "2026-12-30",
-  "appalachian-ski-mtn": "2026-12-30",
-  "arapahoe-basin": "2026-12-30",
-  "arctic-valley": "2026-12-30",
-  "arizona-snowbowl": "2026-12-30",
-  "aspen-highlands": "2026-12-30",
-  "aspen-mountain": "2026-12-30",
-  "attitash-mountain-resort": "2026-12-30",
-  "badger-pass": "2026-12-30",
-  "banff-sunshine-village": "2026-12-30",
-  "bear-creek-mountain-resort": "2026-12-30",
-  "bear-paw-ski-bowl": "2026-12-30",
-  "bear-valley": "2026-12-30",
-  "beaver-creek": "2026-12-30",
-  "beaver-mountain": "2026-12-30",
-  "beech-mountain-resort": "2026-12-30",
-  "berkshire-east": "2026-12-30",
-  "big-bear-mountain-resort": "2026-12-30",
-  "big-boulder": "2026-12-30",
-  "big-moose-mountain": "2026-12-30",
-  "big-powderhorn-mountain": "2026-12-30",
-  "big-rock-mountain": "2026-12-30",
-  "big-sky-resort": "2026-12-30",
-  "big-white": "2026-12-30",
-  "black-mountain": "2026-12-30",
-  "black-mountain-of-maine": "2026-12-30",
-  "blacktail-mountain": "2026-12-30",
-  "blue-knob": "2026-12-30",
-  "blue-mountain-ontario": "2026-12-30",
-  "blue-mountain-resort": "2026-12-30",
-  "bogus-basin": "2026-12-30",
-  "bolton-valley": "2026-12-30",
-  "boreal-mountain": "2026-12-30",
-  "boston-mills": "2026-12-30",
-  "bottineau-winter-park": "2026-12-30",
-  "bousquet-mountain": "2026-12-30",
-  "boyne-mountain": "2026-12-30",
-  "brandywine": "2026-12-30",
-  "breckenridge": "2026-12-30",
-  "bretton-woods": "2026-12-30",
-  "brian-head": "2026-12-30",
-  "bridger-bowl": "2026-12-30",
-  "brighton": "2026-12-30",
-  "bristol-mountain": "2026-12-30",
-  "bromley-mountain": "2026-12-30",
-  "bromont": "2026-12-30",
-  "bruce-mound-winter-sports-area": "2026-12-30",
-  "bryce-resort": "2026-12-30",
-  "buck-hill": "2026-12-30",
-  "buffalo-ski-club": "2026-12-30",
-  "burke-mountain": "2026-12-30",
-  "buttermilk": "2026-12-30",
-  "caberfae-peaks": "2026-12-30",
-  "calabogie-peaks": "2026-12-30",
-  "camden-snow-bowl": "2026-12-30",
-  "camelback-resort": "2026-12-30",
-  "camp-10-ski-area": "2026-12-30",
-  "camp-fortune": "2026-12-30",
-  "canaan-valley-resort": "2026-12-30",
-  "cannon-mountain": "2026-12-30",
-  "canyon-ski-resort": "2026-12-30",
-  "cascade-mountain": "2026-12-30",
-  "castle-mountain-resort": "2026-12-30",
-  "cataloochee-ski-area": "2026-12-30",
-  "catamount-mountain": "2026-12-30",
-  "cazenovia-ski-club": "2026-12-30",
-  "centre-vorlage": "2026-12-30",
-  "cherry-peak": "2026-12-30",
-  "chestnut-mountain": "2026-12-30",
-  "china-peak": "2026-12-30",
-  "christie-mountain": "2026-12-30",
-  "cooper-spur-ski-area": "2026-12-30",
-  "copper-mountain": "2026-12-30",
-  "coppervale": "2026-12-30",
-  "crabbe-mountain": "2026-12-30",
-  "cranmore-mountain": "2026-12-30",
-  "crested-butte": "2026-12-30",
-  "crotched-mountain": "2026-12-30",
-  "crystal-mountain": "2026-12-30",
-  "crystal-ridge": "2026-12-30",
-  "cuchara": "2026-12-30",
-  "cypress-mountain": "2026-12-30",
-  "dartmouth-skiway": "2026-12-30",
-  "deer-valley": "2026-12-30",
-  "detroit-mountain": "2026-12-30",
-  "devils-head-resort": "2026-12-30",
-  "diamond-peak": "2026-12-30",
-  "discovery-ski-area": "2026-12-30",
-  "dodge-ridge": "2026-12-30",
-  "donner-ski-ranch": "2026-12-30",
-  "dry-hill-ski-area": "2026-12-30",
-  "eaglecrest": "2026-12-30",
-  "echo-valley-washington": "2026-12-30",
-  "eldora-mountain": "2026-12-30",
-  "elk-mountain": "2026-12-30",
-  "fairmont-hot-springs": "2026-12-30",
-  "fairview-ski-hill": "2026-12-30",
-  "fernie-alpine-resort": "2026-12-30",
-  "frost-fire-park": "2026-12-30",
-  "glen-eden": "2026-12-30",
-  "granby-ranch": "2026-12-30",
-  "grand-targhee": "2026-12-30",
-  "granite-gorge-mountain-park": "2026-12-30",
-  "granite-peak": "2026-12-30",
-  "great-bear-ski-valley": "2026-12-30",
-  "great-divide": "2026-12-30",
-  "greek-peak": "2026-12-30",
-  "grouse-mountain": "2026-12-30",
-  "gunstock-mountain-resort": "2026-12-30",
-  "harper-mountain": "2026-12-30",
-  "hatley-pointe": "2026-12-30",
-  "heavenly": "2026-12-30",
-  "hidden-valley": "2026-12-30",
-  "hidden-valley-highlands": "2026-12-30",
-  "hidden-valley-resort": "2026-12-30",
-  "hilltop-ski-area": "2026-12-30",
-  "hockley-valley-resort": "2026-12-30",
-  "hogadon-basin": "2026-12-30",
-  "holiday-valley": "2026-12-30",
-  "homewood-mountain-resort": "2026-12-30",
-  "hoodoo": "2026-12-30",
-  "horseshoe-resort": "2026-12-30",
-  "howelsen-hill": "2026-12-30",
-  "hudson-bay-mountain": "2026-12-30",
-  "huff-hills-ski-area": "2026-12-30",
-  "hunter-mountain": "2026-12-30",
-  "hurricane-ridge": "2026-12-30",
-  "jack-frost": "2026-12-30",
-  "jackson-hole": "2026-12-30",
-  "jay-peak-resort": "2026-12-30",
-  "june-mountain": "2026-12-30",
-  "kendall-mountain-ski-area": "2026-12-30",
-  "keystone": "2026-12-30",
-  "kicking-horse-mountain-resort": "2026-12-30",
-  "king-pine": "2026-12-30",
-  "kirkwood": "2026-12-30",
-  "kissing-bridge": "2026-12-30",
-  "labrador-mountain": "2026-12-30",
-  "lake-louise-ski-resort": "2026-12-30",
-  "lakeridge-resort": "2026-12-30",
-  "laurel-mountain": "2026-12-30",
-  "le-massif-de-charlevoix": "2026-12-30",
-  "le-relais": "2026-12-30",
-  "leavenworth-winter-sports-club": "2026-12-30",
-  "lee-canyon": "2026-12-30",
-  "liberty-mountain-resort": "2026-12-30",
-  "little-ski-hill": "2026-12-30",
-  "little-switzerland": "2026-12-30",
-  "loch-lomond": "2026-12-30",
-  "lonesome-pine-trails": "2026-12-30",
-  "lookout-pass": "2026-12-30",
-  "loon-mountain": "2026-12-30",
-  "lost-trail-powder-mountain": "2026-12-30",
-  "lost-valley": "2026-12-30",
-  "loup-loup-ski-bowl": "2026-12-30",
-  "loveland-ski-area": "2026-12-30",
-  "lutsen-mountains": "2026-12-30",
-  "lyndon-outing-club": "2026-12-30",
-  "mad-river-glen": "2026-12-30",
-  "mad-river-mountain": "2026-12-30",
-  "magic-mountain": "2026-12-30",
-  "magic-mountain-idaho": "2026-12-30",
-  "mammoth-mountain": "2026-12-30",
-  "manning-park-resort": "2026-12-30",
-  "maple-ski-ridge": "2026-12-30",
-  "marble-mountain": "2026-12-30",
-  "marmot-basin": "2026-12-30",
-  "marquette-mountain": "2026-12-30",
-  "massanutten-resort": "2026-12-30",
-  "massif-du-sud": "2026-12-30",
-  "mccauley-mountain": "2026-12-30",
-  "mcintyre-ski-area": "2026-12-30",
-  "meadowlark-ski-lodge": "2026-12-30",
-  "middlebury-snow-bowl": "2026-12-30",
-  "mission-ridge": "2026-12-30",
-  "mission-ridge-winter-park": "2026-12-30",
-  "mohawk-mountain": "2026-12-30",
-  "monarch-mountain": "2026-12-30",
-  "mont-belu": "2026-12-30",
-  "mont-biencourt": "2026-12-30",
-  "mont-blanc": "2026-12-30",
-  "mont-cascades": "2026-12-30",
-  "mont-edouard": "2026-12-30",
-  "mont-farlagne": "2026-12-30",
-  "mont-garceau": "2026-12-30",
-  "mont-gleason": "2026-12-30",
-  "mont-grand-fonds": "2026-12-30",
-  "mont-lac-vert": "2026-12-30",
-  "mont-orford": "2026-12-30",
-  "mont-orignal": "2026-12-30",
-  "mont-rigaud": "2026-12-30",
-  "mont-sainte-anne": "2026-12-30",
-  "mont-ste-marie": "2026-12-30",
-  "mont-sutton": "2026-12-30",
-  "mont-tremblant": "2026-12-30",
-  "montage-mountain": "2026-12-30",
-  "montana-snowbowl": "2026-12-30",
-  "moose-mountain": "2026-12-30",
-  "mount-baldy-ski-area": "2026-12-30",
-  "mount-cain": "2026-12-30",
-  "mount-dufour": "2026-12-30",
-  "mount-jamieson": "2026-12-30",
-  "mount-peter": "2026-12-30",
-  "mount-pleasant-of-edinboro": "2026-12-30",
-  "mount-seymour": "2026-12-30",
-  "mount-sima": "2026-12-30",
-  "mount-snow": "2026-12-30",
-  "mount-southington": "2026-12-30",
-  "mount-st-louis-moonstone": "2026-12-30",
-  "mount-sunapee": "2026-12-30",
-  "mount-washington-alpine-resort": "2026-12-30",
-  "mountain-creek": "2026-12-30",
-  "mountain-high": "2026-12-30",
-  "mt-abram": "2026-12-30",
-  "mt-ashland": "2026-12-30",
-  "mt-bachelor": "2026-12-30",
-  "mt-baker": "2026-12-30",
-  "mt-baldy-resort": "2026-12-30",
-  "mt-baldy-ski-area": "2026-12-30",
-  "mt-bohemia": "2026-12-30",
-  "mt-eyak": "2026-12-30",
-  "mt-holiday": "2026-12-30",
-  "mt-holly": "2026-12-30",
-  "mt-hood-meadows": "2026-12-30",
-  "mt-hood-skibowl": "2026-12-30",
-  "mt-la-crosse": "2026-12-30",
-  "mt-lemmon-ski-valley": "2026-12-30",
-  "mt-norquay": "2026-12-30",
-  "mt-rose": "2026-12-30",
-  "mt-shasta-ski-park": "2026-12-30",
-  "mt-spokane": "2026-12-30",
-  "murray-ridge-ski-area": "2026-12-30",
-  "nakiska": "2026-12-30",
-  "nashoba-valley": "2026-12-30",
-  "nitehawk": "2026-12-30",
-  "nordic-mountain": "2026-12-30",
-  "nordic-valley": "2026-12-30",
-  "northeast-slopes": "2026-12-30",
-  "northstar-california": "2026-12-30",
-  "norway-mountain": "2026-12-30",
-  "nubs-nob": "2026-12-30",
-  "nutt-hill": "2026-12-30",
-  "oak-mountain": "2026-12-30",
-  "ober-gatlinburg": "2026-12-30",
-  "okemo-mountain-resort": "2026-12-30",
-  "owls-head": "2026-12-30",
-  "pajarito": "2026-12-30",
-  "palisades-tahoe": "2026-12-30",
-  "panorama-mountain-resort": "2026-12-30",
-  "park-city-mountain": "2026-12-30",
-  "pass-powderkeg": "2026-12-30",
-  "paul-bunyan-ski-hill": "2026-12-30",
-  "pebble-creek-ski-area": "2026-12-30",
-  "peekn-peak": "2026-12-30",
-  "perfect-north-slopes": "2026-12-30",
-  "phoenix-mountain": "2026-12-30",
-  "pin-rouge": "2026-12-30",
-  "pine-creek": "2026-12-30",
-  "pine-knob": "2026-12-30",
-  "pine-mountain": "2026-12-30",
-  "pomerelle-mountain-resort": "2026-12-30",
-  "powder-king": "2026-12-30",
-  "powder-mountain": "2026-12-30",
-  "powder-ridge": "2026-12-30",
-  "powder-ridge-mn": "2026-12-30",
-  "powderhorn-mountain-resort": "2026-12-30",
-  "purgatory-resort": "2026-12-30",
-  "quechee-ski-hill": "2026-12-30",
-  "ragged-mountain": "2026-12-30",
-  "red-lodge-mountain": "2026-12-30",
-  "red-mountain-resort": "2026-12-30",
-  "red-river": "2026-12-30",
-  "revelstoke-mountain-resort": "2026-12-30",
-  "rotarun": "2026-12-30",
-  "royal-mountain": "2026-12-30",
-  "saddleback-maine": "2026-12-30",
-  "sandia-peak": "2026-12-30",
-  "saskadena-six": "2026-12-30",
-  "sasquatch-mountain-resort": "2026-12-30",
-  "schuss-mountain-at-shanty-creek": "2026-12-30",
-  "schweitzer": "2026-12-30",
-  "searchmont-resort": "2026-12-30",
-  "seven-springs": "2026-12-30",
-  "shames-mountain": "2026-12-30",
-  "shawnee-peak": "2026-12-30",
-  "showdown-montana": "2026-12-30",
-  "sierra-at-tahoe": "2026-12-30",
-  "silver-mountain": "2026-12-30",
-  "sipapu": "2026-12-30",
-  "sir-sams-ski-ride": "2026-12-30",
-  "skaneateles-ski-club": "2026-12-30",
-  "skeetawk": "2026-12-30",
-  "ski-apache": "2026-12-30",
-  "ski-ben-eoin": "2026-12-30",
-  "ski-bluewood": "2026-12-30",
-  "ski-brule": "2026-12-30",
-  "ski-butternut": "2026-12-30",
-  "ski-chantecler": "2026-12-30",
-  "ski-cloudcroft": "2026-12-30",
-  "ski-cooper": "2026-12-30",
-  "ski-land": "2026-12-30",
-  "ski-martock": "2026-12-30",
-  "ski-saint-bruno": "2026-12-30",
-  "ski-santa-fe": "2026-12-30",
-  "ski-sawmill": "2026-12-30",
-  "ski-sundown": "2026-12-30",
-  "ski-vallee-bleue": "2026-12-30",
-  "ski-wentworth": "2026-12-30",
-  "sky-tavern": "2026-12-30",
-  "snow-creek": "2026-12-30",
-  "snow-king-mountain": "2026-12-30",
-  "snow-ridge": "2026-12-30",
-  "snow-trails": "2026-12-30",
-  "snow-valley": "2026-12-30",
-  "snowbasin": "2026-12-30",
-  "snowbird": "2026-12-30",
-  "snowhaven": "2026-12-30",
-  "snowmass": "2026-12-30",
-  "snowriver-mountain-resort": "2026-12-30",
-  "snowshoe-mountain": "2026-12-30",
-  "soda-springs": "2026-12-30",
-  "solitude": "2026-12-30",
-  "sommet-edelweiss": "2026-12-30",
-  "sommet-gabriel": "2026-12-30",
-  "sommet-morin-heights": "2026-12-30",
-  "sommet-olympia": "2026-12-30",
-  "sommet-saint-sauveur": "2026-12-30",
-  "song-mountain": "2026-12-30",
-  "spirit-mountain": "2026-12-30",
-  "stevens-pass": "2026-12-30",
-  "stoneham": "2026-12-30",
-  "stowe-mountain-resort": "2026-12-30",
-  "sugar-bowl": "2026-12-30",
-  "sugar-mountain": "2026-12-30",
-  "sugarbush-resort": "2026-12-30",
-  "sugarloaf": "2026-12-30",
-  "sun-peaks-resort": "2026-12-30",
-  "sun-valley": "2026-12-30",
-  "sundance-mountain-resort": "2026-12-30",
-  "sunday-river": "2026-12-30",
-  "sundown-mountain": "2026-12-30",
-  "sunlight-mountain": "2026-12-30",
-  "sunridge-ski-area": "2026-12-30",
-  "sunrise-park": "2026-12-30",
-  "swain": "2026-12-30",
-  "tahoe-donner": "2026-12-30",
-  "tamarack-resort": "2026-12-30",
-  "taos-ski-valley": "2026-12-30",
-  "telluride": "2026-12-30",
-  "tenney-mountain": "2026-12-30",
-  "teton-pass-ski-area": "2026-12-30",
-  "the-highlands": "2026-12-30",
-  "the-summit-at-snoqualmie": "2026-12-30",
-  "thrill-hills": "2026-12-30",
-  "thunder-ridge": "2026-12-30",
-  "thunderhill": "2026-12-30",
-  "timberline-lodge": "2026-12-30",
-  "timberline-mountain": "2026-12-30",
-  "titus-mountain": "2026-12-30",
-  "treetops": "2026-12-30",
-  "troll-ski-resort": "2026-12-30",
-  "trollhaugen": "2026-12-30",
-  "tussey-mountain": "2026-12-30",
-  "vail": "2026-12-30",
-  "val-direne": "2026-12-30",
-  "val-saint-come": "2026-12-30",
-  "veterans-memorial-recreation-area": "2026-12-30",
-  "victor-constant-ski-area": "2026-12-30",
-  "vista-ridge": "2026-12-30",
-  "wachusett-mountain": "2026-12-30",
-  "waterville-valley": "2026-12-30",
-  "welch-village": "2026-12-30",
-  "west-mountain": "2026-12-30",
-  "whaleback": "2026-12-30",
-  "whispering-pines": "2026-12-30",
-  "whistler-blackcomb": "2026-12-30",
-  "white-hills": "2026-12-30",
-  "white-pass": "2026-12-30",
-  "white-pine-resort": "2026-12-30",
-  "whitecap-mountains": "2026-12-30",
-  "whitefish-mountain": "2026-12-30",
-  "whitetail-resort": "2026-12-30",
-  "whitewater-ski-resort": "2026-12-30",
-  "wild-mountain": "2026-12-30",
-  "wildcat-mountain": "2026-12-30",
-  "willamette-pass": "2026-12-30",
-  "willard-mountain": "2026-12-30",
-  "wilmot-mountain": "2026-12-30",
-  "windham-mountain": "2026-12-30",
-  "winsport-canada-olympic-park": "2026-12-30",
-  "winter-park-resort": "2026-12-30",
-  "wintergreen-resort": "2026-12-30",
-  "winterplace": "2026-12-30",
-  "wisp-resort": "2026-12-30"
  }
 }

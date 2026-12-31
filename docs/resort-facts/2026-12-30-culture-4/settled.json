@@ -2,7 +2,7 @@
  "big-white/overnight/1": {
   "cost": "C$50 a night",
   "costSeason": "2026-27",
-  "detail": "Happy Valley long-term lot, by permit from Mountain Check-In. Seven nights is the most in a season. Cars without a permit are towed."
+  "detail": "Happy Valley long-term lot, by permit from Mountain Check-In. The seven nights are for the whole season. Cars without a permit are towed."
  },
  "big-white/stays/1": {
   "detail": "Slopeside, with shared dorms of 4 to 8 beds, for weekly stays or the season."
@@ -26,12 +26,48 @@
  "sugarbush-resort/dogs/1": {
   "detail": "Leashed, and fine on food patios. Not on lifts, indoors at food or retail, or on ski trails in winter."
  },
- "big-bear-mountain-resort/overnight/1": null,
+ "big-bear-mountain-resort/overnight/1": {
+  "lot": "park",
+  "rv": null,
+  "booking": null,
+  "detail": "An RV or oversize spot, 6 PM to 7 AM, through an attendant on arrival. Tents, tailgating and fires aren't allowed."
+ },
  "big-bear-mountain-resort/parking/1": {
   "cost": "$30 to $40 a day on paid dates",
   "detail": "That's Snow Summit and Bear Mountain; Snow Valley is $25 to $30. Buy a day ahead. Lots often fill by 7:30 AM on weekends and holidays."
  },
  "tamarack-resort/dogs/1": {
   "detail": "Leashed in the Village, and only on the patio at restaurants. Not on winter uphill routes."
+ },
+ "winter-park-resort/overnight/1": {
+  "detail": "No overnight parking. RVs are generally not permitted either, but Security (970-726-1500) can tell you about the few exceptions in the upper G Lot."
+ },
+ "copper-mountain/parking/1": {
+  "detail": "Free in the Alpine and Far East lots."
+ },
+ "crested-butte/parking/1": {
+  "cost": "Free in some lots; Main Lot $20 to $30 a day",
+  "costSeason": "2026-27",
+  "detail": "The Snowmass and Matterhorn lots are free. The Main Lot is $20 Mon to Thu, $30 Fri to Sun and holidays."
+ },
+ "keystone/parking/1": {
+  "cost": "Free in most lots; Mountain House West A $16 to $27 a day",
+  "costSeason": "2026-27",
+  "detail": "Free day lots include River Run. West A is $27 Fri to Sun and peak days, $16 other days."
+ },
+ "northstar-california/parking/1": {
+  "cost": "Free at Castle Peak; preferred lot $25 to $50 a day",
+  "costSeason": "2026-27",
+  "detail": "The preferred lot is $25 weekdays, $50 weekends and peak. Village View needs a weekend booking."
+ },
+ "fernie-alpine-resort/camp/1": {
+  "detail": "Sold as a whole-season site, not by the night. 30 amp power; washrooms are about 150 m (490 ft) uphill."
+ },
+ "copper-mountain/overnight/1": {
+  "lot": "park",
+  "cost": "$20 from 10 PM to 5 AM",
+  "costSeason": "2026-27",
+  "detail": "The Alpine lot only.",
+  "source": "https://www.coppercolorado.com/the-mountain/getting-to-around-copper/parking/"
  }
 }

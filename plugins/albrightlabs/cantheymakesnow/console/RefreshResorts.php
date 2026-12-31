@@ -10,6 +10,7 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowOutlook;
 use Illuminate\Support\Facades\DB;
 use AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoBudget;
+use AlbrightLabs\CanTheyMakeSnow\Classes\OpenMeteoForecast;
 use AlbrightLabs\CanTheyMakeSnow\Classes\DayVerdict;
 
 /**

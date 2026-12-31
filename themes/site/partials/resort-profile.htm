@@ -156,7 +156,7 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
         <form method="post" class="correction-form" data-resort="{{ r.slug }}" novalidate>
             <label>What's wrong?
                 <select name="field" class="form-select form-select-sm">
-                    {% for key, label in {opened: 'Year opened', owner: 'Owner or operator', trails: 'Trails', lifts: 'Lifts', links: 'Website or links', rules: 'Parking, camping or house rules', map: 'Terrain map', status: 'Lift and trail status', other: 'Something else'} %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                    {% for key, label in {opened: 'Year opened', owner: 'Owner or operator', trails: 'Trails', lifts: 'Lifts', links: 'Website or links', rules: 'Parking, camping or house rules', map: 'Terrain map', status: 'Lift and trail status', other: 'Something else'} %}{% if key != 'rules' or r.culture %}<option value="{{ key }}">{{ label }}</option>{% endif %}{% endfor %}
                 </select>
             </label>
             <label>The correction

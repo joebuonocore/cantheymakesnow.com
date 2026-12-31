@@ -1,0 +1,113 @@
+[
+ {
+  "id": "woods-valley/uphill/1",
+  "slug": "woods-valley",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Walking up the hill is not permitted at any time of year.",
+   "status": null,
+   "page": null,
+   "source": "https://woodsvalleyskiarea.com/policies-and-faqs/",
+   "where": "Frequently Asked Questions, Can I walk up the hill?"
+  }
+ },
+ {
+  "id": "woods-valley/lunch/1",
+  "slug": "woods-valley",
+  "fact": "lunch",
+  "says": {
+   "allowed": "limited",
+   "detail": "Your own food is fine in the downstairs seating, but not in the upstairs restaurant and bar.",
+   "page": null,
+   "source": "https://woodsvalleyskiarea.com/policies-and-faqs/",
+   "where": "Frequently Asked Questions, Can I bring food and drinks in the lodge?"
+  }
+ },
+ {
+  "id": "woods-valley/grills/1",
+  "slug": "woods-valley",
+  "fact": "grills",
+  "says": {
+   "allowed": "no",
+   "detail": "Tailgating in the lot is not allowed because the area is a licensed premises.",
+   "page": null,
+   "source": "https://woodsvalleyskiarea.com/policies-and-faqs/",
+   "where": "Frequently Asked Questions, Can I tailgate in the parking lot?"
+  }
+ },
+ {
+  "id": "vallee-du-parc/uphill/1",
+  "slug": "vallee-du-parc",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "C$18.95 a day",
+   "costSeason": "2026-27",
+   "when": "During the resort's opening hours, depending on snow",
+   "detail": "Stay on the marked uphill routes and never on closed runs. Gear needs heel retention.",
+   "status": null,
+   "page": null,
+   "source": "https://www.valleeduparc.com/randonnee-alpine",
+   "where": "Accès, Abonnement and Tarification sections"
+  }
+ },
+ {
+  "id": "woodward-park-city/dogs/1",
+  "slug": "woodward-park-city",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Pets are not allowed in the activity areas.",
+   "page": null,
+   "source": "https://www.woodwardparkcity.com/faq",
+   "where": "FAQ, animals answer"
+  }
+ },
+ {
+  "id": "mont-saint-mathieu/uphill/1",
+  "slug": "mont-saint-mathieu",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "C$10.36 a day",
+   "costSeason": "2026-27",
+   "when": null,
+   "detail": "A ticket or uphill pass is needed. The price shown is the top web price for the day.",
+   "status": null,
+   "page": "2026-27",
+   "source": "https://montstmathieu.com/ski/tarification/",
+   "where": "Tarification 2026-2027, Randonnée alpine under Abonnement individuel and À la journée"
+  }
+ },
+ {
+  "id": "mont-saint-mathieu/dogs/1",
+  "slug": "mont-saint-mathieu",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Dogs are not accepted on site, in winter or summer.",
+   "page": null,
+   "source": "https://montstmathieu.com/faq/",
+   "where": "Questions fréquentes, dogs answer"
+  }
+ },
+ {
+  "id": "mont-saint-mathieu/lunch/1",
+  "slug": "mont-saint-mathieu",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "You can eat your own lunch in the second floor dining room or on the outdoor terrace.",
+   "page": null,
+   "source": "https://montstmathieu.com/faq/",
+   "where": "Questions fréquentes, bringing your own lunch"
+  }
+ }
+]

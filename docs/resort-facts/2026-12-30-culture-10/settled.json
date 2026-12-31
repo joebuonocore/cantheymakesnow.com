@@ -13,10 +13,22 @@
  "le-relais/uphill/1": {
   "cost": "C$15 a day plus tax",
   "costSeason": "2026-27",
-  "when": "Wed to Sat 8:30 AM to 9 PM, Sun to 7 PM, Mon and Tue to 4:30 PM. Not on public holidays or during snowmaking"
+  "when": "Wed to Sat 8:30 AM to 9 PM, Sun to 7 PM, Mon and Tue to 4:30 PM. Not on public holidays or during snowmaking",
+  "only": "uphill",
+  "detail": "Not part of season passes either. Last climb an hour before closing. Two marked routes, no dogs."
  },
  "ragged-mountain/uphill/1": {
   "cost": "$10 a ticket",
   "costSeason": "2026-27"
+ },
+ "arctic-valley/uphill/1": {
+  "detail": "Not allowed inside the ski area at any hour in the season. Allowed only before opening day and after closing day, with no patrol."
+ },
+ "mt-abram/uphill/1": {
+  "detail": "Closed to all uphill travel until further notice, by a notice of December 23, 2026. Normally on set routes, with a headlamp after dark.",
+  "paused": true
+ },
+ "sundance-mountain-resort/dogs/1": {
+  "allowed": "limited"
  }
 }

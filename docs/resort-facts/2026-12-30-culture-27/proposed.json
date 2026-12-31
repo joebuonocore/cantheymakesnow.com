@@ -1,0 +1,37 @@
+{
+  "made": "2026-12-31",
+  "resorts": [
+    {
+      "slug": "woods-valley",
+      "lunch": {"allowed": "limited", "detail": "Your own food is fine in the downstairs seating, but not in the upstairs restaurant and bar.", "page": null, "source": "https://woodsvalleyskiarea.com/policies-and-faqs/", "where": "Frequently Asked Questions, Can I bring food and drinks in the lodge?"},
+      "grills": {"allowed": "no", "detail": "Tailgating in the lot is not allowed because the area is a licensed premises.", "page": null, "source": "https://woodsvalleyskiarea.com/policies-and-faqs/", "where": "Frequently Asked Questions, Can I tailgate in the parking lot?"},
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Walking up the hill is not permitted at any time of year.", "status": null, "page": null, "source": "https://woodsvalleyskiarea.com/policies-and-faqs/", "where": "Frequently Asked Questions, Can I walk up the hill?"}
+    },
+    {
+      "slug": "vallee-du-parc",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$18.95 a day", "costSeason": "2026-27", "when": "During the resort's opening hours, depending on snow", "detail": "Stay on the marked uphill routes and never on closed runs. Gear needs heel retention.", "status": null, "page": null, "source": "https://www.valleeduparc.com/randonnee-alpine", "where": "Accès, Abonnement and Tarification sections"}
+    },
+    {
+      "slug": "woodward-park-city",
+      "dogs": {"allowed": "limited", "detail": "Pets are not allowed in the activity areas.", "page": null, "source": "https://www.woodwardparkcity.com/faq", "where": "FAQ, animals answer"}
+    },
+    {
+      "slug": "mont-saint-mathieu",
+      "dogs": {"allowed": "no", "detail": "Dogs are not accepted on site, in winter or summer.", "page": null, "source": "https://montstmathieu.com/faq/", "where": "Questions fréquentes, dogs answer"},
+      "lunch": {"allowed": "yes", "detail": "You can eat your own lunch in the second floor dining room or on the outdoor terrace.", "page": null, "source": "https://montstmathieu.com/faq/", "where": "Questions fréquentes, bringing your own lunch"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$10.36 a day", "costSeason": "2026-27", "when": null, "detail": "A ticket or uphill pass is needed. The price shown is the top web price for the day.", "status": null, "page": "2026-27", "source": "https://montstmathieu.com/ski/tarification/", "where": "Tarification 2026-2027, Randonnée alpine under Abonnement individuel and À la journée"}
+    }
+  ],
+  "unknown": [
+    {"slug": "ski-la-tuque", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its general information page says none of these; the tariff PDF was not readable and no FAQ was found"},
+    {"slug": "woods-valley", "facts": ["overnight", "parking", "skim", "stays", "dogs"], "reason": "policies page only asks guests to leave dogs at home, which is a request and not a rule; the rest is not on its pages"},
+    {"slug": "station-gallix", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its home page is not updated for this winter and says none of these; the off-piste page was not found"},
+    {"slug": "mont-ripley", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "home and about pages say none of these"},
+    {"slug": "sugarloaf-provincial-park", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "home and winter pages say none of these"},
+    {"slug": "table-mountain", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its pages only list a leash line in the mountain statistics, which is not a clear dog rule"},
+    {"slug": "vallee-du-parc", "facts": ["overnight", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, FAQ or uphill pages"},
+    {"slug": "woodward-park-city", "facts": ["overnight", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "the parking page was not found; FAQ and dining pages do not say"},
+    {"slug": "mont-ti-basse", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "home page only links to prices and a calendar; no FAQ found"},
+    {"slug": "mont-saint-mathieu", "facts": ["overnight", "camp", "parking", "grills", "skim", "stays"], "reason": "its vanlife page (C$25 a night, 2 nights, 25 ft vehicles, booking online) does not say it is open in winter, so it is not used; Mont-Box is chalets, not a hostel"}
+  ]
+}

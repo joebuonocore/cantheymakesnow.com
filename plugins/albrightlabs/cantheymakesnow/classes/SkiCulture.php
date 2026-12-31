@@ -9,12 +9,14 @@ use Carbon\Carbon;
  *
  * A wrong answer can get someone towed, turned away or hurt, so (tests keep these):
  *  - who a "yes" is for is always said, and an RV rule never reads as one for cars;
- *  - nothing published reads "ask the resort first", never as a yes or a no;
+ *  - no rule reads "ask the resort first", never as a yes or a no (and never as "they publish none":
+ *    some sites refuse us, some rules were too old to use), and overnight parking that
+ *    says nothing about sleeping ('park') isn't a yes;
  *  - uphill is a policy, never "open";
  *  - a price names its season and goes after 12 months without a recheck, the whole fact after 18;
  *  - a pond skim goes the day after it.
  *
- * File: {"looked": {slug: the day its site was read}, "resorts": {slug: {overnight, camp: [...], parking, uphill, dogs, lunch, grills, skim, stays: [...]}}},
+ * File: {"resorts": {slug: {overnight, camp: [...], parking, uphill, dogs, lunch, grills, skim, stays: [...]}}},
  * each with its source and checked (Y-m-d); fields as in RUN-CULTURE.md. Hostels from OpenStreetMap are
  * apart, in data/map-hostels.json (ctms:import-hostels): nobody has checked those.
  */
@@ -22,7 +24,7 @@ class SkiCulture
 {
     const PRICE_MONTHS = 12;
     const FACT_MONTHS = 18;
-    const ASK = 'No published rule that we could find. Ask the resort first.';
+    const SILENT = ['overnight' => 'sleeping in the lot', 'uphill' => 'uphill skiing'];
 
     protected static ?array $data = null;
     protected static ?array $hostels = null;
@@ -60,9 +62,15 @@ class SkiCulture
             if (empty($f['source']) || ($f['checked'] ?? '') < $facts || (!empty($f['date']) && $f['date'] < $today)) {
                 return null;
             }
-            if ($f['checked'] < $prices && ($f['cost'] ?? 'free') !== 'free') {
-                $f['cost'] = null;
-                $f['paid'] = true;
+            if ($f['checked'] < $prices) {
+                if (($f['cost'] ?? 'free') !== 'free') {
+                    $f['cost'] = null;
+                    $f['paid'] = true;
+                }
+                // (And the sentences that name one.)
+                foreach (['detail', 'when'] as $k) {
+                    $f[$k] = trim(implode(' ', preg_grep('/\$\d/', preg_split('/(?<=[.;])\s+/', $f[$k] ?? ''), PREG_GREP_INVERT)), ' ;') ?: null;
+                }
             }
             return $f;
         };
@@ -76,12 +84,6 @@ class SkiCulture
         return $out;
     }
 
-    /** Whether we've read this resort's site for these lately enough to say it publishes nothing. */
-    public static function looked(?string $slug, ?Carbon $today = null): bool
-    {
-        return (self::all()['looked'][$slug ?? ''] ?? '') >= ($today ?? Carbon::now('America/New_York'))->copy()->subMonthsNoOverflow(self::FACT_MONTHS)->toDateString();
-    }
-
     /**
      * The resort page's list, or null when we have nothing at all: rows of ['key', 'name', 'answer', 'text',
      * 'links' => [['name', 'url', 'text']], 'source', 'checked'], and 'map' (hostels nobody has checked).
@@ -89,52 +91,87 @@ class SkiCulture
     public static function summary(?string $slug, ?Carbon $today = null): ?array
     {
         $f = self::facts($slug, $today);
-        $map = array_slice(self::hostels()['resorts'][$slug ?? ''] ?? [], 0, 3);
         // (A place we've confirmed isn't listed again as one we haven't.)
-        $sure = array_map(fn ($s) => mb_strtolower($s['name']), $f['stays'] ?? []);
-        $map = array_values(array_filter($map, fn ($h) => !in_array(mb_strtolower($h['name']), $sure, true)));
+        $seen = array_map(fn ($s) => self::plainName($s['name']), $f['stays'] ?? []);
+        $map = [];
+        foreach (self::hostels()['resorts'][$slug ?? ''] ?? [] as $h) {
+            if (!in_array($plain = self::plainName($h['name']), $seen, true) && count($map) < 3) {
+                $map[] = $h;
+                $seen[] = $plain;
+            }
+        }
         if (!$f && !$map) {
             return null;
         }
         $row = fn (string $key, string $name, ?array $say, array $fact) => $say ? $say + ['key' => $key, 'name' => $name, 'links' => [], 'source' => $fact['source'], 'checked' => $fact['checked']] : null;
-        // (Only where we read its site: one that refused us may well publish a rule.)
-        $ask = fn (string $key, string $name) => !self::looked($slug, $today) ? null : ['key' => $key, 'name' => $name, 'answer' => null, 'text' => self::ASK, 'links' => [], 'source' => null, 'checked' => null];
         $places = fn (string $key, string $name, array $list, callable $say) => $list ? ['key' => $key, 'name' => $name, 'answer' => null, 'text' => null, 'source' => null, 'checked' => min(array_column($list, 'checked')),
             'links' => array_map(fn ($p) => ['name' => $p['name'], 'url' => $p['source'], 'text' => $say($p)], $list)] : null;
         $rows = array_values(array_filter([
-            isset($f['overnight']) ? $row('overnight', 'Sleeping in the lot', self::overnight($f['overnight']), $f['overnight']) : $ask('overnight', 'Sleeping in the lot'),
+            isset($f['overnight']) ? $row('overnight', 'Sleeping in the lot', self::overnight($f['overnight']), $f['overnight']) : null,
             $places('camp', 'Winter camping', $f['camp'] ?? [], [self::class, 'campText']),
             isset($f['parking']) ? $row('parking', 'Parking', self::parking($f['parking']), $f['parking']) : null,
-            isset($f['uphill']) ? $row('uphill', 'Uphill skiing', self::uphill($f['uphill']), $f['uphill']) : $ask('uphill', 'Uphill skiing'),
+            isset($f['uphill']) ? $row('uphill', 'Uphill skiing', self::uphill($f['uphill']), $f['uphill']) : null,
             isset($f['dogs']) ? $row('dogs', 'Dogs', self::allowed($f['dogs'], ['yes' => 'Allowed', 'limited' => 'With limits', 'no' => 'Not allowed']), $f['dogs']) : null,
             isset($f['lunch']) ? $row('lunch', 'Your own lunch', self::allowed($f['lunch'], ['yes' => 'Fine to eat inside', 'limited' => 'With limits', 'no' => 'Not inside']), $f['lunch']) : null,
             isset($f['grills']) ? $row('grills', 'Grills and tailgating', self::allowed($f['grills'], ['yes' => 'Allowed', 'limited' => 'With limits', 'no' => 'Not allowed']), $f['grills']) : null,
-            isset($f['skim']) ? $row('skim', 'Spring tradition', self::skim($f['skim']), $f['skim']) : null,
+            isset($f['skim']) ? $row('skim', 'Yearly event', self::skim($f['skim']), $f['skim']) : null,
             $places('stays', 'Cheap stays', $f['stays'] ?? [], [self::class, 'stayText']),
         ]));
+        // What we have no rule on, in one line at the end.
+        $silent = array_diff_key(self::SILENT, $f);
+        if ($rows && $silent) {
+            $rows[] = ['key' => 'silent', 'name' => 'Ask first', 'answer' => null, 'text' => "We don't have a current rule we're sure of for " . implode(' or ', $silent) . '. Ask the resort.', 'links' => [], 'source' => null, 'checked' => null];
+        }
         $rows = array_map(fn ($r) => $r + ['host' => $r['source'] ? preg_replace('/^www\./', '', (string) parse_url($r['source'], PHP_URL_HOST)) : null], $rows);
-        $map = array_map(fn ($h) => $h + ['url' => null, 'away' => 'About ' . self::miles($h['miles']) . ' away'], $map);
+        $map = array_map(fn ($h) => $h + ['url' => null, 'away' => 'about ' . self::miles($h['miles']) . ' away'], $map);
         return ['rows' => $rows, 'map' => $map, 'mapChecked' => self::hostels()['checked'], 'known' => (bool) $f];
     }
 
-    /** ['answer' => "Yes, in an RV or van, with a booking", 'text' => the rest]. */
+    /** ['answer' => "Yes, in an RV or camper van, with a booking", 'text' => the rest]. */
     public static function overnight(array $f): array
     {
-        if ($f['lot'] !== 'yes') {
-            return ['answer' => 'No', 'text' => self::join([$f['detail'] ?? null, self::season($f)])];
-        }
-        return ['answer' => 'Yes, in ' . self::who($f) . (($f['booking'] ?? null) === true ? ', with a booking' : ''), 'text' => self::join([
-            self::whoNot($f), self::cost($f), !empty($f['nights']) ? 'Up to ' . $f['nights'] . ($f['nights'] === 1 ? ' night' : ' nights') : null,
-            $f['detail'] ?? null, self::comforts($f), self::season($f)])];
+        $rest = [self::cost($f), !empty($f['nights']) ? 'Up to ' . self::nights($f['nights']) : null, $f['detail'] ?? null, self::comforts($f), self::season($f)];
+        return match ($f['lot']) {
+            'yes' => ['answer' => 'Yes, in ' . self::who($f) . (($f['booking'] ?? null) === true ? ', with a booking' : ''), 'text' => self::join([self::whoNot($f), ...$rest])],
+            'ask' => ['answer' => 'Only with permission', 'text' => self::join($rest)],
+            'park' => ['answer' => 'Ask first', 'text' => self::join(["You can leave a vehicle overnight, but the resort doesn't say you may sleep in it", ...$rest])],
+            default => self::lead('No', self::join([$f['detail'] ?? null, self::season($f)])),
+        };
     }
 
-    /** "an RV or van", "a car, RV or van", "a car or a tent". */
+    protected static function nights(int $n): string
+    {
+        return $n . ($n === 1 ? ' night' : ' nights');
+    }
+
+    /**
+     * An answer and its text, without saying it twice: "No" and "No overnight parking in any lot. Towed if you do."
+     * become "No overnight parking in any lot" and "Towed if you do."
+     */
+    protected static function lead(?string $answer, ?string $text): array
+    {
+        $same = ['No' => '/^No(ne|t|)\b/', 'Not allowed' => '/^No(ne|t|)\b/', 'Not inside' => '/^No(ne|t|)\b/', 'Free' => '/^Free\b/'][strtok((string) $answer, ',(') ?: ''] ?? null;
+        if ($same && $text && !str_contains($answer, ',') && preg_match($same, $text)) {
+            [$first, $rest] = self::firstSentence($text);
+            return ['answer' => rtrim($first, '.'), 'text' => $rest];
+        }
+        return ['answer' => $answer, 'text' => $text];
+    }
+
+    /** [the first sentence, the rest or null]; "Dec. 25", "Mt. Abram" and "St. Mary" don't end one. */
+    protected static function firstSentence(string $text): array
+    {
+        $parts = preg_split('/(?<=[.!?])(?<!\bMt\.)(?<!\bSt\.)(?<!\bDec\.)(?<!\bJan\.)(?<!\bFeb\.)(?<!\bMar\.)(?<!\bApr\.)(?<!\bNov\.)(?<!\bOct\.)\s+(?=[\p{Lu}\d])/u', $text, 2);
+        return [$parts[0], $parts[1] ?? null];
+    }
+
+    /** "an RV or camper van", "a car, RV or camper van", "a car, or a tent", "a camper van" (vanOnly). */
     public static function who(array $f): string
     {
         $rv = ($f['rv'] ?? null) === true;
         $car = ($f['car'] ?? null) === true;
         $tent = ($f['tent'] ?? null) === true;
-        $rv = $rv ? (!empty($f['vanOnly']) ? 'camper van' : 'RV or van') : null;
+        $rv = $rv ? (!empty($f['vanOnly']) ? 'camper van' : 'RV or camper van') : null;
         $in = $rv ? ($car ? "a car" . ($rv === 'camper van' ? " or {$rv}" : ", {$rv}") : ($rv === 'camper van' ? "a {$rv}" : "an {$rv}")) : ($car ? 'a car' : '');
         return $tent ? ($in ? $in . ', or a tent' : 'a tent') : $in;
     }
@@ -147,8 +184,8 @@ class SkiCulture
         if ($car === false) {
             return $tents ? 'Not in an ordinary car or a tent' : 'Not in an ordinary car';
         }
-        return self::join([$car === null ? (!empty($f['vanOnly']) ? "It doesn't mention RVs or ordinary cars, so ask first" : "It doesn't mention sleeping in an ordinary car, so ask first")
-            : (($f['rv'] ?? null) === null && $car === true ? "It doesn't mention RVs, so ask first" : null), $tents]);
+        return self::join([$car === null ? (!empty($f['vanOnly']) ? "The rule doesn't mention RVs or ordinary cars, so ask first" : "The rule doesn't say you can sleep in an ordinary car, so ask first")
+            : (($f['rv'] ?? null) === null && $car === true ? "The rule doesn't mention RVs, so ask first" : null), $tents]);
     }
 
     /** "$49 a night (2026–27)", or that it costs something once the price is too old to give. */
@@ -165,11 +202,10 @@ class SkiCulture
     protected static function comforts(array $f): ?string
     {
         $with = $without = [];
-        foreach (['toilets', 'showers', 'hookups'] as $k) {
-            if (($f[$k] ?? null) === true) {
-                $with[] = $k;
-            } elseif (($f[$k] ?? null) === false) {
-                $without[] = $k;
+        $said = ['toilets' => '/toilet|restroom|washroom|bathroom|outhouse/i', 'showers' => '/shower/i', 'hookups' => '/hookup|power|electric|\bamp\b/i'];
+        foreach ($said as $k => $already) {
+            if (isset($f[$k]) && !preg_match($already, $f['detail'] ?? '')) {
+                $f[$k] ? $with[] = $k : $without[] = $k;
             }
         }
         $no = $without ? 'no ' . ResortHub::listWords($without, 'or') : null;
@@ -194,24 +230,36 @@ class SkiCulture
         return str_replace('-', '–', $season);
     }
 
+    /** After its name and a colon: "at the resort, for an RV or camper van, with a booking. $20 a night (2026–27). ..." */
     public static function campText(array $p): string
     {
         $who = self::who($p);
-        return self::join([
+        return lcfirst(self::join([
             ($p['by'] === 'resort' ? 'At the resort' : (!empty($p['miles']) ? 'About ' . self::miles($p['miles']) . ' away' : 'Nearby')) . ($who ? ", for {$who}" : '') . (($p['booking'] ?? null) === true ? ', with a booking' : ''),
-            self::cost($p), $p['detail'] ?? null, self::comforts($p), self::season($p)]);
+            self::cost($p), $p['detail'] ?? null, self::comforts($p), self::season($p)]));
     }
 
     public static function stayText(array $p): string
     {
-        return self::join([ucfirst($p['kind']) . ($p['by'] === 'resort' ? ', run by the resort' : (!empty($p['miles']) ? ', about ' . self::miles($p['miles']) . ' away' : '')), self::cost($p), $p['detail'] ?? null, self::season($p)]);
+        // ("Hostel" only when neither its name nor the rest says so.)
+        $kind = preg_match('/\b' . $p['kind'] . '|\bhostel|\bauberge/iu', $p['name'] . ' ' . ($p['detail'] ?? '')) ? null : $p['kind'];
+        $where = $p['by'] === 'resort' ? 'run by the resort' : (!empty($p['miles']) ? 'about ' . self::miles($p['miles']) . ' away' : null);
+        return lcfirst((string) self::join([implode(', ', array_filter([$kind, $where])) ?: null, self::cost($p), $p['detail'] ?? null, self::season($p)]));
+    }
+
+    /** A hostel's name without what varies: "The Urban Retreat Hostel" and "Urban Retreat Hostel" are one. */
+    protected static function plainName(string $name): string
+    {
+        $words = preg_split('/[^a-z0-9]+/', \Illuminate\Support\Str::ascii(mb_strtolower($name)), -1, PREG_SPLIT_NO_EMPTY);
+        $words = array_filter($words, fn ($w) => !preg_match('/^(the|hi|hostel|hostels|hostelling|internation+ale?|auberge|de|la|le|jeunesse|lodge|inn|and|backpackers?|wilderness|alpine|centre|center)$/', $w));
+        return implode(' ', $words) ?: mb_strtolower($name);
     }
 
     /** "4 miles (6 km)". */
     public static function miles(int|float $miles): string
     {
         $n = max(1, (int) round($miles));
-        return $n . ($n === 1 ? ' mile' : ' miles') . ' (' . max(1, (int) round($miles * 1.609)) . ' km)';
+        return $n . ($n === 1 ? ' mile' : ' miles') . ' (' . (int) round($n * 1.609) . ' km)';
     }
 
     public static function parking(array $f): ?array
@@ -220,60 +268,124 @@ class SkiCulture
         $cost = self::cost($f);
         $answer = $cost && $reserve ? "{$cost}, {$reserve}" : ($cost ?? ($reserve ? ucfirst($reserve) : null));
         $text = self::join([$f['detail'] ?? null, self::season($f)]);
-        return $answer || $text ? ['answer' => $answer, 'text' => $text] : null;
+        return $answer || $text ? self::lead($answer, $text) : null;
     }
 
     public static function uphill(array $f): array
     {
-        if ($f['allowed'] === 'no') {
-            return ['answer' => 'Not allowed', 'text' => self::join([$f['detail'] ?? null, self::season($f)])];
+        if (in_array($f['allowed'], ['no', 'ask'], true)) {
+            return self::lead(self::uphillAnswer($f), self::join([$f['detail'] ?? null, self::season($f)]));
         }
         $status = $f['status'] ?? null;
         $link = $status && str_starts_with($status, 'http') ? $status : null;
         return [
             'answer' => self::uphillAnswer($f),
-            'text' => self::join([self::cost($f, 'No charge'), $f['when'] ?? null, $f['detail'] ?? null, self::season($f),
-                'Routes close for grooming and avalanche work, so check before every trip' . ($status && !$link ? ": {$status}" : '')]),
+            // (Its hours and price say nothing while it's suspended.)
+            'text' => self::join([...(!empty($f['paused']) ? [] : [self::freePass($f) ? null : self::cost($f, 'No charge'), $f['when'] ?? null]), $f['detail'] ?? null, self::season($f),
+                self::CLOSES . ($status && !$link && !str_contains($f['detail'] ?? '', $status) ? ": {$status}" : '')]),
             'links' => $link ? [['name' => "Today's status", 'url' => $link, 'text' => null]] : [],
         ];
     }
 
-    public static function uphillAnswer(array $f): string
+    const CLOSES = 'Routes close for grooming and avalanche work, so check before every trip';
+
+    protected static function freePass(array $f): bool
     {
-        return ['yes' => 'Allowed', 'limited' => 'Allowed with limits', 'no' => 'Not allowed'][$f['allowed']]
-            . ($f['allowed'] === 'no' ? '' : [1 => ', with a pass or ticket', 0 => ', no pass needed'][isset($f['pass']) ? (int) $f['pass'] : -1] ?? '');
+        return ($f['pass'] ?? null) === true && ($f['cost'] ?? null) === 'free' && empty($f['only']);
     }
 
-    /** A row of the list pages (ResortLists' lot, camp and skin), in words: who, cars (the part of a yes people get wrong), cost, text, no and camps, and up's pass, cost and text. */
+    /** "Allowed with limits, for season pass holders only". ('only': 'season', or 'uphill' where a lift ticket doesn't count; 'paused': true while the policy page says nobody may.) */
+    public static function uphillAnswer(array $f): string
+    {
+        if (!empty($f['paused'])) {
+            return 'Suspended when we checked, on ' . Carbon::parse($f['checked'])->format('M j, Y');
+        }
+        $with = match (true) {
+            in_array($f['allowed'], ['no', 'ask'], true) => '',
+            ($f['only'] ?? null) === 'season' => ', for season pass holders only',
+            ($f['only'] ?? null) === 'uphill' => ", with an uphill ticket (a lift ticket doesn't count)",
+            self::freePass($f) => ', with a free uphill pass',
+            isset($f['pass']) => $f['pass'] ? ', with a pass or ticket' : ', no pass needed',
+            default => '',
+        };
+        return ['yes' => 'Allowed', 'limited' => 'Allowed with limits', 'ask' => 'Only with permission', 'no' => 'Not allowed'][$f['allowed']] . $with;
+    }
+
+    /**
+     * The quick answer, in a sentence or two that name the resort. The section above it has the rest.
+     * $key: 'overnight' or 'uphill'.
+     */
+    public static function quick(string $key, array $f, string $name): string
+    {
+        $first = !empty($f['detail']) ? self::firstSentence($f['detail'])[0] : null;
+        $why = $first && !preg_match('/^No(ne|t|)\b/', $first) ? $first : null;
+        if ($key === 'overnight') {
+            return self::join(match ($f['lot']) {
+                'yes' => ["Yes. {$name} lets you stay overnight in " . self::who($f) . (($f['booking'] ?? null) === true ? ', with a booking' : '') . (!empty($f['nights']) ? ', for up to ' . self::nights($f['nights']) : ''),
+                    ($cost = self::cost($f)) ? (preg_match('/^(C?\$)/', $cost) ? "It costs {$cost}" : $cost) : null, self::whoNot($f)],
+                'ask' => ["Only with permission from {$name}", $why],
+                'park' => ["Ask first. {$name} lets you leave a vehicle overnight, but doesn't say you may sleep in it"],
+                default => ["No, {$name} doesn't allow it", $why],
+            });
+        }
+        if (!empty($f['paused'])) {
+            return self::join(["Not when we checked, on " . Carbon::parse($f['checked'])->format('M j, Y') . ": {$name} had suspended it", 'Check its policy page before every trip']);
+        }
+        return self::join(match ($f['allowed']) {
+            'no' => ["No, {$name} doesn't allow uphill skiing", $why],
+            'ask' => ["Only with permission from {$name}", $why],
+            default => [($f['allowed'] === 'yes' ? 'Yes' : 'Yes, with limits') . ". {$name} allows uphill skiing" . substr(self::uphillAnswer($f), strlen($f['allowed'] === 'yes' ? 'Allowed' : 'Allowed with limits')), $f['when'] ?? null, self::CLOSES],
+        });
+    }
+
+    /** A row of the list pages (ResortLists' lot, camp and skin), in words: who, cars (the part of a yes people get wrong), cost, text, says (no, or ask first) and camps, and up's pass, cost, text and says. */
     public static function listed(array $row): array
     {
+        $says = fn (array $say) => self::join([$say['answer'], $say['text']]);
         $out = ['camps' => array_map(fn ($p) => ['name' => $p['name'], 'url' => $p['source'], 'text' => self::campText($p)], $row['camp'] ?? [])];
         if ($f = $row['lot'] ?? null) {
-            $out += $f['lot'] === 'no' ? ['no' => self::overnight($f)['text']] : ['who' => ucfirst(self::who($f)), 'cars' => !empty($f['vanOnly']) ? 'ask about RVs and cars' : ['' => 'ask about cars', 0 => 'not in a car', 1 => null][isset($f['car']) ? (int) $f['car'] : ''], 'cost' => self::cost($f), 'text' => self::join([
-                ($f['booking'] ?? null) === true ? 'Book ahead' : null, !empty($f['nights']) ? 'Up to ' . $f['nights'] . ($f['nights'] === 1 ? ' night' : ' nights') : null,
+            $out += $f['lot'] !== 'yes' ? ['says' => $f['lot'] === 'park' ? self::overnight($f)['text'] : $says(self::overnight($f))] : ['who' => ucfirst(self::who($f)), 'cars' => !empty($f['vanOnly']) ? 'ask about RVs and cars' : ['' => 'ask about cars', 0 => 'not in a car', 1 => null][isset($f['car']) ? (int) $f['car'] : ''], 'cost' => self::cost($f), 'text' => self::join([
+                ($f['booking'] ?? null) === true ? 'Book ahead' : null, !empty($f['nights']) ? 'Up to ' . self::nights($f['nights']) : null,
                 ($f['tent'] ?? null) === false ? 'No tents' : null, $f['detail'] ?? null, self::comforts($f), self::season($f)])];
         }
         if ($f = $row['skin'] ?? null) {
-            $out['up'] = ['pass' => isset($f['pass']) ? ($f['pass'] ? 'Needed' : 'Not needed') : null, 'cost' => self::cost($f), 'text' => self::join([$f['when'] ?? null, $f['detail'] ?? null, self::season($f)])];
+            $pass = match (true) {
+                !empty($f['paused']) => 'Suspended',
+                $f['allowed'] === 'ask' => 'Permission',
+                ($f['only'] ?? null) === 'season' => 'Season pass only',
+                ($f['only'] ?? null) === 'uphill' => 'Uphill ticket',
+                self::freePass($f) => 'Free pass',
+                default => ['' => 'Not stated', 1 => 'Needed', 0 => 'Not needed'][isset($f['pass']) ? (int) $f['pass'] : ''],
+            };
+            $out['up'] = $f['allowed'] === 'no' ? ['says' => $says(self::uphill($f))]
+                : ['pass' => $pass, 'cost' => self::freePass($f) ? null : self::cost($f), 'text' => self::join([!empty($f['paused']) ? null : $f['when'] ?? null, $f['detail'] ?? null, self::season($f)])];
         }
         return $out;
     }
 
     protected static function allowed(array $f, array $words): array
     {
-        return ['answer' => $words[$f['allowed']], 'text' => self::join([$f['detail'] ?? null, self::season($f)])];
+        return self::lead($words[$f['allowed']], self::join([$f['detail'] ?? null, self::season($f)]));
     }
 
     protected static function skim(array $f): array
     {
         return ['answer' => $f['name'] . (!empty($f['date']) ? ', ' . Carbon::parse($f['date'])->format('M j, Y') : ''),
-            'text' => self::join([empty($f['date']) ? 'Usually ' . $f['usual'] . ". This year's date isn't out yet" : null, $f['detail'] ?? null])];
+            'text' => self::join([empty($f['date']) ? 'Usually ' . $f['usual'] : null, $f['detail'] ?? null])];
     }
 
     /** Sentences from the parts there are, or null. */
     protected static function join(array $parts): ?string
     {
         $parts = array_filter($parts);
-        return $parts ? implode(' ', array_map(fn ($p) => ucfirst(preg_match('/[.!?]$/', $p) ? $p : $p . '.'), $parts)) : null;
+        return $parts ? self::units(implode(' ', array_map(fn ($p) => ucfirst(preg_match('/[.!?]$/', $p) ? $p : $p . '.'), $parts))) : null;
+    }
+
+    /** Lengths in feet get metres too ("27 ft (8 m)", "10 by 20 ft (3 by 6 m)"), and times read "5 PM". */
+    protected static function units(string $text): string
+    {
+        $m = fn (string $ft) => ($v = (float) $ft * 0.3048) < 3 ? rtrim(rtrim(number_format($v, 1), '0'), '.') : (string) round($v);
+        $text = preg_replace_callback('/\b(?:(\d+) by )?(\d+)([ -])(ft|feet|foot)\b(?! ?\()/', fn ($x) => $x[0] . ' (' . ($x[1] !== '' ? $m($x[1]) . ' by ' : '') . $m($x[2]) . ' m)', $text);
+        return preg_replace_callback('/\b(\d{1,2}(?::\d\d)?) ?([ap])\.?m\b\.?/i', fn ($x) => $x[1] . ' ' . strtoupper($x[2]) . 'M' . (str_ends_with($x[0], '.') ? '.' : ''), $text);
     }
 }

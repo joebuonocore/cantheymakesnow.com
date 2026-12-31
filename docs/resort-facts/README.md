@@ -26,7 +26,7 @@ Days outside the season are rated "Closed" in "Should I go?". The pass card, tri
 `data/ski-culture.json` holds what US and Canadian resorts say about sleeping in the lot, winter camping, parking, uphill skiing, dogs, your own lunch, grills, pond skims and cheap stays. `SkiCulture` puts it into words and lets old prices (12 months) and old facts (18 months) go.
 
 - **The run, by hand only:** `KIND=culture SLUGS=a,b,c DAY=2027-10-01-culture-1 bash ~/albright-outreach/launchers/resort-facts.sh`, about 20 resorts at a time. It follows `RUN-CULTURE.md` in two passes: one proposes (`proposed.json`), a second reads every claim again on its page (`verdicts.json`).
-- **Settling:** where the two disagree, read the page and put the right fields in `settled.json` (`{"slug/overnight/1": {"car": false}}`), or `null` to drop the fact. Anything not confirmed and not settled is left out.
-- **Applying:** `python3 -I docs/resort-facts/apply-culture.py docs/resort-facts/FOLDER --write`, then `php artisan cache:forget resort-facts`, the tests and the preview.
+- **Settling:** where the two disagree, read the page and put the right fields in `settled.json` (`{"slug/overnight/1": {"car": false}}`), or `null` to drop the fact. Anything not confirmed and not settled is left out, and a fact found wrong or gone is removed even if an earlier year had it.
+- **Applying:** `python3 -I docs/resort-facts/apply-culture.py docs/resort-facts/FOLDER --write`, then `php artisan cache:forget resort-facts-2` (`ResortLists::CACHE`), the tests and the preview.
 - **When:** every October for everything, prices first, and a short run in February or March for pond skim dates.
 - **Hostels on the map:** `php artisan ctms:import-hostels`, every October too.
