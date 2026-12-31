@@ -156,7 +156,7 @@ class SkiCulture
     protected static function lead(?string $answer, ?string $text): array
     {
         $no = '/^(No(ne|t|)\b|[^.;]*\b(not|never) (allowed|permitted)\b|[^.;]*\b(banned|prohibited|forbidden|barred)\b)/i';
-        $same = ['No' => $no, 'Not allowed' => $no, 'Not inside' => $no, 'Free' => '/^Free (in|at|on|for|all|except|parking|day|with|until|after|lots?|everywhere)\b|^[^.;]*\b(is|are) free\b/',
+        $same = ['No' => $no, 'Not allowed' => $no, 'Not inside' => $no, 'Free' => '/^Free (in|at|on|for|all|except|parking|day|with|until|after|lots?|everywhere)\b|^[^.;]*\b([Ll]ots?|[Pp]arking)\b[^.;]*\b(is|are) free\b/',
             'Allowed' => '/^[^.;]*\b(is|are) (allowed|welcome|permitted)\b/i'][strtok((string) $answer, ',(') ?: ''] ?? null;
         if ($same && $text && !str_contains($answer, ',') && preg_match($same, $text)) {
             [$first, $rest] = self::firstSentence($text);

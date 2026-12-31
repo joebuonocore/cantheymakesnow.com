@@ -93,6 +93,7 @@ class SkiCultureTest extends TestCase
         $parking = fn (string $detail) => $this->row(['parking' => ['cost' => 'free', 'detail' => $detail, 'source' => 'https://hill.com/p', 'checked' => '2026-12-30']], 'parking')['answer'];
         $this->assertSame('Free in most lots', $parking('Free in most lots. Lot A is paid.'));
         $this->assertSame('Free', $parking('Free shuttles run between the lots.'));
+        $this->assertSame('Free', $parking('Shuttles between the areas are free too.'));
         $this->assertSame('The main lot is free', $parking('The main lot is free. Lot B is paid.'));
         // Feet get metres, and times one form.
         $this->assertSame('Vehicles up to 27 ft (8 m) are towed after 11 PM.', $no('Vehicles up to 27 ft are towed after 11 pm.')['text']);
@@ -138,9 +139,9 @@ class SkiCultureTest extends TestCase
         $this->assertStringNotContainsString('$', $say('2027-12-31'));
         $this->assertStringContainsString('It charges for this, so check the price.', $say('2027-12-31'));
         // And a price written into the words.
-        $lot = ['parking' => ['cost' => 'free', 'detail' => 'The Main Lot is $20 a day. Lot B is free.', 'source' => 'https://hill.com/p', 'checked' => '2026-12-30']];
+        $lot = ['parking' => ['cost' => 'free', 'detail' => 'The Main Lot is $20 a day. Shuttles run all day.', 'source' => 'https://hill.com/p', 'checked' => '2026-12-30']];
         $this->assertStringContainsString('$20', $this->row($lot, 'parking')['text']);
-        $this->assertSame('Lot B is free.', $this->row($lot, 'parking', '2028-01-15')['text']);
+        $this->assertSame('Shuttles run all day.', $this->row($lot, 'parking', '2028-01-15')['text']);
         $this->assertStringNotContainsString('$', $this->row(['uphill' => ['when' => 'Tuesdays, $10 at the door'] + self::UP], 'uphill', '2028-01-15')['text']);
         $this->assertNotNull($say('2028-06-30'));
         $this->assertNull($say('2028-07-01'));
