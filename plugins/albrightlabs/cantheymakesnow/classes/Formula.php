@@ -134,6 +134,7 @@ class Formula
             if (isset($t['pow'])) {
                 $power = ($t['neg'] !== '' ? '−' : '') . strtr($t['pow'], ['⁰' => '0', '¹' => '1', '²' => '2', '³' => '3', '⁴' => '4', '⁵' => '5', '⁶' => '6', '⁷' => '7', '⁸' => '8', '⁹' => '9']);
                 $out = '<mrow>' . $out . '<mo>×</mo><msup><mn>10</mn><mn>' . $power . '</mn></msup></mrow>';
+                return ['shown' => $out, 'bare' => $out, 'held' => '<mrow><mo>(</mo>' . $out . '<mo>)</mo></mrow>'];
             }
         } elseif (isset($t['var'])) {
             // (T with its small w or d; RH stands upright, as two letters that are one name.)
@@ -145,7 +146,7 @@ class Formula
             $out = $t['fn'] === 'e_s' ? '<msub class="fx-fn"><mi>e</mi><mi>s</mi></msub>' : '<mi class="fx-fn">e</mi>';
             // A function and what it's of: e_s(T).
             if ($t['fn'] === 'e_s' && $this->op('(')) {
-                $out = '<mrow>' . $out . $this->single()['shown'] . '</mrow>';
+                $out = '<mrow>' . $out . $this->single()['held'] . '</mrow>'; // (always with its brackets)
             }
         } else {
             throw new \InvalidArgumentException('Something is missing in the equation');

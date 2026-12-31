@@ -62,6 +62,17 @@ class FormulaTest extends TestCase
         $p = $this->work($where['p'], ['z' => 3000]);
         $this->assertEqualsWithDelta(701.1, $p, 0.3);
         $this->assertEqualsWithDelta(0.65, $this->work($where['γ'], ['p' => 1013.25]), 0.01);
+        // The main one, solved with the page's own e_s and γ, gives the wet-bulbs the page quotes for 0 °C and 50%.
+        $this->assertSame('e_s(Tw) − γ · (T − Tw) = RH/100 · e_s(T)', $main[0]);
+        $es = fn (float $t) => $this->work($where['e_s(t)'], ['t' => $t]);
+        foreach ([[0, -2.90], [3000, -3.62]] as [$z, $quoted]) {
+            $gamma = $this->work($where['γ'], ['p' => $this->work($where['p'], ['z' => $z])]);
+            for ([$low, $high] = [-20.0, 0.0]; $high - $low > 0.0001;) {
+                $tw = ($low + $high) / 2;
+                $es($tw) - $gamma * (0 - $tw) > 50 / 100 * $es(0) ? $high = $tw : $low = $tw;
+            }
+            $this->assertEqualsWithDelta($quoted, $tw, 0.02, "{$z} m");
+        }
         // Humidity from a dewpoint: all of it at the dewpoint, and 53% for 0 °C over a dewpoint of -8.5.
         $rh = substr($main[1], strlen('RH = '));
         $this->assertEqualsWithDelta(100, $this->work($rh, ['T' => -5, 'Td' => -5]), 0.0001);
@@ -76,6 +87,9 @@ class FormulaTest extends TestCase
         $this->assertSame(2 ** 3 / 4 ** 3, $this->work('(2 / 4)^3', []));
         $this->assertStringNotContainsString('<mo>(</mo>', $this->drawn('100 · (T / p)'));
         $this->assertStringContainsString('<mo>(</mo>', $this->drawn('100 · (T / p + t / z)'));
+        // A function keeps its brackets, whatever is in them; so does a power of ten that's raised again.
+        $this->assertStringContainsString('</msub><mrow><mo>(</mo><mfrac>', $this->drawn('e_s(T / p)'));
+        $this->assertStringContainsString('<msup><mrow><mrow><mo>(</mo>', $this->drawn('2×10⁻⁵^2'));
         $this->assertStringContainsString('<msup><mn>10</mn><mn>−5</mn></msup>', $this->drawn('2.25577×10⁻⁵'));
         $this->assertStringContainsString('<msub class="fx-var"><mi>T</mi><mi>w</mi></msub>', $this->drawn('Tw'));
     }

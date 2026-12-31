@@ -242,10 +242,10 @@ class Plugin extends PluginBase
                 // Text from outside (lift names, a typed place) in Markdown emails: no URLs, and the
                 // characters that make links and images escaped, so it can't become a link or a picture.
                 'md' => fn ($text) => preg_replace('/([\\\\`\[\]!])/', '\\\\$1', trim(preg_replace('#\b(?:https?://|www\.)\S+#i', '', (string) $text))),
-                // JSON for <script> blocks: < > and & as \u escapes, so no value from outside (a name with
-                // "<!--" or "</script>") can end the block or change how the page parses.
                 // An equation, typeset (Formula).
                 'formula' => [fn ($text) => \AlbrightLabs\CanTheyMakeSnow\Classes\Formula::html((string) $text), 'options' => ['is_safe' => ['html']]],
+                // JSON for <script> blocks: < > and & as \u escapes, so no value from outside (a name with
+                // "<!--" or "</script>") can end the block or change how the page parses.
                 'jsonScript' => fn ($value) => json_encode($value, JSON_HEX_TAG | JSON_HEX_AMP),
             ],
         ];
