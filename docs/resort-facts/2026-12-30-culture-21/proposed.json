@@ -1,0 +1,100 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "crabbe-mountain",
+      "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": null, "page": null, "source": "https://www.crabbemountain.com/getting-here/", "where": "Getting here, line about the drive from Fredericton"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "During posted operating hours only", "detail": "Skins or splitboard on the marked routes only. Get an uphill or season pass and have a waiver on file first.", "status": null, "page": null, "source": "https://www.crabbemountain.com/uphill-policy/", "where": "Uphill Policy; Designated routes; Uphill Pass"}
+    },
+    {
+      "slug": "mccauley-mountain",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$10 a day", "costSeason": "2026-27", "when": null, "detail": "Climb by the marked route on Challenger and Upper God's Land. Outside operating hours there is no patrol.", "status": null, "page": null, "source": "https://mccauleyny.com/tickets.html", "where": "McCauley Mountain Uphill Traffic Policy; price on https://mccauleyny.com/rates.html under 2026-2027, Cross Country & Uphill"}
+    },
+    {
+      "slug": "mount-southington",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Skinning is not allowed.", "status": null, "page": null, "source": "https://mountsouthington.com/mountain-policies", "where": "Uphill Travel is Prohibited"},
+      "dogs": {"allowed": "no", "detail": "No pets anywhere on the property. Service animals are the exception.", "page": null, "source": "https://mountsouthington.com/mountain-policies", "where": "Pets are not allowed on Mount Southington property"}
+    },
+    {
+      "slug": "mt-lemmon-ski-valley",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No skinning on the front or back side of the ski area.", "status": null, "page": null, "source": "https://www.skithelemmon.com/new-page-3", "where": "FAQ, skinning answer"},
+      "dogs": {"allowed": "limited", "detail": "Friendly dogs on a leash are fine on the ski side. None on the chairlift, and only service animals in the restaurant.", "page": null, "source": "https://www.skithelemmon.com/new-page-3", "where": "FAQ, dogs answer"}
+    },
+    {
+      "slug": "ski-sundown",
+      "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "Attendants help park cars on busy weekends and holidays.", "page": null, "source": "https://skisundown.com/plan-your-trip/your-first-visit/", "where": "Parking section"},
+      "dogs": {"allowed": "no", "detail": "No dogs or pets anywhere on the property during the season.", "page": null, "source": "https://skisundown.com/base-facilities/", "where": "Note about dogs/pets on Base Facilities"}
+    },
+    {
+      "slug": "ski-wentworth",
+      "uphill": {"allowed": "yes", "pass": true, "cost": "C$25 a day", "costSeason": "2026-27", "when": null, "detail": "The skinning ticket is the same as the cross-country one. HST is added. Ask which way to go up.", "status": null, "page": "2026-27", "source": "https://skiwentworth.ca/faqs", "where": "Do you offer cross-country skiing?"},
+      "lunch": {"allowed": "yes", "detail": "Eat in the packed lunch area in the main lodge, or in the Snow Dome nearby.", "page": "2026-27", "source": "https://skiwentworth.ca/faqs", "where": "Can I bring my own lunch?"}
+    },
+    {
+      "slug": "thunder-ridge",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Uphill traffic is not allowed at any time.", "status": null, "page": null, "source": "https://thunderridgeski.com/the-mountain/mountain-safety/", "where": "Uphill traffic statement"},
+      "dogs": {"allowed": "no", "detail": "Only trained service animals. Emotional support animals are not allowed.", "page": null, "source": "https://thunderridgeski.com/news-info/faq/", "where": "FAQ, dogs answer"}
+    },
+    {
+      "slug": "willard-mountain",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Only outside operating hours, not in early season", "detail": "Season pass holders only. Check with Guest Services first. Closed trails and terrain parks are off limits.", "status": null, "page": null, "source": "https://www.willardmountain.com/compliance-and-policies", "where": "Uphill Skiing Policy"}
+    },
+    {
+      "slug": "appalachian-ski-mtn",
+      "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": true, "cost": "$30 a night", "costSeason": "2026-27", "nights": null, "toilets": null, "showers": null, "hookups": true, "detail": "Six motorhome spots with 30 amp power. No sewer dump. Book to be sure of a spot.", "page": "2026-27", "source": "https://appskimtn.com/rv-motorhome", "where": "RV & Motorhome Parking"},
+      "skim": {"name": "Meltdown Games pond skim", "date": null, "usual": "the season's last weekend", "detail": "Pond skim and costume contest in the Meltdown Games, listed for March 13 and 14. Needs a ski ticket.", "page": "2026-27", "source": "https://appskimtn.com/event/meltdown-games-6", "where": "Meltdown Games event description"}
+    },
+    {
+      "slug": "sky-tavern",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Uphill traffic is banned and can get you removed from the property.", "status": null, "page": null, "source": "https://www.skytavern.org/uphill-policy", "where": "Uphill Policy"}
+    },
+    {
+      "slug": "tahoe-donner",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Only with written permission from ski area management for specific events or access.", "status": null, "page": null, "source": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/safety/other-safety-information/", "where": "Uphill Skiing"},
+      "dogs": {"allowed": "no", "detail": "No pets at the downhill ski area.", "page": null, "source": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/safety/other-safety-information/", "where": "Pets"},
+      "skim": {"name": "Downhill Dummy Contest", "date": "2027-04-11", "usual": null, "detail": "Season send-off where costumed dummies go off a big jump after the lifts close. Free.", "page": "2026-27", "source": "https://www.tahoedonner.com/events/downhill-dummy-contest/", "where": "Event date and description"}
+    },
+    {
+      "slug": "mont-garceau",
+      "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "Overnight parking, RVs and camping need approval in advance.", "page": null, "source": "https://skigarceau.com/infos-pratiques/", "where": "Stationnement, and Nuitée, camping et véhicules récréatifs"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$20 a day", "costSeason": "2026-27", "when": "Operating hours only, last climb at 3 PM", "detail": "Go up only by the Piste des sommets behind the garages. The climbing route and Zone XP are not patrolled.", "status": null, "page": null, "source": "https://skigarceau.com/activite/randonnee-alpine-et-zone-xp/", "where": "Remontée à pied (Randonnée alpine et Zone XP)"},
+      "lunch": {"allowed": "yes", "detail": "You can bring a snack or a meal and eat it in the areas allowed for that.", "page": null, "source": "https://skigarceau.com/infos-pratiques/", "where": "Repas et boîte à lunch"}
+    },
+    {
+      "slug": "oak-mountain",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Not during daytime lift hours, 8:15 AM to 4:45 PM", "detail": "Stay on Nova. File a signed uphill form 24 hours before your first climb. Head down when patrol starts its morning check.", "status": null, "page": null, "source": "https://oakmountainski.com/things-to-do-1/uphill-policy", "where": "Uphill Policy"},
+      "dogs": {"allowed": "limited", "detail": "No pets inside buildings, leash them outside. The uphill rules allow no pets on climbs.", "page": null, "source": "https://oakmountainski.com/ski-safety-policies", "where": "Pets"}
+    },
+    {
+      "slug": "sommet-gabriel",
+      "dogs": {"allowed": "limited", "detail": "Leashed, at the base of the mountain only. Not inside or on the terrace at Tamarack.", "page": null, "source": "https://www.sommets.com/en/plan-your-visit/faq/", "where": "Winter, Can I bring my dog with me?"}
+    },
+    {
+      "slug": "sommet-morin-heights",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Operating hours only; leave by 4 PM or an hour before lifts close", "detail": "A lift ticket doesn't cover it. Climb the marked Hurtubise trail, ski down marked runs. Season pass holders sign a form.", "status": null, "page": null, "source": "https://www.sommets.com/en/what-to-do/ski-touring/", "where": "Ski touring rules, Morin Heights"},
+      "dogs": {"allowed": "limited", "detail": "Leashed, at the base of the mountain only. Not inside or on the terrace at Kicking Horse, and not on touring trails.", "page": null, "source": "https://www.sommets.com/en/plan-your-visit/faq/", "where": "Winter, Can I bring my dog with me?"}
+    }
+  ],
+  "unknown": [
+    {"slug": "campgaw-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on the resort's pages; county campground runs April to November; county rules PDF could not be read"},
+    {"slug": "crabbe-mountain", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its uphill, facilities, accommodations, getting here or events pages"},
+    {"slug": "mccauley-mountain", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its pages; the only pet line is inside the uphill rules; no hostel found"},
+    {"slug": "mount-southington", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, policies, dining or getting here pages; parking price not stated"},
+    {"slug": "mt-lemmon-ski-valley", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or policies; Forest Service site refused the robots.txt check, so it was not read"},
+    {"slug": "ski-sundown", "facts": ["overnight", "camp", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its first visit, base facilities, food or events pages"},
+    {"slug": "ski-wentworth", "facts": ["overnight", "camp", "parking", "dogs", "grills", "skim", "stays"], "reason": "not on its FAQ or visit pages; HI Wentworth hostel pages could not be read and a search result says it is closed"},
+    {"slug": "thunder-ridge", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, directions or dining pages"},
+    {"slug": "willard-mountain", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "dog and camping lines sit only in the uphill rules; the only pond skim listed is March 2026 and not stated as yearly"},
+    {"slug": "appalachian-ski-mtn", "facts": ["camp", "parking", "uphill", "dogs", "lunch", "grills", "stays"], "reason": "not on its policies or lodge pages; animal rule is in the service animal section and covers terrain and lifts only"},
+    {"slug": "sky-tavern", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its winter program pages; parking price not stated"},
+    {"slug": "tahoe-donner", "facts": ["overnight", "camp", "parking", "lunch", "grills", "stays"], "reason": "not on its parking, safety or contact pages; hostel nearby had no readable winter information"},
+    {"slug": "cape-smokey", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "mont-garceau", "facts": ["overnight", "camp", "dogs", "grills", "skim", "stays"], "reason": "overnight needs prior approval, so neither yes nor no; dog rules vary by site and trail; rest not stated"},
+    {"slug": "oak-mountain", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its policies, dining or events pages; only a cooler ban on decks and in buildings"},
+    {"slug": "plattekill-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "ski-la-reserve", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "sommet-gabriel", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its page or the FAQ for winter; ski touring page does not mention Gabriel"},
+    {"slug": "sommet-morin-heights", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not stated for winter; campground closes in early October; cabins are rentals"},
+    {"slug": "anthony-lakes", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "barred in the worklist, not read"}
+  ]
+}

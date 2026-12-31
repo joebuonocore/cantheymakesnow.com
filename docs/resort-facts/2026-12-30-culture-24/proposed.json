@@ -1,0 +1,62 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "mont-belu",
+      "uphill": {"allowed": "limited", "pass": null, "cost": "C$10.50 plus taxes a visit", "costSeason": "2026-27", "when": null, "detail": "Marked climbing trail, for going up only. Access hours are posted at the trail entrance, where you pay by scanning a code.", "status": null, "page": null, "source": "https://www.montbelu.com/piste-ascension", "where": "Règles d'accès et sécurité; Comment contribuer"}
+    },
+    {
+      "slug": "white-hills",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No hiking or ski touring inside the ski area during the season, at any hour, including to reach terrain beyond it.", "status": null, "page": null, "source": "https://www.whitehillsresort.com/risk-and-safety", "where": "Uphill and ski touring rules"},
+      "lunch": {"allowed": "yes", "detail": "Your own food is welcome in the Day Lodge Cafe, which has microwaves. Your own alcohol is not allowed.", "page": null, "source": "https://www.whitehillsresort.com/dining", "where": "The Day Lodge Café"}
+    },
+    {
+      "slug": "hogadon-basin",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Outside normal operating hours", "detail": "During operating hours only for scheduled uphill events. Armbands are recommended and some routes may close.", "status": null, "page": null, "source": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/faqs.php", "where": "Up Hill Access"}
+    },
+    {
+      "slug": "lyndon-outing-club",
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Outside operating hours, or during them with a lift ticket", "detail": "No ski patrol or staff outside operating hours. Stay clear of where the groomer is working.", "status": null, "page": null, "source": "https://www.skilyndon.com/uphill-policy/", "where": "Uphill Policy"}
+    },
+    {
+      "slug": "ski-cloudcroft",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill traffic of any kind.", "status": null, "page": null, "source": "https://skicloudcroft.net/faqs/", "where": "Do you allow uphill travel?"},
+      "dogs": {"allowed": "limited", "detail": "Pets are discouraged. Any you bring must stay leashed in the parking lot and are never allowed on the slopes.", "page": null, "source": "https://skicloudcroft.net/faqs/", "where": "Am I allowed to bring my dog with me?"}
+    },
+    {
+      "slug": "sunridge-ski-area",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Parking can be limited on holidays and race weekends.", "page": null, "source": "https://www.skisunridge.com/FAQs/winter", "where": "Is parking available?"},
+      "dogs": {"allowed": "limited", "detail": "Leashed pets only in the lot and spectator areas, with a free spectator ticket. Not in the chalet.", "page": null, "source": "https://www.skisunridge.com/FAQs/winter", "where": "Are pets allows at the hill?"}
+    },
+    {
+      "slug": "victor-constant-ski-area",
+      "lunch": {"allowed": "no", "detail": "Food you bring can't be eaten inside the lodge, only on its outside deck.", "page": "2026-27", "source": "https://westpoint.armymwr.com/programs/victor-constant-ski-area", "where": "Victor Constant Ski Area - General Area Terms and Conditions, item 7"}
+    }
+  ],
+  "unknown": [
+    {"slug": "badger-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its site could not be read (certificate error)"},
+    {"slug": "thunderhill", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, events or visit pages"},
+    {"slug": "mont-belu", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home or uphill page; no hostel with its own page found"},
+    {"slug": "mount-dufour", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its pages; the canteen page only encourages buying there"},
+    {"slug": "mount-jamieson", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home or policies page"},
+    {"slug": "northeast-slopes", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, visit or events pages"},
+    {"slug": "ski-ben-eoin", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its safety, stay or membership pages; no hostel nearby found"},
+    {"slug": "whispering-pines", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, facilities, stay or safety pages"},
+    {"slug": "white-hills", "facts": ["overnight", "camp", "parking", "dogs", "grills", "skim", "stays"], "reason": "not on its stay, safety or dining pages"},
+    {"slug": "alta-sierra", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "barred in the worklist, not read"},
+    {"slug": "hogadon-basin", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its page or FAQ; no hostel found"},
+    {"slug": "rotarun", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its pages came back with only a title, so nothing could be read"},
+    {"slug": "snowhaven", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its tickets, about or contact pages"},
+    {"slug": "lonesome-pine-trails", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, rentals or events pages"},
+    {"slug": "lyndon-outing-club", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, skiing or uphill pages; no hostel nearby found"},
+    {"slug": "mission-ridge-winter-park", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "mont-biencourt", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its mountain or chalets pages"},
+    {"slug": "petit-chamonix", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "sapphire-valley", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "ski-cloudcroft", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or rates page; the local hostel has no official site found"},
+    {"slug": "summit-lake", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "sunridge-ski-area", "facts": ["overnight", "camp", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its home, FAQ or concession pages"},
+    {"slug": "victor-constant-ski-area", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "grills", "skim", "stays"], "reason": "not on its program page"},
+    {"slug": "the-homestead", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"}
+  ]
+}

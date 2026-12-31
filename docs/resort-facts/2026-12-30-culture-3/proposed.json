@@ -1,0 +1,173 @@
+{
+ "made": "2026-12-30",
+ "resorts": [
+  {
+   "slug": "big-sky-resort",
+   "overnight": {"lot": "no", "detail": "No camping or sleeping in campers in resort lots. Only lodging guests with a parking tag may leave a camper overnight.", "page": null, "source": "https://bigskyresort.com/policies/camping", "where": "Camping & Overnight Parking Policy"},
+   "parking": {"cost": "free", "reserve": "none", "detail": "Most parking is free. The Exchange lot charges by the hour, first come, first served.", "page": null, "source": "https://bigskyresort.com/parking", "where": "Parking cost and reservations"},
+   "uphill": {"allowed": "limited", "pass": true, "when": "5:30 to 8 AM, when conditions permit", "detail": "Only on Hangman's on Andesite, up and down. Needs a resort pass or ticket, or an uphill pass. No dogs.", "status": null, "page": null, "source": "https://bigskyresort.com/policies/alpine-touring", "where": "Alpine Touring, Uphill Ski Travel & Skinning Policy"}
+  },
+  {
+   "slug": "panorama-mountain-resort",
+   "uphill": {"allowed": "limited", "when": "During chairlift hours", "detail": "Closed in the early snowmaking season. Then one marked route to Founder's Ridge, and you must ski or ride down.", "status": "https://www.panoramaresort.com/panorama-today/daily-snow-report", "page": null, "source": "https://www.panoramaresort.com/while-you-are-here/mountain-safety", "where": "Uphill Travel"}
+  },
+  {
+   "slug": "park-city-mountain",
+   "overnight": {"lot": "no", "detail": "Surface lots are not available for overnight parking, and Mountain Village lots must be emptied overnight.", "page": null, "source": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Overnight parking"},
+   "parking": {"cost": "$29 to $50 a day in paid lots and garages", "costSeason": "2026-27", "reserve": "some", "detail": "Mountain Village needs a reservation before noon, with fines without one. The Canyons Village garage is free after noon.", "page": "2026-27", "source": "https://www.parkcitymountain.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Parking rates and reservations"},
+   "uphill": {"allowed": "limited", "cost": "free", "when": "6 PM to 8 AM", "detail": "Homerun only, up to Angle Station. Text 'uphill' first. Morning parking faces Lowell Ave; leave by 8:20. No pets.", "status": "435-244-7169", "page": "2026-27", "source": "https://www.parkcitymountain.com/the-mountain/about-the-mountain/safety/our-multi-use-mountain/uphill-access-policy.aspx", "where": "Uphill Access Policy"},
+   "stays": [
+    {"name": "Park City Hostel", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Dorm beds and private rooms, with free buses to the ski areas.", "page": null, "source": "https://parkcityhostel.com/", "where": "Home page, dorms and getting to the resorts"}
+   ]
+  },
+  {
+   "slug": "snowmass",
+   "overnight": {"lot": "no", "detail": "Town rule: no camping in village parking lots. The Base Village garage has no overnight public parking.", "page": null, "source": "https://www.villageshuttle.com/130/Parking", "where": "Town of Snowmass Village parking page"},
+   "parking": {"cost": "Free at Town Park Station; $28 to $40 a day at Two Creeks", "costSeason": "2026-27", "detail": "Town Park Station has a free shuttle. The Base Village garage charges by the hour until 4 PM.", "page": "2026-27", "source": "https://www.aspensnowmass.com/visit/parking-and-getting-around", "where": "Snowmass parking, winter rates"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": "$74 a season", "costSeason": "2026-27", "when": "6 AM to 10 PM", "detail": "Uphill pass required. Stick to the five marked routes.", "status": "https://www.aspensnowmass.com/four-mountains/uphill-status", "page": "2026-27", "source": "https://www.aspensnowmass.com/our-mountains/snowmass/uphill-policy", "where": "Snowmass uphill policy; the price is on the Uphill Pass page it links to"},
+   "dogs": {"allowed": "limited", "detail": "No dogs on the mountain from 8 AM to 5 PM. Keep them leashed at other times.", "page": "2026-27", "source": "https://www.aspensnowmass.com/our-mountains/snowmass/uphill-policy", "where": "Dogs"}
+  },
+  {
+   "slug": "telluride",
+   "overnight": {"lot": "no", "detail": "Sleeping in a vehicle overnight is not allowed. Some garages sell overnight parking, but not for camping.", "page": "2026-27", "source": "https://tellurideskiresort.com/travel/", "where": "Parking: overnight parking and camping"},
+   "parking": {"cost": "$15 to $25 a day at the Gondola Garage; Carhenge lot free", "costSeason": "2026-27", "detail": "Carhenge is free but bans parking from 2 to 7 AM.", "page": "2026-27", "source": "https://tellurideskiresort.com/travel/", "where": "Winter parking rates"},
+   "uphill": {"allowed": "limited", "when": "8 AM to 10 PM, once Lift 10 has opened", "detail": "Only trails in the Lift 10 (Sunshine) pod, not Sundance, and no higher than the top of the lift.", "page": "2026-27", "source": "https://tellurideskiresort.com/safety/", "where": "Uphill access"},
+   "dogs": {"allowed": "limited", "detail": "Not on trails or lifts during operating hours. After hours, leashed or tethered, under the uphill rules.", "page": "2026-27", "source": "https://tellurideskiresort.com/safety/", "where": "Dogs"}
+  },
+  {
+   "slug": "mt-bachelor",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": false, "booking": true, "cost": "$49 to $99 a night", "costSeason": "2026-27", "nights": 7, "toilets": true, "showers": true, "hookups": true, "detail": "RVs, vans and pickups; no ground tents. Stay in it overnight. Two nights minimum on weekends. Powered sites cost more.", "page": "2026-27", "source": "https://www.mtbachelor.com/amenities-groups/overnight-rv-camping/", "where": "Overnight RV Camping"},
+   "parking": {"cost": "free", "reserve": "some", "detail": "General lots are free, first come, first served. A few premium spaces are paid and reserved online.", "page": null, "source": "https://www.mtbachelor.com/plan-your-trip/getting-here/parking", "where": "Parking"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": "free", "detail": "Pass needed. Cinder Cone is open 24 hours; Pine Marten and Summit routes only when their lifts run. No pets.", "status": "https://www.mtbachelor.com/the-mountain/lift-trail-report/", "page": null, "source": "https://www.mtbachelor.com/the-mountain/resort-policies-safety/uphill-travel/", "where": "Uphill Travel"},
+   "dogs": {"allowed": "limited", "detail": "Not on the slopes in winter. Leashed in the RV lot, with an off-leash dog park in the West Village lot.", "page": "2026-27", "source": "https://www.mtbachelor.com/amenities-groups/overnight-rv-camping/", "where": "Dogs"},
+   "stays": [
+    {"name": "Bunk+Brew Hostel, Bend", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Shared bunks are winter only and listed as long-term stays by the month. Ask before counting on a single night.", "page": null, "source": "https://www.bunkandbrew.com/", "where": "Dorms"}
+   ]
+  },
+  {
+   "slug": "banff-sunshine-village",
+   "overnight": {"lot": "no", "detail": "Camping is banned in all parking lots. Backcountry users leaving a car overnight use the rear lot.", "page": null, "source": "https://www.skibanff.com/plan/first-time-visitors/faqs", "where": "Overnight parking"},
+   "parking": {"cost": "free", "detail": "Day parking is free, but you need a Parks Canada park pass to visit.", "page": null, "source": "https://www.skibanff.com/plan/first-time-visitors/faqs", "where": "Parking"},
+   "uphill": {"allowed": "limited", "detail": "Marked routes only (Ski Out, Meadow Park, Rock Isle), for travel to the backcountry. Riding any lift needs a ticket.", "page": null, "source": "https://www.skibanff.com/resort-policy-uphill-travel/", "where": "Uphill Travel"},
+   "dogs": {"allowed": "no", "detail": "Pets are not allowed anywhere at the resort or in Sunshine Meadows.", "page": null, "source": "https://www.skibanff.com/resort-policy-service-dogs-pets/", "where": "Service Dogs & Pets"},
+   "skim": {"name": "Slush Cup", "date": "2027-05-24", "usual": null, "detail": "Pond skimming on the May long weekend, with costumes encouraged.", "page": "2026-27", "source": "https://www.skibanff.com/events/events/events-calendar/slush-cup", "where": "Slush Cup"},
+   "stays": [
+    {"name": "HI Banff Alpine Centre", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Shared rooms of four to six beds, in the town of Banff.", "page": null, "source": "https://hihostels.ca/en/destinations/hi-banff", "where": "Open: Year-round; shared rooms"}
+   ]
+  },
+  {
+   "slug": "beaver-creek",
+   "overnight": {"lot": "no", "detail": "No overnight parking in any garage, or in the Elk and Bear lots.", "page": null, "source": "https://www.beavercreek.com/explore-the-resort/planning-your-stay/getting-here.aspx", "where": "Overnight parking"},
+   "uphill": {"allowed": "limited", "detail": "Designated routes only. Main Mountain was listed as closed, with Bachelor Gulch and Arrowhead open. Call first. No dogs.", "status": "(970) 754-5907", "page": null, "source": "https://www.beavercreek.com/the-mountain/about-the-mountain/safety/our-multi-use-mountain/uphill-access-policy.aspx", "where": "Uphill Access Policy"},
+   "stays": [
+    {"name": "The Bunkhouse, Minturn", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Bunk room hostel in Minturn, near both Vail and Beaver Creek.", "page": null, "source": "https://vailbunkhouse.com/", "where": "Main Bunk Room and amenities list"}
+   ]
+  },
+  {
+   "slug": "breckenridge",
+   "overnight": {"lot": "no", "detail": "No overnight or oversized parking in resort lots. Overnight permits come from the Town of Breckenridge.", "page": null, "source": "https://www.breckenridge.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Oversized vehicle and overnight parking"},
+   "parking": {"reserve": "some", "detail": "Some base lots can be reserved for a fee. The Ice Rink lot is free and has a bus to the gondola.", "page": null, "source": "https://www.breckenridge.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Parking and free lots"},
+   "uphill": {"allowed": "limited", "detail": "Designated trails only, and closed during mountain preparation. Call the hotline first. No pets.", "status": "(970) 547-5627", "page": null, "source": "https://www.breckenridge.com/the-mountain/about-the-mountain/safety/our-multi-use-mountain/uphill-access-policy.aspx", "where": "Uphill Access Policy"},
+   "stays": [
+    {"name": "Fireside Inn", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "A bed and breakfast with hostel dorm beds in Breckenridge.", "page": null, "source": "https://www.firesideinn.com/aboutus", "where": "About Us"}
+   ]
+  },
+  {
+   "slug": "deer-valley",
+   "overnight": {"lot": "no", "detail": "No overnight parking anywhere at Deer Valley.", "page": null, "source": "https://www.deervalley.com/explore-the-mountain/guest-services", "where": "Parking questions, overnight parking"},
+   "parking": {"cost": "free", "detail": "Snow Park and East Village parking is free. Some other and premium lots are paid.", "page": null, "source": "https://www.deervalley.com/explore-the-mountain/guest-services", "where": "Parking questions"},
+   "uphill": {"allowed": "no", "detail": "No uphill travel of any kind inside the resort boundary.", "page": null, "source": "https://www.deervalley.com/explore-the-mountain/safety-and-conduct", "where": "Uphill travel"},
+   "dogs": {"allowed": "no", "detail": "Leave pets and comfort animals at home. Leashed dogs are allowed only on summer hiking trails.", "page": null, "source": "https://www.deervalley.com/about-us/faqs", "where": "Pets question"}
+  },
+  {
+   "slug": "heavenly",
+   "parking": {"cost": "$20 at California Base on peak days, free for 4 or more", "costSeason": "2026-27", "reserve": "some", "detail": "California Base needs reservations on weekends and peak days until late morning. Boulder and Stagecoach stay free.", "page": "2026-27", "source": "https://www.skiheavenly.com/explore-the-resort/about-the-resort/getting-here-and-parking.aspx", "where": "Parking reservations for 2026/2027"},
+   "uphill": {"allowed": "limited", "when": "6 PM to 8 AM", "detail": "Call the hotline for approved routes first. Start down 15 minutes before first chair. No dogs.", "status": "(530) 542-6922", "page": null, "source": "https://www.skiheavenly.com/the-mountain/more-options/mountain-safety.aspx", "where": "Uphill access"},
+   "stays": [
+    {"name": "Mellow Mountain Hostel", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Four and eight bed dorms, a short walk from the Heavenly Gondola.", "page": null, "source": "https://mellowmountainhostel.com/", "where": "Home page; it mentions easy access to ski resorts"}
+   ]
+  },
+  {
+   "slug": "jackson-hole",
+   "overnight": {"lot": "no", "detail": "Village lots allow overnight parking for hotel guests only, and the Stilson lot allows none.", "page": null, "source": "https://www.jacksonhole.com/by-car", "where": "Overnight parking"},
+   "parking": {"cost": "$18 to $45 a day; Stilson lot free", "costSeason": "2026-27", "detail": "Stilson has free shuttles. The Ranch lot is free with four or more in the car. Peak days cost more.", "page": "2026-27", "source": "https://www.jacksonhole.com/by-car", "where": "Parking rates and peak dates"},
+   "uphill": {"allowed": "no", "detail": "Uphill travel is not permitted under the resort's Forest Service permit.", "page": null, "source": "https://www.jacksonhole.com/safety", "where": "Uphill travel"}
+  },
+  {
+   "slug": "palisades-tahoe",
+   "overnight": {"lot": "no", "detail": "No overnight parking in the outside lots.", "page": null, "source": "https://www.palisadestahoe.com/plan-your-visit/lodging", "where": "FAQ on overnight parking"},
+   "parking": {"cost": "$30 a car on weekends and holidays", "costSeason": "2026-27", "reserve": "some", "detail": "Weekends and holidays need a reservation for every lot, and most are free. No trailers or campers.", "page": "2026-27", "source": "https://www.palisadestahoe.com/mountain-information/parking-and-road-conditions/parking-program", "where": "Our Parking Program"},
+   "uphill": {"allowed": "no", "detail": "The resort's safety policy is headed No Uphill Traffic Allowed.", "page": null, "source": "https://www.palisadestahoe.com/footer/safety/year-round-policies", "where": "No Uphill Traffic Allowed"},
+   "skim": {"name": "Cushing Crossing", "date": "2027-05-02", "usual": null, "detail": "The 35th annual pond skim on Cushing Pond.", "page": null, "source": "https://www.palisadestahoe.com/events-and-activities/events-calendar/cushing-crossing", "where": "The Cushing Crossing; date shows as Sunday, May 2"}
+  },
+  {
+   "slug": "revelstoke-mountain-resort",
+   "overnight": {"lot": "no", "detail": "No overnight parking or camping at the resort, to allow for snow removal.", "page": null, "source": "https://www.revelstokemountainresort.com/discover/lodging/rv-parks-camping/", "where": "RV Parks & Camping"},
+   "camp": [
+    {"name": "The Reverie Campground", "by": "near", "miles": null, "winter": true, "rv": true, "car": null, "tent": null, "booking": true, "cost": null, "costSeason": null, "toilets": null, "showers": true, "hookups": true, "detail": "Open all winter in Revelstoke. Reserve by email, text or phone.", "page": null, "source": "https://reveriecampground.ca/home-2/", "where": "Home page"},
+    {"name": "Boulder Mountain Resort", "by": "near", "miles": null, "winter": true, "rv": true, "car": null, "tent": null, "booking": true, "cost": null, "costSeason": null, "toilets": true, "showers": true, "hookups": true, "detail": "From November to April, book by phone or email. Full-service sites are offered at monthly rates.", "page": null, "source": "https://bouldermountainresort.ca/rv-sites/", "where": "RV Sites"}
+   ],
+   "parking": {"cost": "free", "page": null, "source": "https://www.revelstokemountainresort.com/discover/getting-here/resort-parking/", "where": "Resort Parking"},
+   "uphill": {"allowed": "no", "detail": "No uphill travel, touring or snowshoeing anywhere inside the ski area boundary, at any time.", "page": null, "source": "https://www.revelstokemountainresort.com/safety-risk-awareness/winter/resort-policies/", "where": "Uphill travel"}
+  },
+  {
+   "slug": "snowbird",
+   "overnight": {"lot": "no", "detail": "No overnight parking in Little Cottonwood Canyon, apart from spots reserved for Snowbird lodging guests.", "page": null, "source": "https://www.snowbird.com/the-mountain/visitors-guide/getting-here/canyon-driving-laws/", "where": "Overnight parking"},
+   "parking": {"cost": "Free lots; paid reservations from $30", "costSeason": "2026-27", "reserve": "some", "detail": "Most parking is free. Reserved spaces are bought online in advance, and missed ones are not refunded.", "page": "2026-27", "source": "https://www.snowbird.com/the-mountain/parking/parking-overview/", "where": "Parking"},
+   "uphill": {"allowed": "no", "detail": "No uphill hiking or skiing on the mountain during the winter operating season.", "page": "2026-27", "source": "https://www.snowbird.com/the-mountain/visitors-guide/safety/", "where": "Uphill Travel Policy"},
+   "dogs": {"allowed": "no", "detail": "Pets are not allowed anywhere in Little Cottonwood Canyon, which is a protected watershed.", "page": null, "source": "https://www.snowbird.com/faq/", "where": "Dogs and pets question"}
+  },
+  {
+   "slug": "sun-valley",
+   "parking": {"cost": "free", "detail": "Free at all the mountain bases and Sun Valley Village.", "page": null, "source": "https://www.sunvalley.com/about/getting-here", "where": "Parking"},
+   "uphill": {"allowed": "limited", "when": "Baldy 5 to 8 AM and 5 to 8 PM; Dollar 4:30 PM to 8:30 AM", "detail": "Marked routes only: three on Bald Mountain and one on Dollar. Check the Mountain Report first.", "page": null, "source": "https://www.sunvalley.com/the-mountain/uphill-access", "where": "Uphill Access"},
+   "dogs": {"allowed": "limited", "detail": "No dogs on Bald Mountain from November 1 to April 30. Allowed on Dollar during uphill hours.", "page": null, "source": "https://www.sunvalley.com/the-mountain/uphill-access", "where": "Dogs"}
+  },
+  {
+   "slug": "sunday-river",
+   "overnight": {"lot": "yes", "rv": true, "car": false, "tent": null, "detail": "Self-contained campers only, in the back row of Parking Lot 5. No open fires.", "page": null, "source": "https://www.sundayriver.com/policies-and-safety/resort-policies", "where": "Camper parking"},
+   "uphill": {"allowed": "limited", "pass": true, "detail": "Approved routes only, with a season pass, lift ticket or uphill day pass.", "page": null, "source": "https://www.sundayriver.com/policies-and-safety/resort-policies", "where": "Uphill travel"},
+   "dogs": {"allowed": "limited", "detail": "No dogs on the mountain above the base areas. Keep them leashed in the base areas.", "page": null, "source": "https://www.sundayriver.com/policies-and-safety/resort-policies", "where": "Dogs"},
+   "skim": {"name": "Pond-A-Palooza", "date": "2027-04-10", "usual": null, "detail": "Spring pond skimming.", "page": "2026-27", "source": "https://www.sundayriver.com/events/pond-a-palooza", "where": "Pond-A-Palooza event page"}
+  },
+  {
+   "slug": "vail",
+   "parking": {"cost": "$10 an hour, up to $30 a day or $50 on peak days", "costSeason": "2026-27", "detail": "Garage entry after 3 PM is free if you leave before 4 AM. Staying later costs extra.", "page": "2026-27", "source": "https://www.vail.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Winter parking rates, starting Nov. 20"},
+   "uphill": {"allowed": "limited", "when": "4 to 8:30 AM weekdays, 4 to 7:30 AM weekends", "detail": "Designated routes only, and come down the way you went up. No dogs.", "status": "(970) 754-1023", "page": null, "source": "https://www.vail.com/the-mountain/about-the-mountain/safety/our-multi-use-mountain/uphill-access-policy.aspx", "where": "Uphill Access Policy"},
+   "stays": [
+    {"name": "The Bunkhouse, Minturn", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Bunk room hostel in Minturn, near both Vail and Beaver Creek.", "page": null, "source": "https://vailbunkhouse.com/", "where": "Main Bunk Room and amenities list"}
+   ]
+  },
+  {
+   "slug": "whistler-blackcomb",
+   "overnight": {"lot": "no", "detail": "Town rule: no sleeping in vehicles on Whistler roads, town lots or private land. Day lots are closed 3 to 6 AM in winter.", "page": null, "source": "https://www.whistler.ca/transportation/parking/where-to-park-in-whistler/", "where": "Day lots, and sleeping in vehicles"},
+   "parking": {"cost": "C$11 to C$19.50 a day in Day Lots; Blackcomb Lots 6 to 8 free", "costSeason": "2026-27", "reserve": "some", "detail": "Lots 6, 7 and Creekside need a reservation on weekend and holiday mornings.", "page": "2026-27", "source": "https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Winter parking rates and reservations"},
+   "uphill": {"allowed": "limited", "detail": "Only on signed, designated routes inside the ski area. Some routes have their own hours.", "page": "2026-27", "source": "https://www.whistlerblackcomb.com/the-mountain/about-the-mountain/backcountry.aspx", "where": "Uphill Travel"},
+   "stays": [
+    {"name": "HI Whistler", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Four-bed dorms, a short drive from the lifts. Free parking.", "page": null, "source": "https://hihostels.ca/en/destinations/hi-whistler", "where": "Open: Year-round; dorm wording is on the Groups at HI Whistler page"}
+   ]
+  }
+ ],
+ "unknown": [
+  {"slug": "big-sky-resort", "facts": ["camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "dogs only mentioned in the uphill rules; no official dorm or winter campground found; no lunch or grill rule or 2027 pond skim date"},
+  {"slug": "panorama-mountain-resort", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "no current winter overnight or general parking rule found; Invermere Hostel could not be read (expired certificate)"},
+  {"slug": "park-city-mountain", "facts": ["camp", "dogs", "lunch", "grills", "skim"], "reason": "no resort dog, lunch or grill rule or 2027 pond skim date found"},
+  {"slug": "snowmass", "facts": ["camp", "lunch", "grills", "skim", "stays"], "reason": "no official dorm confirmed; no lunch or grill rule or pond skim date found"},
+  {"slug": "telluride", "facts": ["camp", "lunch", "grills", "skim", "stays"], "reason": "no lunch or grill rule or pond skim found; The Bivvi page did not show it takes winter guests"},
+  {"slug": "mt-bachelor", "facts": ["lunch", "grills", "skim"], "reason": "no lunch or grill rule or pond skim date found"},
+  {"slug": "banff-sunshine-village", "facts": ["camp", "lunch", "grills"], "reason": "no lunch or grill rule found"},
+  {"slug": "beaver-creek", "facts": ["camp", "parking", "dogs", "lunch", "grills", "skim"], "reason": "dogs only mentioned in the uphill rules; parking price has no season; no lunch, grill or skim answer found"},
+  {"slug": "breckenridge", "facts": ["camp", "dogs", "lunch", "grills", "skim"], "reason": "dogs only mentioned in the uphill rules; no lunch or grill rule or 2027 skim date found"},
+  {"slug": "deer-valley", "facts": ["camp", "lunch", "grills", "skim", "stays"], "reason": "no official dorm, lunch or grill rule or skim date found"},
+  {"slug": "heavenly", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim"], "reason": "parking and safety pages say nothing about overnight stays; dogs only mentioned in the uphill rules; no lunch, grill or skim answer"},
+  {"slug": "jackson-hole", "facts": ["camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "no dog, lunch or grill rule or skim date found; The Hostel says rooms are private"},
+  {"slug": "palisades-tahoe", "facts": ["camp", "dogs", "lunch", "grills", "stays"], "reason": "no dog, lunch or grill rule found; no dorm confirmed"},
+  {"slug": "revelstoke-mountain-resort", "facts": ["dogs", "lunch", "grills", "skim", "stays"], "reason": "no pet, lunch or grill rule or skim found; the independent hostel's site could not be read"},
+  {"slug": "snowbird", "facts": ["camp", "lunch", "grills", "skim", "stays"], "reason": "no lunch or grill rule, pond skim or dorm found"},
+  {"slug": "steamboat", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "uphill, parking and getting here pages came back empty and could not be read; no dorm found"},
+  {"slug": "sun-valley", "facts": ["overnight", "camp", "lunch", "grills", "skim", "stays"], "reason": "no overnight, lunch or grill rule, 2027 skim date or confirmed dorm found"},
+  {"slug": "sunday-river", "facts": ["camp", "parking", "lunch", "grills", "stays"], "reason": "parking help article could not be read (certificate error); no lunch or grill rule or open-to-all dorm found"},
+  {"slug": "vail", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim"], "reason": "no rule on sleeping in vehicles found; Town of Vail site refused reading (403); dogs only in uphill rules"},
+  {"slug": "whistler-blackcomb", "facts": ["camp", "dogs", "lunch", "grills", "skim"], "reason": "no dog, lunch or grill rule or 2027 pond skim date found"}
+ ]
+}

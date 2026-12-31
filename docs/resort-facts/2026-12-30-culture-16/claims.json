@@ -1,0 +1,596 @@
+[
+ {
+  "id": "cazenovia-ski-club/overnight/1",
+  "slug": "cazenovia-ski-club",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "The club bars any use of its property outside posted operating hours.",
+   "page": null,
+   "source": "https://skicaz.com/hours-and-location/",
+   "where": "Weekend Operating Hours, the note on use outside posted hours"
+  }
+ },
+ {
+  "id": "cazenovia-ski-club/lunch/1",
+  "slug": "cazenovia-ski-club",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "No food service or drinking water on site, so bring both. Most members bring food for the day.",
+   "page": null,
+   "source": "https://skicaz.com/social-events/",
+   "where": "Text on food and water"
+  }
+ },
+ {
+  "id": "cazenovia-ski-club/grills/1",
+  "slug": "cazenovia-ski-club",
+  "fact": "grills",
+  "says": {
+   "allowed": "yes",
+   "detail": "The club has a community grill you can use.",
+   "page": null,
+   "source": "https://skicaz.com/social-events/",
+   "where": "Text on the community grill"
+  }
+ },
+ {
+  "id": "maple-ski-ridge/uphill/1",
+  "slug": "maple-ski-ridge",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "Nordic Nights only, on certain evenings with the lifts off",
+   "detail": "No uphill travel during regular hours. Check the calendar for Nordic Night dates.",
+   "status": null,
+   "page": null,
+   "source": "https://www.mapleskiridge.com/faq-s",
+   "where": "Winter FAQ: Can I skin up or alpine tour at Maple? and What are Nordic Nights?"
+  }
+ },
+ {
+  "id": "maple-ski-ridge/dogs/1",
+  "slug": "maple-ski-ridge",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Leave pets at home. Service dogs are welcome.",
+   "page": null,
+   "source": "https://www.mapleskiridge.com/faq-s",
+   "where": "Winter FAQ: Can I bring my dog?"
+  }
+ },
+ {
+  "id": "maple-ski-ridge/lunch/1",
+  "slug": "maple-ski-ridge",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": null,
+   "page": null,
+   "source": "https://www.mapleskiridge.com/faq-s",
+   "where": "Winter FAQ: Can I bring food into the lodge?"
+  }
+ },
+ {
+  "id": "mountain-creek/parking/1",
+  "slug": "mountain-creek",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": "some",
+   "detail": "The general lot is free. Premium lots cost $20 or $50 a day and are bought online.",
+   "page": null,
+   "source": "https://mountaincreek.com/skiing-riding/tickets-passes/day-tickets/",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "mountain-creek/uphill/1",
+  "slug": "mountain-creek",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Sunrise to 9 AM weekdays, sunrise to 8 AM weekends",
+   "detail": "Season passholders only, on Vernon Peak by the set route. The policy page posts suspensions, so check it first.",
+   "status": "https://mountaincreek.com/uphill-policy/",
+   "page": "2026-27",
+   "source": "https://mountaincreek.com/uphill-policy/",
+   "where": "Uphill policy, hours and routes (page carried a notice dated December 28, 2026)"
+  }
+ },
+ {
+  "id": "big-moose-mountain/uphill/1",
+  "slug": "big-moose-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "yes",
+   "pass": true,
+   "cost": "$10 a day",
+   "costSeason": "2026-27",
+   "when": null,
+   "detail": "An uphill pass is sold by the day or season. Ask which routes and hours apply this winter.",
+   "status": null,
+   "page": null,
+   "source": "https://skibigmoose.com/ticket-and-pricing",
+   "where": "Uphill Day Pass and Uphill Season Pass"
+  }
+ },
+ {
+  "id": "diamond-peak/overnight/1",
+  "slug": "diamond-peak",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": false,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "No overnight parking in any resort lot, and no RV parking.",
+   "page": "2026-27",
+   "source": "https://www.diamondpeak.com/visit/getting-here-parking/",
+   "where": "Overnight parking and RV parking"
+  }
+ },
+ {
+  "id": "diamond-peak/parking/1",
+  "slug": "diamond-peak",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Paid slope-side spots are $30 weekends and $40 holidays. A reserved spot is held only until noon.",
+   "page": "2026-27",
+   "source": "https://www.diamondpeak.com/visit/getting-here-parking/",
+   "where": "Parking and preferred parking reservations"
+  }
+ },
+ {
+  "id": "diamond-peak/uphill/1",
+  "slug": "diamond-peak",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$50 a season",
+   "costSeason": "2026-27",
+   "when": "5:30 to 9 AM and 4:30 to 7 PM",
+   "detail": "Also needs a season or IVGID Picture Pass ($25 fee with both). No dogs. No morning uphill after 2 inches of new snow.",
+   "status": "https://www.diamondpeak.com/the-mountain/uphilling/",
+   "page": "2026-27",
+   "source": "https://www.diamondpeak.com/the-mountain/uphilling/",
+   "where": "Uphill season dates, hours, pass, fee and routes"
+  }
+ },
+ {
+  "id": "diamond-peak/dogs/1",
+  "slug": "diamond-peak",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed at all times. Not on ski runs, chairlifts or in food areas, including decks.",
+   "page": null,
+   "source": "https://www.diamondpeak.com/the-mountain/mountain-safety-policies-faq/",
+   "where": "Dog policy"
+  }
+ },
+ {
+  "id": "diamond-peak/skim/1",
+  "slug": "diamond-peak",
+  "fact": "skim",
+  "says": {
+   "name": "Dummy Downhill",
+   "date": "2027-03-27",
+   "usual": null,
+   "detail": "Teams build figures on skis, boards or sleds and send them off a jump.",
+   "page": null,
+   "source": "https://www.diamondpeak.com/event/dummy-downhill/",
+   "where": "Event date and description"
+  }
+ },
+ {
+  "id": "homewood-mountain-resort/overnight/1",
+  "slug": "homewood-mountain-resort",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "No overnight parking, and no trucks or trailers, at either base area.",
+   "page": null,
+   "source": "https://skihomewood.com/parking/",
+   "where": "Know Before You Park"
+  }
+ },
+ {
+  "id": "homewood-mountain-resort/uphill/1",
+  "slug": "homewood-mountain-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Not allowed anywhere on resort property, in any season.",
+   "status": null,
+   "page": null,
+   "source": "https://skihomewood.com/mountainsafety/",
+   "where": "Uphill Travel: Year-Round"
+  }
+ },
+ {
+  "id": "leavenworth-winter-sports-club/overnight/1",
+  "slug": "leavenworth-winter-sports-club",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "No overnight parking or camping.",
+   "page": null,
+   "source": "https://skileavenworth.com/getting-here",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "leavenworth-winter-sports-club/parking/1",
+  "slug": "leavenworth-winter-sports-club",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Space for RVs and oversized vehicles is limited.",
+   "page": null,
+   "source": "https://skileavenworth.com/getting-here",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "leavenworth-winter-sports-club/dogs/1",
+  "slug": "leavenworth-winter-sports-club",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "No dogs at Ski Hill in winter. The club's Peshastin Mill Site allows them.",
+   "page": null,
+   "source": "https://skileavenworth.com/getting-here",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "mcintyre-ski-area/parking/1",
+  "slug": "mcintyre-ski-area",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "A main lot, plus overflow parking on busy days.",
+   "page": null,
+   "source": "https://www.mcintyreskiarea.com/directions-parking/",
+   "where": "Directions and Parking"
+  }
+ },
+ {
+  "id": "mcintyre-ski-area/uphill/1",
+  "slug": "mcintyre-ski-area",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Hiking and skinning uphill are not allowed at any time.",
+   "status": null,
+   "page": null,
+   "source": "https://www.mcintyreskiarea.com/faq/",
+   "where": "FAQ: Can I hike or skin uphill?"
+  }
+ },
+ {
+  "id": "mcintyre-ski-area/dogs/1",
+  "slug": "mcintyre-ski-area",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Only certified service dogs.",
+   "page": null,
+   "source": "https://www.mcintyreskiarea.com/faq/",
+   "where": "FAQ: Are dogs allowed?"
+  }
+ },
+ {
+  "id": "mont-rigaud/overnight/1",
+  "slug": "mont-rigaud",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": true,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "By reservation only, with no set area for vans. Ask how it works in winter.",
+   "page": null,
+   "source": "https://montrigaud.com/en/faqs/",
+   "where": "General Questions: Do you have space for vanlife?"
+  }
+ },
+ {
+  "id": "mont-rigaud/parking/1",
+  "slug": "mont-rigaud",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "One lot at the base, close to the chairlifts.",
+   "page": null,
+   "source": "https://montrigaud.com/en/faqs/",
+   "where": "General Questions, parking"
+  }
+ },
+ {
+  "id": "mont-rigaud/uphill/1",
+  "slug": "mont-rigaud",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "C$7 a day",
+   "costSeason": "2026-27",
+   "when": "9 AM to sunset",
+   "detail": "Marked touring trails only, with a ticket or season pass. No walking in boots. No touring outside these hours.",
+   "status": "https://montrigaud.com/conditions/",
+   "page": "2026-27",
+   "source": "https://montrigaud.com/en/alpine-hiking/",
+   "where": "Alpine touring rules and hours; the adult day price is on https://montrigaud.com/en/winter-tickets/"
+  }
+ },
+ {
+  "id": "mont-rigaud/dogs/1",
+  "slug": "mont-rigaud",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs are welcome, but not on the chairlift or in dining areas.",
+   "page": null,
+   "source": "https://montrigaud.com/en/faqs/",
+   "where": "General Questions, dogs"
+  }
+ },
+ {
+  "id": "mt-baldy-resort/parking/1",
+  "slug": "mt-baldy-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "$10 ahead or $20 at the lot on ski days",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Other days it is $5 ahead and $10 at the lot. Winter Pass holders park free.",
+   "page": null,
+   "source": "https://tickets.mtbaldyresort.com/faq",
+   "where": "Parking: How much is parking?"
+  }
+ },
+ {
+  "id": "mt-baldy-resort/dogs/1",
+  "slug": "mt-baldy-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "No dogs in the ski area in winter.",
+   "page": null,
+   "source": "https://tickets.mtbaldyresort.com/faq",
+   "where": "Chairs, hiking & dogs"
+  }
+ },
+ {
+  "id": "mt-baldy-resort/lunch/1",
+  "slug": "mt-baldy-resort",
+  "fact": "lunch",
+  "says": {
+   "allowed": "no",
+   "detail": "Outside food and drinks are not allowed at the resort.",
+   "page": null,
+   "source": "https://tickets.mtbaldyresort.com/faq",
+   "where": "Discounts, points & gift cards: Can I bring my own food and drinks?"
+  }
+ },
+ {
+  "id": "mt-hood-skibowl/uphill/1",
+  "slug": "mt-hood-skibowl",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Only Cascade, Lower Bowl, Low Road, High Road and Skyline. Closed during avalanche work or winch cat use. Leash dogs.",
+   "status": null,
+   "page": "2026-27",
+   "source": "https://skibowl.com/directions-1st-time-visitors/safety-responsibility-code/",
+   "where": "Mt. Hood Skibowl Uphill Travel Policy"
+  }
+ },
+ {
+  "id": "ski-vallee-bleue/uphill/1",
+  "slug": "ski-vallee-bleue",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "C$15 a day",
+   "costSeason": "2026-27",
+   "when": null,
+   "detail": "Touring ticket or pass required, set climbing routes only. No pets. Climbing trails are off limits before and after the season.",
+   "status": null,
+   "page": null,
+   "source": "https://www.valleebleue.com/tarifs/politiques-et-conditions/",
+   "where": "Alpine touring rules (randonnée alpine); the day price is on https://www.valleebleue.com/tarifs/billets-journaliers/"
+  }
+ },
+ {
+  "id": "ski-vallee-bleue/dogs/1",
+  "slug": "ski-vallee-bleue",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed at the base only. Not in the chalet, on the slopes or on touring trails.",
+   "page": null,
+   "source": "https://www.valleebleue.com/ski-et-planche-a-neige-en-famille-station-familiale-vallee-bleue/code-de-conduite/",
+   "where": "Code of conduct, rules on pets"
+  }
+ },
+ {
+  "id": "red-river/overnight/1",
+  "slug": "red-river",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "No overnight parking or camping in resort lots. A town rule also bans camping outside established campgrounds.",
+   "page": null,
+   "source": "https://www.redriverskiarea.com/explore/plan-your-escape/faqs/",
+   "where": "Can I camp overnight in the parking lots?"
+  }
+ },
+ {
+  "id": "red-river/camp/1",
+  "slug": "red-river",
+  "fact": "camp",
+  "says": {
+   "name": "Red River RV Park",
+   "by": "near",
+   "miles": null,
+   "winter": true,
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "toilets": null,
+   "showers": true,
+   "hookups": true,
+   "detail": "Open all year with 30 and 50 amp full hookups and laundry. Call to reserve.",
+   "page": null,
+   "source": "https://www.redriverrvpark.net/",
+   "where": "Home page, open year round"
+  }
+ },
+ {
+  "id": "red-river/camp/2",
+  "slug": "red-river",
+  "fact": "camp",
+  "says": {
+   "name": "4K River Ranch",
+   "by": "near",
+   "miles": null,
+   "winter": true,
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": true,
+   "detail": "Only sites 62 to 76 stay open all year, with water, electric and sewer.",
+   "page": null,
+   "source": "https://www.4kredriver.com/",
+   "where": "Home page, year round sites"
+  }
+ },
+ {
+  "id": "red-river/parking/1",
+  "slug": "red-river",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Resort lots and public parking in town are free.",
+   "page": null,
+   "source": "https://www.redriverskiarea.com/explore/plan-your-escape/faqs/",
+   "where": "Is parking free?"
+  }
+ },
+ {
+  "id": "red-river/uphill/1",
+  "slug": "red-river",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "No uphill traffic of any kind without prior permission from the resort.",
+   "status": null,
+   "page": null,
+   "source": "https://www.redriverskiarea.com/explore/plan-your-escape/faqs/",
+   "where": "Do you allow uphill travel?"
+  }
+ }
+]

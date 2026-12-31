@@ -379,6 +379,11 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .resort-list__table thead th:first-child { width: 34%; }
 .resort-list__table--ski-by-train thead th:first-child { width: 28%; }
 .resort-list__table td.resort-list__text { white-space: normal; }
+.resort-list__text p { margin: 0; }
+.resort-list__text p + p { margin-top: 0.35rem; }
+.resort-list__lead { display: none; } /* (on phones, the two narrow columns lead the last one instead) */
+.resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin) thead th:first-child { width: 24%; }
+.resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin) thead th:is(:nth-child(2), :nth-child(3)) { width: 17%; }
 .resort-list__how p { margin: 0 0 0.6rem; }
 @media (max-width: 767.98px) {
     /* The tables fit a phone: every cell can wrap. */
@@ -389,6 +394,9 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     .resort-list__table--ski-by-train.resort-list__table--ski-by-train thead th:first-child { width: 38%; }
     .resort-list__table:is(.resort-list__table--guns, .resort-list__table--cover) thead th:first-child { width: 44%; }
     .resort-list__table--night-skiing thead th:nth-child(2) { width: 41%; }
+    .resort-list__table .resort-list__wide { display: none; }
+    .resort-list__lead { display: inline; }
+    .resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin, .resort-list__table--camp, .resort-list__table--no).resort-list__table thead th:first-child { width: 34%; }
     /* The jump links in one row to swipe, not a screenful. */
     .resort-list__jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 0.15rem var(--gutter); scrollbar-width: none; }
     .resort-list__jump .link-chip { flex: none; }
@@ -2301,6 +2309,20 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .pass-finder__grid thead .pass-yours[hidden] { display: none; }
 .pass-finder__mine { margin: 0 0 0.6rem; font-weight: 600; }
 
+/* --- Resort page: parking, camping and house rules. The subject on the left, what the resort says on the right; stacked on phones. --- */
+.resort-rules { container-type: inline-size; }
+.rules-list { display: grid; gap: 1.1rem; margin: 0 0 1rem; }
+.rules-list dt { font-weight: 600; }
+.rules-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.rules-list p, .rules-list ul { margin: 0; }
+.rules-list ul { padding: 0; list-style: none; display: grid; gap: 0.35rem; }
+.rules-list p + ul { margin-top: 0.35rem; }
+.rules-list :is(dd a) svg { width: 0.7em; height: 0.7em; margin-left: 0.15em; vertical-align: baseline; }
+.rules-list .rules-list__from { margin-top: 0.15rem; font-size: 0.8rem; color: var(--text-muted); }
+@container (min-width: 34rem) {
+    .rules-list > div { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0 1.25rem; }
+}
+
 /* --- Resort profile (the hub): facts, links, sources, and "Suggest a correction" --- */
 .resort-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; margin: 0 0 0.9rem; }
 .resort-facts > div { display: contents; }
@@ -2485,9 +2507,10 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .resort-layout .resort-glance { order: 3; }
 .resort-layout .resort-profile { order: 4; }
 .resort-layout .resort-passes { order: 5; }
-.resort-layout .resort-faq { order: 6; }
-.resort-layout .resort-forecast-about { order: 7; }
-.resort-layout .resort-toc { order: 8; }
+.resort-layout .resort-rules { order: 6; }
+.resort-layout .resort-faq { order: 7; }
+.resort-layout .resort-forecast-about { order: 8; }
+.resort-layout .resort-toc { order: 9; }
 @media (min-width: 992px) {
     .resort-layout { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(17rem, 1fr); align-items: start; }
     .resort-layout__main, .resort-layout__side { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }

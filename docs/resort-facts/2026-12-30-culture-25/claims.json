@@ -1,0 +1,252 @@
+[
+ {
+  "id": "49-degrees-north/overnight/1",
+  "slug": "49-degrees-north",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": false,
+   "cost": "$14 a night, $24 with electric",
+   "costSeason": "2026-27",
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": true,
+   "detail": "First come, first served, and RVs must leave on days the mountain is not operating. Pay at the ticket office.",
+   "page": null,
+   "source": "https://www.ski49n.com/mountain-services/amenities",
+   "where": "RV Parking"
+  }
+ },
+ {
+  "id": "49-degrees-north/parking/1",
+  "slug": "49-degrees-north",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Premium parking below the Experience Center costs extra and has limited spaces.",
+   "page": null,
+   "source": "https://www.ski49n.com/mountain-services/amenities",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "49-degrees-north/uphill/1",
+  "slug": "49-degrees-north",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "From 30 minutes after last chair until 30 minutes before first chair",
+   "detail": "During lift hours only two approved routes. Needs a ticket or pass, including a climb-only option. Child carriers are banned on uphill routes.",
+   "status": null,
+   "page": null,
+   "source": "https://www.ski49n.com/mountain-news/details/uphill-policy",
+   "where": "Uphill Policy"
+  }
+ },
+ {
+  "id": "49-degrees-north/dogs/1",
+  "slug": "49-degrees-north",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs are fine in the north-side lots, but not in the Sunrise Basin lot or anywhere inside the ski area boundary in winter.",
+   "page": null,
+   "source": "https://www.ski49n.com/mountain-info/first-time-visitors",
+   "where": "Dogs and Other Pets Within the Ski Area"
+  }
+ },
+ {
+  "id": "bridger-bowl/overnight/1",
+  "slug": "bridger-bowl",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "Camping and trailers in the lot need prior authorization from the transportation department (parking@bridgerbowl.com).",
+   "page": null,
+   "source": "https://bridgerbowl.com/mountain/getting-here",
+   "where": "Camping & Trailers"
+  }
+ },
+ {
+  "id": "bridger-bowl/parking/1",
+  "slug": "bridger-bowl",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "First come, first served. Lot A is kept for carloads of three or more, ski school youth and skiers with a disability.",
+   "page": null,
+   "source": "https://bridgerbowl.com/mountain/getting-here",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "bridger-bowl/lunch/1",
+  "slug": "bridger-bowl",
+  "fact": "lunch",
+  "says": {
+   "allowed": "limited",
+   "detail": "Brought-from-home food goes in the Sack Lunch Area on the 4th floor, open 8:00 AM to 2:30 PM.",
+   "page": null,
+   "source": "https://bridgerbowl.com/mountain/amenities",
+   "where": "Sack Lunch Area"
+  }
+ },
+ {
+  "id": "bromont/parking/1",
+  "slug": "bromont",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": null,
+   "page": null,
+   "source": "https://www.bromontmontagne.com/en/faq/",
+   "where": "How much does parking cost?"
+  }
+ },
+ {
+  "id": "bromont/uphill/1",
+  "slug": "bromont",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "One hour before the mountain opens until one hour before it closes; sunrise to sunset when closed",
+   "detail": "Marked climbing trails only, in single file. Alpine touring is included only with the Infinity season pass. Pets and baby carriers are not allowed.",
+   "status": null,
+   "page": "2026-27",
+   "source": "https://www.bromontmontagne.com/en/alpine-touring/",
+   "where": "Alpine touring"
+  }
+ },
+ {
+  "id": "bromont/lunch/1",
+  "slug": "bromont",
+  "fact": "lunch",
+  "says": {
+   "allowed": "limited",
+   "detail": "Bringing your own lunch is fine except in the Chalet du Sommet and the Refuge in the Chalet du Village.",
+   "page": null,
+   "source": "https://www.bromontmontagne.com/en/faq/",
+   "where": "Is it possible to bring food on site?"
+  }
+ },
+ {
+  "id": "mt-bachelor/overnight/1",
+  "slug": "mt-bachelor",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": null,
+   "tent": false,
+   "booking": true,
+   "cost": "$49 to $99 a night",
+   "costSeason": "2026-27",
+   "nights": 7,
+   "toilets": true,
+   "showers": true,
+   "hookups": true,
+   "detail": "Powered sites cost more and have hookups. Showers are pay tokens. Two-night minimum on weekends, and holiday periods are blacked out. Plowing may mean moving.",
+   "page": "2026-27",
+   "source": "https://www.mtbachelor.com/amenities-groups/overnight-rv-camping/",
+   "where": "WINTER 26/27 RV CAMPING DETAILS"
+  }
+ },
+ {
+  "id": "mt-bachelor/parking/1",
+  "slug": "mt-bachelor",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": "some",
+   "detail": "General lots are first come, first served. Premium paid parking must be reserved online. Cars without an RV reservation must leave by 5 PM.",
+   "page": null,
+   "source": "https://www.mtbachelor.com/the-mountain/getting-to-around-mt-bachelor/parking/",
+   "where": "GENERAL PARKING IS FIRST-COME, FIRST-SERVE"
+  }
+ },
+ {
+  "id": "mt-bachelor/uphill/1",
+  "slug": "mt-bachelor",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "free",
+   "costSeason": "2026-27",
+   "when": "Cinder Cone route 24 hours; Pine Marten closes 3:30 PM; Summit closes 2:30 PM",
+   "detail": "Needs a free online pass and a visible armband. Pine Marten and Summit routes run only when their lifts do. Pets are not allowed.",
+   "status": "https://www.mtbachelor.com/the-mountain/mountain-report/",
+   "page": "2026-27",
+   "source": "https://www.mtbachelor.com/the-mountain/resort-policies-safety/uphill-travel/",
+   "where": "Designated Routes"
+  }
+ },
+ {
+  "id": "mt-bachelor/dogs/1",
+  "slug": "mt-bachelor",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs are allowed outside, with an off-leash dog park at the west end of the West Village lot. No lifts, buildings or food areas.",
+   "page": null,
+   "source": "https://www.mtbachelor.com/the-mountain/resort-policies-safety/resort-policies/",
+   "where": "Pet Policy, On-Mountain During Winter"
+  }
+ },
+ {
+  "id": "wilmot-mountain/uphill/1",
+  "slug": "wilmot-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Only with a lift ticket or reservation and ski or snowboard gear. When the hill is closed, all access is restricted.",
+   "status": null,
+   "page": null,
+   "source": "https://www.wilmotmountain.com/the-mountain/about-the-mountain/mountain-safety.aspx",
+   "where": "Uphill Access"
+  }
+ },
+ {
+  "id": "wilmot-mountain/dogs/1",
+  "slug": "wilmot-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "No animals on the hill or lifts when it is open. The page does not say about the lots or lodge.",
+   "page": null,
+   "source": "https://www.wilmotmountain.com/the-mountain/about-the-mountain/mountain-safety.aspx",
+   "where": "Uphill Access"
+  }
+ }
+]

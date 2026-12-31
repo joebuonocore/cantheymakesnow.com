@@ -1,0 +1,49 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "mount-peter",
+      "dogs": {"allowed": "no", "detail": "No dogs anywhere on the mountain. Trained service animals are welcome, emotional support animals are not.", "page": null, "source": "https://mtpeter.com/frequently-asked-questions/", "where": "FAQ question 6, about dogs"}
+    },
+    {
+      "slug": "quechee-ski-hill",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": "2026-27", "source": "https://quecheeclub.com/web/pages/season-passes-and-daily-rates", "where": "Note on the rates page saying parking is always free"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$5 a day, $50 a season", "costSeason": "2026-27", "when": "From an hour before the hill opens until it closes, not at night", "detail": "Marked route only, with a signed waiver and pass shown. Not during snowmaking or grooming. No emergency services when the area is closed.", "status": null, "page": null, "source": "https://quecheeclub.com/web/pages/cross-country-uphill-travel", "where": "Uphill travel rules and passes"}
+    },
+    {
+      "slug": "mont-lac-vert",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": "2026-27", "source": "https://www.montlacvert.com/", "where": "Home page, line 'Stationnement sur place gratuit'"}
+    },
+    {
+      "slug": "ski-martock",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Parking is beside the main lodge.", "page": null, "source": "https://www.martock.com/mountain/directions/", "where": "Parking, on the directions page"}
+    },
+    {
+      "slug": "meadowlark-ski-lodge",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Parking is in the base area.", "page": "2026-27", "source": "https://visitmeadowlark.com/frequently-asked-questions", "where": "Winter FAQs, Is parking available?"},
+      "dogs": {"allowed": "limited", "detail": "Only in designated outdoor areas, leashed and under control.", "page": "2026-27", "source": "https://visitmeadowlark.com/frequently-asked-questions", "where": "Winter FAQs, Are pets allowed?"}
+    }
+  ],
+  "unknown": [
+    {"slug": "mont-bechervaise", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading (bot check); no hostel page found that states winter opening"},
+    {"slug": "bear-paw-ski-bowl", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home or about page; the county park's pages do not say camping is open in winter"},
+    {"slug": "fairview-ski-hill", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, getting here, safety or tickets pages"},
+    {"slug": "glen-eden", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its visit, services, safety, terms or events pages; the only dog line is a ski hill safety rule"},
+    {"slug": "holiday-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site barred in the worklist; no hostel found nearby"},
+    {"slug": "mount-peter", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, policies, safety, directions or events pages"},
+    {"slug": "porcupine-mountains", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading (403)"},
+    {"slug": "quechee-ski-hill", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its ski, uphill, rates or dining pages"},
+    {"slug": "sir-sams-ski-ride", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its information, policies, safety, food or events pages"},
+    {"slug": "song-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, Song or school group pages"},
+    {"slug": "mont-farlagne", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on the home, visit, safety or restaurant pages of republiknature.com"},
+    {"slug": "mont-lac-vert", "facts": ["overnight", "camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its winter pages; the dog answer is on a summer page"},
+    {"slug": "mount-pakenham", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading (bot check)"},
+    {"slug": "royal-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its safety, lodging, food or events pages; latest pond skim listed is 2025"},
+    {"slug": "ski-chantecler", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home or conditions page, and none found by searching its site"},
+    {"slug": "ski-martock", "facts": ["overnight", "camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, directions, food or safety pages; slush cup page does not say it is yearly"},
+    {"slug": "vista-ridge", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, winter or rates pages"},
+    {"slug": "hidden-valley-alberta", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "park pages returned menus only; the parks booking site refused reading"},
+    {"slug": "echo-valley-washington", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, directions, overview, schedule or tickets pages; policies page not found"},
+    {"slug": "meadowlark-ski-lodge", "facts": ["overnight", "camp", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or getting here page; lodging and RV sites are planned for summer 2027"}
+  ]
+}

@@ -1,0 +1,452 @@
+[
+ {
+  "id": "veterans-memorial-recreation-area/uphill/1",
+  "slug": "veterans-memorial-recreation-area",
+  "fact": "uphill",
+  "says": {
+   "allowed": "yes",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Hiking up is allowed any day, but stay off the hill while the groomer is working.",
+   "status": null,
+   "page": "2026-27",
+   "source": "https://www.skithevets.org/skiing-and-snowboarding",
+   "where": "Visiting The Vets during off hours"
+  }
+ },
+ {
+  "id": "lost-valley/uphill/1",
+  "slug": "lost-valley",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$15",
+   "costSeason": "2026-27",
+   "when": "During operating hours only; last start 15 minutes before the lifts close",
+   "detail": "Stick to terrain the trail report allows. No pre-season or late spring trips, and no dogs while the area is operating.",
+   "status": "https://www.lostvalleyski.com/trails-conditions/",
+   "page": null,
+   "source": "https://www.lostvalleyski.com/safety/",
+   "where": "Uphill Policy"
+  }
+ },
+ {
+  "id": "thrill-hills/parking/1",
+  "slug": "thrill-hills",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Right at the hill. Park behind the lodge.",
+   "page": null,
+   "source": "https://skithrillhills.com/frequently-asked-questions/",
+   "where": "Is there parking?"
+  }
+ },
+ {
+  "id": "thrill-hills/lunch/1",
+  "slug": "thrill-hills",
+  "fact": "lunch",
+  "says": {
+   "allowed": "no",
+   "detail": "No outside food or drink in the lodge.",
+   "page": null,
+   "source": "https://skithrillhills.com/frequently-asked-questions/",
+   "where": "Can we bring our own food?"
+  }
+ },
+ {
+  "id": "bromley-mountain/parking/1",
+  "slug": "bromley-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "The main lot is free. A closer preferred lot needs a paid season permit.",
+   "page": null,
+   "source": "https://bromley.com/parking-and-directions",
+   "where": "Parking, Winter"
+  }
+ },
+ {
+  "id": "bromley-mountain/uphill/1",
+  "slug": "bromley-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$20 a day",
+   "costSeason": "2026-27",
+   "when": "Dawn to dusk",
+   "detail": "Three set routes only. Free with a Bromley season pass, or buy a $99 uphill season pass. No dogs.",
+   "status": "https://bromley.com/snow-report",
+   "page": "2026-27",
+   "source": "https://bromley.com/uphill-travel",
+   "where": "Uphill policy and routes"
+  }
+ },
+ {
+  "id": "bromley-mountain/dogs/1",
+  "slug": "bromley-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed pets only, and not indoors or on ski trails.",
+   "page": null,
+   "source": "https://bromley.com/first-timers-guide",
+   "where": "Additional Information, Pets"
+  }
+ },
+ {
+  "id": "bromley-mountain/lunch/1",
+  "slug": "bromley-mountain",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "You can bring food, but no cooking devices or outside alcohol.",
+   "page": null,
+   "source": "https://bromley.com/first-timers-guide",
+   "where": "Additional Information, Lunch"
+  }
+ },
+ {
+  "id": "great-bear-ski-valley/uphill/1",
+  "slug": "great-bear-ski-valley",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "Fridays 10 AM to noon",
+   "detail": "Long Way Home trail only, and not on holidays.",
+   "status": null,
+   "page": null,
+   "source": "https://www.greatbearpark.com/faqs/",
+   "where": "Does Great Bear allow uphill skiing (skinning)?"
+  }
+ },
+ {
+  "id": "great-bear-ski-valley/dogs/1",
+  "slug": "great-bear-ski-valley",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs are fine on park grounds and hiking trails, not on ski or tubing terrain or in the lodge during operating hours.",
+   "page": null,
+   "source": "https://www.greatbearpark.com/faqs/",
+   "where": "Is my dog allowed at Great Bear?"
+  }
+ },
+ {
+  "id": "great-bear-ski-valley/lunch/1",
+  "slug": "great-bear-ski-valley",
+  "fact": "lunch",
+  "says": {
+   "allowed": "no",
+   "detail": "No outside food in the chalet except approved birthday cakes. You can eat your own on the deck or in the parking lot.",
+   "page": null,
+   "source": "https://www.greatbearpark.com/faqs/",
+   "where": "Can I bring in my own food?"
+  }
+ },
+ {
+  "id": "monarch-mountain/overnight/1",
+  "slug": "monarch-mountain",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "No sleeping in the ski area lots. The resort says winter camping is allowed at Monarch Crest, on top of Monarch Pass.",
+   "page": "2026-27",
+   "source": "https://skimonarch.com/parking/",
+   "where": "Overnight parking and camping"
+  }
+ },
+ {
+  "id": "monarch-mountain/parking/1",
+  "slug": "monarch-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": "none",
+   "detail": "Lots often fill on peak days. Vehicles over 26 feet or with trailers are not allowed at peak times.",
+   "page": "2026-27",
+   "source": "https://skimonarch.com/parking/",
+   "where": "Free Parking, No Reservation"
+  }
+ },
+ {
+  "id": "monarch-mountain/uphill/1",
+  "slug": "monarch-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$79 a season",
+   "costSeason": "2026-27",
+   "when": "6-9 AM one route; 9 AM-4 PM five marked routes; 4-10 PM other frontside trails not closed; none 10 PM-6 AM",
+   "detail": "Free for season passholders. Sign a waiver, wear the pass, and leave dogs behind. Grooming starts at 4:30 PM.",
+   "status": null,
+   "page": "2026-27",
+   "source": "https://skimonarch.com/uphill-travel/",
+   "where": "2026-27 Uphill Access Policy"
+  }
+ },
+ {
+  "id": "monarch-mountain/dogs/1",
+  "slug": "monarch-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs are welcome in the parking lot, but never on the mountain.",
+   "page": null,
+   "source": "https://skimonarch.com/parking/",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "monarch-mountain/grills/1",
+  "slug": "monarch-mountain",
+  "fact": "grills",
+  "says": {
+   "allowed": "yes",
+   "detail": "Tailgating is allowed. Check in with Base Services on arrival; you may be asked to move as the lot fills.",
+   "page": null,
+   "source": "https://skimonarch.com/parking/",
+   "where": "Where is the best place to tailgate?"
+  }
+ },
+ {
+  "id": "monarch-mountain/stays/1",
+  "slug": "monarch-mountain",
+  "fact": "stays",
+  "says": {
+   "name": "Simple Lodge & Hostel",
+   "kind": "hostel",
+   "by": "own",
+   "miles": null,
+   "winter": true,
+   "cost": null,
+   "costSeason": null,
+   "detail": "Dorm rooms in downtown Salida.",
+   "page": null,
+   "source": "https://www.simplelodge.com/room/dorm-rooms",
+   "where": "Dorm Rooms"
+  }
+ },
+ {
+  "id": "nordic-valley/uphill/1",
+  "slug": "nordic-valley",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "The resort lists uphill access as closed until further notice.",
+   "status": "https://www.nordicvalley.ski/nordic-valley-uphill-access-policy/",
+   "page": null,
+   "source": "https://www.nordicvalley.ski/nordic-valley-uphill-access-policy/",
+   "where": "UPHILL Access, Uphill Access Status"
+  }
+ },
+ {
+  "id": "nordic-valley/dogs/1",
+  "slug": "nordic-valley",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs may be outdoors at the base, but not in the lodge buildings.",
+   "page": null,
+   "source": "https://www.nordicvalley.ski/mountain-safety/",
+   "where": "Non-Service Dog Policy"
+  }
+ },
+ {
+  "id": "perfect-north-slopes/dogs/1",
+  "slug": "perfect-north-slopes",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "No pets in the lodges or on the snow.",
+   "page": null,
+   "source": "https://perfectnorth.com/terms--conditions/",
+   "where": "Pets"
+  }
+ },
+ {
+  "id": "perfect-north-slopes/lunch/1",
+  "slug": "perfect-north-slopes",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "Outside food and coolers are allowed.",
+   "page": null,
+   "source": "https://perfectnorth.com/tips-for-your-first-day/",
+   "where": "Coolers and outside food"
+  }
+ },
+ {
+  "id": "perfect-north-slopes/skim/1",
+  "slug": "perfect-north-slopes",
+  "fact": "skim",
+  "says": {
+   "name": "Slush Pit at Spring Carnival",
+   "date": null,
+   "usual": "early March",
+   "detail": "Skiers and boarders try to cross a 70 foot pit of water.",
+   "page": "2025-26",
+   "source": "https://perfectnorth.com/spring-carnival/",
+   "where": "Slush Pit"
+  }
+ },
+ {
+  "id": "sandia-peak/parking/1",
+  "slug": "sandia-peak",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Free at the base area.",
+   "page": null,
+   "source": "https://sandia.ski/visit/",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "sandia-peak/uphill/1",
+  "slug": "sandia-peak",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Use the Cibola and Double Eagle routes. Lot gates unlock only in operating hours. No dogs 8 AM to 5 PM. Lifts need a ticket.",
+   "status": null,
+   "page": null,
+   "source": "https://sandia.ski/uphill-access/",
+   "where": "Uphill Access"
+  }
+ },
+ {
+  "id": "sunrise-park/dogs/1",
+  "slug": "sunrise-park",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Dogs are fine if leashed in the base area. Clean up after them.",
+   "page": null,
+   "source": "https://sunrise.ski/winter/faq-winter/",
+   "where": "Can I bring my dog?"
+  }
+ },
+ {
+  "id": "sunrise-park/lunch/1",
+  "slug": "sunrise-park",
+  "fact": "lunch",
+  "says": {
+   "allowed": "no",
+   "detail": "Picnic on the outside decks only, not inside the lodges or Crown Dancer Cafe. Coolers are banned on the property.",
+   "page": null,
+   "source": "https://sunrise.ski/winter/faq-winter/",
+   "where": "Can I bring my own food and beverages?"
+  }
+ },
+ {
+  "id": "sunrise-park/grills/1",
+  "slug": "sunrise-park",
+  "fact": "grills",
+  "says": {
+   "allowed": "no",
+   "detail": "Grills and propane stoves are not permitted.",
+   "page": null,
+   "source": "https://sunrise.ski/winter/faq-winter/",
+   "where": "Can I bring a grill or propane stove to cook my own food?"
+  }
+ },
+ {
+  "id": "willamette-pass/overnight/1",
+  "slug": "willamette-pass",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": true,
+   "cost": "$15 a night, $30 with power",
+   "costSeason": "2026-27",
+   "nights": null,
+   "toilets": false,
+   "showers": false,
+   "hookups": true,
+   "detail": "Self-contained campers only. Get a permit at Guest Services, first come, first served. No water or dumping. Don't leave it empty overnight.",
+   "page": null,
+   "source": "https://www.willamettepass.ski/overnight-parking/",
+   "where": "Overnight Parking"
+  }
+ },
+ {
+  "id": "willamette-pass/uphill/1",
+  "slug": "willamette-pass",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Not allowed inside the ski area for now. Forest Service trails with blue diamonds in the permit area can be used free.",
+   "status": null,
+   "page": null,
+   "source": "https://www.willamettepass.ski/mountain-safety/",
+   "where": "Uphill Access"
+  }
+ },
+ {
+  "id": "willamette-pass/dogs/1",
+  "slug": "willamette-pass",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Pets are not allowed on lifts, ski terrain or in guest buildings.",
+   "page": null,
+   "source": "https://www.willamettepass.ski/mountain-safety/",
+   "where": "Service Animals Policy"
+  }
+ },
+ {
+  "id": "willamette-pass/skim/1",
+  "slug": "willamette-pass",
+  "fact": "skim",
+  "says": {
+   "name": "Splash at the Pass Pond Skim",
+   "date": "2027-04-11",
+   "usual": null,
+   "detail": "$30 entry, ages 18 and up. The date can change with conditions.",
+   "page": "2026-27",
+   "source": "https://www.willamettepass.ski/event/splash-at-the-pass-pond-skim/",
+   "where": "Event details"
+  }
+ }
+]

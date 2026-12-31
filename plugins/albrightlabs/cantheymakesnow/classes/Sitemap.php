@@ -26,6 +26,8 @@ class Sitemap
             '/night-skiing' => 'Night skiing',
             '/ski-by-train' => 'Ski by train or bus',
             '/most-snowmaking' => 'Most snowmaking',
+            '/overnight-parking' => 'Overnight parking at ski resorts',
+            '/uphill-skiing' => 'Uphill skiing at ski resorts',
         ],
         'Tools' => [
             '/trip-planner' => 'Trip planner',

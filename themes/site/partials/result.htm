@@ -145,6 +145,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
             {% if season %}{% partial 'season' %}{% endif %}
             {% if r.profile %}{% partial 'resort-profile' r=r %}{% endif %}
             {% if r.passSeason %}{% partial 'resort-passes' r=r %}{% endif %}
+            {% if r.culture %}{% partial 'resort-culture' r=r %}{% endif %}
             {% if faq %}
             <section class="resort-about resort-faq" aria-labelledby="resortFaqTitle">
                 <h2 class="section-title" id="resortFaqTitle">{{ r.name }}: quick answers</h2>
@@ -185,6 +186,7 @@ description = "Lookup result: answer, gauge, 48-hour forecast. Re-rendered by We
                         {% if season %}<li><a href="#seasonTitle">This season</a></li>{% endif %}
                         <li><a href="#resortProfileTitle">About {{ r.name }}</a></li>
                         {% if r.passSeason %}<li><a href="#resortPassesTitle">Season passes</a></li>{% endif %}
+                        {% if r.culture %}<li><a href="#resortRulesTitle">Parking, camping and rules</a></li>{% endif %}
                         {% if faq %}<li><a href="#resortFaqTitle">Quick answers</a></li>{% endif %}
                         <li><a href="#resortAboutTitle">About this forecast</a></li>
                     </ul>

@@ -44,7 +44,7 @@ class Locations extends ComponentBase
     }
 
     /** What a correction can be about (the select on resort pages). */
-    const CORRECTION_FIELDS = ['opened' => 'Year opened', 'owner' => 'Owner or operator', 'trails' => 'Trails', 'lifts' => 'Lifts', 'links' => 'Website or links', 'map' => 'Terrain map', 'status' => 'Lift and trail status', 'other' => 'Something else'];
+    const CORRECTION_FIELDS = ['opened' => 'Year opened', 'rules' => 'Parking, camping or house rules', 'owner' => 'Owner or operator', 'trails' => 'Trails', 'lifts' => 'Lifts', 'links' => 'Website or links', 'map' => 'Terrain map', 'status' => 'Lift and trail status', 'other' => 'Something else'];
 
     /**
      * "Suggest a correction" on a resort page: saved, and emailed to the

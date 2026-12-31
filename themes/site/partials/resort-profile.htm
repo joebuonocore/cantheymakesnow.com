@@ -151,12 +151,12 @@ description = "Resort page: the resort itself (the hub, R2): facts from OpenSkiM
         </div>
     {% endif %}
     {% if p.sources %}<p class="resort-profile__source">From {{ p.sources }}{% if p.checked %}, checked {{ p.checked|date('M j, Y') }}{% endif %}. Trail and lift counts are as mapped in OpenStreetMap, so they can be off.</p>{% endif %}
-    <details class="resort-correction">
+    <details class="resort-correction" id="correction">
         <summary>Suggest a correction</summary>
         <form method="post" class="correction-form" data-resort="{{ r.slug }}" novalidate>
             <label>What's wrong?
                 <select name="field" class="form-select form-select-sm">
-                    {% for key, label in {opened: 'Year opened', owner: 'Owner or operator', trails: 'Trails', lifts: 'Lifts', links: 'Website or links', map: 'Terrain map', status: 'Lift and trail status', other: 'Something else'} %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                    {% for key, label in {opened: 'Year opened', owner: 'Owner or operator', trails: 'Trails', lifts: 'Lifts', links: 'Website or links', rules: 'Parking, camping or house rules', map: 'Terrain map', status: 'Lift and trail status', other: 'Something else'} %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
                 </select>
             </label>
             <label>The correction

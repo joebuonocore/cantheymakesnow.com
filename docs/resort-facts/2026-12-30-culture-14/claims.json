@@ -1,0 +1,583 @@
+[
+ {
+  "id": "hurricane-ridge/overnight/1",
+  "slug": "hurricane-ridge",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": false,
+   "car": false,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "National Park rule: every vehicle must be back below the Heart O' the Hills entrance station by 5 pm in winter.",
+   "page": null,
+   "source": "https://www.nps.gov/olym/planyourvisit/hurricane-ridge-in-winter.htm",
+   "where": "Winter parking"
+  }
+ },
+ {
+  "id": "hurricane-ridge/camp/1",
+  "slug": "hurricane-ridge",
+  "fact": "camp",
+  "says": {
+   "name": "Heart O' the Hills Campground",
+   "by": "near",
+   "miles": null,
+   "winter": true,
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": false,
+   "cost": "$24 a night",
+   "costSeason": "2026-27",
+   "toilets": true,
+   "showers": null,
+   "hookups": null,
+   "detail": "First come, first served. Walk-in only in heavy snow. Most RV sites fit 21 feet, a few 35; no dump station.",
+   "page": null,
+   "source": "https://www.nps.gov/olym/planyourvisit/camping.htm",
+   "where": "Heart O' the Hills Campground"
+  }
+ },
+ {
+  "id": "hurricane-ridge/parking/1",
+  "slug": "hurricane-ridge",
+  "fact": "parking",
+  "says": {
+   "cost": null,
+   "costSeason": null,
+   "reserve": null,
+   "detail": "The lot can fill by 10 am on sunny days with fresh snow, and cars are then held at the bottom of the road.",
+   "page": null,
+   "source": "https://www.hurricaneridge.com/faq/",
+   "where": "Parking question"
+  }
+ },
+ {
+  "id": "hurricane-ridge/dogs/1",
+  "slug": "hurricane-ridge",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "National Park rule: leashed dogs may be in lots and on roads, but not in buildings, the wilderness or on most trails.",
+   "page": null,
+   "source": "https://www.nps.gov/olym/planyourvisit/pets.htm",
+   "where": "Where pets are allowed"
+  }
+ },
+ {
+  "id": "ski-sawmill/skim/1",
+  "slug": "ski-sawmill",
+  "fact": "skim",
+  "says": {
+   "name": "Winter Carnival",
+   "date": "2027-03-06",
+   "usual": null,
+   "detail": "Pond skimming is part of the carnival weekend, March 6 and 7. No time for it is posted.",
+   "page": "2026-27",
+   "source": "https://skisawmill.com/events/winter-carnival/",
+   "where": "Event dates and summary"
+  }
+ },
+ {
+  "id": "snow-creek/overnight/1",
+  "slug": "snow-creek",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "No overnight parking in any lot, and no camping at the resort.",
+   "page": null,
+   "source": "https://snowcreek.zendesk.com/hc/en-us/articles/30166950591899-Do-you-allow-overnight-parking",
+   "where": "Do you allow overnight parking?"
+  }
+ },
+ {
+  "id": "snow-creek/camp/1",
+  "slug": "snow-creek",
+  "fact": "camp",
+  "says": {
+   "name": "Lewis and Clark State Park Campground",
+   "by": "near",
+   "miles": null,
+   "winter": true,
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "toilets": null,
+   "showers": false,
+   "hookups": true,
+   "detail": "In winter, water comes from a frost-free spigot by the dump station. Showers run only April 15 to October 31.",
+   "page": null,
+   "source": "https://mostateparks.com/park/lewis-clark-state-park/camping",
+   "where": "Camping, available dates table and off-season water note"
+  }
+ },
+ {
+  "id": "snow-creek/parking/1",
+  "slug": "snow-creek",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": "Park in the main lot.",
+   "page": null,
+   "source": "https://snowcreek.zendesk.com/hc/en-us/articles/21801196654235-Where-can-I-park-How-much-does-it-cost",
+   "where": "Where can I park? How much does it cost?"
+  }
+ },
+ {
+  "id": "snow-creek/dogs/1",
+  "slug": "snow-creek",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "No pets. Only service dogs, and they are not allowed on lifts or slopes.",
+   "page": null,
+   "source": "https://snowcreek.zendesk.com/hc/en-us/articles/21801832478747-Can-I-bring-my-pet",
+   "where": "Can I bring my pet?"
+  }
+ },
+ {
+  "id": "tussey-mountain/uphill/1",
+  "slug": "tussey-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Weekdays only, first 2 hours of the day",
+   "detail": "Ask the Ticket Office first; permission is given day by day. Carry a pass or lift ticket and stay far left on Deer Run.",
+   "status": null,
+   "page": null,
+   "source": "https://tusseymountain.com/responsibility-code",
+   "where": "Uphill travel policy"
+  }
+ },
+ {
+  "id": "val-direne/uphill/1",
+  "slug": "val-direne",
+  "fact": "uphill",
+  "says": {
+   "allowed": "yes",
+   "pass": true,
+   "cost": "C$16.45 a day",
+   "costSeason": "2026-27",
+   "when": null,
+   "detail": "You need a skin ascent day ticket. The North Side shuttle is not included.",
+   "status": null,
+   "page": null,
+   "source": "https://valdi.ski/tarifs-et-horaire/tarification.html",
+   "where": "Ascension en peaux, day rates (adult, tax included)"
+  }
+ },
+ {
+  "id": "caberfae-peaks/overnight/1",
+  "slug": "caberfae-peaks",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": true,
+   "tent": true,
+   "booking": null,
+   "cost": "free",
+   "costSeason": "2026-27",
+   "nights": null,
+   "toilets": true,
+   "showers": null,
+   "hookups": false,
+   "detail": "RVs stay north of Caberfae Lane, west of the entrance road. Cars and tents get one space. No generators. Restrooms only around lift hours.",
+   "page": null,
+   "source": "https://caberfaepeaks.com/home/camping-policy/",
+   "where": "Overnight Camping Policy - Winter"
+  }
+ },
+ {
+  "id": "caberfae-peaks/lunch/1",
+  "slug": "caberfae-peaks",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "Brown bag and picnic lunches are welcome in Skyview Lodge. Tables can't be reserved.",
+   "page": null,
+   "source": "https://caberfaepeaks.com/wedding-receptions/wedding-ceremonies-2-2-2-2-2/",
+   "where": "Skyview Lodge"
+  }
+ },
+ {
+  "id": "caberfae-peaks/skim/1",
+  "slug": "caberfae-peaks",
+  "fact": "skim",
+  "says": {
+   "name": "Spring Carnival",
+   "date": "2027-03-20",
+   "usual": null,
+   "detail": "Sign up for the Big Air contest and costume parade at the ticket office from 9 am.",
+   "page": "2026-27",
+   "source": "https://caberfaepeaks.com/home/spring-carnival/",
+   "where": "Spring Carnival"
+  }
+ },
+ {
+  "id": "bretton-woods/uphill/1",
+  "slug": "bretton-woods",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Lift hours only; last climb stops 1 hour before lifts close",
+   "detail": "Buy an uphill ticket. Stay on looker's right of Range View and Outer Bounds, single file. No sledding.",
+   "status": "https://www.brettonwoods.com/snow-trail-report/",
+   "page": null,
+   "source": "https://www.brettonwoods.com/experiences/alpine-ski/uphill-travel/",
+   "where": "Uphill travel policy"
+  }
+ },
+ {
+  "id": "bretton-woods/dogs/1",
+  "slug": "bretton-woods",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Dogs may join you on the dog-friendly Nordic trails.",
+   "page": null,
+   "source": "https://www.brettonwoods.com/faq/",
+   "where": "Nordic dog question"
+  }
+ },
+ {
+  "id": "bretton-woods/stays/1",
+  "slug": "bretton-woods",
+  "fact": "stays",
+  "says": {
+   "name": "AMC Shapleigh Bunkhouse",
+   "kind": "bunkhouse",
+   "by": "own",
+   "miles": null,
+   "winter": true,
+   "cost": null,
+   "costSeason": null,
+   "detail": "Two shared bunkrooms at AMC's Highland Center, with breakfast and linens included. No dogs overnight.",
+   "page": null,
+   "source": "https://www.outdoors.org/destinations/new-hampshire/shapleigh-bunkhouse/",
+   "where": "Shapleigh Bunkhouse, open year-round"
+  }
+ },
+ {
+  "id": "granite-gorge-mountain-park/uphill/1",
+  "slug": "granite-gorge-mountain-park",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "6:30 AM to 8:30 PM",
+   "detail": "Needs a day ticket or uphill pass and a signed waiver. Sunset is the advised route. Descend open trails only.",
+   "status": "https://granitegorge.com/conditions/",
+   "page": null,
+   "source": "https://granitegorge.com/uphill-travel/",
+   "where": "Uphill travel policy"
+  }
+ },
+ {
+  "id": "hatley-pointe/parking/1",
+  "slug": "hatley-pointe",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Valet parking costs extra.",
+   "page": "2026-27",
+   "source": "https://hatleypointe.com/blogs/hatley-pointe-lift-tickets-hours-rentals/",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "hatley-pointe/uphill/1",
+  "slug": "hatley-pointe",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$15 a ticket",
+   "costSeason": "2026-27",
+   "when": "Select Saturdays, before the lifts open",
+   "detail": "For experienced skiers. Season pass holders climb free.",
+   "status": null,
+   "page": "2026-27",
+   "source": "https://hatleypointe.com/blogs/hatley-pointe-lift-tickets-hours-rentals/",
+   "where": "Uphill ski tickets"
+  }
+ },
+ {
+  "id": "hatley-pointe/dogs/1",
+  "slug": "hatley-pointe",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Pets are not allowed on chairlifts, trails or ski runs.",
+   "page": null,
+   "source": "https://hatleypointe.com/faqs/",
+   "where": "Service animals question"
+  }
+ },
+ {
+  "id": "hatley-pointe/lunch/1",
+  "slug": "hatley-pointe",
+  "fact": "lunch",
+  "says": {
+   "allowed": "limited",
+   "detail": "Outside food and coolers are not allowed in the lodge. Small personal snacks and drinks are fine.",
+   "page": null,
+   "source": "https://hatleypointe.com/faqs/",
+   "where": "Outside food and coolers question"
+  }
+ },
+ {
+  "id": "marquette-mountain/uphill/1",
+  "slug": "marquette-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Daily from 7 AM until the lifts open",
+   "detail": "Season pass holders only. Park in the Tbar lot and use the gate west of the Tbar. Not allowed when the mountain is closed.",
+   "status": null,
+   "page": null,
+   "source": "https://www.marquettemountain.com/the-mountain/faqs/",
+   "where": "Uphill access"
+  }
+ },
+ {
+  "id": "marquette-mountain/dogs/1",
+  "slug": "marquette-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs only in the outdoor base area. Not in buildings, on chairlifts or on trails.",
+   "page": null,
+   "source": "https://www.marquettemountain.com/the-mountain/faqs/",
+   "where": "Dogs question"
+  }
+ },
+ {
+  "id": "marquette-mountain/lunch/1",
+  "slug": "marquette-mountain",
+  "fact": "lunch",
+  "says": {
+   "allowed": "no",
+   "detail": "No outside food, drinks or coolers inside the buildings or in the outdoor dining areas.",
+   "page": null,
+   "source": "https://www.marquettemountain.com/the-mountain/faqs/",
+   "where": "Outside food and coolers question"
+  }
+ },
+ {
+  "id": "marquette-mountain/skim/1",
+  "slug": "marquette-mountain",
+  "fact": "skim",
+  "says": {
+   "name": "Spring Carnival",
+   "date": "2027-03-19",
+   "usual": null,
+   "detail": "Runs March 19 to 21. No schedule is posted yet.",
+   "page": "2026-27",
+   "source": "https://www.marquettemountain.com/calendar/spring-carnvial/",
+   "where": "Event start and end dates"
+  }
+ },
+ {
+  "id": "mt-rose/overnight/1",
+  "slug": "mt-rose",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": false,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "No overnight parking. RVs may not park in the lots at all, though Sprinter vans may park.",
+   "page": null,
+   "source": "https://skirose.com/mountain-information/",
+   "where": "Parking rules"
+  }
+ },
+ {
+  "id": "mt-rose/parking/1",
+  "slug": "mt-rose",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": null,
+   "page": null,
+   "source": "https://skirose.com/",
+   "where": "Home page, parking is always free"
+  }
+ },
+ {
+  "id": "mt-rose/uphill/1",
+  "slug": "mt-rose",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "No skinning or hiking uphill at any time, including before and after lift hours.",
+   "status": null,
+   "page": null,
+   "source": "https://skirose.com/mountain-safety/",
+   "where": "No Uphill Traffic"
+  }
+ },
+ {
+  "id": "mt-rose/dogs/1",
+  "slug": "mt-rose",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Strict no dogs policy. The resort also asks you not to leave pets in parked cars.",
+   "page": null,
+   "source": "https://skirose.com/mountain-information/",
+   "where": "No Dogs"
+  }
+ },
+ {
+  "id": "powder-ridge-mn/parking/1",
+  "slug": "powder-ridge-mn",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": "There is an overflow lot if the main lot fills, and a drop-off area for gear.",
+   "page": null,
+   "source": "https://powderridge.com/about-us-amenities/frequently-asked-questions/",
+   "where": "Is there plenty of parking?"
+  }
+ },
+ {
+  "id": "powder-ridge-mn/uphill/1",
+  "slug": "powder-ridge-mn",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "The resort's equipment rules say uphill travel is prohibited, in the line about telemark skis.",
+   "status": null,
+   "page": null,
+   "source": "https://powderridge.com/safety/",
+   "where": "Allowed and Prohibited Sliding Devices Policy, telemark skis"
+  }
+ },
+ {
+  "id": "powder-ridge-mn/dogs/1",
+  "slug": "powder-ridge-mn",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Pets only in the parking lot, leashed or kept in your vehicle.",
+   "page": null,
+   "source": "https://powderridge.com/safety/",
+   "where": "Pets Policy"
+  }
+ },
+ {
+  "id": "powder-ridge-mn/lunch/1",
+  "slug": "powder-ridge-mn",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "Fine on the chalet's main level, not in Chester's Bar & Grill. Leave coolers in your car. No crockpots.",
+   "page": null,
+   "source": "https://powderridge.com/safety/",
+   "where": "Outside food and cooler rules"
+  }
+ },
+ {
+  "id": "ski-apache/dogs/1",
+  "slug": "ski-apache",
+  "fact": "dogs",
+  "says": {
+   "allowed": "yes",
+   "detail": "Dogs must stay leashed on the property.",
+   "page": null,
+   "source": "https://www.skiapache.com/faqs/",
+   "where": "Are dogs allowed?"
+  }
+ },
+ {
+  "id": "ski-land/uphill/1",
+  "slug": "ski-land",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "Only on days the ski area is closed, 8 AM until dark or 8 PM",
+   "detail": "Climb on Blueberry, skier's left by the trees. No patrol or rescue. Cars parked along Skiland Rd are towed.",
+   "status": null,
+   "page": null,
+   "source": "https://skilandfairbanks.com/uphill-travel/",
+   "where": "Uphill travel policy"
+  }
+ },
+ {
+  "id": "ski-land/stays/1",
+  "slug": "ski-land",
+  "fact": "stays",
+  "says": {
+   "name": "Billie's Backpackers Hostel",
+   "kind": "hostel",
+   "by": "own",
+   "miles": null,
+   "winter": true,
+   "cost": null,
+   "costSeason": null,
+   "detail": "Hostel in Fairbanks, open all year. It is in town, not at the ski area.",
+   "page": null,
+   "source": "https://alaskahostel.com/",
+   "where": "Home page, every day all year"
+  }
+ }
+]

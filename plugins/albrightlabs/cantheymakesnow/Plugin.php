@@ -53,6 +53,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.season-awards', \AlbrightLabs\CanTheyMakeSnow\Console\SeasonAwards::class);
         $this->registerConsoleCommand('ctms.import-terrain', \AlbrightLabs\CanTheyMakeSnow\Console\ImportTerrain::class);
         $this->registerConsoleCommand('ctms.import-lost-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportLostSkiAreas::class);
+        $this->registerConsoleCommand('ctms.import-hostels', \AlbrightLabs\CanTheyMakeSnow\Console\ImportHostels::class);
         $this->registerConsoleCommand('ctms.refresh-stations', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStations::class);
         $this->registerConsoleCommand('ctms.refresh-status', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStatus::class);
     }
@@ -188,6 +189,8 @@ class Plugin extends PluginBase
                     ->sortBy('name')->values()->all(),
                 // Regions with an enabled resort (Resort::REGIONS), for the footer and directory.
                 'resortRegions' => fn () => Resort::activeRegions(),
+                // A row of the overnight parking and uphill lists, in words.
+                'rule' => fn ($row) => \AlbrightLabs\CanTheyMakeSnow\Classes\SkiCulture::listed((array) $row),
                 'findLinks' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::footer(),
                 // This season's pass products, grouped by pass, for the "your pass" pickers.
                 'passChoices' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::choices(),

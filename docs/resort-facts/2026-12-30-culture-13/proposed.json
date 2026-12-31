@@ -1,0 +1,91 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "bear-creek-mountain-resort",
+      "parking": {"cost": "free", "costSeason": "2025-26", "reserve": null, "detail": "A shuttle runs from the lots on weekends and holidays.", "page": "2025-26", "source": "https://www.bcmountainresort.com/faq/", "where": "Parking questions"},
+      "dogs": {"allowed": "no", "detail": "Pets are not allowed anywhere on resort property. Service animals are the exception.", "page": null, "source": "https://www.bcmountainresort.com/policies/", "where": "Pets"},
+      "grills": {"allowed": "no", "detail": "No grilling or barbecuing anywhere on resort property.", "page": null, "source": "https://www.bcmountainresort.com/policies/", "where": "Grilling/Barbecuing"}
+    },
+    {
+      "slug": "boston-mills",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill travel on foot or by any means other than the chairlift.", "status": null, "page": null, "source": "https://www.bmbw.com/the-mountain/about-the-mountain/mountain-safety.aspx", "where": "Uphill hiking & skiing is not permitted"}
+    },
+    {
+      "slug": "bousquet-mountain",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": "2026-27", "source": "https://bousquetmountain.com/know-before-you-go/", "where": "Getting Here"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Dawn to dusk", "detail": "Needs an uphill pass, day ticket or endorsed season pass and a signed release. Use the routes posted in the lodge. No dogs.", "status": null, "page": null, "source": "https://bousquetmountain.com/wp-content/uploads/2025/10/BOUSQUET-UpHill-Release-PRINT-Final-Clean-PDF-copy.pdf", "where": "Uphill Travel and Uphill Routes"},
+      "dogs": {"allowed": "limited", "detail": "Discouraged but allowed on a leash of 6 feet or less. Not in buildings, and not left in vehicles.", "page": null, "source": "https://bousquetmountain.com/our-policies/", "where": "Pets/Dogs"}
+    },
+    {
+      "slug": "bruce-mound-winter-sports-area",
+      "lunch": {"allowed": "no", "detail": "The chalet with the restaurant does not allow carry-ins.", "page": "2026-27", "source": "https://www.clarkcountywi.gov/brucemound", "where": "List of features, Beautiful Chalet with restaurant"}
+    },
+    {
+      "slug": "white-pine-resort",
+      "overnight": {"lot": "yes", "rv": null, "car": true, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": false, "detail": "Dry car camping is allowed in the parking area. Winter nights get very cold.", "page": "2026-27", "source": "https://www.whitepineresort.com/plan", "where": "Car Camping, Dogs, and Lodging"},
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Parking is at the base lodge. Arrive before 9:30 AM on powder days.", "page": "2026-27", "source": "https://www.whitepineresort.com/plan", "where": "Parking"},
+      "dogs": {"allowed": "limited", "detail": "Not on the mountain or in the base lodge. A dog may stay in your car while you ski.", "page": "2026-27", "source": "https://www.whitepineresort.com/plan", "where": "Car Camping, Dogs, and Lodging"}
+    },
+    {
+      "slug": "swain",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$25 a day or $59 a season", "costSeason": "2026-27", "when": "Daylight hours only", "detail": "Season passes include uphill travel. No pets on the trails.", "status": null, "page": null, "source": "https://swain.com/uphill-travel/", "where": "Uphill Travel"}
+    },
+    {
+      "slug": "mont-gleason",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$19 a day", "costSeason": "2025-26", "when": "6 AM to 9:30 PM, on different routes before and after ski hours", "detail": "Use only the marked climbing routes. Price is before tax. No dogs while skinning.", "status": "https://www.montgleason.ca/montagne/autres-activites/randonnee-alpine/", "page": null, "source": "https://www.montgleason.ca/montagne/autres-activites/randonnee-alpine/", "where": "Randonnée alpine hours and conditions; price on the linked daily ticket page"},
+      "dogs": {"allowed": "limited", "detail": "Leashed everywhere, including the lot. Not in the chalet and not while skiing or skinning. Marked hiking and snowshoe trails only.", "page": null, "source": "https://www.montgleason.ca/securite_et_reglements/", "where": "Animaux de compagnie"}
+    },
+    {
+      "slug": "mont-orford",
+      "parking": {"cost": "Free, except C$20 a day in lot P1 on Fridays to Sundays and holidays", "costSeason": "2026-27", "reserve": null, "detail": "Lot P1 is the only paid lot.", "page": "2026-27", "source": "https://montorford.com/fr-ca/hiver/ski-alpin/abonnements/", "where": "Stationnement P1"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$31 a day", "costSeason": "2026-27", "when": "6 AM to 10 PM", "detail": "Adult price, before tax. Last climb is at 9 PM and you must leave the hill by 10 PM.", "status": "https://montorford.com/fr-ca/hiver/condition-randonnee/", "page": "2026-27", "source": "https://montorford.com/fr-ca/hiver/abonnements-randonnee-alpine/tarifs-journaliers-randonnee-alpine/", "where": "Tarifs journaliers"},
+      "dogs": {"allowed": "no", "detail": "Dogs are allowed on the mountain only from May 1 to November 1, on a leash.", "page": null, "source": "https://montorford.com/en-ca/questions-fr%C3%A9quentes-2/", "where": "Question about dogs"}
+    },
+    {
+      "slug": "moose-mountain",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$25 a day or $175 a season", "costSeason": "2026-27", "when": "Only on days with ski patrol on site", "detail": "Buy a skinning ticket or pass. Day tickets are sold at the Base Lodge.", "status": null, "page": "2026-27", "source": "https://shredthemoose.com/passes-tickets-2/", "where": "Skinning season pass and 1 day skinning ticket"},
+      "dogs": {"allowed": "no", "detail": "Leave dogs and other pets at home.", "page": "2025-26", "source": "https://shredthemoose.com/wp-content/uploads/2025/09/Moose-Mountain-Skinning_Ski_Board-2025-2026-Season-Pass-Agreement.pdf", "where": "Season Pass Agreement, item 8"},
+      "stays": [
+        {"name": "Billie's Backpackers Hostel", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "A year-round hostel in Fairbanks.", "page": null, "source": "https://www.alaskahostel.com/", "where": "Homepage introduction"}
+      ]
+    },
+    {
+      "slug": "mt-spokane",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$59 a season", "costSeason": "2026-27", "when": "7:15 AM to 3:30 PM, or to dusk on Mondays without lifts", "detail": "Downhill season pass holders need no uphill pass. Parking before 9 AM needs an early permit. No dogs on routes.", "status": null, "page": null, "source": "https://www.mtspokane.com/uphill-travel", "where": "Uphill Travel Policies"},
+      "dogs": {"allowed": "no", "detail": "Dogs are not allowed inside the ski area boundary.", "page": null, "source": "https://www.mtspokane.com/safety", "where": "Safety Tips"}
+    },
+    {
+      "slug": "nordic-mountain",
+      "skim": {"name": "Hawaiian Weekend pond skim", "date": "2027-03-13", "usual": null, "detail": "Skims run March 13 and 14, from 1 to 3 PM.", "page": "2026-27", "source": "https://www.nordicmountain.com/mountain-info/events-calendar", "where": "Hawaiian Weekend"}
+    },
+    {
+      "slug": "windham-mountain",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "A free shuttle runs between lots. Valet is offered on weekends and holidays.", "page": null, "source": "https://www.windhammountainclub.com/faq/", "where": "Parking"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$75 for an uphill pass", "costSeason": "2026-27", "when": "Lift hours, plus daylight when the lifts are not running", "detail": "A lift ticket or season pass also works. Set routes. Outside lift hours, check the snow report first.", "status": "https://www.windhammountainclub.com/mountain-report/", "page": "2026-27", "source": "https://www.windhammountainclub.com/uphill-program/", "where": "26/27 Uphill & Snowshoe Programs"},
+      "dogs": {"allowed": "limited", "detail": "Leashed, carried or held. Not on chairlifts, inside buildings or anywhere people ski or ride.", "page": null, "source": "https://www.windhammountainclub.com/privacy-policy/", "where": "Dogs/Pets"}
+    }
+  ],
+  "unknown": [
+    {"slug": "hunt-hollow-ski-club", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "barred, not read"},
+    {"slug": "hyland-hills", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "barred, not read"},
+    {"slug": "bear-creek-mountain-resort", "facts": ["overnight", "camp", "uphill", "lunch", "skim", "stays"], "reason": "uphill policy found is dated 2017; nothing else on its FAQ or policies pages; no hostel found"},
+    {"slug": "boston-mills", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "help center: site refused reading; main site pages are silent; no hostel found"},
+    {"slug": "bousquet-mountain", "facts": ["overnight", "camp", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, policies or first visit pages; no hostel found"},
+    {"slug": "bruce-mound-winter-sports-area", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "grills", "skim", "stays"], "reason": "county pages for the hill are silent"},
+    {"slug": "buffalo-ski-club", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "nothing on its directions page or in search of its site"},
+    {"slug": "snow-ridge", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site mentions a campground but not winter use; pond skim listings are from past years with no usual timing"},
+    {"slug": "white-pine-resort", "facts": ["camp", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its planning page; its campground is listed for summer; no winter hostel found"},
+    {"slug": "swain", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on the pages read; only the uphill page mentions pets; no hostel found"},
+    {"slug": "bryce-resort", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or lodging pages; no hostel found"},
+    {"slug": "little-switzerland", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "FAQ only bars dogs from chalet and restaurant; spring event listing is expired with no season"},
+    {"slug": "mont-gleason", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its rules or first visit pages; no hostel found"},
+    {"slug": "mont-orford", "facts": ["overnight", "camp", "lunch", "grills", "skim", "stays"], "reason": "van and RV stop is closed for winter; the nearby hostel found says it has closed"},
+    {"slug": "moose-mountain", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim"], "reason": "not on its homepage, passes page or pass agreement"},
+    {"slug": "mt-spokane", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on resort or state park pages; park lists a fee for unattended vehicles, which says nothing about sleeping"},
+    {"slug": "nordic-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "stays"], "reason": "not on its FAQ or dining pages; no hostel found"},
+    {"slug": "smokey-mountain-ski-club", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site could not be read (security certificate error)"},
+    {"slug": "sundown-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "FAQ and visit pages are silent; food and dog rules found apply only to groups or events"},
+    {"slug": "windham-mountain", "facts": ["overnight", "camp", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or policies pages; no hostel found"}
+  ]
+}

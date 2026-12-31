@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\DB;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
 /**
- * "Which resorts...": open now, night skiing, by train, most snowmaking. Every resort's season
- * facts at once (SeasonFacts, SnowmakingFacts), for the four list pages (/open-now and the like,
+ * "Which resorts...": open now, night skiing, by train, most snowmaking, overnight parking, uphill skiing. Every resort's season
+ * facts at once (SeasonFacts, SnowmakingFacts), for the list pages (/open-now and the like,
  * a version per part of the world at its own address, as the weekly pages have) and for the
  * answers and columns on state and region pages. Only what we know: a resort we can't confirm
  * is counted as that, never as closed.
@@ -20,6 +20,9 @@ class ResortLists
         'night-skiing' => ['name' => 'Night skiing', 'places' => ['NA', 'EU', 'JP']],
         'ski-by-train' => ['name' => 'Ski by train or bus', 'places' => ['NA', 'EU', 'JP']],
         'most-snowmaking' => ['name' => 'Most snowmaking', 'places' => ['NA']], // (one page for everywhere)
+        // ('only': not linked from other parts of the world, which it says nothing about.)
+        'overnight-parking' => ['name' => 'Overnight parking', 'places' => ['NA'], 'only' => true],
+        'uphill-skiing' => ['name' => 'Uphill skiing', 'places' => ['NA'], 'only' => true],
     ];
 
     /** The parts of the world (SeasonWeek::COUNTRIES' paths): in words. */
@@ -42,7 +45,7 @@ class ResortLists
      * Every enabled resort, by slug: name, state, url; kind (SeasonFacts::open()), basis and word ("Yes",
      * "Should be", "Opens Jan 9"); hours ("9 AM to 4 PM" today); opens, closes (Y-m-d); night (which nights),
      * nights (their season), nightChecked; train ('resort', 'near', 'taxi' or null), way (how to get there by public transport); pct, cover and guns
-     * (snowmaking), none (makes no snow). Worked out for everyone every ten minutes.
+     * (snowmaking), none (makes no snow); lot, camp and skin (SkiCulture::facts()'s overnight, camp and uphill), looked. Worked out for everyone every ten minutes.
      */
     public static function facts(): array
     {
@@ -77,6 +80,7 @@ class ResortLists
             $today = in_array($kind, ['running', 'open', 'maybe'], true) && !$evening ? LiftHours::on($f['entry'], Carbon::parse($f['date'])) : null;
             $way = $f['transport']['public'] ?? null;
             $snow = SnowmakingFacts::forSlug($r->slug);
+            $rules = SkiCulture::facts($r->slug, Carbon::parse($f['date']));
             $rows[$r->slug] = [
                 'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => Resort::urlFor($r->slug), 'date' => $f['date'], 'rank' => $rank[$r->slug] ?? 9999,
                 'kind' => $kind, 'basis' => $f['on']['basis'] ?? null, 'word' => self::word($kind, $f),
@@ -87,6 +91,7 @@ class ResortLists
                 'noNight' => !$f['night'] && isset(NightSkiing::all()['none'][$r->slug]),
                 'train' => $way ? ($f['transport']['train'] ?? null) : null, 'way' => $way,
                 'pct' => $snow['pct'] ?? null, 'cover' => $snow['coverage'] ?? null, 'whole' => $snow['whole'] ?? false, 'guns' => $snow['guns'] ?? null, 'none' => $snow['none'] ?? false,
+                'lot' => $rules['overnight'] ?? null, 'camp' => $rules['camp'] ?? null, 'skin' => $rules['uphill'] ?? null, 'looked' => SkiCulture::looked($r->slug, $now),
             ];
         }
         return $rows;
@@ -192,6 +197,8 @@ class ResortLists
             'night-skiing' => (bool) $r['night'],
             'ski-by-train' => (bool) $r['way'],
             'most-snowmaking' => $r['pct'] !== null || $r['guns'] || $r['none'],
+            'overnight-parking' => $r['lot'] || $r['camp'],
+            'uphill-skiing' => (bool) $r['skin'],
         }));
     }
 
@@ -220,8 +227,8 @@ class ResortLists
             $jumps[$c] ??= ['code' => $c, 'name' => LostSkiAreas::COUNTRY_NAMES[$c] ?? $c, 'groups' => []];
             $jumps[$c]['groups'][] = ['id' => $g['id'], 'name' => $g['name']];
         }
-        $more = ['open-now' => 'ski resorts open now', 'night-skiing' => 'night skiing', 'ski-by-train' => 'skiing by train or bus', 'most-snowmaking' => 'the most snowmaking'];
-        return $page + ['jumps' => array_values($jumps), 'more' => array_values(array_filter(array_map(fn ($t, $n) => $t === $topic ? null
+        $more = ['open-now' => 'ski resorts open now', 'night-skiing' => 'night skiing', 'ski-by-train' => 'skiing by train or bus', 'most-snowmaking' => 'the most snowmaking', 'overnight-parking' => 'sleeping in the lot', 'uphill-skiing' => 'uphill skiing'];
+        return $page + ['jumps' => array_values($jumps), 'more' => array_values(array_filter(array_map(fn ($t, $n) => $t === $topic || ($country !== 'NA' && !empty(self::TOPICS[$t]['only'])) ? null
             : ['name' => $n, 'url' => self::url($t, $t !== 'most-snowmaking' && self::has($t, $country) ? $country : 'NA')], array_keys($more), $more)))];
     }
 
@@ -231,11 +238,11 @@ class ResortLists
      */
     public static function footer(): array
     {
-        $names = ['open-now' => 'Open now', 'night-skiing' => 'Night skiing', 'ski-by-train' => 'By train or bus', 'most-snowmaking' => 'Most snowmaking'];
+        $names = ['open-now' => 'Open now', 'night-skiing' => 'Night skiing', 'ski-by-train' => 'By train or bus', 'most-snowmaking' => 'Most snowmaking', 'overnight-parking' => 'Overnight parking', 'uphill-skiing' => 'Uphill skiing'];
         $links = [];
         foreach ($names as $topic => $name) {
             foreach (self::countries($topic) as $c) {
-                $for = $c === 'NA' ? array_filter(array_keys(self::PLACES), fn ($p) => $p === 'NA' || !self::has($topic, $p)) : [$c];
+                $for = $c === 'NA' && empty(self::TOPICS[$topic]['only']) ? array_filter(array_keys(self::PLACES), fn ($p) => $p === 'NA' || !self::has($topic, $p)) : [$c];
                 $links[] = ['name' => $name, 'url' => self::url($topic, $c), 'for' => implode(' ', $for)];
             }
         }
@@ -360,6 +367,58 @@ class ResortLists
         ];
     }
 
+    protected static function pageOvernightParking(array $rows, string $country, array $place, Carbon $now): array
+    {
+        $rows = self::byPlace($rows);
+        $lot = fn (string $answer) => array_values(array_filter($rows, fn ($r) => ($r['lot']['lot'] ?? null) === $answer));
+        [$yes, $no] = [$lot('yes'), $lot('no')];
+        $camp = array_values(array_filter($rows, fn ($r) => $r['camp']));
+        $car = count(array_filter($yes, fn ($r) => ($r['lot']['car'] ?? null) === true));
+        $silent = count(array_filter(self::in(Resort::countryCodes($country)), fn ($r) => $r['looked'] && !$r['lot']));
+        return [
+            'title' => 'Ski Resorts Where You Can Sleep in the Parking Lot: ' . count($yes) . ' in the US and Canada | Can They Make Snow?',
+            'description' => count($yes) . " ski resorts in {$place['where']} that let you stay overnight in the lot, in an RV, a van or a car: cost, nights, booking and toilets. And the " . count($no) . ' that say no.',
+            'heading' => 'Which ski resorts let you sleep in the parking lot?',
+            'summary' => 'As of ' . $now->format('M j, Y') . ', ' . count($yes) . (count($yes) === 1 ? " ski resort we track in {$place['where']} says you can stay overnight in its parking lots. " : " ski resorts we track in {$place['where']} say you can stay overnight in their parking lots. ")
+                . ($car ? ucfirst(self::number($car)) . ' of them ' . ($car === 1 ? 'says' : 'say') . ' that includes sleeping in an ordinary car; the rest name only RVs or vans. ' : 'They name RVs or vans, not ordinary cars. ')
+                . ucfirst(self::number(count($no))) . ' ' . (count($no) === 1 ? 'says' : 'say') . ' no.' . ($silent ? " We found no published rule for {$silent} more, so ask them first." : ''),
+            'groups' => array_values(array_filter([
+                ['id' => 'in-the-lot', 'name' => 'You can sleep in the lot', 'url' => null, 'rows' => $yes, 'show' => 'lot'],
+                ['id' => 'winter-camping', 'name' => 'A winter campground there or nearby', 'url' => null, 'rows' => $camp, 'show' => 'camp'],
+                ['id' => 'not-allowed', 'name' => 'They say no', 'url' => null, 'rows' => $no, 'show' => 'no'],
+            ], fn ($g) => $g['rows'])),
+        ];
+    }
+
+    protected static function pageUphillSkiing(array $rows, string $country, array $place, Carbon $now): array
+    {
+        $rows = self::byPlace($rows);
+        $by = fn (string $answer) => array_values(array_filter($rows, fn ($r) => $r['skin']['allowed'] === $answer));
+        $no = $by('no');
+        $allowed = array_values(array_filter($rows, fn ($r) => $r['skin']['allowed'] !== 'no'));
+        $ok = count($allowed);
+        $pass = count(array_filter($allowed, fn ($r) => ($r['skin']['pass'] ?? null) === true));
+        $silent = count(array_filter(self::in(Resort::countryCodes($country)), fn ($r) => $r['looked'] && !$r['skin']));
+        return [
+            'title' => "Uphill Skiing at Ski Resorts: {$ok} That Allow It, Passes and Hours | Can They Make Snow?",
+            'description' => "Which ski resorts in {$place['where']} let you skin up: {$ok} that allow it, whether you need an uphill pass, what it costs and when. And the " . count($no) . " that don't.",
+            'heading' => 'Which ski resorts allow uphill skiing?',
+            'summary' => 'As of ' . $now->format('M j, Y') . ", {$ok} ski " . ($ok === 1 ? 'resort' : 'resorts') . " we track in {$place['where']} " . ($ok === 1 ? 'has' : 'have') . " a policy that allows uphill skiing, and " . self::number($pass) . ' of them ' . ($pass === 1 ? 'asks' : 'ask') . ' for a pass or ticket. '
+                . ucfirst(self::number(count($no))) . " " . (count($no) === 1 ? "doesn't" : "don't") . ' allow it.' . ($silent ? " We found no published policy for {$silent} more, so ask them first." : '') . ' Routes close without notice, so check with the resort before every trip.',
+            // (Nearly every policy that allows it has limits, so by state, not by answer.)
+            'groups' => [...array_map(fn ($g) => $g + ['show' => 'skin'], self::byState($allowed, $country)),
+                ...($no ? [['id' => 'not-allowed', 'name' => 'Not allowed', 'url' => null, 'rows' => $no, 'show' => 'none']] : [])],
+        ];
+    }
+
+    /** By state (US first), then name, for lists grouped by their answer. */
+    protected static function byPlace(array $rows): array
+    {
+        $key = fn ($r) => [Resort::countryRank(Resort::countryOf($r['state'])), Resort::SUBDIVISION_NAMES[$r['state']] ?? $r['state'], $r['name']];
+        usort($rows, fn ($a, $b) => $key($a) <=> $key($b));
+        return $rows;
+    }
+
     /** Rows by state, in the order the site lists countries, then by name; $sort orders a state's own rows. */
     protected static function byState(array $rows, string $country, ?callable $sort = null): array
     {
@@ -476,6 +535,20 @@ class ResortLists
             $out[] = ['q' => "Which ski resorts in {$where} have the most snowmaking?", 'a' => $full
                 ? $lead . self::names($full, null, 8, true) . (count($full) === 1 ? ' covers' : ' cover') . ' all of it.' . ($rest && count($full) < 8 ? ' Next: ' . self::names($rest, fn ($r) => "{$r['pct']}%", 4, true) . '.' : '')
                 : $lead . 'the most is at ' . self::names($rest, fn ($r) => "{$r['pct']}%", 4, true) . '.', 'more' => $more('most-snowmaking', 'The most snowmaking anywhere')];
+        }
+
+        $lot = fn (string $answer) => array_values(array_filter($rows, fn ($r) => ($r['lot']['lot'] ?? null) === $answer));
+        [$yes, $no] = [$lot('yes'), $lot('no')];
+        if ($yes || $no) {
+            $as = [];
+            foreach ($yes as $r) {
+                $as[SkiCulture::who($r['lot'])][] = $r;
+            }
+            $silent = count(array_filter($rows, fn ($r) => $r['looked'] && !$r['lot']));
+            $out[] = ['q' => "Which ski resorts in {$where} let you sleep in the parking lot?", 'a' => ($yes
+                ? 'By their own rules: ' . lcfirst(implode(' ', array_map(fn ($who, $r) => 'In ' . $who . ', ' . self::names($r) . '.', array_keys($as), $as)))
+                : "None that we've found.") . ($no ? ' ' . self::names($no) . (count($no) === 1 ? ' says' : ' say') . ' no.' : '')
+                . ($silent ? ' We found no published rule for ' . ($silent === 1 ? 'one other' : self::number($silent) . ' others') . ', so ask first.' : ''), 'more' => $more('overnight-parking', 'Costs, nights and booking at each one')];
         }
         return $out;
     }

@@ -1,0 +1,817 @@
+[
+ {
+  "id": "mount-pleasant-of-edinboro/lunch/1",
+  "slug": "mount-pleasant-of-edinboro",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "You can use the upstairs loft, which has a crock pot area.",
+   "page": null,
+   "source": "https://www.skimountpleasant.com/about/faq",
+   "where": "FAQ answer about bringing your own food"
+  }
+ },
+ {
+  "id": "mt-bohemia/camp/1",
+  "slug": "mt-bohemia",
+  "fact": "camp",
+  "says": {
+   "name": "Mt. Bohemia camping",
+   "by": "resort",
+   "miles": 0,
+   "winter": true,
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": true,
+   "cost": null,
+   "costSeason": null,
+   "toilets": true,
+   "showers": null,
+   "hookups": null,
+   "detail": "Winter only, sites up to 25 feet wide. Porta-john in the parking lot, no pets, quiet hours from 11 PM.",
+   "page": null,
+   "source": "https://www.mtbohemia.com/camping/",
+   "where": "Camping Information/Rules"
+  }
+ },
+ {
+  "id": "mt-bohemia/stays/1",
+  "slug": "mt-bohemia",
+  "fact": "stays",
+  "says": {
+   "name": "Mt. Bohemia hostel",
+   "kind": "hostel",
+   "by": "resort",
+   "miles": 0,
+   "winter": true,
+   "cost": null,
+   "costSeason": null,
+   "detail": "Bring your own linens or a sleeping bag, and towels. No pets.",
+   "page": null,
+   "source": "https://www.mtbohemia.com/hostel/",
+   "where": "Hostel details"
+  }
+ },
+ {
+  "id": "whaleback/parking/1",
+  "slug": "whaleback",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": "Lots fill on weekends and powder days. Roadside parking is allowed on the side closest to the highway.",
+   "page": null,
+   "source": "https://whaleback.com/hours-location",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "whaleback/uphill/1",
+  "slug": "whaleback",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "During open hours, only the skin track on Ivory Run",
+   "detail": "Pass or day ticket needed. Stay off any trail with grooming or snowmaking equipment.",
+   "status": null,
+   "page": null,
+   "source": "https://www.whaleback.com/policies",
+   "where": "Uphill Travel"
+  }
+ },
+ {
+  "id": "whaleback/dogs/1",
+  "slug": "whaleback",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Dogs and other pets are not allowed on the mountain. Service dogs are the exception.",
+   "page": null,
+   "source": "https://www.whaleback.com/policies",
+   "where": "Dogs policy"
+  }
+ },
+ {
+  "id": "whaleback/lunch/1",
+  "slug": "whaleback",
+  "fact": "lunch",
+  "says": {
+   "allowed": "limited",
+   "detail": "Packaged snacks and water bottles are fine. Outside prepared food, such as pizza or crock pots, is not.",
+   "page": null,
+   "source": "https://www.whaleback.com/policies",
+   "where": "Outside food policy"
+  }
+ },
+ {
+  "id": "whaleback/grills/1",
+  "slug": "whaleback",
+  "fact": "grills",
+  "says": {
+   "allowed": "limited",
+   "detail": "Grills and tents may not block or take up extra parking spaces. No open flame fire pits.",
+   "page": null,
+   "source": "https://www.whaleback.com/policies",
+   "where": "Parking and tailgating rules"
+  }
+ },
+ {
+  "id": "lake-louise-ski-resort/overnight/1",
+  "slug": "lake-louise-ski-resort",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "Overnight parking and camping in the resort lots are not allowed.",
+   "page": null,
+   "source": "https://www.skilouise.com/?p=1843",
+   "where": "Please note, under free all-day parking"
+  }
+ },
+ {
+  "id": "lake-louise-ski-resort/camp/1",
+  "slug": "lake-louise-ski-resort",
+  "fact": "camp",
+  "says": {
+   "name": "Lake Louise Hard-sided Campground",
+   "by": "near",
+   "miles": null,
+   "winter": true,
+   "rv": true,
+   "car": null,
+   "tent": false,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "toilets": true,
+   "showers": true,
+   "hookups": true,
+   "detail": "Parks Canada site, open year round. Hard-sided units only, so no tents or soft pop-ups. Electrical hookups. Booking is strongly advised.",
+   "page": null,
+   "source": "https://parks.canada.ca/pn-np/ab/banff/activ/camping",
+   "where": "Lake Louise Hard-sided Campground"
+  }
+ },
+ {
+  "id": "lake-louise-ski-resort/parking/1",
+  "slug": "lake-louise-ski-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": "Most lots are free. Paid and priority parking are closest to the Lodge of Ten Peaks.",
+   "page": null,
+   "source": "https://www.skilouise.com/faq/",
+   "where": "Parking questions"
+  }
+ },
+ {
+  "id": "lake-louise-ski-resort/uphill/1",
+  "slug": "lake-louise-ski-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "No uphill traffic at the resort. Leaving from the resort into the backcountry needs a Backcountry Access Pass.",
+   "status": null,
+   "page": null,
+   "source": "https://www.skilouise.com/faq/",
+   "where": "Uphill traffic"
+  }
+ },
+ {
+  "id": "lake-louise-ski-resort/dogs/1",
+  "slug": "lake-louise-ski-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Welcome outside on the resort grounds, but not on the gondola unless a certified service animal.",
+   "page": null,
+   "source": "https://www.skilouise.com/faq/",
+   "where": "Dogs question"
+  }
+ },
+ {
+  "id": "lake-louise-ski-resort/grills/1",
+  "slug": "lake-louise-ski-resort",
+  "fact": "grills",
+  "says": {
+   "allowed": "no",
+   "detail": "Picnicking and camping in the parking lots are not allowed.",
+   "page": null,
+   "source": "https://www.skilouise.com/?p=1843",
+   "where": "Please note, under free all-day parking"
+  }
+ },
+ {
+  "id": "lake-louise-ski-resort/stays/1",
+  "slug": "lake-louise-ski-resort",
+  "fact": "stays",
+  "says": {
+   "name": "HI Lake Louise",
+   "kind": "hostel",
+   "by": "own",
+   "miles": null,
+   "winter": true,
+   "cost": null,
+   "costSeason": null,
+   "detail": "Open year round, with shared 4 to 6 bed rooms, ski storage and a waxing room.",
+   "page": null,
+   "source": "https://hihostels.ca/en/hostels/hi-lake-louise",
+   "where": "Hostel description and Open: Year-round"
+  }
+ },
+ {
+  "id": "mont-orignal/uphill/1",
+  "slug": "mont-orignal",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Outside opening hours, descend only on runs 5, 14 and 15",
+   "detail": "Ticket required, and it is not valid on the six-seat chair. One route is set aside for climbing.",
+   "status": null,
+   "page": null,
+   "source": "https://www.montorignal.com/randonnee-alpine/",
+   "where": "Randonnée alpine"
+  }
+ },
+ {
+  "id": "mont-orignal/dogs/1",
+  "slug": "mont-orignal",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "No pets on lifts, alpine runs or uphill tours. Leashed dogs are allowed on the cross-country trails along the river only.",
+   "page": null,
+   "source": "https://www.montorignal.com/codedeconduiteetanimaux/",
+   "where": "Chiens et animaux de compagnie"
+  }
+ },
+ {
+  "id": "mont-orignal/lunch/1",
+  "slug": "mont-orignal",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "Three rooms are set aside for people who bring their own lunch.",
+   "page": null,
+   "source": "https://www.montorignal.com/bar-et-restaurant/",
+   "where": "Bar et restaurant, sentence about bringing your lunch"
+  }
+ },
+ {
+  "id": "ski-bluewood/overnight/1",
+  "slug": "ski-bluewood",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": true,
+   "tent": null,
+   "booking": true,
+   "cost": null,
+   "costSeason": null,
+   "nights": 4,
+   "toilets": false,
+   "showers": null,
+   "hookups": false,
+   "detail": "Print and display your reservation. No water or power, and no public restrooms outside operating hours. RVs use the east side of the main lot.",
+   "page": null,
+   "source": "https://bluewood.com/rv",
+   "where": "RV and car camping rules"
+  }
+ },
+ {
+  "id": "ski-bluewood/parking/1",
+  "slug": "ski-bluewood",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": null,
+   "page": null,
+   "source": "https://bluewood.com/parking-guide",
+   "where": "All parking is free"
+  }
+ },
+ {
+  "id": "boyne-mountain/parking/1",
+  "slug": "boyne-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": null,
+   "page": null,
+   "source": "https://www.boynemountain.com/getting-here",
+   "where": "Parking is always free"
+  }
+ },
+ {
+  "id": "boyne-mountain/uphill/1",
+  "slug": "boyne-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "From one hour before opening through posted operating hours",
+   "detail": "Season pass or day ticket needed. Use only the designated routes. No dogs except service dogs.",
+   "status": null,
+   "page": null,
+   "source": "https://www.boynemountain.com/resort-services-and-policies/resort-faq",
+   "where": "Uphill Travel FAQ"
+  }
+ },
+ {
+  "id": "boyne-mountain/dogs/1",
+  "slug": "boyne-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs are welcome in most outdoor areas. Not in dining spaces or on chairlifts in winter.",
+   "page": null,
+   "source": "https://www.boynemountain.com/resort-services-and-policies/resort-faq",
+   "where": "Pet Policy: pet-friendly spaces and restricted areas"
+  }
+ },
+ {
+  "id": "boyne-mountain/skim/1",
+  "slug": "boyne-mountain",
+  "fact": "skim",
+  "says": {
+   "name": "Slush Cup",
+   "date": "2027-03-21",
+   "usual": null,
+   "detail": "Pond crossing that closes Carnival Weekend. Full 2027 details are still to come.",
+   "page": "2026-27",
+   "source": "https://www.boynemountain.com/upcoming-events/slush-cup",
+   "where": "Slush Cup event page"
+  }
+ },
+ {
+  "id": "lakeridge-resort/parking/1",
+  "slug": "lakeridge-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": null,
+   "page": null,
+   "source": "https://ski-lakeridge.com/general-info/frequently-asked-questions/",
+   "where": "Parking question"
+  }
+ },
+ {
+  "id": "lakeridge-resort/dogs/1",
+  "slug": "lakeridge-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Pets are not allowed in the resort areas. Service animals are welcome, but not on the hills.",
+   "page": null,
+   "source": "https://ski-lakeridge.com/general-info/frequently-asked-questions/",
+   "where": "Pets question"
+  }
+ },
+ {
+  "id": "lakeridge-resort/lunch/1",
+  "slug": "lakeridge-resort",
+  "fact": "lunch",
+  "says": {
+   "allowed": "limited",
+   "detail": "Homemade bagged lunches are fine in the cafeteria. Food bought elsewhere and cooking equipment are not.",
+   "page": null,
+   "source": "https://ski-lakeridge.com/general-info/frequently-asked-questions/",
+   "where": "Outside food question"
+  }
+ },
+ {
+  "id": "loveland-ski-area/parking/1",
+  "slug": "loveland-ski-area",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Free shuttles run between the Basin and Valley areas.",
+   "page": "2026-27",
+   "source": "https://skiloveland.com/plan-your-trip/faq/",
+   "where": "Parking and shuttle questions"
+  }
+ },
+ {
+  "id": "loveland-ski-area/uphill/1",
+  "slug": "loveland-ski-area",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$50 a season",
+   "costSeason": "2025-26",
+   "when": "Outside operating hours only (not 8 AM to 4:30 PM)",
+   "detail": "Get a physical uphill pass and stay on the marked route. Season passes include access.",
+   "status": "https://skiloveland.com/the-mountain/uphill-access/",
+   "page": "2026-27",
+   "source": "https://skiloveland.com/the-mountain/uphill-access/",
+   "where": "Uphill Access rules and passes"
+  }
+ },
+ {
+  "id": "loveland-ski-area/dogs/1",
+  "slug": "loveland-ski-area",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Under voice command at the Basin before and after operating hours. Not at the Valley.",
+   "page": "2026-27",
+   "source": "https://skiloveland.com/the-mountain/uphill-access/",
+   "where": "Uphill Access, dogs"
+  }
+ },
+ {
+  "id": "mammoth-mountain/overnight/1",
+  "slug": "mammoth-mountain",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "No overnight parking or camping in any Mammoth lot in winter.",
+   "page": null,
+   "source": "https://www.mammothmountain.com/discover-mammoth/getting-around/parking",
+   "where": "Overnight parking"
+  }
+ },
+ {
+  "id": "mammoth-mountain/parking/1",
+  "slug": "mammoth-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": "Base lodge lots are free. Paid preferred parking is first come, first served.",
+   "page": null,
+   "source": "https://www.mammothmountain.com/discover-mammoth/getting-around/parking",
+   "where": "Base lodge parking and Preferred Parking"
+  }
+ },
+ {
+  "id": "mammoth-mountain/uphill/1",
+  "slug": "mammoth-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$79",
+   "costSeason": "2026-27",
+   "when": "Only during ski area operating hours",
+   "detail": "Designated routes only, with a season uphill pass and armband. Routes close for avalanche work.",
+   "status": "https://www.mammothmountain.com/things-to-do/activities/uphill-access",
+   "page": "2026-27",
+   "source": "https://www.mammothmountain.com/things-to-do/activities/uphill-access",
+   "where": "Uphill access passes and rules"
+  }
+ },
+ {
+  "id": "mammoth-mountain/dogs/1",
+  "slug": "mammoth-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs are allowed in the parking lots, but not on the slopes, lifts or gondolas.",
+   "page": null,
+   "source": "https://www.mammothmountain.com/about/mammoth-faq",
+   "where": "Dogs, winter"
+  }
+ },
+ {
+  "id": "mt-shasta-ski-park/overnight/1",
+  "slug": "mt-shasta-ski-park",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": false,
+   "cost": null,
+   "costSeason": null,
+   "nights": 3,
+   "toilets": null,
+   "showers": null,
+   "hookups": false,
+   "detail": "Get a permit at Guest Services. RVs must be self-contained. Spaces are limited, first come, first served.",
+   "page": null,
+   "source": "https://www.skipark.com/getting-here-and-parking-faq",
+   "where": "RV parking"
+  }
+ },
+ {
+  "id": "mt-shasta-ski-park/parking/1",
+  "slug": "mt-shasta-ski-park",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": "none",
+   "detail": "First come, first served. A ticket or season pass does not guarantee a space.",
+   "page": null,
+   "source": "https://www.skipark.com/getting-here-and-parking-faq",
+   "where": "Parking questions"
+  }
+ },
+ {
+  "id": "mt-shasta-ski-park/uphill/1",
+  "slug": "mt-shasta-ski-park",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "No uphill traffic, and nobody is allowed on the slopes when the area is closed.",
+   "status": null,
+   "page": null,
+   "source": "https://www.skipark.com/winter/operations",
+   "where": "Uphill traffic"
+  }
+ },
+ {
+  "id": "mt-shasta-ski-park/dogs/1",
+  "slug": "mt-shasta-ski-park",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Dogs must be leashed and stay in the parking lots.",
+   "page": null,
+   "source": "https://www.skipark.com/winter/roads",
+   "where": "Parking lot rules"
+  }
+ },
+ {
+  "id": "powderhorn-mountain-resort/parking/1",
+  "slug": "powderhorn-mountain-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": "Three paved lots sit directly below the Base Lodge.",
+   "page": null,
+   "source": "https://www.powderhorn.com/explore/about/first-time-visitors.html",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "powderhorn-mountain-resort/uphill/1",
+  "slug": "powderhorn-mountain-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Uphill ticket or armband needed, sold in person. Early in the season, stay on the West End.",
+   "status": null,
+   "page": null,
+   "source": "https://powderhorn.com/explore/about/uphill-policy.html",
+   "where": "Uphill Policy"
+  }
+ },
+ {
+  "id": "powderhorn-mountain-resort/dogs/1",
+  "slug": "powderhorn-mountain-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Dogs are not allowed on the mountain at any time.",
+   "page": null,
+   "source": "https://powderhorn.com/explore/about/uphill-policy.html",
+   "where": "Uphill Policy, dogs"
+  }
+ },
+ {
+  "id": "purgatory-resort/parking/1",
+  "slug": "purgatory-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "At peak times the Main Village lot is only for cars with four or more people.",
+   "page": "2026-27",
+   "source": "https://www.purgatory.ski/transportation-and-shuttle-services/",
+   "where": "Winter 2026-2027 Parking Update"
+  }
+ },
+ {
+  "id": "purgatory-resort/uphill/1",
+  "slug": "purgatory-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "No skinning, hiking or snowshoeing uphill at the resort. It points tourers to forest land off Road 578.",
+   "status": null,
+   "page": null,
+   "source": "https://www.purgatory.ski/resort-policies/",
+   "where": "Uphill Access"
+  }
+ },
+ {
+  "id": "purgatory-resort/dogs/1",
+  "slug": "purgatory-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Dogs must be on a leash of 6 feet or less in resort areas.",
+   "page": null,
+   "source": "https://www.purgatory.ski/resort-policies/",
+   "where": "Mountain Safety, wildlife and dogs"
+  }
+ },
+ {
+  "id": "sugarloaf/overnight/1",
+  "slug": "sugarloaf",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": false,
+   "showers": false,
+   "hookups": false,
+   "detail": "Lot E only. Self-contained single units to 25 feet, no trailers. Move to a new spot daily and post your name and phone in the window.",
+   "page": null,
+   "source": "https://www.sugarloaf.com/parking-and-shuttles",
+   "where": "Winter overnight parking"
+  }
+ },
+ {
+  "id": "sugarloaf/parking/1",
+  "slug": "sugarloaf",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": "No trailers or tow-behinds in any lot.",
+   "page": null,
+   "source": "https://www.sugarloaf.com/parking-and-shuttles",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "sugarloaf/uphill/1",
+  "slug": "sugarloaf",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Up from 7 AM, down from 8:30 AM; start descending by 3:50 PM",
+   "detail": "Season pass or day ticket plus wristband. Check Uphill Status on the Mountain Report before climbing.",
+   "status": "https://www.sugarloaf.com/uphill-access",
+   "page": null,
+   "source": "https://www.sugarloaf.com/uphill-access",
+   "where": "Uphill Access / Trail Use Policy"
+  }
+ },
+ {
+  "id": "sugarloaf/dogs/1",
+  "slug": "sugarloaf",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Keep pets leashed. They are not allowed on the mountain trails above the Base Lodge.",
+   "page": null,
+   "source": "https://www.sugarloaf.com/know-before-you-go",
+   "where": "Pets; the trail ban is on the uphill access page"
+  }
+ },
+ {
+  "id": "sugarloaf/skim/1",
+  "slug": "sugarloaf",
+  "fact": "skim",
+  "says": {
+   "name": "Reggae Festival",
+   "date": "2027-04-09",
+   "usual": null,
+   "detail": "The 39th festival, April 9 to 11. Self-contained vehicles can stay overnight in Lot E.",
+   "page": "2026-27",
+   "source": "https://www.sugarloaf.com/events/reggae-festival",
+   "where": "39th Annual Reggae Festival"
+  }
+ },
+ {
+  "id": "mt-baker/overnight/1",
+  "slug": "mt-baker",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": null,
+   "tent": false,
+   "booking": true,
+   "cost": null,
+   "costSeason": null,
+   "nights": 7,
+   "toilets": true,
+   "showers": null,
+   "hookups": false,
+   "detail": "Self-contained rigs at Heather Meadows and White Salmon, winter only. Pets stay secured in vehicles overnight.",
+   "page": null,
+   "source": "https://www.mtbaker.us/getting-here/overnight-parking/op-occupied-vehicles/",
+   "where": "Occupied vehicles rules"
+  }
+ },
+ {
+  "id": "mt-baker/parking/1",
+  "slug": "mt-baker",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": "none",
+   "detail": "No day parking reservations. Overnight stays do need one.",
+   "page": null,
+   "source": "https://www.mtbaker.us/getting-here/parking-travel-tips/",
+   "where": "Parking reservations and fees"
+  }
+ },
+ {
+  "id": "mt-baker/uphill/1",
+  "slug": "mt-baker",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "Never 5 PM to 9 AM; designated routes only in open hours",
+   "detail": "From White Salmon, use the marked route. From Heather Meadows, stay outside the ski area boundary. Check signs first.",
+   "status": "https://www.mtbaker.us/safety-education/mountain-safety/uphill-travel-guidelines/",
+   "page": null,
+   "source": "https://www.mtbaker.us/safety-education/mountain-safety/uphill-travel-guidelines/",
+   "where": "Uphill Travel Policy, designated routes and times"
+  }
+ },
+ {
+  "id": "mt-baker/lunch/1",
+  "slug": "mt-baker",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "Sack lunches are welcome in the designated areas.",
+   "page": null,
+   "source": "https://www.mtbaker.us/the-mountain/mountain-info-faq/",
+   "where": "Sack lunch question"
+  }
+ }
+]

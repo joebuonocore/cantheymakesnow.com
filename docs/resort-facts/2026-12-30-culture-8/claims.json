@@ -1,0 +1,590 @@
+[
+ {
+  "id": "whitetail-resort/parking/1",
+  "slug": "whitetail-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": null,
+   "page": null,
+   "source": "https://www.skiwhitetail.com/plan-your-trip/more-options/first-timers-guide.aspx",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "whitetail-resort/uphill/1",
+  "slug": "whitetail-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "7:00 to 8:45 AM only",
+   "detail": "Designated trails only, never during operating hours. No emergency services at that hour, and no pets.",
+   "status": null,
+   "page": null,
+   "source": "https://www.skiwhitetail.com/the-mountain/about-the-mountain/mountain-safety.aspx",
+   "where": "Uphill Access Policy"
+  }
+ },
+ {
+  "id": "whitetail-resort/dogs/1",
+  "slug": "whitetail-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leash of 4 feet or less. Never leave a pet in a car or alone on the grounds. No pets on uphill routes.",
+   "page": null,
+   "source": "https://www.skiwhitetail.com/-/media/whitetail/files/resort-info/wt_visiting-pet-policy-2019.ashx",
+   "where": "Visiting Pet Policy (PDF)"
+  }
+ },
+ {
+  "id": "bridger-bowl/parking/1",
+  "slug": "bridger-bowl",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": "none",
+   "detail": "Overnight camping and trailers need permission first. Lot A is for 3 or more per car, youth programs and skiers with disabilities.",
+   "page": null,
+   "source": "https://bridgerbowl.com/mountain/getting-here",
+   "where": "Parking; Camping & Trailers"
+  }
+ },
+ {
+  "id": "bridger-bowl/uphill/1",
+  "slug": "bridger-bowl",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Banned day and night inside the ski area all winter, except the designated Ridge and Fingers access routes.",
+   "status": null,
+   "page": null,
+   "source": "https://cdn.sanity.io/files/fkchcud5/production/5da68fc5f1818aff0ca8d75a0f5b99a4290519dd.pdf",
+   "where": "Uphill Travel Restriction, page 2 (PDF linked from the Safety page)"
+  }
+ },
+ {
+  "id": "snowriver-mountain-resort/skim/1",
+  "slug": "snowriver-mountain-resort",
+  "fact": "skim",
+  "says": {
+   "name": "Slush Cup",
+   "date": "2027-03-27",
+   "usual": null,
+   "detail": "At Black River Basin. Sign up there on the day.",
+   "page": null,
+   "source": "https://www.snowriver.com/things-to-do/upcoming-events/slush-cup",
+   "where": "Slush Cup event page"
+  }
+ },
+ {
+  "id": "wisp-resort/uphill/1",
+  "slug": "wisp-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Daylight only, outside downhill operating hours",
+   "detail": "Needs an uphill pass with photo ID and a signed release. Designated routes only, with no ski patrol.",
+   "status": null,
+   "page": null,
+   "source": "https://www.wispresort.com/safety_stats/",
+   "where": "Uphill Travel"
+  }
+ },
+ {
+  "id": "wisp-resort/dogs/1",
+  "slug": "wisp-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Pets are not allowed on trails or slopes.",
+   "page": null,
+   "source": "https://www.wispresort.com/safety_stats/",
+   "where": "Pets and service animals"
+  }
+ },
+ {
+  "id": "apex-mountain-resort/stays/1",
+  "slug": "apex-mountain-resort",
+  "fact": "stays",
+  "says": {
+   "name": "HI Penticton",
+   "kind": "hostel",
+   "by": "own",
+   "miles": null,
+   "winter": true,
+   "cost": null,
+   "costSeason": null,
+   "detail": "In Penticton. Reception is open only 8 to 11 AM and 5 to 9 PM, so plan your arrival.",
+   "page": null,
+   "source": "https://hihostels.ca/en/destinations/british-columbia/hi-penticton",
+   "where": "Open: Year-round"
+  }
+ },
+ {
+  "id": "beaver-mountain/parking/1",
+  "slug": "beaver-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": "The FAQ bars overnight parking but allows camping in the lot with permission. Check in at the ticket counter first.",
+   "page": null,
+   "source": "https://www.skithebeav.com/faq-2/",
+   "where": "Parking and camping questions"
+  }
+ },
+ {
+  "id": "beaver-mountain/uphill/1",
+  "slug": "beaver-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Needs an uphill pass, waiver and armband. Stay on the set route once open, and park only in the lower lot.",
+   "status": null,
+   "page": null,
+   "source": "https://www.skithebeav.com/mountain/mountain-safety/uphill-traffic-policy-rules-guidelines-and-map/",
+   "where": "Uphill Traffic Policy"
+  }
+ },
+ {
+  "id": "beaver-mountain/dogs/1",
+  "slug": "beaver-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Never on the hill or in any building. Leashed dogs are allowed in the parking lot.",
+   "page": null,
+   "source": "https://www.skithebeav.com/faq-2/",
+   "where": "Do you allow dogs?"
+  }
+ },
+ {
+  "id": "bolton-valley/uphill/1",
+  "slug": "bolton-valley",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$20 midweek, $40 peak weekends",
+   "costSeason": "2025-26",
+   "when": "Timberline route closed 9 PM to 5 AM",
+   "detail": "Day ticket or season pass needed at all times. Two set routes only, never to the top of Vista Peak.",
+   "status": "https://snow.boltonvalley.com/snow-report/",
+   "page": "2025-26",
+   "source": "https://www.boltonvalley.com/the-resort/uphill-policy/",
+   "where": "Bolton Valley Uphill Policy Winter 2025-2026"
+  }
+ },
+ {
+  "id": "bolton-valley/dogs/1",
+  "slug": "bolton-valley",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "No dogs on downhill ski trails or uphill routes.",
+   "page": "2025-26",
+   "source": "https://www.boltonvalley.com/the-resort/uphill-policy/",
+   "where": "Uphill policy, dog rules"
+  }
+ },
+ {
+  "id": "bolton-valley/skim/1",
+  "slug": "bolton-valley",
+  "fact": "skim",
+  "says": {
+   "name": "Spring Thing Pond Skim",
+   "date": null,
+   "usual": "end of the ski season",
+   "detail": "Ages 12 and up. Register online ahead and have a lift ticket or pass.",
+   "page": "2025-26",
+   "source": "https://www.boltonvalley.com/springthing/",
+   "where": "Bolton Valley Spring Thing 2026"
+  }
+ },
+ {
+  "id": "cranmore-mountain/overnight/1",
+  "slug": "cranmore-mountain",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": null,
+   "page": null,
+   "source": "https://cranmore.com/faq",
+   "where": "Resort Policies, Parking"
+  }
+ },
+ {
+  "id": "cranmore-mountain/parking/1",
+  "slug": "cranmore-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": "none",
+   "detail": "First come, first served.",
+   "page": null,
+   "source": "https://cranmore.com/preparing-for-your-trip",
+   "where": "Getting Here, Parking"
+  }
+ },
+ {
+  "id": "cranmore-mountain/uphill/1",
+  "slug": "cranmore-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Set hours by route, between 7 AM and 3:30 PM (South Slope later on night ski days)",
+   "detail": "Uphill ticket or season pass, worn visibly. Designated routes only and no dogs.",
+   "status": "https://cranmore.com/snow-report",
+   "page": null,
+   "source": "https://cranmore.com/uphill-travel",
+   "where": "Uphill Travel routes and hours"
+  }
+ },
+ {
+  "id": "cranmore-mountain/dogs/1",
+  "slug": "cranmore-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs are welcome, but not on chairlifts, ski trails or bike trails.",
+   "page": null,
+   "source": "https://cranmore.com/faq",
+   "where": "Resort Policies, Pets"
+  }
+ },
+ {
+  "id": "cranmore-mountain/grills/1",
+  "slug": "cranmore-mountain",
+  "fact": "grills",
+  "says": {
+   "allowed": "no",
+   "detail": "Open flames and fires are banned in all parking areas.",
+   "page": null,
+   "source": "https://cranmore.com/faq",
+   "where": "Resort Policies, Parking"
+  }
+ },
+ {
+  "id": "greek-peak/uphill/1",
+  "slug": "greek-peak",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "From 7 AM, ending before the lifts start; times vary by route",
+   "detail": "Season pass or a ticket bought the day before. Set routes, with helmet, reflective vest and headlamp. No dogs.",
+   "status": null,
+   "page": null,
+   "source": "https://www.greekpeak.net/uphill-skiing-skinning-at-greek-peak/",
+   "where": "Uphill Skiing/Skinning"
+  }
+ },
+ {
+  "id": "greek-peak/skim/1",
+  "slug": "greek-peak",
+  "fact": "skim",
+  "says": {
+   "name": "Greek Peak Pond Skim",
+   "date": "2027-03-27",
+   "usual": null,
+   "detail": null,
+   "page": null,
+   "source": "https://www.greekpeak.net/events-at-greek-peak/",
+   "where": "March 2027, Pond Skim"
+  }
+ },
+ {
+  "id": "grouse-mountain/parking/1",
+  "slug": "grouse-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": null,
+   "costSeason": null,
+   "reserve": null,
+   "detail": "All lots at the base are pay parking. Pay by phone app or at the lot machines.",
+   "page": null,
+   "source": "https://www.grousemountain.com/location-hours",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "grouse-mountain/dogs/1",
+  "slug": "grouse-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Dogs are on the list of items you can't bring.",
+   "page": null,
+   "source": "https://www.grousemountain.com/faq",
+   "where": "What can't I bring?"
+  }
+ },
+ {
+  "id": "hudson-bay-mountain/parking/1",
+  "slug": "hudson-bay-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": null,
+   "costSeason": null,
+   "reserve": null,
+   "detail": "Overnight parking up to 5 nights on the high side of lot P2, with no power.",
+   "page": null,
+   "source": "https://www.hudsonbaymountain.com/connect",
+   "where": "FAQ, overnight parking"
+  }
+ },
+ {
+  "id": "hudson-bay-mountain/uphill/1",
+  "slug": "hudson-bay-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "Patrolled runs only outside operating days and hours",
+   "detail": "While open, tour outside the boundary or on the Ptarmigan uptrack, with a ticket from the box by the Skyline Chair.",
+   "status": null,
+   "page": null,
+   "source": "https://www.hudsonbaymountain.com/safetyandrisk",
+   "where": "Uphill travel (also the uphill question at /connect)"
+  }
+ },
+ {
+  "id": "hudson-bay-mountain/dogs/1",
+  "slug": "hudson-bay-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leash and clean up in the base area. No dogs on any lift.",
+   "page": null,
+   "source": "https://www.hudsonbaymountain.com/safetyandrisk",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "manning-park-resort/camp/1",
+  "slug": "manning-park-resort",
+  "fact": "camp",
+  "says": {
+   "name": "Skyview RV Campground",
+   "by": "resort",
+   "miles": null,
+   "winter": true,
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": true,
+   "cost": null,
+   "costSeason": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": true,
+   "detail": "Full hookup sites open all year, with a shuttle to the alpine ski area. Book with Skyview directly.",
+   "page": null,
+   "source": "https://manningpark.com/camping/",
+   "where": "Skyview RV Campground"
+  }
+ },
+ {
+  "id": "manning-park-resort/camp/2",
+  "slug": "manning-park-resort",
+  "fact": "camp",
+  "says": {
+   "name": "Lone Duck One",
+   "by": "near",
+   "miles": null,
+   "winter": true,
+   "rv": true,
+   "car": null,
+   "tent": true,
+   "booking": false,
+   "cost": null,
+   "costSeason": null,
+   "toilets": true,
+   "showers": null,
+   "hookups": null,
+   "detail": "Winter campground, October to April, for tents and self-contained units. You may have to walk in from your vehicle.",
+   "page": null,
+   "source": "https://manningpark.com/camping/",
+   "where": "Lone Duck One"
+  }
+ },
+ {
+  "id": "manning-park-resort/uphill/1",
+  "slug": "manning-park-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Set backcountry routes only, with a ticket or pass (backcountry ticket is free). Back after 4:30 PM? Park at Strawberry Flats.",
+   "status": null,
+   "page": null,
+   "source": "https://manningpark.com/winter-activities/",
+   "where": "Backcountry Access"
+  }
+ },
+ {
+  "id": "manning-park-resort/dogs/1",
+  "slug": "manning-park-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Keep dogs leashed everywhere in the park. No pets in park buildings.",
+   "page": null,
+   "source": "https://manningpark.com/winter-activities/",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "sunlight-mountain/parking/1",
+  "slug": "sunlight-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": null,
+   "reserve": null,
+   "detail": "Winter overnight parking: 2 nights max, first come, ask attendants where. Camping is banned in the ski area.",
+   "page": null,
+   "source": "https://sunlightmtn.com/faqs/",
+   "where": "Can I park overnight? and Is parking free? (camping ban is on Mountain Policies)"
+  }
+ },
+ {
+  "id": "sunlight-mountain/uphill/1",
+  "slug": "sunlight-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Sunlight uphill pass needed, free to season passholders. Designated routes only; closed during snowmaking.",
+   "status": null,
+   "page": null,
+   "source": "https://sunlightmtn.com/mountain-information/mountain-policies",
+   "where": "Uphill travel"
+  }
+ },
+ {
+  "id": "sunlight-mountain/dogs/1",
+  "slug": "sunlight-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "No dogs in winter, on the mountain or in the base lodge. Service animals are excepted.",
+   "page": null,
+   "source": "https://sunlightmtn.com/mountain-information/mountain-policies",
+   "where": "Pets policy"
+  }
+ },
+ {
+  "id": "sunlight-mountain/lunch/1",
+  "slug": "sunlight-mountain",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "You can bring your own food and non-alcoholic drinks. No outside alcohol.",
+   "page": null,
+   "source": "https://sunlightmtn.com/faqs/",
+   "where": "Can I bring outside food or drinks to Sunlight?"
+  }
+ },
+ {
+  "id": "titus-mountain/uphill/1",
+  "slug": "titus-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Daylight only; no skiing down before 9 AM or after 4 PM",
+   "detail": "Season pass or uphill day ticket needed. Keep to the side of the trail where skiers can see you.",
+   "status": null,
+   "page": null,
+   "source": "https://www.titusmountain.com/xc-uphill-tickets",
+   "where": "Skin & Ski"
+  }
+ },
+ {
+  "id": "wilmot-mountain/dogs/1",
+  "slug": "wilmot-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "No animals on the hill or on the lifts.",
+   "page": null,
+   "source": "https://www.wilmotmountain.com/the-mountain/about-the-mountain/mountain-safety.aspx",
+   "where": "Uphill Access"
+  }
+ },
+ {
+  "id": "wintergreen-resort/uphill/1",
+  "slug": "wintergreen-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Operating hours only; Highlands until 3:15 PM, Tyro until an hour before dusk",
+   "detail": "Season or day lift pass and check-in at Ski Patrol Dispatch. Some trails are closed to uphill travel.",
+   "status": null,
+   "page": null,
+   "source": "https://www.wintergreenresort.com/safety-stats/",
+   "where": "Uphill Travel"
+  }
+ },
+ {
+  "id": "wintergreen-resort/dogs/1",
+  "slug": "wintergreen-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "No pets on trails or slopes.",
+   "page": null,
+   "source": "https://www.wintergreenresort.com/safety-stats/",
+   "where": "Pets"
+  }
+ }
+]

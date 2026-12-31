@@ -1,0 +1,23 @@
+url = "/overnight-parking"
+layout = "default"
+title = "Overnight parking"
+description = "Which ski resorts let you sleep in the parking lot, who it's for and what it costs, and those that say no. (ResortLists; the page is partials/resort-list.htm.)"
+meta_title = "Overnight parking at ski resorts | Can They Make Snow?"
+meta_description = "Which ski resorts let you sleep in the parking lot, who it's for and what it costs, and those that say no."
+==
+<?php
+function onStart()
+{
+    $list = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::page('overnight-parking', $this->param('country'));
+    if (!$list) {
+        $this->controller->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+    $this['list'] = $list;
+    $this['canonicalUrl'] = str_replace(rtrim(url('/'), '/'), 'https://cantheymakesnow.com', $list['url']);
+    $this->page->meta_title = $list['title'];
+    $this->page->meta_description = $list['description'];
+}
+?>
+==
+{% partial 'resort-list' %}

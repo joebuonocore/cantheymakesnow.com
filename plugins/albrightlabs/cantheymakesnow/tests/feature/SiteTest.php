@@ -880,7 +880,8 @@ class SiteTest extends PluginTestCase
         foreach (array_count_values(array_merge(...array_map(fn ($l) => array_map(fn ($p) => $l['name'] . ' ' . $p, explode(' ', $l['for'])), $lists::footer()))) as $what => $n) {
             $this->assertSame(1, $n, $what);
         }
-        $this->assertSame(16, array_sum(array_map(fn ($l) => count(explode(' ', $l['for'])), $lists::footer())));
+        // (Four lists in four parts of the world, and two that are only about the US and Canada.)
+        $this->assertSame(18, array_sum(array_map(fn ($l) => count(explode(' ', $l['for'])), $lists::footer())));
         // Built again without a gap, and kept when that fails.
         \Illuminate\Support\Facades\Cache::put($lists::CACHE, ['old'], 60);
         \AlbrightLabs\CanTheyMakeSnow\Classes\GettingThere::use(['resorts' => 'broken']);
@@ -934,6 +935,55 @@ class SiteTest extends PluginTestCase
         // A live next step on the guides and on Page not found.
         foreach (['/snowmaking-guide', '/snowmaking-science', '/snowmaking-history', '/no-such-page'] as $path) {
             $this->get($path)->assertSee('class="popular-resorts"', false);
+        }
+    }
+
+    /** Sleeping in the lot and uphill: the resort's page, its state's answer and the lists say the same, and only for the US and Canada. */
+    public function testHouseRulesAreTheSameEverywhere()
+    {
+        $culture = \AlbrightLabs\CanTheyMakeSnow\Classes\SkiCulture::class;
+        $lists = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::class;
+        $in = Resort::isEnabled()->where('state', 'VT')->orderBy('name')->limit(4)->get(['slug', 'name'])->all();
+        $this->assertCount(4, $in);
+        [$rv, $no, $silent, $unread] = $in;
+        $from = ['source' => 'https://hill.example/rules', 'checked' => \Carbon\Carbon::now()->toDateString()];
+        $culture::use(['looked' => [$rv->slug => $from['checked'], $no->slug => $from['checked'], $silent->slug => $from['checked']], 'resorts' => [
+            $rv->slug => ['overnight' => ['lot' => 'yes', 'rv' => true, 'booking' => true] + $from, 'uphill' => ['allowed' => 'limited', 'pass' => true] + $from],
+            $no->slug => ['overnight' => ['lot' => 'no', 'detail' => 'Vehicles left overnight are towed.'] + $from, 'uphill' => ['allowed' => 'no'] + $from],
+            $silent->slug => ['dogs' => ['allowed' => 'no'] + $from],
+        ]]);
+        $text = fn (string $path) => html_entity_decode(preg_replace('/\s+/', ' ', strip_tags($this->get($path)->assertStatus(200)->getContent())), ENT_QUOTES);
+        try {
+            $page = $text('/resorts/' . $rv->slug);
+            $this->assertStringContainsString("Yes, in an RV or van, with a booking. It doesn't mention sleeping in an ordinary car, so ask first.", $page);
+            $this->assertStringContainsString("Can you sleep in the parking lot at {$rv->name}? Yes, in an RV or van, with a booking.", $page);
+            $this->assertStringContainsString('Vehicles left overnight are towed.', $text('/resorts/' . $no->slug));
+            $page = $text('/resorts/' . $silent->slug);
+            $this->assertStringContainsString($culture::ASK, $page);
+            $this->assertStringNotContainsString("Can you sleep in the parking lot at", $page);
+            // Its site was never read: nothing is said either way.
+            $this->get('/resorts/' . $unread->slug)->assertDontSee('id="resortRulesTitle"', false)->assertDontSee('No published rule');
+
+            $state = $text('/resorts/vermont');
+            $this->assertStringContainsString("By their own rules: in an RV or van, {$rv->name}. {$no->name} says no. We found no published rule for one other, so ask first.", $state);
+            $page = $text('/overnight-parking');
+            $this->assertStringContainsString('You can sleep in the lot 1 resort', $page);
+            $this->assertStringContainsString('1 ski resort we track in the US and Canada says you can stay overnight in its parking lots.', $page);
+            $this->assertStringContainsString('An RV or van (ask about cars)', $page);
+            $this->assertStringContainsString('We found no published rule for 1 more', $page);
+            $page = $text('/uphill-skiing');
+            $this->assertStringContainsString('Vermont 1 resort', $page);
+            $this->assertStringContainsString('Not allowed 1 resort', $page);
+            // Not offered where they say nothing: the footer's links for Japan, and Japan's other lists.
+            foreach ($lists::footer() as $link) {
+                if (str_contains($link['url'], 'overnight-parking') || str_contains($link['url'], 'uphill-skiing')) {
+                    $this->assertSame('NA', $link['for']);
+                }
+            }
+            $this->assertEmpty(preg_grep('/overnight|uphill/', array_column($lists::page('night-skiing', 'japan')['more'], 'url')));
+            $this->get('/overnight-parking/japan')->assertStatus(404);
+        } finally {
+            $culture::use(null);
         }
     }
 

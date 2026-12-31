@@ -1,0 +1,149 @@
+[
+ {
+  "id": "mont-belu/uphill/1",
+  "slug": "mont-belu",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": "C$10.50 plus taxes a visit",
+   "costSeason": "2026-27",
+   "when": null,
+   "detail": "Marked climbing trail, for going up only. Access hours are posted at the trail entrance, where you pay by scanning a code.",
+   "status": null,
+   "page": null,
+   "source": "https://www.montbelu.com/piste-ascension",
+   "where": "Règles d'accès et sécurité; Comment contribuer"
+  }
+ },
+ {
+  "id": "white-hills/uphill/1",
+  "slug": "white-hills",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "No hiking or ski touring inside the ski area during the season, at any hour, including to reach terrain beyond it.",
+   "status": null,
+   "page": null,
+   "source": "https://www.whitehillsresort.com/risk-and-safety",
+   "where": "Uphill and ski touring rules"
+  }
+ },
+ {
+  "id": "white-hills/lunch/1",
+  "slug": "white-hills",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "Your own food is welcome in the Day Lodge Cafe, which has microwaves. Your own alcohol is not allowed.",
+   "page": null,
+   "source": "https://www.whitehillsresort.com/dining",
+   "where": "The Day Lodge Café"
+  }
+ },
+ {
+  "id": "hogadon-basin/uphill/1",
+  "slug": "hogadon-basin",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Outside normal operating hours",
+   "detail": "During operating hours only for scheduled uphill events. Armbands are recommended and some routes may close.",
+   "status": null,
+   "page": null,
+   "source": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/faqs.php",
+   "where": "Up Hill Access"
+  }
+ },
+ {
+  "id": "lyndon-outing-club/uphill/1",
+  "slug": "lyndon-outing-club",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "Outside operating hours, or during them with a lift ticket",
+   "detail": "No ski patrol or staff outside operating hours. Stay clear of where the groomer is working.",
+   "status": null,
+   "page": null,
+   "source": "https://www.skilyndon.com/uphill-policy/",
+   "where": "Uphill Policy"
+  }
+ },
+ {
+  "id": "ski-cloudcroft/uphill/1",
+  "slug": "ski-cloudcroft",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "No uphill traffic of any kind.",
+   "status": null,
+   "page": null,
+   "source": "https://skicloudcroft.net/faqs/",
+   "where": "Do you allow uphill travel?"
+  }
+ },
+ {
+  "id": "ski-cloudcroft/dogs/1",
+  "slug": "ski-cloudcroft",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Pets are discouraged. Any you bring must stay leashed in the parking lot and are never allowed on the slopes.",
+   "page": null,
+   "source": "https://skicloudcroft.net/faqs/",
+   "where": "Am I allowed to bring my dog with me?"
+  }
+ },
+ {
+  "id": "sunridge-ski-area/parking/1",
+  "slug": "sunridge-ski-area",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Parking can be limited on holidays and race weekends.",
+   "page": null,
+   "source": "https://www.skisunridge.com/FAQs/winter",
+   "where": "Is parking available?"
+  }
+ },
+ {
+  "id": "sunridge-ski-area/dogs/1",
+  "slug": "sunridge-ski-area",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed pets only in the lot and spectator areas, with a free spectator ticket. Not in the chalet.",
+   "page": null,
+   "source": "https://www.skisunridge.com/FAQs/winter",
+   "where": "Are pets allows at the hill?"
+  }
+ },
+ {
+  "id": "victor-constant-ski-area/lunch/1",
+  "slug": "victor-constant-ski-area",
+  "fact": "lunch",
+  "says": {
+   "allowed": "no",
+   "detail": "Food you bring can't be eaten inside the lodge, only on its outside deck.",
+   "page": "2026-27",
+   "source": "https://westpoint.armymwr.com/programs/victor-constant-ski-area",
+   "where": "Victor Constant Ski Area - General Area Terms and Conditions, item 7"
+  }
+ }
+]

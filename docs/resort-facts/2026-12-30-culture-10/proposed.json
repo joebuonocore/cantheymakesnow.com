@@ -1,0 +1,105 @@
+{
+ "made": "2026-12-30",
+ "resorts": [
+  {
+   "slug": "blue-knob",
+   "dogs": {"allowed": "limited", "detail": "No dogs on the slopes while lifts run, on the lifts or in food buildings (service dogs excepted). Otherwise leashed or crated.", "page": null, "source": "https://blueknob.com/frequently-asked-questions/", "where": "Dogs/Pets answer"}
+  },
+  {
+   "slug": "liberty-mountain-resort",
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Only in the hour before the resort opens", "detail": "Set routes on Dipsy Doodle and Whitney's Way only. No pets.", "status": null, "page": null, "source": "https://www.libertymountainresort.com/the-mountain/about-the-mountain/mountain-safety.aspx", "where": "Uphill access"}
+  },
+  {
+   "slug": "mt-abram",
+   "overnight": {"lot": "yes", "rv": true, "car": false, "tent": false, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": false, "hookups": false, "detail": "Self-contained vehicles only, Mainside lot, Thursday through Monday morning. Out by 10 AM. For Mt. Abram customers.", "page": null, "source": "https://www.mtabram.com/safety-responsibility/", "where": "Mt. Abram Policies - Winter, Camping Policy"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "5 AM to 9 PM", "detail": "Designated routes only. Headlamp after dark. All uphill travel was suspended after the Christmas storm, so check first.", "status": "https://www.mtabram.com/opening-day-2026/", "page": null, "source": "https://www.mtabram.com/safety-responsibility/", "where": "Mt. Abram Policies - Winter, Uphill Policy"},
+   "dogs": {"allowed": "limited", "detail": "Leashed, in the base areas only during operating hours. Never off leash in the base area or parking lots.", "page": null, "source": "https://www.mtabram.com/safety-responsibility/", "where": "Mt. Abram Policies - Winter, Dogs"},
+   "grills": {"allowed": "limited", "detail": "Campers in the Mainside lot may use grills. Open fires are not allowed.", "page": null, "source": "https://www.mtabram.com/safety-responsibility/", "where": "Mt. Abram Policies - Winter, Camping Policy"}
+  },
+  {
+   "slug": "discovery-ski-area",
+   "overnight": {"lot": "no", "rv": false, "car": false, "tent": null, "detail": "No overnight parking; the gate closes at the end of each business day.", "page": null, "source": "https://www.skidiscovery.com/our-lodging-towns/", "where": "Lodging and towns, overnight parking note"},
+   "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Not allowed from opening day to closing day, or after dark at any time of year.", "status": null, "page": null, "source": "https://www.skidiscovery.com/snow-safety/", "where": "Uphill Skiing"},
+   "stays": [
+    {"name": "Pintler's Portal Hostel", "kind": "hostel", "by": "own", "miles": 22, "winter": true, "cost": null, "costSeason": null, "detail": "Year-round hostel in Anaconda with private and shared rooms.", "page": null, "source": "https://www.pintlersportal.com/", "where": "Home page; the 22 miles is on skidiscovery.com/our-lodging-towns"}
+   ]
+  },
+  {
+   "slug": "black-mountain",
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "9 AM to 4 PM daily, plus Friday evenings 5:30 to 8 PM", "detail": "Day ticket or season pass needed. Designated routes only; check the information board by the Platter Pull. No dogs.", "status": null, "page": null, "source": "https://www.blackmt.com/uphill-policy", "where": "Uphill Travel Policy"},
+   "stays": [
+    {"name": "AMC Joe Dodge Lodge", "kind": "lodge", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Bunkrooms and private rooms at Pinkham Notch, open year-round. No dogs overnight.", "page": null, "source": "https://www.outdoors.org/destinations/new-hampshire/joe-dodge-lodge/", "where": "Joe Dodge Lodge page"}
+   ]
+  },
+  {
+   "slug": "brian-head",
+   "overnight": {"lot": "no", "rv": false, "car": null, "tent": null, "detail": "No overnight camping in the Giant Steps or Navajo lots.", "page": null, "source": "https://www.brianhead.com/resort-policies/", "where": "Car & RV Camping"},
+   "parking": {"cost": "free", "costSeason": null, "reserve": "none", "detail": "Giant Steps and Navajo lots, first come, first served.", "page": null, "source": "https://www.brianhead.com/getting-here/", "where": "Parking"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": "free", "costSeason": "2026-27", "when": "Only outside lift hours, after patrol has cleared the mountain", "detail": "Closed through snowmaking until the resort opens it. Register online and sign a waiver for the free pass. Designated route only.", "status": "https://www.brianhead.com/uphill-policy/", "page": "2026-27", "source": "https://www.brianhead.com/uphill-policy/", "where": "Uphill Policy"},
+   "dogs": {"allowed": "limited", "detail": "Leashed dogs are allowed outdoors at the base, not inside the lodge.", "page": null, "source": "https://www.brianhead.com/resort-policies/", "where": "Dog policy"}
+  },
+  {
+   "slug": "buck-hill",
+   "overnight": {"lot": "no", "rv": false, "car": null, "tent": null, "detail": "Campers and trailers are not allowed in the parking lots at any time.", "page": null, "source": "https://buckhill.com/terms-and-conditions/", "where": "Parking Lot Policies & Campers"},
+   "uphill": {"allowed": "limited", "pass": null, "cost": "$10", "costSeason": "2025-26", "when": "Fridays 6 to 8:30 AM, January to mid-March last winter", "detail": "Guided tour; register online first. No lift access. Dates listed are for last winter.", "status": null, "page": "2025-26", "source": "https://buckhill.com/skiing-snowboarding/uphill-access/", "where": "Uphill Access"},
+   "dogs": {"allowed": "no", "detail": "Not in buildings, on decks or on the snow. A dog you bring has to stay in your vehicle.", "page": null, "source": "https://buckhill.com/terms-and-conditions/", "where": "Dogs"}
+  },
+  {
+   "slug": "le-relais",
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Wed to Sat 8:30 AM to 9 PM, Sun to 7 PM, Mon and Tue to 4:30 PM", "detail": "Touring ticket needed, not part of season passes. Last climb an hour before closing. Two marked routes, no dogs.", "status": "https://www.skirelais.com/en/winter/trails-snow-conditions/", "page": null, "source": "https://www.skirelais.com/en/winter/alpine-touring/", "where": "Alpine touring"}
+  },
+  {
+   "slug": "mont-edouard",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": true, "cost": null, "costSeason": null, "nights": null, "toilets": true, "showers": true, "hookups": null, "detail": "Van spaces at the foot of the slopes, summer and winter. Drinking water in the service block.", "page": null, "source": "https://www.montedouard.com/fr/campingvanlife", "where": "Camping vanlife"},
+   "uphill": {"allowed": "yes", "pass": true, "cost": null, "costSeason": null, "when": null, "detail": "Season passes include skinning on the resort's own runs. The haute route sectors need a separate ticket.", "status": null, "page": null, "source": "https://www.montedouard.com/fr/faq", "where": "Randonnée alpine questions"},
+   "dogs": {"allowed": "limited", "detail": "Leashed dogs on the resort's hiking trails only, not in the haute route sector.", "page": null, "source": "https://www.montedouard.com/droit-daccs-aux-chiens", "where": "Dog access rules"}
+  },
+  {
+   "slug": "ragged-mountain",
+   "overnight": {"lot": "no", "rv": false, "car": false, "tent": null, "detail": "No overnight parking.", "page": null, "source": "https://www.raggedmountainresort.com/about/", "where": "Parking"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Operating hours only, no uphill starts after 3 PM", "detail": "Check in at Guest Services. Season pass or uphill ticket needed. Stay on the posted route. No dogs.", "status": null, "page": null, "source": "https://www.raggedmountainresort.com/policies-and-etiquette/", "where": "Uphill Policy"},
+   "dogs": {"allowed": "no", "detail": "Dogs and other pets are not allowed on the slopes or in event areas.", "page": null, "source": "https://www.raggedmountainresort.com/policies-and-etiquette/", "where": "Dogs and pets"},
+   "lunch": {"allowed": "limited", "detail": "Outside food is for your own family only, not large groups. Big or bulk bottled drinks are restricted.", "page": null, "source": "https://www.raggedmountainresort.com/policies-and-etiquette/", "where": "Outside food and beverage"},
+   "grills": {"allowed": "no", "detail": "No cooking or heating devices anywhere on resort property.", "page": null, "source": "https://www.raggedmountainresort.com/policies-and-etiquette/", "where": "Outside food, cooking devices"}
+  },
+  {
+   "slug": "sundance-mountain-resort",
+   "overnight": {"lot": "no", "rv": false, "car": false, "tent": null, "detail": "Banned in the day lots. Overnight parking is valet at Lot B for lodging guests.", "page": "2026-27", "source": "https://www.sundanceresort.com/getting-here/parking/", "where": "Lot A and Lots C, D and E, Overnight"},
+   "parking": {"cost": "$5 to $55 in Lot A; Lots C to E free Mon to Thu, $10 Fri to Sun and holidays", "costSeason": "2026-27", "reserve": "some", "detail": "Lot A can be reserved by the night before, or paid same day if there is room. Four or more in a car park free in Lots C to E.", "page": "2026-27", "source": "https://www.sundanceresort.com/getting-here/parking/", "where": "Winter parking"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": "$25 a season", "costSeason": "2026-27", "when": "6 to 8:45 AM daily, only under green flag status", "detail": "Register and sign a waiver first and stay on the posted route. Fee waived for most season passes. No dogs.", "status": "https://www.sundanceresort.com/mountain-report/", "page": "2026-27", "source": "https://www.sundanceresort.com/activities/uphill-skiing/", "where": "Uphill Skiing"},
+   "dogs": {"allowed": "no", "detail": "Pets are not allowed on chairlifts, trails or ski runs.", "page": null, "source": "https://www.sundanceresort.com/contact/", "where": "Pets"},
+   "lunch": {"allowed": "no", "detail": "No outside food or drink anywhere at the resort.", "page": null, "source": "https://www.sundanceresort.com/contact/", "where": "Outside Food & Drink"}
+  },
+  {
+   "slug": "arctic-valley",
+   "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Not allowed inside the ski area during the operating season. Allowed before it opens and after it closes, with no patrol.", "status": null, "page": null, "source": "https://arcticvalley.org/winter/policies/", "where": "Uphill travel"}
+  },
+  {
+   "slug": "nubs-nob",
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": null, "detail": "Nordic trails need an XC ticket or pass, alpine runs a lift ticket to ski down. No skinning up downhill runs except where trails overlap.", "status": null, "page": "2026-27", "source": "https://www.nubsnob.com/nordic/", "where": "Uphill / AT skiing"},
+   "lunch": {"allowed": "yes", "detail": "The Brown Bagger room, lower level of the Main Lodge, has counter space, outlets for slow cookers and coolers, and cubbies.", "page": null, "source": "https://www.nubsnob.com/main-lodge/", "where": "The Brown Bagger"}
+  }
+ ],
+ "unknown": [
+  {"slug": "blue-knob", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its home, FAQ or events pages"},
+  {"slug": "liberty-mountain-resort", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "no page found that says; the only pet line is in the uphill rules"},
+  {"slug": "mt-abram", "facts": ["camp", "parking", "lunch", "skim", "stays"], "reason": "not on its winter policy or FAQ pages"},
+  {"slug": "sunburst", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "barred: not read"},
+  {"slug": "discovery-ski-area", "facts": ["camp", "parking", "dogs", "lunch", "grills", "skim"], "reason": "not on its lodging or safety pages"},
+  {"slug": "granite-peak", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its safety, arrival guide or terms pages"},
+  {"slug": "black-mountain", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim"], "reason": "not found; the uphill page says no overnight stays without mentioning vehicles, and its dog ban is an uphill rule"},
+  {"slug": "brian-head", "facts": ["camp", "lunch", "grills", "skim", "stays"], "reason": "not found on its site; no hostel found"},
+  {"slug": "buck-hill", "facts": ["camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its terms page; the last pond skim page gives no 2027 date or usual time; concert rules are for summer"},
+  {"slug": "giants-ridge", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+  {"slug": "kelly-canyon", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its pages could not be read: only the titles load"},
+  {"slug": "le-relais", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its contact, rates or food FAQ pages; the dog ban is an uphill rule"},
+  {"slug": "mont-edouard", "facts": ["camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ; the nearby hostel's site refused reading"},
+  {"slug": "mt-baldy-ski-area", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "FAQ allows overnight parking in the overflow lot but does not say who may sleep there (car, RV or tent); nothing else found"},
+  {"slug": "mt-brighton", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "help center refused reading; not on the main site pages read"},
+  {"slug": "peekn-peak", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "no page found that says; the only pet rule is for Inn rooms"},
+  {"slug": "ragged-mountain", "facts": ["camp", "parking", "skim", "stays"], "reason": "not found; a hostel in Rumney has no readable winter information"},
+  {"slug": "sundance-mountain-resort", "facts": ["camp", "grills", "skim", "stays"], "reason": "not on its parking, contact or uphill pages"},
+  {"slug": "arctic-valley", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its winter policy or rates pages; Anchorage hostel found is seasonal or unconfirmed"},
+  {"slug": "nubs-nob", "facts": ["overnight", "camp", "parking", "dogs", "grills", "skim", "stays"], "reason": "not on its lodge or Nordic pages"}
+ ]
+}

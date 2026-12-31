@@ -30,7 +30,7 @@ class PageCopies
 
     /** Public pages, the same for everyone. */
     const PATHS = '#^/(|resorts(/[a-z0-9-]+)?|lost-ski-areas(/[a-z0-9-]+){0,2}|passes(/[a-z0-9-]+)?|season(/week/[0-9-]+(/[a-z-]+)?|/awards/[0-9-]+)?'
-        . '|(open-now|night-skiing|ski-by-train|most-snowmaking)(/[a-z-]+)?|snow-forecast|snowmaking-forecast|will-it-snow|early-season|compare|trip-planner|my-resorts|features|how-it-works|privacy|embed|sitemap'
+        . '|(open-now|night-skiing|ski-by-train|most-snowmaking|overnight-parking|uphill-skiing)(/[a-z-]+)?|snow-forecast|snowmaking-forecast|will-it-snow|early-season|compare|trip-planner|my-resorts|features|how-it-works|privacy|embed|sitemap'
         . '|snowmaking-guide|snowmaking-science|snowmaking-history)$#';
 
     /** How long after the first look the second one is, in microseconds. */

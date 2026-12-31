@@ -1,0 +1,127 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "camden-snow-bowl",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Some events are an exception to free parking.", "page": null, "source": "https://camdensnowbowl.com/contact/", "where": "FAQ: Is parking free?"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$75 a season", "costSeason": "2026-27", "when": "From 6 AM when there is no snowmaking", "detail": "Not allowed in pre-season or during snowmaking or grooming unless posted. Check the Conditions page first.", "status": "https://camdensnowbowl.com/current-conditions/", "page": null, "source": "https://camdensnowbowl.com/winter-policies/", "where": "Uphill Travel (season price: Season Passes page, 2026/2027)"},
+      "dogs": {"allowed": "limited", "detail": "No pet dogs on alpine trails or in or around the lodge. The Kuller Trail and ball field are open to dogs in winter.", "page": null, "source": "https://camdensnowbowl.com/winter-policies/", "where": "Pets"},
+      "skim": {"name": "U.S. National Toboggan Championships", "date": "2027-02-05", "usual": null, "detail": "The 36th annual event runs February 5 to 7.", "page": "2026-27", "source": "https://camdensnowbowl.com/events/", "where": "U.S. National Toboggan Championships"}
+    },
+    {
+      "slug": "black-mountain-of-maine",
+      "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "Overnight stays on the mountain are not allowed.", "page": null, "source": "https://skiblackmountain.org/legal-policy-info", "where": "Overnight Stays"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$10 a day Thursday and Friday, $20 weekends and holidays", "costSeason": "2026-27", "when": "Lift days: descents 9:15 AM to 3:45 PM. Days without lifts: 2 to 6 PM on set trails", "detail": "Climb only on the Osekare trail and use the signed exits.", "status": "https://skiblackmountain.org/mountain-report", "page": null, "source": "https://skiblackmountain.org/legal-policy-info", "where": "Uphill (prices: Tickets & Passes page, 2026-27 uphill day tickets)"},
+      "dogs": {"allowed": "limited", "detail": "Leashed only. Not on any ski, Nordic or snowshoe trail or the uphill route. Only service dogs inside the lodge.", "page": null, "source": "https://skiblackmountain.org/legal-policy-info", "where": "Dogs"}
+    },
+    {
+      "slug": "brandywine",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill travel of any kind except by chairlift.", "status": null, "page": null, "source": "https://www.bmbw.com/the-mountain/about-the-mountain/mountain-safety.aspx", "where": "Uphill travel"}
+    },
+    {
+      "slug": "dartmouth-skiway",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": null, "source": "https://dartmouthskiway.com/mountain/", "where": "Parking"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$20 a day online, $30 on peak days", "costSeason": "2026-27", "when": "During lift hours, about 9 to 4, stay on uphill routes or open runs", "detail": "A $5 higher price applies at the window. No sleds or bikes. Use a headlamp in the dark.", "status": null, "page": null, "source": "https://dartmouthskiway.com/uphill/", "where": "Uphill rules (prices: Daily Tickets page, uphill tickets)"}
+    },
+    {
+      "slug": "crystal-mountain",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "From one hour before lifts start, and down before they open", "detail": "One marked route only. Call Ski Patrol at (231) 378-4357 before you climb. No cross-country skis.", "status": null, "page": null, "source": "https://www.crystalmountain.com/ski/our-mountain/mountain-safety", "where": "Uphill Skiing/Skinning"},
+      "dogs": {"allowed": "limited", "detail": "Leashed. Not on lifts, on ski trails during operating hours, or in most food and retail areas.", "page": null, "source": "https://www.crystalmountain.com/your-visit/trip-planning/faqs", "where": "Pets"},
+      "grills": {"allowed": "limited", "detail": "Tailgate close to your own vehicle. No grills, fire pits or pop-up tents in the parking lots, and no outside alcohol.", "page": null, "source": "https://www.crystalmountain.com/your-visit/trip-planning/faqs", "where": "Tailgating"}
+    },
+    {
+      "slug": "hidden-valley",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": null, "source": "https://www.hiddenvalleyski.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Getting Here & Parking"}
+    },
+    {
+      "slug": "angel-fire",
+      "camp": [
+        {"name": "Angel Fire RV Resort", "by": "near", "miles": null, "winter": true, "rv": true, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "toilets": null, "showers": null, "hookups": true, "detail": "Oct 13 to May 1 you can't stay hooked to water or sewer. RVs need their own bathroom and kitchen.", "page": null, "source": "https://angelfirervresort.com/policies/", "where": "Winter rules, October 13 through May 1"}
+      ],
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Free lots with shuttles to the base area.", "page": null, "source": "https://www.angelfireresort.com/shuttles/", "where": "Parking"},
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Needs written permission, requested at least a week ahead. None is given before the mountain opens or after it closes.", "status": null, "page": null, "source": "https://www.angelfireresort.com/policies-safety/", "where": "Uphill skiing"},
+      "dogs": {"allowed": "limited", "detail": "Pets are not allowed on chairlifts or ski terrain.", "page": null, "source": "https://www.angelfireresort.com/policies-safety/", "where": "Pets"},
+      "skim": {"name": "Shovel Races", "date": "2027-01-29", "usual": null, "detail": "January 29 and 30. The resort says more information is coming.", "page": "2026-27", "source": "https://www.angelfireresort.com/event/shovel-races/", "where": "Shovel Races"}
+    },
+    {
+      "slug": "big-boulder",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "First come, first served.", "page": null, "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Parking"},
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "7:30 to 8:30 AM weekends and holidays; Merry Widow only, 2 to 3 PM midweek", "detail": "Check the sign at the uphill parking area near the bottom of Harmony Lift, or call Ski Patrol at 570-443-4709.", "status": "570-443-4709", "page": null, "source": "https://www.jfbb.com/the-mountain/about-the-mountain/responsibility-code.aspx", "where": "Uphill access, Big Boulder"}
+    },
+    {
+      "slug": "big-rock-mountain",
+      "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": true, "cost": "Free with a ticket or pass", "costSeason": "2026-27", "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "Limited. Self-contained vehicles only, in the lower lot. Get permission and a camping pass from Guest Services first.", "page": null, "source": "https://bigrockmaine.com/plan-your-visit/faqs/", "where": "Overnight Parking/Camping"},
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": null, "source": "https://bigrockmaine.com/plan-your-visit/faqs/", "where": "Parking"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$20 a day", "costSeason": "2026-27", "when": null, "detail": "Use Tucker's Tunnel and Woodpecker's Way unless posted otherwise. Check the Trail Report before each climb.", "status": null, "page": null, "source": "https://bigrockmaine.com/mountain/uphill-access/", "where": "Uphill Access"},
+      "dogs": {"allowed": "limited", "detail": "Leashed pets in parking and outdoor base areas only. Not in the lodge, lift lines or on alpine trails.", "page": null, "source": "https://bigrockmaine.com/plan-your-visit/faqs/", "where": "Dogs/Pets"},
+      "lunch": {"allowed": "yes", "detail": "No large coolers or outside alcohol.", "page": null, "source": "https://bigrockmaine.com/plan-your-visit/faqs/", "where": "Outside food"}
+    },
+    {
+      "slug": "cataloochee-ski-area",
+      "dogs": {"allowed": "no", "detail": "Only service animals are allowed in or around the ski area.", "page": null, "source": "https://cataloochee.com/planning/cataloochee-ski-area-frequently-asked-questions/", "where": "Pets"}
+    },
+    {
+      "slug": "fairmont-hot-springs",
+      "camp": [
+        {"name": "Fairmont Hot Springs RV Resort", "by": "resort", "miles": null, "winter": true, "rv": true, "car": null, "tent": null, "booking": null, "cost": "C$25 a night plus fees", "costSeason": "2025-26", "toilets": false, "showers": null, "hookups": true, "detail": "Winter rate is for Classic sites 9 to 18. No public washrooms open there in winter; water isn't guaranteed in deep cold.", "page": "2025-26", "source": "https://www.fairmonthotsprings.com/rv/rv-resort", "where": "Winter RV'ing & Storage, 2025/26 Winter RV Rates"}
+      ],
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Only before the ski hill opens for the day", "detail": null, "status": null, "page": null, "source": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area", "where": "Hiking and uphill travel"},
+      "dogs": {"allowed": "limited", "detail": "Not on runs or lifts or in the lodge. Leashed pets may be on the outdoor deck with an adult.", "page": null, "source": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area", "where": "Pets"},
+      "lunch": {"allowed": "yes", "detail": "Use the bag lunch area downstairs.", "page": null, "source": "https://www.fairmonthotsprings.com/fairmont-hot-springs-ski-area", "where": "Food"}
+    },
+    {
+      "slug": "hidden-valley-resort",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Three lots. Attendants direct you.", "page": null, "source": "https://www.hiddenvalleyresort.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Getting Here & Parking"},
+      "lunch": {"allowed": "no", "detail": "Outside food and drinks aren't allowed inside the lodge.", "page": null, "source": "https://www.hiddenvalleyresort.com/explore-the-resort/during-your-stay/dining.aspx", "where": "Dining"}
+    },
+    {
+      "slug": "mission-ridge",
+      "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": null, "cost": "$40 a night", "costSeason": "2026-27", "nights": 7, "toilets": null, "showers": null, "hookups": false, "detail": "Self-contained, only before operating days. 15 RV spots; book a day ahead or take an unreserved one. Small truck campers: $30, lower lot.", "page": null, "source": "https://www.missionridge.com/rv-overnight-parking/", "where": "RV Overnight Parking"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$10 a day or $50 a season", "costSeason": "2026-27", "when": "Not 7 AM to 5 PM on operating days; night ski nights, 5 to 8:30 PM", "detail": "Register and sign a waiver first. Use the set routes and check the Mountain Report for closures.", "status": "https://www.missionridge.com/mountain-report/", "page": null, "source": "https://www.missionridge.com/uphill-policy/", "where": "Uphill Policy"},
+      "dogs": {"allowed": "limited", "detail": "At overnight parking, leashed, kenneled or in the RV. Not on the ski hill or in buildings.", "page": null, "source": "https://www.missionridge.com/rv-overnight-parking/", "where": "Rules, pets"},
+      "skim": {"name": "Pond Skim", "date": "2027-04-25", "usual": null, "detail": null, "page": "2026-27", "source": "https://www.missionridge.com/event/pond-skim/", "where": "Pond Skim event date"}
+    },
+    {
+      "slug": "ski-saint-bruno",
+      "dogs": {"allowed": "no", "detail": "Only service dogs are allowed.", "page": null, "source": "https://skisaintbruno.ca/en/faq/", "where": "Are pets allowed?"},
+      "lunch": {"allowed": "yes", "detail": null, "page": null, "source": "https://skisaintbruno.ca/en/faq/", "where": "Does Ski Saint-Bruno serve food?"}
+    },
+    {
+      "slug": "sommet-saint-sauveur",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "A free park-and-ride is on Chemin Avila near Versant Avila.", "page": null, "source": "https://www.sommets.com/en/plan-your-visit/faq/", "where": "Parking"},
+      "dogs": {"allowed": "limited", "detail": "Leashed, and only at the base of the mountain. Not indoors or on several restaurant terraces.", "page": null, "source": "https://www.sommets.com/en/plan-your-visit/faq/", "where": "Pets"}
+    },
+    {
+      "slug": "antelope-butte",
+      "uphill": {"allowed": "limited", "pass": null, "cost": "free", "costSeason": "2026-27", "when": "Outside lift hours; be back at the base 15 minutes before the first chair", "detail": "Inside the ski area, use the designated uphill route. No rescue service outside the boundary.", "status": null, "page": null, "source": "https://www.skiantelopebutte.com/safety", "where": "Uphill Policy"},
+      "dogs": {"allowed": "limited", "detail": "No dogs in the lodge, on trails or in the base area while the ski area is open. Outside those hours they may go uphill with you.", "page": null, "source": "https://www.skiantelopebutte.com/faqs", "where": "DOGS, DOGS, what about my dog?"}
+    },
+    {
+      "slug": "middlebury-snow-bowl",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": "none", "detail": "First come, first served.", "page": null, "source": "https://middleburysnowbowl.com/faq/", "where": "Parking"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$25 a day, $35 on peak days", "costSeason": "2026-27", "when": null, "detail": "Marked uphill routes only, starting at the base of Voter and Proctor. The rules say to go in groups of three or more.", "status": null, "page": null, "source": "https://middleburysnowbowl.com/uphill-policy/", "where": "Uphill Rules (prices: Lift Tickets page, Uphill Daily)"}
+    }
+  ],
+  "unknown": [
+    {"slug": "camden-snow-bowl", "facts": ["overnight", "camp", "lunch", "grills", "stays"], "reason": "not on its winter policies, FAQ or contact pages; no official hostel found"},
+    {"slug": "black-mountain-of-maine", "facts": ["camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its policy or directions pages; pond skim listed only for March 2026 with no 2027 date"},
+    {"slug": "brandywine", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on bmbw.com pages read; help center: site refused reading"},
+    {"slug": "dartmouth-skiway", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its pages; Dartmouth campus dog policy: site refused reading"},
+    {"slug": "ski-big-bear-at-masthope", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its main site pages; the shop site's robots.txt bars ClaudeBot"},
+    {"slug": "crystal-mountain", "facts": ["overnight", "camp", "parking", "lunch", "skim", "stays"], "reason": "not on its FAQ or getting here pages; only an overnight line inside the uphill policy"},
+    {"slug": "hidden-valley", "facts": ["overnight", "camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on pages read; help center: site refused reading"},
+    {"slug": "schuss-mountain-at-shanty-creek", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its ski FAQ or important information pages"},
+    {"slug": "angel-fire", "facts": ["overnight", "lunch", "grills", "stays"], "reason": "not on its policies or parking pages"},
+    {"slug": "big-boulder", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on jfbb.com pages read; help center: site refused reading"},
+    {"slug": "big-rock-mountain", "facts": ["camp", "grills", "skim", "stays"], "reason": "not on its FAQ or home page"},
+    {"slug": "cataloochee-ski-area", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or directions pages"},
+    {"slug": "fairmont-hot-springs", "facts": ["overnight", "parking", "grills", "skim", "stays"], "reason": "not stated for the ski hill; no official hostel site found"},
+    {"slug": "hidden-valley-resort", "facts": ["overnight", "camp", "uphill", "dogs", "grills", "skim", "stays"], "reason": "not on its parking, safety or lesson pages"},
+    {"slug": "mission-ridge", "facts": ["camp", "parking", "lunch", "grills", "stays"], "reason": "parking price and food rules not stated on pages read"},
+    {"slug": "pomerelle-mountain-resort", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "only event posts from before 2025-26 mention camping and the pond skim"},
+    {"slug": "ski-saint-bruno", "facts": ["overnight", "camp", "parking", "uphill", "grills", "skim", "stays"], "reason": "not on its FAQ or terms pages"},
+    {"slug": "sommet-saint-sauveur", "facts": ["overnight", "camp", "uphill", "lunch", "grills", "skim", "stays"], "reason": "its touring page covers only Morin Heights and Olympia"},
+    {"slug": "antelope-butte", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "overnight line sits in an FAQ answer naming 2024-25 and names no vehicle type"},
+    {"slug": "middlebury-snow-bowl", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or dining pages; dogs only mentioned in the uphill rules"}
+  ]
+}

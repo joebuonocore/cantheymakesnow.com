@@ -1,0 +1,121 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "snow-trails",
+      "overnight": {
+        "lot": "no", "rv": false, "car": null, "tent": null,
+        "booking": null, "cost": null, "costSeason": null, "nights": null,
+        "toilets": null, "showers": null, "hookups": null,
+        "detail": "The RV and large vehicle rules allow no overnight stays.",
+        "page": null, "source": "https://www.snowtrails.com/footer/rv-rules-and-reservations", "where": "RV-Camper and Large Vehicle Policy"
+      },
+      "dogs": {"allowed": "limited", "detail": "Leashed dogs may be on outdoor grounds, patios and lots, but not inside buildings, on chairlifts or on the slopes.", "page": "2026-27", "source": "https://www.snowtrails.com/footer/terms-conditions-and-facility-policies", "where": "9. Dog and Service Animal Policy"},
+      "lunch": {"allowed": "limited", "detail": "The Valley Lodge is the spot for picnic breaks. Don't leave things to hold a table while you're on the hill.", "page": null, "source": "https://www.snowtrails.com/footer/food-and-drinks", "where": "Can I bring my own food to Snow Trails?"},
+      "grills": {"allowed": "limited", "detail": "Tailgate behind your vehicle without blocking the aisle. No tents, structures or large grills.", "page": null, "source": "https://www.snowtrails.com/footer/rv-rules-and-reservations", "where": "RV-Camper and Large Vehicle Policy"}
+    },
+    {
+      "slug": "searchmont-resort",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Riders must take the lift up. Walking up the hill is not allowed.", "status": null, "page": null, "source": "https://searchmont.com/safety-on-the-hill/", "where": "Don't forget! (downhill riding only)"}
+    },
+    {
+      "slug": "badger-pass",
+      "overnight": {
+        "lot": "no", "rv": false, "car": false, "tent": null,
+        "booking": null, "cost": null, "costSeason": null, "nights": null,
+        "toilets": null, "showers": null, "hookups": null,
+        "detail": "National Park Service rule: you may sleep in a vehicle only in a designated Yosemite campsite.",
+        "page": null, "source": "https://www.nps.gov/yose/planyourvisit/campregs.htm", "where": "Sleeping in vehicles"
+      },
+      "camp": [
+        {"name": "Wawona Campground", "by": "near", "miles": null, "winter": true, "rv": null, "car": null, "tent": null, "booking": false, "cost": null, "costSeason": null, "toilets": null, "showers": null, "hookups": null, "detail": "First come, first served from late fall to early April. Check that your rig fits.", "page": null, "source": "https://www.nps.gov/yose/planyourvisit/camping.htm", "where": "Wawona Campground"},
+        {"name": "Upper Pines Campground", "by": "near", "miles": null, "winter": true, "rv": null, "car": null, "tent": null, "booking": true, "cost": null, "costSeason": null, "toilets": null, "showers": null, "hookups": null, "detail": "In Yosemite Valley. Needs a reservation all year.", "page": null, "source": "https://www.nps.gov/yose/planyourvisit/camping.htm", "where": "Upper Pines Campground"}
+      ],
+      "dogs": {"allowed": "limited", "detail": "Yosemite rules: pets only in developed areas and on paved roads. None on trails, snow-covered roads, shuttle buses or in buildings.", "page": null, "source": "https://www.nps.gov/yose/planyourvisit/pets.htm", "where": "Where pets are and aren't allowed (park-wide)"}
+    },
+    {
+      "slug": "horseshoe-resort",
+      "overnight": {
+        "lot": "no", "rv": false, "car": null, "tent": false,
+        "booking": null, "cost": null, "costSeason": null, "nights": null,
+        "toilets": null, "showers": null, "hookups": null,
+        "detail": "A Township of Oro-Medonte bylaw bans overnight stays in RVs, trailers or tents on resort grounds.",
+        "page": null, "source": "https://horseshoeresort.com/directions/", "where": "Parking / overnight stays"
+      },
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Free in all resort lots, oversized vehicles included. Only the EV chargers cost money.", "page": null, "source": "https://horseshoeresort.com/directions/", "where": "Parking"}
+    },
+    {
+      "slug": "mont-cascades",
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Uphill skiing is not allowed on the mountain.", "status": null, "page": null, "source": "https://montcascades.ca/faq/", "where": "What equipment is allowed on the mountain?"}
+    },
+    {
+      "slug": "mont-grand-fonds",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": null, "source": "https://montgrandfonds.com/en/Questions%20fr%C3%A9quentes%20sur%20le%20Mont%20Grand-Fonds", "where": "Parking question"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Daily 8:30 AM to 4 PM, from 11 AM on Dec. 25 and Jan. 1", "detail": "Print your ticket at a kiosk before you start, even if bought online. No dogs in the touring area.", "status": "https://montgrandfonds.com/fr/live", "page": null, "source": "https://montgrandfonds.com/fr/randonnee-alpine", "where": "Randonnée alpine"},
+      "lunch": {"allowed": "yes", "detail": null, "page": null, "source": "https://montgrandfonds.com/en/Questions%20fr%C3%A9quentes%20sur%20le%20Mont%20Grand-Fonds", "where": "Food question in the FAQ"}
+    },
+    {
+      "slug": "mount-sima",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$25 a visit", "costSeason": "2026-27", "when": "Wednesdays 4 to 8 PM, not over Christmas or spring break", "detail": "Climb on Hailey's only and bring a headlamp. Season pass holders need no extra ticket.", "status": null, "page": "2026-27", "source": "https://mountsima.com/up-hill-nights/", "where": "Up Hill Nights"},
+      "dogs": {"allowed": "limited", "detail": "Dogs must be leashed, never left alone, and may not run loose or go indoors. None on the mountain on uphill nights.", "page": null, "source": "https://mountsima.com/policies-information/", "where": "Dogs on the mountain, and Uphill Night Policies"}
+    },
+    {
+      "slug": "soda-springs",
+      "overnight": {
+        "lot": "no", "rv": false, "car": false, "tent": false,
+        "booking": null, "cost": null, "costSeason": null, "nights": null,
+        "toilets": null, "showers": null, "hookups": null,
+        "detail": "No overnight parking in any part of the lot, summer or winter. Vehicles are towed at the owner's cost.",
+        "page": null, "source": "https://www.skisodasprings.com/the-mountain/getting-here/directions/", "where": "Parking"
+      },
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Free with a ticket or pass; buy ahead or you may be charged. Resort guests only, no backcountry parking.", "page": null, "source": "https://www.skisodasprings.com/the-mountain/operations-schedule/what-to-expect/parking/", "where": "Parking (see also Getting Here, Directions)"},
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No skinning, splitboarding or hiking up.", "status": null, "page": null, "source": "https://www.skisodasprings.com/the-mountain/operations-schedule/mountain-policies/", "where": "Uphill traffic"}
+    },
+    {
+      "slug": "sommet-edelweiss",
+      "dogs": {"allowed": "limited", "detail": "Leashed dogs at the base only, away from slope bases and lift lines, and not inside buildings.", "page": null, "source": "https://www.sommets.com/en/plan-your-visit/faq/", "where": "Question about dogs"}
+    },
+    {
+      "slug": "sommet-olympia",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Only during ski area operating hours", "detail": "Lift tickets don't count: get touring access. Climb marked trails only, never ski down them, and leave dogs behind.", "status": null, "page": null, "source": "https://www.sommets.com/en/what-to-do/ski-touring/", "where": "Ski touring"},
+      "dogs": {"allowed": "limited", "detail": "Leashed dogs at the base only. Not inside buildings or on the Kozak restaurant terrace.", "page": null, "source": "https://www.sommets.com/en/plan-your-visit/faq/", "where": "Question about dogs"}
+    },
+    {
+      "slug": "val-saint-come",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": null, "source": "https://www.valsaintcome.com/faq/", "where": "Parking question"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$15 a day plus tax", "costSeason": "2026-27", "when": null, "detail": "Needs a touring day ticket or season pass for the ascent trails.", "status": null, "page": null, "source": "https://www.valsaintcome.com/billets-journaliers", "where": "Randonnée alpine day ticket (the season pass listing on the ticket site mentions the ascent trails)"},
+      "lunch": {"allowed": "yes", "detail": "There is a lunch box area with lockers.", "page": null, "source": "https://www.valsaintcome.com/cafeteria/", "where": "Espace boîte à lunch"}
+    },
+    {
+      "slug": "winsport-canada-olympic-park",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Special events may charge. The Day Lodge lot fills fast; the west overflow lot has a shuttle.", "page": null, "source": "https://www.winsport.ca/explore-winsport/general-information/maps-parking-and-location/", "where": "Parking"},
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Climbing the slopes with touring gear is not allowed, apart from specially approved events.", "status": null, "page": null, "source": "https://www.winsport.ca/about-us/policies/allowable-alpine-equipment-policy/", "where": "Uphill 'Ski Touring Traffic'"},
+      "dogs": {"allowed": "no", "detail": "No pets in any building or on the ski hill, tube park or playing fields. Service dogs with ID only.", "page": null, "source": "https://www.winsport.ca/about-us/policies/pets-and-service-animal-policy/", "where": "Pets and Service Animal Policy"},
+      "stays": [
+        {"name": "HI Calgary City Centre", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Downtown Calgary hostel with 4 and 6 bed dorms.", "page": null, "source": "https://hihostels.ca/en/destinations/hi-calgary", "where": "Shared rooms; Open: Year-round"}
+      ]
+    }
+  ],
+  "unknown": [
+    {"slug": "labrador-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "no parking, FAQ or policy page found on its site"},
+    {"slug": "mont-ste-marie", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, contact, restaurant or events pages"},
+    {"slug": "poley-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "salmo-ski-hill", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "snow-trails", "facts": ["camp", "parking", "uphill", "skim", "stays"], "reason": "not on its policy, FAQ, RV or food pages; no 2027 pond skim listing found"},
+    {"slug": "searchmont-resort", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, directions or events pages"},
+    {"slug": "badger-pass", "facts": ["parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on the Badger Pass or park pages read"},
+    {"slug": "canyon-ski-resort", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its policies, safety, about or events pages"},
+    {"slug": "horseshoe-resort", "facts": ["camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its directions, first timer or safety pages; dog page covers lodging only"},
+    {"slug": "mont-cascades", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, parking or food pages; dog and BBQ rules are for the water park"},
+    {"slug": "mont-grand-fonds", "facts": ["overnight", "camp", "dogs", "grills", "skim", "stays"], "reason": "van page is listed under summer; no winter rule found; hostel site refused reading"},
+    {"slug": "mount-sima", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its policy or FAQ pages; glamping is summer only"},
+    {"slug": "mount-timothy", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "purden-ski-village", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "soda-springs", "facts": ["camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its policy or parking pages"},
+    {"slug": "sommet-edelweiss", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its mountain page, FAQ or terms; touring page names other mountains only"},
+    {"slug": "sommet-olympia", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its mountain page, FAQ or terms"},
+    {"slug": "teton-pass-ski-area", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "camping is mentioned only on a race page that does not say which vehicles; other facts not stated"},
+    {"slug": "val-saint-come", "facts": ["overnight", "camp", "dogs", "grills", "skim", "stays"], "reason": "not on its FAQ, cafeteria or events pages"},
+    {"slug": "winsport-canada-olympic-park", "facts": ["overnight", "camp", "lunch", "grills", "skim"], "reason": "not on its parking or visit pages; the overnight parking rule found is in a 2024-25 handbook"}
+  ]
+}

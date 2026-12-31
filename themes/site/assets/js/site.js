@@ -4629,6 +4629,20 @@
     }
 
     function initCorrections() {
+        // "Something changed? Tell us": opens the form further up, on the right subject.
+        document.addEventListener('click', function (event) {
+            var link = event.target.closest && event.target.closest('[data-correct]');
+            var box = link && document.getElementById('correction');
+            if (!box) {
+                return;
+            }
+            event.preventDefault();
+            box.open = true;
+            var form = box.querySelector('form');
+            form.elements.field.value = link.getAttribute('data-correct');
+            box.scrollIntoView({ block: 'center' });
+            form.elements.message.focus({ preventScroll: true });
+        });
         document.addEventListener('submit', function (event) {
             var form = event.target;
             if (!form.classList || !form.classList.contains('correction-form')) {

@@ -1,0 +1,153 @@
+{
+ "made": "2026-12-30",
+ "resorts": [
+  {
+   "slug": "ski-butternut",
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Weekdays 9 AM to 4 PM, weekends and holidays 8:15 AM to 4 PM, on set trails only", "detail": "Buy the daily uphill ticket at the Main Office; passholders sign a release. Only Cruiser and Freewheeler on weekdays, Cruiser on weekends.", "status": "413-528-2000", "page": null, "source": "https://skibutternut.com/tickets-passes/uphill-tickets", "where": "Uphill Travel Tickets - Cruiser and Freewheeler"},
+   "dogs": {"allowed": "no", "detail": "Pets are not allowed in the base area, the lodges, on lifts or on the mountain.", "page": null, "source": "https://skibutternut.com/the-mountain/mountain-info/mountain-safety", "where": "Pets/Dogs"}
+  },
+  {
+   "slug": "le-massif-de-charlevoix",
+   "parking": {"cost": null, "costSeason": null, "reserve": "some", "detail": "A reserved section at the summit needs a season parking pass. Spaces in it are first come, first served.", "page": "2026-27", "source": "https://www.lemassif.com/en/mountain-services/winter/parking-and-lockers", "where": "Parking, Useful information"}
+  },
+  {
+   "slug": "whitefish-mountain",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": false, "booking": null, "cost": "$25 a day plus tax", "costSeason": "2026-27", "nights": 3, "toilets": null, "showers": null, "hookups": false, "detail": "Aspen Lot, first come, first served. Register at Lodging Check-In. Self-contained and hard-sided only, with no water on site.", "page": "2026-27", "source": "https://skiwhitefish.com/parking/", "where": "RV Parking & Overnight Camping"},
+   "parking": {"cost": "Free in most lots; pay lots $10 to $20 a day", "costSeason": "2026-27", "reserve": null, "detail": "Several pay lots charge only Friday to Sunday and holidays, and some are free with three or more in the car.", "page": "2026-27", "source": "https://skiwhitefish.com/parking/", "where": "Pay Lots"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Set routes, 6 AM to 7 PM in ski season; no uphill or downhill traffic 7 PM to 6 AM", "detail": "Carry your uphill pass, free with a winter season pass, and park in Poplar Lot. No dogs.", "status": "406-862-2900", "page": null, "source": "https://skiwhitefish.com/uphill-policy/", "where": "Operating season routes"},
+   "dogs": {"allowed": "limited", "detail": "In winter dogs must be leashed and cannot leave the parking lot. None on lifts or with uphill traffic.", "page": null, "source": "https://skiwhitefish.com/policies/", "where": "Dogs and pets"},
+   "skim": {"name": "Pond Skim", "date": "2027-04-03", "usual": null, "detail": "Closing weekend, costume required. Signups open March 3.", "page": "2026-27", "source": "https://skiwhitefish.com/event/20th-annual-closing-weekend-pondskim/", "where": "2026/27 Pond Skim"}
+  },
+  {
+   "slug": "whitewater-ski-resort",
+   "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "detail": "No overnight camping in the day lots. RVs can book the resort's sites at Hummingbird Lodge.", "page": null, "source": "https://whitewatermountainresort.com/accommodation/camping-at-whitewater/", "where": "Winter camping rules"},
+   "camp": [
+    {"name": "Hummingbird Lodge RV sites", "by": "resort", "miles": 0, "winter": true, "rv": true, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "toilets": true, "showers": true, "hookups": true, "detail": "10 self-contained RV sites, some with 30 amp power, no water or sewer hookups. Up to 35 ft and 14 nights in a row.", "page": null, "source": "https://whitewatermountainresort.com/accommodation/camping-at-whitewater/", "where": "Winter camping rules"}
+   ],
+   "uphill": {"allowed": "no", "detail": "No hiking or touring inside the resort boundary once the season starts. Backcountry touring is outside it.", "status": null, "page": null, "source": "https://whitewatermountainresort.com/safety/", "where": "Uphill travel rule for the operating season"},
+   "dogs": {"allowed": "limited", "detail": "Only on set multi-use trails and ski ways by lots 2 to 5, on a leash of 2 m or less.", "page": null, "source": "https://whitewatermountainresort.com/safety/", "where": "Dogs"},
+   "stays": [
+    {"name": "Dancing Bear Inn", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Hostel in downtown Nelson with two co-ed dorms. Winter is busy, so book ahead.", "page": null, "source": "https://dancingbearinn.com/nelson-accommodation/", "where": "Dorm description and booking advice; dorms also on /frequently-asked-questions/"}
+   ]
+  },
+  {
+   "slug": "nitehawk",
+   "camp": [
+    {"name": "Nitehawk Wilderness RV Park", "by": "resort", "miles": 0, "winter": true, "rv": true, "car": null, "tent": null, "booking": true, "cost": "C$45 to C$50 a night plus GST", "costSeason": "2026-27", "toilets": null, "showers": null, "hookups": true, "detail": "Book and prepay before you arrive, plus a $10 fee. Winter services may be limited, so call ahead.", "page": "2026-27", "source": "https://gonitehawk.com/camping/year-round-rving/", "where": "2026/2027 Rates; 'Wilderness Campground open year round' is on https://gonitehawk.com/about-nitehawk/"}
+   ]
+  },
+  {
+   "slug": "alta",
+   "overnight": {"lot": "no", "rv": null, "car": false, "tent": null, "detail": "Little Cottonwood Canyon bans sleeping in vehicles. Alta lots allow no overnight parking except permitted lodge guests and staff.", "page": "2026-27", "source": "https://www.alta.com/getting-here/parking-info", "where": "Overnight Parking and sleeping in vehicles"},
+   "parking": {"cost": "$25 to reserve Fri to Sun and holidays", "costSeason": "2026-27", "reserve": "some", "detail": "Reserve for 8 AM to 1 PM, Dec 11 to April 4. $10 with an online lift ticket. Parking without one is a $150 fine.", "page": "2026-27", "source": "https://www.alta.com/getting-here/parking-info", "where": "Parking Reservations"},
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "In ski season only on the Summer Road, on days the resort allows it", "detail": "No uphill travel inside the ski area. Check the notice before you go.", "status": "https://www.alta.com/uphill-travel", "page": null, "source": "https://www.alta.com/mountain-policy", "where": "Uphill travel"},
+   "dogs": {"allowed": "no", "detail": "Canyon watershed rules bar animals other than service animals, and those cannot go on lifts or ski runs.", "page": null, "source": "https://www.alta.com/mountain-policy", "where": "Animals"},
+   "stays": [
+    {"name": "Alta Peruvian Lodge", "kind": "dorm", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Single-sex dorms, eight beds for men and two for women. Three meals are included.", "page": null, "source": "https://www.altaperuvian.com/rooms/", "where": "Male Dorm and Female Dorm"}
+   ]
+  },
+  {
+   "slug": "cannon-mountain",
+   "overnight": {"lot": "no", "rv": null, "car": false, "tent": null, "detail": "No sleeping in vehicles in the lots. Overnight camping is only in the reserved sites of the Cannon RV Park.", "page": null, "source": "https://www.cannonmt.com/directions", "where": "Parking Lot Rules"},
+   "camp": [
+    {"name": "Cannon Mountain RV Park", "by": "resort", "miles": 0, "winter": true, "rv": true, "car": null, "tent": null, "booking": true, "cost": null, "costSeason": null, "toilets": false, "showers": false, "hookups": true, "detail": "Seven sites with electric only in winter, so RVs must be self-contained. Reserve through Reserve America. No pets.", "page": null, "source": "https://www.cannonmt.com/winter-camping-rv-park", "where": "RV Park, winter"}
+   ],
+   "stays": [
+    {"name": "The Notch Hostel", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Hostel in North Woodstock, minutes from Cannon, open daily in winter.", "page": "2026-27", "source": "https://notchhostel.com/", "where": "Availability"}
+   ]
+  },
+  {
+   "slug": "crystal-mountain-wa",
+   "parking": {"cost": null, "costSeason": null, "reserve": "some", "detail": "Reservations are needed on some days for arrivals before noon. Check the resort's parking page for the dates.", "page": "2026-27", "source": "https://www.crystalmountainresort.com/media/news/whats-new-2627", "where": "Parking reservations"},
+   "lunch": {"allowed": "limited", "detail": "All day in the three yurts and on patios. Rafters loft Mon to Wed, Bootpack Bar before 10:45 AM.", "page": "2026-27", "source": "https://www.crystalmountainresort.com/media/news/whats-new-2627", "where": "Brown bag policy"}
+  },
+  {
+   "slug": "grand-targhee",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": null, "cost": "$48 a night walk-up, $43.20 online", "costSeason": "2026-27", "nights": 5, "toilets": true, "showers": false, "hookups": false, "detail": "No Class A RVs; bring chains. Toilets in Rendezvous Lodge 7 AM to 7 PM only. Online rate not offered on holidays.", "page": "2026-27", "source": "https://www.grandtarghee.com/plan-your-trip/lodging-options/winter-camping", "where": "Parking lot camping"},
+   "parking": {"cost": "Free; some Lot 1 rows $25 to $35", "costSeason": "2026-27", "reserve": null, "detail": "Lots 2 to 4 are always free. Parts of Lot 1 charge on peak holidays and powder days, by card only.", "page": "2026-27", "source": "https://www.grandtarghee.com/plan-your-trip/planning-tools/parking-travel-report", "where": "Winter parking"},
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "4:30 PM to 9 AM on the Teton Vista Traverse, on days access is allowed", "detail": "Other trails are closed to uphill travel. Start down by 9 AM. No dogs.", "status": "https://www.grandtarghee.com/the-mountain/cams-conditions/lifts-trails-report", "page": null, "source": "https://www.grandtarghee.com/the-mountain/mountain-information/uphill-policy", "where": "Uphill Policy"},
+   "dogs": {"allowed": "limited", "detail": "Allowed on Nordic trails with a dog ticket or pass, two at most. Not on uphill routes or the ski area.", "page": null, "source": "https://www.grandtarghee.com/activities-events/activity-finder/nordic-skiing", "where": "Dog rules; the ski area ban is under Winter Mountain Safety"}
+  },
+  {
+   "slug": "holiday-valley",
+   "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "All three base areas have lots. Busy days use the overflow lot on Route 219.", "page": null, "source": "https://www.holidayvalley.com/first-time-visitors/", "where": "Parking"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Daylight hours, on designated routes, during the winter operating season", "detail": "You need a valid pass or ticket during operating hours. No pets on trails.", "status": null, "page": null, "source": "https://www.holidayvalley.com/policies/", "where": "Uphill Travel"},
+   "dogs": {"allowed": "no", "detail": "Pets are not permitted on the trails.", "page": null, "source": "https://www.holidayvalley.com/policies/", "where": "Uphill Travel and pets"},
+   "lunch": {"allowed": "limited", "detail": "You can picnic with your own food at Tannenbaum Lodge, where crockpots are welcome.", "page": null, "source": "https://www.holidayvalley.com/first-time-visitors/", "where": "Tannenbaum Lodge, food"},
+   "skim": {"name": "Pond Skimming", "date": "2027-03-27", "usual": null, "detail": "At the base of Yodeler Lodge.", "page": "2026-27", "source": "https://www.holidayvalley.com/event/pond-skimming/", "where": "Pond Skimming event"}
+  },
+  {
+   "slug": "hoodoo",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": false, "booking": true, "cost": "$45 a night dry, $65 with hookups", "costSeason": "2026-27", "nights": null, "toilets": true, "showers": true, "hookups": true, "detail": "Book online, no refunds. Peak dates cost $20 more and have two or three night minimums. Showers are coin operated.", "page": "2026-27", "source": "https://hoodoo.com/rates/rv-rates/", "where": "2026-2027 Winter Season RV rates"},
+   "parking": {"cost": null, "costSeason": null, "reserve": "none", "detail": "No parking pass needed; first come, first served. Staying overnight needs a booking.", "page": null, "source": "https://hoodoo.com/the-mountain/mountain-lift-status/", "where": "Parking"},
+   "uphill": {"allowed": "no", "detail": "No uphill traffic during the ski season.", "status": null, "page": null, "source": "https://skihoodoo.com/faq/", "where": "Uphill traffic question"},
+   "dogs": {"allowed": "limited", "detail": "Leashed dogs in the parking lot only. Service dogs may come into the lodge.", "page": null, "source": "https://skihoodoo.com/faq/", "where": "Dogs question"}
+  },
+  {
+   "slug": "jay-peak-resort",
+   "uphill": {"allowed": "limited", "pass": true, "cost": "free", "costSeason": "2026-27", "when": "Operating hours, only on routes ski patrol has opened", "detail": "Sign a waiver and get your pass and armband at Tramside Customer Service first.", "status": "https://digital.jaypeakresort.com/conditions/snow-report/snow-report/", "page": "2026-27", "source": "https://jaypeakresort.com/skiing-riding/tickets-passes/earn-your-turns", "where": "2026+27 Uphill Travel Pass and Policy"},
+   "dogs": {"allowed": "limited", "detail": "No pets on snow or in resort lodging. Never leave one unattended or in a parked car.", "page": null, "source": "https://jaypeakresort.com/resort/policies", "where": "Pets"}
+  },
+  {
+   "slug": "lutsen-mountains",
+   "parking": {"cost": null, "costSeason": null, "reserve": null, "detail": "On weekends and peak dates, expect the overflow lot across from Caribou Highlands, with a shuttle to the gondola.", "page": null, "source": "https://www.lutsen.com/faqs", "where": "Parking question"},
+   "uphill": {"allowed": "no", "detail": "No skinning, snowshoeing or hiking inside the ski area boundary at any time.", "status": null, "page": null, "source": "https://www.lutsen.com/mountain-info/safety-conduct", "where": "Uphill travel"},
+   "stays": [
+    {"name": "Hungry Hippie Hostel", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Year-round hostel near Grand Marais with private rooms and a bunk loft for up to six.", "page": null, "source": "https://hungryhippie.com/the-hostel/", "where": "The Hostel"}
+   ]
+  },
+  {
+   "slug": "magic-mountain",
+   "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": null, "page": null, "source": "https://www.magicmtn.com/base-map", "where": "Parking, Lot A and Lot B"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Mainly days the lifts are not running, usually Monday to Wednesday outside holidays", "detail": "Get a ticket at the window and use the marked trail. Closed on powder days and private rentals. No dogs with skiers on open days.", "status": "https://www.magicmtn.com/snow-report", "page": null, "source": "https://www.magicmtn.com/uphill-policy", "where": "Uphill Policy"}
+  },
+  {
+   "slug": "shawnee-peak",
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "6 AM to 4 PM daily in ski season, once the lower trails open", "detail": "One route only: Lower Kancamagus to Jack Spratt to Summit. Uphill pass required, free to season passholders.", "status": "https://www.pleasantmountain.com/mountain-report", "page": null, "source": "https://www.pleasantmountain.com/winter-activities/uphill-skiing", "where": "Uphill access"},
+   "dogs": {"allowed": "no", "detail": "Dogs are not allowed on the mountain at any time.", "page": null, "source": "https://www.pleasantmountain.com/winter-activities/uphill-skiing", "where": "Uphill access rules"},
+   "skim": {"name": "Slush Cup pond skim", "date": "2027-03-20", "usual": null, "detail": "Part of the Spring Fling, across a 100 foot pond.", "page": "2026-27", "source": "https://www.pleasantmountain.com/events/slush-cup", "where": "Slush Cup"}
+  },
+  {
+   "slug": "powder-mountain",
+   "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "detail": "No overnight parking and no camping.", "page": "2026-27", "source": "https://powdermountain.com/parking", "where": "Parking Info 2026/27"},
+   "parking": {"cost": "Free weekdays; $12 weekends and holidays", "costSeason": "2026-27", "reserve": null, "detail": "Free after 1 PM or with three or more in the car.", "page": "2026-27", "source": "https://powdermountain.com/parking", "where": "Parking Info 2026/27"},
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Only on approved routes in Lefty's Canyon, James Peak, Lightning Ridge and Baldy.", "status": null, "page": "2026-27", "source": "https://powdermountain.com/qaseason", "where": "Winter Season Uphill Policy"},
+   "dogs": {"allowed": "limited", "detail": "No dogs on lifts or ski trails. Leashed dogs are allowed in other outdoor public areas.", "page": "2026-27", "source": "https://powdermountain.com/qaseason", "where": "Dog Policy"}
+  },
+  {
+   "slug": "taos-ski-valley",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": true, "cost": null, "costSeason": null, "nights": 7, "toilets": true, "showers": false, "hookups": false, "detail": "RVs and camper vans up to 36 ft. Portable toilets in Gila Lot, spots are not level, and there is a nightly fee.", "page": null, "source": "https://www.skitaos.com/rv-parking", "where": "Overnight RV Parking; also on /parking"}
+  },
+  {
+   "slug": "wildcat-mountain",
+   "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "Main base lot plus two overflow lots.", "page": null, "source": "https://www.skiwildcat.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Getting Here & Parking"},
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Only once the resort opens its designated uphill and downhill routes", "detail": "Check the snow report before you go.", "status": "https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx", "page": null, "source": "https://www.skiwildcat.com/the-mountain/about-the-mountain/responsibility-code.aspx", "where": "Uphill access"},
+   "dogs": {"allowed": "no", "detail": "Not allowed on lifts or slopes. Service animals may be in the base area on a leash.", "page": null, "source": "https://www.skiwildcat.com/explore-the-resort/about-the-resort/wildcat-basecamp.aspx", "where": "FAQ, dogs"},
+   "stays": [
+    {"name": "AMC Joe Dodge Lodge", "kind": "lodge", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Appalachian Mountain Club lodge in Pinkham Notch with bunkrooms, open year-round. No dogs overnight.", "page": null, "source": "https://www.outdoors.org/lodging-camping/lodges/pinkham", "where": "Full-Service; bunkrooms"}
+   ]
+  }
+ ],
+ "unknown": [
+  {"slug": "paoli-peaks", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its parking or mountain pages; site refused reading of its help center article; the nearby hostel calls itself three-season"},
+  {"slug": "ski-butternut", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its uphill, safety, directions or facilities pages; only a past pond skim date found"},
+  {"slug": "le-massif-de-charlevoix", "facts": ["overnight", "camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading of the van life page; lodging rules not used for resort facts; the hostel found bars ClaudeBot in robots.txt"},
+  {"slug": "whitefish-mountain", "facts": ["camp", "lunch", "grills", "stays"], "reason": "not on parking or policies pages; hostel site did not answer"},
+  {"slug": "whitewater-ski-resort", "facts": ["parking", "lunch", "grills", "skim"], "reason": "not on its getting here, FAQ or safety pages"},
+  {"slug": "nitehawk", "facts": ["overnight", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or location pages; pet rules found are for the RV park only"},
+  {"slug": "alta", "facts": ["camp", "lunch", "grills", "skim"], "reason": "no current statement found"},
+  {"slug": "cannon-mountain", "facts": ["parking", "uphill", "dogs", "lunch", "grills", "skim"], "reason": "policy pages show headings with no text"},
+  {"slug": "coppervale", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its one page covers hours and prices only"},
+  {"slug": "crystal-mountain-wa", "facts": ["overnight", "camp", "uphill", "dogs", "grills", "skim", "stays"], "reason": "RV, uphill and pet pages loaded empty; parking help page: site refused reading"},
+  {"slug": "grand-targhee", "facts": ["camp", "lunch", "grills", "skim", "stays"], "reason": "pond skim page: site refused reading; Driggs hostel page does not say it takes winter guests"},
+  {"slug": "holiday-valley", "facts": ["overnight", "camp", "grills", "stays"], "reason": "no statement found on its policies or first time visitor pages"},
+  {"slug": "hoodoo", "facts": ["camp", "lunch", "grills", "skim", "stays"], "reason": "not on FAQ; no 2027 spring event date yet"},
+  {"slug": "jay-peak-resort", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "camping ban found only on summer and past event pages; no food or pond skim statement"},
+  {"slug": "lutsen-mountains", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim"], "reason": "not on FAQ, safety or terms pages"},
+  {"slug": "magic-mountain", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on base map or uphill pages; dog rule covers uphill travel only"},
+  {"slug": "shawnee-peak", "facts": ["overnight", "camp", "parking", "lunch", "grills", "stays"], "reason": "not on policies or uphill pages"},
+  {"slug": "powder-mountain", "facts": ["camp", "lunch", "grills", "skim", "stays"], "reason": "not on parking, safety or FAQ pages; no bunk bed lodging confirmed"},
+  {"slug": "taos-ski-valley", "facts": ["camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "uphill policy text not reachable; hostel site failed with a certificate error"},
+  {"slug": "wildcat-mountain", "facts": ["overnight", "camp", "lunch", "grills", "skim"], "reason": "not on parking or basecamp pages"}
+ ]
+}

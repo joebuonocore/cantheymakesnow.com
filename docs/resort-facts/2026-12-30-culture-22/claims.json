@@ -1,0 +1,99 @@
+[
+ {
+  "id": "mount-peter/dogs/1",
+  "slug": "mount-peter",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "No dogs anywhere on the mountain. Trained service animals are welcome, emotional support animals are not.",
+   "page": null,
+   "source": "https://mtpeter.com/frequently-asked-questions/",
+   "where": "FAQ question 6, about dogs"
+  }
+ },
+ {
+  "id": "quechee-ski-hill/parking/1",
+  "slug": "quechee-ski-hill",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": null,
+   "page": "2026-27",
+   "source": "https://quecheeclub.com/web/pages/season-passes-and-daily-rates",
+   "where": "Note on the rates page saying parking is always free"
+  }
+ },
+ {
+  "id": "quechee-ski-hill/uphill/1",
+  "slug": "quechee-ski-hill",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$5 a day, $50 a season",
+   "costSeason": "2026-27",
+   "when": "From an hour before the hill opens until it closes, not at night",
+   "detail": "Marked route only, with a signed waiver and pass shown. Not during snowmaking or grooming. No emergency services when the area is closed.",
+   "status": null,
+   "page": null,
+   "source": "https://quecheeclub.com/web/pages/cross-country-uphill-travel",
+   "where": "Uphill travel rules and passes"
+  }
+ },
+ {
+  "id": "mont-lac-vert/parking/1",
+  "slug": "mont-lac-vert",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": null,
+   "page": "2026-27",
+   "source": "https://www.montlacvert.com/",
+   "where": "Home page, line 'Stationnement sur place gratuit'"
+  }
+ },
+ {
+  "id": "ski-martock/parking/1",
+  "slug": "ski-martock",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Parking is beside the main lodge.",
+   "page": null,
+   "source": "https://www.martock.com/mountain/directions/",
+   "where": "Parking, on the directions page"
+  }
+ },
+ {
+  "id": "meadowlark-ski-lodge/parking/1",
+  "slug": "meadowlark-ski-lodge",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Parking is in the base area.",
+   "page": "2026-27",
+   "source": "https://visitmeadowlark.com/frequently-asked-questions",
+   "where": "Winter FAQs, Is parking available?"
+  }
+ },
+ {
+  "id": "meadowlark-ski-lodge/dogs/1",
+  "slug": "meadowlark-ski-lodge",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Only in designated outdoor areas, leashed and under control.",
+   "page": "2026-27",
+   "source": "https://visitmeadowlark.com/frequently-asked-questions",
+   "where": "Winter FAQs, Are pets allowed?"
+  }
+ }
+]

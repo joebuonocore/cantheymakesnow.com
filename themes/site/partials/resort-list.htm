@@ -1,4 +1,4 @@
-description = "A \"which resorts\" page (/open-now, /night-skiing, /ski-by-train, /most-snowmaking): the question, a dated answer, the other parts of the world, then every resort in groups. Expects list (ResortLists::page)."
+description = "A \"which resorts\" page (/open-now, /night-skiing, /ski-by-train, /most-snowmaking, /overnight-parking, /uphill-skiing): the question, a dated answer, the other parts of the world, then every resort in groups. Expects list (ResortLists::page)."
 ==
 {% set t = list.topic %}
 {% set dash = '<span aria-hidden="true">–</span><span class="visually-hidden">not known</span>' %}
@@ -18,7 +18,7 @@ description = "A \"which resorts\" page (/open-now, /night-skiing, /ski-by-train
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page resort-list">
-            <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ 'resorts'|page({}, false) }}">Ski resorts</a> <span aria-hidden="true">›</span> {{ {'open-now': list.spring ? 'Still open' : 'Open now', 'night-skiing': 'Night skiing', 'ski-by-train': 'By train or bus', 'most-snowmaking': 'Most snowmaking'}[t] }}</nav>
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ 'resorts'|page({}, false) }}">Ski resorts</a> <span aria-hidden="true">›</span> {{ {'open-now': list.spring ? 'Still open' : 'Open now', 'night-skiing': 'Night skiing', 'ski-by-train': 'By train or bus', 'most-snowmaking': 'Most snowmaking', 'overnight-parking': 'Overnight parking', 'uphill-skiing': 'Uphill skiing'}[t] }}</nav>
             <h1 class="page-title">{{ list.heading }}</h1>
             <p class="page-head__summary">{{ list.summary }}</p>
             {% if list.places|length > 1 %}
@@ -58,12 +58,16 @@ description = "A \"which resorts\" page (/open-now, /night-skiing, /ski-by-train
                                 {% if show == 'open-now' %}<th scope="col">Open today</th><th scope="col">Lifts today</th><th scope="col">Season</th>
                                 {% elseif show == 'night-skiing' %}<th scope="col">Nights</th><th scope="col">Regular nights run</th>
                                 {% elseif show == 'ski-by-train' %}<th scope="col">Getting there</th>
+                                {% elseif show == 'lot' %}<th scope="col" class="resort-list__wide">Who it's for</th><th scope="col" class="resort-list__wide">Cost</th><th scope="col">Good to know</th>
+                                {% elseif show == 'camp' %}<th scope="col">Where to camp</th>
+                                {% elseif show == 'no' %}<th scope="col">What they say</th>
+                                {% elseif show == 'skin' %}<th scope="col" class="resort-list__wide">Pass</th><th scope="col" class="resort-list__wide">Cost</th><th scope="col">Good to know</th>
                                 {% elseif show == 'guns' %}<th scope="col">Snow guns</th><th scope="col">Coverage</th>
                                 {% else %}<th scope="col">Coverage</th><th scope="col">Snow guns</th>{% endif %}
                             </tr></thead>
                             <tbody>
 {# (On one line: hundreds of rows.) #}
-{% for r in g.rows %}<tr><th scope="row"><a href="{{ r.url }}">{{ r.name }}</a>{% if not g.url %} <span class="top-list__state">{{ r.state|stateLabel }}</span>{% endif %}</th>{% if show == 'open-now' %}<td>{% partial 'open-word' r=r %}</td><td>{{ r.hours ? r.hours|replace({' AM': ' AM', ' PM': ' PM'}) : dash|raw }}</td><td>{% if r.opens and r.closes %}{{ r.opens|date('M j', false) }} to {{ r.closes|date('M j', false) }}{% elseif r.closes %}To {{ r.closes|date('M j', false) }}{% elseif r.opens %}From {{ r.opens|date('M j', false) }}{% else %}{{ dash|raw }}{% endif %}</td>{% elseif show == 'night-skiing' %}<td class="resort-list__text">{{ r.night }}</td><td>{{ r.nights ?: dash|raw }}</td>{% elseif show == 'ski-by-train' %}<td class="resort-list__text">{{ r.way }}</td>{% elseif show == 'guns' %}<td><strong>{{ r.guns|number_format }}</strong></td><td>{{ r.cover ?: dash|raw }}</td>{% else %}<td><strong>{{ r.pct }}%</strong>{% if r.whole %} <span class="top-list__state">whole region</span>{% endif %}</td><td>{{ r.guns ? r.guns|number_format : dash|raw }}</td>{% endif %}</tr>
+{% for r in g.rows %}<tr><th scope="row"><a href="{{ r.url }}">{{ r.name }}</a>{% if not g.url %} <span class="top-list__state">{{ r.state|stateLabel }}</span>{% endif %}</th>{% if show == 'open-now' %}<td>{% partial 'open-word' r=r %}</td><td>{{ r.hours ? r.hours|replace({' AM': ' AM', ' PM': ' PM'}) : dash|raw }}</td><td>{% if r.opens and r.closes %}{{ r.opens|date('M j', false) }} to {{ r.closes|date('M j', false) }}{% elseif r.closes %}To {{ r.closes|date('M j', false) }}{% elseif r.opens %}From {{ r.opens|date('M j', false) }}{% else %}{{ dash|raw }}{% endif %}</td>{% elseif show == 'night-skiing' %}<td class="resort-list__text">{{ r.night }}</td><td>{{ r.nights ?: dash|raw }}</td>{% elseif show == 'ski-by-train' %}<td class="resort-list__text">{{ r.way }}</td>{% elseif show == 'lot' %}{% set x = rule(r) %}{% set cars = x.cars ? ' <span class="top-list__state">(' ~ x.cars ~ ')</span>' : '' %}<td class="resort-list__text resort-list__wide">{{ x.who }}{{ cars|raw }}</td><td class="resort-list__text resort-list__wide">{{ x.cost ?: dash|raw }}</td><td class="resort-list__text"><span class="resort-list__lead"><strong>{{ x.who }}</strong>{{ cars|raw }}.{% if x.cost %} {{ x.cost }}.{% endif %} </span>{{ x.text }}</td>{% elseif show == 'camp' %}<td class="resort-list__text">{% for p in rule(r).camps %}<p><a href="{{ p.url }}" target="_blank" rel="noopener nofollow">{{ p.name }}</a> {{ p.text }}</p>{% endfor %}</td>{% elseif show == 'no' %}<td class="resort-list__text">{{ rule(r).no ?: 'No overnight parking.' }}</td>{% elseif show == 'skin' %}{% set x = rule(r).up %}<td class="resort-list__text resort-list__wide">{{ x.pass ?: dash|raw }}</td><td class="resort-list__text resort-list__wide">{{ x.cost ?: dash|raw }}</td><td class="resort-list__text">{% if x.pass or x.cost %}<span class="resort-list__lead"><strong>{{ x.pass == 'Needed' ? 'Pass needed.' : (x.pass ? 'No pass needed.') }}{{ x.pass and x.cost ? ' ' }}{{ x.cost ? x.cost ~ '.' }}</strong> </span>{% endif %}{{ x.text }}</td>{% elseif show == 'guns' %}<td><strong>{{ r.guns|number_format }}</strong></td><td>{{ r.cover ?: dash|raw }}</td>{% else %}<td><strong>{{ r.pct }}%</strong>{% if r.whole %} <span class="top-list__state">whole region</span>{% endif %}</td><td>{{ r.guns ? r.guns|number_format : dash|raw }}</td>{% endif %}</tr>
 {% endfor %}                            </tbody>
                         </table>
                     </div>
@@ -78,6 +82,12 @@ description = "A \"which resorts\" page (/open-now, /night-skiing, /ski-by-train
                     <p>"Not confirmed" means nothing we found says it has opened, or its last word was that it hadn't. "–" means we found nothing either way. Check with the resort for both.</p>
                 {% elseif t == 'night-skiing' %}
                     <p>Nights and closing times come from the resort's own site, or from a ski report or tourist office where its site doesn't say. Each resort's page here names its source and the day we checked it. We count lit, lift-served skiing that runs to 7 PM or later. A resort that doesn't say isn't listed, which doesn't mean it has none.</p>
+                {% elseif t == 'overnight-parking' %}
+                    <p>Every rule here comes from the resort's own site, or from whoever manages the land, and was read there twice. Each resort's page links to it, with the day we checked. We don't list informal spots or tips from forums: they get people towed and lots closed.</p>
+                    <p>"RV or van" means just that. Where a rule doesn't mention sleeping in an ordinary car, we say so, and you should ask first. Rules and prices change, and a storm can close a lot, so check with the resort and follow the signs when you get there.</p>
+                {% elseif t == 'uphill-skiing' %}
+                    <p>Every policy here comes from the resort's own site and was read there twice. Each resort's page links to it, with the day we checked. Nearly all of them set limits: certain hours, certain routes or certain days. A resort we list as not allowing it says so itself.</p>
+                    <p>This is what the policy says, not whether you can go today. Routes close without notice for grooming, winch cats and avalanche work, so check the resort's own status before every trip.</p>
                 {% elseif t == 'ski-by-train' %}
                     <p>From the resorts' and the transit agencies' own pages; each resort's page here links to its source. "Train to the resort" means a station in the village, at the lifts or a short walk away. "Train, then a taxi" means we found a station but no bus on to the resort. Times and routes change, so check them before you travel.</p>
                 {% else %}

@@ -1,0 +1,31 @@
+description = "Resort page: parking, camping and house rules, as the resort publishes them (SkiCulture::summary, data/ski-culture.json): one row a subject with the answer in bold, the rest, and its source. Hostels from OpenStreetMap come last, marked as unchecked. Expects r (result.resort) with r.culture."
+==
+{% set c = r.culture %}
+{% set dates = c.rows|map(x => x.checked)|filter(d => d)|reduce((all, d) => d in all ? all : all|merge([d]), []) %}
+<section class="resort-about resort-rules" aria-labelledby="resortRulesTitle">
+    <h2 class="section-title" id="resortRulesTitle">Parking, camping and house rules{% if dates|length == 1 %} <span>checked {{ dates[0]|date('M j, Y', false) }}</span>{% endif %}</h2>
+    <dl class="rules-list">
+        {% for x in c.rows %}
+            <div>
+                <dt>{{ x.name }}</dt>
+                <dd>
+                    {% if x.answer or x.text %}<p>{% if x.answer %}<strong>{{ x.answer|trim('.', 'right') }}.</strong>{% endif %}{% if x.text %} {{ x.text }}{% endif %}{% for l in x.links|filter(l => not l.text) %} <a href="{{ l.url }}" target="_blank" rel="noopener nofollow">{{ l.name }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endfor %}</p>{% endif %}
+                    {% set places = x.links|filter(l => l.text) %}
+                    {% if places|length %}<ul>{% for l in places %}<li><a href="{{ l.url }}" target="_blank" rel="noopener nofollow">{{ l.name }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a> {{ l.text }}</li>{% endfor %}</ul>{% endif %}
+                    {% if x.source %}<p class="rules-list__from">From <a href="{{ x.source }}" target="_blank" rel="noopener nofollow">{{ x.host }}{% partial 'icon' name='external' %}<span class="visually-hidden"> ({{ x.name|lower }}, opens in a new tab)</span></a>{% if dates|length > 1 and x.checked %}, checked {{ x.checked|date('M j, Y', false) }}{% endif %}</p>{% endif %}
+                </dd>
+            </div>
+        {% endfor %}
+        {% if c.map|length %}
+            <div>
+                <dt>{{ c.rows|filter(x => x.key == 'stays')|length ? 'More hostels' : 'Hostels' }}</dt>
+                <dd>
+                    <p>On the map, not checked by us. Make sure {{ c.map|length == 1 ? "it's" : "they're" }} open in winter.</p>
+                    <ul>{% for h in c.map %}<li>{% if h.url %}<a href="{{ h.url }}" target="_blank" rel="noopener nofollow">{{ h.name }}{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% else %}<strong>{{ h.name }}</strong>{% endif %} {{ h.away }}</li>{% endfor %}</ul>
+                    <p class="rules-list__from">From <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap{% partial 'icon' name='external' %}<span class="visually-hidden"> (opens in a new tab)</span></a>, distances in a straight line</p>
+                </dd>
+            </div>
+        {% endif %}
+    </dl>
+    <p class="resort-about__all">{% if r.profile %}<a href="#correction" data-correct="rules">Something changed? Tell us →</a> {% endif %}{% if 'NA' == r.rulesPlace %}<a href="{{ 'overnight-parking'|page({}, false) }}">Where else can you sleep in the lot? →</a> <a href="{{ 'uphill-skiing'|page({}, false) }}">Uphill skiing at other resorts →</a>{% endif %}</p>
+</section>

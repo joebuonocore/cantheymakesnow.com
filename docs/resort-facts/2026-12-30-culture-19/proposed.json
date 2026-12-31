@@ -1,0 +1,109 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "nashoba-valley",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": null, "source": "https://skinashoba.com/trail-map/", "where": "Parking line on the trail map page"},
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No touring, hiking or snowshoeing up the slopes, with or without a lift ticket.", "status": null, "page": null, "source": "https://skinashoba.com/safety-and-policies/", "where": "Uphill traffic rule"},
+      "dogs": {"allowed": "no", "detail": "No dogs or other pets on the slopes, lifts or event areas.", "page": null, "source": "https://skinashoba.com/safety-and-policies/", "where": "Animal and spectator rules"},
+      "lunch": {"allowed": "limited", "detail": "Your own food is for your own family only, not large groups. Staff will not store or heat it.", "page": "2025-26", "source": "https://skinashoba.com/hours/", "where": "Outside Food & Beverage Policy"},
+      "grills": {"allowed": "no", "detail": "No cooking or heating devices anywhere on the property without management approval.", "page": "2025-26", "source": "https://skinashoba.com/hours/", "where": "Outside Food & Beverage Policy"}
+    },
+    {
+      "slug": "beech-mountain-resort",
+      "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "No overnight parking or camping.", "page": null, "source": "https://www.beechmountainresort.com/policies/", "where": "Private Property Policy"},
+      "dogs": {"allowed": "limited", "detail": "Leashed or held only. Not indoors, on shuttles, where food is sold, or in ski areas during operating hours.", "page": null, "source": "https://www.beechmountainresort.com/policies/", "where": "Pet policy"},
+      "lunch": {"allowed": "limited", "detail": "Your own food is allowed only in set areas, such as the deck outside the lodge.", "page": null, "source": "https://www.beechmountainresort.com/policies/", "where": "Outside Food & Beverage Policy"}
+    },
+    {
+      "slug": "blacktail-mountain",
+      "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "Lower lots only, never the upper lots. Plows may be working early while you are parked.", "page": null, "source": "https://adventure.blacktailmountain.com/mountain-policies/", "where": "RV & Overnight Parking"},
+      "uphill": {"allowed": "yes", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Sign the uphill waiver first. Headlamp from dusk to dawn. Stay on the edge of groomed runs.", "status": "https://adventure.blacktailmountain.com/mountain-report/", "page": null, "source": "https://adventure.blacktailmountain.com/mountain-policies/", "where": "Uphill Policy"}
+    },
+    {
+      "slug": "sipapu",
+      "camp": [
+        {"name": "Sipapu Campground and RV Sites", "by": "resort", "miles": 0, "winter": true, "rv": true, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "toilets": true, "showers": false, "hookups": true, "detail": "Winter hookups are limited and RV spots are not pull-through. Campground bathrooms close; use the lodge restrooms.", "page": null, "source": "https://www.sipapu.ski/lodging/listings/sipapu-tent-and-rv-camping/", "where": "Campground description: hookups and restrooms"}
+      ],
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "The lot is slopeside.", "page": null, "source": "https://www.sipapu.ski/first-time-guide/", "where": "Parking"},
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "5 PM to 9 AM only, and off the ski slopes by 9 AM", "detail": "No uphill travel 9 AM to 5 PM. A route is mapped on the west side.", "status": null, "page": null, "source": "https://www.sipapu.ski/mountain-policies/", "where": "Uphill Access"},
+      "skim": {"name": "Cardboard Derby", "date": "2027-03-20", "usual": null, "detail": "Build a sled from cardboard and tape and steer it down the hill.", "page": null, "source": "https://www.sipapu.ski/event/cardboard-derby/", "where": "Event date and description"}
+    },
+    {
+      "slug": "boreal-mountain",
+      "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "No overnight parking in any part of the lot, winter or summer. Overnight vehicles are towed at the owner's cost.", "page": null, "source": "https://www.rideboreal.com/explore/status-conditions/directions-parking/", "where": "Parking: overnight parking"},
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No skinning or splitboarding up the mountain. The lifts are the only way up.", "status": null, "page": null, "source": "https://www.rideboreal.com/explore/who-we-are/guest-services-faq/", "where": "FAQ on hiking or splitboarding up"}
+    },
+    {
+      "slug": "kissing-bridge",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "General lots are free. Paid VIP spots near the front are optional.", "page": null, "source": "https://www.kissingbridge.com/visit/parking", "where": "FAQ: parking cost"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$50 a season", "costSeason": "2026-27", "when": null, "detail": "Skinning is allowed only during set hours. Ask the ticket center for the times and trails.", "status": null, "page": null, "source": "https://www.kissingbridge.com/general-faqs", "where": "FAQ on skinning; the $50 pass is under Other Passes on /visit/tickets-passes"},
+      "grills": {"allowed": "yes", "detail": "Tailgating in the parking stalls is welcomed.", "page": null, "source": "https://www.kissingbridge.com/visit/parking", "where": "Park It section"}
+    },
+    {
+      "slug": "lee-canyon",
+      "camp": [
+        {"name": "McWilliams Campground", "by": "resort", "miles": null, "winter": true, "rv": null, "car": null, "tent": null, "booking": false, "cost": "$30 to $60 a night", "costSeason": "2026-27", "toilets": true, "showers": null, "hookups": false, "detail": "Dry camping, pay the host on arrival. Resort pages disagree on which days it runs, so check first.", "page": null, "source": "https://www.leecanyonlv.com/snowplay/", "where": "McWilliams Campground"}
+      ],
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": "2026-27", "source": "https://www.leecanyonlv.com/winter-lift-ticket/", "where": "FAQ: is there a parking fee"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Dawn to 3 PM only", "detail": "Get an uphill pass and sign the agreement, season passholders too. Set routes only, and no dogs.", "status": null, "page": null, "source": "https://www.leecanyonlv.com/resort-policies/", "where": "Uphill Travel"},
+      "dogs": {"allowed": "limited", "detail": "Leashed and never left unattended. Not on snow, trails or ski runs, or inside buildings.", "page": null, "source": "https://www.leecanyonlv.com/resort-policies/", "where": "Pets"},
+      "lunch": {"allowed": "no", "detail": "No outside food or drink inside the resort. You will be asked to take it back to your car.", "page": null, "source": "https://www.leecanyonlv.com/resort-policies/", "where": "Outside Food and Drink"},
+      "skim": {"name": "Pond Skim", "date": "2027-04-11", "usual": null, "detail": "A free end of season party with costume prizes.", "page": null, "source": "https://www.leecanyonlv.com/event/pond-skim-2027/", "where": "Event date and details"}
+    },
+    {
+      "slug": "pin-rouge",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$6.75 a day", "costSeason": "2026-27", "when": "8 AM to 9 PM in station hours; 4 PM to 9 PM unguided on lift days", "detail": "Buy day access or a season membership. When lifts run, climb only on the marked routes.", "status": null, "page": null, "source": "https://www.pinrouge.com/randonneealpine", "where": "Randonnée alpine: hours and prices"}
+    },
+    {
+      "slug": "timberline-mountain",
+      "dogs": {"allowed": "no", "detail": "No pets in the lodges or on the snow.", "page": null, "source": "https://timberlinemountain.com/terms-conditions/", "where": "Pet rule in the terms"}
+    },
+    {
+      "slug": "welch-village",
+      "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "No overnight parking or camping. Campers and trailers are not allowed in the lots at any time.", "page": "2026-27", "source": "https://www.welchvillage.com/faq/", "where": "Parking, RV and camping questions"},
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Overflow parking is across the highway from the main lot.", "page": "2026-27", "source": "https://www.welchvillage.com/faq/", "where": "Parking questions"},
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill access at any time.", "status": null, "page": null, "source": "https://www.welchvillage.com/safety-policies/", "where": "Uphill policy"},
+      "dogs": {"allowed": "no", "detail": "Not in buildings, on decks or on the snow. A dog that comes along has to stay in your vehicle.", "page": null, "source": "https://www.welchvillage.com/safety-policies/", "where": "Animal policy"},
+      "lunch": {"allowed": "limited", "detail": "Carried-in food only in set areas. Keep it small on weekends and holidays; no crock pots or hot plates.", "page": "2026-27", "source": "https://www.welchvillage.com/faq/", "where": "Carry-on food and drinks"}
+    },
+    {
+      "slug": "mount-seymour",
+      "parking": {"cost": null, "costSeason": null, "reserve": "some", "detail": "Weekends and holidays, book parking with your ticket or pass or be turned away. Passholders need none after 4:30 PM.", "page": null, "source": "https://mtseymour.ca/the-mountain/getting-here", "where": "Winter parking reservations"},
+      "dogs": {"allowed": "limited", "detail": "Not on ski runs or snowshoe tours, in the cafeteria or restaurant, or on the shuttle. Leashed on trails; patio is fine.", "page": null, "source": "https://mtseymour.ca/about-us/faqs", "where": "Dog questions"},
+      "skim": {"name": "Puddle Party", "date": "2027-04-10", "usual": null, "detail": "The resort's last big party of the season.", "page": "2026-27", "source": "https://mtseymour.ca/explore/events/the-mt-seymour-puddle-party", "where": "Event date and description"}
+    },
+    {
+      "slug": "pine-creek",
+      "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": true, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": false, "detail": "RVs, vans and campers: tell the resort ahead, and staff show you where to park.", "page": null, "source": "https://www.pinecreekskiresort.com/winter-lodging", "where": "Camp Out"},
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill travel in the ski area from opening day to closing day.", "status": null, "page": null, "source": "https://www.pinecreekskiresort.com/mountain-safety", "where": "Uphill travel"}
+    },
+    {
+      "slug": "ski-cooper",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "8 AM to 4 PM with a ticket; free 4 PM to 8 AM, off by 8:45 AM", "detail": "Daytime needs a pass plus an uphill ticket and marked routes. Sign the policy first. Stay off trails with a snowcat.", "status": "https://www.skicooper.com/snow-trail-report/", "page": "2026-27", "source": "https://www.skicooper.com/terrain-uphill-access/", "where": "Uphill Access"},
+      "dogs": {"allowed": "no", "detail": "No pets on the mountain or in the base area at any hour during the season. Service animals are the exception.", "page": "2026-27", "source": "https://www.skicooper.com/terrain-uphill-access/", "where": "Dogs"}
+    }
+  ],
+  "unknown": [
+    {"slug": "bristol-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, policies or dining pages; no hostel found"},
+    {"slug": "le-valinouet", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "mont-comi", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "nashoba-valley", "facts": ["overnight", "camp", "skim", "stays"], "reason": "not on its hours, safety or trail map pages"},
+    {"slug": "beech-mountain-resort", "facts": ["camp", "parking", "uphill", "grills", "skim", "stays"], "reason": "not on its policies page; pond skim page found is for March 2025"},
+    {"slug": "blacktail-mountain", "facts": ["camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its policies or directions pages"},
+    {"slug": "sipapu", "facts": ["overnight", "dogs", "lunch", "grills", "stays"], "reason": "no lot rule; dog lines only in uphill and lodging rules"},
+    {"slug": "boreal-mountain", "facts": ["camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "parking pages look dated and give no clear price; FAQ only links a service animal policy; no usable hostel facts"},
+    {"slug": "holimont", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "kissing-bridge", "facts": ["overnight", "camp", "dogs", "lunch", "skim", "stays"], "reason": "not on its parking, FAQ or safety pages"},
+    {"slug": "lee-canyon", "facts": ["overnight", "grills", "stays"], "reason": "not on its policy or parking pages"},
+    {"slug": "mount-st-louis-moonstone", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, terms or safety pages"},
+    {"slug": "pin-rouge", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "van park page names no winter season; dog line is only about lifts and runs on the touring and ski pages"},
+    {"slug": "ski-montcalm", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "timberline-mountain", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "uphill page: site refused reading; rest not on its directions, first timer or terms pages"},
+    {"slug": "welch-village", "facts": ["camp", "grills", "skim", "stays"], "reason": "not on its FAQ, policies or events pages"},
+    {"slug": "harper-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its touring and safety pages contradict each other on uphill; rest not stated"},
+    {"slug": "mount-seymour", "facts": ["overnight", "camp", "uphill", "lunch", "grills", "stays"], "reason": "overnight parking is stated but not whether you may sleep in the vehicle; rest not stated"},
+    {"slug": "pine-creek", "facts": ["camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, lodging, safety or ticket pages"},
+    {"slug": "ski-cooper", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "only overnight rule found is a policy dated 12/2022; rest not stated"}
+  ]
+}

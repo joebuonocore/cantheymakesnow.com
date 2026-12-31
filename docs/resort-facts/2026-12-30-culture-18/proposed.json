@@ -1,0 +1,123 @@
+{
+ "made": "2026-12-30",
+ "resorts": [
+  {
+   "slug": "great-divide",
+   "parking": {"cost": null, "costSeason": null, "reserve": null, "detail": "Call ahead for management approval before leaving a vehicle overnight. Holidays and powder weekends can fill the lots.", "page": null, "source": "https://www.skigd.com/directions-parking", "where": "Parking: A few things to know when you arrive, and Overnight Parking"},
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Before the lifts start or after ski patrol closes the mountain", "detail": "Designated route only; headlamp at night. No uphill on some party nights or before 6:30 PM on race training Wednesdays.", "status": null, "page": "2026-27", "source": "https://www.skigd.com/uphill-travel", "where": "Uphill travel policy, with the 2027 party dates"}
+  },
+  {
+   "slug": "ski-brule",
+   "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Resort rules say ski or ride downhill only, with no uphill hiking.", "status": null, "page": null, "source": "https://skibrule.com/terms-conditions/", "where": "Family Atmosphere Policy"},
+   "dogs": {"allowed": "limited", "detail": "No pets in buildings or on the slopes, except service animals. Elsewhere they must be restrained.", "page": null, "source": "https://skibrule.com/terms-conditions/", "where": "Pets policy"},
+   "lunch": {"allowed": "yes", "detail": "Carry-in food is fine, but not in the Brule Saloon. No heated coolers or food warmers.", "page": null, "source": "https://skibrule.com/terms-conditions/", "where": "Carry-in food policy"}
+  },
+  {
+   "slug": "little-ski-hill",
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Mornings before the hill opens, typically 8 AM to noon in winter", "detail": "Race Run and the terrain park are off limits. Dogs may come along if kept under control and cleaned up after.", "status": null, "page": null, "source": "https://payettelakesskiclub.org/pages/uphill-travel-policy", "where": "Uphill Travel Policy"}
+  },
+  {
+   "slug": "cascade-mountain",
+   "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "The front gate is locked at night. A vehicle left in the lot may be plowed in or towed.", "page": null, "source": "https://www.cascademountain.com/faqs/", "where": "Question about parking an RV or camper overnight"},
+   "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": null, "source": "https://www.cascademountain.com/faqs/", "where": "Question about the cost of parking"},
+   "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Uphill traffic and skinning are prohibited.", "status": null, "page": null, "source": "https://www.cascademountain.com/faqs/", "where": "Question about uphill traffic"},
+   "dogs": {"allowed": "no", "detail": "No pets. Service animals are welcome.", "page": null, "source": "https://www.cascademountain.com/faqs/", "where": "Question about pets"},
+   "grills": {"allowed": "limited", "detail": "Portable grills and stoves on a 2 lb tank are fine in the lot. No open flames or full-size grills, and don't block parking.", "page": null, "source": "https://www.cascademountain.com/faqs/", "where": "Question about tailgating"}
+  },
+  {
+   "slug": "cuchara",
+   "uphill": {"allowed": "limited", "pass": true, "cost": "free", "costSeason": null, "when": "Designated routes only while lifts are operating", "detail": "Sign the waiver and wear the armband. A $10 donation is suggested.", "status": null, "page": null, "source": "https://cucharamountainpark.org/pages/uphill-policy", "where": "Uphill Policy"}
+  },
+  {
+   "slug": "elk-mountain",
+   "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Passes for the upper lot closest to the slopes are sold at the main lodge.", "page": null, "source": "https://www.elkskier.com/directions-parking/", "where": "Directions and parking"}
+  },
+  {
+   "slug": "hilltop-ski-area",
+   "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill traffic, because of grooming, snowmaking, construction and events.", "status": null, "page": null, "source": "https://www.hilltopskiarea.org/policies", "where": "Ski Area Policies, uphill traffic"},
+   "dogs": {"allowed": "no", "detail": "Not while the ski area is operating, including the base area around the lodge.", "page": null, "source": "https://www.hilltopskiarea.org/policies", "where": "Ski Area Policies, dogs"}
+  },
+  {
+   "slug": "lookout-pass",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "RVs use the lower lot: left side, away from the highway, past the bottom of the Peak 1 Quad. Follow the parking attendants.", "page": null, "source": "https://skilookout.com/", "where": "FAQ: Can I park my RV in the parking lot over night?"},
+   "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill travel anywhere in the permit area, before, during or after the season, unless the resort says otherwise.", "status": null, "page": null, "source": "https://skilookout.com/uphill-access/", "where": "Uphill Access"}
+  },
+  {
+   "slug": "pajarito",
+   "camp": [
+    {"name": "White Rock Visitors Center RV Park", "by": "near", "miles": null, "winter": true, "rv": true, "car": null, "tent": null, "booking": null, "cost": "$20 a night", "costSeason": "2026-27", "toilets": null, "showers": null, "hookups": true, "detail": "County RV park with 30/50 amp electric and a dump station. 14 days a month at most.", "page": null, "source": "https://www.losalamosnm.gov/Parks-and-Recreation/Parks/Camping-RV-Parks", "where": "White Rock Visitors Center RV Park"},
+    {"name": "Main Gate Park RV Park", "by": "near", "miles": null, "winter": true, "rv": true, "car": null, "tent": null, "booking": null, "cost": "$10 a night", "costSeason": "2026-27", "toilets": true, "showers": null, "hookups": null, "detail": "County RV park at the NM 502 entrance to Los Alamos. 14 days a month at most.", "page": null, "source": "https://www.losalamosnm.gov/Parks-and-Recreation/Parks/Camping-RV-Parks", "where": "Main Gate Park RV Park"}
+   ],
+   "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": "2026-27", "source": "https://www.pajarito.ski/first-time-pajarito/", "where": "Parking"},
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Use the designated routes, single file. Grooming or snowmaking can close access, and there is no patrol when lifts aren't running.", "status": "https://www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/", "page": null, "source": "https://www.pajarito.ski/uphill-policy/", "where": "Uphill Access and Policy"}
+  },
+  {
+   "slug": "powder-king",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": null, "cost": "C$40 a night", "costSeason": "2026-27", "nights": null, "toilets": true, "showers": true, "hookups": false, "detail": "RVs and campers only in the hostel lot. Spots have no services, but you can use the hostel washrooms and showers.", "page": null, "source": "https://www.powderking.com/lodging/hostel", "where": "RV and Camper Parking"},
+   "stays": [
+    {"name": "PK Hostel", "kind": "hostel", "by": "resort", "miles": 0, "winter": true, "cost": "C$70 a night", "costSeason": "2026-27", "detail": "Private bunk room by the hill, from Wednesday afternoons. Shared washrooms, no cooking or pets; tax and bedding extra.", "page": null, "source": "https://www.powderking.com/lodging/hostel", "where": "Rates and hostel information"}
+   ]
+  },
+  {
+   "slug": "skeetawk",
+   "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "Don't stay past lot hours: vehicles can be removed at the owner's expense, any day of the week.", "page": null, "source": "https://skeetawk.com/info", "where": "Parking: Please do not plan to park after lot hours"},
+   "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "Backcountry users park free when the gate is open; donations welcome. Don't park at the gates or you may be towed.", "page": null, "source": "https://skeetawk.com/backcountry-access", "where": "Parking"},
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill travel inside the ski area boundary. Backcountry travelers may use the designated uphill route.", "status": null, "page": null, "source": "https://skeetawk.com/backcountry-access", "where": "Uphill travel rules"}
+  },
+  {
+   "slug": "sugar-mountain",
+   "parking": {"cost": null, "costSeason": null, "reserve": null, "detail": "First come, first served. Having a ticket does not guarantee a space.", "page": null, "source": "https://skisugar.com/tickets/", "where": "Parking note on the ticket pricing page"},
+   "dogs": {"allowed": "limited", "detail": "No pets in buildings, on decks, slopes, chairlifts, the ice rink or the tubing park. Service animals are excluded from the indoor rule.", "page": null, "source": "https://skisugar.com/pet-policy/", "where": "Pet Policy"}
+  },
+  {
+   "slug": "wachusett-mountain",
+   "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Paid VIP parking in the upper lot is extra; buy a daily spot online ahead of time.", "page": null, "source": "https://www.wachusett.com/first-time-visitor-guide/", "where": "Parking"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "6 AM until the lifts start", "detail": "Designated routes only, climbing on the looker's left. Sign the waiver first. No dogs.", "status": null, "page": "2026-27", "source": "https://www.wachusett.com/tickets-passes/season-passes/atskinning/", "where": "Uphill Pass and Policy"}
+  },
+  {
+   "slug": "kendall-mountain-ski-area",
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Only when the lift is not running", "detail": null, "status": null, "page": null, "source": "https://www.skikendall.com/policies", "where": "Policies, uphill travel"},
+   "dogs": {"allowed": "no", "detail": "No dogs at the ski hill.", "page": null, "source": "https://www.skikendall.com/policies", "where": "Policies"}
+  },
+  {
+   "slug": "mt-ashland",
+   "parking": {"cost": "$6 a day", "costSeason": "2026-27", "reserve": null, "detail": "Oregon Sno-Park permit required in the lot or on the road, November to April. A season permit is $30.", "page": null, "source": "https://www.mtashland.com/frequently-asked-questions/", "where": "Is there a cost to park in the Mt. Ashland parking lot?"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": "$45 a season", "costSeason": "2026-27", "when": "In-bounds routes 5:30 to 8:30 AM; the Void Zone route any time", "detail": "Armband required; $15 for season pass holders. No morning uphill on snow days. No dogs.", "status": "https://www.mtashland.com/mountain-report/", "page": "2026-27", "source": "https://www.mtashland.com/uphill-use-policy/", "where": "Uphill and Off-Hours Access 2026/27"},
+   "dogs": {"allowed": "limited", "detail": "No pets in any building or on the slopes. Keep dogs leashed in the parking lot.", "page": null, "source": "https://www.mtashland.com/safety-2/", "where": "Pet policy"}
+  },
+  {
+   "slug": "cooper-spur-ski-area",
+   "parking": {"cost": null, "costSeason": null, "reserve": null, "detail": "Oregon Sno-Park permit required at the ski area; sold at the ski area lodge and the hotel front desk.", "page": "2026-27", "source": "https://cooperspur.com/conditions-report/", "where": "Sno-Park permits"}
+  },
+  {
+   "slug": "gunstock-mountain-resort",
+   "camp": [
+    {"name": "Gunstock Campground winter RV sites", "by": "resort", "miles": 0, "winter": true, "rv": true, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "toilets": null, "showers": true, "hookups": true, "detail": "Electric hookups only, heated bathhouse, two-night minimum. Season-long sites are limited.", "page": null, "source": "https://www.gunstock.com/winter/winter-camping/", "where": "Winter RV campsites"}
+   ],
+   "uphill": {"allowed": "limited", "pass": true, "cost": "$35 a day", "costSeason": "2026-27", "when": "Routes 1 and 2: weekends 5-9 AM, weekdays 5 AM-4 PM. Route 3: daily 5 AM-4 PM. Holidays 5-9 AM.", "detail": "Buy the day ticket at the Ticket Office or hold an accepted season pass. Check the snow report for route closures. No dogs on alpine snow.", "status": null, "page": "2026-27", "source": "https://www.gunstock.com/winter/uphill/", "where": "Uphill policy, hours and passes"},
+   "dogs": {"allowed": "limited", "detail": "Not on alpine trails, the base area, tubing hill or in dining areas. Skijoring with a harness is allowed on marked Nordic trails.", "page": null, "source": "https://www.gunstock.com/policies/", "where": "Winter dog policy"}
+  }
+ ],
+ "unknown": [
+  {"slug": "camp-10-ski-area", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "the town's ski page says none of it, and the hill's own domain found by search does not resolve"},
+  {"slug": "great-divide", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, parking, first-time or events pages; overnight parking needs approval, with no word on sleeping there"},
+  {"slug": "ski-brule", "facts": ["overnight", "camp", "parking", "grills", "skim", "stays"], "reason": "not on its terms, directions or events pages"},
+  {"slug": "little-ski-hill", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its hill page or uphill policy; dogs only mentioned within the uphill rules"},
+  {"slug": "cascade-mountain", "facts": ["camp", "lunch", "skim", "stays"], "reason": "not on its FAQ; no hostel found"},
+  {"slug": "cuchara", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its visit, mountain info or lodging pages; dogs only mentioned within the uphill rules"},
+  {"slug": "elk-mountain", "facts": ["overnight", "camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its parking, resources, safety or cafe pages"},
+  {"slug": "hilltop-ski-area", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, policies or visit pages; no official page found for an Anchorage hostel"},
+  {"slug": "lookout-pass", "facts": ["camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home FAQ, visitor guide or lodge page"},
+  {"slug": "nutt-hill", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, safety, facility or events pages; the no walking uphill rule is for tubing"},
+  {"slug": "pajarito", "facts": ["overnight", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its first-time, uphill or hiking pages; dogs only in uphill and summer pages"},
+  {"slug": "pine-knob", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home, directions or contact pages"},
+  {"slug": "powder-king", "facts": ["camp", "parking", "uphill", "dogs", "lunch", "grills", "skim"], "reason": "not on its hostel, winter, dining, getting here or events pages; the lake campground is advertised for summer"},
+  {"slug": "skeetawk", "facts": ["camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its info, backcountry or safety pages; no hostel found"},
+  {"slug": "sugar-mountain", "facts": ["overnight", "camp", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its mountain info, safety, dining or directions pages; no official page found for a hostel"},
+  {"slug": "wachusett-mountain", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or visitor guide; the FAQ's no overnight visits answer is about lodging"},
+  {"slug": "kendall-mountain-ski-area", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its policies page; the Avon calls itself a hostel but its site gives no bunk details"},
+  {"slug": "mt-ashland", "facts": ["overnight", "camp", "lunch", "grills", "skim", "stays"], "reason": "FAQ lets RVs park but does not clearly say anyone may sleep there; no official page found for a hostel"},
+  {"slug": "cooper-spur-ski-area", "facts": ["overnight", "camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, downhill or conditions pages; the dog answer there is about lodging units"},
+  {"slug": "gunstock-mountain-resort", "facts": ["overnight", "parking", "lunch", "grills", "skim", "stays"], "reason": "no current parking page found; pond skim listing is April 2026 with no 2027 date"}
+ ]
+}

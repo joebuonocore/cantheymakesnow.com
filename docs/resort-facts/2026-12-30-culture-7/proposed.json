@@ -1,0 +1,121 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "blue-mountain-ontario",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": null, "detail": "Touring is on The Grind trail, which is unsupervised. Bring a lift ticket or season pass.", "status": null, "page": null, "source": "https://www.bluemountain.ca/things-to-do/skiing-and-snowboarding/ski-touring", "where": "Ski Touring"}
+    },
+    {
+      "slug": "49-degrees-north",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Set routes during lift hours; otherwise until 30 minutes before first chair and from 30 minutes after last chair", "detail": "A ticket or pass is needed even when lifts are stopped. Stay off slopes with snowmaking or grooming.", "status": null, "page": null, "source": "https://www.ski49n.com/mountain-news/details/uphill-policy", "where": "Uphill Policy"},
+      "dogs": {"allowed": "limited", "detail": "Leashed in the north-side parking lots. Not in the ski area or the Sunrise Basin lot in winter.", "page": null, "source": "https://www.ski49n.com/mountain-info/first-time-visitors", "where": "Dogs"}
+    },
+    {
+      "slug": "bromont",
+      "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "RVs and trailers may use P2, P4 and P5 by day only. The nomad van spots are not offered for winter.", "page": null, "source": "https://www.bromontmontagne.com/en/parking-and-shuttle/", "where": "Overnight parking"},
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "The P1 indoor lot is paid.", "page": null, "source": "https://www.bromontmontagne.com/questions-frequentes/", "where": "Stationnement (Ski); P1 paid parking is on the parking and shuttle page"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$29 a day", "costSeason": "2026-27", "when": "From 1 hour before a mountainside opens to 1 hour before it closes; sunrise to sunset when it is closed", "detail": "Marked routes only, no pets, and no patrol on climbing trails. Help after hours or off route costs extra.", "status": null, "page": "2026-27", "source": "https://www.bromontmontagne.com/en/alpine-touring/", "where": "Alpine touring rules; price table also on /randonnee-alpine/"},
+      "lunch": {"allowed": "limited", "detail": "Bag lunches are fine except in the Summit Chalet and the Refuge in the Village Chalet.", "page": null, "source": "https://www.bromontmontagne.com/questions-frequentes/", "where": "Lunch (Ski)"}
+    },
+    {
+      "slug": "attitash-mountain-resort",
+      "dogs": {"allowed": "no", "detail": "No dogs inside the ski area boundary.", "page": null, "source": "https://www.attitash.com/the-mountain/about-the-mountain/mountain-safety.aspx", "where": "Special Use Permit with the US Forest Service"}
+    },
+    {
+      "slug": "brighton",
+      "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "Cars must be out by midnight. The lot is closed from midnight to 7 a.m. for grooming.", "page": "2026-27", "source": "https://www.brightonresort.com/season-pass/season-pass-faq", "where": "Parking questions"},
+      "parking": {"cost": null, "costSeason": null, "reserve": "some", "detail": "Dec 4 to Apr 18, reserve to arrive before noon Friday to Sunday and on holidays.", "page": "2026-27", "source": "https://www.brightonresort.com/season-pass/season-pass-faq", "where": "Parking reservations"},
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Certain areas only. Check the red, yellow or green status first; red means closed.", "status": "https://www.brightonresort.com/conditions", "page": null, "source": "https://www.brightonresort.com/safety", "where": "Uphill Travel"}
+    },
+    {
+      "slug": "burke-mountain",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$15 a day, $50 a season", "costSeason": "2026-27", "when": "Operating hours 8 AM to 5 PM; non-operating hours 5 PM to 8 AM", "detail": "Stay on yellow-disc routes, never Warren's Way. No patrol outside lift hours. Sign a waiver or hold a pass.", "status": null, "page": "2026-27", "source": "https://skiburke.com/the-mountain/uphill", "where": "Uphill passes and touring hours"}
+    },
+    {
+      "slug": "cypress-mountain",
+      "parking": {"cost": "C$10 a day, C$15 in Lot 1A; Lot 3B is free", "costSeason": "2026-27", "reserve": null, "detail": "Overnight parking and oversized vehicles go in Lot 3B only. Season pass holders park free.", "page": "2026-27", "source": "https://www.cypressmountain.com/parking-faqs", "where": "Parking FAQs"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Nordic area posted operating hours", "detail": "Never in the alpine area. Allowed on Nordic trails with a cross country or snowshoe trail ticket on display.", "status": null, "page": null, "source": "https://www.cypressmountain.com/policies/uphill-policy", "where": "Uphill Policy"},
+      "dogs": {"allowed": "no", "detail": "No dogs or cats on ski or snowshoe trails.", "page": null, "source": "https://www.cypressmountain.com/winter-faqs", "where": "Dogs"}
+    },
+    {
+      "slug": "hunter-mountain",
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Starting four hours before operating hours, before the mountain opens", "detail": "Skin or snowshoe only the set route from Mossy Brook to the summit, and ski down the same way.", "status": null, "page": null, "source": "https://www.huntermtn.com/the-mountain/about-the-mountain/mountain-safety.aspx", "where": "Uphill Travel Policy"},
+      "dogs": {"allowed": "no", "detail": "No dogs on ski trails, lifts or in buildings.", "page": null, "source": "https://www.huntermtn.com/the-mountain/about-the-mountain/mountain-safety.aspx", "where": "Dog & Animal Policy"}
+    },
+    {
+      "slug": "massanutten-resort",
+      "parking": {"cost": "$10 to $25 a day in Lots 1 and 2, plus tax and fee; Lots 3 to 5 free", "costSeason": "2026-27", "reserve": null, "detail": "Rates change with demand. Lots 1 and 2 are the closest to the slopes.", "page": null, "source": "https://www.massresort.com/snow-sports/beginners-guide/", "where": "Parking"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Open trails during ski area operating hours", "detail": "Skis or splitboards with skins only. No hiking, snowshoes or nordic skis, and some trails are off limits.", "status": null, "page": null, "source": "https://www.massresort.com/about/safety/snow-sports-safety/", "where": "Uphill travel"}
+    },
+    {
+      "slug": "mont-sutton",
+      "overnight": {"lot": "yes", "rv": true, "car": null, "tent": false, "booking": null, "cost": "C$20 a night plus tax", "costSeason": "2026-27", "nights": null, "toilets": false, "showers": false, "hookups": false, "detail": "For mountain users, no generators. Winter lots: P3B up to 30 ft, P5C and P5D up to 18 ft.", "page": null, "source": "https://montsutton.com/en/rv-camping/", "where": "VAN and RV Overnight Stay"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$29 a day online, C$34 on site, plus tax", "costSeason": "2026-27", "when": "7 AM to 8 PM only", "detail": "Climb marked routes or slope edges and don't ski down the uphill trails. No snowshoes or crampons.", "status": "https://montsutton.com/en/the-mountain/alpine-touring/", "page": "2026-27", "source": "https://montsutton.com/en/the-mountain/alpine-touring/", "where": "Rules and hours"},
+      "dogs": {"allowed": "no", "detail": "No dogs on the mountain at any time in winter.", "page": null, "source": "https://montsutton.com/en/equipment-allowed/", "where": "Equipment allowed"}
+    },
+    {
+      "slug": "mount-sunapee",
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Set routes only on the Main Mountain and South Peak. The resort can suspend uphill travel at any time.", "status": null, "page": null, "source": "https://www.mountsunapee.com/the-mountain/more-options/mountain-safety.aspx", "where": "Uphill Travel Policy"},
+      "dogs": {"allowed": "no", "detail": "No dogs or pets in winter, even leashed.", "page": null, "source": "https://www.mountsunapee.com/the-mountain/more-options/mountain-safety.aspx", "where": "Dog Policy"}
+    },
+    {
+      "slug": "owls-head",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Not from 8 to 8:30 AM or from 8 PM to 6 AM", "detail": "A day ticket or season pass is required. Be out of the resort by 8 PM for maintenance.", "status": "https://owlshead.com/en/alpine-touring-conditions/", "page": null, "source": "https://owlshead.com/en/alpine-touring/", "where": "Alpine touring rules"},
+      "lunch": {"allowed": "yes", "detail": "Microwaves are available. Don't bring your own alcohol.", "page": null, "source": "https://owlshead.com/foire-aux-questions/", "where": "Lunch question"}
+    },
+    {
+      "slug": "pebble-creek-ski-area",
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Not between 4 PM and 9:30 AM on ski trails during the ski season", "detail": null, "status": null, "page": null, "source": "https://pebblecreekskiarea.com/policies/", "where": "Uphill"},
+      "dogs": {"allowed": "limited", "detail": "Not on ski runs in winter. Leash of 6 feet or less in the parking lot and base area.", "page": null, "source": "https://pebblecreekskiarea.com/policies/", "where": "Dogs"},
+      "skim": {"name": "Montucky Pond Skim", "date": null, "usual": "late March", "detail": "The event page gives both March 27 and 28, 2027, so confirm the day. Free with a signed waiver and wristband.", "page": "2026-27", "source": "https://pebblecreekskiarea.com/events/montucky-pond-skim/", "where": "Event date and details"}
+    },
+    {
+      "slug": "saddleback-maine",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "From 1 hour before lift operations", "detail": "Season pass, or uphill ticket with a signed waiver. No skiing down before lifts open.", "status": "https://www.saddlebackmaine.com/mountain-report/", "page": null, "source": "https://www.saddlebackmaine.com/uphill-day-tickets/", "where": "Uphill rules"},
+      "skim": {"name": "Spring Bash Pond Skim", "date": "2027-04-03", "usual": null, "detail": "On Wheeler Slope. Registration details were not posted yet.", "page": "2026-27", "source": "https://www.saddlebackmaine.com/event/spring-bash-pond-skim/", "where": "Event date"},
+      "stays": [
+        {"name": "The Maine Roadhouse Hostel & Lodge", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "16-bed bunkhouse, about a 30 minute drive from Saddleback.", "page": "2026-27", "source": "https://maineroadhouse.com/", "where": "Ski season banner; bunk count on the home page, drive time in the FAQ on /accommodations/"}
+      ]
+    },
+    {
+      "slug": "snow-king-mountain",
+      "stays": [
+        {"name": "Cache House", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Bunk hostel under the Anvil Hotel, near Jackson Town Square.", "page": null, "source": "https://thecachehouse.com/", "where": "Home page: location and winter events"}
+      ]
+    },
+    {
+      "slug": "lost-trail-powder-mountain",
+      "overnight": {"lot": "yes", "rv": true, "car": null, "tent": false, "booking": null, "cost": null, "costSeason": null, "nights": 2, "toilets": null, "showers": null, "hookups": null, "detail": "No pull-behind campers or vehicles over 27 ft. Pay at the office, or stay with your vehicle if it is closed.", "page": null, "source": "https://losttrail.com/lost-trail-policies/", "where": "Lost Trail Ski Area Overnight Parking Policy"},
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Restricted during operating hours; late access 5 PM to 3 AM on lift days", "detail": "When lifts aren't running, go up and back by the Saddle Mountain Up Hill Route.", "status": null, "page": null, "source": "https://losttrail.com/uphill-policy/", "where": "Uphill Policy"},
+      "dogs": {"allowed": "limited", "detail": "Pets must be leashed or stay in the vehicle. Use the relief area by the parking lot exit.", "page": null, "source": "https://losttrail.com/lost-trail-policies/", "where": "Pets"}
+    },
+    {
+      "slug": "mt-norquay",
+      "stays": [
+        {"name": "HI Banff Alpine Centre", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Dorm rooms with 4 to 6 beds, open all year, with ski storage.", "page": null, "source": "https://hihostels.ca/en/destinations/hi-banff", "where": "Rooms, Open and Amenities"}
+      ]
+    }
+  ],
+  "unknown": [
+    {"slug": "blue-mountain-ontario", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "no-overnight rule found only for lot P2; parking page carries dates from an older season; dog page covers the inn only; nothing else found"},
+    {"slug": "49-degrees-north", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "RV parking is sold by the night but the page does not say people may stay in the RV; parking prices name no season"},
+    {"slug": "bromont", "facts": ["camp", "dogs", "grills", "skim", "stays"], "reason": "only gondola and uphill dog rules found; nomad camping is a summer program"},
+    {"slug": "attitash-mountain-resort", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "getting here page is labeled Winter 2022-23; two official pages disagree on uphill travel; hostel sites not confirmed"},
+    {"slug": "brighton", "facts": ["camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "only a summer page covers dogs; lunch help article could not be opened (certificate error)"},
+    {"slug": "burke-mountain", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on the policies or getting there pages; campground is closed for the season"},
+    {"slug": "cypress-mountain", "facts": ["overnight", "camp", "lunch", "grills", "skim", "stays"], "reason": "Lot 3B allows overnight parking but no page says people may sleep in the vehicle; pond skim page not found"},
+    {"slug": "gore-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "hunter-mountain", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "the only overnight line is about the mountain, inside the uphill rules; free parking names no season"},
+    {"slug": "massanutten-resort", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "dog rules read cover lodging only; outside food rule read covers the waterpark only"},
+    {"slug": "mont-sutton", "facts": ["camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "parking price not stated; no current lunch rule read"},
+    {"slug": "mount-sunapee", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "overnight line is about the mountain, not clearly the lots; nothing else found"},
+    {"slug": "owls-head", "facts": ["overnight", "camp", "parking", "dogs", "grills", "skim", "stays"], "reason": "only the uphill rules mention animals; nothing else found"},
+    {"slug": "pebble-creek-ski-area", "facts": ["overnight", "camp", "parking", "lunch", "grills", "stays"], "reason": "not on its policies or where to stay pages"},
+    {"slug": "saddleback-maine", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills"], "reason": "sleeping in vehicles and dogs appear only on summer pages"},
+    {"slug": "snow-king-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim"], "reason": "site refused reading"},
+    {"slug": "snow-valley", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site did not respond (connection reset or timeout)"},
+    {"slug": "lost-trail-powder-mountain", "facts": ["camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "not on its policies page; camping fee left out because the page names no season"},
+    {"slug": "pico-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+    {"slug": "mt-norquay", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim"], "reason": "not found; free base parking names no season"}
+  ]
+}

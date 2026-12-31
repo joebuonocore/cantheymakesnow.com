@@ -49,3 +49,12 @@ Joe asks these in ChatGPT by hand, each in a new chat, once before the resort an
 - **A1** comes from the state ski association's daily report, with runs, lifts and base depth for each resort.
 - **A10** showed no source. We were cited for this kind of question in Copilot and Google before.
 - Its answers also corrected us: Nub's Nob's opening day (December 19), and Trollhaugen's own vertical drop (280 ft; ours, from map elevations, said 232).
+
+## Two questions for overnight parking and uphill (added December 30, 2026)
+
+Joe asks these in ChatGPT by hand, before the release and again 28 days after.
+
+| # | Question | Before: sites named | After: sites named |
+| --- | --- | --- | --- |
+| B1 | Which ski resorts let you sleep in the parking lot? | | |
+| B2 | Which ski resorts allow uphill skiing? | | |

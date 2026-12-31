@@ -1,0 +1,23 @@
+url = "/uphill-skiing"
+layout = "default"
+title = "Uphill skiing"
+description = "Which ski resorts allow uphill skiing, whether you need a pass, what it costs and when, and those that don't. (ResortLists; the page is partials/resort-list.htm.)"
+meta_title = "Uphill skiing at ski resorts | Can They Make Snow?"
+meta_description = "Which ski resorts allow uphill skiing, whether you need a pass, what it costs and when, and those that don't."
+==
+<?php
+function onStart()
+{
+    $list = \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::page('uphill-skiing', $this->param('country'));
+    if (!$list) {
+        $this->controller->setStatusCode(404);
+        return $this->controller->run('404');
+    }
+    $this['list'] = $list;
+    $this['canonicalUrl'] = str_replace(rtrim(url('/'), '/'), 'https://cantheymakesnow.com', $list['url']);
+    $this->page->meta_title = $list['title'];
+    $this->page->meta_description = $list['description'];
+}
+?>
+==
+{% partial 'resort-list' %}

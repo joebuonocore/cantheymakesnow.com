@@ -1,0 +1,871 @@
+[
+ {
+  "id": "aspen-highlands/parking/1",
+  "slug": "aspen-highlands",
+  "fact": "parking",
+  "says": {
+   "cost": "$20 to $40 a day on weekdays",
+   "costSeason": "2026-27",
+   "detail": "Weekends and holidays run $35 to $50. Spaces are limited; pay before you ski.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/visit/parking-and-getting-around",
+   "where": "Aspen Highlands parking garage"
+  }
+ },
+ {
+  "id": "aspen-highlands/uphill/1",
+  "slug": "aspen-highlands",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$74 a season",
+   "costSeason": "2026-27",
+   "when": "6 AM to 10 PM",
+   "detail": "Designated routes only. Go above Merry-Go-Round only if you get there before 8:30 AM.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/four-mountains/aspen-highlands/uphill-policy",
+   "where": "Season, hours and routes (price is on the Uphill Passes page, /visit/tickets-and-passes/season-passes/uphill-passes)"
+  }
+ },
+ {
+  "id": "aspen-highlands/dogs/1",
+  "slug": "aspen-highlands",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Not on the mountain from 8 AM to 5 PM. On a leash at all other times.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/four-mountains/aspen-highlands/uphill-policy",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "aspen-highlands/stays/1",
+  "slug": "aspen-highlands",
+  "fact": "stays",
+  "says": {
+   "name": "St. Moritz Lodge",
+   "kind": "hostel",
+   "by": "own",
+   "winter": true,
+   "detail": "Private rooms sold as hostel rooms, with shared bathrooms down the hall.",
+   "source": "https://www.stmoritzlodge.com/accommodation",
+   "where": "Private Hostel rooms; winter amenities are on the home page"
+  }
+ },
+ {
+  "id": "aspen-mountain/parking/1",
+  "slug": "aspen-mountain",
+  "fact": "parking",
+  "says": {
+   "detail": "Park downtown: street meters have a 4 hour limit, or use the Rio Grande Parking Plaza.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/visit/parking-and-getting-around",
+   "where": "City of Aspen metered parking and Rio Grande Parking Plaza"
+  }
+ },
+ {
+  "id": "aspen-mountain/uphill/1",
+  "slug": "aspen-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$74 a season",
+   "costSeason": "2026-27",
+   "when": "6 to 9 AM and 5 to 10 PM",
+   "detail": "Designated route only. Finish the morning climb by 9 AM.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/four-mountains/aspen-mountain/uphill-policy",
+   "where": "Season, hours and routes (price is on the Uphill Passes page, /visit/tickets-and-passes/season-passes/uphill-passes)"
+  }
+ },
+ {
+  "id": "aspen-mountain/dogs/1",
+  "slug": "aspen-mountain",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Not allowed on the mountain at any time during the operating season.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/four-mountains/aspen-mountain/uphill-policy",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "aspen-mountain/stays/1",
+  "slug": "aspen-mountain",
+  "fact": "stays",
+  "says": {
+   "name": "St. Moritz Lodge",
+   "kind": "hostel",
+   "by": "own",
+   "winter": true,
+   "detail": "Private rooms sold as hostel rooms, with shared bathrooms down the hall.",
+   "source": "https://www.stmoritzlodge.com/accommodation",
+   "where": "Private Hostel rooms; winter amenities are on the home page"
+  }
+ },
+ {
+  "id": "big-white/overnight/1",
+  "slug": "big-white",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "nights": 7,
+   "hookups": false,
+   "detail": "Happy Valley long-term lot, by permit from Mountain Check-In. The RV night limit is per season. No power or water.",
+   "source": "http://www.bigwhite.com/explore/transport/driving-big-white-day-parking-free",
+   "where": "Overnight parking and RV rates"
+  }
+ },
+ {
+  "id": "big-white/parking/1",
+  "slug": "big-white",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "detail": "Day lots are for day use only. Parking on village roads is banned.",
+   "source": "http://www.bigwhite.com/explore/transport/driving-big-white-day-parking-free",
+   "where": "Day parking"
+  }
+ },
+ {
+  "id": "big-white/uphill/1",
+  "slug": "big-white",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "detail": "No touring, splitboarding, snowshoeing or hiking inside the ski area boundary at any hour.",
+   "source": "https://www.bigwhite.com/explore/mountain-info/mountain-safety",
+   "where": "Winter uphill access policy"
+  }
+ },
+ {
+  "id": "big-white/dogs/1",
+  "slug": "big-white",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Keep pets leashed. Lara's Gondola is the only lift that takes dogs, and no skiing with your dog.",
+   "source": "https://www.bigwhite.com/explore/mountain-info/mountain-safety",
+   "where": "Dogs and Other Pets"
+  }
+ },
+ {
+  "id": "big-white/skim/1",
+  "slug": "big-white",
+  "fact": "skim",
+  "says": {
+   "name": "Slush Cup",
+   "usual": "the final Sunday of the season",
+   "detail": "Pond skim at TELUS Park. Helmet, waiver and lift ticket or pass needed.",
+   "page": "2025-26",
+   "source": "https://www.bigwhite.com/events-activities/events-calendar/slush-cup",
+   "where": "The Send Off & Slush Cup (page shows the 2026 edition)"
+  }
+ },
+ {
+  "id": "big-white/stays/1",
+  "slug": "big-white",
+  "fact": "stays",
+  "says": {
+   "name": "Urban Retreat Hostel",
+   "kind": "hostel",
+   "by": "own",
+   "winter": true,
+   "detail": "Slopeside hostel at Big White with shared dorms of 4 to 8 beds.",
+   "source": "https://berezanhg.com/divisions/urban-retreat-hostel/",
+   "where": "Urban Retreat Hostel"
+  }
+ },
+ {
+  "id": "buttermilk/overnight/1",
+  "slug": "buttermilk",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "detail": "No overnight parking in any Buttermilk lot.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/visit/parking-and-getting-around",
+   "where": "Buttermilk, Main lot and West Buttermilk"
+  }
+ },
+ {
+  "id": "buttermilk/parking/1",
+  "slug": "buttermilk",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "detail": "The West Buttermilk lot gate is open 7 AM to 5 PM.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/visit/parking-and-getting-around",
+   "where": "Buttermilk parking"
+  }
+ },
+ {
+  "id": "buttermilk/uphill/1",
+  "slug": "buttermilk",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$74 a season",
+   "costSeason": "2026-27",
+   "when": "6 AM to 10 PM",
+   "detail": "Designated routes only. Terrain parks are closed to uphill travel.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/four-mountains/buttermilk/uphill-policy",
+   "where": "Season, hours and routes (price is on the Uphill Passes page, /visit/tickets-and-passes/season-passes/uphill-passes)"
+  }
+ },
+ {
+  "id": "buttermilk/dogs/1",
+  "slug": "buttermilk",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Not on the mountain from 8 AM to 5 PM. On a leash at all other times.",
+   "page": "2026-27",
+   "source": "https://www.aspensnowmass.com/four-mountains/buttermilk/uphill-policy",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "buttermilk/stays/1",
+  "slug": "buttermilk",
+  "fact": "stays",
+  "says": {
+   "name": "St. Moritz Lodge",
+   "kind": "hostel",
+   "by": "own",
+   "winter": true,
+   "detail": "Private rooms sold as hostel rooms, with shared bathrooms down the hall.",
+   "source": "https://www.stmoritzlodge.com/accommodation",
+   "where": "Private Hostel rooms; winter amenities are on the home page"
+  }
+ },
+ {
+  "id": "kicking-horse-mountain-resort/camp/1",
+  "slug": "kicking-horse-mountain-resort",
+  "fact": "camp",
+  "says": {
+   "name": "Golden Golf Club RV Park",
+   "by": "near",
+   "winter": true,
+   "rv": true,
+   "toilets": true,
+   "showers": true,
+   "hookups": true,
+   "detail": "In Golden. 30 amp power and a water station; reserve through Let's Camp.",
+   "source": "https://golfgolden.com/rv-park",
+   "where": "Off season rates, Nov 1 to Mar 31"
+  }
+ },
+ {
+  "id": "kicking-horse-mountain-resort/stays/1",
+  "slug": "kicking-horse-mountain-resort",
+  "fact": "stays",
+  "says": {
+   "name": "Dreamcatcher Hostel",
+   "kind": "hostel",
+   "by": "own",
+   "winter": true,
+   "detail": "Six bed dorms with shared bathrooms in Golden. Bring your own lock.",
+   "source": "https://www.dreamcatcherhostel.com/",
+   "where": "Dorms and winter staffing"
+  }
+ },
+ {
+  "id": "sun-peaks-resort/overnight/1",
+  "slug": "sun-peaks-resort",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "booking": true,
+   "cost": "C$22.50 a night",
+   "costSeason": "2026-27",
+   "nights": 14,
+   "toilets": true,
+   "showers": false,
+   "hookups": false,
+   "detail": "Self-contained RVs in Lot P5, no sani-dump in ski season. Washrooms are at East Village Centre.",
+   "page": "2026-27",
+   "source": "https://www.sunpeaksresort.com/places-to-stay/rving-camping",
+   "where": "Winter RV Sites (Parking Lot 5)"
+  }
+ },
+ {
+  "id": "sun-peaks-resort/parking/1",
+  "slug": "sun-peaks-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "detail": "Lots P1, P2, P3, P5 and P6. No parking on municipal roads from Nov 1 to April 30.",
+   "source": "https://www.sunpeaksresort.com/explore/getting-here-around/parking",
+   "where": "Day parking"
+  }
+ },
+ {
+  "id": "sun-peaks-resort/uphill/1",
+  "slug": "sun-peaks-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "detail": "Hiking, snowshoeing and skinning are banned inside the ski area boundary.",
+   "source": "https://www.sunpeaksresort.com/ski-resort-boundary-backcountry-safety",
+   "where": "No Uphill Travel"
+  }
+ },
+ {
+  "id": "sun-peaks-resort/dogs/1",
+  "slug": "sun-peaks-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Only on marked Nordic trails, two per skier. A December notice barred them for the time being, so check.",
+   "source": "https://www.sunpeaksresort.com/ski-ride/nordic-skiing/explore-nordic-skiing",
+   "where": "Dogs on Nordic trails (the Dec 5 notice is on /explore/news-updates/winter-2026-27-operations-updates)"
+  }
+ },
+ {
+  "id": "sun-peaks-resort/stays/1",
+  "slug": "sun-peaks-resort",
+  "fact": "stays",
+  "says": {
+   "name": "Sun Peaks International Hostel",
+   "kind": "hostel",
+   "by": "own",
+   "winter": true,
+   "detail": "Ski-in, ski-out hostel with private and semi-private rooms.",
+   "source": "https://www.sunpeakshostel.com/",
+   "where": "Home page"
+  }
+ },
+ {
+  "id": "the-summit-at-snoqualmie/overnight/1",
+  "slug": "the-summit-at-snoqualmie",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "tent": false,
+   "booking": true,
+   "nights": 3,
+   "detail": "Alpental Lot 3 and Summit Central C2. No Sunday or Monday nights except some holidays. No restrooms in the lots.",
+   "source": "https://www.summitatsnoqualmie.com/overnight-parking",
+   "where": "Overnight Parking, winter lots and rules"
+  }
+ },
+ {
+  "id": "the-summit-at-snoqualmie/parking/1",
+  "slug": "the-summit-at-snoqualmie",
+  "fact": "parking",
+  "says": {
+   "cost": "$25 all day on paid days",
+   "costSeason": "2026-27",
+   "detail": "Paid Fri to Sun and holidays, Nov 20 to April 30. 5 hours is $15. Passholders park free.",
+   "page": "2026-27",
+   "source": "https://www.summitatsnoqualmie.com/parking-guide",
+   "where": "Winter 2026-27 parking rates"
+  }
+ },
+ {
+  "id": "the-summit-at-snoqualmie/uphill/1",
+  "slug": "the-summit-at-snoqualmie",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "when": "Blackouts: holidays, and weekends Jan 2 to Feb 28",
+   "detail": "None at Alpental. Designated routes only. You need the uphill pass even with a season pass.",
+   "status": "https://www.summitatsnoqualmie.com/uphill-travel-guide",
+   "page": "2026-27",
+   "source": "https://www.summitatsnoqualmie.com/season-passes/uphill-pass",
+   "where": "26/27 Uphill Travel Pass, rules and blackout dates"
+  }
+ },
+ {
+  "id": "the-summit-at-snoqualmie/dogs/1",
+  "slug": "the-summit-at-snoqualmie",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs in parking lots only. Not on slopes, in base areas, around lodges or indoors.",
+   "source": "https://www.summitatsnoqualmie.com/policies/pet-policy",
+   "where": "Winter pet rules"
+  }
+ },
+ {
+  "id": "sugarbush-resort/parking/1",
+  "slug": "sugarbush-resort",
+  "fact": "parking",
+  "says": {
+   "detail": "Arrive early to park close. Shuttles run from farther lots on weekends and holidays.",
+   "source": "https://www.sugarbush.com/guest-services",
+   "where": "Arrival Day"
+  }
+ },
+ {
+  "id": "sugarbush-resort/uphill/1",
+  "slug": "sugarbush-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "free",
+   "when": "Lincoln Peak: 4 to 7 AM and 5 to 10 PM",
+   "detail": "Get the pass from the online store. Set routes, listed open. Mt. Ellen has its own hours. No dogs.",
+   "source": "https://www.sugarbush.com/mountain/terrain-and-maps/uphill-travel",
+   "where": "Uphill Travel pass, hours and routes"
+  }
+ },
+ {
+  "id": "sugarbush-resort/dogs/1",
+  "slug": "sugarbush-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed in base areas and on food patios. Not on lifts, indoors at food or retail, or on trails in open hours.",
+   "source": "https://www.sugarbush.com/mountain/safety-and-conduct",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "sugarbush-resort/skim/1",
+  "slug": "sugarbush-resort",
+  "fact": "skim",
+  "says": {
+   "name": "Pond Skim",
+   "date": "2027-04-03",
+   "detail": "A 100 foot pond at the base of Lincoln Peak.",
+   "page": "2026-27",
+   "source": "https://www.sugarbush.com/things-to-do/events-calendar",
+   "where": "Pond Skim '27"
+  }
+ },
+ {
+  "id": "sugarbush-resort/stays/1",
+  "slug": "sugarbush-resort",
+  "fact": "stays",
+  "says": {
+   "name": "Hostel Tevere",
+   "kind": "hostel",
+   "by": "own",
+   "winter": true,
+   "detail": "Mixed dorm rooms in Warren, up the road from Sugarbush.",
+   "source": "https://www.hosteltevere.com/",
+   "where": "Stay, dorm rooms"
+  }
+ },
+ {
+  "id": "big-bear-mountain-resort/overnight/1",
+  "slug": "big-bear-mountain-resort",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "booking": false,
+   "cost": "$75 a night",
+   "costSeason": "2026-27",
+   "detail": "For oversize vehicles and RVs. Speak to a parking attendant on arrival; space is limited.",
+   "page": "2026-27",
+   "source": "https://www.bigbearmountainresort.com/transportation/parking",
+   "where": "Oversized Vehicle/RVs"
+  }
+ },
+ {
+  "id": "big-bear-mountain-resort/parking/1",
+  "slug": "big-bear-mountain-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "$30 to $40 a day at Snow Summit and Bear Mountain",
+   "costSeason": "2026-27",
+   "reserve": "some",
+   "detail": "Buy paid-date parking a day ahead. Day-of spots sell only if any are left. Lots often fill by 7:30 AM.",
+   "page": "2026-27",
+   "source": "https://www.bigbearmountainresort.com/transportation/parking",
+   "where": "Costs and reservations"
+  }
+ },
+ {
+  "id": "big-bear-mountain-resort/uphill/1",
+  "slug": "big-bear-mountain-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "source": "https://www.bigbearmountainresort.com/safety",
+   "where": "Uphill Access"
+  }
+ },
+ {
+  "id": "big-bear-mountain-resort/dogs/1",
+  "slug": "big-bear-mountain-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed in the base areas. Not allowed on chairlifts.",
+   "source": "https://www.bigbearmountainresort.com/explore/faq",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "big-bear-mountain-resort/lunch/1",
+  "slug": "big-bear-mountain-resort",
+  "fact": "lunch",
+  "says": {
+   "allowed": "no",
+   "detail": "Simple packed lunches can come onto the property but may not be eaten inside resort buildings.",
+   "source": "https://www.bigbearmountainresort.com/explore/faq",
+   "where": "Outside Food & Beverage Policy"
+  }
+ },
+ {
+  "id": "big-bear-mountain-resort/grills/1",
+  "slug": "big-bear-mountain-resort",
+  "fact": "grills",
+  "says": {
+   "allowed": "no",
+   "detail": "No tailgating, barbecues, fire pits or tents in the lots.",
+   "page": "2026-27",
+   "source": "https://www.bigbearmountainresort.com/transportation/parking",
+   "where": "Tailgating rule for lots"
+  }
+ },
+ {
+  "id": "big-bear-mountain-resort/stays/1",
+  "slug": "big-bear-mountain-resort",
+  "fact": "stays",
+  "says": {
+   "name": "ITH Big Bear Lake Mountain Hostel",
+   "kind": "hostel",
+   "by": "own",
+   "winter": true,
+   "detail": "Dorm guests must be 18 or over and show ID from outside Big Bear Valley.",
+   "source": "https://ithhostels.com/ith-big-bear-lake-mountain-hostel-lodge/",
+   "where": "Dorm rooms and FAQ"
+  }
+ },
+ {
+  "id": "copper-mountain/parking/1",
+  "slug": "copper-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "detail": "Alpine and Far East lots are free. Overnight parking is Alpine lot only, $20 from 10 PM to 5 AM.",
+   "page": "2026-27",
+   "source": "https://www.coppercolorado.com/the-mountain/getting-to-around-copper/parking/",
+   "where": "Winter parking and Overnight Parking"
+  }
+ },
+ {
+  "id": "copper-mountain/uphill/1",
+  "slug": "copper-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "detail": "Register and wear the armband; free with Copper or Ikon pass. Notices conflict, so check the route report.",
+   "status": "https://www.coppercolorado.com/the-mountain/trail-lift-info/uphill-routes-report/",
+   "page": "2026-27",
+   "source": "https://www.coppercolorado.com/events-activities/winter-activities/uphill-access/",
+   "where": "Uphill Access (page also carries a banner saying uphill travel is not permitted)"
+  }
+ },
+ {
+  "id": "crested-butte/overnight/1",
+  "slug": "crested-butte",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "detail": "No overnight parking in the Main Lot or the free Snowmass and Matterhorn lots.",
+   "page": "2026-27",
+   "source": "https://www.parkcrestedbutte.com/crestedbuttemountainresort",
+   "where": "Main Lot, Snowmass Lot, Matterhorn Lot"
+  }
+ },
+ {
+  "id": "crested-butte/parking/1",
+  "slug": "crested-butte",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "detail": "Snowmass and Matterhorn lots are free. The Main Lot is $20 Mon to Thu, $30 Fri to Sun and holidays.",
+   "page": "2026-27",
+   "source": "https://www.parkcrestedbutte.com/crestedbuttemountainresort",
+   "where": "Lots and rates"
+  }
+ },
+ {
+  "id": "crested-butte/uphill/1",
+  "slug": "crested-butte",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "when": "4:30 PM to 8:45 AM",
+   "detail": "Lower mountain routes only, nothing beyond Paradise Bowl. Headlamp needed in the dark.",
+   "status": "970-349-2345",
+   "page": "2026-27",
+   "source": "https://www.skicb.com/the-mountain/more-options/uphill-access-policy.aspx",
+   "where": "Uphill Access Policy 2026/27"
+  }
+ },
+ {
+  "id": "crested-butte/dogs/1",
+  "slug": "crested-butte",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Pets are not allowed on the mountain at any time.",
+   "page": "2026-27",
+   "source": "https://www.skicb.com/the-mountain/more-options/uphill-access-policy.aspx",
+   "where": "Uphill Access Policy, pets"
+  }
+ },
+ {
+  "id": "fernie-alpine-resort/camp/1",
+  "slug": "fernie-alpine-resort",
+  "fact": "camp",
+  "says": {
+   "name": "Fernie RV Parking",
+   "by": "resort",
+   "miles": 0,
+   "winter": true,
+   "rv": true,
+   "booking": true,
+   "toilets": true,
+   "hookups": true,
+   "detail": "Sold as a whole-season site, not by the night. 30 amp power; washrooms are about 150 m uphill.",
+   "source": "https://skircr.com/product/fernie-rv-parking/",
+   "where": "Fernie RV Parking (Winter), Resorts of the Canadian Rockies store"
+  }
+ },
+ {
+  "id": "fernie-alpine-resort/stays/1",
+  "slug": "fernie-alpine-resort",
+  "fact": "stays",
+  "says": {
+   "name": "Raging Elk Adventure Lodging",
+   "kind": "hostel",
+   "by": "own",
+   "winter": true,
+   "detail": "Downtown Fernie lodge with shared rooms, aimed at skiers in winter.",
+   "source": "https://ragingelk.com/",
+   "where": "Home page, Shared Rooms"
+  }
+ },
+ {
+  "id": "keystone/overnight/1",
+  "slug": "keystone",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "detail": "Some lots sell overnight parking, but camping is not permitted anywhere at the resort.",
+   "source": "https://www.keystoneresort.com/explore-the-resort/about-the-resort/getting-here.aspx",
+   "where": "Parking lots, overnight and camping rules"
+  }
+ },
+ {
+  "id": "keystone/parking/1",
+  "slug": "keystone",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "detail": "Free day lots include River Run. Mountain House West A is $27 Fri to Sun and peak days, $16 other days.",
+   "source": "https://www.keystoneresort.com/explore-the-resort/about-the-resort/getting-here.aspx",
+   "where": "Parking lots"
+  }
+ },
+ {
+  "id": "keystone/uphill/1",
+  "slug": "keystone",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "when": "Set routes; may be barred during daytime operations",
+   "detail": "Call the trail hotline before you go. No pets.",
+   "status": "970-496-4033",
+   "page": "2026-27",
+   "source": "https://www.keystoneresort.com/the-mountain/about-the-mountain/safety/our-multi-use-mountain/uphill-access-policy.aspx",
+   "where": "Uphill Access Policy, Winter 26/27"
+  }
+ },
+ {
+  "id": "northstar-california/overnight/1",
+  "slug": "northstar-california",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "detail": "No overnight parking or camping in any Northstar lot.",
+   "page": "2026-27",
+   "source": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/getting-here.aspx",
+   "where": "Parking, overnight and camping"
+  }
+ },
+ {
+  "id": "northstar-california/parking/1",
+  "slug": "northstar-california",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": "some",
+   "detail": "Castle Peak is free. Preferred lot is $25 weekdays, $50 weekends and peak. Village View needs weekend booking.",
+   "page": "2026-27",
+   "source": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/getting-here.aspx",
+   "where": "Parking lots and reservations"
+  }
+ },
+ {
+  "id": "northstar-california/dogs/1",
+  "slug": "northstar-california",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs are welcome in the village. Not on lifts in winter.",
+   "source": "https://www.northstarcalifornia.com/explore-the-resort/about-the-resort/guest-services.aspx",
+   "where": "Dogs"
+  }
+ },
+ {
+  "id": "okemo-mountain-resort/parking/1",
+  "slug": "okemo-mountain-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "detail": "First come, first served. The lots fill early on weekends and holidays.",
+   "source": "https://www.okemo.com/explore-the-resort/about-the-resort/getting-here.aspx",
+   "where": "Parking lots"
+  }
+ },
+ {
+  "id": "okemo-mountain-resort/uphill/1",
+  "slug": "okemo-mountain-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "detail": "Open routes only, and ski down the way you climbed. Call the hotline first. No pets.",
+   "status": "802-228-1491",
+   "page": "2023-24",
+   "source": "https://www.okemo.com/the-mountain/about-the-mountain/mountain-safety.aspx",
+   "where": "Uphill travel guidelines (linked policy file is titled 2023-2024)"
+  }
+ },
+ {
+  "id": "snowbasin/overnight/1",
+  "slug": "snowbasin",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "detail": "No overnight camping anywhere on the premises; security will ask you to leave.",
+   "source": "https://www.snowbasin.com/about/faqs",
+   "where": "Overnight camping"
+  }
+ },
+ {
+  "id": "snowbasin/parking/1",
+  "slug": "snowbasin",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "source": "https://www.snowbasin.com/about/faqs",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "snowbasin/uphill/1",
+  "slug": "snowbasin",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "when": "Morning 4 to 8 AM, daytime 9 AM to 3 PM",
+   "detail": "Sign the agreement, check the route status first, and do not park on the road to access routes.",
+   "page": "2026-27",
+   "source": "https://www.snowbasin.com/the-mountain/uphill-travel",
+   "where": "Uphill travel, 26/27"
+  }
+ },
+ {
+  "id": "tamarack-resort/uphill/1",
+  "slug": "tamarack-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "when": "9 AM to 4 PM, heading down by 4 PM",
+   "detail": "Waltz to Mid-Mountain only, never the summit. Sign the waiver. No dogs.",
+   "page": "2025-26",
+   "source": "https://tamarackidaho.com/resort-policies/winter-uphill-travel-policy",
+   "where": "Winter Uphill Travel Policy 2025-26"
+  }
+ },
+ {
+  "id": "tamarack-resort/dogs/1",
+  "slug": "tamarack-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed in the Village, patios only at restaurants. Not on uphill routes or lift rides.",
+   "source": "https://tamarackidaho.com/resort-policies",
+   "where": "Village and uphill travel rules"
+  }
+ },
+ {
+  "id": "winter-park-resort/overnight/1",
+  "slug": "winter-park-resort",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "detail": "RVs are generally not permitted either; ask Security at 970-726-1500 about limited upper G Lot exceptions.",
+   "page": "2026-27",
+   "source": "https://www.winterparkresort.com/plan-your-trip/getting-here/resort-parking",
+   "where": "Overnight parking and RV parking"
+  }
+ },
+ {
+  "id": "winter-park-resort/parking/1",
+  "slug": "winter-park-resort",
+  "fact": "parking",
+  "says": {
+   "cost": "$40 weekdays, $50 weekends in the Village Garage",
+   "costSeason": "2026-27",
+   "reserve": "none",
+   "detail": "Vintage Lot is $10 weekdays, $35 weekends and holidays. North Bench is a free walk-in lot.",
+   "page": "2026-27",
+   "source": "https://www.winterparkresort.com/plan-your-trip/getting-here/resort-parking",
+   "where": "Village garage, Vintage Lot, free lots"
+  }
+ },
+ {
+  "id": "winter-park-resort/uphill/1",
+  "slug": "winter-park-resort",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "when": "4 AM to 8 PM",
+   "detail": "Current armband needed. Open trails only, never terrain parks. Dogs only 4 to 7 AM and 5 to 8 PM.",
+   "page": "2026-27",
+   "source": "https://www.winterparkresort.com/-/media/winter-park/winter/winterparkresort-uphillpolicy.pdf?rev=1a199629b93740009d293811742d6c44",
+   "where": "Policy PDF revised 9/21/2026"
+  }
+ },
+ {
+  "id": "winter-park-resort/dogs/1",
+  "slug": "winter-park-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "On a leash or under voice command at the resort and in the Village.",
+   "source": "https://www.winterparkresort.com/the-mountain/safety-and-conduct",
+   "where": "Dogs"
+  }
+ }
+]

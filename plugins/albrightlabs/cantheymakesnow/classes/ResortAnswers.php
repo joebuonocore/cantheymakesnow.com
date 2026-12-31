@@ -6,7 +6,7 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 /**
  * Questions people ask about a resort's season, answered from SeasonFacts in one or two dated
  * sentences that can be quoted as they are: is it open today, its lifts' hours, its season, night
- * skiing, getting there without a car and how big it is. Each is null when we hold nothing that
+ * skiing, getting there without a car, sleeping in the lot, uphill skiing and how big it is. Each is null when we hold nothing that
  * answers it: never a guess, and never "no" for want of a fact. SnowReport::resortFaq() puts
  * them on the page.
  */
@@ -21,6 +21,8 @@ class ResortAnswers
             'season' => self::pair("When does {$name} open and close for the season?", self::season($name, $facts)),
             'night' => self::pair("Does {$name} have night skiing?", self::night($name, $slug, $facts)),
             'transport' => self::pair("How do you get to {$name} without a car?", self::transport($facts)),
+            'overnight' => self::pair("Can you sleep in the parking lot at {$name}?", self::culture('overnight', $slug, $facts)),
+            'uphill' => self::pair("Can you ski uphill at {$name}?", self::culture('uphill', $slug, $facts)),
             'size' => self::pair("How big is {$name}?", self::size($name, $size)),
         ]);
     }
@@ -246,6 +248,17 @@ class ResortAnswers
         $t = $facts['transport'];
         // (Some entries only say what a car needs on the road up, or name a bus and not where it leaves from.)
         return $t && $t['public'] ? $t['public'] : null;
+    }
+
+    /** Sleeping in the lot or skiing uphill: the resort's own rule in the words of the page's list (SkiCulture), only where there is one. */
+    protected static function culture(string $key, string $slug, array $facts): ?string
+    {
+        $f = SkiCulture::facts($slug, Carbon::parse($facts['date']))[$key] ?? null;
+        if (!$f) {
+            return null;
+        }
+        $say = SkiCulture::{$key}($f);
+        return rtrim($say['answer'], '.') . '.' . ($say['text'] ? ' ' . $say['text'] : '') . self::checked($f['checked']);
     }
 
     /**

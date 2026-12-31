@@ -1,0 +1,155 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "hurricane-ridge",
+      "overnight": {
+        "lot": "no", "rv": false, "car": false, "tent": null,
+        "booking": null, "cost": null, "costSeason": null, "nights": null,
+        "toilets": null, "showers": null, "hookups": null,
+        "detail": "National Park rule: every vehicle must be back below the Heart O' the Hills entrance station by 5 pm in winter.",
+        "page": null, "source": "https://www.nps.gov/olym/planyourvisit/hurricane-ridge-in-winter.htm", "where": "Winter parking"
+      },
+      "camp": [
+        {"name": "Heart O' the Hills Campground", "by": "near", "miles": null, "winter": true, "rv": true, "car": null, "tent": null,
+         "booking": false, "cost": "$24 a night", "costSeason": "2026-27", "toilets": true, "showers": null, "hookups": null,
+         "detail": "First come, first served. Walk-in only in heavy snow. Most RV sites fit 21 feet, a few 35; no dump station.",
+         "page": null, "source": "https://www.nps.gov/olym/planyourvisit/camping.htm", "where": "Heart O' the Hills Campground"}
+      ],
+      "parking": {"cost": null, "costSeason": null, "reserve": null, "detail": "The lot can fill by 10 am on sunny days with fresh snow, and cars are then held at the bottom of the road.", "page": null, "source": "https://www.hurricaneridge.com/faq/", "where": "Parking question"},
+      "dogs": {"allowed": "limited", "detail": "National Park rule: leashed dogs may be in lots and on roads, but not in buildings, the wilderness or on most trails.", "page": null, "source": "https://www.nps.gov/olym/planyourvisit/pets.htm", "where": "Where pets are allowed"}
+    },
+    {
+      "slug": "ski-sawmill",
+      "skim": {"name": "Winter Carnival", "date": "2027-03-06", "usual": null, "detail": "Pond skimming is part of the carnival weekend, March 6 and 7. No time for it is posted.", "page": "2026-27", "source": "https://skisawmill.com/events/winter-carnival/", "where": "Event dates and summary"}
+    },
+    {
+      "slug": "snow-creek",
+      "overnight": {
+        "lot": "no", "rv": null, "car": null, "tent": null,
+        "booking": null, "cost": null, "costSeason": null, "nights": null,
+        "toilets": null, "showers": null, "hookups": null,
+        "detail": "No overnight parking in any lot, and no camping at the resort.",
+        "page": null, "source": "https://snowcreek.zendesk.com/hc/en-us/articles/30166950591899-Do-you-allow-overnight-parking", "where": "Do you allow overnight parking?"
+      },
+      "camp": [
+        {"name": "Lewis and Clark State Park Campground", "by": "near", "miles": null, "winter": true, "rv": true, "car": null, "tent": null,
+         "booking": null, "cost": null, "costSeason": null, "toilets": null, "showers": false, "hookups": true,
+         "detail": "In winter, water comes from a frost-free spigot by the dump station. Showers run only April 15 to October 31.",
+         "page": null, "source": "https://mostateparks.com/park/lewis-clark-state-park/camping", "where": "Camping, available dates table and off-season water note"}
+      ],
+      "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "Park in the main lot.", "page": null, "source": "https://snowcreek.zendesk.com/hc/en-us/articles/21801196654235-Where-can-I-park-How-much-does-it-cost", "where": "Where can I park? How much does it cost?"},
+      "dogs": {"allowed": "no", "detail": "No pets. Only service dogs, and they are not allowed on lifts or slopes.", "page": null, "source": "https://snowcreek.zendesk.com/hc/en-us/articles/21801832478747-Can-I-bring-my-pet", "where": "Can I bring my pet?"}
+    },
+    {
+      "slug": "tussey-mountain",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Weekdays only, first 2 hours of the day",
+                 "detail": "Ask the Ticket Office first; permission is given day by day. Carry a pass or lift ticket and stay far left on Deer Run.", "status": null, "page": null, "source": "https://tusseymountain.com/responsibility-code", "where": "Uphill travel policy"}
+    },
+    {
+      "slug": "val-direne",
+      "uphill": {"allowed": "yes", "pass": true, "cost": "C$16.45 a day", "costSeason": "2026-27", "when": null,
+                 "detail": "You need a skin ascent day ticket. The North Side shuttle is not included.", "status": null, "page": null, "source": "https://valdi.ski/tarifs-et-horaire/tarification.html", "where": "Ascension en peaux, day rates (adult, tax included)"}
+    },
+    {
+      "slug": "caberfae-peaks",
+      "overnight": {
+        "lot": "yes", "rv": true, "car": true, "tent": true,
+        "booking": null, "cost": "free", "costSeason": "2026-27", "nights": null,
+        "toilets": true, "showers": null, "hookups": false,
+        "detail": "RVs stay north of Caberfae Lane, west of the entrance road. Cars and tents get one space. No generators. Restrooms only around lift hours.",
+        "page": null, "source": "https://caberfaepeaks.com/home/camping-policy/", "where": "Overnight Camping Policy - Winter"
+      },
+      "lunch": {"allowed": "yes", "detail": "Brown bag and picnic lunches are welcome in Skyview Lodge. Tables can't be reserved.", "page": null, "source": "https://caberfaepeaks.com/wedding-receptions/wedding-ceremonies-2-2-2-2-2/", "where": "Skyview Lodge"},
+      "skim": {"name": "Spring Carnival", "date": "2027-03-20", "usual": null, "detail": "Sign up for the Big Air contest and costume parade at the ticket office from 9 am.", "page": "2026-27", "source": "https://caberfaepeaks.com/home/spring-carnival/", "where": "Spring Carnival"}
+    },
+    {
+      "slug": "bretton-woods",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Lift hours only; last climb stops 1 hour before lifts close",
+                 "detail": "Buy an uphill ticket. Stay on looker's right of Range View and Outer Bounds, single file. No sledding.", "status": "https://www.brettonwoods.com/snow-trail-report/", "page": null, "source": "https://www.brettonwoods.com/experiences/alpine-ski/uphill-travel/", "where": "Uphill travel policy"},
+      "dogs": {"allowed": "limited", "detail": "Dogs may join you on the dog-friendly Nordic trails.", "page": null, "source": "https://www.brettonwoods.com/faq/", "where": "Nordic dog question"},
+      "stays": [
+        {"name": "AMC Shapleigh Bunkhouse", "kind": "bunkhouse", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null,
+         "detail": "Two shared bunkrooms at AMC's Highland Center, with breakfast and linens included. No dogs overnight.", "page": null, "source": "https://www.outdoors.org/destinations/new-hampshire/shapleigh-bunkhouse/", "where": "Shapleigh Bunkhouse, open year-round"}
+      ]
+    },
+    {
+      "slug": "granite-gorge-mountain-park",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "6:30 AM to 8:30 PM",
+                 "detail": "Needs a day ticket or uphill pass and a signed waiver. Sunset is the advised route. Descend open trails only.", "status": "https://granitegorge.com/conditions/", "page": null, "source": "https://granitegorge.com/uphill-travel/", "where": "Uphill travel policy"}
+    },
+    {
+      "slug": "hatley-pointe",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Valet parking costs extra.", "page": "2026-27", "source": "https://hatleypointe.com/blogs/hatley-pointe-lift-tickets-hours-rentals/", "where": "Parking"},
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$15 a ticket", "costSeason": "2026-27", "when": "Select Saturdays, before the lifts open",
+                 "detail": "For experienced skiers. Season pass holders climb free.", "status": null, "page": "2026-27", "source": "https://hatleypointe.com/blogs/hatley-pointe-lift-tickets-hours-rentals/", "where": "Uphill ski tickets"},
+      "dogs": {"allowed": "limited", "detail": "Pets are not allowed on chairlifts, trails or ski runs.", "page": null, "source": "https://hatleypointe.com/faqs/", "where": "Service animals question"},
+      "lunch": {"allowed": "limited", "detail": "Outside food and coolers are not allowed in the lodge. Small personal snacks and drinks are fine.", "page": null, "source": "https://hatleypointe.com/faqs/", "where": "Outside food and coolers question"}
+    },
+    {
+      "slug": "marquette-mountain",
+      "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Daily from 7 AM until the lifts open",
+                 "detail": "Season pass holders only. Park in the Tbar lot and use the gate west of the Tbar. Not allowed when the mountain is closed.", "status": null, "page": null, "source": "https://www.marquettemountain.com/the-mountain/faqs/", "where": "Uphill access"},
+      "dogs": {"allowed": "limited", "detail": "Leashed dogs only in the outdoor base area. Not in buildings, on chairlifts or on trails.", "page": null, "source": "https://www.marquettemountain.com/the-mountain/faqs/", "where": "Dogs question"},
+      "lunch": {"allowed": "no", "detail": "No outside food, drinks or coolers inside the buildings or in the outdoor dining areas.", "page": null, "source": "https://www.marquettemountain.com/the-mountain/faqs/", "where": "Outside food and coolers question"},
+      "skim": {"name": "Spring Carnival", "date": "2027-03-19", "usual": null, "detail": "Runs March 19 to 21. No schedule is posted yet.", "page": "2026-27", "source": "https://www.marquettemountain.com/calendar/spring-carnvial/", "where": "Event start and end dates"}
+    },
+    {
+      "slug": "mt-rose",
+      "overnight": {
+        "lot": "no", "rv": false, "car": null, "tent": null,
+        "booking": null, "cost": null, "costSeason": null, "nights": null,
+        "toilets": null, "showers": null, "hookups": null,
+        "detail": "No overnight parking. RVs may not park in the lots at all, though Sprinter vans may park.",
+        "page": null, "source": "https://skirose.com/mountain-information/", "where": "Parking rules"
+      },
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": null, "source": "https://skirose.com/", "where": "Home page, parking is always free"},
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null,
+                 "detail": "No skinning or hiking uphill at any time, including before and after lift hours.", "status": null, "page": null, "source": "https://skirose.com/mountain-safety/", "where": "No Uphill Traffic"},
+      "dogs": {"allowed": "no", "detail": "Strict no dogs policy. The resort also asks you not to leave pets in parked cars.", "page": null, "source": "https://skirose.com/mountain-information/", "where": "No Dogs"}
+    },
+    {
+      "slug": "powder-ridge-mn",
+      "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "There is an overflow lot if the main lot fills, and a drop-off area for gear.", "page": null, "source": "https://powderridge.com/about-us-amenities/frequently-asked-questions/", "where": "Is there plenty of parking?"},
+      "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null,
+                 "detail": "The resort's equipment rules say uphill travel is prohibited, in the line about telemark skis.", "status": null, "page": null, "source": "https://powderridge.com/safety/", "where": "Allowed and Prohibited Sliding Devices Policy, telemark skis"},
+      "dogs": {"allowed": "limited", "detail": "Pets only in the parking lot, leashed or kept in your vehicle.", "page": null, "source": "https://powderridge.com/safety/", "where": "Pets Policy"},
+      "lunch": {"allowed": "yes", "detail": "Fine on the chalet's main level, not in Chester's Bar & Grill. Leave coolers in your car. No crockpots.", "page": null, "source": "https://powderridge.com/safety/", "where": "Outside food and cooler rules"}
+    },
+    {
+      "slug": "ski-apache",
+      "dogs": {"allowed": "yes", "detail": "Dogs must stay leashed on the property.", "page": null, "source": "https://www.skiapache.com/faqs/", "where": "Are dogs allowed?"}
+    },
+    {
+      "slug": "ski-land",
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Only on days the ski area is closed, 8 AM until dark or 8 PM",
+                 "detail": "Climb on Blueberry, skier's left by the trees. No patrol or rescue. Cars parked along Skiland Rd are towed.", "status": null, "page": null, "source": "https://skilandfairbanks.com/uphill-travel/", "where": "Uphill travel policy"},
+      "stays": [
+        {"name": "Billie's Backpackers Hostel", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null,
+         "detail": "Hostel in Fairbanks, open all year. It is in town, not at the ski area.", "page": null, "source": "https://alaskahostel.com/", "where": "Home page, every day all year"}
+      ]
+    }
+  ],
+  "unknown": [
+    {"slug": "spring-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "barred in the worklist, not read"},
+    {"slug": "hurricane-ridge", "facts": ["uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, plan page or the park pages; no hostel with its own page found"},
+    {"slug": "ski-sawmill", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "stays"], "reason": "not on its pages; its bunkhouse needs a group of 16"},
+    {"slug": "snow-creek", "facts": ["uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its help center or pages searched"},
+    {"slug": "tussey-mountain", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its winter pages"},
+    {"slug": "val-direne", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its pages; pond event page gives no date or month"},
+    {"slug": "caberfae-peaks", "facts": ["camp", "parking", "uphill", "dogs", "grills", "stays"], "reason": "not on its pages"},
+    {"slug": "bretton-woods", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim"], "reason": "not on its FAQ or pages searched; spring party page is last season's date"},
+    {"slug": "calabogie-peaks", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its pages; pet and lunch notes cover only hotel rooms and school groups"},
+    {"slug": "christie-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its pages"},
+    {"slug": "crystal-ridge", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or pages; pond skim date not set; no hostel with its own page found"},
+    {"slug": "granite-gorge-mountain-park", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its pages; winter events not posted yet"},
+    {"slug": "hatley-pointe", "facts": ["overnight", "camp", "grills", "skim", "stays"], "reason": "not on its FAQ or pages"},
+    {"slug": "marquette-mountain", "facts": ["overnight", "camp", "parking", "grills", "stays"], "reason": "not on its FAQ or pages"},
+    {"slug": "mt-eyak", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "its site shows only a title and the city's page has no rules"},
+    {"slug": "mt-rose", "facts": ["camp", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or pages"},
+    {"slug": "powder-ridge-mn", "facts": ["overnight", "camp", "grills", "skim", "stays"], "reason": "not on its FAQ or safety page"},
+    {"slug": "ski-apache", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its pages; its parking pages disagree on the day fee"},
+    {"slug": "ski-land", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim"], "reason": "not on its pages"},
+    {"slug": "whitecap-mountains", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its pages; pet note covers only hotel rooms"}
+  ]
+}

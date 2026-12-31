@@ -1,0 +1,271 @@
+[
+ {
+  "id": "hockley-valley-resort/dogs/1",
+  "slug": "hockley-valley-resort",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Dogs stay in limited dog-friendly hotel rooms and set outdoor areas, leashed. Not allowed in the restaurant, patios, pool or spa.",
+   "page": null,
+   "source": "https://hockley.com/dogfriendly/",
+   "where": "Dog Policy and FAQ"
+  }
+ },
+ {
+  "id": "laurel-mountain/parking/1",
+  "slug": "laurel-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Lots are just above the lodge inside Laurel Mountain State Park, with a short walk to the lodge or slopes.",
+   "page": null,
+   "source": "https://www.laurelmountainski.com/explore-the-resort/about-the-resort/getting-here.aspx",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "howelsen-hill/overnight/1",
+  "slug": "howelsen-hill",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "City of Steamboat Springs rule: no camping in any city park or parking lot.",
+   "page": null,
+   "source": "https://steamboatsprings.net/128/About-Parks-Recreation",
+   "where": "Camping"
+  }
+ },
+ {
+  "id": "howelsen-hill/uphill/1",
+  "slug": "howelsen-hill",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": false,
+   "cost": null,
+   "costSeason": null,
+   "when": "One set route while the ski area operates; anywhere in the ski area outside those hours",
+   "detail": "In ski hours use the Lower Hobo Park trail or start at the Blackmer trailhead. Stay off closed terrain and runs being groomed.",
+   "status": null,
+   "page": null,
+   "source": "https://steamboatsprings.net/1179/Uphill-Access-Policy",
+   "where": "Uphill Access Policy"
+  }
+ },
+ {
+  "id": "howelsen-hill/skim/1",
+  "slug": "howelsen-hill",
+  "fact": "skim",
+  "says": {
+   "name": "Winter Carnival",
+   "date": "2027-02-06",
+   "usual": null,
+   "detail": "A yearly Steamboat tradition. The 2027 night show at Howelsen Hill is Saturday at 7 PM.",
+   "page": "2026-27",
+   "source": "https://www.steamboatsprings.net/893/Fireworks",
+   "where": "Winter Carnival"
+  }
+ },
+ {
+  "id": "ski-santa-fe/parking/1",
+  "slug": "ski-santa-fe",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Base lot with overflow on busy days. It can fill quickly, so arrive before 9 AM on weekends, holidays and powder days.",
+   "page": null,
+   "source": "https://www.skisantafe.com/getting-here/parking",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "ski-santa-fe/uphill/1",
+  "slug": "ski-santa-fe",
+  "fact": "uphill",
+  "says": {
+   "allowed": "yes",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Lot gates are unlocked only in operating hours, and patrol does not cover other times. The resort can stop uphill travel at any time.",
+   "status": null,
+   "page": null,
+   "source": "https://www.skisantafe.com/safety/uphill-policy",
+   "where": "Uphill Policy"
+  }
+ },
+ {
+  "id": "pass-powderkeg/uphill/1",
+  "slug": "pass-powderkeg",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "C$27 a season",
+   "costSeason": "2026-27",
+   "when": "5 AM to 8 PM, as conditions permit",
+   "detail": "Set routes in ski hours: east edge of Spina up top, marked Luge Track below. Closed when machines work. Downhill season passes include it.",
+   "status": "https://www.passpowderkeg.com/uphill/",
+   "page": null,
+   "source": "https://www.passpowderkeg.com/uphill/",
+   "where": "Uphill Access"
+  }
+ },
+ {
+  "id": "pass-powderkeg/skim/1",
+  "slug": "pass-powderkeg",
+  "fact": "skim",
+  "says": {
+   "name": "Slush Cup",
+   "date": null,
+   "usual": "closing day",
+   "detail": "Held with the Ski Society's closing day barbecue. Sign up ahead, wear a helmet, sign a waiver and bring your own gear, not rentals.",
+   "page": "2025-26",
+   "source": "https://www.passpowderkeg.com/event/slush-cup-and-bbq/",
+   "where": "Slush Cup and BBQ event"
+  }
+ },
+ {
+  "id": "centre-vorlage/uphill/1",
+  "slug": "centre-vorlage",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "From C$80 a season",
+   "costSeason": "2026-27",
+   "when": "During operating hours",
+   "detail": "Two marked climbing routes, Fox Run and La Grande Boucle. You need a valid pass to go up.",
+   "status": "https://conditions.centrevorlage.ca/",
+   "page": "2026-27",
+   "source": "https://centrevorlage.ca/winter/alpine-touring/",
+   "where": "Randonnée alpine; the season price is on /winter/tickets/"
+  }
+ },
+ {
+  "id": "king-pine/uphill/1",
+  "slug": "king-pine",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$79 a season",
+   "costSeason": "2025-26",
+   "when": "Designated hours, listed daily on the snow report",
+   "detail": "Set routes on the front and back sides. A season pass, lift ticket, Nordic ticket or uphill pass is needed. Use a headlamp in low light.",
+   "status": null,
+   "page": "2025-26",
+   "source": "https://www.kingpine.com/the-mountain/uphill-policy/",
+   "where": "Uphill Travel Policy"
+  }
+ },
+ {
+  "id": "king-pine/stays/1",
+  "slug": "king-pine",
+  "fact": "stays",
+  "says": {
+   "name": "CoHo: Conway Hostel",
+   "kind": "hostel",
+   "by": "own",
+   "miles": null,
+   "winter": true,
+   "cost": null,
+   "costSeason": null,
+   "detail": "Shared bunk rooms in Conway. Call directly to book a campsite there in winter.",
+   "page": null,
+   "source": "https://www.cohohostel.com/",
+   "where": "Home page"
+  }
+ },
+ {
+  "id": "mad-river-glen/uphill/1",
+  "slug": "mad-river-glen",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "Marked route in lift hours; before and after, unless the Snow Report says otherwise",
+   "detail": "While lifts run, only passholders and shareholders may go up. Park in the marked area; no uphill parking on the ski area side of Route 17.",
+   "status": "https://www.madriverglen.com/conditions/",
+   "page": null,
+   "source": "https://www.madriverglen.com/uphill-policy/",
+   "where": "Uphill Policy"
+  }
+ },
+ {
+  "id": "mad-river-glen/dogs/1",
+  "slug": "mad-river-glen",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed dogs may be in the base area, but not inside the Basebox or on the pub deck. Uphill rules also bar dogs from the mountain in ski season.",
+   "page": null,
+   "source": "https://www.madriverglen.com/starks-pub/",
+   "where": "Note about dogs"
+  }
+ },
+ {
+  "id": "mad-river-glen/stays/1",
+  "slug": "mad-river-glen",
+  "fact": "stays",
+  "says": {
+   "name": "Hostel Tevere",
+   "kind": "hostel",
+   "by": "own",
+   "miles": null,
+   "winter": true,
+   "cost": null,
+   "costSeason": null,
+   "detail": "Mixed dorm rooms on Powderhound Road in Warren.",
+   "page": null,
+   "source": "https://www.hosteltevere.com/",
+   "where": "Rooms and Ski & Ride"
+  }
+ },
+ {
+  "id": "mt-la-crosse/dogs/1",
+  "slug": "mt-la-crosse",
+  "fact": "dogs",
+  "says": {
+   "allowed": "no",
+   "detail": "Not allowed on the hill or in and around the chalet and patio.",
+   "page": null,
+   "source": "https://mtlacrosse.com/policies-and-procedures/",
+   "where": "Policies & Procedures"
+  }
+ },
+ {
+  "id": "saskadena-six/uphill/1",
+  "slug": "saskadena-six",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$69 a season",
+   "costSeason": "2026-27",
+   "when": "Day or night, on designated routes, as conditions permit",
+   "detail": "Wear an Uphill New England armband and ski or ride down. Route status is posted by the ticket window. Season passholders register free.",
+   "status": null,
+   "page": null,
+   "source": "https://www.saskadenasix.com/UPHILL",
+   "where": "Uphill guide; the price is on /winter/uphill-travel"
+  }
+ }
+]

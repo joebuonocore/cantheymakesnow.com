@@ -1,0 +1,22 @@
+19 of 20 resorts were looked up (Sunburst is barred); 13 have at least one answer to propose, mostly on uphill travel, dogs and overnight parking.
+
+- Blue Knob: dogs limited. Missing everything else.
+- Liberty Mountain: uphill only in the hour before opening. Missing everything else.
+- Mt. Abram: self-contained camping in the Mainside lot, uphill, dogs, grills for campers. Missing parking cost, lunch, pond skim, stays. All uphill travel is suspended after the Christmas storm.
+- Sunburst: not read (barred).
+- Discovery: no overnight parking, no uphill in season, a hostel in Anaconda. Missing parking cost, dogs, lunch, grills, pond skim.
+- Granite Peak: nothing published on the pages read.
+- Black Mountain: uphill limited, AMC Joe Dodge Lodge. Its uphill page says "No overnight stays" without mentioning vehicles, so overnight was left out. Worth a look by a person.
+- Brian Head: no overnight camping, free parking, free uphill pass, leashed dogs outdoors. Missing lunch, grills, pond skim, stays.
+- Buck Hill: no campers in lots, Friday uphill tours (last winter's page), no dogs. Missing lunch, grills, pond skim, stays.
+- Giants Ridge: the site refused reading.
+- Kelly Canyon: pages could not be read. The address now redirects to kellycanyonresort.com.
+- Le Relais: uphill with a touring ticket. Missing everything else.
+- Mont Edouard: vans can sleep in the lot, uphill allowed, leashed dogs on hiking trails. Price for a night left out because no page names the season (the FAQ shows $27 plus tax). Dog page does not say it covers winter.
+- Mt. Baldy (BC): overflow lot allows overnight parking, but the FAQ does not say who may sleep there, so it was left out. Worth a look by a person.
+- Mt. Brighton: nothing found; its help center refused reading.
+- Peek'n Peak: nothing found.
+- Ragged: no overnight parking, uphill limited, no dogs, own food for family only, no grills. Missing pond skim, stays.
+- Sundance: no overnight in day lots, paid parking, morning uphill, no dogs, no outside food. Missing grills, pond skim, stays.
+- Arctic Valley: no uphill in season. Missing everything else.
+- Nub's Nob: uphill limited, brown bag room. Missing overnight, dogs, grills, pond skim, stays.

@@ -1,0 +1,114 @@
+{
+ "made": "2026-12-30",
+ "resorts": [
+  {
+   "slug": "catamount-mountain",
+   "parking": {"cost": null, "costSeason": null, "reserve": null, "detail": "Weekdays usually use lot P1; peak days may use other lots. Cars in No Parking Zones are towed.", "page": null, "source": "https://catamountski.com/the-resort/catamount-resort/getting-here", "where": "Parking"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": "$15 a day", "costSeason": "2026-27", "when": "From 6:30 AM; Sidewinder route until 4 PM, Promenade and Ridge Run until lifts close", "detail": "Designated routes only, waiver each season. A season lift pass or uphill pass also works.", "status": null, "page": "2026-27", "source": "https://catamountski.com/winter/the-mountain/uphill", "where": "Passes, hours and routes"},
+   "dogs": {"allowed": "limited", "detail": "Leash of 10 feet or less. Not allowed in buildings, and never left alone or in a car.", "page": "2026-27", "source": "https://catamountski.com/policies-safety", "where": "Dogs and pets"}
+  },
+  {
+   "slug": "eaglecrest",
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "On operating days, only the three routes along the ski area boundary", "detail": "No uphill travel during avalanche control. When the area is not operating there is no patrol.", "status": "https://skieaglecrest.com/conditions/", "page": "2026-27", "source": "https://skieaglecrest.com/info/", "where": "Uphill travel, under Mountain Info and Policy"},
+   "dogs": {"allowed": "limited", "detail": "Banned 8 AM to 5 PM on operating days, December to April, and from uphill routes those days. Leash them in the lot.", "page": "2026-27", "source": "https://skieaglecrest.com/info/", "where": "Dogs"},
+   "stays": [
+    {"name": "Juneau Hostel", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Reserve 48 hours ahead. The office keeps morning and evening hours only.", "page": null, "source": "https://www.juneauhostel.net/", "where": "Office hours, with the September 15 to May 15 times"}
+   ]
+  },
+  {
+   "slug": "mad-river-mountain",
+   "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "Guest parking is in front of the main lodge.", "page": null, "source": "https://skimadriver.zendesk.com/hc/en-us/articles/24212149861787-Where-can-I-park-How-much-does-it-cost", "where": "Where can I park? How much does it cost?"}
+  },
+  {
+   "slug": "montage-mountain",
+   "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "Free in the main lot.", "page": null, "source": "https://www.montagemountainresorts.com/community/", "where": "FAQ, parking"},
+   "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Uphill travel is not allowed on any terrain.", "status": null, "page": null, "source": "https://www.montagemountainresorts.com/community/", "where": "FAQ, uphill travel"}
+  },
+  {
+   "slug": "west-mountain",
+   "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill travel on the trails in winter. It is sold only during summer operations.", "status": null, "page": "2026-27", "source": "https://westmountain.com/safety/", "where": "Winter, Uphill Travel"},
+   "dogs": {"allowed": "no", "detail": "Pets are not permitted on the property.", "page": "2026-27", "source": "https://westmountain.com/safety/", "where": "Winter, Smoking and Pets"},
+   "lunch": {"allowed": "no", "detail": "Eat your own food at the tables under the tent behind the Main Lodge. Indoor tables are for people buying food.", "page": "2026-27", "source": "https://westmountain.com/safety/", "where": "Winter, Base Lodges & Food and Beverage"}
+  },
+  {
+   "slug": "shames-mountain",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": null, "cost": "C$5 or more a night", "costSeason": "2026-27", "nights": 5, "toilets": true, "showers": null, "hookups": null, "detail": "Lower lot only, vehicles 24 ft or shorter. Register at the Ticket Office. Everyone must leave if a road closure is announced.", "page": "2026-27", "source": "https://mymountaincoop.ca/shames-mountain/getting-here/overnight-parking-policy/", "where": "Overnight Parking Policy"},
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Closed midnight to 9:30 AM on operating days, midnight to 8:30 AM on other days", "detail": "Inbounds terrain needs an uphill pass or ticket. Other hours need an application 48 hours ahead.", "status": null, "page": null, "source": "https://mymountaincoop.ca/uphill/", "where": "Access, pass and hours"},
+   "dogs": {"allowed": "limited", "detail": "Needs a C$25 Doggy Pass. On lift days dogs stay off the mountain and base area; leashed dogs may be in the lots.", "page": "2026-27", "source": "https://mymountaincoop.ca/doggy-pass/", "where": "Where dogs are allowed"},
+   "skim": {"name": "Kermodei Banked Slalom", "date": "2027-03-13", "usual": null, "detail": "A two day banked slalom, March 13 and 14.", "page": "2026-27", "source": "https://mymountaincoop.ca/event/kermodi-banked-slalom/", "where": "Event date and description"}
+  },
+  {
+   "slug": "berkshire-east",
+   "uphill": {"allowed": "limited", "pass": true, "cost": "$15 a day", "costSeason": "2026-27", "when": "From 6:30 AM until the lifts open to the public", "detail": "Needs an uphill pass or day ticket and a signed release. Access can close at any time.", "status": null, "page": "2026-27", "source": "https://berkshireeast.com/the-resort/policies", "where": "Winter: Uphill Travel"},
+   "dogs": {"allowed": "limited", "detail": "Leash of 10 feet or less, not in buildings or left in a car. No animals on the trails during operating hours.", "page": "2026-27", "source": "https://berkshireeast.com/the-resort/policies", "where": "All Seasons: Dogs and Pets"}
+  },
+  {
+   "slug": "cherry-peak",
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "4 to 8:30 AM weekdays and 4:30 to 8:30 AM weekends, on green days only", "detail": "Check the green or red status, posted at 6:30 AM. Skiers, snowboarders and snowshoers only, and no dogs.", "status": "435-200-1234", "page": null, "source": "https://www.skicpr.com/mountain-policies", "where": "Uphill Travel, Hours & Access"}
+  },
+  {
+   "slug": "donner-ski-ranch",
+   "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": null, "page": "2026-27", "source": "https://www.donnerskiranch.com/store", "where": "2026-2027 Season Passes"}
+  },
+  {
+   "slug": "spirit-mountain",
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Before operating hours; be off the trails by 9:30 AM", "detail": "Show an alpine or Nordic season pass and use only the posted trails. No dogs.", "status": "https://spiritmt.com/winter/snow-report/", "page": "2026-27", "source": "https://spiritmt.com/winter/uphill-travel/", "where": "Uphill travel protocol"},
+   "lunch": {"allowed": "limited", "detail": "Own food is fine in the chalet, but not in the seating outside the Cafe or in the Moosehead Saloon. No group food tables.", "page": null, "source": "https://spiritmt.com/winter/chalet-rules/", "where": "Chalet Rules, outside food and drink"}
+  },
+  {
+   "slug": "stoneham",
+   "uphill": {"allowed": "limited", "pass": true, "cost": null, "costSeason": null, "when": "Trails open 8:30 AM; last ascent 2:30 PM on La Caillou, 8 PM on L'Erablière", "detail": "Two marked trails only, never the ski runs. Get a ticket at the main chalet, and check that the season has started.", "status": null, "page": null, "source": "https://ski-stoneham.com/en/alpine-touring/", "where": "Alpine touring"}
+  },
+  {
+   "slug": "tenney-mountain",
+   "uphill": {"allowed": "limited", "pass": true, "cost": "$20 a day", "costSeason": "2026-27", "when": "Only while lifts run; first trip up 8:30 AM, last 3 PM", "detail": "Free for season pass holders. Sign a release and stay on the marked route. No hiking or snowshoes.", "status": "https://skitenney.com/uphill-policy/", "page": "2026-27", "source": "https://skitenney.com/uphill-policy/", "where": "Uphill Travel"}
+  },
+  {
+   "slug": "winterplace",
+   "dogs": {"allowed": "limited", "detail": "Pets must be leashed outside and are not allowed inside any building.", "page": null, "source": "https://winterplace.com/mountain/be-safe-on-the-mountain", "where": "Pets"},
+   "lunch": {"allowed": "no", "detail": "Outside food and drink are not allowed in resort buildings. Eat yours in your vehicle.", "page": null, "source": "https://winterplace.com/info/dining-and-entertainment", "where": "Outside food and beverage note"}
+  },
+  {
+   "slug": "showdown-montana",
+   "parking": {"cost": null, "costSeason": null, "reserve": null, "detail": "Park in the lower lot along the bank between the upper and lower lots, not at the lodge.", "page": null, "source": "https://www.showdownmontana.com/mountain-policies-safety-information", "where": "Parking"},
+   "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "During operations, only on the routes shown on the trail map", "detail": "At your own risk. Stay off closed runs and leave dogs behind. Patrol clears the mountain at closing.", "status": null, "page": null, "source": "https://www.showdownmontana.com/mountain-policies-safety-information", "where": "Uphill Travel"}
+  },
+  {
+   "slug": "mount-cain",
+   "overnight": {"lot": "yes", "rv": true, "car": null, "tent": null, "booking": null, "cost": "C$10 a night suggested", "costSeason": "2026-27", "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "By donation. Campers use the main lot between the entrance and L1; quiet from 11 PM. Tow-behind trailers are strongly discouraged.", "page": null, "source": "https://www.mountcain.com/policies/", "where": "Camping and Parking"},
+   "dogs": {"allowed": "limited", "detail": "Leashed at all times, including the lot. Not allowed on the ski hill or in most buildings.", "page": null, "source": "https://www.mountcain.com/policies/", "where": "Dogs"},
+   "stays": [
+    {"name": "Cain Lodge Hostel", "kind": "hostel", "by": "resort", "miles": 0, "winter": true, "cost": "C$60 a night for a 2-person room", "costSeason": "2026-27", "detail": "Weekends and some Mondays. Rooms open for booking Wednesdays at 5 PM. Toilets are reached by going outside.", "page": "2026-27", "source": "https://www.mountcain.com/accomodations/", "where": "Cain Lodge Hostel"},
+    {"name": "Kapitany Lodge Hostel", "kind": "hostel", "by": "resort", "miles": 0, "winter": true, "cost": "C$130 a night for a 3-person room", "costSeason": "2026-27", "detail": "Weekends and some Mondays, January to April. A 6-person room is also offered.", "page": "2026-27", "source": "https://www.mountcain.com/accomodations/", "where": "Kapitany Hostel"}
+   ]
+  },
+  {
+   "slug": "sasquatch-mountain-resort",
+   "parking": {"cost": "free", "costSeason": null, "reserve": null, "detail": "Four lots, each a short walk from the day lodge.", "page": null, "source": "https://sasquatchmountain.ca/getting-here/", "where": "Parking"},
+   "uphill": {"allowed": "no", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "No uphill touring inside the resort boundary during winter operation, December to April.", "status": null, "page": null, "source": "https://sasquatchmountain.ca/controlled-recreation-area-cra/", "where": "Uphill touring"},
+   "dogs": {"allowed": "limited", "detail": "Leashed dogs are welcome in parking and walking areas, not on lifts, trails or the tubing area.", "page": null, "source": "https://sasquatchmountain.ca/resort-faq/", "where": "Resort FAQ, dogs"}
+  }
+ ],
+ "unknown": [
+  {"slug": "catamount-mountain", "facts": ["overnight", "camp", "lunch", "grills", "skim", "stays"], "reason": "not on its parking, safety or FAQ pages; no hostel found"},
+  {"slug": "eaglecrest", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim"], "reason": "only a cabin page limits overnight parking to one corner of the lot, and says nothing about sleeping there"},
+  {"slug": "mad-river-mountain", "facts": ["overnight", "camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "help center allows overnight parking when no plowing is needed but does not say anyone may sleep there; the dog answer covers only chairlifts"},
+  {"slug": "montage-mountain", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its pages"},
+  {"slug": "murray-ridge-ski-area", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its home or calendar pages"},
+  {"slug": "roundtop-mountain-resort", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its policy, safety or getting here pages; site refused reading of the help center parking article"},
+  {"slug": "west-mountain", "facts": ["overnight", "camp", "parking", "grills", "skim", "stays"], "reason": "not on its safety, directions or events pages; no hostel with its own page found"},
+  {"slug": "shames-mountain", "facts": ["camp", "parking", "lunch", "grills", "stays"], "reason": "not on its getting here or overnight pages; no hostel found"},
+  {"slug": "soldier-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "site refused reading"},
+  {"slug": "berkshire-east", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim", "stays"], "reason": "camping pages are for summer; nothing for winter on its policy page"},
+  {"slug": "big-powderhorn-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its parking, dining or visitor guide pages"},
+  {"slug": "cherry-peak", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "dogs are mentioned only in the uphill rules; nothing else on its policy pages"},
+  {"slug": "donner-ski-ranch", "facts": ["overnight", "camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ or explore pages; the nearby Clair Tappaan Lodge pages did not show dorms or winter stays"},
+  {"slug": "spirit-mountain", "facts": ["overnight", "camp", "parking", "dogs", "grills", "skim", "stays"], "reason": "campground is summer only; dogs only in uphill rules; spring event page still shows 2026"},
+  {"slug": "stoneham", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its lodging or dining pages"},
+  {"slug": "tenney-mountain", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "overnight parking page names Lot 3 in one place and Lot 2 in another and does not say people may sleep there"},
+  {"slug": "winterplace", "facts": ["overnight", "camp", "parking", "uphill", "grills", "skim", "stays"], "reason": "not on its FAQ, safety or getting here pages; no 2027 pond skim date"},
+  {"slug": "showdown-montana", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on its policy page; dogs only in the uphill rules"},
+  {"slug": "mount-cain", "facts": ["camp", "parking", "uphill", "lunch", "grills", "skim"], "reason": "not on its policy or accommodation pages"},
+  {"slug": "sasquatch-mountain-resort", "facts": ["overnight", "camp", "lunch", "grills", "skim", "stays"], "reason": "not on its FAQ, dining or getting here pages"}
+ ]
+}

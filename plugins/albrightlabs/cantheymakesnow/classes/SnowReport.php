@@ -219,6 +219,9 @@ class SnowReport
                 'nightSkiing' => null,
                 // The train or bus there, where one runs (data/getting-there.json).
                 'gettingThere' => GettingThere::summary($resort->slug),
+                // Sleeping in the lot, parking, uphill, dogs and the like, as the resort publishes them (data/ski-culture.json).
+                'culture' => SkiCulture::summary($resort->slug),
+                'rulesPlace' => ResortLists::placeOf($resort->state),
                 // Live lift and trail status, where the resort publishes a feed we read (R5).
                 'status' => LiftStatus::forResort($resort->id, $resort->time_zone ?: ($result['timeZone'] ?? 'America/New_York')),
                 // Season passes this season (Epic, Ikon, Indy, Mountain Collective), for the passes section.
@@ -905,7 +908,8 @@ class SnowReport
             foreach ($keys as $key) {
                 if (isset($known[$key])) {
                     // On to the list it belongs to.
-                    $list = ['open' => ['open-now', 'Every resort open now in {place}'], 'night' => ['night-skiing', 'More night skiing in {place}'], 'transport' => ['ski-by-train', 'More resorts by train or bus in {place}']][$key] ?? null;
+                    $list = ['open' => ['open-now', 'Every resort open now in {place}'], 'night' => ['night-skiing', 'More night skiing in {place}'], 'transport' => ['ski-by-train', 'More resorts by train or bus in {place}'],
+                        'overnight' => ['overnight-parking', 'Every resort that lets you sleep in the lot'], 'uphill' => ['uphill-skiing', 'Uphill rules at other resorts']][$key] ?? null;
                     $faq[] = $known[$key] + ['more' => $list && !str_starts_with($known[$key]['a'], 'No. We found') ? ResortLists::link($list[0], $result['resort']['state'] ?? null, $list[1]) : null];
                 }
             }
@@ -944,7 +948,7 @@ class SnowReport
             $on = array_column(array_column(Passes::forResort($result['resort']['slug'], $now), 'pass'), 'id');
             $faq[] = ['q' => in_array($result['resort']['country'] ?? 'US', ['US', 'CA'], true) && (!$on || array_intersect($on, Passes::ORDER)) ? "Is {$name} on the Epic, Ikon, Indy or Mountain Collective pass?" : "Which season passes include {$name}?", 'a' => $passes];
         }
-        $add('transport', 'size');
+        $add('transport', 'overnight', 'uphill', 'size');
         return $faq;
     }
 

@@ -1,0 +1,491 @@
+[
+ {
+  "id": "massif-du-sud/overnight/1",
+  "slug": "massif-du-sud",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": true,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "Spots reserved for vans near the main lodge. Book ahead through the resort.",
+   "page": null,
+   "source": "https://massifdusud.net/en/frequently-asked-questions",
+   "where": "FAQ answer on vans; see also Vanlife on /en/hebergement"
+  }
+ },
+ {
+  "id": "massif-du-sud/uphill/1",
+  "slug": "massif-du-sud",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Marked routes only. Needs a park access pass, a risk form and FQME membership. Ski in groups of two or more. No dogs.",
+   "status": null,
+   "page": null,
+   "source": "https://massifdusud.net/fr/activites/ski-de-montagne-parc-du-massif-du-sud",
+   "where": "Ski de montagne, access conditions"
+  }
+ },
+ {
+  "id": "massif-du-sud/dogs/1",
+  "slug": "massif-du-sud",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Only on the main chalet side. Don't cross the bridge with a dog to the ski area.",
+   "page": null,
+   "source": "https://massifdusud.net/en/frequently-asked-questions",
+   "where": "FAQ answer on dogs"
+  }
+ },
+ {
+  "id": "powder-ridge/uphill/1",
+  "slug": "powder-ridge",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Three set trails to the skier's left of the Middlefield trail. A lift pass is required.",
+   "status": null,
+   "page": null,
+   "source": "https://powderridgepark.com/park-info/frequently-asked-questions/",
+   "where": "Uphill skiing question"
+  }
+ },
+ {
+  "id": "powder-ridge/dogs/1",
+  "slug": "powder-ridge",
+  "fact": "dogs",
+  "says": {
+   "allowed": "yes",
+   "detail": "Dogs must be leashed. The park advises against bringing pets to large events.",
+   "page": null,
+   "source": "https://powderridgepark.com/park-info/frequently-asked-questions/",
+   "where": "Pets question"
+  }
+ },
+ {
+  "id": "powder-ridge/skim/1",
+  "slug": "powder-ridge",
+  "fact": "skim",
+  "says": {
+   "name": "Annual Slush Cup",
+   "date": null,
+   "usual": "mid-March",
+   "detail": "Pond skim at the base of Middlefield, free with a lift ticket or season pass.",
+   "page": "2025-26",
+   "source": "https://powderridgepark.com/event/annual-slush-cup/",
+   "where": "Event page, dated March 14, 2026"
+  }
+ },
+ {
+  "id": "camp-fortune/lunch/1",
+  "slug": "camp-fortune",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "The main lodge has a brown bag seating area on level 1.",
+   "page": null,
+   "source": "https://campfortune.com/en/dining-and-facilities/",
+   "where": "Main Lodge, Level 1"
+  }
+ },
+ {
+  "id": "mont-blanc/uphill/1",
+  "slug": "mont-blanc",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "C$15.49 a day plus tax",
+   "costSeason": "2026-27",
+   "when": "Weekdays 9 AM to 2:30 PM, weekends 8:30 AM to 2:30 PM",
+   "detail": "Climb only the marked ascent trails, single file, and never ski down them. Leave the trails by 2:30 PM.",
+   "status": null,
+   "page": "2026-27",
+   "source": "https://skimontblanc.com/activites/",
+   "where": "Randonnée alpine rules, rates and hours"
+  }
+ },
+ {
+  "id": "loup-loup-ski-bowl/uphill/1",
+  "slug": "loup-loup-ski-bowl",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$15 a day",
+   "costSeason": "2026-27",
+   "when": "Operating days only; start down by 3:45 PM and be off by 4 PM",
+   "detail": "Sign in at the Administration office and buy an uphill pass each day. Stay on the designated uphill routes.",
+   "status": null,
+   "page": null,
+   "source": "https://skitheloup.org/mountain/winter-fun/uphill-travel/",
+   "where": "Uphill Travel"
+  }
+ },
+ {
+  "id": "loup-loup-ski-bowl/stays/1",
+  "slug": "loup-loup-ski-bowl",
+  "fact": "stays",
+  "says": {
+   "name": "North Cascades Mountain Hostel",
+   "kind": "hostel",
+   "by": "own",
+   "miles": null,
+   "winter": true,
+   "cost": null,
+   "costSeason": null,
+   "detail": "Shared bunk rooms in Winthrop. Check in after 4 PM. Carry tire chains for the passes in winter.",
+   "page": null,
+   "source": "https://www.northcascadesmountainhostel.com/policies",
+   "where": "Winter Reservations (Dec to Feb); shared dorms on /faqs"
+  }
+ },
+ {
+  "id": "crotched-mountain/parking/1",
+  "slug": "crotched-mountain",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Park in any available space near the lodge.",
+   "page": null,
+   "source": "https://www.crotchedmtn.com/explore-the-resort/about-the-resort/crotched-basecamp.aspx",
+   "where": "Where can I park? How much does it cost?"
+  }
+ },
+ {
+  "id": "crotched-mountain/uphill/1",
+  "slug": "crotched-mountain",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "5 to 8:45 AM daily, also 6 to 9 PM Sunday and Monday",
+   "detail": "Two set routes only. Head down 15 minutes before the lifts start. No pets, and no active snowmaking trails.",
+   "status": null,
+   "page": null,
+   "source": "https://www.crotchedmtn.com/the-mountain/about-the-mountain/mountain-safety.aspx",
+   "where": "Winter Uphill Policy"
+  }
+ },
+ {
+  "id": "arizona-snowbowl/overnight/1",
+  "slug": "arizona-snowbowl",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "No camping in the lots. Only wilderness hikers and campers may leave a car overnight, below the entry gate.",
+   "page": null,
+   "source": "https://www.snowbowl.ski/the-mountain/parking-information/",
+   "where": "Overnight parking"
+  }
+ },
+ {
+  "id": "arizona-snowbowl/uphill/1",
+  "slug": "arizona-snowbowl",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "Carry an Uphill Access Permit and park in lot 2, below the entry gate. No dogs on ski trails.",
+   "status": "https://www.snowbowl.ski/the-mountain/uphill-access/",
+   "page": "2026-27",
+   "source": "https://www.snowbowl.ski/the-mountain/uphill-access/",
+   "where": "Uphill Access"
+  }
+ },
+ {
+  "id": "bogus-basin/overnight/1",
+  "slug": "bogus-basin",
+  "fact": "overnight",
+  "says": {
+   "lot": "yes",
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "Only Lot 4, Buttercup and Silver Queen. Fit one 10x20 ft space; leave large RVs and trailers home. Plows may make you move.",
+   "page": null,
+   "source": "https://bogusbasin.org/restrictions-policies/",
+   "where": "Winter Camping Policy"
+  }
+ },
+ {
+  "id": "bogus-basin/uphill/1",
+  "slug": "bogus-basin",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "Skin track generally any time; Shafer Butte from 2 AM to 45 minutes before the 8:15 AM start",
+   "detail": "Two set routes. Bring an avalanche beacon, probe and shovel, and check the Trail Report first.",
+   "status": null,
+   "page": "2026-27",
+   "source": "https://bogusbasin.org/restrictions-policies/",
+   "where": "Uphill Travel Policy, effective December 28, 2026"
+  }
+ },
+ {
+  "id": "canaan-valley-resort/camp/1",
+  "slug": "canaan-valley-resort",
+  "fact": "camp",
+  "says": {
+   "name": "Canaan Valley Resort campground",
+   "by": "resort",
+   "miles": 0,
+   "winter": true,
+   "rv": true,
+   "car": null,
+   "tent": null,
+   "booking": true,
+   "cost": null,
+   "costSeason": null,
+   "toilets": null,
+   "showers": true,
+   "hookups": true,
+   "detail": "30/50 amp power at all sites. Water is off October to April. Showers run all year.",
+   "page": null,
+   "source": "https://www.canaanresort.com/stay/camping",
+   "where": "Amenities; open all four seasons is also stated on /guest-resources"
+  }
+ },
+ {
+  "id": "granby-ranch/overnight/1",
+  "slug": "granby-ranch",
+  "fact": "overnight",
+  "says": {
+   "lot": "no",
+   "rv": null,
+   "car": null,
+   "tent": null,
+   "booking": null,
+   "cost": null,
+   "costSeason": null,
+   "nights": null,
+   "toilets": null,
+   "showers": null,
+   "hookups": null,
+   "detail": "The resort prohibits overnight camping. It says RV sites with hookups are nearby.",
+   "page": null,
+   "source": "https://granbyranch.com/safety-policies/",
+   "where": "Overnight Camping"
+  }
+ },
+ {
+  "id": "granby-ranch/parking/1",
+  "slug": "granby-ranch",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "First come, first served in the main and Montana lots.",
+   "page": null,
+   "source": "https://granbyranch.com/know-before-you-go/",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "granby-ranch/uphill/1",
+  "slug": "granby-ranch",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": "$40",
+   "costSeason": "2026-27",
+   "when": "6 AM to 7 PM",
+   "detail": "Sign a waiver, buy the pass at the ticket window and wear the armband. Stay on the marked route; night ski nights differ.",
+   "status": "https://granbyranch.com/uphill/",
+   "page": "2026-27",
+   "source": "https://granbyranch.com/uphill/",
+   "where": "Uphill Skiing, Winter Season 2026-27"
+  }
+ },
+ {
+  "id": "granby-ranch/dogs/1",
+  "slug": "granby-ranch",
+  "fact": "dogs",
+  "says": {
+   "allowed": "limited",
+   "detail": "Leashed on the property. Not in buildings, on lifts, or on snow at the base or trails while the hill is operating.",
+   "page": null,
+   "source": "https://granbyranch.com/safety-policies/",
+   "where": "Dogs (winter)"
+  }
+ },
+ {
+  "id": "jack-frost/parking/1",
+  "slug": "jack-frost",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "First come, first served. Follow the attendants on busy days.",
+   "page": null,
+   "source": "https://www.jfbb.com/explore-the-resort/about-the-resort/getting-here.aspx",
+   "where": "Parking, Jack Frost"
+  }
+ },
+ {
+  "id": "jack-frost/uphill/1",
+  "slug": "jack-frost",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": "7:30 to 8:30 AM",
+   "detail": "Designated trails only. Check the sign in the uphill lot by the bottom ski patrol building.",
+   "status": null,
+   "page": null,
+   "source": "https://www.jfbb.com/the-mountain/about-the-mountain/responsibility-code.aspx",
+   "where": "Uphill travel, Jack Frost"
+  }
+ },
+ {
+  "id": "ober-gatlinburg/parking/1",
+  "slug": "ober-gatlinburg",
+  "fact": "parking",
+  "says": {
+   "cost": "$35 a vehicle on the mountain, $20 downtown",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": "Mountain space is limited at holidays, so call ahead. No buses or oversized vehicles up top on weekends or holidays.",
+   "page": null,
+   "source": "https://www.obergatlinburg.com/getting-here",
+   "where": "Parking rates"
+  }
+ },
+ {
+  "id": "the-highlands/parking/1",
+  "slug": "the-highlands",
+  "fact": "parking",
+  "says": {
+   "cost": "free",
+   "costSeason": "2026-27",
+   "reserve": null,
+   "detail": null,
+   "page": null,
+   "source": "https://www.highlandsharborsprings.com/getting-here",
+   "where": "Parking"
+  }
+ },
+ {
+  "id": "the-highlands/uphill/1",
+  "slug": "the-highlands",
+  "fact": "uphill",
+  "says": {
+   "allowed": "limited",
+   "pass": true,
+   "cost": null,
+   "costSeason": null,
+   "when": "Starting one hour before operating hours",
+   "detail": "Season pass or day ticket needed. Stay on the three approved routes. Cross-country skis aren't allowed.",
+   "status": null,
+   "page": null,
+   "source": "https://www.highlandsharborsprings.com/mountain-safety/winter-safety",
+   "where": "Uphill and skinning policy"
+  }
+ },
+ {
+  "id": "the-highlands/skim/1",
+  "slug": "the-highlands",
+  "fact": "skim",
+  "says": {
+   "name": "Slush Cup",
+   "date": "2027-03-20",
+   "usual": null,
+   "detail": "Afternoon pond crossing on the hill, part of the spring weekend.",
+   "page": "2026-27",
+   "source": "https://www.highlandsharborsprings.com/events/slush-cup",
+   "where": "Event date"
+  }
+ },
+ {
+  "id": "trollhaugen/uphill/1",
+  "slug": "trollhaugen",
+  "fact": "uphill",
+  "says": {
+   "allowed": "no",
+   "pass": null,
+   "cost": null,
+   "costSeason": null,
+   "when": null,
+   "detail": "No uphill traffic for non-employees. Exceptions are made only case by case.",
+   "status": null,
+   "page": null,
+   "source": "https://trollhaugen.com/faqs/",
+   "where": "Uphill traffic question"
+  }
+ },
+ {
+  "id": "wild-mountain/lunch/1",
+  "slug": "wild-mountain",
+  "fact": "lunch",
+  "says": {
+   "allowed": "yes",
+   "detail": "Eat bag lunches in the Bear's Den or Upper Commons, not the Eagle's Nest. No shared food or slow cookers.",
+   "page": null,
+   "source": "https://wildmountain.com/mountain-info/f-a-q-s",
+   "where": "Bag lunch question"
+  }
+ },
+ {
+  "id": "wild-mountain/skim/1",
+  "slug": "wild-mountain",
+  "fact": "skim",
+  "says": {
+   "name": "Midwest Pond Skimming Championship",
+   "date": null,
+   "usual": "spring",
+   "detail": "A spring pond skim, with a party for season pass and X3 card holders.",
+   "page": null,
+   "source": "https://wildmountain.com/season-passes/skisb-season-pass-benefits",
+   "where": "Pass holder benefits"
+  }
+ }
+]

@@ -20,3 +20,13 @@ How the site keeps each resort's lift hours, night skiing and season dates curre
 - **Otherwise, from the planned days here.** A resort that says it isn't open yet and gives no day has `waiting`, the date of that notice: it counts as not open for 10 days; after that its days are rated but marked "check first", and it's left out of the weekend, good-day and area emails and lists of open resorts. Each run looks again at those unchecked longest.
 
 Days outside the season are rated "Closed" in "Should I go?". The pass card, trip planner and Thursday email leave a resort out when it's closed on every day they cover.
+
+## Parking, camping and house rules
+
+`data/ski-culture.json` holds what US and Canadian resorts say about sleeping in the lot, winter camping, parking, uphill skiing, dogs, your own lunch, grills, pond skims and cheap stays. `SkiCulture` puts it into words and lets old prices (12 months) and old facts (18 months) go.
+
+- **The run, by hand only:** `KIND=culture SLUGS=a,b,c DAY=2027-10-01-culture-1 bash ~/albright-outreach/launchers/resort-facts.sh`, about 20 resorts at a time. It follows `RUN-CULTURE.md` in two passes: one proposes (`proposed.json`), a second reads every claim again on its page (`verdicts.json`).
+- **Settling:** where the two disagree, read the page and put the right fields in `settled.json` (`{"slug/overnight/1": {"car": false}}`), or `null` to drop the fact. Anything not confirmed and not settled is left out.
+- **Applying:** `python3 -I docs/resort-facts/apply-culture.py docs/resort-facts/FOLDER --write`, then `php artisan cache:forget resort-facts`, the tests and the preview.
+- **When:** every October for everything, prices first, and a short run in February or March for pond skim dates.
+- **Hostels on the map:** `php artisan ctms:import-hostels`, every October too.

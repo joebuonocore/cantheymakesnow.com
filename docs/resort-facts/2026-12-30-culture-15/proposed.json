@@ -1,0 +1,84 @@
+{
+  "made": "2026-12-30",
+  "resorts": [
+    {
+      "slug": "hockley-valley-resort",
+      "dogs": {"allowed": "limited", "detail": "Dogs stay in limited dog-friendly hotel rooms and set outdoor areas, leashed. Not allowed in the restaurant, patios, pool or spa.", "page": null, "source": "https://hockley.com/dogfriendly/", "where": "Dog Policy and FAQ"}
+    },
+    {
+      "slug": "laurel-mountain",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Lots are just above the lodge inside Laurel Mountain State Park, with a short walk to the lodge or slopes.", "page": null, "source": "https://www.laurelmountainski.com/explore-the-resort/about-the-resort/getting-here.aspx", "where": "Parking"}
+    },
+    {
+      "slug": "howelsen-hill",
+      "overnight": {"lot": "no", "rv": null, "car": null, "tent": null, "booking": null, "cost": null, "costSeason": null, "nights": null, "toilets": null, "showers": null, "hookups": null, "detail": "City of Steamboat Springs rule: no camping in any city park or parking lot.", "page": null, "source": "https://steamboatsprings.net/128/About-Parks-Recreation", "where": "Camping"},
+      "uphill": {"allowed": "limited", "pass": false, "cost": null, "costSeason": null, "when": "One set route while the ski area operates; anywhere in the ski area outside those hours", "detail": "In ski hours use the Lower Hobo Park trail or start at the Blackmer trailhead. Stay off closed terrain and runs being groomed.", "status": null, "page": null, "source": "https://steamboatsprings.net/1179/Uphill-Access-Policy", "where": "Uphill Access Policy"},
+      "skim": {"name": "Winter Carnival", "date": "2027-02-06", "usual": null,"detail": "A yearly Steamboat tradition. The 2027 night show at Howelsen Hill is Saturday at 7 PM.", "page": "2026-27", "source": "https://www.steamboatsprings.net/893/Fireworks", "where": "Winter Carnival"}
+    },
+    {
+      "slug": "ski-santa-fe",
+      "parking": {"cost": "free", "costSeason": "2026-27", "reserve": null, "detail": "Base lot with overflow on busy days. It can fill quickly, so arrive before 9 AM on weekends, holidays and powder days.", "page": null, "source": "https://www.skisantafe.com/getting-here/parking", "where": "Parking"},
+      "uphill": {"allowed": "yes", "pass": null, "cost": null, "costSeason": null, "when": null, "detail": "Lot gates are unlocked only in operating hours, and patrol does not cover other times. The resort can stop uphill travel at any time.", "status": null, "page": null, "source": "https://www.skisantafe.com/safety/uphill-policy", "where": "Uphill Policy"}
+    },
+    {
+      "slug": "pass-powderkeg",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "C$27 a season", "costSeason": "2026-27", "when": "5 AM to 8 PM, as conditions permit", "detail": "Set routes in ski hours: east edge of Spina up top, marked Luge Track below. Closed when machines work. Downhill season passes include it.", "status": "https://www.passpowderkeg.com/uphill/", "page": null, "source": "https://www.passpowderkeg.com/uphill/", "where": "Uphill Access"},
+      "skim": {"name": "Slush Cup", "date": null, "usual": "closing day", "detail": "Held with the Ski Society's closing day barbecue. Sign up ahead, wear a helmet, sign a waiver and bring your own gear, not rentals.", "page": "2025-26", "source": "https://www.passpowderkeg.com/event/slush-cup-and-bbq/", "where": "Slush Cup and BBQ event"}
+    },
+    {
+      "slug": "centre-vorlage",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "From C$80 a season", "costSeason": "2026-27", "when": "During operating hours", "detail": "Two marked climbing routes, Fox Run and La Grande Boucle. You need a valid pass to go up.", "status": "https://conditions.centrevorlage.ca/", "page": "2026-27", "source": "https://centrevorlage.ca/winter/alpine-touring/", "where": "Randonnée alpine; the season price is on /winter/tickets/"}
+    },
+    {
+      "slug": "king-pine",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$79 a season", "costSeason": "2025-26", "when": "Designated hours, listed daily on the snow report", "detail": "Set routes on the front and back sides. A season pass, lift ticket, Nordic ticket or uphill pass is needed. Use a headlamp in low light.", "status": null, "page": "2025-26", "source": "https://www.kingpine.com/the-mountain/uphill-policy/", "where": "Uphill Travel Policy"},
+      "stays": [
+        {"name": "CoHo: Conway Hostel", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Shared bunk rooms in Conway. Call directly to book a campsite there in winter.", "page": null, "source": "https://www.cohohostel.com/", "where": "Home page"}
+      ]
+    },
+    {
+      "slug": "loch-lomond",
+      "stays": [
+        {"name": "The Haven Hostel", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": "C$900 a month for a private dorm", "costSeason": null, "detail": "In downtown Thunder Bay. The December to March long-stay rates are booked directly with the hostel.", "page": null, "source": "https://thehavenhostel.ca/discounts/", "where": "Winter Rates (December to March)"}
+      ]
+    },
+    {
+      "slug": "mad-river-glen",
+      "uphill": {"allowed": "limited", "pass": null, "cost": null, "costSeason": null, "when": "Marked route in lift hours; before and after, unless the Snow Report says otherwise", "detail": "While lifts run, only passholders and shareholders may go up. Park in the marked area; no uphill parking on the ski area side of Route 17.", "status": "https://www.madriverglen.com/conditions/", "page": null, "source": "https://www.madriverglen.com/uphill-policy/", "where": "Uphill Policy"},
+      "dogs": {"allowed": "limited", "detail": "Leashed dogs may be in the base area, but not inside the Basebox or on the pub deck. Uphill rules also bar dogs from the mountain in ski season.", "page": null, "source": "https://www.madriverglen.com/starks-pub/", "where": "Note about dogs"},
+      "stays": [
+        {"name": "Hostel Tevere", "kind": "hostel", "by": "own", "miles": null, "winter": true, "cost": null, "costSeason": null, "detail": "Mixed dorm rooms on Powderhound Road in Warren.", "page": null, "source": "https://www.hosteltevere.com/", "where": "Rooms and Ski & Ride"}
+      ]
+    },
+    {
+      "slug": "mt-la-crosse",
+      "dogs": {"allowed": "no", "detail": "Not allowed on the hill or in and around the chalet and patio.", "page": null, "source": "https://mtlacrosse.com/policies-and-procedures/", "where": "Policies & Procedures"}
+    },
+    {
+      "slug": "saskadena-six",
+      "uphill": {"allowed": "limited", "pass": true, "cost": "$69 a season", "costSeason": "2026-27", "when": "Day or night, on designated routes, as conditions permit", "detail": "Wear an Uphill New England armband and ski or ride down. Route status is posted by the ticket window. Season passholders register free.", "status": null, "page": null, "source": "https://www.saskadenasix.com/UPHILL", "where": "Uphill guide; the price is on /winter/uphill-travel"}
+    }
+  ],
+  "unknown": [
+    {"slug": "hockley-valley-resort", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on the pages read; the only walking rule does not mention skinning"},
+    {"slug": "laurel-mountain", "facts": ["overnight", "camp", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on parking, safety or policy pages; the pet rule covers only slopes and chairlifts"},
+    {"slug": "bottineau-winter-park", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on home or events pages"},
+    {"slug": "howelsen-hill", "facts": ["camp", "parking", "dogs", "lunch", "grills", "stays"], "reason": "no winter parking price; the only dog rule found is in the uphill policy"},
+    {"slug": "ski-santa-fe", "facts": ["overnight", "camp", "dogs", "lunch", "grills", "skim", "stays"], "reason": "FAQ answers did not load; dog rules are only in the uphill policy; hostel has no own site found"},
+    {"slug": "pass-powderkeg", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "stays"], "reason": "not on getting here, uphill or municipal pages"},
+    {"slug": "andes-tower-hills", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "RV park page does not clearly say it takes campers in winter; the rest not found"},
+    {"slug": "centre-vorlage", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "FAQ says van overnights are only planned; dog rule found is on a summer page"},
+    {"slug": "elm-creek-park-reserve", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "barred site, not read"},
+    {"slug": "huff-hills-ski-area", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not found on its site"},
+    {"slug": "king-pine", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim"], "reason": "parking rules in the FAQ were last updated January 2025, before this season rule allows; dog rule is in the uphill policy"},
+    {"slug": "loch-lomond", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim"], "reason": "not on home, terms, dining or lodging pages"},
+    {"slug": "mad-river-glen", "facts": ["overnight", "camp", "parking", "lunch", "grills", "skim"], "reason": "not on its FAQ or policy pages"},
+    {"slug": "magic-mountain-idaho", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on home, safety or contact pages"},
+    {"slug": "mt-la-crosse", "facts": ["overnight", "camp", "parking", "uphill", "lunch", "grills", "skim", "stays"], "reason": "not on its policies or events pages; the grill rule covers only the patio and chalet"},
+    {"slug": "norway-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not found on norwaymt.com"},
+    {"slug": "paul-bunyan-ski-hill", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on home or events pages"},
+    {"slug": "phoenix-mountain", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not on home, about or day pass pages"},
+    {"slug": "saskadena-six", "facts": ["overnight", "camp", "parking", "dogs", "lunch", "grills", "skim", "stays"], "reason": "not found; dog rule is only in the uphill guide"},
+    {"slug": "tyrol-basin", "facts": ["overnight", "camp", "parking", "uphill", "dogs", "lunch", "grills", "skim", "stays"], "reason": "barred site, not read"}
+  ]
+}
