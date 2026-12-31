@@ -99,6 +99,7 @@ class SkiCultureTest extends TestCase
         $said = fn (string $detail) => SkiCulture::quick('uphill', ['allowed' => 'no', 'detail' => $detail] + self::UP, 'Test Hill');
         $this->assertSame("No, Test Hill doesn't allow uphill skiing.", $said('Uphill skiing is not allowed on the mountain.'));
         $this->assertSame("No, Test Hill doesn't allow uphill skiing. Uphill travel is banned, except on the Nordic trails.", $said('Uphill travel is banned, except on the Nordic trails.'));
+        $this->assertSame("No, Test Hill doesn't allow uphill skiing. Only the Summer Road, to reach terrain outside it.", $said('No uphill travel inside the ski area. Only the Summer Road, to reach terrain outside it.'));
         // Feet get metres, and times one form.
         $this->assertSame('Vehicles up to 27 ft (8 m) are towed after 11 PM.', $no('Vehicles up to 27 ft are towed after 11 pm.')['text']);
         $this->assertSame('Towed from 2 AM to 7 AM for grooming, 150 m (490 ft) uphill.', $no('Towed from 2 a.m. to 7 a.m. for grooming, 150 m (490 ft) uphill.')['text']);

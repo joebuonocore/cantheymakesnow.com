@@ -337,8 +337,12 @@ class SkiCulture
     public static function quick(string $key, array $f, string $name): string
     {
         $first = !empty($f['detail']) ? self::firstSentence($f['detail'])[0] : null;
-        // (Not a second plain "no"; one that says where, or by whose rule, adds something.)
-        $why = $first && (!preg_match(self::SAYS_NO, $first) || preg_match('/\b(except|only|canyon|rule|unless|apart from|guests|but)\b/i', $first)) && !preg_match('/^No(ne|t|)\b/', $first) ? $first : null;
+        // Not a second plain "no", but always the exception, wherever the text gives it; else by whose rule.
+        $why = $first && !preg_match(self::SAYS_NO, $first) ? $first : null;
+        for ($rest = $f['detail'] ?? null; !$why && $rest;) {
+            [$one, $rest] = self::firstSentence($rest);
+            $why = preg_match('/\b(except|only|unless|apart from|limited to|case by case|guests|canyon|rule)\b/i', $one) ? $one : null;
+        }
         if ($key === 'overnight') {
             return self::join(match ($f['lot']) {
                 'yes' => ["Yes. {$name} lets you stay overnight in " . self::who($f) . (($f['booking'] ?? null) === true ? ', with a booking' : '') . (!empty($f['nights']) ? ', for up to ' . self::nights($f['nights']) : ''),

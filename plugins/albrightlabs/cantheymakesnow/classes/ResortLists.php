@@ -384,7 +384,7 @@ class ResortLists
             'heading' => 'Which ski resorts let you sleep in the parking lot?',
             'summary' => 'As of ' . $now->format('M j, Y') . ', ' . count($yes) . (count($yes) === 1 ? " ski resort we track in {$place['where']} says you can stay overnight in its parking lots. " : " ski resorts we track in {$place['where']} say you can stay overnight in their parking lots. ")
                 . ($car ? ucfirst(self::number($car)) . ' of them ' . ($car === 1 ? 'says' : 'say') . ' that includes sleeping in an ordinary car; the rest name only RVs or camper vans. ' : 'They name RVs or camper vans, not ordinary cars. ')
-                . ucfirst(self::number(count($no))) . ' ' . (count($no) === 1 ? 'says' : 'say') . ' no.' . ($silent ? " We don't have a rule we're sure of for {$silent} more, so ask them first." : ''),
+                . ($ask ? ucfirst(self::number(count($ask))) . ' more ' . (count($ask) === 1 ? 'wants' : 'want') . " you to ask first, or don't say you may sleep there. " : '') . ucfirst(self::number(count($no))) . ' ' . (count($no) === 1 ? 'says' : 'say') . ' no.' . ($silent ? " We don't have a rule we're sure of for {$silent} more, so ask them first." : ''),
             'groups' => array_values(array_filter([
                 ['id' => 'in-a-car', 'name' => 'You can sleep in an ordinary car', 'url' => null, 'rows' => $inCar, 'show' => 'lot'],
                 ['id' => 'in-an-rv', 'name' => 'You can sleep in an RV or camper van', 'url' => null, 'rows' => $inRv, 'show' => 'lot'],
