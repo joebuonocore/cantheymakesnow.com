@@ -67,11 +67,9 @@
     "checked": "2026-12-30"
    },
    "uphill": {
-    "allowed": "limited",
-    "when": "In ski season only on the Summer Road, on days the resort allows it",
-    "detail": "No uphill travel inside the ski area. Check the notice before you go.",
-    "status": "https://www.alta.com/uphill-travel",
-    "source": "https://www.alta.com/mountain-policy",
+    "allowed": "no",
+    "detail": "No uphill travel inside the ski area. Only the Summer Road, to reach terrain outside it, on days it's allowed.",
+    "source": "https://www.alta.com/uphill-travel",
     "checked": "2026-12-30"
    },
    "dogs": {
@@ -982,8 +980,7 @@
     "checked": "2026-12-30"
    },
    "parking": {
-    "reserve": "some",
-    "detail": "Some base lots can be reserved for a fee. The Ice Rink lot is free and has a bus to the gondola.",
+    "detail": "The gondola, Stables and Beaver Run lots charge by the day and can be reserved. The Ice Rink and McCain lots are free, with a bus.",
     "source": "https://www.breckenridge.com/explore-the-resort/about-the-resort/getting-here.aspx",
     "checked": "2026-12-30"
    },
@@ -1184,13 +1181,6 @@
    }
   },
   "buck-hill": {
-   "overnight": {
-    "lot": "no",
-    "rv": false,
-    "detail": "Campers and trailers are not allowed in the parking lots at any time.",
-    "source": "https://buckhill.com/terms-and-conditions/",
-    "checked": "2026-12-30"
-   },
    "uphill": {
     "allowed": "limited",
     "cost": "$10 for the guided tour",
@@ -2152,8 +2142,8 @@
     "checked": "2026-12-30"
    },
    "overnight": {
-    "lot": "ask",
-    "detail": "Call ahead (406-449-3746) for management's approval to park overnight. The page doesn't mention sleeping in a vehicle.",
+    "lot": "park",
+    "detail": "Call ahead (406-449-3746) for management's approval.",
     "source": "https://www.skigd.com/directions-parking",
     "checked": "2026-12-30"
    }
@@ -4118,7 +4108,6 @@
    },
    "uphill": {
     "allowed": "no",
-    "detail": "Mountain High does not allow uphill travel.",
     "source": "https://www.mthigh.com/site/trails-and-conditions/other/uphill_guidelines",
     "checked": "2026-12-30"
    }
@@ -4521,7 +4510,8 @@
   "nordic-valley": {
    "uphill": {
     "allowed": "limited",
-    "detail": "The policy page says uphill access is closed until further notice.",
+    "when": "Not during operating hours, 10 AM to 4:30 PM",
+    "detail": "Closed until further notice as of December 30, 2026. Normally four set routes, on skis or splitboards only, with a waiver and a daily check-in.",
     "status": "https://www.nordicvalley.ski/nordic-valley-uphill-access-policy/",
     "source": "https://www.nordicvalley.ski/nordic-valley-uphill-access-policy/",
     "paused": true,
@@ -4684,7 +4674,6 @@
    },
    "uphill": {
     "allowed": "no",
-    "detail": "The resort's safety policy is headed No Uphill Traffic Allowed.",
     "source": "https://www.palisadestahoe.com/footer/safety/year-round-policies",
     "checked": "2026-12-30"
    },
@@ -5496,7 +5485,7 @@
     "rv": true,
     "car": true,
     "booking": true,
-    "cost": "$15 camping fee plus a checkout fee",
+    "cost": "$15 plus a small checkout fee",
     "costSeason": "2026-27",
     "nights": 4,
     "toilets": false,
@@ -6305,7 +6294,6 @@
    "parking": {
     "cost": "$5 to $55 in Lot A; Lots C to E free Mon to Thu, $10 Fri to Sun and holidays",
     "costSeason": "2026-27",
-    "reserve": "some",
     "detail": "Lot A can be reserved by the night before, or paid same day if there is room. Four or more in a car park free in Lots C to E.",
     "page": "2026-27",
     "source": "https://www.sundanceresort.com/getting-here/parking/",

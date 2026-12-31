@@ -48,6 +48,7 @@ class SkiCultureTest extends TestCase
         $listed = SkiCulture::listed(['lot' => self::RV]);
         $this->assertSame('An RV or camper van', $listed['who']);
         $this->assertSame('ask about cars', $listed['cars']);
+        $this->assertSame('ask about RVs', SkiCulture::listed(['lot' => ['rv' => null, 'car' => true] + self::RV])['cars']);
         $this->assertSame('ask about RVs and cars', SkiCulture::listed(['lot' => ['vanOnly' => true] + self::RV])['cars']);
         $this->assertStringEndsWith('From its 2025–26 page.', SkiCulture::listed(['lot' => ['page' => '2025-26'] + self::RV])['text']);
         $this->assertArrayNotHasKey('who', SkiCulture::listed(['lot' => ['lot' => 'park'] + self::RV]));
@@ -95,6 +96,9 @@ class SkiCultureTest extends TestCase
         $this->assertSame('Free', $parking('Free shuttles run between the lots.'));
         $this->assertSame('Free', $parking('Shuttles between the areas are free too.'));
         $this->assertSame('The main lot is free', $parking('The main lot is free. Lot B is paid.'));
+        $said = fn (string $detail) => SkiCulture::quick('uphill', ['allowed' => 'no', 'detail' => $detail] + self::UP, 'Test Hill');
+        $this->assertSame("No, Test Hill doesn't allow uphill skiing.", $said('Uphill skiing is not allowed on the mountain.'));
+        $this->assertSame("No, Test Hill doesn't allow uphill skiing. Uphill travel is banned, except on the Nordic trails.", $said('Uphill travel is banned, except on the Nordic trails.'));
         // Feet get metres, and times one form.
         $this->assertSame('Vehicles up to 27 ft (8 m) are towed after 11 PM.', $no('Vehicles up to 27 ft are towed after 11 pm.')['text']);
         $this->assertSame('Towed from 2 AM to 7 AM for grooming, 150 m (490 ft) uphill.', $no('Towed from 2 a.m. to 7 a.m. for grooming, 150 m (490 ft) uphill.')['text']);
@@ -121,6 +125,8 @@ class SkiCultureTest extends TestCase
         // For three weeks: then the policy leads again.
         $this->assertStringStartsWith('Suspended', $this->row(['uphill' => ['paused' => true] + self::UP], 'uphill', '2027-01-20')['answer']);
         $this->assertStringStartsWith('Allowed', $this->row(['uphill' => ['paused' => true] + self::UP], 'uphill', '2027-01-21')['answer']);
+        SkiCulture::use(['resorts' => ['hill' => ['uphill' => ['paused' => true] + self::UP]]]);
+        $this->assertStringContainsString('It was suspended when we checked, on Dec 30, 2026.', SkiCulture::quick('uphill', SkiCulture::facts('hill', Carbon::parse('2027-02-15'))['uphill'], 'Test Hill'));
         // Suspended, it gives no hours or price; and every quick answer ends with the check to make.
         $this->assertStringNotContainsString('8:30', $this->row(['uphill' => ['paused' => true] + self::UP], 'uphill')['text']);
         $this->assertStringEndsWith('so check before every trip.', SkiCulture::quick('uphill', self::UP, 'Test Hill'));
