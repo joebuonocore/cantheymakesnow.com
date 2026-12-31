@@ -225,12 +225,12 @@ class LostSkiAreas
         ];
     }
 
-    /** For an old slug (made from the whole name, before slugs used the first name): the area's current URL, or null. */
+    /** For an old slug (made from the whole name, before slugs used the first name): the area's current URL, or its state's list when it has no page of its own (one redirect, not two); or null. */
     public static function movedTo(string $code, string $slug): ?string
     {
-        foreach (DB::table(self::TABLE)->where('state', $code)->get(['slug', 'name', 'state']) as $row) {
+        foreach (DB::table(self::TABLE)->where('state', $code)->get() as $row) {
             if (Str::slug($row->name) === $slug && $row->slug !== $slug) {
-                return self::url($row->state, $row->slug);
+                return self::hasPage($row) ? self::url($row->state, $row->slug) : self::stateListUrl($row->state);
             }
         }
         return null;

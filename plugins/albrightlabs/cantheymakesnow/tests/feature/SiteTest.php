@@ -937,8 +937,8 @@ class SiteTest extends PluginTestCase
         }
     }
 
-    /** Addresses Google found that aren't pages: a region's code goes to the region, a closed ski area with no page of its own to its state's list. */
-    public function testRegionCodesAndListedAreasRedirect()
+    /** Addresses Google found that aren't pages: a region's code goes to the region. (Closed ski areas: testLostSkiAreaPages.) */
+    public function testRegionCodesRedirect()
     {
         $this->get('/resorts/ch-vs')->assertStatus(301)->assertRedirect('/resorts/valais');
         $this->get('/resorts/it-42')->assertStatus(301)->assertRedirect('/resorts/liguria');
@@ -946,13 +946,6 @@ class SiteTest extends PluginTestCase
         // Not a code, or a region with no resorts: still not found. The region's own page stays put.
         $this->get('/resorts/zz-99')->assertStatus(404);
         $this->get('/resorts/valais')->assertStatus(200);
-
-        $lost = \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::class;
-        $row = \DB::table($lost::TABLE)->get()->first(fn ($r) => !$lost::hasPage($r) && \DB::table($lost::TABLE)->where('state', $r->state)->count() >= $lost::MIN_STATE);
-        if ($row) {
-            $this->get(parse_url($lost::url($row->state, $row->slug), PHP_URL_PATH))->assertStatus(301)->assertRedirect($lost::stateListUrl($row->state));
-        }
-        $this->get('/lost-ski-areas/vermont/no-such-hill')->assertStatus(404);
     }
 
     public function testCopiesOfPagesCarryTheSiteThroughARush()
@@ -1438,7 +1431,7 @@ class SiteTest extends PluginTestCase
         ];
         \Illuminate\Support\Facades\DB::table($table)->insert([
             $row('a1', 'old-hill', 'Old Hill', ['history' => json_encode(['text' => 'Old Hill opened in 1938 with a rope tow and closed in 1971.', 'source' => 'https://en.wikipedia.org/wiki/Old_Hill'])]),
-            $row('a2', 'tiny-tow', 'Tiny Tow'),
+            $row('a2', 'tiny-tow', 'Tiny Tow (Rope Tow)'),
             $row('a3', 'big-hill', 'Big Hill (Upper Slopes)', ['lift_count' => 2, 'run_count' => 3, 'terrain' => json_encode(['runs' => [['n' => 'Run A', 'd' => 'easy', 'l' => [[[-72.7, 44.5, 400], [-72.71, 44.51, 300]]]]], 'lifts' => [['n' => 'Chair 1', 't' => 'chair_lift', 'l' => [[-72.7, 44.5, 300], [-72.71, 44.51, 450]]]]])]),
             $row('a4', 'rocky-bowl', 'Rocky Bowl', ['state' => 'RI', 'locality' => null]),
             $row('j1', 'gorin-kogen', 'Gorin Kogen (ごりん高原スキー場)', ['state' => 'NA', 'locality' => null, 'websites' => null]),
@@ -1488,6 +1481,9 @@ class SiteTest extends PluginTestCase
         // One we only list, with nothing for a page of its own, goes to the list; one we don't know isn't found.
         $this->get('/lost-ski-areas/vermont/tiny-tow')->assertStatus(301)->assertRedirect('/lost-ski-areas/vermont');
         $this->get('/lost-ski-areas/vermont/tiny-toe')->assertStatus(404);
+        // In one step from its old address too, and to its place on the index where a state has only a few.
+        $this->get('/lost-ski-areas/vermont/tiny-tow-rope-tow')->assertStatus(301)->assertRedirect('/lost-ski-areas/vermont');
+        $this->get('/lost-ski-areas/rhode-island/rocky-bowl')->assertStatus(301)->assertRedirect('/lost-ski-areas#rhode-island');
         $this->get('/lost-ski-areas/narnia')->assertStatus(404);
         // The state's resort page links its list and names its area pages.
         // A state with no resorts is linked from its region page.
