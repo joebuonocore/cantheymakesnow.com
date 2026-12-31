@@ -1,4 +1,4 @@
-description = "Good-day alerts in a form: a tick box and the days of the week to watch (Sat and Sun by default). Pass prefix (field names inside it, e.g. 'subs[12]', or nothing for the sign-up forms), checked and days (a list such as ['sat', 'sun'])."
+description = "Good-day alerts in a form: a tick box and the days of the week to watch (Sat and Sun by default). Pass prefix (field names inside it, e.g. 'subs[12]', or nothing for the sign-up forms), checked, days (a list such as ['sat', 'sun']) and lead (its first words in bold, for the area form)."
 ==
 {% set p = prefix ? prefix ~ '[' : '' %}
 {% set e = prefix ? ']' : '' %}
@@ -6,7 +6,7 @@ description = "Good-day alerts in a form: a tick box and the days of the week to
 <div class="alerts-option alerts-good">
     <label class="alerts-good__toggle">
         <input type="checkbox" name="{{ p }}good{{ e }}" value="1" class="form-check-input" {{ checked ? 'checked' }}>
-        Good ski days: the evening before a Good or Powder day, on
+        {% if lead %}<span><strong>Good ski days</strong> the evening before, for</span>{% else %}Good ski days: the evening before a Good or Powder day, on{% endif %}
     </label>
     <span class="alerts-good__days" role="group" aria-label="Which days">
         {% for code, name in { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' } %}

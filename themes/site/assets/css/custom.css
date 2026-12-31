@@ -1665,7 +1665,9 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     .btn.alerts-manage__remove, .btn.my-card__remove { padding-block: 0.45rem; }
     :is(.alerts-manage__remove, .my-card__remove).btn { margin-block: 0.1rem 0; }
     .state-table :is(th, td) { padding-block: 0.6rem; }
-    .alerts-option input:is([type="checkbox"], [type="radio"]) { width: 1.5rem; height: 1.5rem; flex: none; }
+    .alerts-option input:is([type="checkbox"], [type="radio"]), .alerts-pick input[type="checkbox"] { width: 1.5rem; height: 1.5rem; flex: none; }
+    .alerts-area-form { --tick: 1.5rem; }
+    .alerts-area-form :is(.alerts-area-form__what, .alerts-area-form__passes) .form-check-input { margin-top: 0; }
     .info-tip summary::after { content: ""; position: absolute; inset: -0.75rem; }
     .saved__chip, .directory__states a { padding-block: 0.4rem; }
     :is(.units-toggle, .seg-toggle) button, .board-switch a { min-height: 2.25rem; }
@@ -1700,11 +1702,6 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     .watch-table thead th { white-space: normal; vertical-align: bottom; }
     .watch-table__rank { width: 1.6rem; }
     .watch-table :is(th, td) { padding-right: 0.35rem; }
-}
-/* Powder alert: "6″+ within 200 miles of" stays on one line (the smallest phones still wrap it). */
-@media (min-width: 370px) and (max-width: 575.98px) {
-    .alerts-area-form .alerts-option { flex-wrap: nowrap; gap: 0.25rem; }
-    .alerts-area-form .alerts-option .form-select { flex: 0 1 auto; min-width: 0; padding-left: 0.4rem; padding-right: 1.4rem; background-position: right 0.35rem center; }
 }
 @media (max-width: 379.98px) {
     .map-hint { display: none; } /* no room beside the Key button */
@@ -2847,9 +2844,39 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .alerts-good__day span { display: inline-block; padding: 0.05rem 0.45rem; border: 1px solid var(--chart-grid); border-radius: 999px; font-size: 0.78rem; line-height: 1.5; cursor: pointer; }
 .alerts-good__day input:checked + span { border-color: var(--brand); background: var(--brand); color: #fff; }
 .alerts-good__day input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
-/* Area sign-up: what to send, one tick box a line (these lines wrap on phones). */
-.alerts-area-form__what { display: grid; gap: 0.15rem; margin: 0.6rem 0 0.2rem; }
-.alerts-area-form .alerts-option--check { flex-wrap: wrap; }
+/* Area sign-up: where (two labelled fields) and the email with its button share two columns, so their edges line up; between
+   them what to send, one even row each: a tick, bold first words, then its own choice, under the words where it doesn't fit. */
+.alerts-area-form:not(.weekend-signup__form) { container-type: inline-size; padding: 1.25rem; }
+.alerts-area-form .alerts-form__title { margin-bottom: 0.8rem; font-size: 1.05rem; }
+.alerts-columns { display: grid; gap: 0.75rem; }
+.alerts-area-form .alerts-form__row { margin-top: 1rem; }
+.alerts-field { min-width: 0; }
+.alerts-field > label { display: block; margin-bottom: 0.25rem; font-size: 0.85rem; color: var(--text-muted); }
+.alerts-field .input-group { flex-wrap: nowrap; margin: 0; }
+.alerts-field .input-group > .btn { padding-inline: 0.75rem 0.4rem; }
+.alerts-field .input-group > .form-control { padding-left: 0.4rem; }
+.alerts-area-form__what { display: grid; gap: 0.35rem; margin: 1rem 0 0; }
+.alerts-area-form .alerts-area-form__passes { gap: 0.6rem; margin: 0.75rem 0 0; }
+.alerts-area-form__what > :is(.alerts-pick, .alerts-good) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; min-height: 2.1rem; margin: 0; }
+.alerts-area-form__what :is(.alerts-pick > label, .alerts-good__toggle) { display: flex; align-items: flex-start; gap: 0.6rem; min-width: 0; margin: 0; }
+:is(.alerts-area-form__what, .alerts-area-form__passes) .form-check-input { flex: none; margin-top: 0.2em; }
+.alerts-area-form .alerts-area-form__passes > span { padding-top: 0; }
+.alerts-pick .form-select { width: auto; }
+.alerts-area-form__what strong { font-weight: 600; }
+.alerts-area-form__what .alerts-good__day span { padding: 0.15rem 0.6rem; }
+@container (max-width: 33.99rem) {
+    .alerts-area-form__what .alerts-good__days { flex-basis: 100%; margin-left: calc(var(--tick, 1em) + 0.6rem); }
+}
+@container (max-width: 26.99rem) {
+    .alerts-pick:has(.form-select) > label { flex-basis: 100%; }
+    .alerts-pick > .form-select { margin-left: calc(var(--tick, 1em) + 0.6rem); }
+    /* The whole week in one row, each day as wide as the next. */
+    .alerts-area-form__what .alerts-good__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-left: 0; }
+    .alerts-area-form__what .alerts-good__day span { display: block; padding: 0.3rem 0; text-align: center; }
+}
+@container (min-width: 27rem) {
+    .alerts-columns { grid-template-columns: minmax(0, 2fr) minmax(8.5rem, 1fr); }
+}
 /* State of the season, week by week (/season/week/{date}, and the list on /season). */
 .season-week__dates { display: block; font-size: 0.55em; font-weight: 500; color: var(--text-muted); margin-top: 0.3rem; }
 .season-week__summary { margin: 0 0 1.25rem; }
