@@ -1485,7 +1485,9 @@ class SiteTest extends PluginTestCase
             ->assertSee('1 beginner');
         // Old slugs (from the whole name) move to the new ones.
         $this->get('/lost-ski-areas/vermont/big-hill-upper-slopes')->assertRedirect('/lost-ski-areas/vermont/big-hill');
-        $this->get('/lost-ski-areas/vermont/tiny-tow')->assertStatus(404);
+        // One we only list, with nothing for a page of its own, goes to the list; one we don't know isn't found.
+        $this->get('/lost-ski-areas/vermont/tiny-tow')->assertStatus(301)->assertRedirect('/lost-ski-areas/vermont');
+        $this->get('/lost-ski-areas/vermont/tiny-toe')->assertStatus(404);
         $this->get('/lost-ski-areas/narnia')->assertStatus(404);
         // The state's resort page links its list and names its area pages.
         // A state with no resorts is linked from its region page.
