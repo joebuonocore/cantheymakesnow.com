@@ -937,6 +937,24 @@ class SiteTest extends PluginTestCase
         }
     }
 
+    /** Addresses Google found that aren't pages: a region's code goes to the region, a closed ski area with no page of its own to its state's list. */
+    public function testRegionCodesAndListedAreasRedirect()
+    {
+        $this->get('/resorts/ch-vs')->assertStatus(301)->assertRedirect('/resorts/valais');
+        $this->get('/resorts/it-42')->assertStatus(301)->assertRedirect('/resorts/liguria');
+        $this->get('/resorts/vt')->assertStatus(301)->assertRedirect('/resorts/vermont');
+        // Not a code, or a region with no resorts: still not found. The region's own page stays put.
+        $this->get('/resorts/zz-99')->assertStatus(404);
+        $this->get('/resorts/valais')->assertStatus(200);
+
+        $lost = \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::class;
+        $row = \DB::table($lost::TABLE)->get()->first(fn ($r) => !$lost::hasPage($r) && \DB::table($lost::TABLE)->where('state', $r->state)->count() >= $lost::MIN_STATE);
+        if ($row) {
+            $this->get(parse_url($lost::url($row->state, $row->slug), PHP_URL_PATH))->assertStatus(301)->assertRedirect($lost::stateListUrl($row->state));
+        }
+        $this->get('/lost-ski-areas/vermont/no-such-hill')->assertStatus(404);
+    }
+
     public function testCopiesOfPagesCarryTheSiteThroughARush()
     {
         $copies = \AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class;

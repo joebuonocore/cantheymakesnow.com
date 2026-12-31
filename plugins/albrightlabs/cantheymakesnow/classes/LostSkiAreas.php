@@ -236,6 +236,12 @@ class LostSkiAreas
         return null;
     }
 
+    /** Where an area without a page of its own is listed, or null for one we don't know. */
+    public static function listedAt(string $code, string $slug): ?string
+    {
+        return DB::table(self::TABLE)->where('state', $code)->where('slug', $slug)->exists() ? self::stateListUrl($code) : null;
+    }
+
     /**
      * What's still mapped, as facts in the page itself: the lifts by name and type, runs by
      * difficulty, and the top and bottom of the mapped lifts and runs (feet).

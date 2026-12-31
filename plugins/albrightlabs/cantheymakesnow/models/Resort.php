@@ -168,6 +168,13 @@ class Resort extends Model
         return null;
     }
 
+    /** "ch-vs" or "vt" in an address: the code of a state or region that has resorts, or null (a resort's own slug wins). */
+    public static function stateCodeForCode(string $slug): ?string
+    {
+        $code = strtoupper($slug);
+        return isset(self::SUBDIVISION_NAMES[$code]) && !self::where('slug', $slug)->exists() && self::isEnabled()->where('state', $code)->exists() ? $code : null;
+    }
+
     public static function stateUrl(string $code): string
     {
         return self::urlFor(self::stateSlug($code));

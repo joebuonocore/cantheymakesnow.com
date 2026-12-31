@@ -84,6 +84,10 @@ class WeatherData extends ComponentBase
         if ($slug && ($moved = Resort::RETIRED[$slug] ?? Resort::MOVED[mb_strtolower($slug)] ?? null)) {
             return Redirect::to(Resort::stateUrl($moved), 301);
         }
+        // A region's code: /resorts/ch-vs is Valais. (Google found some while the Alps were being released.)
+        if ($slug && ($code = Resort::stateCodeForCode($slug))) {
+            return Redirect::to(Resort::stateUrl($code), 301);
+        }
 
         // /resorts/northeast is a region: its states together, as one page.
         if ($slug && ($region = Resort::regionForSlug($slug))) {

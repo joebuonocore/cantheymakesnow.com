@@ -25,6 +25,10 @@ function onStart()
             if ($moved = LostSkiAreas::movedTo($code, $slug)) {
                 return \Redirect::to($moved, 301);
             }
+            // Still a closed ski area we list, with nothing left on the map or in writing for a page of its own: its state's list.
+            if ($listed = LostSkiAreas::listedAt($code, $slug)) {
+                return \Redirect::to($listed, 301);
+            }
             return $this->notFound();
         }
         $this['area'] = $area;
