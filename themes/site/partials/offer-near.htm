@@ -1,2 +1,24 @@
-description = "\"Use Philadelphia as your starting point everywhere?\", under a tool's results (setup.js shows it when it helps). Expects label, lat, lon."
+description = "\"Use Philadelphia as your starting point everywhere?\", under a tool's results. Shows only when scripts run and no starting point is saved, or the saved one is over 15 miles away, and they haven't said no to this place (setup.js). Expects label, lat, lon."
 ==
+{# ("your area" is what a point without a town is called: nothing to ask about.) #}
+{% if label and label != 'your area' %}
+<div class="offer-near" data-offer-near data-label="{{ label }}" data-lat="{{ lat }}" data-lon="{{ lon }}" hidden>
+    <p>Use <strong>{{ label }}</strong> as your starting point everywhere?<span data-offer-now></span></p>
+    <span class="offer-near__answers"><button type="button" class="btn btn-sm btn-primary" data-offer="yes">Yes</button> <button type="button" class="btn btn-sm btn-outline-secondary" data-offer="no">No thanks</button></span>
+</div>
+<script>
+    // Decided before paint, so the results under it never move.
+    (function (offer) {
+        try {
+            var lat = Number(offer.getAttribute('data-lat')), lon = Number(offer.getAttribute('data-lon'));
+            var close = function (a, b) { return Math.hypot((a - lat) * 69, (b - lon) * 69 * Math.cos(lat * Math.PI / 180)) <= 15; };
+            var near = JSON.parse(localStorage.getItem('ctms.near') || 'null');
+            var no = JSON.parse(localStorage.getItem('ctms.nearNo') || '[]');
+            if (near && near.label ? close(near.lat, near.lon) : false) { return; }
+            if (no.some(function (p) { return close(p[0], p[1]); })) { return; }
+            if (near && near.label) { offer.querySelector('[data-offer-now]').textContent = " It's " + near.label + ' now.'; }
+            offer.hidden = false;
+        } catch (e) {}
+    })(document.currentScript.previousElementSibling);
+</script>
+{% endif %}

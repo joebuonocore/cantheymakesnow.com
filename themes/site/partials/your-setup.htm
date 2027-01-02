@@ -1,2 +1,52 @@
-description = "Your starting point, distance and passes, set once (setup.js)."
+description = "Where the visitor starts from, how far they'll go and their passes, set once for the whole site (setup.js). One line once anything is set, with Change; until then the question, its two fields, and on the home page a Hide. On the home page it steps aside for the pass card, which has the same controls. Pass placement='home' there."
 ==
+{# Kept in the browser: ctms.near, ctms.radius, ctms.radiusUnit, ctms.hours and ctms.passes. Nothing shows without scripts. #}
+<section class="list-card setup" id="setup" aria-label="Your starting point, distance and passes" data-setup{% if placement %} data-placement="{{ placement }}"{% endif %}>
+    <div class="setup__line">
+        <p data-setup-line></p>
+        <button type="button" class="text-button" data-setup-change aria-label="Change your starting point, distance and passes">Change</button>
+    </div>
+    <form class="setup__form" data-setup-form autocomplete="off" novalidate tabindex="-1" aria-label="Your starting point, distance and passes">
+        <p class="setup__ask"><strong>Where do you start from?</strong> Set it once, with your season pass if you have one, and the whole site uses it. It's kept in this browser.</p>
+        <div class="setup__fields">
+            <div class="setup__from">
+                <label for="setupFrom">Start from</label>
+                {# (No name: a place is never part of an address, even if scripts stop halfway.) #}
+                <span class="input-group">
+                    <button type="button" class="btn btn-outline-secondary" data-setup-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
+                    <input type="text" id="setupFrom" class="form-control" placeholder="Town, zip code or ski resort" maxlength="120" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore>
+                    <button type="submit" class="btn btn-primary">Set</button>
+                </span>
+            </div>
+            <label class="setup__far">Within
+                <select class="form-select" data-setup-far>
+                    <optgroup label="Distance">
+                        {% for miles in [50, 100, 150, 200, 300, 500] %}<option value="{{ miles }}" data-mi="{{ miles }}">{{ miles }} miles</option>{% endfor %}
+                    </optgroup>
+                    <optgroup label="Drive time">
+                        {% for h in 1..6 %}<option value="h{{ h }}">{{ h }} {{ h == 1 ? "hour's" : "hours'" }} drive</option>{% endfor %}
+                    </optgroup>
+                    <option value="0">Any distance</option>
+                </select>
+            </label>
+            <div class="setup__passes">{% partial 'pass-picker' label='Your passes' %}</div>
+        </div>
+        <p class="setup__note" role="status" data-setup-note></p>
+        <p class="setup__error" role="alert" data-setup-error hidden></p>
+        <div class="setup__end">
+            <button type="button" class="btn btn-outline-secondary" data-setup-done>Done</button>
+            <button type="button" class="text-button" data-setup-forget>Forget my starting point</button>
+            {% if placement == 'home' %}<button type="button" class="text-button setup__hide" data-pass-prompt-hide>Hide</button>{% endif %}
+        </div>
+    </form>
+</section>
+<script>
+    // Before paint: the line, or the question. (setup.js fills both in and keeps them in step.)
+    (function (card) {
+        var near = null;
+        try { near = JSON.parse(localStorage.getItem('ctms.near') || 'null'); } catch (e) {}
+        near = !!(near && near.label && typeof near.lat === 'number' && typeof near.lon === 'number');
+        card.toggleAttribute('data-near', near);
+        card.setAttribute('data-state', near || document.documentElement.hasAttribute('data-pass') ? 'set' : 'ask');
+    })(document.querySelector('[data-setup]'));
+</script>

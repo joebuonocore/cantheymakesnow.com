@@ -1,7 +1,7 @@
 url = "/my-resorts"
 layout = "default"
 title = "My resorts"
-description = "The resorts this visitor saved or checked recently, from localStorage, each drawn from /embed/{slug}.json by site.js. Personal, so not indexed."
+description = "The resorts this visitor saved or checked recently, from localStorage, each drawn from /embed/{slug}.json by site.js, under their starting point and passes (your-setup). Personal, so not indexed."
 meta_title = "My resorts · Can They Make Snow?"
 meta_description = "The ski resorts you've saved, on one screen: snowmaking now, new snow and the week ahead."
 noindex = 1
@@ -11,6 +11,8 @@ noindex = 1
         <div class="wide-page my-resorts" id="myResorts" data-compare="{{ 'compare'|page }}">
             <h1 class="page-title">My resorts</h1>
             <p class="prose">The resorts you've saved with <strong>{% partial 'icon' name='star' %}Save</strong>, on one screen. They're kept in this browser only: no sign-up, no account.</p>
+
+            {% partial 'your-setup' %}
 
             {% partial 'day-key' %}
 
@@ -30,6 +32,27 @@ noindex = 1
                 <p><a href="{{ 'resorts'|page }}" class="btn btn-primary">Find a resort</a></p>
             </div>
             <noscript><p class="prose">My resorts needs JavaScript, because your saved resorts are kept in your browser.</p></noscript>
+            <script>
+                // Before paint: a card's room for each resort site.js is about to fill in, so the page doesn't jump.
+                (function (root) {
+                    try {
+                        var places = function (key) {
+                            var list = JSON.parse(localStorage.getItem(key) || '[]');
+                            return Array.isArray(list) ? list.filter(function (p) { return p && /[?&]resort=/.test(p.search || ''); }) : [];
+                        };
+                        var saved = places('ctms.favorites');
+                        var recent = places('ctms.recents').filter(function (r) { return !saved.some(function (f) { return f.search === r.search; }); });
+                        [['saved', saved], ['recent', recent]].forEach(function (g) {
+                            var group = root.querySelector('[data-group="' + g[0] + '"]');
+                            group.hidden = !g[1].length;
+                            group.querySelector('.my-resorts__cards').innerHTML = g[1].map(function () { return '<article class="my-card is-waiting"></article>'; }).join('');
+                        });
+                        var all = saved.length + recent.length;
+                        root.querySelector('.my-resorts__compare').hidden = all < 2;
+                        root.querySelector('.my-resorts__empty').hidden = all > 0;
+                    } catch (e) {}
+                })(document.getElementById('myResorts'));
+            </script>
         </div>
     </section>
 
