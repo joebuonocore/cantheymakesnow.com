@@ -217,15 +217,20 @@
         }
 
         // ---- Passes ----
+        // Their saved ones, else the one picked in the planner above; but not once they've taken their last one out here.
+        var touched = false;
         function passes() {
             var mine = kit.myPasses();
-            var above = planner && planner.elements.pass ? planner.elements.pass.value : '';
+            var above = !touched && planner && planner.elements.pass ? planner.elements.pass.value : '';
             return mine.length ? mine : above.split(',').filter(Boolean);
         }
         function syncPasses() {
             onlyMine.hidden = where() !== 'near' || !passes().length;
         }
-        document.addEventListener('ctms:pass', syncPasses);
+        document.addEventListener('ctms:pass', function () {
+            touched = true;
+            syncPasses();
+        });
 
         // ---- Opening it ----
         var ready = false;
@@ -311,7 +316,7 @@
                 return;
             }
             if (near ? !point && (!place || unnamed) : !slugs().length) {
-                say(form, near ? 'Enter a town or use your location.' : 'Pick a resort, or look near a town.', false);
+                say(form, near ? 'Enter a town or use your location.' : 'Pick a resort, or look near a place.', false);
                 (near ? el.place : add).focus();
                 return;
             }

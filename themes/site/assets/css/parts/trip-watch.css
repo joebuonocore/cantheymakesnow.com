@@ -111,7 +111,7 @@
 .trips-manage__next { margin: 0 0 0.6rem; }
 .trips-manage__days + .trips-manage__next { font-size: 0.85rem; color: var(--text-muted); }
 @container (min-width: 21.5rem) { .trips-manage__days { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Very large text on a small phone: the whole year in its field, and the two choices one under the other. */
+/* Very large text on a small phone: the whole year in its field. */
 @container (max-width: 12rem) {
     :is(.trip-later__days, .trips-manage__days) .form-control { padding-inline: 0.5rem 0.25rem; }
     .trip-later__form, .trip-later > [data-trip-known]:not(:empty) { padding-inline: 0.5rem; }

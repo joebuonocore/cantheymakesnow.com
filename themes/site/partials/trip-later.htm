@@ -38,7 +38,7 @@ description = "Trip planner: \"Going later than this week?\" Dates any time this
                 <label class="trip-later__add">Add a resort (up to four)
                     <select class="form-select" data-trip-add><option value="">Choose a resort</option></select>
                 </label>
-                <div class="trip-later__picks" data-trip-picks hidden>
+                <div class="trip-later__picks" data-trip-picks{{ start.resorts|length ? '' : ' hidden' }}>
                     <ul class="trip-later__picked" data-trip-picked aria-label="Resorts you've picked"{{ start.resorts|length ? '' : ' hidden' }}>{% for r in start.resorts %}<li class="pass-chip pass-chip--removable" data-slug="{{ r.slug }}">{{ r.name }}, {{ r.state }}<button type="button" class="pass-chip__remove" data-trip-remove="{{ r.slug }}" aria-label="Remove {{ r.name }}">×</button></li>{% endfor %}</ul>
                     <div class="trip-later__mine" data-trip-mine-list hidden><span>Yours:</span></div>
                 </div>

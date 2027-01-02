@@ -94,12 +94,12 @@
 .trip-bar__clear.btn { margin-left: auto; padding-inline: 0.5rem; color: var(--text-muted); font-size: inherit; }
 .trip-bar__clear.btn:hover { color: var(--bs-body-color); }
 
+@media (pointer: coarse), (max-width: 991.98px) { .trip-by label { min-height: 2.75rem; } }
 @media (max-width: 575.98px) {
     .trip-form { padding: 1rem min(1rem, 4vw); }
     .trip-form__go { width: 100%; }
     .trip-form__go, .trip-form .form-control, .trip-form .form-select, .trip-form .input-group .btn { min-height: 2.75rem; }
     .trip-chip span { min-height: 2.75rem; }
-    .trip-by label { min-height: 2.75rem; }
     .trip-board__how > summary { padding-block: 0.6rem; }
     .trip-board .pass-best__more { min-height: 2.75rem; }
     .trip-bar { font-size: 0.85rem; }
