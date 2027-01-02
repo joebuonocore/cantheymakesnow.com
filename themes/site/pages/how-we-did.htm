@@ -53,7 +53,7 @@ function onStart()
     <section class="screen__content page-width">
         <div class="wide-page record-page">
             <h1 class="page-title">How we did</h1>
-            <p>How our wind warnings and forecasts turned out, with the misses counted too.{% if record %} Worked out once a day, last on {{ record.on|date('F j, Y') }}.{% endif %} Everything is counted in resort days: one resort on one day. A storm that crosses a hundred resorts is a hundred resort days but only one storm, so each part also says how many different days it covers. We give no percentage from fewer than 30 resort days.</p>
+            <p>This page shows how our wind warnings and forecasts turned out, misses included.{% if record %} Worked out once a day, last on {{ record.on|date('F j, Y') }}.{% endif %} Everything is counted in resort days: one resort on one day. A storm that crosses a hundred resorts is a hundred resort days but only one storm, so each part also says how many different days it covers. We give no percentage from fewer than 30 resort days.</p>
 
             <div class="how-layout">
                 <nav class="how-toc" aria-labelledby="recordTocTitle">
@@ -121,7 +121,7 @@ function onStart()
                             {{ m.covers(s, 'resorts', s.said[1]) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
-                                <li>How much snow was on the ground. We have no snow gauges, and the last forecast can be wrong too.</li>
+                                <li>How much new snow fell. We have no snow gauges, and the last forecast can be wrong too.</li>
                                 <li>A day counts from midnight to midnight at the base. We use the first forecast of each day, usually made soon after midnight, so “one day ahead” is the one from the start of the day before.</li>
                                 <li>Every line uses the same resort days: ones with a snow amount on all three days before. NOAA doesn’t always give one three days out, so some US days are missing: {{ s.us|number_format }} of the {{ s.cases|number_format }} resort days compared, snowy or not, are in the US.</li>
                                 {% if record.left.part ?? 0 %}<li>Days we forecast or logged only in part aren’t here: {{ record.left.part|number_format }} of them.</li>{% endif %}
@@ -134,7 +134,7 @@ function onStart()
                         <section class="list-card features__group" id="making" aria-labelledby="makingTitle">
                             <h2 class="section-title" id="makingTitle">Snowmaking hours</h2>
                             <p class="record__answer">A day ahead, our count of hours cold enough for snow guns was within 2 hours of our last forecast {{ s.mixed[1].pct }}% of the time.</p>
-                            <p class="record__note">This compares our own forecasts too, on days that could have gone either way: cold enough for part of the day in at least one of them.{% if s.all[1].pct is not null %} Add the easy days, cold enough all day or not at all, and it’s {{ s.all[1].pct }}% ({{ s.all[1].hits|number_format }} of {{ s.all[1].of|number_format }}).{% endif %}</p>
+                            <p class="record__note">This compares our own forecasts, on days that could have gone either way: cold enough for part of the day in at least one of those forecasts.{% if s.all[1].pct is not null %} Add the easy days, cold enough all day or not at all, and it’s {{ s.all[1].pct }}% ({{ s.all[1].hits|number_format }} of {{ s.all[1].of|number_format }}).{% endif %}</p>
                             <div class="record__group">
                                 <h3>Within 2 hours?</h3>
                                 <ul class="record__rows">{% for a, label in ahead %}{{ m.row(label, s.mixed[a], 'were that close', 'weren’t') }}{% endfor %}</ul>
@@ -185,7 +185,7 @@ function onStart()
                             {{ m.covers(s, 'resorts', s.good) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
-                                <li>This part counts answers, once they cover 30 different resort days. Each is one tap on a resort’s page. We ask for no name, so we can’t check who was there, and one person can answer more than once.</li>
+                                <li>This part counts answers, once they cover 30 different resort days. Each answer is one tap on a resort’s page. We ask for no name, so we can’t check who was there, and one person can answer more than once.</li>
                                 <li>People who go on a day we call Poor may be easier to please than most.</li>
                                 <li>Answers never change our ratings.</li>
                             </ul>

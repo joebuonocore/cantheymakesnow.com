@@ -181,7 +181,7 @@ function notFound()
             <header class="lost-head">
                 <h1 class="page-title">Lost ski areas</h1>
                 <p class="prose">Skimap.org lists {{ index.total|number_format }} ski areas in the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia and New Zealand that have closed, many of them small hills that gave up for want of snow, skiers or money. Here they are by country and state, with links to their history and old trail maps and the nearest resort still open. {{ index.pageCount }} have a page of their own, with a short history or the runs and lifts still on the map.</p>
-                <p class="prose">To ski there now, follow the link beside a state's count to the resorts we track there. Or see <a href="{{ 'open-now'|page({}, false) }}#nearest">the resorts open today, nearest to you first</a>.</p>
+                <p class="prose">For places to ski now, follow the link beside a state's count to the resorts we track there. Or see <a href="{{ 'open-now'|page({}, false) }}#nearest">the resorts open today, nearest to you first</a>.</p>
             </header>
             <div class="lost-map lost-map--wide" data-lost-map aria-label="Map of lost ski areas"></div>
             <script type="application/json" data-lost-pins>{{ index.pins|jsonScript|raw }}</script>
