@@ -72,8 +72,10 @@
     .setup__from { flex-basis: 100%; max-width: none; }
     .setup__far, .setup__passes { flex: 1 1 100%; }
     .setup .pass-picker .form-select { width: 100%; }
-    /* Room for the two lines it usually takes. */
-    .setup__line { flex-wrap: nowrap; min-height: 2.9rem; }
+    /* The place and Change on one row, in room for the two lines it usually takes; where it leads, on a row of its own. */
+    .setup__line { min-height: 2.9rem; }
+    .setup__line p { flex: 1 1 0; min-height: 2.9rem; align-content: center; }
+    .setup__nearest { order: 3; flex: 1 0 100%; padding-block: 0.6rem; }
 }
 
 /* --- Your resorts on the home page: a hill they keep checking --- */

@@ -48,10 +48,9 @@
             }
         }
         // A starting point on its own changes little on the home page, so the line leads to what it's good for.
-        var nearest = card.querySelector('[data-setup-nearest]');
         function show(open) {
             var near = kit.myNear();
-            nearest.hidden = !near;
+            window.ctmsNearest(card, near);
             var passes = kit.myPasses();
             var set = !!near || passes.length > 0;
             card.setAttribute('data-state', set ? 'set' : 'ask');

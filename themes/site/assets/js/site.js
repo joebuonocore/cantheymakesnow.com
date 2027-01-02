@@ -3251,6 +3251,9 @@
         });
         function draw(rows, drive) {
             list.textContent = '';
+            // (The room kept before paint was for these: from here the rows make their own.)
+            card.style.removeProperty('--rows');
+            card.style.removeProperty('--often');
             rows.forEach(function (d) {
                 var li = el('li', 'my-home__row');
                 li.appendChild(nameCell(d, drive));

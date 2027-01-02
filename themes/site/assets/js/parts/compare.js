@@ -125,7 +125,7 @@
             }
             on.forEach(function (pass) {
                 cell.appendChild(kit.el('strong', 'compare-grid__line', 'On your ' + pass.name));
-                var bits = pass.days ? [pass.days] : [];
+                var bits = pass.days ? [String(pass.days).replace(/^(up to )?(\d+) days?$/i, '$&\u00a0a\u00a0season')] : [];
                 ['blacked out', 'not valid'].forEach(function (why) {
                     var out = days.filter(function (d) { return outOn(pass, d.date) === why; });
                     if (out.length) {
