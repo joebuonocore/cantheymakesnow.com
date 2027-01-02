@@ -172,7 +172,7 @@ Its tables share column widths and scroll together on phones, the first column f
 
 ### Trip planner
 
-The form is one card on shared columns: a switch (near a place, or a state or region, never both on show), where and when on the first line, then what narrows it on the second, with the button at its end. Nothing is folded away. Three lines where the card is under 72rem, one field a line under 42rem.
+The form is one card on shared columns: a switch (near a place, or a state or region, never both on show), where and when on the first line, then what narrows it on the second, with the button at its end. Nothing is folded away. Three lines where the card is under 72rem, one field a line under 42rem. "Going later than this week?" below it has the same switch, columns and button; picked resorts get a line of their own under the fields.
 
 The answer, then the list, then the map (beside it from 992px). On phones the form folds once there's an answer. `.trip-chip` is a tick box drawn as a chip, and keeps its box. `.trip-bar` sticks to the bottom edge but has its own space after the last row.
 

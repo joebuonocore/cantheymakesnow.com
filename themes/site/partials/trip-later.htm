@@ -9,26 +9,15 @@ description = "Trip planner: \"Going later than this week?\" Dates any time this
     <noscript><p class="trip-later__noscript">Looking ahead needs JavaScript, so that your days and place stay out of the page's address.</p></noscript>
     {# Posted by the script: nothing typed here goes into an address. #}
     <form class="trip-later__form" method="post" novalidate autocomplete="off">
-        <fieldset class="trip-later__when">
-            <legend>Your days on snow</legend>
-            <label>First day <input type="date" name="from" class="form-control" value="{{ start.from }}" min="{{ start.min }}" max="{{ start.max }}" required></label>
-            <label>Last day <input type="date" name="to" class="form-control" value="{{ start.to }}" min="{{ start.min }}" max="{{ start.max }}" required></label>
+        {# The same switch, columns and button as the form above it. #}
+        <fieldset class="trip-by">
+            <legend class="visually-hidden">Where you're going</legend>
+            <label><input type="radio" name="later_by" value="near" class="form-check-input" data-trip-where> Near a place</label>
+            <label><input type="radio" name="later_by" value="resorts" class="form-check-input" data-trip-where checked> Resorts I pick</label>
         </fieldset>
-        <fieldset class="trip-later__where">
-            <legend>Where</legend>
-            <div class="seg-toggle" role="group" aria-label="Where you're going">
-                <button type="button" data-trip-where="resorts" aria-pressed="true">Resorts I pick</button>
-                <button type="button" data-trip-where="near" aria-pressed="false">Near a town</button>
-            </div>
-            <div class="trip-later__resorts" data-trip-part="resorts">
-                <ul class="trip-later__picked" data-trip-picked aria-label="Resorts you've picked"{{ start.resorts|length ? '' : ' hidden' }}>{% for r in start.resorts %}<li class="pass-chip pass-chip--removable" data-slug="{{ r.slug }}">{{ r.name }}, {{ r.state }}<button type="button" class="pass-chip__remove" data-trip-remove="{{ r.slug }}" aria-label="Remove {{ r.name }}">×</button></li>{% endfor %}</ul>
-                <label>Add a resort (up to four)
-                    <select class="form-select" data-trip-add><option value="">Choose a resort</option></select>
-                </label>
-                <div class="trip-later__mine" data-trip-mine-list hidden><span>Yours:</span></div>
-            </div>
-            <div class="trip-later__near" data-trip-part="near" hidden>
-                <label for="laterPlace">Near
+        <div class="trip-later__grid">
+            <div class="trip-later__part" data-trip-part="near" hidden>
+                <label class="trip-later__place" for="laterPlace">Near
                     <span class="input-group">
                         <button type="button" class="btn btn-outline-secondary" data-trip-later-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
                         <input type="text" id="laterPlace" name="place" class="form-control" placeholder="Town or ski resort" maxlength="120">
@@ -45,16 +34,29 @@ description = "Trip planner: \"Going later than this week?\" Dates any time this
                     </select>
                 </label>
             </div>
-            <input type="hidden" name="lat"><input type="hidden" name="lon">
-        </fieldset>
-        <div class="trip-later__passes">
-            {% partial 'pass-picker' id='laterPass' %}
-            <label class="alerts-option" data-trip-pass-only hidden><input type="checkbox" name="pass_only" value="1" class="form-check-input"> Only resorts on my passes</label>
+            <div class="trip-later__part" data-trip-part="resorts">
+                <label class="trip-later__add">Add a resort (up to four)
+                    <select class="form-select" data-trip-add><option value="">Choose a resort</option></select>
+                </label>
+                <div class="trip-later__picks" data-trip-picks hidden>
+                    <ul class="trip-later__picked" data-trip-picked aria-label="Resorts you've picked"{{ start.resorts|length ? '' : ' hidden' }}>{% for r in start.resorts %}<li class="pass-chip pass-chip--removable" data-slug="{{ r.slug }}">{{ r.name }}, {{ r.state }}<button type="button" class="pass-chip__remove" data-trip-remove="{{ r.slug }}" aria-label="Remove {{ r.name }}">×</button></li>{% endfor %}</ul>
+                    <div class="trip-later__mine" data-trip-mine-list hidden><span>Yours:</span></div>
+                </div>
+            </div>
+            <div class="trip-later__days">
+                <label>First ski day <input type="date" name="from" class="form-control" value="{{ start.from }}" min="{{ start.min }}" max="{{ start.max }}" required></label>
+                <label>Last ski day <input type="date" name="to" class="form-control" value="{{ start.to }}" min="{{ start.min }}" max="{{ start.max }}" required></label>
+            </div>
+            <div class="trip-later__passes">
+                {% partial 'pass-picker' id='laterPass' %}
+            </div>
+            <div class="trip-later__go">
+                <label class="alerts-option" data-trip-pass-only hidden><input type="checkbox" name="pass_only" value="1" class="form-check-input"> Only resorts on my passes</label>
+                <button type="submit" class="btn btn-primary">See what's known</button>
+            </div>
         </div>
-        <div class="trip-later__go">
-            <button type="submit" class="btn btn-primary">See what's known</button>
-            <p class="alerts-form__message" role="status" hidden></p>
-        </div>
+        <p class="alerts-form__message" role="status" hidden></p>
+        <input type="hidden" name="lat"><input type="hidden" name="lon">
     </form>
     <div data-trip-known></div>
 </details>

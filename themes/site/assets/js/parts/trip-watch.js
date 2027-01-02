@@ -73,6 +73,7 @@
             });
             var list = box.querySelector('[data-trip-mine-list]');
             list.hidden = !list.querySelector('[data-trip-quick]:not([hidden])');
+            box.querySelector('[data-trip-picks]').hidden = picked.hidden && list.hidden;
         }
         function pick(slug) {
             if (!slug || slugs().indexOf(slug) !== -1 || slugs().length >= MAX_RESORTS) {
@@ -168,15 +169,15 @@
 
         // ---- Near a town ----
         function where() {
-            return box.querySelector('[data-trip-where][aria-pressed="true"]').getAttribute('data-trip-where');
+            return box.querySelector('[data-trip-where]:checked').value;
         }
         function setWhere(value) {
-            box.querySelectorAll('[data-trip-where]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-trip-where') === value ? 'true' : 'false'); });
+            box.querySelectorAll('[data-trip-where]').forEach(function (b) { b.checked = b.value === value; });
             box.querySelectorAll('[data-trip-part]').forEach(function (p) { p.hidden = p.getAttribute('data-trip-part') !== value; });
             syncPasses();
         }
         box.querySelectorAll('[data-trip-where]').forEach(function (b) {
-            b.addEventListener('click', function () { setWhere(b.getAttribute('data-trip-where')); });
+            b.addEventListener('change', function () { setWhere(b.value); });
         });
         el.place.addEventListener('input', function () {
             el.lat.value = el.lon.value = '';
