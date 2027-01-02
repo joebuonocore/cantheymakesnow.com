@@ -1,2 +1,4 @@
-description = "Resort page: ratings that moved since yesterday (release 3). Expects v and r."
+description = "Resort page, under the best day: which of the three days shown moved since yesterday's first forecast, in a line (TrackRecord::moved). Nothing when none did. Expects v and r."
 ==
+{% set moved = ratingsMoved(r.slug, v.days|slice(0, 3)) %}
+{% if moved %}<p class="verdict__moved">{{ moved }}</p>{% endif %}

@@ -17,6 +17,7 @@ class Throttle
         'subscribe' => 5,
         'share' => 30,
         'correction' => 5,
+        'vote' => 3,
     ];
 
     /**
@@ -32,8 +33,8 @@ class Throttle
      * site per day (so one visitor, or many, can't use up a quota such as Google's or Open-Meteo's).
      */
     const HOURLY = ['geocode' => 60, 'lookup' => 120, 'subscribe' => 10];
-    const DAILY = ['lookup' => 600, 'geocode' => 200, 'correction' => 10, 'subscribe' => 20];
-    const DAILY_SITE = ['geocode' => 800, 'correction' => 50, 'lookup' => 6000, 'subscribe' => 500];
+    const DAILY = ['lookup' => 600, 'geocode' => 200, 'correction' => 10, 'subscribe' => 20, 'vote' => 10];
+    const DAILY_SITE = ['geocode' => 800, 'correction' => 50, 'lookup' => 6000, 'subscribe' => 500, 'vote' => 3000];
 
     public static function attemptLong(string $name): bool
     {

@@ -55,6 +55,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.import-lost-ski-areas', \AlbrightLabs\CanTheyMakeSnow\Console\ImportLostSkiAreas::class);
         $this->registerConsoleCommand('ctms.import-hostels', \AlbrightLabs\CanTheyMakeSnow\Console\ImportHostels::class);
         $this->registerConsoleCommand('ctms.refresh-stations', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStations::class);
+        $this->registerConsoleCommand('ctms.track-record', \AlbrightLabs\CanTheyMakeSnow\Console\TrackRecord::class);
         $this->registerConsoleCommand('ctms.refresh-status', \AlbrightLabs\CanTheyMakeSnow\Console\RefreshStatus::class);
     }
 
@@ -86,6 +87,8 @@ class Plugin extends PluginBase
         $schedule->command('ctms:rollup')->hourlyAt(50)->withoutOverlapping(40);
         // Who's open, their hours, nights and dates, for state pages and the "which resorts" lists.
         $schedule->call(fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::warm())->name('ctms-resort-facts')->everyTenMinutes()->withoutOverlapping(5);
+        // How we did (/how-we-did): yesterday is over everywhere we rate by then.
+        $schedule->command('ctms:track-record')->dailyAt('10:25')->withoutOverlapping(60);
         $schedule->command('ctms:season-awards')->hourlyAt(55)->withoutOverlapping(20);
         $schedule->command('ctms:indexnow')->dailyAt('11:00');
         $schedule->command('ctms:prune-cache')->dailyAt('08:40')->withoutOverlapping(30);
@@ -213,6 +216,9 @@ class Plugin extends PluginBase
                 'lostSkiAreaPages' => fn ($code) => \AlbrightLabs\CanTheyMakeSnow\Classes\LostSkiAreas::statePages((string) $code),
                 // State of the season: every completed week, newest first (/season).
                 'seasonWeeks' => fn ($country = 'NA') => \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::weeks(null, (string) $country),
+                // Resort pages: ratings that moved since yesterday, and our record there (TrackRecord, DayVotes).
+                'ratingsMoved' => fn ($slug, $days) => \AlbrightLabs\CanTheyMakeSnow\Classes\TrackRecord::moved((string) $slug, (array) $days),
+                'recordAt' => fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\TrackRecord::at((string) $slug),
                 // Snow awards: every month that has them, newest first (/season).
                 'seasonAwards' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::published(),
             ],

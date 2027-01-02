@@ -234,6 +234,30 @@ Route::post('data/place.json', function () {
     return response()->json($place, isset($place['error']) ? 422 : 200, $headers);
 });
 
+/**
+ * "Were you there?" (DayVotes): POST resort, date (one the page offered) and answer. Nothing about the
+ * visitor is kept. Returns {ok: true, said: "12 skiers said ..." or null}, or {error}.
+ */
+Route::post('data/went.json', function () {
+    $headers = ['Cache-Control' => 'private, no-store'];
+    // Only our own page's script sends this header: another site's form can't answer for its visitors.
+    if (!request()->ajax() || \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHistory::isBot(request()->userAgent())) {
+        return response()->json(['error' => 'not_allowed'], 403, $headers);
+    }
+    if (!Throttle::attempt('vote')) {
+        return response()->json(['error' => 'rate_limited'], 429, $headers);
+    }
+    [$slug, $date, $answer] = [request()->input('resort'), request()->input('date'), request()->input('answer')];
+    $why = \AlbrightLabs\CanTheyMakeSnow\Classes\DayVotes::refused($slug, $date, $answer);
+    if ($why) {
+        return response()->json(['error' => $why], $why === 'resort' ? 404 : 422, $headers);
+    }
+    if (!Throttle::attemptLong('vote')) {
+        return response()->json(['error' => 'rate_limited'], 429, $headers);
+    }
+    return response()->json(['ok' => true, 'said' => \AlbrightLabs\CanTheyMakeSnow\Classes\DayVotes::keep($slug, $date, $answer)], 200, $headers);
+});
+
 // Drive minutes from a visitor's point (rounded) to each resort within 6 hours, by slug
 // (DriveTimes): for sorting saved resorts by drive time. {minutes: null} far from any area.
 Route::match(['get', 'post'], 'data/drive.json', function () {

@@ -43,6 +43,7 @@ class Sitemap
             '/snowmaking-history' => 'History of snowmaking',
             '/lost-ski-areas' => 'Lost ski areas',
             '/how-it-works' => 'How it works',
+            '/how-we-did' => 'How we did',
             '/features' => 'Features',
             '/privacy' => 'Privacy',
             '/sitemap' => 'Sitemap',

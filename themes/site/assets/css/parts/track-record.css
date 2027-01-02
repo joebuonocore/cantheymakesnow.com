@@ -1,1 +1,55 @@
 /* How we did, and Did you go? */
+
+/* A rating that moved since yesterday: a muted line under the best day. */
+.verdict__moved { margin: -0.45rem 0 0.75rem; font-size: 0.88rem; color: var(--text-muted); }
+
+/* Resort pages, after "Should I go?": one slim card. The question and its four answers on one line, stacked where there's no room. */
+.went { display: grid; gap: 0.6rem; padding: 0.8rem 1.25rem; border-radius: var(--radius); background: var(--surface); }
+.went[hidden], .went__ask[hidden] { display: none; }
+.went p { margin: 0; }
+.went__ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; }
+.went__question { flex: 1 1 16rem; min-width: 0; font-weight: 600; text-wrap: pretty; }
+.went__answers { flex: 0 1 24rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.went__answers button { min-height: 2.75rem; padding: 0.3rem 0.25rem; border: 1px solid transparent; border-radius: var(--radius-sm); background: var(--tile); color: inherit; font: inherit; font-weight: 600; }
+.went__answers button:hover:not([aria-disabled]) { background: var(--chart-grid); }
+.went__answers button[aria-disabled] { cursor: default; color: var(--text-muted); }
+.went__answers button[aria-pressed="true"] { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, var(--tile)); color: var(--brand); }
+.went__line { font-size: 0.88rem; color: var(--text-muted); text-wrap: pretty; }
+@media (max-width: 575.98px) {
+    .went__question, .went__answers { flex: 1 1 100%; }
+}
+@media (forced-colors: active) {
+    .went__answers button { border-color: ButtonBorder; }
+    .went__answers button[aria-pressed="true"] { border-color: Highlight; outline: 1px solid Highlight; }
+}
+
+/* /how-we-did: one card per question. The answer in a sentence, then a line for each figure: what it counts, a meter, the share and both counts. */
+.record__answer { margin: 0 0 0.9rem; font-size: 1.05rem; font-weight: 600; text-wrap: pretty; }
+.record__group { margin: 0 0 1rem; }
+.record__group h3 { margin: 0 0 0.5rem; font-size: 0.9rem; font-weight: 600; }
+.record__rows { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.record__row { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 3.2rem; align-items: center; gap: 0.35rem 1rem; padding: 0.65rem 0.9rem 0.7rem; border-radius: var(--radius-sm); background: var(--tile); }
+.record__label { font-size: 0.9rem; }
+.record__pct { font-size: 1.15rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.record__counts { grid-column: 1 / -1; font-size: 0.85rem; color: var(--text-muted); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.record__note { margin: -0.45rem 0 1rem; font-size: 0.9rem; color: var(--text-muted); text-wrap: pretty; }
+.record__covers, .record__limits { margin: 0; font-size: 0.85rem; color: var(--text-muted); text-wrap: pretty; }
+.record__limits { margin-top: 0.5rem; padding-left: 1.1rem; }
+.record__limits li + li { margin-top: 0.3rem; }
+.record__limits-title { margin: 0.9rem 0 0; font-size: 0.85rem; font-weight: 600; }
+.record__waiting { margin: 0; padding-left: 1.1rem; }
+.record__waiting li + li { margin-top: 0.35rem; }
+/* Room for it all on one line (.features is the container). */
+@container features (min-width: 42rem) {
+    .record__row { grid-template-columns: 9.5rem minmax(0, 1fr) 3rem 20.5rem; }
+    .record__counts { grid-column: auto; }
+}
+@container features (max-width: 30rem) {
+    /* The meter under its label, across the whole tile. */
+    .record__row { grid-template-columns: minmax(0, 1fr) auto; }
+    .record__row .outlook__meter { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (forced-colors: active) {
+    .record__row .outlook__meter { border: 1px solid CanvasText; }
+    .record__row .outlook__meter i { forced-color-adjust: none; background: Highlight; }
+}
