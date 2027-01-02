@@ -81,7 +81,7 @@ class TripPlannerPageTest extends SiteTestCase
         $this->assertStringContainsString('Left out: 1 that is smaller.', $this->text('/trip-planner?state=VT&from=2027-01-08&to=2027-01-10&vert=1000'));
         // The form keeps them.
         $this->get($url)->assertSee('value="night" checked', false)->assertDontSee('value="train" checked', false)->assertSee('<option value="1000" data-ft="1000" data-m="300" selected>', false);
-        $this->get('/trip-planner?state=VT')->assertSee('value="state" form="" class="form-check-input" checked', false)->assertDontSee('value="near" form="" class="form-check-input" checked', false);
+        $this->get('/trip-planner?state=VT')->assertSee('value="state" form="" autocomplete="off" class="form-check-input" checked', false)->assertDontSee('value="near" form="" autocomplete="off" class="form-check-input" checked', false);
         // On a Friday alone there's no night skiing: what would fit is offered, and does.
         $none = $this->get('/trip-planner?state=VT&from=2027-01-08&to=2027-01-08&has[]=night&vert=1000')->assertStatus(200)->assertSee('Nothing fits in Vermont')->getContent();
         $this->assertMatchesRegularExpression('#<a href="([^"]+)" rel="nofollow"><span class="tiles__name">Without night skiing</span> <span>3 resorts</span>#', $none);

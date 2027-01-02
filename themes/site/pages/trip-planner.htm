@@ -35,11 +35,11 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
             {% if answered %}<details class="trip-ask" open><summary>Change place, days or must-haves</summary>{% endif %}
             {# data-own-days: no place picked, so site.js starts the days from the visitor's own today. #}
             <form class="trip-form" id="tripForm" autocomplete="off" method="get" action="{{ 'trip-planner'|page }}"{{ plan.area ? '' : ' data-own-days' }}>
-                {# One way or the other: what's picked shows its own fields (trip.css), and trip.js clears the other's. (form="" keeps the switch itself out of the address.) #}
+                {# One way or the other: what's picked shows its own fields (trip.css), and site.js asks for only those. (form="" keeps the switch itself out of the address.) #}
                 <fieldset class="trip-by">
                     <legend class="visually-hidden">Where to look</legend>
-                    <label><input type="radio" name="trip_by" value="near" form="" class="form-check-input"{{ q.state ? '' : ' checked' }}> Near a place</label>
-                    <label><input type="radio" name="trip_by" value="state" form="" class="form-check-input"{{ q.state ? ' checked' }}> A state or region</label>
+                    <label><input type="radio" name="trip_by" value="near" form="" autocomplete="off" class="form-check-input"{{ q.state ? '' : ' checked' }}> Near a place</label>
+                    <label><input type="radio" name="trip_by" value="state" form="" autocomplete="off" class="form-check-input"{{ q.state ? ' checked' }}> A state or region</label>
                 </fieldset>
                 <div class="trip-form__grid">
                     <label class="trip-form__near" for="tripNear">Near

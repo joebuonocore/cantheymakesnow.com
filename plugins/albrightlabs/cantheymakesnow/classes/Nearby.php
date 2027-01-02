@@ -20,7 +20,6 @@ class Nearby
     /**
      * $slug, $lat, $lon: the resort. $kept: its days as stored (DayVerdict::stored()['days']), soonest first.
      * $all: DayRatings::all(). Returns
-     *  'mine'   => the resort's own rating for each of up to DAYS days (pills, as partials/rating-pill.htm takes them),
      *  'hills'  => up to SHOW hills: slug, name, state, lat, lon, distanceMi, days (a pill or null for each of those dates, with
      *              up: rated higher than here that day) and best (its highest rated of them, the first of equals),
      *  'open'   => how many hills in reach are open on at least one of the days, 'radius' => that reach in miles,
@@ -77,7 +76,6 @@ class Nearby
         $hills = $closed ? $reach : array_filter($reach, fn ($h) => $h['best'] > 0);
         usort($hills, fn ($a, $b) => [$closed ? 0 : $b['worth'], $a['miles'], $a['slug']] <=> [$closed ? 0 : $a['worth'], $b['miles'], $b['slug']]);
         return [
-            'mine' => array_map(fn ($d) => self::pill($d['date'], [$d['rating'], (int) ($d['score'] ?? 0), !empty($d['early']), DayVerdict::unsure($d), $d['new'] ?? null]), $kept),
             'hills' => array_map(fn ($h) => self::hill($h, $kept, $all[$h['slug']]), array_slice($hills, 0, self::SHOW)),
             'open' => count($reach),
             'radius' => $radius,

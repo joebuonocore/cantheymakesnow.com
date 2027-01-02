@@ -917,7 +917,7 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .weekend-signup.is-finding .weekend-pick { visibility: hidden; }
 /* In the trip planner's list, after the fifth resort. (The list's links cover their rows; the card's don't.) */
 .trip-results__signup { padding: 0.9rem 0; border-bottom: 1px solid var(--chart-grid); }
-.trip-results__signup a::after { content: none; }
+.trip-results .trip-results__signup a::after { content: none; } /* (two classes: it must beat the rule that stretches the list's links, further down) */
 @media (max-width: 575.98px) {
     .weekend-table caption { display: table-caption; caption-side: top; padding: 0 0 0.2rem; text-align: left; }
     .weekend-table thead th:first-child span { display: none; }

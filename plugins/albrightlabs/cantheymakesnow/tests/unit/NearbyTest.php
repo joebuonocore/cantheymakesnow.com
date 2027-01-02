@@ -59,9 +59,11 @@ class NearbyTest extends TestCase
         $this->assertSame(['once'], $this->names($found));
         $this->assertSame([3, 100, false], [$found['open'], $found['radius'], $found['closed']]);
         $this->assertSame(20, $found['hills'][0]['distanceMi']);
-        // The same three days for both, as the rating pill takes them.
-        $this->assertSame(self::DATES, array_column($found['mine'], 'date'));
-        $this->assertSame([['Fri', 'Fair'], ['Sat', 'Good'], ['Sun', 'Good']], array_map(fn ($d) => [$d['short'], $d['label']], $found['hills'][0]['days']));
+        // Its ratings for the three days here, as the rating pill takes them, and which of them are better.
+        $days = $found['hills'][0]['days'];
+        $this->assertSame(self::DATES, array_column($days, 'date'));
+        $this->assertSame([['Fri', 'Fair', false], ['Sat', 'Good', false], ['Sun', 'Good', true]], array_map(fn ($d) => [$d['short'], $d['label'], $d['up']], $days));
+        $this->assertSame('2027-01-09', $found['hills'][0]['best']['date']);
     }
 
     public function testHowMuchBetterAgainstHowNear()
@@ -121,12 +123,12 @@ class NearbyTest extends TestCase
     public function testOneRatedDayAndNone()
     {
         $found = $this->find('poor', ['a' => $this->hill('A', 10, 'good powder powder')]);
-        $this->assertSame([1, ['a'], 1], [count($found['mine']), $this->names($found), count($found['hills'][0]['days'])]);
+        $this->assertSame([['a'], 1], [$this->names($found), count($found['hills'][0]['days'])]);
         $this->assertNull(Nearby::find('here', 45.0, -72.0, [], ['a' => $this->hill('A', 10, 'good')]));
         // A whole week is stored: only the three days on the page count.
         $week = $this->kept('poor poor poor poor', [...self::DATES, '2027-01-11']);
         $found = Nearby::find('here', 45.0, -72.0, $week, ['a' => $this->hill('A', 10, 'poor poor poor good', -72.0, [...self::DATES, '2027-01-11'])]);
-        $this->assertSame([3, []], [count($found['mine']), $this->names($found)]);
+        $this->assertSame([1, []], [$found['open'], $this->names($found)]);
     }
 
     public function testADenseValleyAndAnIsland()

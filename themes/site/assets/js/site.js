@@ -3659,14 +3659,27 @@
             }, function () { form.elements.near.focus(); }, { maximumAge: 600000, timeout: 10000 });
         });
         prefillNear(form, 'near');
-        form.elements.near.addEventListener('input', clearPoint);
+        form.elements.near.addEventListener('input', function () { clearPoint(); form.elements.near.required = true; });
         // Near a place, or a whole state: only the one that's showing is asked for.
         var byState = form.querySelector('[name="trip_by"][value="state"]');
+        var switches = form.querySelectorAll('[name="trip_by"]');
         var by = function () {
-            form.elements.state.required = byState.checked;
-            if (!byState.checked) { prefillNear(form, 'near'); }
+            var state = form.elements.state;
+            state.required = byState.checked;
+            if (!byState.checked) {
+                var picked = state.value;
+                state.value = ''; // (a state still picked behind the switch doesn't stop the saved place filling in)
+                prefillNear(form, 'near');
+                state.value = picked;
+            }
+            form.elements.near.required = !byState.checked && !form.elements.lat.value;
         };
-        form.querySelectorAll('[name="trip_by"]').forEach(function (radio) { radio.addEventListener('change', by); });
+        switches.forEach(function (radio) { radio.addEventListener('change', by); });
+        // Back: the switch isn't the form's own (so it stays out of the address), so it goes back with it here.
+        form.addEventListener('reset', function () {
+            switches.forEach(function (radio) { radio.checked = radio.defaultChecked; });
+            setTimeout(by, 0);
+        });
         by();
         // "My location" isn't a place name to look up; the coordinates carry it.
         form.addEventListener('submit', function () {
