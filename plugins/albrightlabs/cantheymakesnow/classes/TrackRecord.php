@@ -167,7 +167,7 @@ class TrackRecord
      * The figures for snow, snowmaking hours and ratings from cases(), each by days ahead.
      * - snow: 'said' (of the days we said an inch or more, how many still had it at the end), 'fell' (of the
      *   days that had it at the end, how many we'd said), 'big' (said, for BIG_IN), 'cases' and how many were in the 'us';
-     * - making: 'mixed' (days that ended between 1 and 23 hours: within CLOSE_HOURS?) and 'all' (easy days too);
+     * - making: 'mixed' (days with 1 to 23 hours in any of the four forecasts, the last one too: within CLOSE_HOURS?) and 'all' (easy days too);
      * - ratings: 'same', with how many went 'up' and 'down' by that morning.
      */
     public static function forecasts(iterable $cases): array
@@ -200,7 +200,8 @@ class TrackRecord
                     $last = $c['making']['last'];
                     $close = abs($c['making'][$a] - $last) <= self::CLOSE_HOURS;
                     $add('all', $a, $close);
-                    if ($last >= 1 && $last <= 23) {
+                    // (By any of them, not by how the day ended: a day we called mixed that went all one way was no easy one.)
+                    if (array_filter($c['making'], fn ($h) => $h >= 1 && $h <= 23)) {
                         $add('mixed', $a, $close);
                     }
                 }
@@ -227,13 +228,13 @@ class TrackRecord
     /**
      * Wind warnings beside lifts on hold, from verdict_checks rows with a lift report:
      * 'warned' and 'calm' (days we did and didn't warn: was a lift on hold?), 'holds' (of the days with one
-     * on hold, how many we'd warned on), 'idle' (days left out), 'showed' (resorts that have shown a hold),
+     * on hold, how many we'd warned on), 'idle' (days left out) and 'idleWarned' (of those, how many we'd warned on), 'showed' (resorts that have shown a hold),
      * 'odd' (resorts left out because their report uses "hold" for something else: resort, and held of the days
      * we didn't warn) and 'withOdd' (the three figures with those in, so what leaving them out does is plain).
      */
     public static function wind(iterable $rows): array
     {
-        $idle = 0;
+        $idle = $idleWarned = 0;
         $byResort = [];
         foreach ($rows as $r) {
             $day = self::windDay($r);
@@ -241,7 +242,10 @@ class TrackRecord
             if ($day) {
                 $byResort[(int) $r['resort_id']][] = $day + ['date' => substr($r['date'], 0, 10)];
             }
-            $idle += $day === false ? 1 : 0;
+            if ($day === false) {
+                $idle++;
+                $idleWarned += in_array('wind', explode(',', (string) $r['kinds']), true) ? 1 : 0;
+            }
         }
         $odd = [];
         foreach ($byResort as $resort => $days) {
@@ -255,6 +259,7 @@ class TrackRecord
         $figures = self::windFigures($kept);
         return ['ready' => $figures['warned']['pct'] !== null && $figures['calm']['pct'] !== null] + $figures + [
             'idle' => $idle,
+            'idleWarned' => $idleWarned,
             'showed' => count(array_filter($kept, fn ($days) => (bool) array_filter($days, fn ($d) => $d['held']))),
             'odd' => $odd,
             'withOdd' => array_intersect_key($all, ['warned' => 1, 'calm' => 1, 'holds' => 1]),
@@ -310,13 +315,22 @@ class TrackRecord
     /** What skiers said (DayVotes::withRatings rows: resort_id, date, answer, rating), by that morning's rating: how many said Great or Good. */
     public static function skiers(iterable $rows): array
     {
-        $t = ['good' => null, 'fair' => null, 'poor' => null];
+        $t = $places = ['good' => null, 'fair' => null, 'poor' => null];
         foreach ($rows as $r) {
             if (self::rated($r->rating)) {
-                self::add($t[$r->rating === 'powder' ? 'good' : $r->rating], in_array($r->answer, ['great', 'good'], true), substr($r->date, 0, 10), (int) $r->resort_id);
+                $key = $r->rating === 'powder' ? 'good' : $r->rating;
+                self::add($t[$key], in_array($r->answer, ['great', 'good'], true), substr($r->date, 0, 10), (int) $r->resort_id);
+                $places[$key][$r->resort_id . ' ' . substr($r->date, 0, 10)] = true;
             }
         }
-        $figures = array_map([self::class, 'figure'], $t);
+        // (Thirty answers can come from one hill on one day, or one person: it takes that many different resort days.)
+        $figures = [];
+        foreach ($t as $key => $tally) {
+            $figures[$key] = self::figure($tally);
+            if (count($places[$key] ?? []) < self::MIN_CASES) {
+                $figures[$key]['pct'] = null;
+            }
+        }
         return ['ready' => $figures['good']['pct'] !== null] + self::span(...array_values($t)) + $figures;
     }
 
@@ -461,7 +475,7 @@ class TrackRecord
             return null;
         }
         $of = fn (int $n, int $all) => match ($n) { 0 => 'none', $all => 'all', default => (string) $n } . ' of ';
-        return "Since {$since} we’ve warned of wind here on {$warned} days with a lift report. A lift was on hold on " . $of($held, $warned) . 'them'
+        return "Since {$since} we’ve warned of wind here on {$warned} days when lifts ran or were on hold. A lift was on hold on " . $of($held, $warned) . 'them'
             . ($calm >= self::WIND_DAYS ? ', and on ' . $of($calmHeld, $calm) . "the {$calm} days we didn’t warn" : '') . '.';
     }
 }

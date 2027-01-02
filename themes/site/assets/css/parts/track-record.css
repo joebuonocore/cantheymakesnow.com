@@ -6,6 +6,7 @@
 /* Resort pages, after "Should I go?": one slim card. The question and its four answers on one line, stacked where there's no room. */
 .went { display: grid; gap: 0.6rem; padding: 0.8rem 1.25rem; border-radius: var(--radius); background: var(--surface); }
 .went[hidden], .went__ask[hidden] { display: none; }
+.went__ask { container-type: inline-size; } /* (its width in rem says whether four words fit side by side, large text too) */
 .went p { margin: 0; }
 .went__ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; }
 .went__question { flex: 1 1 16rem; min-width: 0; font-weight: 600; text-wrap: pretty; }
@@ -18,6 +19,7 @@
 @media (max-width: 575.98px) {
     .went__question, .went__answers { flex: 1 1 100%; }
 }
+@container (max-width: 14rem) { .went__answers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (forced-colors: active) {
     .went__answers button { border-color: ButtonBorder; }
     .went__answers button[aria-pressed="true"] { border-color: Highlight; outline: 1px solid Highlight; }

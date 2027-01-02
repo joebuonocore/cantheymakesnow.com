@@ -140,6 +140,9 @@ class TrackRecordTest extends TestCase
         $this->assertSame([[24, 30, 80], [6, 30, 20], [6, 30, 20]], array_map(fn ($a) => [$making['mixed'][$a]['hits'], $making['mixed'][$a]['of'], $making['mixed'][$a]['pct']], [1, 2, 3]));
         $this->assertSame([74, 80], [$making['all'][1]['hits'], $making['all'][1]['of']]);
         $this->assertFalse(TrackRecord::forecasts(array_slice($cases, 0, 79))['making']['ready'], '29 days that could go either way, and 50 easy ones');
+        // A day we'd called mixed that ended cold throughout counts, as the miss it was.
+        $called = TrackRecord::forecasts([...$cases, $this->day(81, null, [12, 24, 24, 24])])['making']['mixed'];
+        $this->assertSame([[24, 31], [7, 31]], [[$called[1]['hits'], $called[1]['of']], [$called[2]['hits'], $called[2]['of']]]);
     }
 
     public function testRatingsThatMoved()
@@ -168,6 +171,8 @@ class TrackRecordTest extends TestCase
         $this->assertSame([true, 67, 20, 10], [$skiers['ready'], $skiers['good']['pct'], $skiers['good']['hits'], $skiers['good']['misses']]);
         $this->assertSame([10, null, 0], [$skiers['poor']['of'], $skiers['poor']['pct'], $skiers['fair']['of']]);
         $this->assertFalse(TrackRecord::skiers(array_slice($rows, 0, 29))['ready']);
+        // Sixty answers about one hill's two days say how two days were, no more.
+        $this->assertFalse(TrackRecord::skiers(array_map(fn ($i) => (object) ['date' => '2027-01-0' . (1 + $i % 2)] + (array) $row(1, 'good', 'great'), range(1, 60)))['ready']);
     }
 
     public function testWhatChangedSinceYesterday()
@@ -195,8 +200,8 @@ class TrackRecordTest extends TestCase
         $this->assertNull(TrackRecord::windText($days(4, ['kinds' => 'wind'])), 'four warnings are too few');
         // Days with nothing running don't count, either as warnings or as the start of the record.
         $this->assertNull(TrackRecord::windText(array_merge($days(4, ['kinds' => 'wind']), $days(3, ['kinds' => 'wind', 'lifts_open_11' => 0, 'lifts_open_14' => 0]))));
-        $this->assertSame('Since January 1 we’ve warned of wind here on 5 days with a lift report. A lift was on hold on none of them.', TrackRecord::windText($days(5, ['kinds' => 'wind'])));
-        $this->assertSame('Since January 1 we’ve warned of wind here on 8 days with a lift report. A lift was on hold on 5 of them, and on 1 of the 21 days we didn’t warn.',
+        $this->assertSame('Since January 1 we’ve warned of wind here on 5 days when lifts ran or were on hold. A lift was on hold on none of them.', TrackRecord::windText($days(5, ['kinds' => 'wind'])));
+        $this->assertSame('Since January 1 we’ve warned of wind here on 8 days when lifts ran or were on hold. A lift was on hold on 5 of them, and on 1 of the 21 days we didn’t warn.',
             TrackRecord::windText(array_merge($days(5, ['kinds' => 'wind', 'holds_11' => 1]), $days(3, ['kinds' => 'wind'], 2), $days(20, [], 2), $days(1, ['holds_14' => 2], 3))));
         $this->assertStringContainsString('on hold on all of them, and on none of the 6 days', TrackRecord::windText(array_merge($days(5, ['kinds' => 'wind', 'holds_14' => 4]), $days(6, [], 2))));
     }
@@ -204,10 +209,10 @@ class TrackRecordTest extends TestCase
     public function testWhatSkiersSaidInALine()
     {
         $this->assertNull(DayVotes::text('2027-01-01', ['good' => 4]));
-        $this->assertSame('12 skiers said Friday, January 1 was mostly Good (2 Great, 8 Good, 2 OK).', DayVotes::text('2027-01-01', ['ok' => 2, 'good' => 8, 'great' => 2]));
-        $this->assertSame('5 skiers said Friday, January 1 was Poor.', DayVotes::text('2027-01-01', ['poor' => 5]));
+        $this->assertSame('12 answers for Friday, January 1: mostly Good (2 Great, 8 Good, 2 OK).', DayVotes::text('2027-01-01', ['ok' => 2, 'good' => 8, 'great' => 2]));
+        $this->assertSame('5 answers for Friday, January 1: Poor.', DayVotes::text('2027-01-01', ['poor' => 5]));
         // Half isn't most.
-        $this->assertSame('6 skiers said Friday, January 1 was mixed (3 Great, 3 Poor).', DayVotes::text('2027-01-01', ['great' => 3, 'poor' => 3, 'nonsense' => 9]));
+        $this->assertSame('6 answers for Friday, January 1: mixed (3 Great, 3 Poor).', DayVotes::text('2027-01-01', ['great' => 3, 'poor' => 3, 'nonsense' => 9]));
     }
 
     public function testWhichDaysCountAsOpen()

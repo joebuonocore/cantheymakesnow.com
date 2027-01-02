@@ -20,7 +20,7 @@ class TrackRecord extends Command
         $started = microtime(true);
         $data = $this->option('dry') ? Record::workOut() : Record::keep();
 
-        $this->head('Wind', $data['wind'], "left out because nothing ran and nothing was on hold: {$data['wind']['idle']}; resorts that have ever shown a hold: {$data['wind']['showed']}");
+        $this->head('Wind', $data['wind'], "left out because nothing ran and nothing was on hold: {$data['wind']['idle']}, {$data['wind']['idleWarned']} of them with a warning; resorts that have ever shown a hold: {$data['wind']['showed']}");
         $this->figures(['We warned: a lift was on hold' => $data['wind']['warned'], 'We did not: one was anyway' => $data['wind']['calm'], 'On hold: we had warned' => $data['wind']['holds']]);
 
         $odd = $data['wind']['odd'];
@@ -38,7 +38,7 @@ class TrackRecord extends Command
             + $this->ahead('Said 6 in or more: still there at the end', $data['snow']['big']));
 
         $this->head('Snowmaking hours', $data['making']);
-        $this->figures($this->ahead('Within 2 h, days that ended with 1 to 23 h', $data['making']['mixed']) + $this->ahead('Within 2 h, every day', $data['making']['all']));
+        $this->figures($this->ahead('Within 2 h, days with 1 to 23 h in any forecast', $data['making']['mixed']) + $this->ahead('Within 2 h, every day', $data['making']['all']));
 
         $moves = implode('; ', array_map(fn ($a) => "{$a} ahead {$data['ratings']['up'][$a]} up, {$data['ratings']['down'][$a]} down", Record::AHEAD));
         $this->head('Ratings', $data['ratings'], $moves);

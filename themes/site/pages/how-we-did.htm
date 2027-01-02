@@ -3,7 +3,7 @@ layout = "default"
 title = "How we did"
 description = "What we said beside how it turned out: wind warnings and lifts on hold, new snow and snowmaking hours one to three days ahead, ratings that moved, and what skiers said. Figures from TrackRecord, worked out once a day (ctms:track-record); a section shows once it has enough cases."
 meta_title = "How We Did: Our Forecasts and Warnings, Checked | Can They Make Snow?"
-meta_description = "How often a lift was on hold when we warned of wind, how much our snow and snowmaking forecasts changed in the last three days, and where we missed. Counts beside every figure, worked out daily."
+meta_description = "How often a lift was on hold when we warned of wind, how much our snow and snowmaking forecasts changed in the three days before, and where we missed. Counts beside every figure, worked out daily."
 ==
 <?php
 function onStart()
@@ -42,7 +42,7 @@ function onStart()
 {% endmacro %}
 {# What a section rests on: dates, different days, resorts, and the busiest day where it's a quarter of the cases or more. #}
 {% macro covers(s, where, lead) %}
-    <p class="record__covers">{{ s.from|date('F j, Y') }} to {{ s.to|date('F j, Y') }}: {{ s.days|number_format }} different days at {{ s.resorts|number_format }} {{ where }}.{% if lead.busiest and lead.busiest[1] * 4 >= lead.of %} One day, {{ lead.busiest[0]|date('F j') }}, makes up {{ lead.busiest[1]|number_format }} of the {{ lead.of|number_format }} in the first line.{% endif %}{% if s.days < 14 %} That’s a short time, so one stormy week could change these a lot.{% endif %}</p>
+    <p class="record__covers">{{ s.from|date('F j, Y') }} to {{ s.to|date('F j, Y') }}: {{ s.days|number_format }} different days at {{ s.resorts|number_format }} {{ s.resorts == 1 ? where|replace({'resorts': 'resort'}) : where }}.{% if lead.busiest and lead.busiest[1] * 4 >= lead.of %} One day, {{ lead.busiest[0]|date('F j') }}, makes up {{ lead.busiest[1]|number_format }} of the {{ lead.of|number_format }} in the first line.{% endif %}{% if s.days < 14 %} That’s a short time, so one stormy week could change these a lot.{% endif %}</p>
 {% endmacro %}
 {% import _self as m %}
 {% set ahead = {1: 'One day ahead', 2: 'Two days ahead', 3: 'Three days ahead'} %}
@@ -73,8 +73,8 @@ function onStart()
                             <div class="record__group">
                                 <h3>Was a lift on hold?</h3>
                                 <ul class="record__rows">
-                                    {{ m.row('We warned of wind', s.warned, 'had a lift on hold', 'had none') }}
-                                    {{ m.row('We didn’t warn', s.calm, 'had one on hold anyway', 'had none') }}
+                                    {{ m.row('We warned of wind', s.warned, 'had a lift on hold', 'had none when we looked') }}
+                                    {{ m.row('We didn’t warn', s.calm, 'had one on hold anyway', 'had none when we looked') }}
                                 </ul>
                             </div>
                             {% if s.holds.pct is not null %}
@@ -88,7 +88,7 @@ function onStart()
                             <ul class="record__limits">
                                 <li>Our warning means wind strong enough to hold some lifts, not that a mountain will shut. It’s the one showing at about 9:45 that morning, not days ahead.</li>
                                 <li>We look at the lifts twice, at about 11:45 and 2:45. A hold that came and went in between is missed.</li>
-                                <li>Lifts are also held for other reasons, like a fault or a late start. And a lift shut by wind may be marked closed, which looks the same as a quiet day.{% if s.idle %} So days when nothing ran and nothing was on hold are left out: {{ s.idle|number_format }} of them.{% endif %}</li>
+                                <li>Lifts are also held for other reasons, like a fault or a late start. And a lift shut by wind may be marked closed, which looks the same as a quiet day.{% if s.idle %} So days when nothing ran and nothing was on hold are left out: {{ s.idle|number_format }} of them{{ s.idleWarned is defined ? ', ' ~ s.idleWarned|number_format ~ ' with a warning' }}.{% endif %}</li>
                                 {% set odd = (s.odd ?? [])|length %}
                                 {% if odd %}<li>{{ odd == 1 ? 'One resort’s lift report shows' : odd ~ ' resorts’ lift reports show' }} a lift on hold on nearly all the days we didn’t warn. The word seems to mean something else there, so we leave {{ odd == 1 ? 'it' : 'them' }} out.{% if s.withOdd.warned.pct is not null and s.withOdd.calm.pct is not null %} With {{ odd == 1 ? 'it' : 'them' }} in, the two figures would be {{ s.withOdd.warned.pct }}% and {{ s.withOdd.calm.pct }}%.{% endif %}</li>{% endif %}
                                 {% if s.showed < s.resorts %}<li>{{ s.showed|number_format }} of the {{ s.resorts|number_format }} resorts showed a lift on hold at least once. Some of the others may never use the word.</li>{% endif %}
@@ -121,9 +121,10 @@ function onStart()
                             {{ m.covers(s, 'resorts', s.said[1]) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
-                                <li>How much snow really fell. We have no snow gauge at most resorts, and the last forecast can be wrong too.</li>
+                                <li>How much snow really fell. We have no snow gauges, and the last forecast can be wrong too.</li>
                                 <li>A day counts from midnight to midnight at the base. We use the first forecast of each day, usually made soon after midnight, so “one day ahead” is the one from the start of the day before.</li>
                                 <li>Every line uses the same resort days: ones with a snow amount on all three days before. NOAA doesn’t always give one three days out, so some US days are missing: {{ s.us|number_format }} of the {{ s.cases|number_format }} resort days compared, snowy or not, are in the US.</li>
+                                {% if record.left.part ?? 0 %}<li>Days we forecast or logged only in part aren’t here: {{ record.left.part|number_format }} of them.</li>{% endif %}
                             </ul>
                         </section>
                     {% endif %}
@@ -133,7 +134,7 @@ function onStart()
                         <section class="list-card features__group" id="making" aria-labelledby="makingTitle">
                             <h2 class="section-title" id="makingTitle">Snowmaking hours</h2>
                             <p class="record__answer">A day ahead, our count of hours cold enough for snow guns was within 2 hours of our last forecast {{ s.mixed[1].pct }}% of the time.</p>
-                            <p class="record__note">Forecast against forecast again. It’s on days that could have gone either way, cold enough for part of the day.{% if s.all[1].pct is not null %} With the easy ones, cold enough all day or not at all, it’s {{ s.all[1].pct }}% ({{ s.all[1].hits|number_format }} of {{ s.all[1].of|number_format }}).{% endif %}</p>
+                            <p class="record__note">Forecast against forecast again. It’s on days that could have gone either way: cold enough for part of the day in at least one of our forecasts.{% if s.all[1].pct is not null %} With the easy ones, cold enough all day or not at all, it’s {{ s.all[1].pct }}% ({{ s.all[1].hits|number_format }} of {{ s.all[1].of|number_format }}).{% endif %}</p>
                             <div class="record__group">
                                 <h3>Within 2 hours?</h3>
                                 <ul class="record__rows">{% for a, label in ahead %}{{ m.row(label, s.mixed[a], 'were that close', 'weren’t') }}{% endfor %}</ul>
@@ -160,7 +161,7 @@ function onStart()
                             {{ m.covers(s, 'resorts', s.same[1]) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
-                                <li>Whether the rating was right. It shows how far ahead you can lean on one.</li>
+                                <li>Whether the rating was right. It shows how often ours change before the day.</li>
                                 <li>The morning’s rating is the one at about 9:45. Where a resort shares its lift report it also counts the lifts running, which nobody knows days ahead.</li>
                                 <li>Some moves up are built in: a day whose snow comes from the weather models is never called a powder day until the forecast has its own amounts.</li>
                                 <li>Days a resort was closed, or may have been, are left out.</li>
@@ -172,7 +173,7 @@ function onStart()
                         {% set s = record.skiers %}
                         <section class="list-card features__group" id="skiers" aria-labelledby="skiersTitle">
                             <h2 class="section-title" id="skiersTitle">What skiers said</h2>
-                            <p class="record__answer">On days we’d rated Good or a powder day, {{ s.good.pct }}% of the skiers who answered called it Great or Good.</p>
+                            <p class="record__answer">On days we’d rated Good or a powder day, {{ s.good.pct }}% of the answers were Great or Good.</p>
                             <div class="record__group">
                                 <h3>Great or Good, by our rating that morning</h3>
                                 <ul class="record__rows">
@@ -184,7 +185,7 @@ function onStart()
                             {{ m.covers(s, 'resorts', s.good) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
-                                <li>Each answer is one tap on a resort’s page. We ask for no name, so we can’t check who was there.</li>
+                                <li>Here we count answers, not resort days, and only once they come from 30 different ones. Each is one tap on a resort’s page. We ask for no name, so we can’t check who was there, and one person can answer more than once.</li>
                                 <li>People who go on a day we call Poor may be easier to please than most.</li>
                                 <li>Answers never change our ratings.</li>
                             </ul>
@@ -207,7 +208,7 @@ function onStart()
 
                     <section class="list-card features__group" aria-labelledby="recordMoreTitle">
                         <h2 class="section-title" id="recordMoreTitle">At one mountain</h2>
-                        <p class="record__covers">Once we’ve warned of wind at a resort on 5 days with a lift report, its own page says how those days went. It also says when a day’s rating has moved since yesterday. See <a href="{{ 'how-it-works'|page({}, false) }}#rating-a-day">how we rate a day</a>.</p>
+                        <p class="record__covers">Once we’ve warned of wind at a resort on 5 days when its lifts ran or were on hold, its own page says how those days went. It also says when a day’s rating has moved since yesterday. See <a href="{{ 'how-it-works'|page({}, false) }}#rating-a-day">how we rate a day</a>.</p>
                     </section>
                 </div>
             </div>

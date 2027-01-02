@@ -20,8 +20,7 @@ return new class extends Migration
                 // MySQL caps identifiers at 64 characters, so the foreign key gets a short name.
                 $table->foreign('resort_id', 'ctms_day_votes_resort_fk')->references('id')->on('albrightlabs_cantheymakesnow_resorts')->cascadeOnDelete();
                 $table->date('date');
-                $table->string('answer', 5);
-                $table->timestamp('created_at')->nullable();
+                $table->string('answer', 5); // (No time: beside our server's logs, one could tie an answer to an address.)
                 $table->index(['resort_id', 'date'], 'ctms_day_votes_day');
             });
         }

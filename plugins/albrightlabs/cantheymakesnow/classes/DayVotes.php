@@ -8,7 +8,8 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 /**
  * "Were you at Camelback today?" Great, Good, OK or Poor, in one tap: a check on the day's rating that no
  * forecast can give. Asked from 2 PM at the resort on a day we rated and it was open, and all the next day.
- * Kept: the resort, the day, the answer and when it came. Nothing about who: the browser remembers it has
+ * Kept: the resort, the day and the answer. Not when it came (beside our server's logs that could say who),
+ * and nothing else about who: the browser remembers it has
  * answered (ctms.went), and Throttle stops floods. Answers never change a rating.
  */
 class DayVotes
@@ -80,7 +81,7 @@ class DayVotes
     public static function keep(string $slug, string $date, string $answer, ?Carbon $now = null): ?string
     {
         $id = self::resort($slug)->id;
-        DB::table(self::TABLE)->insert(['resort_id' => $id, 'date' => $date, 'answer' => $answer, 'created_at' => ($now ?: Carbon::now('UTC'))->copy()->utc()]);
+        DB::table(self::TABLE)->insert(['resort_id' => $id, 'date' => $date, 'answer' => $answer]);
         return self::text($date, DB::table(self::TABLE)->where('resort_id', $id)->where('date', $date)->selectRaw('answer, COUNT(*) AS n')->groupBy('answer')->pluck('n', 'answer')->map(fn ($n) => (int) $n)->all());
     }
 
@@ -106,7 +107,7 @@ class DayVotes
         return null;
     }
 
-    /** "12 skiers said Friday, January 1 was mostly Good (2 Great, 8 Good, 2 OK)." Null on fewer than MIN_SHOWN. */
+    /** "12 answers for Friday, January 1: mostly Good (2 Great, 8 Good, 2 OK)." Null on fewer than MIN_SHOWN. */
     public static function text(string $date, array $counts): ?string
     {
         $counts = array_filter(array_replace(array_fill_keys(array_keys(self::ANSWERS), 0), array_intersect_key($counts, self::ANSWERS)));
@@ -117,7 +118,7 @@ class DayVotes
         $top = array_search(max($counts), $counts, true);
         $word = match (true) { $counts[$top] === $n => self::ANSWERS[$top], $counts[$top] * 2 > $n => 'mostly ' . self::ANSWERS[$top], default => 'mixed' };
         $split = count($counts) > 1 ? ' (' . implode(', ', array_map(fn ($a, $c) => "{$c} " . self::ANSWERS[$a], array_keys($counts), $counts)) . ')' : '';
-        return "{$n} skiers said " . Carbon::parse($date)->format('l, F j') . " was {$word}{$split}.";
+        return "{$n} answers for " . Carbon::parse($date)->format('l, F j') . ": {$word}{$split}."; // (Taps, not people: one connection can give a few.)
     }
 
     /** Every answer since a date beside the rating that stood that morning (TrackRecord::skiers). */

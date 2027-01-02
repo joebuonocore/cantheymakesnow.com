@@ -53,11 +53,11 @@ FROM (
       AND a.snow_in IS NOT NULL AND b.snow_in IS NOT NULL AND c.snow_in IS NOT NULL
 ) t GROUP BY ahead ORDER BY ahead;
 
--- 6. Snowmaking hours: within 2 hours, on days that ended with 1 to 23 cold-enough hours, and on every day.
+-- 6. Snowmaking hours: within 2 hours, on days with 1 to 23 cold-enough hours in any of the forecasts, and on every day.
 --    (Resorts with no snow guns are left out by the command, from data/snowmaking facts, and not here: a little lower here.)
-SELECT ahead, SUM(last BETWEEN 1 AND 23) AS mixed, SUM(last BETWEEN 1 AND 23 AND ABS(said - last) <= 2) AS mixed_close, COUNT(*) AS every_day, SUM(ABS(said - last) <= 2) AS every_close, COUNT(DISTINCT date) AS days
+SELECT ahead, SUM(mixed) AS mixed, SUM(mixed AND ABS(said - last) <= 2) AS mixed_close, COUNT(*) AS every_day, SUM(ABS(said - last) <= 2) AS every_close, COUNT(DISTINCT date) AS days
 FROM (
-    SELECT n.ahead, d.date, CAST(d.sm_hours AS SIGNED) AS last, CAST(CASE n.ahead WHEN 1 THEN a.sm_hours WHEN 2 THEN b.sm_hours ELSE c.sm_hours END AS SIGNED) AS said
+    SELECT n.ahead, d.date, (d.sm_hours BETWEEN 1 AND 23 OR a.sm_hours BETWEEN 1 AND 23 OR b.sm_hours BETWEEN 1 AND 23 OR c.sm_hours BETWEEN 1 AND 23) AS mixed, CAST(d.sm_hours AS SIGNED) AS last, CAST(CASE n.ahead WHEN 1 THEN a.sm_hours WHEN 2 THEN b.sm_hours ELSE c.sm_hours END AS SIGNED) AS said
     FROM albrightlabs_cantheymakesnow_resort_days d
     JOIN albrightlabs_cantheymakesnow_resorts r ON r.id = d.resort_id AND r.is_enabled = 1
     JOIN albrightlabs_cantheymakesnow_forecast_snapshots a ON a.resort_id = d.resort_id AND a.target_date = d.date AND a.issued_on = d.date - INTERVAL 1 DAY

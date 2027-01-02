@@ -195,7 +195,7 @@ class TrackRecordPagesTest extends SiteTestCase
         };
         $html = $show($data);
         $this->assertStringContainsString('a lift was on hold that day 26% of the time. When we didn’t, 5%.', $html);
-        $this->assertStringContainsString('49 of 187 had a lift on hold. 138 had none.', $html);
+        $this->assertStringContainsString('49 of 187 had a lift on hold. 138 had none when we looked.', $html);
         $this->assertStringContainsString('9 different days at 110 resorts', $html);
         $this->assertStringContainsString('That’s a short time', $html);
         $this->assertStringContainsString('makes up 54 of the 187', $html, 'a quarter of the cases from one day is said');
@@ -215,7 +215,7 @@ class TrackRecordPagesTest extends SiteTestCase
         $html = $show($data);
         $this->assertStringContainsString('given three days ahead was the same on the morning itself 61% of the time', $html);
         $this->assertStringContainsString('39 moved: 20 up, 19 down.', $html);
-        $this->assertStringContainsString('78% of the skiers who answered called it Great or Good', $html);
+        $this->assertStringContainsString('78% of the answers were Great or Good', $html);
         $this->assertStringContainsString('526 of 655 still had it at the end. 129 didn’t.', $html);
         $this->assertStringContainsString('not against a ruler', $html);
         $this->assertStringContainsString('it’s 88% (1,998 of 2,280)', $html);
@@ -249,11 +249,11 @@ class TrackRecordPagesTest extends SiteTestCase
         $peak = $this->friday('14:05');
         $this->vote()->assertStatus(200)->assertExactJson(['ok' => true, 'said' => null]);
         $row = (array) DB::table(DayVotes::TABLE)->first();
-        $this->assertSame(['id', 'resort_id', 'date', 'answer', 'created_at'], array_keys($row));
+        $this->assertSame(['id', 'resort_id', 'date', 'answer'], array_keys($row));
         $this->assertSame([$peak->id, '2027-01-08', 'good'], [(int) $row['resort_id'], substr($row['date'], 0, 10), $row['answer']]);
         // From five on, what everyone said comes back.
         DB::table(DayVotes::TABLE)->insert(array_fill(0, 3, ['resort_id' => $peak->id, 'date' => '2027-01-08', 'answer' => 'good']));
-        $this->vote(['answer' => 'great'])->assertJsonPath('said', '5 skiers said Friday, January 8 was mostly Good (1 Great, 4 Good).');
+        $this->vote(['answer' => 'great'])->assertJsonPath('said', '5 answers for Friday, January 8: mostly Good (1 Great, 4 Good).');
     }
 
     public function testAnswersThatCantBeRightAreRefused()
@@ -355,8 +355,8 @@ class TrackRecordPagesTest extends SiteTestCase
         DB::table(DayVotes::TABLE)->insert(array_fill(0, 5, ['resort_id' => $peak->id, 'date' => '2027-01-07', 'answer' => 'ok']));
         foreach (range(1, 5) as $d) { $this->morning($peak, "2027-01-0{$d}", ['kinds' => 'wind', 'lifts_total' => 9, 'lifts_open_11' => 5, 'holds_11' => $d < 3 ? 2 : 0]); }
         $html = $box();
-        $this->assertStringContainsString('5 skiers said Thursday, January 7 was OK.', $html);
-        $this->assertStringContainsString('Since January 1 we’ve warned of wind here on 5 days with a lift report. A lift was on hold on 2 of them.', $html);
+        $this->assertStringContainsString('5 answers for Thursday, January 7: OK.', $html);
+        $this->assertStringContainsString('Since January 1 we’ve warned of wind here on 5 days when lifts ran or were on hold. A lift was on hold on 2 of them.', $html);
         $this->assertDoesNotMatchRegularExpression('/<section class="went"[^>]* hidden>/', $html);
         // Answers about last week aren't news.
         DB::table(DayVotes::TABLE)->update(['date' => '2027-01-04']);
