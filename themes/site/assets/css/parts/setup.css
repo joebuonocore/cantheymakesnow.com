@@ -101,7 +101,7 @@
 .my-card .my-card__days { margin-top: auto; padding-top: 0.35rem; }
 .my-card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 0.75rem 0 0; font-size: 0.82rem; }
 .my-card__foot .text-button { color: var(--text-muted); }
-.my-card__foot:first-child:last-child { margin-top: auto; }
+.my-card__answer + .my-card__foot { margin-top: auto; } /* (one that couldn't be loaded) */
 .my-card__wrong { margin: 0.4rem 0 0; font-size: 0.85rem; }
 .my-card__days li.is-blacked .day-bar .rating-bar { border-radius: 3px; }
 @media (max-width: 991.98px) {
