@@ -147,8 +147,11 @@ trait TripAlerts
     {
         $problems = [];
         foreach ($subscriber->subscriptions()->trips()->whereNotNull('confirmed_at')->get() as $sub) {
+            if (!is_array(post("trips.{$sub->id}"))) {
+                continue; // (confirmed in another tab since this form was drawn)
+            }
             [$from, $to] = array_map(fn ($k) => is_string($d = post("trips.{$sub->id}.{$k}")) ? trim($d) : '', ['from', 'to']);
-            if (($from === '' && $to === '') || [$from, $to] === $sub->tripDates()) {
+            if ([$from, $to] === $sub->tripDates()) {
                 continue;
             }
             $south = $this->tripIsSouthern($sub);

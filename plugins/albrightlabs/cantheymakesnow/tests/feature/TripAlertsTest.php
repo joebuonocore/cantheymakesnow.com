@@ -483,6 +483,9 @@ class TripAlertsTest extends SiteTestCase
         $this->assertSame([['2027-03-22', '2027-03-23'], 12], [$sub->fresh()->tripDates(), $hill->fresh()->powder_threshold_in]);
         $this->assertStringContainsString("wasn't changed. The last day is before the first. Everything else is saved.", $both('2027-03-23', '2027-03-22', ['powder' => '1', 'powder_threshold_in' => '6']));
         $this->assertSame([['2027-03-22', '2027-03-23'], 6], [$sub->fresh()->tripDates(), $hill->fresh()->powder_threshold_in]);
+        // Emptied: said too, and the old days stay.
+        $this->assertStringContainsString("wasn't changed.", $both('', '', ['powder' => '1']));
+        $this->assertSame(['2027-03-22', '2027-03-23'], $sub->fresh()->tripDates());
         $both('2027-03-21', '2027-03-22', ['powder' => '1']);
         // Someone else's token changes nothing of theirs.
         $other = $this->subscriber(['email' => 'other@example.test', 'confirmed_at' => now()]);

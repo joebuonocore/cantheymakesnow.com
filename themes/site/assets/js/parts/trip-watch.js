@@ -261,6 +261,12 @@
         }
         fromHash();
         window.addEventListener('hashchange', fromHash);
+        // (A second click on a link here, with the address already on it, is no hashchange.)
+        document.addEventListener('click', function (event) {
+            if (event.target.closest('a[href="#going-later"]')) {
+                box.open = true;
+            }
+        });
         if (box.open) {
             open();
         }
