@@ -25,7 +25,7 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
     {# Now, then what going takes on the first of these days: its lift hours, and for a visitor who told us, how far it is and their pass (next-step.js). #}
     {% set first = days[0] %}
     {% set going = first.rating != 'closed' %}
-    {% set lifts = going and not (first.check ?? false) and not (v.season.check ?? null) ? dayHours(r.slug, first.date, r.state) : null %}
+    {% set lifts = going and not (v.season.check ?? null) ? dayHours(r.slug, first.date, r.state) : null %}
     <div class="verdict__facts">
         {% if v.today|length %}<dl class="verdict__today">
             {% for fact in v.today %}

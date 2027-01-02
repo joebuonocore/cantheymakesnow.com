@@ -2733,6 +2733,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .verdict__today { margin: 0; font-size: 0.85rem; }
 .verdict__today div { display: flex; align-items: baseline; gap: 0.45rem; }
 .verdict__today div[hidden], .verdict__today:not(:has(> div:not([hidden]))), .verdict__facts:not(:has(.verdict__today > div:not([hidden]))) { display: none; }
+.verdict__today [data-by-drive] dd { min-width: 6.6em; } /* "1 h 20 min drive" comes a moment later */
 .verdict__today dt { font-weight: 400; color: var(--text-muted); }
 .verdict__today dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .verdict__days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); grid-auto-rows: auto; gap: 0.6rem; }

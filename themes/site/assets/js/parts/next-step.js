@@ -35,6 +35,7 @@
             var here = { slug: far.getAttribute('data-slug'), lat: Number(far.getAttribute('data-lat')), lon: Number(far.getAttribute('data-lon')) };
             var ask = ++askedHere;
             far.hidden = !kit.resortDistance(here, null);
+            far.toggleAttribute('data-by-drive', kit.store.get('ctms.radiusUnit', 'mi') === 'h'); // (its room is kept until the answer comes)
             kit.driveMinutes().then(function (drive) {
                 if (ask === askedHere) {
                     far.lastChild.textContent = kit.distanceLabel(kit.resortDistance(here, drive));
@@ -59,7 +60,7 @@
         var good = on.filter(function (id) { return !out(id); });
         box.firstChild.textContent = mine.length > 1 ? 'Your passes' : 'Your pass';
         box.lastChild.textContent = good.length ? names(good)
-            : (on.length ? names(on) + (on.every(function (id) { return out(id)[2]; }) ? ', not valid ' : ', blacked out ') + box.getAttribute('data-day') : 'not valid here');
+            : (on.length ? names(on) + (on.some(function (id) { return out(id)[2]; }) ? ', not valid ' : ', blacked out ') + box.getAttribute('data-day') : 'not valid here');
     }
 
     CTMS.ready(function () {
