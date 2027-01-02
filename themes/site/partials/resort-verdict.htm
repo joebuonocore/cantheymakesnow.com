@@ -21,6 +21,7 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
         </div>
     {% endif %}
     {% if v.summary %}<p class="verdict__summary" data-rating="{{ v.summary.rating }}" data-date="{{ v.summary.date }}">{{ m.text(v.summary) }}</p>{% endif %}
+    {% partial 'what-changed' v=v r=r %}
     {% if v.today|length %}
         <dl class="verdict__today">
             {% for fact in v.today %}
@@ -73,6 +74,7 @@ description = "Resort page: \"Should I go?\" The best day in a line, today's fac
             </ol>
         </div>
     {% endif %}
+    {% partial 'next-step' v=v r=r %}
     <ul class="verdict__key" aria-label="Hour strip key">
         {% for look in ['snow', 'rain', 'mixed', 'wind', 'fog', 'sun', 'partly', 'cloud']|merge(v.days|slice(0, 3)|filter(d => 'dark' in d.hours|map(h => h.look))|length ? ['dark'] : []) %}<li><span class="hour-strip__cell" data-look="{{ look }}" aria-hidden="true"></span>{{ look == 'mixed' ? 'Mix or freezing rain' : looks[look] }}</li>{% endfor %}
     </ul>

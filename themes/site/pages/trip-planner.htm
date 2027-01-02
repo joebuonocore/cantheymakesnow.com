@@ -77,12 +77,14 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                 </fieldset>
             </form>
             <p class="trip-form__aside">Deciding which pass to buy? <a href="{{ 'pass-planner'|page({}, false) }}">The pass planner</a> checks every pass we compare against the resorts and days you ski.</p>
+            {% partial 'trip-later' plan=plan q=q %}
 
             {% if plan.error %}
                 <p class="hero-alert" role="alert">{{ plan.error }}</p>
             {% elseif plan.area %}
                 {% set areaText = plan.area.state is defined ? 'in ' ~ (plan.area.label|e) : (plan.area.radius ? 'within ' ~ (plan.area.radius|radius) ~ ' of ' ~ (plan.area.place|e) : (plan.area.label|e)) %}
                 <h2 class="section-title trip-results__title">Best bets{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }}</h2>
+                {% if plan.area.place is defined and plan.area.lat is defined %}{% partial 'offer-near' label=plan.area.place lat=plan.area.lat|round(2) lon=plan.area.lon|round(2) %}{% endif %}
                 {% if plan.results|length %}
                     <div class="split">
                     <section class="screen__map compare-map trip-map" aria-label="Map of the resorts in range">
