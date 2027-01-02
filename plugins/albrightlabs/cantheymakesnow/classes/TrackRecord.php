@@ -312,14 +312,16 @@ class TrackRecord
         return ['warned' => in_array('wind', explode(',', (string) $r['kinds']), true), 'held' => $held];
     }
 
-    /** What skiers said (DayVotes::withRatings rows: resort_id, date, answer, rating), by that morning's rating: how many said Great or Good. */
+    /** What skiers said (DayVotes::withRatings rows: resort_id, date, answer, n of them, rating), by that morning's rating: how many said Great or Good. */
     public static function skiers(iterable $rows): array
     {
         $t = $places = ['good' => null, 'fair' => null, 'poor' => null];
         foreach ($rows as $r) {
             if (self::rated($r->rating)) {
                 $key = $r->rating === 'powder' ? 'good' : $r->rating;
-                self::add($t[$key], in_array($r->answer, ['great', 'good'], true), substr($r->date, 0, 10), (int) $r->resort_id);
+                for ($i = 0; $i < ($r->n ?? 1); $i++) {
+                    self::add($t[$key], in_array($r->answer, ['great', 'good'], true), substr($r->date, 0, 10), (int) $r->resort_id);
+                }
                 $places[$key][$r->resort_id . ' ' . substr($r->date, 0, 10)] = true;
             }
         }

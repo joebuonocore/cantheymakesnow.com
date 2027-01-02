@@ -249,17 +249,17 @@ class TrackRecordPagesTest extends SiteTestCase
         $peak = $this->friday('14:05');
         $this->vote()->assertStatus(200)->assertExactJson(['ok' => true, 'said' => null]);
         $row = (array) DB::table(DayVotes::TABLE)->first();
-        $this->assertSame(['id', 'resort_id', 'date', 'answer'], array_keys($row));
+        $this->assertSame(['resort_id', 'date', 'answer', 'n'], array_keys($row));
         $this->assertSame([$peak->id, '2027-01-08', 'good'], [(int) $row['resort_id'], substr($row['date'], 0, 10), $row['answer']]);
         // From five on, what everyone said comes back.
-        DB::table(DayVotes::TABLE)->insert(array_fill(0, 3, ['resort_id' => $peak->id, 'date' => '2027-01-08', 'answer' => 'good']));
+        DB::table(DayVotes::TABLE)->where('answer', 'good')->update(['n' => 4]); // (three more)
         $this->vote(['answer' => 'great'])->assertJsonPath('said', '5 answers for Friday, January 8: mostly Good (1 Great, 4 Good).');
     }
 
     public function testAnswersThatCantBeRightAreRefused()
     {
         $peak = $this->friday('13:59');
-        $refused = fn (array $over, int $status = 422, array $headers = []) => $this->assertSame([$status, 0], [$this->vote($over, $headers)->getStatusCode(), DB::table(DayVotes::TABLE)->count()], json_encode([$over, $headers]));
+        $refused = fn (array $over, int $status = 422, array $headers = []) => $this->assertSame([$status, 0], [$this->vote($over, $headers)->getStatusCode(), (int) DB::table(DayVotes::TABLE)->sum('n')], json_encode([$over, $headers]));
         $limits = app(\Illuminate\Cache\RateLimiter::class);
         $fresh = fn () => $limits->clear('ctms:vote:127.0.0.1');
         $refused([]);                               // not 2 PM yet
@@ -304,7 +304,7 @@ class TrackRecordPagesTest extends SiteTestCase
         // Nor by coming back, for as long as that day is asked about (11:59 PM the next day).
         Carbon::setTestNow(Carbon::parse('2027-01-09 23:59', 'America/New_York')->utc());
         $this->vote()->assertStatus(429);
-        $this->assertSame(3, DB::table(DayVotes::TABLE)->count());
+        $this->assertSame(3, (int) DB::table(DayVotes::TABLE)->sum('n'));
         $this->assertLessThan(DayVotes::MIN_SHOWN, \AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::SAME_DAY);
         // Another connection still can, and the limit never writes an address beside a resort.
         $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9']);
@@ -325,7 +325,7 @@ class TrackRecordPagesTest extends SiteTestCase
             foreach (range(1, 3) as $_) { $kept += $this->vote(['resort' => "peak-{$i}"])->getStatusCode() === 200 ? 1 : 0; }
             Carbon::setTestNow(Carbon::now()->addMinutes(2));
         }
-        $this->assertSame([30, 30], [$kept, DB::table(DayVotes::TABLE)->count()]);
+        $this->assertSame([30, 30], [$kept, (int) DB::table(DayVotes::TABLE)->sum('n')]);
     }
 
     public function testTheResortPageAsksByTimesNotWords()
@@ -352,7 +352,7 @@ class TrackRecordPagesTest extends SiteTestCase
         DB::table(LogVerdicts::TABLE)->delete();
         $this->assertNull($box());
         // Five answers, and five windy days with a lift report, each have a line.
-        DB::table(DayVotes::TABLE)->insert(array_fill(0, 5, ['resort_id' => $peak->id, 'date' => '2027-01-07', 'answer' => 'ok']));
+        DB::table(DayVotes::TABLE)->insert(['resort_id' => $peak->id, 'date' => '2027-01-07', 'answer' => 'ok', 'n' => 5]);
         foreach (range(1, 5) as $d) { $this->morning($peak, "2027-01-0{$d}", ['kinds' => 'wind', 'lifts_total' => 9, 'lifts_open_11' => 5, 'holds_11' => $d < 3 ? 2 : 0]); }
         $html = $box();
         $this->assertStringContainsString('5 answers for Thursday, January 7: OK.', $html);

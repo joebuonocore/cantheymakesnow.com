@@ -8,9 +8,8 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 /**
  * "Were you at Camelback today?" Great, Good, OK or Poor, in one tap: a check on the day's rating that no
  * forecast can give. Asked from 2 PM at the resort on a day we rated and it was open, and all the next day.
- * Kept: the resort, the day and the answer. Not when it came (beside our server's logs that could say who),
- * and nothing else about who: the browser remembers it has
- * answered (ctms.went), and Throttle stops floods. Answers never change a rating.
+ * Kept: how many gave each answer for a resort and a day. Not one by one, nor when or in what order (beside our
+ * server's logs that could say who): the browser remembers it has answered (ctms.went), and Throttle stops floods. Answers never change a rating.
  */
 class DayVotes
 {
@@ -81,8 +80,8 @@ class DayVotes
     public static function keep(string $slug, string $date, string $answer, ?Carbon $now = null): ?string
     {
         $id = self::resort($slug)->id;
-        DB::table(self::TABLE)->insert(['resort_id' => $id, 'date' => $date, 'answer' => $answer]);
-        return self::text($date, DB::table(self::TABLE)->where('resort_id', $id)->where('date', $date)->selectRaw('answer, COUNT(*) AS n')->groupBy('answer')->pluck('n', 'answer')->map(fn ($n) => (int) $n)->all());
+        DB::table(self::TABLE)->upsert([['resort_id' => $id, 'date' => $date, 'answer' => $answer, 'n' => 1]], ['resort_id', 'date', 'answer'], ['n' => DB::raw('n + 1')]);
+        return self::text($date, DB::table(self::TABLE)->where('resort_id', $id)->where('date', $date)->pluck('n', 'answer')->map(fn ($n) => (int) $n)->all());
     }
 
     protected static function resort(mixed $slug): ?Resort
@@ -95,7 +94,7 @@ class DayVotes
     {
         $from = ($now ?: Carbon::now('UTC'))->copy()->setTimezone($timeZone ?: 'America/New_York')->subDays(self::SHOW_DAYS - 1)->toDateString();
         $days = [];
-        foreach (DB::table(self::TABLE)->where('resort_id', $resortId)->where('date', '>=', $from)->selectRaw('date, answer, COUNT(*) AS n')->groupBy('date', 'answer')->get() as $r) {
+        foreach (DB::table(self::TABLE)->where('resort_id', $resortId)->where('date', '>=', $from)->get(['date', 'answer', 'n']) as $r) {
             $days[substr($r->date, 0, 10)][$r->answer] = (int) $r->n;
         }
         krsort($days);
@@ -121,10 +120,10 @@ class DayVotes
         return "{$n} answers for " . Carbon::parse($date)->format('l, F j') . ": {$word}{$split}."; // (Taps, not people: one connection can give a few.)
     }
 
-    /** Every answer since a date beside the rating that stood that morning (TrackRecord::skiers). */
+    /** The counts since a date beside the rating that stood that morning (TrackRecord::skiers). */
     public static function withRatings(string $since): \Illuminate\Support\LazyCollection
     {
         return DB::table(self::TABLE . ' as v')->join(LogVerdicts::TABLE . ' as c', fn ($j) => $j->on('c.resort_id', '=', 'v.resort_id')->on('c.date', '=', 'v.date'))
-            ->where('v.date', '>=', $since)->orderBy('v.id')->select(['v.resort_id', 'v.date', 'v.answer', 'c.rating'])->cursor();
+            ->where('v.date', '>=', $since)->orderBy('v.date')->orderBy('v.resort_id')->select(['v.resort_id', 'v.date', 'v.answer', 'v.n', 'c.rating'])->cursor();
     }
 }
