@@ -140,3 +140,6 @@ v1.27.1:
 v1.28.0:
     - "Each day's Should I go? rating, kept with the forecast it came from"
     - add_snapshot_ratings.php
+v1.29.0:
+    - "How we did, worked out daily, and answers to Were you there?"
+    - create_day_votes_and_track_records.php

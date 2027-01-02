@@ -1,2 +1,35 @@
-description = "Resort page: how was it? (release 3). Expects r."
+description = "Resort page, after \"Should I go?\": \"Were you at Camelback today?\" (from 2 PM there on a day we rated and it was open, and all the next day), what skiers said, and our wind record there (TrackRecord::at, DayVotes). The page is the same for everyone and can be hours old, so the browser picks the day and the wording from the times on the element, before it's drawn: nothing moves. track-record.js sends the answer. Expects r."
 ==
+{% set record = recordAt(r.slug) %}
+{% if record.ask|length or record.said or record.wind %}
+<section class="went" data-went data-slug="{{ r.slug }}" data-name="{{ r.name }}" data-days="{{ record.ask|json_encode }}" aria-label="How it was at {{ r.name }}"{{ record.said or record.wind ? '' : ' hidden' }}>
+    {% if record.ask|length %}
+        <div class="went__ask" data-went-ask hidden>
+            <p class="went__question" id="wentQuestion" data-went-question aria-live="polite"></p>
+            <div class="went__answers" role="group" aria-labelledby="wentQuestion">
+                {% for key, word in {great: 'Great', good: 'Good', ok: 'OK', poor: 'Poor'} %}<button type="button" data-answer="{{ key }}" aria-pressed="false">{{ word }}</button>{% endfor %}
+            </div>
+        </div>
+    {% endif %}
+    {% if record.said %}<p class="went__line" data-went-line data-went-said="{{ record.said.date }}">{{ record.said.text }}</p>{% endif %}
+    {% if record.wind %}<p class="went__line" data-went-line>{{ record.wind }} <a href="{{ 'how-we-did'|page({}, false) }}">How we did everywhere</a></p>{% endif %}
+</section>
+{% if record.ask|length %}
+<script>
+    // Which day to ask about, if any, and "today" or "yesterday": by the visitor's clock, before the page is drawn.
+    window.ctmsWent = function (box) {
+        var now = Date.now() / 1000, went = {}, day = null;
+        try { went = JSON.parse(localStorage.getItem('ctms.went')) || {}; } catch (e) {}
+        JSON.parse(box.getAttribute('data-days')).forEach(function (d) { if (now >= d.from && now < d.to) { day = d; } });
+        var ask = box.querySelector('[data-went-ask]');
+        ask.hidden = !day || [].concat(went[day.date] || []).indexOf(box.getAttribute('data-slug')) !== -1;
+        box.hidden = ask.hidden && !box.querySelector('[data-went-line]');
+        if (!ask.hidden) {
+            ask.setAttribute('data-date', day.date);
+            box.querySelector('[data-went-question]').textContent = 'Were you at ' + box.getAttribute('data-name') + ' ' + (now < day.turn ? 'today' : 'yesterday') + '?';
+        }
+    };
+    window.ctmsWent(document.currentScript.previousElementSibling);
+</script>
+{% endif %}
+{% endif %}
