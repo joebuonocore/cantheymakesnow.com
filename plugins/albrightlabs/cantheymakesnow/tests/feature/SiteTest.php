@@ -1973,7 +1973,7 @@ class SiteTest extends SiteTestCase
             $this->get('/trip-planner?state=VT&pass=nope')->assertStatus(200)->assertSee('Best bets in Vermont');
             $this->get('/trip-planner?state=VT&pass=ikon,ikon-base')->assertStatus(200)
                 ->assertSee('Best bets on your passes in Vermont')
-                ->assertSee('Your passes: Ikon + Ikon Base')
+                ->assertSee('data-trip-mine>Ikon + Ikon Base</option>', false)
                 ->assertSee('On your Ikon Pass or Ikon Base Pass');
         } finally {
             \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::useSeasons(null);

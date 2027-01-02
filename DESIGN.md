@@ -160,7 +160,7 @@ Where, what, email, top to bottom. "Near" and "Within" are labelled fields of on
 
 ### After "Should I go?" (`.next-step`)
 
-Two tiles of equal height, one above the other below 992px: nearby on the same days, and the good-day email. Nearby's rows fold on phones (the name over its days); the distance line never wraps, so the drive can be added without moving anything.
+Better nearby: up to three hills, a tile each in the same columns as the days above. Each says first when it's better ("Better on Monday"), then shows its days, with only the better ones filled in. The distance has a line to itself, so the drive can replace it without moving anything. Below them the good-day email is one row: what it is at the left, the field and button at the right. Layouts change by the panel's own width in rem (container queries), so large text gets the layout it has room for.
 
 ### Your settings (`.setup`, `partials/offer-near.htm`)
 
@@ -171,6 +171,8 @@ A question until something is set, then one line with Change. Never beside the p
 Its tables share column widths and scroll together on phones, the first column fixed, with a line saying so. The answer comes first ("Best day: Saturday at Stowe, rated Good.").
 
 ### Trip planner
+
+The form is one card on shared columns: a switch (near a place, or a state or region, never both on show), where and when on the first line, then what narrows it on the second, with the button at its end. Nothing is folded away. Three lines where the card is under 72rem, one field a line under 42rem.
 
 The answer, then the list, then the map (beside it from 992px). On phones the form folds once there's an answer. `.trip-chip` is a tick box drawn as a chip, and keeps its box. `.trip-bar` sticks to the bottom edge but has its own space after the last row.
 

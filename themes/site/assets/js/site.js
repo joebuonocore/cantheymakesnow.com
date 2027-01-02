@@ -3656,21 +3656,26 @@
                 form.elements.lat.value = position.coords.latitude.toFixed(2);
                 form.elements.lon.value = position.coords.longitude.toFixed(2);
                 form.elements.near.value = 'My location';
-                form.elements.state.value = '';
             }, function () { form.elements.near.focus(); }, { maximumAge: 600000, timeout: 10000 });
         });
         prefillNear(form, 'near');
-        form.elements.near.addEventListener('input', function () { clearPoint(); form.elements.state.value = ''; });
-        form.elements.state.addEventListener('change', function () {
-            if (form.elements.state.value) { clearPoint(); form.elements.near.value = ''; }
-        });
+        form.elements.near.addEventListener('input', clearPoint);
+        // Near a place, or a whole state: only the one that's showing is asked for.
+        var byState = form.querySelector('[name="trip_by"][value="state"]');
+        var by = function () {
+            form.elements.state.required = byState.checked;
+            if (!byState.checked) { prefillNear(form, 'near'); }
+        };
+        form.querySelectorAll('[name="trip_by"]').forEach(function (radio) { radio.addEventListener('change', by); });
+        by();
         // "My location" isn't a place name to look up; the coordinates carry it.
         form.addEventListener('submit', function () {
             var near = form.elements.near;
             var typed = near.value;
             var fields = [form.elements.lat, form.elements.lon, near, form.elements.state, form.elements.pass, form.elements.vert];
             if (form.elements.lat.value) { near.value = ''; }
-            fields.forEach(function (f) { f.disabled = !f.value; });
+            var other = byState.checked ? fields.slice(0, 3) : [form.elements.state];
+            fields.forEach(function (f) { f.disabled = !f.value || other.indexOf(f) !== -1; });
             // Usable again once the address is made: Back can bring this page out of memory as it is.
             setTimeout(function () {
                 fields.forEach(function (f) { f.disabled = false; });
@@ -4758,8 +4763,8 @@
             syncPassPickers();
             renderPassLines();
         });
-        // The trip planner's form: with more than one saved pass, a "Your passes" choice
-        // (all of them); the form starts on the saved passes (not once a search has run).
+        // The trip planner's form: with more than one saved pass, a choice with
+        // all of them; the form starts on the saved passes (not once a search has run).
         var trip = document.querySelector('[data-trip-pass]');
         var params = new URLSearchParams(window.location.search);
         var ids = myPasses().filter(function (id) { return trip && trip.querySelector('option[value="' + id + '"]'); });
@@ -4767,7 +4772,7 @@
             var mine = document.createElement('option');
             mine.value = ids.join(',');
             mine.setAttribute('data-trip-mine', '');
-            mine.textContent = 'Your passes: ' + ids.map(passName).map(shortPass).join(' + ');
+            mine.textContent = ids.map(passName).map(shortPass).join(' + ');
             trip.options[0].insertAdjacentElement('afterend', mine);
         }
         if (trip && ids.length && !params.has('pass') && !params.has('near') && !params.has('state') && !params.has('lat')) {
