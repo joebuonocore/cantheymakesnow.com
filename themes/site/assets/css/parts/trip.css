@@ -17,6 +17,9 @@
 .trip-form__must { min-width: 0; }
 .trip-form__must legend { margin-bottom: 0.3rem; font-size: inherit; font-weight: 400; line-height: inherit; }
 .trip-form__go { flex: none; }
+@container (max-width: 15.9rem) {
+    .trip-form__days { grid-template-columns: minmax(0, 1fr); } /* (large text on a phone) */
+}
 @container (min-width: 42rem) {
     /* Two to a line: where beside when, what narrows it below. */
     .trip-form__grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 2fr); }
@@ -92,7 +95,7 @@
 .trip-bar__clear.btn:hover { color: var(--bs-body-color); }
 
 @media (max-width: 575.98px) {
-    .trip-form { padding: 1rem; }
+    .trip-form { padding: 1rem min(1rem, 4vw); }
     .trip-form__go { width: 100%; }
     .trip-form__go, .trip-form .form-control, .trip-form .form-select, .trip-form .input-group .btn { min-height: 2.75rem; }
     .trip-chip span { min-height: 2.75rem; }
@@ -111,6 +114,11 @@
     .trip-bar { column-gap: 0.5rem; }
     .trip-bar__word { display: none; } /* "Compare 3" */
     .trip-bar__clear.btn { padding-inline: 0.25rem; }
+}
+@media (scripting: none) {
+    /* The switch needs a script to leave the other's fields out: without one, both show, as plain fields. */
+    .trip-by { display: none; }
+    .trip-form .trip-form__grid :is(.trip-form__near, .trip-form__within, .trip-form__state) { display: flex !important; }
 }
 @media (forced-colors: active) {
     .trip-chip span { border-color: ButtonText; }

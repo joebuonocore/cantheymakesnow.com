@@ -18,7 +18,7 @@ description = "Resort page, after \"Should I go?\": nearby on the same days, and
                 <p class="next-hill__why">{% if near.closed %}{{ h.best.rating == 'powder' ? 'Powder day' : h.best.label }} on {{ h.best.date|date('l') }}{% else %}Better {% if up|length == days|length and up|length > 1 %}{{ up|length == 2 ? 'both' : 'all three' }} days{% else %}{{ up|length == 1 ? 'on ' ~ up|first.date|date('l') : up|map(d => d.date|date('D'))|join(', ', ' and ') }}{% endif %}{% endif %}</p>
                 <p class="next-hill__far" data-far>{{ h.distanceMi|distance|raw }} from here</p>
                 <ul class="next-hill__days" aria-label="Its next days">
-                    {% for d in h.days %}<li{{ d and (d.up or near.closed) ? ' class="is-up"' }}>{% if d %}{% partial 'rating-pill' d=d %}{% else %}<span class="next-hill__none">{{ days[loop.index0].date|date('D') }} –</span>{% endif %}</li>{% endfor %}
+                    {% for d in h.days %}<li{{ d and (near.closed ? d.rating != 'closed' : d.up) ? ' class="is-up"' }}>{% if d %}{% partial 'rating-pill' d=d %}{% else %}<span class="next-hill__none">{{ days[loop.index0].date|date('D') }} –</span>{% endif %}</li>{% endfor %}
                 </ul>
             </div></li>
             {% endfor %}
