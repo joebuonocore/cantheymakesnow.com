@@ -1224,13 +1224,6 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 }
 
 /* --- Trip planner --- */
-.trip-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr)); gap: 0.5rem 2rem; margin: 1rem 0 0.5rem; font-size: 0.85rem; }
-.trip-form fieldset { min-width: 0; }
-.trip-form legend { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; }
-.trip-form__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem; }
-.trip-form__row label { display: flex; flex-direction: column; gap: 0.25rem; flex: 1 1 8rem; }
-.trip-form__row label:first-child { flex-basis: 14rem; }
-.trip-form__row .input-group { flex-wrap: nowrap; }
 .trip-form__or { padding-bottom: 0.45rem; color: var(--text-muted); }
 .trip-results__title { margin: 1.5rem 0 0.75rem; }
 .trip-results__days { max-width: 24rem; }

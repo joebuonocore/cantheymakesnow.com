@@ -113,16 +113,26 @@ class NextStepTest extends SiteTestCase
         $page = $this->get('/resorts/test-peak')->assertStatus(200)->getContent();
         $near = substr($page, $from = strpos($page, '<section class="next-near"'), strpos($page, '</section>', $from) - $from);
         $text = preg_replace('/\s+/', ' ', strip_tags($near));
-        $this->assertStringContainsString('Nearby on the same days rated higher on at least one, within 200 miles (320 km)', $text);
-        // This resort first, then the better hill: linked, its state, how far, and a rating for each of the three days on the tiles above.
-        $this->assertMatchesRegularExpression('/Test-peak This resort (Poor|Fair|Good|Powder) .*Snowy Hill VT 26 mi \(4[12] km\) away( Powder){3}/', $text);
+        $this->assertStringContainsString('Better nearby within 200 miles (320 km)', $text);
+        // The better hill: linked, its state, when it's better, how far, and a rating for each of the three days on the tiles above.
+        $this->assertMatchesRegularExpression('/Snowy Hill VT Better all three days 26 mi \(4[12] km\) from here( ?\w{3} Powder){3}/', $text);
         $this->assertStringContainsString('<a href="' . url('/resorts/snowy-hill') . '">Snowy Hill</a>', $near);
         $this->assertStringNotContainsString('Dull Hill', $near);
         $this->assertStringNotContainsString('Shut Hill', $near);
         $this->assertStringContainsString('/compare?r=test-peak,snowy-hill"', $near);
         preg_match_all('#<li class="verdict-day"[^>]*data-date="([^"]+)"#', $page, $tiles);
-        preg_match_all('#<th scope="col" role="columnheader">([^<]+)</th>#', $near, $heads);
-        $this->assertSame(array_map(fn ($d) => \Carbon\Carbon::parse($d)->format('D, M j'), $tiles[1]), $heads[1]);
+        preg_match_all('/(\w{3}) Powder/', $text, $heads);
+        $this->assertSame(array_map(fn ($d) => \Carbon\Carbon::parse($d)->format('D'), $tiles[1]), $heads[1]);
+        // Better on some of them: only those are named, and only those stand out.
+        $verdict = json_decode(Resort::where('slug', 'snowy-hill')->toBase()->value('last_verdict'), true);
+        $dull = json_decode(Resort::where('slug', 'dull-hill')->toBase()->value('last_verdict'), true);
+        $some = $verdict;
+        $some['days'][0] = $dull['days'][0];
+        Resort::where('slug', 'snowy-hill')->update(['last_verdict' => json_encode($some)]);
+        \Cache::flush();
+        $page = $this->get('/resorts/test-peak')->getContent();
+        $this->assertStringContainsString('Better ' . $heads[1][1] . ' and ' . $heads[1][2] . '</p>', $page);
+        $this->assertSame(2, substr_count($page, '<li class="is-up">'));
 
         // Nobody better: said once, with how many we looked at.
         Resort::where('slug', 'snowy-hill')->update(['last_verdict' => Resort::where('slug', 'dull-hill')->toBase()->value('last_verdict')]);

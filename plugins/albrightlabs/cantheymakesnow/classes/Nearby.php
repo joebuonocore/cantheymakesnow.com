@@ -21,7 +21,8 @@ class Nearby
      * $slug, $lat, $lon: the resort. $kept: its days as stored (DayVerdict::stored()['days']), soonest first.
      * $all: DayRatings::all(). Returns
      *  'mine'   => the resort's own rating for each of up to DAYS days (pills, as partials/rating-pill.htm takes them),
-     *  'hills'  => up to SHOW hills: slug, name, state, lat, lon, distanceMi, days (a pill or null for each of those dates),
+     *  'hills'  => up to SHOW hills: slug, name, state, lat, lon, distanceMi, days (a pill or null for each of those dates, with
+     *              up: rated higher than here that day) and best (its highest rated of them, the first of equals),
      *  'open'   => how many hills in reach are open on at least one of the days, 'radius' => that reach in miles,
      *  'closed' => whether the resort itself is closed for the season on all of them,
      * or null without a rated day.
@@ -77,13 +78,25 @@ class Nearby
         usort($hills, fn ($a, $b) => [$closed ? 0 : $b['worth'], $a['miles'], $a['slug']] <=> [$closed ? 0 : $a['worth'], $b['miles'], $b['slug']]);
         return [
             'mine' => array_map(fn ($d) => self::pill($d['date'], [$d['rating'], (int) ($d['score'] ?? 0), !empty($d['early']), DayVerdict::unsure($d), $d['new'] ?? null]), $kept),
-            'hills' => array_map(fn ($h) => ['slug' => $h['slug'], 'name' => $all[$h['slug']]['name'], 'state' => $all[$h['slug']]['state'], 'lat' => $all[$h['slug']]['lat'], 'lon' => $all[$h['slug']]['lon'],
-                'distanceMi' => max(1, (int) round($h['miles'])),
-                'days' => array_map(fn ($d) => isset($all[$h['slug']]['days'][$d['date']]) ? self::pill($d['date'], $all[$h['slug']]['days'][$d['date']]) : null, $kept)], array_slice($hills, 0, self::SHOW)),
+            'hills' => array_map(fn ($h) => self::hill($h, $kept, $all[$h['slug']]), array_slice($hills, 0, self::SHOW)),
             'open' => count($reach),
             'radius' => $radius,
             'closed' => $closed,
         ];
+    }
+
+    /** A hill as its card shows it: $h from find(), $row its entry in DayRatings::all(). */
+    protected static function hill(array $h, array $kept, array $row): array
+    {
+        $days = array_map(function ($mine) use ($row) {
+            $day = $row['days'][$mine['date']] ?? null;
+            // (As find() counts it: a closed day is no better than Poor, and a "?" promises nothing.)
+            return $day ? self::pill($mine['date'], $day) + ['up' => $day[0] !== 'closed' && !$day[3] && max(0, $day[1]) > max(0, (int) ($mine['score'] ?? 0))] : null;
+        }, $kept);
+        $rated = array_filter($days);
+        usort($rated, fn ($a, $b) => [$b['score'], $a['date']] <=> [$a['score'], $b['date']]);
+        return ['slug' => $h['slug'], 'name' => $row['name'], 'state' => $row['state'], 'lat' => $row['lat'], 'lon' => $row['lon'],
+            'distanceMi' => max(1, (int) round($h['miles'])), 'days' => $days, 'best' => $rated[0] ?? null];
     }
 
     /** One day of DayRatings::all() as the rating pill takes it. */
