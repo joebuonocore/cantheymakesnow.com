@@ -5299,9 +5299,46 @@
         });
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot);
-    } else {
+    // ---- For the parts in assets/js/parts ------------------------------------------------
+    // Helpers they share with this file, and a start that one failing part can't keep from the others.
+    CTMS.kit = {
+        store: store, track: track, notice: notice, readJson: readJson,
+        el: function (tag, className, text) {
+            var node = document.createElement(tag);
+            if (className) { node.className = className; }
+            if (text !== undefined && text !== null) { node.textContent = text; }
+            return node;
+        },
+        units: units, appendUnits: appendUnits, stateLabel: stateLabel, ccShown: ccShown, country: country,
+        ratingBar: ratingBar, ratingKey: ratingKey, CHECK_OPEN: CHECK_OPEN,
+        // Where they start from and how far they'll go.
+        myNear: myNear, setNear: setNear, findPlace: findPlace, prefillNear: prefillNear, NEAR_RADII: NEAR_RADII, NEAR_DEFAULT: NEAR_DEFAULT,
+        myRadius: myRadius, myUnit: myUnit, myHours: myHours, hasLimit: hasLimit, limitText: limitText, setDistance: setDistance,
+        driveMinutes: driveMinutes, driveText: driveText, milesBetween: milesBetween, distanceText: distanceText, radiusText: radiusText,
+        // Their passes.
+        myPasses: myPasses, setPasses: setPasses, addPass: addPass, removePass: removePass, passName: passName, passList: passList, shortPass: shortPass,
+        // Saved and recent resorts.
+        sortResorts: sortResorts, resortDistance: resortDistance, distanceLabel: distanceLabel, MAX_FAVORITES: MAX_FAVORITES, currentAnswer: currentAnswer
+    };
+    var booted = false;
+    var waiting = [];
+    function start(part) {
+        try {
+            part();
+        } catch (e) {
+            setTimeout(function () { throw e; });
+        }
+    }
+    CTMS.ready = function (part) { booted ? start(part) : waiting.push(part); };
+    document.addEventListener('ctms:booted', function () { booted = true; waiting.splice(0).forEach(start); });
+    function go() {
         boot();
+        document.dispatchEvent(new CustomEvent('ctms:booted'));
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', go);
+    } else {
+        go();
     }
 })();

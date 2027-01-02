@@ -114,6 +114,13 @@ class Plugin extends PluginBase
             $this->app->make(\Illuminate\Contracts\Http\Kernel::class)->prependMiddleware(\AlbrightLabs\CanTheyMakeSnow\Classes\PageCopies::class);
         }
 
+        // The CMS's visit log is off (config/dashboard.php): browsers that got its cookie before January 2, 2027 drop it.
+        \Event::listen('cms.page.display', function () {
+            if (request()->cookies->has('oc_clid')) {
+                \Cookie::queue(\Cookie::forget('oc_clid'));
+            }
+        });
+
         // Forge deploys each release into its own folder but shares storage/,
         // and October keys compiled Twig templates by theme path alone. A copy
         // compiled from the previous release just before the switch looks

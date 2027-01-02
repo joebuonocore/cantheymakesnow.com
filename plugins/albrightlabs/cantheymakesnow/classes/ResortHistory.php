@@ -101,6 +101,8 @@ class ResortHistory
     public static function snapshotRows(int $resortId, array $result, Carbon $now): array
     {
         $issued = $now->copy()->setTimezone($result['timeZone'] ?? 'America/New_York')->toDateString();
+        // "Should I go?" for each of those days, where the resort has one.
+        $rated = array_column($result['resort']['verdict']['days'] ?? [], null, 'date');
         return array_map(fn ($d) => [
             'resort_id' => $resortId,
             'issued_on' => $issued,
@@ -112,6 +114,8 @@ class ResortHistory
             'high_c' => $d['highC'],
             'low_c' => $d['lowC'],
             'hours_covered' => (int) $d['hoursCovered'],
+            'rating' => $rated[$d['date']]['rating'] ?? null,
+            'score' => $rated[$d['date']]['score'] ?? null,
         ], $result['daily'] ?? []);
     }
 }

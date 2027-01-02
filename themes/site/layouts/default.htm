@@ -227,7 +227,7 @@ description = "Default layout"
         <meta name="twitter:title" content="{{ ogTitle ?: this.page.meta_title }}" />
         <meta name="twitter:description" content="{{ this.page.meta_description }}" />
 
-        <link rel="stylesheet" href="{{ ['assets/css/custom.css']|theme }}" />
+        <link rel="stylesheet" href="{{ ['assets/css/custom.css', 'assets/css/parts/setup.css', 'assets/css/parts/next-step.css', 'assets/css/parts/compare.css', 'assets/css/parts/trip.css', 'assets/css/parts/lists.css', 'assets/css/parts/track-record.css', 'assets/css/parts/trip-watch.css']|theme }}" />
         <link rel="stylesheet" href="{{ ['assets/css/tw.css']|theme }}" />
         {# Bootstrap 5.3.3, unchanged, from our own site: no other company sees who loads a page. After ours, as before. #}
         <link rel="stylesheet" href="{{ ['assets/vendor/bootstrap-5.3.3.min.css']|theme }}" />
@@ -266,7 +266,7 @@ description = "Default layout"
         {% placeholder footer %}
 
         {% framework extras %}
-        <script src="{{ ['assets/js/site.js']|theme }}"></script>
+        <script src="{{ ['assets/js/site.js', 'assets/js/parts/setup.js', 'assets/js/parts/next-step.js', 'assets/js/parts/compare.js', 'assets/js/parts/trip.js', 'assets/js/parts/lists.js', 'assets/js/parts/track-record.js', 'assets/js/parts/trip-watch.js']|theme }}"></script>
         {% scripts %}
     </body>
 </html>

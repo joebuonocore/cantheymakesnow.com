@@ -1,0 +1,3 @@
+description = "A day's \"Should I go?\" rating as a small badge: the key's swatch, the day and the word (\"Sat Good\"). Expects d (DayRatings::days): rating, label, short, name, early, check. Pass day=false to leave the day out."
+==
+<span class="verdict-pill verdict-pill--sm" data-rating="{{ d.rating }}"{% if d.check %} title="May not be open that day: check first"{% endif %}><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar{{ d.early ? ' is-early' }}" data-rating="{{ d.rating }}"></span></span>{{ day is same as(false) ? '' : d.short ~ ' ' }}{{ d.rating == 'powder' ? 'Powder' : d.label }}{{ d.check ? '?' }}{% if d.early %}<span class="visually-hidden"> (early look)</span>{% endif %}</span>
