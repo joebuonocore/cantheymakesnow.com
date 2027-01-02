@@ -139,7 +139,7 @@ function onStart()
                                 <h3>Within 2 hours?</h3>
                                 <ul class="record__rows">{% for a, label in ahead %}{{ m.row(label, s.mixed[a], 'were that close', 'weren’t') }}{% endfor %}</ul>
                             </div>
-                            {{ m.covers(s, 'resorts', s.mixed[1]) }}
+                            {{ m.covers(s|merge({resorts: s.mixed[1].resorts, days: s.mixed[1].days}), 'resorts', s.mixed[1]) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
                                 <li>Whether the guns ran. Cold enough is the weather; the rest is up to the resort. Resorts with no snow guns are left out.</li>
