@@ -127,11 +127,11 @@ class NextStepTest extends SiteTestCase
         // Nobody better: said once, with how many we looked at.
         Resort::where('slug', 'snowy-hill')->update(['last_verdict' => Resort::where('slug', 'dull-hill')->toBase()->value('last_verdict')]);
         $text = preg_replace('/\s+/', ' ', strip_tags($this->get('/resorts/test-peak')->getContent()));
-        $this->assertStringContainsString('None of the 2 open hills within 200 miles (320 km) is rated higher on these days.', $text);
+        $this->assertStringContainsString('None of the 2 other hills we rate within 200 miles (320 km) is rated higher on these days.', $text);
         Resort::where('slug', 'snowy-hill')->update(['is_enabled' => false]);
-        $this->get('/resorts/test-peak')->assertSee("The one other open hill within", false)->assertDontSee('/compare?r=test-peak,dull-hill"', false);
+        $this->get('/resorts/test-peak')->assertSee("The one other hill we rate within", false)->assertDontSee('/compare?r=test-peak,dull-hill"', false);
         Resort::whereIn('slug', ['dull-hill', 'shut-hill'])->update(['is_enabled' => false]);
-        $this->get('/resorts/test-peak')->assertSee("We don't know of another hill open within", false);
+        $this->get('/resorts/test-peak')->assertSee("We don't rate another hill within", false);
     }
 
     public function testThePageHoldsUpWithoutARating()
@@ -421,5 +421,41 @@ class NextStepTest extends SiteTestCase
         // The card on a page: its pass line, ticked, and the big towns' points for the same on a visitor's passes.
         \Cache::forget('weekend-previews');
         $this->get('/season')->assertSee('name="on_passes" class="form-check-input" checked', false)->assertSee('data-town="Boston" data-lat="42.36"', false)->assertSee('data-pass-names', false);
+    }
+
+    public function testPassesNeverGoInALinkWeSend()
+    {
+        $sub = $this->subscribe($this->subscriber(['email' => 'one@example.test']), $this->resort('test-peak'), now());
+        $link = $sub->confirmUrl(Subscription::addGood('sat,sun'), ['ikon-base', 'indy-base']);
+        $this->assertStringNotContainsString('ikon', urldecode($link));
+        parse_str((string) parse_url($link, PHP_URL_QUERY), $query);
+        $this->assertSame('ikon-base,indy-base', Subscription::keptPasses($query['with']));
+        // Someone else's guess, or one that has run out: no passes, and the page says what it adds without them.
+        foreach (['', 'ikon-base', str_repeat('0', 16), ['x'], null] as $other) {
+            $this->assertNull(Subscription::keptPasses($other));
+        }
+    }
+
+    public function testTheWeekendEmailAddedToOtherAlertsSaysItCoversEveryResort()
+    {
+        $this->hill('test-peak', 'good');
+        $this->passes(['test-peak'], []);
+        $sub = new Subscription();
+        $sub->forceFill(['subscriber_id' => $this->subscriber(['email' => 'one@example.test', 'confirmed_at' => now()])->id, 'area_label' => 'Stowe, VT', 'area_lat' => 44.53, 'area_lon' => -72.78, 'area_radius_mi' => 200,
+            'snowmaking' => false, 'powder' => true, 'powder_threshold_in' => 6, 'confirmed_at' => now()])->save();
+        $card = ['email' => 'one@example.test', 'place' => '', 'lat' => '44.53', 'lon' => '-72.78', 'radius' => 'auto', 'powder_threshold_in' => 6, 'powder' => 0, 'weekend' => 1, 'good_days' => ''];
+        $this->signUp($card + ['passes' => 'ikon-base'], 'onSubscribeArea');
+        $this->assertStringContainsString('at any resort there like your other alerts, not only on your passes', preg_replace('/\s+/', ' ', $this->mail()));
+        $this->assertNull($sub->fresh()->passes, 'and nothing changes without the link');
+    }
+
+    public function testAPointWithoutATownIsNeverOfferedAsAStartingPoint()
+    {
+        $partial = file_get_contents(dirname(__DIR__, 5) . '/themes/site/partials/offer-near.htm');
+        $twig = fn (string $label) => \Twig::parse(substr($partial, strpos($partial, "==\n") + 3), ['label' => $label, 'lat' => 48.21, 'lon' => 16.37]);
+        $this->assertStringContainsString('data-offer-near', $twig('Vienna, Austria'));
+        foreach (['your area', 'your location', ''] as $nowhere) {
+            $this->assertStringNotContainsString('data-offer-near', $twig($nowhere), $nowhere);
+        }
     }
 }

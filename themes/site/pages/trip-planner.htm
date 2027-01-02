@@ -139,7 +139,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                     {% endif %}
                     {% if plan.elsewhere %}<p class="trip-answer__left">We only know about {{ plan.elsewhere|map(k => plan.mustHaves[k].text)|join(' and ') }} in the US and Canada, so this list doesn't go by {{ plan.elsewhere|length == 1 ? 'that' : 'those' }}.</p>{% endif %}
                 </header>
-                {% if plan.area.place is defined and plan.area.lat is defined %}{% partial 'offer-near' label=plan.area.place lat=plan.area.lat|round(2) lon=plan.area.lon|round(2) %}{% endif %}
+                {% if count and plan.area.place is defined and plan.area.lat is defined %}{% partial 'offer-near' label=plan.area.place lat=plan.area.lat|round(2) lon=plan.area.lon|round(2) %}{% endif %}
                 {% if count %}
                     {% set top = plan.results|slice(0, 4)|map(r => r.slug) %}
                     {% set countries = plan.results|map(r => r.state|cc) %}
@@ -176,7 +176,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                         <noscript><p class="trip-board__noscript"><button type="submit" form="tripCompare" class="btn btn-primary">Compare the ones I ticked</button></p></noscript>
                         <div class="trip-bar" data-trip-bar hidden>
                             <a class="btn btn-primary trip-bar__compare" href="{{ 'compare'|page }}" data-trip-compare>Compare <span data-trip-count>2</span><span class="trip-bar__word"> resorts</span></a>
-                            <span class="trip-bar__more" data-trip-one>Tick one more to compare</span>
+                            <span class="trip-bar__more" data-trip-one>Tick one more to compare</span><span class="trip-bar__more" data-trip-most hidden>Four is the most</span>
                             {% if plan.passDates %}<a class="trip-bar__passes" href="{{ 'pass-planner'|page({}, false) }}" data-trip-passes>Which pass<span class="trip-bar__long"> covers <span data-trip-them>them</span></span>?</a>{% endif %}
                             <button type="button" class="btn trip-bar__clear" data-trip-clear>Clear<span class="visually-hidden"> the ticks</span></button>
                         </div>
@@ -229,6 +229,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                         {% for w in plan.loosen %}<li><a href="{{ 'trip-planner'|page }}{{ w.url }}" rel="nofollow"><span class="tiles__name">{% if w.kind == 'has' %}Without {{ plan.mustHaves[w.value].text }}{% elseif w.kind == 'vert' %}Any size of mountain{% elseif w.kind == 'all' %}Without the must-haves{% elseif w.kind == 'radius' %}Within {{ w.value|radius|raw }}{% elseif w.kind == 'hours' %}Within {{ w.value }} hours' drive{% elseif w.kind == 'days' %}Any of the next seven days{% else %}Not only on your {{ plan.passes|length > 1 ? 'passes' : 'pass' }}{% endif %}{{ w.plain ?? false ? ', without the must-haves' }}</span> <span>{{ w.count }} {{ w.count == 1 ? 'resort' : 'resorts' }}</span></a></li>{% endfor %}
                     </ul>
                 {% endif %}
+                {% if not count and plan.area.place is defined and plan.area.lat is defined %}{% partial 'offer-near' label=plan.area.place lat=plan.area.lat|round(2) lon=plan.area.lon|round(2) %}{% endif %}
                 {% partial 'trip-later' plan=plan q=q %}
             {% else %}
                 <h2 class="section-title trip-results__title">Or start with a state or region</h2>

@@ -156,7 +156,7 @@ Where, what, email, top to bottom. "Near" and "Within" are labelled fields of on
 
 ### Ratings beside a name (`partials/rating-pill.htm`, Twig `ratingPill(slug)`)
 
-"Sat Good": the key's swatch, the day and the word, always from `DayRatings`. In tables it sits at the right of the name's cell, and under the name on phones; on boards before the amount, and under it on phones. Explain it once a page (`rating-note`). Nothing where there's no current rating.
+"Sat Good": the key's swatch, the day and the word, always from `DayRatings`. In tables it sits at the right of the name's cell, and under the name on phones; on boards before the amount, and under it on phones; in the short top lists under the name at every width. Explain it once a page (`rating-note`). Nothing where there's no current rating.
 
 ### After "Should I go?" (`.next-step`)
 

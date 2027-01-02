@@ -210,9 +210,10 @@ class Subscription extends Model
      */
     public function confirmUrl(?string $add = null, array $passIds = []): string
     {
-        // ($add: 'weekend' or addGood(), for a link that adds only that to alerts already on, and $passIds whose blackout days it skips: add().)
+        // ($add: 'weekend' or addGood(), for a link that adds only that to alerts already on, and $passIds whose blackout days it skips: add().
+        // The passes themselves stay here, under a key that says nothing: an address ends up in logs.)
         $path = URL::temporarySignedRoute('ctms.alerts.confirm', $this->confirmUntil(),
-            ['subscription' => $this->id] + ($add ? ['add' => $add] : []) + ($add && $passIds ? ['passes' => implode(',', $passIds)] : []), false);
+            ['subscription' => $this->id] + ($add ? ['add' => $add] : []) + ($add && $passIds ? ['with' => $this->keepPasses($passIds)] : []), false);
         return url($path);
     }
 
@@ -221,6 +222,26 @@ class Subscription extends Model
     {
         $week = now()->addDays(self::CONFIRM_LINK_DAYS);
         return $this->isTrip() ? $week->min(\AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::until($this->trip_zone, $this->tripDates()[0])) : $week;
+    }
+
+    /** Passes for a link's "with", kept as long as the link works. */
+    protected function keepPasses(array $passIds): string
+    {
+        $key = substr(hash_hmac('sha256', $this->id . ':' . implode(',', $passIds), (string) config('app.key')), 0, 16);
+        self::linkStore()->put('alert-passes:' . $key, implode(',', $passIds), now()->addDays(self::CONFIRM_LINK_DAYS + 1));
+        return $key;
+    }
+
+    /** What keepPasses() kept, as "ikon-base,ikon", or null (the page and the button then both go without). */
+    public static function keptPasses($key): ?string
+    {
+        return is_string($key) && preg_match('/^[0-9a-f]{16}$/', $key) ? self::linkStore()->get('alert-passes:' . $key) : null;
+    }
+
+    /** (The store a release doesn't empty.) */
+    protected static function linkStore()
+    {
+        return \Cache::store('kept');
     }
 
     /** Good days as a link's "add": 'good-sat-sun' for "sat,sun". */

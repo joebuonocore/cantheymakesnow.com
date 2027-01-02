@@ -67,6 +67,15 @@ No other company sees a visitor who just reads a page in Europe: styles and scri
 - Canada or Europe passes about 10% of visitors.
 - Google changes consent mode, or once a year (next: December 2027).
 
+## What the browser keeps since releases 1 and 2 (January 2027)
+
+None of it is sent to us as such; /privacy names each in words.
+
+- `ctms.recents`: each entry also has `days` (different days it was opened on) and `last`. A resort opened on two days, the last within a month, is asked for by name (`/embed/{slug}.json`) to draw it on the home page, like a saved one.
+- `ctms.notMine`: up to 50 resorts they told us not to suggest. `ctms.nearNo`: up to ten places (rounded) they didn't want as a starting point.
+- `ctms.list` (this tab only): nearest first, only my passes.
+- Alerts: a resort's good-day alert can now keep pass products (`subscriptions.passes`), as an area's could. The link that adds good days to alerts already on carries a key, not the passes (kept a week in our own cache).
+
 ## The CMS's own visit log (found and stopped January 1, 2027)
 
 October CMS keeps "internal traffic statistics" unless told not to. From November 11, 2026 it saved each page view with the full IP address, a visitor number and the browser, with no end date, and set a five-year cookie, `oc_clid`, for everyone, Europe included. /privacy didn't mention it, and nobody used it: the admin pages that show it are off.

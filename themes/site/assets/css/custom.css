@@ -390,7 +390,9 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 @media (max-width: 767.98px) {
     /* The tables fit a phone: every cell can wrap. */
     .resort-list__table.resort-list__table { min-width: 0; }
-    .resort-list__table.resort-list__table :is(thead th, tbody th, td) { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+    .resort-list__table.resort-list__table :is(thead th, tbody th, td) { white-space: normal; vertical-align: top; }
+    .resort-list__table.resort-list__table tbody th > a { overflow-wrap: anywhere; }
+    .resort-list__table.resort-list__table td { overflow-wrap: break-word; }
     .resort-list__table--open-now thead th:first-child { width: 31%; }
     .resort-list__table--open-now thead th:nth-child(2) { width: 24%; }
     .resort-list__table--ski-by-train.resort-list__table--ski-by-train thead th:first-child { width: 38%; }
@@ -2833,8 +2835,6 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 .outlook__note > span + span::before { content: " · "; }
 /* Your resorts (home page): name, today's rating with its first reason, then the answer and new snow. */
 .verdict-pill--sm { gap: 0.4rem; padding: 0.15rem 0.55rem 0.15rem 0.3rem; font-size: 0.78rem; font-weight: 600; flex: none; }
-/* A day's rating inside a day box (Compare's table): the same badge, small. */
-    background: color-mix(in srgb, var(--bs-body-color) 9%, transparent); color: var(--bs-body-color); white-space: nowrap; }
 /* One set of columns for every row (subgrid), so the ratings and the facts line up down the list. */
 /* Saved resorts' heads: the title, then "Sort by" on the right (it wraps under on phones). */
 .my-home__head, .my-resorts__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; }

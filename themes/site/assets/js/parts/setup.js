@@ -47,8 +47,11 @@
                 line.appendChild(document.createTextNode((near ? '\u00a0· ' : '') + names + (passes.length > 2 ? ' and ' + (passes.length - 2) + ' more' : '') + (near ? '' : ' · no starting point yet')));
             }
         }
+        // A starting point on its own changes little on the home page, so the line leads to what it's good for.
+        var nearest = card.querySelector('[data-setup-nearest]');
         function show(open) {
             var near = kit.myNear();
+            nearest.hidden = !near;
             var passes = kit.myPasses();
             var set = !!near || passes.length > 0;
             card.setAttribute('data-state', set ? 'set' : 'ask');

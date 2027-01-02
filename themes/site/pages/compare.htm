@@ -107,7 +107,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                                 </tbody>
                             </table>
                         </div>
-                        <p class="state-table__note compare-note">Under each rating: new snow to ski that day (from 4 PM the day before to 2 PM), then hours cold enough to make snow, where there's snowmaking. {% if picked|length > 1 %}A day's best is highlighted when they aren't all level: the highest rating, then the most new snow. {% endif %}Later days are less certain. A "?" means it may not be open, so check first. <span class="compare-note__pass"><span class="text-nowrap"><span class="rating-key__cell is-hatched" aria-hidden="true"></span> Striped</span> days aren't on your passes: blacked out, or not valid.</span></p>
+                        <p class="state-table__note compare-note">Under each rating: new snow to ski that day (from 4 PM the day before to 2 PM; pages that give a calendar day's snow can differ), then hours cold enough to make snow, where there's snowmaking. {% if picked|length > 1 %}A day's best is highlighted when they aren't all level: the highest rating, then the most new snow (an inch or more). {% endif %}Later days are less certain. A "?" means it may not be open, so check first. <span class="compare-note__pass"><span class="text-nowrap"><span class="rating-key__cell is-hatched" aria-hidden="true"></span> Striped</span> days are closed, or not covered by your passes.</span></p>
                     {% endif %}
                 </section>
 
@@ -123,7 +123,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                                 <tr><th scope="row">Lifts today</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.hours %}{{ f.hours|replace({' AM': ' AM', ' PM': ' PM'}) }}{% elseif not f.hoursNote %}{{ unknown|raw }}{% endif %}{% if f.hoursNote %}<span class="compare-grid__line compare-grid__note">{{ f.hoursNote|replace({' AM': ' AM', ' PM': ' PM'}) }}</span>{% endif %}</td>{% endfor %}</tr>
                             </tbody>
                             <tbody>
-                                <tr class="compare-group"><th scope="rowgroup">The mountain</th>{{ names|raw }}</tr>
+                                <tr class="compare-group"><th scope="rowgroup">Size and trails</th>{{ names|raw }}</tr>
                                 <tr><th scope="row">Vertical</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.vertical %}<strong>{{ f.vertical|height|raw }}</strong>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
                                 <tr><th scope="row">Summit</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{{ f.summit ? f.summit|height|raw : unknown|raw }}</td>{% endfor %}</tr>
                                 <tr><th scope="row">Trails</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.trails and f.trails.total %}<strong>{{ f.trails.total }}</strong>{% if f.trails.miles %}<span class="compare-grid__line compare-grid__note">{{ f.trails.miles|runLength|raw }} in all</span>{% endif %}{% elseif f.trails and f.trails.miles %}<strong>{{ f.trails.miles|runLength|raw }}</strong> <span class="compare-grid__note">of runs</span>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>

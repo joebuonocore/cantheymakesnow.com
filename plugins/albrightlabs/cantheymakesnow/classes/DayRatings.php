@@ -19,7 +19,7 @@ class DayRatings
         if (app()->runningUnitTests()) {
             return self::work();
         }
-        return Cache::flexible(self::KEY, [300, 3600], fn () => self::work());
+        return Cache::flexible(self::KEY, [300, 3600], fn () => self::work(), ['seconds' => 60]); // (The lock runs out, should a worker be stopped half-way.)
     }
 
     protected static function work(): array

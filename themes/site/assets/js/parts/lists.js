@@ -228,7 +228,7 @@
                 var got = drawNear(near, drive);
                 page.setAttribute('data-by', 'near');
                 out.hidden = false;
-                tell(mineOn && !got.total ? none : 'Closest to ' + near.label + ' first.' + (got.byDrive ? ' Drive times assume no traffic or snow.' : '')
+                tell(mineOn && !got.total ? none : (got.byDrive ? 'Drive times assume no traffic or snow.' : '')
                     + (got.closest > FAR && document.querySelector('[data-places]') ? ' They\'re all far from there: pick your own part of the world above.' : '') + dates, true);
             });
         }
