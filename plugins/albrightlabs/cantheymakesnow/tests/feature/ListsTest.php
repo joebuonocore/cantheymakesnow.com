@@ -129,7 +129,7 @@ class ListsTest extends SiteTestCase
         $this->assertStringContainsString("Vermont 3 · {$tracked} resorts in Vermont now", $page);
         $this->assertStringContainsString('/open-now#nearest"', $html);
         $this->assertMatchesRegularExpression('#Old RI 1\s*</dd>#', $html, 'none tracked there, no link');
-        $this->get('/embed')->assertStatus(200)->assertSee('Looking for a forecast?')->assertSee('Add a snowmaking widget to your site');
+        $this->get('/embed')->assertStatus(200)->assertSee('If you want a forecast, each resort has its own page.')->assertSee('Add a snowmaking widget to your site');
         $this->get('/features')->assertStatus(200)->assertSee('The next seven ski days')->assertDontSee('next three ski days');
     }
 }

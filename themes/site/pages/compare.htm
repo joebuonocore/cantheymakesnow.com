@@ -33,7 +33,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                 })(document.currentScript.parentNode);
             </script>
             <h1 class="page-title">Compare ski resorts</h1>
-            <p class="prose">Pick up to four resorts to see them side by side: each day's rating for the week, the mountains themselves, what's open today, and the snow on the way. The page link updates as you pick, so you can share the comparison.</p>
+            <p class="prose">Pick up to four resorts to see them side by side: each day's rating for the week, each mountain's size and lifts, what's open today, and the snow on the way. The page link updates as you pick, so you can share the comparison.</p>
 
             <form class="compare-picker" id="comparePicker" autocomplete="off" method="get" action="{{ 'compare'|page }}">
                 {# Every resort is listed once, in the next empty menu; site.js copies it to the others, which
@@ -144,7 +144,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                         </table>
                     </div>
                     <p class="state-table__note compare-note">Open today and lift hours are the resorts' own; "Should be" goes by the dates they publish or a ski report. Trails and lifts are as mapped in OpenStreetMap, so they can be off.{% if facts|filter(f => f.uphill)|length %} Uphill routes close without notice, so check before every trip.{% endif %} <span class="compare-note__near">Distances are in a straight line; drive times assume no traffic or snow.</span></p>
-                    <p class="resort-about__all compare-note"><a href="{{ 'pass-planner'|page({}, false) }}?plan={{ slugs|map(s => s ~ ':2')|join(',') }}" rel="nofollow">{{ picked|length == 1 ? 'Which season pass covers it?' : 'Which season pass covers these?' }}&nbsp;→</a> <a href="{{ 'trip-planner'|page({}, false) }}?plan={{ slugs|map(s => s ~ ':1')|join(',') }}#going-later" rel="nofollow">Going later? Watch your dates&nbsp;→</a> <a class="compare-setup" href="{{ 'my-resorts'|page({}, false) }}#setup"><span class="compare-setup__both">Set your pass and where you start from to see them here&nbsp;→</span><span class="compare-setup__near">Set where you start from to see the drive here&nbsp;→</span><span class="compare-setup__pass">Set your season pass to see what it covers here&nbsp;→</span></a></p>
+                    <p class="resort-about__all compare-note"><a href="{{ 'pass-planner'|page({}, false) }}?plan={{ slugs|map(s => s ~ ':2')|join(',') }}" rel="nofollow">{{ picked|length == 1 ? 'Which season pass covers it?' : 'Which season pass covers these?' }}&nbsp;→</a> <a href="{{ 'trip-planner'|page({}, false) }}?plan={{ slugs|map(s => s ~ ':1')|join(',') }}#going-later" rel="nofollow">Get emails about later dates&nbsp;→</a> <a class="compare-setup" href="{{ 'my-resorts'|page({}, false) }}#setup"><span class="compare-setup__both">Set your pass and where you start from to see them here&nbsp;→</span><span class="compare-setup__near">Set where you start from to see the drive here&nbsp;→</span><span class="compare-setup__pass">Set your season pass to see what it covers here&nbsp;→</span></a></p>
                 </section>
 
                 <div class="split">

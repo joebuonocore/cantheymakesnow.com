@@ -53,7 +53,7 @@ function onStart()
     <section class="screen__content page-width">
         <div class="wide-page record-page">
             <h1 class="page-title">How we did</h1>
-            <p>We say what’s coming, so here’s how it turned out, hits and misses alike.{% if record %} Worked out once a day, last on {{ record.on|date('F j, Y') }}.{% endif %} Everything is counted in resort days: one resort on one day. A storm that crosses a hundred resorts is a hundred resort days but only one storm, so each part also says how many different days it covers. We give no percentage from fewer than 30 resort days.</p>
+            <p>How our wind warnings and forecasts turned out, with the misses counted too.{% if record %} Worked out once a day, last on {{ record.on|date('F j, Y') }}.{% endif %} Everything is counted in resort days: one resort on one day. A storm that crosses a hundred resorts is a hundred resort days but only one storm, so each part also says how many different days it covers. We give no percentage from fewer than 30 resort days.</p>
 
             <div class="how-layout">
                 <nav class="how-toc" aria-labelledby="recordTocTitle">
@@ -86,7 +86,7 @@ function onStart()
                             {{ m.covers(s, 'resorts whose lift report we can read', s.warned) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
-                                <li>Our warning means wind strong enough to hold some lifts, not that a mountain will shut. It’s the one showing at about 9:45 that morning, not days ahead.</li>
+                                <li>Our warning means wind strong enough to hold some lifts; the mountain may still open. We count only the warning showing at about 9:45 that morning.</li>
                                 <li>We look at the lifts twice, at about 11:45 and 2:45. A hold that came and went in between is missed.</li>
                                 <li>Lifts are also held for other reasons, like a fault or a late start. And a lift shut by wind may be marked closed, which looks the same as a quiet day.{% if s.idle %} So days when nothing ran and nothing was on hold are left out: {{ s.idle|number_format }} of them{{ s.idleWarned is defined ? ', ' ~ s.idleWarned|number_format ~ ' with a warning' }}.{% endif %}</li>
                                 {% set odd = (s.odd ?? [])|length %}
@@ -101,7 +101,7 @@ function onStart()
                         <section class="list-card features__group" id="snow" aria-labelledby="snowTitle">
                             <h2 class="section-title" id="snowTitle">New snow</h2>
                             <p class="record__answer">When we said {{ 1|snow|raw }} or more of new snow the day before, our last forecast before it fell still had that much {{ s.said[1].pct }}% of the time.</p>
-                            <p class="record__note">This sets our forecasts against our own last forecast, not against a ruler. It shows how much we changed our minds, not how much snow was on the ground.</p>
+                            <p class="record__note">We compare each forecast with our own last one before the snow fell, so this shows how much we changed our minds.</p>
                             <div class="record__group">
                                 <h3>We said {{ 1|snow|raw }} or more. Did it hold?</h3>
                                 <ul class="record__rows">{% for a, label in ahead %}{{ m.row(label, s.said[a], 'still had it at the end', 'didn’t') }}{% endfor %}</ul>
@@ -121,7 +121,7 @@ function onStart()
                             {{ m.covers(s, 'resorts', s.said[1]) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
-                                <li>How much snow really fell. We have no snow gauges, and the last forecast can be wrong too.</li>
+                                <li>How much snow was on the ground. We have no snow gauges, and the last forecast can be wrong too.</li>
                                 <li>A day counts from midnight to midnight at the base. We use the first forecast of each day, usually made soon after midnight, so “one day ahead” is the one from the start of the day before.</li>
                                 <li>Every line uses the same resort days: ones with a snow amount on all three days before. NOAA doesn’t always give one three days out, so some US days are missing: {{ s.us|number_format }} of the {{ s.cases|number_format }} resort days compared, snowy or not, are in the US.</li>
                                 {% if record.left.part ?? 0 %}<li>Days we forecast or logged only in part aren’t here: {{ record.left.part|number_format }} of them.</li>{% endif %}
@@ -134,7 +134,7 @@ function onStart()
                         <section class="list-card features__group" id="making" aria-labelledby="makingTitle">
                             <h2 class="section-title" id="makingTitle">Snowmaking hours</h2>
                             <p class="record__answer">A day ahead, our count of hours cold enough for snow guns was within 2 hours of our last forecast {{ s.mixed[1].pct }}% of the time.</p>
-                            <p class="record__note">Forecast against forecast again. It’s on days that could have gone either way: cold enough for part of the day in at least one of our forecasts.{% if s.all[1].pct is not null %} With the easy ones, cold enough all day or not at all, it’s {{ s.all[1].pct }}% ({{ s.all[1].hits|number_format }} of {{ s.all[1].of|number_format }}).{% endif %}</p>
+                            <p class="record__note">This compares our own forecasts too, on days that could have gone either way: cold enough for part of the day in at least one of them.{% if s.all[1].pct is not null %} Add the easy days, cold enough all day or not at all, and it’s {{ s.all[1].pct }}% ({{ s.all[1].hits|number_format }} of {{ s.all[1].of|number_format }}).{% endif %}</p>
                             <div class="record__group">
                                 <h3>Within 2 hours?</h3>
                                 <ul class="record__rows">{% for a, label in ahead %}{{ m.row(label, s.mixed[a], 'were that close', 'weren’t') }}{% endfor %}</ul>
@@ -142,7 +142,7 @@ function onStart()
                             {{ m.covers(s|merge({resorts: s.mixed[1].resorts, days: s.mixed[1].days}), 'resorts', s.mixed[1]) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
-                                <li>Whether the guns ran. Cold enough is the weather; the rest is up to the resort. Resorts with no snow guns are left out.</li>
+                                <li>Whether the guns ran. The resort decides that. Resorts with no snow guns are left out.</li>
                                 <li>An hour counts when the base or the summit is below {{ (-2)|temp|raw }} wet-bulb. We changed how we work that out on December 7, 2026, so forecasts from before then aren’t here.</li>
                             </ul>
                         </section>
@@ -185,7 +185,7 @@ function onStart()
                             {{ m.covers(s, 'resorts', s.good) }}
                             <h3 class="record__limits-title">What this can’t tell you</h3>
                             <ul class="record__limits">
-                                <li>Here we count answers, not resort days, and only once they come from 30 different ones. Each is one tap on a resort’s page. We ask for no name, so we can’t check who was there, and one person can answer more than once.</li>
+                                <li>This part counts answers, once they cover 30 different resort days. Each is one tap on a resort’s page. We ask for no name, so we can’t check who was there, and one person can answer more than once.</li>
                                 <li>People who go on a day we call Poor may be easier to please than most.</li>
                                 <li>Answers never change our ratings.</li>
                             </ul>

@@ -217,7 +217,7 @@ class TrackRecordPagesTest extends SiteTestCase
         $this->assertStringContainsString('39 moved: 20 up, 19 down.', $html);
         $this->assertStringContainsString('78% of the answers were Great or Good', $html);
         $this->assertStringContainsString('526 of 655 still had it at the end. 129 didn’t.', $html);
-        $this->assertStringContainsString('not against a ruler', $html);
+        $this->assertStringContainsString('We compare each forecast with our own last one', $html);
         $this->assertStringContainsString('it’s 88% (1,998 of 2,280)', $html);
         $this->assertStringNotContainsString('a big day', $html);
         $this->assertStringNotContainsString('id="waiting"', $html);
