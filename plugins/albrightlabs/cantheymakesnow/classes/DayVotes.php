@@ -89,8 +89,8 @@ class DayVotes
         return is_string($slug) && preg_match('/^[a-z0-9-]{1,80}$/', $slug) ? Resort::isEnabled()->where('slug', $slug)->first(['id', 'time_zone']) : null;
     }
 
-    /** What skiers said about a resort's latest day with enough answers, in a line, or null. */
-    public static function said(int $resortId, ?string $timeZone, ?Carbon $now = null): ?string
+    /** What skiers said about a resort's latest day with enough answers: [date, text], or null. */
+    public static function said(int $resortId, ?string $timeZone, ?Carbon $now = null): ?array
     {
         $from = ($now ?: Carbon::now('UTC'))->copy()->setTimezone($timeZone ?: 'America/New_York')->subDays(self::SHOW_DAYS - 1)->toDateString();
         $days = [];
@@ -100,7 +100,7 @@ class DayVotes
         krsort($days);
         foreach ($days as $date => $counts) {
             if ($text = self::text($date, $counts)) {
-                return $text;
+                return ['date' => $date, 'text' => $text];
             }
         }
         return null;

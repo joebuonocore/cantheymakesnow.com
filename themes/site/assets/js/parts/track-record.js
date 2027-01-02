@@ -54,7 +54,10 @@
             return r.json().then(function (data) { return r.ok ? data : Promise.reject(r.status); });
         }).then(function (data) {
             remember(date, slug);
-            question.textContent = 'Thanks. ' + (data.said || 'You said ' + button.textContent + '.');
+            // What everyone said about that day: in its own line where the page has one, or here.
+            var line = box.querySelector('[data-went-said="' + date + '"]');
+            if (line && data.said) { line.textContent = data.said; }
+            question.textContent = 'Thanks. ' + (data.said && !line ? data.said : 'You said ' + button.textContent + '.');
         }).catch(function (status) {
             busy(false);
             question.textContent = status === 429 ? 'That’s a lot of answers from one connection. Please try again tomorrow.'
