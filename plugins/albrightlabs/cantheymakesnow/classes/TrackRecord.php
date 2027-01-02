@@ -37,6 +37,13 @@ class TrackRecord
     const WET_BULB_SINCE = '2026-12-08';
     /** A mountain's own wind record needs this many warned days with a lift report. */
     const WIND_DAYS = 5;
+    /**
+     * A lift report that shows a hold on this share of the days we didn't warn, from this many of them on, uses the
+     * word for something else (a lift that hasn't opened yet, say). Judged on those days alone, or a windy mountain
+     * we warn about rightly would go too; and set high, since leaving out a mountain we keep missing would flatter us.
+     */
+    const ODD_SHARE = 0.8;
+    const ODD_DAYS = 5;
     /** When the forecasts' ratings began to be kept (the page says so while there are too few). */
     const RATINGS_SINCE = '2027-01-02';
 
@@ -220,29 +227,60 @@ class TrackRecord
     /**
      * Wind warnings beside lifts on hold, from verdict_checks rows with a lift report:
      * 'warned' and 'calm' (days we did and didn't warn: was a lift on hold?), 'holds' (of the days with one
-     * on hold, how many we'd warned on), 'idle' (days left out), 'showed' (resorts that have shown a hold).
+     * on hold, how many we'd warned on), 'idle' (days left out), 'showed' (resorts that have shown a hold),
+     * 'odd' (resorts left out because their report uses "hold" for something else: resort, and held of the days
+     * we didn't warn) and 'withOdd' (the three figures with those in, so what leaving them out does is plain).
      */
     public static function wind(iterable $rows): array
     {
-        $warned = $calm = $holds = null;
         $idle = 0;
-        $showed = [];
+        $byResort = [];
         foreach ($rows as $r) {
             $day = self::windDay($r);
-            if (!$day) {
-                $idle += $day === false ? 1 : 0;
-                continue;
-            }
             $r = (array) $r;
-            [$date, $resort] = [substr($r['date'], 0, 10), (int) $r['resort_id']];
-            $day['warned'] ? self::add($warned, $day['held'], $date, $resort) : self::add($calm, $day['held'], $date, $resort);
-            if ($day['held']) {
-                self::add($holds, $day['warned'], $date, $resort);
-                $showed[$resort] = true;
+            if ($day) {
+                $byResort[(int) $r['resort_id']][] = $day + ['date' => substr($r['date'], 0, 10)];
+            }
+            $idle += $day === false ? 1 : 0;
+        }
+        $odd = [];
+        foreach ($byResort as $resort => $days) {
+            if (self::oddHolds($days)) {
+                $quiet = array_filter($days, fn ($d) => !$d['warned']);
+                $odd[] = ['resort' => $resort, 'held' => count(array_filter($quiet, fn ($d) => $d['held'])), 'of' => count($quiet)];
             }
         }
-        $figures = ['warned' => self::figure($warned), 'calm' => self::figure($calm), 'holds' => self::figure($holds)];
-        return ['ready' => $figures['warned']['pct'] !== null && $figures['calm']['pct'] !== null] + self::span($warned, $calm) + $figures + ['idle' => $idle, 'showed' => count($showed)];
+        $kept = array_diff_key($byResort, array_flip(array_column($odd, 'resort')));
+        $all = self::windFigures($byResort);
+        $figures = self::windFigures($kept);
+        return ['ready' => $figures['warned']['pct'] !== null && $figures['calm']['pct'] !== null] + $figures + [
+            'idle' => $idle,
+            'showed' => count(array_filter($kept, fn ($days) => (bool) array_filter($days, fn ($d) => $d['held']))),
+            'odd' => $odd,
+            'withOdd' => array_intersect_key($all, ['warned' => 1, 'calm' => 1, 'holds' => 1]),
+        ];
+    }
+
+    /** The span and the three figures, from each resort's counted days. */
+    protected static function windFigures(array $byResort): array
+    {
+        $warned = $calm = $holds = null;
+        foreach ($byResort as $resort => $days) {
+            foreach ($days as $d) {
+                $d['warned'] ? self::add($warned, $d['held'], $d['date'], $resort) : self::add($calm, $d['held'], $d['date'], $resort);
+                if ($d['held']) {
+                    self::add($holds, $d['warned'], $d['date'], $resort);
+                }
+            }
+        }
+        return self::span($warned, $calm) + ['warned' => self::figure($warned), 'calm' => self::figure($calm), 'holds' => self::figure($holds)];
+    }
+
+    /** Whether a resort's counted days (windDay) show its report uses "hold" for something else (ODD_SHARE). */
+    protected static function oddHolds(array $days): bool
+    {
+        $quiet = array_filter($days, fn ($d) => !$d['warned']);
+        return count($quiet) >= self::ODD_DAYS && count(array_filter($quiet, fn ($d) => $d['held'])) >= self::ODD_SHARE * count($quiet);
     }
 
     /**
@@ -401,17 +439,18 @@ class TrackRecord
     public static function windText(iterable $rows): ?string
     {
         $since = null;
-        $warned = $held = $calm = $calmHeld = 0;
+        $days = [];
         foreach ($rows as $r) {
-            if (!$day = self::windDay($r)) {
-                continue;
+            if ($day = self::windDay($r)) {
+                $since ??= Carbon::parse(((array) $r)['date'])->format('F j');
+                $days[] = $day;
             }
-            $since ??= Carbon::parse(((array) $r)['date'])->format('F j');
-            $warned += $day['warned'] ? 1 : 0;
-            $held += $day['warned'] && $day['held'] ? 1 : 0;
-            $calm += $day['warned'] ? 0 : 1;
-            $calmHeld += !$day['warned'] && $day['held'] ? 1 : 0;
         }
+        if (self::oddHolds($days)) {
+            return null; // its holds say nothing about wind
+        }
+        $count = fn (bool $warned, bool $heldOnly) => count(array_filter($days, fn ($d) => $d['warned'] === $warned && ($d['held'] || !$heldOnly)));
+        [$warned, $held, $calm, $calmHeld] = [$count(true, false), $count(true, true), $count(false, false), $count(false, true)];
         if ($warned < self::WIND_DAYS) {
             return null;
         }

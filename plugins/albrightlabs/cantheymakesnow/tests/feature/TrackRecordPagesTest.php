@@ -151,9 +151,15 @@ class TrackRecordPagesTest extends SiteTestCase
         $this->assertStringContainsString('Kept How we did for 2027-01-02', $out);
         $this->assertMatchesRegularExpression('/We warned: a lift was on hold\s*\|\s*10\s*\|\s*30\s*\|\s*40\s*\|\s*too few\s*\|\s*4 /', $out);
         $this->assertSame([40, null, 30], [TrackRecord::latest()['wind']['warned']['of'], TrackRecord::latest()['wind']['warned']['pct'], TrackRecord::latest()['wind']['calm']['of']]);
-        // Again the same day: one row, the newest figures.
-        $run();
+        $this->assertStringContainsString('we did not warn): none.', $out);
+        // Again the same day: one row, the newest figures. A report that always shows a hold is named, with what it would change.
+        $odd = $this->resort('always-on-hold');
+        foreach (range(25, 31) as $d) { $this->morning($odd, "2026-12-{$d}", ['kinds' => $d > 29 ? 'wind' : 'snow', 'lifts_total' => 4, 'lifts_open_11' => 2, 'holds_11' => 1]); }
+        $out = $run();
+        $this->assertStringContainsString('always-on-hold (5 of 5)', $out);
+        $this->assertStringContainsString('With them in: warned 12 of 42, not warned 5 of 35, on hold and warned 12 of 17.', preg_replace('/ \(\d+%\)/', '', $out));
         $this->assertSame(1, DB::table(TrackRecord::TABLE)->count());
+        $this->assertSame([10, 40, 0], [TrackRecord::latest()['wind']['warned']['hits'], TrackRecord::latest()['wind']['warned']['of'], TrackRecord::latest()['wind']['calm']['hits']]);
         $events = collect(app(\Illuminate\Console\Scheduling\Schedule::class)->events());
         $this->assertCount(1, $events->filter(fn ($e) => str_contains((string) $e->command, 'ctms:track-record')));
     }
@@ -194,6 +200,10 @@ class TrackRecordPagesTest extends SiteTestCase
         $this->assertStringContainsString('That’s a short time', $html);
         $this->assertStringContainsString('makes up 54 of the 187', $html, 'a quarter of the cases from one day is said');
         $this->assertStringNotContainsString('had we warned?', $html, 'too few days with a hold for a share');
+        $this->assertStringNotContainsString('leave it out', $html, 'no odd lift report to speak of');
+        $odd = $data;
+        $odd['wind'] += ['odd' => [['resort' => 1, 'held' => 5, 'of' => 5]], 'withOdd' => ['warned' => $figure(51, 189, 27), 'calm' => $figure(39, 690, 6), 'holds' => $none]];
+        $this->assertStringContainsString('The word seems to mean something else there, so we leave it out. With it in, the two figures would be 27% and 6%.', $show($odd));
         foreach (['snow', 'making', 'ratings', 'skiers'] as $part) { $this->assertStringNotContainsString("id=\"{$part}\"", $html); }
         $this->assertStringContainsString('We’ve kept each day’s ratings since January 2, 2027.', $html);
 
@@ -285,17 +295,37 @@ class TrackRecordPagesTest extends SiteTestCase
         $this->get('/data/went.json')->assertStatus(404);
     }
 
-    public function testFloodsAreStopped()
+    public function testOnePersonCantMakeUpALine()
     {
-        $this->friday('15:00');
-        foreach ([200, 200, 200, 429] as $status) { $this->assertSame($status, $this->vote()->getStatusCode()); }
-        foreach (range(1, 3) as $_) {
-            Carbon::setTestNow(Carbon::now()->addMinutes(2));
-            foreach (range(1, 3) as $_) { $this->vote(); }
-        }
-        $this->assertSame(10, DB::table(DayVotes::TABLE)->count(), 'ten a day from one connection');
-        Carbon::setTestNow(Carbon::now()->addMinutes(2));
+        $this->friday('14:01');
+        $later = fn (int $minutes) => Carbon::setTestNow(Carbon::now()->addMinutes($minutes));
+        foreach ([200, 200, 200] as $status) { $this->assertSame($status, $this->vote()->getStatusCode()); $later(2); }
+        $this->vote()->assertStatus(429)->assertExactJson(['error' => 'rate_limited']);
+        // Nor by coming back, for as long as that day is asked about (11:59 PM the next day).
+        Carbon::setTestNow(Carbon::parse('2027-01-09 23:59', 'America/New_York')->utc());
         $this->vote()->assertStatus(429);
+        $this->assertSame(3, DB::table(DayVotes::TABLE)->count());
+        $this->assertLessThan(DayVotes::MIN_SHOWN, \AlbrightLabs\CanTheyMakeSnow\Classes\Throttle::SAME_DAY);
+        // Another connection still can, and the limit never writes an address beside a resort.
+        $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9']);
+        $this->vote()->assertStatus(200);
+        $this->withServerVariables([]);
+        $store = \Illuminate\Support\Facades\Cache::getStore();
+        $keys = array_keys((fn () => $this->storage)->call($store));
+        $this->assertNotEmpty(preg_grep('/ctms:vote:same:[0-9a-f]{64}/', $keys));
+        $this->assertSame([], array_values(preg_grep('/ctms:vote.*(test-peak|2027-01-0)/', $keys)));
+    }
+
+    public function testThirtyAnswersADayFromOneConnection()
+    {
+        $this->friday('14:01');
+        foreach (range(1, 12) as $i) { $this->morning($this->resort("peak-{$i}", -72 - $i / 10), '2027-01-08'); }
+        $kept = 0;
+        foreach (range(1, 12) as $i) {
+            foreach (range(1, 3) as $_) { $kept += $this->vote(['resort' => "peak-{$i}"])->getStatusCode() === 200 ? 1 : 0; }
+            Carbon::setTestNow(Carbon::now()->addMinutes(2));
+        }
+        $this->assertSame([30, 30], [$kept, DB::table(DayVotes::TABLE)->count()]);
     }
 
     public function testTheResortPageAsksByTimesNotWords()

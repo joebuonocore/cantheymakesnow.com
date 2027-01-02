@@ -3,6 +3,7 @@
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 use AlbrightLabs\CanTheyMakeSnow\Classes\TrackRecord as Record;
+use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
 /**
  * Daily: work out How we did (TrackRecord) and keep it. Prints its workings: every count behind every
@@ -21,6 +22,16 @@ class TrackRecord extends Command
 
         $this->head('Wind', $data['wind'], "left out because nothing ran and nothing was on hold: {$data['wind']['idle']}; resorts that have ever shown a hold: {$data['wind']['showed']}");
         $this->figures(['We warned: a lift was on hold' => $data['wind']['warned'], 'We did not: one was anyway' => $data['wind']['calm'], 'On hold: we had warned' => $data['wind']['holds']]);
+
+        $odd = $data['wind']['odd'];
+        $slugs = Resort::whereIn('id', array_column($odd, 'resort'))->pluck('slug', 'id');
+        $share = fn (array $f) => $f['hits'] . ' of ' . $f['of'] . ($f['pct'] === null ? '' : " ({$f['pct']}%)");
+        $this->line('Lift reports left out for using "hold" for something else (on hold on ' . Record::ODD_SHARE * 100 . '% or more of ' . Record::ODD_DAYS . ' or more days we did not warn): '
+            . ($odd ? implode(', ', array_map(fn ($o) => $slugs[$o['resort']] . " ({$o['held']} of {$o['of']})", $odd)) : 'none') . '.');
+        if ($odd) {
+            $all = $data['wind']['withOdd'];
+            $this->line("With them in: warned {$share($all['warned'])}, not warned {$share($all['calm'])}, on hold and warned {$share($all['holds'])}.");
+        }
 
         $this->head('New snow', $data['snow'], "{$data['snow']['cases']} resort days compared, {$data['snow']['us']} of them in the US");
         $this->figures($this->ahead('Said 1 in or more: still there at the end', $data['snow']['said']) + $this->ahead('1 in or more at the end: we had said so', $data['snow']['fell'])

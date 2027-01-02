@@ -60,7 +60,7 @@
             question.textContent = 'Thanks. ' + (data.said && !line ? data.said : 'You said ' + button.textContent + '.');
         }).catch(function (status) {
             busy(false);
-            question.textContent = status === 429 ? 'That’s a lot of answers from one connection. Please try again tomorrow.'
+            question.textContent = status === 429 ? 'That’s all the answers we can take from one connection for now.'
                 : status === 422 ? 'We can’t take an answer for that day any more.' : 'We couldn’t save that. Please try again.';
         });
     }

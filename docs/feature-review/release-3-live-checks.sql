@@ -13,22 +13,28 @@ SELECT date, COUNT(*) AS rated, SUM(rating = 'closed') AS closed, SUM(lifts_tota
        SUM(lifts_total > 0 AND FIND_IN_SET('wind', COALESCE(kinds, '')) > 0) AS warned, SUM(COALESCE(holds_11, 0) > 0 OR COALESCE(holds_14, 0) > 0) AS held
 FROM albrightlabs_cantheymakesnow_verdict_checks GROUP BY date ORDER BY date;
 
--- 3. Resorts that show holds on days we didn't warn. If a few do it nearly every day, their feed uses "hold" for
---    something else (a lift not opened yet), and they should be left out.
-SELECT r.slug, COUNT(*) AS days, SUM(COALESCE(c.holds_11, 0) > 0 OR COALESCE(c.holds_14, 0) > 0) AS held,
-       SUM((COALESCE(c.holds_11, 0) > 0 OR COALESCE(c.holds_14, 0) > 0) AND FIND_IN_SET('wind', COALESCE(c.kinds, '')) = 0) AS held_without_warning
-FROM albrightlabs_cantheymakesnow_verdict_checks c JOIN albrightlabs_cantheymakesnow_resorts r ON r.id = c.resort_id
-WHERE c.lifts_total > 0 AND c.rating <> 'closed' GROUP BY r.slug HAVING held > 0 ORDER BY held_without_warning DESC, held DESC LIMIT 40;
-
--- 4. Wind: the page's figures. warned = 1: "We warned of wind"; 0: "We didn't warn". ran_or_held = 0 rows are the days left out.
-SELECT ran_or_held, warned, COUNT(*) AS cases, SUM(held) AS held, ROUND(100 * SUM(held) / COUNT(*)) AS pct, COUNT(DISTINCT date) AS days, COUNT(DISTINCT resort_id) AS resorts
-FROM (
-    SELECT c.date, c.resort_id, FIND_IN_SET('wind', COALESCE(c.kinds, '')) > 0 AS warned,
-           (COALESCE(c.holds_11, 0) > 0 OR COALESCE(c.holds_14, 0) > 0) AS held,
+-- 3. Resorts that show holds on days we didn't warn. left_out = 1: a hold on 4 in 5 or more of at least 5 such days, so the
+--    feed uses "hold" for something else and TrackRecord leaves it out (ODD_SHARE, ODD_DAYS). Look at the ones just short of it.
+WITH days AS (
+    SELECT c.date, c.resort_id, r.slug, FIND_IN_SET('wind', COALESCE(c.kinds, '')) > 0 AS warned, (COALESCE(c.holds_11, 0) > 0 OR COALESCE(c.holds_14, 0) > 0) AS held,
            (COALESCE(c.holds_11, 0) > 0 OR COALESCE(c.holds_14, 0) > 0 OR COALESCE(c.lifts_open_11, 0) > 0 OR COALESCE(c.lifts_open_14, 0) > 0) AS ran_or_held
     FROM albrightlabs_cantheymakesnow_verdict_checks c JOIN albrightlabs_cantheymakesnow_resorts r ON r.id = c.resort_id AND r.is_enabled = 1
     WHERE c.lifts_total > 0 AND c.rating <> 'closed' AND (c.lifts_open_11 IS NOT NULL OR c.lifts_open_14 IS NOT NULL)
-) t GROUP BY ran_or_held, warned ORDER BY ran_or_held DESC, warned DESC;
+)
+SELECT slug, COUNT(*) AS days, SUM(held) AS held, SUM(NOT warned) AS not_warned, SUM(held AND NOT warned) AS held_not_warned,
+       SUM(NOT warned) >= 5 AND SUM(held AND NOT warned) >= 0.8 * SUM(NOT warned) AS left_out
+FROM days WHERE ran_or_held GROUP BY slug HAVING held > 0 ORDER BY left_out DESC, held_not_warned DESC, held DESC LIMIT 40;
+
+-- 4. Wind: the page's figures. odd = 0 is what it shows (warned = 1: "We warned of wind"; 0: "We didn't warn"); odd = 1 is what
+--    query 3's left-out feeds would add. ran_or_held = 0 rows are the days left out because nothing ran.
+WITH days AS (
+    SELECT c.date, c.resort_id, r.slug, FIND_IN_SET('wind', COALESCE(c.kinds, '')) > 0 AS warned, (COALESCE(c.holds_11, 0) > 0 OR COALESCE(c.holds_14, 0) > 0) AS held,
+           (COALESCE(c.holds_11, 0) > 0 OR COALESCE(c.holds_14, 0) > 0 OR COALESCE(c.lifts_open_11, 0) > 0 OR COALESCE(c.lifts_open_14, 0) > 0) AS ran_or_held
+    FROM albrightlabs_cantheymakesnow_verdict_checks c JOIN albrightlabs_cantheymakesnow_resorts r ON r.id = c.resort_id AND r.is_enabled = 1
+    WHERE c.lifts_total > 0 AND c.rating <> 'closed' AND (c.lifts_open_11 IS NOT NULL OR c.lifts_open_14 IS NOT NULL)
+), odd AS (SELECT resort_id FROM days WHERE ran_or_held AND NOT warned GROUP BY resort_id HAVING COUNT(*) >= 5 AND SUM(held) >= 0.8 * COUNT(*))
+SELECT ran_or_held, resort_id IN (SELECT resort_id FROM odd) AS odd, warned, COUNT(*) AS cases, SUM(held) AS held, ROUND(100 * SUM(held) / COUNT(*)) AS pct, COUNT(DISTINCT date) AS days, COUNT(DISTINCT resort_id) AS resorts
+FROM days GROUP BY ran_or_held, odd, warned ORDER BY ran_or_held DESC, odd, warned DESC;
 
 -- 5. New snow, the same resort days one, two and three days ahead. said/held: "Did it hold?"; fell/we_said: "Had we said so?"
 --    (Days with an hour logged from the backup forecast are left out by the command and not here: see 7.)
@@ -79,7 +85,11 @@ SELECT issued_on, COUNT(DISTINCT resort_id) AS resorts, SUM(rating IS NOT NULL) 
 WHERE issued_on >= '2026-12-31' GROUP BY issued_on ORDER BY issued_on;
 
 -- 10. How many resort pages would show a wind record (5 warned days with a lift report), and what it would say.
-SELECT r.slug, SUM(warned) AS warned, SUM(warned AND held) AS held, SUM(NOT warned) AS others, SUM(NOT warned AND held) AS others_held FROM (
-    SELECT resort_id, FIND_IN_SET('wind', COALESCE(kinds, '')) > 0 AS warned, (COALESCE(holds_11, 0) > 0 OR COALESCE(holds_14, 0) > 0) AS held, GREATEST(COALESCE(lifts_open_11, 0), COALESCE(lifts_open_14, 0)) AS ran
-    FROM albrightlabs_cantheymakesnow_verdict_checks WHERE lifts_total > 0 AND rating <> 'closed'
-) t JOIN albrightlabs_cantheymakesnow_resorts r ON r.id = t.resort_id WHERE ran > 0 OR held GROUP BY r.slug HAVING warned >= 5 ORDER BY warned DESC;
+WITH days AS (
+    SELECT c.date, c.resort_id, r.slug, FIND_IN_SET('wind', COALESCE(c.kinds, '')) > 0 AS warned, (COALESCE(c.holds_11, 0) > 0 OR COALESCE(c.holds_14, 0) > 0) AS held,
+           (COALESCE(c.holds_11, 0) > 0 OR COALESCE(c.holds_14, 0) > 0 OR COALESCE(c.lifts_open_11, 0) > 0 OR COALESCE(c.lifts_open_14, 0) > 0) AS ran_or_held
+    FROM albrightlabs_cantheymakesnow_verdict_checks c JOIN albrightlabs_cantheymakesnow_resorts r ON r.id = c.resort_id AND r.is_enabled = 1
+    WHERE c.lifts_total > 0 AND c.rating <> 'closed' AND (c.lifts_open_11 IS NOT NULL OR c.lifts_open_14 IS NOT NULL)
+), odd AS (SELECT resort_id FROM days WHERE ran_or_held AND NOT warned GROUP BY resort_id HAVING COUNT(*) >= 5 AND SUM(held) >= 0.8 * COUNT(*))
+SELECT slug, SUM(warned) AS warned, SUM(warned AND held) AS held, SUM(NOT warned) AS others, SUM(NOT warned AND held) AS others_held
+FROM days WHERE ran_or_held AND resort_id NOT IN (SELECT resort_id FROM odd) GROUP BY slug HAVING warned >= 5 ORDER BY warned DESC;

@@ -89,6 +89,8 @@ function onStart()
                                 <li>Our warning means wind strong enough to hold some lifts, not that a mountain will shut. It’s the one showing at about 9:45 that morning, not days ahead.</li>
                                 <li>We look at the lifts twice, at about 11:45 and 2:45. A hold that came and went in between is missed.</li>
                                 <li>Lifts are also held for other reasons, like a fault or a late start. And a lift shut by wind may be marked closed, which looks the same as a quiet day.{% if s.idle %} So days when nothing ran and nothing was on hold are left out: {{ s.idle|number_format }} of them.{% endif %}</li>
+                                {% set odd = (s.odd ?? [])|length %}
+                                {% if odd %}<li>{{ odd == 1 ? 'One resort’s lift report shows' : odd ~ ' resorts’ lift reports show' }} a lift on hold on nearly all the days we didn’t warn. The word seems to mean something else there, so we leave {{ odd == 1 ? 'it' : 'them' }} out.{% if s.withOdd.warned.pct is not null and s.withOdd.calm.pct is not null %} With {{ odd == 1 ? 'it' : 'them' }} in, the two figures would be {{ s.withOdd.warned.pct }}% and {{ s.withOdd.calm.pct }}%.{% endif %}</li>{% endif %}
                                 {% if s.showed < s.resorts %}<li>{{ s.showed|number_format }} of the {{ s.resorts|number_format }} resorts showed a lift on hold at least once. Some of the others may never use the word.</li>{% endif %}
                             </ul>
                         </section>

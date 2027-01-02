@@ -252,7 +252,7 @@ Route::post('data/went.json', function () {
     if ($why) {
         return response()->json(['error' => $why], $why === 'resort' ? 404 : 422, $headers);
     }
-    if (!Throttle::attemptLong('vote')) {
+    if (!Throttle::vote($slug, $date)) {
         return response()->json(['error' => 'rate_limited'], 429, $headers);
     }
     return response()->json(['ok' => true, 'said' => \AlbrightLabs\CanTheyMakeSnow\Classes\DayVotes::keep($slug, $date, $answer)], 200, $headers);

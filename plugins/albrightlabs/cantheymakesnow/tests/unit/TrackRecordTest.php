@@ -63,6 +63,43 @@ class TrackRecordTest extends TestCase
         $this->assertSame([2, 2, 1, 0], [$wind['idle'], $wind['calm']['of'], $wind['calm']['hits'], $wind['warned']['of']]);
     }
 
+    /** One resort's days: $warned of them warned ($heldWarned with a hold), $quiet not ($heldQuiet with one). */
+    protected function resortDays(int $resort, int $warned, int $heldWarned, int $quiet, int $heldQuiet): array
+    {
+        $day = fn (int $i, string $kinds, bool $held) => $this->logged(['resort_id' => $resort, 'date' => sprintf('2027-01-%02d', $i), 'kinds' => $kinds, 'holds_11' => $held ? 1 : 0]);
+        return array_merge(
+            array_map(fn ($i) => $day($i, 'wind', $i <= $heldWarned), $warned ? range(1, $warned) : []),
+            array_map(fn ($i) => $day($warned + $i, 'calm', $i <= $heldQuiet), $quiet ? range(1, $quiet) : [])
+        );
+    }
+
+    public function testAReportThatUsesHoldForSomethingElseIsLeftOut()
+    {
+        $odd = fn (...$days) => array_column(TrackRecord::wind($this->resortDays(7, ...$days))['odd'], 'resort') === [7];
+        $this->assertTrue($odd(2, 2, 5, 5), 'Togari Onsen on January 2: on hold every day, warned or not');
+        $this->assertFalse($odd(5, 5, 3, 2), 'Killington: on hold on 7 of 8 days, but we warned on 5');
+        $this->assertFalse($odd(5, 5, 4, 3), 'and after another windy day we miss');
+        $this->assertFalse($odd(20, 20, 4, 4), 'four days without a warning are too few to judge by, however windy');
+        $this->assertTrue($odd(0, 0, 10, 8));
+        $this->assertFalse($odd(0, 0, 10, 7), 'a mountain we often miss stays in: those are our misses');
+
+        // The figures without it, and with it beside them.
+        $rest = array_merge($this->many(8, ['kinds' => 'wind', 'holds_11' => 1]), $this->many(24, ['kinds' => 'wind']), $this->many(2, ['holds_11' => 1]), $this->many(38, []));
+        $rest = array_map(fn ($r) => ['resort_id' => $r['resort_id'] + 100] + $r, $rest);
+        $wind = TrackRecord::wind(array_merge($rest, $this->resortDays(7, 2, 2, 5, 5)));
+        $this->assertSame([['resort' => 7, 'held' => 5, 'of' => 5]], $wind['odd']);
+        $this->assertSame([[8, 32, 25], [2, 40, 5]], [[$wind['warned']['hits'], $wind['warned']['of'], $wind['warned']['pct']], [$wind['calm']['hits'], $wind['calm']['of'], $wind['calm']['pct']]]);
+        $this->assertSame([[10, 34, 29], [7, 45, 16]], [[$wind['withOdd']['warned']['hits'], $wind['withOdd']['warned']['of'], $wind['withOdd']['warned']['pct']],
+            [$wind['withOdd']['calm']['hits'], $wind['withOdd']['calm']['of'], $wind['withOdd']['calm']['pct']]]);
+        $this->assertSame([38, 8], [$wind['resorts'], $wind['showed']], 'and it is not among the resorts counted');
+        // With none left out the two are the same.
+        $plain = TrackRecord::wind($rest);
+        $this->assertSame([[], $plain['warned'], $plain['calm']], [$plain['odd'], $plain['withOdd']['warned'], $plain['withOdd']['calm']]);
+        // Nor does its own page get a record, which would read as five misses out of five.
+        $this->assertNull(TrackRecord::windText($this->resortDays(7, 6, 6, 5, 5)));
+        $this->assertNotNull(TrackRecord::windText($this->resortDays(7, 5, 5, 3, 2)));
+    }
+
     public function testAShareIsNeverRoundedToAllOrNothing()
     {
         $this->assertSame([99, 100, 1, 0, 50], [TrackRecord::percent(999, 1000), TrackRecord::percent(1000, 1000), TrackRecord::percent(1, 1000), TrackRecord::percent(0, 1000), TrackRecord::percent(1, 2)]);
