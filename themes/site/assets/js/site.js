@@ -3291,6 +3291,12 @@
         }
         if (form.hasAttribute('data-own-days')) {
             [form.elements.from, form.elements.to].forEach(startFromToday);
+            // From 3 PM the lifts are about done, so the days start tomorrow (as on the server, by this clock).
+            var first = new Date().getHours() >= 15 ? 1 : 0;
+            [[form.elements.from, first], [form.elements.to, first + 2]].forEach(function (pair) {
+                // (Not one the visitor picked, which Back brings back.)
+                if (pair[0].options[pair[0].selectedIndex].defaultSelected) { pair[0].selectedIndex = pair[1]; }
+            });
         }
         // The results follow the country switch, unless that would leave none: a first visit from
         // Sydney planning around Vancouver still sees Vancouver's resorts.
@@ -3332,7 +3338,7 @@
         form.addEventListener('submit', function () {
             var near = form.elements.near;
             var typed = near.value;
-            var fields = [form.elements.lat, form.elements.lon, near, form.elements.state];
+            var fields = [form.elements.lat, form.elements.lon, near, form.elements.state, form.elements.pass, form.elements.vert];
             if (form.elements.lat.value) { near.value = ''; }
             fields.forEach(function (f) { f.disabled = !f.value; });
             // Usable again once the address is made: Back can bring this page out of memory as it is.
