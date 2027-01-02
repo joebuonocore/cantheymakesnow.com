@@ -15,8 +15,8 @@
                 return;
             }
             document.querySelectorAll('.next-near__table tr[data-slug]').forEach(function (row) {
-                var far = kit.distanceLabel(kit.resortDistance({ slug: row.getAttribute('data-slug'), lat: Number(row.getAttribute('data-lat')), lon: Number(row.getAttribute('data-lon')) }, drive));
-                row.querySelector('[data-from-you]').textContent = far ? ' · ' + far + ' from you' : '';
+                var far = kit.resortDistance({ slug: row.getAttribute('data-slug'), lat: Number(row.getAttribute('data-lat')), lon: Number(row.getAttribute('data-lon')) }, drive);
+                row.querySelector('[data-from-you]').textContent = far ? ' · ' + (far.minutes === undefined ? kit.distanceText(far.miles) : kit.driveText(far.minutes)) + ' from you' : '';
             });
         });
     }

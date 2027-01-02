@@ -53,10 +53,15 @@
     .next-step--tall .next-good .alerts-form__row { flex-direction: column; gap: 0.6rem; }
     .next-step--tall .next-good .alerts-form__fine { margin-top: auto; padding-top: 0.6rem; }
 }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .next-near__table tr { grid-template-columns: minmax(0, 1fr) repeat(var(--days), 5.4rem); }
+}
 @media (pointer: coarse), (max-width: 991.98px) {
     .next-good__when label { min-height: 2.75rem; }
     .next-good .btn, .next-good .form-control { min-height: 2.75rem; }
-    .next-near__name a, .next-near__more a { display: inline-block; padding-block: 0.3rem; }
+    /* Links 44px to press, in the same space. */
+    .next-near__name a, .next-near__more a { position: relative; }
+    .next-near__name a::after, .next-near__more a::after { content: ""; position: absolute; inset: -0.75rem -0.25rem; }
     .alerts-resort-form { --tick: 1.5rem; }
     /* The days of the week: small to look at, 44px to press. */
     .alerts-area-form__what .alerts-good__day::after { content: ""; position: absolute; inset: -0.45rem 0; }
@@ -69,3 +74,8 @@
 .weekend-signup--wide .weekend-signup__form .alerts-area-form__passes { grid-column: 1 / -1; }
 .weekend-pick__none { margin: 0; text-wrap: pretty; }
 .weekend-table__off { font-size: 0.78rem; color: var(--text-muted); }
+
+/* Manage page: the words beside the tick, not under it. */
+.alerts-option.alerts-manage__passes { flex-wrap: nowrap; align-items: flex-start; }
+.alerts-manage__passes > span { min-width: 0; }
+.alerts-manage__passes .form-check-input { flex: none; }
