@@ -17,7 +17,7 @@ class Subscription extends Model
 
     const POWDER_THRESHOLDS = [3, 6, 12];
     const SNOWMAKING_TIERS = ['marginal', 'great'];
-    /** Cache key, with the id: which form asked for an area in the last hour ('card' or 'form'), until it's confirmed (Alerts::onSubscribeArea). */
+    /** Cache key, with the id: which form asked for an area or a resort in the last hour ('card' or 'form'), until it's confirmed (Alerts::onSubscribeArea, onSubscribe). */
     const ASKED = 'area-asked:';
     /** The weekend email, as confirmations name it. */
     const WEEKEND_WORDS = 'a Thursday email on where to ski this weekend';
@@ -146,11 +146,59 @@ class Subscription extends Model
      * Signed on the relative path (checked with hasValidSignature(false)),
      * so http/https or host differences behind a proxy can't break it.
      */
-    public function confirmUrl(?string $add = null): string
+    public function confirmUrl(?string $add = null, array $passIds = []): string
     {
-        // ($add: 'weekend', for a link that adds that email to alerts already on.)
-        $path = URL::temporarySignedRoute('ctms.alerts.confirm', now()->addDays(self::CONFIRM_LINK_DAYS), ['subscription' => $this->id] + ($add ? ['add' => $add] : []), false);
+        // ($add: 'weekend' or addGood(), for a link that adds only that to alerts already on, and $passIds whose blackout days it skips: add().)
+        $path = URL::temporarySignedRoute('ctms.alerts.confirm', now()->addDays(self::CONFIRM_LINK_DAYS),
+            ['subscription' => $this->id] + ($add ? ['add' => $add] : []) + ($add && $passIds ? ['passes' => implode(',', $passIds)] : []), false);
         return url($path);
+    }
+
+    /** Good days as a link's "add": 'good-sat-sun' for "sat,sun". */
+    public static function addGood(string $days): string
+    {
+        return 'good-' . str_replace(',', '-', $days);
+    }
+
+    /**
+     * What a confirm link's "add" turns on, on top of the alerts already on: the weekend email, or good days (with
+     * the days there are). Nothing is saved here. After stopping everything, it brings back that and nothing else,
+     * unless the place has been asked for again since.
+     */
+    public function add($add, $passes = null): void
+    {
+        $days = is_string($add) && str_starts_with($add, 'good-') ? self::parseGoodDays(str_replace('-', ',', substr($add, 5))) : null;
+        if ($add !== 'weekend' && !$days) {
+            return;
+        }
+        if ($this->subscriber->unsubscribed_at && $this->confirmed_at) {
+            $this->forceFill(['powder' => false, 'snowmaking' => false, 'lifts' => false, 'weekend' => false, 'good_days' => null] + ($this->isArea() ? [] : ['passes' => null]));
+        }
+        if (!$days) {
+            $this->weekend = true;
+            return;
+        }
+        // Days they already get keep their own rule about passes.
+        if (!$this->goodDays()) {
+            $this->passes = implode(',', \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts($passes)) ?: null;
+        }
+        $this->good_days = self::parseGoodDays(array_merge($this->goodDays(), explode(',', $days)));
+    }
+
+    /** What such a link adds, in words ("an email the evening before a Good or Powder day (Sat, Sun)"), or null when it adds nothing. */
+    public function describeAdd($add, $passes = null): ?string
+    {
+        if ($add === 'weekend') {
+            return $this->describeWeekend();
+        }
+        $only = new self();
+        $only->resort_id = $this->resort_id;
+        $only->setRelation('subscriber', new Subscriber());
+        $only->add($add, $passes);
+        if ($this->goodDays() && !$this->subscriber->unsubscribed_at) {
+            $only->passes = $this->passes;
+        }
+        return $only->goodDays() ? 'an email ' . $only->describeGood() : null;
     }
 
     /**
@@ -201,12 +249,28 @@ class Subscription extends Model
         if ($this->weekend) {
             $parts[] = self::WEEKEND_WORDS;
         }
-        if ($days = $this->goodDays()) {
-            $names = array_map(fn ($d) => ucfirst($d), $days);
-            $parts[] = 'the evening before a Good or Powder day (' . implode(', ', $names) . ')';
+        if ($this->goodDays()) {
+            $parts[] = $this->describeGood();
         }
         $text = count($parts) > 1 ? implode(', ', array_slice($parts, 0, -1)) . ' and ' . end($parts) : ($parts[0] ?? 'nothing');
         return $this->onPasses($text);
+    }
+
+    /** "the evening before a Good or Powder day (Sat, Sun), except when your Ikon Base Pass is blacked out there" */
+    private function describeGood(): string
+    {
+        $skips = $this->blackoutWords();
+        return 'the evening before a Good or Powder day (' . implode(', ', array_map('ucfirst', $this->goodDays())) . ')' . ($skips ? ", except when your {$skips} there" : '');
+    }
+
+    /**
+     * A resort's good days can skip the ones the visitor's passes are blacked out: "Ikon Base Pass is blacked out", or
+     * "Ikon Base Pass and Epic Local Pass are both blacked out" (one that still works is enough to go). Null without.
+     */
+    public function blackoutWords(): ?string
+    {
+        $names = $this->isArea() ? [] : self::passList($this->passIds());
+        return $names ? \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords($names, 'and') . [1 => ' is', 2 => ' are both', 3 => ' are all'][min(3, count($names))] . ' blacked out' : null;
     }
 
     /**
@@ -241,16 +305,26 @@ class Subscription extends Model
         return $days ? implode(',', $days) : null;
     }
 
-    /** Area alerts limited to passes: the product ids. */
+    /** The passes kept with an alert: an area's emails keep to their resorts, a resort's good days skip their blackout dates. */
     public function passIds(): array
     {
         return \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts($this->passes);
     }
 
+    private static function passList(array $ids): array
+    {
+        return array_map(fn ($id) => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::product($id)['product']['name'], $ids);
+    }
+
     /** "Ikon Pass or Epic Local Pass", or null without a limit. */
     public function passNames(): ?string
     {
-        $names = array_map(fn ($id) => \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::product($id)['product']['name'], $this->passIds());
-        return $names ? \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords($names, 'or') : null;
+        return self::passWords($this->passIds()) ?: null;
+    }
+
+    /** "Ikon Pass or Epic Local Pass" for some pass ids ('' for none). */
+    public static function passWords(array $ids): string
+    {
+        return \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords(self::passList($ids), 'or');
     }
 }

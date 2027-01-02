@@ -15,8 +15,9 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
 
 /**
  * Good-day alerts (GoodDays): between 5 and 9 PM local, for subscriptions that picked
- * tomorrow's weekday, an email when tomorrow is rated Good or Powder: at their resort, or
- * at resorts in their area (on their passes, if they chose that). Once per day each.
+ * tomorrow's weekday, an email when tomorrow is rated Good or Powder: at their resort (not when
+ * their passes are blacked out there, if they chose that), or at resorts in their area (on their
+ * passes, if they chose that). Once per day each.
  * Runs hourly; resort subscriptions use the resort's time zone, areas the nearest resort's.
  */
 class SendGoodDays extends Command
@@ -86,6 +87,11 @@ class SendGoodDays extends Command
         }
         $date = $this->due($sub, $r['timeZone'], $now, $force);
         $day = $date ? GoodDays::goodDay($r['verdict'], $date) : null;
+        // They asked us to skip days every one of their passes is blacked out (or not valid) there.
+        $access = $day && $sub->passIds() ? Passes::combinedAccess($sub->passIds(), $now)[$r['slug']] ?? null : null;
+        if ($access && self::blackedOut($access, $date)) {
+            return null;
+        }
         return $day ? [$date, [$r + ['day' => $day, 'distanceMi' => null]]] : null;
     }
 
@@ -101,9 +107,15 @@ class SendGoodDays extends Command
         }
         // Resorts on their passes that aren't blacked out that day.
         $onPasses = $sub->passIds() ? array_keys(array_filter(Passes::combinedAccess($sub->passIds(), $now),
-            fn ($a) => !array_filter($a['blackouts'], fn ($r) => $r[0] <= $date && $date <= $r[1]))) : null;
+            fn ($a) => !self::blackedOut($a, $date))) : null;
         $rows = GoodDays::inArea(array_values($resorts), $area, $date, $onPasses);
         return $rows ? [$date, $rows] : null;
+    }
+
+    /** Is a resort out on all of someone's passes that date? $access: its entry in Passes::combinedAccess(). */
+    protected static function blackedOut(array $access, string $date): bool
+    {
+        return (bool) array_filter($access['blackouts'], fn ($r) => $r[0] <= $date && $date <= $r[1]);
     }
 
     /** Tomorrow's date when it's evening there, tomorrow is a picked day and it hasn't gone out. */
@@ -131,6 +143,7 @@ class SendGoodDays extends Command
             'area' => $sub->isArea() ? $sub->area_label : null,
             'radius' => $sub->isArea() ? Subscription::radius((int) $sub->area_radius_mi, $u) : null,
             'passNames' => $sub->isArea() ? $sub->passNames() : null,
+            'skips' => $sub->blackoutWords(),
             'rows' => array_map(fn ($r) => [
                 'name' => $r['name'],
                 'state' => $r['state'],

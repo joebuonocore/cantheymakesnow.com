@@ -1,34 +1,41 @@
 description = "Alert signup form for a resort result; toggled by the Get alerts button. Expects result (with resort)."
 ==
-<form method="post" class="alerts-form" id="alertsForm" data-resort="{{ result.resort.slug }}" hidden novalidate>
-    <p class="alerts-form__title">Email me about {{ result.resort.name }} when…</p>
-    {% if not (result.resort.snowmakingFacts.none ?? false) %}
-    <label class="alerts-option">
-        <input type="checkbox" name="snowmaking" value="1" checked>
-        they can make snow:
-        <select name="snowmaking_min_tier" class="form-select form-select-sm" aria-label="Which snowmaking windows">
-            <option value="marginal">any window</option>
-            <option value="great">great or better</option>
-        </select>
-    </label>
-    {% endif %}
-    <label class="alerts-option">
-        <input type="checkbox" name="powder" value="1" checked>
-        a powder day is coming:
-        <select name="powder_threshold_in" class="form-select form-select-sm" aria-label="Powder threshold">
-            <option value="3">3″ (8 cm)+</option>
-            <option value="6" selected>6″ (15 cm)+</option>
-            <option value="12">12″ (30 cm)+</option>
-        </select>
-    </label>
-    {% partial 'alerts-good-days' checked=false %}
-    {% if result.resort.status %}
+<form method="post" class="alerts-form alerts-resort-form" id="alertsForm" data-resort="{{ result.resort.slug }}" hidden novalidate>
+    <p class="alerts-form__title">Email me about {{ result.resort.name }}</p>
+    {# The same rows as the area form (alerts-area-form): a tick, its name in bold, then its own choice. Good days first: they're what people look at. #}
+    <div class="alerts-area-form__what" role="group" aria-label="What to email">
+        {% partial 'alerts-good-days' checked=true lead=true %}
+        {% if result.resort.passSeason %}
+            {# The visitor's saved passes (site.js, offerPasses): skip the days they're blacked out here, or a word that this resort isn't on them.
+               Each product that covers it, and whether it has blackout dates to come. #}
+            <div class="alerts-pick alerts-resort-form__passes" hidden><label><input type="checkbox" name="off_blackouts" class="form-check-input" checked> <span>Not on days my <span data-alert-passes></span></span></label></div>
+            <p class="alerts-resort-form__not" hidden>{{ result.resort.name }} isn't on your <span data-alert-not-on>passes</span>, so there are no blackout dates to skip.</p>
+            <script type="application/json" data-alert-access>{{ result.resort.passAccess|map(a => {name: a.name, out: a.ranges|length > 0})|jsonScript|raw }}</script>
+        {% endif %}
+        <div class="alerts-pick">
+            <label><input type="checkbox" name="powder" value="1" class="form-check-input" checked> <span><strong>Powder</strong> when a storm is forecast to bring</span></label>
+            <select name="powder_threshold_in" class="form-select form-select-sm" aria-label="How much new snow">
+                <option value="3">3″ (8 cm)+</option>
+                <option value="6" selected>6″ (15 cm)+</option>
+                <option value="12">12″ (30 cm)+</option>
+            </select>
+        </div>
+        {% if not (result.resort.snowmakingFacts.none ?? false) %}
+        <div class="alerts-pick">
+            <label><input type="checkbox" name="snowmaking" value="1" class="form-check-input" checked> <span><strong>Snowmaking</strong> when they can make snow:</span></label>
+            <select name="snowmaking_min_tier" class="form-select form-select-sm" aria-label="Which snowmaking windows">
+                <option value="marginal">any window</option>
+                <option value="great">great or better</option>
+            </select>
+        </div>
+        {% endif %}
+        {% if result.resort.status %}
         {# Only where we read the resort's lift status feed (LiftStatus). #}
-        <label class="alerts-option">
-            <input type="checkbox" name="lifts" value="1" checked>
-            lifts or new terrain open (once a day, late morning)
-        </label>
-    {% endif %}
+        <div class="alerts-pick">
+            <label><input type="checkbox" name="lifts" value="1" class="form-check-input" checked> <span><strong>Lifts</strong> or new terrain open (once a day, late morning)</span></label>
+        </div>
+        {% endif %}
+    </div>
     <div class="alerts-form__row">
         <label class="visually-hidden" for="alertsEmail">Email address</label>
         <input type="email" id="alertsEmail" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>

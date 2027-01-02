@@ -71,14 +71,8 @@ Route::post('alerts/confirm/{subscription}', function ($id) {
     if (!$subscription) {
         return redirect('alerts?expired=1');
     }
-    if (request()->query('add') === 'weekend') {
-        // (Signed: only the link we sent can ask.) After stopping everything, it brings back this email and nothing
-        // else, unless the place has been asked for again since.
-        if ($subscription->subscriber->unsubscribed_at && $subscription->confirmed_at) {
-            $subscription->forceFill(['powder' => false, 'snowmaking' => false, 'lifts' => false, 'good_days' => null]);
-        }
-        $subscription->weekend = true;
-    }
+    // (Signed: only the link we sent can ask for the weekend email or good days on top.)
+    $subscription->add(request()->query('add'), request()->query('passes'));
     $subscription->confirm();
 
     $confirmed = $subscription->resort ? $subscription->resort->slug : ($subscription->isPassNews() ? 'news-' : 'area-') . $subscription->id;
@@ -105,8 +99,9 @@ Route::match(['get', 'post'], 'alerts/unsubscribe-now/{token}', function ($token
 // those two names itself and would 404 them before they reach the app.
 
 /**
- * The sign-up card's picks for a visitor's saved starting point: {pick: {when, satOver, rows: [{name, state, url, sat, sun}]}} or {pick: null}.
- * Posted, so the place stays out of the request logs; rounded to a tenth of a degree and kept an hour.
+ * The sign-up card's picks for a visitor's saved starting point: {pick: {when, satOver, rows: [{name, state, url, sat, sun}]}} or {pick: null},
+ * with none: 200 (miles) when they asked for their passes only (passes: product ids) and no resort on them is that near.
+ * Posted, so the place and passes stay out of the request logs; rounded to a tenth of a degree and kept an hour.
  */
 Route::post('weekend/picks.json', function () {
     [$lat, $lon] = [request()->input('lat'), request()->input('lon')];
@@ -114,19 +109,20 @@ Route::post('weekend/picks.json', function () {
         return response()->json(['error' => 'not_found'], 404);
     }
     [$lat, $lon] = [round((float) $lat, 1), round((float) $lon, 1)];
-    $key = "weekend-preview:{$lat}:{$lon}";
+    $passes = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::parseProducts(request()->input('passes'));
+    sort($passes); // (the same passes in another order: the same answer)
+    $key = "weekend-preview:{$lat}:{$lon}" . ($passes ? ':' . implode(',', $passes) : '');
     $kept = Cache::get($key);
     if (!$kept) {
         if (!Throttle::attempt('lookup')) {
             return response()->json(['error' => 'rate_limited'], 429);
         }
-        [$picks, , $timeZone] = \AlbrightLabs\CanTheyMakeSnow\Components\Alerts::weekendNear($lat, $lon);
-        $kept = ['pick' => \AlbrightLabs\CanTheyMakeSnow\Classes\WeekendPicks::preview($picks, \Carbon\Carbon::now('UTC'), $timeZone)];
+        $kept = \AlbrightLabs\CanTheyMakeSnow\Components\Alerts::weekendPreview($lat, $lon, $passes);
         Cache::put($key, $kept, 3600);
     }
     $pick = $kept['pick'];
     $linked = fn ($r) => array_diff_key($r, ['slug' => 1]) + ['url' => \AlbrightLabs\CanTheyMakeSnow\Models\Resort::urlFor($r['slug'])];
-    return response()->json(['pick' => $pick ? ['rows' => array_map($linked, $pick['rows'])] + $pick : null], 200, ['Cache-Control' => 'no-store']);
+    return response()->json(['pick' => $pick ? ['rows' => array_map($linked, $pick['rows'])] + $pick : null] + array_intersect_key($kept, ['none' => 1]), 200, ['Cache-Control' => 'no-store']);
 });
 
 /** The newest month's snow awards. */
