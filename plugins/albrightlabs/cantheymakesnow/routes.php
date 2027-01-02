@@ -77,9 +77,13 @@ Route::post('alerts/confirm/{subscription}', function ($id) {
         }
         $subscription->weekend = true;
     }
+    // A fourth trip: one has to go first. (The link still works after that.)
+    if ($subscription->isTripTooMany()) {
+        return redirect('alerts/manage/' . $subscription->subscriber->token . '?trips=full');
+    }
     $subscription->confirm();
 
-    $confirmed = $subscription->resort ? $subscription->resort->slug : ($subscription->isPassNews() ? 'news-' : 'area-') . $subscription->id;
+    $confirmed = $subscription->resort ? $subscription->resort->slug : ($subscription->isPassNews() ? 'news-' : ($subscription->isTrip() ? 'trip-' : 'area-')) . $subscription->id;
     return redirect('alerts/manage/' . $subscription->subscriber->token . '?' . http_build_query(['confirmed' => $confirmed]));
 })->name('ctms.alerts.confirm');
 

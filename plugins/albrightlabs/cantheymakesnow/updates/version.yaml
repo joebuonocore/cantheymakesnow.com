@@ -140,3 +140,6 @@ v1.27.1:
 v1.28.0:
     - "Each day's Should I go? rating, kept with the forecast it came from"
     - add_snapshot_ratings.php
+v1.30.0:
+    - "Trip watch: a trip's dates, where it goes and what it was last told"
+    - add_trips.php

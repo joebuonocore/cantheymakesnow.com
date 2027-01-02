@@ -1,0 +1,70 @@
+subject = "{{ subject|raw }}"
+layout = "albrightlabs.cantheymakesnow::mail.layout-ctms"
+description = "Trip watch: the first look, a change in a day's rating, or the last word before someone's trip (SendTrips). One section for each trip that's due."
+==
+{% for t in trips %}
+## {{ t.title }}
+
+{{ t.dates }}, {{ t.place|md }}.{% if t.best %} {{ t.best|md }}.{% endif %} From this afternoon's forecast.
+
+{% if t.changes %}
+What changed:
+
+{% for c in t.changes %}
+- {{ c.day }}: {{ c.text|md }}{% if c.reason %}. {{ c.reason|md }}{% endif %}
+
+{% endfor %}
+
+{% endif %}
+{% for r in t.rows %}
+### {{ r.name|md }}, {{ r.state|stateLabel }}{% if r.distance %} ({{ r.distance }}){% endif %}
+
+{% for d in r.days %}
+- {{ d.label }}: {{ d.word }}{% if d.check %} (may not be open: check first){% endif %}{% if d.early %} (early look){% endif %}{% if d.reason %}. {{ d.reason|md }}{% endif %}
+
+{% endfor %}
+{% if r.missing %}
+- {{ r.missing }}
+{% endif %}
+{% if r.later %}
+- {{ r.later }}
+{% endif %}
+{% for p in r.passes %}
+- {{ p|md }}
+{% endfor %}
+
+[See the full forecast →]({{ r.link }})
+
+{% endfor %}
+[{{ t.urlText }} →]({{ t.url }})
+
+{% endfor %}
+---
+
+You're getting this because you asked us to watch a trip at cantheymakesnow.com. We write when the forecast first reaches your days, when a day's rating changes and the evening before you go, then delete the trip once it's over. Forecasts come from NOAA (Open-Meteo outside the US) and can change; the resort's own report always wins.
+
+[Manage alerts]({{ manageUrl }}) · [Unsubscribe]({{ unsubscribeUrl }})
+==
+{% macro pill(d) %}{% set looks = {powder: [14, '#1f63b8'], good: [10, '#2f8a4a'], fair: [6, '#a87b00'], poor: [3, '#c2463a'], closed: [0, '#c9ced5']} %}{% set look = looks[d.rating] ?? [0, '#c9ced5'] %}<span class="wk-pill"><span class="wk-bar" style="height:{{ look[0] }}px;border-top-width:{{ 14 - look[0] }}px;background-color:{{ look[1] }};">&#8203;</span>{{ d.word }}{{ d.check ? '?' }}</span>{% endmacro %}
+{% import _self as m %}
+{% for t in trips %}<table class="wk-head" width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td class="wk-head-cell">
+<h1>{{ t.title|e }}</h1>
+<p>{{ t.dates|e }}, {{ t.place|e }}.{% if t.best %} {{ t.best|e }}.{% endif %} From this afternoon's forecast.</p>
+</td></tr></table>
+{% if t.changes %}<table class="wk" width="100%" cellpadding="0" cellspacing="0" role="presentation">
+<tr><td class="wk-place">What changed</td></tr>
+{% for c in t.changes %}<tr><td style="padding:0 0 8px;"><strong>{{ c.day|e }}:</strong> {{ c.text|e }}{% if c.reason %}. {{ c.reason|e }}{% endif %}</td></tr>
+{% endfor %}</table>
+{% endif %}<table class="wk" width="100%" cellpadding="0" cellspacing="0">
+{% for r in t.rows %}<tr><th class="wk-name" align="left" scope="colgroup" colspan="2" style="font-weight:400;"><a href="{{ r.link|e }}">{{ r.name|e }}</a> <span class="wk-state">{{ r.state|stateLabel|e }}{% if r.distance %}&nbsp;&middot;&nbsp;{{ r.distance|replace({' ': ' '})|e }}{% endif %}</span></th></tr>
+{% for d in r.days %}<tr><td style="padding:8px 0 0;font-size:14px;line-height:1.45;word-break:break-word;">{{ d.label|e }}{% if d.early %} <span class="wk-state">early look</span>{% endif %}{% if d.reason or d.check %}<br /><span class="wk-state">{{ d.reason|e }}{{ d.reason and d.check ? '. ' }}{{ d.check ? 'May not be open: check first' }}</span>{% endif %}</td><td align="right" style="padding:8px 0 0 12px;vertical-align:top;white-space:nowrap;">{{ m.pill(d) }}</td></tr>
+{% endfor %}<tr><td class="wk-more" colspan="2" style="padding-top:8px;">{% for line in [r.missing, r.later]|merge(r.passes)|filter(l => l) %}{{ line|e }}{{ loop.last ? '' : '<br />' }}{% endfor %}</td></tr>
+{% endfor %}</table>
+<p class="action"><a class="button" href="{{ t.url|e }}">{{ t.urlText|e }}</a></p>
+{% endfor %}
+
+---
+
+You're getting this because you asked us to watch a trip at cantheymakesnow.com. We write when the forecast first reaches your days, when a day's rating changes and the evening before you go, then delete the trip once it's over. Forecasts come from NOAA (Open-Meteo outside the US) and can change; the resort's own report always wins.
+
+[Manage alerts]({{ manageUrl }}) · [Unsubscribe]({{ unsubscribeUrl }})

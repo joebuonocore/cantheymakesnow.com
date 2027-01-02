@@ -30,6 +30,8 @@ use AlbrightLabs\CanTheyMakeSnow\Console\SendWeekend;
  */
 class Alerts extends ComponentBase
 {
+    use \AlbrightLabs\CanTheyMakeSnow\Traits\TripAlerts; // trips to watch: sign-up and the manage page
+
     const RESEND_SECONDS = 600;
 
     /** At most this many sign-up emails an hour to one address, however many resorts or areas. */
@@ -453,7 +455,7 @@ class Alerts extends ComponentBase
     protected function confirmedLabel(Subscriber $subscriber, string $confirmed): ?string
     {
         $query = $subscriber->subscriptions()->with('resort');
-        $subscription = preg_match('/^(area|news)-(\d+)$/', $confirmed, $m)
+        $subscription = preg_match('/^(area|news|trip)-(\d+)$/', $confirmed, $m)
             ? $query->whereNull('resort_id')->whereKey((int) $m[2])->first()
             : $query->whereHas('resort', fn ($q) => $q->where('slug', $confirmed))->first();
         return $subscription?->placeLabel();
@@ -471,8 +473,8 @@ class Alerts extends ComponentBase
         // Only what the form shows: an alert still waiting to be confirmed keeps its choices.
         foreach ($subscriber->subscriptions()->whereNotNull('confirmed_at')->get() as $subscription) {
             $fields = (array) post("subs.{$subscription->id}", []);
-            if (!$fields) {
-                continue; // confirmed in another tab since this form was drawn (the rows it shows post their choices; pass sales with none ticked are kept as they are)
+            if (!$fields || $subscription->isTrip()) {
+                continue; // (a trip has its own form, onSaveTrips) confirmed in another tab since this form was drawn (the rows it shows post their choices; pass sales with none ticked are kept as they are)
             }
             if ($subscription->isPassNews()) {
                 // Pass sale alerts: which passes (unticking them all keeps the row; Remove drops it).
@@ -546,6 +548,7 @@ class Alerts extends ComponentBase
         $this->page['subscriptions'] = $confirmed->filter(fn ($s) => $s->resort_id !== null)->sortBy('resort.name')->values();
         $this->page['areaSubscriptions'] = $confirmed->filter(fn ($s) => $s->isArea())->sortBy('area_label')->values();
         $this->page['passNewsSubscriptions'] = $confirmed->filter(fn ($s) => $s->isPassNews())->values();
+        $this->prepareTrips($confirmed);
         // Resorts with a lift status feed, which can have lift alerts.
         $this->page['statusSlugs'] = array_keys(LiftStatus::sources());
     }
