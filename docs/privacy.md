@@ -66,3 +66,12 @@ No other company sees a visitor who just reads a page in Europe: styles and scri
 - We add ads, accounts, payments, or any new outside service.
 - Canada or Europe passes about 10% of visitors.
 - Google changes consent mode, or once a year (next: December 2027).
+
+## The CMS's own visit log (found and stopped January 1, 2027)
+
+October CMS keeps "internal traffic statistics" unless told not to. From November 11, 2026 it saved each page view with the full IP address, a visitor number and the browser, with no end date, and set a five-year cookie, `oc_clid`, for everyone, Europe included. /privacy didn't mention it, and nobody used it: the admin pages that show it are off.
+
+- **Stopped** on the live site on January 1, 2027 (evening, Eastern). `config/dashboard.php` keeps it off for every copy of the site, and a test checks it.
+- **Erased:** the IP address, visitor number and browser of all 70,316 saved views. The page and the time remain, which say nothing about who.
+- **The cookie** is dropped from a browser that still has it, on its next visit (`Plugin::boot`). That code can go in 2032, when the last of them would have run out.
+- After an October update, check that no new module has started counting visits: the cookies a fresh browser gets should be `october_session` only.
