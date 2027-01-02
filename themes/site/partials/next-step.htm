@@ -4,9 +4,9 @@ description = "Resort page, after \"Should I go?\": nearby on the same days, and
 {% set days = v.days|slice(0, 3) %}
 {% set near = Alerts.nearby(v, r.slug, result.pinLat, result.pinLon) %}
 <div class="next-step{{ near.hills|length > 1 ? ' next-step--tall' }}">
-    {% if near %}
+    {% if near and (near.hills|length or not near.closed) %}
     <section class="next-near" aria-labelledby="nextNear">
-        <h3 class="next-step__title" id="nextNear">{{ near.closed ? 'Nearest open hills' : 'Nearby on the same days' }}{% if near.hills|length and not near.closed %} <span>rated higher on at least one, within {{ near.radius|radius|raw }}</span>{% endif %}</h3>
+        <h3 class="next-step__title" id="nextNear">{{ near.closed ? 'Nearest hills with a rating' : 'Nearby on the same days' }}{% if near.hills|length and not near.closed %} <span>rated higher on at least one, within {{ near.radius|radius|raw }}</span>{% endif %}</h3>
         {# Its rows fold on phones (the name over its days), so its parts are named for screen readers that lose them when they do. (Spaces between cells: for those who read the text alone.) #}
         <table class="next-near__table" role="table" aria-labelledby="nextNear" style="--days: {{ days|length }}">
             <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="visually-hidden">Resort</span></th>{% for d in days %} <th scope="col" role="columnheader">{{ d.label }}</th>{% endfor %}</tr></thead>
@@ -24,10 +24,10 @@ description = "Resort page, after \"Should I go?\": nearby on the same days, and
             </tbody>
         </table>
         {% if near.hills|length %}
-            <p class="next-near__more"><a href="{{ 'compare'|page({}, false) }}?r={{ ([r.slug]|merge(near.hills|map(h => h.slug)))|join(',') }}">Compare these →</a></p>
+            <p class="next-near__more"><a href="{{ 'compare'|page({}, false) }}?r={{ ([r.slug]|merge(near.hills|map(h => h.slug)))|join(',') }}">Compare these →</a>{% if near.closed %} <span>Check they're open before you go.</span>{% endif %}</p>
         {% else %}
             {% set these = days|length > 1 ? 'these days' : 'this day' %}
-            <p class="next-near__more">{% if near.open > 1 %}None of the {{ near.open }} open hills within {{ near.radius|radius|raw }} is rated higher on {{ these }}.{% elseif near.open == 1 %}The one other open hill within {{ near.radius|radius|raw }} isn't rated higher on {{ these }}.{% else %}We don't know of another hill open within {{ near.radius|radius|raw }} on {{ these }}.{% endif %}</p>
+            <p class="next-near__more">{% if near.open > 1 %}None of the {{ near.open }} other hills we rate within {{ near.radius|radius|raw }} is rated higher on {{ these }}.{% elseif near.open == 1 %}The one other hill we rate within {{ near.radius|radius|raw }} isn't rated higher on {{ these }}.{% else %}We don't rate another hill within {{ near.radius|radius|raw }} on {{ these }}.{% endif %}</p>
         {% endif %}
     </section>
     {% endif %}

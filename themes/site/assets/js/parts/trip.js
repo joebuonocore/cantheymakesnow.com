@@ -109,6 +109,7 @@
             bar.hidden = !n;
             compare.hidden = n < 2;
             bar.querySelector('[data-trip-one]').hidden = n !== 1;
+            bar.querySelector('[data-trip-most]').hidden = n < MOST;
             compare.href = compareUrl(slugs);
             compare.querySelector('[data-trip-count]').textContent = n;
             if (passes) {

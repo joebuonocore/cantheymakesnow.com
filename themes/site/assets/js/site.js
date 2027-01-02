@@ -3420,7 +3420,7 @@
                         var line = el('span', 'my-card__pass');
                         line.appendChild(el('strong', '', shortPass(p.name)));
                         var off = [p.blackedOut.length ? 'blacked out ' + dayNames(p.blackedOut) : '', p.notValid.length ? 'not valid ' + dayNames(p.notValid) : ''].filter(Boolean).join(', ');
-                        line.appendChild(document.createTextNode((p.days ? ', ' + p.days.toLowerCase() : '') + ': '
+                        line.appendChild(document.createTextNode((p.days ? ', ' + p.days.toLowerCase().replace(/^(up to )?(\d+) days?$/, '$&\u00a0a\u00a0season') : '') + ': '
                             + (off || (p.unstated ? 'blackout dates not stated' : 'no blackout dates this week'))));
                         pass.appendChild(line);
                     });
@@ -3748,7 +3748,7 @@
 
     // A distance in the visitor's units: "124 mi" or "200 km".
     function distanceText(miles) {
-        return units() === 'c' ? Math.round(miles * 1.609344) + ' km' : miles + ' mi';
+        return Math.round(units() === 'c' ? miles * 1.609344 : miles).toLocaleString('en-US') + (units() === 'c' ? ' km' : ' mi');
     }
     // A radius choice: "200 miles" or "320 km" (rounded to tens).
     function radiusText(miles) {
@@ -4345,7 +4345,7 @@
                 input.name = 'q';
                 input.maxLength = 120;
                 input.placeholder = 'Town, zip code or ski resort';
-                input.setAttribute('aria-label', 'Where you travel from: town, zip code or ski resort');
+                input.setAttribute('aria-label', 'Where you start from: town, zip code or ski resort');
                 // A place, not an account field: keep password managers' pop-ups off it.
                 input.autocomplete = 'off';
                 input.setAttribute('data-1p-ignore', '');
@@ -4376,7 +4376,7 @@
             }
             if (!near) {
                 var anywhere = el('span', '', 'Anywhere ');
-                anywhere.appendChild(then('Set where you travel from'));
+                anywhere.appendChild(then('Set where you start from'));
                 line.appendChild(anywhere);
                 return;
             }

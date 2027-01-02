@@ -1,6 +1,6 @@
 description = "On the \"which resorts\" pages, above the list: as it is or nearest to you, and only on your passes (lists.js). The list itself stays as the server wrote it; the nearest one is made from its rows. Hidden without scripts. Expects list (ResortLists::page)."
 ==
-{% set by = list.spring ?? false ? 'Latest to close' : {'overnight-parking': 'By answer', 'ski-by-train': 'Train or bus', 'most-snowmaking': 'Most first'}[list.topic] ?? {NA: 'By state', JP: 'By prefecture'}[list.country] ?? 'By region' %}
+{% set by = list.spring ?? false ? 'Latest to close' : {'overnight-parking': 'By answer', 'ski-by-train': 'Train or bus', 'most-snowmaking': 'Most snowmaking'}[list.topic] ?? {NA: 'By state', JP: 'By prefecture'}[list.country] ?? 'By region' %}
 <section class="list-card near-bar" aria-label="Sort and filter the list" data-near-bar="{{ list.topic }}" data-what="{{ {'open-now': 'open today, or should be', 'night-skiing': 'with night skiing', 'ski-by-train': 'by train or bus', 'most-snowmaking': 'with published figures', 'overnight-parking': 'where you can stay overnight', 'uphill-skiing': 'with an uphill policy'}[list.topic] }}">
     <div class="near-bar__row">
         <div class="seg-toggle" role="group" aria-label="Order">
@@ -10,7 +10,7 @@ description = "On the \"which resorts\" pages, above the list: as it is or neare
         <label class="near-bar__mine"><input type="checkbox" class="form-check-input" data-list-mine autocomplete="off"> Only on my passes</label>
     </div>
     <form class="near-bar__place" novalidate hidden>
-        <label for="nearBarPlace">Where do you travel from?</label>
+        <label for="nearBarPlace">Where do you start from?</label>
         <div class="input-group">
             <button type="button" class="btn btn-outline-secondary" data-near-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
             {# (A place, not an account field: keep password managers' pop-ups off it.) #}

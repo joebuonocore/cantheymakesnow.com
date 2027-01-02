@@ -60,4 +60,14 @@ class CommonBaseTest extends SiteTestCase
             }
         }
     }
+
+    public function testEveryStyleRuleIsWhole()
+    {
+        // Half a rule left behind makes a browser drop the next one, silently.
+        foreach ([...glob(dirname(__DIR__, 5) . '/themes/site/assets/css/*.css'), ...glob(dirname(__DIR__, 5) . '/themes/site/assets/css/parts/*.css')] as $file) {
+            $css = preg_replace('#/\*.*?\*/#s', '', file_get_contents($file));
+            $this->assertSame(substr_count($css, '{'), substr_count($css, '}'), basename($file));
+            $this->assertDoesNotMatchRegularExpression('/\}\s*[a-z-]+\s*:[^{};]*;/', $css, basename($file) . ': a line outside any rule');
+        }
+    }
 }

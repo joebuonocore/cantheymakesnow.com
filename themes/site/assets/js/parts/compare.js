@@ -133,7 +133,7 @@
                     }
                 });
                 if (days.length && !days.some(function (d) { return outOn(pass, d.date); })) {
-                    bits.push(pass.unstated ? 'blackout dates not stated' : 'no blackout days this week');
+                    bits.push(pass.unstated ? 'blackout dates not stated' : 'no blackout dates this week');
                 }
                 if (bits.length) {
                     var text = bits.join(', ');
@@ -172,19 +172,22 @@
         }
         var date = line.getAttribute('data-compare-best');
         var slugs = line.getAttribute('data-slugs').split(',');
-        var on = [], out = [], off = [];
+        // (unsaid: covered, by a pass whose blackout dates we haven't found.)
+        var on = [], unsaid = [], out = [], off = [];
         slugs.forEach(function (slug) {
             var passes = covering(slug);
             var fine = passes.filter(function (pass) { return !outOn(pass, date); });
-            (fine.length ? on : (passes.length ? out : off)).push({ name: nameOf(slug), passes: fine.length ? fine : passes });
+            var sure = fine.filter(function (pass) { return !pass.unstated; });
+            (sure.length ? on : (fine.length ? unsaid : (passes.length ? out : off))).push({ name: nameOf(slug), passes: sure.length ? sure : (fine.length ? fine : passes) });
         });
         var pass = ids.length > 1 ? 'passes' : 'pass';
         var names = function (group) { return list(group.map(function (g) { return g.name; })); };
         var which = function (group) { return list(group[0].passes.map(function (p) { return p.name; })); };
         line.textContent = slugs.length === 1
             ? (on.length ? 'Your ' + which(on) + (on[0].passes.length > 1 ? ' work' : ' works') + ' there that day.'
-                : (out.length ? 'Not on your ' + which(out) + ' that day.' : "It isn't on your " + pass + '.'))
-            : [[on, 'On your ' + pass + ' that day'], [out, 'Not on your ' + pass + ' that day'], [off, 'Not on your ' + pass + ' at all']].filter(function (g) { return g[0].length; })
+                : (unsaid.length ? 'Your ' + which(unsaid) + (unsaid[0].passes.length > 1 ? ' cover' : ' covers') + " it. We haven't found blackout dates, so check first."
+                    : (out.length ? 'Not on your ' + which(out) + ' that day.' : "It isn't on your " + pass + '.')))
+            : [[on, 'On your ' + pass + ' that day'], [unsaid, 'On your ' + pass + ', blackout dates not stated'], [out, 'Not on your ' + pass + ' that day'], [off, 'Not on your ' + pass + ' at all']].filter(function (g) { return g[0].length; })
                 .map(function (g) { return g[1] + ': ' + names(g[0]) + '.'; }).join(' ');
     }
     function nameOf(slug) {

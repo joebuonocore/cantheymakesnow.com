@@ -18,6 +18,14 @@
     .state-table--wide thead th:nth-child(4) { width: 15%; }
     .state-table--wide thead th:nth-child(5) { width: 20%; }
 }
+@media (max-width: 359.98px) {
+    /* The smallest phones: a column wide enough for "10:30 AM". */
+    .resort-list__table.resort-list__table--open-now.resort-list__table--open-now { table-layout: fixed; }
+    .resort-list__table--open-now.resort-list__table--open-now thead th:nth-child(1) { width: 28%; }
+    .resort-list__table--open-now.resort-list__table--open-now thead th:nth-child(2) { width: 27%; }
+    .resort-list__table--open-now.resort-list__table--open-now thead th:nth-child(3) { width: 25%; }
+    .resort-list__table--open-now.resort-list__table--open-now td { overflow-wrap: normal; font-size: 0.75rem; }
+}
 @media (min-width: 768px) {
     /* Room for the name, the distance and the rating on one line. */
     .resort-list__table.resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin) thead th:first-child { width: 30%; }
@@ -67,7 +75,7 @@
 .snow-board__row:has(> .verdict-pill) { grid-template-columns: 1.6rem minmax(0, 1fr) auto auto; }
 .snow-board__row > .verdict-pill { align-self: baseline; margin-left: 0.75rem; }
 .snow-board__row > .verdict-pill + .snow-board__amount { min-width: 4.25rem; }
-.top-list .verdict-pill { vertical-align: 0.05em; }
+.top-list .verdict-pill { display: flex; width: fit-content; margin: 0.25rem 0 0; } /* (the cards are narrow at every width: always under the name) */
 @media (max-width: 575.98px) {
     .snow-board__row:has(> .verdict-pill) { grid-template-columns: 1.6rem minmax(0, 1fr) auto; grid-template-rows: auto 1fr; }
     .snow-board__row > .verdict-pill ~ .snow-board__amount { grid-area: 1 / 3; }

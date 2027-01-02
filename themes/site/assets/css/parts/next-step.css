@@ -12,15 +12,16 @@
 .next-near__table tr { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); gap: 0.3rem 0.4rem; align-items: center; padding: 0.4rem 0.5rem; border-radius: 6px; }
 .next-near__table :is(th, td) { padding: 0; font-weight: 400; text-align: left; }
 .next-near__table tr > th:first-child { grid-column: 1 / -1; min-width: 0; }
-.next-near__table thead th { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+.next-near__table thead th { font-size: 0.78rem; color: var(--text-muted); overflow-wrap: anywhere; }
 .next-near__table thead tr { padding-block: 0; }
 .next-near__here { background: color-mix(in srgb, var(--bs-body-color) 6%, transparent); }
 .next-near__name { display: block; line-height: 1.3; overflow-wrap: anywhere; }
 .next-near__name :is(a, strong) { font-weight: 600; }
 .next-near__name > span { font-size: 0.85rem; color: var(--text-muted); }
-/* One line, so the distance from you can join it without moving anything. */
-.next-near__far { display: block; overflow: hidden; font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.next-near__table .verdict-pill { width: 100%; }
+/* Short enough for one line, so the distance from you can join it without moving anything; large text wraps. */
+.next-near__far { display: block; font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.next-near__table .verdict-pill { width: 100%; flex-wrap: wrap; white-space: normal; }
+.next-near__table .rating-key__cell { flex: none; }
 .next-near__more { margin: 0.6rem 0 0; padding-inline: 0.5rem; }
 
 /* The good-day email: one field. */
@@ -79,3 +80,6 @@
 .alerts-option.alerts-manage__passes { flex-wrap: nowrap; align-items: flex-start; }
 .alerts-manage__passes > span { min-width: 0; }
 .alerts-manage__passes .form-check-input { flex: none; }
+
+/* (It can't be sent without scripts.) */
+@media (scripting: none) { .next-good { display: none; } }

@@ -30,7 +30,7 @@
 
 .setup { padding-block: 0.9rem; }
 .setup__line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; min-height: 1.5rem; font-size: 0.92rem; }
-.setup__line p { flex: 1 1 0; min-width: 0; margin: 0; text-wrap: pretty; }
+.setup__line p { flex: 1 1 14rem; min-width: 0; margin: 0; text-wrap: pretty; }
 .setup__form:focus { outline: none; }
 .setup__form:focus-visible { outline: 2px solid var(--answer-yes); outline-offset: 0.5rem; border-radius: 4px; }
 .setup .setup__ask { margin: 0 0 0.6rem; font-size: 0.9rem; }

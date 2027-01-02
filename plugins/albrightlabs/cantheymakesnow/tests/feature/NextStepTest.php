@@ -127,11 +127,11 @@ class NextStepTest extends SiteTestCase
         // Nobody better: said once, with how many we looked at.
         Resort::where('slug', 'snowy-hill')->update(['last_verdict' => Resort::where('slug', 'dull-hill')->toBase()->value('last_verdict')]);
         $text = preg_replace('/\s+/', ' ', strip_tags($this->get('/resorts/test-peak')->getContent()));
-        $this->assertStringContainsString('None of the 2 open hills within 200 miles (320 km) is rated higher on these days.', $text);
+        $this->assertStringContainsString('None of the 2 other hills we rate within 200 miles (320 km) is rated higher on these days.', $text);
         Resort::where('slug', 'snowy-hill')->update(['is_enabled' => false]);
-        $this->get('/resorts/test-peak')->assertSee("The one other open hill within", false)->assertDontSee('/compare?r=test-peak,dull-hill"', false);
+        $this->get('/resorts/test-peak')->assertSee("The one other hill we rate within", false)->assertDontSee('/compare?r=test-peak,dull-hill"', false);
         Resort::whereIn('slug', ['dull-hill', 'shut-hill'])->update(['is_enabled' => false]);
-        $this->get('/resorts/test-peak')->assertSee("We don't know of another hill open within", false);
+        $this->get('/resorts/test-peak')->assertSee("We don't rate another hill within", false);
     }
 
     public function testThePageHoldsUpWithoutARating()
