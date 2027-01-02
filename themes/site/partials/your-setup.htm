@@ -4,7 +4,7 @@ description = "Where the visitor starts from, how far they'll go and their passe
 <section class="list-card setup" id="setup" aria-label="Your starting point, distance and passes" data-setup{% if placement %} data-placement="{{ placement }}"{% endif %}>
     <div class="setup__line">
         <p data-setup-line></p>
-        <a class="setup__nearest" href="{{ 'open-now'|page({}, false) }}#nearest" data-setup-nearest hidden>Open resorts nearest to you&nbsp;→</a>
+        <a class="setup__nearest" href="{{ 'open-now'|page({}, false) }}#nearest" data-setup-nearest data-na="{{ 'open-now'|app }}" data-eu="{{ 'open-now/europe'|app }}" data-jp="{{ 'open-now/japan'|app }}" hidden>Open resorts nearest to you&nbsp;→</a>
         <button type="button" class="text-button" data-setup-change aria-label="Change your starting point, distance and passes">Change</button>
     </div>
     <form class="setup__form" data-setup-form autocomplete="off" novalidate tabindex="-1" aria-label="Your starting point, distance and passes">
@@ -43,11 +43,19 @@ description = "Where the visitor starts from, how far they'll go and their passe
 </section>
 <script>
     // Before paint: the line, or the question. (setup.js fills both in and keeps them in step.)
+    // The list of open resorts for their part of the world; none covers Australia and New Zealand.
+    window.ctmsNearest = function (card, near) {
+        var link = card.querySelector('[data-setup-nearest]');
+        var at = !near || near.lat < 15 ? '' : (near.lon < -50 ? 'na' : (near.lon < 45 ? 'eu' : (near.lon > 120 && near.lon < 150 ? 'jp' : '')));
+        link.hidden = !at;
+        if (at) { link.href = link.getAttribute('data-' + at) + '#nearest'; }
+    };
     (function (card) {
         var near = null;
         try { near = JSON.parse(localStorage.getItem('ctms.near') || 'null'); } catch (e) {}
-        near = !!(near && near.label && typeof near.lat === 'number' && typeof near.lon === 'number');
-        card.toggleAttribute('data-near', near);
+        near = near && near.label && typeof near.lat === 'number' && typeof near.lon === 'number' ? near : null;
+        window.ctmsNearest(card, near);
+        card.toggleAttribute('data-near', !!near);
         card.setAttribute('data-state', near || document.documentElement.hasAttribute('data-pass') ? 'set' : 'ask');
     })(document.querySelector('[data-setup]'));
 </script>

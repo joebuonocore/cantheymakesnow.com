@@ -15,12 +15,13 @@ class PruneCache extends Command
 
     public function handle()
     {
-        $path = $this->option('path') ?: (config('cache.default') === 'file' ? config('cache.stores.file.path') : null);
-        if (!$path || !is_dir($path)) {
-            return 0;
-        }
+        // (And the store a release doesn't empty: links' passes are in it for a week, /privacy says.)
+        $paths = $this->option('path') ? [$this->option('path')] : array_column(array_filter([config('cache.default') === 'file' ? config('cache.stores.file') : null, config('cache.stores.kept')], fn ($s) => ($s['driver'] ?? '') === 'file'), 'path');
         $removed = 0;
-        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS));
+        $files = new \AppendIterator();
+        foreach (array_unique(array_filter($paths, 'is_dir')) as $path) {
+            $files->append(new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS)));
+        }
         foreach ($files as $file) {
             // The store's own files: a 40-letter name, starting with the ten digits of when it ends.
             if (!$file->isFile() || !preg_match('/^[0-9a-f]{40}$/', $file->getFilename())) {

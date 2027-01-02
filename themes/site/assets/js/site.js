@@ -3251,6 +3251,9 @@
         });
         function draw(rows, drive) {
             list.textContent = '';
+            // (The room kept before paint was for these: from here the rows make their own.)
+            card.style.removeProperty('--rows');
+            card.style.removeProperty('--often');
             rows.forEach(function (d) {
                 var li = el('li', 'my-home__row');
                 li.appendChild(nameCell(d, drive));
@@ -3420,7 +3423,7 @@
                         var line = el('span', 'my-card__pass');
                         line.appendChild(el('strong', '', shortPass(p.name)));
                         var off = [p.blackedOut.length ? 'blacked out ' + dayNames(p.blackedOut) : '', p.notValid.length ? 'not valid ' + dayNames(p.notValid) : ''].filter(Boolean).join(', ');
-                        line.appendChild(document.createTextNode((p.days ? ', ' + p.days.toLowerCase().replace(/^(up to )?(\d+) days?$/, '$&\u00a0a\u00a0season') : '') + ': '
+                        line.appendChild(document.createTextNode((p.days ? ', ' + p.days.toLowerCase().replace(/^((?:up to )?\d+) (days?)$/, '$1\u00a0$2 a season') : '') + ': '
                             + (off || (p.unstated ? 'blackout dates not stated' : 'no blackout dates this week'))));
                         pass.appendChild(line);
                     });

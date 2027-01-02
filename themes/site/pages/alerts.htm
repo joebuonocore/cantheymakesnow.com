@@ -19,7 +19,7 @@ meta_description = "Get an email when your ski resort can make snow, or when a p
             {% elseif alertsAction == 'confirm' %}
                 <div class="message-page">
                     <h1 class="page-title">Confirm your alerts</h1>
-                    <p>{% if adding %}You'll {{ subscription.subscriber.unsubscribed_at ? '' : 'also ' }}get {{ adding }} for <strong>{{ subscription.placeLabel() }}</strong>, at {{ subscription.subscriber.email }}.{% if not subscription.subscriber.unsubscribed_at %} The alerts you have now stay on.{% endif %}{% else %}We'll email {{ subscription.subscriber.email }} about <strong>{{ subscription.placeLabel() }}</strong>: {{ subscription.describe() }}.{% endif %}</p>
+                    <p>{% if adding %}For <strong>{{ subscription.placeLabel() }}</strong>, {{ subscription.subscriber.email }} will {{ subscription.subscriber.unsubscribed_at ? '' : 'also ' }}get {{ adding }}.{% if not subscription.subscriber.unsubscribed_at %} The alerts you have now stay on.{% endif %}{% else %}We'll email {{ subscription.subscriber.email }} about <strong>{{ subscription.placeLabel() }}</strong>: {{ subscription.describe() }}.{% endif %}</p>
                     {% if subscription.subscriber.unsubscribed_at %}<p>Only this alert will start. The ones you stopped will stay off.</p>{% endif %}
                     {% if not adding and subscription.confirmStops() %}<p>Press the button by {{ subscription.confirmStops() }}. After that it's too late for us to write before your trip.</p>{% endif %}
                     <form method="post">

@@ -201,7 +201,8 @@ class TripPlanner
      *  good: how many of them ('of') have a day rated Good or better;
      *  maybe: whether the only days rated that are at resorts that may not be open;
      *  rating, date, early, slug, name, state, url: the best day there is, the same one its row gives as its best
-     *        (of several, the one highest up the list). Not with 'poor' or 'over'.
+     *        (of several, the one with the most new snow, from an inch on, as Compare picks it; then the one highest up
+     *        the list). Not with 'poor' or 'over'.
      */
     public static function lead(array $results): ?array
     {
@@ -219,8 +220,12 @@ class TripPlanner
             }
             $rank = $order[$r['best']['rating'] ?? ''] ?? 0;
             $good += (int) ($rank >= 2);
-            if ($rank > ($top['rank'] ?? 0)) {
-                $top = ['rank' => $rank, 'rating' => $r['best']['rating'], 'date' => $r['best']['date'], 'early' => !empty($r['best']['early'])]
+            $snow = (float) ($r['best']['new'] ?? $r['best']['snowIn'] ?? 0);
+            $snow = $snow >= 1 ? round($snow, 1) : 0.0;
+            // (An evening session comes after a full day with the same rating, as in DayVerdict::rank.)
+            $sort = [$rank - (in_array('evening', $r['best']['kinds'] ?? [], true) ? 0.5 : 0), $snow];
+            if ($rank && (!$top || $sort > $top['sort'])) {
+                $top = ['rank' => $rank, 'sort' => $sort, 'rating' => $r['best']['rating'], 'date' => $r['best']['date'], 'early' => !empty($r['best']['early'])]
                     + array_intersect_key($r, ['slug' => 1, 'name' => 1, 'state' => 1, 'url' => 1]);
             }
         }

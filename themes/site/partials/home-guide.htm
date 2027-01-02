@@ -23,8 +23,9 @@ description = "Home page sections: the resorts with the most new snow and snowma
                     return Array.isArray(list) ? list.filter(function (p) { return p && /[?&]resort=/.test(p.search || ''); }) : [];
                 };
                 var saved = places('ctms.favorites');
+                var notMine = JSON.parse(localStorage.getItem('ctms.notMine') || '[]');
                 var often = places('ctms.recents').filter(function (r) {
-                    return !r.no && r.days >= 2 && Date.now() - new Date(r.last) < 31 * 864e5 && !saved.some(function (f) { return f.search === r.search; });
+                    return notMine.indexOf(/[?&]resort=([a-z0-9-]+)/.exec(r.search)[1]) === -1 && r.days >= 2 && Date.now() - new Date(r.last) < 31 * 864e5 && !saved.some(function (f) { return f.search === r.search; });
                 });
                 var rows = Math.min(6, saved.length + often.length);
                 card.hidden = !rows;

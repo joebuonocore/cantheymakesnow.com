@@ -212,4 +212,21 @@ class TripPlannerTest extends TestCase
         $europe = array_column(json_decode(file_get_contents(__DIR__ . '/../../updates/seeds/resorts-europe.json'), true), 'slug');
         $this->assertSame([], array_values(array_diff($europe, array_keys($trips))), 'A European resort nobody can drive to');
     }
+
+    public function testOfEqualDaysTheSnowiestIsTheBestOne()
+    {
+        $hill = fn (string $name, string $rating, float $new) => ['name' => $name, 'slug' => strtolower($name), 'state' => 'VT', 'url' => '/x',
+            'days' => [['rating' => $rating, 'over' => false, 'check' => false]], 'best' => ['rating' => $rating, 'date' => '2027-01-09', 'new' => $new, 'snowIn' => 9.0]];
+        $best = fn (array $hills) => TripPlanner::lead($hills)['name'];
+        // As Compare picks it: by the rating, then the new snow from an inch on, then the order of the list.
+        $this->assertSame('Two', $best([$hill('One', 'good', 0.4), $hill('Two', 'good', 3.0), $hill('Three', 'fair', 8.0)]));
+        $this->assertSame('One', $best([$hill('One', 'good', 0.2), $hill('Two', 'good', 0.9)]));
+        $this->assertSame('One', $best([$hill('One', 'good', 3.0), $hill('Two', 'good', 3.0)]));
+        $this->assertSame('Two', $best([$hill('One', 'good', 5.0), $hill('Two', 'powder', 0.0)]));
+        // An evening session comes after a full day with the same rating, whatever fell, and before a lower one.
+        $evening = $hill('Eve', 'good', 6.0);
+        $evening['best']['kinds'] = ['evening'];
+        $this->assertSame('One', $best([$evening, $hill('One', 'good', 0.0)]));
+        $this->assertSame('Eve', $best([$hill('One', 'fair', 0.0), $evening]));
+    }
 }
