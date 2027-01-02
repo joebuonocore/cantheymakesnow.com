@@ -91,7 +91,7 @@ class Nearby
             // (As find() counts it: a closed day is no better than Poor, and a "?" promises nothing.)
             return $day ? self::pill($mine['date'], $day) + ['up' => $day[0] !== 'closed' && !$day[3] && max(0, $day[1]) > max(0, (int) ($mine['score'] ?? 0))] : null;
         }, $kept);
-        $rated = array_filter($days);
+        $rated = array_filter($days, fn ($d) => $d && !$d['check']);
         usort($rated, fn ($a, $b) => [$b['score'], $a['date']] <=> [$a['score'], $b['date']]);
         return ['slug' => $h['slug'], 'name' => $row['name'], 'state' => $row['state'], 'lat' => $row['lat'], 'lon' => $row['lon'],
             'distanceMi' => max(1, (int) round($h['miles'])), 'days' => $days, 'best' => $rated[0] ?? null];

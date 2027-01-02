@@ -111,6 +111,9 @@ class NearbyTest extends TestCase
         $hills = ['far' => $this->hill('Far', 60, 'powder powder powder'), 'near' => $this->hill('Near', 10, 'poor poor poor'), 'next' => $this->hill('Next', 30, 'closed closed fair'), 'shut' => $this->hill('Shut', 1, 'closed closed closed')];
         $found = $this->find('closed closed closed', $hills);
         $this->assertSame([true, ['near', 'next', 'far']], [$found['closed'], $this->names($found)]);
+        // A hill's best day there is one it's known to be open on.
+        $maybe = $this->find('closed closed closed', ['a' => $this->hill('A', 10, 'fair powder? good'), 'b' => $this->hill('B', 20, '- powder? -')]);
+        $this->assertSame(['2027-01-10', null], [$maybe['hills'][0]['best']['date'], $maybe['hills'][1]['best'] ?? null]);
         // Opening on the third day: that day is compared like any other, and a closed one counts as Poor.
         $found = $this->find('closed closed powder', $hills);
         $this->assertSame([false, ['far']], [$found['closed'], $this->names($found)]);

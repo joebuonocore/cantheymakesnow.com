@@ -3619,7 +3619,8 @@
         if (!form) {
             return;
         }
-        if (form.hasAttribute('data-own-days')) {
+        // (Days in the address stay, also when its town wasn't found.)
+        if (form.hasAttribute('data-own-days') && !/[?&]from=/.test(window.location.search)) {
             [form.elements.from, form.elements.to].forEach(startFromToday);
             // From 3 PM the lifts are about done, so the days start tomorrow (as on the server, by this clock).
             var first = new Date().getHours() >= 15 ? 1 : 0;
