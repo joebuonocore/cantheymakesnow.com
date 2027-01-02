@@ -64,9 +64,9 @@ class Alerts extends ComponentBase
             $this->page['alertsAction'] = $subscription ? 'confirm' : null;
             $this->page['subscription'] = $subscription;
             // A link that adds the weekend email or good days to alerts already on (Subscription::confirmUrl): what it adds, in words.
-            $this->page['adding'] = $subscription && $subscription->confirmed_at ? $subscription->describeAdd(get('add'), get('passes')) : null;
+            $this->page['adding'] = $subscription && $subscription->confirmed_at ? $subscription->describeAdd(get('add'), Subscription::keptPasses(get('with'))) : null;
             if ($subscription && !$subscription->confirmed_at) {
-                $subscription->add(get('add'), get('passes')); // (not on any more: the button starts all of it, so the page names all of it; nothing is saved here)
+                $subscription->add(get('add'), Subscription::keptPasses(get('with'))); // (not on any more: the button starts all of it, so the page names all of it; nothing is saved here)
             }
             $this->page['linkExpired'] = !$subscription;
             return;
@@ -372,8 +372,10 @@ class Alerts extends ComponentBase
         $active = $subscription && $subscription->confirmed_at && !$subscriber->unsubscribed_at;
         // The weekend email added to alerts they already get for that place: a link that adds just that.
         if ($active && $weekend && !$subscription->weekend && !$powder && !$goodDays) {
-            $sent = $this->sendOnce("add-weekend:{$subscription->id}", 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
-                'resort' => $subscription->placeLabel(), 'what' => $subscription->describeWeekend(), 'confirmUrl' => $subscription->confirmUrl('weekend'), 'days' => Subscription::CONFIRM_LINK_DAYS,
+            // (One choice of resorts for all the alerts at a place: theirs cover any, so this one will too, whatever the card had ticked.)
+            $any = self::text('passes') !== '' && !$subscription->passIds() ? ', at any resort there like your other alerts, not only on your passes' : '';
+            $sent = $this->sendOnce("add-weekend:{$subscription->id}:" . ($any ? 'any' : ''), 'albrightlabs.cantheymakesnow::mail.confirm', $subscriber, [
+                'resort' => $subscription->placeLabel(), 'what' => $subscription->describeWeekend() . $any, 'confirmUrl' => $subscription->confirmUrl('weekend'), 'days' => Subscription::CONFIRM_LINK_DAYS,
             ]);
             return $sent ? $this->reply(true, "Almost done. {$inbox}") : $this->reply(false, "We couldn't send email just now. Please try again in a few minutes.");
         }

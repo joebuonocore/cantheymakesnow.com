@@ -49,7 +49,7 @@
     // Back can bring a page out of the browser's memory with the settings it had: load it again
     // when the visitor has since saved a resort or changed their passes, place, units or country.
     (function () {
-        var keys = ['ctms.favorites', 'ctms.passes', 'ctms.near', 'ctms.radius', 'ctms.radiusUnit', 'ctms.hours', 'ctms.units', 'ctms.country', 'ctms.countryChosen', 'ctms.passPrompt'];
+        var keys = ['ctms.favorites', 'ctms.passes', 'ctms.near', 'ctms.radius', 'ctms.radiusUnit', 'ctms.hours', 'ctms.units', 'ctms.country', 'ctms.countryChosen', 'ctms.passPrompt', 'ctms.notMine'];
         var left = null;
         function settings() {
             try {
@@ -1101,11 +1101,15 @@
     var MAX_RECENTS = 5;
     var MAX_FAVORITES = 12;
     // A recent place also keeps how many different days it was opened on (days) and the last of them (last), so a hill
-    // somebody keeps checking joins "Your resorts" without a Save. no: they said not to suggest it.
+    // somebody keeps checking joins "Your resorts" without a Save.
     var OFTEN_DAYS = 2;
     var OFTEN_WITHIN = 30; // days: after a month away it starts over
 
+    // Resorts they said not to suggest: a list of its own, so neither newer places nor "Clear recent" bring one back. Saving it does.
+    var MAX_NOT_MINE = 50;
+
     function favorites() { return store.get('ctms.favorites', []); }
+    function notMine() { return store.get('ctms.notMine', []); }
     function recents() { return store.get('ctms.recents', []); }
     function isFavorite(search) {
         return favorites().some(function (f) { return f.search === search; });
@@ -1126,7 +1130,7 @@
         return ago <= OFTEN_WITHIN && r.days > 0 ? r.days : 0;
     }
     function isOften(r) {
-        return !r.no && daysOpened(r) >= OFTEN_DAYS && !isFavorite(r.search);
+        return daysOpened(r) >= OFTEN_DAYS && !isFavorite(r.search) && notMine().indexOf(resortOf(r.search)) === -1;
     }
     // The resorts they keep checking and haven't saved.
     function oftenResorts() {
@@ -1155,15 +1159,13 @@
         suggest(search, false); // (or it would come straight back as one they check often)
         placesChanged();
     }
-    // Whether a recent place may be suggested. "Not this one" starts its count again as well.
+    // Whether a resort may be suggested.
     function suggest(search, yes) {
-        var list = recents();
-        list.forEach(function (r) {
-            if (r.search === search) {
-                if (yes) { delete r.no; } else { r.no = true; r.days = 0; }
-            }
-        });
-        store.set('ctms.recents', list);
+        var slug = resortOf(search);
+        if (slug) {
+            var others = notMine().filter(function (s) { return s !== slug; });
+            store.set('ctms.notMine', (yes ? others : [slug].concat(others)).slice(0, MAX_NOT_MINE));
+        }
     }
 
     /** Saved places are {label, search}, where search is the share URL's query string. */
@@ -1260,9 +1262,6 @@
             var today = localDay();
             // (Entries from before days were counted start at one.)
             var entry = { label: place.label, search: place.search, days: known.last === today ? known.days || 1 : daysOpened(known) + 1, last: today };
-            if (known.no) {
-                entry.no = true;
-            }
             list = [entry].concat(list.filter(function (r) { return r.search !== place.search; }));
             // Too many: the oldest goes, but not one they keep checking while there's another to drop.
             while (list.length > MAX_RECENTS) {

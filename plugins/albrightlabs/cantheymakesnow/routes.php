@@ -72,7 +72,7 @@ Route::post('alerts/confirm/{subscription}', function ($id) {
         return redirect('alerts?expired=1');
     }
     // (Signed: only the link we sent can ask for the weekend email or good days on top.)
-    $subscription->add(request()->query('add'), request()->query('passes'));
+    $subscription->add(request()->query('add'), Subscription::keptPasses(request()->query('with')));
     $subscription->confirm();
 
     $confirmed = $subscription->resort ? $subscription->resort->slug : ($subscription->isPassNews() ? 'news-' : 'area-') . $subscription->id;
@@ -282,8 +282,8 @@ Route::get('embed/{slug}.json', function ($slug) {
     }
     // Every resort's facts are worked out ahead (ResortLists::warm). In the minutes after a release they may not be:
     // this answer goes without them, soon to be asked for again, and they're worked out once it has gone.
-    $ready = app()->runningUnitTests() || Cache::has(ResortLists::CACHE);
-    if (!$ready) {
+    $facts = app()->runningUnitTests() ? ResortLists::facts() : Cache::get(ResortLists::CACHE); // (read once: it's over a megabyte)
+    if (!$facts) {
         $headers['Cache-Control'] = 'public, max-age=60';
         if (Cache::add('embed-facts-asked', 1, 120)) {
             defer(fn () => ResortLists::facts());
@@ -291,7 +291,7 @@ Route::get('embed/{slug}.json', function ($slug) {
     }
     $today = now()->setTimezone($resort->time_zone ?: 'America/New_York')->toDateString();
     return response()->json(Embed::data([
-        'facts' => $ready ? (ResortLists::facts()[$resort->slug] ?? null) : null,
+        'facts' => $facts[$resort->slug] ?? null,
         'lifts' => LiftStatus::openBySlug([$resort->slug])[$resort->slug] ?? null,
         'passes' => Cache::remember("embed-passes:{$resort->slug}:{$today}", 3600, fn () => Embed::passes($resort->slug, $today)),
         'slug' => $resort->slug,

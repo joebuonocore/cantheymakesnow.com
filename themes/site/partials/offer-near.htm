@@ -1,7 +1,7 @@
 description = "\"Use Philadelphia as your starting point everywhere?\", under a tool's results. Shows only when scripts run and no starting point is saved, or the saved one is over 15 miles away, and they haven't said no to this place (setup.js). Expects label, lat, lon."
 ==
-{# ("your area" is what a point without a town is called: nothing to ask about.) #}
-{% if label and label != 'your area' %}
+{# (What a point without a town is called, in the US and elsewhere: nothing to ask about, least of all in a link someone else sent.) #}
+{% if label and label not in ['your area', 'your location'] %}
 <div class="offer-near" data-offer-near data-label="{{ label }}" data-lat="{{ lat }}" data-lon="{{ lon }}" hidden>
     <p>Use <strong>{{ label }}</strong> as your starting point everywhere?<span data-offer-now></span></p>
     <span class="offer-near__answers"><button type="button" class="btn btn-sm btn-primary" data-offer="yes">Yes</button> <button type="button" class="btn btn-sm btn-outline-secondary" data-offer="no">No thanks</button></span>
