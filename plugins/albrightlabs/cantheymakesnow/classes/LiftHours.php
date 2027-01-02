@@ -136,6 +136,15 @@ class LiftHours
         return 'Not open on ' . $date->format('l') . 's: runs ' . NightSkiing::daysText($period['days'] ?? $entry['days'] ?? []);
     }
 
+    /** "8:30 AM to 4 PM" for a date (Y-m-d) at a resort; null when it's shut that day, may be, or publishes no times. */
+    public static function dayText(?string $slug, string $date, ?string $region = null): ?string
+    {
+        $entry = self::forSlug($slug);
+        $day = Carbon::parse($date);
+        $hours = $entry && self::runsOn($entry, $day, $region) !== false && !self::mayOpen($entry, $day, $region) ? self::on($entry, $day) : null;
+        return $hours ? self::label($hours['open']) . ' to ' . self::label($hours['close']) : null;
+    }
+
     /** "8:30 AM", "4 PM". */
     public static function label(array $time): string
     {

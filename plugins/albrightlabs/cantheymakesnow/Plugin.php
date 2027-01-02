@@ -224,6 +224,7 @@ class Plugin extends PluginBase
                 'seasonWeeks' => fn ($country = 'NA') => \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonWeek::weeks(null, (string) $country),
                 // Resort pages: ratings that moved since yesterday, and our record there (TrackRecord, DayVotes).
                 'ratingsMoved' => fn ($slug, $days) => \AlbrightLabs\CanTheyMakeSnow\Classes\TrackRecord::moved((string) $slug, (array) $days),
+                'dayHours' => fn ($slug, $date, $state = null) => \AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours::dayText((string) $slug, (string) $date, $state),
                 'recordAt' => fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\TrackRecord::at((string) $slug),
                 // Snow awards: every month that has them, newest first (/season).
                 'seasonAwards' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\SeasonAwards::published(),

@@ -3,6 +3,7 @@
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
+use AlbrightLabs\CanTheyMakeSnow\Classes\LiftHours;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 use AlbrightLabs\CanTheyMakeSnow\Models\Subscriber;
@@ -142,6 +143,34 @@ class NextStepTest extends SiteTestCase
         $this->get('/resorts/test-peak')->assertSee("The one other hill we rate within", false)->assertDontSee('/compare?r=test-peak,dull-hill"', false);
         Resort::whereIn('slug', ['dull-hill', 'shut-hill'])->update(['is_enabled' => false]);
         $this->get('/resorts/test-peak')->assertSee("We don't rate another hill within", false);
+    }
+
+    public function testWhatGoingTakesIsBesideTheRating()
+    {
+        $hours = ['weekday' => ['open' => '08:30', 'close' => '16:00'], 'weekend' => null, 'season' => null, 'source' => 'https://example.com'];
+        $days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+        try {
+            LiftHours::use(['resorts' => ['test-peak' => $hours]]);
+            $this->resort('test-peak');
+            $page = $this->get('/resorts/test-peak')->assertStatus(200)->getContent();
+            preg_match('#<li class="verdict-day" data-rating="(\w+)" data-date="([^"]+)"#', $page, $first);
+            $this->assertNotSame('closed', $first[1]);
+            $this->assertMatchesRegularExpression('#<dt>Lifts (today|tomorrow)</dt><dd>8:30\x{a0}AM to 4\x{a0}PM</dd>#u', $page);
+            // How far, and their pass on that day, for the script to fill in: nothing to see until it does.
+            $this->assertMatchesRegularExpression('#<div data-go-far data-slug="test-peak" data-lat="44\.[^"]*" data-lon="-72\.[^"]*" hidden><dt>From you</dt><dd></dd></div>#', $page);
+            $this->assertMatchesRegularExpression('#<div data-go-pass data-date="' . $first[2] . '" data-day="(today|tomorrow)" hidden><dt></dt><dd></dd></div>#', $page);
+            // Shut that day of the week, or no times published: no hours.
+            $on = \Carbon\Carbon::parse($first[2]);
+            $shut = array_values(array_diff($days, [$days[$on->dayOfWeekIso - 1]]));
+            foreach ([['days' => $shut] + $hours, ['weekday' => null] + $hours] as $entry) {
+                LiftHours::use(['resorts' => ['test-peak' => $entry]]);
+                $this->assertNull(LiftHours::dayText('test-peak', $first[2], 'VT'));
+            }
+            LiftHours::use(['resorts' => ['test-peak' => ['weekend' => ['open' => '08:00', 'close' => '21:00']] + $hours]]);
+            $this->assertSame(['8 AM to 9 PM', '8:30 AM to 4 PM', null], [LiftHours::dayText('test-peak', '2027-01-09', 'VT'), LiftHours::dayText('test-peak', '2027-01-11', 'VT'), LiftHours::dayText('elsewhere', '2027-01-09')]);
+        } finally {
+            LiftHours::use(null);
+        }
     }
 
     public function testThePageHoldsUpWithoutARating()

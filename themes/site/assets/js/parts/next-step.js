@@ -1,4 +1,4 @@
-/* Resort page, after "Should I go?": nearby, and the good-day email. (site.js runs first and gives the helpers in CTMS.kit; each part starts with CTMS.ready.)
+/* Resort page, "Should I go?": how far it is and the visitor's pass, nearby hills, and the good-day email. (site.js runs first and gives the helpers in CTMS.kit; each part starts with CTMS.ready.)
    The good-day form is sent by site.js like every alert form (initAlerts). */
 (function () {
     'use strict';
@@ -27,13 +27,49 @@
         });
     }
 
+    var askedHere = 0;
+    // Beside today's facts, above the days: how far this resort is from there, and their passes on the first of the days.
+    function going() {
+        var far = document.querySelector('[data-go-far]');
+        if (far) {
+            var here = { slug: far.getAttribute('data-slug'), lat: Number(far.getAttribute('data-lat')), lon: Number(far.getAttribute('data-lon')) };
+            var ask = ++askedHere;
+            far.hidden = !kit.resortDistance(here, null);
+            kit.driveMinutes().then(function (drive) {
+                if (ask === askedHere) {
+                    far.lastChild.textContent = kit.distanceLabel(kit.resortDistance(here, drive));
+                }
+            });
+        }
+        var box = document.querySelector('[data-go-pass]');
+        var access = document.getElementById('passAccess');
+        var mine = kit.myPasses();
+        if (!box || !access) {
+            return;
+        }
+        box.hidden = !mine.length;
+        if (!mine.length) {
+            return;
+        }
+        var data = JSON.parse(access.textContent) || {};
+        var date = box.getAttribute('data-date');
+        var on = mine.filter(function (id) { return data[id]; });
+        var names = function (ids) { return ids.map(function (id) { return kit.shortPass(data[id].name); }).join(' + '); };
+        var out = function (id) { return (data[id].ranges || []).filter(function (r) { return date >= r[0] && date <= r[1]; })[0]; };
+        var good = on.filter(function (id) { return !out(id); });
+        box.firstChild.textContent = mine.length > 1 ? 'Your passes' : 'Your pass';
+        box.lastChild.textContent = good.length ? names(good)
+            : (on.length ? names(on) + (on.every(function (id) { return out(id)[2]; }) ? ', not valid ' : ', blacked out ') + box.getAttribute('data-day') : 'not valid here');
+    }
+
     CTMS.ready(function () {
         function start() {
             if (document.querySelector('.next-hill')) {
                 fromYou();
             }
+            going();
         }
         start();
-        ['ctms:near', 'ctms:units', 'ctms:result'].forEach(function (name) { document.addEventListener(name, start); });
+        ['ctms:near', 'ctms:units', 'ctms:result', 'ctms:pass'].forEach(function (name) { document.addEventListener(name, start); });
     });
 })();
