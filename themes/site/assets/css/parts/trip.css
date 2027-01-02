@@ -64,9 +64,10 @@
 .trip-results > .is-waiting { display: none; }
 
 /* What to do with the ticked ones: in the page's flow after the last row, and stuck to the bottom edge until then. */
-.trip-bar { position: sticky; z-index: 3; bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 0.25rem 0.9rem; margin: 0 -0.6rem 0.75rem; padding: 0.5rem 0.6rem; border: 1px solid var(--chart-grid); border-radius: var(--radius-sm); background: var(--surface-raised); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); font-size: 0.9rem; }
+.trip-bar { position: sticky; z-index: 3; bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; margin: 0 -0.6rem 0.75rem; padding: 0.5rem 0.6rem; border: 1px solid var(--chart-grid); border-radius: var(--radius-sm); background: var(--surface-raised); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); font-size: 0.9rem; }
 .trip-bar[hidden], .trip-bar > [hidden] { display: none; }
 .trip-bar__compare.btn, .trip-bar__passes { flex: none; white-space: nowrap; }
+.trip-bar__more { flex: 1 1 0; min-width: 4.5rem; } /* (large text: it gives way first, then the bar takes a second row) */
 .trip-bar__clear.btn { margin-left: auto; padding-inline: 0.5rem; color: var(--text-muted); font-size: inherit; }
 .trip-bar__clear.btn:hover { color: var(--bs-body-color); }
 
@@ -79,17 +80,18 @@
     .trip-more__size { width: 100%; }
     .trip-more > summary, .trip-board__how > summary { padding-block: 0.6rem; }
     .trip-board .pass-best__more { min-height: 2.75rem; }
-    .trip-bar { flex-wrap: wrap; font-size: 0.85rem; } /* (large text: a second row, never off the card) */
+    .trip-bar { font-size: 0.85rem; }
     .trip-bar [data-trip-most] { display: none; } /* (no room: the other boxes fade, and it's said aloud) */
     .trip-bar :is(.btn, .trip-bar__passes) { padding-block: 0; line-height: 2.75rem; }
     .trip-bar__compare.btn { padding-inline: 0.75rem; }
 }
-@media (max-width: 419.98px) {
+@media (max-width: 479.98px) {
     .trip-bar__long { display: none; } /* "Which pass?" */
 }
-@media (max-width: 359.98px) {
+@media (max-width: 419.98px) {
     .trip-bar { column-gap: 0.5rem; }
     .trip-bar__word { display: none; } /* "Compare 3" */
+    .trip-bar__clear.btn { padding-inline: 0.25rem; }
 }
 @media (forced-colors: active) {
     .trip-chip span { border-color: ButtonText; }

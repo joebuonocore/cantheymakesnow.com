@@ -222,8 +222,10 @@ class TripPlanner
             $good += (int) ($rank >= 2);
             $snow = (float) ($r['best']['new'] ?? $r['best']['snowIn'] ?? 0);
             $snow = $snow >= 1 ? round($snow, 1) : 0.0;
-            if ($rank && [$rank, $snow] > [$top['rank'] ?? 0, $top['snow'] ?? 0.0]) {
-                $top = ['rank' => $rank, 'snow' => $snow, 'rating' => $r['best']['rating'], 'date' => $r['best']['date'], 'early' => !empty($r['best']['early'])]
+            // (An evening session comes after a full day with the same rating, as in DayVerdict::rank.)
+            $sort = [$rank - (in_array('evening', $r['best']['kinds'] ?? [], true) ? 0.5 : 0), $snow];
+            if ($rank && (!$top || $sort > $top['sort'])) {
+                $top = ['rank' => $rank, 'sort' => $sort, 'rating' => $r['best']['rating'], 'date' => $r['best']['date'], 'early' => !empty($r['best']['early'])]
                     + array_intersect_key($r, ['slug' => 1, 'name' => 1, 'state' => 1, 'url' => 1]);
             }
         }

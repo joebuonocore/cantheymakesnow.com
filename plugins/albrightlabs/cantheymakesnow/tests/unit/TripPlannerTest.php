@@ -223,5 +223,10 @@ class TripPlannerTest extends TestCase
         $this->assertSame('One', $best([$hill('One', 'good', 0.2), $hill('Two', 'good', 0.9)]));
         $this->assertSame('One', $best([$hill('One', 'good', 3.0), $hill('Two', 'good', 3.0)]));
         $this->assertSame('Two', $best([$hill('One', 'good', 5.0), $hill('Two', 'powder', 0.0)]));
+        // An evening session comes after a full day with the same rating, whatever fell, and before a lower one.
+        $evening = $hill('Eve', 'good', 6.0);
+        $evening['best']['kinds'] = ['evening'];
+        $this->assertSame('One', $best([$evening, $hill('One', 'good', 0.0)]));
+        $this->assertSame('Eve', $best([$hill('One', 'fair', 0.0), $evening]));
     }
 }
