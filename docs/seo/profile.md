@@ -113,6 +113,7 @@ Kept by the seo-loop skill. Facts here are specific to this site; the rules are 
 | 2027-01-13 | E-006: region pages indexed and getting impressions |
 | 2027-01-13 | E-007: Canadian pages indexed; Canadian clicks vs the Dec 6–12 baseline |
 | 2027-01-15 | E-008 read (overlapped: the planner and sale-alert links and the drive-time pass finder shipped 2026-12-25, E-018) |
+| 2027-01-30 | E-032 at 28 days: saves, sign-ups, Compare and trip planner users, weekly returning users |
 | 2027-01-26 | E-025 at 28 days: European pages indexed and getting impressions; Google's crawl rate and any 503s in Search Console's crawl stats after Dec 29 |
 | 2027-01-22 | E-017 (titles) and E-018 ("Should I go?" and the resort band) at 28 days |
 | 2027-01-20 | E-012: /passes/planner indexed and getting impressions |
