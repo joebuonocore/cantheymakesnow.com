@@ -29,7 +29,7 @@ Rules: no number from fewer than 30 cases; always the count beside the share; mi
 
 - **Watch dates** any time this season, for up to four resorts or everything near a town. From the trip planner ("Going later?"), the pass planner and Compare.
 - **Straight away, what's known now:** which of your passes cover those dates, blackout days, holiday crowds, planned opening and closing days, night skiing.
-- **Then emails, few and useful:** a first look when the trip comes within seven days; one when every day has a forecast; one when a day's rating changes; and the evening before. At most one a day for each trip, about 5 PM there. Then it ends and we delete it.
+- **Then emails, few and useful:** a first look when the trip comes within seven days; one when every day has a forecast (trips of two to six days); one when a day's rating changes; and the evening before. At most one a day for each trip, about 5 PM there. Then it ends and we delete it.
 - Same double confirm, manage page and one-click stop as every alert. Three trips at most per address.
 
 ## Order

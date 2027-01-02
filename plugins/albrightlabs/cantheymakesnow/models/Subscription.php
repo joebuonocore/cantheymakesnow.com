@@ -334,7 +334,7 @@ class Subscription extends Model
             return 'when passes go on sale and, where a pass gives its dates, a few days before prices rise and before sales end';
         }
         if ($this->isTrip()) {
-            return 'a first look when the forecast reaches your days, one when every day has a forecast, one when a day\'s rating changes, and a last word the evening before you go';
+            return \AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::promise(...[...$this->tripDates(), \Carbon\Carbon::now(), $this->trip_zone ?: 'America/New_York']);
         }
         $parts = [];
         if ($this->snowmaking) {

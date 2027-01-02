@@ -20,13 +20,14 @@ class TripFacts
     {
         $now = $now ?? Carbon::now('UTC');
         $dates = TripWatch::dates($from, $to);
-        [$open, $shut] = self::open($resort, $dates, $now);
+        [$open, $shut, $unsure] = self::open($resort, $dates, $now) + [2 => null];
         $passes = $passIds ? self::passes($resort->slug, $resort->state, $dates, $shut, $passIds) : ['texts' => [], 'off' => [], 'on' => false];
         return [
             'open' => $open, 'shut' => $shut,
             'passes' => $passes['texts'], 'off' => $passes['off'], 'onPass' => $passes['on'],
             'crowds' => self::crowds($dates, $resort->state),
-            'night' => self::night($resort->slug, $resort->state, $dates, $shut),
+            // (Nights it would run say nothing where we can't tell it's open.)
+            'night' => $unsure === 'late' ? 'Not known.' : ($unsure === 'waiting' ? "If it's open by then: " . lcfirst(self::night($resort->slug, $resort->state, $dates, $shut)) : self::night($resort->slug, $resort->state, $dates, $shut)),
         ];
     }
 
@@ -79,7 +80,7 @@ class TripFacts
         return Carbon::parse($ymd)->format('M j');
     }
 
-    /** Whether it should be open, from its published days, in a sentence or two, and the dates it won't be. */
+    /** Whether it should be open, from its published days, in a sentence or two; the dates it won't be; and why we can't tell: 'late' (in spring, with no last day), 'waiting' (not open yet, with no day). */
     protected static function open(object $resort, array $dates, Carbon $now): array
     {
         $slug = $resort->slug;
@@ -147,18 +148,19 @@ class TripFacts
         if (count($shut) === $n) {
             return [implode(' ', $say), $shut];
         }
+        // From April (October in the south), an opening day alone says little, and a hill still waiting for one less.
+        $late = !$closes && SeasonStatus::lateOn(Carbon::parse(end($dates))->month, $south);
+        if ($late && ($opens || $waiting || $running || !empty($season['open']))) {
+            $say[] = "Whether it's still open then: not known. We haven't found its last day, so check before you book.";
+            return [implode(' ', $say), $shut, 'late'];
+        }
         if ($waiting) {
             $say[] = (empty($planned['opens']) ? "It hadn't opened" : 'It had closed for now') . ' as of ' . self::day($season['waiting']) . ', with no day given. Check before you book.' . ($closes ? ' Planned last day: ' . self::day($closes) . '.' : '');
-            return [implode(' ', $say), $shut];
+            return [implode(' ', $say), $shut, 'waiting'];
         }
         if (!$closes && !$opens && empty($season['open']) && !$running) {
             $say[] = 'Its season dates: not known. Check before you book.';
-            return [implode(' ', $say), $shut];
-        }
-        // From April (October in the south), an opening day alone says little.
-        if (!$closes && SeasonStatus::lateOn(Carbon::parse(end($dates))->month, $south)) {
-            $say[] = "Whether it's still open then: not known. We haven't found its last day, so check before you book.";
-            return [implode(' ', $say), $shut];
+            return [implode(' ', $say), $shut, $late ? 'late' : null];
         }
         if (!$say) {
             $say[] = 'Should be open' . ($n === 1 ? '' : ' ' . self::whole($n)) . '.';

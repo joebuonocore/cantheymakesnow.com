@@ -87,6 +87,36 @@ class TripWatchTest extends TestCase
         $this->assertSame([], TripWatch::shown([], $miles, $dates));
     }
 
+    public function testThePromiseIsThisTripsOwn()
+    {
+        $say = fn (string $from, string $to, string $at) => TripWatch::promise($from, $to, Carbon::parse($at, 'America/New_York'), 'America/New_York');
+        $far = '2027-01-10 12:00';
+        $this->assertSame('a first look on Saturday, February 6, one if its rating changes, and a last word on Friday, February 12', $say('2027-02-13', '2027-02-13', $far));
+        $this->assertSame("a first look on Saturday, February 6, one when every day has a forecast, one if a day's rating changes, and a last word on Friday, February 12", $three = $say('2027-02-13', '2027-02-15', $far));
+        $this->assertSame($three, $say('2027-02-13', '2027-02-18', $far), 'Six days');
+        $this->assertSame($seven = str_replace('one when every day has a forecast, ', '', $three), $say('2027-02-13', '2027-02-19', $far));
+        $this->assertSame($seven, $say('2027-02-13', '2027-02-22', $far), 'Ten');
+        // Signed up once it's in range, or with only the last evening left.
+        $this->assertSame("a first look this evening, one if a day's rating changes, and a last word on Friday, February 12", $say('2027-02-13', '2027-02-15', '2027-02-09 12:00'));
+        $this->assertSame("a first look tomorrow evening, one when every day has a forecast, one if a day's rating changes, and a last word on Friday, February 12", $say('2027-02-13', '2027-02-18', '2027-02-09 20:30'));
+        $this->assertSame(['one email this evening, the last word before you go', 'one email tomorrow evening, the last word before you go'], [$say('2027-02-13', '2027-02-15', '2027-02-12 12:00'), $say('2027-02-13', '2027-02-15', '2027-02-11 20:30')]);
+    }
+
+    public function testAnEveningHillIsWaitedForButNotForever()
+    {
+        // B's forecast reaches a day less than A's. Three days: it's there an evening later. Six: that would be the last word's.
+        foreach (['2027-02-15' => ['02-06 first', '02-09 whole', '02-12 last'], '2027-02-18' => ['02-06 first', '02-11 whole', '02-12 last']] as $to => $expect) {
+            [$state, $out] = [[], []];
+            for ($today = '2027-02-06'; $today < '2027-02-13'; $today = TripWatch::shift($today, 1)) {
+                $reach = fn (int $n) => array_fill_keys(array_filter(TripWatch::dates('2027-02-13', $to), fn ($d) => $d <= TripWatch::shift($today, $n)), 'good');
+                $step = TripWatch::next($state, ['a' => $reach(7), 'b' => $reach(6)], ['a', 'b'], $today, '2027-02-13', $to);
+                $state = $step['state'];
+                $step['kind'] && $out[] = substr($today, 5) . ' ' . $step['kind'];
+            }
+            $this->assertSame($expect, $out, $to);
+        }
+    }
+
     public function testWhenALinkStops()
     {
         $say = fn ($at, $now, $zone) => TripWatch::clockWords(Carbon::parse($at, $zone), Carbon::parse($now, $zone), $zone);
@@ -230,11 +260,27 @@ class TripWatchTest extends TestCase
 
     public function testNearATownANewBestIsNews()
     {
-        $r = fn ($a, $b, $c) => ['a' => ['2027-02-14' => $a], 'b' => ['2027-02-14' => $b], 'c' => ['2027-02-14' => $c]];
-        $days = ['2027-02-07' => $r('good', 'fair', 'poor'), '2027-02-08' => $r('good', 'fair', 'fair'), '2027-02-09' => $r('good', 'fair', 'good'), '2027-02-10' => $r('fair', 'fair', 'powder'), '2027-02-11' => $r('fair', 'fair', 'powder')];
-        $shown = ['2027-02-07' => ['a', 'b'], '2027-02-08' => ['a', 'c'], '2027-02-09' => ['a', 'c'], '2027-02-10' => ['c', 'a'], '2027-02-11' => ['c', 'a']];
-        // C comes into the list without being better than A: nothing. Then it's Powder when A is only Fair: news at once.
-        $this->assertSame(['first', '', '', 'change c 2027-02-14 new>powder', ''], array_values($this->evenings($days, self::FROM, self::TO, $shown)));
+        // C is never one of the two we show until it's the best there is.
+        $run = function (array $evenings) {
+            [$state, $out] = [[], []];
+            foreach ($evenings as $i => $r) {
+                $today = TripWatch::shift('2027-02-07', $i);
+                $ratings = array_combine(['a', 'b', 'c'], array_map(fn ($x) => ['name' => $x, 'days' => ['2027-02-14' => [$x, TripWatch::SCORES[$x], false, false, 0]]], $r));
+                $shown = TripWatch::shown($ratings, ['a' => 1, 'b' => 2, 'c' => 3], [self::FROM], [], $state['base'] ?? []);
+                $shown = array_slice($shown, 0, 2);
+                $step = TripWatch::next($state, array_map(fn ($x) => array_map(fn ($d) => $d[0], $x['days']), $ratings), $shown, $today, self::FROM, self::FROM, true, [], false, ['*' => TripWatch::tops($ratings, array_unique([...$shown, 'a', 'b', 'c']), [self::FROM])]);
+                $state = $step['state'];
+                $out[] = trim($step['kind'] . ' ' . implode(', ', array_map(fn ($c) => $c['slug'] . ' ' . ($c['was'] ?? 'new') . ">{$c['now']}", $step['changes'])));
+            }
+            return $out;
+        };
+        // As good as A: nothing. A step better: once it has lasted. Two steps: at once.
+        $this->assertSame(['first', '', '', 'change c new>powder', ''], $run([['good', 'fair', 'poor'], ['good', 'fair', 'good'], ['good', 'fair', 'powder'], ['good', 'fair', 'powder'], ['good', 'fair', 'powder']]));
+        $this->assertSame(['first', 'change c new>powder'], $run([['fair', 'fair', 'poor'], ['fair', 'fair', 'powder']]));
+        // All closed, then one we hadn't named opens: at once, Poor or not.
+        $this->assertSame(['first', 'change c new>poor'], $run([['closed', 'closed', 'closed'], ['closed', 'closed', 'poor']]));
+        // The best there is falling is the named resorts' own news, and no one else's.
+        $this->assertSame(['first', 'change a powder>fair'], $run([['powder', 'fair', 'fair'], ['fair', 'fair', 'fair']]));
     }
 
     public function testTheBestNearATown()
@@ -246,7 +292,14 @@ class TripWatchTest extends TestCase
         $miles = ['near' => 10, 'snowy' => 50, 'best' => 90, 'maybe' => 20, 'shut' => 5, 'unrated' => 1];
         $dates = ['2027-02-14', '2027-02-15'];
         $this->assertSame(['best', 'snowy', 'near', 'maybe'], TripWatch::best($ratings, $miles, $dates));
-        $this->assertSame(['snowy', 'near'], TripWatch::best($ratings, $miles, $dates, ['best' => ['2027-02-14', '2027-02-15']], 2), 'Blacked-out days count for nothing');
+        // Blacked-out days count for nothing, but the one with the best single day is always there, after the one that leads.
+        $this->assertSame(['snowy', 'near', 'best'], TripWatch::best($ratings, $miles, $dates, $off = ['best' => $dates], 3));
+        $this->assertSame(['snowy', 'best'], TripWatch::best($ratings, $miles, $dates, $off, 2));
+        $this->assertSame([['best', '2027-02-14'], ['snowy', '2027-02-14'], ['maybe', '2027-02-14']], array_map(fn ($t) => [$t['slug'], $t['date']], [TripWatch::topDay($ratings, array_keys($miles), $dates), TripWatch::topDay($ratings, array_keys($miles), $dates, $off), TripWatch::topDay($ratings, ['maybe', 'shut'], $dates)]));
+        $this->assertNull(TripWatch::topDay($ratings, ['shut', 'unrated'], $dates));
+        // One Powder day among poorer ones puts a resort on the list, and first.
+        $spread = ['hero' => $row('Hero', $d('powder'), $d('poor'))] + array_combine(['a', 'b', 'c', 'e'], array_map(fn ($n) => $row($n, $d('good'), $d('good')), ['a', 'b', 'c', 'e']));
+        $this->assertSame(['hero', 'a', 'b', 'c'], TripWatch::best($spread, ['a' => 1, 'b' => 2, 'c' => 3, 'e' => 4, 'hero' => 90], $dates));
         $this->assertSame([], TripWatch::best($ratings, $miles, ['2027-03-01']));
     }
 }

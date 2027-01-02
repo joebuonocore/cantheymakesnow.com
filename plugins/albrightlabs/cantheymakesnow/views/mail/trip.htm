@@ -43,7 +43,7 @@ What changed:
 
 ---
 
-You're getting this because you asked us to watch a trip at cantheymakesnow.com. We write when the forecast first reaches your days, when every day has one, when a day's rating changes, and the evening before you go. Then we delete the trip once it's over. Forecasts come from NOAA (Open-Meteo outside the US) and can change; the resort's own report always wins.
+You're getting this because you asked us to watch a trip at cantheymakesnow.com. We write when the forecast first reaches your days, {% if hasWhole %}when every day has one, {% endif %}when {{ moves }}, and the evening before you go. Then we delete the trip once it's over. Forecasts come from NOAA (Open-Meteo outside the US) and can change; the resort's own report always wins.
 
 [Manage alerts]({{ manageUrl }}) · [Unsubscribe]({{ unsubscribeUrl }})
 ==
@@ -67,6 +67,6 @@ You're getting this because you asked us to watch a trip at cantheymakesnow.com.
 
 ---
 
-You're getting this because you asked us to watch a trip at cantheymakesnow.com. We write when the forecast first reaches your days, when every day has one, when a day's rating changes, and the evening before you go. Then we delete the trip once it's over. Forecasts come from NOAA (Open-Meteo outside the US) and can change; the resort's own report always wins.
+You're getting this because you asked us to watch a trip at cantheymakesnow.com. We write when the forecast first reaches your days, {% if hasWhole %}when every day has one, {% endif %}when {{ moves }}, and the evening before you go. Then we delete the trip once it's over. Forecasts come from NOAA (Open-Meteo outside the US) and can change; the resort's own report always wins.
 
 [Manage alerts]({{ manageUrl }}) · [Unsubscribe]({{ unsubscribeUrl }})

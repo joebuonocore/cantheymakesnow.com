@@ -30,7 +30,7 @@ description = "What's known about a trip before there's a forecast, and the form
         {% if trip.canWrite %}
             <form class="trip-watch" method="post" novalidate>
                 <h3>{{ trip.firstLook ? 'Email me when the forecast arrives' : 'Email me about this trip' }}</h3>
-                <p>{% if trip.once %}One email, {{ trip.start }}: the last word before you go. We delete the trip on {{ trip.deleted }}.{% else %}{% if trip.firstLook %}A first look on {{ trip.firstLook }}{% else %}A first look {{ trip.start }}{% endif %}, {{ trip.whole ? 'one when every day has a forecast, ' }}one if a day's rating changes, and a last word on {{ trip.lastWord }}. We delete the trip on {{ trip.deleted }}.{% endif %}</p>
+                <p>{{ trip.promise }}. We delete the trip on {{ trip.deleted }}.</p>
                 <input type="hidden" name="from" value="{{ trip.from }}"><input type="hidden" name="to" value="{{ trip.to }}">
                 <input type="hidden" name="where" value="{{ trip.near ? 'near' : 'resorts' }}">
                 <input type="hidden" name="resorts" value="{{ trip.near ? '' : trip.rows|map(r => r.slug)|join(',') }}"><input type="hidden" name="area" value="{{ trip.sealed }}"><input type="hidden" name="within" value="{{ trip.within }}">

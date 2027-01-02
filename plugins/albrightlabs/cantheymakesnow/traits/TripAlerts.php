@@ -304,9 +304,7 @@ trait TripAlerts
         }
         $rated = array_unique(array_merge(...array_map(fn ($r) => array_column($r['days'], 'date'), $rows ?: [['days' => []]])));
         $first = TripWatch::firstLook($trip['from']);
-        $local = $now->copy()->setTimezone($trip['zone']);
-        $today = $local->toDateString();
-        $evening = $local->hour < GoodDays::UNTIL_HOUR - 1;
+        $today = $now->copy()->setTimezone($trip['zone'])->toDateString();
         return [
             'from' => $trip['from'], 'to' => $trip['to'], 'count' => count($dates), 'label' => Passes::rangeLabel([$trip['from'], $trip['to']]),
             'near' => $trip['area']['label'] ?? null, 'within' => $trip['within'], 'passOnly' => $trip['passOnly'], 'passUnknown' => $unknown, 'passes' => $trip['passes'],
@@ -314,12 +312,8 @@ trait TripAlerts
             'rows' => $rows, 'total' => $total, 'looked' => min($total, self::LOOKED_AT), 'closed' => $closed,
             'rated' => $rated ? TripFacts::days($rated) : null, 'ratedAll' => count($rated) === count($dates),
             'firstLook' => $first > $today ? Carbon::parse($first)->format('l, F j') : null,
-            // The evening of the first email when it's that soon; when that's also the last, there's one.
-            'start' => $evening ? 'this evening' : 'tomorrow evening',
-            'once' => TripWatch::shift($today, $evening ? 1 : 2) >= $trip['from'],
-            'whole' => TripWatch::wholeOn($trip['from'], $trip['to'], max($first, TripWatch::shift($today, $evening ? 0 : 1))) !== null,
+            'promise' => ucfirst(TripWatch::promise($trip['from'], $trip['to'], $now, $trip['zone'])),
             'canWrite' => TripWatch::canWrite($now, $trip['zone'], $trip['from']),
-            'lastWord' => Carbon::parse(TripWatch::shift($trip['from'], -1))->format('l, F j'),
             'deleted' => Carbon::parse(TripWatch::shift($trip['to'], 1))->format('F j'),
         ];
     }

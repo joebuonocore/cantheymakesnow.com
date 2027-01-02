@@ -18,10 +18,11 @@ use Carbon\Carbon;
  *      two steps or more (Good to Poor), or to or from Closed: that evening;
  *      one step (Good to Fair): only if it had moved that way the evening before too. A rating that
  *      wavers between two levels is the same forecast, not news.
- *    Near a town, also when a resort we haven't named is rated Good or better on a day (or Fair, when
- *    those we have are closed), and better than everything we have named, by the same two rules.
+ *    Near a town, also when the best there is on a day gets better, by the same two rules, at a resort
+ *    we haven't named.
  *    A day their pass is blacked out is never the reason we write; on a trip kept to their passes, it
- *    isn't a change at all.
+ *    isn't a change at all. (Unless it's blacked out on all of them: then they're going anyway, and the
+ *    trip is watched as it would be without a pass.)
  *  - The last word: the evening before, whatever has changed.
  *  - Everything in range closed is news, and we say so. A rating that's missing (a forecast that hasn't
  *    updated) is not. When nothing has one, we try again the next hour, then the next evening.
@@ -145,11 +146,12 @@ class TripWatch
      *
      * $state: what this returned last time ('state'), or []. $ratings: [slug => [date => rating]] now.
      * $shown: the slugs an email would show, best first. $area: near a place, where $shown can change.
-     * $off: [slug => dates their pass is blacked out there]; $passOnly: a trip kept to their passes.
+     * $off: [slug => dates their pass is blacked out there]; $passOnly: a trip kept to their passes; $tops: near a place,
+     * tops() of everything in range, under keys that aren't slugs.
      * Returns ['kind' => 'first', 'whole', 'change', 'last' or null (nothing to say), 'changes' => [['slug', 'date',
-     * 'was' => rating (null for a resort we hadn't named), 'now', 'off' => on such a day]], 'state'].
+     * 'was' => rating (null for a resort we hadn't named), 'now', 'off' => on such a day, 'top' => its key in $tops or null]], 'state'].
      */
-    public static function next(array $state, array $ratings, array $shown, string $today, string $from, string $to, bool $area = false, array $off = [], bool $passOnly = false): ?array
+    public static function next(array $state, array $ratings, array $shown, string $today, string $from, string $to, bool $area = false, array $off = [], bool $passOnly = false, array $tops = []): ?array
     {
         $stage = self::stage($today, $from, $to);
         if (!in_array($stage, ['near', 'last'], true) || max($state['checked'] ?? '', $state['sent'] ?? '') >= $today) {
@@ -161,21 +163,33 @@ class TripWatch
         if (!$told) {
             return null;
         }
+        // The best there is on each day is followed like a resort of its own.
+        $ratings += $best = array_filter(array_map(fn ($top) => array_intersect_key(array_map(fn ($t) => $t[0], $top), $days), $tops));
         $base = $state['base'] ?? [];
         $first = empty($state['stage']);
         // (The last word needn't wait to be sure.)
         $seen = $stage === 'last' ? $ratings : ($state['seen'] ?? []);
         $isOff = fn (string $slug, string $date) => in_array($date, $off[$slug] ?? [], true);
-        $changes = $first ? [] : self::moves($base, $seen, $ratings);
-        if (!$first && $area) {
-            $changes = array_merge($changes, self::newcomers($base, $seen, $ratings, array_diff($shown, array_keys($base)), $isOff));
+        $changes = [];
+        foreach ($first ? [] : self::moves($base, $seen, $ratings) as $c) {
+            if (!isset($tops[$c['slug']])) {
+                $changes["{$c['slug']} {$c['date']}"] = $c + ['off' => $isOff($c['slug'], $c['date']), 'top' => null];
+                continue;
+            }
+            // Better than it was, at a resort we haven't named. (At one we have, its own line says so.)
+            $slug = $tops[$c['slug']][$c['date']][1];
+            if (self::score($c['now']) > self::score($c['was']) && !isset($base[$slug])) {
+                $changes["{$slug} {$c['date']}"] ??= ['slug' => $slug, 'was' => null, 'off' => false, 'top' => $c['slug']] + $c;
+            }
         }
-        $changes = array_map(fn ($c) => $c + ['off' => $isOff($c['slug'], $c['date'])], $changes);
+        $changes = array_values($changes);
         if ($passOnly) {
             $changes = array_values(array_filter($changes, fn ($c) => !$c['off']));
         }
-        // (A resort they've heard about that has no rating tonight: not every day, then.)
-        $whole = !array_filter($told, fn ($r) => !isset($r[$to])) && !array_diff_key(array_intersect_key($base, array_flip($shown)), $told);
+        // (A resort they've heard about that has no rating tonight: not every day, then. One whose forecast is a day
+        // shorter, as an evening hill's is, is waited for, but not past the evening before the last word.)
+        $lasts = count(array_filter($told, fn ($r) => isset($r[$to])));
+        $whole = ($lasts === count($told) || ($lasts && self::shift($today, 2) === $from)) && !array_diff_key(array_intersect_key($base, array_flip($shown)), $told);
         $kind = match (true) {
             $stage === 'last' => 'last',
             $first => 'first',
@@ -185,14 +199,14 @@ class TripWatch
         };
         if ($kind) {
             // What they've now been told; a day missing tonight keeps what they were told before.
-            $base = array_replace_recursive($area ? array_intersect_key($base, array_flip($shown)) : $base, $told);
+            $base = array_replace_recursive($area ? array_intersect_key($base, array_flip($shown)) : $base, $told, $best);
         } else {
             // A day's first rating is what later ones are held against.
             foreach ($area ? array_intersect_key($ratings, $base) : $ratings as $slug => $r) {
                 $base[$slug] = ($base[$slug] ?? []) + $r;
             }
         }
-        $keep = array_flip(array_merge($shown, array_keys($base)));
+        $keep = array_flip(array_merge($shown, array_keys($base), array_keys($best)));
         return ['kind' => $kind, 'changes' => $changes, 'state' => [
             'stage' => $kind ?: ($state['stage'] ?? null),
             'whole' => !empty($state['whole']) || ($kind && $whole),
@@ -229,25 +243,21 @@ class TripWatch
         return $before !== null && $before !== 'closed' && (self::score($before) - self::score($was)) * $step > 0;
     }
 
-    /** Near a place: resorts we haven't named, rated Good or better on a day (Fair, when those we have are closed or blacked out) and better than all those we have. */
-    protected static function newcomers(array $base, array $seen, array $now, array $slugs, callable $isOff): array
+    /**
+     * The best rating there is on each day among some resorts, and where: [date => [rating, slug]]; of equals, the first
+     * resort's. $off: [slug => dates to leave out]. Days a resort may not open don't count.
+     */
+    public static function tops(array $ratings, array $slugs, array $dates, array $off = []): array
     {
         $out = [];
-        foreach ($slugs as $slug) {
-            foreach ($now[$slug] ?? [] as $date => $is) {
-                $top = null;
-                foreach ($base as $s => $days) {
-                    $rating = $now[$s][$date] ?? $days[$date] ?? null;
-                    $rating = $rating !== null && $isOff($s, $date) ? 'closed' : $rating; // (no use to them)
-                    $top = $rating !== null && ($top === null || self::score($rating) > self::score($top)) ? $rating : $top;
-                }
-                if ($top !== null && self::score($is) >= self::score($top === 'closed' ? 'fair' : 'good')
-                    && self::score($is) > self::score($top) && self::counts($top, $is, $seen[$slug][$date] ?? null)) {
-                    $out[] = ['slug' => $slug, 'date' => $date, 'was' => null, 'now' => $is];
+        foreach ($dates as $date) {
+            foreach ($slugs as $slug) {
+                $day = $ratings[$slug]['days'][$date] ?? null;
+                if ($day && !$day[3] && !in_array($date, $off[$slug] ?? [], true) && (!isset($out[$date]) || self::score($day[0]) > self::score($out[$date][0]))) {
+                    $out[$date] = [$day[0], $slug];
                 }
             }
         }
-        usort($out, fn ($a, $b) => [$a['date'], -self::score($a['now'])] <=> [$b['date'], -self::score($b['now'])]);
         return $out;
     }
 
@@ -258,8 +268,9 @@ class TripWatch
 
     /**
      * Near a place: the resorts to show for a trip's days, best first, at most $top. By their days' ratings
-     * summed (a day no pass covers, one it may not open, or Closed adds nothing), then new snow, then the nearest. A resort
-     * with no rating on any of the days, or closed on all of them, is left out.
+     * summed (a day no pass covers, one it may not open, or Closed adds nothing), then new snow, then the nearest.
+     * But always the one with the best single day, and the one with the best day their passes cover, which leads: an
+     * email speaks for everything in range. A resort with no rating on any of the days, or closed on all of them, is left out.
      * $ratings: DayRatings::all(). $distances: [slug => miles], those in range. $off: [slug => dates no pass covers].
      */
     public static function best(array $ratings, array $distances, array $dates, array $off = [], int $top = self::MAX_RESORTS): array
@@ -274,7 +285,32 @@ class TripWatch
             $rows[] = ['slug' => $slug, 'score' => array_sum(array_column($counted, 1)), 'new' => array_sum(array_column($counted, 4)), 'miles' => $miles, 'name' => $ratings[$slug]['name']];
         }
         usort($rows, fn ($a, $b) => [$b['score'], $b['new'], $a['miles'], $a['name']] <=> [$a['score'], $a['new'], $b['miles'], $b['name']]);
-        return array_slice(array_column($rows, 'slug'), 0, $top);
+        $slugs = array_column($rows, 'slug');
+        $keep = array_values(array_unique(array_filter([self::topDay($ratings, $slugs, $dates, $off)['slug'] ?? null, self::topDay($ratings, $slugs, $dates)['slug'] ?? null])));
+        $others = array_slice(array_values(array_diff($slugs, $keep)), 0, max(0, $top - count($keep)));
+        $shown = array_slice($keep, 0, 1);
+        // The leading one first, the rest in their order.
+        return array_slice(array_merge($shown, array_values(array_filter($slugs, fn ($s) => !in_array($s, $shown, true) && (in_array($s, $keep, true) || in_array($s, $others, true))))), 0, $top);
+    }
+
+    /**
+     * The best single day among some resorts, as ['slug', 'date', 'rating', 'rank', 'check' => it may not open that day], or
+     * null when none is better than Poor: its rating, then its new snow (from an inch on, as on the site's tools); of equals, the first resort's first.
+     * $off: [slug => dates to leave out]. A day it may not open counts only when there's no other.
+     */
+    public static function topDay(array $ratings, array $slugs, array $dates, array $off = []): ?array
+    {
+        $best = [false => null, true => null];
+        foreach ($slugs as $slug) {
+            foreach ($dates as $date) {
+                [$rating, $score, , $check, $new] = $ratings[$slug]['days'][$date] ?? ['closed', -1, false, false, 0];
+                $rank = [$score, $new >= 1 ? round((float) $new, 1) : 0.0];
+                if ($rating !== 'closed' && $score > 0 && !in_array($date, $off[$slug] ?? [], true) && (!$best[$check] || $rank > $best[$check]['rank'])) {
+                    $best[$check] = ['slug' => $slug, 'date' => $date, 'rating' => $rating, 'rank' => $rank, 'check' => $check];
+                }
+            }
+        }
+        return $best[false] ?? $best[true];
     }
 
     /**
@@ -294,6 +330,27 @@ class TripWatch
         }
         asort($rated);
         return array_slice(array_keys($rated), 0, self::MAX_RESORTS);
+    }
+
+    /**
+     * What someone gets from now on, for the form, the email that asks them to confirm and its page: only what this
+     * trip can have. "a first look on Saturday, February 6, one when every day has a forecast, one if a day's rating
+     * changes, and a last word on Friday, February 12", or "one email this evening, the last word before you go".
+     */
+    public static function promise(string $from, string $to, Carbon $now, string $zone): string
+    {
+        $local = $now->copy()->setTimezone($zone);
+        $soon = $local->hour < GoodDays::UNTIL_HOUR - 1 ? 'this evening' : 'tomorrow evening';
+        $start = self::shift($local->toDateString(), $soon === 'this evening' ? 0 : 1);
+        $last = self::shift($from, -1);
+        if ($start >= $last) {
+            return "one email {$soon}, the last word before you go";
+        }
+        $day = fn (string $d) => 'on ' . Carbon::parse($d)->format('l, F j');
+        $look = self::firstLook($from);
+        return 'a first look ' . ($look > $start ? $day($look) : $soon) . ', '
+            . (self::wholeOn($from, $to, max($look, $start)) ? 'one when every day has a forecast, ' : '')
+            . ($from === $to ? 'one if its rating changes' : "one if a day's rating changes") . ', and a last word ' . $day($last);
     }
 
     /** A moment in a place's own words: "8 PM tonight, Eastern", "8 PM tomorrow, Tokyo time". $now: to tell which day. */
