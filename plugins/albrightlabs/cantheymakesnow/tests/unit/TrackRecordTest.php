@@ -221,4 +221,15 @@ class TrackRecordTest extends TestCase
         $this->assertFalse($open(['kinds' => 'check,snow']), 'we only said to check first');
         $this->assertTrue($open(['kinds' => 'unopened,snow', 'lifts_open_11' => 2]), 'and then lifts ran');
     }
+
+    public function testAReportThatMisusesHoldTeachesNoWindLimit()
+    {
+        $day = fn (bool $warned, int $holds) => (object) ['rating' => 'good', 'kinds' => $warned ? 'snow,wind' : 'snow', 'gust_mph' => 40, 'lifts_total' => 9, 'lifts_open_11' => 7, 'holds_11' => $holds, 'lifts_open_14' => 7, 'holds_14' => 0];
+        // On hold on every calm day: the word means something else there.
+        $this->assertTrue(TrackRecord::misusesHolds(array_fill(0, 5, $day(false, 2))));
+        // On hold on windy days, or on too few calm ones to say: it means what it says.
+        $this->assertFalse(TrackRecord::misusesHolds([...array_fill(0, 6, $day(true, 2)), ...array_fill(0, 3, $day(false, 1))]));
+        $this->assertFalse(TrackRecord::misusesHolds([...array_fill(0, 3, $day(false, 2)), ...array_fill(0, 3, $day(false, 0))]));
+        $this->assertFalse(TrackRecord::misusesHolds([]));
+    }
 }

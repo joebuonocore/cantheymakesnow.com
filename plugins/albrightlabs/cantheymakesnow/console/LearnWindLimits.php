@@ -2,6 +2,7 @@
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use AlbrightLabs\CanTheyMakeSnow\Classes\TrackRecord;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WindLimits;
 use AlbrightLabs\CanTheyMakeSnow\Console\LogVerdicts;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
@@ -22,8 +23,9 @@ class LearnWindLimits extends Command
         $set = 0;
         foreach (Resort::isEnabled()->get(['id', 'wind_limit_mph']) as $resort) {
             $rows = DB::table(LogVerdicts::TABLE)->where('resort_id', $resort->id)->where('date', '>=', $since)
-                ->get(['gust_mph', 'lifts_total', 'lifts_open_11', 'holds_11', 'lifts_open_14', 'holds_14'])->all();
-            $limit = WindLimits::learn($rows);
+                ->get(['rating', 'kinds', 'gust_mph', 'lifts_total', 'lifts_open_11', 'holds_11', 'lifts_open_14', 'holds_14'])->all();
+            // (A report that shows a hold on nearly every calm day uses the word for something else: no limit from it.)
+            $limit = TrackRecord::misusesHolds($rows) ? null : WindLimits::learn($rows);
             if ($limit !== ($resort->wind_limit_mph === null ? null : (int) $resort->wind_limit_mph)) {
                 DB::table($resort->getTable())->where('id', $resort->id)->update(['wind_limit_mph' => $limit]);
             }

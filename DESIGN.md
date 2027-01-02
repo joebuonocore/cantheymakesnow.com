@@ -178,6 +178,18 @@ The answer, then the list, then the map (beside it from 992px). On phones the fo
 
 Above a list: how it's sorted, only my passes, and a town field when we don't know where they start. The state by state list stays in the page.
 
+### How we did (`.record__row`)
+
+Label, meter, share, then hits and misses in words. Never a share without both counts, or one from fewer than 30 cases. Each part leads with its answer and ends with what it can't tell.
+
+### Were you there? (`.went`)
+
+One slim card after "Should I go?". The browser picks the day before paint, so it never pushes anything down.
+
+### Trip watch (`.trip-later`, `.trip-known__resort`)
+
+Folded until it's wanted. Its tiles have the same rows in the same order, lined up across, and no part-filled row.
+
 ### Equations (`partials/formula.htm`, the `formula` Twig filter)
 
 Typeset, never a line of code or a picture: `Formula` reads an equation written on one line and gives MathML, which the browser draws itself, so fractions stack, powers are raised, and it stays sharp, follows the theme and can be read aloud. Variables are green (and in italics, the same as `<var>` in the sentences around it on How it works), functions purple, numbers amber, signs muted (`--fx-var`, `--fx-fn`, `--fx-num`; 4.9:1 or better in both themes and apart to colour-blind eyes). The main equation leads, larger; then "where", one row for each thing it uses: its name, its own equation, and what it is in words, beside it where the card has 42rem and under it where it hasn't. A new equation: `{% partial 'formula' main='…' where=[…] %}`; anything it can't read is an error, and a test works the page's equations out.

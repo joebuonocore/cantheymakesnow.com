@@ -276,6 +276,12 @@ class TrackRecord
         return self::span($warned, $calm) + ['warned' => self::figure($warned), 'calm' => self::figure($calm), 'holds' => self::figure($holds)];
     }
 
+    /** The same of a resort's logged days (verdict_checks rows): its holds then teach us no wind limit either (ctms:learn-wind-limits). */
+    public static function misusesHolds(iterable $rows): bool
+    {
+        return self::oddHolds(array_values(array_filter(array_map([self::class, 'windDay'], [...$rows]))));
+    }
+
     /** Whether a resort's counted days (windDay) show its report uses "hold" for something else (ODD_SHARE). */
     protected static function oddHolds(array $days): bool
     {

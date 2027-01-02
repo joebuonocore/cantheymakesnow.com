@@ -155,7 +155,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                             <li>To be polite to NOAA, responses are cached: grid forecasts for 30 minutes, grid lookups for a day, and station observations for 10 minutes. NOAA updates each grid forecast a few times a day, so after that we ask whether it has changed and download it again only when it has. Unchanged forecasts are still moved on to the current hour.</li>
                             <li>If far more people arrive at once than our server can handle, you may get a recent copy of a page (up to six hours old) so the site stays up. A reload a few minutes later brings the current one.</li>
                             <li>Each time a resort is checked, its current hour and the next three are written to an hourly log. Later checks overwrite them, so every past hour keeps the closest-to-real-time forecast for it. Each hour keeps the wet-bulb at base and summit, the temperature and humidity behind it, wind, gusts, the chance of precipitation and new snow. That log is the start of a season history.</li>
-                            <li>Alongside it we keep the nearest weather station's readings (a measurement to set beside the forecast) and the first 7-day forecast issued each day, so forecasts can later be checked against what happened.</li>
+                            <li>Alongside it we keep the nearest weather station's readings (a measurement to set beside the forecast) and the first 7-day forecast issued each day, so forecasts can be checked against what followed. <a href="{{ 'how-we-did'|page({}, false) }}">How we did</a> shows the results, misses included.</li>
                             <li>Every hour the log is added up into days per resort, which drive each resort's season bests and the <a href="{{ 'season'|page }}">season page</a>'s daily index and leaderboards.</li>
                         </ul>
                     </section>
@@ -168,6 +168,7 @@ meta_description = "Exactly how Can They Make Snow? works: why snowmaking depend
                             <li>At most one email per resort (or area) per alert type every 20 hours, and none between 10 PM and 6 AM in the resort's time zone; anything held is sent at the next check.</li>
                             <li>One email per snowmaking window and per storm. If a storm's forecast grows a lot (by half again and at least 4″), you get one update.</li>
                             <li>"Powder near you" checks every resort open for the season within your chosen distance of a town, using forecasts no more than 3 hours old, and lists those with enough snow coming in one email (the 25 biggest storms, when there are more).</li>
+                            <li>A watched trip gets a first email when the forecast reaches its first day, about a week before, and a last one the evening before. In between we write only when a day's rating changes: at once if it moves two steps, or to or from Closed, and after it has held for two evenings if it moves one. A missing forecast is never a change.</li>
                         </ul>
                         <p>Emails are sent through Brevo. Every alert email has links to change or stop your alerts.</p>
                     </section>

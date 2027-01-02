@@ -76,7 +76,10 @@
    {"name": "Powder near you", "url": "/alerts", "text": "Powder at any resort within a distance of where you live, or only at resorts on your passes."},
    {"name": "The weekend email", "url": "/alerts", "text": "Every Thursday, where to ski this weekend near you, with Saturday's and Sunday's ratings."},
    {"name": "Lift alerts", "url": "/resorts/killington-resort", "text": "One email when lifts start running again at a resort you follow."},
-   {"name": "Pass sale alerts", "url": "/alerts", "text": "An email when passes go on sale and, where the pass gives its dates, before prices go up and before a sale ends."}
+   {"name": "Pass sale alerts", "url": "/alerts", "text": "An email when passes go on sale and, where the pass gives its dates, before prices go up and before a sale ends."},
+   {"name": "Trip watch", "url": "/trip-planner#going-later", "text": "Pick dates weeks ahead, see which passes work then and what's planned, and get an email when the forecast reaches your days, when a day's rating changes, and the evening before."},
+   {"name": "One field under the rating", "url": "/resorts/killington-resort#alerts-good", "text": "On any resort page, leave an email address to hear the evening before a good day there, at weekends or on any day."},
+   {"name": "Change or stop anytime", "url": "/alerts", "text": "Every email links to one page where you change what you get, or stop it all."}
   ]
  },
  {
@@ -97,7 +100,10 @@
   "items": [
    {"name": "Snowmaking guide", "url": "/snowmaking-guide", "text": "What temperature resorts need to make snow, with a chart of air temperature and humidity."},
    {"name": "The science of snowmaking", "url": "/snowmaking-science", "text": "How a snow gun turns water into snow, with sources."},
-   {"name": "How it works", "url": "/how-it-works", "text": "The snowmaking math, where the data comes from and how the site is built."}
+   {"name": "How it works", "url": "/how-it-works", "text": "The snowmaking math, where the data comes from and how the site is built."},
+   {"name": "How we did", "url": "/how-we-did", "text": "How often a lift was on hold when we warned of wind, and how much our snow and snowmaking forecasts changed, misses included."},
+   {"name": "What changed", "url": "/resorts/killington-resort#verdictTitle", "text": "When a day's rating has moved since yesterday, the resort's page says from what to what."},
+   {"name": "Were you there?", "url": "/how-we-did", "text": "After 2 PM, say how the day was in one tap. From five answers, everyone sees what skiers said."}
   ]
  },
  {

@@ -32,6 +32,8 @@ A free project by Albright Labs. The public list of every feature, a sentence or
 - **My resorts** (`/my-resorts`): resorts you saved or checked recently, with what's open today and your pass's blackout days, kept in your browser. Ones opened on two different days also show on the home page by themselves.
 - **Your settings, once**: where you start from, how far, and your passes, on the home page or My resorts; every tool reads them.
 - **After "Should I go?"**: nearby hills rated higher on the same days, and a one-field good-day email.
+- **Trip watch** (on `/trip-planner`): dates weeks ahead, what's known about them now, and emails as the forecast reaches them.
+- **How we did** (`/how-we-did`): our warnings and forecasts beside what followed; "Were you there?" on resort pages.
 
 **Email**
 - **Resort alerts**: snowmaking windows and powder forecasts for one resort.
@@ -93,6 +95,8 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
     - Resorts: `ResortHub` (the About section), `Terrain`, `LiftCensus`, `LiftHistory`, `ResortHistory`, `LiftStatus` and `LiftieScrape`, `SnowmakingFacts`, `WebcamLinks`.
     - Passes: `Passes`, `PassPages`, `PassPlanner`, `PassCheck`.
     - Ratings elsewhere: `DayRatings` (every resort's next days, kept five minutes), `NextDay` (the rating beside a resort's name, Twig `ratingPill(slug)`), `Nearby`, `CompareFacts` (/compare).
+    - Checking ourselves: `TrackRecord` (How we did, what changed since yesterday, each mountain's wind record), `DayVotes` (Were you there?).
+    - Trips: `TripWatch` (when to write and what counts as a change), `traits/TripAlerts`.
     - Planning and email: `TripPlanner`, `TripFilters` (the must-haves, `?has[]=night&vert=1000`), `AreaResolver`, `AreaAlerts`, `AlertRules`, `LiftAlerts`, `WeekendPicks`.
     - The season: `SeasonHistory`, `SeasonWeek`, `LostSkiAreas`, `SnowmakingHistory`.
     - The site: `Sitemap`, `IndexNow`, `ShareImage`, `Embed`, `Throttle`, `Units`.
@@ -134,6 +138,8 @@ The server runs Laravel's scheduler every minute (`* * * * * php artisan schedul
 | `ctms:send-pass-news` | Daily 10 AM | Pass sale alerts |
 | `ctms:indexnow` | Daily 11 AM (server time) | Asks IndexNow search engines to recrawl changed pages |
 | `ctms:learn-wind-limits` | Mondays 6:30 AM | Learns each mountain's own wind limit from the logged gusts and lift holds |
+| `ctms:track-record` | Daily 10:25 UTC | Works out /how-we-did; `--dry` only prints the workings |
+| `ctms:send-trips` | Hourly at :15 | Trip watch emails, 5 to 9 PM local, and deletes trips that are over (`--dry-run`, `--force`; on a local copy always `--dry-run`, which sends nothing) |
 | `ctms:check-passes` | Mondays 9:15 AM | Checks the pass websites for changes to the pass data |
 | `ctms:import-ski-areas` | Monthly, the 3rd | Matches resorts to OpenSkiMap and Wikidata, and saves profile facts |
 | `ctms:import-terrain` | Monthly, the 3rd | Runs and lifts from OpenSkiMap (`--lifts-only` to redo lifts) |
