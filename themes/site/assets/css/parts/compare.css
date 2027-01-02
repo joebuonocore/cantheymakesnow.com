@@ -87,7 +87,7 @@
 @media (max-width: 767.98px) {
     /* Two resorts fit; of three or four, the next one always shows in part. */
     .compare-cards .compare-grid.compare-grid { --first: 5.5rem; --column: 5.9rem; min-width: calc(var(--first) + var(--n) * var(--column)); }
-    .compare-cards:is([data-n="1"], [data-n="2"]) .compare-grid.compare-grid { --column: 4.75rem; }
+    .compare-cards:is([data-n="1"], [data-n="2"]) .compare-grid.compare-grid { --column: 5rem; }
     .compare-grid.compare-grid :is(td, thead th:not(:first-child)) { padding-inline: 0.35rem; }
     .compare-grid.compare-grid :is(tbody th, thead th:first-child) { padding-right: 0.4rem; font-size: 0.75rem; }
     .compare-grid.compare-grid thead th { font-size: 0.78rem; }
