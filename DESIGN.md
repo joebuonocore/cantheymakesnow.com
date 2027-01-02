@@ -154,6 +154,30 @@ Two rows at the top of the glance card's `dl.resort-facts`, "Lifts" and "Night s
 
 Where, what, email, top to bottom. "Near" and "Within" are labelled fields of one height (as in the trip planner), on the same two columns (2 to 1) as the email and its button, so all the edges line up (`.alerts-columns`); stacked where the card is under 27rem. Between them one even row for each kind of email: a tick, its name in bold, a few words, then its own choice, which drops under the words on phones. The days of the week are seven equal chips in one row there. Never a sentence with a small dropdown in the middle and a full-width box after it.
 
+### Ratings beside a name (`partials/rating-pill.htm`, Twig `ratingPill(slug)`)
+
+"Sat Good": the key's swatch, the day and the word, always from `DayRatings`. In tables it sits at the right of the name's cell, and under the name on phones; on boards before the amount, and under it on phones. Explain it once a page (`rating-note`). Nothing where there's no current rating.
+
+### After "Should I go?" (`.next-step`)
+
+Two tiles of equal height, one above the other below 992px: nearby on the same days, and the good-day email. Nearby's rows fold on phones (the name over its days); the distance line never wraps, so the drive can be added without moving anything.
+
+### Your settings (`.setup`, `partials/offer-near.htm`)
+
+A question until something is set, then one line with Change. Never beside the pass card's own controls. A tool that learns a town offers once to use it everywhere. Cards that scripts fill get their room from a small inline script before paint.
+
+### Compare (`.compare-grid`)
+
+Its tables share column widths and scroll together on phones, the first column fixed, with a line saying so. The answer comes first ("Best day: Saturday at Stowe, rated Good.").
+
+### Trip planner
+
+The answer, then the list, then the map (beside it from 992px). On phones the form folds once there's an answer. `.trip-chip` is a tick box drawn as a chip, and keeps its box. `.trip-bar` sticks to the bottom edge but has its own space after the last row.
+
+### Nearest first (`.near-bar`)
+
+Above a list: how it's sorted, only my passes, and a town field when we don't know where they start. The state by state list stays in the page.
+
 ### Equations (`partials/formula.htm`, the `formula` Twig filter)
 
 Typeset, never a line of code or a picture: `Formula` reads an equation written on one line and gives MathML, which the browser draws itself, so fractions stack, powers are raised, and it stays sharp, follows the theme and can be read aloud. Variables are green (and in italics, the same as `<var>` in the sentences around it on How it works), functions purple, numbers amber, signs muted (`--fx-var`, `--fx-fn`, `--fx-num`; 4.9:1 or better in both themes and apart to colour-blind eyes). The main equation leads, larger; then "where", one row for each thing it uses: its name, its own equation, and what it is in words, beside it where the card has 42rem and under it where it hasn't. A new equation: `{% partial 'formula' main='…' where=[…] %}`; anything it can't read is an error, and a test works the page's equations out.

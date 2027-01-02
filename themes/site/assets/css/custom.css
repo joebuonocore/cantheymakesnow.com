@@ -1268,7 +1268,6 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .trip-map { height: 460px; }
 .map-pin--in-range { width: 15px; height: 15px; border-color: var(--answer-yes); border-width: 2.5px; }
 .map-start { padding: 0.2rem 0.55rem; background: var(--answer-yes); color: #fff; border: 2px solid #fff; border-radius: 4px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); font-size: 12px; font-weight: 700; white-space: nowrap; }
-.compare-days td.is-best { background: color-mix(in srgb, var(--answer-yes) 14%, transparent); font-weight: 600; }
 .state-table__note { margin: -0.2rem 0 0.6rem; font-size: 0.8rem; color: var(--text-muted); }
 .top-list { list-style: none; padding: 0; margin: 0 0 1rem; counter-reset: rank; }
 .top-list:last-child { margin-bottom: 0; }
@@ -1657,7 +1656,6 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
 .my-card__days li { background: var(--tile); border: 0; border-radius: var(--radius-sm); }
 .my-card__days li { border-radius: 6px; }
 .compare-map { border: 0; border-radius: var(--radius); overflow: hidden; }
-.compare-days td.is-best { border-radius: 6px; }
 .hero-alert { border-radius: var(--radius-sm); }
 .board-switch { display: inline-flex; padding: 2px; border-radius: var(--radius-sm); background: var(--surface); }
 .board-switch a { border-radius: 6px; }
@@ -1736,7 +1734,6 @@ html.ios-app .site-header.is-open .site-header__nav { max-height: calc(100dvh - 
     /* Season index: the caption's small print goes under it, not beside it. */
     .season-index figcaption { flex-wrap: wrap; row-gap: 0; }
     .season-index figcaption span { flex: 1 0 100%; padding-left: 1.15rem; }
-    .compare-days .compare-table__note { font-size: 0.75rem; }
     /* Early season: every column fits, the total included. */
     .watch-table thead th { white-space: normal; vertical-align: bottom; }
     .watch-table__rank { width: 1.6rem; }
@@ -2759,10 +2756,10 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
    pill tinted from the text colour, so it sits on any card and no one rating shouts. */
 .verdict-pill { display: inline-flex; align-items: center; gap: 0.45rem; align-self: flex-start; margin: 0; padding: 0.2rem 0.7rem 0.2rem 0.35rem; border-radius: 4px; font-size: 1rem; font-weight: 700; line-height: 1.35;
     background: color-mix(in srgb, var(--bs-body-color) 9%, transparent); color: var(--bs-body-color); white-space: nowrap; }
-.verdict-pill .rating-key__cell, .day-rating .rating-key__cell { background: color-mix(in srgb, var(--bs-body-color) 10%, transparent); }
+.verdict-pill .rating-key__cell { background: color-mix(in srgb, var(--bs-body-color) 10%, transparent); }
 .verdict-pill:not(.verdict-pill--sm) .rating-key__cell { width: 1rem; height: 1.25rem; }
 /* Outside the resort's season: the hatched swatch, the word muted. */
-.verdict-pill[data-rating="closed"], .day-rating[data-rating="closed"] { color: var(--text-muted); }
+.verdict-pill[data-rating="closed"] { color: var(--text-muted); }
 .verdict-day__why { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.85rem; line-height: 1.35; }
 .verdict-day__why li { position: relative; padding-left: 0.85rem; text-wrap: pretty; }
 .verdict-day__why li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); }
@@ -2837,10 +2834,7 @@ a { text-underline-offset: 0.16em; text-decoration-thickness: from-font; }
 /* Your resorts (home page): name, today's rating with its first reason, then the answer and new snow. */
 .verdict-pill--sm { gap: 0.4rem; padding: 0.15rem 0.55rem 0.15rem 0.3rem; font-size: 0.78rem; font-weight: 600; flex: none; }
 /* A day's rating inside a day box (Compare's table): the same badge, small. */
-.day-rating { display: flex; align-items: center; gap: 0.3rem; width: fit-content; margin: 0.1rem auto 0.15rem; padding: 0.05rem 0.4rem 0.05rem 0.2rem; border-radius: 4px; font-size: 0.68rem; font-weight: 600; line-height: 1.5;
     background: color-mix(in srgb, var(--bs-body-color) 9%, transparent); color: var(--bs-body-color); white-space: nowrap; }
-.day-rating .rating-key__cell { width: 0.65rem; height: 0.8rem; padding: 1.5px; }
-.day-rating--start { margin: 0 0 0.2rem; }
 /* One set of columns for every row (subgrid), so the ratings and the facts line up down the list. */
 /* Saved resorts' heads: the title, then "Sort by" on the right (it wraps under on phones). */
 .my-home__head, .my-resorts__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; }

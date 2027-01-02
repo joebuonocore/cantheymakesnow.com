@@ -27,9 +27,11 @@ A free project by Albright Labs. The public list of every feature, a sentence or
 - **Best on your passes**: the card on the home and forecast pages ranks your saved passes' resorts by new snow and snowmaking over the next 24, 48 or 72 hours or 7 days, with each day's rating, within a distance you choose, in miles or hours of driving.
 
 **Planning**
-- **Trip planner** (`/trip-planner`): pick days and an area (a town and distance, or a state), optionally your pass, and get resorts ranked by how good those days look, then new snow and snowmaking.
-- **Compare** (`/compare`): up to four resorts side by side, with each day's rating.
-- **My resorts** (`/my-resorts`): resorts you saved or checked recently, kept in your browser.
+- **Trip planner** (`/trip-planner`): pick days and an area (a town and distance, or a state), optionally your pass, and get resorts ranked by how good those days look, then new snow and snowmaking. Must-haves (night skiing, train or bus, sleep in the lot, uphill, vertical), and ticked results go to Compare.
+- **Compare** (`/compare`): up to four resorts side by side: the best day, each day's rating, the mountains (size, lifts, hours, night skiing, trains), your pass and the drive.
+- **My resorts** (`/my-resorts`): resorts you saved or checked recently, with what's open today and your pass's blackout days, kept in your browser. Ones opened on two different days also show on the home page by themselves.
+- **Your settings, once**: where you start from, how far, and your passes, on the home page or My resorts; every tool reads them.
+- **After "Should I go?"**: nearby hills rated higher on the same days, and a one-field good-day email.
 
 **Email**
 - **Resort alerts**: snowmaking windows and powder forecasts for one resort.
@@ -90,7 +92,8 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
     - Forecasts: `WeatherService` (wet-bulb math, tiers, windows), `NoaaClient`, `OpenMeteoForecast`, `SnowReport` (the full report for a lookup), `SnowBoard` (rankings, worked out once a request and shared for a minute), `SnowOutlook`, `DayVerdict` ("Should I go?").
     - Resorts: `ResortHub` (the About section), `Terrain`, `LiftCensus`, `LiftHistory`, `ResortHistory`, `LiftStatus` and `LiftieScrape`, `SnowmakingFacts`, `WebcamLinks`.
     - Passes: `Passes`, `PassPages`, `PassPlanner`, `PassCheck`.
-    - Planning and email: `TripPlanner`, `AreaResolver`, `AreaAlerts`, `AlertRules`, `LiftAlerts`, `WeekendPicks`.
+    - Ratings elsewhere: `DayRatings` (every resort's next days, kept five minutes), `NextDay` (the rating beside a resort's name, Twig `ratingPill(slug)`), `Nearby`, `CompareFacts` (/compare).
+    - Planning and email: `TripPlanner`, `TripFilters` (the must-haves, `?has[]=night&vert=1000`), `AreaResolver`, `AreaAlerts`, `AlertRules`, `LiftAlerts`, `WeekendPicks`.
     - The season: `SeasonHistory`, `SeasonWeek`, `LostSkiAreas`, `SnowmakingHistory`.
     - The site: `Sitemap`, `IndexNow`, `ShareImage`, `Embed`, `Throttle`, `Units`.
   - `components/`: `WeatherData` (lookups), `Locations` (pages, maps, planners), `Alerts` (sign-up, manage, unsubscribe).
@@ -99,7 +102,8 @@ Every list is double opt-in, with manage and one-click unsubscribe links (`/aler
   - `models/`: `Resort`, `ResortHour` (the hourly forecast log), `Location`, `Subscriber`, `Subscription`.
   - `views/mail/`: the email templates.
   - Backend: the **Locations** menu, with lookup locations and the **Resorts** list (base and summit coordinates are editable), and the **Subscribers** menu for alerts. Off everywhere since December 30, 2026 (`/admin` is "Page not found"); `config/backend.php` says how to open it for a while.
-- `themes/site`: the pages, partials, `assets/css/custom.css` and `assets/js/site.js`. There's no build step.
+- `themes/site`: the pages, partials, `assets/css/custom.css` and `assets/js/site.js`, and a script and style file per feature in `assets/js/parts` and `assets/css/parts` (they use `CTMS.kit` and start with `CTMS.ready`). There's no build step.
+- `/embed/{slug}.json` is read by widgets on other sites: add keys, never change or remove one.
 - `DESIGN.md`: the site's design rules (layout, spacing, copy).
 - `docs/`: plans and records, not served by the site.
   - `privacy.md`: what we collect, why, and when to look again.
