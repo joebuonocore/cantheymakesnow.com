@@ -11,7 +11,9 @@ class Embed
 {
     /**
      * $resort: name, state, url, tier, wetBulbC, snow48In, smHours,
-     * smNextStart (Carbon), timeZone and checkedAt (Carbon).
+     * smNextStart (Carbon), timeZone and checkedAt (Carbon); and for My resorts: facts (its row in
+     * ResortLists::facts()), lifts (LiftStatus::openBySlug()) and passes (passes() below).
+     * Other sites read this file: add keys, never change or remove one.
      */
     public static function data(array $resort, Carbon $now): array
     {
@@ -54,8 +56,45 @@ class Embed
                 'snowIn' => $day['snowIn'],
             ], $resort['daily'] ?? []) : [],
             // "Should I go?": the first day still ahead (rating and first reason) and every day's rating.
-            'verdict' => $fresh ? self::verdict($resort['verdict'] ?? null, $now->copy()->setTimezone($resort['timeZone'] ?: 'America/New_York')->toDateString()) : null,
+            'verdict' => $fresh ? self::verdict($resort['verdict'] ?? null, self::dateThere($resort, $now)) : null,
+            // Open today, in the lists' own words, and the lifts' hours (yesterday's facts say nothing about today).
+            'today' => ($resort['facts']['date'] ?? null) === self::dateThere($resort, $now)
+                ? ['word' => $resort['facts']['word'], 'kind' => $resort['facts']['kind'], 'hours' => $resort['facts']['hours']] : null,
+            // Lifts open now, where a live report says: {open, total}.
+            'lifts' => $resort['lifts'] ?? null,
+            // The season passes good here, by product id, for the browser to pick the visitor's own from.
+            'passes' => (object) ($resort['passes'] ?? []),
         ];
+    }
+
+    /** Today's date at the resort. */
+    protected static function dateThere(array $resort, Carbon $now): string
+    {
+        return $now->copy()->setTimezone($resort['timeZone'] ?: 'America/New_York')->toDateString();
+    }
+
+    /**
+     * The season passes good at a resort: [product id => name, days ("5 days", "Unlimited" or null), unstated (its
+     * website doesn't say whether it has blackout dates), and the next seven days it's no use there: blackedOut and
+     * notValid (a midweek pass's weekend), each a list of dates].
+     */
+    public static function passes(string $slug, string $today, ?Carbon $now = null): array
+    {
+        $end = Carbon::parse($today)->addDays(6)->toDateString();
+        $out = [];
+        foreach (Passes::forResort($slug, $now) as $entry) {
+            foreach ($entry['products'] as ['product' => $product, 'access' => $access]) {
+                $blacked = [];
+                foreach ($access['blackouts'] as [$from, $to]) {
+                    for ($d = Carbon::parse(max($from, $today)); $d->toDateString() <= min($to, $end); $d->addDay()) {
+                        $blacked[] = $d->toDateString();
+                    }
+                }
+                $out[$product['id']] = ['name' => $product['name'], 'days' => $access['daysLabel'], 'unstated' => $access['unstated'], 'blackedOut' => $blacked,
+                    'notValid' => array_values(array_diff(Passes::offDates($access, $today, $end), $blacked))];
+            }
+        }
+        return $out;
     }
 
     /**

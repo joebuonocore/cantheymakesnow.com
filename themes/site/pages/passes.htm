@@ -114,6 +114,7 @@ function onStart()
                     {% else %}
                         <p class="pass-finder__error">None of these resorts is on a pass we compare.</p>
                     {% endif %}
+                    {% if pf.place %}{% partial 'offer-near' label=pf.place.label lat=pf.place.lat lon=pf.place.lon %}{% endif %}
                 {% endif %}
             </section>
 

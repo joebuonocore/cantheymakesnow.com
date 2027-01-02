@@ -1,11 +1,13 @@
-description = "'Best on your passes' card for the home page and the forecast boards. With saved passes (html[data-pass], set before paint) it lists their resorts with the most new snow, then snowmaking, from passes/best.json (site.js initPassBest), with blackout dates in the next week. Without one, a slim prompt with the pass picker, which visitors can hide (html[data-pass-prompt])."
+description = "'Best on your passes' card for the home page and the forecast boards. With saved passes (html[data-pass], set before paint) it lists their resorts with the most new snow, then snowmaking, from passes/best.json (site.js initPassBest), with blackout dates in the next week. Without one, a slim prompt with the pass picker, which visitors can hide (html[data-pass-prompt]); none with prompt=false (the home page, where your-setup.htm asks)."
 ==
-<section class="list-card pass-best" aria-labelledby="passBestTitle" data-pass-best>
+<section class="list-card pass-best{{ prompt is same as(false) ? ' pass-best--quiet' }}" aria-labelledby="passBestTitle" data-pass-best>
+    {% if prompt is not same as(false) %}
     <div class="pass-best__prompt">
         <p class="pass-best__ask"><strong>Have a season pass?</strong> Pick it to see where it's best this week.</p>
         {% partial 'pass-picker' label='Your passes' %}
         <button type="button" class="pass-best__hide" data-pass-prompt-hide>Hide</button>
     </div>
+    {% endif %}
     <div class="pass-best__card">
         <div class="pass-best__head">
             <h2 class="section-title" id="passBestTitle">Best on your <span class="pass-best__name" data-pass-best-name>pass</span> <span data-pass-best-window>next 48 hours</span></h2>

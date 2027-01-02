@@ -7,13 +7,36 @@ description = "Home page sections: the resorts with the most new snow and snowma
     {# The country bar and the lists share one grid cell, so the bar sits close above them, not a section gap away. #}
     <div class="home__top">
     {% partial 'country-note' %}
-    {# A returning visitor's saved resorts first (site.js fills it from /embed/{slug}.json; hidden until then). #}
+    {# A returning visitor's own resorts first: saved, or opened on two days or more (site.js fills it from /embed/{slug}.json; hidden for everyone else). #}
     <section class="list-card my-home" aria-labelledby="myHomeTitle" data-my-home hidden>
         <h2 class="section-title" id="myHomeTitle">Your resorts <span>should you go?</span></h2>
-        <ol class="my-home__list" data-my-home-list aria-live="polite"></ol>
-        <p class="home__more"><a href="/my-resorts">All your saved resorts →</a></p>
+        <ol class="my-home__list" data-my-home-list></ol>
+        <p class="visually-hidden" role="status" data-my-home-says></p>
+        <p class="home__more"><a href="{{ 'my-resorts'|page({}, false) }}">All your resorts →</a></p>
     </section>
-    {% partial 'pass-best' %}
+    <script>
+        // Before paint: room for the rows site.js is about to fill in, so nothing below them jumps (its oftenResorts() decides what shows).
+        (function (card) {
+            try {
+                var places = function (key) {
+                    var list = JSON.parse(localStorage.getItem(key) || '[]');
+                    return Array.isArray(list) ? list.filter(function (p) { return p && /[?&]resort=/.test(p.search || ''); }) : [];
+                };
+                var saved = places('ctms.favorites');
+                var often = places('ctms.recents').filter(function (r) {
+                    return !r.no && r.days >= 2 && Date.now() - new Date(r.last) < 31 * 864e5 && !saved.some(function (f) { return f.search === r.search; });
+                });
+                var rows = Math.min(6, saved.length + often.length);
+                card.hidden = !rows;
+                card.toggleAttribute('data-many', rows > 1);
+                card.style.setProperty('--rows', rows);
+                card.style.setProperty('--often', Math.max(0, rows - saved.length));
+            } catch (e) {}
+        })(document.querySelector('[data-my-home]'));
+    </script>
+    {# Where they start from, how far they'll go and their passes, set once. With a pass saved, the pass card has all three. #}
+    {% partial 'your-setup' placement='home' %}
+    {% partial 'pass-best' prompt=false %}
     <div class="home__now">
         <section class="list-card" aria-labelledby="homeSnowTitle">
             <h2 class="section-title" id="homeSnowTitle">Most new snow <span>next 48 hours</span></h2>

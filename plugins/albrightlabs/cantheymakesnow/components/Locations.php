@@ -216,6 +216,8 @@ class Locations extends ComponentBase
             'slugs' => $finder ? array_column($finder['resorts'], 'slug') : [],
             'finder' => $finder && $finder['resorts'] ? $finder : null,
             'query' => $query,
+            // Where "near" turned out to be, to offer as their starting point.
+            'place' => isset($place['label']) ? $place : null,
             'error' => $error,
             'groups' => $this->resortsByState(),
             'max' => PassPages::FINDER_MAX,
