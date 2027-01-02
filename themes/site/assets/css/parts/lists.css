@@ -6,10 +6,17 @@
 .rating-note { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
 @media (max-width: 767.98px) {
     /* (Smaller, and in a cell too narrow for it "Sat Powder" takes two lines: it never runs into the next column.) */
-    .state-table.state-table tbody th > .verdict-pill { float: none; display: flex; gap: 0.3rem; width: fit-content; margin: 0.3rem 0 0; padding-inline: 0.2rem 0.4rem; font-size: 0.72rem; white-space: normal; overflow-wrap: normal; }
+    .state-table.state-table tbody th > .verdict-pill { float: none; display: flex; gap: 0.25rem; width: fit-content; margin: 0.3rem 0 0; padding-inline: 0.15rem 0.3rem; font-size: 0.72rem; white-space: normal; overflow-wrap: normal; }
 }
 @media (min-width: 768px) and (max-width: 991.98px) {
     .state-table--wide.state-table--wide tbody th > .verdict-pill { float: none; display: flex; width: fit-content; margin: 0.3rem 0 0; }
+}
+@media (min-width: 992px) {
+    /* (The wide state table: room for most names with their rating.) */
+    .state-table--wide thead th:first-child { width: 25%; }
+    .state-table--wide thead th:nth-child(3) { width: 12%; }
+    .state-table--wide thead th:nth-child(4) { width: 15%; }
+    .state-table--wide thead th:nth-child(5) { width: 20%; }
 }
 @media (min-width: 768px) {
     /* Room for the name, the distance and the rating on one line. */
@@ -17,9 +24,12 @@
     .resort-list__table.resort-list__table:is(.resort-list__table--lot, .resort-list__table--skin) thead th:is(:nth-child(2), :nth-child(3)) { width: 16%; }
     .resort-list__table--ski-by-train.resort-list__table--ski-by-train thead th:first-child { width: 34%; }
 }
-@media (max-width: 359.98px) {
-    /* The smallest phones: "Should be" and "8:30 AM" stay whole. */
+@media (max-width: 389.98px) {
+    /* Most phones: "Should be" and "8:30 AM" stay whole. (Smaller still under 360px: custom.css.) */
     .resort-list__table--open-now.resort-list__table--open-now :is(th, td) { padding-right: 0.3rem; }
+}
+@media (min-width: 360px) and (max-width: 389.98px) {
+    .resort-list__table--open-now.resort-list__table--open-now :is(tbody th, td) { font-size: 0.78rem; }
 }
 
 /* The bar above a "which resorts" list. */
@@ -44,7 +54,7 @@
 .near-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack); }
 @media (max-width: 767.98px) { .near-list__where.near-list__where { display: block; font-size: 0.75rem; } }
 @media (pointer: coarse), (max-width: 991.98px) {
-    .near-bar .seg-toggle button, .near-bar__mine { min-height: 2.75rem; }
+    .near-bar .seg-toggle button, .near-bar__mine, .near-bar__place .input-group > * { min-height: 2.75rem; }
     .near-bar__mine .form-check-input { width: 1.5rem; height: 1.5rem; }
     .near-bar__link { padding-block: 0.6rem; margin-block: -0.6rem; }
 }
