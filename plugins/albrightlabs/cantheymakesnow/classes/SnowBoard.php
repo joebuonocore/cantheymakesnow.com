@@ -50,56 +50,91 @@ class SnowBoard
 
     /**
      * Up to MAX_COMPARE resorts by slug, in the order given, as rows with
-     * 'slug', 'fresh' and 'daily' (the 7-day outlook) added. Unknown slugs
-     * are dropped.
+     * 'slug', 'fresh', 'natural' (makes no snow), 'today' (Y-m-d there) and
+     * 'daily' (the week, by date: week()) added. Unknown slugs are dropped.
      */
     public static function compare(array $slugs, ?Carbon $now = null): array
     {
         $now = $now ?: Carbon::now('UTC');
-        $slugs = array_slice(array_values(array_unique(array_filter($slugs, fn ($s) => is_string($s) && preg_match('/^[a-z0-9-]+$/', $s)))), 0, self::MAX_COMPARE);
+        // (A few more than we show, in case some aren't ours.)
+        $slugs = array_slice(array_values(array_unique(array_filter($slugs, fn ($s) => is_string($s) && preg_match('/^[a-z0-9-]+$/', $s)))), 0, self::MAX_COMPARE * 3);
+        if (!$slugs) {
+            return [];
+        }
         $resorts = Resort::isEnabled()->whereIn('slug', $slugs)->get()->keyBy('slug');
         $cutoff = $now->copy()->subHours(self::FRESH_HOURS)->timestamp;
+        $ratings = $resorts->isEmpty() ? [] : DayRatings::all();
         $rows = [];
         foreach ($slugs as $slug) {
-            if ($resort = $resorts->get($slug)) {
+            if (($resort = $resorts->get($slug)) && count($rows) < self::MAX_COMPARE) {
                 $fresh = $resort->last_checked_at && $resort->last_checked_at->timestamp >= $cutoff;
-                // Each day with its "Should I go?" rating, where the resort has one.
-                $kept = is_array($resort->last_verdict) ? $resort->last_verdict : null;
-                $ratings = array_column($kept['days'] ?? [], null, 'date');
-                $daily = array_map(fn ($d) => $d + ['rating' => DayVerdict::ratingOn($kept, $d['date']), 'check' => DayVerdict::unsure($ratings[$d['date']] ?? null)], $fresh ? ($resort->last_daily ?: []) : []);
-                $rows[] = self::row(self::attributes($resort), $now) + ['slug' => $slug, 'fresh' => $fresh, 'daily' => $daily];
+                $today = $now->copy()->setTimezone($resort->time_zone ?: 'America/New_York')->toDateString();
+                $natural = SnowmakingFacts::natural($slug);
+                $rows[] = self::row(self::attributes($resort), $now) + ['fresh' => $fresh, 'natural' => $natural, 'today' => $today,
+                    'daily' => $fresh ? self::week($resort, $today, $natural, $now, $ratings) : []];
             }
         }
         return $rows;
     }
 
     /**
+     * A resort's days from its own today on, by date: its "Should I go?" rating (null without one), label, score,
+     * early and check (DayRatings), evening (open only then), over (that day's lifts are done), snow (new, in inches, as rated: to ski that
+     * day; the calendar day's without a rating) and smHours (cold enough to make snow; null where it makes none).
+     */
+    protected static function week(Resort $resort, string $today, bool $natural, Carbon $now, array $ratings): array
+    {
+        $kept = is_array($resort->last_verdict) ? $resort->last_verdict : null;
+        $own = array_column($kept['days'] ?? [], null, 'date');
+        // (Looked up a moment ago, and not in the shared ratings yet: its own.)
+        $ratings += [$resort->slug => ['zone' => $resort->time_zone ?: 'America/New_York',
+            'days' => array_map(fn ($d) => [$d['rating'], (int) ($d['score'] ?? DayVerdict::SCORES[$d['rating']] ?? 0), !empty($d['early']), DayVerdict::unsure($d), $d['new'] ?? null], $own)]];
+        $rated = array_column(DayRatings::days($resort->slug, $now, $ratings), null, 'date');
+        $daily = array_filter(array_column($resort->last_daily ?: [], null, 'date'), fn ($d) => $d['date'] >= $today);
+        $dates = array_unique([...array_keys($daily), ...array_keys($rated)]);
+        sort($dates);
+        $week = [];
+        foreach ($dates as $date) {
+            $d = $rated[$date] ?? null;
+            $rating = $d['rating'] ?? DayVerdict::ratingOn($kept, $date);
+            $week[$date] = [
+                'rating' => $rating, 'label' => DayVerdict::RATINGS[$rating] ?? null, 'score' => $d['score'] ?? DayVerdict::SCORES[$rating] ?? null,
+                'early' => $d['early'] ?? false, 'check' => $d['check'] ?? false, 'evening' => in_array('evening', $own[$date]['kinds'] ?? [], true),
+                'over' => !$rating && DayVerdict::over($kept, $date), 'snow' => $d['new'] ?? $daily[$date]['snowIn'] ?? null, 'smHours' => $natural ? null : $daily[$date]['smHours'] ?? null,
+            ];
+        }
+        return $week;
+    }
+
+    /** What makes one of compare()'s days better than another: DayVerdict::rank(), as in "Best day" and the trip planner. */
+    public static function dayRank(array $cell): array
+    {
+        return DayVerdict::rank($cell['score'], $cell['evening'] ? ['evening'] : [], $cell['snow']);
+    }
+
+    /**
      * The compare table's days: each date any resort has, with each
-     * resort's day (or null) and the slug of the one to highlight that
-     * day (most new snow, then most snowmaking hours; null when none has
-     * either). Never one that's closed that day, or may not open.
+     * resort's day (or null) and the slugs of the best that day to highlight:
+     * by rating, then new snow (dayRank), more than one when they're level
+     * and none when they all are (or there's only one). Never one rated Poor,
+     * closed that day or that may not open. Seven days at most, leaving out
+     * one whose lifts are done at all of them.
      */
     public static function compareDays(array $rows): array
     {
         $days = [];
         foreach ($rows as $row) {
-            foreach ($row['daily'] ?? [] as $day) {
-                $days[$day['date']] ??= ['date' => $day['date'], 'label' => $day['label'], 'cells' => array_fill_keys(array_column($rows, 'slug'), null), 'best' => null];
-                $days[$day['date']]['cells'][$row['slug']] = $day;
+            foreach ($row['daily'] ?? [] as $date => $cell) {
+                $days[$date] ??= ['date' => $date, 'cells' => array_fill_keys(array_column($rows, 'slug'), null), 'best' => []];
+                $days[$date]['cells'][$row['slug']] = $cell;
             }
         }
         ksort($days);
+        $days = array_slice(array_filter($days, fn ($day) => array_filter($day['cells'], fn ($c) => $c && !$c['over'])), 0, DayVerdict::DAYS);
         foreach ($days as &$day) {
-            $best = null;
-            foreach ($day['cells'] as $slug => $cell) {
-                if (!$cell || ($cell['snowIn'] < self::MIN_IN && !$cell['smHours']) || ($cell['rating'] ?? null) === 'closed' || ($cell['check'] ?? false)) {
-                    continue;
-                }
-                if (!$best || [$cell['snowIn'], $cell['smHours']] > [$day['cells'][$best]['snowIn'], $day['cells'][$best]['smHours']]) {
-                    $best = $slug;
-                }
-            }
-            $day['best'] = $best;
+            $good = array_map([self::class, 'dayRank'], array_filter($day['cells'], fn ($c) => $c && $c['score'] > 0 && !$c['check']));
+            $best = array_keys(array_filter($good, fn ($rank) => $rank == max($good)));
+            $day['best'] = count($best) < count(array_filter($day['cells'])) ? $best : [];
         }
         return array_values($days);
     }

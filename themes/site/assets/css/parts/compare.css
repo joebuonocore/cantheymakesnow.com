@@ -1,1 +1,112 @@
 /* /compare. */
+
+/* --- Picking --- */
+/* (Side by side on phones too: the tables below say the names in full.) */
+@media (min-width: 22.5em) { .compare-page .compare-picker.compare-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .compare-page .compare-picker.compare-picker { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.compare-page .compare-picker { margin-bottom: 0.75rem; }
+/* One row to swipe, so it's as tall before compare.js fills it as after. */
+.compare-add { position: relative; display: flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; margin: 0 calc(-1 * var(--gutter)) 0.5rem; padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.compare-page:is(:not([data-mine]), [data-mine="0"]) .compare-add { display: none; }
+.compare-add__label { flex: none; margin-right: 0.2rem; font-size: 0.85rem; color: var(--text-muted); }
+.compare-add .saved__chip { flex: none; display: inline-flex; align-items: center; max-width: 16rem; color: inherit; text-decoration: none; }
+.compare-add .saved__chip:focus-visible { outline-offset: -2px; }
+.compare-yours { margin-bottom: var(--stack-group, 2rem); }
+.compare-page:not([data-mine="more"]) .compare-yours { display: none; }
+.compare-yours .tiles > li { flex-basis: 100%; }
+.compare-yours .tiles a { min-height: 4rem; }
+.compare-yours [data-compare-names] { display: block; font-weight: inherit; }
+.compare-yours .tiles__name { flex: 1; }
+
+/* --- The cards --- */
+.compare-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack); margin-top: 1rem; }
+.compare-cards .section-title { margin-top: 0; }
+.compare-cards .section-title span { display: inline-block; }
+.compare-cards > .split { align-items: stretch; }
+.compare-best { margin: 0 0 0.9rem; }
+.compare-best strong { display: block; font-size: 1.15rem; line-height: 1.35; text-wrap: balance; }
+.compare-best__pass { min-height: 1.5em; margin: -0.5rem 0 0.9rem; }
+.compare-note { margin: 0.75rem 0 0; }
+.compare-note__pass .rating-key__cell { display: inline-block; vertical-align: -0.25rem; }
+.compare-setup { align-self: center; color: var(--text-muted); font-size: 0.85rem; }
+
+/* What's shown only with a saved pass (html[data-pass], set before paint) or starting point (the page's own script). */
+:root:not([data-pass]) :is(.compare-mine--pass, .compare-best__pass, .compare-note__pass),
+.compare-page:not([data-near]) :is(.compare-mine--near, .compare-note__near),
+:root[data-pass] :is(.compare-setup__both, .compare-setup__pass), :root:not([data-pass]) .compare-setup__near,
+.compare-page[data-near] :is(.compare-setup__both, .compare-setup__near), .compare-page:not([data-near]) .compare-setup__pass,
+:root[data-pass] .compare-page[data-near] .compare-setup { display: none; }
+
+/* --- The tables: a column per resort, as wide in each, under each other --- */
+.compare-page .compare-grid { table-layout: fixed; --first: 11rem; min-width: calc(var(--first) + var(--n) * 7rem); }
+.compare-grid thead th:first-child { width: var(--first); }
+/* (The best day's tint has room around its words, and every column lines up with it.) */
+.compare-grid.compare-grid :is(th, td) { padding-inline: 0.5rem 0.9rem; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
+.compare-grid.compare-grid thead th { vertical-align: bottom; font-size: 0.85rem; color: inherit; }
+.compare-grid.compare-grid :is(tbody th, thead th:first-child) { padding-left: 0; overflow-wrap: break-word; }
+.compare-grid__head { display: flex; align-items: flex-end; gap: 0.35rem; }
+.compare-grid__head .top-list__state { font-weight: 400; }
+.compare-grid__sub { flex: 1 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.35rem; }
+.compare-grid__head .compare-grid__remove { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: -0.3rem 0; border-radius: var(--radius-sm); color: var(--text-muted); font-size: 1.15rem; line-height: 1; text-decoration: none; }
+@media (hover: hover) { .compare-grid__remove:hover { background: var(--tile); color: var(--bs-body-color); } }
+.compare-grid__line { display: block; }
+.compare-grid__note, .compare-grid__unknown { color: var(--text-muted); font-size: 0.8rem; font-weight: 400; }
+.compare-grid__unknown { font-size: inherit; }
+.compare-grid__note .t { white-space: normal; }
+/* The row's name stays put while the resorts scroll past it. */
+.compare-grid tbody th, .compare-grid thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+.compare-group.compare-group :is(th, td) { padding-top: 1.1rem; font-size: 0.8rem; font-weight: 700; }
+.compare-group td span { display: none; }
+.compare-split.compare-split { gap: 0.45rem; margin: 0; }
+.compare-split.compare-split li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.5rem; }
+.compare-split .rating-open__meter { grid-column: 1 / -1; grid-row: 2; }
+.compare-split .rating-open__name { align-items: baseline; }
+.compare-split .rating-symbol { white-space: nowrap; overflow-wrap: normal; }
+.compare-week__snow { display: block; margin-top: 0.15rem; }
+.compare-week td.is-best { background: color-mix(in srgb, var(--answer-yes) 14%, transparent); border-radius: 6px; }
+.compare-week td.is-blacked { background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px); }
+@media (forced-colors: active) { .compare-week td.is-best { outline: 2px solid Highlight; outline-offset: -3px; } }
+/* Room for what compare.js writes: two lines of pass, one of distance. */
+.compare-mine--pass td { height: 3.9rem; }
+
+/* More to the side: a shadow at the edge until the last resort shows. (Its cover scrolls with the table.) */
+.compare-page .compare-scroll.compare-scroll { --edge: rgba(0, 0, 0, 0.13); margin: 0; background: linear-gradient(to left, var(--surface) 30%, transparent) right / 2.5rem 100% no-repeat local, linear-gradient(to left, var(--edge), transparent) right / 0.9rem 100% no-repeat scroll; }
+:root[data-bs-theme="dark"] .compare-page .compare-scroll.compare-scroll { --edge: rgba(0, 0, 0, 0.5); }
+.compare-scroll:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.compare-hint { display: none; margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+
+/* (Beside the map its columns are narrow: the state goes under the name, as on phones.) */
+.compare-cards > .split .compare-grid__head { display: block; }
+.compare-cards > .split .compare-grid { --first: 8.5rem; min-width: calc(var(--first) + var(--n) * 5.25rem); }
+@media (max-width: 767.98px) {
+    /* Two resorts fit; of three or four, the next one always shows in part. */
+    .compare-cards .compare-grid.compare-grid { --first: 5.5rem; --column: 5.9rem; min-width: calc(var(--first) + var(--n) * var(--column)); }
+    .compare-cards:is([data-n="1"], [data-n="2"]) .compare-grid.compare-grid { --column: 4.75rem; }
+    .compare-grid.compare-grid :is(td, thead th:not(:first-child)) { padding-inline: 0.35rem; }
+    .compare-grid.compare-grid :is(tbody th, thead th:first-child) { padding-right: 0.4rem; font-size: 0.75rem; }
+    .compare-grid.compare-grid thead th { font-size: 0.78rem; }
+    .compare-grid__head { display: block; }
+    .compare-grid__sub { align-items: center; }
+    .compare-week .verdict-pill { gap: 0.25rem; padding: 0.15rem 0.35rem 0.15rem 0.25rem; font-size: 0.72rem; }
+    .compare-group.compare-group td { color: var(--text-muted); font-size: 0.7rem; }
+    .compare-group td span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    .compare-split .rating-open__n { grid-column: 1 / -1; grid-row: 2; text-align: left; }
+    .compare-split .rating-open__meter { grid-row: 3; }
+    .compare-split.compare-split { margin-inline: -0.25rem; }
+    .compare-split .rating-open__name { gap: 0.15rem; font-size: 0.7rem; }
+    .compare-split .rating-symbol { width: 0.75rem; }
+    .compare-grid__long { display: none; } /* (its page has the whole way there) */
+    .compare-best__pass { min-height: 3em; margin-bottom: 0.25rem; }
+    .compare-best__pass[data-slugs*=","] { min-height: 4.5em; }
+    .compare-mine--pass td { height: 9rem; }
+    .compare-mine--near td { height: 3.5rem; }
+}
+@media (max-width: 359.98px) { .compare-mine--pass td { height: 10.5rem; } .compare-split .rating-open__name { gap: 0.1rem; font-size: 0.65rem; } .compare-split .rating-open__name .rating-symbol { width: 0.6rem; } }
+/* Where three, then four, need scrolling (in em, so it follows the text size as the columns do). */
+@media (max-width: 27.69em) { .compare-cards[data-n="3"] .compare-hint { display: block; } }
+@media (max-width: 33.59em) { .compare-cards[data-n="4"] .compare-hint { display: block; } }
+@media (pointer: coarse), (max-width: 767.98px) {
+    .compare-grid__head .compare-grid__remove { width: 2.75rem; height: 2.75rem; margin: -0.35rem -0.35rem -0.6rem 0; }
+    .compare-add .saved__chip { min-height: 2.75rem; }
+    .compare-cards .resort-about__all a { padding-block: 0.6rem; }
+}

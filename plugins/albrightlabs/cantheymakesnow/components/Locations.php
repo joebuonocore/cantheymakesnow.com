@@ -1,6 +1,7 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Components;
 
 use AlbrightLabs\CanTheyMakeSnow\Classes\AreaResolver;
+use AlbrightLabs\CanTheyMakeSnow\Classes\CompareFacts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\PassPages;
 use AlbrightLabs\CanTheyMakeSnow\Classes\PassPlanner;
@@ -283,16 +284,20 @@ class Locations extends ComponentBase
     }
 
     /**
-     * The resorts named in ?r= (comma-separated slugs, or r[]=), for /compare:
-     * ['rows' => SnowBoard::compare(), 'days' => SnowBoard::compareDays()].
+     * The resorts named in ?r= (comma-separated slugs, or r[]=), for /compare: ['rows' => SnowBoard::compare(),
+     * 'days' => SnowBoard::compareDays(), 'best' => CompareFacts::bestDay(), 'facts' => CompareFacts::forSlugs(),
+     * 'left' => how many of those named aren't shown (not ours, or past the fourth)].
      */
     public function compare(): array
     {
         $r = request()->query('r');
-        $slugs = is_array($r) ? $r : explode(',', is_string($r) ? $r : '');
         // Only plain strings (r[][]=… nests arrays).
-        $rows = SnowBoard::compare(array_map('trim', array_filter($slugs, 'is_string')));
-        return ['rows' => $rows, 'days' => SnowBoard::compareDays($rows)];
+        $slugs = array_filter(is_array($r) ? $r : explode(',', is_string($r) ? $r : ''), 'is_string');
+        $slugs = array_values(array_unique(array_filter(array_map('trim', $slugs), fn ($s) => $s !== '')));
+        $rows = SnowBoard::compare($slugs);
+        $days = SnowBoard::compareDays($rows);
+        return ['rows' => $rows, 'days' => $days, 'best' => CompareFacts::bestDay($days, $rows),
+            'facts' => CompareFacts::forSlugs(array_column($rows, 'slug')), 'left' => count($slugs) - count($rows)];
     }
 
     /**
