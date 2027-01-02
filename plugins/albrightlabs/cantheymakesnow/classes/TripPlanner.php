@@ -12,6 +12,9 @@ class TripPlanner
     const RADII = [25, 50, 100, 150, 200, 300, 500];
     const DEFAULT_RADIUS = 100;
 
+    /** From 3 PM, tomorrow is the first day worth planning (site.js too). */
+    const LATE_HOUR = 15;
+
     /** The days' time zone until a place is picked (site.js then starts them from the visitor's own today). */
     const TIME_ZONE = 'America/New_York';
 
@@ -29,6 +32,12 @@ class TripPlanner
             $days[] = ['date' => $d->format('Y-m-d'), 'label' => $i === 0 ? 'Today' : ($i === 1 ? 'Tomorrow' : $d->format('D j'))];
         }
         return $days;
+    }
+
+    /** The day to start from when none is picked, as a place in days(): today, or tomorrow once the lifts are about done. */
+    public static function firstDay(Carbon $now, string $timeZone = self::TIME_ZONE): int
+    {
+        return $now->copy()->setTimezone($timeZone)->hour >= self::LATE_HOUR ? 1 : 0;
     }
 
     /**
@@ -71,6 +80,21 @@ class TripPlanner
         };
     }
 
+    /** How far a resort is when it's in the area: ['miles', 'minutes'] (null where they don't apply), or null when it isn't. */
+    public static function reach(array $resort, array $area): ?array
+    {
+        if (isset($area['state'])) {
+            return $resort['state'] === $area['state'] ? ['miles' => null, 'minutes' => null] : null;
+        }
+        // A drive time instead of miles (DriveTimes): none means more than 6 hours.
+        $drive = $area['minutes'][$resort['slug'] ?? ''] ?? null;
+        if (isset($area['minutes']) && ($drive === null || $drive > $area['maxMinutes'])) {
+            return null;
+        }
+        $miles = AreaAlerts::distanceMi($area['lat'], $area['lon'], (float) $resort['lat'], (float) $resort['lon']);
+        return isset($area['minutes']) || $miles <= $area['radius'] ? ['miles' => $miles, 'minutes' => $drive] : null;
+    }
+
     /**
      * $resorts: arrays with name, state, url, lat, lon, fresh, daily
      * (WeatherService::dailySummary()) and verdict (the stored "Should I go?"
@@ -100,23 +124,11 @@ class TripPlanner
             if ($blackouts !== null && !array_key_exists($resort['slug'] ?? '', $blackouts)) {
                 continue;
             }
-            $distance = null;
-            if (isset($area['state'])) {
-                if ($resort['state'] !== $area['state']) {
-                    continue;
-                }
-            } else {
-                $distance = AreaAlerts::distanceMi($area['lat'], $area['lon'], (float) $resort['lat'], (float) $resort['lon']);
-                if (isset($area['minutes'])) {
-                    // A drive time instead of miles (DriveTimes): none means more than 6 hours.
-                    $drive = $area['minutes'][$resort['slug'] ?? ''] ?? null;
-                    if ($drive === null || $drive > $area['maxMinutes']) {
-                        continue;
-                    }
-                } elseif ($distance > $area['radius']) {
-                    continue;
-                }
+            $reach = self::reach($resort, $area);
+            if (!$reach) {
+                continue;
             }
+            $distance = $reach['miles'];
             $days = array_values(array_filter($resort['daily'] ?? [], fn ($d) => in_array($d['date'], $dates, true)));
             if (!$days) {
                 continue;
@@ -174,11 +186,45 @@ class TripPlanner
                 'days' => $days,
                 'best' => $best,
                 'distanceMi' => $distance === null ? null : (int) round($distance),
-                'driveMinutes' => isset($area['minutes']) ? ($area['minutes'][$resort['slug'] ?? ''] ?? null) : null,
+                'driveMinutes' => $reach['minutes'],
             ];
         }
         usort($results, fn ($a, $b) => [$b['verdictScore'], $b['snowIn'], $b['smHours'], $a['distanceMi'] ?? 0, $a['name']] <=> [$a['verdictScore'], $a['snowIn'], $a['smHours'], $b['distanceMi'] ?? 0, $b['name']]);
         usort($blackedOut, fn ($a, $b) => [$a['distanceMi'] ?? 0, $a['name']] <=> [$b['distanceMi'] ?? 0, $b['name']]);
         return $results;
+    }
+
+    /**
+     * What to say above the list, from rank()'s results: null without a rating to go by, or
+     *  kind: 'good' (some day is rated Good or better), 'fair' or 'poor' (the best there is), or 'over' (every day
+     *        asked for is done: today, once its lifts are);
+     *  good: how many of them ('of') have a day rated Good or better;
+     *  maybe: whether the only days rated that are at resorts that may not be open;
+     *  rating, date, early, slug, name, state, url: the best day there is, the same one its row gives as its best
+     *        (of several, the one highest up the list). Not with 'poor' or 'over'.
+     */
+    public static function lead(array $results): ?array
+    {
+        $order = ['fair' => 1, 'good' => 2, 'powder' => 3];
+        $top = null;
+        $good = 0;
+        $maybe = $poor = $left = false;
+        foreach ($results as $r) {
+            foreach ($r['days'] as $d) {
+                if (empty($d['blackedOut']) && !$d['over']) {
+                    $left = true;
+                    $poor = $poor || ($d['rating'] === 'poor' && !$d['check']);
+                    $maybe = $maybe || ($d['check'] && ($order[$d['rating']] ?? 0) >= 2);
+                }
+            }
+            $rank = $order[$r['best']['rating'] ?? ''] ?? 0;
+            $good += (int) ($rank >= 2);
+            if ($rank > ($top['rank'] ?? 0)) {
+                $top = ['rank' => $rank, 'rating' => $r['best']['rating'], 'date' => $r['best']['date'], 'early' => !empty($r['best']['early'])]
+                    + array_intersect_key($r, ['slug' => 1, 'name' => 1, 'state' => 1, 'url' => 1]);
+            }
+        }
+        $kind = $top ? ($top['rank'] >= 2 ? 'good' : 'fair') : ($poor ? 'poor' : ($results && !$left ? 'over' : null));
+        return $kind ? ['kind' => $kind, 'good' => $good, 'of' => count($results), 'maybe' => $maybe && !$good] + ($top ?? []) : null;
     }
 }

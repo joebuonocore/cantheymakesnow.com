@@ -5,11 +5,14 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\CompareFacts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\PassPages;
 use AlbrightLabs\CanTheyMakeSnow\Classes\PassPlanner;
+use AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SeasonHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowBoard;
+use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingFacts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowmakingHistory;
 use AlbrightLabs\CanTheyMakeSnow\Classes\WeatherService;
+use AlbrightLabs\CanTheyMakeSnow\Classes\TripFilters;
 use AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner;
 use Carbon\Carbon;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Units;
@@ -305,9 +308,13 @@ class Locations extends ComponentBase
     /**
      * The trip planner (/trip-planner): the form's choices, and when the
      * query names an area (?near= town, or lat/lon, with radius; or
-     * ?state=VT) and days (?from=&to=), the ranked resorts.
+     * ?state=VT) and days (?from=&to=), the ranked resorts that have what was
+     * asked for (?has[]=night&vert=1000, TripFilters).
      * The days start from today where the area is (TripPlanner::timeZone).
-     * Returns ['days', 'states', 'query', 'area', 'results', 'error'].
+     * Returns ['days', 'states', 'query', 'area', 'results', 'error'], and with results: 'leads' (the answer above
+     * the list, TripPlanner::lead(), a version per country where there are two), 'left' and 'inRange' (TripFilters),
+     * 'elsewhere' (must-haves nobody has looked up there), 'passDates' (for the pass planner's link); without any,
+     * 'loosen' (what to give up, and how many that finds).
      */
     public function tripPlan(): array
     {
@@ -322,11 +329,16 @@ class Locations extends ComponentBase
             // Season pass products (?pass=ikon-base, or a visitor's passes ?pass=ikon,indy-base):
             // only their resorts, with the days every covering pass is blacked out marked.
             'pass' => implode(',', Passes::parseProducts($q('pass'))),
+            'has' => TripFilters::has(request()->query('has')),
+            'vert' => TripFilters::vertical(request()->query('vert')),
         ];
         $withDays = function (array $query, string $timeZone = TripPlanner::TIME_ZONE) use ($q): array {
-            $days = TripPlanner::days(Carbon::now('UTC'), $timeZone);
-            $query['from'] = TripPlanner::pickDay($q('from'), $days, 0);
-            $query['to'] = max($query['from'], TripPlanner::pickDay($q('to'), $days, 2));
+            $now = Carbon::now('UTC');
+            $days = TripPlanner::days($now, $timeZone);
+            // Nothing picked and the lifts are about done: start from tomorrow.
+            $first = TripPlanner::firstDay($now, $timeZone);
+            $query['from'] = TripPlanner::pickDay($q('from'), $days, $first);
+            $query['to'] = max($query['from'], TripPlanner::pickDay($q('to'), $days, $first + 2));
             return ['days' => $days, 'query' => $query];
         };
         $passIds = $query['pass'] === '' ? [] : explode(',', $query['pass']);
@@ -338,43 +350,162 @@ class Locations extends ComponentBase
             'pass' => $passes[0] ?? null, 'passes' => $passes,
             'passLabel' => count($passes) > 1 ? 'passes' : ($passes[0]['name'] ?? ''),
             'onPasses' => $combined && count($passes) > 1 ? array_map(fn ($c) => implode(' or ', array_map(fn ($id) => $names[$id], $c['products'])), $combined) : [],
-            'blackedOut' => [], 'closed' => [], 'closedSouth' => false];
+            'blackedOut' => [], 'closed' => [], 'closedSouth' => false, 'mustHaves' => TripFilters::HAS, 'verticals' => TripFilters::VERTICAL,
+            'inRange' => 0, 'left' => null, 'elsewhere' => [], 'leads' => [], 'loosen' => [], 'passDates' => null];
 
         if ($query['state']) {
             $area = ['state' => $query['state'], 'label' => Resort::whereName($query['state'])];
+            $within = fn (int $radius, int $hours) => $area;
         } elseif ($query['near'] !== '' || (is_numeric($query['lat']) && is_numeric($query['lon']))) {
             $place = AreaResolver::resolve($query['near'], is_numeric($query['lat']) ? (float) $query['lat'] : null, is_numeric($query['lon']) ? (float) $query['lon'] : null);
             if (isset($place['error'])) {
                 return ['error' => $place['error']] + $plan;
             }
-            $area = ['lat' => $place['lat'], 'lon' => $place['lon'], 'radius' => $query['radius'], 'place' => $place['label'], 'label' => "within {$query['radius']} miles of {$place['label']}"];
-            if ($query['hours']) {
-                $minutes = \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug((float) $place['lat'], (float) $place['lon']);
-                if ($minutes === null) {
-                    return ['error' => "Drive times aren't available this far from a town. Pick a distance in miles instead."] + $plan;
-                }
-                $words = $query['hours'] === 1 ? "an hour's drive" : "{$query['hours']} hours' drive";
-                $area = ['lat' => $place['lat'], 'lon' => $place['lon'], 'radius' => 0, 'minutes' => $minutes, 'maxMinutes' => $query['hours'] * 60,
-                    'place' => $place['label'], 'label' => "within {$words} of {$place['label']}"];
+            $minutes = $query['hours'] ? \AlbrightLabs\CanTheyMakeSnow\Classes\DriveTimes::bySlug((float) $place['lat'], (float) $place['lon']) : null;
+            if ($query['hours'] && $minutes === null) {
+                return ['error' => "Drive times aren't available this far from a town. Pick a distance in miles instead."] + $plan;
             }
+            $within = function (int $radius, int $hours) use ($place, $minutes): array {
+                $words = $hours === 1 ? "an hour's drive" : ($hours ? "{$hours} hours' drive" : "{$radius} miles");
+                return ['lat' => $place['lat'], 'lon' => $place['lon'], 'radius' => $hours ? 0 : $radius] + ($hours ? ['minutes' => $minutes, 'maxMinutes' => $hours * 60] : [])
+                    + ['place' => $place['label'], 'label' => "within {$words} of {$place['label']}"];
+            };
+            $area = $within($query['radius'], $query['hours']);
         } else {
             return $plan;
         }
 
         $cutoff = Carbon::now()->subHours(SnowBoard::FRESH_HOURS);
-        $resorts = Resort::isEnabled()->get()->map(fn (Resort $r) => [
+        $resorts = Resort::isEnabled()->get(['id', 'slug', 'name', 'state', 'lat', 'lon', 'time_zone', 'base_elev_ft', 'summit_elev_ft', 'last_checked_at', 'last_daily', 'last_verdict'])->map(fn (Resort $r) => [
             'slug' => $r->slug, 'name' => $r->name, 'state' => $r->state, 'url' => $r->url, 'lat' => (float) $r->lat, 'lon' => (float) $r->lon, 'timeZone' => $r->time_zone,
             'fresh' => $r->last_checked_at && $r->last_checked_at->gte($cutoff),
-            'daily' => $r->last_daily ?: [],
-            'verdict' => is_array($r->last_verdict) ? ($r->last_verdict['days'] ?? []) : [],
+            'verticalFt' => $r->base_elev_ft && $r->summit_elev_ft > $r->base_elev_ft ? $r->summit_elev_ft - $r->base_elev_ft : null,
+            'model' => $r,
         ])->all();
         $plan = $withDays($query, TripPlanner::timeZone($resorts, $area)) + $plan;
-        $chosen = array_values(array_filter(array_column($plan['days'], 'date'), fn ($d) => $d >= $plan['query']['from'] && $d <= $plan['query']['to']));
+        $query = $plan['query'];
 
-        $results = TripPlanner::rank($resorts, $area, $chosen, $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined), $blackedOut, $closed);
+        // The forecasts only of those in reach (unpacking all 1,600 takes longer than everything else here).
+        $rows = [];
+        $blackouts = $combined === null ? null : array_map(fn ($c) => $c['blackouts'], $combined);
+        $facts = $query['has'] ? ResortLists::facts() : [];
+        $find = function (array $changes = []) use ($query, $plan, $resorts, $within, $blackouts, $facts, &$rows): array {
+            $ask = $changes + $query;
+            $area = $within($ask['radius'], $ask['hours']);
+            $near = [];
+            foreach ($resorts as $r) {
+                if (TripPlanner::reach($r, $area)) {
+                    $near[] = $rows[$r['slug']] ??= array_diff_key($r, ['model' => 1]) + ['daily' => $r['model']->last_daily ?: [],
+                        'verdict' => ((array) $r['model']->last_verdict)['days'] ?? [], 'natural' => SnowmakingFacts::natural($r['slug'])];
+                }
+            }
+            $dates = array_values(array_filter(array_column($plan['days'], 'date'), fn ($d) => $d >= $ask['from'] && $d <= $ask['to']));
+            $ranked = TripPlanner::rank($near, $area, $dates, $ask['pass'] === '' ? null : $blackouts, $blackedOut, $closed);
+            // Nobody has looked up sleeping in the lot or uphill outside the US and Canada: not used there, and said so.
+            $codes = array_column($ranked, 'state') ?: [$area['state'] ?? 'VT'];
+            $elsewhere = array_filter($codes, fn ($c) => in_array(Resort::countryOf($c), ['US', 'CA'], true)) ? [] : array_values(array_intersect($ask['has'], TripFilters::NORTH_AMERICA));
+            return TripFilters::apply($ranked, array_diff($ask['has'], $elsewhere), $ask['vert'], $facts) + ['inRange' => count($ranked), 'blackedOut' => $blackedOut, 'closed' => $closed, 'elsewhere' => $elsewhere, 'area' => $area];
+        };
+        $found = $find();
         // Closed for the season on every chosen day (Australia and New Zealand in their summer): said so, not "none".
-        $closedSouth = $closed && !array_filter($closed, fn ($c) => !$c['south']);
-        return ['area' => $area, 'results' => $results, 'blackedOut' => $blackedOut, 'closed' => $closed, 'closedSouth' => $closedSouth] + $plan;
+        $closedSouth = $found['closed'] && !array_filter($found['closed'], fn ($c) => !$c['south']);
+        $plan = $found + ['closedSouth' => $closedSouth] + $plan;
+        if (!$found['results']) {
+            return ['loosen' => $closedSouth ? [] : self::tripLoosen($query, $plan['days'], $find)] + $plan;
+        }
+        $season = $query['pass'] === '' ? Passes::current() : null;
+        $passDates = $season && $season['starts'] <= $query['from'] && $query['to'] <= $season['ends']
+            ? ':' . (Carbon::parse($query['from'])->diffInDays(Carbon::parse($query['to'])) + 1) . "@{$query['from']}..{$query['to']}" : null;
+        return ['leads' => self::tripLeads($query, $plan['days'], $found['results'], $find), 'passDates' => $passDates] + $plan;
+    }
+
+    /**
+     * The answer above the trip planner's list (TripPlanner::lead()), by who it's for: '' alone, or 'both', 'us' and
+     * 'ca' where the list has both countries, since the country switch can hide one. When nothing's rated Good, 'later'
+     * is the best day in the whole week if that is, with its address ('week'); when today's over, 'url' is tomorrow's.
+     */
+    protected static function tripLeads(array $query, array $days, array $results, callable $find): array
+    {
+        $country = fn ($r) => strtolower(Resort::countryOf($r['state']));
+        $here = array_unique(array_map($country, $results));
+        $for = $query['state'] === '' && in_array('us', $here, true) && in_array('ca', $here, true) ? ['both', 'us', 'ca'] : [''];
+        $week = ['from' => $days[0]['date'], 'to' => end($days)['date']];
+        $all = null;
+        $leads = [];
+        foreach ($for as $who) {
+            $theirs = fn (array $rows) => in_array($who, ['', 'both'], true) ? $rows : array_values(array_filter($rows, fn ($r) => $country($r) === $who));
+            $lead = TripPlanner::lead($theirs($results));
+            if ($lead && $lead['kind'] === 'over') {
+                $next = $days[1]['date'];
+                $lead['url'] = self::tripUrl($query, ['from' => $next, 'to' => $next]);
+            } elseif ($lead && $lead['kind'] !== 'good' && [$query['from'], $query['to']] !== array_values($week)) {
+                $all ??= $find($week)['results'];
+                $later = TripPlanner::lead($theirs($all));
+                $lead['later'] = ($later['kind'] ?? null) === 'good' ? $later + ['week' => self::tripUrl($query, $week)] : null;
+            }
+            $leads[$who] = $lead;
+        }
+        return array_filter($leads);
+    }
+
+    /**
+     * When nothing fits the trip planner's question: what to give up, one thing at a time, and how many resorts that
+     * finds: [['kind' => 'has', 'value' => 'night', 'count' => 6, 'url' => '?state=VT...'], ...]. Only what helps.
+     */
+    protected static function tripLoosen(array $query, array $days, callable $find): array
+    {
+        $try = function (string $kind, $value, array $changes) use ($query, $find): ?array {
+            $count = count($find($changes)['results']);
+            return $count ? ['kind' => $kind, 'value' => $value, 'count' => $count, 'url' => self::tripUrl($query, $changes)] : null;
+        };
+        $ways = [];
+        foreach ($query['has'] as $key) {
+            $ways[] = $try('has', $key, ['has' => array_values(array_diff($query['has'], [$key]))]);
+        }
+        if ($query['vert']) {
+            $ways[] = $try('vert', $query['vert'], ['vert' => 0]);
+        }
+        $ways = array_filter($ways);
+        usort($ways, fn ($a, $b) => $b['count'] <=> $a['count']);
+        if (!$ways && count($query['has']) + (int) ($query['vert'] > 0) > 1) {
+            $ways[] = $try('all', null, ['has' => [], 'vert' => 0]);
+        }
+        // The next distance that finds any. (Six hours is as far as we know drive times; past that, miles.)
+        $wider = $query['state'] !== '' ? [] : [
+            ...array_map(fn ($n) => ['hours' => $n], $query['hours'] ? array_filter(range(1, 6), fn ($n) => $n > $query['hours']) : []),
+            ...array_map(fn ($n) => ['radius' => $n, 'hours' => 0], array_filter(TripPlanner::RADII, fn ($n) => $n > ($query['hours'] ? 200 : $query['radius']))),
+        ];
+        $widen = function (array $also = []) use ($wider, $try): ?array {
+            foreach ($wider as $more) {
+                if ($way = $try(array_key_first($more), reset($more), $more + $also)) {
+                    return $way;
+                }
+            }
+            return null;
+        };
+        $ways[] = $widen();
+        $week = ['from' => $days[0]['date'], 'to' => end($days)['date']];
+        if ([$query['from'], $query['to']] !== array_values($week)) {
+            $ways[] = $try('days', null, $week);
+        }
+        if ($query['pass'] !== '') {
+            $ways[] = $try('pass', null, ['pass' => '']);
+        }
+        $ways = array_values(array_filter($ways));
+        // No one thing is enough: the distance and the must-haves together.
+        if (!$ways && ($query['has'] || $query['vert']) && $way = $widen(['has' => [], 'vert' => 0])) {
+            $ways[] = $way + ['plain' => true];
+        }
+        return array_slice($ways, 0, 4);
+    }
+
+    /** The trip planner's own address for a question (the page's path goes before it), with some of it changed. */
+    protected static function tripUrl(array $query, array $changes): string
+    {
+        $q = $changes + $query;
+        $where = $q['state'] !== '' ? ['state' => $q['state']] : ['near' => $q['near'], 'lat' => $q['lat'], 'lon' => $q['lon'], 'radius' => $q['hours'] ? "h{$q['hours']}" : $q['radius']];
+        $query = http_build_query(array_filter($where + ['from' => $q['from'], 'to' => $q['to'], 'pass' => $q['pass'], 'vert' => $q['vert'] ?: '', 'has' => $q['has']], fn ($v) => $v !== '' && $v !== []));
+        return '?' . preg_replace('/has%5B\d+%5D/', 'has%5B%5D', $query);
     }
 
     /**

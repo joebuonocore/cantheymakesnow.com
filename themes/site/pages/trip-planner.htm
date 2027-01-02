@@ -1,9 +1,9 @@
 url = "/trip-planner"
 layout = "default"
 title = "Trip planner"
-description = "Trip planner: an area (town/resort/location + radius, or a state) and days in the next week; resorts ranked by new snow, then snowmaking (Locations::tripPlan, TripPlanner). Results canonicalize to /trip-planner."
+description = "Trip planner: an area (town/resort/location + radius, or a state) and days in the next week; must-haves (TripFilters); resorts ranked by how the days are rated, then new snow and snowmaking (Locations::tripPlan, TripPlanner). trip.js ticks results to compare. Results canonicalize to /trip-planner."
 meta_title = "Ski & Snowboard Trip Planner: Best Snow This Week Near You | Can They Make Snow?"
-meta_description = "Pick your days and where you're coming from. We rank nearby ski resorts in the US, Canada, the Alps, Japan, Australia and New Zealand by how good those days look: new snow, snowmaking, rain, wind and ice."
+meta_description = "Pick your days and where you're coming from. We rank nearby ski resorts in the US, Canada, the Alps, Japan, Australia and New Zealand by how good those days look, with night skiing, by train, or where you can sleep in the lot."
 
 [Locations]
 
@@ -11,12 +11,28 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
 ==
 {% set plan = Locations.tripPlan() %}
 {% set q = plan.query %}
+{% set answered = plan.area and not plan.error %}
+{% macro feet(ft, m) %}<span class="u-f">{{ ft|number_format }} ft</span><span class="u-x"> (</span><span class="u-c">{{ m }} m</span><span class="u-x">)</span>{% endmacro %}
+{% macro dates(q) %}{{ q.from == q.to ? q.from|date('l, M j') : q.from|date('D, M j') ~ ' to ' ~ q.to|date('D, M j') }}{% endmacro %}
+{# What the ones left out lack: "5 that don't offer it", "1 is smaller". #}
+{% macro lacks(n, things, vert, that) %}{{ n }}{{ that ? ' that' }} {% if not things %}{{ n == 1 ? 'is' : 'are' }} smaller{% else %}{{ n == 1 ? "doesn't" : "don't" }} offer {{ things + (vert ? 1 : 0) > 1 ? 'all of it' : 'it' }}{% endif %}{% endmacro %}
+{% macro lead(l, plan, q) %}
+    {% set rated = {powder: 'Powder', good: 'Good', fair: 'Fair'} %}
+    {% set oneDay = q.from == q.to %}
+    {% if l.kind == 'over' %}<strong>The lifts are done for today at {{ l.of == 1 ? 'this resort' : 'these resorts' }}.</strong> <a href="{{ 'trip-planner'|page }}{{ l.url }}" rel="nofollow">See tomorrow →</a>
+    {% elseif l.kind == 'good' %}<strong>{{ oneDay ? 'Best on ' ~ l.date|date('l') ~ ': ' : 'Best day: ' ~ l.date|date('l') ~ ' at ' }}<a href="{{ l.url }}">{{ l.name }}</a>, rated {{ rated[l.rating] }}{{ l.early ? ' (an early look)' }}.</strong>{% if l.of > 1 %} {{ l.good == l.of ? (l.of == 2 ? 'Both' : 'All ' ~ l.of) : l.good ~ ' of ' ~ l.of }} resorts {{ oneDay ? (l.good == 1 ? 'is' : 'are') : (l.good == 1 ? 'has a day' : 'have a day') }} rated Good or better.{% endif %}
+    {% else %}<strong>No day here is rated {{ l.kind == 'poor' ? 'better than Poor' : 'Good or better' }}.</strong>{% if l.kind == 'fair' %} The best is {{ l.date|date('l') }} at <a href="{{ l.url }}">{{ l.name }}</a>, rated Fair{{ l.early ? ' (an early look)' }}.{% endif %}{% if l.maybe %} The better days marked "?" are at resorts that may not be open.{% endif %}{% if l.later %} {{ l.later.date|date('l, M j') }} looks better: {{ rated[l.later.rating] }} at {{ l.later.name }}. <a href="{{ 'trip-planner'|page }}{{ l.later.week }}" rel="nofollow">See all seven days →</a>{% endif %}
+    {% endif %}
+{% endmacro %}
+{% import _self as m %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
         <div class="wide-page trip-page">
             <h1 class="page-title">Ski and snowboard trip planner</h1>
-            <p class="prose">Pick the days you can ski or ride and where you're coming from. We'll rank the resorts in range by how good your days look (Powder, Good, Fair or Poor), then by new snow and hours cold enough to make snow, from NOAA's forecast for the week ahead (Open-Meteo's outside the US).</p>
+            {% if not answered %}<p class="prose">Pick your days and where you're coming from. We rank the resorts in range by how good those days look: new snow, snowmaking, rain, wind and ice, from the forecast for the week ahead.</p>{% endif %}
 
+            {# With an answer, phones get it first and the form folded (before paint; without scripts it stays open). #}
+            {% if answered %}<details class="trip-ask" open><summary>Change place, days or must-haves</summary>{% endif %}
             {# data-own-days: no place picked, so site.js starts the days from the visitor's own today. #}
             <form class="trip-form" id="tripForm" autocomplete="off" method="get" action="{{ 'trip-planner'|page }}"{{ plan.area ? '' : ' data-own-days' }}>
                 <fieldset class="trip-form__where">
@@ -25,7 +41,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                         <label for="tripNear">Near
                             <span class="input-group">
                                 <button type="button" class="btn btn-outline-secondary" data-trip-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
-                                <input type="text" id="tripNear" name="near" aria-label="Near" class="form-control" placeholder="Town or ski resort" value="{{ q.near }}" maxlength="120">
+                                <input type="text" id="tripNear" name="near" aria-label="Near" class="form-control" placeholder="Town or ski resort" value="{{ q.near ?: (plan.area.place ?? '') }}" maxlength="120">
                             </span>
                         </label>
                         <label>Within
@@ -72,38 +88,82 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                                 {% endfor %}
                             </select>
                         </label>
-                        <button type="submit" class="btn btn-primary">Plan my trip</button>
                     </div>
                 </fieldset>
+                <div class="trip-form__end">
+                    <details class="trip-more"{{ q.has or q.vert ? ' open' }}>
+                        <summary>More choices<span class="trip-more__what">: night skiing, train, sleep in the lot</span></summary>
+                        <div class="trip-more__choices">
+                            <fieldset>
+                                <legend>Must have</legend>
+                                <div class="trip-chips">
+                                    {% for key, h in plan.mustHaves %}<label class="trip-chip"><input type="checkbox" name="has[]" value="{{ key }}"{{ key in q.has ? ' checked' }}><span>{{ h.name }}</span></label>{% endfor %}
+                                </div>
+                            </fieldset>
+                            <label class="trip-more__size">Smallest vertical
+                                <select name="vert" class="form-select">
+                                    <option value="">Any</option>
+                                    {% for ft, meters in plan.verticals %}<option value="{{ ft }}" data-ft="{{ ft }}" data-m="{{ meters }}"{{ q.vert == ft ? ' selected' }}>{{ ft|number_format }} ft</option>{% endfor %}
+                                </select>
+                            </label>
+                        </div>
+                    </details>
+                    <button type="submit" class="btn btn-primary trip-form__go">Plan my trip</button>
+                </div>
             </form>
+            {% if answered %}</details>
+            <script>if (window.matchMedia('(max-width: 767.98px)').matches) { document.querySelector('.trip-ask').open = false; }</script>
+            {% else %}
             <p class="trip-form__aside">Deciding which pass to buy? <a href="{{ 'pass-planner'|page({}, false) }}">The pass planner</a> checks every pass we compare against the resorts and days you ski.</p>
             {% partial 'trip-later' plan=plan q=q %}
+            {% endif %}
 
             {% if plan.error %}
                 <p class="hero-alert" role="alert">{{ plan.error }}</p>
             {% elseif plan.area %}
                 {% set areaText = plan.area.state is defined ? 'in ' ~ (plan.area.label|e) : (plan.area.radius ? 'within ' ~ (plan.area.radius|radius) ~ ' of ' ~ (plan.area.place|e) : (plan.area.label|e)) %}
-                <h2 class="section-title trip-results__title">Best bets{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }}</h2>
+                {% set count = plan.results|length %}
+                {% set wanted = plan.mustHaves|filter((h, key) => key in q.has and key not in plan.elsewhere)|map(h => h.text) %}
+                {% set wantedText = wanted|join(', ') ~ (wanted|length and q.vert ? ', ') ~ (q.vert ? m.feet(q.vert, plan.verticals[q.vert]) ~ ' or more of vertical') %}
+                <header class="trip-answer" id="tripAnswer">
+                    <h2 class="section-title trip-results__title">{{ count ? 'Best bets' : (plan.closed and not plan.inRange ? 'Nothing open' : 'Nothing fits') }}{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }}</h2>
+                    <p class="trip-answer__asked">{{ m.dates(q) }}{% if wantedText %}. Must have: {{ wantedText|raw }}{% endif %}</p>
+                    {% for who, l in plan.leads %}<p class="trip-answer__lead"{% if who %} data-trip-lead="{{ who }}"{% endif %}>{{ m.lead(l, plan, q) }}</p>{% endfor %}
+                    {% if count and plan.inRange > count %}
+                        {% set left = plan.left %}
+                        <p class="trip-answer__left">Left out: {{ [
+                            left.no ? m.lacks(left.no, wanted|length, q.vert, true),
+                            left.ask ? left.ask ~ (left.ask == 1 ? ' that says' : ' that say') ~ ' to ask first',
+                            left.unknown ? left.unknown ~ " we don't know about"
+                        ]|filter(t => t)|join(', ', ' and ')|raw }}.</p>
+                    {% endif %}
+                    {% if plan.elsewhere %}<p class="trip-answer__left">We only know about {{ plan.elsewhere|map(k => plan.mustHaves[k].text)|join(' and ') }} in the US and Canada, so this list doesn't go by {{ plan.elsewhere|length == 1 ? 'that' : 'those' }}.</p>{% endif %}
+                </header>
                 {% if plan.area.place is defined and plan.area.lat is defined %}{% partial 'offer-near' label=plan.area.place lat=plan.area.lat|round(2) lon=plan.area.lon|round(2) %}{% endif %}
-                {% if plan.results|length %}
-                    <div class="split">
-                    <section class="screen__map compare-map trip-map" aria-label="Map of the resorts in range">
-                        {% partial 'map' numbered=true fitSlugs=plan.results|slice(0, 5)|map(r => r.slug) inRange=plan.results|map(r => r.slug) center=(plan.area.state is defined ? null : plan.area) fitState=(plan.area.state is defined ? plan.area.state : null) %}
-                    </section>
-                    <div class="snow-board">
-                    {% partial 'day-key' %}
-                    {# (Rows outside the US and Canada always show, so the menu only helps where there are others.) #}
-                    {% if plan.area.state is not defined and plan.results|filter(r => r.state|cc in ['us', 'ca'])|length %}{% partial 'country-note' %}{% endif %}
+                {% if count %}
+                    {% set top = plan.results|slice(0, 4)|map(r => r.slug) %}
+                    {% set countries = plan.results|map(r => r.state|cc) %}
+                    <div class="split trip-split">
+                    <div class="snow-board trip-board" data-compare="{{ 'compare'|page }}" data-passes="{{ plan.passDates ? 'pass-planner'|page({}, false) }}" data-dates="{{ plan.passDates }}">
+                    {% if count > 1 %}<p class="trip-board__hint">Tick up to four to compare them, or <a href="{{ 'compare'|page }}?r={{ top|join(',') }}" data-trip-top>compare {{ count == 2 ? 'both' : 'the top ' ~ (count == 3 ? 'three' : 'four') }}</a>.</p>{% endif %}
+                    <div class="day-key">
+                        <p>Each box is a day: its <strong>rating</strong> (taller is better), <strong>new snow</strong> at the base, then <strong>hours</strong> cold enough to make snow.</p>
+                        {% partial 'rating-key' %}
+                    </div>
+                    {# (Only the US and Canada can share a list, so the menu only helps where both do.) #}
+                    {% if plan.area.state is not defined and 'us' in countries and 'ca' in countries %}{% partial 'country-note' %}{% endif %}
                     <ol class="snow-board__list trip-results">
                         {% for r in plan.results|slice(0, 60) %}
                             {# A distance search follows the country switch; a state picked by hand always shows. #}
                             <li class="snow-board__row" data-rank="{{ loop.index }}" data-cc="{{ r.state|cc }}"{% if plan.area.state is defined or r.state|cc not in ['us', 'ca'] %} data-cc-keep{% endif %}>
+                                {% if count > 1 %}<label class="trip-pick"><input type="checkbox" class="form-check-input" form="tripCompare" name="r[]" value="{{ r.slug }}"><span class="visually-hidden">Compare {{ r.name }}</span></label>{% endif %}
                                 <div class="snow-board__place">
                                     <a href="{{ r.url }}">{{ r.name }}</a> <span class="snow-board__state">{{ r.state|stateLabel }}{% if r.driveMinutes is not null %} · {{ r.driveMinutes >= 60 ? (r.driveMinutes // 60) ~ ' h' ~ (r.driveMinutes % 60 ? ' ' ~ (r.driveMinutes % 60) ~ ' min' : '') : r.driveMinutes ~ ' min' }} drive{% elseif r.distanceMi is not null %} · {{ r.distanceMi|distance|raw }}{% endif %}</span>
                                     {% if plan.onPasses[r.slug] is defined %}<span class="snow-board__detail trip-results__pass">On your {{ plan.onPasses[r.slug] }}</span>{% endif %}
-                                    <span class="snow-board__detail">{{ r.smHours }} h of snowmaking{% if r.best %}&nbsp;· best day {{ r.best.date|date('D') }}{% if r.best.snowIn >= 0.1 %} ({{ r.best.snowIn|snow|raw }}){% endif %}{% endif %}</span>
+                                    <span class="snow-board__detail">{% if r.verticalFt %}{{ r.verticalFt|height|raw }} vertical&nbsp;· {% endif %}{{ r.natural ? 'natural snow only' : r.smHours ~ ' h of snowmaking' }}{% if r.best %}&nbsp;· best day {{ r.best.date|date('D') }}{% endif %}</span>
+                                    {% if r.asked %}<span class="snow-board__detail trip-results__asked">{{ r.asked|map(a => a|e)|join('&nbsp;· ')|raw }}</span>{% endif %}
                                     <ol class="my-card__days trip-results__days" style="grid-template-columns: repeat({{ r.days|length }}, minmax(0, 1fr));">
-                                        {% for d in r.days %}{% if d.blackedOut ?? false %}<li class="is-blacked" title="{{ plan.passes|length > 1 ? 'No pass you have covers it that day' : 'Not covered by your ' ~ plan.passLabel ~ ' that day' }}"><span class="my-card__day">{{ d.date|date('D') }}</span><span class="day-bar"><span class="rating-bar" data-rating="closed" aria-hidden="true"></span></span><span class="visually-hidden">{{ plan.passes|length > 1 ? 'Not covered by any pass you have' : 'Not covered by your pass' }}</span></li>{% else %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}{{ d.check ? '?' }}</span>{% if d.rating %}<span class="day-bar" title="{{ {powder: 'Powder day', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[d.rating] }}{{ d.early ? ' (early look)' }}{{ d.check ? ': may not be open that day, check first' }}"><span class="rating-bar{{ d.early ? ' is-early' }}" data-rating="{{ d.rating }}" aria-hidden="true"></span></span><span class="visually-hidden">{{ {powder: 'Powder day', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[d.rating] }}{{ d.early ? ', early look' }}{{ d.check ? ', may not be open that day: check first' }}</span>{% endif %}{{ d.snowIn is null ? '–' : d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endif %}{% endfor %}
+                                        {% for d in r.days %}{% if d.blackedOut ?? false %}<li class="is-blacked" title="{{ plan.passes|length > 1 ? 'No pass you have covers it that day' : 'Not covered by your ' ~ plan.passLabel ~ ' that day' }}"><span class="my-card__day">{{ d.date|date('D') }}</span><span class="day-bar"><span class="rating-bar" data-rating="closed" aria-hidden="true"></span></span><span class="visually-hidden">{{ plan.passes|length > 1 ? 'Not covered by any pass you have' : 'Not covered by your pass' }}</span></li>{% else %}<li{{ d.snowIn >= 0.1 ? ' class="is-snowy"' }}><span class="my-card__day">{{ d.date|date('D') }}{{ d.check ? '?' }}</span>{% if d.over and not d.rating %}<span class="day-bar trip-results__over">Over</span>{% elseif d.rating %}<span class="day-bar" title="{{ {powder: 'Powder day', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[d.rating] }}{{ d.early ? ' (early look)' }}{{ d.check ? ': may not be open that day, check first' }}"><span class="rating-bar{{ d.early ? ' is-early' }}" data-rating="{{ d.rating }}" aria-hidden="true"></span></span><span class="visually-hidden">{{ {powder: 'Powder day', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[d.rating] }}{{ d.early ? ', early look' }}{{ d.check ? ', may not be open that day: check first' }}</span>{% endif %}{{ d.snowIn is null ? '–' : d.snowIn|snow|raw }}<span class="my-card__sm">{{ d.smHours }} h</span></li>{% endif %}{% endfor %}
                                     </ol>
                                 </div>
                                 <span class="snow-board__amount">{% if r.snowPartial and r.snowIn < 0.1 %}<span aria-hidden="true">–</span><span class="visually-hidden">No amount yet:</span>{% else %}{{ r.snowIn|snow|raw }}{% endif %} <small>new snow</small></span>
@@ -112,6 +172,16 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                             {% if loop.index == min(5, plan.results|length) %}<li class="trip-results__signup">{% if plan.area.place is defined %}{% partial 'weekend-signup' placement='trip' place=plan.area.place lat=plan.area.lat|round(2) lon=plan.area.lon|round(2) %}{% else %}{% partial 'weekend-signup' placement='trip' %}{% endif %}</li>{% endif %}
                         {% endfor %}
                     </ol>
+                    {% if count > 1 %}
+                        <noscript><p class="trip-board__noscript"><button type="submit" form="tripCompare" class="btn btn-primary">Compare the ones I ticked</button></p></noscript>
+                        <div class="trip-bar" data-trip-bar hidden>
+                            <a class="btn btn-primary trip-bar__compare" href="{{ 'compare'|page }}" data-trip-compare>Compare <span data-trip-count>2</span><span class="trip-bar__word"> resorts</span></a>
+                            <span class="trip-bar__more" data-trip-one>Tick one more to compare</span>
+                            {% if plan.passDates %}<a class="trip-bar__passes" href="{{ 'pass-planner'|page({}, false) }}" data-trip-passes>Which pass<span class="trip-bar__long"> covers <span data-trip-them>them</span></span>?</a>{% endif %}
+                            <button type="button" class="btn trip-bar__clear" data-trip-clear>Clear<span class="visually-hidden"> the ticks</span></button>
+                        </div>
+                        <p class="visually-hidden" role="status" data-trip-said></p>
+                    {% endif %}
                     {% if plan.results|length > 60 %}<p class="snow-board__meta">The best 60 of {{ plan.results|length }} resorts{{ plan.area.state is defined ? '' : ' in range' }}.{% if plan.area.state is not defined %} Pick a shorter distance{{ plan.pass ? '' : ' or your pass' }} to narrow it down.{% elseif not plan.pass %} Pick your pass to narrow it down.{% endif %}</p>{% endif %}
                     {% if plan.blackedOut|length %}
                         <p class="trip-results__blacked">{{ plan.blackedOut|length }} more {{ plan.blackedOut|length == 1 ? 'resort' : 'resorts' }} on your {{ plan.passLabel }} {{ plan.blackedOut|length == 1 ? 'isn\'t' : 'aren\'t' }} covered on any of these days (blackout dates, or days it isn't valid): {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
@@ -119,18 +189,47 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                     {% if plan.closed|length %}
                         <p class="trip-results__blacked">{{ plan.closed|length }} more {{ plan.closed|length == 1 ? 'resort is' : 'resorts are' }} closed on these days: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}.</p>
                     {% endif %}
-                    <p class="snow-board__meta">Ranked by how good your days look ("Should I go?": Powder, Good, Fair or Poor, from new snow, snowmaking, rain, wind and ice), then by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. The best day is the highest rated, then the one with the most new snow from 4 PM the day before to 2 PM (an inch or more), so an evening storm counts for the next day. Paler ratings are an early look, with snow from the weather models. A "?" means it may not be open: a holiday when it's usually shut, or no word yet that it has opened this season. From NOAA's forecast in the US and Open-Meteo's everywhere else, which get less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –.{% if q.hours %} Drive times assume no traffic or snow, from OpenStreetMap road data.{% endif %}</p>
+                    {% if plan.passDates %}
+                        {% set three = plan.results|slice(0, 3) %}
+                        <p class="trip-board__passes"><a href="{{ 'pass-planner'|page({}, false) }}?plan={{ three|map(r => r.slug ~ plan.passDates)|join(',') }}" data-trip-top-passes>Which season pass covers these days? →</a> <span>{{ three|length == 1 ? 'At ' ~ three[0].name : 'At the top ' ~ (three|length == 2 ? 'two' : 'three') ~ ', or the ones you tick' }}.</span></p>
+                    {% endif %}
+                    <details class="trip-board__how">
+                        <summary>How these are ranked</summary>
+                        <p>Ranked by how good your days look ("Should I go?": Powder, Good, Fair or Poor, from new snow, snowmaking, rain, wind and ice), then by new snow at the base over your days (the number on the right), then by hours cold enough to make snow at the base or summit. The best day is the highest rated, then the one with the most new snow from 4 PM the day before to 2 PM (an inch or more), so an evening storm counts for the next day. Paler ratings are an early look, with snow from the weather models. A "?" means it may not be open: a holiday when it's usually shut, or no word yet that it has opened this season. From NOAA's forecast in the US and Open-Meteo's everywhere else, which get less certain further out. NOAA gives snow amounts for about the next 3 days; later days show –. Vertical drops are by map elevations between the two points we forecast for, so a resort's own figure can be higher.{% if q.hours %} Drive times assume no traffic or snow, from OpenStreetMap road data.{% endif %}</p>
+                    </details>
                     </div>
+                    {# After the list, which is the answer; beside it from 992px. #}
+                    <section class="screen__map compare-map trip-map" aria-label="Map of the resorts in range">
+                        {% partial 'map' numbered=true fitSlugs=plan.results|slice(0, 5)|map(r => r.slug) inRange=plan.results|map(r => r.slug) center=(plan.area.state is defined ? null : plan.area) fitState=(plan.area.state is defined ? plan.area.state : null) %}
+                    </section>
                     </div>
+                    <form id="tripCompare" method="get" action="{{ 'compare'|page }}"></form>
+                {% elseif plan.inRange %}
+                    {% if plan.left.no + plan.left.ask == 0 %}
+                    <p class="prose">We don't have the answer for {{ plan.inRange == 1 ? 'the one resort' : (plan.inRange == 2 ? 'either of the two resorts' : 'any of the ' ~ plan.inRange ~ ' resorts') }}{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }}, so ask the resort first.</p>
+                    {% else %}
+                    <p class="prose">{{ plan.inRange == 1 ? 'The one resort' : (plan.inRange == 2 ? 'Neither of the two resorts' : 'None of the ' ~ plan.inRange ~ ' resorts') }}{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }} {{ plan.inRange == 1 ? "doesn't fit" : 'fits' }}, as far as we know: {{ [
+                        plan.left.no ? m.lacks(plan.left.no, wanted|length, q.vert, false) ~ ('night' in q.has ? ' on these days'),
+                        plan.left.ask ? plan.left.ask ~ (plan.left.ask == 1 ? ' says' : ' say') ~ ' to ask first',
+                        plan.left.unknown ? plan.left.unknown ~ " we don't know about"
+                    ]|filter(t => t)|join(', ', ' and ')|raw }}.</p>
+                    {% endif %}
                 {% elseif plan.closed|length and plan.pass and plan.blackedOut|length %}
-                    <p class="prose">No resort on your {{ plan.passLabel }} {{ areaText|raw }} is open to you on these days. Closed: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}. Not covered then: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.</p>
+                    <p class="prose">No resort on your {{ plan.passLabel }} {{ areaText|raw }} is open to you on these days. Closed: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}. Not covered then: {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.{% if not plan.loosen %} Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.{% endif %}</p>
                 {% elseif plan.closed|length %}
                     <p class="prose">{{ plan.closed|length == 1 ? 'The one resort' : (plan.closed|length == 2 ? 'Both resorts' : 'All ' ~ plan.closed|length ~ ' resorts') }}{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }} {{ plan.closed|length == 1 ? 'is' : 'are' }} closed {{ plan.closedSouth ? 'for the season ' }}on these days: {% for c in plan.closed|slice(0, 8) %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{{ plan.closed|length > 8 ? ' and others' }}.{% if plan.closedSouth %} Australia's and New Zealand's resorts ski from about June to early October.{% endif %}</p>
                 {% elseif plan.pass and plan.blackedOut|length %}
-                    <p class="prose">On your {{ plan.passLabel }}, no resort {{ areaText|raw }} is covered on these days (blackout dates, or days it isn't valid): {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.</p>
+                    <p class="prose">On your {{ plan.passLabel }}, no resort {{ areaText|raw }} is covered on these days (blackout dates, or days it isn't valid): {% for b in plan.blackedOut %}<a href="{{ b.url }}">{{ b.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.{% if not plan.loosen %} Try other days{{ plan.area.state is not defined ? ', or a wider distance' }}.{% endif %}</p>
                 {% else %}
-                    <p class="prose">No resorts{% if plan.pass %} on your {{ plan.passLabel }}{% else %} we track{% endif %} are {{ areaText|raw }}, or their forecast hasn't updated in the last few hours. Try {{ plan.area.state is defined ? 'another state' : 'a wider distance' }}{% if plan.pass %} or another pass{% endif %}.</p>
+                    <p class="prose">No resorts{% if plan.pass %} on your {{ plan.passLabel }}{% else %} we track{% endif %} are {{ areaText|raw }}, or their forecast hasn't updated in the last few hours.{% if not plan.loosen %} Try {{ plan.area.state is defined ? 'another state' : 'a wider distance' }}{% if plan.pass %} or another pass{% endif %}.{% endif %}</p>
                 {% endif %}
+                {% if plan.loosen %}
+                    <h2 class="section-title trip-results__title">What would fit</h2>
+                    <ul class="tiles tiles--fill trip-loosen">
+                        {% for w in plan.loosen %}<li><a href="{{ 'trip-planner'|page }}{{ w.url }}" rel="nofollow"><span class="tiles__name">{% if w.kind == 'has' %}Without {{ plan.mustHaves[w.value].text }}{% elseif w.kind == 'vert' %}Any size of mountain{% elseif w.kind == 'all' %}Without the must-haves{% elseif w.kind == 'radius' %}Within {{ w.value|radius|raw }}{% elseif w.kind == 'hours' %}Within {{ w.value }} hours' drive{% elseif w.kind == 'days' %}Any of the next seven days{% else %}Not only on your {{ plan.passes|length > 1 ? 'passes' : 'pass' }}{% endif %}{{ w.plain ?? false ? ', without the must-haves' }}</span> <span>{{ w.count }} {{ w.count == 1 ? 'resort' : 'resorts' }}</span></a></li>{% endfor %}
+                    </ul>
+                {% endif %}
+                {% partial 'trip-later' plan=plan q=q %}
             {% else %}
                 <h2 class="section-title trip-results__title">Or start with a state or region</h2>
                 {% partial 'country-note' %}

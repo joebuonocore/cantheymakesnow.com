@@ -1,1 +1,96 @@
 /* /trip-planner: must-haves, ticking results to compare. */
+
+/* --- The form: places and days, then the must-haves behind "More choices", then the button --- */
+.trip-form__end { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.trip-more { width: 100%; }
+.trip-more > summary { width: max-content; max-width: 100%; padding: 0.35rem 0; color: var(--brand); font-weight: 600; cursor: pointer; }
+.trip-more__what { color: var(--text-muted); font-weight: 400; }
+.trip-more[open] .trip-more__what { display: none; }
+.trip-more__choices { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 2rem; padding-top: 0.25rem; }
+.trip-more__choices legend { margin-bottom: 0.35rem; font-size: inherit; font-weight: 400; }
+.trip-more__size { display: flex; flex-direction: column; gap: 0.25rem; min-width: 11rem; }
+
+/* Tick boxes as chips: the box stays, so what's ticked never depends on the colour. */
+.trip-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.trip-chip { position: relative; }
+.trip-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.trip-chip span { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.35rem; padding: 0.3rem 0.85rem 0.3rem 0.7rem; border: 1px solid transparent; border-radius: 999px; background: var(--surface); font-size: 0.9rem; }
+.trip-chip span::before { content: ""; flex: none; width: 0.95rem; height: 0.95rem; border: 1.5px solid var(--text-muted); border-radius: 3px; }
+.trip-chip input:hover + span { background: var(--chart-grid); }
+.trip-chip input:checked + span { background: var(--brand); color: #fff; }
+.trip-chip input:checked + span::before { border-color: currentColor; content: "✓"; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; line-height: 1; }
+.trip-chip input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+:root[data-bs-theme="dark"] .trip-chip input:checked + span { color: #0e1b2c; }
+
+/* --- With an answer: it comes first, and phones get the form folded --- */
+.trip-ask > summary { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.4rem 0.9rem; border-radius: var(--radius-sm); background: var(--surface); color: var(--brand); font-size: 0.9rem; font-weight: 600; cursor: pointer; list-style: none; }
+.trip-ask > summary::-webkit-details-marker { display: none; }
+@media (min-width: 768px) {
+    .trip-ask[open] > summary { display: none; }
+}
+.trip-answer { margin-top: 1.5rem; }
+.trip-answer .trip-results__title { margin: 0 0 0.15rem; }
+.trip-answer p { margin: 0 0 0.35rem; }
+.trip-answer__asked, .trip-answer__left { color: var(--text-muted); font-size: 0.9rem; }
+.trip-answer ~ .trip-split { margin-top: 0.9rem; }
+/* Where the list has both countries, the answer for the one the country switch shows. */
+[data-trip-lead="us"], [data-trip-lead="ca"],
+:root:is([data-country="us"], [data-country="ca"]) [data-trip-lead="both"] { display: none; }
+:root[data-country="us"] [data-trip-lead="us"], :root[data-country="ca"] [data-trip-lead="ca"] { display: block; }
+/* (A distance in both units is two spans, which tiles otherwise make small.) */
+.trip-loosen .tiles__name span { color: inherit; font-size: inherit; font-weight: inherit; }
+
+/* --- The list --- */
+.trip-board__hint { margin: 0 0 0.6rem; font-size: 0.9rem; }
+.trip-results__asked { color: var(--bs-body-color); }
+.trip-results__over { color: var(--text-muted); font-size: 0.68rem; }
+.trip-board__passes { margin: 0 0 0.6rem; font-size: 0.9rem; }
+.trip-board__passes span { color: var(--text-muted); }
+.trip-board__how { color: var(--text-muted); font-size: 0.85rem; }
+.trip-board__how > summary { width: max-content; max-width: 100%; padding: 0.35rem 0; cursor: pointer; }
+.trip-board__how > p { margin: 0.25rem 0 0; }
+/* The tick sits under the number, and its target is the whole edge of the row: the card's padding and the number's
+   column (44px or more), above the link that covers the rest. */
+.trip-pick { position: absolute; z-index: 1; top: 1.9rem; bottom: 0; left: -1.25rem; width: 2.85rem; padding-left: 1.25rem; cursor: pointer; }
+.trip-pick .form-check-input { display: block; width: 1.15rem; height: 1.15rem; margin: 0.25rem 0 0; cursor: pointer; }
+.trip-pick .form-check-input:not(:checked) { background-color: var(--tile); border-color: var(--text-muted); }
+.trip-pick .form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
+.trip-pick .form-check-input:disabled { opacity: 0.35; }
+.trip-pick:has(:disabled), .trip-pick :disabled { cursor: default; }
+/* Nothing a keyboard reaches ends up behind the bar. */
+.trip-board:has([data-trip-bar]:not([hidden])) :is(a, input, button) { scroll-margin-bottom: 5.5rem; }
+/* Rows past the tenth wait for "View more" (trip.js). */
+.trip-results > .is-waiting { display: none; }
+
+/* What to do with the ticked ones: in the page's flow after the last row, and stuck to the bottom edge until then. */
+.trip-bar { position: sticky; z-index: 3; bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 0.25rem 0.9rem; margin: 0 -0.6rem 0.75rem; padding: 0.5rem 0.6rem; border: 1px solid var(--chart-grid); border-radius: var(--radius-sm); background: var(--surface-raised); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); font-size: 0.9rem; }
+.trip-bar[hidden], .trip-bar > [hidden] { display: none; }
+.trip-bar__compare.btn, .trip-bar__passes { flex: none; white-space: nowrap; }
+.trip-bar__clear.btn { margin-left: auto; padding-inline: 0.5rem; color: var(--text-muted); font-size: inherit; }
+.trip-bar__clear.btn:hover { color: var(--bs-body-color); }
+
+@media (max-width: 575.98px) {
+    .trip-form__when .trip-form__row label:first-child { flex-basis: 8rem; } /* From and To share a row */
+    .trip-form__when .trip-form__row label:last-child { flex-basis: 100%; }
+    .trip-form__go { width: 100%; }
+    .trip-form__go, .trip-form .form-control, .trip-form .form-select, .trip-form .input-group .btn { min-height: 2.75rem; }
+    .trip-chip span { min-height: 2.75rem; }
+    .trip-more__size { width: 100%; }
+    .trip-more > summary, .trip-board__how > summary { padding-block: 0.6rem; }
+    .trip-board .pass-best__more { min-height: 2.75rem; }
+    .trip-bar { font-size: 0.85rem; }
+    .trip-bar :is(.btn, .trip-bar__passes) { padding-block: 0; line-height: 2.75rem; }
+    .trip-bar__compare.btn { padding-inline: 0.75rem; }
+}
+@media (max-width: 419.98px) {
+    .trip-bar__long { display: none; } /* "Which pass?" */
+}
+@media (max-width: 359.98px) {
+    .trip-bar { column-gap: 0.5rem; }
+    .trip-bar__word { display: none; } /* "Compare 3" */
+}
+@media (forced-colors: active) {
+    .trip-chip span { border-color: ButtonText; }
+    .trip-chip input:checked + span { border-color: Highlight; background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .trip-ask > summary, .trip-bar { border: 1px solid ButtonText; }
+}
