@@ -119,6 +119,9 @@ class TripAlertsTest extends SiteTestCase
         }
         $this->assertStringContainsString('name="resorts" value="test-peak,test-ridge"', $answer['html']);
         $this->assertStringNotContainsString('verdict-pill', $answer['html'], 'No ratings this far out');
+        $this->assertStringContainsString("A first look on Saturday, February 6, one when every day has a forecast, one if a day's rating changes, and a last word on Friday, February 12.", $said);
+        $this->assertStringContainsString('At most one email a day for each trip, in the early evening there.', $said);
+        $this->assertStringNotContainsString('when every day has', $text($look(['to' => '2027-02-13'])['html']), 'One day has it all at once');
 
         // Near a place: the nearest first, those closed then named and left out, and only what's on their passes when they ask.
         $near = $look(['where' => 'near', 'place' => 'Test-peak, VT', 'within' => '50', 'from' => '2027-03-05', 'to' => '2027-03-07']);
@@ -145,7 +148,7 @@ class TripAlertsTest extends SiteTestCase
         $this->assertStringContainsString('The forecast reaches Feb 13–14 so far.', $text($soon['html']));
         $this->assertMatchesRegularExpression('#data-rating="good".*?Sat Good#s', $soon['html']);
         $this->assertStringContainsString('No fresh forecast just now.', $text($soon['html']), 'for the other one');
-        $this->assertStringContainsString("A first look this evening, an email if a day's rating changes, and a last word on Friday, February 12. We delete the trip on February 17.", $text($soon['html']));
+        $this->assertStringContainsString("A first look this evening, one if a day's rating changes, and a last word on Friday, February 12. We delete the trip on February 17.", $text($soon['html']));
         // From here the only evening left is the last one.
         $this->clock('2027-02-11 20:30');
         $this->assertStringContainsString('One email, tomorrow evening: the last word before you go.', $text($look([])['html']));
@@ -184,15 +187,16 @@ class TripAlertsTest extends SiteTestCase
         $this->assertSame([], $this->hourly());
         $this->clock('2027-02-05 17:15');
         $this->assertSame([], $this->hourly());
-        // The first look: a week before, at 5 PM there; not at noon, and once.
+        // The first look: a week before, at 5 PM there; not at noon, and once. Saturday's blacked out, and Ridge isn't on the pass.
         $this->clock('2027-02-06 12:15');
         $this->rated('test-peak', $days(['good']));
         $this->rated('test-ridge', $days(['fair']));
         $this->assertSame([], $this->hourly());
         $this->clock('2027-02-06 17:15');
-        $this->assertSame(['First look at your trip: Test-peak, Good on Saturday'], $this->hourly());
+        $this->assertSame(['First look at your trip: no forecast yet for the days your pass covers'], $this->hourly());
         [, $text, $html, $message] = $this->sent[0];
-        foreach (['Feb 13–16, at Test-peak and Test-ridge', 'Sat, Feb 13: Good. good in inches', 'Feb 14–16: no forecast yet', 'Ikon Base Pass: covers Feb 15–16. Blacked out Feb 13–14. Reservations needed.', 'Not on your Ikon Base Pass.'] as $words) {
+        foreach (['Feb 13–16, at Test-peak and Test-ridge', "The days your Ikon Base Pass covers have no forecast yet. Test-peak is rated Good on Saturday, Feb 13, but your Ikon Base Pass doesn't cover it that day. Each later day gets its first rating a week ahead. We'll write again when the last day has a forecast.",
+            'Sat, Feb 13: Good (not covered by your pass). good in inches', 'Sat, Feb 13: Fair. fair', 'Feb 14–16: no forecast yet', 'Ikon Base Pass: covers Feb 15–16. Blacked out Feb 13–14. Reservations needed.', 'Not on your Ikon Base Pass.'] as $words) {
             $this->assertStringContainsString($words, $text);
         }
         $this->assertStringNotContainsString('What changed', $text);
@@ -203,6 +207,8 @@ class TripAlertsTest extends SiteTestCase
         $this->assertStringContainsString('alerts/unsubscribe-now/' . $sub->subscriber->token, $message->getHeaders()->get('List-Unsubscribe')->getBodyAsString());
         $this->assertSame('List-Unsubscribe=One-Click', $message->getHeaders()->get('List-Unsubscribe-Post')->getBodyAsString());
         $this->assertStringContainsString('/alerts/manage/' . $sub->subscriber->token, $html);
+        $this->assertStringContainsString('We write when the forecast first reaches your days, when every day has one, when a day\'s rating changes, and the evening before you go.', $text);
+        $this->get('/alerts/manage/' . $sub->subscriber->token)->assertSee("We'll write when every day has a forecast, or if a day's rating changes, and the last word on Friday, Feb 12.");
         $this->clock('2027-02-06 18:15');
         $this->assertSame([], $this->hourly());
 
@@ -213,9 +219,9 @@ class TripAlertsTest extends SiteTestCase
         $this->assertSame([], $this->hourly());
         $this->clock('2027-02-08 17:15');
         $this->rated('test-peak', $days(['fair', 'good', 'good']));
-        $this->rated('test-ridge', $days(['fair', 'fair']));
+        $this->rated('test-ridge', $days(['fair', 'fair', 'fair']));
         $this->assertSame([], $this->hourly());
-        // Both forecasts hours old at 5 PM: not a change, and not "looked at" either. Back at 6 PM, as they were.
+        // Both forecasts hours old at 5 PM: not a change, and not "looked at" either. At 6 PM one is back: still not every day at both.
         $this->clock('2027-02-09 17:15');
         foreach (['test-peak', 'test-ridge'] as $slug) {
             Resort::where('slug', $slug)->update(['last_checked_at' => now()->subHours(9)]);
@@ -226,25 +232,33 @@ class TripAlertsTest extends SiteTestCase
         $this->rated('test-peak', $days(['good', 'good', 'good', 'fair']));
         $this->assertSame([], $this->hourly());
         $this->assertSame('2027-02-09', $sub->fresh()->tripState()['checked']);
-        // Sunday falls two steps: told that evening, with what it was first, in the email's own units.
+        // Every day at both, the same evening Sunday falls two steps and Tuesday closes: one email, in their own units.
         $sub->subscriber->forceFill(['units' => 'c'])->save();
         $this->clock('2027-02-10 17:15');
         $this->rated('test-peak', $days(['good', 'poor', 'good', 'closed']));
         $this->rated('test-ridge', $days(['fair', 'fair', 'fair', 'closed']));
-        $this->assertSame(['Your trip: Test-peak is now Poor on Sunday, was Good, and 1 more change'], $this->hourly());
+        $this->assertSame(['Your whole trip now has a forecast: Test-peak, Good on Monday'], $this->hourly());
         $text = $this->sent[0][1];
-        $this->assertLessThan(strpos($text, '### Test-peak, VT'), strpos($text, 'Sunday, Feb 14: Test-peak is now Poor, was Good. poor in cm'));
+        $this->assertStringContainsString('## Your whole trip now has a forecast', $text);
+        $this->assertLessThan(strpos($text, 'Best day: Monday, Feb 15 at Test-peak, rated Good.'), strpos($text, 'Sunday, Feb 14: Test-peak is now Poor, was Good (not covered by your pass). poor in cm'), 'What changed comes first');
+        $this->assertLessThan(strpos($text, '### Test-peak, VT'), strpos($text, 'Best day: Monday'));
         $this->assertStringContainsString('Tuesday, Feb 16: Test-peak is now Closed, was Fair', $text);
         $this->assertStringNotContainsString('inches', $text);
+        // A blacked-out day gets better: not why we'd write. Then a day the pass works gets worse: that is, and both are in it.
         $this->clock('2027-02-11 17:15');
-        $this->assertSame([], $this->hourly());
+        $this->rated('test-peak', $days(['good', 'good', 'poor', 'closed']));
+        $this->rated('test-ridge', $days(['fair', 'fair', 'fair', 'closed']));
+        $this->assertSame(['Your trip: Test-peak is now Poor on Monday, was Good, and 1 more change'], $this->hourly());
+        $this->assertStringContainsString('Sunday, Feb 14: Test-peak is now Good, was Poor (not covered by your pass)', $this->sent[0][1]);
+        $this->assertStringContainsString("No day your Ikon Base Pass covers is rated better than Poor. Test-peak is rated Good on Saturday, Feb 13, but your Ikon Base Pass doesn't cover it that day.", $this->sent[0][1]);
         // The last word, the evening before, whatever's changed. Then nothing, though everything changes.
         $this->clock('2027-02-12 16:59');
         $this->rated('test-peak', $days(['powder', 'poor', 'good', 'closed']));
         $this->assertSame([], $this->hourly());
         $this->clock('2027-02-12 20:15');
-        $this->assertSame(['Last word on your trip: Test-peak, Powder tomorrow'], $this->hourly());
-        $this->assertStringContainsString('Saturday, Feb 13: Test-peak is now Powder, was Good', $this->sent[0][1]);
+        $this->assertSame(['Last word on your trip: Test-peak, Good on Monday'], $this->hourly());
+        $this->assertStringContainsString('Saturday, Feb 13: Test-peak is now Powder, was Good (not covered by your pass)', $this->sent[0][1]);
+        $this->assertStringContainsString("Best day: Monday, Feb 15 at Test-peak, rated Good. Test-peak is rated Powder on Saturday, Feb 13, but your Ikon Base Pass doesn't cover it that day.", $this->sent[0][1]);
         foreach (['2027-02-13 17:15', '2027-02-14 17:15', '2027-02-16 17:15'] as $on) {
             $this->clock($on);
             $this->rated('test-peak', $days(['poor', 'powder', 'poor', 'powder']));
@@ -325,7 +339,7 @@ class TripAlertsTest extends SiteTestCase
         $this->assertCount(1, $this->sent, 'the area alert, as ever');
         $this->assertStringContainsString('Powder near Test-peak', $this->sent[0][0]);
         // And the trip's own email is the trip's.
-        $this->assertSame(['First look at your trip: Test-peak, Powder on Wednesday'], $this->hourly());
+        $this->assertSame(['First look at your trip: Test-peak, Powder on Wed, Jan 20'], $this->hourly());
         $this->assertStringContainsString('within 100 miles of Test-peak, VT', $this->sent[0][1]);
 
         // The manage page: each in its own section, and saving the alerts leaves the trip alone.
@@ -351,9 +365,9 @@ class TripAlertsTest extends SiteTestCase
         $this->rated('far-hill', ['2027-02-13' => 'powder'], 0, -60.0);
         $this->assertTrue($this->signUp(['where' => 'near', 'place' => 'Hill-a, VT', 'within' => '100', 'resorts' => ''])['ok']);
         $this->confirm();
-        $this->assertSame(['First look at your trip: Hill-a, Good on Saturday'], $this->hourly());
+        $this->assertSame(['First look at your trip: Hill-a, Good on Sat, Feb 13'], $this->hourly());
         $this->assertStringContainsString('The best 4 of 6 resorts with a forecast.', $this->sent[0][1]);
-        preg_match_all('/^### (\S+), VT \(\d+ mi\)/m', $this->sent[0][1], $m);
+        preg_match_all('/^### (\S+), VT(?: \(\d+ mi\))?$/m', $this->sent[0][1], $m);
         $this->assertSame(['Hill-a', 'Hill-b', 'Hill-c', 'Hill-d'], $m[1], 'Best first, then the nearest');
         // F, which we never named, turns Powder: a step better than A's Good, so it has to last. Then it's news, and it leads.
         foreach (['2027-02-07 17:15' => [], '2027-02-08 17:15' => ['Your trip: Hill-f is now Powder on Saturday'], '2027-02-09 17:15' => []] as $on => $subjects) {
@@ -407,13 +421,13 @@ class TripAlertsTest extends SiteTestCase
         $this->confirm($fourth)->assertRedirect("alerts/manage/{$token}?confirmed=trip-{$fourth->id}");
         $this->assertSame(3, Subscription::active()->trips()->count());
 
-        // Two due the same evening are one email.
+        // An email for each trip, however many are due.
         $this->clock('2027-02-07 17:15');
         $this->rated('test-peak', ['2027-02-14' => 'good']);
-        $this->assertSame(['First look at your trip: Test-peak, Good on Sunday'], $this->hourly());
+        $this->assertSame(['First look at your trip: Test-peak, Good on Sun, Feb 14'], $this->hourly());
         $this->clock('2027-02-09 17:15');
         $this->rated('test-peak', ['2027-02-14' => 'poor', '2027-02-15' => 'fair', '2027-02-16' => 'good']);
-        $this->assertSame(['Your trips: Test-peak is now Poor on Sunday, was Good (Feb 14) · Test-peak, Fair on Monday (Feb 15) · Test-peak, Good on Tuesday (Feb 16)'], $this->hourly());
+        $this->assertSame(['First look at your trip: Test-peak, Fair on Mon, Feb 15', 'First look at your trip: Test-peak, Good on Tue, Feb 16', 'Your trip: Test-peak is now Poor on Sunday, was Good'], collect($this->hourly())->sort()->values()->all());
         $this->assertSame(1, Subscriber::count());
     }
 
@@ -428,7 +442,7 @@ class TripAlertsTest extends SiteTestCase
         $this->assertCount(1, $this->hourly());
         $token = $sub->subscriber->token;
         $save = fn (string $from, string $to) => $this->ajax('onSaveTrips', ['token' => $token, 'trips' => [$sub->id => ['from' => $from, 'to' => $to]], 'units' => 'c'], "/alerts/manage/{$token}")->getContent();
-        $this->get("/alerts/manage/{$token}")->assertSee("We'll write if a day's rating changes, and the last word on Friday, Feb 12.")->assertSee('We delete this trip on Wednesday, Feb 17.');
+        $this->get("/alerts/manage/{$token}")->assertSee("We'll write when every day has a forecast, or if a day's rating changes, and the last word on Friday, Feb 12.")->assertSee('We delete this trip on Wednesday, Feb 17.');
         // The same days: nothing starts over. Days that can't be: said, and nothing changed.
         $this->assertStringContainsString('Saved.', $save('2027-02-13', '2027-02-16'));
         $this->assertSame('first', $sub->fresh()->tripState()['stage']);
@@ -442,7 +456,7 @@ class TripAlertsTest extends SiteTestCase
         $this->assertSame([], $this->hourly());
         $this->clock('2027-02-07 17:15');
         $this->rated('test-peak', ['2027-02-12' => 'fair', '2027-02-13' => 'good']);
-        $this->assertSame(['First look at your trip: Test-peak, Good on Saturday'], $this->hourly());
+        $this->assertSame(['First look at your trip: Test-peak, Good on Sat, Feb 13'], $this->hourly());
         $save('2027-03-20', '2027-03-22');
         $this->get("/alerts/manage/{$token}")->assertSee('The first look comes on Saturday, Mar 13');
         $this->clock('2027-02-16 17:15');
@@ -473,10 +487,13 @@ class TripAlertsTest extends SiteTestCase
         $this->clock('2027-02-06 17:15');
         $this->rated('test-ridge', ['2027-02-13' => 'fair']);
         $this->get("/alerts/manage/{$sub->subscriber->token}")->assertSee('One resort you picked is no longer on this site');
-        $this->assertSame(['First look at your trip: Test-ridge, Fair on Saturday'], $this->hourly());
+        $this->assertSame(['First look at your trip: Test-ridge, Fair on Sat, Feb 13'], $this->hourly());
         $this->assertSame('your trip to Test-ridge, VT, Feb 13–16', $sub->fresh()->placeLabel());
-        // Both: nothing to say, and nothing breaks.
+        // Both: nothing to say, nothing breaks, and the manage page says so rather than promise a last word.
         Resort::query()->update(['is_enabled' => false]);
+        $page = $this->get("/alerts/manage/{$sub->subscriber->token}")->assertSee('Your trip, Feb 13–16')->assertSee("The resorts you picked are no longer on this site, so there's nothing for us to send. We delete this trip on Wednesday, Feb 17, or remove it now.", false)
+            ->assertSee('Remove this trip')->assertDontSee('last word')->getContent();
+        $this->assertStringNotContainsString("trips[{$sub->id}][from]", $page);
         $this->clock('2027-02-12 17:15');
         $this->assertSame([], $this->hourly());
         Resort::query()->update(['is_enabled' => true]);
@@ -503,7 +520,7 @@ class TripAlertsTest extends SiteTestCase
         $this->confirm();
         $this->clock('2026-12-23 17:15', 'Asia/Tokyo');
         $this->rated('test-peak', ['2026-12-30' => 'powder']);
-        $this->assertSame(['First look at your trip: Test-peak, Powder on Wednesday'], $this->hourly());
+        $this->assertSame(['First look at your trip: Test-peak, Powder on Wed, Dec 30'], $this->hourly());
         $this->clock('2026-12-29 17:15', 'Asia/Tokyo');
         $this->rated('test-peak', ['2026-12-30' => 'powder', '2026-12-31' => 'good', '2027-01-01' => 'fair', '2027-01-02' => 'good']);
         $this->assertSame(['Last word on your trip: Test-peak, Powder tomorrow'], $this->hourly());
@@ -528,7 +545,7 @@ class TripAlertsTest extends SiteTestCase
         $this->assertSame(['Last word on your trip: Test-ridge, Good tomorrow'], $this->hourly());
         $this->clock('2027-03-14 21:15', 'UTC');
         $this->rated('test-ridge', ['2027-03-15' => 'fair', '2027-03-21' => 'good']);
-        $this->assertSame(['First look at your trip: Test-ridge, Good on Sunday'], $this->hourly());
+        $this->assertSame(['First look at your trip: Test-ridge, Good on Sun, Mar 21'], $this->hourly());
     }
 
     public function testThePlannerOffersIt()
@@ -548,7 +565,247 @@ class TripAlertsTest extends SiteTestCase
         // Without dates (from Compare): just the resorts. Nonsense: nothing.
         $this->assertSame(2, substr_count($this->get('/trip-planner?plan=test-peak:1,test-ridge:1')->getContent(), 'data-trip-remove="'));
         $this->get('/trip-planner?plan[]=x')->assertStatus(200);
-        $this->get('/passes/planner?plan=test-peak:4@2027-02-13..2027-02-16')->assertStatus(200)->assertSee('/trip-planner?plan=test-peak:4@2027-02-13..2027-02-16#going-later', false);
+        $this->get('/passes/planner?plan=test-peak:4@2027-02-13..2027-02-16')->assertStatus(200)->assertSee('/trip-planner?plan=test-peak:4@2027-02-13..2027-02-16#going-later" rel="nofollow">Watch these dates</a>', false);
+        // Two sets of dates: a link for each, with its own resorts. Dates gone by have none.
+        $page = $this->get('/passes/planner?plan=test-ridge:2@2027-03-01..2027-03-02,test-peak:4@2027-02-13..2027-02-16')->assertStatus(200)->getContent();
+        preg_match_all('/plan=([^"#]+)#going-later" rel="nofollow">([^<]+)</', $page, $m);
+        $this->assertSame([['test-peak:4@2027-02-13..2027-02-16', 'test-ridge:2@2027-03-01..2027-03-02'], ['Feb 13–16', 'Mar 1–2']], [$m[1], $m[2]]);
+        $this->assertStringNotContainsString('going-later', substr($p = $this->get('/passes/planner?plan=test-peak:4')->getContent(), strpos($p, 'planner-summary')));
+        // Without scripts, it says why there's no form that works.
+        $this->assertMatchesRegularExpression('#<noscript><p class="trip-later__noscript">Looking ahead needs JavaScript#', $this->get('/trip-planner')->getContent());
+    }
+
+    /** Hour by hour over some evenings: [date => [slug => [date => rating], or null for a forecast hours old]]; the subjects, by day. */
+    private function evenings(array $evenings): array
+    {
+        $out = [];
+        foreach ($evenings as $date => $hills) {
+            $this->clock("{$date} 16:30");
+            foreach ($hills as $slug => $days) {
+                $days === null ? Resort::where('slug', $slug)->update(['last_checked_at' => now()->subHours(9)]) : $this->rated($slug, $days);
+            }
+            foreach ([17, 18, 19, 20] as $hour) {
+                $this->clock("{$date} {$hour}:15");
+                foreach ($this->hourly() as $i => $subject) {
+                    $out[substr($date, 5)] = $subject;
+                    $this->bodies[substr($date, 5)] = $this->sent[$i][1];
+                }
+            }
+        }
+        return $out;
+    }
+
+    private array $bodies = [];
+
+    public function testEverythingClosingIsNews()
+    {
+        $both = fn (string $rating) => ['2027-02-13' => $rating, '2027-02-14' => $rating];
+        SeasonStatus::use(['resorts' => []]);
+        LiftHours::use(['resorts' => []]);
+        $start = function (array $slugs, array $trip) {
+            Resort::query()->update(['is_enabled' => false]);
+            Subscription::query()->delete();
+            \Cache::flush();
+            $this->clock('2027-01-10 12:00');
+            foreach ($slugs as $i => $slug) {
+                $this->rated($slug, [], 0, -72.78 + $i * 0.1);
+                Resort::where('slug', $slug)->update(['is_enabled' => true]);
+            }
+            $this->assertTrue($this->signUp($trip + ['from' => '2027-02-13', 'to' => '2027-02-14'])['ok']);
+            $this->confirm();
+            $this->bodies = [];
+        };
+        $near = ['where' => 'near', 'place' => 'Hill-one, VT', 'within' => '25', 'resorts' => ''];
+        $saturday = ['2027-02-13' => 'good'];
+
+        // One hill in range: Good, then it closes, then it opens again.
+        $start(['hill-one'], $near);
+        $this->assertSame([
+            '02-06' => 'First look at your trip: Hill-one, Good on Sat, Feb 13',
+            '02-07' => 'Your whole trip now has a forecast: Hill-one, Good on Sat, Feb 13',
+            '02-09' => 'Your trip: nothing near Hill-one, VT is open on Feb 13–14',
+            '02-11' => 'Your trip: Hill-one is now Fair on Saturday, was Closed, and 1 more change',
+            '02-12' => 'Last word on your trip: Hill-one, Fair tomorrow',
+        ], $this->evenings(['2027-02-06' => ['hill-one' => $saturday], '2027-02-07' => ['hill-one' => $both('good')], '2027-02-08' => ['hill-one' => $both('good')], '2027-02-09' => ['hill-one' => $both('closed')],
+            '2027-02-10' => ['hill-one' => $both('closed')], '2027-02-11' => ['hill-one' => $both('fair')], '2027-02-12' => ['hill-one' => $both('fair')]]));
+        $this->assertStringContainsString("What changed:\n\n- Feb 13–14: Hill-one is now closed\n\nThe one resort", $this->bodies['02-09']);
+        $this->assertStringContainsString("\nThe one resort with a forecast within 25 miles of Hill-one, VT is closed on Feb 13–14.\n", $this->bodies['02-09']);
+        $this->assertStringContainsString('- Sat, Feb 13: Closed', $this->bodies['02-09']);
+
+        // Six hills: an evening with no forecast for any is a gap; then they all close, which is news.
+        $start($six = ['hill-one', 'hill-two', 'hill-three', 'hill-four', 'hill-five', 'hill-six'], $near);
+        $all = fn (string $rating, array $but = []) => $but + array_fill_keys($six, $both($rating));
+        $this->assertSame([
+            '02-07' => 'First look at your trip: Hill-one, Good on Sat, Feb 13',
+            '02-10' => 'Your trip: nothing near Hill-one, VT is open on Feb 13–14',
+            '02-12' => 'Last word on your trip: nothing near Hill-one, VT is open on Feb 13–14',
+        ], $this->evenings(['2027-02-07' => $all('good'), '2027-02-08' => array_fill_keys($six, null), '2027-02-10' => $all('closed'), '2027-02-11' => $all('closed'), '2027-02-12' => $all('closed')]));
+        $this->assertStringContainsString("\nNone of the 6 resorts with a forecast within 25 miles of Hill-one, VT is open on Feb 13–14. These are the nearest.\n", $this->bodies['02-12']);
+        preg_match_all('/^### (\S+), VT/m', $this->bodies['02-12'], $m);
+        $this->assertSame(['Hill-one', 'Hill-two', 'Hill-three', 'Hill-four'], $m[1]);
+        $this->assertStringNotContainsString('The best', $this->bodies['02-12']);
+
+        // All closed from the first: said so. A hill we hadn't named opens, Fair: news at once.
+        $start($six, $near);
+        $this->assertSame([
+            '02-06' => 'First look at your trip: nothing near Hill-one, VT is open on Saturday, Feb 13',
+            '02-07' => 'Your whole trip now has a forecast: nothing near Hill-one, VT is open on Feb 13–14',
+            '02-08' => 'Your trip: Hill-six is now Fair on Saturday, and 1 more change',
+            '02-12' => 'Last word on your trip: Hill-six, Fair tomorrow',
+        ], $this->evenings(['2027-02-06' => array_fill_keys($six, ['2027-02-13' => 'closed']), '2027-02-07' => $all('closed'), '2027-02-08' => $all('closed', ['hill-six' => $both('fair')]), '2027-02-12' => $all('closed', ['hill-six' => $both('fair')])]));
+
+        // The forecasts go missing and never come back: nothing to say, and no false closure.
+        $start(['hill-one', 'hill-two'], $near);
+        $gone = ['hill-one' => null, 'hill-two' => $both('closed')];
+        $this->assertSame(['02-07' => 'First look at your trip: Hill-one, Good on Sat, Feb 13'], $this->evenings(['2027-02-07' => ['hill-one' => $both('good'), 'hill-two' => $both('closed')], '2027-02-08' => ['hill-one' => null, 'hill-two' => null], '2027-02-09' => ['hill-one' => null, 'hill-two' => null]]));
+        // One is closed and the other's forecast is down: a gap until the last evening's last run, which says what it can.
+        $this->assertSame([], $this->evenings(['2027-02-10' => $gone]));
+        $this->assertSame(['02-12' => 'Last word on your trip: nothing near Hill-one, VT is open on Feb 13–14'], $this->evenings(['2027-02-12' => $gone]));
+        $this->assertStringContainsString('The one resort with a forecast within 25 miles of Hill-one, VT is closed on Feb 13–14.', $this->bodies['02-12']);
+
+        // A hill that may not open ("?"): its rating hasn't changed, so no email, and the last word says so.
+        $start(['hill-one'], $near);
+        $doubt = function () use ($both) {
+            $v = ['days' => array_map(fn ($d) => ['date' => $d, 'rating' => 'good', 'score' => 2, 'kinds' => ['unopened'], 'reason' => null], array_keys($both('good')))];
+            Resort::where('slug', 'hill-one')->update(['last_checked_at' => now(), 'last_verdict' => json_encode($v)]);
+        };
+        $this->evenings(['2027-02-07' => ['hill-one' => $both('good')]]);
+        $this->clock('2027-02-09 17:15');
+        $doubt();
+        $this->assertSame([], $this->hourly());
+        $this->clock('2027-02-12 17:15');
+        $doubt();
+        $this->assertSame(["Last word on your trip: Hill-one, Good tomorrow if it's open"], $this->hourly());
+        $this->assertStringContainsString('Best day: Saturday, Feb 13 at Hill-one, rated Good, but it may not be open that day.', $this->sent[0][1]);
+
+        // Picked: the same news, by name.
+        $start(['hill-one', 'hill-two'], ['resorts' => 'hill-one,hill-two']);
+        $this->assertSame(['02-07' => 'First look at your trip: Hill-one, Good on Sat, Feb 13', '02-09' => 'Your trip: Hill-one and Hill-two are closed on Feb 13–14', '02-12' => 'Last word on your trip: Hill-one and Hill-two are closed on Feb 13–14'],
+            $this->evenings(['2027-02-07' => ['hill-one' => $both('good'), 'hill-two' => $both('good')], '2027-02-09' => ['hill-one' => $both('closed'), 'hill-two' => $both('closed')], '2027-02-12' => ['hill-one' => $both('closed'), 'hill-two' => $both('closed')]]));
+        $this->assertStringContainsString("\nHill-one and Hill-two are closed on Feb 13–14.\n", $this->bodies['02-12']);
+    }
+
+    public function testOnlyCoveredDaysLead()
+    {
+        $d = fn (string ...$r) => array_combine(array_slice(['2027-02-13', '2027-02-14', '2027-02-15', '2027-02-16'], 0, count($r)), $r);
+        LiftHours::use(['resorts' => []]);
+        $this->clock('2027-01-10 12:00');
+        $this->rated('test-peak', []);
+        $this->rated('test-ridge', [], 0, -72.6);
+        // Near a town, kept to their pass (Peak is, blacked out on the 13th and 14th; Ridge isn't on it).
+        $this->signUp(['where' => 'near', 'place' => 'Test-peak, VT', 'within' => '50', 'resorts' => '', 'passes' => 'ikon-base', 'pass_only' => '1']);
+        $this->confirm();
+        $this->assertSame([
+            '02-08' => 'First look at your trip: Test-peak, Fair on Mon, Feb 15',
+            '02-09' => 'Your whole trip now has a forecast: Test-peak, Fair on Mon, Feb 15',
+            '02-11' => 'Your trip: Test-peak is now Poor on Tuesday, was Fair',
+            '02-12' => 'Last word on your trip: Test-peak, Fair on Monday',
+        ], $this->evenings([
+            '2027-02-08' => ['test-peak' => $d('powder', 'good', 'fair'), 'test-ridge' => $d('powder', 'powder', 'powder')], '2027-02-09' => ['test-peak' => $d('powder', 'good', 'fair', 'fair')],
+            // The blacked-out days fall: nothing. A covered one does, and stays.
+            '2027-02-10' => ['test-peak' => $d('poor', 'poor', 'fair', 'poor')], '2027-02-11' => ['test-peak' => $d('poor', 'poor', 'fair', 'poor')], '2027-02-12' => ['test-peak' => $d('poor', 'poor', 'fair', 'poor')],
+        ]));
+        $this->assertStringContainsString("Best day so far: Monday, Feb 15 at Test-peak, rated Fair. Test-peak is rated Powder on Saturday, Feb 13, but your Ikon Base Pass doesn't cover it that day.", $this->bodies['02-08']);
+        $this->assertStringNotContainsString('Test-ridge', implode($this->bodies));
+        $this->assertSame(1, substr_count($this->bodies['02-11'], 'is now'), 'The blacked-out days are no change to them');
+
+        // None of the resorts they picked is on their pass: they'd buy tickets, so every day counts.
+        Subscription::query()->delete();
+        \Cache::flush();
+        $this->clock('2027-01-10 12:00');
+        $this->signUp(['resorts' => 'test-ridge', 'passes' => 'ikon-base', 'to' => '2027-02-13']);
+        $this->confirm();
+        $this->assertSame(['02-06' => 'First look at your trip: Test-ridge, Good on Sat, Feb 13', '02-08' => 'Your trip: Test-ridge is now Poor on Saturday, was Good', '02-12' => 'Last word on your trip: no day better than Poor'],
+            $this->evenings(['2027-02-06' => ['test-ridge' => $d('good')], '2027-02-08' => ['test-ridge' => $d('poor')], '2027-02-12' => ['test-ridge' => $d('poor')]]));
+        $this->assertStringContainsString("\nNo day is rated better than Poor.\n", $this->bodies['02-12']);
+        // Beside one that is: it can't lead, and when it changes they still hear.
+        Subscription::query()->delete();
+        \Cache::flush();
+        $this->clock('2027-01-10 12:00');
+        $this->signUp(['resorts' => 'test-peak,test-ridge', 'passes' => 'ikon-base,ikon', 'to' => '2027-02-13']);
+        $this->confirm();
+        $this->assertSame(['02-06' => 'First look at your trip: Test-peak, Fair on Sat, Feb 13', '02-08' => 'Your trip: Test-ridge is now Poor on Saturday, was Powder'],
+            $this->evenings(['2027-02-06' => ['test-peak' => $d('fair'), 'test-ridge' => $d('powder')], '2027-02-08' => ['test-peak' => $d('fair'), 'test-ridge' => $d('poor')]]));
+        $this->assertStringContainsString('Best day: Saturday, Feb 13 at Test-peak, rated Fair. Test-ridge is rated Powder on Saturday, Feb 13, but it isn\'t on any of your passes.', $this->bodies['02-06']);
+    }
+
+    public function testTheWholeTripInSight()
+    {
+        $all = fn (string $today, int $n) => array_filter(array_combine($dates = \AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::dates('2027-02-13', \AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::shift('2027-02-13', $n - 1)), array_slice(['fair', 'good', 'powder', 'poor', 'fair', 'fair', 'fair', 'good', 'good', 'good'], 0, $n)),
+            fn ($d) => $d > $today && $d <= \AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::shift($today, 7), ARRAY_FILTER_USE_KEY);
+        SeasonStatus::use(['resorts' => []]);
+        LiftHours::use(['resorts' => []]);
+        $this->clock('2027-01-10 12:00');
+        $this->rated('test-peak', []);
+        $got = [];
+        foreach ([1, 2, 3, 10] as $n) {
+            Subscription::query()->delete();
+            \Cache::flush();
+            $this->clock('2027-01-10 12:00');
+            $this->signUp(['to' => \AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::shift('2027-02-13', $n - 1)]);
+            $this->confirm();
+            $this->bodies = [];
+            $evenings = [];
+            foreach (\AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::dates('2027-02-05', '2027-02-14') as $today) {
+                $evenings[$today] = ['test-peak' => $all($today, $n)];
+            }
+            $got[$n] = $this->evenings($evenings);
+            $first[$n] = $this->bodies['02-06'];
+            $last[$n] = $this->bodies['02-12'];
+        }
+        $look = 'First look at your trip: Test-peak, Fair on Sat, Feb 13';
+        $this->assertSame([
+            1 => ['02-06' => $look, '02-12' => 'Last word on your trip: Test-peak, Fair tomorrow'],
+            2 => ['02-06' => $look, '02-07' => 'Your whole trip now has a forecast: Test-peak, Good on Sun, Feb 14', '02-12' => 'Last word on your trip: Test-peak, Good on Sunday'],
+            3 => ['02-06' => $look, '02-08' => 'Your whole trip now has a forecast: Test-peak, Powder on Mon, Feb 15', '02-12' => 'Last word on your trip: Test-peak, Powder on Monday'],
+            10 => ['02-06' => $look, '02-12' => 'Last word on your trip: Test-peak, Powder on Monday'],
+        ], $got);
+        $this->assertStringContainsString("\nBest day: Saturday, Feb 13 at Test-peak, rated Fair.\n", $first[1]);
+        $this->assertStringContainsString("Best day so far: Saturday, Feb 13 at Test-peak, rated Fair. Each later day gets its first rating a week ahead. We'll write again when the last day has a forecast.", $first[3]);
+        $this->assertStringContainsString("Each later day gets its first rating a week ahead. Feb 20–22 only get theirs once you're there.", $first[10]);
+        $this->assertStringContainsString("The days without a rating get one a week ahead, on each resort's page.", $last[10]);
+    }
+
+    public function testALinkThatStopsTonightSaysWhen()
+    {
+        $this->clock('2027-02-12 09:00');
+        $this->rated('test-peak', ['2027-02-13' => 'good']);
+        $this->assertSame('Almost done. Check skier@example.test for a link to confirm. It works until 8 PM tonight, Eastern.', $this->signUp(['to' => '2027-02-13'])['message']);
+        $this->assertStringContainsString("This link works until 8 PM tonight, Eastern. If you didn't ask", $this->sent[0][1]);
+        $link = str_replace(url('/'), '', Subscription::trips()->first()->confirmUrl());
+        $this->get($link)->assertSee('Press the button by 8 PM tonight, Eastern.');
+        // The evening before that: tomorrow. And with days to go, the days.
+        \Cache::flush();
+        $this->clock('2027-02-11 21:30');
+        $this->assertStringContainsString('It works until 8 PM tomorrow, Eastern.', $this->signUp(['from' => '2027-02-13', 'to' => '2027-02-14'])['message']);
+        \Cache::flush();
+        $this->sent = [];
+        $this->clock('2027-02-10 09:00');
+        $this->assertStringEndsWith('for a link to confirm.', $this->signUp(['from' => '2027-02-13', 'to' => '2027-02-15'])['message']);
+        $this->assertStringContainsString('This link works for 2 days.', $this->sent[0][1]);
+        $this->get(str_replace(url('/'), '', Subscription::trips()->orderByDesc('id')->first()->confirmUrl()))->assertDontSee('Press the button by');
+    }
+
+    public function testPassesForASeasonWeDontHaveYet()
+    {
+        $this->clock('2027-06-05 12:00');
+        $this->rated('test-peak', []);
+        $this->rated('test-ridge', [], 0, -72.6);
+        $trip = ['where' => 'near', 'place' => 'Test-peak, VT', 'within' => '50', 'resorts' => '', 'passes' => 'ikon-base', 'pass_only' => '1', 'from' => '2027-12-18', 'to' => '2027-12-18'];
+        $html = $this->ajax('onTripLook', $trip)->json()['html'];
+        $said = html_entity_decode(preg_replace('/\s+/u', ' ', strip_tags($html)));
+        $this->assertStringContainsString('2 resorts within 50 miles', $said);
+        $this->assertStringContainsString('Which resorts are on your passes that season: not known yet.', $said);
+        $this->assertSame(2, substr_count($said, "Not known yet: we don't have the passes for that season."));
+        // It's watched as they asked, and isn't silent if the passes never come.
+        $this->assertStringContainsString('name="pass_only" value="1"', $html);
+        $this->signUp($trip);
+        $this->confirm();
+        $this->assertTrue((bool) Subscription::trips()->first()->trip_pass_only);
+        $this->clock('2027-12-11 17:15');
+        $this->rated('test-ridge', ['2027-12-18' => 'good']);
+        $this->rated('test-peak', ['2027-12-18' => 'fair']);
+        $this->assertSame(['First look at your trip: Test-ridge, Good on Sat, Dec 18'], $this->hourly());
     }
 
     public function testFactsInWords()

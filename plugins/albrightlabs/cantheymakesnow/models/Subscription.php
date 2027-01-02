@@ -291,6 +291,13 @@ class Subscription extends Model
         return $only->goodDays() ? 'an email ' . $only->describeGood() : null;
     }
 
+    /** "8 PM tonight, Eastern": when a link that works for under a day stops (a trip that starts tomorrow), or null. */
+    public function confirmStops(): ?string
+    {
+        $until = $this->confirmUntil();
+        return $until->lt(now()->addDay()) ? \AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::clockWords($until, now(), $this->trip_zone ?: 'America/New_York') : null;
+    }
+
     /**
      * Turn this alert on. For someone who had unsubscribed from everything,
      * only this alert starts: the ones they stopped stay off.
@@ -327,7 +334,7 @@ class Subscription extends Model
             return 'when passes go on sale and, where a pass gives its dates, a few days before prices rise and before sales end';
         }
         if ($this->isTrip()) {
-            return 'a first look when the forecast reaches your days, an email when a day\'s rating changes, and a last word the evening before you go';
+            return 'a first look when the forecast reaches your days, one when every day has a forecast, one when a day\'s rating changes, and a last word the evening before you go';
         }
         $parts = [];
         if ($this->snowmaking) {

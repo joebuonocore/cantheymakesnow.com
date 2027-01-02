@@ -10,6 +10,92 @@ class TripWatchTest extends TestCase
     const FROM = '2027-02-14';
     const TO = '2027-02-17';
 
+    /** What a trip's owner gets, evening by evening, when every rating comes on time and stays: ["2027-02-06 first", ...]. */
+    private function steady(string $from, string $to, ?string $confirmed = null, callable|string $rating = 'good'): array
+    {
+        $state = [];
+        $out = [];
+        for ($today = $confirmed ?? TripWatch::shift($from, -10); $today <= TripWatch::shift($to, 1); $today = TripWatch::shift($today, 1)) {
+            $days = array_filter(TripWatch::dates($from, $to), fn ($d) => $d > $today && $d <= TripWatch::shift($today, 7));
+            $ratings = ['peak' => array_combine($days, array_map(fn ($d) => is_string($rating) ? $rating : $rating($d, $today), $days))];
+            $step = TripWatch::next($state, $ratings, ['peak'], $today, $from, $to);
+            $state = $step['state'] ?? $state;
+            if ($step['kind'] ?? null) {
+                $out[] = substr($today, 5) . ' ' . $step['kind'] . ($step['changes'] ? ' ' . count($step['changes']) : '');
+            }
+        }
+        return $out;
+    }
+
+    public function testOneMoreWhenTheWholeTripIsInSight()
+    {
+        $this->assertSame(['02-06 first', '02-12 last'], $this->steady('2027-02-13', '2027-02-13'), 'One day: the first look has it all');
+        $this->assertSame(['02-06 first', '02-07 whole', '02-12 last'], $this->steady('2027-02-13', '2027-02-14'));
+        $this->assertSame(['02-06 first', '02-08 whole', '02-12 last'], $this->steady('2027-02-13', '2027-02-15'));
+        $this->assertSame(['02-06 first', '02-11 whole', '02-12 last'], $this->steady('2027-02-13', '2027-02-18'), 'Six days: the evening before the last word');
+        $this->assertSame(['02-06 first', '02-12 last'], $this->steady('2027-02-13', '2027-02-19'), 'Seven: the last word has the last day');
+        $this->assertSame(['02-06 first', '02-12 last'], $this->steady('2027-02-13', '2027-02-22'), 'Ten: its last days come once it has begun');
+        // Confirmed once it's all there, or with a day still to come.
+        $this->assertSame(['02-09 first', '02-12 last'], $this->steady('2027-02-13', '2027-02-15', '2027-02-09'));
+        $this->assertSame(['02-10 first', '02-11 whole', '02-12 last'], $this->steady('2027-02-13', '2027-02-18', '2027-02-10'));
+        // The evening the last day comes, another day falls: one email, with both. A change after that is a change.
+        $this->assertSame(['02-06 first', '02-08 whole 1', '02-12 last'], $this->steady('2027-02-13', '2027-02-15', null, fn ($d, $today) => $d === '2027-02-13' && $today >= '2027-02-08' ? 'poor' : 'good'));
+        $this->assertSame(['02-06 first', '02-08 whole', '02-10 change 1', '02-12 last'], $this->steady('2027-02-13', '2027-02-15', null, fn ($d, $today) => $d === '2027-02-15' && $today >= '2027-02-10' ? 'poor' : 'good'));
+        // What the page promises is the same.
+        $this->assertSame([null, '2027-02-07', '2027-02-11', null, null], array_map(fn ($to) => TripWatch::wholeOn('2027-02-13', $to, '2027-02-06'), ['2027-02-13', '2027-02-14', '2027-02-18', '2027-02-19', '2027-02-22']));
+        // Two days, the second's rating late: with the last word the next evening, it isn't needed.
+        $late = fn ($today, $state) => TripWatch::next($state, ['peak' => ['2027-02-13' => 'good'] + ($today >= '2027-02-11' ? ['2027-02-14' => 'good'] : [])], ['peak'], $today, '2027-02-13', '2027-02-14');
+        $state = $late('2027-02-10', [])['state'];
+        $this->assertNull($late('2027-02-11', $state)['kind']);
+        // One of two resorts has no forecast that evening: it isn't every day yet.
+        $two = TripWatch::next([], ['a' => ['2027-02-13' => 'good'], 'b' => ['2027-02-13' => 'good']], ['a', 'b'], '2027-02-06', '2027-02-13', '2027-02-14');
+        $gap = TripWatch::next($two['state'], ['a' => ['2027-02-13' => 'good', '2027-02-14' => 'good'], 'b' => []], ['a', 'b'], '2027-02-07', '2027-02-13', '2027-02-14');
+        $this->assertNull($gap['kind']);
+        $this->assertSame('whole', TripWatch::next($gap['state'], array_fill_keys(['a', 'b'], ['2027-02-13' => 'good', '2027-02-14' => 'good']), ['a', 'b'], '2027-02-08', '2027-02-13', '2027-02-14')['kind']);
+    }
+
+    public function testADayTheirPassDoesntCoverIsNeverTheReason()
+    {
+        $ask = fn (array $now, bool $passOnly) => TripWatch::next(
+            ['stage' => 'first', 'whole' => true, 'sent' => '2027-02-07', 'checked' => '2027-02-07', 'base' => ['peak' => ['2027-02-14' => 'good', '2027-02-15' => 'good']], 'seen' => []],
+            ['peak' => $now], ['peak'], '2027-02-08', self::FROM, '2027-02-15', false, ['peak' => ['2027-02-14']], $passOnly);
+        $said = fn ($step) => [$step['kind'], array_map(fn ($c) => substr($c['date'], 8) . ($c['off'] ? ' off' : ''), $step['changes'])];
+        // Picked: only the blacked-out day moves, then both do.
+        $this->assertSame([null, ['14 off']], $said($ask(['2027-02-14' => 'poor', '2027-02-15' => 'good'], false)));
+        $this->assertSame(['change', ['14 off', '15']], $said($ask(['2027-02-14' => 'poor', '2027-02-15' => 'poor'], false)));
+        // Kept to their passes: that day isn't there at all.
+        $this->assertSame([null, []], $said($ask(['2027-02-14' => 'poor', '2027-02-15' => 'good'], true)));
+        $this->assertSame(['change', ['15']], $said($ask(['2027-02-14' => 'poor', '2027-02-15' => 'poor'], true)));
+        // What wasn't written is held against what they were told, not forgotten.
+        $this->assertSame('good', $ask(['2027-02-14' => 'poor', '2027-02-15' => 'good'], false)['state']['base']['peak']['2027-02-14']);
+    }
+
+    public function testWhatIsShownWhenEverythingIsClosed()
+    {
+        $row = fn (...$r) => ['name' => 'x', 'days' => array_combine(['2027-02-14', '2027-02-15'], array_map(fn ($x) => [$x, TripWatch::SCORES[$x], false, false, 0.0], $r))];
+        $dates = ['2027-02-14', '2027-02-15'];
+        $miles = ['far' => 30, 'near' => 5, 'mid' => 10];
+        $closed = ['far' => $row('closed', 'closed'), 'near' => $row('closed', 'closed'), 'mid' => $row('closed', 'closed')];
+        $this->assertSame(['near', 'mid', 'far'], TripWatch::shown($closed, $miles, $dates));
+        // One is open on one day: that one.
+        $this->assertSame(['far'], TripWatch::shown(['far' => $row('closed', 'poor')] + $closed, $miles, $dates));
+        // It may only look closed: the one we said was open has no forecast, or most don't.
+        $lost = array_diff_key($closed, ['mid' => 1]);
+        $this->assertSame([], TripWatch::shown($lost, $miles, $dates, [], ['mid' => ['2027-02-14' => 'good']]));
+        $this->assertSame(['near', 'far'], TripWatch::shown($lost, $miles, $dates, [], ['mid' => ['2027-02-14' => 'closed']]));
+        $this->assertSame([], TripWatch::shown(['near' => $closed['near']], $miles, $dates));
+        $this->assertSame([], TripWatch::shown([], $miles, $dates));
+    }
+
+    public function testWhenALinkStops()
+    {
+        $say = fn ($at, $now, $zone) => TripWatch::clockWords(Carbon::parse($at, $zone), Carbon::parse($now, $zone), $zone);
+        $this->assertSame('8 PM tonight, Eastern', $say('2027-02-12 20:00', '2027-02-12 09:00', 'America/New_York'));
+        $this->assertSame('8 PM tomorrow, Mountain', $say('2027-02-12 20:00', '2027-02-11 21:00', 'America/Denver'));
+        $this->assertSame(['Central', 'Pacific', 'Mountain', 'Atlantic', 'Alaska', 'Eastern'], array_map(fn ($z) => explode(', ', $say('2027-02-12 20:00', '2027-02-12 09:00', $z))[1], ['America/Chicago', 'America/Vancouver', 'America/Phoenix', 'America/Halifax', 'America/Anchorage', 'America/Detroit']));
+        $this->assertSame(['Tokyo time', 'Auckland time', 'Zurich time'], array_map(fn ($z) => explode(', ', $say('2027-02-12 20:00', '2027-02-12 09:00', $z))[1], ['Asia/Tokyo', 'Pacific/Auckland', 'Europe/Zurich']));
+    }
+
     /** Evenings in a row: [today, [slug => [date => rating]]]; returns each one's kind and changes as text. */
     private function evenings(array $evenings, string $from = self::FROM, string $to = self::TO, ?array $shown = null): array
     {

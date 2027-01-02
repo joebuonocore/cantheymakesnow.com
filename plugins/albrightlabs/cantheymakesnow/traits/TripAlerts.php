@@ -42,6 +42,20 @@ trait TripAlerts
         ];
     }
 
+    /** A pass plan's trips still to come (PassPlanner rows): one for each set of dates, as ['label' => "Feb 13–16", 'plan' => the ?plan= of its resorts]. */
+    public function tripsInPlan(array $rows): array
+    {
+        $today = Passes::today();
+        $sets = [];
+        foreach ($rows as $r) {
+            if (!empty($r['from']) && $r['from'] > $today) {
+                $sets["{$r['from']}..{$r['to']}"][] = $r;
+            }
+        }
+        ksort($sets);
+        return array_values(array_map(fn ($set) => ['label' => Passes::rangeLabel([$set[0]['from'], $set[0]['to']]), 'plan' => PassPlanner::serialize($set)], $sets));
+    }
+
     /** What's known about a trip now, as the form's answer: {ok, html} or {ok: false, message}. */
     public function onTripLook()
     {
@@ -81,7 +95,10 @@ trait TripAlerts
             $subscriber->units = post('units') === 'c' ? 'c' : 'f';
             $subscriber->save();
         }
-        $done = $this->reply(true, "Almost done. Check {$subscriber->email} for a link to confirm.");
+        // A link that stops within the day says when. (The same answer whoever asks, so it says nothing about who's signed up.)
+        $until = TripWatch::until($trip['zone'], $trip['from']);
+        $until = $until->lt(now()->addDay()) ? TripWatch::clockWords($until, now(), $trip['zone']) : null;
+        $done = $this->reply(true, "Almost done. Check {$subscriber->email} for a link to confirm." . ($until ? " It works until {$until}." : ''));
         $failed = $this->reply(false, "We couldn't send the confirmation email just now. Please try again in a few minutes.");
 
         // The same days at the same place, asked for again: the same watch.
@@ -120,6 +137,7 @@ trait TripAlerts
             'resort' => $sub->placeLabel(),
             'what' => $sub->describe(),
             'confirmUrl' => $sub->confirmUrl(),
+            'until' => $until,
             'days' => max(1, intdiv($sub->confirmUntil()->timestamp - now()->timestamp + 300, 86400)),
         ]) ? $done : $failed;
     }
@@ -167,11 +185,15 @@ trait TripAlerts
             $evening = $local->hour < GoodDays::UNTIL_HOUR - 1 && ($told['sent'] ?? '') !== $local->toDateString() ? 'this evening' : 'tomorrow evening';
             $next = match (TripWatch::stage($local->toDateString(), $from, $to)) {
                 'far' => 'The first look comes on ' . $day(TripWatch::firstLook($from)) . ', when the forecast reaches your first day.',
-                'near' => $evening !== 'this evening' && empty($told['stage']) && TripWatch::shift($local->toDateString(), 2) === $from ? 'The last word comes tomorrow evening.' : (empty($told['stage']) ? "The first look comes {$evening}" : "We'll write if a day's rating changes") . ', and the last word on ' . $day(TripWatch::shift($from, -1)) . '.',
+                'near' => $evening !== 'this evening' && empty($told['stage']) && TripWatch::shift($local->toDateString(), 2) === $from ? 'The last word comes tomorrow evening.'
+                    : (empty($told['stage']) ? "The first look comes {$evening}" : (empty($told['whole']) && TripWatch::wholeOn($from, $to, (string) ($told['sent'] ?? '')) ? "We'll write when every day has a forecast, or if a day's rating changes" : "We'll write if a day's rating changes"))
+                        . ', and the last word on ' . $day(TripWatch::shift($from, -1)) . '.',
                 'last' => ($told['stage'] ?? null) === 'last' ? "That was the last word. Have a good trip." : 'The last word comes this evening.',
                 default => "Your trip has begun, so we've nothing more to send.",
             };
-            return ['id' => $sub->id, 'from' => $from, 'to' => $to,
+            // Every resort they picked has gone from the site: nothing will be sent, and it runs out by itself.
+            $empty = !$sub->area_label && $names->isEmpty();
+            return ['id' => $sub->id, 'empty' => $empty, 'days' => Passes::rangeLabel([$from, $to]), 'from' => $from, 'to' => $to,
                 'resorts' => $names->map(fn ($r) => ['name' => $r->label, 'url' => $r->url])->all(), 'gone' => count($sub->tripSlugs()) - $names->count(),
                 'area' => $sub->area_label, 'within' => $sub->trip_within, 'passes' => $sub->passNames(), 'passOnly' => (bool) $sub->trip_pass_only,
                 'next' => $next, 'deleted' => $day(TripWatch::shift($to, 1)),
@@ -260,6 +282,9 @@ trait TripAlerts
         $ratings = DayRatings::all();
         $rows = $closed = [];
         $total = 0;
+        // A season whose passes we don't have yet: every resort, each saying so, rather than none.
+        $unknown = $trip['passOnly'] && !TripFacts::passSeason($trip['from'], $trip['to']);
+        $trip['passOnly'] = $trip['passOnly'] && !$unknown;
         foreach ($trip['range'] === null ? array_fill_keys($trip['slugs'], null) : $trip['range'] as $slug => $far) {
             $r = $resorts->get($slug);
             if ($trip['passOnly'] && !TripFacts::passes($slug, $r->state, $dates, [], $trip['passes'])['on']) {
@@ -279,17 +304,20 @@ trait TripAlerts
         }
         $rated = array_unique(array_merge(...array_map(fn ($r) => array_column($r['days'], 'date'), $rows ?: [['days' => []]])));
         $first = TripWatch::firstLook($trip['from']);
-        $today = $now->copy()->setTimezone($trip['zone'])->toDateString();
+        $local = $now->copy()->setTimezone($trip['zone']);
+        $today = $local->toDateString();
+        $evening = $local->hour < GoodDays::UNTIL_HOUR - 1;
         return [
             'from' => $trip['from'], 'to' => $trip['to'], 'count' => count($dates), 'label' => Passes::rangeLabel([$trip['from'], $trip['to']]),
-            'near' => $trip['area']['label'] ?? null, 'within' => $trip['within'], 'passOnly' => $trip['passOnly'], 'passes' => $trip['passes'],
+            'near' => $trip['area']['label'] ?? null, 'within' => $trip['within'], 'passOnly' => $trip['passOnly'], 'passUnknown' => $unknown, 'passes' => $trip['passes'],
             'sealed' => $trip['area'] ? encrypt(json_encode(array_intersect_key($trip['area'], ['label' => 1, 'lat' => 1, 'lon' => 1])), false) : null,
             'rows' => $rows, 'total' => $total, 'looked' => min($total, self::LOOKED_AT), 'closed' => $closed,
             'rated' => $rated ? TripFacts::days($rated) : null, 'ratedAll' => count($rated) === count($dates),
             'firstLook' => $first > $today ? Carbon::parse($first)->format('l, F j') : null,
             // The evening of the first email when it's that soon; when that's also the last, there's one.
-            'start' => ($evening = $now->copy()->setTimezone($trip['zone'])->hour < GoodDays::UNTIL_HOUR - 1) ? 'this evening' : 'tomorrow evening',
+            'start' => $evening ? 'this evening' : 'tomorrow evening',
             'once' => TripWatch::shift($today, $evening ? 1 : 2) >= $trip['from'],
+            'whole' => TripWatch::wholeOn($trip['from'], $trip['to'], max($first, TripWatch::shift($today, $evening ? 0 : 1))) !== null,
             'canWrite' => TripWatch::canWrite($now, $trip['zone'], $trip['from']),
             'lastWord' => Carbon::parse(TripWatch::shift($trip['from'], -1))->format('l, F j'),
             'deleted' => Carbon::parse(TripWatch::shift($trip['to'], 1))->format('F j'),

@@ -8,4 +8,4 @@ Please confirm that you'd like email alerts for **{{ resort|md }}**: {{ what|md 
     Confirm alerts
 {% endpartial %}
 
-This link works for {{ days }} {{ days == 1 ? 'day' : 'days' }}. If you didn't ask for these alerts, ignore this email and you won't hear from us.
+This link works {% if until %}until {{ until }}{% else %}for {{ days }} {{ days == 1 ? 'day' : 'days' }}{% endif %}. If you didn't ask for these alerts, ignore this email and you won't hear from us.

@@ -10,6 +10,7 @@ description = "What's known about a trip before there's a forecast, and the form
         {% set within %}within {{ trip.within|slice(0, 1) == 'h' ? (trip.within == 'h1' ? "an hour's drive" : trip.within|slice(1) ~ " hours' drive") : trip.within|radius|raw }}{{ trip.passOnly ? ' on your passes' }}{% endset %}
         <p class="trip-known__count">{% if not trip.total %}No resort {{ within|trim|raw }}. Try a wider distance, or every resort.{% elseif not trip.rows|length %}{{ trip.total == 1 ? 'The one resort' : 'None of the ' ~ trip.looked ~ (trip.looked < trip.total ? ' nearest') ~ ' resorts' }} {{ within|trim|raw }} {{ trip.total == 1 ? 'is closed' : 'plans to be open' }} on your days.{% else %}{{ trip.total == 1 ? 'One resort' : trip.total ~ ' resorts' }} {{ within|trim|raw }}{% if trip.rows|length < trip.total %}: {{ trip.rows|length == 1 ? 'here\'s the nearest' : 'here are the ' ~ trip.rows|length ~ ' nearest' }}{% endif %}.{% endif %}{% if trip.closed|length and (trip.rows|length or trip.total > 1) %} {{ trip.rows|length ? "Left out, as they're closed on all your days:" : 'Closed then:' }} {{ trip.closed|slice(0, 6)|join(', ') }}{{ trip.closed|length > 6 ? ' and others' }}.{% endif %}</p>
     {% endif %}
+    {% if trip.passUnknown and trip.rows|length %}<p class="trip-known__count">Which resorts are on your passes that season: not known yet. So these are any of them, and we'll keep to yours once we have the passes.</p>{% endif %}
     {% if trip.rows|length %}
         <ul class="trip-known__resorts" data-count="{{ trip.rows|length }}" style="--rows: {{ 3 + (trip.passes|length ? 1 : 0) + (trip.rated ? 1 : 0) }}">{# (the rows of each tile, lined up across) #}
             {% for r in trip.rows %}
@@ -29,17 +30,17 @@ description = "What's known about a trip before there's a forecast, and the form
         {% if trip.canWrite %}
             <form class="trip-watch" method="post" novalidate>
                 <h3>{{ trip.firstLook ? 'Email me when the forecast arrives' : 'Email me about this trip' }}</h3>
-                <p>{% if trip.once %}One email, {{ trip.start }}: the last word before you go. We delete the trip on {{ trip.deleted }}.{% else %}{% if trip.firstLook %}A first look on {{ trip.firstLook }}{% else %}A first look {{ trip.start }}{% endif %}, an email if a day's rating changes, and a last word on {{ trip.lastWord }}. We delete the trip on {{ trip.deleted }}.{% endif %}</p>
+                <p>{% if trip.once %}One email, {{ trip.start }}: the last word before you go. We delete the trip on {{ trip.deleted }}.{% else %}{% if trip.firstLook %}A first look on {{ trip.firstLook }}{% else %}A first look {{ trip.start }}{% endif %}, {{ trip.whole ? 'one when every day has a forecast, ' }}one if a day's rating changes, and a last word on {{ trip.lastWord }}. We delete the trip on {{ trip.deleted }}.{% endif %}</p>
                 <input type="hidden" name="from" value="{{ trip.from }}"><input type="hidden" name="to" value="{{ trip.to }}">
                 <input type="hidden" name="where" value="{{ trip.near ? 'near' : 'resorts' }}">
                 <input type="hidden" name="resorts" value="{{ trip.near ? '' : trip.rows|map(r => r.slug)|join(',') }}"><input type="hidden" name="area" value="{{ trip.sealed }}"><input type="hidden" name="within" value="{{ trip.within }}">
-                <input type="hidden" name="passes" value="{{ trip.passes|join(',') }}"><input type="hidden" name="pass_only" value="{{ trip.passOnly ? 1 }}">
+                <input type="hidden" name="passes" value="{{ trip.passes|join(',') }}"><input type="hidden" name="pass_only" value="{{ trip.passOnly or trip.passUnknown ? 1 }}">
                 <div class="trip-watch__row">
                     <input type="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
                     <button type="submit" class="btn btn-primary">Watch this trip</button>
                 </div>
                 <p class="alerts-form__message" role="status" hidden></p>
-                <p class="alerts-form__fine">We'll email a link to confirm. At most one email a day, in the early evening there, never at night. Stop any time. <a href="/privacy">Privacy</a></p>
+                <p class="alerts-form__fine">We'll email a link to confirm. At most one email a day for each trip, in the early evening there. Stop any time. <a href="/privacy">Privacy</a></p>
                 {# Hidden from people; bots fill it in (ignored). #}
                 <span class="correction-form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
             </form>

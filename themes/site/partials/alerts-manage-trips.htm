@@ -5,13 +5,17 @@ description = "The manage page's trips to watch (TripAlerts::prepareTrips): each
     <form class="alerts-manage trips-manage" data-request="Alerts::onSaveTrips" data-request-data="token: '{{ subscriber.token }}'">
         {% for t in tripSubscriptions %}
             <fieldset class="alerts-manage__resort">
-                <legend>{{ t.area ? 'Trip near ' ~ t.area : 'Trip to ' }}{% for r in t.resorts %}<a href="{{ r.url }}">{{ r.name }}</a>{{ loop.last ? '' : (loop.revindex0 == 1 ? ' and ' : ', ') }}{% endfor %}</legend>
+                <legend>{{ t.empty ? 'Your trip, ' ~ t.days : (t.area ? 'Trip near ' ~ t.area : 'Trip to ') }}{% for r in t.resorts %}<a href="{{ r.url }}">{{ r.name }}</a>{{ loop.last ? '' : (loop.revindex0 == 1 ? ' and ' : ', ') }}{% endfor %}</legend>
+                {% if t.empty %}
+                <p class="trips-manage__next">{{ t.gone == 1 ? 'The resort you picked is' : 'The resorts you picked are' }} no longer on this site, so there's nothing for us to send. We delete this trip on {{ t.deleted }}, or remove it now.</p>
+                {% else %}
                 <p class="trips-manage__next">{{ t.next }}{% if t.gone %} {{ t.gone == 1 ? 'One resort' : t.gone ~ ' resorts' }} you picked {{ t.gone == 1 ? 'is' : 'are' }} no longer on this site, so we've left {{ t.gone == 1 ? 'it' : 'them' }} out.{% endif %}</p>
                 <div class="trips-manage__days">
                     <label>First day <input type="date" name="trips[{{ t.id }}][from]" value="{{ t.from }}" min="{{ t.min }}" max="{{ t.max }}" class="form-control"></label>
                     <label>Last day <input type="date" name="trips[{{ t.id }}][to]" value="{{ t.to }}" min="{{ t.min }}" max="{{ t.max }}" class="form-control"></label>
                 </div>
                 <p class="trips-manage__next">{% if t.within %}Within {{ t.within|slice(0, 1) == 'h' ? (t.within == 'h1' ? "an hour's drive" : t.within|slice(1) ~ " hours' drive") : t.within|radius|raw }}{{ t.passOnly ? ', only on your ' ~ t.passes }}. {% endif %}New days start with a new first look. We delete this trip on {{ t.deleted }}.</p>
+                {% endif %}
                 <button type="button" class="btn btn-link btn-sm alerts-manage__remove"
                     data-request="Alerts::onRemove" data-request-data="token: '{{ subscriber.token }}', id: {{ t.id }}">Remove this trip</button>
             </fieldset>

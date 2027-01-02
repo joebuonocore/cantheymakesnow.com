@@ -21,6 +21,7 @@ meta_description = "Get an email when your ski resort can make snow, or when a p
                     <h1 class="page-title">Confirm your alerts</h1>
                     <p>{% if adding %}You'll {{ subscription.subscriber.unsubscribed_at ? '' : 'also ' }}get {{ adding }} for <strong>{{ subscription.placeLabel() }}</strong>, at {{ subscription.subscriber.email }}.{% if not subscription.subscriber.unsubscribed_at %} The alerts you have now stay on.{% endif %}{% else %}We'll email {{ subscription.subscriber.email }} about <strong>{{ subscription.placeLabel() }}</strong>: {{ subscription.describe() }}.{% endif %}</p>
                     {% if subscription.subscriber.unsubscribed_at %}<p>Only this alert will start. The ones you stopped will stay off.</p>{% endif %}
+                    {% if not adding and subscription.confirmStops() %}<p>Press the button by {{ subscription.confirmStops() }}. After that it's too late for us to write before your trip.</p>{% endif %}
                     <form method="post">
                         <button type="submit" class="btn btn-primary">Confirm alerts</button>
                     </form>
@@ -68,7 +69,7 @@ meta_description = "Get an email when your ski resort can make snow, or when a p
                             <li><strong>Powder</strong>: when 3″, 6″ or 12″ of new snow is forecast in the next 48 hours.</li>
                             <li><strong>Powder near you</strong>: when any resort open for the season within 100, 200 or 300 miles (160, 320 or 480 km) of a town is forecast for 3″, 6″ or 12″, in one email, the biggest storms first (up to 25 resorts).</li>
                             <li><strong>Where to ski this weekend</strong>: every Thursday afternoon, the best resorts near you for Friday to Sunday, by how good the days look, new snow and snowmaking (only on your passes, if you like).</li>
-                            <li><strong>Trips</strong>: for dates weeks ahead, a first look a week before, a note when a day's rating changes, and a last word the evening before. Set one up in <a href="{{ 'trip-planner'|page({}, false) }}#going-later">the trip planner</a>.</li>
+                            <li><strong>Trips</strong>: for dates weeks ahead, a first look a week before, one when every day has a forecast, one when a day's rating changes, and a last word the evening before. At most one email a day for each trip. Set one up in <a href="{{ 'trip-planner'|page({}, false) }}#going-later">the trip planner</a>.</li>
                             <li><strong>Pass sales</strong>: when the passes you pick (Epic, Ikon, Indy, Mountain Collective or a regional one) go on sale for next season and, where the pass gives its dates, a few days before prices go up and before sales end. Then see which one fits you in <a href="{{ 'pass-planner'|page({}, false) }}">the pass planner</a>.</li>
                         </ul>
                         <p>At most one email per resort (or area) per alert type per day, never between 10 PM and 6 AM resort time. To sign up for a resort, look it up and tap <strong>{% partial 'icon' name='bell' %}Get alerts</strong>.</p>

@@ -172,6 +172,13 @@ class TripFacts
         return [implode(' ', $say), $shut];
     }
 
+    /** The pass season a trip falls in, or null when we don't have that one's passes yet. */
+    public static function passSeason(string $from, string $to): ?array
+    {
+        $season = Passes::current(Carbon::parse("{$from} 12:00", Passes::TIME_ZONE));
+        return $season && $from >= $season['starts'] && $to <= $season['ends'] ? $season : null;
+    }
+
     /**
      * Each of the visitor's passes at a resort on a trip's dates: 'texts' (one a pass that includes it, or one
      * line when none does), 'off' (dates none of them covers) and 'on' (one of them includes the resort).
@@ -180,8 +187,7 @@ class TripFacts
     public static function passes(string $slug, ?string $state, array $dates, array $shut, array $passIds): array
     {
         $at = Carbon::parse($dates[0] . ' 12:00', Passes::TIME_ZONE);
-        $season = Passes::current($at);
-        if (!$season || $dates[0] < $season['starts'] || end($dates) > $season['ends']) {
+        if (!self::passSeason($dates[0], end($dates))) {
             return ['texts' => ["Not known yet: we don't have the passes for that season."], 'off' => [], 'on' => false];
         }
         $texts = [];
