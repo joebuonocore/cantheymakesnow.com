@@ -44,10 +44,10 @@
 .compare-grid.compare-grid :is(th, td) { padding-inline: 0.5rem 0.9rem; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
 .compare-grid.compare-grid thead th { vertical-align: bottom; font-size: 0.85rem; color: inherit; }
 .compare-grid.compare-grid :is(tbody th, thead th:first-child) { padding-left: 0; overflow-wrap: break-word; }
-.compare-grid__head { display: flex; align-items: flex-end; gap: 0.35rem; }
-.compare-grid__head .top-list__state { font-weight: 400; }
-.compare-grid__sub { flex: 1 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.35rem; }
-.compare-grid__head .compare-grid__remove { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: -0.3rem 0; border-radius: var(--radius-sm); color: var(--text-muted); font-size: 1.15rem; line-height: 1; text-decoration: none; }
+/* The name, then its state with the x at the right (under it where there's no room). */
+.compare-grid__sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; font-weight: 400; }
+.compare-grid__sub .top-list__state { overflow-wrap: normal; }
+.compare-grid__head .compare-grid__remove { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: -0.25rem -0.4rem -0.25rem 0; border-radius: var(--radius-sm); color: var(--text-muted); font-size: 1.15rem; line-height: 1; text-decoration: none; }
 @media (hover: hover) { .compare-grid__remove:hover { background: var(--tile); color: var(--bs-body-color); } }
 .compare-grid__line { display: block; }
 .compare-grid__note, .compare-grid__unknown { color: var(--text-muted); font-size: 0.8rem; font-weight: 400; }
@@ -57,11 +57,17 @@
 .compare-grid tbody th, .compare-grid thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
 .compare-group.compare-group :is(th, td) { padding-top: 1.1rem; font-size: 0.8rem; font-weight: 700; }
 .compare-group td span { display: none; }
-.compare-split.compare-split { gap: 0.45rem; margin: 0; }
-.compare-split.compare-split li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.5rem; }
-.compare-split .rating-open__meter { grid-column: 1 / -1; grid-row: 2; }
+/* Trails by difficulty: the name, the count, and the bar under both; in a narrow column the count has its own line. */
+.compare-split { container-type: inline-size; overflow-wrap: normal; }
+.compare-split .rating-open.rating-open { gap: 0.45rem; margin: 0; }
+.compare-split .rating-open li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.5rem; }
+.compare-split .rating-open__meter.rating-open__meter { grid-column: 1 / -1; grid-row: 2; }
 .compare-split .rating-open__name { align-items: baseline; }
-.compare-split .rating-symbol { white-space: nowrap; overflow-wrap: normal; }
+.compare-split .rating-symbol { white-space: nowrap; }
+@container (max-width: 12rem) {
+    .compare-split .rating-open__n { grid-column: 1 / -1; grid-row: 2; text-align: left; }
+    .compare-split .rating-open__meter.rating-open__meter { grid-row: 3; }
+}
 .compare-week__snow { display: block; margin-top: 0.15rem; }
 .compare-week td.is-best { background: color-mix(in srgb, var(--answer-yes) 14%, transparent); border-radius: 6px; }
 .compare-week td.is-blacked { background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--chart-grid) 70%, transparent) 6px 12px); }
@@ -75,8 +81,8 @@
 .compare-scroll:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
 .compare-hint { display: none; margin: 0 0 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
 
-/* (Beside the map its columns are narrow: the state goes under the name, as on phones.) */
-.compare-cards > .split .compare-grid__head { display: block; }
+/* (Narrower beside the map.) */
+.compare-cards > .split .compare-grid thead th { padding-right: 0.5rem; font-size: 0.78rem; }
 .compare-cards > .split .compare-grid { --first: 8.5rem; min-width: calc(var(--first) + var(--n) * 5.25rem); }
 @media (max-width: 767.98px) {
     /* Two resorts fit; of three or four, the next one always shows in part. */
@@ -85,23 +91,19 @@
     .compare-grid.compare-grid :is(td, thead th:not(:first-child)) { padding-inline: 0.35rem; }
     .compare-grid.compare-grid :is(tbody th, thead th:first-child) { padding-right: 0.4rem; font-size: 0.75rem; }
     .compare-grid.compare-grid thead th { font-size: 0.78rem; }
-    .compare-grid__head { display: block; }
-    .compare-grid__sub { align-items: center; }
     .compare-week .verdict-pill { gap: 0.25rem; padding: 0.15rem 0.35rem 0.15rem 0.25rem; font-size: 0.72rem; }
     .compare-group.compare-group td { color: var(--text-muted); font-size: 0.7rem; }
     .compare-group td span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-    .compare-split .rating-open__n { grid-column: 1 / -1; grid-row: 2; text-align: left; }
-    .compare-split .rating-open__meter { grid-row: 3; }
-    .compare-split.compare-split { margin-inline: -0.25rem; }
+    .compare-split { margin-inline: -0.25rem; }
     .compare-split .rating-open__name { gap: 0.15rem; font-size: 0.7rem; }
     .compare-split .rating-symbol { width: 0.75rem; }
     .compare-grid__long { display: none; } /* (its page has the whole way there) */
     .compare-best__pass { min-height: 3em; margin-bottom: 0.25rem; }
     .compare-best__pass[data-slugs*=","] { min-height: 4.5em; }
-    .compare-mine--pass td { height: 9rem; }
+    .compare-mine--pass td { height: 5.5rem; }
     .compare-mine--near td { height: 3.5rem; }
 }
-@media (max-width: 359.98px) { .compare-mine--pass td { height: 10.5rem; } .compare-split .rating-open__name { gap: 0.1rem; font-size: 0.65rem; } .compare-split .rating-open__name .rating-symbol { width: 0.6rem; } }
+@media (max-width: 359.98px) { .compare-split .rating-open__name { gap: 0.1rem; font-size: 0.65rem; } .compare-split .rating-open__name .rating-symbol { width: 0.6rem; } }
 /* Where three, then four, need scrolling (in em, so it follows the text size as the columns do). */
 @media (max-width: 27.69em) { .compare-cards[data-n="3"] .compare-hint { display: block; } }
 @media (max-width: 33.59em) { .compare-cards[data-n="4"] .compare-hint { display: block; } }

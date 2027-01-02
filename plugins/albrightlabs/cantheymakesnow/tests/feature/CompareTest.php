@@ -161,7 +161,7 @@ class CompareTest extends SiteTestCase
         $this->assertStringContainsString('Sat, Jan 9 there', $text);
         preg_match('#<script type="application/json" id="compareFacts">(.*?)</script>#s', $html, $m);
         $facts = json_decode($m[1], true);
-        $this->assertSame(['name' => 'Test Full Pass', 'days' => '5 days', 'ranges' => [['2027-01-09', '2027-01-10']], 'unstated' => false], $facts['test-peak']['passes']['test-full']);
+        $this->assertSame(['name' => 'Test Full Pass', 'days' => '5 days', 'unstated' => false, 'ranges' => [['2027-01-09', '2027-01-10']]], $facts['test-peak']['passes']['test-full']);
         $this->assertSame([[], 140.6], [$facts['test-yama']['passes'], $facts['test-yama']['lon']]);
     }
 }

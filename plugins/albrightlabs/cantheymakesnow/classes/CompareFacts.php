@@ -1,6 +1,7 @@
 <?php namespace AlbrightLabs\CanTheyMakeSnow\Classes;
 
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Cache;
 use AlbrightLabs\CanTheyMakeSnow\Models\Resort;
 
 /**
@@ -13,30 +14,64 @@ class CompareFacts
     /** Getting there, in a few words, by GettingThere's train ('' for a bus or shuttle only). */
     const WAYS = ['resort' => 'Train to the resort', 'near' => 'Train, then a bus or shuttle', 'taxi' => 'Train, then a taxi', '' => 'Bus or shuttle'];
 
-    /** Each resort's facts (see describe()), by slug. Unknown slugs are left out. */
+    /** How long a resort's column is kept, in seconds: it comes from a dozen places, and a popular resort is in many comparisons. */
+    const KEEP_SECONDS = 300;
+    const CACHE = 'compare-facts-1:'; // (A new number whenever the columns change shape.)
+
+    /** Each resort's facts (see describe()), by slug, in this order. Unknown slugs are left out. */
     public static function forSlugs(array $slugs, ?Carbon $now = null): array
     {
-        if (!$slugs) {
-            return [];
-        }
-        $now = $now ?: Carbon::now('UTC');
-        $listed = ResortLists::facts();
         $out = [];
-        foreach (Resort::isEnabled()->whereIn('slug', $slugs)->get(['id', 'slug', 'name', 'state', 'time_zone', 'lat', 'lon', 'base_elev_ft', 'summit_elev_ft', 'ids', 'profile']) as $r) {
-            $status = LiftStatus::forResort($r->id, $r->time_zone ?: 'America/New_York', $now);
-            $season = SeasonFacts::today($r, $status, $now);
-            $out[$r->slug] = self::describe([
-                'baseFt' => $r->base_elev_ft, 'summitFt' => $r->summit_elev_ft, 'date' => $season['date'],
-                'listed' => $listed[$r->slug] ?? [], 'status' => $status, 'hours' => $season['hours'],
-                'profile' => ResortHub::profileFor((array) $r->ids, (array) $r->profile, LiftCensus::forResort($r->id, $r->slug), ResortHub::overrides($r->slug), Europe::has($r->state)),
-                'snowmaking' => SnowmakingFacts::forSlug($r->slug),
-            ]) + [
-                // For the rows the browser fills in: where it is, and the passes that cover it.
-                'lat' => (float) $r->lat, 'lon' => (float) $r->lon,
-                'passes' => array_map(fn ($p) => array_intersect_key($p, ['name' => 1, 'days' => 1, 'ranges' => 1, 'unstated' => 1]), SnowReport::passAccess(Passes::forResort($r->slug, $now))),
-            ];
+        $listed = null;
+        foreach ($slugs as $slug) {
+            $make = function () use ($slug, $now, &$listed) {
+                $listed ??= ResortLists::facts(); // (read once, and only when a column isn't kept)
+                return self::work($slug, $listed[$slug] ?? [], $now ?: Carbon::now('UTC'));
+            };
+            $out[$slug] = app()->runningUnitTests() ? $make() : Cache::remember(self::CACHE . $slug, self::KEEP_SECONDS, $make);
         }
-        return self::sameRatings(array_replace(array_intersect_key(array_flip($slugs), $out), $out));
+        return self::sameRatings(array_filter($out));
+    }
+
+    /** One resort's column from scratch. $row: its ResortLists::facts() row. */
+    protected static function work(string $slug, array $row, Carbon $now): ?array
+    {
+        $r = Resort::isEnabled()->where('slug', $slug)->first(['id', 'slug', 'name', 'state', 'time_zone', 'lat', 'lon', 'base_elev_ft', 'summit_elev_ft', 'ids', 'profile']);
+        if (!$r) {
+            return null;
+        }
+        $zone = $r->time_zone ?: 'America/New_York';
+        // Its report and its usual hours are only worth reading for what the list's row doesn't already say.
+        $usual = empty($row['hours']);
+        $status = $usual || ($row['kind'] ?? null) === 'running' ? LiftStatus::forResort($r->id, $zone, $now) : null;
+        return self::describe([
+            'baseFt' => $r->base_elev_ft, 'summitFt' => $r->summit_elev_ft, 'date' => $now->copy()->setTimezone($zone)->toDateString(),
+            'listed' => $row, 'status' => $status, 'hours' => $usual ? SeasonFacts::today($r, $status, $now)['hours'] : null,
+            'profile' => ResortHub::profileFor((array) $r->ids, (array) $r->profile, LiftCensus::forResort($r->id, $slug), ResortHub::overrides($slug), Europe::has($r->state)),
+            'snowmaking' => SnowmakingFacts::forSlug($slug),
+        ]) + [
+            // For the rows the browser fills in: where it is, and the passes that cover it.
+            'lat' => (float) $r->lat, 'lon' => (float) $r->lon, 'passes' => self::passes($slug, $now),
+        ];
+    }
+
+    /**
+     * The passes that cover a resort, for "Your pass" (compare.js), by product: name, days ("5 days"), ranges still to come (blacked out, or with
+     * a third value the days of the week it isn't valid, as SnowReport::passAccess() has them) and unstated (its site doesn't say whether there are any).
+     */
+    protected static function passes(string $slug, Carbon $now): array
+    {
+        $today = Passes::today($now);
+        $last = Carbon::parse($today)->addDays(DayVerdict::DAYS + 1)->toDateString();
+        $out = [];
+        foreach (Passes::forResort($slug, $now) as $entry) {
+            foreach ($entry['products'] as ['product' => $product, 'access' => $a]) {
+                $out[$product['id']] = ['name' => $product['name'], 'days' => $a['daysLabel'], 'unstated' => $a['unstated'], 'ranges' => [
+                    ...array_values(array_filter($a['blackouts'], fn ($r) => $r[1] >= $today && $r[0] <= $last)),
+                    ...array_map(fn ($d) => [$d, $d, 1], Passes::offDates($a, $today, $last))]];
+            }
+        }
+        return $out;
     }
 
     /**
@@ -174,7 +209,7 @@ class CompareFacts
             $drier = array_filter($sure, fn ($c) => $c['rank'][0] == $best['rank'][0] && $c['rank'][1] < $best['rank'][1]);
             $word = $best['rating'] === 'powder' && count($same) === 1 ? 'a powder day' : "{$all}rated " . $rated($best['rating']);
             // What sets it apart from others with the same rating, when that's its snow.
-            $word .= $drier ? ', with the most new snow of the ' . $rated($best['rating']) . ' days' : '';
+            $word .= $drier ? ', with the most new snow of the ' . str_replace('Powder', 'powder', $rated($best['rating'])) . ' days' : '';
             $higher = $maybe && $maybe['rank'] > $best['rank'];
             $lead = $best['rating'] !== 'fair' ? 'Best day: ' . $at($same) . ", {$word}."
                 : ($higher ? 'Best day we can be sure of: ' : 'No day here is rated Good. The best is ') . $at($same) . ", {$word}.";

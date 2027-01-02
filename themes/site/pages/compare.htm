@@ -44,11 +44,12 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                         <select name="r[]" class="form-select"{{ i == full ? ' data-compare-list' }}>
                             <option value="">Choose a resort</option>
                             {% if i != full %}{% if picked[i] is defined %}<option value="{{ picked[i].slug }}" selected>{{ picked[i].name }}</option>{% endif %}{% else %}
+                            {% set chosen = picked[i].slug ?? '' %}
                             {% for group in groups %}
                                 {# The country switch hides the other country's groups, but never the one already picked. #}
-                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }}{% if picked[i] is defined and picked[i].slug in group.resorts|map(r => r.slug) %} data-cc-keep{% endif %}>
+                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }}{% if chosen and chosen in group.resorts|map(r => r.slug) %} data-cc-keep{% endif %}>
                                     {% for r in group.resorts %}
-                                        <option value="{{ r.slug }}"{{ picked[i] is defined and picked[i].slug == r.slug ? ' selected' }}>{{ r.name }}</option>
+                                        <option value="{{ r.slug }}"{{ r.slug == chosen ? ' selected' }}>{{ r.name }}</option>
                                     {% endfor %}
                                 </optgroup>
                             {% endfor %}{% endif %}
@@ -88,6 +89,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                         <div class="state-table__scroll compare-scroll" role="region" aria-labelledby="compareWeekTitle" tabindex="0">
                             <table class="state-table compare-grid compare-week">
                                 {% partial 'compare-head' picked=picked first='Day' %}
+                                {% set pills = {} %}{# Each kind of badge is drawn once: there are up to 28. #}
                                 <tbody>
                                     {% for day in compare.days %}
                                         <tr data-date="{{ day.date }}">
@@ -95,7 +97,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                                             {% for row in picked %}
                                                 {% set d = day.cells[row.slug] %}
                                                 <td data-slug="{{ row.slug }}"{{ row.slug in day.best ? ' class="is-best"' }}>{% if d %}
-                                                    {% if d.rating %}{% partial 'rating-pill' d=d day=false %}{% elseif d.over %}<span class="compare-grid__note">Lifts done for today</span>{% endif %}
+                                                    {% if d.rating %}{% set kind = d.rating ~ d.early ~ '?' ~ d.check %}{% if pills[kind] is not defined %}{% set pill %}{% partial 'rating-pill' d=d day=false %}{% endset %}{% set pills = pills|merge({(kind): pill}) %}{% endif %}{{ pills[kind]|raw }}{% elseif d.over %}<span class="compare-grid__note">Lifts done for today</span>{% endif %}
                                                     {% if d.rating != 'closed' %}<span class="compare-week__snow">{{ d.snow is null ? dash|raw : d.snow|snow|raw }}{% if d.smHours is not null %} <span class="compare-grid__note">· {{ d.smHours }} h</span>{% endif %}</span>{% endif %}
                                                     {% if row.slug in day.best and picked|length > 1 %}<span class="visually-hidden">(best that day)</span>{% endif %}
                                                 {% elseif row.fresh and day.date < row.today %}<span class="compare-grid__note">Already {{ row.today|date('l', false) }} there</span>{% else %}{{ dash|raw }}{% endif %}</td>
@@ -125,7 +127,7 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                                 <tr><th scope="row">Vertical</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.vertical %}<strong>{{ f.vertical|height|raw }}</strong>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
                                 <tr><th scope="row">Summit</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{{ f.summit ? f.summit|height|raw : unknown|raw }}</td>{% endfor %}</tr>
                                 <tr><th scope="row">Trails</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.trails and f.trails.total %}<strong>{{ f.trails.total }}</strong>{% if f.trails.miles %}<span class="compare-grid__line compare-grid__note">{{ f.trails.miles|runLength|raw }} in all</span>{% endif %}{% elseif f.trails and f.trails.miles %}<strong>{{ f.trails.miles|runLength|raw }}</strong> <span class="compare-grid__note">of runs</span>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
-                                <tr><th scope="row">By difficulty</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.split|length %}<ul class="rating-open compare-split" role="list">{% for b in f.split %}<li data-rating="{{ b.key }}"><span class="rating-open__name"><span class="rating-symbol" aria-hidden="true">{{ b.symbol }}</span>{{ b.label }}</span><span class="rating-open__meter" aria-hidden="true"><span style="width: {{ b.share }}%;"></span></span><span class="rating-open__n"><strong>{{ f.byLength ? b.miles|runLength|raw : b.n }}</strong> · {{ b.share }}%</span></li>{% endfor %}</ul>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
+                                <tr><th scope="row">By difficulty</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.split|length %}<div class="compare-split"><ul class="rating-open" role="list">{% for b in f.split %}<li data-rating="{{ b.key }}"><span class="rating-open__name"><span class="rating-symbol" aria-hidden="true">{{ b.symbol }}</span>{{ b.label }}</span><span class="rating-open__meter" aria-hidden="true"><span style="width: {{ b.share }}%;"></span></span><span class="rating-open__n"><strong>{{ f.byLength ? b.miles|runLength|raw : b.n }}</strong> · {{ b.share }}%</span></li>{% endfor %}</ul></div>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
                                 <tr><th scope="row">Lifts</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.lifts %}<strong>{{ f.lifts.total }}</strong>{% if f.lifts.types %}<span class="compare-grid__line compare-grid__note">{{ f.lifts.types }}</span>{% endif %}{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
                                 <tr><th scope="row">Night skiing</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{{ f.night ? f.night|replace({' AM': ' AM', ' PM': ' PM'}) : unknown|raw }}</td>{% endfor %}</tr>
                                 <tr><th scope="row">Snowmaking coverage</th>{% for row in picked %}{% set s = facts[row.slug].snowmaking %}<td>{% if not s %}{{ unknown|raw }}{% elseif s.none %}None: natural snow only{% elseif s.coverage %}{{ s.coverage }}{% if s.whole or s.acres %}<span class="compare-grid__line compare-grid__note">{{ s.whole ? 'whole region' }}{{ s.whole and s.acres ? ', ' }}{% if s.acres %}{{ s.acres|area(s.skiable)|raw }}{% endif %}</span>{% endif %}{% elseif s.acres %}{{ s.acres|area|raw }}{% else %}Makes snow, share not known{% endif %}</td>{% endfor %}</tr>
@@ -153,10 +155,10 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                                 {% partial 'compare-head' picked=picked first='Measure' %}
                                 <tbody>
                                     <tr><th scope="row">Can they make snow now?</th>{% for row in picked %}{% set yes = row.tier in ['ideal', 'great', 'marginal'] %}<td>{% if row.fresh %}<span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span>{% if row.natural %}<span class="compare-grid__line compare-grid__note">natural snow only</span>{% endif %}{% else %}<span class="state-table__stale">Not checked recently</span>{% endif %}</td>{% endfor %}</tr>
-                                    <tr><th scope="row">New snow, next 24 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[24] is not null ? row.totals[24]|snow|raw : dash|raw }}</td>{% endfor %}</tr>
-                                    <tr><th scope="row">New snow, next 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[48] is not null ? row.totals[48]|snow|raw : dash|raw }}</td>{% endfor %}</tr>
-                                    <tr><th scope="row">Snowmaking, next 48 h</th>{% for row in picked %}{% set sm = row.snowmaking %}<td>{% if row.natural %}None{% elseif row.fresh and sm.hours is not null %}{{ sm.hours }} h{% if sm.starts and sm.starts != 'now' %}<span class="compare-grid__line compare-grid__note">from {{ sm.starts }}</span>{% endif %}{% else %}{{ dash|raw }}{% endif %}</td>{% endfor %}</tr>
-                                    <tr><th scope="row">Coldest wet-bulb, 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.snowmaking.coldestWetBulbC is not null ? row.snowmaking.coldestWetBulbC|temp|raw : dash|raw }}</td>{% endfor %}</tr>
+                                    <tr><th scope="row">New snow, next 24 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[24] is not null ? row.totals[24]|snow|raw : dash|raw }}</td>{% endfor %}</tr>
+                                    <tr><th scope="row">New snow, next 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[48] is not null ? row.totals[48]|snow|raw : dash|raw }}</td>{% endfor %}</tr>
+                                    <tr><th scope="row">Snowmaking, next 48 h</th>{% for row in picked %}{% set sm = row.snowmaking %}<td>{% if row.natural %}None{% elseif row.fresh and sm.hours is not null %}{{ sm.hours }} h{% if sm.starts and sm.starts != 'now' %}<span class="compare-grid__line compare-grid__note">from {{ sm.starts }}</span>{% endif %}{% else %}{{ dash|raw }}{% endif %}</td>{% endfor %}</tr>
+                                    <tr><th scope="row">Coldest wet-bulb, 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.snowmaking.coldestWetBulbC is not null ? row.snowmaking.coldestWetBulbC|temp|raw : dash|raw }}</td>{% endfor %}</tr>
                                 </tbody>
                             </table>
                         </div>
