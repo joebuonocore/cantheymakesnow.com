@@ -12,6 +12,8 @@ meta_description = "Add a live card to your website, blog or ski club page showi
     <section class="screen__content page-width">
         <div class="wide-page embed-page">
             <h1 class="page-title">Add a snowmaking widget to your site</h1>
+            {# Most people who open this page want a forecast, not a widget. #}
+            <p class="list-card embed-find"><span><strong>Looking for a forecast?</strong> This page is for people with a website. Each resort's forecast has its own page.</span> <a class="btn btn-primary" href="{{ 'home'|page({}, false) }}">Find a resort's forecast</a></p>
             <p class="prose">Show a live card for any resort on your website, blog or ski club page: can they make snow right now, how many of the next 48 hours they can, and how much new snow is coming. It follows NOAA's forecast (Open-Meteo's outside the US), rechecked every hour. Free, with no sign-up, no cookies and no tracking.</p>
 
             <div class="embed-layout">

@@ -196,6 +196,8 @@ class Plugin extends PluginBase
                     ->sortBy('name')->values()->all(),
                 // Regions with an enabled resort (Resort::REGIONS), for the footer and directory.
                 'resortRegions' => fn () => Resort::activeRegions(),
+                // The next day's rating beside a resort in a list: "Sat Good" (NextDay), or nothing.
+                'ratingPill' => [fn ($slug) => \AlbrightLabs\CanTheyMakeSnow\Classes\NextDay::pill((string) $slug), 'options' => ['is_safe' => ['html']]],
                 // A row of the overnight parking and uphill lists, in words.
                 'rule' => fn ($row) => \AlbrightLabs\CanTheyMakeSnow\Classes\SkiCulture::listed((array) $row),
                 'findLinks' => fn () => \AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists::footer(),

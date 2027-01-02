@@ -1,0 +1,26 @@
+description = "On the \"which resorts\" pages, above the list: as it is or nearest to you, and only on your passes (lists.js). The list itself stays as the server wrote it; the nearest one is made from its rows. Hidden without scripts. Expects list (ResortLists::page)."
+==
+{% set by = list.spring ?? false ? 'Latest to close' : {'overnight-parking': 'By answer', 'ski-by-train': 'Train or bus', 'most-snowmaking': 'Most first'}[list.topic] ?? {NA: 'By state', JP: 'By prefecture'}[list.country] ?? 'By region' %}
+<section class="list-card near-bar" aria-label="Sort and filter the list" data-near-bar="{{ list.topic }}" data-what="{{ {'open-now': 'open today, or should be', 'night-skiing': 'with night skiing', 'ski-by-train': 'by train or bus', 'most-snowmaking': 'with published figures', 'overnight-parking': 'where you can stay overnight', 'uphill-skiing': 'with an uphill policy'}[list.topic] }}">
+    <div class="near-bar__row">
+        <div class="seg-toggle" role="group" aria-label="Order">
+            <button type="button" data-list-by="place" aria-pressed="true">{{ by }}</button>
+            <button type="button" data-list-by="near" aria-pressed="false">Nearest to you</button>
+        </div>
+        <label class="near-bar__mine"><input type="checkbox" class="form-check-input" data-list-mine autocomplete="off"> Only on my passes</label>
+    </div>
+    <form class="near-bar__place" novalidate hidden>
+        <label for="nearBarPlace">Where do you travel from?</label>
+        <div class="input-group">
+            <button type="button" class="btn btn-outline-secondary" data-near-locate title="Use my location" aria-label="Use my location">{% partial 'icon' name='locate' %}</button>
+            {# (A place, not an account field: keep password managers' pop-ups off it.) #}
+            <input type="text" class="form-control" id="nearBarPlace" name="q" maxlength="120" placeholder="Town, zip code or ski resort" autocomplete="off" aria-describedby="nearBarHint" data-1p-ignore data-lpignore="true" data-bwignore>
+            <button type="submit" class="btn btn-primary">Set</button>
+        </div>
+        <p class="near-bar__hint" id="nearBarHint">Kept in this browser as your starting point across the site. <button type="button" class="near-bar__link" data-near-cancel>Cancel</button></p>
+        <p class="near-bar__error" role="alert" hidden></p>
+    </form>
+    <p class="near-bar__say" hidden><span role="status"></span> <button type="button" class="near-bar__link" data-near-change>Start somewhere else</button></p>
+    {% partial 'rating-note' %}
+</section>
+<div class="near-list" data-near-list hidden></div>
