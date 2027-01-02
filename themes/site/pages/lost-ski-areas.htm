@@ -68,6 +68,9 @@ function onStart()
         return;
     }
     $this['index'] = LostSkiAreas::index();
+    // The way on from here: how many resorts we track in each state now.
+    $this['tracked'] = \AlbrightLabs\CanTheyMakeSnow\Models\Resort::isEnabled()->toBase()->selectRaw('state, COUNT(*) AS n')->groupBy('state')->pluck('n', 'state')
+        ->map(fn ($n, $code) => ['n' => $n, 'url' => \AlbrightLabs\CanTheyMakeSnow\Models\Resort::stateUrl($code)])->all();
     $this['canonicalUrl'] = LostSkiAreas::url();
     $this['jsonLd'] = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [$home, $hub]];
 }
@@ -178,6 +181,7 @@ function notFound()
             <header class="lost-head">
                 <h1 class="page-title">Lost ski areas</h1>
                 <p class="prose">Skimap.org lists {{ index.total|number_format }} ski areas in the US, Canada, Austria, Switzerland, France, Italy, Japan, Australia and New Zealand that have closed, many of them small hills that gave up for want of snow, skiers or money. Here they are by country and state, with links to their history and old trail maps and the nearest resort still open. {{ index.pageCount }} have a page of their own, with a short history or the runs and lifts still on the map.</p>
+                <p class="prose">Want to ski there now? Beside each state's count is a link to the resorts we track there. Or see <a href="{{ 'open-now'|page({}, false) }}#nearest">the resorts open today, nearest to you first</a>.</p>
             </header>
             <div class="lost-map lost-map--wide" data-lost-map aria-label="Map of lost ski areas"></div>
             <script type="application/json" data-lost-pins>{{ index.pins|jsonScript|raw }}</script>
@@ -186,7 +190,7 @@ function notFound()
                 {% if states|length %}
                     <h2 class="section-title lost-country">{{ label }}</h2>
                     <ul class="lost-states" role="list">
-                        {% for s in states %}<li><a href="{{ s.url }}">{{ s.name }}</a> <span class="lost-muted">{{ s.count }}</span></li>{% endfor %}
+                        {% for s in states %}<li><a href="{{ s.url }}">{{ s.name }}</a> <span class="lost-muted">{{ s.count }}{% set now = tracked[s.code] ?? null %}{% if now %} · <a href="{{ now.url }}">{{ now.n }} {{ now.n == 1 ? 'resort' : 'resorts' }}<span class="visually-hidden"> in {{ s.name }} now</span></a>{% endif %}</span></li>{% endfor %}
                     </ul>
                 {% endif %}
             {% endfor %}
@@ -204,7 +208,7 @@ function notFound()
                     <p class="state-table__note">States, prefectures and regions where Skimap.org lists only one or two closed ski areas.</p>
                     <dl class="lost-pages">
                         {% for s in index.small %}
-                            <div id="{{ s.slug }}"><dt>{{ s.name }}</dt><dd>{% for a in s.areas %}{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.locality %} <span class="lost-muted">({{ a.locality }})</span>{% endif %}{{ loop.last ? '' : ' · ' }}{% endfor %}</dd></div>
+                            <div id="{{ s.slug }}"><dt>{{ s.name }}</dt><dd>{% for a in s.areas %}{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.locality %} <span class="lost-muted">({{ a.locality }})</span>{% endif %}{{ loop.last ? '' : ' · ' }}{% endfor %}{% set now = tracked[s.code] ?? null %}{% if now %} <span class="lost-muted">· <a href="{{ now.url }}">{{ now.n }} {{ now.n == 1 ? 'resort' : 'resorts' }}<span class="visually-hidden"> in {{ s.name }}</span> now</a></span>{% endif %}</dd></div>
                         {% endfor %}
                     </dl>
                 </section>

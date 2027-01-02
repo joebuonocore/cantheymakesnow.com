@@ -11,6 +11,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
 <section class="list-card" aria-labelledby="bestTitle">
     <h2 class="section-title" id="bestTitle">Best snow conditions for skiing and snowboarding right now</h2>
     <p class="snow-board__intro">Resorts open for the season, ranked by new snow due in the next 24 hours, then whether they can make snow right now.</p>
+    {% partial 'rating-note' %}
     <div data-swap="best" data-swap-hold>
     {% for scope in scopes %}
     {% set best = Locations.bestBoard(scope.codes).rows|slice(0, 5) %}
@@ -22,7 +23,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
                     {% set making = row.tier in ['ideal', 'great', 'marginal'] %}
                     <li>
                         <span>
-                            <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span>
+                            <a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span>{{ ratingPill(row.slug) }}
                             <span class="top-list__detail">{{ row.when|replace({' AM': ' AM', ' PM': ' PM'}) }}{% if row.when and making %} · {% endif %}{% if making %}{{ row.when ? 'c' : 'C' }}an make snow now{% endif %}</span>
                         </span>
                         <strong>{{ snowNow >= 0.1 ? snowNow|snow|raw : 'Can make snow' }}</strong>
@@ -62,6 +63,7 @@ description = "Snow forecast page: resorts ranked by new snow at the base in the
                         </span>
                     {% endif %}
                 </div>
+               {{ ratingPill(row.slug) }}
                 <span class="snow-board__amount">
                     {% for h in [24, 48, 72] %}
                         <span data-window="{{ h }}"{{ h != hours ? ' hidden' }}>{% if row.totals[h] is not null %}{{ row.totals[h]|snow|raw }}{% elseif h == 72 and row.totals[48] is not null %}{# NOAA's amounts often stop a few hours short of 72: at least the 48-hour total. #}<span title="At least: the forecast's amounts stop before 72 hours">{{ row.totals[48]|snow|raw }}+</span>{% else %}n/a{% endif %}</span>

@@ -686,9 +686,9 @@ class SiteTest extends SiteTestCase
 
             // Its state's page: the same words in the table, and the state's own answers.
             $state = $this->get('/resorts/vermont')->assertStatus(200)->assertSee('What ski resorts are open in Vermont right now?')->getContent();
-            $this->assertMatchesRegularExpression('#open-hill">Open-hill</a></th>\s*<td>.{0,120}</td>\s*<td><span class="open-word" data-open="yes">Should\x{a0}be</span></td>\s*<td class="state-table__wrap">9 AM to 4 PM</td>\s*<td class="state-table__wrap">Fri and Sat until 9 PM</td>#u', $state);
-            $this->assertMatchesRegularExpression('#later-hill">Later-hill</a></th>\s*<td>.{0,120}</td>\s*<td><span class="open-word" data-open="no">Opens Jan 9</span></td>\s*<td class="state-table__wrap"><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
-            $this->assertMatchesRegularExpression('#mystery-hill">Mystery-hill</a></th>\s*<td>.{0,120}</td>\s*<td><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
+            $this->assertMatchesRegularExpression('#open-hill">Open-hill</a>[^\n]{0,400}</th>\s*<td>.{0,120}</td>\s*<td><span class="open-word" data-open="yes">Should\x{a0}be</span></td>\s*<td class="state-table__wrap">9 AM to 4 PM</td>\s*<td class="state-table__wrap">Fri and Sat until 9 PM</td>#u', $state);
+            $this->assertMatchesRegularExpression('#later-hill">Later-hill</a>[^\n]{0,400}</th>\s*<td>.{0,120}</td>\s*<td><span class="open-word" data-open="no">Opens Jan 9</span></td>\s*<td class="state-table__wrap"><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
+            $this->assertMatchesRegularExpression('#mystery-hill">Mystery-hill</a>[^\n]{0,400}</th>\s*<td>.{0,120}</td>\s*<td><span aria-hidden="true">–</span><span class="visually-hidden">not known</span></td>#', $state);
             $this->assertStringContainsString('As of Jan 6, 2027, 1 of the 3 ski resorts we track in Vermont should be open. By published dates and ski reports: Open-hill. Not open yet: Later-hill (Jan 9). We can&#039;t confirm: Mystery-hill.', $state);
             $this->assertStringContainsString('By the closing days and lift hours that two of the 3 ski resorts we track in Vermont have posted, Open-hill runs latest, to Apr 4, 2027. Then Later-hill, to Mar 14, 2027.', $state);
             $this->assertStringContainsString('"@type":"FAQPage"', $state);
@@ -696,8 +696,8 @@ class SiteTest extends SiteTestCase
             // And the lists.
             $open = $this->get('/open-now')->assertStatus(200)->assertSee('1 of the 3 ski resorts we track in the US and Canada should be open today, by published dates and ski reports. 1 hasn')->getContent();
             $this->assertMatchesRegularExpression('#Opening soon.*?Sat, Jan 9</strong> <a href="[^"]*/resorts/later-hill">#s', $open);
-            $this->assertMatchesRegularExpression('#open-hill">Open-hill</a></th><td><span class="open-word" data-open="yes">Should\x{a0}be</span></td><td>9\x{a0}AM to 4\x{a0}PM</td><td>Dec 5 to Apr 4</td>#u', $open);
-            $this->get('/night-skiing')->assertStatus(200)->assertSee('Open-hill')->assertSee('Fri and Sat until 9 PM')->assertDontSee('Mystery-hill</a></th>', false);
+            $this->assertMatchesRegularExpression('#open-hill">Open-hill</a>[^\n]{0,400}</th><td><span class="open-word" data-open="yes">Should\x{a0}be</span></td><td>9\x{a0}AM to 4\x{a0}PM</td><td>Dec 5 to Apr 4</td>#u', $open);
+            $this->get('/night-skiing')->assertStatus(200)->assertSee('Open-hill')->assertSee('Fri and Sat until 9 PM')->assertDontSee('/resorts/mystery-hill"', false);
             $this->get('/ski-by-train')->assertStatus(200)->assertSee('Train to the resort')->assertSee('Trains stop at the lifts.');
 
             // One that isn't running this winter hasn't "closed for the season".
@@ -711,7 +711,7 @@ class SiteTest extends SiteTestCase
 
             // In April the same address asks who's still open, latest to close first.
             $this->travelTo(\Carbon\Carbon::parse('2027-04-02 11:00', 'America/New_York'));
-            $this->get('/open-now')->assertStatus(200)->assertSee('Which ski resorts are still open in the US and Canada?')->assertSee('Open, latest to close first')->assertSee('Open-hill')->assertDontSee('later-hill">Later-hill</a></th>', false);
+            $this->get('/open-now')->assertStatus(200)->assertSee('Which ski resorts are still open in the US and Canada?')->assertSee('Open, latest to close first')->assertSee('Open-hill')->assertDontSee('/resorts/later-hill"', false);
         } finally {
             foreach ([$season, $hours, $night, $there] as $class) {
                 $class::use(null);

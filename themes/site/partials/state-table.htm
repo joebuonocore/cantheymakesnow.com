@@ -8,7 +8,8 @@ description = "Below the map and lists on a state's or region's page: every reso
     {% set resortRows = Locations.stateResorts(state.code) %}
     <section class="snow-board">
         <h2 class="section-title">All {% if multi %}<a href="{{ state.url }}">{{ state.name }}</a>{% else %}{{ state.name }}{% endif %} resorts</h2>
-        {% if loop.first %}<p class="state-table__note">Snow guns: can they make snow now. Open today and lift hours are the resorts' own; "Should be" goes by the dates they publish or a ski report. Snowmaking hours and new snow are for the next 48 hours.</p>{% endif %}
+        {% if loop.first %}<p class="state-table__note">Snow guns: can they make snow now. Open today and lift hours are the resorts' own; "Should be" goes by the dates they publish or a ski report. Snowmaking hours and new snow are for the next 48 hours.</p>
+        {% partial 'rating-note' %}{% endif %}
         <div class="state-table__scroll">
             <table class="state-table state-table--wide">
                 <thead>
@@ -17,7 +18,7 @@ description = "Below the map and lists on a state's or region's page: every reso
                 <tbody>
                     {% for row in resortRows %}{% set f = facts[row.slug] ?? {} %}
                         <tr>
-                            <th scope="row"><a href="{{ row.url }}">{{ row.name }}</a></th>
+                            <th scope="row"><a href="{{ row.url }}">{{ row.name }}</a>{{ ratingPill(row.slug) }}</th>
                             {% set yes = row.tier in ['ideal', 'great', 'marginal'] %}
                             <td>{% if row.fresh %}<span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span>{% else %}{{ dash|raw }}{% endif %}</td>
                             <td>{% partial 'open-word' r={word: f.word ?? null, kind: f.kind ?? null} %}</td>

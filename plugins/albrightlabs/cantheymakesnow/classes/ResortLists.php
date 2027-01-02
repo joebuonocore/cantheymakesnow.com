@@ -37,7 +37,7 @@ class ResortLists
     const IDLE_YEAR = 'Not this winter';
     /** How far ahead "opening soon" looks. */
     const SOON_DAYS = 14;
-    const CACHE = 'resort-facts-2'; // (A new number whenever the rows get new keys: old rows would break the pages until rebuilt.)
+    const CACHE = 'resort-facts-3'; // (A new number whenever the rows get new keys: old rows would break the pages until rebuilt.)
     /** Tests: facts worked out once for several pages (null works them out each time). */
     public static ?array $kept = null;
 
@@ -45,7 +45,8 @@ class ResortLists
      * Every enabled resort, by slug: name, state, url; kind (SeasonFacts::open()), basis and word ("Yes",
      * "Should be", "Opens Jan 9"); hours ("9 AM to 4 PM" today); opens, closes (Y-m-d); night (which nights),
      * nights (their season), nightChecked; train ('resort', 'near', 'taxi' or null), way (how to get there by public transport); pct, cover and guns
-     * (snowmaking), none (makes no snow); lot, camp and skin (SkiCulture::facts()'s overnight, camp and uphill). Worked out for everyone every ten minutes.
+     * (snowmaking), none (makes no snow); lot, camp and skin (SkiCulture::facts()'s overnight, camp and uphill); at ("44.53,-72.78") and
+     * on (the pass products good there, "ikon ikon-base"), for the browser to sort and filter by. Worked out for everyone every ten minutes.
      */
     public static function facts(): array
     {
@@ -70,8 +71,9 @@ class ResortLists
         $reports = array_flip(DB::table(LiftStatus::TABLE)->whereNotNull('lifts_total')->pluck('resort_id')->all());
         // The best known first, for lists cut short.
         $rank = array_flip(Resort::isEnabled()->popular()->pluck('slug')->all());
+        $on = self::passes($now);
         $rows = [];
-        foreach (Resort::isEnabled()->orderBy('name')->get(['id', 'slug', 'name', 'state', 'time_zone']) as $r) {
+        foreach (Resort::isEnabled()->orderBy('name')->get(['id', 'slug', 'name', 'state', 'time_zone', 'lat', 'lon']) as $r) {
             $status = isset($reports[$r->id]) ? LiftStatus::forResort($r->id, $r->time_zone ?: 'America/New_York', $now) : null;
             $f = SeasonFacts::today($r, $status, $now);
             $kind = SeasonFacts::open($f);
@@ -92,9 +94,22 @@ class ResortLists
                 'train' => $way ? ($f['transport']['train'] ?? null) : null, 'way' => $way,
                 'pct' => $snow['pct'] ?? null, 'cover' => $snow['coverage'] ?? null, 'whole' => $snow['whole'] ?? false, 'guns' => $snow['guns'] ?? null, 'none' => $snow['none'] ?? false,
                 'lot' => $rules['overnight'] ?? null, 'camp' => $rules['camp'] ?? null, 'skin' => $rules['uphill'] ?? null,
+                'at' => round((float) $r->lat, 3) . ',' . round((float) $r->lon, 3), 'on' => $on[$r->slug] ?? '',
             ];
         }
         return $rows;
+    }
+
+    /** This season's pass products good at each resort: slug => "ikon ikon-base". */
+    protected static function passes(Carbon $now): array
+    {
+        $on = [];
+        foreach (Passes::current($now)['passes'] ?? [] as $pass) {
+            foreach ($pass['resorts'] as $slug => $resort) {
+                $on[$slug] = ltrim(($on[$slug] ?? '') . ' ' . implode(' ', array_keys($resort['access'])));
+            }
+        }
+        return $on;
     }
 
     /** Which nights, for a list: "Wed to Sat until 9 PM", "Nightly until 9 PM, once it opens" (or ", in season"), "Over for this season". */
