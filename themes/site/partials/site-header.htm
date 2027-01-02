@@ -1,13 +1,14 @@
 description = "Site header bar on every page: the name (home link), main pages, the country switch (Both / US / Canada, which browsing lists follow; site.js setCountry) and the °F/°C toggle. Below 992px the pages and the country switch fold behind a Menu button (site.js initMenu)."
 ==
-{% set current = this.page.baseFileName in ['resort', 'resorts', 'open-now', 'night-skiing', 'ski-by-train', 'most-snowmaking', 'overnight-parking', 'uphill-skiing'] ? 'resorts' : this.page.baseFileName %}
+{% set current = this.page.baseFileName in ['resort', 'resorts', 'open-now', 'night-skiing', 'ski-by-train', 'most-snowmaking', 'overnight-parking', 'uphill-skiing'] ? 'resorts' : (this.page.baseFileName in ['pass', 'pass-planner'] ? 'passes' : this.page.baseFileName) %}
 {% set links = [
     { page: 'snow-forecast', label: 'Snow forecast' },
     { page: 'snowmaking-forecast', label: 'Snowmaking' },
-    { page: 'will-it-snow', label: 'Will it snow?' },
     { page: 'trip-planner', label: 'Trip planner' },
     { page: 'compare', label: 'Compare' },
     { page: 'resorts', label: 'Ski resorts' },
+    { page: 'passes', label: 'Passes' },
+    { page: 'my-resorts', label: 'My resorts' },
     { page: 'alerts', label: 'Alerts' },
 ] %}
 <header class="site-header">
@@ -21,7 +22,7 @@ description = "Site header bar on every page: the name (home link), main pages, 
             {% for link in links %}
                 <a href="{{ link.page|page({}, false) }}"{% if current == link.page %} aria-current="page"{% endif %}>{{ link.label }}</a>
             {% endfor %}
-            {% for extra in [{ page: 'my-resorts', label: 'My resorts' }, { page: 'early-season', label: 'Early-season watch' }, { page: 'embed', label: 'Widget for your website' }, { page: 'how-it-works', label: 'How it works' }] %}
+            {% for extra in [{ page: 'will-it-snow', label: 'Will it snow?' }, { page: 'early-season', label: 'Early-season watch' }, { page: 'embed', label: 'Widget for your website' }, { page: 'how-it-works', label: 'How it works' }] %}
                 <a class="site-header__nav-extra" href="{{ extra.page|page({}, false) }}"{% if current == extra.page %} aria-current="page"{% endif %}>{{ extra.label }}</a>
             {% endfor %}
             <div class="site-header__nav-extra site-header__country">
