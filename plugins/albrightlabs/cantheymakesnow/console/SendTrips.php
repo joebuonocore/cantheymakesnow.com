@@ -72,7 +72,9 @@ class SendTrips extends Command
                     }
                     $sent++;
                 }
-                if (!$dryRun) {
+                // The evening the trip's last day gets its first rating, which an evening hill's does later than 5: look again each hour.
+                $waits = !$trip['step']['kind'] && !$trip['lastRun'] && empty($sub->tripState()['whole']) && TripWatch::firstLook($sub->tripDates()[1]) === $today;
+                if (!$dryRun && !$waits) {
                     $this->remember($sub, $trip['step']['state']);
                 }
             } catch (\Throwable $e) {
@@ -85,7 +87,7 @@ class SendTrips extends Command
     }
 
     /**
-     * One trip this evening: 'sub', 'today', 'now', 'dates', 'step' => TripWatch::next(), 'shown' => slugs best first,
+     * One trip this evening: 'sub', 'today', 'now', 'dates', 'lastRun' => no run after this one today, 'step' => TripWatch::next(), 'shown' => slugs best first,
      * 'about' => the slugs the email speaks for (all in range that have a rating; the picked ones), 'total' => how many in range
      * have one (null for picked ones), 'far' => [slug => miles and minutes], 'passes' => their pass ids ([] for a season we
      * have none for), 'mine' => one of them covers a day of the trip somewhere, 'off' => [slug => dates none covers] and 'on' =>
@@ -119,9 +121,9 @@ class SendTrips extends Command
 
         $about = array_values(array_filter($slugs, fn ($s) => array_intersect_key($ratings[$s]['days'] ?? [], array_flip($dates))));
         $shown = $slugs;
+        // (By the evening's last run, what's missing is missing.)
+        $lastRun = $now->copy()->setTimezone($sub->trip_zone ?: 'America/New_York')->hour >= GoodDays::UNTIL_HOUR - 1;
         if ($area) {
-            // (By the evening's last run, what's missing is missing.)
-            $lastRun = $now->copy()->setTimezone($sub->trip_zone ?: 'America/New_York')->hour >= GoodDays::UNTIL_HOUR - 1;
             $shown = TripWatch::shown($ratings, array_map(fn ($x) => $x['miles'], $far), $dates, $off, $lastRun ? [] : ($state['base'] ?? []));
         }
         $total = $area ? count($about) : null;
@@ -137,7 +139,7 @@ class SendTrips extends Command
         $order = array_values(array_unique(array_merge($shown, $about)));
         $tops = $area ? ['*covered' => TripWatch::tops($ratings, $order, $dates, $off)] + ($mine && count($on) < count($slugs) ? ['*any' => TripWatch::tops($ratings, $order, $dates, $blackouts)] : []) : [];
         $step = TripWatch::next($state, $rated, $shown, $today, $from, $to, $area, $blackouts, $passOnly && $mine, $tops);
-        return $step ? compact('sub', 'today', 'now', 'dates', 'step', 'shown', 'about', 'total', 'far', 'passes', 'mine', 'off', 'on', 'passOnly', 'ratings', 'resorts') : null;
+        return $step ? compact('sub', 'today', 'now', 'dates', 'lastRun', 'step', 'shown', 'about', 'total', 'far', 'passes', 'mine', 'off', 'on', 'passOnly', 'ratings', 'resorts') : null;
     }
 
     /** Their passes, in the season the trip is in. */

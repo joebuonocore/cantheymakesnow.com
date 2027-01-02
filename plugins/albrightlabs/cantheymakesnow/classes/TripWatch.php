@@ -170,22 +170,22 @@ class TripWatch
         // (The last word needn't wait to be sure.)
         $seen = $stage === 'last' ? $ratings : ($state['seen'] ?? []);
         $isOff = fn (string $slug, string $date) => in_array($date, $off[$slug] ?? [], true);
-        $changes = [];
-        foreach ($first ? [] : self::moves($base, $seen, $ratings) as $c) {
-            if (!isset($tops[$c['slug']])) {
-                $changes["{$c['slug']} {$c['date']}"] = $c + ['off' => $isOff($c['slug'], $c['date']), 'top' => null];
-                continue;
+        $news = function (array $seen) use ($first, $base, $ratings, $tops, $isOff, $passOnly): array {
+            $changes = [];
+            foreach ($first ? [] : self::moves($base, $seen, $ratings) as $c) {
+                if (!isset($tops[$c['slug']])) {
+                    $changes["{$c['slug']} {$c['date']}"] = $c + ['off' => $isOff($c['slug'], $c['date']), 'top' => null];
+                    continue;
+                }
+                // Better than it was, at a resort we haven't named. (At one we have, its own line says so.)
+                $slug = $tops[$c['slug']][$c['date']][1];
+                if (self::score($c['now']) > self::score($c['was']) && !isset($base[$slug])) {
+                    $changes["{$slug} {$c['date']}"] ??= ['slug' => $slug, 'was' => null, 'off' => false, 'top' => $c['slug']] + $c;
+                }
             }
-            // Better than it was, at a resort we haven't named. (At one we have, its own line says so.)
-            $slug = $tops[$c['slug']][$c['date']][1];
-            if (self::score($c['now']) > self::score($c['was']) && !isset($base[$slug])) {
-                $changes["{$slug} {$c['date']}"] ??= ['slug' => $slug, 'was' => null, 'off' => false, 'top' => $c['slug']] + $c;
-            }
-        }
-        $changes = array_values($changes);
-        if ($passOnly) {
-            $changes = array_values(array_filter($changes, fn ($c) => !$c['off']));
-        }
+            return $passOnly ? array_filter($changes, fn ($c) => !$c['off']) : $changes;
+        };
+        $changes = $news($seen);
         // (A resort they've heard about that has no rating tonight: not every day, then. One whose forecast is a day
         // shorter, as an evening hill's is, is waited for, but not past the evening before the last word.)
         $lasts = count(array_filter($told, fn ($r) => isset($r[$to])));
@@ -198,6 +198,8 @@ class TripWatch
             default => null,
         };
         if ($kind) {
+            // Writing anyway: every rating that isn't what we last told them is named, also one that moved a step just now.
+            $changes += $news($ratings);
             // What they've now been told; a day missing tonight keeps what they were told before.
             $base = array_replace_recursive($area ? array_intersect_key($base, array_flip($shown)) : $base, $told, $best);
         } else {
@@ -207,7 +209,7 @@ class TripWatch
             }
         }
         $keep = array_flip(array_merge($shown, array_keys($base), array_keys($best)));
-        return ['kind' => $kind, 'changes' => $changes, 'state' => [
+        return ['kind' => $kind, 'changes' => array_values($changes), 'state' => [
             'stage' => $kind ?: ($state['stage'] ?? null),
             'whole' => !empty($state['whole']) || ($kind && $whole),
             'sent' => $kind ? $today : ($state['sent'] ?? null),

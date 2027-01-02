@@ -231,6 +231,11 @@ class TripAlertsTest extends SiteTestCase
         $this->clock('2027-02-09 18:15');
         $this->rated('test-peak', $days(['good', 'good', 'good', 'fair']));
         $this->assertSame([], $this->hourly());
+        // The evening the last day can get its first rating: looked at again each hour, in case it comes, until the last run.
+        $this->assertSame('2027-02-08', $sub->fresh()->tripState()['checked']);
+        $this->clock('2027-02-09 20:15');
+        $this->rated('test-peak', $days(['good', 'good', 'good', 'fair']));
+        $this->assertSame([], $this->hourly());
         $this->assertSame('2027-02-09', $sub->fresh()->tripState()['checked']);
         // Every day at both, the same evening Sunday falls two steps and Tuesday closes: one email, in their own units.
         $sub->subscriber->forceFill(['units' => 'c'])->save();
@@ -867,6 +872,32 @@ class TripAlertsTest extends SiteTestCase
         $this->signUp(['email' => 'late@example.test', 'to' => '2027-02-15']);
         $this->assertStringContainsString('Feb 13–15**: one email this evening, the last word before you go.', str_replace("\n", ' ', $this->sent[0][1]));
         $this->get('/alerts')->assertSee('one when every day has a forecast (for trips of two to six days)');
+    }
+
+    /** With only an evening hill, the promised email comes the evening its last day is first rated, if that's after 5. */
+    public function testOnlyAnEveningHill()
+    {
+        SeasonStatus::use(['resorts' => []]);
+        LiftHours::use(['resorts' => []]);
+        $this->clock('2027-01-04 12:00');
+        $this->rated('boulder-hill', []);
+        $this->signUp(['resorts' => 'boulder-hill', 'from' => '2027-01-15', 'to' => '2027-01-17']);
+        $this->confirm();
+        $this->clock('2027-01-08 17:15');
+        $this->rated('boulder-hill', ['2027-01-15' => 'good']);
+        $this->assertSame(['First look at your trip: Boulder-hill, Good on Fri, Jan 15'], $this->hourly());
+        $this->clock('2027-01-09 17:15');
+        $this->rated('boulder-hill', ['2027-01-15' => 'good', '2027-01-16' => 'good']);
+        $this->assertSame([], $this->hourly());
+        $this->clock('2027-01-10 17:15');
+        $this->assertSame([], $this->hourly());
+        $this->clock('2027-01-10 19:15');
+        $this->rated('boulder-hill', ['2027-01-15' => 'good', '2027-01-16' => 'fair', '2027-01-17' => 'good']);
+        $this->assertSame(['Your whole trip now has a forecast: Boulder-hill, Good on Friday'], $this->hourly());
+        // Saturday's one step, just now, is named: the last email said Good.
+        $this->assertStringContainsString('Saturday, Jan 16: Boulder-hill is now Fair, was Good', $this->sent[0][1]);
+        $this->clock('2027-01-10 20:15');
+        $this->assertSame([], $this->hourly());
     }
 
     /** Big Boulder opens in the evening on weekdays, so its forecast reaches a day less: that isn't a missing one. */

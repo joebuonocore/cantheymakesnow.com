@@ -225,6 +225,16 @@ class TripWatchTest extends TestCase
         $this->assertSame(['first', '', 'change peak 2027-02-14 powder>fair'], array_values($this->evenings(['2027-02-07' => $day('powder'), '2027-02-08' => $day('good'), '2027-02-09' => $day('fair')])));
     }
 
+    /** Once we write, every rating that differs from the last email is named, after the one we write for; and not again. */
+    public function testWritingAnywayNamesEveryMove()
+    {
+        $days = fn ($a, $b) => ['peak' => ['2027-02-14' => $a, '2027-02-15' => $b]];
+        $this->assertSame(['first', '', 'change peak 2027-02-15 good>poor, peak 2027-02-14 good>fair', '', ''], array_values($this->evenings([
+            '2027-02-08' => $days('good', 'good'), '2027-02-09' => $days('good', 'good'), '2027-02-10' => $days('fair', 'poor'), '2027-02-11' => $days('fair', 'poor'), '2027-02-12' => $days('fair', 'poor')])));
+        $this->assertSame(['first', 'whole peak 2027-02-14 good>fair'], array_values($this->evenings([
+            '2027-02-07' => ['peak' => ['2027-02-14' => 'good']], '2027-02-08' => $days('fair', 'good')], '2027-02-14', '2027-02-15')));
+    }
+
     public function testAGapIsNotAChange()
     {
         $two = fn ($peak, $ridge) => array_filter(['peak' => $peak ? ['2027-02-14' => $peak] : [], 'ridge' => $ridge ? ['2027-02-14' => $ridge] : []], fn ($r) => $r !== null);
