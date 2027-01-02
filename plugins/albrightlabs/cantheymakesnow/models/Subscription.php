@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\URL;
 /**
  * Subscription Model: which alerts one subscriber wants for one resort, or
  * powder alerts for an area (any resort within area_radius_mi of a place;
- * resort_id is null). Each new subscription is confirmed by its own emailed
+ * resort_id is null), or a trip to watch (trip_from; TripWatch). Each new subscription is confirmed by its own emailed
  * link, and the last_* columns remember what was already sent so alerts
  * aren't repeated.
  */
@@ -58,19 +58,78 @@ class Subscription extends Model
     public function scopeActive($query)
     {
         return $query->whereNotNull('confirmed_at')
-            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true)->orWhere('weekend', true)->orWhereNotNull('pass_news')->orWhereNotNull('good_days'))
+            ->where(fn ($q) => $q->where('snowmaking', true)->orWhere('powder', true)->orWhere('lifts', true)->orWhere('weekend', true)->orWhereNotNull('pass_news')->orWhereNotNull('good_days')->orWhereNotNull('trip_from'))
             ->whereHas('subscriber', fn ($q) => $q->active())
             ->where(fn ($q) => $q->whereNull('resort_id')->orWhereHas('resort', fn ($r) => $r->isEnabled()));
     }
 
     public function scopeAreas($query)
     {
-        return $query->whereNull('resort_id')->whereNull('pass_news');
+        return $query->whereNull('resort_id')->whereNull('pass_news')->whereNull('trip_from');
     }
 
     public function isArea(): bool
     {
-        return $this->resort_id === null && $this->pass_news === null;
+        return $this->resort_id === null && $this->pass_news === null && $this->trip_from === null;
+    }
+
+    /** Trips to watch (SendTrips): no resort of their own, and never an area alert. */
+    public function scopeTrips($query)
+    {
+        return $query->whereNotNull('trip_from');
+    }
+
+    public function isTrip(): bool
+    {
+        return $this->trip_from !== null;
+    }
+
+    /** A trip's first and last day, as Y-m-d. */
+    public function tripDates(): array
+    {
+        return [substr((string) $this->trip_from, 0, 10), substr((string) $this->trip_to, 0, 10)];
+    }
+
+    /** The resorts someone picked for a trip (none near a place). */
+    public function tripSlugs(): array
+    {
+        return array_values(array_filter(explode(',', (string) $this->trip_slugs)));
+    }
+
+    /** What a trip was last told (TripWatch::next). */
+    public function tripState(): array
+    {
+        return json_decode((string) $this->trip_state, true) ?: [];
+    }
+
+    /** "your trip to Stowe, VT and Jay Peak, VT, Feb 14–17" or "your trip near Denver, CO, Feb 14–17"; resorts no longer listed are left out. */
+    public function tripLabel(): string
+    {
+        $days = \AlbrightLabs\CanTheyMakeSnow\Classes\Passes::rangeLabel($this->tripDates());
+        if ($this->area_label) {
+            return "your trip near {$this->area_label}, {$days}";
+        }
+        $names = Resort::isEnabled()->whereIn('slug', $this->tripSlugs())->get(['slug', 'name', 'state'])->keyBy('slug');
+        $names = array_values(array_filter(array_map(fn ($slug) => $names->get($slug)?->label, $this->tripSlugs())));
+        return 'your trip' . ($names ? ' to ' . \AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub::listWords($names) : '') . ", {$days}";
+    }
+
+    /** Whether confirming this trip would be one too many (TripWatch::MAX_TRIPS). Someone who had stopped everything starts again with this one. */
+    public function isTripTooMany(): bool
+    {
+        return $this->isTrip() && !$this->confirmed_at && !$this->subscriber->unsubscribed_at
+            && $this->subscriber->subscriptions()->trips()->whereNotNull('confirmed_at')->count() >= \AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::MAX_TRIPS;
+    }
+
+    /**
+     * Trips that are over are deleted, confirmed or not, the day after their last one (SendTrips, hourly).
+     * An address with nothing left goes by the usual rules (prunePending). Returns how many.
+     */
+    public static function endTrips(\Carbon\Carbon $now): int
+    {
+        $over = static::trips()->where('trip_to', '<=', $now->copy()->utc()->toDateString())->get()
+            ->filter(fn ($s) => $now->copy()->setTimezone($s->trip_zone ?: 'America/New_York')->toDateString() > $s->tripDates()[1]);
+        return $over->isEmpty() ? 0 : static::whereIn('id', $over->pluck('id'))->delete();
     }
 
     /** Pass sale alerts (no resort or area): news about the passes in pass_news. */
@@ -137,6 +196,9 @@ class Subscription extends Model
         if ($this->isPassNews()) {
             return $this->newsPassNames() . (array_filter($this->newsPassList(), [\AlbrightLabs\CanTheyMakeSnow\Classes\Passes::class, 'namesItself']) ? ' sales' : ' pass sales');
         }
+        if ($this->isTrip()) {
+            return $this->tripLabel();
+        }
         return $this->isArea()
             ? 'resorts within ' . self::radius((int) $this->area_radius_mi, $this->units()) . " of {$this->area_label}"
             : (string) $this->resort?->label;
@@ -149,9 +211,16 @@ class Subscription extends Model
     public function confirmUrl(?string $add = null, array $passIds = []): string
     {
         // ($add: 'weekend' or addGood(), for a link that adds only that to alerts already on, and $passIds whose blackout days it skips: add().)
-        $path = URL::temporarySignedRoute('ctms.alerts.confirm', now()->addDays(self::CONFIRM_LINK_DAYS),
+        $path = URL::temporarySignedRoute('ctms.alerts.confirm', $this->confirmUntil(),
             ['subscription' => $this->id] + ($add ? ['add' => $add] : []) + ($add && $passIds ? ['passes' => implode(',', $passIds)] : []), false);
         return url($path);
+    }
+
+    /** When its link to confirm stops working: in a week, or once it's too late to write about a trip. */
+    public function confirmUntil(): \Carbon\Carbon
+    {
+        $week = now()->addDays(self::CONFIRM_LINK_DAYS);
+        return $this->isTrip() ? $week->min(\AlbrightLabs\CanTheyMakeSnow\Classes\TripWatch::until($this->trip_zone, $this->tripDates()[0])) : $week;
     }
 
     /** Good days as a link's "add": 'good-sat-sun' for "sat,sun". */
@@ -235,6 +304,9 @@ class Subscription extends Model
     {
         if ($this->isPassNews()) {
             return 'when passes go on sale and, where a pass gives its dates, a few days before prices rise and before sales end';
+        }
+        if ($this->isTrip()) {
+            return 'a first look when the forecast reaches your days, an email when a day\'s rating changes, and a last word the evening before you go';
         }
         $parts = [];
         if ($this->snowmaking) {

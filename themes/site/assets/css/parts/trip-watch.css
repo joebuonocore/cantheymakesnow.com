@@ -1,1 +1,108 @@
-/* Trip watch. */
+/* Trip watch: "Going later than this week?" on the trip planner, what's known about a trip, and the manage page's trips. */
+.trip-later { margin-top: 1rem; border-radius: var(--radius); background: var(--surface); }
+.trip-later > summary { padding: 0.9rem 1.25rem 0.9rem 2.6rem; list-style: none; position: relative; cursor: pointer; border-radius: var(--radius); }
+.trip-later > summary::-webkit-details-marker { display: none; }
+/* (The arrow sits beside both lines, and turns.) */
+.trip-later > summary::before { content: ""; position: absolute; left: 1.3rem; top: 1.45rem; width: 0.5rem; height: 0.5rem; border: solid var(--brand); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.trip-later[open] > summary::before { top: 1.3rem; transform: rotate(45deg); }
+.trip-later__title { display: block; font-size: 1.05rem; font-weight: 600; }
+.trip-later__lead { display: block; font-size: 0.85rem; color: var(--text-muted); }
+.trip-later__form, .trip-later > [data-trip-known]:not(:empty) { padding: 0.4rem 1.25rem 1.25rem; }
+.trip-later__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 2rem; font-size: 0.85rem; }
+.trip-later__form fieldset { min-width: 0; }
+.trip-later__form legend { margin-bottom: 0.4rem; font-size: 1rem; font-weight: 600; }
+.trip-later__form label:not(.alerts-option, .pass-picker__label) { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.trip-later__when, .trip-later__near:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.6rem; align-items: end; align-content: start; }
+.trip-later__near:not([hidden]) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.trip-later__when > legend { float: none; }
+.trip-later__near .input-group { flex-wrap: nowrap; }
+.trip-later__near .input-group > .btn { padding-inline: 0.75rem 0.4rem; }
+.trip-later__near .input-group > .form-control { padding-left: 0.4rem; }
+.trip-later__where > .seg-toggle { margin-bottom: 0.6rem; background: color-mix(in srgb, var(--bs-body-color) 9%, transparent); }
+.trip-later__picked { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.6rem; padding: 0; list-style: none; }
+.trip-later__picked[hidden], .trip-later__mine[hidden] { display: none; }
+.trip-later__picked .pass-chip { overflow-wrap: anywhere; }
+.trip-later__mine { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.6rem; color: var(--text-muted); }
+.trip-later__mine .saved__chip { background: var(--tile); color: var(--bs-body-color); }
+.trip-later__mine .saved__chip::before { content: "+ "; color: var(--text-muted); }
+.trip-later__mine .saved__chip:hover { background: color-mix(in srgb, var(--brand) 22%, var(--tile)); }
+.trip-later__passes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; }
+.trip-later__passes .alerts-option { margin: 0; }
+.trip-later__passes .alerts-option[hidden] { display: none; }
+.trip-later__go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.trip-later__go p { margin: 0; }
+/* Fields a step lighter than the card, as in every card. */
+.trip-later :is(.form-control.form-control, .form-select.form-select, .btn.btn-outline-secondary) { --bs-btn-bg: var(--tile); --bs-btn-border-color: var(--tile); background-color: var(--tile); border-color: var(--tile); }
+.trip-later :is(.form-control, .form-select):focus { border-color: var(--brand); }
+@media (min-width: 992px) {
+    .trip-later__form { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .trip-later :is(.trip-later__passes, .trip-later__go) { grid-column: 1 / -1; }
+}
+
+/* What's known: a resort a tile, the same rows in each, lined up across. */
+.trip-known > p { margin: 0 0 0.9rem; }
+[data-trip-known] { scroll-margin-top: 4.5rem; } /* (clear of the header) */
+.trip-known .section-title:focus { outline: none; }
+.trip-known .section-title:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+.trip-known__resorts { display: grid; gap: 0.6rem; margin: 0 0 0.9rem; padding: 0; list-style: none; }
+.trip-known__resort { min-width: 0; padding: 0.9rem 1rem 1rem; border-radius: var(--radius-sm); background: var(--tile); }
+.trip-known__resort h3 { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
+.trip-known__resort h3 span { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
+.trip-known__resort dl { display: grid; gap: 0.5rem; margin: 0; font-size: 0.9rem; }
+.trip-known__resort dt { font-size: 0.78rem; font-weight: 400; color: var(--text-muted); }
+.trip-known__resort dd { margin: 0; overflow-wrap: anywhere; }
+.trip-known__line { display: block; }
+.trip-known__line + .trip-known__line { margin-top: 0.15rem; }
+.trip-known__days { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.trip-known .trip-known__note { font-size: 0.8rem; color: var(--text-muted); }
+@media (min-width: 768px) {
+    .trip-known__resorts:not([data-count="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* (No row is left part-filled.) */
+    .trip-known__resorts:is([data-count="3"], [data-count="5"]) > :last-child { grid-column: 1 / -1; }
+    .trip-known__resorts:not([data-count="1"]) .trip-known__resort { display: grid; grid-row: span calc(var(--rows) + 1); grid-template-rows: subgrid; row-gap: 0; }
+    .trip-known__resorts:not([data-count="1"]) .trip-known__resort dl { grid-row: span var(--rows); grid-template-rows: subgrid; row-gap: 0; }
+    .trip-known__resorts:not([data-count="1"]) .trip-known__resort dl > div + div { margin-top: 0.5rem; }
+    .trip-known__resorts[data-count="1"] .trip-known__resort dl { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem 1.5rem; }
+}
+@media (min-width: 1200px) {
+    .trip-known__resorts:is([data-count="3"], [data-count="5"], [data-count="6"]) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .trip-known__resorts:is([data-count="3"], [data-count="5"], [data-count="6"]) > :nth-child(n) { grid-column: span 2; }
+    .trip-known__resorts[data-count="5"] > :nth-child(n + 4) { grid-column: span 3; }
+}
+.trip-watch { padding: 1rem; border-radius: var(--radius-sm); background: var(--tile); }
+.trip-later .trip-watch .form-control.form-control { background-color: var(--surface); border-color: var(--surface); }
+.trip-later .trip-watch .form-control.form-control:focus { border-color: var(--brand); }
+.trip-watch h3 { margin: 0 0 0.25rem; font-size: 1.05rem; font-weight: 600; }
+.trip-watch p { margin: 0 0 0.75rem; }
+.trip-watch .alerts-form__message, .trip-watch .alerts-form__fine { margin: 0.5rem 0 0; }
+.trip-watch__row { display: flex; gap: 0.5rem; max-width: 34rem; }
+.trip-watch__row .btn { flex: none; }
+/* (A date needs its year, and a town its name.) */
+@media (max-width: 479.98px) { .trip-later__near:not([hidden]) { grid-template-columns: minmax(0, 1fr); row-gap: 0.6rem; } }
+@media (max-width: 359.98px) { .trip-later__when { grid-template-columns: minmax(0, 1fr); row-gap: 0.6rem; } }
+@media (max-width: 575.98px) {
+    .trip-later > summary { padding-right: 1rem; }
+    .trip-later__form, .trip-later > [data-trip-known]:not(:empty) { padding-inline: 1rem; }
+    .trip-watch__row { flex-direction: column; }
+}
+@media (pointer: coarse), (max-width: 991.98px) {
+    .trip-later__form :is(.form-control, .form-select, .btn), .trip-watch :is(.form-control, .btn), .trips-manage__days .form-control { min-height: 2.75rem; }
+    .trip-later__where > .seg-toggle button, .trip-later__mine .saved__chip { min-height: 2.75rem; }
+    .trip-later__mine .saved__chip { padding-inline: 0.9rem; }
+    .trip-later__form .pass-chip--removable { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0 0 0.9rem; }
+    .trip-later__form .pass-chip__remove { min-width: 2.75rem; min-height: 2.75rem; margin: 0; padding: 0; font-size: 1rem; }
+    .trip-later__form .alerts-option { min-height: 2.75rem; }
+}
+
+/* The manage page. */
+.trips-manage { margin-bottom: var(--stack-group); }
+.trips-manage__days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0 0 0.6rem; font-size: 0.85rem; }
+.trips-manage__days label { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; color: var(--text-muted); }
+.trips-manage__next { margin: 0 0 0.6rem; }
+.trips-manage__days + .trips-manage__next { font-size: 0.85rem; color: var(--text-muted); }
+@media (max-width: 359.98px) { .trips-manage__days { grid-template-columns: minmax(0, 1fr); } }
+/* Windows high contrast drops backgrounds: the picked choice and the tiles get lines. */
+@media (forced-colors: active) {
+    .trip-later__where > .seg-toggle button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+    .trip-later, .trip-known__resort, .trip-watch { border: 1px solid CanvasText; }
+}

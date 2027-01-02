@@ -38,6 +38,7 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand('ctms.send-alerts', \AlbrightLabs\CanTheyMakeSnow\Console\SendAlerts::class);
         $this->registerConsoleCommand('ctms.send-weekend', \AlbrightLabs\CanTheyMakeSnow\Console\SendWeekend::class);
         $this->registerConsoleCommand('ctms.send-good-days', \AlbrightLabs\CanTheyMakeSnow\Console\SendGoodDays::class);
+        $this->registerConsoleCommand('ctms.send-trips', \AlbrightLabs\CanTheyMakeSnow\Console\SendTrips::class);
         $this->registerConsoleCommand('ctms.log-verdicts', \AlbrightLabs\CanTheyMakeSnow\Console\LogVerdicts::class);
         $this->registerConsoleCommand('ctms.verdict-check', \AlbrightLabs\CanTheyMakeSnow\Console\VerdictCheck::class);
         $this->registerConsoleCommand('ctms.learn-wind-limits', \AlbrightLabs\CanTheyMakeSnow\Console\LearnWindLimits::class);
@@ -73,6 +74,8 @@ class Plugin extends PluginBase
         $schedule->command('ctms:send-weekend')->hourlyAt(5)->days([4, 5])->timezone('UTC')->withoutOverlapping(30);
         // Good-day alerts: hourly, each subscription checked between 5 and 9 PM its local time (GoodDays).
         $schedule->command('ctms:send-good-days')->hourlyAt(10)->withoutOverlapping(30);
+        // Trip watch: hourly, each trip looked at once between 5 and 9 PM where it is (TripWatch).
+        $schedule->command('ctms:send-trips')->hourlyAt(15)->withoutOverlapping(30);
         // "Should I go?" against the lift feeds: the day's rating from 9 AM, lifts at 11 AM and 2 PM (local).
         $schedule->command('ctms:log-verdicts')->hourlyAt(45)->withoutOverlapping(20);
         // Each mountain's wind limit from the logged gusts and lift holds.
@@ -168,6 +171,7 @@ class Plugin extends PluginBase
             'albrightlabs.cantheymakesnow::mail.confirm',
             'albrightlabs.cantheymakesnow::mail.manage',
             'albrightlabs.cantheymakesnow::mail.alert',
+            'albrightlabs.cantheymakesnow::mail.trip',
         ];
     }
 
