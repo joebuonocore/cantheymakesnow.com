@@ -121,7 +121,7 @@ meta_description = "Pick your days and where you're coming from. We rank nearby 
                 {% set wantedText = wanted|join(', ') ~ (wanted|length and q.vert ? ', ') ~ (q.vert ? m.feet(q.vert, plan.verticals[q.vert]) ~ ' or more of vertical') %}
                 <header class="trip-answer" id="tripAnswer">
                     <h2 class="section-title trip-results__title">{{ count ? 'Best bets' : (plan.closed and not plan.inRange ? 'Nothing open' : 'Nothing fits') }}{% if plan.pass %} on your {{ plan.passLabel }}{% endif %} {{ areaText|raw }}</h2>
-                    <p class="trip-answer__asked">{{ m.dates(q) }}{% if wantedText %}. Must have: {{ wantedText|raw }}{% endif %}</p>
+                    <p class="trip-answer__asked">{{ m.dates(q) }}{% if wantedText %}. Must have: {{ wantedText|raw }}{% endif %}. <a href="#going-later">Going later than this week?</a></p>
                     {% for who, l in plan.leads %}<p class="trip-answer__lead"{% if who %} data-trip-lead="{{ who }}"{% endif %}>{{ m.lead(l, plan, q) }}</p>{% endfor %}
                     {% if count and plan.inRange > count %}
                         {% set left = plan.left %}

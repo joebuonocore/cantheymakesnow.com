@@ -345,4 +345,14 @@
             });
         });
     });
+
+    // The manage page after a save or a removal: what came of it is said at the top, which can be off the screen.
+    document.addEventListener('ajax:update', function (event) {
+        var notice = event.target.id === 'alertsManage' && event.target.querySelector('.alerts-page__notice');
+        if (notice) {
+            notice.setAttribute('tabindex', '-1');
+            notice.focus({ preventScroll: true });
+            notice.scrollIntoView({ block: 'center' });
+        }
+    });
 })();

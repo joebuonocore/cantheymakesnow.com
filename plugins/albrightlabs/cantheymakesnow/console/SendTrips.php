@@ -205,17 +205,19 @@ class SendTrips extends Command
             ];
         }
 
-        $changes = array_map(fn ($c) => [
+        // (Listed by day; the subject keeps the one we write for first.)
+        $byDay = collect($step['changes'])->sortBy('date')->values();
+        $changes = $byDay->map(fn ($c) => [
             'day' => $day($c['date']),
             'text' => $name($c['slug']) . ' is now ' . self::word($c['now']) . ($c['was'] !== null ? ', was ' . self::word($c['was'])
                 : ', the best that day' . ($t['mine'] && $c['top'] === '*covered' ? (count($passes) === 1 ? ' your pass covers' : ' your passes cover') : '') . " near {$sub->area_label}"),
             'off' => $c['off'],
             'reason' => $why($c['slug'], $c['date'], $c['now']),
-        ], $step['changes']);
+        ])->all();
         [$looks, $lead, $aside, $shut] = $this->looks($t, $u, $on, $day, $name);
         // Everything closed: a line for each resort, not for each day.
         if ($shut) {
-            $changes = collect($step['changes'])->groupBy('slug')->map(fn ($c, $slug) => ['day' => TripFacts::days($c->pluck('date')->all()), 'text' => $name($slug) . ' is now closed', 'off' => false, 'reason' => null])->values()->all();
+            $changes = $byDay->groupBy('slug')->map(fn ($c, $slug) => ['day' => TripFacts::days($c->pluck('date')->all()), 'text' => $name($slug) . ' is now closed', 'off' => false, 'reason' => null])->values()->all();
         }
         // The change we write for: one on a day their pass works.
         $first = collect($step['changes'])->first(fn ($c) => !$c['off']);

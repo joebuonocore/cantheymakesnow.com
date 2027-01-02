@@ -446,7 +446,7 @@ class TripAlertsTest extends SiteTestCase
         $this->clock('2027-02-06 17:15');
         $this->assertCount(1, $this->hourly());
         $token = $sub->subscriber->token;
-        $save = fn (string $from, string $to) => $this->ajax('onSaveTrips', ['token' => $token, 'trips' => [$sub->id => ['from' => $from, 'to' => $to]], 'units' => 'c'], "/alerts/manage/{$token}")->getContent();
+        $save = fn (string $from, string $to) => $this->ajax('onSave', ['token' => $token, 'trips' => [$sub->id => ['from' => $from, 'to' => $to]], 'units' => 'c'], "/alerts/manage/{$token}")->getContent();
         $this->get("/alerts/manage/{$token}")->assertSee("We'll write when every day has a forecast, or if a day's rating changes, and the last word on Friday, Feb 12.")->assertSee('We delete this trip on Wednesday, Feb 17.');
         // The same days: nothing starts over. Days that can't be: said, and nothing changed.
         $this->assertStringContainsString('Saved.', $save('2027-02-13', '2027-02-16'));
@@ -473,9 +473,20 @@ class TripAlertsTest extends SiteTestCase
         $remember = new \ReflectionMethod(\AlbrightLabs\CanTheyMakeSnow\Console\SendTrips::class, 'remember');
         $remember->invoke(new \AlbrightLabs\CanTheyMakeSnow\Console\SendTrips(), $old, ['stage' => 'first']);
         $this->assertArrayNotHasKey('stage', $sub->fresh()->tripState());
+        // With another alert there's still one form and one Save: both are kept, and what couldn't be is said.
+        $hill = new Subscription();
+        $hill->forceFill(['subscriber_id' => $sub->subscriber_id, 'resort_id' => Resort::where('slug', 'test-peak')->value('id'), 'powder' => true, 'powder_threshold_in' => 6, 'confirmed_at' => now()])->save();
+        $page = $this->get("/alerts/manage/{$token}")->getContent();
+        $this->assertSame([1, 1], [substr_count($page, '<form class="alerts-manage'), substr_count($page, '>Save</button>')]);
+        $both = fn (string $from, string $to, array $fields) => html_entity_decode($this->ajax('onSave', ['token' => $token, 'trips' => [$sub->id => ['from' => $from, 'to' => $to]], 'subs' => [$hill->id => $fields], 'units' => 'f'], "/alerts/manage/{$token}")->getContent(), ENT_QUOTES);
+        $this->assertStringContainsString('Saved.', $both('2027-03-22', '2027-03-23', ['powder' => '1', 'powder_threshold_in' => '12']));
+        $this->assertSame([['2027-03-22', '2027-03-23'], 12], [$sub->fresh()->tripDates(), $hill->fresh()->powder_threshold_in]);
+        $this->assertStringContainsString("wasn't changed. The last day is before the first. Everything else is saved.", $both('2027-03-23', '2027-03-22', ['powder' => '1', 'powder_threshold_in' => '6']));
+        $this->assertSame([['2027-03-22', '2027-03-23'], 6], [$sub->fresh()->tripDates(), $hill->fresh()->powder_threshold_in]);
+        $both('2027-03-21', '2027-03-22', ['powder' => '1']);
         // Someone else's token changes nothing of theirs.
         $other = $this->subscriber(['email' => 'other@example.test', 'confirmed_at' => now()]);
-        $this->ajax('onSaveTrips', ['token' => $other->token, 'trips' => [$sub->id => ['from' => '2027-03-01', 'to' => '2027-03-02']]], "/alerts/manage/{$token}");
+        $this->ajax('onSave', ['token' => $other->token, 'trips' => [$sub->id => ['from' => '2027-03-01', 'to' => '2027-03-02']]], "/alerts/manage/{$token}");
         $this->assertSame(['2027-03-21', '2027-03-22'], $sub->fresh()->tripDates());
     }
 

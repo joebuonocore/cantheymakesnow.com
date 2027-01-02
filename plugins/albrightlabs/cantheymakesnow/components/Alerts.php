@@ -534,19 +534,20 @@ class Alerts extends ComponentBase
     }
 
     /**
-     * Save the manage form: per-resort alert types and thresholds, units.
+     * Save the manage form: per-resort alert types and thresholds, trips' days, units.
      */
     public function onSave()
     {
         $subscriber = $this->subscriberFromPost();
         $subscriber->units = post('units') === 'c' ? 'c' : 'f';
         $subscriber->save();
+        $problems = $this->saveTrips($subscriber);
 
         // Only what the form shows: an alert still waiting to be confirmed keeps its choices.
         foreach ($subscriber->subscriptions()->whereNotNull('confirmed_at')->get() as $subscription) {
             $fields = (array) post("subs.{$subscription->id}", []);
             if (!$fields || $subscription->isTrip()) {
-                continue; // (a trip has its own form, onSaveTrips) confirmed in another tab since this form was drawn (the rows it shows post their choices; pass sales with none ticked are kept as they are)
+                continue; // (trips: saveTrips) confirmed in another tab since this form was drawn (the rows it shows post their choices; pass sales with none ticked are kept as they are)
             }
             if ($subscription->isPassNews()) {
                 // Pass sale alerts: which passes (unticking them all keeps the row; Remove drops it).
@@ -578,7 +579,7 @@ class Alerts extends ComponentBase
             $subscription->save();
         }
 
-        return $this->refreshManage($subscriber, 'Saved.');
+        return $this->refreshManage($subscriber, $problems ? implode(' ', $problems) . ' Everything else is saved.' : 'Saved.');
     }
 
     public function onRemove()

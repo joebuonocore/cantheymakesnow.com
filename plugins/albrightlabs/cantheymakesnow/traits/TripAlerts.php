@@ -19,7 +19,7 @@ use AlbrightLabs\CanTheyMakeSnow\Models\Subscription;
 /**
  * Trip watch in the Alerts component: "Going later than this week?" on the trip planner (what's known
  * about some dates now: onTripLook; and the sign-up: onSubscribeTrip), and the trips on the manage page
- * (onSaveTrips). The emails are SendTrips'. Everything is posted: no place, pass or date of someone's
+ * (saveTrips, with the page's other alerts). The emails are SendTrips'. Everything is posted: no place, pass or date of someone's
  * goes into an address.
  */
 trait TripAlerts
@@ -142,14 +142,9 @@ trait TripAlerts
         ]) ? $done : $failed;
     }
 
-    /** The manage page's trip form: new dates (the watch starts over), and units where there's no other form for them. */
-    public function onSaveTrips()
+    /** New days for the trips on the manage page (the watch starts over). Returns why, for each that wasn't changed. */
+    protected function saveTrips(Subscriber $subscriber): array
     {
-        $subscriber = $this->subscriberFromPost();
-        if (in_array(post('units'), ['f', 'c'], true)) {
-            $subscriber->units = post('units');
-            $subscriber->save();
-        }
         $problems = [];
         foreach ($subscriber->subscriptions()->trips()->whereNotNull('confirmed_at')->get() as $sub) {
             [$from, $to] = array_map(fn ($k) => is_string($d = post("trips.{$sub->id}.{$k}")) ? trim($d) : '', ['from', 'to']);
@@ -168,7 +163,7 @@ trait TripAlerts
             $sub->trip_state = json_encode(array_filter(['sent' => $sub->tripState()['sent'] ?? null])) ?: null;
             $sub->save();
         }
-        return $this->refreshManage($subscriber, $problems ? implode(' ', $problems) : 'Saved.');
+        return $problems;
     }
 
     /** The manage page's trips: soonest first, each with what we'll send next. */
