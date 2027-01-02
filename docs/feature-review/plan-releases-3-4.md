@@ -6,7 +6,7 @@ Planned January 1, 2027, with releases 1 and 2. Built at the same time in their 
 
 ### How we did (/how-we-did)
 Each answer first, then the numbers, the dates and what they can't tell:
-- **Wind:** on days we warned lifts might stop, how often was a lift on hold? (26% against 5% in December.)
+- **Wind:** on days we warned lifts might stop, how often was a lift on hold? (27% against 5%, December 25 to January 2.)
 - **New snow:** what we said one, two and three days ahead against the last forecast before it fell. That's forecast against forecast, not a ruler, and the page says so.
 - **Snowmaking hours:** the same.
 - **Ratings:** how often a day's rating moved between three days ahead and the morning.
