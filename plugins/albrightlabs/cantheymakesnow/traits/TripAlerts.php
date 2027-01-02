@@ -8,7 +8,6 @@ use AlbrightLabs\CanTheyMakeSnow\Classes\GoodDays;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Hemisphere;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Passes;
 use AlbrightLabs\CanTheyMakeSnow\Classes\PassPlanner;
-use AlbrightLabs\CanTheyMakeSnow\Classes\ResortHub;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Throttle;
 use AlbrightLabs\CanTheyMakeSnow\Classes\TripFacts;
 use AlbrightLabs\CanTheyMakeSnow\Classes\TripPlanner;
@@ -172,7 +171,7 @@ trait TripAlerts
                 'last' => ($told['stage'] ?? null) === 'last' ? "That was the last word. Have a good trip." : 'The last word comes this evening.',
                 default => "Your trip has begun, so we've nothing more to send.",
             };
-            return ['id' => $sub->id, 'from' => $from, 'to' => $to, 'label' => ucfirst($sub->tripLabel()), 'days' => Passes::rangeLabel([$from, $to]),
+            return ['id' => $sub->id, 'from' => $from, 'to' => $to,
                 'resorts' => $names->map(fn ($r) => ['name' => $r->label, 'url' => $r->url])->all(), 'gone' => count($sub->tripSlugs()) - $names->count(),
                 'area' => $sub->area_label, 'within' => $sub->trip_within, 'passes' => $sub->passNames(), 'passOnly' => (bool) $sub->trip_pass_only,
                 'next' => $next, 'deleted' => $day(TripWatch::shift($to, 1)),
@@ -281,10 +280,9 @@ trait TripAlerts
         $rated = array_unique(array_merge(...array_map(fn ($r) => array_column($r['days'], 'date'), $rows ?: [['days' => []]])));
         $first = TripWatch::firstLook($trip['from']);
         $today = $now->copy()->setTimezone($trip['zone'])->toDateString();
-        $names = array_map(fn ($id) => Passes::product($id, Carbon::parse("{$trip['from']} 12:00", Passes::TIME_ZONE))['product']['name'] ?? $id, $trip['passes']);
         return [
             'from' => $trip['from'], 'to' => $trip['to'], 'count' => count($dates), 'label' => Passes::rangeLabel([$trip['from'], $trip['to']]),
-            'near' => $trip['area']['label'] ?? null, 'within' => $trip['within'], 'passOnly' => $trip['passOnly'], 'passes' => $trip['passes'], 'passNames' => $names ? ResortHub::listWords($names, 'or') : null,
+            'near' => $trip['area']['label'] ?? null, 'within' => $trip['within'], 'passOnly' => $trip['passOnly'], 'passes' => $trip['passes'],
             'sealed' => $trip['area'] ? encrypt(json_encode(array_intersect_key($trip['area'], ['label' => 1, 'lat' => 1, 'lon' => 1])), false) : null,
             'rows' => $rows, 'total' => $total, 'looked' => min($total, self::LOOKED_AT), 'closed' => $closed,
             'rated' => $rated ? TripFacts::days($rated) : null, 'ratedAll' => count($rated) === count($dates),
