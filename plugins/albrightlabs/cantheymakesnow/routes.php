@@ -2,6 +2,8 @@
 
 use AlbrightLabs\CanTheyMakeSnow\Classes\Embed;
 use AlbrightLabs\CanTheyMakeSnow\Classes\IndexNow;
+use AlbrightLabs\CanTheyMakeSnow\Classes\LiftStatus;
+use AlbrightLabs\CanTheyMakeSnow\Classes\ResortLists;
 use AlbrightLabs\CanTheyMakeSnow\Classes\ShareImage;
 use AlbrightLabs\CanTheyMakeSnow\Classes\Sitemap;
 use AlbrightLabs\CanTheyMakeSnow\Classes\SnowReport;
@@ -282,7 +284,20 @@ Route::get('embed/{slug}.json', function ($slug) {
     if (!$resort) {
         return response()->json(['error' => 'not_found'], 404, $headers);
     }
+    // Every resort's facts are worked out ahead (ResortLists::warm). In the minutes after a release they may not be:
+    // this answer goes without them, soon to be asked for again, and they're worked out once it has gone.
+    $ready = app()->runningUnitTests() || Cache::has(ResortLists::CACHE);
+    if (!$ready) {
+        $headers['Cache-Control'] = 'public, max-age=60';
+        if (Cache::add('embed-facts-asked', 1, 120)) {
+            defer(fn () => ResortLists::facts());
+        }
+    }
+    $today = now()->setTimezone($resort->time_zone ?: 'America/New_York')->toDateString();
     return response()->json(Embed::data([
+        'facts' => $ready ? (ResortLists::facts()[$resort->slug] ?? null) : null,
+        'lifts' => LiftStatus::openBySlug([$resort->slug])[$resort->slug] ?? null,
+        'passes' => Cache::remember("embed-passes:{$resort->slug}:{$today}", 3600, fn () => Embed::passes($resort->slug, $today)),
         'slug' => $resort->slug,
         'lat' => (float) $resort->lat,
         'lon' => (float) $resort->lon,
