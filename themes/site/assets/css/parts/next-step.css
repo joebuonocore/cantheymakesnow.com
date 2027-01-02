@@ -1,1 +1,71 @@
 /* Resort page, after "Should I go?": nearby, and the good-day email. */
+
+/* Two tiles of one height in the verdict's card, one over the other below 992px. */
+.next-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin-top: 0.9rem; }
+.next-step > :only-child { grid-column: 1 / -1; }
+.next-near, .verdict .next-step .next-good.alerts-form { margin: 0; max-width: none; padding: 0.95rem; border-radius: var(--radius-sm); background: var(--tile); font-size: 0.95rem; }
+.next-step__title { margin: 0 0 0.6rem; font-size: 1rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.next-step__title > span { font-weight: 400; font-size: 0.85rem; color: var(--text-muted); }
+
+/* Nearby: a row a hill. On phones its name and distance sit over its days; wider, beside them. Every row has the same columns, so the days line up. */
+.next-near__table, .next-near__table :is(thead, tbody) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; margin: 0; }
+.next-near__table tr { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); gap: 0.3rem 0.4rem; align-items: center; padding: 0.4rem 0.5rem; border-radius: 6px; }
+.next-near__table :is(th, td) { padding: 0; font-weight: 400; text-align: left; }
+.next-near__table tr > th:first-child { grid-column: 1 / -1; min-width: 0; }
+.next-near__table thead th { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+.next-near__table thead tr { padding-block: 0; }
+.next-near__here { background: color-mix(in srgb, var(--bs-body-color) 6%, transparent); }
+.next-near__name { display: block; line-height: 1.3; overflow-wrap: anywhere; }
+.next-near__name :is(a, strong) { font-weight: 600; }
+.next-near__name > span { font-size: 0.85rem; color: var(--text-muted); }
+/* One line, so the distance from you can join it without moving anything. */
+.next-near__far { display: block; overflow: hidden; font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.next-near__table .verdict-pill { width: 100%; }
+.next-near__more { margin: 0.6rem 0 0; padding-inline: 0.5rem; }
+
+/* The good-day email: one field. */
+.next-good__when { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin: 0; padding: 0; border: 0; }
+.next-good__when label { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.next-good__when .form-check-input { flex: none; margin: 0; }
+.verdict .next-good .form-control.form-control { background-color: var(--surface); border-color: var(--surface); } /* (it's in a tile, not right on the card) */
+
+/* The resort's own alert form: the pass line belongs to the good days above it. */
+.alerts-resort-form .alerts-form__title { margin-bottom: 0.6rem; font-size: 1.05rem; }
+.alerts-form.alerts-resort-form { container-type: inline-size; }
+.alerts-resort-form .alerts-form__row { margin-top: 1rem; }
+.alerts-area-form__what > .alerts-resort-form__passes.alerts-pick { margin-left: var(--indent); }
+.alerts-resort-form__not { margin: 0 0 0.2rem var(--indent); font-size: 0.82rem; color: var(--text-muted); }
+
+@media (max-width: 575.98px) {
+    .next-near__table .verdict-pill { gap: 0.25rem; padding: 0.15rem 0.3rem 0.15rem 0.25rem; font-size: 0.72rem; } /* (as the weekend table's, so "Powder" fits three across at 320px) */
+    .next-near, .verdict .next-step .next-good.alerts-form { padding: 0.85rem 0.75rem; }
+    .next-near__table tr { padding-inline: 0.35rem; }
+}
+@media (min-width: 576px) {
+    .next-near__table tr { grid-template-columns: minmax(0, 1fr) repeat(var(--days), 6.1rem); }
+    .next-near__table tr > th:first-child { grid-column: auto; }
+    .next-near__table tbody tr { padding-block: 0.3rem; }
+}
+@media (min-width: 992px) {
+    .next-step { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    /* Beside several hills the form is as tall as they are: its button under the field, and the small print at the foot. */
+    .next-step--tall .next-good { display: flex; flex-direction: column; }
+    .next-step--tall .next-good .alerts-form__row { flex-direction: column; gap: 0.6rem; }
+    .next-step--tall .next-good .alerts-form__fine { margin-top: auto; padding-top: 0.6rem; }
+}
+@media (pointer: coarse), (max-width: 991.98px) {
+    .next-good__when label { min-height: 2.75rem; }
+    .next-good .btn, .next-good .form-control { min-height: 2.75rem; }
+    .next-near__name a, .next-near__more a { display: inline-block; padding-block: 0.3rem; }
+    .alerts-resort-form { --tick: 1.5rem; }
+    /* The days of the week: small to look at, 44px to press. */
+    .alerts-area-form__what .alerts-good__day::after { content: ""; position: absolute; inset: -0.45rem 0; }
+    .alerts-area-form__what .alerts-good { margin-bottom: 0.4rem; }
+}
+
+/* The weekend email's card: its pass line shows once passes are saved (data-pass is set before the page paints). */
+.weekend-signup .weekend-signup__form .alerts-area-form__passes { display: none; margin: 0.1rem 0; }
+:root[data-pass] .weekend-signup .weekend-signup__form .alerts-area-form__passes { display: flex; }
+.weekend-signup--wide .weekend-signup__form .alerts-area-form__passes { grid-column: 1 / -1; }
+.weekend-pick__none { margin: 0; text-wrap: pretty; }
+.weekend-table__off { font-size: 0.78rem; color: var(--text-muted); }

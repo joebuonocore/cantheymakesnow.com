@@ -2419,21 +2419,45 @@
     // Delegated, because the result (and its form) is re-rendered by lookups.
 
     function initAlerts() {
-        // Area alerts: offer "only resorts on my passes" when the visitor has saved passes.
-        document.querySelectorAll('.alerts-area-form').forEach(function (form) {
+        // With saved passes, a form offers to use them: an area's, only resorts on them; a resort's good days, not
+        // the days they're blacked out there.
+        function words(names, word) {
+            return names.length > 1 ? names.slice(0, -1).join(', ') + ' ' + word + ' ' + names[names.length - 1] : (names[0] || '');
+        }
+        function offerPasses() {
             var ids = myPasses();
-            var box = form.querySelector('.alerts-area-form__passes');
-            if (!box || !ids.length) {
-                return;
-            }
-            var names = {};
-            try {
-                JSON.parse(form.querySelector('[data-pass-names]').textContent).forEach(function (p) { names[p[0]] = p[1]; });
-            } catch (e) { /* the generic label stays */ }
-            var list = ids.map(function (id) { return names[id]; }).filter(Boolean);
-            box.querySelector('[data-area-pass-names]').textContent = list.length > 1 ? list.slice(0, -1).join(', ') + ' or ' + list[list.length - 1] : (list[0] || 'passes');
-            box.hidden = false;
-        });
+            document.querySelectorAll('.alerts-area-form').forEach(function (form) {
+                var box = form.querySelector('.alerts-area-form__passes');
+                if (!box) {
+                    return;
+                }
+                var names = {};
+                try {
+                    JSON.parse(form.querySelector('[data-pass-names]').textContent).forEach(function (p) { names[p[0]] = p[1]; });
+                } catch (e) { /* the page's pass picker has them, or the generic label stays */ }
+                var list = ids.map(function (id) { return names[id] || passName(id); }).filter(Boolean);
+                box.querySelector('[data-area-pass-names]').textContent = words(list, 'or') || 'passes';
+                box.hidden = !ids.length;
+            });
+            document.querySelectorAll('.alerts-resort-form').forEach(function (form) {
+                var data = form.querySelector('[data-alert-access]');
+                if (!data) {
+                    return;
+                }
+                var access = JSON.parse(data.textContent);
+                var on = ids.filter(function (id) { return access[id]; });
+                // One that's never blacked out there is enough to go, so there'd be nothing to skip: the line under the answer says so.
+                var box = form.querySelector('.alerts-resort-form__passes');
+                box.hidden = !on.length || !on.every(function (id) { return access[id].out; });
+                box.querySelector('[data-alert-passes]').textContent = words(on.map(function (id) { return access[id].name; }), 'and')
+                    + (on.length > 1 ? (on.length > 2 ? ' are all' : ' are both') : ' is') + ' blacked out';
+                form.querySelector('.alerts-resort-form__not').hidden = !ids.length || on.length > 0;
+                form.querySelector('[data-alert-not-on]').textContent = words(ids.map(passName).filter(Boolean), 'or') || 'passes';
+            });
+        }
+        offerPasses();
+        document.addEventListener('ctms:pass', offerPasses);
+        document.addEventListener('ctms:result', offerPasses);
         initWeekendPicks();
         // Area alerts start from the visitor's saved starting point, if they've set one.
         document.querySelectorAll('.alerts-area-form').forEach(function (form) { prefillNear(form, 'place'); });
@@ -2563,8 +2587,10 @@
             }
 
             var area = form.classList.contains('alerts-area-form');
+            // The form under "Should I go?" has good days only: weekends or any day.
+            var onlyGood = form.elements.good_when;
             // Good-day alerts: the picked days of the week, when the box is ticked.
-            var goodDays = form.elements.good && form.elements.good.checked
+            var goodDays = onlyGood ? onlyGood.value : form.elements.good && form.elements.good.checked
                 ? Array.prototype.map.call(form.querySelectorAll('input[name="good_days[]"]:checked'), function (b) { return b.value; }).join(',')
                 : '';
             if (form.elements.good && form.elements.good.checked && !goodDays) {
@@ -2586,6 +2612,10 @@
                 return;
             }
 
+            // (A box this form doesn't have isn't ticked.)
+            function ticked(name) {
+                return !!(form.elements[name] && form.elements[name].checked);
+            }
             submit.disabled = true;
             oc.ajax(area ? 'Alerts::onSubscribeArea' : 'Alerts::onSubscribe', {
                 data: area ? {
@@ -2598,19 +2628,22 @@
                     powder: !form.elements.powder || form.elements.powder.checked ? 1 : 0,
                     weekend: form.elements.weekend && form.elements.weekend.checked ? 1 : 0,
                     good_days: goodDays,
-                    passes: form.elements.on_passes && form.elements.on_passes.checked ? myPasses().join(',') : '',
+                    passes: ticked('on_passes') ? myPasses().join(',') : '',
                     website: form.elements.website ? form.elements.website.value : '',
                     units: units()
                 } : {
                     resort: form.getAttribute('data-resort'),
                     email: email,
-                    // Not offered where there are no snow guns.
-                    snowmaking: form.elements.snowmaking && form.elements.snowmaking.checked ? 1 : 0,
+                    // Not offered where there are no snow guns, and not in the good-day form.
+                    snowmaking: ticked('snowmaking') ? 1 : 0,
                     snowmaking_min_tier: form.elements.snowmaking_min_tier ? form.elements.snowmaking_min_tier.value : '',
-                    powder: form.elements.powder.checked ? 1 : 0,
-                    powder_threshold_in: form.elements.powder_threshold_in.value,
-                    lifts: form.elements.lifts && form.elements.lifts.checked ? 1 : 0,
+                    powder: ticked('powder') ? 1 : 0,
+                    powder_threshold_in: form.elements.powder_threshold_in ? form.elements.powder_threshold_in.value : 6,
+                    lifts: ticked('lifts') ? 1 : 0,
                     good_days: goodDays,
+                    only_good: onlyGood ? 1 : 0,
+                    // (Offered only where a saved pass is blacked out on some day.)
+                    passes: goodDays && ticked('off_blackouts') && !form.elements.off_blackouts.closest('[hidden]') ? myPasses().join(',') : '',
                     website: form.elements.website ? form.elements.website.value : '',
                     units: units()
                 },
@@ -2618,7 +2651,7 @@
                     data = data || {};
                     show(data.message || 'Check your inbox to confirm.', !!data.ok);
                     if (data.ok) {
-                        track('alert_signup', { alert_type: area ? (form.elements.weekend && form.elements.weekend.checked ? (form.elements.powder.checked ? 'area_weekend' : 'weekend') : 'area') : 'resort', good_day: goodDays ? 1 : 0, placement: form.getAttribute('data-placement') || 'form' });
+                        track('alert_signup', { alert_type: area ? (form.elements.weekend && form.elements.weekend.checked ? (form.elements.powder.checked ? 'area_weekend' : 'weekend') : 'area') : (onlyGood ? 'good_day' : 'resort'), good_day: goodDays ? 1 : 0, placement: form.getAttribute('data-placement') || 'form' });
                         form.elements.email.value = '';
                     }
                 },
@@ -2679,6 +2712,14 @@
                 tr.appendChild(th);
                 [row.sat, row.sun].forEach(function (rating, i) {
                     var cell = tr.insertCell();
+                    var off = i === 0 ? row.satOff : row.sunOff; // a day their passes don't work there
+                    if (off) {
+                        var word = document.createElement('span');
+                        word.className = 'weekend-table__off';
+                        word.textContent = off;
+                        cell.appendChild(word);
+                        return;
+                    }
                     if (!rating) {
                         cell.innerHTML = '<span aria-hidden="true">–</span><span class="visually-hidden">' + (satOver && i === 0 ? 'over' : 'no forecast yet') + '</span>';
                         return;
@@ -2697,7 +2738,19 @@
             });
             return box;
         }
+        // The big town whose picks a visitor without a place sees (custom.css shows the one for their part of the world), for the same on their passes.
+        function bigTown(card) {
+            var part = { '': 'us', us: 'us', ca: 'us', jp: 'jp', anz: 'none' }[country()] || 'eu';
+            var pick = card.querySelector('[data-pick="' + part + '"][data-lat]');
+            return pick ? { label: pick.getAttribute('data-town'), lat: Number(pick.getAttribute('data-lat')), lon: Number(pick.getAttribute('data-lon')), example: true } : null;
+        }
+        // "Only resorts on my passes", as the form has it.
+        function passesFor(card) {
+            var box = card.querySelector('form').elements.on_passes;
+            return box && box.checked ? myPasses() : [];
+        }
         function fill(card, near) {
+            var passes = passesFor(card);
             var ask = card.weekendAsk = (card.weekendAsk || 0) + 1; // only the newest question's answer counts
             card.classList.add('is-finding');
             var late = setTimeout(function () { answer(null); }, 5000);
@@ -2708,25 +2761,35 @@
                 }
                 card.weekendAsk++;
                 clear(card);
-                if (!data) {
+                if (!data || (near.example && !data.pick)) {
                     return;
                 }
                 card.classList.add('has-near');
+                var spot = card.querySelector('[data-pick="near"]');
+                var you = /^(my location|your )/i.test(near.label) ? 'you' : near.label;
+                if (data.none) {
+                    // Nothing on their passes in reach, this weekend or any other.
+                    var none = document.createElement('p');
+                    none.className = 'weekend-pick__none';
+                    none.textContent = 'No resort on your ' + card.querySelector('[data-area-pass-names]').textContent + ' is within ' + radiusText(data.none) + ' of ' + you
+                        + '. Untick the pass box to see every resort.';
+                    spot.appendChild(none);
+                    return;
+                }
                 if (!data.pick) {
                     return;
                 }
-                var spot = card.querySelector('[data-pick="near"]');
-                var where = data.pick.when + ' near ' + (/^(my location|your )/i.test(near.label) ? 'you' : near.label);
+                var where = data.pick.when + ' near ' + you;
                 spot.appendChild(table(where, data.pick.rows, data.pick.satOver));
             }
-            fetch('/weekend/picks.json', { method: 'POST', body: new URLSearchParams({ lat: near.lat.toFixed(1), lon: near.lon.toFixed(1) }) })
+            fetch('/weekend/picks.json', { method: 'POST', body: new URLSearchParams({ lat: near.lat.toFixed(1), lon: near.lon.toFixed(1), passes: passes.join(',') }) })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .catch(function () { return null; })
                 .then(answer);
         }
         function update() {
             cards.forEach(function (card) {
-                var near = card.weekendPlace || myNear();
+                var near = card.weekendPlace || myNear() || (passesFor(card).length ? bigTown(card) : null);
                 if (near) {
                     fill(card, near);
                 } else {
@@ -2737,6 +2800,17 @@
         }
         update();
         document.addEventListener('ctms:near', update);
+        document.addEventListener('ctms:pass', update);
+        document.addEventListener('ctms:country', function () {
+            if (!myNear()) {
+                update(); // (another part of the world, another big town)
+            }
+        });
+        document.addEventListener('change', function (event) {
+            if (event.target.name === 'on_passes' && event.target.closest('.weekend-signup')) {
+                update();
+            }
+        });
     }
 
     // ---- Snow forecast page: 24/48/72-hour switch ------------------------------

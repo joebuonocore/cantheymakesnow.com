@@ -1,2 +1,51 @@
 description = "Resort page, after \"Should I go?\": nearby on the same days, and the good-day email (next-step.js). Expects v and r like resort-verdict."
 ==
+{# The same three days as the tiles above: this resort, then up to three hills rated higher on at least one of them (Nearby::find has the rule). #}
+{% set days = v.days|slice(0, 3) %}
+{% set near = Alerts.nearby(v, r.slug, result.pinLat, result.pinLon) %}
+<div class="next-step{{ near.hills|length > 1 ? ' next-step--tall' }}">
+    {% if near %}
+    <section class="next-near" aria-labelledby="nextNear">
+        <h3 class="next-step__title" id="nextNear">{{ near.closed ? 'Nearest open hills' : 'Nearby on the same days' }}{% if near.hills|length and not near.closed %} <span>rated higher on at least one, within {{ near.radius|radius|raw }}</span>{% endif %}</h3>
+        {# Its rows fold on phones (the name over its days), so its parts are named for screen readers that lose them when they do. (Spaces between cells: for those who read the text alone.) #}
+        <table class="next-near__table" role="table" aria-labelledby="nextNear" style="--days: {{ days|length }}">
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="visually-hidden">Resort</span></th>{% for d in days %} <th scope="col" role="columnheader">{{ d.label }}</th>{% endfor %}</tr></thead>
+            <tbody role="rowgroup">
+                <tr role="row" class="next-near__here" data-slug="{{ r.slug }}" data-lat="{{ result.pinLat }}" data-lon="{{ result.pinLon }}">
+                    <th scope="row" role="rowheader"><span class="next-near__name"><strong>{{ r.name }}</strong></span> <span class="next-near__far">This resort<span data-from-you></span></span></th>
+                    {% for d in near.mine %} <td role="cell">{% partial 'rating-pill' d=d day=false %}</td>{% endfor %}
+                </tr>
+                {% for h in near.hills %}
+                <tr role="row" data-slug="{{ h.slug }}" data-lat="{{ h.lat }}" data-lon="{{ h.lon }}">
+                    <th scope="row" role="rowheader"><span class="next-near__name"><a href="{{ ('resorts/' ~ h.slug)|app }}">{{ h.name }}</a> <span>{{ h.state|stateLabel }}</span></span> <span class="next-near__far">{{ h.distanceMi|distance|raw }} away<span data-from-you></span></span></th>
+                    {% for d in h.days %} <td role="cell">{% if d %}{% partial 'rating-pill' d=d day=false %}{% else %}<span aria-hidden="true">–</span><span class="visually-hidden">no rating</span>{% endif %}</td>{% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if near.hills|length %}
+            <p class="next-near__more"><a href="{{ 'compare'|page({}, false) }}?r={{ ([r.slug]|merge(near.hills|map(h => h.slug)))|join(',') }}">Compare these →</a></p>
+        {% else %}
+            {% set these = days|length > 1 ? 'these days' : 'this day' %}
+            <p class="next-near__more">{% if near.open > 1 %}None of the {{ near.open }} open hills within {{ near.radius|radius|raw }} is rated higher on {{ these }}.{% elseif near.open == 1 %}The one other open hill within {{ near.radius|radius|raw }} isn't rated higher on {{ these }}.{% else %}We don't know of another hill open within {{ near.radius|radius|raw }} on {{ these }}.{% endif %}</p>
+        {% endif %}
+    </section>
+    {% endif %}
+    {# One field: good days only, added to whatever else they get here (Alerts::onSubscribe). My resorts links to #alerts-good. #}
+    <form method="post" class="alerts-form next-good" id="alerts-good" data-resort="{{ r.slug }}" data-placement="verdict" aria-labelledby="nextGood" novalidate>
+        <h3 class="next-step__title" id="nextGood">Email me the evening before a good day here</h3>
+        <fieldset class="next-good__when">
+            <legend class="visually-hidden">Which days</legend>
+            <label><input type="radio" name="good_when" value="sat,sun" class="form-check-input" checked> Weekends</label>
+            <label><input type="radio" name="good_when" value="mon,tue,wed,thu,fri,sat,sun" class="form-check-input"> Any day</label>
+        </fieldset>
+        <div class="alerts-form__row">
+            <input type="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required>
+            <button type="submit" class="btn btn-primary">Email me</button>
+        </div>
+        <p class="alerts-form__message" role="status" hidden></p>
+        <p class="alerts-form__fine">Sent when the next day is rated Good or Powder. We'll email a link to confirm first. Unsubscribe anytime. <a href="{{ 'privacy'|page({}, false) }}">Privacy</a></p>
+        {# Hidden from people; bots fill it in (Alerts ignores those sign-ups). #}
+        <span class="correction-form__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></span>
+    </form>
+</div>

@@ -64,15 +64,7 @@ class SendWeekend extends Command
                     $this->line("{$sub->subscriber->email}: no resorts with a current forecast near {$sub->area_label}");
                     continue;
                 }
-                // A midweek pass isn't blacked out at the weekend: it isn't valid then.
-                foreach ($picks as $i => $p) {
-                    foreach (['sat', 'sun'] as $k) {
-                        if ($p[$k]) {
-                            $picks[$i][$k]['notValid'] = in_array($p[$k]['date'] ?? null, $combined[$p['slug'] ?? '']['notValid'] ?? [], true);
-                        }
-                    }
-                }
-                $email = $this->compose($sub, $picks, $dates);
+                $email = $this->compose($sub, WeekendPicks::markNotValid($picks, $combined), $dates);
                 $this->line("{$sub->subscriber->email}: {$email['subject']}");
                 if ($dryRun) {
                     continue;

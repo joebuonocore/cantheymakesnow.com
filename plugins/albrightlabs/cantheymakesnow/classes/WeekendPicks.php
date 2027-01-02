@@ -58,17 +58,30 @@ class WeekendPicks
         return array_slice($ranked, 0, self::TOP);
     }
 
-    /** Saturday's and Sunday's ratings for one pick, only the days worth going (Fair or better) and not over: on Saturday afternoon, Sunday is what's left. */
+    /** Marks the blacked-out Saturdays and Sundays of picks that are really days the passes aren't valid (a midweek pass isn't blacked out at the weekend). $combined: Passes::combinedAccess(). */
+    public static function markNotValid(array $picks, ?array $combined): array
+    {
+        foreach ($picks as $i => $p) {
+            foreach (['sat', 'sun'] as $k) {
+                if ($p[$k]) {
+                    $picks[$i][$k]['notValid'] = in_array($p[$k]['date'] ?? null, $combined[$p['slug'] ?? '']['notValid'] ?? [], true);
+                }
+            }
+        }
+        return $picks;
+    }
+
+    /** Saturday's and Sunday's ratings for one pick, only the days worth going (Fair or better, not blacked out) and not over: on Saturday afternoon, Sunday is what's left. */
     private static function goodDays(array $pick, Carbon $local): array
     {
         $days = ['Saturday' => $local->isSaturday() && $local->hour >= 12 ? null : $pick['sat'], 'Sunday' => $pick['sun']];
-        return array_filter(array_map(fn ($d) => in_array($d['rating'] ?? null, ['powder', 'good', 'fair'], true) ? $d['rating'] : null, $days));
+        return array_filter(array_map(fn ($d) => empty($d['blackedOut']) && in_array($d['rating'] ?? null, ['powder', 'good', 'fair'], true) ? $d['rating'] : null, $days));
     }
 
     /**
      * The sign-up card's preview of the email: 'when' ("This weekend"), 'satOver' (Saturday afternoon: only Sunday is left) and 'rows', the first ROWS picks worth going
      * for, each with name, state, slug and its rating for 'sat' and 'sun' (null: that day is over or has no forecast
-     * yet). Null when the first pick's better day isn't at least Fair: no advert for a bad weekend.
+     * yet); picked for someone's passes, a day they can't use them has 'satOff' or 'sunOff' ("Blackout") instead. Null when the first pick's better day isn't at least Fair: no advert for a bad weekend.
      */
     public static function preview(array $picks, Carbon $now, string $timeZone): ?array
     {
@@ -78,10 +91,11 @@ class WeekendPicks
         }
         $over = $local->isSaturday() && $local->hour >= 12; // (on Sunday, the picks are for the next weekend)
         $worth = array_values(array_filter($picks, fn ($p) => self::goodDays($p, $local)));
+        $off = fn (?array $d) => empty($d['blackedOut']) ? null : (empty($d['notValid']) ? 'Blackout' : 'Not valid');
         return ['when' => $local->isSunday() ? 'Next weekend' : 'This weekend', 'satOver' => $over, 'rows' => array_map(fn ($p) => [
             'name' => $p['name'], 'state' => Resort::stateLabel($p['state']), 'slug' => $p['slug'],
-            'sat' => $over ? null : ($p['sat']['rating'] ?? null), 'sun' => $p['sun']['rating'] ?? null,
-        ], array_slice($worth, 0, self::ROWS))];
+            'sat' => $over || $off($p['sat']) ? null : ($p['sat']['rating'] ?? null), 'sun' => $off($p['sun']) ? null : ($p['sun']['rating'] ?? null),
+        ] + array_filter(['satOff' => $over ? null : $off($p['sat']), 'sunOff' => $off($p['sun'])]), array_slice($worth, 0, self::ROWS))];
     }
 
     /** A link for an email, tagged so GA4 counts the visit as from that email. */
