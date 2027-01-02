@@ -172,7 +172,7 @@ class TrackRecordTest extends TestCase
         $this->assertSame([10, null, 0], [$skiers['poor']['of'], $skiers['poor']['pct'], $skiers['fair']['of']]);
         $this->assertFalse(TrackRecord::skiers(array_slice($rows, 0, 29))['ready']);
         // Sixty answers about one hill's two days say how two days were, no more.
-        $this->assertFalse(TrackRecord::skiers(array_map(fn ($i) => (object) ['date' => '2027-01-0' . (1 + $i % 2)] + (array) $row(1, 'good', 'great'), range(1, 60)))['ready']);
+        $this->assertFalse(TrackRecord::skiers(array_map(fn ($i) => (object) (['date' => '2027-01-0' . (1 + $i % 2)] + (array) $row(1, 'good', 'great')), range(1, 60)))['ready']);
     }
 
     public function testWhatChangedSinceYesterday()
