@@ -1,0 +1,11 @@
+description = "The heading row of each /compare table: a column per resort, with its name and a link that takes it out of the comparison (works without scripts, and Back brings it back). Expects picked (SnowBoard::compare rows) and first (what the first column lists)."
+==
+<thead>
+    <tr>
+        <th scope="col"><span class="visually-hidden">{{ first }}</span></th>
+        {% for row in picked %}
+            {% set rest = picked|filter(r => r.slug != row.slug)|map(r => r.slug)|join(',') %}
+            <th scope="col" abbr="{{ row.name }}"><span class="compare-grid__head"><a href="{{ row.url }}">{{ row.name }}</a> <span class="compare-grid__sub"><span class="top-list__state">{{ row.state|stateLabel }}</span><a class="compare-grid__remove" href="{{ 'compare'|page }}{{ rest ? '?r=' ~ rest }}" rel="nofollow" title="Remove {{ row.name }}"><span aria-hidden="true">×</span><span class="visually-hidden">Remove {{ row.name }}</span></a></span></span></th>
+        {% endfor %}
+    </tr>
+</thead>

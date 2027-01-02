@@ -1,7 +1,7 @@
 url = "/compare"
 layout = "default"
 title = "Compare resorts"
-description = "Compare up to 4 resorts side by side (?r=slug,slug): now, next 48 hours and the 7-day outlook, from stored forecasts (SnowBoard::compare)."
+description = "Compare up to 4 resorts side by side (?r=slug,slug): the best day and the week's ratings (SnowBoard::compare), the mountains (CompareFacts), then now and the next 48 hours. compare.js fills in the visitor's pass and distance."
 meta_title = "Compare Ski Resorts: Snow Forecast & Snowmaking Side by Side | Can They Make Snow?"
 meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, Japan, Australia and New Zealand side by side: whether they can make snow now, new snow and snowmaking hours over the next 48 hours, and a 7-day outlook from NOAA (US) and Open-Meteo (everywhere else)."
 
@@ -9,12 +9,31 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
 ==
 {% set compare = Locations.compare() %}
 {% set picked = compare.rows %}
+{% set slugs = picked|map(r => r.slug) %}
 {% set groups = Locations.resortsByState() %}
 <main class="screen screen--page">
     <section class="screen__content page-width">
-        <div class="wide-page compare-page">
+        <div class="wide-page compare-page" data-compare-page data-slugs="{{ slugs|join(',') }}">
+            {# Before the page is drawn: whether this browser has a starting point, and saved or recent resorts to add. What
+               compare.js fills in then has its space from the start, so nothing moves. Nothing is sent anywhere. #}
+            <script>
+                (function (page) {
+                    function kept(key) {
+                        try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+                    }
+                    var near = kept('ctms.near'), here = page.getAttribute('data-slugs').split(','), mine = [];
+                    page.toggleAttribute('data-near', !!(near && near.label && typeof near.lat === 'number'));
+                    ['ctms.favorites', 'ctms.recents'].forEach(function (key) {
+                        [].concat(kept(key) || []).forEach(function (place) {
+                            var slug = /[?&]resort=([a-z0-9-]+)/.exec((place && place.search) || '');
+                            if (slug && here.indexOf(slug[1]) === -1 && mine.indexOf(slug[1]) === -1) { mine.push(slug[1]); }
+                        });
+                    });
+                    page.setAttribute('data-mine', mine.length > 1 ? 'more' : mine.length);
+                })(document.currentScript.parentNode);
+            </script>
             <h1 class="page-title">Compare ski resorts</h1>
-            <p class="prose">Pick up to four resorts to see them side by side: whether they can make snow now, the next 48 hours, and the week ahead day by day. The page link updates as you pick, so you can share the comparison.</p>
+            <p class="prose">Pick up to four resorts to see them side by side: each day's rating for the week, the mountains themselves, what's open today, and the snow on the way. The page link updates as you pick, so you can share the comparison.</p>
 
             <form class="compare-picker" id="comparePicker" autocomplete="off" method="get" action="{{ 'compare'|page }}">
                 {# Every resort is listed once, in the next empty menu; site.js copies it to the others, which
@@ -25,11 +44,12 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                         <select name="r[]" class="form-select"{{ i == full ? ' data-compare-list' }}>
                             <option value="">Choose a resort</option>
                             {% if i != full %}{% if picked[i] is defined %}<option value="{{ picked[i].slug }}" selected>{{ picked[i].name }}</option>{% endif %}{% else %}
+                            {% set chosen = picked[i].slug ?? '' %}
                             {% for group in groups %}
                                 {# The country switch hides the other country's groups, but never the one already picked. #}
-                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }}{% if picked[i] is defined and picked[i].slug in group.resorts|map(r => r.slug) %} data-cc-keep{% endif %}>
+                                <optgroup label="{{ group.name }}" data-cc="{{ group.country|lower }}"{{ group.country not in ['US', 'CA'] ? ' data-cc-nav' }}{% if chosen and chosen in group.resorts|map(r => r.slug) %} data-cc-keep{% endif %}>
                                     {% for r in group.resorts %}
-                                        <option value="{{ r.slug }}"{{ picked[i] is defined and picked[i].slug == r.slug ? ' selected' }}>{{ r.name }}</option>
+                                        <option value="{{ r.slug }}"{{ r.slug == chosen ? ' selected' }}>{{ r.name }}</option>
                                     {% endfor %}
                                 </optgroup>
                             {% endfor %}{% endif %}
@@ -38,60 +58,122 @@ meta_description = "Compare up to four ski resorts in the US, Canada, the Alps, 
                 {% endfor %}
                 <noscript><button type="submit" class="btn btn-primary">Compare</button></noscript>
             </form>
+            {% if picked|length < 4 %}
+                {# Saved and recently checked resorts, one tap each (compare.js). #}
+                <div class="compare-add" data-compare-add role="group" aria-label="Your resorts">
+                    <span class="compare-add__label">{{ picked|length ? 'Add one of yours:' : 'Start with one of yours:' }}</span>
+                    <template>{% partial 'icon' name='star' %}</template>
+                </div>
+            {% endif %}
+            {% if compare.left %}
+                <p class="snow-board__meta">{{ compare.left == 1 ? "1 resort in this link isn't shown" : compare.left ~ " resorts in this link aren't shown" }}: we compare up to four, and only ones we track.</p>
+            {% endif %}
 
             {% if picked|length %}
-                <div class="split">
-                <section class="screen__map compare-map" aria-label="Map of the resorts being compared">
-                    {% partial 'map' fitSlugs=picked|map(r => r.slug) %}
-                </section>
-                <div class="split__col">
-                <section class="snow-board">
-                <h2 class="section-title">Now and the next 48 hours</h2>
-                <div class="state-table__scroll">
-                    <table class="state-table compare-table">
-                        <thead>
-                            <tr><th scope="col"><span class="visually-hidden">Measure</span></th>{% for row in picked %}<th scope="col"><a href="{{ row.url }}">{{ row.name }}</a> <span class="top-list__state">{{ row.state|stateLabel }}</span></th>{% endfor %}</tr>
-                        </thead>
-                        <tbody>
-                            <tr><th scope="row">Can they make snow now?</th>{% for row in picked %}{% set yes = row.tier in ['ideal', 'great', 'marginal'] %}<td>{% if row.fresh %}<span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span>{% else %}<span class="state-table__stale">Not checked recently</span>{% endif %}</td>{% endfor %}</tr>
-                            <tr><th scope="row">New snow, next 24 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[24] is not null ? row.totals[24]|snow|raw : 'n/a' }}</td>{% endfor %}</tr>
-                            <tr><th scope="row">New snow, next 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[48] is not null ? row.totals[48]|snow|raw : 'n/a' }}</td>{% endfor %}</tr>
-                            <tr><th scope="row">Snowmaking, next 48 h</th>{% for row in picked %}{% set sm = row.snowmaking %}<td>{% if row.fresh and sm.hours is not null %}{{ sm.hours }} h{% if sm.starts and sm.starts != 'now' %} <span class="compare-table__note compare-table__from">from {{ sm.starts }}</span>{% endif %}{% else %}n/a{% endif %}</td>{% endfor %}</tr>
-                            <tr><th scope="row">Snowmaking coverage</th>{% for row in picked %}{% set f = snowmakingFacts(row.slug) %}<td>{% if not f %}Not published{% elseif f.none %}None (natural snow only){% elseif f.coverage %}{{ f.coverage }}{% if f.whole %} <span class="compare-table__note">(whole region)</span>{% endif %}{% if f.acres %} <span class="compare-table__note compare-table__from">{{ f.acres|area(f.skiable)|raw }}</span>{% endif %}{% elseif f.acres %}{{ f.acres|area|raw }}{% else %}Makes snow, no figure published{% endif %}</td>{% endfor %}</tr>
-                            <tr><th scope="row">Coldest wet-bulb, 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.snowmaking.coldestWetBulbC is not null ? row.snowmaking.coldestWetBulbC|temp|raw : 'n/a' }}</td>{% endfor %}</tr>
-                        </tbody>
-                    </table>
-                </div>
+                {% set dash = '<span aria-hidden="true">–</span><span class="visually-hidden">no figure</span>' %}
+                {% set unknown = '<span class="compare-grid__unknown">Not known</span>' %}
+                {% set facts = compare.facts %}
+                {% set apart = picked|map(r => r.today)|reduce((all, d) => d in all ? all : all|merge([d]), [])|length > 1 %}
+                <div class="compare-cards" style="--n: {{ picked|length }}" data-n="{{ picked|length }}">
 
+                <section class="snow-board" aria-labelledby="compareWeekTitle">
+                    <h2 class="section-title" id="compareWeekTitle">The week ahead <span>each day's "Should I go?" rating</span></h2>
+                    {% if compare.best %}
+                        <p class="compare-best"><strong>{{ compare.best.lead }}</strong>{% if compare.best.more %} {{ compare.best.more }}{% endif %}</p>
+                        {% if compare.best.date %}<p class="compare-best__pass" data-compare-best="{{ compare.best.date }}" data-slugs="{{ compare.best.slugs|join(',') }}"></p>{% endif %}
+                    {% else %}
+                        <p class="compare-best"><strong>No ratings right now:</strong> {{ picked|length == 1 ? "its forecast hasn't" : "these forecasts haven't" }} been checked in the last few hours. Open {{ picked|length == 1 ? "its page" : "a resort's page" }} to check it again.</p>
+                    {% endif %}
+                    {% if compare.days|length %}
+                        <p class="compare-hint">Scroll the tables sideways to see all {{ {3: 'three', 4: 'four'}[picked|length] ?? '' }}.</p>
+                        <div class="state-table__scroll compare-scroll" role="region" aria-labelledby="compareWeekTitle" tabindex="0">
+                            <table class="state-table compare-grid compare-week">
+                                {% partial 'compare-head' picked=picked first='Day' %}
+                                {% set pills = {} %}{# Each kind of badge is drawn once: there are up to 28. #}
+                                <tbody>
+                                    {% for day in compare.days %}
+                                        <tr data-date="{{ day.date }}">
+                                            <th scope="row">{{ day.date|date('D j', false) }}</th>
+                                            {% for row in picked %}
+                                                {% set d = day.cells[row.slug] %}
+                                                <td data-slug="{{ row.slug }}"{{ row.slug in day.best ? ' class="is-best"' }}>{% if d %}
+                                                    {% if d.rating %}{% set kind = d.rating ~ d.early ~ '?' ~ d.check %}{% if pills[kind] is not defined %}{% set pill %}{% partial 'rating-pill' d=d day=false %}{% endset %}{% set pills = pills|merge({(kind): pill}) %}{% endif %}{{ pills[kind]|raw }}{% elseif d.over %}<span class="compare-grid__note">Lifts done for today</span>{% endif %}
+                                                    {% if d.rating != 'closed' %}<span class="compare-week__snow">{{ d.snow is null ? dash|raw : d.snow|snow|raw }}{% if d.smHours is not null %} <span class="compare-grid__note">· {{ d.smHours }} h</span>{% endif %}</span>{% endif %}
+                                                    {% if row.slug in day.best and picked|length > 1 %}<span class="visually-hidden">(best that day)</span>{% endif %}
+                                                {% elseif row.fresh and day.date < row.today %}<span class="compare-grid__note">Already {{ row.today|date('l', false) }} there</span>{% else %}{{ dash|raw }}{% endif %}</td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="state-table__note compare-note">Under each rating: new snow to ski that day (from 4 PM the day before to 2 PM), then hours cold enough to make snow, where there's snowmaking. {% if picked|length > 1 %}A day's best is highlighted when they aren't all level: the highest rating, then the most new snow. {% endif %}Later days are less certain. A "?" means it may not be open, so check first. <span class="compare-note__pass"><span class="text-nowrap"><span class="rating-key__cell is-hatched" aria-hidden="true"></span> Striped</span> days aren't on your passes: blacked out, or not valid.</span></p>
+                    {% endif %}
                 </section>
 
-                {% if compare.days|length %}
-                    <section class="snow-board">
-                    <h2 class="section-title">Next 7 days</h2>
-                    <p class="state-table__note">Each day's rating (Should I go?; later days are less certain; a "?" means it may not be open: a holiday when it's usually shut, or no word yet that it has opened this season), new snow, then hours cold enough to make snow (base or summit). Of those open, the one with the most snow or snowmaking each day is highlighted.</p>
-                    <div class="state-table__scroll">
-                        <table class="state-table compare-table compare-days">
-                            <thead>
-                                <tr><th scope="col">Day</th>{% for row in picked %}<th scope="col">{{ row.name }}</th>{% endfor %}</tr>
-                            </thead>
+                <section class="snow-board" aria-labelledby="compareMountainsTitle">
+                    <h2 class="section-title" id="compareMountainsTitle">The mountains</h2>
+                    <div class="state-table__scroll compare-scroll" role="region" aria-labelledby="compareMountainsTitle" tabindex="0">
+                        <table class="state-table compare-grid compare-mountains">
+                            {% partial 'compare-head' picked=picked first='What' %}
+                            {# Each group repeats the names on phones, where the heading is long gone by then. #}
+                            {% set names %}{% for row in picked %}<td aria-hidden="true"><span>{{ row.name }}</span></td>{% endfor %}{% endset %}
                             <tbody>
-                                {% for day in compare.days %}
-                                    <tr>
-                                        <th scope="row">{{ day.date|date('D j') }}</th>
-                                        {% for row in picked %}
-                                            {% set cell = day.cells[row.slug] %}
-                                            <td{{ day.best == row.slug ? ' class="is-best"' }}>{% if cell %}{% if cell.rating ?? null %}<span class="day-rating day-rating--start" data-rating="{{ cell.rating }}"><span class="rating-key__cell" aria-hidden="true"><span class="rating-bar" data-rating="{{ cell.rating }}"></span></span>{{ {powder: 'Powder', good: 'Good', fair: 'Fair', poor: 'Poor', closed: 'Closed'}[cell.rating] }}{% if cell.check ?? false %}?<span class="visually-hidden"> (may not be open that day: check first)</span>{% endif %}</span>{% endif %}{{ cell.snowIn is null ? '–' : cell.snowIn|snow|raw }} <span class="compare-table__note"><span class="compare-table__dot">· </span>{{ cell.smHours }} h</span>{% else %}n/a{% endif %}</td>
-                                        {% endfor %}
-                                    </tr>
-                                {% endfor %}
+                                <tr><th scope="row">Open today</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.word %}{% partial 'open-word' r=f %}{% else %}{{ unknown|raw }}{% endif %}{% if f.open %}<span class="compare-grid__line">{{ f.open }}</span>{% endif %}{% if f.at or apart %}<span class="compare-grid__line compare-grid__note">{{ f.at ? 'at ' ~ f.at|replace({' AM': ' AM', ' PM': ' PM'}) }}{{ f.at and apart ? ', ' }}{{ apart ? f.date|date('D, M j', false) ~ ' there' }}</span>{% endif %}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Lifts today</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.hours %}{{ f.hours|replace({' AM': ' AM', ' PM': ' PM'}) }}{% elseif not f.hoursNote %}{{ unknown|raw }}{% endif %}{% if f.hoursNote %}<span class="compare-grid__line compare-grid__note">{{ f.hoursNote|replace({' AM': ' AM', ' PM': ' PM'}) }}</span>{% endif %}</td>{% endfor %}</tr>
+                            </tbody>
+                            <tbody>
+                                <tr class="compare-group"><th scope="rowgroup">The mountain</th>{{ names|raw }}</tr>
+                                <tr><th scope="row">Vertical</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.vertical %}<strong>{{ f.vertical|height|raw }}</strong>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Summit</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{{ f.summit ? f.summit|height|raw : unknown|raw }}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Trails</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.trails and f.trails.total %}<strong>{{ f.trails.total }}</strong>{% if f.trails.miles %}<span class="compare-grid__line compare-grid__note">{{ f.trails.miles|runLength|raw }} in all</span>{% endif %}{% elseif f.trails and f.trails.miles %}<strong>{{ f.trails.miles|runLength|raw }}</strong> <span class="compare-grid__note">of runs</span>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
+                                <tr><th scope="row">By difficulty</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.split|length %}<div class="compare-split"><ul class="rating-open" role="list">{% for b in f.split %}<li data-rating="{{ b.key }}"><span class="rating-open__name"><span class="rating-symbol" aria-hidden="true">{{ b.symbol }}</span>{{ b.label }}</span><span class="rating-open__meter" aria-hidden="true"><span style="width: {{ b.share }}%;"></span></span><span class="rating-open__n"><strong>{{ f.byLength ? b.miles|runLength|raw : b.n }}</strong> · {{ b.share }}%</span></li>{% endfor %}</ul></div>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Lifts</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.lifts %}<strong>{{ f.lifts.total }}</strong>{% if f.lifts.types %}<span class="compare-grid__line compare-grid__note">{{ f.lifts.types }}</span>{% endif %}{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Night skiing</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{{ f.night ? f.night|replace({' AM': ' AM', ' PM': ' PM'}) : unknown|raw }}</td>{% endfor %}</tr>
+                                <tr><th scope="row">Snowmaking coverage</th>{% for row in picked %}{% set s = facts[row.slug].snowmaking %}<td>{% if not s %}{{ unknown|raw }}{% elseif s.none %}None: natural snow only{% elseif s.coverage %}{{ s.coverage }}{% if s.whole or s.acres %}<span class="compare-grid__line compare-grid__note">{{ s.whole ? 'whole region' }}{{ s.whole and s.acres ? ', ' }}{% if s.acres %}{{ s.acres|area(s.skiable)|raw }}{% endif %}</span>{% endif %}{% elseif s.acres %}{{ s.acres|area|raw }}{% else %}Makes snow, share not known{% endif %}</td>{% endfor %}</tr>
+                            </tbody>
+                            <tbody>
+                                <tr class="compare-group"><th scope="rowgroup">Going there</th>{{ names|raw }}</tr>
+                                <tr><th scope="row">Train or bus</th>{% for row in picked %}{% set f = facts[row.slug] %}<td>{% if f.way %}{{ f.way }}<span class="compare-grid__line compare-grid__note compare-grid__long">{{ f.wayText }}</span>{% else %}{{ unknown|raw }}{% endif %}</td>{% endfor %}</tr>
+                                {% if facts|filter(f => f.lot)|length %}<tr><th scope="row">Sleeping in the lot</th>{% for row in picked %}<td>{{ facts[row.slug].lot ?: unknown|raw }}</td>{% endfor %}</tr>{% endif %}
+                                {% if facts|filter(f => f.uphill)|length %}<tr><th scope="row">Uphill skiing</th>{% for row in picked %}<td>{{ facts[row.slug].uphill ?: unknown|raw }}</td>{% endfor %}</tr>{% endif %}
+                                {# Filled in by compare.js from what this browser has saved; the row isn't there without it. #}
+                                <tr class="compare-mine compare-mine--pass"><th scope="row">Your pass</th>{% for row in picked %}<td data-compare-pass="{{ row.slug }}"></td>{% endfor %}</tr>
+                                <tr class="compare-mine compare-mine--near"><th scope="row">From <span data-compare-from>your starting point</span></th>{% for row in picked %}<td data-compare-near="{{ row.slug }}"></td>{% endfor %}</tr>
                             </tbody>
                         </table>
                     </div>
+                    <p class="state-table__note compare-note">Open today and lift hours are the resorts' own; "Should be" goes by the dates they publish or a ski report. Trails and lifts are as mapped in OpenStreetMap, so they can be off.{% if facts|filter(f => f.uphill)|length %} Uphill routes close without notice, so check before every trip.{% endif %} <span class="compare-note__near">Distances are in a straight line; drive times assume no traffic or snow.</span></p>
+                    <p class="resort-about__all compare-note"><a href="{{ 'pass-planner'|page({}, false) }}?plan={{ slugs|map(s => s ~ ':2')|join(',') }}" rel="nofollow">{{ picked|length == 1 ? 'Which season pass covers it?' : 'Which season pass covers these?' }}&nbsp;→</a> <a class="compare-setup" href="{{ 'my-resorts'|page({}, false) }}#setup"><span class="compare-setup__both">Set your pass and where you start from to see them here&nbsp;→</span><span class="compare-setup__near">Set where you start from to see the drive here&nbsp;→</span><span class="compare-setup__pass">Set your season pass to see what it covers here&nbsp;→</span></a></p>
+                </section>
+
+                <div class="split">
+                    <section class="snow-board" aria-labelledby="compareNowTitle">
+                        <h2 class="section-title" id="compareNowTitle">Now and the next 48 hours</h2>
+                        <div class="state-table__scroll compare-scroll" role="region" aria-labelledby="compareNowTitle" tabindex="0">
+                            <table class="state-table compare-grid">
+                                {% partial 'compare-head' picked=picked first='Measure' %}
+                                <tbody>
+                                    <tr><th scope="row">Can they make snow now?</th>{% for row in picked %}{% set yes = row.tier in ['ideal', 'great', 'marginal'] %}<td>{% if row.fresh %}<span class="state-table__answer" data-answer="{{ yes ? 'yes' : 'no' }}">{{ yes ? 'YES' : 'NO' }}</span>{% if row.natural %}<span class="compare-grid__line compare-grid__note">natural snow only</span>{% endif %}{% else %}<span class="state-table__stale">Not checked recently</span>{% endif %}</td>{% endfor %}</tr>
+                                    <tr><th scope="row">New snow, next 24 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[24] is not null ? row.totals[24]|snow|raw : dash|raw }}</td>{% endfor %}</tr>
+                                    <tr><th scope="row">New snow, next 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.totals[48] is not null ? row.totals[48]|snow|raw : dash|raw }}</td>{% endfor %}</tr>
+                                    <tr><th scope="row">Snowmaking, next 48 h</th>{% for row in picked %}{% set sm = row.snowmaking %}<td>{% if row.natural %}None{% elseif row.fresh and sm.hours is not null %}{{ sm.hours }} h{% if sm.starts and sm.starts != 'now' %}<span class="compare-grid__line compare-grid__note">from {{ sm.starts }}</span>{% endif %}{% else %}{{ dash|raw }}{% endif %}</td>{% endfor %}</tr>
+                                    <tr><th scope="row">Coldest wet-bulb, 48 h</th>{% for row in picked %}<td>{{ row.fresh and row.snowmaking.coldestWetBulbC is not null ? row.snowmaking.coldestWetBulbC|temp|raw : dash|raw }}</td>{% endfor %}</tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </section>
-                {% endif %}
+                    <section class="screen__map compare-map" aria-label="Map of the resorts being compared">
+                        {% partial 'map' fitSlugs=slugs %}
+                    </section>
                 </div>
                 </div>
+                <script type="application/json" id="compareFacts">{{ facts|map(f => {lat: f.lat, lon: f.lon, passes: f.passes})|jsonScript|raw }}</script>
             {% else %}
+                <section class="compare-yours" aria-labelledby="compareYoursTitle">
+                    <h2 class="section-title" id="compareYoursTitle">Compare your resorts</h2>
+                    <ul class="tiles tiles--fill"><li><a href="{{ 'compare'|page }}" data-compare-yours><span class="tiles__name"><strong data-compare-names></strong><span class="tiles__place">The ones you saved or checked last</span></span></a></li></ul>
+                </section>
                 <h2 class="section-title">Choose resorts above, or start with one of these</h2>
                 <ul class="tiles">
                     {% for c in [
